@@ -170,6 +170,7 @@ Controller	Controller
 Cooling	Køling
 Copper	Kobber
 Copper bars	Kobberskinner
+Copy	Kopiér
 Core	Leder
 Cores	Ledere
 Corner	Hjørne
@@ -725,11 +726,13 @@ Part numbers	Artikelnumre
 Part numbers that differ only in case	Artikelnumre, der kun adskiller sig ved store og små bogstaver
 Part picture	Artikelbillede
 Part {}	Artikel {}
+Part {} exists already	Artiklen {} findes allerede
 Partition	Skillevæg
 Parts	Artikler
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikler (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Godkendt
 Password	Adgangskode
+Paste	Sæt ind
 Phase (L)	Faseleder (L)
 Phase sequence	Faserækkefølge
 Phases	Faser
@@ -743,6 +746,7 @@ Place	Plads
 Placed	Placeret
 Placement	Placering
 Placement scheme	Placeringsskema
+Placement schemes	Placeringsskemaer
 Plate on stand-offs	Plade på afstandsbolte
 Plate standoff	Pladeafstandsbolt
 Plinth	Sokkel
@@ -997,6 +1001,7 @@ Supplier	Leverandør
 Supply	Forsyning
 Supply system	Forsyningsnet
 Swing frame	Svingramme
+Switched off	Slukket
 Symbol	Symbol
 Symbol key	Symbolnøgle
 Symbol: {}	Symbol: {}
@@ -1103,6 +1108,7 @@ Unknown command: {}	Ukendt kommando: {}
 Unknown connector: {}	Ukendt connector: {}
 Unknown device: {}	Ukendt enhed: {}
 Unknown enclosure system: {}	Ukendt kapslingssystem: {}
+Unknown face {}	Ukendt flade {}
 Unknown face: {}	Ukendt flade: {}
 Unknown field: {}	Ukendt felt: {}
 Unknown format: {}	Ukendt format: {}
@@ -1137,6 +1143,7 @@ Upload	Upload
 Uploading {}…	Uploader {}…
 Use	Anvendelse
 Used	Brugt
+Used for	Bruges til
 User	Bruger
 User name	Brugernavn
 Users	Brugere
@@ -1237,6 +1244,7 @@ yes	ja
 {} mm	{} mm
 {} must not be negative	{} må ikke være negativ
 {} on page {}	{} på side {}
+{} pages	{} sider
 {} parts	{} artikler
 {} projects	{} projekter
 {} users	{} brugere

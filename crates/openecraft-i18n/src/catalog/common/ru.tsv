@@ -170,6 +170,7 @@ Controller	Контроллер
 Cooling	Охлаждение
 Copper	Медь
 Copper bars	Медные шины
+Copy	Копировать
 Core	Жила
 Cores	Жилы
 Corner	Угол
@@ -725,11 +726,13 @@ Part numbers	Номера изделий
 Part numbers that differ only in case	Номера изделий, различающиеся только регистром
 Part picture	Изображение изделия
 Part {}	Изделие {}
+Part {} exists already	Изделие {} уже существует
 Partition	Разделительная пластина
 Parts	Изделия
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Изделия (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Пройдено
 Password	Пароль
+Paste	Вставить из буфера
 Phase (L)	Фазный проводник (L)
 Phase sequence	Чередование фаз
 Phases	Фазы
@@ -743,6 +746,7 @@ Place	Место
 Placed	Размещено
 Placement	Размещение
 Placement scheme	Схема размещения
+Placement schemes	Схемы размещения
 Plate on stand-offs	Панель на стойках
 Plate standoff	Стойка панели
 Plinth	Цоколь
@@ -997,6 +1001,7 @@ Supplier	Поставщик
 Supply	Снабжение
 Supply system	Питающая сеть
 Swing frame	Поворотная рама
+Switched off	Отключённые
 Symbol	Символ
 Symbol key	Ключ символа
 Symbol: {}	Символ: {}
@@ -1104,6 +1109,7 @@ Unknown command: {}	Неизвестная команда: {}
 Unknown connector: {}	Неизвестный коннектор: {}
 Unknown device: {}	Неизвестное устройство: {}
 Unknown enclosure system: {}	Неизвестная система корпусов: {}
+Unknown face {}	Неизвестная поверхность {}
 Unknown face: {}	Неизвестная поверхность: {}
 Unknown field: {}	Неизвестное поле: {}
 Unknown format: {}	Неизвестный формат: {}
@@ -1138,6 +1144,7 @@ Upload	Выгрузить
 Uploading {}…	Выгрузка {}…
 Use	Назначение
 Used	Используется
+Used for	Используется для
 User	Пользователь
 User name	Имя пользователя
 Users	Пользователи
@@ -1238,6 +1245,7 @@ yes	да
 {} mm	{} мм
 {} must not be negative	{} не может быть отрицательным
 {} on page {}	{} на листе {}
+{} pages	Листов: {}
 {} parts	Изделий: {}
 {} projects	Проектов: {}
 {} users	Пользователей: {}

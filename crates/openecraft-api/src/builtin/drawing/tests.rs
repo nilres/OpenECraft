@@ -1102,6 +1102,35 @@ fn corners_are_wired_in_by_the_automatic_connections() {
     assert_eq!(again["arms"], json!(["down", "right"]));
 }
 
+/// F06.9: a T-junction takes the place of a corner and is wired in; a symbol without an arm for a wire there is refused.
+#[test]
+fn a_connection_symbol_takes_the_place_of_another() {
+    let mut s = new_session();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "no", "x": 60, "y": 40, "tag": "-S1" })).unwrap();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 120, "y": 80, "rotation": 90, "tag": "-K1" })).unwrap();
+    let corner = run(&mut s, "add_corner", json!({ "page": "1", "x": 60, "y": 80, "arms": "up right", "autoconnect": true })).unwrap();
+    assert_eq!(corner["fits"], true);
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 60, "y": 120, "tag": "-K2" })).unwrap();
+    let tee = json!({ "page": "1", "x": 60, "y": 80, "autoconnect": true });
+    assert!(run(&mut s, "add_t_junction", tee.clone()).is_err(), "only when asked");
+    let with = |v: &Value, key: &str, value: Value| { let mut v = v.clone(); v[key] = value; v };
+    let tee = with(&tee, "replace", json!(true));
+    let j = run(&mut s, "add_t_junction", tee.clone()).unwrap();
+    assert_eq!((&j["id"], j["kind"].as_str(), j["direction"].as_str(), &j["wires_drawn"], &j["fits"]), (&corner["id"], Some("t_junction"), Some("right"), &json!(1), &json!(true)), "{j}");
+    assert_eq!(j["wires"].as_array().unwrap().len(), 2);
+    assert!(run(&mut s, "add_t_junction", tee).unwrap_err().contains("already"), "the same symbol");
+    let e = run(&mut s, "add_corner", json!({ "page": "1", "x": 60, "y": 80, "arms": "up right", "replace": true })).unwrap_err();
+    assert!(e.contains("do not fit"), "{e}");
+    assert_eq!(run(&mut s, "list_connection_symbols", json!({ "page": "1" })).unwrap().as_array().unwrap().len(), 1);
+    let bridge = run(&mut s, "add_bridge", json!({ "page": "1", "x": 60, "y": 80, "direction": "up", "replace": true })).unwrap();
+    assert_eq!((&bridge["id"], bridge["kind"].as_str()), (&corner["id"], Some("bridge")));
+    // Nothing may be on a break point but another symbol in its place.
+    run(&mut s, "add_break_point", json!({ "page": "1", "x": 200, "y": 80 })).unwrap();
+    let corner = run(&mut s, "add_corner", json!({ "page": "1", "x": 200, "y": 80, "arms": "down right", "replace": true })).unwrap();
+    assert_eq!(corner["kind"], "corner");
+    assert!(run(&mut s, "add_break_point", json!({ "page": "1", "x": 200, "y": 80 })).unwrap_err().contains("already"), "it replaces nothing");
+}
+
 /// F06.1: the connection goes with the break point and Auto-connect does not draw it again.
 #[test]
 fn a_break_point_removes_the_automatic_connection_for_good() {
@@ -1660,6 +1689,27 @@ fn macros_are_made_and_inserted_with_variants_pages_and_macro_boxes() {
     assert_eq!(prj.pages.len(), pages + 1);
     let new = prj.pages.iter().find(|p| json!(p.name) == inserted["page"]).unwrap();
     assert_eq!((&new.description, new.symbols.len()), (&page.description, page.symbols.len()));
+}
+
+#[test]
+fn a_macro_is_made_with_a_handle_and_placed_by_it() {
+    let mut s = demo_session();
+    let page = s.project().unwrap().pages[1].clone();
+    let motor = page.symbols.iter().find(|x| x.tag == "-M1").unwrap();
+    let make = |more: Value| {
+        let mut args = json!({"page": page.name, "ids": [motor.id], "name": "Motor"});
+        args.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        args
+    };
+    let plain = run(&mut s, "make_macro", make(json!({}))).unwrap();
+    assert!(plain["macro"]["clip"].get("anchor").is_none(), "an empty handle is left out");
+    assert!(run(&mut s, "make_macro", make(json!({"handle_x": 10}))).is_err());
+    assert!(run(&mut s, "make_macro", json!({"page": page.name, "name": "Page", "handle_x": 10, "handle_y": 10})).is_err());
+    let made = run(&mut s, "make_macro", make(json!({"handle_x": motor.pos.x, "handle_y": motor.pos.y}))).unwrap();
+    let placed = run(&mut s, "insert_macro", json!({"page": page.name, "macro": made["macro"].to_string(), "x": 300, "y": 200})).unwrap();
+    let id = placed["ids"][0].as_u64().unwrap();
+    let new = s.project().unwrap().pages[1].symbols.iter().find(|x| x.id == id).unwrap().pos;
+    assert!((new - p(300.0, 200.0)).len() < 4.0, "{new:?}");
 }
 
 #[test]
@@ -4657,6 +4707,27 @@ fn definition_points_take_wire_type_part_and_length() {
     run(&mut s, "update_connections", json!({ "wires": [wire], "part": "", "length": 0 })).unwrap();
     assert_eq!(values(&mut s), (json!("H07V-K"), json!(""), json!(0.0)));
     assert!(run(&mut s, "update_connections", json!({ "wires": [wire], "length": -1 })).is_err());
+}
+
+#[test]
+fn a_macro_of_several_pages_is_made_and_inserted_after_a_page() {
+    let mut s = demo_session();
+    let names: Vec<String> = s.project().unwrap().pages[1..3].iter().map(|p| p.name.clone()).collect();
+    let make = |more: Value| {
+        let mut args = json!({"page": names[0], "pages": names[1], "name": "Conveyor"});
+        args.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        args
+    };
+    assert!(run(&mut s, "make_macro", make(json!({"ids": [1]}))).is_err());
+    assert!(run(&mut s, "make_macro", make(json!({"handle_x": 1, "handle_y": 1}))).is_err());
+    let made = run(&mut s, "make_macro", make(json!({}))).unwrap();
+    assert_eq!((made["kind"].as_str(), made["macro"]["pages"].as_array().map(Vec::len)), (Some("pages"), Some(1)));
+    let pages = s.project().unwrap().pages.len();
+    let inserted = run(&mut s, "insert_macro", json!({"page": names[1], "macro": made["macro"].to_string()})).unwrap();
+    let prj = s.project().unwrap();
+    assert_eq!(prj.pages.len(), pages + 2);
+    let new: Vec<&str> = prj.pages[3..5].iter().map(|p| p.name.as_str()).collect();
+    assert_eq!((&inserted["pages"], &inserted["page"]), (&json!(new), &json!(new[0])));
 }
 
 /// F06.8: a connection placed on a wire gives the connection there what is set on it: a drawn one all but its number, an

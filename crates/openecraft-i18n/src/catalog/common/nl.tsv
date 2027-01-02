@@ -170,6 +170,7 @@ Controller	Controller
 Cooling	Koeling
 Copper	Koper
 Copper bars	Koperrails
+Copy	Kopiëren
 Core	Ader
 Cores	Aders
 Corner	Hoek
@@ -725,11 +726,13 @@ Part numbers	Artikelnummers
 Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
 Part picture	Artikelafbeelding
 Part {}	Artikel {}
+Part {} exists already	Artikel {} bestaat al
 Partition	Scheidingswand
 Parts	Artikelen
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikelen (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Goedgekeurd
 Password	Wachtwoord
+Paste	Plakken
 Phase (L)	Fasegeleider (L)
 Phase sequence	Fasevolgorde
 Phases	Fasen
@@ -743,6 +746,7 @@ Place	Plaats
 Placed	Geplaatst
 Placement	Plaatsing
 Placement scheme	Plaatsingsschema
+Placement schemes	Plaatsingsschema's
 Plate on stand-offs	Plaat op afstandsbouten
 Plate standoff	Afstandsbout voor plaat
 Plinth	Sokkel
@@ -997,6 +1001,7 @@ Supplier	Leverancier
 Supply	Voorziening
 Supply system	Voedingsnet
 Swing frame	Zwenkframe
+Switched off	Uitgeschakeld
 Symbol	Symbool
 Symbol key	Symboolsleutel
 Symbol: {}	Symbool: {}
@@ -1103,6 +1108,7 @@ Unknown command: {}	Onbekende opdracht: {}
 Unknown connector: {}	Onbekende connector: {}
 Unknown device: {}	Onbekend apparaat: {}
 Unknown enclosure system: {}	Onbekend behuizingssysteem: {}
+Unknown face {}	Onbekend vlak {}
 Unknown face: {}	Onbekend vlak: {}
 Unknown field: {}	Onbekend veld: {}
 Unknown format: {}	Onbekende indeling: {}
@@ -1137,6 +1143,7 @@ Upload	Uploaden
 Uploading {}…	{} uploaden…
 Use	Gebruik
 Used	Gebruikt
+Used for	Gebruikt voor
 User	Gebruiker
 User name	Gebruikersnaam
 Users	Gebruikers
@@ -1237,6 +1244,7 @@ yes	ja
 {} mm	{} mm
 {} must not be negative	{} mag niet negatief zijn
 {} on page {}	{} op pagina {}
+{} pages	{} pagina's
 {} parts	{} artikelen
 {} projects	{} projecten
 {} users	{} gebruikers

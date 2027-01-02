@@ -170,6 +170,7 @@ Controller	Контролер
 Cooling	Охолодження
 Copper	Мідь
 Copper bars	Мідні шини
+Copy	Копіювати
 Core	Жила
 Cores	Жили
 Corner	Кут
@@ -725,11 +726,13 @@ Part numbers	Номери виробів
 Part numbers that differ only in case	Номери виробів, що відрізняються лише регістром
 Part picture	Зображення виробу
 Part {}	Виріб {}
+Part {} exists already	Виріб {} вже існує
 Partition	Розділювальна пластина
 Parts	Вироби
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Вироби (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Пройдено
 Password	Пароль
+Paste	Вставити з буфера
 Phase (L)	Фазний провідник (L)
 Phase sequence	Чергування фаз
 Phases	Фази
@@ -743,6 +746,7 @@ Place	Місце
 Placed	Розміщено
 Placement	Розміщення
 Placement scheme	Схема розміщення
+Placement schemes	Схеми розміщення
 Plate on stand-offs	Панель на стійках
 Plate standoff	Стійка панелі
 Plinth	Цоколь
@@ -997,6 +1001,7 @@ Supplier	Постачальник
 Supply	Постачання
 Supply system	Мережа живлення
 Swing frame	Поворотна рама
+Switched off	Вимкнені
 Symbol	Символ
 Symbol key	Ключ символу
 Symbol: {}	Символ: {}
@@ -1104,6 +1109,7 @@ Unknown command: {}	Невідома команда: {}
 Unknown connector: {}	Невідомий конектор: {}
 Unknown device: {}	Невідомий пристрій: {}
 Unknown enclosure system: {}	Невідома система корпусів: {}
+Unknown face {}	Невідома грань {}
 Unknown face: {}	Невідома грань: {}
 Unknown field: {}	Невідоме поле: {}
 Unknown format: {}	Невідомий формат: {}
@@ -1138,6 +1144,7 @@ Upload	Вивантажити
 Uploading {}…	Вивантаження {}…
 Use	Призначення
 Used	Використовується
+Used for	Використовується для
 User	Користувач
 User name	Ім’я користувача
 Users	Користувачі
@@ -1238,6 +1245,7 @@ yes	так
 {} mm	{} мм
 {} must not be negative	{} не може бути від'ємним
 {} on page {}	{} на сторінці {}
+{} pages	Сторінок: {}
 {} parts	Виробів: {}
 {} projects	Проєктів: {}
 {} users	Користувачів: {}
