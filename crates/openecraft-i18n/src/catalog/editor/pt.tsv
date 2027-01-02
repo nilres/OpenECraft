@@ -99,6 +99,7 @@ A mounting plane on stand-offs: click the mounting plate or a wall of the cabine
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Um nome que o servidor de projetos conhece (o usuário conectado ou um nome de usuário digitado para ele) assina comentários, marcações, aprovações e novas revisões, e é o nome comparado com os aprovadores. Sem ele, o nome acima é escrito; sem este, o nome da conta deste computador ou o criador do projeto.
 A new enclosure of the same part, bayed at this frame	Um novo gabinete da mesma peça, acoplado neste quadro
 A new enclosure standing in this room	Um novo gabinete nesta sala
+A new page starts whenever the value of the column differs from that of the row above; sort the rows by it	Uma nova página começa sempre que o valor da coluna difere do da linha acima; ordene as linhas por ela
 A new project	Um novo projeto
 A new release is downloaded in the background and installed when you close OpenECraft.	Uma nova versão é baixada em segundo plano e instalada quando você fecha o OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Uma nova versão é baixada em segundo plano e substitui esta instalação; ela é usada a partir da próxima inicialização.
@@ -222,6 +223,7 @@ Align	Alinhar
 Aligned	Alinhada
 Alignment	Alinhamento
 All	Todos
+All aspects	Todos os aspectos
 All bodies	Todos os corpos
 All connections take the values of their connection definition points	Todas as conexões recebem os valores de seus pontos de definição de conexão
 All devices are numbered already.	Todos os dispositivos já estão numerados.
@@ -270,6 +272,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Um editor CAE elétrico aberto no espírito do EPLAN Electric P8.
 Another enclosure or room has the same name: rename one of them to save the programs or hand them off	Outro gabinete ou sala tem o mesmo nome: renomeie um deles para salvar ou entregar os programas
 Another gesture for the same function	Outro gesto para a mesma função
+Another identifier has this text: both become one	Outro identificador tem este texto: ambos passam a ser um só
 Another tab of the browser edits this project – read only	Outra aba do navegador edita este projeto – somente leitura
 Another tab of the browser holds the folder	Outra aba do navegador está usando a pasta
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Outra variante de uma macro existente com este nome (por exemplo, B), escolhida ao inserir
@@ -457,6 +460,7 @@ Change project properties of the selected projects	Alterar propriedades de proje
 Change request	Solicitação de alteração
 Change requests	Solicitações de alteração
 Change requests (CSV, JSON)	Solicitações de alteração (CSV, JSON)
+Change the identifiers	Alterar os identificadores
 Changed against the frozen routes:	Alterado em relação às rotas congeladas:
 Changed by another user before you got the lock	Alterado por outro usuário antes de você obter o bloqueio
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Alterado por outro usuário nesse meio-tempo: {}. Sua versão fica guardada no painel Servidor de projetos.
@@ -808,6 +812,7 @@ Default strategy	Estratégia padrão
 Default values	Valores padrão
 Define	Definir
 Define all used	Definir todos os usados
+Define the rows	Definir as linhas
 Defined potentials	Potenciais definidos
 Del	Del
 Delete PV array	Excluir sistema fotovoltaico
@@ -1056,6 +1061,7 @@ Edge the swing frame is hinged at, seen from the front: its wires cross to the c
 Edit in table	Editar em tabela
 Edit in table…	Editar em tabela…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Modo de edição: arraste os edifícios para os seus lugares na planta de situação e gire-os; um clique num ambiente não o abre mais
+Edit several identifiers	Editar vários identificadores
 Edit template	Editar modelo
 Editable copy of this plot frame	Cópia editável desta moldura de plotagem
 Editable copy of this title block	Cópia editável deste selo
@@ -1181,6 +1187,7 @@ Find	Localizar
 Find a command	Localizar um comando
 Find a command ({})	Localizar um comando ({})
 Find a command…	Localizar um comando…
+Find and replace	Localizar e substituir
 Find and replace in the whole project	Localizar e substituir em todo o projeto
 Find results	Resultados da pesquisa
 Find similar enclosures	Procurar gabinetes semelhantes
@@ -1533,7 +1540,9 @@ Its pages and subsections go to the section above	Suas páginas e subseções v�
 Its pages replace the pages taken out	Suas páginas substituem as páginas retiradas
 Its wires take their values from the potential or the project default again	Seus fios voltam a receber seus valores do potencial ou do padrão do projeto
 Join collinear wires	Unir fios colineares
+Join identifiers that get the same text	Unir os identificadores que recebem o mesmo texto
 Joins	Liga
+Joins the identifier that exists	Une-se ao identificador existente
 Joins wire pieces in a line where nothing else connects (current page)	Une trechos de fio em linha onde nada mais se conecta (página atual)
 Jumper {}	Ponte {}
 Jumps over the other:	Salta sobre o outro:
@@ -2064,6 +2073,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Nada é medido aqui
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Nada é marcado nem tomado automaticamente até que o histórico do projeto possa ser lido de novo por completo: {}
 Nothing left in this list.	Não resta nada nesta lista.
+Nothing to change	Nada a alterar
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	Nada a usinar: nenhum elemento do gabinete precisa de um furo ou recorte.
 Nothing to send: the target has every library item of the project as it is.	Nada a enviar: o destino tem cada item de biblioteca do projeto como ele está.
 Nothing to show	Nada a exibir
@@ -2084,6 +2094,7 @@ Numbering	Numeração
 Numbers removed from {} wires	Números removidos de {} fios
 Numeric	Numérico
 Observer	Observador
+Of an identifier only the text of its own level is searched	De um identificador só se procura no texto do seu próprio nível
 Of the outer diameter, as laid fixed	Do diâmetro exterior, em instalação fixa
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Do diâmetro exterior; os tubos rígidos são curvados com curvas de um diâmetro e meio
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Desligado: ao longo de um ano de clima, as persianas ficam como definido nas horas em que o sol brilha sobre o plano de trabalho e levantadas nas demais. Ligado: permanecem como definido o ano todo
@@ -2100,6 +2111,7 @@ On half of the working plane	Em metade do plano de trabalho
 On startup	Ao iniciar
 On the centre line, straight from the luminaires that shine in emergency operation	Na linha central, diretamente das luminárias que brilham em operação de emergência
 On the roof, joined to the air-termination conductors; move it to its place	No telhado, ligado aos condutores de captação; mova-o para o seu lugar
+On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Ligado: A1.1 passa a A3.1 quando A1 passa a A3. Desligado: A1.1 fica
 One category a line, shown first in this order	Uma categoria por linha, mostradas primeiro nesta ordem
 One counter for different identifying letters (-K1, -KT2, -KA3)	Um só contador para letras de identificação diferentes (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Um formato por linha: objetos iguais em todos compartilham uma linha
@@ -2314,6 +2326,7 @@ Parts with functions: the device gets the part, its first function is placed.	Pe
 Parts without a device ({})	Peças sem dispositivo ({})
 Parts: {}	Peças: {}
 Paste	Colar
+Paste rows	Colar linhas
 Patches of sunlight	Manchas de sol
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Caminho para cabos, tubos ou fios sobre a placa: clique nos cantos, clique duplo ou Enter para concluir
 Path function text	Texto de função do caminho
@@ -2619,7 +2632,7 @@ Rename in the whole project	Renomear em todo o projeto
 Rename property	Renomear propriedade
 Renames the code on all pages	Renomeia o código em todas as páginas
 Renames the devices (all their functions, also on other pages)	Renomeia os dispositivos (todas as suas funções, também em outras páginas)
-Renames the identifier and the levels below it on all pages and in all device tags	Renomeia o identificador e os níveis abaixo dele em todas as páginas e em todos os identificadores de dispositivo
+Renames the identifier on all pages and in all device tags	Renomeia o identificador em todas as páginas e em todos os identificadores de dispositivo
 Rename…	Renomear…
 Renumber 1 … n	Renumerar 1 … n
 Renumber contact	Renumerar contato
@@ -2752,6 +2765,7 @@ Row distance	Distância entre fileiras
 Row drawing	Desenho de linha
 Row labels	Rótulos de linhas
 Rows	Fileiras
+Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Linhas copiadas de uma planilha: o identificador na primeira coluna, sua descrição na segunda
 Rows of tables behind each other	Fileiras de mesas uma atrás da outra
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Fileiras de mesas inclinadas sobre estacas à frente do que existe na instalação, voltadas para a frente; mova-o para o seu lugar
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	As linhas em páginas liberadas não podem ser alteradas. Uma quebra de linha em um texto é escrita como \\n.
@@ -3678,6 +3692,7 @@ Upload database ({})	Enviar banco de dados ({})
 Upload selected part	Enviar peça selecionada
 Upload the current project as a new shared project:	Enviar o projeto atual como um novo projeto compartilhado:
 Upload to {}	Enviar para {}
+Upper case	Maiúsculas
 Upstream part	Peça a montante
 Use as my default	Usar como meu padrão
 Use as project default	Usar como padrão do projeto
@@ -3834,6 +3849,7 @@ With everything below it	Com tudo abaixo dele
 With everything below it: =A1 takes the devices of =A1.P2 too	Com tudo o que está abaixo: =A1 inclui também os dispositivos de =A1.P2
 With its middle where the roof was clicked in the 3D view	Com o centro onde o telhado foi clicado na vista 3D
 With the current pages; the approvals so far become void	Com as páginas atuais; as aprovações até agora perdem a validade
+With the levels below	Com os níveis abaixo
 With values only	Somente com valores
 Withdraw	Retirar
 Without a reference point the plant is measured from its origin, north towards the rear.	Sem ponto de referência, a instalação é medida a partir da origem, com o norte para trás.
@@ -4120,6 +4136,7 @@ x {}, z {}	x {}, z {}
 {} has no page to copy the objects onto.	{} não tem nenhuma página para onde copiar os objetos.
 {} has tripped at {} A	{} disparou com {} A
 {} has unsaved changes. Discard them?	{} tem alterações não salvas. Descartá-las?
+{} identifiers changed, on {} pages and devices	{} identificadores alterados, em {} páginas e dispositivos
 {} imported into the parts database and added as enclosure {}	{} importado para o banco de dados de peças e adicionado como gabinete {}
 {} imported into the parts database and placed as {}	{} importada para o banco de dados de peças e posicionada como {}
 {} in emergency operation	{} em operação de emergência

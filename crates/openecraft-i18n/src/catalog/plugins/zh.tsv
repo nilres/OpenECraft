@@ -449,7 +449,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	平屋顶和地面安装：组件朝向的方向，单位为度，从上方看逆时针（0：朝向 +z）
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	用于符号：被其替代绘制的内置符号的键，例如 coil；两者需要相同的连接点
 Forgets the manual order of the pins of a plug: they follow their designations	清除插头引脚的手动顺序：引脚按其标识排列
-Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	表格：title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic（以图形方式绘制的端子图和电缆图）, totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	表格：title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic（以图形方式绘制的端子图和电缆图）, totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	设备名称的格式，格式语言的表达式：letter、n（计数器，单独或写为 pad(n, width)）、page、column 和 row 用 & 连接；默认为项目的标识格式（device_tags），否则为 letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	设备名称的格式，格式语言的表达式：letter、n（计数器，单独或写为 pad(n, width)）、page、column 和 row 用 & 连接；例如 letter & pad_digits(page, 2) & \".\" & column & row 得到 -Q09.2B
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	format 方案的格式：{n}（计数器）、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}
@@ -910,7 +910,6 @@ Native macro JSON, or a macro library (JSON) with the macro given by name; witho
 Navigators and lists of objects as definitions	以定义形式表示的导航器和对象列表
 New corners of the outline in mm	轮廓的新角点，单位 mm
 New device tag	新设备标识符
-New identifier	新标识符
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	页面在此结构方面的新标识；空：无；省略：保持不变
 New name (the wires of the class keep it)	新名称（该类别的导线保留它）
 New name of the section (without it the section is dissolved)	分节的新名称（未指定时解散该分节）
@@ -1298,6 +1297,7 @@ Report blocks and report schemes	报表块和报表方案
 Report name as shown by list_reports	list_reports 显示的报表名称
 Report scheme: its filter, sort order and columns	报表方案：其筛选、排序顺序和列
 Report scheme; empty: the form of the report	报表方案；空：报表的表单
+Report the form belongs to	表单所属的报表
 Report the scheme belongs to	方案所属的报表
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	报表，例如 terminal_diagram、terminal_lineup、cable_connections（新块必需）
 Required illuminance on the task area in lx; 0: that of its use or of the room	任务区上的要求照度，单位 lx；0：采用其用途或房间的值
@@ -1377,6 +1377,7 @@ Sets the side the automatic placement tries first for the designation of a user 
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	设置项目文本的源语言和目标语言（ISO 639-1 代码）
 Sets the spare terminals of a strip and whether its accessories are added automatically	设置端子排的备用端子以及是否自动添加其附件
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	设置按修订流程状态在所有页上绘制的水印（例如“草稿”）；无参数时显示水印
+Sets the standard form of a report, which its pages and blocks without a scheme use	设置报表的标准表单，供没有方案的页面和块使用
 Sets the standards of the project in their order; General always comes last and may only be named there	按顺序设置项目的标准；General 始终在最后，且只能写在那里
 Sets the title block of all pages that do not choose one, or of the pages of one type	设置所有未选择标题栏的页或某一类型页的标题栏
 Sets the translation of a line of the project texts (empty removes it)	设置项目文本某一行的翻译（空则将其移除）
@@ -1657,6 +1658,7 @@ The value; empty removes the project's value	值；留空则删除项目的值
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	这些值是源语言的文本：词典翻译它们，missing_words 列出它们（仅限文本属性；省略时重新定义保留该标记）
 The view {} has no group {}	视图 {} 没有组 {}
 The walls of a room have doors and windows, no cutouts	房间的墙上有门和窗，没有开孔
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	set_report_scheme 所接受的完整表单，绘制的表单带 layout；不给出时报表恢复内置表单
 The width factor must be from 0.1 to 10	宽度系数必须在 0.1 到 10 之间
 The wire has no length	连接没有长度
 The wire that jumps: vertical or horizontal	跳线的导线：vertical 或 horizontal

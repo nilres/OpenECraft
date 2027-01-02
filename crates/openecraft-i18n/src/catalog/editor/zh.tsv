@@ -98,6 +98,7 @@ A mounting plane on stand-offs: click the mounting plate or a wall of the cabine
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	项目服务器知道的名称（已登录的用户，或为其输入的用户名）用于批注、标记、批准和新修订，也是与批准人比对的名称。没有时写入上面的名称；再没有时写入这台计算机的帐户名称或项目的创建者。
 A new enclosure of the same part, bayed at this frame	同一部件的新机柜，并接在此框架处
 A new enclosure standing in this room	放在此房间中的新机柜
+A new page starts whenever the value of the column differs from that of the row above; sort the rows by it	当列的值与上一行不同时，开始新的页面；请按该列对行排序
 A new project	新项目
 A new release is downloaded in the background and installed when you close OpenECraft.	新版本会在后台下载，并在关闭 OpenECraft 时安装。
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	新版本会在后台下载并替换此安装；从下次启动起生效。
@@ -219,6 +220,7 @@ Align	对齐
 Aligned	对齐
 Alignment	对齐
 All	全部
+All aspects	所有方面
 All connections take the values of their connection definition points	所有连接采用其连接定义点的值
 All devices are numbered already.	所有设备均已编号。
 All devices between these heights (11.2.1); 0 … 0 switches the check off	所有设备位于这些高度之间 (11.2.1)；0 … 0 关闭该检查
@@ -265,6 +267,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	一款秉承 EPLAN Electric P8 理念的开放式电气 CAE 编辑器。
 Another enclosure or room has the same name: rename one of them to save the programs or hand them off	另一个机柜或房间有相同的名称：请重命名其中一个，以便保存或移交程序
 Another gesture for the same function	同一功能的另一个动作
+Another identifier has this text: both become one	另一个标识符已有此文本：两者将合为一个
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	具有此名称的现有宏的另一个变体（例如 B），可在插入时选择
 Answer the open question first, then drop the project again	请先回答未决的问题，然后再次拖放项目
 Any project file: its settings, forms, structure, potentials and pages start the new project	任何项目文件：其设置、表格、结构、电位和页将作为新项目的起点
@@ -443,6 +446,7 @@ Change project properties of the selected projects	更改所选项目的项目�
 Change request	变更请求
 Change requests	变更请求
 Change requests (CSV, JSON)	变更请求（CSV、JSON）
+Change the identifiers	更改标识符
 Changed against the frozen routes:	相对于冻结布线的更改：
 Changed by another user before you got the lock	在你获得锁定之前已被其他用户更改
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	在此期间已被其他用户更改：{}。你的版本保留在项目服务器窗格中。
@@ -785,6 +789,7 @@ Default strategy	默认策略
 Default values	默认值
 Define	定义
 Define all used	定义所有已使用的
+Define the rows	定义这些行
 Defined potentials	已定义的电位
 Del	Del
 Delete PV array	删除光伏阵列
@@ -1028,6 +1033,7 @@ Edge the swing frame is hinged at, seen from the front: its wires cross to the c
 Edit in table	在表格中编辑
 Edit in table…	在表格中编辑…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	编辑模式：在总平面图中将建筑物拖到其位置并旋转；单击房间不再打开它
+Edit several identifiers	编辑多个标识符
 Edit template	编辑模板
 Editable copy of this plot frame	此图框的可编辑副本
 Editable copy of this title block	此标题栏的可编辑副本
@@ -1148,6 +1154,7 @@ Find	查找
 Find a command	查找命令
 Find a command ({})	查找命令 ({})
 Find a command…	查找命令…
+Find and replace	查找和替换
 Find and replace in the whole project	在整个项目中查找和替换
 Find results	查找结果
 Find similar enclosures	查找相近的机柜
@@ -1492,6 +1499,8 @@ Its pages and subsections go to the section above	其页和子分节移到上级
 Its pages replace the pages taken out	其页替换已移出的页
 Its wires take their values from the potential or the project default again	其导线重新从电位或项目默认值中获取其值
 Join collinear wires	合并共线导线
+Join identifiers that get the same text	合并得到相同文本的标识符
+Joins the identifier that exists	与已有的标识符合并
 Joins wire pieces in a line where nothing else connects (current page)	合并一条直线上没有其他连接的导线段（当前页）
 Jumper {}	跳线 {}
 Jumps over the other:	跳过另一条：
@@ -2002,6 +2011,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	此处没有测量内容
 Nothing is ticked or followed until the history of the project can be read whole again: {}	在能够再次完整读取项目的历史之前，不会自动选择或获取任何条目：{}
 Nothing left in this list.	此列表中没有剩余项。
+Nothing to change	没有需要更改的内容
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	没有要加工的内容：机柜中没有元件需要孔或开孔。
 Nothing to send: the target has every library item of the project as it is.	没有可发送的内容：目标中已有项目的所有库条目，且内容相同。
 Nothing to show	无可显示内容
@@ -2021,6 +2031,7 @@ Numbering	编号
 Numbers removed from {} wires	已移除 {} 条导线的编号
 Numeric	数值
 Observer	观察者
+Of an identifier only the text of its own level is searched	标识符中只搜索其自身层级的文本
 Of the outer diameter, as laid fixed	外径的倍数，固定敷设
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	外径的倍数；管道用一倍半直径的弯头弯曲
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	关：全年气象下，遮阳帘在阳光照到工作面的小时内按设定，其余时间升起。开：全年保持设定
@@ -2037,6 +2048,7 @@ On half of the working plane	工作面一半
 On startup	启动时
 On the centre line, straight from the luminaires that shine in emergency operation	在中心线上，直接来自应急运行时发光的灯具
 On the roof, joined to the air-termination conductors; move it to its place	在屋顶上，连接到接闪导体；将其移到所需位置
+On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	开：A1 变为 A3 时，A1.1 变为 A3.1。关：A1.1 保持不变
 One counter for different identifying letters (-K1, -KT2, -KA3)	不同标识字母共用一个计数器 (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	每行一个格式：在所有格式中都相同的对象共用一行
 One leaf	单扇
@@ -2245,6 +2257,7 @@ Parts with functions: the device gets the part, its first function is placed.	�
 Parts without a device ({})	没有设备的部件 ({})
 Parts: {}	部件：{}
 Paste	粘贴
+Paste rows	粘贴行
 Patches of sunlight	阳光斑
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	安装板上方电缆、管子或导线的路径：单击各拐点，双击或按 Enter 完成
 Path function text	路径功能文本
@@ -2536,7 +2549,7 @@ Rename in the whole project	在整个项目中重命名
 Rename property	重命名属性
 Renames the code on all pages	在所有页上重命名该代码
 Renames the devices (all their functions, also on other pages)	重命名设备（其所有功能，包括其他页上的功能）
-Renames the identifier and the levels below it on all pages and in all device tags	在所有页和所有设备标识符中重命名该标识符及其下级层级
+Renames the identifier on all pages and in all device tags	在所有页和所有设备标识符中重命名该标识符
 Rename…	重命名…
 Renumber 1 … n	重新编号 1 … n
 Renumber contact	重新为触点编号
@@ -2665,6 +2678,7 @@ Row distance	行距
 Row drawing	行图形
 Row labels	行标签
 Rows	排
+Rows copied from a spreadsheet: the identifier in the first column, its description in the second	从电子表格复制的行：第一列为标识符，第二列为其说明
 Rows of tables behind each other	前后排列的支架排
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	设施中已有对象前方立柱上的倾斜支架排，朝向前方；请将其移到所需位置
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	已发布页上的行无法更改。文本中的换行写作 \\n。
@@ -3562,6 +3576,7 @@ Upload database ({})	上传数据库（{}）
 Upload selected part	上传所选部件
 Upload the current project as a new shared project:	将当前项目作为新的共享项目上传：
 Upload to {}	上传到 {}
+Upper case	大写
 Upstream part	上级部件
 Use as my default	用作我的默认值
 Use as project default	用作项目默认值
@@ -3715,6 +3730,7 @@ With everything below it	包括其下的所有内容
 With everything below it: =A1 takes the devices of =A1.P2 too	包括其下的所有内容：=A1 也包括 =A1.P2 的设备
 With its middle where the roof was clicked in the 3D view	中心位于在 3D 视图中单击屋顶的位置
 With the current pages; the approvals so far become void	使用当前页；之前的审批将失效
+With the levels below	包括下面的层级
 With values only	仅显示有值的
 Withdraw	撤回
 Without a reference point the plant is measured from its origin, north towards the rear.	没有参考点时，设施从其原点测量，北向后方。
@@ -3990,6 +4006,7 @@ x {}, z {}	x {}, z {}
 {} has no page to copy the objects onto.	{} 中没有可供复制对象的页。
 {} has tripped at {} A	{} 已在 {} A 时脱扣
 {} has unsaved changes. Discard them?	{} 有未保存的更改。是否放弃？
+{} identifiers changed, on {} pages and devices	已更改 {} 个标识符：{} 个页和设备
 {} imported into the parts database and added as enclosure {}	{0} 已导入部件数据库并添加为机柜 {1}
 {} imported into the parts database and placed as {}	{} 已导入部件数据库并放置为 {}
 {} in emergency operation	应急运行时的 {}

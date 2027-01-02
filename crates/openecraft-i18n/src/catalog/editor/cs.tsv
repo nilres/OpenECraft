@@ -99,6 +99,7 @@ A mounting plane on stand-offs: click the mounting plate or a wall of the cabine
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Jméno, které zná server projektů (přihlášený uživatel nebo pro něj zadané uživatelské jméno), podepisuje komentáře, značky, schválení a nové revize a je jménem porovnávaným se schvalovateli. Bez něj se zapíše jméno výše; bez toho jméno účtu tohoto počítače nebo autor projektu.
 A new enclosure of the same part, bayed at this frame	Nová skříň stejného dílu, připojená u tohoto rámečku
 A new enclosure standing in this room	Nová skříň v této místnosti
+A new page starts whenever the value of the column differs from that of the row above; sort the rows by it	Nová stránka začíná, jakmile se hodnota sloupce liší od hodnoty v řádku nad ní; seřaďte podle něj řádky
 A new project	Nový projekt
 A new release is downloaded in the background and installed when you close OpenECraft.	Nová verze se stáhne na pozadí a nainstaluje se po zavření OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Nová verze se stáhne na pozadí a nahradí tuto instalaci; použije se od příštího spuštění.
@@ -222,6 +223,7 @@ Align	Zarovnat
 Aligned	Zarovnaná
 Alignment	Zarovnání
 All	Vše
+All aspects	Všechny aspekty
 All bodies	Všechna tělesa
 All connections take the values of their connection definition points	Všechna spojení převezmou hodnoty svých bodů definice spojení
 All devices are numbered already.	Všechny přístroje jsou již očíslovány.
@@ -270,6 +272,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Otevřený elektrotechnický CAE editor v duchu EPLAN Electric P8.
 Another enclosure or room has the same name: rename one of them to save the programs or hand them off	Jiná skříň nebo místnost má stejný název: k uložení nebo předání programů jednu z nich přejmenujte
 Another gesture for the same function	Další gesto pro stejnou funkci
+Another identifier has this text: both become one	Tento text má jiný identifikátor: oba se spojí v jeden
 Another tab of the browser edits this project – read only	Tento projekt upravuje jiná karta prohlížeče – jen pro čtení
 Another tab of the browser holds the folder	Složku drží jiná karta prohlížeče
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Další varianta existujícího makra s tímto názvem (např. B), volitelná při vkládání
@@ -457,6 +460,7 @@ Change project properties of the selected projects	Změnit vlastnosti vybraných
 Change request	Požadavek na změnu
 Change requests	Požadavky na změnu
 Change requests (CSV, JSON)	Požadavky na změnu (CSV, JSON)
+Change the identifiers	Změnit identifikátory
 Changed against the frozen routes:	Změněno oproti zmrazeným trasám:
 Changed by another user before you got the lock	Změněno jiným uživatelem dříve, než jste získali zámek
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Mezitím změněno jiným uživatelem: {}. Vaše verze zůstává v podokně Projektový server.
@@ -808,6 +812,7 @@ Default strategy	Výchozí strategie
 Default values	Výchozí hodnoty
 Define	Definovat
 Define all used	Definovat všechny použité
+Define the rows	Definovat řádky
 Defined potentials	Definované potenciály
 Del	Del
 Delete PV array	Smazat FV pole
@@ -1056,6 +1061,7 @@ Edge the swing frame is hinged at, seen from the front: its wires cross to the c
 Edit in table	Upravit v tabulce
 Edit in table…	Upravit v tabulce…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Režim úprav: přetáhněte budovy na jejich místa v situačním plánu a otočte je; kliknutí na místnost ji už neotevře
+Edit several identifiers	Upravit více identifikátorů
 Edit template	Upravit šablonu
 Editable copy of this plot frame	Upravitelná kopie tohoto rámečku výkresu
 Editable copy of this title block	Upravitelná kopie tohoto rohového razítka
@@ -1181,6 +1187,7 @@ Find	Najít
 Find a command	Najít příkaz
 Find a command ({})	Najít příkaz ({})
 Find a command…	Najít příkaz…
+Find and replace	Najít a nahradit
 Find and replace in the whole project	Najít a nahradit v celém projektu
 Find results	Výsledky hledání
 Find similar enclosures	Najít podobné skříně
@@ -1533,7 +1540,9 @@ Its pages and subsections go to the section above	Jeho stránky a pododdíly př
 Its pages replace the pages taken out	Jeho stránky nahradí vyčleněné stránky
 Its wires take their values from the potential or the project default again	Její vodiče převezmou hodnoty opět z potenciálu nebo z výchozího nastavení projektu
 Join collinear wires	Sloučit souosé vodiče
+Join identifiers that get the same text	Spojit identifikátory, které dostanou stejný text
 Joins	Spojuje
+Joins the identifier that exists	Spojí se s existujícím identifikátorem
 Joins wire pieces in a line where nothing else connects (current page)	Sloučí úseky vodičů v přímce, kde se nic jiného nepřipojuje (aktuální stránka)
 Jumper {}	Propojka {}
 Jumps over the other:	Přeskakuje druhý:
@@ -2064,6 +2073,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Zde se nic neměří
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Nic se nezaškrtne ani automaticky nepřevezme, dokud nepůjde historii projektu znovu přečíst celou: {}
 Nothing left in this list.	V tomto seznamu nic nezbývá.
+Nothing to change	Není co změnit
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	Není co obrábět: žádný prvek skříně nepotřebuje otvor ani výřez.
 Nothing to send: the target has every library item of the project as it is.	Není co odeslat: cíl má každou položku knihovny projektu tak, jak je.
 Nothing to show	Nic k zobrazení
@@ -2084,6 +2094,7 @@ Numbering	Číslování
 Numbers removed from {} wires	Čísla odebrána z {} vodičů
 Numeric	Číselný
 Observer	Pozorovatel
+Of an identifier only the text of its own level is searched	V identifikátoru se prohledává jen text jeho vlastní úrovně
 Of the outer diameter, as laid fixed	Vnějšího průměru, pevně uloženo
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Vnějšího průměru; trubky se ohýbají oblouky o jeden a půl průměru
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Vypnuto: během meteorologického roku je stínění v hodinách, kdy slunce svítí na pracovní rovinu, podle nastavení a v ostatních zvednuté. Zapnuto: zůstává celý rok podle nastavení
@@ -2100,6 +2111,7 @@ On half of the working plane	Na polovině pracovní roviny
 On startup	Při spuštění
 On the centre line, straight from the luminaires that shine in emergency operation	Na ose, přímo ze svítidel svítících v nouzovém provozu
 On the roof, joined to the air-termination conductors; move it to its place	Na střeše, spojená s jímacím vedením; přesuňte ji na její místo
+On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Zapnuto: z A1.1 bude A3.1, když se z A1 stane A3. Vypnuto: A1.1 zůstane
 One category a line, shown first in this order	Jedna kategorie na řádek, zobrazené jako první v tomto pořadí
 One counter for different identifying letters (-K1, -KT2, -KA3)	Jeden čítač pro různá identifikační písmena (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Jeden formát na řádek: objekty shodné ve všech sdílejí řádek
@@ -2314,6 +2326,7 @@ Parts with functions: the device gets the part, its first function is placed.	Ar
 Parts without a device ({})	Artikly bez přístroje ({})
 Parts: {}	Artikly: {}
 Paste	Vložit ze schránky
+Paste rows	Vložit řádky
 Patches of sunlight	Sluneční skvrny
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Trasa pro kabely, trubky nebo vodiče nad deskou: klikněte na rohy, poklikáním nebo Enter ukončíte
 Path function text	Text funkce cesty
@@ -2619,7 +2632,7 @@ Rename in the whole project	Přejmenovat v celém projektu
 Rename property	Přejmenovat vlastnost
 Renames the code on all pages	Přejmenuje kód na všech stránkách
 Renames the devices (all their functions, also on other pages)	Přejmenuje přístroje (všechny jejich funkce, i na jiných stránkách)
-Renames the identifier and the levels below it on all pages and in all device tags	Přejmenuje identifikátor a úrovně pod ním na všech stránkách a ve všech označeních přístrojů
+Renames the identifier on all pages and in all device tags	Přejmenuje identifikátor na všech stránkách a ve všech označeních přístrojů
 Rename…	Přejmenovat…
 Renumber 1 … n	Přečíslovat 1 … n
 Renumber contact	Přečíslovat kontakt
@@ -2752,6 +2765,7 @@ Row distance	Vzdálenost řad
 Row drawing	Kresba řádku
 Row labels	Popisky řádků
 Rows	Řady
+Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Řádky zkopírované z tabulky: identifikátor v prvním sloupci, jeho popis ve druhém
 Rows of tables behind each other	Řady stolů za sebou
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Řady skloněných stolů na sloupcích před tím, co stojí v zařízení, natočené dopředu; přesuňte je na místo
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Řádky na uvolněných stránkách nelze měnit. Zalomení řádku v textu se zapisuje jako \\n.
@@ -3678,6 +3692,7 @@ Upload database ({})	Nahrát databázi ({})
 Upload selected part	Nahrát vybraný artikl
 Upload the current project as a new shared project:	Nahrát aktuální projekt jako nový sdílený projekt:
 Upload to {}	Nahrát do {}
+Upper case	Velká písmena
 Upstream part	Předřazený artikl
 Use as my default	Použít jako mé výchozí
 Use as project default	Použít jako výchozí nastavení projektu
@@ -3834,6 +3849,7 @@ With everything below it	Se vším, co je pod ním
 With everything below it: =A1 takes the devices of =A1.P2 too	Se vším pod ní: =A1 zahrne i přístroje =A1.P2
 With its middle where the roof was clicked in the 3D view	Se středem tam, kde se ve 3D pohledu kliklo na střechu
 With the current pages; the approvals so far become void	S aktuálními stránkami; dosavadní schválení pozbudou platnosti
+With the levels below	S úrovněmi pod ním
 With values only	Pouze s hodnotami
 Withdraw	Stáhnout zpět
 Without a reference point the plant is measured from its origin, north towards the rear.	Bez referenčního bodu se zařízení měří od počátku, sever směrem dozadu.
@@ -4120,6 +4136,7 @@ x {}, z {}	x {}, z {}
 {} has no page to copy the objects onto.	{} nemá žádnou stránku, na kterou by šlo objekty zkopírovat.
 {} has tripped at {} A	{}: vybavení při {} A
 {} has unsaved changes. Discard them?	{} obsahuje neuložené změny. Zahodit je?
+{} identifiers changed, on {} pages and devices	Změněné identifikátory: {}, na stránkách a přístrojích: {}
 {} imported into the parts database and added as enclosure {}	{} importováno do databáze dílů a přidáno jako skříň {}
 {} imported into the parts database and placed as {}	{} importován do databáze artiklů a umístěn jako {}
 {} in emergency operation	{} v nouzovém provozu

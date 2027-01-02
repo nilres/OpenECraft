@@ -353,7 +353,7 @@ pub const TYPED: &[&str] = &[
     "add_rack", "mount_in_rack",
     "preplanning", "add_segment", "set_segment", "remove_segment", "plan_device", "remove_planned_device", "refine_planned_device", "create_planning_object", "set_planning_level", "refinement_diff", "apply_refinement_update", "save_segment_template", "set_segment_template", "apply_segment_template",
     "enclosure_climate", "size_wires",
-    "set_report_block", "generate_report_blocks", "set_report_scheme", "remove_report_block", "detach_report_pages", "define_report", "delete_report", "move_report_column", "set_report_page", "continue_report_page", "list_report_tree", "update_report_level", "delete_report_level",
+    "set_report_block", "generate_report_blocks", "set_report_scheme", "set_report_form", "remove_report_block", "detach_report_pages", "define_report", "delete_report", "move_report_column", "set_report_page", "continue_report_page", "list_report_tree", "update_report_level", "delete_report_level",
     "use_successor_parts",
     // numbering
     "list_numbering_schemes", "library_items", "list_item_numbers", "set_item_number", "set_numbering_scheme", "move_symbol_tree_entry",

@@ -453,7 +453,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Пласкі дахи й наземні поля: напрямок, куди звернені модулі, у градусах, проти годинникової стрілки, якщо дивитися згори (0: до +z)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Для символу: ключ символу з комплекту, замість якого він малюється, напр. coil; обидва повинні мати однакові точки підключення
 Forgets the manual order of the pins of a plug: they follow their designations	Забуває ручний порядок контактів штекера: вони йдуть за своїми позначеннями
-Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схеми клем і кабелів як креслення), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схеми клем і кабелів як креслення), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Формат імені пристрою, вираз мови форматів: letter, n (лічильник, окремо або як pad(n, width)), page, column і row, з'єднані знаком &; за замовчуванням формат позначень проєкту (device_tags), інакше letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Формат імені пристрою, вираз мови форматів: letter, n (лічильник, окремо або як pad(n, width)), page, column і row, з'єднані знаком &; наприклад, letter & pad_digits(page, 2) & \".\" & column & row дає -Q09.2B
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Формат для схеми format: {n} (лічильник), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
@@ -923,7 +923,6 @@ Native macro JSON, or a macro library (JSON) with the macro given by name; witho
 Navigators and lists of objects as definitions	Навігатори та списки об'єктів у вигляді визначень
 New corners of the outline in mm	Нові кути контуру в мм
 New device tag	Нове позначення пристрою
-New identifier	Нове позначення
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Новий ідентифікатор сторінок у цьому аспекті структури; порожньо: немає; не вказано: лишається
 New name (the wires of the class keep it)	Нова назва (проводи класу зберігають його)
 New name of the section (without it the section is dissolved)	Нова назва розділу (без неї розділ розформовується)
@@ -1316,6 +1315,7 @@ Report blocks and report schemes	Блоки звітів і схеми звіт�
 Report name as shown by list_reports	Назва звіту, як її показує list_reports
 Report scheme: its filter, sort order and columns	Схема звіту: її фільтр, порядок сортування та стовпці
 Report scheme; empty: the form of the report	Схема звіту; порожньо: форма звіту
+Report the form belongs to	Звіт, до якого належить форма
 Report the scheme belongs to	Звіт, до якого належить схема
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Звіт, напр. terminal_diagram, terminal_lineup, cable_connections (обов’язково для нового блоку)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Потрібна освітленість у зоні зорової задачі в lx; 0: значення її призначення або приміщення
@@ -1396,6 +1396,7 @@ Sets the side the automatic placement tries first for the designation of a user 
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Задає мову оригіналу текстів проєкту та цільові мови (коди ISO 639-1)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Задає резервні клеми колодки та те, чи додаються її аксесуари автоматично
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	Задає штамп через усі сторінки за станом процесу змін (наприклад, ЧЕРНЕТКА); без параметрів показує штамп
+Sets the standard form of a report, which its pages and blocks without a scheme use	Задає стандартну форму звіту для його сторінок і блоків без схеми
 Sets the standards of the project in their order; General always comes last and may only be named there	Задає стандарти проєкту в їх порядку; General завжди останній і може бути вказаний лише там
 Sets the title block of all pages that do not choose one, or of the pages of one type	Задає основний напис усіх сторінок, які не вибирають власний, або сторінок одного типу
 Sets the translation of a line of the project texts (empty removes it)	Задає переклад рядка текстів проєкту (порожнє значення вилучає його)
@@ -1682,6 +1683,7 @@ The value; empty removes the project's value	Значення; порожнє в
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Значення — тексти мовою оригіналу: словник перекладає їх, а missing_words виводить їх (лише текстові властивості; якщо не вказано, перевизначення зберігає позначку)
 The view {} has no group {}	У поданні {} немає групи {}
 The walls of a room have doors and windows, no cutouts	Стіни приміщення мають двері та вікна, а не вирізи
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Уся форма, як її приймає set_report_scheme, з layout для кресленої; без неї звіт знову отримує вбудовану форму
 The width factor must be from 0.1 to 10	Коефіцієнт ширини має бути від 0,1 до 10
 The wire has no length	З'єднання не має довжини
 The wire that jumps: vertical or horizontal	Провід, що перескакує: vertical або horizontal

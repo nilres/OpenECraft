@@ -454,7 +454,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Ploché střechy a pozemní pole: směr, kterým moduly hledí, ve stupních, proti směru hodinových ručiček při pohledu shora (0: směrem k +z)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	U symbolu: klíč dodávaného symbolu, místo kterého se kreslí, např. coil; oba potřebují stejné připojovací body
 Forgets the manual order of the pins of a plug: they follow their designations	Zapomene ruční pořadí pinů konektoru: řídí se jejich označením
-Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulář: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schémata svorek a kabelů jako výkresy), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formulář: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schémata svorek a kabelů jako výkresy), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Formát názvu zařízení, výraz jazyka formátů: letter, n (čítač, samostatně nebo jako pad(n, width)), page, column a row spojené znakem &; výchozí je formát označení projektu (device_tags), jinak letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Formát názvu zařízení, výraz jazyka formátů: letter, n (čítač, samostatně nebo jako pad(n, width)), page, column a row spojené znakem &; např. letter & pad_digits(page, 2) & \".\" & column & row dá -Q09.2B
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Formát schématu format: {n} (čítač), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
@@ -924,7 +924,6 @@ Native macro JSON, or a macro library (JSON) with the macro given by name; witho
 Navigators and lists of objects as definitions	Navigátory a seznamy objektů jako definice
 New corners of the outline in mm	Nové rohy obrysu v mm
 New device tag	Nové označení přístroje
-New identifier	Nový identifikátor
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Nový identifikátor stránek v tomto aspektu struktury; prázdné: žádný; vynecháno: zůstane
 New name (the wires of the class keep it)	Nový název (vodiče třídy si ji ponechají)
 New name of the section (without it the section is dissolved)	Nový název oddílu (bez něj se oddíl rozpustí)
@@ -1317,6 +1316,7 @@ Report blocks and report schemes	Bloky výkazů a schémata výkazů
 Report name as shown by list_reports	Název výkazu, jak jej zobrazuje list_reports
 Report scheme: its filter, sort order and columns	Schéma výkazu: jeho filtr, řazení a sloupce
 Report scheme; empty: the form of the report	Schéma výkazu; prázdné: formulář výkazu
+Report the form belongs to	Výkaz, ke kterému formulář patří
 Report the scheme belongs to	Výkaz, ke kterému schéma patří
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Výkaz, např. terminal_diagram, terminal_lineup, cable_connections (povinné pro nový blok)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Požadovaná osvětlenost na oblasti zrakového úkolu v lx; 0: hodnota jejího využití nebo místnosti
@@ -1397,6 +1397,7 @@ Sets the side the automatic placement tries first for the designation of a user 
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Nastaví zdrojový jazyk textů projektu a cílové jazyky (kódy ISO 639-1)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Nastaví rezervní svorky svorkovnice a zda se její příslušenství doplní automaticky
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	Nastaví razítko kreslené přes všechny stránky podle stavu revizního procesu (např. NÁVRH); bez parametrů razítko zobrazí
+Sets the standard form of a report, which its pages and blocks without a scheme use	Nastaví standardní formulář výkazu, který používají jeho stránky a bloky bez schématu
 Sets the standards of the project in their order; General always comes last and may only be named there	Nastaví normy projektu v jejich pořadí; General je vždy poslední a smí být uvedena jen tam
 Sets the title block of all pages that do not choose one, or of the pages of one type	Nastaví razítko všech stránek, které žádné nevybírají, nebo stránek jednoho typu
 Sets the translation of a line of the project texts (empty removes it)	Nastaví překlad řádku textů projektu (prázdný jej odebere)
@@ -1683,6 +1684,7 @@ The value; empty removes the project's value	Hodnota; prázdná odstraní hodnot
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Hodnoty jsou texty ve zdrojovém jazyce: slovník je překládá a missing_words je vypíše (jen textové vlastnosti; při vynechání nová definice příznak zachová)
 The view {} has no group {}	Pohled {} nemá skupinu {}
 The walls of a room have doors and windows, no cutouts	Stěny místnosti mají dveře a okna, ne výřezy
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Celý formulář, jak jej bere set_report_scheme, s layout pro kreslený; bez něj výkaz dostane zpět vestavěný formulář
 The width factor must be from 0.1 to 10	Šířkový faktor musí být od 0,1 do 10
 The wire has no length	Spoj nemá délku
 The wire that jumps: vertical or horizontal	Vodič, který přeskakuje: vertical nebo horizontal

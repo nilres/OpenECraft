@@ -454,7 +454,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Flade tage og jordmonteret: retning, modulerne vender mod, i grader, mod uret set ovenfra (0: mod +z)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	For et symbol: nøglen til det medfølgende symbol, det tegnes i stedet for, f.eks. coil; begge skal have de samme tilslutningspunkter
 Forgets the manual order of the pins of a plug: they follow their designations	Glemmer den manuelle rækkefølge af benene i et stik: de følger deres betegnelser
-Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klemme- og kabeldiagrammer som tegninger), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klemme- og kabeldiagrammer som tegninger), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Format for enhedens navn, et udtryk i formatsproget: letter, n (tæller, alene eller som pad(n, width)), page, column og row forbundet med &; standard er projektets betegnelsesformat (device_tags), ellers letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Format for enhedens navn, et udtryk i formatsproget: letter, n (tæller, alene eller som pad(n, width)), page, column og row forbundet med &; f.eks. giver letter & pad_digits(page, 2) & \".\" & column & row -Q09.2B
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Format for skemaet format: {n} (tæller), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
@@ -924,7 +924,6 @@ Native macro JSON, or a macro library (JSON) with the macro given by name; witho
 Navigators and lists of objects as definitions	Navigatorer og lister over objekter som definitioner
 New corners of the outline in mm	Omridsets nye hjørner i mm
 New device tag	Ny enhedsmærkning
-New identifier	Ny betegnelse
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Ny identifikator for siderne ved dette aspekt af strukturen; tom: ingen; udeladt: den bliver
 New name (the wires of the class keep it)	Nyt navn (klassens ledninger beholder den)
 New name of the section (without it the section is dissolved)	Nyt navn på afsnittet (uden det opløses afsnittet)
@@ -1317,6 +1316,7 @@ Report blocks and report schemes	Rapportblokke og rapportskemaer
 Report name as shown by list_reports	Rapportnavn som vist af list_reports
 Report scheme: its filter, sort order and columns	Rapportskema: dets filter, sorteringsrækkefølge og kolonner
 Report scheme; empty: the form of the report	Rapportskema; tom: rapportens formular
+Report the form belongs to	Rapport, som formularen hører til
 Report the scheme belongs to	Rapport, som skemaet hører til
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapport, f.eks. terminal_diagram, terminal_lineup, cable_connections (påkrævet for en ny blok)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Krævet belysningsstyrke på synsopgaveområdet i lx; 0: den for dets anvendelse eller for rummet
@@ -1397,6 +1397,7 @@ Sets the side the automatic placement tries first for the designation of a user 
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Angiver projektteksternes kildesprog og målsprogene (ISO 639-1-koder)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Angiver en klemrækkes reserveklemmer, og om dens tilbehør tilføjes automatisk
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	Angiver stemplet, der tegnes hen over alle sider efter revisionsforløbets status (f.eks. UDKAST); uden parametre vises stemplet
+Sets the standard form of a report, which its pages and blocks without a scheme use	Angiver rapportens standardformular, som dens sider og blokke uden skema bruger
 Sets the standards of the project in their order; General always comes last and may only be named there	Angiver projektets standarder i deres rækkefølge; General kommer altid sidst og må kun nævnes der
 Sets the title block of all pages that do not choose one, or of the pages of one type	Angiver tegningshovedet for alle sider, der ikke vælger et, eller for siderne af én type
 Sets the translation of a line of the project texts (empty removes it)	Angiver oversættelsen af en linje i projektteksterne (tom fjerner den)
@@ -1683,6 +1684,7 @@ The value; empty removes the project's value	Værdien; tom fjerner projektets v�
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Værdierne er tekster på kildesproget: ordbogen oversætter dem, og missing_words viser dem (kun tekstegenskaber; udeladt beholder en omdefinering markeringen)
 The view {} has no group {}	Visningen {} har ingen gruppe {}
 The walls of a room have doors and windows, no cutouts	Et rums vægge har døre og vinduer, ingen udskæringer
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Hele formularen, som set_report_scheme tager den, med layout for en tegnet; uden den får rapporten sin indbyggede formular igen
 The width factor must be from 0.1 to 10	Breddefaktoren skal være fra 0,1 til 10
 The wire has no length	Forbindelsen har ingen længde
 The wire that jumps: vertical or horizontal	Ledningen, der springer: vertical eller horizontal
