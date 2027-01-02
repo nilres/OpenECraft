@@ -299,6 +299,23 @@ fn cables_and_options() {
 }
 
 #[test]
+fn a_shield_and_the_values_of_a_core() {
+    use crate::model::line::{Shield, ShieldExtent};
+    let mut prj = dressed();
+    crate::testkit::with_cable(&mut prj);
+    let c = prj.cables.iter_mut().find(|c| c.tag == "-W77").unwrap();
+    c.shields = vec![Shield { id: 1, name: "Braid".into(), ..Default::default() }, Shield { id: 2, name: "Conduit".into(), extent: ShieldExtent::External, ..Default::default() }];
+    let row = c.core_row_mut("2", || 900).unwrap();
+    (row.color, row.cross_section) = ("VT".into(), "2.5".into());
+    let x = export(&prj, &Analysis::build(&prj), None).unwrap();
+    let e = errors(&x);
+    assert!(e.is_empty(), "{}", e.join("\n"));
+    assert!(x.contains("<Id>Braid</Id>") && x.contains("<Wire_type>shield</Wire_type>") && x.contains("<Wire_number>Braid</Wire_number>"), "{x}");
+    assert!(!x.contains("Conduit"));
+    assert!(x.contains("<Colour_value>VT</Colour_value>") && x.contains("<Value_component>2.5</Value_component>"));
+}
+
+#[test]
 fn several_harnesses() {
     let mut prj = demo_project();
     let id = prj.new_id();
