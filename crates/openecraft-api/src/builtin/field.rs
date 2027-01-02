@@ -483,8 +483,12 @@ fn plan(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             .collect();
         let bonding: Vec<Value> = field::bonding::points(prj).into_iter().map(|b| json!({ "point": b.name, "kind": b.kind.title(), "bonded": b.bonded })).collect();
         let material: Vec<Value> = field::material(prj).into_iter().map(|(part, qty, used)| json!({ "part": part, "quantity": qty, "used_by": used })).collect();
+        let carriers: Vec<Value> = field::carriers(prj)
+            .into_iter()
+            .map(|c| json!({ "part": c.part, "length_m": r1(c.lengths.iter().sum::<f32>() / 1000.0), "stock_length_m": c.stock.map(|mm| mm / 1000.0), "pieces": c.pieces(), "segments": c.segments }))
+            .collect();
         let problems: Vec<String> = p.issues.iter().map(|i| i.message()).collect();
-        Ok(json!({ "cables": cables, "segments": segments, "islands": p.islands, "bonding": bonding, "material": material, "problems": problems, "applied": applied }))
+        Ok(json!({ "cables": cables, "segments": segments, "islands": p.islands, "bonding": bonding, "material": material, "carriers": carriers, "problems": problems, "applied": applied }))
     })
 }
 

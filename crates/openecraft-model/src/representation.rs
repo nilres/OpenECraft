@@ -85,7 +85,7 @@ pub fn pair_cross_reference() -> &'static RepresentationType {
 /// [`pair_cross_reference`].
 pub fn placed_type(prj: &Project, page: usize, s: &SymbolInst) -> &'static RepresentationType {
     match symbol_type(prj, page, &s.sym) {
-        ty if ty.key == "multi_line" && s.is_placement() => pair_cross_reference(),
+        ty if ty.key == "multi_line" && s.is_placement() && !s.is_piece() => pair_cross_reference(),
         ty => ty,
     }
 }
@@ -149,7 +149,7 @@ pub fn check_place(prj: &Project, function: u64, page: usize, sym: &str, except:
     if !is_active(prj, ty) {
         return Err(tr_fmt!("The representation type {} is not active in this project", ty.key));
     }
-    let shown = || prj.pages.iter().enumerate().flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.id == function || s.function == function);
+    let shown = || prj.pages.iter().enumerate().flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| (s.id == function || s.function == function) && !s.is_piece());
     let tag = || shown().next().map(|(_, s)| s.tag.clone()).unwrap_or_default();
     // Nothing evaluates such a symbol on an overview page (unless its type is analysed): the function would be lost.
     let func = prj.symbol(sym).map(|d| d.func);

@@ -304,14 +304,63 @@ pub fn apply_lengths(prj: &mut Project, plan: &Plan) -> usize {
     n
 }
 
-/// Carriers by part number and length, for the bill of materials.
+/// The segments of the plant layout with the same carrier part.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Carrier {
+    pub part: String,
+    /// The lengths of its segments, mm.
+    pub lengths: Vec<f32>,
+    pub segments: Vec<String>,
+    /// The length the part is sold in, its data `Stock length`, mm.
+    pub stock: Option<f32>,
+    /// The part is counted by the piece, not by its length.
+    by_piece: bool,
+}
+
+impl Carrier {
+    /// The pieces of its stock length to order; `None` where the part states none.
+    pub fn pieces(&self) -> Option<usize> {
+        self.stock.map(|stock| crate::panel::bars_needed(&self.lengths, stock))
+    }
+
+    /// Its quantity in the bill of materials: the pieces of a part counted by the piece, else metres.
+    pub fn quantity(&self) -> f32 {
+        match self.pieces().filter(|_| self.by_piece) {
+            Some(n) => n as f32,
+            None => self.lengths.iter().sum::<f32>() / 1000.0,
+        }
+    }
+}
+
+/// The cable carriers of the plant layout with a part, by part number.
+pub fn carriers(prj: &Project) -> Vec<Carrier> {
+    let f = &prj.field;
+    let mut out: BTreeMap<&str, Carrier> = BTreeMap::new();
+    for s in f.segments.iter().filter(|s| !s.part.is_empty()) {
+        let c = out.entry(&s.part).or_insert_with(|| {
+            let part = crate::panel::part_by_number(prj, &s.part);
+            Carrier {
+                part: s.part.clone(),
+                lengths: Vec::new(),
+                segments: Vec::new(),
+                stock: part.as_deref().and_then(|p| crate::panel::data_number(p, "Stock length")).filter(|mm| *mm > 0.0),
+                by_piece: part.as_deref().is_some_and(|p| crate::parts::tidy::quantity_unit(&p.quantity_unit) == "Piece"),
+            }
+        });
+        c.lengths.push(f.segment_length(s) * 1000.0);
+        c.segments.push(f.segment_name(s.id));
+    }
+    out.into_values().collect()
+}
+
+/// Carriers, bonding conductors and cable accessories by part number, for the bill of materials.
 pub fn material(prj: &Project) -> Vec<(String, f32, Vec<String>)> {
     let f = &prj.field;
     let mut m: BTreeMap<String, (f32, Vec<String>)> = BTreeMap::new();
-    for s in f.segments.iter().filter(|s| !s.part.is_empty()) {
-        let e = m.entry(s.part.clone()).or_default();
-        e.0 += f.segment_length(s);
-        e.1.push(f.segment_name(s.id));
+    for c in carriers(prj) {
+        let e = m.entry(c.part.clone()).or_default();
+        e.0 += c.quantity();
+        e.1.extend(c.segments);
     }
     for b in f.bonds.iter().filter(|b| !b.part.is_empty()) {
         let e = m.entry(b.part.clone()).or_default();
