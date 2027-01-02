@@ -27,6 +27,7 @@ pub mod attrs;
 pub mod backstage;
 pub mod bill_ui;
 pub mod cable_numbering_ui;
+pub mod cable_selection_ui;
 pub mod cablegen_ui;
 pub mod cables_pane;
 pub mod cables_ui;
@@ -39,6 +40,7 @@ pub mod released_ui;
 pub mod switched_off_ui;
 pub mod bug_report_ui;
 pub mod parts_import_ui;
+pub mod part_classes_ui;
 pub mod check_ui;
 pub mod command_search;
 pub mod commands_ui;
@@ -48,6 +50,7 @@ pub mod dock_ui;
 pub mod edge_tabs_ui;
 pub mod monitored_ui;
 pub mod monitors_ui;
+pub mod model_views_ui;
 pub mod mounting_views_ui;
 pub mod page_views_ui;
 pub mod pane_windows_ui;
@@ -66,11 +69,13 @@ pub mod plc_pane;
 pub mod member_numbers_ui;
 pub mod strips_pane;
 pub mod pane_views;
+pub mod terminal_gen_ui;
 pub mod terminal_optimize_ui;
 pub mod unplaced_pane;
 pub mod device_merge_ui;
 pub mod devices_pane;
 pub mod numbering_ui;
+pub mod designation_schemes_ui;
 pub mod properties_panel;
 pub mod ribbon_ui;
 pub mod settings_ui;
@@ -117,6 +122,7 @@ pub mod page_filter_ui;
 pub mod page_list_ui;
 pub mod page_preview_ui;
 pub mod pages_ui;
+pub mod page_types_ui;
 pub mod page_dnd;
 pub mod page_move_ui;
 pub mod sections_ui;
@@ -266,6 +272,8 @@ pub struct ShellState {
     pub updates: crate::updater::Policy,
     /// What new mounting layout pages get as their defaults (Settings › Mounting layout).
     pub mounting_defaults: openecraft_core::model::MountingDefaults,
+    /// What new 3D model view pages get as their defaults (Settings › Model view).
+    pub model_defaults: openecraft_core::model::MountingDefaults,
     /// The release the user skipped: a check at start passes it over.
     pub skipped_version: String,
     /// The title bar shows the button of the Discord server.
@@ -343,6 +351,7 @@ impl Default for ShellState {
             update_check: true,
             updates: crate::updater::Policy::default(),
             mounting_defaults: Default::default(),
+            model_defaults: Default::default(),
             skipped_version: String::new(),
             discord_button: true,
             system_title_bar: false,

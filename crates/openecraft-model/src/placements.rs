@@ -299,6 +299,7 @@ fn take_strip_place(to: &mut SymbolInst, from: &SymbolInst) {
     to.sort_key = from.sort_key.clone();
     to.block = from.block;
     to.opened = from.opened;
+    to.sides_swapped = from.sides_swapped;
     to.area_start = from.area_start;
     to.area_part = from.area_part.clone();
 }
@@ -444,7 +445,7 @@ pub fn into_piece(prj: &mut Project, id: u64, function: u64) {
     if let Some(s) = symbol_mut(prj, id) {
         take_data(s, &SymbolInst::default());
         (s.function, s.piece) = (function, true);
-        (s.block, s.opened, s.area_start) = (0, false, false);
+        (s.block, s.opened, s.sides_swapped, s.area_start) = (0, false, false, false);
         s.area_part.clear();
         s.sort_key.clear();
     }

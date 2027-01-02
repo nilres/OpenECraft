@@ -240,6 +240,18 @@ of contents (a column per level); page numbers can count per designation, so tha
 it. Commands: `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+The *Page type* can be a level of the page tree too, alone or below the structure (`set_page_tree`,
+level `page_type`). The groups have the names of the types; the sorting of the pages and the table of
+contents leave this level out.
+
+Where a page type is chosen (the menu for a new page, the page properties and the *Page templates*
+tab), the types are in alphabetical order, each marked *interactive* or *automatic*. The tooltip says
+what a type does: whether its pages are analysed, connect automatically, are made from a report or only
+hold a drawing. The types of the project (command `define_page_type`) stand among the built-in ones: for
+a new page all of them, for a page or a page template those based on the type of its kind. A page
+template keeps its type for the pages made from it (command `set_page_template_type`). `list_pages`
+gives the type of every page and whether the page is analysed.
+
 **Aspects that only describe a page.** *Only describe the page* in the structure management marks aspects that
 stay on the page and that its devices inherit, but that its full name leaves out: with the location
 marked, page 3 of `=F1+MC` is `=F1/3` in cross references, reports and page numbers. While two pages would
@@ -319,6 +331,12 @@ running over many pages shows the next and the previous page instead of a long l
 When the conductor comes in at several points of the next page, the outgoing point
 lists them all, and each of them refers back to it. The first page refers on, the last
 back; points all on one page refer to each other.
+
+*Points with this name* in the *Display* tab of an interruption point lists the points of its name in their order, shows one with a
+click and moves them up and down: the order decides the pairs, the source of the star and the way of the chain. Without an
+order by hand it is the schematic order (*Schematic order* returns to it); a point placed later comes after the sorted
+ones. *Names* beside the name offers the names in use, those without a counterpart first. Commands:
+`list_interruption_points`, `sort_interruption_points`.
 
 The text of the cross reference is a pattern with placeholders, *Cross reference text*
 in the same dialog: `{ref}` the reference as above (the default), `{page}`,
@@ -529,6 +547,25 @@ Command: `copy_items` with `tags` and `to_page`.
 no number. *Device numbering…* with *Only tags with a question mark* numbers them in one run and
 leaves all other tags. Until then the check `open_tags` names them, and cables with such a tag.
 Commands: `copy_items` with `tags` `later`, `renumber_devices` with `only_open`.
+
+*Home › Duplicate* (`D`, also in the context menu of the selection) hangs a copy of the
+selection on the cursor. Each click places one with the next free tags, like *Paste with new
+tags*, as an undo step of its own, and the next copy hangs there again, on another page too. Esc or a right
+click ends it. What was copied with *Copy* stays on the clipboard.
+
+*Device tags…* sets for the project what *Paste* and *Multiple copy…* do with devices it already has: new tags
+(the default), keep the tags, or tags to be numbered later. *Paste with new tags* and the two commands above go before
+it. Commands: `device_tags` with `paste`; `copy_items` without `tags` follows it. Macros do
+not: their devices always get new tags.
+
+The same dialog switches the automatic numbering off for groups of devices: general devices, fluid devices, device
+boxes, terminal strips, plugs and PLC cards. A device of such a group keeps its tag when it is pasted and gets one to
+be numbered later (`-K1?`) when it is placed. *Paste with new tags* and the tags chosen in a command go before it.
+Command: `device_tags` with `not_numbered` (`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
+
+Where tags carry a number in front of the letters (`-2K5`, `-1CR`), the same dialog can let copies with new tags count
+that number: `-2K5` becomes `-3K5` and `-2K6` beside it `-3K6`, instead of the next `-K` tag without it. Tags without
+such a number are numbered as before. Command: `device_tags` with `paste_prefix`.
 
 ## Texts
 

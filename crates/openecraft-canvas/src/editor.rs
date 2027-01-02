@@ -859,6 +859,8 @@ pub struct Editor {
     pub macro_handle: Option<P>,
     /// The items and the number of copies while `insert` shows Multiple copy: the click gives the distance.
     pub insert_copies: Option<(BTreeSet<u64>, usize)>,
+    /// Duplicate: after a click the next copy of `insert` hangs at the pointer.
+    pub insert_again: bool,
     /// Macro boxes are drawn.
     pub show_macro_boxes: bool,
     pub show_revision_marks: bool,
@@ -929,9 +931,12 @@ pub struct Editor {
     /// plan when the drag began (the page is laid out anew with every change) and
     /// where it was grabbed: from its middle to the pointer, in the plant.
     plan_drag: Option<(openecraft_core::installation::PlanHit, render::installation_plan::Map, [f32; 2])>,
-    /// The view dragged on a mounting layout page: the ID of the page, its number, and where it was grabbed, from
-    /// its middle to the pointer.
-    view_drag: Option<(u64, usize, P)>,
+    /// The view dragged on a mounting layout or 3D model view page (ghost-dragged, committed on drop).
+    view_drag: Option<mounting::ViewDrag>,
+    /// Pointer cursor requested by view interaction (honored by [`Editor::cursor`]).
+    view_cursor: Option<egui::CursorIcon>,
+    /// Top-left move handles to draw for selected/hovered views: `(view_rect, strong_selected, handle_hovered)`.
+    view_handles: Vec<(R, bool, bool)>,
     /// The view clicked on a mounting layout page, whose settings the Properties pane shows: the ID of the page, its number.
     pub view_selected: Option<(u64, usize)>,
     /// What Ctrl selected before it on that page: other views, or other dimensions with the numbers of their views.
@@ -1204,6 +1209,7 @@ impl Default for Editor {
             insert_macro: None,
             macro_handle: None,
             insert_copies: None,
+            insert_again: false,
             show_macro_boxes: true,
             review_selected: None,
             wire_start: None,
@@ -1212,6 +1218,8 @@ impl Default for Editor {
             drag: Drag::None,
             plan_drag: None,
             view_drag: None,
+            view_cursor: None,
+            view_handles: Vec::new(),
             view_selected: None,
             view_more: Vec::new(),
             view_measure: None,
@@ -1459,6 +1467,7 @@ impl Editor {
         self.place_stored = None;
         self.place_part = None;
         self.insert_copies = None;
+        self.insert_again = false;
         self.pts.clear();
         self.coords.picking_base = false;
         self.dynamic.typing = None;
@@ -1557,6 +1566,7 @@ impl Editor {
             Tool::StructureBox => tr("Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish").to_string(),
             Tool::Region => tr_fmt!("Click the corners of the region · double click, {} or right click ends the outline, then set its identifiers in the properties · Esc to finish", self.key(finish)),
             Tool::Insert if self.insert_copies.is_some() => tr("Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel").to_string(),
+            Tool::Insert if self.insert_again => tr("Click to place a copy, as often as needed · Esc or right click to finish").to_string(),
             Tool::Insert => tr("Click to insert · Esc cancel").to_string(),
             Tool::MacroHandle => tr("Click the point the macro is to hang on the cursor by · Esc or right click to cancel").to_string(),
             Tool::Comment => tr("Click to place a comment").to_string(),
@@ -1610,13 +1620,14 @@ impl Editor {
     }
 
     /// Pastes `clip` (clipboard text `text`) on a page ([`Editor::paste_at`]); a clip
-    /// of another program becomes the clip of Home › Paste.
+    /// of another program becomes the clip of Home › Paste. Devices get their tags by the setting of the project.
     pub fn paste(&mut self, prj: &mut Project, page_i: usize, clip: &Clip, text: &str) -> BTreeSet<u64> {
         let at = self.paste_at(prj, page_i, clip, text);
         if !self.is_copied(text) {
             (self.clip, self.clip_text, self.clip_page) = (Some(clip.clone()), text.to_string(), None);
         }
-        ops::paste(prj, page_i, clip, at)
+        let tags = prj.device_tags.paste_rule();
+        ops::paste_as(prj, page_i, clip, at, tags).items
     }
 
     /// True while a multi-click operation (wire, rectangle) is in progress.
@@ -1630,6 +1641,10 @@ impl Editor {
     pub fn cancel_step(&mut self) -> bool {
         if self.coords.picking_base {
             self.coords.picking_base = false;
+            true
+        } else if self.view_drag.is_some() {
+            self.view_drag = None;
+            self.view_guides.clear();
             true
         } else if matches!(self.drag, Drag::Row { .. }) {
             self.drag = Drag::None;
@@ -1661,6 +1676,8 @@ impl Editor {
         self.wire_start = None;
         self.pts.clear();
         self.drag = Drag::None;
+        self.view_drag = None;
+        self.view_guides.clear();
         self.coords.picking_base = false;
         self.text_frame = None;
         self.dynamic.typing = None;
@@ -1695,6 +1712,8 @@ impl Editor {
     /// Lets go of the objects moved with the mouse, without the end of the move (new connections).
     pub fn let_go(&mut self) {
         self.drag = Drag::None;
+        self.view_drag = None;
+        self.view_guides.clear();
     }
 
     /// The point of the page under the point `s` of the window, as the last frame drew the page; none beside the page view.
@@ -1881,6 +1900,7 @@ impl Editor {
         to.place_ctx = std::mem::take(&mut self.place_ctx);
         to.insert = self.insert.take();
         to.insert_macro = self.insert_macro.take();
+        to.insert_again = std::mem::take(&mut self.insert_again);
         to.text_proto = self.text_proto.take();
         to.place_once = self.place_once.take();
         to.place_queue = std::mem::take(&mut self.place_queue);
@@ -2781,14 +2801,16 @@ impl Editor {
             let sr = Rect::from_min_max(self.w2s(rect, label.bounds.min), self.w2s(rect, label.bounds.max)).expand(2.);
             painter.rect_stroke(sr, 0., Stroke::new(1., if label.conflict { pal.error } else { pal.ghost }), egui::StrokeKind::Outside);
         }
-        let mounting = editable && self.tool == Tool::Select && matches!(prj.pages[page_i].kind, PageKind::Mounting(_));
-        if !editable || mounting {
+        let views_page = editable && self.tool == Tool::Select && matches!(prj.pages[page_i].kind, PageKind::Mounting(_) | PageKind::Model(_));
+        if !editable || views_page {
             let cover = prj.built_in_cover_hint(&prj.pages[page_i]).filter(|_| !self.read_only);
-            let msg = if mounting && self.view_region.is_some() {
+            let msg = if views_page && self.view_region.is_some() {
                 tr("Drag a rectangle over the view, Esc cancels")
-            } else if mounting && self.view_measure.is_some() {
+            } else if views_page && self.view_measure.is_some() {
                 tr("Drag from one point to the other or click both, then click where the line goes; Esc ends")
-            } else if mounting {
+            } else if views_page && matches!(prj.pages[page_i].kind, PageKind::Model(_)) {
+                tr("Model view – drag a view to move those of its enclosure, with Shift this one alone, with Alt without snapping; click a view or a dimension for its settings in the Properties pane")
+            } else if views_page {
                 tr("Mounting layout – drag a view to move those of its enclosure, with Shift this one alone, with Alt without snapping; click a view or a dimension for its settings in the Properties pane")
             } else if locked {
                 tr("Released page – unlock it in Project data › Revisions to change it")
@@ -3140,9 +3162,91 @@ impl Editor {
                 [] => {}
                 line => {
                     let points: Vec<Pos2> = line.iter().map(|q| self.w2s(rect, *q)).collect();
-                    painter.add(EShape::line(points, Stroke::new(if *strong { 4.0 } else { 3.0 }, ink)));
+                    painter.add(EShape::line(points, Stroke::new(if *strong { 2.5 } else { 2.0 }, ink)));
                 }
             }
+        }
+        for &(r, strong, hovered) in &self.view_handles {
+            let hr = mounting::handle_rect_world(r, self.zoom);
+            let h = Rect::from_min_max(self.w2s(rect, hr.min), self.w2s(rect, hr.max));
+            let (fill, border, fg) = if strong {
+                let bg = if hovered { pal.selected } else { pal.selected.gamma_multiply(0.9) };
+                (bg, pal.selected, Color32::WHITE)
+            } else {
+                let bg = if hovered { pal.selected.gamma_multiply(0.32) } else { pal.selected.gamma_multiply(0.18) };
+                (bg, pal.selected.gamma_multiply(0.75), pal.selected)
+            };
+            painter.rect(h, 3.0, fill, Stroke::new(1.0, border), egui::StrokeKind::Inside);
+            // Crisp 4-way move arrows icon inside the handle pill.
+            let c = h.center();
+            let arm = 4.5;
+            let tip = 2.0;
+            let st = Stroke::new(1.3, fg);
+            painter.line_segment([c - vec2(arm, 0.0), c + vec2(arm, 0.0)], st);
+            painter.line_segment([c - vec2(0.0, arm), c + vec2(0.0, arm)], st);
+            for (dx, dy) in [(-1.0, 0.0), (1.0, 0.0), (0.0, -1.0), (0.0, 1.0)] {
+                let end = c + vec2(dx * arm, dy * arm);
+                let back = end - vec2(dx * tip, dy * tip);
+                let side = vec2(-dy * tip, dx * tip);
+                painter.line_segment([end, back + side], st);
+                painter.line_segment([end, back - side], st);
+            }
+        }
+        if let Some(drag) = &self.view_drag {
+            let delta = p(drag.to[0] - drag.from[0], drag.to[1] - drag.from[1]);
+            let ghost_grey = if pal.dark { Color32::from_gray(175) } else { Color32::from_gray(110) };
+            let orig_grey = ghost_grey.gamma_multiply(0.42);
+            let draw_dashed_rect = |r: R, stroke: Stroke, dash: f32, gap: f32| {
+                let tl = self.w2s(rect, r.min);
+                let tr = self.w2s(rect, p(r.max.x, r.min.y));
+                let br = self.w2s(rect, r.max);
+                let bl = self.w2s(rect, p(r.min.x, r.max.y));
+                for seg in [[tl, tr], [tr, br], [br, bl], [bl, tl]] {
+                    painter.extend(EShape::dashed_line(&seg, stroke, dash, gap));
+                }
+                (tl, tr, br, bl)
+            };
+            for &orig_r in &drag.moving_rects {
+                draw_dashed_rect(orig_r, Stroke::new(1.0, orig_grey), 3.0, 4.0);
+                let target_r = R::from_points(orig_r.min + delta, orig_r.max + delta);
+                let (tl, tr, br, bl) = draw_dashed_rect(target_r, Stroke::new(1.6, ghost_grey), 7.0, 4.0);
+                // Crisp solid corner ticks on the hollow target frame.
+                let tick = 5.0;
+                let ct = Stroke::new(1.8, ghost_grey);
+                painter.line_segment([tl, tl + vec2(tick, 0.0)], ct);
+                painter.line_segment([tl, tl + vec2(0.0, tick)], ct);
+                painter.line_segment([tr, tr + vec2(-tick, 0.0)], ct);
+                painter.line_segment([tr, tr + vec2(0.0, tick)], ct);
+                painter.line_segment([br, br + vec2(-tick, 0.0)], ct);
+                painter.line_segment([br, br + vec2(0.0, -tick)], ct);
+                painter.line_segment([bl, bl + vec2(tick, 0.0)], ct);
+                painter.line_segment([bl, bl + vec2(0.0, -tick)], ct);
+            }
+            // Grab point anchor, displacement vector line, active target crosshair and mm delta badge.
+            let from_s = self.w2s(rect, drag.grab_origin);
+            let to_s = self.w2s(rect, drag.grab_origin + delta);
+            if from_s.distance(to_s) > 1.0 {
+                painter.extend(EShape::dashed_line(&[from_s, to_s], Stroke::new(1.0, pal.selected.gamma_multiply(0.7)), 4.0, 4.0));
+            }
+            painter.circle_stroke(from_s, 3.5, Stroke::new(1.2, ghost_grey));
+            let mark_st = Stroke::new(1.5, pal.selected);
+            painter.circle_stroke(to_s, 5.0, mark_st);
+            painter.line_segment([to_s - vec2(8.0, 0.0), to_s + vec2(8.0, 0.0)], mark_st);
+            painter.line_segment([to_s - vec2(0.0, 8.0), to_s + vec2(0.0, 8.0)], mark_st);
+            let fmt = |v: f32| if (v - v.round()).abs() < 0.05 { format!("{:+.0}", v) } else { format!("{:+.1}", v) };
+            let mut label = format!("{}, {} mm", fmt(delta.x), fmt(delta.y));
+            if drag.alone {
+                label.push_str(" (Shift)");
+            }
+            if drag.free {
+                label.push_str(" (Alt)");
+            }
+            let galley = painter.layout_no_wrap(label, FontId::proportional(11.5), pal.text);
+            let pad = vec2(6.0, 3.0);
+            let box_min = to_s + vec2(12.0, 12.0);
+            let badge = Rect::from_min_size(box_min, galley.size() + pad * 2.0);
+            painter.rect(badge, 3.0, pal.paper.gamma_multiply(0.92), Stroke::new(1.0, pal.selected.gamma_multiply(0.8)), egui::StrokeKind::Inside);
+            painter.galley(box_min + pad, galley, pal.text);
         }
     }
 
@@ -3151,7 +3255,13 @@ impl Editor {
         // The arrow keys step by the increment (the grid size unless one is chosen).
         let g = self.coords.increment(self.grid);
         let sc = &self.shortcuts;
-        let (esc, enter, r, m, a, del, space, fit, all, arrows, next, events) = ui.input(|i| {
+        let (esc, enter, r, m, a, del, space, fit, all, nudge, jump, next, events) = ui.input(|i| {
+            let step = |acts: [Action; 4]| {
+                [(acts[0], p(-g, 0.0)), (acts[1], p(g, 0.0)), (acts[2], p(0.0, -g)), (acts[3], p(0.0, g))]
+                    .into_iter()
+                    .filter(|(act, _)| sc.action_pressed(i, *act))
+                    .fold(p(0.0, 0.0), |acc, (_, d)| acc + d)
+            };
             (
                 i.key_pressed(Key::Escape),
                 sc.action_pressed(i, Action::FinishPolyline),
@@ -3162,12 +3272,8 @@ impl Editor {
                 sc.action_pressed(i, Action::WireCorner),
                 sc.cmd_pressed(i, Cmd::FitPage),
                 sc.cmd_pressed(i, Cmd::SelectAll),
-                [
-                    (sc.action_pressed(i, Action::NudgeLeft), p(-g, 0.0)),
-                    (sc.action_pressed(i, Action::NudgeRight), p(g, 0.0)),
-                    (sc.action_pressed(i, Action::NudgeUp), p(0.0, -g)),
-                    (sc.action_pressed(i, Action::NudgeDown), p(0.0, g)),
-                ],
+                step([Action::NudgeLeft, Action::NudgeRight, Action::NudgeUp, Action::NudgeDown]),
+                step([Action::JumpLeft, Action::JumpRight, Action::JumpUp, Action::JumpDown]),
                 sc.action_pressed(i, Action::NextRouting),
                 i.events.clone(),
             )
@@ -3246,12 +3352,8 @@ impl Editor {
             ops::delete(&mut prj.write().pages[page_i], &items);
             self.selection.clear();
         }
-        if !self.selection.is_empty() && arrows.iter().any(|(pressed, _)| *pressed) {
-            for (pressed, d) in arrows {
-                if pressed {
-                    routing::move_selection_keeping(prj.write(), page_i, &items, d, self.keep_connections);
-                }
-            }
+        if !self.selection.is_empty() && (nudge.x != 0.0 || nudge.y != 0.0) {
+            routing::move_selection_keeping(prj.write(), page_i, &items, nudge, self.keep_connections);
             openecraft_core::adoption::after_move(prj.write(), page_i, &items);
             // Like a drag: facing connection points of moved symbols are connected.
             let moved_symbols = prj.pages[page_i].symbols.iter().any(|s| self.selection.contains(&s.id))
@@ -3261,6 +3363,12 @@ impl Editor {
                 if n > 0 {
                     out.message = Some(if n == 1 { tr("1 connection drawn automatically").to_string() } else { tr_fmt!("{} connections drawn automatically", n) });
                 }
+            }
+        } else if self.selection.is_empty() && self.selected_view(prj, page_i).is_some() {
+            if jump.x != 0.0 || jump.y != 0.0 {
+                self.nudge_selected_view(prj, page_i, jump, true);
+            } else if nudge.x != 0.0 || nudge.y != 0.0 {
+                self.nudge_selected_view(prj, page_i, nudge, false);
             }
         }
         for ev in events {
@@ -3305,7 +3413,8 @@ impl Editor {
         let size = p(self.frame.width(), self.frame.height());
         let inc = self.coords.increment(self.grid);
         let shown = self.key_cursor.on(page).is_some();
-        let route = kc::arrows(shown, !self.selection.is_empty());
+        let has_view = self.selected_view(prj, page_i).is_some();
+        let route = kc::arrows(shown, !self.selection.is_empty() || has_view);
         let sc = &self.shortcuts;
         let (steps, jumps, enter) = if keys {
             ui.input_mut(|i| {
@@ -3315,7 +3424,11 @@ impl Editor {
                 } else {
                     Vec::new()
                 };
-                let jumps: Vec<Dir> = [(Action::JumpLeft, Dir::Left), (Action::JumpRight, Dir::Right), (Action::JumpUp, Dir::Up), (Action::JumpDown, Dir::Down)].into_iter().filter(|(a, _)| take(*a)).map(|(_, d)| d).collect();
+                let jumps: Vec<Dir> = if route == Arrows::Cursor || !has_view {
+                    [(Action::JumpLeft, Dir::Left), (Action::JumpRight, Dir::Right), (Action::JumpUp, Dir::Up), (Action::JumpDown, Dir::Down)].into_iter().filter(|(a, _)| take(*a)).map(|(_, d)| d).collect()
+                } else {
+                    Vec::new()
+                };
                 let enter = shown && take(Action::FinishPolyline);
                 (steps, jumps, enter)
             })
@@ -4017,6 +4130,13 @@ impl Editor {
                     self.set_tool(Tool::Select);
                 }
             }
+            Tool::Insert if self.insert_again => {
+                // The second click of a double click would put a copy onto the one just placed.
+                let once = !resp.double_clicked_by(PointerButton::Primary) && !resp.triple_clicked_by(PointerButton::Primary);
+                if let (Some(sn), Some(clip)) = (click.filter(|_| once), &self.insert) {
+                    ops::paste(prj.write(), page_i, clip, sn);
+                }
+            }
             Tool::Insert => {
                 if let (Some(sn), Some(clip)) = (click, click.and_then(|_| self.insert.take())) {
                     let prj = prj.write();
@@ -4484,6 +4604,12 @@ impl Editor {
         if matches!((&self.tool, &self.drag), (Tool::Select, Drag::None)) && self.gestures.held(Role::OpenLink, ui.input(|i| i.modifiers)) && self.linked_page(page_id, w).is_some() {
             ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
             return;
+        }
+        if let Some(icon) = self.view_cursor {
+            if matches!(self.drag, Drag::None) && (self.view_drag.is_some() || self.legend_drag.is_some() || self.view_dim_drag.is_some() || self.view_dim_end.is_some() || !self.full_crosshair) {
+                ui.ctx().set_cursor_icon(icon);
+                return;
+            }
         }
         if self.full_crosshair {
             ui.ctx().set_cursor_icon(egui::CursorIcon::None);

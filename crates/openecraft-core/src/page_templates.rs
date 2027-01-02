@@ -80,6 +80,10 @@ pub fn insert(prj: &mut Project, t: &PageTemplate, at: usize) -> usize {
     if !t.content.is_empty() {
         ops::paste(prj, at, &t.content, t.content.bounds().min);
     }
+    // A type the project does not have or that cannot take the content: the page keeps the built-in one.
+    if !t.type_key.is_empty() {
+        prj.pages[at].type_key = prj.type_key_for(t.kind, &t.type_key, &t.name, &prj.pages[at].symbols).unwrap_or_default();
+    }
     at
 }
 
@@ -90,6 +94,7 @@ pub fn from_page(prj: &Project, page_i: usize, name: &str) -> PageTemplate {
     PageTemplate {
         name: name.trim().to_string(),
         kind: page.kind,
+        type_key: page.type_key.clone(),
         frame: page.frame.clone(),
         title_block: page.title_block.clone(),
         description: page.description.clone(),
@@ -126,6 +131,17 @@ pub fn save(prj: &mut Project, t: PageTemplate) -> Result<(), String> {
         Some(x) => *x = t,
         None => prj.page_templates.push(t),
     }
+    Ok(())
+}
+
+/// Gives the project's template `name` the page type `key`; refused for one a standard shadows and where a page is
+/// ([`Project::type_key_for`]).
+pub fn set_type(prj: &mut Project, name: &str, key: &str) -> Result<(), String> {
+    prj.refuse_shadowed("page_template", name)?;
+    let i = prj.page_templates.iter().position(|t| t.name == name).ok_or_else(|| tr_fmt!("No page template {}", name))?;
+    let t = &prj.page_templates[i];
+    let key = prj.type_key_for(t.kind, key, &t.name, &t.content.symbols)?;
+    prj.page_templates[i].type_key = key;
     Ok(())
 }
 

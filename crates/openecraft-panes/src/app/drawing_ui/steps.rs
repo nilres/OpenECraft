@@ -73,6 +73,8 @@ pub enum Step {
     InterruptionMode(InterruptionMode),
     /// Interruption points given one name (page row, symbol rows and ids).
     InterruptionName(usize, Vec<(usize, u64)>, String),
+    /// The interruption points of a name in the order given, or with `true` in schematic order again.
+    InterruptionOrder(Vec<u64>, bool),
     /// A command and its arguments: how a net is wired ([`super::wiring_order`]), its points joined in one.
     Run(&'static str, serde_json::Value),
     /// The placement scheme (ID or name) placed again at the symbol with the id.
@@ -297,7 +299,7 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
         }
         Step::Connections(wires, change) => {
             let mut args = json!({ "wires": wires });
-            for (name, value) in [("number", change.number), ("color", change.color), ("cross_section", change.cross_section), ("class", change.class), ("wire_type", change.wire_type), ("part", change.part), ("description", change.description)] {
+            for (name, value) in [("number", change.number), ("color", change.color), ("cross_section", change.cross_section), ("class", change.class), ("wire_type", change.wire_type), ("part", change.part), ("description", change.description), ("group", change.group)] {
                 if let Some(v) = value {
                     args[name] = json!(v);
                 }
@@ -400,6 +402,10 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
         Step::InterruptionName(page, rows, name) => {
             let ids = symbol_ids(&session.prj, page, &rows)?;
             run_named(session, plugins, "rename_interruption_points", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "name": name }))?;
+            Ok(Done::Nothing)
+        }
+        Step::InterruptionOrder(ids, schematic) => {
+            run_named(session, plugins, "sort_interruption_points", json!({ "ids": ids, "schematic": schematic }))?;
             Ok(Done::Nothing)
         }
         Step::Run(name, args) => {

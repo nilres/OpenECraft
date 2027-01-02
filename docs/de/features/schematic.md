@@ -274,6 +274,19 @@ je Kennzeichnung zählen, sodass `&EFS/1` und `&EMA/1` beide existieren, und *Se
 Kennzeichnung sortieren* ordnet die Seiten danach. Befehle: `define_structure` (Aspekt `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+Auch der *Seitentyp* kann eine Ebene des Seitenbaums sein, allein oder unter der Struktur
+(`set_page_tree`, Ebene `page_type`). Die Gruppen tragen die Namen der Typen; die Sortierung der Seiten
+und das Inhaltsverzeichnis lassen diese Ebene aus.
+
+Wo ein Seitentyp gewählt wird (das Menü für eine neue Seite, die Seiteneigenschaften und das Register
+*Seitenvorlagen*), stehen die Typen in alphabetischer Reihenfolge, jeder mit der Marke *interaktiv* oder
+*automatisch*. Der Tooltip sagt, was ein Typ tut: ob seine Seiten ausgewertet werden, automatisch
+verbinden, aus einem Bericht erzeugt werden oder nur eine Zeichnung enthalten. Die Typen des Projekts
+(Befehl `define_page_type`) stehen zwischen den eingebauten: für eine neue Seite alle, für eine Seite oder
+eine Seitenvorlage die auf Basis des Typs ihrer Art. Eine Seitenvorlage behält ihren Typ für die daraus
+erzeugten Seiten (Befehl `set_page_template_type`). `list_pages` nennt den Typ jeder Seite und ob die
+Seite ausgewertet wird.
+
 **Aspekte, die eine Seite nur beschreiben.** *Beschreiben die Seite nur* in der Strukturverwaltung kennzeichnet
 Aspekte, die an der Seite bleiben und die ihre Betriebsmittel erben, die ihr voller Name aber weglässt: Mit
 gekennzeichnetem Ort ist Seite 3 von `=F1+MC` in Querverweisen, Auswertungen und Seitennummern `=F1/3`. Solange
@@ -359,6 +372,12 @@ solchen Seite: ein `+24V` über viele Seiten zeigt die nächste und die vorige S
 einer langen Liste. Kommt der Leiter auf der nächsten Seite an mehreren Punkten an, nennt
 der abgehende Punkt sie alle, und jeder verweist auf ihn zurück. Die erste Seite verweist
 weiter, die letzte zurück; Punkte auf nur einer Seite verweisen aufeinander.
+
+*Punkte mit diesem Namen* im Reiter *Darstellung* eines Unterbrechungspunkts listet die Punkte seines Namens in ihrer Reihenfolge,
+zeigt einen mit einem Klick und verschiebt sie nach oben und unten: Die Reihenfolge entscheidet über die Paare, die Quelle des Sterns und
+den Weg der Kette. Ohne Reihenfolge von Hand gilt die des Schaltplans (*Schaltplanreihenfolge* kehrt zu ihr zurück); ein später
+gesetzter Punkt kommt nach den sortierten. *Namen* neben dem Namen bietet die verwendeten Namen an, die ohne Gegenstück zuerst. Befehle:
+`list_interruption_points`, `sort_interruption_points`.
 
 Der Text des Querverweises ist ein Muster mit Platzhaltern, *Querverweistext* im
 selben Dialog: `{ref}` der Querverweis wie oben (Standard), `{page}`, `{column}` und `{row}` des
@@ -596,6 +615,29 @@ mit `tags` und `to_page`.
 Fragezeichen* nummeriert sie in einem Lauf und lässt alle anderen Kennzeichen. Bis dahin nennt
 sie die Prüfung `open_tags`, ebenso Kabel mit einem solchen Kennzeichen. Befehle: `copy_items`
 mit `tags` `later`, `renumber_devices` mit `only_open`.
+
+*Start › Duplizieren* (`D`, auch im Kontextmenü der Auswahl) hängt eine Kopie der Auswahl an
+den Mauszeiger. Jeder Klick platziert eine mit den nächsten freien Kennzeichen, wie *Einfügen mit
+neuen Kennzeichen*, als eigenen Schritt zum Rückgängigmachen, und die nächste Kopie hängt wieder dort, auch auf
+einer anderen Seite. Esc oder ein Rechtsklick beendet es. Was mit *Kopieren* kopiert wurde,
+bleibt in der Zwischenablage.
+
+*Betriebsmittelkennzeichen…* legt für das Projekt fest, was *Einfügen* und *Mehrfach kopieren…* mit
+Betriebsmitteln tun, die es schon hat: neue Kennzeichen (Standard), Kennzeichen behalten oder später zu nummerierende
+Kennzeichen. *Einfügen mit neuen Kennzeichen* und die beiden Befehle oben gehen dem vor. Befehle: `device_tags` mit
+`paste`; `copy_items` ohne `tags` folgt der Einstellung. Makros folgen ihr nicht: Ihre Betriebsmittel
+erhalten immer neue Kennzeichen.
+
+Derselbe Dialog schaltet die automatische Nummerierung für Gruppen von Betriebsmitteln ab: allgemeine Betriebsmittel,
+Fluid-Betriebsmittel, Geräteboxen, Klemmenleisten, Stecker und SPS-Karten. Ein Betriebsmittel einer solchen Gruppe
+behält beim Einfügen sein Kennzeichen und bekommt beim Platzieren eines zum späteren Nummerieren (`-K1?`). *Einfügen
+mit neuen Kennzeichen* und die in einem Befehl gewählten Kennzeichen gehen dem vor. Befehl:
+`device_tags` mit `not_numbered` (`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
+
+Wo Kennzeichen eine Zahl vor den Kennbuchstaben haben (`-2K5`, `-1CR`), kann derselbe Dialog Kopien mit neuen
+Kennzeichen diese Zahl hochzählen lassen: Aus `-2K5` wird `-3K5` und aus `-2K6` daneben `-3K6`, statt des nächsten
+Kennzeichens `-K` ohne sie. Kennzeichen ohne eine solche Zahl werden wie bisher nummeriert. Befehl: `device_tags` mit
+`paste_prefix`.
 
 ## Texte
 
