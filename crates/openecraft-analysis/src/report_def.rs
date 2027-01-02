@@ -744,7 +744,6 @@ impl DerivedRows {
                     text_value(c.administration()),
                     text_value(&c.part),
                     measured(c.length, UnitGroup::Length, "m"),
-                    text_value(prj.cable(&c.cable).map_or("", |cable| cable.pair_of(&c.core))),
                 ]);
                 let made = ends.filter(|_| c.joint.is_empty()).map_or([None, None], |ends| {
                     let [a, b] = [c.a, c.b].map(|p| openecraft_core::netlist::pin_designation(prj, p));
@@ -755,6 +754,7 @@ impl DerivedRows {
                 values.extend(made.map(|e| measured(e.map_or(0.0, |e| e.strip), UnitGroup::Length, "mm")));
                 // A twin ferrule is counted at one of its two wires.
                 values.extend(made.map(|e| text_value(&e.filter(|e| !e.shared).map_or(String::new(), |e| e.part()))));
+                values.push(text_value(prj.cable(&c.cable).map_or("", |cable| cable.pair_of(&c.core))));
                 (values, crate::reports::connection_target(prj, c))
             })
             .collect();
