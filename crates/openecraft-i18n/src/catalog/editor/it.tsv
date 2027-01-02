@@ -746,7 +746,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Copia i simboli dei plugin nella libreria del progetto, dove il Centro di inserimento li offre; il progetto li disegna poi senza i plugin
 Copies to {}	Copia in {}
 Copper busbar system: click start and end point	Sistema di sbarre in rame: fai clic sul punto iniziale e finale
-Copy	Copia
 Copy / cut / paste (devices get new tags)	Copia / taglia / incolla (i dispositivi ricevono nuove sigle)
 Copy as a new machine	Copia come nuova macchina
 Copy as new	Copia come nuovo
@@ -932,6 +931,7 @@ Device markers	Targhette dispositivo
 Device number	Numero dispositivo
 Device numbering	Numerazione dei dispositivi
 Device numbering…	Numerazione dei dispositivi…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	Numerazione dei dispositivi… assegna in seguito le sigle a questi dispositivi. Morsetti, connettori, schede PLC, box dispositivi e articoli posizionati ricevono sempre una sigla.
 Device properties	Proprietà del dispositivo
 Device selection	Selezione dispositivi
 Device tags ({} of {} change)	Sigle dei dispositivi ({} su {} cambiano)
@@ -953,6 +953,7 @@ Devices placed: {}, no room here for {}	Apparecchi posizionati: {}, qui non c'è
 Devices to place	Dispositivi da posizionare
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	I dispositivi la cui funzione principale si trova nel riquadro prendono gli identificatori impostati qui; gli aspetti vuoti vengono ereditati dalla pagina o da un riquadro circostante.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Dispositivi senza simbolo: con sigla, articolo e descrizione, uno solo o una serie numerata, da posizionare in seguito dal riquadro Dispositivi
+Devices without a tag too	Anche i dispositivi senza sigla
 Devices, connections and terminals: filter, fill, find and replace, CSV	Dispositivi, collegamenti e morsetti: filtra, compila, trova e sostituisci, CSV
 Dew point	Punto di rugiada
 Diameter	Diametro
@@ -1007,7 +1008,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Anche quelli completati
 Done.	Fatto.
 Door (front)	Porta (fronte)
-Door (inside)	Porta (interno)
 Door NC data (DWG)	Dati NC della porta (DWG)
 Door NC data (DXF)	Dati NC porta (DXF)
 Door clearance	Spazio libero porta
@@ -1346,7 +1346,6 @@ Full screen	Schermo intero
 Fullest stretch	Tratto più pieno
 Function properties	Proprietà della funzione
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Testo di funzione delle funzioni in questa colonna che non ne hanno uno proprio (elenco dispositivi, schemi di morsettiere, connettori e PLC)
-Function texts	Testi di funzione
 Function texts of the device…	Testi di funzione del dispositivo…
 Function texts of {}	Testi di funzione di {}
 Function {}	Funzione {}
@@ -1380,6 +1379,7 @@ Generator junction box	Quadro di campo
 Generic	Generico
 German zones (DIN 18015-3)	Zone tedesche (DIN 18015-3)
 Getting started	Primi passi
+Give a tag to be numbered later (-K1?)	Assegna una sigla da numerare dopo (-K1?)
 Give new ID	Assegna nuovo ID
 Give these pages the next free numbers	Assegna a queste pagine i prossimi numeri liberi
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Assegna ai dispositivi le cui lettere non sono conformi il codice della loro classe (tutte le loro funzioni); una sigla già occupata riceve il numero successivo
@@ -1721,6 +1721,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Ometti i soffit
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Nella vista 3D omette i coperchi di tutte le canaline: i fili al loro interno sono visibili
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omettere i moduli dei campi FV nella vista 3D: si vedono binari, ganci da tetto, supporti, messa a terra e cablaggio
 Leave repeated values of the first column blank	Lascia vuoti i valori ripetuti della prima colonna
+Leave the device without a tag	Lascia il dispositivo senza sigla
 Left / top edge	Bordo sinistro / superiore
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Lasciati invariati ({}): manca lo spazio, una canalina li attraversa o qualcosa montato su di essi sarebbe oltre l'estremità
 Left button	Tasto sinistro
@@ -2164,6 +2165,7 @@ No subprojects were taken out of this project.	Da questo progetto non è stato e
 No symbol found	Nessun simbolo trovato
 No symbol found. Change the search or switch a filter off.	Nessun simbolo trovato. Modificare la ricerca o disattivare un filtro.
 No symbol that can be replaced is placed in the project.	Nel progetto non è posizionato alcun simbolo sostituibile.
+No tag	Nessuna sigla
 No terminal strips: place terminals in a schematic first.	Nessuna morsettiera: posiziona prima i morsetti in uno schema.
 No user symbols yet. Create one or copy a built-in symbol.	Ancora nessun simbolo utente. Creane uno o copia un simbolo integrato.
 No voltage: no source reaches this wire	Nessuna tensione: nessuna sorgente raggiunge questo conduttore
@@ -2240,6 +2242,7 @@ Number of uses	Numero di usi
 Number pins	Numera pin
 Number prefix	Prefisso numero
 Number terminals	Numera morsetti
+Number the device	Numera il dispositivo
 Number the pages with every generation	Numerare le pagine a ogni generazione
 Number the parts	Numera gli articoli
 Number wires	Numera conduttori
@@ -2506,7 +2509,6 @@ Parts store	Archivio articoli
 Parts with functions: the device gets the part, its first function is placed.	Articoli con funzioni: il dispositivo riceve l'articolo, la sua prima funzione viene posizionata.
 Parts without a device ({})	Articoli senza dispositivo ({})
 Parts: {}	Articoli: {}
-Paste	Incolla
 Paste and keep tags	Incolla e mantieni le sigle
 Paste pages adapted	Incolla pagine adattate
 Paste pages adapted…	Incolla pagine adattate…
@@ -4069,6 +4071,7 @@ Wheel and touch	Rotella e tocco
 Wheel: zoom · drag: move · click on a room: its floor plan	Rotella: zoom · trascinare: spostare · clic su un locale: la sua pianta
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Rotellina: zoom · trascina: sposta · clic su un locale: la sua pianta · trascina un vertice del confine del lotto
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Rotellina: zoom · clic destro: annulla · la grafica si aggancia a 0,5 mm, i punti di connessione alla griglia da 4 mm
+When a symbol is placed	Quando si posiziona un simbolo
 When it differs from the page	Se differisce dalla pagina
 Where	Posizione
 Where it is on its way; drag to put it there by hand	Dove si trova lungo la corsa; trascina per portarlo lì a mano

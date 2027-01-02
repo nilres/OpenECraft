@@ -36,7 +36,7 @@ A column of a view has only a header, a format and a width	Een kolom van een wee
 A corner of the region is no finite number	Een hoek van het gebied is geen eindig getal
 A corner of the region lies more than {} mm from the origin	Een hoek van het gebied ligt meer dan {} mm van de oorsprong
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Een daglichtfactor ligt tussen 0 en 100 %; 0 neemt die van het gebruik
-A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Een apparaat of kabel heeft een aanduiding met een vraagteken: het is geplakt om later te nummeren. Oplossing: voer de apparaatnummering of de kabelnummering uit voor de aanduidingen met een vraagteken, of geef handmatig een aanduiding.
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Een apparaat of kabel heeft een aanduiding met een vraagteken, of een apparaat heeft geen aanduiding: het is geplaatst of geplakt om later te nummeren, en geen enkel rapport vermeldt een apparaat zonder aanduiding. Oplossing: voer hiervoor de apparaatnummering of de kabelnummering uit, of geef handmatig een aanduiding.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Een apparaat of accessoire is op een plaat geschroefd, maar het artikel vermeldt geen bevestigingsgaten, of een apparaat zit in de deur en het artikel vermeldt geen uitsparing. Het boorpatroon en de programma's van de machines gaan dan uit van twee gaten in tegenoverliggende hoeken, of van een uitsparing volgens de omtrek (Ø 22.5 mm voor bedienings- en signaleringsapparaten), wat mogelijk niet past. Oplossing: voer de bevestigingsgaten of de uitsparing van het artikel in volgens de tekening van de fabrikant, of schakel Bewerking uit voor het element en maak ze met de hand.
 A device tag must not be empty	Een apparaatcode mag niet leeg zijn
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Een doek laat 0 tot 1 van het licht door, en zijn openingen zijn hoogstens zo groot
@@ -3176,6 +3176,7 @@ yellow	geel
 {} has neither a light distribution nor a luminous flux	{} heeft noch een lichtverdeling noch een lichtstroom
 {} has no MTTFd, B10d, PL or PFHd	{} heeft geen MTTFd, B10d, PL of PFHd
 {} has no copper bars	{} heeft geen koperrails
+{} has no device tag	{} heeft geen apparaataanduiding
 {} has no door or window {}	{} heeft geen deur of raam {}
 {} has no input or output {}	{} heeft geen ingang of uitgang {}
 {} has no input {}	{} heeft geen ingang {}

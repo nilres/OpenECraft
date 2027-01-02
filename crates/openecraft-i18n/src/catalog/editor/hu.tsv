@@ -746,7 +746,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	A bővítmények szimbólumait a projektkönyvtárba másolja, ahol a Beszúrási központ felkínálja őket; a projekt ezután a bővítmények nélkül rajzolja őket
 Copies to {}	Átmásolja ide: {}
 Copper busbar system: click start and end point	Réz gyűjtősínrendszer: kattintson a kezdő- és a végpontra
-Copy	Másolás
 Copy / cut / paste (devices get new tags)	Másolás / kivágás / beillesztés (a készülékek új azonosítót kapnak)
 Copy as a new machine	Másolás új gépként
 Copy as new	Másolás újként
@@ -932,6 +931,7 @@ Device markers	Készülékjelölők
 Device number	Eszközszám
 Device numbering	Készülékszámozás
 Device numbering…	Készülékszámozás…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	A Készülékszámozás… később ad azonosítót ezeknek a készülékeknek. A sorkapcsok, csatlakozódugók, PLC-kártyák, eszközdobozok és elhelyezett alkatrészek mindig kapnak azonosítót.
 Device properties	Készüléktulajdonságok
 Device selection	Készülékválasztás
 Device tags ({} of {} change)	Készülékjelölések ({} / {} változik)
@@ -953,6 +953,7 @@ Devices placed: {}, no room here for {}	Elhelyezett készülékek: {}, itt nincs
 Devices to place	Elhelyezendő készülékek
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Azok a készülékek, amelyek főfunkciója a keretben van, az itt megadott azonosítókat kapják; az üres aspektusok az oldaltól vagy egy befoglaló kerettől öröklődnek.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Szimbólum nélküli készülékek: azonosítóval, alkatrésszel és leírással, egy vagy egy számozott sor, későbbi elhelyezésre a Készülékek panelről
+Devices without a tag too	Az azonosító nélküli készülékek is
 Devices, connections and terminals: filter, fill, find and replace, CSV	Készülékek, összeköttetések és sorkapcsok: szűrés, kitöltés, keresés és csere, CSV
 Dew point	Harmatpont
 Diameter	Átmérő
@@ -1007,7 +1008,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	A befejezettek is
 Done.	Kész.
 Door (front)	Ajtó (elölről)
-Door (inside)	Ajtó (belülről)
 Door NC data (DWG)	Ajtó NC-adatai (DWG)
 Door NC data (DXF)	Ajtó NC-adatai (DXF)
 Door clearance	Ajtó szabad tere
@@ -1347,7 +1347,6 @@ Full screen	Teljes képernyő
 Fullest stretch	Legtelibb szakasz
 Function properties	Funkciótulajdonságok
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Az ebben az oszlopban lévő, saját funkciószöveggel nem rendelkező funkciók funkciószövege (készüléklista, sorkapocs-, csatlakozódugó- és PLC-tervek)
-Function texts	Funkciószövegek
 Function texts of the device…	A készülék funkciószövegei…
 Function texts of {}	Funkciószövegek: {}
 Function {}	{}. funkció
@@ -1381,6 +1380,7 @@ Generator junction box	Generátor csatlakozódoboz
 Generic	Általános
 German zones (DIN 18015-3)	Német zónák (DIN 18015-3)
 Getting started	Első lépések
+Give a tag to be numbered later (-K1?)	Később számozandó azonosító adása (-K1?)
 Give new ID	Új azonosító kiosztása
 Give these pages the next free numbers	Az oldalak a következő szabad számokat kapják
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	A nem illeszkedő betűjelű készülékeknek az osztályuk kódját adja (minden funkciójukra); a foglalt azonosító a következő számot kapja
@@ -1722,6 +1722,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	A helyiségek m
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	A 3D nézetben elhagyja az összes kábelcsatorna fedelét: a bennük lévő vezetékek láthatók
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	A PV mezők moduljainak elhagyása a 3D nézetben: láthatók a sínek, tetőkampók, tartók, a földelés és a kábelezés
 Leave repeated values of the first column blank	Az első oszlop ismétlődő értékeinek üresen hagyása
+Leave the device without a tag	A készülék azonosító nélkül hagyása
 Left / top edge	Bal / felső él
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Változatlan maradt ({}): nincs hely, kábelcsatorna keresztezi, vagy egy rászerelt elem a végén túl lenne
 Left button	Bal gomb
@@ -2166,6 +2167,7 @@ No subprojects were taken out of this project.	Ebből a projektből nem emeltek 
 No symbol found	Nem található szimbólum
 No symbol found. Change the search or switch a filter off.	Nem található szimbólum. Módosítsa a keresést, vagy kapcsoljon ki egy szűrőt.
 No symbol that can be replaced is placed in the project.	A projektben nincs elhelyezve cserélhető szimbólum.
+No tag	Nincs azonosító
 No terminal strips: place terminals in a schematic first.	Nincsenek sorkapocslécek: először helyezzen el sorkapcsokat egy kapcsolási rajzon.
 No user symbols yet. Create one or copy a built-in symbol.	Még nincsenek felhasználói szimbólumok. Hozzon létre egyet, vagy másoljon egy beépített szimbólumot.
 No voltage: no source reaches this wire	Nincs feszültség: egyetlen forrás sem éri el ezt a vezetéket
@@ -2243,6 +2245,7 @@ Number of uses	Használatok száma
 Number pins	Érintkezőtűk számozása
 Number prefix	Számelőtag
 Number terminals	Sorkapcsok számozása
+Number the device	A készülék számozása
 Number the pages with every generation	Oldalak számozása minden létrehozáskor
 Number the parts	Alkatrészek számozása
 Number wires	Vezetékek számozása
@@ -2509,7 +2512,6 @@ Parts store	Alkatrész-törzsadatbázis
 Parts with functions: the device gets the part, its first function is placed.	Funkciókkal rendelkező alkatrészek: a készülék megkapja az alkatrészt, első funkciója elhelyezésre kerül.
 Parts without a device ({})	Alkatrészek készülék nélkül ({})
 Parts: {}	Alkatrészek: {}
-Paste	Beillesztés
 Paste and keep tags	Beillesztés az azonosítók megtartásával
 Paste pages adapted	Oldalak beillesztése módosítva
 Paste pages adapted…	Oldalak beillesztése módosítva…
@@ -4069,6 +4071,7 @@ Wheel and touch	Görgő és érintés
 Wheel: zoom · drag: move · click on a room: its floor plan	Görgő: nagyítás · húzás: mozgatás · kattintás egy helyiségre: alaprajza
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Görgő: nagyítás · húzás: mozgatás · kattintás egy helyiségre: alaprajza · a telekhatár sarkának húzása
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Görgő: nagyítás · jobb kattintás: mégse · a grafika 0,5 mm-re, a csatlakozási pontok a 4 mm-es rácsra illeszkednek
+When a symbol is placed	Szimbólum elhelyezésekor
 When it differs from the page	Ha eltér az oldaltól
 Where	Hely
 Where it is on its way; drag to put it there by hand	Hol tart az útján; húzással kézzel oda állítható

@@ -81,6 +81,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Cla
 Allowed values separated by commas (empty: any value)	Valori consentiti separati da virgole (vuoto: qualsiasi valore)
 Also create a bus cable for every connection without cable	Crea anche un cavo bus per ogni collegamento senza cavo
 Also give the daylight autonomy and the hours of sun at every point of the grid	Fornire anche l'autonomia di luce diurna e le ore di sole in ogni punto della griglia
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Assegna una sigla anche ai dispositivi che ne sono privi (alle loro funzioni principali sulle pagine di schema), anche con only_open
 Also give the illuminance at every point of the grid	Fornire anche l'illuminamento in ogni punto della griglia
 Also properties without a value	Anche le proprietà senza valore
 Also remove entries the project no longer uses	Rimuovi anche le voci non più utilizzate dal progetto
@@ -1827,6 +1828,7 @@ The standard; empty takes the pin back	La norma; vuoto toglie il fissaggio
 The straight line of a crossing: vertical or horizontal (default vertical)	La linea dritta di un incrocio: vertical o horizontal (predefinito vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Il simbolo {} è usato dalle pagine {}: dopo questa modifica nessuna norma del progetto lo avrebbe
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Il simbolo {} della norma {} è fornito con il programma: copialo nel progetto (copy_symbol_to_project), modifica la copia e copiala nella norma con as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	La sigla di un simbolo posizionato senza indicarne una: number (la prossima, predefinito), later (-K1?, da numerare dopo) o empty (nessuna; morsetti, connettori, schede PLC, box dispositivi e articoli posizionati vengono numerati comunque)
 The text has no ladder rungs: give rungs	Il testo non ha pioli della scala: indicare rungs
 The text height must be at least 0.5 mm	L'altezza del testo deve essere di almeno 0,5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Il testo digitato in ogni input della vista, per nome, ad es. {\"text\": \"K1\"}
@@ -1953,6 +1955,7 @@ Unknown termination: {}	Terminazione sconosciuta: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Campo di testo sconosciuto: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable o cable_definition)
 Unknown units: {} (mm, in or fraction)	Unità sconosciute: {} (mm, in o fraction)
 Unknown usage {}: use used, unused or deprecated	Uso sconosciuto {}: indicare used, unused o deprecated
+Unknown value for insertion: {} (number, later or empty)	Valore sconosciuto per insertion: {} (number, later o empty)
 Unknown value for per: {} (connection or wire)	Valore sconosciuto per per: {} (connection o wire)
 Unknown vertical anchor: {}	Ancoraggio verticale sconosciuto: {}
 Unknown way of opening: {}	Modo di apertura sconosciuto: {}

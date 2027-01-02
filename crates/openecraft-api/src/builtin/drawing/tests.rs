@@ -1534,6 +1534,23 @@ fn a_wire_added_in_line_with_another_joins_it() {
     assert_eq!((wires[0].a.x, wires[0].b.x), (20.0, 100.0));
 }
 
+/// F06.11: a copy and a point renamed stand after the sorted points, so that the pairs of those stay.
+#[test]
+fn copied_and_renamed_interruption_points_leave_the_sorted_pairs() {
+    let mut s = new_session();
+    s.project_mut().unwrap().xref.interruptions = InterruptionMode::Pairs;
+    let point = |s: &mut Session, x: i32, label: &str| run(s, "place_symbol", json!({ "page": "1", "symbol": "intr", "x": x, "y": 80, "label": label })).unwrap()["id"].as_u64().unwrap();
+    let (a, b) = (point(&mut s, 80, "L1"), point(&mut s, 120, "L1"));
+    let (c, d) = (point(&mut s, 160, "L2"), point(&mut s, 200, "L2"));
+    run(&mut s, "sort_interruption_points", json!({ "ids": [b, a] })).unwrap();
+    run(&mut s, "sort_interruption_points", json!({ "ids": [d, c] })).unwrap();
+    run(&mut s, "copy_items", json!({ "page": "1", "ids": [b], "dx": -80, "dy": 0 })).unwrap();
+    run(&mut s, "rename_interruption_points", json!({ "page": "1", "ids": [d], "name": "L1" })).unwrap();
+    let list = run(&mut s, "list_interruption_points", json!({ "name": "L1" })).unwrap();
+    let order: Vec<u64> = list[0]["points"].as_array().unwrap().iter().map(|p| p["id"].as_u64().unwrap()).collect();
+    assert_eq!((order.len(), &order[..2], order[3]), (4, &[b, a][..], d));
+}
+
 /// F06.11: the points of a name listed and put in another order.
 #[test]
 fn interruption_points_are_listed_and_sorted() {
@@ -4606,6 +4623,65 @@ fn a_conductor_runs_through_a_current_transformer_in_one_piece() {
     assert!(!an.open.pin_net.contains_key(&(ct, 0)) && an.open.pin_net.contains_key(&(ct, 2)), "only the secondary has connections");
     run(&mut s, "set_properties", json!({ "object": format!("function:{ct}"), "values": { "function.conductor_passes": "" } })).unwrap();
     assert_eq!((listed(&mut s).len(), per_wire(&mut s)), (2, 2));
+}
+
+/// Copied several times and inserted from a macro, a splice is a device of its own each time.
+#[test]
+fn copies_and_macros_of_a_splice_get_tags_of_their_own() {
+    let mut s = new_session();
+    let id = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "splice", "x": 60, "y": 60, "tag": "-X7" })).unwrap()["id"].as_u64().unwrap();
+    let clip = openecraft_core::ops::copy_with_data(s.project().unwrap(), 0, &BTreeSet::from([id]));
+    run(&mut s, "copy_items", json!({ "page": "1", "ids": [id], "count": 2, "dx": 40, "dy": 0 })).unwrap();
+    let m = serde_json::to_string(&openecraft_core::macros::Macro { name: "Splice".into(), clip, ..Default::default() }).unwrap();
+    for x in [60, 100] {
+        run(&mut s, "insert_macro", json!({ "page": "1", "macro": m, "x": x, "y": 120 })).unwrap();
+    }
+    let tags: Vec<&str> = s.project().unwrap().pages[0].symbols.iter().filter(|x| x.sym == "splice").map(|x| x.tag.as_str()).collect();
+    assert_eq!((tags.len(), tags.iter().collect::<BTreeSet<_>>().len(), tags[0]), (5, 5, "-X7"), "{tags:?}");
+}
+
+/// F06.10: wires end at a splice and are connections of their own of one potential; a pair of its points a conductor runs
+/// through uncut is one connection, and the branch still ends at it.
+#[test]
+fn a_splice_ends_wires_or_lets_a_conductor_through() {
+    let mut s = new_session();
+    let mut place = |symbol: &str, x: i32, y: i32, tag: &str| run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": x, "y": y, "tag": tag })).unwrap()["id"].as_u64().unwrap();
+    let (a, splice, b, c) = (place("cb1", 100, 60, "-Q1"), place("splice", 100, 100, "-X7"), place("coil", 100, 140, "-K1"), place("coil", 140, 140, "-K2"));
+    let at = |s: &Session, (id, pin): (u64, usize)| {
+        let prj = s.project().unwrap();
+        let i = prj.pages[0].symbols.iter().find(|x| x.id == id).unwrap();
+        let q = prj.symbol(&i.sym).unwrap().pin_world(pin, i.pos, i.rot, i.mirror);
+        [q.x, q.y]
+    };
+    s.project_mut().unwrap().pages[0].wires.clear();
+    let (up, down, branch) = (at(&s, (splice, 0)), at(&s, (splice, 1)), at(&s, (splice, 2)));
+    let (q, k1, k2) = (at(&s, (a, 1)), at(&s, (b, 0)), at(&s, (c, 0)));
+    for points in [json!([q, up]), json!([down, k1]), json!([branch, [k2[0], branch[1]], k2])] {
+        run(&mut s, "add_wire", json!({ "page": "1", "points": points })).unwrap();
+    }
+    let listed = |s: &mut Session| {
+        let mut v: Vec<(u64, u64, Value)> = run(s, "list_connections", json!({})).unwrap().as_array().unwrap().iter().map(|c| {
+            let ends = [&c["from"], &c["to"]].map(|e| e["symbol"].as_u64().unwrap());
+            (ends[0].min(ends[1]), ends[0].max(ends[1]), c["feedthroughs"].clone())
+        }).collect();
+        v.sort_by_key(|c| (c.0, c.1));
+        v
+    };
+    assert_eq!(listed(&mut s), [(a, splice, json!([])), (splice, b, json!([])), (splice, c, json!([]))]);
+    let nets = |s: &Session| {
+        let nl = openecraft_core::netlist::Netlist::build(s.project().unwrap(), true);
+        [(a, 1), (b, 0), (c, 0)].map(|p| nl.pin_net[&p])
+    };
+    let one = nets(&s);
+    assert!(one[0] == one[1] && one[1] == one[2], "one potential");
+    let set = |s: &mut Session, pairs: &str| run(s, "set_properties", json!({ "object": format!("function:{splice}"), "values": { "function.continuous_points": pairs } })).unwrap();
+    set(&mut s, "1:2");
+    assert_eq!(listed(&mut s), [(a, b, json!(["-X7"])), (splice, c, json!([]))]);
+    let through = nets(&s);
+    assert!(through[0] == through[1] && through[1] == through[2], "the branch stays on the potential");
+    // A pair with a point the splice lacks is none.
+    set(&mut s, "1:9");
+    assert_eq!(listed(&mut s).len(), 3);
 }
 
 /// F06.6: the description of a definition point is that of its connection, drawn or planned.

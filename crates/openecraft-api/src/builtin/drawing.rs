@@ -1567,6 +1567,7 @@ fn func_name(f: Func) -> &'static str {
         Func::Junction => "junction",
         Func::Graphic => "graphic",
         Func::Connection => "device_connection",
+        Func::Splice => "splice",
     }
 }
 
@@ -3104,13 +3105,21 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if !placement {
         let label = sym.label.clone();
         apply_function_params(sym, a, terminal);
+        let renamed = sym.label != label;
         if !retagged {
             openecraft_core::model::plugs::relabelled(prj, id, &label);
+        }
+        if renamed {
+            openecraft_core::references::join_order(prj, &[id].into());
         }
     } else if let Some(function) = function {
         let (page, at) = prj.pages.iter().enumerate().find_map(|(page, p)| p.symbols.iter().position(|x| x.id == function).map(|at| (page, at))).expect("the function is on a page");
         let terminal = symbols.get(&prj.pages[page].symbols[at].sym).is_some_and(|d| d.func == Func::Terminal);
+        let label = prj.pages[page].symbols[at].label.clone();
         apply_function_params(&mut prj.pages[page].symbols[at], a, terminal);
+        if prj.pages[page].symbols[at].label != label {
+            openecraft_core::references::join_order(prj, &[function].into());
+        }
         if terminal {
             terminal_label(prj, page, function, a)?;
         }
@@ -4068,14 +4077,20 @@ fn interruption_points(prj: &Project, i: usize, a: &Args) -> Result<Vec<u64>, St
 fn rename_interruption_points(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let i = editable(prj, a.req("page"))?;
     let ids = interruption_points(prj, i, a)?;
+    let mut renamed = BTreeSet::new();
     for &id in &ids {
         // The name of a further placement is that of its function.
         let placement = prj.pages[i].symbols.iter().any(|s| s.id == id && s.is_placement());
         let function = if placement { prj.editable_function(id)? } else { id };
         if let Some(s) = prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.id == function) {
-            s.label = a.req("name").trim().to_string();
+            let name = a.req("name").trim();
+            if s.label != name {
+                s.label = name.to_string();
+                renamed.insert(function);
+            }
         }
     }
+    openecraft_core::references::join_order(prj, &renamed);
     Ok(json!({ "points": ids }))
 }
 
@@ -4120,7 +4135,7 @@ fn list_interruption_points(prj: &Project, a: &Args) -> Result<Value, String> {
         let points: Vec<Value> = all.iter().map(|l| {
             let targets: Vec<u64> = idx.interruption_targets(prj, key, l.sym_id).iter().map(|t| t.sym_id).collect();
             let source = symbol(l).is_some_and(openecraft_core::references::star_source);
-            json!({ "id": l.sym_id, "page": openecraft_core::structure::page_full_name(&prj.pages[l.page]), "reference": l.reference(prj), "star_source": source, "targets": targets })
+            json!({ "id": l.sym_id, "page": prj.page_full_name(&prj.pages[l.page]), "reference": l.reference(prj), "star_source": source, "targets": targets })
         }).collect();
         list.push(json!({ "name": name, "sorted": all.iter().filter_map(symbol).any(|s| !s.sort_key.is_empty()), "points": points }));
     }
@@ -4134,6 +4149,7 @@ fn sort_interruption_points(prj: &mut Project, a: &Args) -> Result<Value, String
     let points = |prj: &Project| openecraft_core::index::Index::build(prj).interruption_points(prj, &key);
     // The order is that of all points of the name: one on a released page would refer to others.
     let mut locked: Vec<u64> = points(prj).iter().map(|l| &prj.pages[l.page]).filter(|p| p.locked).map(|p| p.id).collect();
+    locked.sort_unstable();
     locked.dedup();
     if !locked.is_empty() {
         return Err(openecraft_core::model::released::Refusal::of(prj, locked).refuse());

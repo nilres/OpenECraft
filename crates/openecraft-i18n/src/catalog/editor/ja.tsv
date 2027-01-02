@@ -728,7 +728,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	プラグインのシンボルをプロジェクトライブラリにコピーし、挿入センターで提供します。以降、プロジェクトはプラグインなしで描画します
 Copies to {}	{} へコピーします
 Copper busbar system: click start and end point	銅ブスバーシステム: 始点と終点をクリック
-Copy	コピー
 Copy / cut / paste (devices get new tags)	コピー / 切り取り / 貼り付け (デバイスには新しいタグが付きます)
 Copy as a new machine	新しい機械としてコピー
 Copy as new	新規としてコピー
@@ -907,6 +906,7 @@ Device markers	デバイスマーカー
 Device number	デバイス番号
 Device numbering	デバイスの番号付け
 Device numbering…	デバイスの番号付け…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	これらのデバイスのタグは、後で「デバイスの番号付け…」で付けます。端子、プラグ、PLC カード、機器ボックス、配置した部品には常にタグが付きます。
 Device properties	デバイスのプロパティ
 Device selection	デバイスの選択
 Device tags ({} of {} change)	機器タグ ({} / {} 件を変更)
@@ -927,6 +927,7 @@ Devices placed: {}, no room here for {}	配置した機器: {}、ここに {} �
 Devices to place	配置するデバイス
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	主機能がボックス内にあるデバイスは、ここで設定した識別子を取ります。空のアスペクトはページまたは外側のボックスから継承されます。
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	シンボルのないデバイス：タグ、部品、説明を持つ 1 つまたは連番のデバイスを作成し、後でデバイスペインから配置します
+Devices without a tag too	タグのないデバイスも対象にする
 Devices, connections and terminals: filter, fill, find and replace, CSV	デバイス、接続、端子: フィルター、入力、検索と置換、CSV
 Dew point	露点
 Diameter	直径
@@ -981,7 +982,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	完了したものも表示
 Done.	完了しました。
 Door (front)	扉 (前面)
-Door (inside)	扉 (内側)
 Door NC data (DWG)	扉の NC データ (DWG)
 Door NC data (DXF)	扉の NC データ (DXF)
 Door clearance	扉のクリアランス
@@ -1312,7 +1312,6 @@ Full screen	全画面表示
 Fullest stretch	最大充填区間
 Function properties	機能のプロパティ
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	この列にある、独自の機能テキストを持たない機能の機能テキスト (デバイスリスト、端子図、プラグ図、PLC 図)
-Function texts	機能テキスト
 Function texts of the device…	デバイスの機能テキスト…
 Function texts of {}	{} の機能テキスト
 Function {}	機能 {}
@@ -1346,6 +1345,7 @@ Generator junction box	接続箱
 Generic	汎用
 German zones (DIN 18015-3)	ドイツのゾーン (DIN 18015-3)
 Getting started	はじめに使う
+Give a tag to be numbered later (-K1?)	後で番号を付けるタグを付ける (-K1?)
 Give new ID	新しい ID を付ける
 Give these pages the next free numbers	これらのページに次の空き番号を付ける
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	英字が適合しないデバイスにそのクラスのコードを付けます (すべての機能)。使用済みのタグには次の番号を付けます
@@ -1678,6 +1678,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	3D ビューで
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3D ビューですべての配線ダクトのふたを省略します：中の電線が見えます
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D ビューで PVアレイのモジュールを非表示にします。レール、屋根フック、架台、接地、配線が見えます
 Leave repeated values of the first column blank	最初の列で繰り返される値を空白にする
+Leave the device without a tag	デバイスをタグなしのままにする
 Left / top edge	左 / 上の端
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	変更なし ({}): 場所がない、配線ダクトが横切っている、または取り付けられたものが端の外になります
 Left button	左ボタン
@@ -2108,6 +2109,7 @@ No stations: add one or use the automatic configuration.	ステーションが�
 No string yet: the modules are not connected.	ストリングはまだありません。モジュールは接続されていません。
 No subprojects were taken out of this project.	このプロジェクトから切り出されたサブプロジェクトはありません。
 No symbol found	シンボルが見つかりません
+No tag	タグなし
 No terminal strips: place terminals in a schematic first.	端子台がありません: 最初に回路図に端子を配置してください。
 No user symbols yet. Create one or copy a built-in symbol.	ユーザーシンボルはまだありません。作成するか、組み込みシンボルをコピーしてください。
 No voltage: no source reaches this wire	電圧なし: どの電源もこの電線に達していません
@@ -2181,6 +2183,7 @@ Number of uses	使用数
 Number pins	ピンの番号付け
 Number prefix	番号のプレフィックス
 Number terminals	端子の番号付け
+Number the device	デバイスに番号を付ける
 Number the pages with every generation	生成のたびにページに番号を付ける
 Number the parts	部品に番号を付ける
 Number wires	電線に番号を付ける
@@ -2441,7 +2444,6 @@ Parts store	部品ストア
 Parts with functions: the device gets the part, its first function is placed.	機能付きの部品: デバイスに部品が割り当てられ、最初の機能が配置されます。
 Parts without a device ({})	デバイスのない部品 ({})
 Parts: {}	部品: {}
-Paste	貼り付け
 Paste and keep tags	タグを維持して貼り付け
 Paste pages adapted	ページを調整して貼り付け
 Paste pages adapted…	ページを調整して貼り付け…
@@ -3954,6 +3956,7 @@ Wheel and touch	ホイールとタッチ
 Wheel: zoom · drag: move · click on a room: its floor plan	ホイール：ズーム · ドラッグ：移動 · 部屋をクリック：その平面図
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	ホイール：ズーム · ドラッグ：移動 · 部屋をクリック：平面図 · 敷地境界の頂点をドラッグ
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	ホイール: ズーム · 右クリック: キャンセル · 図形は 0.5 mm、接続ポイントは 4 mm グリッドにスナップ
+When a symbol is placed	シンボルを配置するとき
 When it differs from the page	ページと異なる場合
 Where	位置
 Where it is on its way; drag to put it there by hand	行程上の現在位置。ドラッグすると手動でその位置に移動できます

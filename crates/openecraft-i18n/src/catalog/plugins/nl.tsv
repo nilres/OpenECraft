@@ -81,6 +81,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Toe
 Allowed values separated by commas (empty: any value)	Toegestane waarden, gescheiden door komma's (leeg: elke waarde)
 Also create a bus cable for every connection without cable	Ook een buskabel maken voor elke verbinding zonder kabel
 Also give the daylight autonomy and the hours of sun at every point of the grid	Geef ook de daglichtautonomie en de zonuren in elk punt van het raster
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Ook de apparaten zonder aanduiding er een geven (hun hoofdfuncties op schemapagina's), ook met only_open
 Also give the illuminance at every point of the grid	Geef ook de verlichtingssterkte in elk punt van het raster
 Also properties without a value	Ook eigenschappen zonder waarde
 Also remove entries the project no longer uses	Ook items verwijderen die het project niet meer gebruikt
@@ -1827,6 +1828,7 @@ The standard; empty takes the pin back	De norm; leeg haalt het vastzetten terug
 The straight line of a crossing: vertical or horizontal (default vertical)	De rechte lijn van een kruising: vertical of horizontal (standaard vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbool {} wordt gebruikt door de pagina's {}: na deze wijziging zou geen norm van het project het hebben
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symbool {} van norm {} wordt met het programma meegeleverd: kopieer het naar het project (copy_symbol_to_project), wijzig de kopie en kopieer die naar de norm met as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	De aanduiding van een symbool dat zonder opgegeven aanduiding wordt geplaatst: number (de volgende, standaard), later (-K1?, later te nummeren) of empty (geen; klemmen, stekkers, PLC-kaarten, apparaatboxen en geplaatste artikelen worden toch genummerd)
 The text has no ladder rungs: give rungs	De tekst heeft geen ladderrungen: geef rungs op
 The text height must be at least 0.5 mm	De teksthoogte moet minstens 0,5 mm zijn
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	De tekst die in elke invoer van de weergave is getypt, op naam, bijv. {\"text\": \"K1\"}
@@ -1953,6 +1955,7 @@ Unknown termination: {}	Onbekende afwerking: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Onbekend tekstveld: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable of cable_definition)
 Unknown units: {} (mm, in or fraction)	Onbekende eenheden: {} (mm, in of fraction)
 Unknown usage {}: use used, unused or deprecated	Onbekend gebruik {}: gebruik used, unused of deprecated
+Unknown value for insertion: {} (number, later or empty)	Onbekende waarde voor insertion: {} (number, later of empty)
 Unknown value for per: {} (connection or wire)	Onbekende waarde voor per: {} (connection of wire)
 Unknown vertical anchor: {}	Onbekend verticaal ankerpunt: {}
 Unknown way of opening: {}	Onbekende manier van openen: {}

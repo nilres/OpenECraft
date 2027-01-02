@@ -81,6 +81,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Д�
 Allowed values separated by commas (empty: any value)	Допустимі значення через кому (порожньо: будь-яке значення)
 Also create a bus cable for every connection without cable	Також створити шинний кабель для кожного з’єднання без кабелю
 Also give the daylight autonomy and the hours of sun at every point of the grid	Також вивести автономність за денним світлом і години сонця в кожній точці сітки
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Надати позначення й пристроям, які його не мають (їхнім головним функціям на сторінках схем), також з only_open
 Also give the illuminance at every point of the grid	Також вивести освітленість у кожній точці сітки
 Also properties without a value	Також властивості без значення
 Also remove entries the project no longer uses	Також вилучити записи, які проєкт більше не використовує
@@ -1826,6 +1827,7 @@ The standard; empty takes the pin back	Стандарт; порожньо зні
 The straight line of a crossing: vertical or horizontal (default vertical)	Пряма лінія перехрестя: vertical або horizontal (типово vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Символ {} використовують сторінки {}: після цієї зміни його не мав би жоден стандарт проєкту
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Символ {} стандарту {} постачається з програмою: скопіюйте його до проєкту (copy_symbol_to_project), змініть копію та скопіюйте її до стандарту з as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	Позначення символу, розміщеного без зазначення позначення: number (наступне, типово), later (-K1?, для пізнішої нумерації) або empty (без позначення; клеми, штекери, плати ПЛК, блоки пристроїв і розміщені вироби однаково нумеруються)
 The text has no ladder rungs: give rungs	Текст не має щаблів драбинної схеми: задайте rungs
 The text height must be at least 0.5 mm	Висота тексту має бути щонайменше 0,5 мм
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Текст, введений у кожне поле введення подання, за назвою поля, наприклад {\"text\": \"K1\"}
@@ -1952,6 +1954,7 @@ Unknown termination: {}	Невідоме оконцювання: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Невідоме текстове поле: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable або cable_definition)
 Unknown units: {} (mm, in or fraction)	Невідомі одиниці: {} (mm, in або fraction)
 Unknown usage {}: use used, unused or deprecated	Невідоме використання {}: вкажіть used, unused або deprecated
+Unknown value for insertion: {} (number, later or empty)	Невідоме значення insertion: {} (number, later або empty)
 Unknown value for per: {} (connection or wire)	Невідоме значення per: {} (connection або wire)
 Unknown vertical anchor: {}	Невідома вертикальна прив’язка: {}
 Unknown way of opening: {}	Невідомий спосіб відчинення: {}

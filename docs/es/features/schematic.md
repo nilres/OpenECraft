@@ -1018,6 +1018,12 @@ y *No traducir*); `OEC-%0` representa cada número de una serie. Un texto de la 
 cambios en todos los idiomas, aunque el diccionario tenga una traducción, no se señala como
 pendiente y no se envía a una traducción automática.
 
+*Qué se traduce*, en la misma ventana, activa y desactiva clases enteras de textos, como los
+textos de función, los textos libres o una propiedad que se traduce, y los textos en páginas de
+un tipo, como las páginas de gráficos. Lo que no está marcado queda en el idioma de origen en las
+páginas y en la salida de todos los idiomas, y no se señala como pendiente. Sus traducciones se
+conservan en el diccionario.
+
 Una parte del proyecto se traduce por sus páginas (o una sección de trabajo) en la misma ventana:
 *Vista previa de la traducción* busca los textos pendientes en el diccionario del sistema, pide el
 resto al traductor de un plugin y muestra el resultado; *Aplicar* lo toma como un paso de

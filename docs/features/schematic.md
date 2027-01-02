@@ -923,6 +923,12 @@ are not translated* of the same window (or right-click a line of the dictionary 
 unchanged in every language, even if the dictionary has a translation for it, is not
 reported as missing and is not sent to a machine translation.
 
+*What is translated* in the same window switches whole kinds of texts on and off, such as the
+function texts, the free texts or a property that is translated, and the texts on pages of a
+type, such as the graphics pages. What is not checked stays in the source language on the pages
+and in output of every language, and is not reported as missing. Its translations stay in the
+dictionary.
+
 A part of the project is translated by its pages (or a working section) in the same window:
 *Preview translation* looks the open texts up in the system dictionary, asks the translator of
 a plugin for the rest and shows the result; *Apply* takes it as one undo step. A text used on

@@ -72,7 +72,7 @@ A device has an accessory that its parts do not list as fitting. It may belong t
 A device is drawn with a symbol of a representation type that is not active in this project. Fix: activate the representation type in the project settings, or replace the symbol by one of an active type.	Laite on piirretty sellaisen esitystyypin symbolilla, joka ei ole käytössä tässä projektissa. Korjaus: ota esitystyyppi käyttöön projektiasetuksissa tai korvaa symboli käytössä olevan esitystyypin symbolilla.
 A device name names row {}, which the file lacks	Laitteen nimi viittaa riviin {}, joka puuttuu tiedostosta
 A device needs a tag with a name, such as -K1, to appear in the reports and cross references. Fix: enter the tag in the properties of the symbol.	Laite tarvitsee tunnuksen nimellä, kuten -K1, näkyäkseen raporteissa ja ristiviittauksissa. Korjaus: syötä tunnus symbolin ominaisuuksiin.
-A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Laitteen tai kaapelin tunnuksessa on kysymysmerkki: se liitettiin myöhemmin numeroitavaksi. Korjaus: suorita kysymysmerkillisille tunnuksille laitteiden tai kaapelien numerointi tai anna tunnus käsin.
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Laitteen tai kaapelin tunnuksessa on kysymysmerkki, tai laitteella ei ole tunnusta: se sijoitettiin tai liitettiin myöhemmin numeroitavaksi, eikä mikään raportti luettele laitetta, jolla ei ole tunnusta. Korjaus: suorita niille laitteiden tai kaapelien numerointi tai anna tunnus käsin.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Laite tai lisävaruste on ruuvattu levyyn, mutta sen osa ei ilmoita kiinnitysreikiä, tai laite on ovessa eikä sen osa ilmoita aukkoa. Porauskuvio ja koneiden ohjelmat olettavat silloin kaksi reikää vastakkaisiin kulmiin tai ääriviivan mukaisen aukon (Ø 22.5 mm ohjaus- ja merkinantolaitteille), mikä ei välttämättä sovi. Korjaus: syötä osan kiinnitysreiät tai aukko valmistajan piirustuksesta tai poista kohteen Koneistus käytöstä ja tee ne käsin.
 A device sits on a busbar system it is not made for (another centre distance of the bars, or it does not reach all bars), or the bars join more conductors than they are and make a short circuit. Fix: choose a part or an adapter for the system, move the device, or correct the connections to the bars.	Laite on virtakiskojärjestelmässä, johon sitä ei ole tehty (eri kiskojen keskiväli tai se ei yllä kaikkiin kiskoihin), tai kiskot yhdistävät useampia johtimia kuin kiskoja on ja aiheuttavat oikosulun. Korjaus: valitse järjestelmään sopiva osa tai sovitin, siirrä laitetta tai korjaa kytkennät kiskoihin.
 A device tag must not be empty	Laitetunnus ei saa olla tyhjä
@@ -1837,7 +1837,6 @@ Missing words for a translator (CSV)	Puuttuvat sanat kääntäjälle (CSV)
 Missing words for a translator (Excel)	Puuttuvat sanat kääntäjälle (Excel)
 Missing words with their translations (.csv, .xlsx)	Puuttuvat sanat käännöksineen (.csv, .xlsx)
 Mission time	Käyttöaika
-Model view	Mallinäkymä
 Moisture	Kosteus
 Moment of inertia	Hitausmomentti
 Monitoring and protection	Valvonta ja suojaus
@@ -4671,6 +4670,7 @@ yellow	keltainen
 {} has no MTTFd, B10d, PL or PFHd	Kohteella {} ei ole MTTFd-, B10d-, PL- eikä PFHd-arvoa
 {} has no accessory {}	Kohteella {} ei ole lisävarustetta {}
 {} has no copper bars	Kohteella {} ei ole kuparikiskoja
+{} has no device tag	Kohteella {} ei ole laitetunnusta
 {} has no door or window {}	Kohteessa {} ei ole ovea tai ikkunaa {}
 {} has no expression	Kohteella {} ei ole lauseketta
 {} has no ferrule	Kohteella {} ei ole pääteholkkia

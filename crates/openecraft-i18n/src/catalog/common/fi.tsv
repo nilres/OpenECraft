@@ -199,6 +199,7 @@ Controller	Ohjain
 Cooling	Jäähdytys
 Copper	Kupari
 Copper bars	Kuparikiskot
+Copy	Kopioi
 Core	Johdin
 Cores	Johtimet
 Corner	Kulma
@@ -275,6 +276,7 @@ Documentation	Dokumentaatio
 Documents	Dokumentit
 Done	Valmis
 Door	Ovi
+Door (inside)	Ovi (sisäpuoli)
 Door cutout	Oven aukko
 Download	Lataa
 Download the report as an Excel workbook	Lataa pöytäkirja Excel-työkirjana
@@ -373,6 +375,7 @@ Function definitions	Toimintomäärittelyt
 Function template	Toimintomalli
 Function test	Toimintakoe
 Function text	Toimintoteksti
+Function texts	Toimintotekstit
 Functional safety	Toiminnallinen turvallisuus
 Functions	Toiminnot
 Fuse	Sulake
@@ -577,6 +580,7 @@ Minimum digits of the counter (leading zeros)	Laskurin vähimmäisnumeromäärä
 Missing parameter: {}	Puuttuva parametri: {}
 Missing value for --{}	Puuttuva arvo valitsimelle --{}
 Model import failed: {}	Mallin tuonti epäonnistui: {}
+Model view	Mallinäkymä
 Model view {}	Mallinäkymä {}
 Module	Moduuli
 Modules	Moduulit
@@ -829,6 +833,7 @@ Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Osat (CSV, JSON, BMEcat, EP
 Parts of the project as saved filters, which exports and reports can be limited to	Projektin osiot tallennettuina suodattimina, joihin viennit ja raportit voidaan rajata
 Passed	Hyväksytty
 Password	Salasana
+Paste	Liitä
 Perpendicular	Kohtisuora
 Phase sequence	Vaihejärjestys
 Phases	Vaiheet
