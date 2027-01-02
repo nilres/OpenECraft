@@ -1034,6 +1034,7 @@ Connection point designations	Liitäntäpisteiden merkinnät
 Connection points 1 and 2 are connected inside	Liitäntäpisteet 1 ja 2 on yhdistetty sisäisesti
 Connection points not on the new symbol, their wires stay open: {}	Liitäntäpisteet, joita uudessa symbolissa ei ole; niiden johtimet jäävät avoimiksi: {}
 Connection points shown	Näytetyt liitäntäpisteet
+Connection preview	Yhteyksien esikatselu
 Connection to the project server restored	Yhteys projektipalvelimeen palautui
 Connection to the project server restored. The last save failed: save again.	Yhteys projektipalvelimeen palautui. Viimeisin tallennus epäonnistui: tallenna uudelleen.
 Connection:	Yhteys:
@@ -5603,6 +5604,7 @@ Whether the chosen part is added to the device or replaces one of its parts	Lis�
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Alkavatko sarakkeet alusta jokaisella sivulla vai jatkuvatko ne projektin tai saman rakenteen sivuilla
 Which columns of the file hold the device tag, the ID and the fields, and what happens to devices the file no longer names	Mitkä tiedoston sarakkeet sisältävät laitetunnuksen, tunnisteen ja kentät, ja mitä tapahtuu laitteille, joita tiedosto ei enää mainitse
 Which representation types refer to each other	Mitkä esitystyypit viittaavat toisiinsa
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	Kun laitetta siirretään tai sijoitetaan, ohuet viivat kotelon laitteisiin, joihin se on yhdistetty
 While a route is laid by hand the next stretches run straight at any angle instead of in right angles, otherwise the stretch to the control point selected does	Kun reittiä vedetään käsin, seuraavat osuudet kulkevat suorina missä tahansa kulmassa suorien kulmien sijaan; muuten osuus valittuun ohjauspisteeseen kulkee niin
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Kun työkalu odottaa pistettä: kirjoita se millimetreinä x y peruspisteestä, @dx dy tai @pituus<kulma viimeisestä pisteestä tai !x y sivulla; toimii kuin napsautus
 Who changed what and when: the history of the project folder by author, object, page and revision	Kuka muutti mitä ja milloin: projektikansion historia tekijän, kohteen, sivun ja revision mukaan

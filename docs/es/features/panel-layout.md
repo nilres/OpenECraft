@@ -95,6 +95,10 @@ los muestran.
   accesorios) le da a mano espacio libre en cada lado. Las opciones se mantienen hasta
   *Restablecer*. Los comandos `place_cabinet_device`, `place_part_device`,
   `place_devices_in_row`, `place_accessory` y `place_profile` tienen las mismas opciones.
+- **Vista previa de conexiones.** Con Espacio de montaje › Mostrar › *Vista previa de conexiones*,
+  un dispositivo que se mueve o coloca tiene líneas finas a los dispositivos del armario con los
+  que está conectado, para poder ponerlo cerca de ellos. La vista frontal muestra los de la misma
+  cara, la vista 3D los de todas las caras. Una vista guardada conserva el ajuste.
 - **Punto de agarre y punto de montaje.** Un elemento arrastrado solo o colocado se sujeta por
   uno de sus puntos, el *punto de agarre* (rojo): los bordes y el centro del clip de carril de
   un dispositivo, las esquinas, los centros de los bordes y el centro de su parte trasera, o

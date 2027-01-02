@@ -676,6 +676,7 @@ Connection definition point	Ponto de definição de conexão
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Ponto de definição de conexão: define o número, a cor, a seção transversal e a veia de cabo de uma conexão
 Connection point designations	Designações dos pontos de conexão
 Connection points 1 and 2 are connected inside	Os pontos de conexão 1 e 2 estão interligados internamente
+Connection preview	Pré-visualização de conexões
 Connection:	Conexão:
 Connections ({})	Conexões ({})
 Connections / harness	Conexões / chicote
@@ -3879,6 +3880,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Onde o fio começa e termina: um ponto de conexão dos dados da peça, um gerado a partir do modelo de função ou o centro do dispositivo, se nenhum ponto de conexão corresponder
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Se as colunas recomeçam em cada página ou continuam pelas páginas do projeto ou da mesma estrutura
 Which representation types refer to each other	Quais tipos de representação se referem uns aos outros
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	Enquanto um dispositivo é movido ou posicionado, linhas finas até os dispositivos do painel aos quais está conectado
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Enquanto uma ferramenta espera um ponto: digite-o em mm como x y a partir do ponto base, @dx dy ou @comprimento<ângulo a partir do último ponto, ou !x y na página; atua como um clique
 Who created the project on the project server and when; not the drawing author below	Quem criou o projeto no servidor de projetos e quando; não é o autor do desenho abaixo
 Who deleted an object is shown once the changes are saved	Quem eliminou um objeto é mostrado assim que as alterações são guardadas

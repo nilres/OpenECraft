@@ -98,6 +98,10 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   un espace libre de chaque côté. Les options restent réglées jusqu'à *Réinitialiser*. Les
   commandes `place_cabinet_device`, `place_part_device`, `place_devices_in_row`, `place_accessory` et `place_profile`
   prennent les mêmes options.
+- **Aperçu des liaisons.** Avec Espace de montage › Afficher › *Aperçu des liaisons*, un appareil
+  déplacé ou placé a de fines lignes vers les appareils de l'armoire auxquels il est relié, pour
+  qu'il puisse être mis près d'eux. La vue de face montre ceux de la même face, la vue 3D ceux de
+  toutes les faces. Une vue enregistrée garde le réglage.
 - **Point d'accroche et point de montage.** Un élément glissé seul ou placé est tenu par l'un
   de ses points, le *point d'accroche* (rouge) : les bords et le milieu du clip de rail d'un
   appareil, les coins, les milieux des bords et le milieu de son dos, ou les perçages et les points d'accroche de son

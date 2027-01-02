@@ -676,6 +676,7 @@ Connection definition point	Punct de definire a conexiunii
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Punct de definire a conexiunii: definește numărul, culoarea, secțiunea și firul de cablu al unei conexiuni
 Connection point designations	Denumiri puncte de conexiune
 Connection points 1 and 2 are connected inside	Punctele de conexiune 1 și 2 sunt conectate intern
+Connection preview	Previzualizarea conexiunilor
 Connection:	Conexiune:
 Connections ({})	Conexiuni ({})
 Connections / harness	Conexiuni / cablaj
@@ -3878,6 +3879,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Unde începe și se termină conductorul: un punct de conexiune din datele articolului, unul generat din șablonul de funcție sau centrul dispozitivului dacă niciun punct de conexiune nu corespunde
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Dacă coloanele reîncep pe fiecare pagină sau continuă pe paginile proiectului sau ale aceleiași structuri
 Which representation types refer to each other	Ce tipuri de reprezentare se referă unul la altul
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	Cât timp un dispozitiv este mutat sau plasat, linii subțiri către dispozitivele din dulap cu care este conectat
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Cât timp un instrument așteaptă un punct: tastați-l în mm ca x y de la punctul de bază, @dx dy sau @lungime<unghi de la ultimul punct, ori !x y pe pagină; acționează ca un clic
 Who created the project on the project server and when; not the drawing author below	Cine a creat proiectul pe serverul de proiecte și când; nu autorul desenului de mai jos
 Who deleted an object is shown once the changes are saved	Cine a șters un obiect se afișează după salvarea modificărilor

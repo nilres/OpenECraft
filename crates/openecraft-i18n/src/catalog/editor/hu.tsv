@@ -677,6 +677,7 @@ Connection definition point	Összeköttetés-definíciós pont
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Összeköttetés-definíciós pont: meghatározza egy összeköttetés számát, színét, keresztmetszetét és kábelerét
 Connection point designations	Csatlakozásmegnevezések
 Connection points 1 and 2 are connected inside	Az 1. és 2. csatlakozási pont belül össze van kötve
+Connection preview	Összeköttetések előnézete
 Connection:	Összeköttetés:
 Connections ({})	Összeköttetések ({})
 Connections / harness	Összeköttetések / kábelköteg
@@ -3883,6 +3884,7 @@ Where the structure of the device comes from: aspects equal to the structure aro
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	A vezeték kezdete és vége: az alkatrészadatokból származó csatlakozási pont, a funkciósablonból generált pont, vagy a készülék közepe, ha egyik csatlakozási pont sem egyezik
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Az oszlopok minden oldalon újrakezdődnek-e, vagy folytatódnak a projekt vagy ugyanazon struktúra oldalain
 Which representation types refer to each other	Mely ábrázolástípusok hivatkoznak egymásra
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	Egy készülék mozgatása vagy elhelyezése közben vékony vonalak a szekrény azon készülékeihez, amelyekkel össze van kötve
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Amíg egy eszköz pontra vár: írja be mm-ben x y-ként a bázisponttól, @dx dy vagy @hossz<szög alakban az utolsó ponttól, vagy !x y-ként a lapon; kattintásként hat
 Who created the project on the project server and when; not the drawing author below	Ki és mikor hozta létre a projektet a projektszerveren; nem a lenti rajz szerzője
 Who deleted an object is shown once the changes are saved	Az, hogy ki törölt egy objektumot, a módosítások mentése után látható

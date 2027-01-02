@@ -135,10 +135,11 @@ fn is_zero_mm(v: &f32) -> bool {
 
 impl LayoutView {
     /// The view settings a view keeps, named as the commands of the editor that switch them.
-    pub const SETTINGS: [&'static str; 18] = [
+    pub const SETTINGS: [&'static str; 19] = [
         "layout_wires",
         "layout_duct_fill",
         "layout_network",
+        "layout_connection_preview",
         "layout_heat_map",
         "layout_lineup",
         "layout_door_open",

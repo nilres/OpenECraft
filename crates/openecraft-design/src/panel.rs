@@ -45,6 +45,7 @@ pub mod order;
 pub mod constraints;
 pub mod dimensions;
 pub mod pairs;
+pub mod partners;
 pub mod part_points;
 pub mod placing;
 pub mod poses;

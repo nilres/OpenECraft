@@ -87,6 +87,10 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   on each side by hand. The options stay set until *Reset*. The
   commands `place_cabinet_device`, `place_part_device`, `place_devices_in_row`, `place_accessory` and `place_profile` take
   the same options.
+- **Connection preview.** With Layout space › Show › *Connection preview* a device that is moved
+  or placed has thin lines to the devices in the enclosure it is connected with, so that it can go
+  near them. The front view shows those on the same face, the 3D view those on every face. A saved
+  view keeps the setting.
 - **Handle and mounting point.** An item dragged alone or placed is held by one of its
   points, the *handle* (red): the edges and the middle of the rail clip of a device, the
   corners, edge middles and middle of its back, or the drill holes and handles of its part. `A` takes the next
