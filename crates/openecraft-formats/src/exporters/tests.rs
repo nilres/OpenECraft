@@ -53,13 +53,36 @@ fn exports_say_what_they_lack_and_name_their_language() {
     let an = Analysis::build(&prj);
     let all = builtin();
     let run = |name: &str| (all.iter().find(|e| e.name == name).unwrap().run)(&prj, &an, &Args(&serde_json::Map::new()));
-    for name in ["kbl", "kbl_zip", "harness_json", "harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal", "harness_gltf", "harness_jt"] {
+    for name in ["kbl", "kbl_zip", "harness_json", "harness_gltf", "harness_jt"] {
         assert_eq!(run(name).err().as_deref(), Some("The project has no harnesses"), "{name}");
+    }
+    // The wire machines also take the wires of the panel layout: neither is there.
+    for name in ["harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal"] {
+        assert!(run(name).err().is_some_and(|e| e.starts_with("No single wire is routed in the panel layout")), "{name}");
     }
     let html = run("html").unwrap().text().unwrap();
     assert!(html.starts_with("<!DOCTYPE html><html lang=\"en\">"), "{}", &html[..60]);
     // The wire list opens in spreadsheets with its units intact.
     assert!(run("wire_list").unwrap().text().unwrap().starts_with('\u{feff}'));
+}
+
+#[test]
+fn a_wire_machine_list_takes_the_wires_it_is_asked_for() {
+    let prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let all = builtin();
+    let e = all.iter().find(|e| e.name == "harness_processing").unwrap();
+    let run = |args: serde_json::Value| (e.run)(&prj, &an, &Args(args.as_object().unwrap())).map(|x| x.text().unwrap().lines().count() - 1);
+    let (harness, panel) = (run(serde_json::json!({})).unwrap(), run(serde_json::json!({ "source": "panel" })).unwrap());
+    assert!(harness > 0 && panel > 0);
+    assert_eq!(run(serde_json::json!({ "source": "harness" })), Ok(harness));
+    assert_eq!(run(serde_json::json!({ "source": "all" })), Ok(harness + panel));
+    let name = &prj.layout.enclosures[0].name;
+    assert!(run(serde_json::json!({ "enclosure": name })).unwrap() <= panel);
+    assert_eq!(run(serde_json::json!({ "enclosure": "+NONE" })), Err("No enclosure named +NONE".into()));
+    assert!(run(serde_json::json!({ "source": "panel", "harness": "-WH1" })).unwrap_err().starts_with("A harness goes with"));
+    assert!(run(serde_json::json!({ "source": "all", "enclosure": name })).unwrap_err().starts_with("A harness goes with"));
+    assert!(run(serde_json::json!({ "source": "cable" })).unwrap_err().starts_with("Unknown source cable"));
 }
 
 #[test]
