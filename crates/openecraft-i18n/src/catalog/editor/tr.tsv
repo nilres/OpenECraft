@@ -2140,6 +2140,7 @@ One level up	Bir seviye yukarı
 One row per label	Etiket başına bir satır
 Only a join has separators	Yalnızca join ayırıcı içerir
 Only a project folder (.oecproj) has a project ID	Yalnızca bir proje klasörünün (.oecproj) proje kimliği vardır
+Only describe the page	Yalnızca sayfayı açıklar
 Only devices on the current page	Yalnızca geçerli sayfadaki cihazlar
 Only frames no page uses can be deleted	Yalnızca hiçbir sayfanın kullanmadığı çerçeveler silinebilir
 Only in the project	Yalnızca projede
@@ -3617,6 +3618,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Yerleri, ölçül
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Segmentte birden fazla {} planlanmış cihaz var: birinin etiketini değiştirin
 There are several segments {}: rename one of them	Birden fazla {} segmenti var: birini yeniden adlandırın
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Bu yönler sayfada kalır ve sayfanın cihazları onları devralır, ancak sayfanın tam adı, çapraz referanslar ve sayfa numaraları onları içermez
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Bu seçenekler, hedefte bulunmayan veya karşılanmayan yapılandırıcı koşulları olmadan kopyalandı: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Projenin bu parçaları sembolü belirtiyor. Sembol olmadan türün yerleşik sembolü onun yerini alır:
 These settings are edited in their panes:	Bu ayarlar kendi panellerinde düzenlenir:

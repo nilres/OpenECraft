@@ -2068,6 +2068,7 @@ One level up	Um nível acima
 One row per label	Uma linha por etiqueta
 Only a join has separators	Só um join tem separadores
 Only a project folder (.oecproj) has a project ID	Só uma pasta de projeto (.oecproj) tem um ID de projeto
+Only describe the page	Apenas descrevem a página
 Only devices on the current page	Somente dispositivos na página atual
 Only frames no page uses can be deleted	Somente molduras que nenhuma página usa podem ser excluídas
 Only in the project	Somente no projeto
@@ -3492,6 +3493,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Os seus lugares, 
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Há vários dispositivos planejados {} no segmento: altere a identificação de um deles
 There are several segments {}: rename one of them	Há vários segmentos {}: renomeie um deles
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Esses aspectos permanecem na página e seus dispositivos os herdam, mas o nome completo da página, as referências cruzadas e os números de página os omitem
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Estas opções vieram sem a condição do configurador, que o destino não tem ou não cumpre: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Estas peças do projeto indicam o símbolo. Sem ele, o símbolo integrado do tipo o substitui:
 These settings are edited in their panes:	Essas configurações são editadas em seus painéis:

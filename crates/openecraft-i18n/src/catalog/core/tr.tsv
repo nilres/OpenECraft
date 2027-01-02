@@ -2674,6 +2674,7 @@ Two connection symbols on page {} lie on the same point	Sayfa {} üzerinde iki b
 Two devices of this run would get the tag {}	Bu numaralandırmanın iki cihazı {} etiketini alırdı
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Yan yana iki numara ayırt edilemez: birine genişlik verin, örneğin {number:3}
 Two pages would get the same name	İki sayfa aynı adı alırdı
+Two pages would have the same full name: {}. Rename or renumber them first	İki sayfanın tam adı aynı olurdu: {}. Önce adlarını veya numaralarını değiştirin
 Two points of an escape route lie on each other	Bir kaçış yolunun iki noktası üst üste
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	İki program aynı adı alırdı: {enclosure} veya {enclosure_number} ile {sheet} veya {number} gerekir
 Two-way switch (installation)	Vaviyen anahtar (tesisat)
@@ -2963,6 +2964,7 @@ yellow	sarı
 {} (the files as they were: {})	{} (dosyaların önceki hâli: {})
 {} (unused)	{} (kullanılmıyor)
 {} ({}) is not connected to the equipotential bonding	{} ({}) eş potansiyel kuşaklamaya bağlı değil
+{} and {}	{} ve {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} ve {} klemens dizisi, fiş veya PLC kartıdır ve birleştirilemez
 {} and {} are not selective	{} ve {} seçici değil
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} ve {} için muayene ve test raporunda sonuçlar var; önce birinin sonuçlarını silin

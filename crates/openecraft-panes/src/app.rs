@@ -575,7 +575,7 @@ pub fn view_may_edit(ctx: &egui::Context, rect: egui::Rect) -> bool {
 pub struct ViewCopy {
     /// The generation of the project the copy is.
     generation: Option<u64>,
-    prj: Project,
+    prj: Box<Project>,
 }
 
 impl ViewCopy {
@@ -584,7 +584,7 @@ impl ViewCopy {
         let generation = session.prj.generation();
         if self.generation != Some(generation) {
             openecraft_core::engine::stats::cloned_project();
-            self.prj = Project::clone(&session.prj);
+            *self.prj = Project::clone(&session.prj);
             self.generation = Some(generation);
         }
         &mut self.prj

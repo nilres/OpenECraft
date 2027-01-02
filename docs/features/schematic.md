@@ -217,6 +217,12 @@ of contents (a column per level); page numbers can count per designation, so tha
 it. Commands: `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+**Aspects that only describe a page.** *Only describe the page* in the structure management marks aspects that
+stay on the page and that its devices inherit, but that its full name leaves out: with the location
+marked, page 3 of `=F1+MC` is `=F1/3` in cross references, reports and page numbers. While two pages would
+then have one full name, the change is refused and names them, ten at most. Command:
+`set_structure_aspects --describing`.
+
 ## Live cross references
 
 Contacts show where their coil is (`/3.4`), coils show a

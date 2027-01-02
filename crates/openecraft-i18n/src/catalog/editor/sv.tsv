@@ -2068,6 +2068,7 @@ One level up	En nivå upp
 One row per label	En rad per etikett
 Only a join has separators	Bara en join har avgränsare
 Only a project folder (.oecproj) has a project ID	Bara en projektmapp (.oecproj) har ett projekt-ID
+Only describe the page	Beskriver bara sidan
 Only devices on the current page	Endast apparater på den aktuella sidan
 Only frames no page uses can be deleted	Endast ramar som ingen sida använder kan tas bort
 Only in the project	Endast i projektet
@@ -3492,6 +3493,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Deras platser, m�
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Det finns flera planerade apparater {} i segmentet: ändra beteckningen på en av dem
 There are several segments {}: rename one of them	Det finns flera segment {}: byt namn på ett av dem
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Dessa aspekter stannar på sidan och dess apparater ärver dem, men sidans fullständiga namn, korsreferenser och sidnummer utelämnar dem
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Dessa alternativ kom med utan sitt konfiguratorvillkor, som målet inte har eller inte uppfyller: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Dessa artiklar i projektet anger symbolen. Utan den träder den inbyggda symbolen för slaget in:
 These settings are edited in their panes:	Dessa inställningar redigeras i sina paneler:

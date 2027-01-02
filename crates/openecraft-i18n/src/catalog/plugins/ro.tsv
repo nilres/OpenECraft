@@ -1372,7 +1372,7 @@ Sets how cross references are shown (only the given settings) and shows the sett
 Sets how the terminals of a jumper are bridged	Setează modul în care sunt puntate bornele unei punți
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Stabilește cum se termină capetele de conductor fără terminație aleasă: cu manșoane de capăt sau dezizolate, și cu manșoane duble unde două conductoare împart un punct de conexiune
 Sets property values of an object; an empty value removes it	Setează valorile proprietăților unui obiect; o valoare goală o elimină
-Sets the aspects the pages use	Setează aspectele pe care le folosesc paginile
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	Setează aspectele pe care le folosesc paginile și care dintre ele doar descriu o pagină. Refuzat dacă două pagini ar avea apoi același nume complet
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Stabilește codul pe care îl primesc dispozitivele noi ale unei clase a codului de litere (de ex. releu KF, contactor QA); schema devine cea proprie a proiectului, pornind de la codurile celei alese înainte, iar un șablon de proiect o transmite mai departe
 Sets the collision class of a panel item (empty: automatic)	Setează clasa de coliziune a unui element de tablou (gol: automat)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	Stabilește lumina naturală a terenului pentru calculul iluminatului: iluminarea sub cerul liber și înnorat la care sunt calculate încăperile cu corpurile lor de iluminat și lumina naturală împreună, și iluminarea exterioară pe care o atinge jumătate din orele de zi ale unui an în acel loc. Cu a doua, o încăpere a cărei utilizare cere lumină naturală cere factorul de lumină naturală care dă 300 lx la aceasta; furnizează ambele valori și acest factor de lumină naturală
@@ -1614,6 +1614,7 @@ The number of copies must be between 1 and 100	Numărul de copii trebuie să fie
 The number of cores must be from 1 to 60	Numărul de fire trebuie să fie între 1 și 60
 The number of the first rung of the ladder (default 1)	Numărul primei trepte a scării (implicit 1)
 The ordered standards of the project that library items are looked up in, first match down to General	Standardele ordonate ale proiectului în care sunt căutate elementele de bibliotecă, de la prima potrivire până la General
+The pages do not use the aspect {}	Paginile nu folosesc aspectul {}
 The pages to move (names separated by commas)	Paginile de mutat (nume separate prin virgule)
 The plinth height must not be negative	Înălțimea soclului nu trebuie să fie negativă
 The plot frame {} is in use	Chenarul {} este în uz
@@ -1683,6 +1684,7 @@ Thermal simulation of the mounting plate: air temperatures, hot spot, heat sourc
 Thickest sheet or bar, mm	Cea mai groasă tablă sau bară, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Grosimea pereților exteriori în mm, de la 0 la 2000 (implicit 300): golurile ferestrelor au aceeași adâncime
 This format needs an output file (path)	Acest format necesită un fișier de ieșire (path)
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	Acele aspecte care doar descriu o pagină, separate prin virgule: rămân pe pagină și dispozitivele ei le moștenesc, dar numele complet le omite (gol: toate aspectele denumesc pagina)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Înclinarea modulelor pe un acoperiș plat sau a meselor la sol în grade
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Ora acelui moment pe ceasurile locului, în ore de la miezul nopții (13.5 înseamnă 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Ora pe ceasurile locului, în ore de la miezul nopții (13.5 înseamnă 13:30)

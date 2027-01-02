@@ -99,11 +99,11 @@ impl App {
         if pages.is_empty() {
             return self.notify_error(ctx, tr("Pages of the panel layout and of buildings stay in their project"));
         }
-        let names: Vec<String> = pages.iter().map(|&i| structure::page_full_name(&self.session.prj.pages[i])).collect();
+        let names: Vec<String> = pages.iter().map(|&i| self.session.prj.page_full_name(&self.session.prj.pages[i])).collect();
         let text = names.join("\n");
         ctx.copy_text(text.clone());
         let n = pages.len();
-        self.page_clip = Some(PageClip { text, source: self.session.prj.clone(), pages, folder: project_folder(&self.session) });
+        self.page_clip = Some(Box::new(PageClip { text, source: self.session.prj.clone(), pages, folder: project_folder(&self.session) }));
         self.notify(ctx, super::counted(n, tr("1 page copied"), tr_fmt!("{} pages copied", n)));
     }
 
@@ -203,7 +203,7 @@ impl App {
     fn replace_refused(&self, state: &AdaptPages) -> Option<String> {
         state.preview().pages.iter().filter_map(|p| p.replaces).find_map(|id| {
             let page = self.session.prj.pages.iter().position(|p| p.id == id)?;
-            let kept = || tr_fmt!("Page {} cannot be replaced: working sections keep something on it", structure::page_full_name(&self.session.prj.pages[page]));
+            let kept = || tr_fmt!("Page {} cannot be replaced: working sections keep something on it", self.session.prj.page_full_name(&self.session.prj.pages[page]));
             self.page_kept(page).then(|| self.page_read_only(page).unwrap_or_else(kept))
         })
     }

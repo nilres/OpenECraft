@@ -2662,6 +2662,7 @@ Two connection symbols on page {} lie on the same point	Два символа с
 Two devices of this run would get the tag {}	Два устройства этой нумерации получили бы обозначение {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Два номера рядом нельзя различить: задайте одному ширину, как в {number:3}
 Two pages would get the same name	Два листа получили бы одно и то же имя
+Two pages would have the same full name: {}. Rename or renumber them first	У двух листов было бы одно полное имя: {}. Сначала переименуйте или перенумеруйте их
 Two points of an escape route lie on each other	Две точки эвакуационного пути лежат друг на друге
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Две программы получили бы одно имя: нужно {enclosure} или {enclosure_number}, а также {sheet} или {number}
 Two-way switch (installation)	Проходной выключатель (электроустановочный)
@@ -2950,6 +2951,7 @@ yellow	жёлтый
 {} (the files as they were: {})	{} (файлы в прежнем виде: {})
 {} (unused)	{} (не используется)
 {} ({}) is not connected to the equipotential bonding	{} ({}) не подключён к системе уравнивания потенциалов
+{} and {}	{} и {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} и {} — клеммники, разъёмы или карты ПЛК, их нельзя объединить
 {} and {} are not selective	{} и {} не селективны
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} и {} имеют результаты в протоколе осмотра и испытаний; сначала удалите результаты одного из них

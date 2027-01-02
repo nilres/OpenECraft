@@ -2670,6 +2670,7 @@ Two connection symbols on page {} lie on the same point	Twee verbindingssymbolen
 Two devices of this run would get the tag {}	Twee apparaten van deze nummering zouden de aanduiding {} krijgen
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Twee nummers naast elkaar zijn niet te onderscheiden: geef er één een breedte, zoals in {number:3}
 Two pages would get the same name	Twee pagina's zouden dezelfde naam krijgen
+Two pages would have the same full name: {}. Rename or renumber them first	Twee pagina's zouden dezelfde volledige naam hebben: {}. Hernoem of hernummer ze eerst
 Two points of an escape route lie on each other	Twee punten van een vluchtroute liggen op elkaar
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Twee programma's zouden dezelfde naam krijgen: nodig zijn {enclosure} of {enclosure_number}, en {sheet} of {number}
 Two-way switch (installation)	Wisselschakelaar (installatie)
@@ -2958,6 +2959,7 @@ yellow	geel
 {} (the files as they were: {})	{} (de bestanden zoals ze waren: {})
 {} (unused)	{} (ongebruikt)
 {} ({}) is not connected to the equipotential bonding	{} ({}) is niet aangesloten op de potentiaalvereffening
+{} and {}	{} en {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} en {} zijn beide een klemmenstrook, stekker of PLC-kaart en kunnen niet worden samengevoegd
 {} and {} are not selective	{} en {} zijn niet selectief
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} en {} hebben beide resultaten in het inspectie- en testrapport; wis eerst die van een van beide

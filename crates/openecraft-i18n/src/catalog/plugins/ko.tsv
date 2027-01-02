@@ -1353,7 +1353,7 @@ Sets how cross references are shown (only the given settings) and shows the sett
 Sets how the terminals of a jumper are bridged	점퍼의 단자를 연결하는 방식을 설정합니다
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	마감을 선택하지 않은 전선 끝의 처리를 설정합니다: 페룰 또는 피복만 벗김, 두 전선이 연결 지점을 공유하는 곳에는 이중 페룰
 Sets property values of an object; an empty value removes it	개체의 속성 값을 설정합니다. 값이 비어 있으면 제거됩니다
-Sets the aspects the pages use	페이지에 사용할 측면을 설정합니다
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	페이지에 사용할 측면과 그중 페이지를 설명만 하는 측면을 설정합니다. 그 결과 두 페이지의 전체 이름이 같아지면 거부됩니다
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	문자 코드 클래스의 새 장치가 받는 코드를 설정합니다(예: 릴레이 KF, 접촉기 QA). 스키마는 이전에 선택한 스키마의 코드에서 시작하는 프로젝트 고유의 스키마가 되며, 프로젝트 템플릿이 이를 전달합니다
 Sets the collision class of a panel item (empty: automatic)	패널 항목의 충돌 클래스를 설정합니다(비워 두면 자동)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	조명 계산을 위한 부지의 주광을 설정합니다: 조명기구와 주광을 함께 방을 계산하는 탁 트인 흐린 하늘 아래의 조도, 그리고 그 장소에서 한 해 주광 시간의 절반이 도달하는 바깥 조도. 두 번째 값이 있으면 주광을 요구하는 용도의 방은 그 조도에서 300 lx를 주는 주광률을 요구합니다. 두 값과 그 주광률을 제공합니다
@@ -1592,6 +1592,7 @@ The number of copies must be between 1 and 100	복사본 수는 1에서 100 사�
 The number of cores must be from 1 to 60	심선 수는 1에서 60 사이여야 합니다
 The number of the first rung of the ladder (default 1)	래더의 첫 번째 가로줄 번호(기본값 1)
 The ordered standards of the project that library items are looked up in, first match down to General	라이브러리 항목을 찾는 프로젝트의 순서 있는 표준. 첫 일치부터 General까지
+The pages do not use the aspect {}	페이지에서 측면 {}을(를) 사용하지 않습니다
 The pages to move (names separated by commas)	이동할 페이지(이름을 쉼표로 구분)
 The plinth height must not be negative	받침대 높이는 음수일 수 없습니다
 The plot frame {} is in use	플롯 프레임 {}이(가) 사용 중입니다
@@ -1658,6 +1659,7 @@ Thermal simulation of the mounting plate: air temperatures, hot spot, heat sourc
 Thickest sheet or bar, mm	최대 판금 또는 바 두께(mm)
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	외벽의 두께(mm), 0~2000 (기본값 300): 창문의 개구부도 그만큼 깊습니다
 This format needs an output file (path)	이 형식에는 출력 파일(path)이 필요합니다
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	페이지를 설명만 하는 측면, 쉼표로 구분: 페이지에 남고 그 장치가 상속하지만 전체 이름에는 포함되지 않습니다(비워 두면 모든 측면이 페이지 이름에 쓰임)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	평지붕 모듈 또는 지상형 가대의 기울기 (도)
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	그 시점 그 장소 시계의 시각, 자정부터의 시간 (13.5는 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	그 장소 시계의 시각, 자정부터의 시간 (13.5는 13:30)

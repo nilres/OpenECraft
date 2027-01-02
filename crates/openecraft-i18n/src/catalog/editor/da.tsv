@@ -2068,6 +2068,7 @@ One level up	Ét niveau op
 One row per label	Én række pr. mærkat
 Only a join has separators	Kun en join har skilletegn
 Only a project folder (.oecproj) has a project ID	Kun en projektmappe (.oecproj) har et projekt-ID
+Only describe the page	Beskriver kun siden
 Only devices on the current page	Kun enheder på den aktuelle side
 Only frames no page uses can be deleted	Kun rammer, som ingen side bruger, kan slettes
 Only in the project	Kun i projektet
@@ -3492,6 +3493,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Deres placeringer
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Der er flere planlagte enheder {} i segmentet: ændr mærkningen af en af dem
 There are several segments {}: rename one of them	Der er flere segmenter {}: omdøb et af dem
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Disse aspekter bliver på siden, og dens enheder arver dem, men sidens fulde navn, krydsreferencer og sidenumre udelader dem
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Disse indstillinger kom med uden deres konfiguratorbetingelse, som målet ikke har eller ikke opfylder: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Disse artikler i projektet angiver symbolet. Uden det træder det indbyggede symbol for arten i stedet:
 These settings are edited in their panes:	Disse indstillinger redigeres i deres paneler:

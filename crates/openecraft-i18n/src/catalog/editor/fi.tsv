@@ -3003,6 +3003,7 @@ Only a join has separators	Vain joinilla on erottimia
 Only a project folder (.oecproj) has a project ID	Vain projektikansiolla (.oecproj) on projektitunnus
 Only a project folder keeps a history of its changes	Vain projektikansio säilyttää muutoshistoriansa
 Only a project saved in a project folder on this computer can be reorganised	Vain tälle tietokoneelle projektikansioon tallennetun projektin voi järjestellä uudelleen
+Only describe the page	Vain kuvaavat sivua
 Only devices on the current page	Vain nykyisen sivun laitteet
 Only frames no page uses can be deleted	Vain kehykset, joita mikään sivu ei käytä, voi poistaa
 Only in the project	Vain projektissa
@@ -5131,6 +5132,7 @@ There is no project folder and no split project in it. The folder stays as it is
 There is nothing to apply	Ei ole mitään käyttöönotettavaa
 There is nothing to import	Ei ole mitään tuotavaa
 There is nothing to save	Ei ole mitään tallennettavaa
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Nämä aspektit säilyvät sivulla ja sen laitteet perivät ne, mutta sivun koko nimi, ristiviittaukset ja sivunumerot jättävät ne pois
 These files are not merged here. Resolve them with git (git add), then refresh the pane:	Näitä tiedostoja ei yhdistetä täällä. Ratkaise ne gitillä (git add) ja päivitä sitten ruutu:
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Nämä vaihtoehdot kopioitiin ilman konfiguraattorin ehtoa, jota kohteessa ei ole tai joka ei siellä täyty: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Nämä projektin osat nimeävät symbolin. Ilman sitä käytetään lajin sisäänrakennettua symbolia:

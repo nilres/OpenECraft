@@ -1374,7 +1374,7 @@ Sets how cross references are shown (only the given settings) and shows the sett
 Sets how the terminals of a jumper are bridged	Ustawia sposób zmostkowania zacisków mostka
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Określa zakończenie końców przewodów bez wybranego zakończenia: z tulejkami lub gołe, oraz z tulejkami podwójnymi tam, gdzie dwa przewody dzielą punkt połączenia
 Sets property values of an object; an empty value removes it	Ustawia wartości właściwości obiektu; pusta wartość ją usuwa
-Sets the aspects the pages use	Ustawia aspekty używane przez strony
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	Ustawia aspekty używane przez strony i te z nich, które tylko opisują stronę. Odrzucane, jeśli dwie strony miałyby potem tę samą pełną nazwę
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Ustawia kod, który otrzymują nowe urządzenia klasy kodu literowego (np. przekaźnik KF, stycznik QA); system staje się własnym systemem projektu, zaczynając od kodów wybranego wcześniej, a szablon projektu przekazuje go dalej
 Sets the collision class of a panel item (empty: automatic)	Ustawia klasę kolizji elementu zabudowy (puste: automatycznie)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	Ustawia światło dzienne działki dla obliczeń oświetlenia: natężenie oświetlenia pod otwartym, pochmurnym niebem, przy którym pomieszczenia są obliczane z ich oprawami i światłem dziennym razem, oraz natężenie oświetlenia na zewnątrz, które w tym miejscu osiąga połowa godzin dziennych w roku. Przy drugim pomieszczenie, którego przeznaczenie wymaga światła dziennego, wymaga współczynnika światła dziennego, który daje przy nim 300 lx; podaje obie wartości i ten współczynnik światła dziennego
@@ -1616,6 +1616,7 @@ The number of copies must be between 1 and 100	Liczba kopii musi wynosić od 1 d
 The number of cores must be from 1 to 60	Liczba żył musi wynosić od 1 do 60
 The number of the first rung of the ladder (default 1)	Numer pierwszego szczebla drabinki (domyślnie 1)
 The ordered standards of the project that library items are looked up in, first match down to General	Uporządkowane normy projektu, w których szuka się elementów biblioteki, od pierwszego trafienia aż do General
+The pages do not use the aspect {}	Strony nie używają aspektu {}
 The pages to move (names separated by commas)	Strony do przeniesienia (nazwy oddzielone przecinkami)
 The plinth height must not be negative	Wysokość cokołu nie może być ujemna
 The plot frame {} is in use	Ramka rysunku {} jest używana
@@ -1685,6 +1686,7 @@ Thermal simulation of the mounting plate: air temperatures, hot spot, heat sourc
 Thickest sheet or bar, mm	Najgrubsza blacha lub szyna, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Grubość ścian zewnętrznych w mm, od 0 do 2000 (domyślnie 300): tak głębokie są otwory okien
 This format needs an output file (path)	Ten format wymaga pliku wyjściowego (path)
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	Te z aspektów, które tylko opisują stronę, oddzielone przecinkami: pozostają na stronie i dziedziczą je jej urządzenia, ale pełna nazwa je pomija (puste: wszystkie aspekty nazywają stronę)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Nachylenie modułów na dachu płaskim lub stołów pola naziemnego w stopniach
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Godzina tego momentu na zegarach miejsca, w godzinach od północy (13.5 to 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Godzina na zegarach miejsca, w godzinach od północy (13.5 to 13:30)

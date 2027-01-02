@@ -1372,7 +1372,7 @@ Sets how cross references are shown (only the given settings) and shows the sett
 Sets how the terminals of a jumper are bridged	Задає спосіб з’єднання клем перемички
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Задає оконцювання кінців проводів без вибраного оконцювання: з наконечниками або без них, і з подвійними наконечниками там, де два проводи підключені до однієї точки
 Sets property values of an object; an empty value removes it	Задає значення властивостей об’єкта; порожнє значення вилучає його
-Sets the aspects the pages use	Задає аспекти, які використовують сторінки
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	Задає аспекти, які використовують сторінки, і ті з них, що лише описують сторінку. Відхиляється, якщо після цього дві сторінки мали б однакову повну назву
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Задає код, який отримують нові пристрої класу літерного коду (напр. реле KF, контактор QA); система стає власною системою проєкту, починаючи з кодів обраної раніше, і шаблон проєкту передає її далі
 Sets the collision class of a panel item (empty: automatic)	Задає клас колізій елемента компонування (порожньо: автоматично)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	Задає денне світло ділянки для розрахунку освітлення: освітленість під відкритим похмурим небом, за якої приміщення розраховуються зі своїми світильниками та денним світлом разом, і зовнішню освітленість, яку досягає половина світлових годин року в цьому місці. З другою приміщення, призначення якого вимагає денного світла, вимагає коефіцієнта денного світла, що дає при ній 300 lx; виводить обидва значення та цей коефіцієнт денного світла
@@ -1614,6 +1614,7 @@ The number of copies must be between 1 and 100	Кількість копій м�
 The number of cores must be from 1 to 60	Кількість жил має бути від 1 до 60
 The number of the first rung of the ladder (default 1)	Номер першого щабля драбини (за замовчуванням 1)
 The ordered standards of the project that library items are looked up in, first match down to General	Упорядковані стандарти проєкту, в яких шукаються елементи бібліотеки, від першого збігу до General
+The pages do not use the aspect {}	Сторінки не використовують аспект {}
 The pages to move (names separated by commas)	Сторінки для переміщення (імена через кому)
 The plinth height must not be negative	Висота цоколя не може бути від'ємною
 The plot frame {} is in use	Рамка аркуша {} використовується
@@ -1683,6 +1684,7 @@ Thermal simulation of the mounting plate: air temperatures, hot spot, heat sourc
 Thickest sheet or bar, mm	Найбільша товщина листа або шини, мм
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Товщина зовнішніх стін у mm, від 0 до 2000 (типово 300): отвори вікон мають таку глибину
 This format needs an output file (path)	Цей формат потребує вихідного файлу (path)
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	Ті з аспектів, що лише описують сторінку, через кому: вони залишаються на сторінці, і її пристрої їх успадковують, але повна назва їх пропускає (порожньо: сторінку називають усі аспекти)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Нахил модулів на плоскому даху або столів наземного поля в градусах
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Час цього моменту за годинниками місця, години від опівночі (13.5 — це 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Час за годинниками місця, години від опівночі (13.5 — це 13:30)

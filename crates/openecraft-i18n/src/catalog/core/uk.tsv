@@ -2661,6 +2661,7 @@ Two connection symbols on page {} lie on the same point	Два символи з
 Two devices of this run would get the tag {}	Два пристрої цієї нумерації отримали б позначення {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Два номери поруч не можна розрізнити: задайте одному ширину, як у {number:3}
 Two pages would get the same name	Дві сторінки отримали б однакове ім'я
+Two pages would have the same full name: {}. Rename or renumber them first	Дві сторінки мали б однакову повну назву: {}. Спершу перейменуйте або перенумеруйте їх
 Two points of an escape route lie on each other	Дві точки евакуаційного шляху збігаються
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Дві програми отримали б однакову назву: потрібно {enclosure} або {enclosure_number}, а також {sheet} або {number}
 Two-way switch (installation)	Прохідний вимикач (електроустановка)
@@ -2949,6 +2950,7 @@ yellow	жовтий
 {} (the files as they were: {})	{} (файли в попередньому вигляді: {})
 {} (unused)	{} (не використовується)
 {} ({}) is not connected to the equipotential bonding	{} ({}) не підключено до системи вирівнювання потенціалів
+{} and {}	{} і {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} і {} — клемники, роз'єми або карти ПЛК, їх не можна об'єднати
 {} and {} are not selective	{} і {} не селективні
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} і {} мають результати в протоколі огляду та випробувань; спочатку видаліть результати одного з них

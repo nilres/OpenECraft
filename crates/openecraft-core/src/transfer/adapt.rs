@@ -115,8 +115,8 @@ pub fn preview(from: &Project, chosen: &[usize], to: &Project, at: usize, folder
     let page = |(id, &i): (&u64, &usize)| {
         let page = trial.pages.iter().find(|p| p.id == *id)?;
         Some(PreviewPage {
-            from: crate::structure::page_full_name(&from.pages[i]),
-            to: crate::structure::page_full_name(page),
+            from: from.page_full_name(&from.pages[i]),
+            to: trial.page_full_name(page),
             name: page.name.clone(),
             replaces: before.contains(id).then_some(*id),
         })
@@ -153,7 +153,7 @@ impl Plan {
             let mut page = outline(&from.pages[i]);
             plan.change(n, &mut page);
             let name = plan.name_of(n).map_or_else(|| format!("{section}{}", crate::sections::local_name(from, i)), String::from);
-            let Some(old) = crate::structure::taken_by(to, None, &name, &crate::structure::page_designation(&page)) else { continue };
+            let Some(old) = crate::structure::taken_by(to, None, &name, &to.page_designation(&page)) else { continue };
             let id = to.pages[old].id;
             let itself = within && chosen.iter().any(|&c| from.pages[c].id == id);
             if !itself && !plan.replaces.contains(&Some(id)) {
@@ -191,7 +191,7 @@ impl Plan {
     pub(super) fn name(&self, n: usize, local: &str, to: &Project, at: usize, old: Option<&Page>, page: &mut Page) -> Result<bool, String> {
         let (name, number) = match (old, self.name_of(n)) {
             (Some(old), _) => (old.name.clone(), false),
-            (None, Some(name)) => (crate::structure::page_name::check(to, None, name, &crate::structure::page_designation(page))?, false),
+            (None, Some(name)) => (crate::structure::page_name::check(to, None, name, &to.page_designation(page))?, false),
             (None, None) => page_name(to, at, if self.adapt.automatic_names { "" } else { local }, page),
         };
         page.name = name;

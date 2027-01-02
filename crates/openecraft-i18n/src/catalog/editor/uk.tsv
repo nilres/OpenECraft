@@ -2067,6 +2067,7 @@ One level up	На рівень вище
 One row per label	Один рядок на кожну мітку
 Only a join has separators	Роздільники є лише в join
 Only a project folder (.oecproj) has a project ID	ID проєкту має лише папка проєкту (.oecproj)
+Only describe the page	Лише описують сторінку
 Only devices on the current page	Лише пристрої на поточній сторінці
 Only frames no page uses can be deleted	Видаляти можна лише рамки, які не використовує жодна сторінка
 Only in the project	Лише в проєкті
@@ -3491,6 +3492,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Їхні місц
 Theme	Тема
 There are several planned devices {} in the segment: change the tag of one of them	У сегменті кілька запланованих пристроїв {}: змініть позначення одного з них
 There are several segments {}: rename one of them	Є кілька сегментів {}: перейменуйте один із них
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Ці аспекти залишаються на сторінці, і її пристрої їх успадковують, але повна назва сторінки, перехресні посилання та номери сторінок їх пропускають
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Ці опції скопійовано без умови конфігуратора, якої в цілі немає або яка там не виконується: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Ці вироби проєкту вказують цей символ. Без нього його замінить вбудований символ цього виду:
 These settings are edited in their panes:	Ці параметри змінюються в їхніх панелях:

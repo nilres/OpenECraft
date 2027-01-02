@@ -2068,6 +2068,7 @@ One level up	Un nivel mai sus
 One row per label	Un rând per etichetă
 Only a join has separators	Doar un join are separatori
 Only a project folder (.oecproj) has a project ID	Doar un dosar de proiect (.oecproj) are un ID de proiect
+Only describe the page	Doar descriu pagina
 Only devices on the current page	Numai dispozitivele de pe pagina curentă
 Only frames no page uses can be deleted	Pot fi șterse doar chenarele pe care nu le folosește nicio pagină
 Only in the project	Numai în proiect
@@ -3491,6 +3492,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Locurile, dimensi
 Theme	Temă
 There are several planned devices {} in the segment: change the tag of one of them	În segment există mai multe dispozitive planificate {}: schimbați marcajul unuia dintre ele
 There are several segments {}: rename one of them	Există mai multe segmente {}: redenumiți unul dintre ele
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Aceste aspecte rămân pe pagină și dispozitivele ei le moștenesc, dar numele complet al paginii, referințele încrucișate și numerele de pagină le omit
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Aceste opțiuni au fost copiate fără condiția lor de configurator, pe care ținta nu o are sau nu o îndeplinește: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Aceste articole ale proiectului indică simbolul. Fără el, simbolul încorporat al tipului îi ia locul:
 These settings are edited in their panes:	Aceste setări se editează în panourile lor:

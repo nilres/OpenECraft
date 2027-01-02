@@ -349,7 +349,7 @@ impl PageTree<'_> {
             TITLED.with(|n| n.set(n.get() + 1));
             openecraft_view::object_title(self.prj, &view.def, &openecraft_core::properties::Object::Page(pg.id), false)
         } else {
-            let name = if PageList::of(&view.def).by_tree { pg.name.clone() } else { structure::page_full_name(pg) };
+            let name = if PageList::of(&view.def).by_tree { pg.name.clone() } else { self.prj.page_full_name(pg) };
             format!("{name}   {}", pg.description)
         };
         text.append(&title, 0.0, style.clone());

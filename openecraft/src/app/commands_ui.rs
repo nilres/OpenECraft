@@ -504,7 +504,7 @@ impl App {
     /// Draws a function once more as the canvas asks (Place in another representation), through the command
     /// `place_function`, so that its refusals and its plugin apply as on the command line.
     pub(super) fn place_function(&mut self, ctx: &egui::Context, req: crate::editor::PlaceFunction) {
-        let Some(page) = self.session.prj.pages.get(req.page).map(openecraft_core::structure::page_full_name) else { return };
+        let Some(page) = self.session.prj.pages.get(req.page).map(|pg| self.session.prj.page_full_name(pg)) else { return };
         if let Some(user) = self.function_held_by(&req) {
             return self.notify_error(ctx, tr_fmt!("Locked by {} on the project server – read only", user));
         }

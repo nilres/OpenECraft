@@ -2,7 +2,7 @@
 //! descriptions and device tags of the copies beside those of the source.
 
 use super::*;
-use openecraft_core::structure::{self, Aspect, Dt, PAGE_ASPECTS};
+use openecraft_core::structure::{Aspect, Dt, PAGE_ASPECTS};
 use openecraft_core::transfer::{self, Adapt, Folders, PageAdapt, Preview};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -196,7 +196,7 @@ impl AdaptPages {
             ui.end_row();
         }
         for (n, row) in self.rows.iter_mut().enumerate() {
-            ui.monospace(structure::page_full_name(&self.source.pages[self.chosen[n]]));
+            ui.monospace(self.source.page_full_name(&self.source.pages[self.chosen[n]]));
             for a in &self.aspects {
                 cell(ui, row.structure.get_mut(*a), 90.0, "");
             }

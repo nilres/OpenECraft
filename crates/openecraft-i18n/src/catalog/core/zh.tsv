@@ -2530,6 +2530,7 @@ Two connection symbols on page {} lie on the same point	第 {} 页上有两个�
 Two devices of this run would get the tag {}	此次编号中有两个设备会得到标识符 {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	两个相邻的编号无法区分：请为其中一个指定宽度，如 {number:3}
 Two pages would get the same name	两页将得到相同的名称
+Two pages would have the same full name: {}. Rename or renumber them first	两个页会有相同的全名：{}。请先重命名或重新编号
 Two points of an escape route lie on each other	疏散路线的两个点重合
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	两个程序会得到相同的名称：需要 {enclosure} 或 {enclosure_number}，以及 {sheet} 或 {number}
 Two-way switch (installation)	双控开关（建筑安装）
@@ -2814,6 +2815,7 @@ yellow	黄色
 {} (the files as they were: {})	{}(原来的文件:{})
 {} (unused)	{}（未使用）
 {} ({}) is not connected to the equipotential bonding	{} ({}) 未连接到等电位联结
+{} and {}	{} 和 {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} 和 {} 都是端子排、插头或 PLC 卡，不能合并
 {} and {} are not selective	{} 和 {} 不具有选择性
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} 和 {} 在检验和测试报告中都有结果；请先删除其中一个的结果

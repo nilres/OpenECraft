@@ -2664,6 +2664,7 @@ Two connection symbols on page {} lie on the same point	Dva symboly spojení na 
 Two devices of this run would get the tag {}	Dva přístroje tohoto číslování by dostaly označení {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Dvě čísla vedle sebe nelze rozlišit: zadejte jednomu šířku, jako v {number:3}
 Two pages would get the same name	Dvě stránky by dostaly stejný název
+Two pages would have the same full name: {}. Rename or renumber them first	Dvě stránky by měly stejný úplný název: {}. Nejprve je přejmenujte nebo přečíslujte
 Two points of an escape route lie on each other	Dva body únikové cesty leží na sobě
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Dva programy by měly stejný název: je třeba {enclosure} nebo {enclosure_number} a {sheet} nebo {number}
 Two-way switch (installation)	Střídavý přepínač (instalace)
@@ -2952,6 +2953,7 @@ yellow	žlutá
 {} (the files as they were: {})	{} (původní soubory: {})
 {} (unused)	{} (nepoužito)
 {} ({}) is not connected to the equipotential bonding	{} ({}) není připojeno k ochrannému pospojování
+{} and {}	{} a {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} a {} jsou svorkovnice, konektor nebo karta PLC a nelze je sloučit
 {} and {} are not selective	{} a {} nejsou selektivní
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} a {} mají výsledky v revizní zprávě; nejprve vymažte výsledky jednoho z nich

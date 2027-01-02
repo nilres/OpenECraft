@@ -11,7 +11,7 @@ use openecraft_core::model::{ConnectionEnd, PinLabel};
 use openecraft_core::netlist::{pin_designation, PinRef};
 use openecraft_core::parts::PartsDb;
 use openecraft_core::symbols::{Anchor, Func};
-use openecraft_core::{ops, placements, potentials, properties, structure, wirenum};
+use openecraft_core::{ops, placements, potentials, properties, wirenum};
 use openecraft_ui::ui_kit;
 use openecraft_ui::row_menu::{self, Offered};
 use super::remote_ui::PageLimits;
@@ -399,7 +399,7 @@ impl PropertiesState<'_> {
         }
         if sel.is_empty() {
             let pg = &self.session.prj.pages[pi];
-            let page_name = structure::page_full_name(pg);
+            let page_name = self.session.prj.page_full_name(pg);
             let page_kind = pg.kind.label();
             let mut description = pg.description.clone();
             let mut open_page_props = false;
@@ -693,7 +693,7 @@ impl PropertiesState<'_> {
             };
             return;
         };
-        let name = structure::page_full_name(&self.session.prj.pages[page]);
+        let name = self.session.prj.page_full_name(&self.session.prj.pages[page]);
         if ui.link(tr_fmt!("Further placement of the function on page {}", name)).on_hover_text(tr("Its label, function text and properties are those of the function; editing them here changes the function.")).clicked() {
             self.asked.jump = Some((page, function));
         }

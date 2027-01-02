@@ -384,7 +384,7 @@ fn section_json(prj: &Project, id: u64) -> Value {
 fn sort_pages(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
     let changed = ctx.edit(|p| Ok(openecraft_core::page_tree::sort_pages(p)))?;
     let prj = ctx.project();
-    Ok(json!({ "changed": changed, "pages": prj.pages.iter().map(structure::page_full_name).collect::<Vec<_>>() }))
+    Ok(json!({ "changed": changed, "pages": prj.pages.iter().map(|pg| prj.page_full_name(pg)).collect::<Vec<_>>() }))
 }
 
 fn list_sections(prj: &Project, _: &Args) -> Result<Value, String> {
@@ -477,7 +477,7 @@ fn list_pages(prj: &Project, a: &Args) -> Result<Value, String> {
         None => None,
     };
     let pages = prj.pages.iter().enumerate().filter(|(_, pg)| area.is_none_or(|w| w.shows_page(pg))).map(|(i, pg)| {
-        let mut v = page_json(pg);
+        let mut v = page_json(prj, pg);
         v["section"] = sections::full_number(prj, sections::of_page(prj, i)).into();
         v["symbols"] = pg.symbols.len().into();
         v["wires"] = pg.wires.len().into();
@@ -492,7 +492,7 @@ fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
     let pg = &prj.pages[pi];
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
     let numbers = openecraft_core::wirenum::wire_numbers(prj, &open, Some(pi));
-    let mut v = page_json(pg);
+    let mut v = page_json(prj, pg);
     let symbols = prj.symbol_table();
     v["symbols"] = pg
         .symbols
@@ -1023,7 +1023,7 @@ fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let id = ctx.project().pages[i].id;
     if let Some(name) = a.str("name") {
         let prj = ctx.project();
-        let name = structure::page_name::check(prj, Some(i), name, &structure::page_designation(&prj.pages[i]))?;
+        let name = structure::page_name::check(prj, Some(i), name, &prj.page_designation(&prj.pages[i]))?;
         ctx.set(id, PropRef::PageName, Prop::Text(name))?;
     }
     if let Some(d) = a.str("description") {
@@ -1143,7 +1143,7 @@ fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         (None, None) => {}
     }
     let prj = ctx.project();
-    let mut v = page_json(&prj.pages[i]);
+    let mut v = page_json(prj, &prj.pages[i]);
     v["section"] = sections::full_number(prj, sections::of_page(prj, i)).into();
     Ok(v)
 }
@@ -1245,7 +1245,7 @@ fn renumber_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         return Err(openecraft_core::model::released::Refusal::of(prj, [id]).refuse());
     }
     let name = openecraft_core::sections::next_name_like(prj, i);
-    let name = structure::page_name::check(prj, Some(i), &name, &structure::page_designation(&prj.pages[i]))?;
+    let name = structure::page_name::check(prj, Some(i), &name, &prj.page_designation(&prj.pages[i]))?;
     let before = prj.pages[i].name.clone();
     ctx.set(id, PropRef::PageName, Prop::Text(name.clone()))?;
     Ok(json!({ "id": id, "before": before, "page": name }))
@@ -1302,7 +1302,7 @@ fn move_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let m = ops::PageMove { pages, to, devices: a.value("devices").and_then(Value::as_bool).unwrap_or(true), renumber: a.flag("renumber") };
     let moved = ctx.edit(|p| ops::move_pages(p, &m))?;
     let prj = ctx.project();
-    let names: Vec<String> = m.pages.iter().map(|&i| structure::page_full_name(&prj.pages[i])).collect();
+    let names: Vec<String> = m.pages.iter().map(|&i| prj.page_full_name(&prj.pages[i])).collect();
     let renumbered: Vec<Value> = moved.renumbered.iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();
     Ok(json!({ "pages": names, "renumbered": renumbered, "devices_kept": moved.kept }))
 }
@@ -1317,7 +1317,7 @@ fn duplicate_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let adapt = adapt::adapt_of(prj, &pages, a, Default::default())?;
     let r = ctx.edit(|p| openecraft_core::transfer::duplicate_pages_adapted(p, &pages, at, &adapt))?;
     let prj = ctx.project();
-    let names: Vec<String> = r.pages.iter().filter_map(|id| prj.pages.iter().find(|pg| pg.id == *id)).map(structure::page_full_name).collect();
+    let names: Vec<String> = r.pages.iter().filter_map(|id| prj.pages.iter().find(|pg| pg.id == *id)).map(|pg| prj.page_full_name(pg)).collect();
     let renamed: Vec<Value> = r.renamed.iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();
     Ok(json!({ "pages": names, "renamed": renamed }))
 }
