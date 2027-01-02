@@ -78,6 +78,21 @@ fn the_new_terminals_take_the_side_of_the_cable() {
     assert!(b.internal.is_empty() && b.external.starts_with("-X1:2"), "{b:?}");
 }
 
+/// A cable on the external side of a terminal with swapped sides is on that side of the new ones too.
+#[test]
+fn a_drawn_terminal_with_swapped_sides_gives_the_side_the_cable_has() {
+    let mut prj = two_strips("1 2", 1);
+    let id = strips::terminals(&prj, "-X1")[0].id;
+    strips::swap_sides(&mut prj, "-X1", &[id]).unwrap();
+    run(&mut prj);
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let rows = strips::rows(&prj, "-X1", &nl, &open);
+    assert_eq!(rows.len(), 2);
+    for (row, to) in rows.iter().zip(["-X2:1", "-X2:2"]) {
+        assert!(row.internal.is_empty() && row.external.starts_with(to), "{row:?}");
+    }
+}
+
 #[test]
 fn a_shield_core_stays_free_and_is_named() {
     let mut prj = two_strips("1 2 SH", 1);

@@ -57,7 +57,8 @@ pub fn plan(prj: &Project, conns: &[Connection], tag: &str) -> Result<Plan, Stri
     if strips[0] == strips[1] {
         return Err(tr_fmt!("{}: both ends are on the strip {}", tag, strips[0]));
     }
-    let below = |at: PinRef| prj.symbol(&symbol(at).sym).is_some_and(|d| d.side_pins(true).contains(&at.pin));
+    // The new terminals have their sides as the strip says: where the drawn one is swapped, they take the other side.
+    let below = |at: PinRef| prj.symbol(&symbol(at).sym).is_some_and(|d| d.side_pins(true).contains(&at.pin)) != symbol(at).sides_swapped;
     let mut used: HashSet<&str> = on.iter().map(|c| c.core.as_str()).collect();
     used.extend(cable.core_rows.iter().filter(|r| r.connection.is_some()).map(|r| r.name.as_str()));
     let names = cable.core_list();

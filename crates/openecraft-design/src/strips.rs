@@ -994,12 +994,13 @@ pub fn rows_of(strip: &str, nl: &Netlist, targets: &mut NetTargets) -> Vec<Row> 
     for t in unplaced_terminals(prj, strip) {
         max = max.max(t.label.parse().unwrap_or(0));
         // What the cable cores on it lead to, on the side of their connection point.
-        let bottom = prj.symbol(&symbol_of(prj, &t).sym).map(|d| d.side_pins(true)).unwrap_or_default();
+        let symbol = symbol_of(prj, &t);
+        let (outside, bottom) = (external_below(prj, symbol), prj.symbol(&symbol.sym).map(|d| d.side_pins(true)).unwrap_or_default());
         let side = |below: bool| {
             let on = targets.cores.get(&t.id).map_or(&[][..], Vec::as_slice);
             on.iter().filter(|(pin, _)| bottom.contains(pin) == below).map(|(_, to)| to.as_str()).collect::<Vec<_>>().join(", ")
         };
-        out.push(Row { external: side(external_below), internal: side(!external_below), ..spare(t.key.clone(), t.level) });
+        out.push(Row { external: side(outside), internal: side(!outside), ..spare(t.key.clone(), t.level) });
     }
     out.extend((1..=data.spares).map(|i| spare((max + i).to_string(), 1)));
     out
