@@ -1102,7 +1102,6 @@ Open; false: closed again	断开；false：重新闭合
 Openings: auto (punch of the size, else contour) or contour	开口：auto（使用相应尺寸的冲头，否则轮廓加工）或 contour
 Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	断开或闭合端子排的隔离端子、开关端子和熔断器端子：断开端子的两侧在图纸、列表和端子报表中是独立的网络；保护、电缆选型、负载和短路按端子闭合计算
 Operating pressure in bar (0 = hose ratings are not checked)	工作压力 (bar)（0 = 不检查软管的额定压力）
-Operations	工序
 Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason	优化端子排中分成多个部分绘制的端子：将相互连接的图形合并为完整的端子，直到已连接的连接点数量与部件的连接点数量相同，这些连接点会获得部件的标识。不会断开任何电位：被拆分的端子会获得跳线。无法参与的端子保持不变，并连同原因列在 left_out 下
 Option name	选项名称
 Option name, e.g. STARTER	选项名称，例如 STARTER

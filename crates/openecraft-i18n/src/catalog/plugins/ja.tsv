@@ -1102,7 +1102,6 @@ Open; false: closed again	開放。false: 再び閉じる
 Openings: auto (punch of the size, else contour) or contour	開口部: auto (サイズに合うパンチ、なければ輪郭) または contour
 Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	端子台の断路端子、開閉端子、ヒューズ端子を開閉します。開放した端子の両側は、図面、リスト、端子レポートでは別々のネットです。保護、ケーブルサイジング、負荷、短絡は端子を閉じた状態で計算します
 Operating pressure in bar (0 = hose ratings are not checked)	使用圧力 (bar、0 = ホースの定格をチェックしない)
-Operations	工程
 Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason	端子台の、複数の部分に分けて描画された端子を最適化します。互いに接続された図形を、接続済みの接続ポイントの数が部品の数と同じになるまで完全な端子にまとめ、接続ポイントには部品の名称を付けます。電位は分断されません: 分割された端子にはジャンパーが付きます。対象にできないものはそのまま残り、理由とともに left_out に一覧表示されます
 Option name	オプション名
 Option name, e.g. STARTER	オプション名 (例: STARTER)
