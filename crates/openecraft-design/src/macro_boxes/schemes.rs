@@ -26,8 +26,9 @@ fn fits(pattern: &str, name: &str) -> bool {
     wildcard(&name.to_lowercase(), &pattern.trim().to_lowercase())
 }
 
-fn on_page(pattern: &str, page: &Page) -> bool {
-    fits(pattern, &page.name) || fits(pattern, &page.full_name())
+/// By its number, its full name in the project or that with every aspect.
+fn on_page(pattern: &str, prj: &Project, page: &Page) -> bool {
+    fits(pattern, &page.name) || fits(pattern, &prj.page_full_name(page)) || fits(pattern, &page.full_name())
 }
 
 /// Whether `new` states a version and `had` not the same one: also a macro that got its first version has another one.
@@ -36,21 +37,21 @@ fn new_version(new: &MacroData, had: &MacroData) -> bool {
 }
 
 /// Whether the names of `s` fit the box `b` of `page`, whatever its version is.
-pub fn names_fit(s: &MacroUpdateScheme, page: &Page, b: &MacroBox) -> bool {
-    (s.macros.is_empty() || s.macros.iter().any(|m| fits(m, &b.name))) && (s.pages.is_empty() || s.pages.iter().any(|p| on_page(p, page)))
+pub fn names_fit(s: &MacroUpdateScheme, prj: &Project, page: &Page, b: &MacroBox) -> bool {
+    (s.macros.is_empty() || s.macros.iter().any(|m| fits(m, &b.name))) && (s.pages.is_empty() || s.pages.iter().any(|p| on_page(p, prj, page)))
 }
 
 /// The names of `s` nothing in the project has: of a macro no box was placed from, of a page that is gone or was renamed.
 pub fn unmatched<'a>(prj: &Project, s: &'a MacroUpdateScheme) -> Vec<&'a str> {
     let macros = s.macros.iter().filter(|m| !all(prj).iter().any(|(_, b)| fits(m, &b.name)));
-    macros.chain(s.pages.iter().filter(|p| !prj.pages.iter().any(|page| on_page(p, page)))).map(String::as_str).collect()
+    macros.chain(s.pages.iter().filter(|p| !prj.pages.iter().any(|page| on_page(p, prj, page)))).map(String::as_str).collect()
 }
 
 impl Choice<'_> {
     /// Whether the box `b` of `page` is among them.
     pub fn takes(&self, prj: &Project, lib: &MacroLibrary, page: &Page, b: &MacroBox) -> bool {
         self.name.is_none_or(|n| b.name == n)
-            && self.scheme.is_none_or(|s| names_fit(s, page, b) && (!s.new_version || crate::macros::find(prj, lib, &b.name).is_some_and(|m| new_version(&m.data, &b.data))))
+            && self.scheme.is_none_or(|s| names_fit(s, prj, page, b) && (!s.new_version || crate::macros::find(prj, lib, &b.name).is_some_and(|m| new_version(&m.data, &b.data))))
     }
 
     /// Whether the project takes the macro `new` of the library in the place of `kept`, which it has, although no box

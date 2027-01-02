@@ -8,6 +8,7 @@ use crate::engine::Ctx;
 pub use crate::model::structure::LetterScheme;
 use crate::model::Project;
 use crate::params::{Args, Kind, Param, Text};
+use crate::properties::{Object, PropDef};
 use crate::analysis::Analysis;
 use crate::charset::{Changed, Charset};
 use crate::interchange::Proposal;
@@ -102,11 +103,13 @@ impl Export {
 pub struct Exported {
     pub content: Export,
     pub changed: Vec<Changed>,
+    /// What the file lacks of what it was to hold, in sentences: shown by the front ends too.
+    pub left_out: Vec<String>,
 }
 
 impl From<Export> for Exported {
     fn from(content: Export) -> Exported {
-        Exported { content, changed: Vec::new() }
+        Exported { content, changed: Vec::new(), left_out: Vec::new() }
     }
 }
 
@@ -827,6 +830,64 @@ pub struct RemovalCheck {
     pub run: Arc<RemovalFn>,
 }
 
+/// What a property editor is asked about.
+#[derive(Clone, Copy)]
+pub struct PropertyAsk<'a> {
+    pub prj: &'a Project,
+    /// The objects that get the value: one, or several selected together.
+    pub objects: &'a [Object],
+    pub key: &'a str,
+    /// The value the objects have of their own; empty: none, or values that differ.
+    pub value: &'a str,
+}
+
+/// A value a property editor offers.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct PropertyChoice {
+    /// As `set_properties` takes it.
+    pub value: String,
+    /// What is shown for it; empty: the value.
+    #[serde(default)]
+    pub title: String,
+}
+
+/// The dialog of a property editor: its fields are filled in like the parameters of a command.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct PropertyForm {
+    #[serde(default)]
+    pub title: Text,
+    pub fields: Vec<Param>,
+}
+
+pub type PropertyChoicesFn = dyn Fn(&PropertyAsk) -> Result<Vec<PropertyChoice>, String> + Send + Sync;
+pub type PropertyFormFn = dyn Fn(&PropertyAsk) -> Result<PropertyForm, String> + Send + Sync;
+/// The value the filled-in fields of the dialog give.
+pub type PropertyValueFn = dyn Fn(&PropertyAsk, &Args) -> Result<String, String> + Send + Sync;
+
+#[derive(Clone)]
+pub enum PropertyEditorKind {
+    /// Values to choose from, beside free typing.
+    Choices(Arc<PropertyChoicesFn>),
+    Dialog { form: Arc<PropertyFormFn>, value: Arc<PropertyValueFn> },
+}
+
+/// An editor for the values of properties ([`Registry::property_choices`], [`Registry::property_dialog`]). It only
+/// answers: the front end writes the value like one that was typed.
+#[derive(Clone)]
+pub struct PropertyEditor {
+    pub name: String,
+    pub title: Text,
+    /// The keys of the properties it is for.
+    pub keys: Vec<String>,
+    pub kind: PropertyEditorKind,
+}
+
+impl PropertyEditor {
+    pub fn edits(&self, d: &PropDef) -> bool {
+        self.keys.contains(&d.key)
+    }
+}
+
 /// A button of a plugin in the ribbon (Plugins tab): it starts a command of the same plugin.
 #[derive(Clone, Debug, PartialEq)]
 pub struct RibbonButton {
@@ -927,6 +988,8 @@ pub struct Registry {
     pub record_kinds: Vec<(String, crate::model::records::RecordKind)>,
     /// Checks asked before objects are deleted.
     pub removal_checks: Vec<RemovalCheck>,
+    /// Editors for the values of properties.
+    pub property_editors: Vec<PropertyEditor>,
 }
 
 impl Registry {
@@ -1324,6 +1387,28 @@ impl Registry {
         self
     }
 
+    /// An editor that offers values for the properties `keys`. It is asked when the user opens it, beside the window.
+    pub fn property_choices(&mut self, name: impl Into<String>, title: impl Into<Text>, keys: &[&str], run: impl Fn(&PropertyAsk) -> Result<Vec<PropertyChoice>, String> + Send + Sync + 'static) -> &mut Self {
+        self.property_editor(name.into(), title.into(), keys, PropertyEditorKind::Choices(Arc::new(run)))
+    }
+
+    /// An editor with a dialog for the properties `keys`: `form` gives its fields, `value` the value they make, filled in.
+    pub fn property_dialog(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        keys: &[&str],
+        form: impl Fn(&PropertyAsk) -> Result<PropertyForm, String> + Send + Sync + 'static,
+        value: impl Fn(&PropertyAsk, &Args) -> Result<String, String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        self.property_editor(name.into(), title.into(), keys, PropertyEditorKind::Dialog { form: Arc::new(form), value: Arc::new(value) })
+    }
+
+    fn property_editor(&mut self, name: String, title: Text, keys: &[&str], kind: PropertyEditorKind) -> &mut Self {
+        self.property_editors.push(PropertyEditor { name, title, keys: keys.iter().map(|k| k.to_string()).collect(), kind });
+        self
+    }
+
     /// A machine translation of the project texts ([`Translator`]).
     pub fn translator(
         &mut self,
@@ -1361,7 +1446,8 @@ impl Registry {
         let g = self.gallery.iter().map(|x| ("gallery property", x.key.as_ref()));
         let b = self.plc_backends.iter().map(|x| ("plc_backend", x.name.as_str()));
         let d = self.removal_checks.iter().map(|x| ("removal_check", x.name.as_str()));
-        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s).chain(t).chain(g).chain(b).chain(d)
+        let o = self.property_editors.iter().map(|x| ("property_editor", x.name.as_str()));
+        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s).chain(t).chain(g).chain(b).chain(d).chain(o)
     }
 }
 

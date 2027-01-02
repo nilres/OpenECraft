@@ -107,8 +107,14 @@ fn a_new_tag_makes_the_strips_and_the_rows_that_show_it_only() {
 
     // Data of one strip only.
     let strip = strips::strip_tags(&prj)[3].clone();
-    prj.strips.entry(strip).or_default().spares += 2;
+    prj.strips.entry(strip.clone()).or_default().spares += 2;
     assert_eq!(s.made(&prj, false, "spare terminals"), (1, 0));
+    // Left out of the diagram and back in it.
+    let shows = |s: &Session| s.tables[0].rows.iter().any(|r| r[0] == strip);
+    prj.strips.entry(strip.clone()).or_default().left_out.insert(openecraft_core::model::StripReport::TerminalDiagram);
+    assert_eq!((s.made(&prj, false, "left out"), shows(&s)), ((0, 0), false));
+    prj.strips.entry(strip.clone()).or_default().left_out.clear();
+    assert_eq!((s.made(&prj, false, "shown again"), shows(&s)), ((1, 0), true));
 }
 
 /// What is no new tag makes both in full, and nothing of a state before is taken for the project of now.

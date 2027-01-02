@@ -26,7 +26,7 @@ fn changes_data(cmd: Cmd) -> bool {
     matches!(
         cmd,
         C::EditSymbol | C::SyncLibrary | C::AddPluginSymbols | C::SavePageAsTemplate | C::ImportSymbols | C::ImportPageTemplates | C::ImportPlotStyles | C::ImportSettings | C::ImportKicadBoard | C::ImportParts
-            | C::NewSchematicPage | C::NewPage | C::NewSubPage | C::NewSection | C::NewDocumentPage | C::DuplicatePage | C::PastePages | C::NewTerminalStrip | C::UpdateReportBlocks
+            | C::NewSchematicPage | C::NewPage | C::NewSubPage | C::NewSection | C::NewDocumentPage | C::DuplicatePage | C::PastePages | C::PastePagesAdapted | C::NewTerminalStrip | C::UpdateReportBlocks
             | C::LayoutMountingPage | C::LayoutDrillingPage | C::LayoutModelViewPage | C::NewEnclosure | C::NewRoom
             | C::LayoutRail | C::LayoutDuct | C::LayoutBusbar | C::LayoutCutout | C::LayoutPlatePlane | C::LayoutPartition | C::LayoutBarrier | C::LayoutSwingFrame | C::LayoutRoutingPath | C::LayoutReservation
             | C::LayoutRouteByHand | C::LayoutFollowRoute | C::LayoutSlantRoute | C::LayoutRouteAutomatically
@@ -45,7 +45,7 @@ pub fn missing_right(cmd: Cmd, layout: bool, rights: &Rights) -> Option<&'static
     let right = if data {
         ProjectRight::EditProject
     // It draws on another page than the current one, which may be released.
-    } else if commands::changes_page(cmd) || cmd == Cmd::PlaceInAnotherRepresentation {
+    } else if commands::changes_page(cmd) || matches!(cmd, Cmd::PlaceInAnotherRepresentation | Cmd::UnplaceFunction) {
         ProjectRight::EditPages
     } else {
         return None;
