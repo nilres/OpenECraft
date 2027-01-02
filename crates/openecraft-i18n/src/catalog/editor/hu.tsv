@@ -1698,6 +1698,7 @@ Linked to this request	Ehhez a kérelemhez kapcsolva
 Links between buildings	Épületek közötti kapcsolatok
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Összekapcsolja a mágnesszelepeket az azonos számú tekerccsel (-QM3 › -MB3), és átmásolja a funkciószövegeket
 List for	Lista ehhez:
+List only these pages	Csak ezek az oldalak a listában
 List projects	Projektek listázása
 Listening on {}	Figyel: {}
 Lists and turns only the pages of a working section; the page open is always listed	Csak egy munkaszakasz oldalait listázza és lapozza; a megnyitott oldal mindig szerepel a listában
@@ -2319,6 +2320,7 @@ Page list, devices, parts, panel layout and settings	Oldallista, készülékek, 
 Page name / number	Oldalnév / -szám
 Page numbers count	Oldalszámozás
 Page of the target	A cél oldala
+Page preview	Oldalak előnézete
 Page properties…	Oldaltulajdonságok…
 Page template {} saved	A(z) {} oldalsablon mentve
 Page templates (JSON) from another project	Oldalsablonok (JSON) egy másik projektből
@@ -2505,6 +2507,7 @@ Prefix by the kind of the target page	Előtag a céloldal fajtája szerint
 Press a key…	Nyomjon le egy billentyűt…
 Pressure: {} bar	Nyomás: {} bar
 Preview	Előnézet
+Preview these pages	Ezen oldalak előnézete
 Previous item	Előző elem
 Previous open pane	Előző nyitott panel
 Previous page tab	Előző oldallap
@@ -2985,11 +2988,13 @@ Select device	Készülék kiválasztása
 Select none	Kijelölés megszüntetése
 Select objects on the page first	Először jelöljön ki objektumokat az oldalon
 Select on this page	Kijelölés ezen az oldalon
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Jelöljön ki oldalakat az Oldalak panelen Ctrl+kattintással vagy Shift+kattintással, vagy válassza az Ezen oldalak előnézete parancsot egy oldal vagy csoport menüjében
 Select same type	Azonos típus kijelölése
 Select same type in frame	Azonos típus kijelölése a keretben
 Select the devices to number on the page.	Jelölje ki az oldalon a számozandó készülékeket.
 Select wire	Vezeték kiválasztása
 Select wires on this page	Vezetékek kijelölése ezen az oldalon
+Selected pages: {}	Kijelölt oldalak: {}
 Selection ({})	Kijelölés ({})
 Selection: {}	Kijelölés: {}
 Selective up to (kA)	Szelektív eddig (kA)
@@ -3044,6 +3049,7 @@ Shortest profile	Legrövidebb profil
 Show	Megjelenítés
 Show a row of buttons for the view settings at the top of the 3D view	Gombsor megjelenítése a nézetbeállításokhoz a 3D nézet tetején
 Show all enclosures side by side at their places in the room	Az összes szekrény megjelenítése egymás mellett, a helyiségben elfoglalt helyükön
+Show all pages	Minden oldal megjelenítése
 Show all sections	Összes szakasz megjelenítése
 Show as list	Megjelenítés listaként
 Show as tiles	Megjelenítés csempékként
@@ -3144,6 +3150,7 @@ Slat distance	Lamellatávolság
 Slat width	Lamellaszélesség
 Slot depth	Horonymélység
 Slots	Slotok
+Small pictures of the pages selected in the Pages pane; a double click opens one	Az Oldalak panelen kijelölt oldalak kis képei; dupla kattintás megnyitja az oldalt
 Small points	Kis pontok
 Smallest	Legkisebb
 Smallest cross-section of control circuits	Vezérlőáramkörök legkisebb keresztmetszete

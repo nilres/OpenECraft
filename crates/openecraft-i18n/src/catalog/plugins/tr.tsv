@@ -1127,7 +1127,6 @@ Only shows what would change	Yalnızca nelerin değişeceğini gösterir
 Only the area around the items, in the middle	Yalnızca öğelerin çevresindeki alan, ortada
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Yalnızca bu yapının ve altındakilerin cihazları, örn. =A1, +L1 veya =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Yalnızca sonra numaralandırmak için yapıştırılan cihazlar (-K1?); diğerlerinin tümü etiketlerini korur
-Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Yalnızca bir yönün tanımlayıcılarının ek alanı vardır, bir sayfa yönünün kodlarının yoktur
 Only the items of this kind, e.g. part, symbol or title_block	Yalnızca bu türdeki öğeler, ör. part, symbol veya title_block
 Only the items whose number starts with these segments, e.g. 1.10	Yalnızca numarası bu segmentlerle başlayan öğeler, ör. 1.10
 Only the nets of this potential, e.g. L1	Yalnızca bu potansiyelin ağları, örn. L1
@@ -1611,7 +1610,7 @@ Structure of the target page: different (default), always or never	Hedef sayfan�
 Subprojects, model options and the project data check	Alt projeler, model seçenekleri ve proje verisi kontrolü
 Suggest parts	Parça öner
 Suggests parts for the devices that have none	Parçası olmayan cihazlar için parça önerir
-Supplementary field: a second text beside the description; not for a code of a page aspect	Ek alan: açıklamanın yanında ikinci bir metin; bir sayfa yönünün kodu için değil
+Supplementary field: a second text beside the description	Ek alan: açıklamanın yanında ikinci bir metin
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Besleme (gerilim, topraklama sistemi, kısa devre akımları) ve iletkenlerin kurulum koşulları; verilen değerleri değiştirir
 Switch checks off, change message levels, accept messages as checked	Kontrolleri kapatın, mesaj seviyelerini değiştirin, mesajları kontrol edildi olarak kabul edin
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Bir kontrolü açar veya kapatır, projenin kullandığı kontrol şemasında mesajlarının seviyesini veya kategorisini ayarlar (adlar list_checks tarafından gösterildiği gibi)

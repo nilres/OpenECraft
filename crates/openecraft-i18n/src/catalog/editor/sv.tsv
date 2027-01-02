@@ -1697,6 +1697,7 @@ Linked to this request	Länkad till den här begäran
 Links between buildings	Förbindelser mellan byggnader
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Länkar magnetventiler med spolen med samma nummer (-QM3 › -MB3) och kopierar funktionstexter
 List for	Lista för
+List only these pages	Lista bara dessa sidor
 List projects	Lista projekt
 Listening on {}	Lyssnar på {}
 Lists and turns only the pages of a working section; the page open is always listed	Listar och bläddrar bara bland sidorna i ett arbetsavsnitt; den öppna sidan finns alltid i listan
@@ -2316,6 +2317,7 @@ Page list, devices, parts, panel layout and settings	Sidlista, apparater, artikl
 Page name / number	Sidnamn / -nummer
 Page numbers count	Sidnumrering
 Page of the target	Målets sida
+Page preview	Förhandsgranskning av sidor
 Page properties…	Sidegenskaper…
 Page template {} saved	Sidmall {} sparad
 Page templates (JSON) from another project	Sidmallar (JSON) från ett annat projekt
@@ -2502,6 +2504,7 @@ Prefix by the kind of the target page	Prefix efter målsidans typ
 Press a key…	Tryck på en tangent…
 Pressure: {} bar	Tryck: {} bar
 Preview	Förhandsgranskning
+Preview these pages	Förhandsgranska dessa sidor
 Previous item	Föregående objekt
 Previous open pane	Föregående öppna panel
 Previous page tab	Föregående sidflik
@@ -2982,11 +2985,13 @@ Select device	Välj apparat
 Select none	Markera ingen
 Select objects on the page first	Markera först objekt på sidan
 Select on this page	Markera på den här sidan
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Välj sidor i panelen Sidor med Ctrl+klick eller Skift+klick, eller välj Förhandsgranska dessa sidor i menyn för en sida eller grupp
 Select same type	Markera samma typ
 Select same type in frame	Markera samma typ i ramen
 Select the devices to number on the page.	Välj de apparater på sidan som ska numreras.
 Select wire	Välj ledare
 Select wires on this page	Markera ledningar på den här sidan
+Selected pages: {}	Valda sidor: {}
 Selection ({})	Markering ({})
 Selection: {}	Markering: {}
 Selective up to (kA)	Selektiv upp till (kA)
@@ -3041,6 +3046,7 @@ Shortest profile	Kortaste profil
 Show	Visa
 Show a row of buttons for the view settings at the top of the 3D view	Visa en rad knappar för visningsinställningarna överst i 3D-vyn
 Show all enclosures side by side at their places in the room	Visa alla kapslingar sida vid sida på sina platser i rummet
+Show all pages	Visa alla sidor
 Show all sections	Visa alla avsnitt
 Show as list	Visa som lista
 Show as tiles	Visa som rutor
@@ -3141,6 +3147,7 @@ Slat distance	Lamellavstånd
 Slat width	Lamellbredd
 Slot depth	Spårdjup
 Slots	Kortplatser
+Small pictures of the pages selected in the Pages pane; a double click opens one	Små bilder av sidorna som är valda i panelen Sidor; ett dubbelklick öppnar en
 Small points	Små punkter
 Smallest	Minst
 Smallest cross-section of control circuits	Minsta tvärsnitt för styrkretsar

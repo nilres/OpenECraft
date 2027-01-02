@@ -268,6 +268,7 @@ pub enum Cmd {
     PropertiesPane,
     ReportsPane,
     MonitoredParts,
+    PagePreview,
     TablesPane,
     BillOfMaterials,
     FindPane,
@@ -1124,6 +1125,9 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::MonitoredParts)
         .tip(tr_const!("The parts the project is meant to use, with how many of each are allowed, used and left")),
     d(C::ReportsPane, "reports", tr_const!("Reports"), I::Report).tool(ToolPane::Reports),
+    d(C::PagePreview, "page_preview", tr_const!("Page preview"), I::Eye)
+        .tool(ToolPane::PagePreview)
+        .tip(tr_const!("Small pictures of the pages selected in the Pages pane; a double click opens one")),
     d(C::TablesPane, "edit_in_table", tr_const!("Edit in table"), I::Table)
         .tool(ToolPane::Tables)
         .tip(tr_const!("Devices, connections and terminals: filter, fill, find and replace, CSV")),

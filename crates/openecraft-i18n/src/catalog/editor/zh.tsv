@@ -1647,6 +1647,7 @@ Linked file	关联文件
 Linked to this request	已关联到此请求
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	将电磁阀与编号相同的线圈关联 (-QM3 › -MB3) 并复制功能文本
 List for	列表：
+List only these pages	仅列出这些页
 List projects	列出项目
 Listening on {}	运行于 {}
 Lists and turns only the pages of a working section; the page open is always listed	仅列出并翻阅工作部分的页；打开的页始终列出
@@ -2247,6 +2248,7 @@ Page in new window	在新窗口中显示页面
 Page list, devices, parts, panel layout and settings	页列表、设备、部件、安装板布局和设置
 Page name / number	页名 / 页码
 Page numbers count	页码计数
+Page preview	页面预览
 Page properties…	页属性…
 Page template {} saved	已保存页模板 {}
 Page templates (JSON) from another project	来自其他项目的页模板 (JSON)
@@ -2427,6 +2429,7 @@ Prefix by the kind of the target page	按目标页类型的前缀
 Press a key…	请按键…
 Pressure: {} bar	压力：{} bar
 Preview	预览
+Preview these pages	预览这些页
 Previous item	上一个元件
 Previous open pane	上一个打开的窗格
 Previous page tab	上一个页选项卡
@@ -2888,11 +2891,13 @@ Select device	选择设备
 Select none	全部不选
 Select objects on the page first	请先在页上选择对象
 Select on this page	在此页上选择
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	在页窗格中用 Ctrl+单击或 Shift+单击选择页，或在页或组的菜单中选择“预览这些页”
 Select same type	选择相同类型
 Select same type in frame	选择框内相同类型
 Select the devices to number on the page.	请在页上选择要编号的设备。
 Select wire	选择导线
 Select wires on this page	选择此页上的导线
+Selected pages: {}	已选择的页：{}
 Selection ({})	选择（{}）
 Selection: {}	选择：{}
 Selective up to (kA)	选择性至 (kA)
@@ -2946,6 +2951,7 @@ Shortest profile	最短型材
 Show	显示
 Show a row of buttons for the view settings at the top of the 3D view	在 3D 视图顶部显示一排视图设置按钮
 Show all enclosures side by side at their places in the room	在房间中各自的位置并排显示所有机柜
+Show all pages	显示所有页
 Show all sections	显示所有分区
 Show as list	以列表显示
 Show as tiles	以图块显示
@@ -3043,6 +3049,7 @@ Slat distance	叶片间距
 Slat width	叶片宽度
 Slot depth	开槽深度
 Slots	插槽
+Small pictures of the pages selected in the Pages pane; a double click opens one	在页窗格中选择的页的小图片；双击可打开
 Small points	小点
 Smallest	最小值
 Smallest cross-section of control circuits	控制电路的最小截面积

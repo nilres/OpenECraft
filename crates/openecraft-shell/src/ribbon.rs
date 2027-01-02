@@ -101,7 +101,7 @@ pub static TABS: &[Tab] = &[
             ),
             g("edit", tr_const!("Edit"), &[L(C::SelectTool), S(C::Undo), S(C::Redo), S(C::UndoRest), S(C::Delete), S(C::DeleteCompletely), S(C::Rotate), S(C::Mirror), S(C::BringToFront), S(C::BringForward), S(C::SendBackward), S(C::SendToBack), S(C::Align), S(C::Distribute), S(C::MoveBy)]),
             g("find", tr_const!("Find"), &[L(C::Find), S(C::GoTo), S(C::CommandSearch), S(C::CommandLine), S(C::SelectAll), S(C::SelectSameType), S(C::SelectSameTypeInFrame)]),
-            g("navigators", tr_const!("Navigators"), &[S(C::PagesPane), S(C::DevicesPane), S(C::MessagesPane)]),
+            g("navigators", tr_const!("Navigators"), &[S(C::PagesPane), S(C::DevicesPane), S(C::MessagesPane), S(C::PagePreview)]),
         ],
     },
     Tab {

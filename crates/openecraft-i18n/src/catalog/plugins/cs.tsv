@@ -1074,7 +1074,6 @@ Only shows what would change	Pouze zobrazí, co by se změnilo
 Only the area around the items, in the middle	Jen oblast kolem prvků, uprostřed
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Pouze přístroje této struktury a toho, co leží pod ní, např. =A1, +L1 nebo =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Pouze přístroje vložené k pozdějšímu očíslování (-K1?); všechny ostatní si ponechají svá označení
-Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Doplňkové pole mají jen identifikátory aspektu, ne kódy aspektu stránky
 Only the items of this kind, e.g. part, symbol or title_block	Jen položky tohoto druhu, např. part, symbol nebo title_block
 Only the items whose number starts with these segments, e.g. 1.10	Jen položky, jejichž číslo začíná těmito segmenty, např. 1.10
 Only the objects of this work area	Pouze objekty této pracovní oblasti
@@ -1542,7 +1541,7 @@ Structure of the target page: different (default), always or never	Struktura cí
 Subprojects, model options and the project data check	Podprojekty, volby modelu a kontrola dat projektu
 Suggest parts	Navrhnout artikly
 Suggests parts for the devices that have none	Navrhne artikly pro přístroje, které žádný nemají
-Supplementary field: a second text beside the description; not for a code of a page aspect	Doplňkové pole: druhý text vedle popisu; ne pro kód aspektu stránky
+Supplementary field: a second text beside the description	Doplňkové pole: druhý text vedle popisu
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Napájení (napětí, soustava uzemnění, zkratové proudy) a podmínky uložení vodičů; změní zadané hodnoty
 Switch checks off, change message levels, accept messages as checked	Vypnout kontroly, změnit úrovně hlášení, přijmout hlášení jako zkontrolovaná
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Zapne nebo vypne kontrolu, nastaví úroveň jejích hlášení nebo její kategorii ve schématu kontroly, které projekt používá (názvy, jak je zobrazuje list_checks)

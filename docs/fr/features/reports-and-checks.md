@@ -313,6 +313,10 @@ propriété d'une page, et un clic sur un en-tête trie. D'autres colonnes sont 
 projet. Un double clic sur une cellule modifie la valeur sur place, une étape que l'annulation reprend ; pour les valeurs
 non modifiables et les pages validées ou verrouillées, il ouvre les propriétés de la page. `run_view` donne la même liste
 en ligne de commande.
+*Lister seulement ces pages* dans le menu d'une page ou d'un groupe de l'arbre ouvre la liste pour les pages sélectionnées
+(Ctrl+clic, Maj+clic) ou celles du groupe ; *Afficher toutes les pages* au-dessus ramène les autres. *Aperçu de ces pages*
+au même endroit, ou *Accueil › Navigateurs › Aperçu des pages*, montre les pages sélectionnées en petites images : un clic
+sélectionne une page, un double clic l'ouvre, et les images suivent les modifications de leurs pages.
 Chaque volet de navigation peut afficher une autre vue de ses objets : *Choisir la vue* dans le menu du panneau (`⋯`)
 propose les vues intégrées, celles des plugins et celles du projet, et *Copier dans le projet* y copie dans le projet
 celle qui est affichée, en une étape d'annulation, pour la modifier avec `define_view`. Le choix est gardé pour

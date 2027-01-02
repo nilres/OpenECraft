@@ -395,6 +395,10 @@ fn structure_description(prj: &Project, aspect: crate::structure::Aspect, id: &s
     prj.structures.entry(aspect, id).map(|e| prj.languages.shown(&e.description)).unwrap_or_default()
 }
 
+fn structure_supplement(prj: &Project, aspect: crate::structure::Aspect, id: &str) -> String {
+    prj.structures.entry(aspect, id).map(|e| prj.languages.shown(&e.supplement)).unwrap_or_default()
+}
+
 /// Value of one placeholder (without braces); `None` for unknown names.
 pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
     let info = &prj.info;
@@ -420,6 +424,8 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
         "page.product" => page.product.clone(),
         "page.function.description" => structure_description(prj, crate::structure::Aspect::Function, &page.function),
         "page.location.description" => structure_description(prj, crate::structure::Aspect::Location, &page.location),
+        "page.function.supplement" => structure_supplement(prj, crate::structure::Aspect::Function, &page.function),
+        "page.location.supplement" => structure_supplement(prj, crate::structure::Aspect::Location, &page.location),
         "page.designation" => prj.page_designation(page),
         "page.type" => match page.kind {
             PageKind::Schematic => tr("Schematic"),
@@ -456,6 +462,7 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
             None => match name.strip_prefix("page.").map(|k| k.split_once('.').unwrap_or((k, ""))).and_then(|(k, rest)| Some((crate::structure::page_aspect(k).filter(|p| p.key == k)?, rest))) {
                 Some((kind, "")) => kind.of(page).to_string(),
                 Some((kind, "description")) => langs.shown(prj.structures.code_description(kind.key, kind.of(page))),
+                Some((kind, "supplement")) => prj.structures.code(kind.key, kind.of(page)).map(|c| langs.shown(&c.supplement)).unwrap_or_default(),
                 Some(_) => return None,
                 None => revision_placeholder(prj, name.strip_prefix("rev.")?)?,
             },

@@ -1698,6 +1698,7 @@ Linked to this request	Powiązane z tym wnioskiem
 Links between buildings	Połączenia między budynkami
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Wiąże zawory elektromagnetyczne z cewką o tym samym numerze (-QM3 › -MB3) i kopiuje teksty funkcji
 List for	Lista dla
+List only these pages	Pokaż na liście tylko te strony
 List projects	Wyświetl projekty
 Listening on {}	Nasłuchuje na {}
 Lists and turns only the pages of a working section; the page open is always listed	Wyświetla i przegląda tylko strony sekcji roboczej; otwarta strona jest zawsze na liście
@@ -2317,6 +2318,7 @@ Page list, devices, parts, panel layout and settings	Lista stron, urządzenia, a
 Page name / number	Nazwa / numer strony
 Page numbers count	Numeracja stron
 Page of the target	Strona celu
+Page preview	Podgląd stron
 Page properties…	Właściwości strony…
 Page template {} saved	Zapisano szablon strony {}
 Page templates (JSON) from another project	Szablony stron (JSON) z innego projektu
@@ -2503,6 +2505,7 @@ Prefix by the kind of the target page	Prefiks według rodzaju strony docelowej
 Press a key…	Naciśnij klawisz…
 Pressure: {} bar	Ciśnienie: {} bar
 Preview	Podgląd
+Preview these pages	Podgląd tych stron
 Previous item	Poprzedni element
 Previous open pane	Poprzedni otwarty panel
 Previous page tab	Poprzednia karta strony
@@ -2983,11 +2986,13 @@ Select device	Wybierz urządzenie
 Select none	Nie zaznaczaj niczego
 Select objects on the page first	Najpierw zaznacz obiekty na stronie
 Select on this page	Zaznacz na tej stronie
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Wybierz strony w panelu Strony, klikając z klawiszem Ctrl lub Shift, albo wybierz Podgląd tych stron w menu strony lub grupy
 Select same type	Zaznacz ten sam typ
 Select same type in frame	Zaznacz ten sam typ w ramce
 Select the devices to number on the page.	Wybierz na stronie urządzenia do ponumerowania.
 Select wire	Wybierz przewód
 Select wires on this page	Zaznacz przewody na tej stronie
+Selected pages: {}	Wybrane strony: {}
 Selection ({})	Zaznaczenie ({})
 Selection: {}	Zaznaczenie: {}
 Selective up to (kA)	Selektywny do (kA)
@@ -3042,6 +3047,7 @@ Shortest profile	Najkrótszy profil
 Show	Pokaż
 Show a row of buttons for the view settings at the top of the 3D view	Pokaż rząd przycisków ustawień widoku u góry widoku 3D
 Show all enclosures side by side at their places in the room	Pokaż wszystkie obudowy obok siebie w ich miejscach w pomieszczeniu
+Show all pages	Pokaż wszystkie strony
 Show all sections	Pokaż wszystkie sekcje
 Show as list	Pokaż jako listę
 Show as tiles	Pokaż jako kafelki
@@ -3142,6 +3148,7 @@ Slat distance	Odstęp lamel
 Slat width	Szerokość lamel
 Slot depth	Głębokość bruzdy
 Slots	Gniazda
+Small pictures of the pages selected in the Pages pane; a double click opens one	Małe obrazy stron wybranych w panelu Strony; dwukrotne kliknięcie otwiera stronę
 Small points	Małe punkty
 Smallest	Najmniejsza
 Smallest cross-section of control circuits	Najmniejszy przekrój obwodów sterowania

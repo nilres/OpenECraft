@@ -1761,6 +1761,7 @@ Linked to this request	Bu taleple bağlantılı
 Links between buildings	Binalar arası bağlantılar
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Solenoid valfleri aynı numaralı bobinle (-QM3 › -MB3) ilişkilendirir ve fonksiyon metinlerini kopyalar
 List for	Liste:
+List only these pages	Yalnızca bu sayfaları listele
 List projects	Projeleri listele
 Listening on {}	{} üzerinde dinleniyor
 Lists and turns only the pages of a working section; the page open is always listed	Yalnızca bir çalışma bölümünün sayfalarını listeler ve gezer; açık sayfa her zaman listelenir
@@ -2391,6 +2392,7 @@ Page list, devices, parts, panel layout and settings	Sayfa listesi, cihazlar, pa
 Page name / number	Sayfa adı / numarası
 Page numbers count	Sayfa numaralandırma
 Page of the target	Hedefin sayfası
+Page preview	Sayfa önizlemesi
 Page properties…	Sayfa özellikleri…
 Page template {} saved	Sayfa şablonu {} kaydedildi
 Page templates (JSON) from another project	Başka bir projeden sayfa şablonları (JSON)
@@ -2579,6 +2581,7 @@ Prefix by the kind of the target page	Hedef sayfanın türüne göre önek
 Press a key…	Bir tuşa basın…
 Pressure: {} bar	Basınç: {} bar
 Preview	Önizleme
+Preview these pages	Bu sayfaları önizle
 Previous item	Önceki öğe
 Previous open pane	Önceki açık panel
 Previous page tab	Önceki sayfa sekmesi
@@ -3067,11 +3070,13 @@ Select device	Cihaz seç
 Select none	Hiçbirini seçme
 Select objects on the page first	Önce sayfada nesneleri seçin
 Select on this page	Bu sayfada seç
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Sayfalar bölmesinde Ctrl+tıklama veya Shift+tıklama ile sayfa seçin ya da bir sayfanın veya grubun menüsünde Bu sayfaları önizle seçeneğini seçin
 Select same type	Aynı türü seç
 Select same type in frame	Çerçevede aynı türü seç
 Select the devices to number on the page.	Numaralandırılacak cihazları sayfada seçin.
 Select wire	Teli seç
 Select wires on this page	Bu sayfadaki telleri seç
+Selected pages: {}	Seçilen sayfalar: {}
 Selection ({})	Seçim ({})
 Selection: {}	Seçim: {}
 Selective up to (kA)	Seçicilik sınırı (kA)
@@ -3127,6 +3132,7 @@ Shortest profile	En kısa profil
 Show	Göster
 Show a row of buttons for the view settings at the top of the 3D view	3B görünümün üstünde görünüm ayarları için bir düğme satırı göster
 Show all enclosures side by side at their places in the room	Tüm panoları odadaki yerlerinde yan yana göster
+Show all pages	Tüm sayfaları göster
 Show all sections	Tüm bölümleri göster
 Show as list	Liste olarak göster
 Show as tiles	Döşeme olarak göster
@@ -3235,6 +3241,7 @@ Slat distance	Lamel aralığı
 Slat width	Lamel genişliği
 Slot depth	Kanal derinliği
 Slots	Slotlar
+Small pictures of the pages selected in the Pages pane; a double click opens one	Sayfalar bölmesinde seçilen sayfaların küçük resimleri; çift tıklama sayfayı açar
 Small points	Küçük noktalar
 Smallest	En küçük
 Smallest cross-section of control circuits	Kumanda devrelerinin en küçük kesiti

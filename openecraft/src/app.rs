@@ -233,6 +233,8 @@ pub struct App {
     page_filter: page_filter_ui::PageFilter,
     /// The page list of the project shown: its cells and the one typed into.
     page_list: page_list_ui::PageListUi,
+    /// The small pictures of the pages of the project shown.
+    page_preview: Box<openecraft_panes::app::page_preview_ui::PagePreviewUi>,
     /// The Structure pane of each project window.
     structure_ui: HashMap<u32, structure_ui::StructureUi>,
     properties_ui: properties_ui::PropertiesUi,
@@ -802,6 +804,7 @@ impl App {
             work_area: String::new(),
             page_filter: page_filter_ui::PageFilter::new(shell.page_filter.clone()),
             page_list: Default::default(),
+            page_preview: Default::default(),
             structure_ui: Default::default(),
             properties_ui: Default::default(),
             projects_ui,
@@ -1750,6 +1753,7 @@ impl App {
         self.working_sections_ui.forget_project(self.current);
         self.page_filter.forget();
         self.page_list = Default::default();
+        *self.page_preview = Default::default();
         self.structure_ui.remove(&self.current);
         self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();
@@ -1794,6 +1798,7 @@ impl App {
         self.working_sections_ui.forget_project(self.current);
         self.page_filter.forget();
         self.page_list = Default::default();
+        *self.page_preview = Default::default();
         self.adapt_pages.take_if(|(project, _)| *project == self.current);
         self.structure_ui.remove(&self.current);
         self.bill_ui.forget_project(self.current);

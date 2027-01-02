@@ -1074,7 +1074,6 @@ Only shows what would change	Mostra solo cosa cambierebbe
 Only the area around the items, in the middle	Solo l'area intorno agli elementi, al centro
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Solo i dispositivi di questa struttura e di ciò che sta sotto, ad es. =A1, +L1 o =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Solo i dispositivi incollati per essere numerati dopo (-K1?); tutti gli altri mantengono le loro sigle
-Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Solo gli identificatori di un aspetto hanno un campo aggiuntivo, non i codici di un aspetto di pagina
 Only the items of this kind, e.g. part, symbol or title_block	Solo gli elementi di questo tipo, ad es. part, symbol o title_block
 Only the items whose number starts with these segments, e.g. 1.10	Solo gli elementi il cui numero inizia con questi segmenti, ad es. 1.10
 Only the objects of this work area	Solo gli oggetti di questa area di lavoro
@@ -1542,7 +1541,7 @@ Structure of the target page: different (default), always or never	Struttura del
 Subprojects, model options and the project data check	Sottoprogetti, opzioni del modello e verifica dei dati del progetto
 Suggest parts	Suggerisci articoli
 Suggests parts for the devices that have none	Suggerisce articoli per i dispositivi che non ne hanno
-Supplementary field: a second text beside the description; not for a code of a page aspect	Campo aggiuntivo: un secondo testo accanto alla descrizione; non per un codice di un aspetto di pagina
+Supplementary field: a second text beside the description	Campo aggiuntivo: un secondo testo accanto alla descrizione
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Alimentazione (tensione, sistema di distribuzione, correnti di cortocircuito) e condizioni di posa dei conduttori; modifica i valori indicati
 Switch checks off, change message levels, accept messages as checked	Disattiva verifiche, modifica i livelli dei messaggi, accetta i messaggi come verificati
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Attiva o disattiva una verifica, imposta il livello dei suoi messaggi o la sua categoria nello schema di verifica usato dal progetto (nomi come mostrati da list_checks)

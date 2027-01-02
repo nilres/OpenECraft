@@ -2584,6 +2584,7 @@ Links between buildings	Verbindungen zwischen Gebäuden	Liaisons entre bâtiment
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Verknüpft Magnetventile mit der Spule gleicher Nummer (-QM3 › -MB3) und übernimmt Funktionstexte	Lie les électrodistributeurs à la bobine de même numéro (-QM3 › -MB3) et copie les textes de fonction	Vincula las electroválvulas con la bobina del mismo número (-QM3 › -MB3) y copia los textos de función
 List a warning per line instead of reconnecting moved devices	Je Linie eine Warnung auflisten, statt verschobene Geräte neu zu verbinden	Lister un avertissement par ligne au lieu de reconnecter les appareils déplacés	Listar una advertencia por línea en lugar de reconectar los aparatos movidos
 List for	Liste für	Liste pour	Lista para
+List only these pages	Nur diese Seiten auflisten	Lister seulement ces pages	Listar solo estas páginas
 List projects	Projekte auflisten	Lister les projets	Listar proyectos
 Listening on {}	Erreichbar unter {}	À l'écoute sur {}	Escuchando en {}
 Lists and turns only the pages of a working section; the page open is always listed	Listet und blättert nur die Seiten eines Arbeitsabschnitts; die geöffnete Seite ist immer gelistet	Ne liste et ne parcourt que les pages d'une section de travail ; la page ouverte est toujours listée	Lista y recorre solo las páginas de una sección de trabajo; la página abierta siempre aparece
@@ -3454,6 +3455,7 @@ Page numbers count	Seitennummern zählen	Les numéros de page comptent	Los núme
 Page of the report block {}	Seite des Berichtsblocks {}	Page du bloc de rapports {}	Página del bloque de informes {}
 Page of the target	Seite des Ziels	Page de la cible	Página del destino
 Page pictures	Seitenbilder	Images des pages	Imágenes de páginas
+Page preview	Seitenvorschau	Aperçu des pages	Vista previa de páginas
 Page properties…	Seiteneigenschaften…	Propriétés de la page…	Propiedades de la página…
 Page template {} saved	Seitenvorlage {} gespeichert	Modèle de page {} enregistré	Plantilla de página {} guardada
 Page templates (JSON) from another project	Seitenvorlagen (JSON) aus einem anderen Projekt	Modèles de page (JSON) d'un autre projet	Plantillas de página (JSON) de otro proyecto
@@ -3714,6 +3716,7 @@ Pressure: {} bar	Druck: {} bar	Pression : {} bar	Presión: {} bar
 Preview	Vorschau	Aperçu	Vista previa
 Preview at {}	Vorschau an {}	Aperçu pour {}	Vista previa en {}
 Preview only. Applying replaces the manual positions of these core labels.	Nur Vorschau. Anwenden ersetzt die manuellen Positionen dieser Adertexte.	Aperçu uniquement. Appliquer remplace les positions manuelles de ces textes de conducteurs.	Solo vista previa. Aplicar sustituye las posiciones manuales de estos textos de conductores.
+Preview these pages	Vorschau dieser Seiten	Aperçu de ces pages	Vista previa de estas páginas
 Preview translation	Übersetzung ansehen	Aperçu de la traduction	Vista previa de la traducción
 Preview: {}	Vorschau: {}	Aperçu : {}	Vista previa: {}
 Previous hash	Vorheriger Hash	Hash précédent	Hash anterior
@@ -4410,6 +4413,7 @@ Select none	Nichts auswählen	Ne rien sélectionner	No seleccionar nada
 Select objects on the page first	Wählen Sie zuerst Objekte auf der Seite aus	Sélectionnez d'abord des objets sur la page	Seleccione primero objetos en la página
 Select on this page	Auf dieser Seite auswählen	Sélectionner sur cette page	Seleccionar en esta página
 Select one object on the page	Ein Objekt auf der Seite auswählen	Sélectionnez un objet sur la page	Seleccione un objeto en la página
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Seiten im Bereich Seiten mit Strg+Klick oder Umschalt+Klick auswählen oder im Menü einer Seite oder Gruppe „Vorschau dieser Seiten“ wählen	Sélectionnez des pages dans le volet Pages avec Ctrl+clic ou Maj+clic, ou choisissez « Aperçu de ces pages » dans le menu d'une page ou d'un groupe	Seleccione páginas en el panel Páginas con Ctrl+clic o Mayús+clic, o elija «Vista previa de estas páginas» en el menú de una página o un grupo
 Select same type	Gleichen Typ auswählen	Sélectionner le même type	Seleccionar el mismo tipo
 Select same type in frame	Gleichen Typ im Rahmen auswählen	Sélectionner le même type dans le cadre	Seleccionar el mismo tipo en el recuadro
 Select the devices to number on the page.	Die zu nummerierenden Betriebsmittel auf der Seite auswählen.	Sélectionnez sur la page les appareils à numéroter.	Seleccione en la página los dispositivos que se van a numerar.
@@ -4420,6 +4424,7 @@ Select wire	Verbindung auswählen	Sélectionner le fil	Seleccionar el cable
 Select wires on this page	Verbindungsstücke auf dieser Seite auswählen	Sélectionner les fils sur cette page	Seleccionar los cables de esta página
 Selected object	Ausgewähltes Objekt	Objet sélectionné	Objeto seleccionado
 Selected objects: {}	Ausgewählte Objekte: {}	Objets sélectionnés : {}	Objetos seleccionados: {}
+Selected pages: {}	Ausgewählte Seiten: {}	Pages sélectionnées : {}	Páginas seleccionadas: {}
 Selected terminals ({})	Ausgewählte Klemmen ({})	Bornes sélectionnées ({})	Bornes seleccionados ({})
 Selection ({})	Auswahl ({})	Sélection ({})	Selección ({})
 Selection: {}	Auswahl: {}	Sélection : {}	Selección: {}
@@ -4504,6 +4509,7 @@ Show a branch first	Zeigen Sie zuerst einen Zweig an	Affichez d'abord une branch
 Show a row of buttons for the view settings at the top of the 3D view	Eine Reihe von Schaltflächen für die Ansichtseinstellungen oben in der 3D-Ansicht zeigen	Afficher une rangée de boutons pour les réglages d'affichage en haut de la vue 3D	Mostrar una fila de botones para los ajustes de vista en la parte superior de la vista 3D
 Show all duct covers	Alle Deckel einblenden	Afficher tous les couvercles de goulotte	Mostrar todas las tapas de canaleta
 Show all enclosures side by side at their places in the room	Alle Gehäuse nebeneinander an ihrem Platz im Raum zeigen	Afficher toutes les armoires côte à côte à leur place dans la salle	Mostrar todos los armarios uno al lado del otro en su lugar en la sala
+Show all pages	Alle Seiten anzeigen	Afficher toutes les pages	Mostrar todas las páginas
 Show all sections	Alle Bereiche anzeigen	Afficher toutes les sections	Mostrar todas las secciones
 Show an enclosure or a room in 3D to save its view	Zeigen Sie ein Gehäuse oder einen Raum in 3D, um seine Ansicht zu speichern	Affichez une armoire ou une pièce en 3D pour enregistrer sa vue	Muestre un armario o una sala en 3D para guardar su vista
 Show and equip this face	Diese Fläche zeigen und bestücken	Afficher et équiper cette face	Mostrar y equipar esta cara
@@ -4668,6 +4674,7 @@ Slat distance	Lamellenabstand	Écartement des lames	Separación de las lamas
 Slat width	Lamellenbreite	Largeur des lames	Anchura de las lamas
 Slot depth	Einschlitztiefe	Profondeur de saignée	Profundidad de roza
 Slots	Steckplätze	Emplacements	Slots
+Small pictures of the pages selected in the Pages pane; a double click opens one	Kleine Bilder der im Bereich Seiten ausgewählten Seiten; ein Doppelklick öffnet eine	Petites images des pages sélectionnées dans le volet Pages ; un double clic en ouvre une	Imágenes pequeñas de las páginas seleccionadas en el panel Páginas; un doble clic abre una
 Small points	Kleine Punkte	Petits points	Puntos pequeños
 Smallest	Kleinste	Minimum	Mínima
 Smallest and largest value as min..max, either side may be left out; a quantity in SI units (W, V, m, …)	Kleinster und größter Wert als min..max, eine Seite darf fehlen; eine Größe in SI-Einheiten (W, V, m, …)	Valeur minimale et maximale sous la forme min..max, un côté peut être omis ; une grandeur en unités SI (W, V, m, …)	Valor mínimo y máximo como min..max, se puede omitir un lado; una magnitud en unidades SI (W, V, m, …)

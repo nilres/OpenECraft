@@ -1697,6 +1697,7 @@ Linked to this request	Gekoppeld aan dit verzoek
 Links between buildings	Verbindingen tussen gebouwen
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Koppelt magneetventielen aan de spoel met hetzelfde nummer (-QM3 › -MB3) en kopieert functieteksten
 List for	Lijst voor
+List only these pages	Alleen deze pagina's in de lijst
 List projects	Projecten weergeven
 Listening on {}	Luistert op {}
 Lists and turns only the pages of a working section; the page open is always listed	Toont en doorbladert alleen de pagina's van een werksectie; de geopende pagina staat altijd in de lijst
@@ -2316,6 +2317,7 @@ Page list, devices, parts, panel layout and settings	Paginalijst, apparaten, art
 Page name / number	Paginanaam / -nummer
 Page numbers count	Paginanummering
 Page of the target	Pagina van het doel
+Page preview	Paginavoorbeeld
 Page properties…	Pagina-eigenschappen…
 Page template {} saved	Paginasjabloon {} opgeslagen
 Page templates (JSON) from another project	Paginasjablonen (JSON) uit een ander project
@@ -2502,6 +2504,7 @@ Prefix by the kind of the target page	Voorvoegsel naar het soort doelpagina
 Press a key…	Druk op een toets…
 Pressure: {} bar	Druk: {} bar
 Preview	Voorbeeld
+Preview these pages	Voorbeeld van deze pagina's
 Previous item	Vorig element
 Previous open pane	Vorig geopend paneel
 Previous page tab	Vorig paginatabblad
@@ -2982,11 +2985,13 @@ Select device	Apparaat selecteren
 Select none	Niets selecteren
 Select objects on the page first	Selecteer eerst objecten op de pagina
 Select on this page	Selecteren op deze pagina
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Selecteer pagina's in het deelvenster Pagina's met Ctrl+klik of Shift+klik, of kies Voorbeeld van deze pagina's in het menu van een pagina of groep
 Select same type	Zelfde type selecteren
 Select same type in frame	Zelfde type in kader selecteren
 Select the devices to number on the page.	Selecteer op de pagina de apparaten die genummerd moeten worden.
 Select wire	Draad selecteren
 Select wires on this page	Draden op deze pagina selecteren
+Selected pages: {}	Geselecteerde pagina's: {}
 Selection ({})	Selectie ({})
 Selection: {}	Selectie: {}
 Selective up to (kA)	Selectief tot (kA)
@@ -3041,6 +3046,7 @@ Shortest profile	Kortste profiel
 Show	Weergeven
 Show a row of buttons for the view settings at the top of the 3D view	Een rij knoppen voor de weergave-instellingen boven in de 3D-weergave tonen
 Show all enclosures side by side at their places in the room	Alle behuizingen naast elkaar op hun plaats in de ruimte weergeven
+Show all pages	Alle pagina's tonen
 Show all sections	Alle secties tonen
 Show as list	Als lijst tonen
 Show as tiles	Als tegels tonen
@@ -3141,6 +3147,7 @@ Slat distance	Lamelafstand
 Slat width	Lamelbreedte
 Slot depth	Sleufdiepte
 Slots	Slots
+Small pictures of the pages selected in the Pages pane; a double click opens one	Kleine afbeeldingen van de in het deelvenster Pagina's geselecteerde pagina's; dubbelklikken opent er een
 Small points	Kleine punten
 Smallest	Kleinste
 Smallest cross-section of control circuits	Kleinste doorsnede van stuurstroomkringen
