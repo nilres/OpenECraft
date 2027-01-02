@@ -1256,3 +1256,100 @@ fn the_content_of_an_option_on_a_released_switched_off_page_is_not_deleted() {
         assert!(prj == before, "{name}");
     }
 }
+
+#[test]
+fn a_section_holds_a_part_of_an_option_and_follows_its_objects() {
+    let (mut prj, id) = with_area();
+    let sections = |prj: &Project| prj.model_options.get("Off").map(|o| o.sections.iter().map(|(n, ids)| (n.clone(), ids.iter().copied().collect::<Vec<_>>())).collect::<Vec<_>>()).unwrap();
+    let is = |found: &[(&str, &[u64])]| found.iter().map(|(n, ids)| (n.to_string(), ids.to_vec())).collect::<Vec<_>>();
+    // A region is no member, so it is in no section either.
+    assert_eq!(assign_to_section(&mut prj, "Off", " Left ", &[101, 102, 104]).unwrap(), 2);
+    assign_to_section(&mut prj, "Off", "Right", &[104, 105]).unwrap();
+    assert_eq!(sections(&prj), is(&[("Left", &[101]), ("Right", &[104, 105])]));
+    assert_eq!(prj.model_options.get("Off").unwrap().section_of(105), Some("Right"));
+    // Assigned again without a section they stay in theirs; the file keeps them.
+    assign(&mut prj, "Off", &[101, 104]).unwrap();
+    assert_eq!(sections(&prj), is(&[("Left", &[101]), ("Right", &[104, 105])]));
+    assert!(Project::from_json(&prj.to_json()).unwrap() == prj);
+    // Switched as a whole with the option.
+    let on = prj.clone();
+    set_active(&mut prj, "Off", false).unwrap();
+    assert!([101, 104, 105].iter().all(|x| page_of(&prj, id).switched_off_items().iter().any(|s| s.item.id() == *x)));
+    set_active(&mut prj, "Off", true).unwrap();
+    assert!(sections(&prj) == sections(&on));
+    // Another name, that of another section, none.
+    set_section(&mut prj, "Off", "Left", Some("West")).unwrap();
+    assert_eq!(sections(&prj), is(&[("Right", &[104, 105]), ("West", &[101])]));
+    set_section(&mut prj, "Off", "West", Some("Right")).unwrap();
+    assert_eq!(sections(&prj), is(&[("Right", &[101, 104, 105])]));
+    assert!(set_section(&mut prj, "Off", "West", None).unwrap_err().contains("West"));
+    // What leaves the option leaves its section, the last one takes it along.
+    unassign(&mut prj, &[105]);
+    define(&mut prj, "Other", "", "").unwrap();
+    assign(&mut prj, "Other", &[104]).unwrap();
+    assert_eq!(sections(&prj), is(&[("Right", &[101])]));
+    unassign(&mut prj, &[101]);
+    assert!(sections(&prj).is_empty());
+    set_section(&mut on.clone(), "Off", "Right", None).unwrap();
+}
+
+#[test]
+fn members_taken_over_under_new_ids_keep_their_section() {
+    let (mut prj, _) = with_area();
+    assign_to_section(&mut prj, "Off", "Left", &[101, 104]).unwrap();
+    let from = prj.model_options.get("Off").unwrap().clone();
+    let mut to = ModelOption::default();
+    to.take_members(&from, |id| [101, 105].contains(&id).then_some(id + 1000));
+    assert_eq!(to.members.iter().copied().collect::<Vec<_>>(), [1101, 1105]);
+    assert_eq!(to.sections, [("Left".to_string(), BTreeSet::from([1101]))].into());
+}
+
+#[test]
+fn a_section_without_a_name_is_refused_and_blanks_around_names_do_not_count() {
+    let (mut prj, _) = with_area();
+    assign_to_section(&mut prj, "Off", "Left", &[101]).unwrap();
+    for empty in ["", "  "] {
+        let before = prj.clone();
+        assert!(set_section(&mut prj, "Off", "Left", Some(empty)).is_err());
+        assert!(prj == before);
+    }
+    set_section(&mut prj, "Off", " Left ", Some(" Left")).unwrap();
+    assert_eq!(prj.model_options.get("Off").unwrap().section_of(101), Some("Left"));
+    set_section(&mut prj, "Off", "Left", None).unwrap();
+    let o = prj.model_options.get("Off").unwrap();
+    assert!(o.sections.is_empty() && o.members.contains(&101));
+}
+
+#[test]
+fn copies_and_subprojects_keep_the_sections() {
+    use openecraft_core::subproject::{extract, insert};
+    let (mut prj, id) = with_area();
+    assign_to_section(&mut prj, "Off", "Left", &[104]).unwrap();
+    let at = prj.pages.iter().position(|pg| pg.id == id).unwrap();
+    let mut twice = prj.clone();
+    openecraft_core::transfer::duplicate_pages(&mut twice, &[at], None).unwrap();
+    let held = &twice.model_options.get("Off").unwrap().sections["Left"];
+    assert!(held.len() == 2 && held.contains(&104));
+    let mut to = Project::new_default();
+    openecraft_core::transfer::copy_pages_between(&prj, &[id], &mut to, 1, Default::default()).unwrap();
+    assert_eq!(to.model_options.get("Off").unwrap().sections["Left"].len(), 1);
+    // The section of the subproject is taken, its name too.
+    let mut sub = extract(&mut prj, "Part", "", &[id], "2026-12-22").unwrap();
+    assert_eq!(sub.model_options.get("Off").unwrap().section_of(104), Some("Left"));
+    set_section(&mut sub, "Off", "Left", Some("West")).unwrap();
+    insert(&mut prj, &sub, "2026-12-23").unwrap();
+    let o = prj.model_options.get("Off").unwrap();
+    assert!(o.sections.len() == 1 && o.sections["West"].len() == 1);
+}
+
+#[test]
+fn deleting_an_option_with_a_page_takes_what_others_hold_there_out_of_their_sections() {
+    let (mut prj, id) = with_area();
+    assign_to_section(&mut prj, "Off", "Left", &[101]).unwrap();
+    define(&mut prj, "Page", "", "").unwrap();
+    assign(&mut prj, "Page", &[id]).unwrap();
+    set_active(&mut prj, "Page", false).unwrap();
+    remove_with_content(&mut prj, "Page").unwrap();
+    let o = prj.model_options.get("Off").unwrap();
+    assert!(o.members.is_empty() && o.sections.is_empty());
+}

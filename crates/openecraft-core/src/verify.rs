@@ -369,8 +369,7 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
         .map(|o| o.members.iter().copied().filter(|id| off.contains(id) || crate::options::in_pages(prj, *id)).collect())
         .collect();
     for (o, keep) in prj.model_options.options.iter_mut().zip(exists) {
-        members += o.members.len() - keep.len();
-        o.members = keep;
+        members += o.retain(|id| keep.contains(&id));
     }
     if members > 0 {
         done.push(tr_fmt!("{} option assignments of deleted objects removed", members));

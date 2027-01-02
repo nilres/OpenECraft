@@ -212,13 +212,18 @@ pub struct SortKey {
     pub descending: bool,
 }
 
-/// Keeps the rows whose cell in `column` passes (case-insensitive).
+/// Keeps the rows whose cell in `column` passes (case-insensitive), or with `negated` those whose cell does not.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct RowFilter {
     pub column: String,
     pub op: FilterOp,
     pub value: String,
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub negated: bool,
+    /// Kept in the form without filtering.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub inactive: bool,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -366,6 +371,10 @@ impl Default for ReportScheme {
 
 impl RowFilter {
     pub fn passes(&self, cell: &str) -> bool {
+        self.inactive || self.matches(cell) != self.negated
+    }
+
+    fn matches(&self, cell: &str) -> bool {
         let (c, v) = (cell.to_lowercase(), self.value.trim().to_lowercase());
         match self.op {
             FilterOp::Contains => c.contains(&v),

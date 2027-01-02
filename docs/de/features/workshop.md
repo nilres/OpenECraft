@@ -19,6 +19,16 @@ Prüfung gemeldet werden. Die Web-Version öffnet den Assistenten direkt mit `�
 (Desktop: `--wiring`), was ein Tablet in der Werkstatt zu einem günstigen
 Verdrahtungsplatz macht; Checkliste mit Status als CSV.
 
+Ein Draht lässt sich auch **ein Ende nach dem anderen** anschließen: Die Schaltflächen mit
+den beiden Anschlusspunkten markieren ein Ende, das zweite macht den Draht verdrahtet; bis
+dahin zählt er im Fortschritt halb. Ändert der Schaltplan den Draht dazwischen, wird er als
+geändert angezeigt, auch nach dem zweiten Ende. *Sperren* hält einen Draht vorerst von der
+Verdrahtung zurück, mit dem Grund in der Notiz: Ein gesperrter Draht wird übergangen und
+lehnt jeden anderen Status ab, bis *Entsperren* zurückbringt, wie weit er war. Der Filter
+*Geändert* zeigt die seit dem Anschließen geänderten Drähte und die markierten, die nicht mehr
+im Projekt sind. Der Befehl ist `mark_wire` mit dem Status `from`, `to`, `locked` oder
+`unlocked`.
+
 ## Montageassistent
 
 **Montageassistent** (im Sinne von EPLAN Smart Mounting): Der Schalter *Montage* des
