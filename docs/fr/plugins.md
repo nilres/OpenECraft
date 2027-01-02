@@ -264,7 +264,7 @@ Un niveau groupe selon la structure (`LevelKey::Structure`, en JSON
 objet sous forme de format, `sorts` donnent l'ordre, et chacune des `inputs` est un texte
 qui garde les objets dont l'un de ses formats (`of`) le contient. Le plugin intégré
 `project_views` apporte `devices_by_structure` et `devices_by_type`, pour les pages
-`pages` et `pages_by_structure` (niveaux `section`, `page_tree` et `panel_layout`), le tableau `page_list`, ainsi que `connections` et `cables`. La
+`pages` et `pages_by_structure` (niveaux `section`, `page_tree` et `panel_layout`), le tableau `page_list`, ainsi que `connections` et `cables` (les câbles aussi par `structure` : `cables_by_structure`). La
 racine `wire_unit` liste les unités de numérotation des liaisons, issues de l'analyse ; une unité est
 l'objet `wire:<id>` de son premier fil et ses formats lisent `wire.number`, `wire.points`,
 `wire.name`, `wire.source`, `wire.target` (les appareils de sa première liaison), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` et `wire.page`. Les vues `messages` (racine `issue` : les messages de la vérification par la catégorie de

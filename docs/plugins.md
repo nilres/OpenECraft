@@ -274,7 +274,7 @@ levels the view is a list. `leaf` is the title of an object as a format, `sorts`
 order, and each of the `inputs` is a text that keeps the objects where one of its formats
 (`of`) contains it. The built-in plugin `project_views` brings `devices_by_structure` and
 `devices_by_type`, for the pages `pages` and `pages_by_structure` (levels `section`,
-`page_tree` and `panel_layout`) and the table `page_list`, and `connections` and `cables`. The root `wire_unit` lists the numbering units of the
+`page_tree` and `panel_layout`) and the table `page_list`, and `connections` and `cables` (the cables also by `structure`: `cables_by_structure`). The root `wire_unit` lists the numbering units of the
 connections, made from the analysis; a unit is the object `wire:<id>` of its first wire and its
 formats read `wire.number`, `wire.points`, `wire.name`, `wire.source`, `wire.target` (the devices of its first connection), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` and `wire.page`. The views `messages` (root `issue`: the messages of the check by the category of their
 check, each the object `issue:<key>` of its finding; names `issue.severity`, `issue.check`, `issue.message`,
