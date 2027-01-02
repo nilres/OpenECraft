@@ -127,6 +127,7 @@ pub fn rest(prj: &Project) -> Project {
     r.macro_update_schemes.clear();
     r.bill_numbers = Default::default();
     r.collected_files.clear();
+    r.monitored_parts.clear();
     r.forms = Default::default();
     r.report_blocks.clear();
     // Of the releases only the wiring order the nets on released pages keep.
@@ -804,8 +805,11 @@ impl NetQueries {
         if changes.is_none_or(ChangeSet::beyond_devices) {
             let mut rest = rest(prj);
             // The spare terminals and end brackets of a strip and the thickness of a cable take room in the panel only,
-            // and which side of a terminal is external is a matter of the reports.
-            rest.strips.values_mut().for_each(|d| (d.spares, d.manual_accessories, d.external_below) = (0, false, false));
+            // and which side of a terminal is external and which reports show the strip are matters of the reports.
+            rest.strips.values_mut().for_each(|d| {
+                (d.spares, d.manual_accessories, d.external_below) = (0, false, false);
+                d.left_out.clear();
+            });
             rest.cables.iter_mut().for_each(|c| c.diameter = 0.0);
             self.db.set_input("rest", &(), rest, Durability::High);
             let members: Vec<Harness> = prj.harnesses.iter().map(|h| Harness { tag: h.tag.clone(), lines: h.lines.clone(), wires: h.wires.clone(), ..Harness::default() }).collect();

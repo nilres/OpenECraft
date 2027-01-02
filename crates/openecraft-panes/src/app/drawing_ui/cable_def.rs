@@ -128,7 +128,7 @@ impl PropertiesState<'_> {
             let values = self.session.values();
             if let Some(d) = properties::def(values.prj, "cable.function_text") {
                 let mut edits = Vec::new();
-                properties_ui::property_row(ui, values, &object, &mut self.grids.cable_grid, "cable.function_text", d, &mut edits);
+                properties_ui::property_row(ui, (values, self.plugins), &object, &mut self.grids.cable_grid, "cable.function_text", d, &mut edits);
                 asked.values.extend(grid_edits(&object, edits));
                 ui.end_row();
             }
@@ -150,7 +150,7 @@ impl PropertiesState<'_> {
             ui.end_row();
         });
         egui::CollapsingHeader::new(tr("Properties")).id_salt("cbdvalues").show(ui, |ui| {
-            let edits = properties_ui::property_grid_edits(ui, self.session.values(), &object, &mut self.grids.cable_grid, "cbdgrid");
+            let edits = properties_ui::property_grid_edits(ui, (self.session.values(), self.plugins), &object, &mut self.grids.cable_grid, "cbdgrid");
             asked.values.extend(grid_edits(&object, edits));
         });
         ui.horizontal_wrapped(|ui| {
@@ -217,7 +217,7 @@ impl PropertiesState<'_> {
             ui.end_row();
             for key in ["part.manufacturer", "part.type_number", "part.description"] {
                 if let Some(d) = properties::def(values.prj, key).filter(|_| !c.part.is_empty()) {
-                    properties_ui::property_row(ui, values, &object, &mut self.grids.cable_grid, key, d, &mut Vec::new());
+                    properties_ui::property_row(ui, (values, self.plugins), &object, &mut self.grids.cable_grid, key, d, &mut Vec::new());
                     ui.end_row();
                 }
             }

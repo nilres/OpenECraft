@@ -177,7 +177,7 @@ fn import_drawing(s: &mut Session, a: &Args) -> Result<Value, String> {
     edit_copy(s, step, |prj| {
         let after = after(prj)?;
         let r = dwg::import_drawing(prj, &bytes, &description, after, opts)?;
-        let mut v = page_json(&prj.pages[r.page]);
+        let mut v = page_json(prj, &prj.pages[r.page]);
         v["lines"] = json!(r.lines);
         v["shapes"] = json!(r.shapes);
         v["texts"] = json!(r.texts);

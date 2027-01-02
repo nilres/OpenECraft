@@ -243,7 +243,7 @@ impl PanelUi {
         let mine = |t: &RouteRef| match t {
             RouteRef::Wire(wi) => wire == Some(*wi),
             RouteRef::Item(key) => route == Some(key.as_str()),
-            RouteRef::None => false,
+            RouteRef::Segment(_) | RouteRef::None => false,
         };
         let seen = ferrules.iter().filter(|(_, _, t)| mine(t)).filter_map(|(end, [a, b], _)| Some((dist_to_segment(ptr, on_screen(*a)?, on_screen(*b)?), end)));
         seen.filter(|(d, _)| *d <= PICK).min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, end)| end.clone())

@@ -431,7 +431,7 @@ fn a_wire_selected_keeps_the_scene_its_tints_and_lines_show_it() {
     let (scene, _) = scene_of(&mut ui, &prj, &an, 0);
     ui.selected_wire = Some(an.wiring[wi].key());
     assert_eq!(scene_of(&mut ui, &prj, &an, 0).0.id, scene.id, "the same scene");
-    let h = ui.highlight_3d(&an, &shown);
+    let h = ui.highlight_3d(&prj, &an, &shown);
     assert_eq!(h.wire, Some(wi));
     // Its tints in the colour of the highlight but its ends; the other wires dimmed as
     // `wire_look` and `wire_end` dim them, the routes as they are.
@@ -478,7 +478,7 @@ fn a_wire_selected_keeps_the_scene_its_tints_and_lines_show_it() {
     }
     // Nothing selected: as they are.
     ui.selected_wire = None;
-    let h = ui.highlight_3d(&an, &shown);
+    let h = ui.highlight_3d(&prj, &an, &shown);
     assert!(h.is_empty() && ui.tints_3d(&scene, 0, &h).is_empty() && scene.top_lines(&h).is_empty());
     assert!(scene.wires.iter().all(|w| scene.look(&w.line, &h) == Some((w.line.color, w.line.stripe, w.line.least))));
 }
@@ -493,7 +493,7 @@ fn a_cable_selected_keeps_the_scene_and_is_drawn_on_top() {
     let (scene, shown) = scene_of(&mut ui, &prj, &an, ei);
     ui.selected_route = Some(route.key.clone());
     assert_eq!(scene_of(&mut ui, &prj, &an, ei).0.id, scene.id, "the same scene");
-    let h = ui.highlight_3d(&an, &shown);
+    let h = ui.highlight_3d(&prj, &an, &shown);
     let of = WayOf::Route(route.key.clone());
     let tints = ui.tints_3d(&scene, ei, &h);
     let own: Vec<Option<Color32>> = scene.tints.iter().zip(&tints).filter(|(t, _)| matches!(t, Tint::Way(w, Piece::Color) if scene.ways[*w as usize].of == of)).map(|(_, c)| *c).collect();
@@ -519,7 +519,7 @@ fn an_earthing_line_selected_takes_the_selection_colour_without_a_new_scene() {
     let (scene, shown) = scene_of(&mut ui, &prj, &an, 0);
     ui.selected_earthing = Some((bi, owner));
     assert_eq!(scene_of(&mut ui, &prj, &an, 0).0.id, scene.id, "the same scene");
-    let h = ui.highlight_3d(&an, &shown);
+    let h = ui.highlight_3d(&prj, &an, &shown);
     let lines = lines_of(&scene, &WayOf::Earthing(bi, owner));
     assert!(!lines.is_empty() && scene.top_lines(&h).is_empty());
     let selected = crate::env::selection(Color32::from_rgb(255, 150, 40));

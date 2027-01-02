@@ -266,6 +266,8 @@ pub struct Table<'a> {
     scrolled: bool,
     /// Whether the rows grow with a wrapped text ([`Table::show_wrapped`]).
     wraps: bool,
+    /// The row scrolled into view in this frame.
+    scroll_to: Option<usize>,
 }
 
 impl<'a> Table<'a> {
@@ -287,7 +289,7 @@ impl<'a> Table<'a> {
             Cow::Borrowed(columns)
         };
         state.sort = state.sort.filter(|sort| columns.get(sort.column).is_some_and(|column| column.fixed.is_none()));
-        Self { id, columns, state, max_height: None, scrolled: false, wraps: true }
+        Self { id, columns, state, max_height: None, scrolled: false, wraps: true, scroll_to: None }
     }
 
     /// Cap the vertical scroll area height for embedded tables.
@@ -300,6 +302,12 @@ impl<'a> Table<'a> {
     /// less of it now. Without this it takes what is left of the visible part, near its bottom a single row.
     pub fn scrolled(mut self) -> Self {
         self.scrolled = true;
+        self
+    }
+
+    /// Scrolls the row `row` into view.
+    pub fn scroll_to(mut self, row: usize) -> Self {
+        self.scroll_to = Some(row);
         self
     }
 
@@ -444,6 +452,9 @@ impl<'a> Table<'a> {
             let mut builder = TableBuilder::new(ui).id_salt(self.id).striped(true).resizable(false);
             if let Some(max_h) = self.max_height {
                 builder = builder.max_scroll_height(max_h).min_scrolled_height(if self.scrolled { max_h } else { 0.0 }).auto_shrink([false, true]);
+            }
+            if let Some(row) = self.scroll_to {
+                builder = builder.scroll_to_row(row, None);
             }
             for &width in &effective {
                 builder = builder.column(Width::exact(width).clip(true).resizable(false));
