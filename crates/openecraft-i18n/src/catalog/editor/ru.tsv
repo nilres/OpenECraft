@@ -1150,6 +1150,7 @@ Fill:	Заливка:
 Filled	С заливкой
 Filled arrow	Залитая стрелка
 Filter by kind, key or standard	Фильтр по виду, ключу или стандарту
+Filter fails	Ошибка фильтра
 Filter…	Фильтр…
 Find	Найти
 Find a command	Найти команду
@@ -1623,6 +1624,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Список для
 List projects	Список проектов
 Listening on {}	Прослушивание {}
+Lists and turns only the pages of a working section; the page open is always listed	Показывает и листает только листы рабочего раздела; открытый лист всегда в списке
 Live	Под напряжением
 Load WASM plugin…	Загрузить плагин WASM…
 Load losses	Потери короткого замыкания

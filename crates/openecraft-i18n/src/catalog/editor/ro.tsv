@@ -1151,6 +1151,7 @@ Fill:	Umplere:
 Filled	Umplut
 Filled arrow	Săgeată plină
 Filter by kind, key or standard	Filtrează după tip, cheie sau standard
+Filter fails	Filtrul eșuează
 Filter…	Filtru…
 Find	Căutare
 Find a command	Căutare comandă
@@ -1624,6 +1625,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lista pentru
 List projects	Listare proiecte
 Listening on {}	Ascultă pe {}
+Lists and turns only the pages of a working section; the page open is always listed	Listează și parcurge doar paginile unei secțiuni de lucru; pagina deschisă este mereu în listă
 Live	Sub tensiune
 Load WASM plugin…	Încarcă plugin WASM…
 Load losses	Pierderi în sarcină

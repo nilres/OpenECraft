@@ -1151,6 +1151,7 @@ Fill:	Fyllning:
 Filled	Fylld
 Filled arrow	Fylld pil
 Filter by kind, key or standard	Filtrera på slag, nyckel eller standard
+Filter fails	Filtret misslyckas
 Filter…	Filtrera…
 Find	Sök
 Find a command	Sök ett kommando
@@ -1624,6 +1625,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lista för
 List projects	Lista projekt
 Listening on {}	Lyssnar på {}
+Lists and turns only the pages of a working section; the page open is always listed	Listar och bläddrar bara bland sidorna i ett arbetsavsnitt; den öppna sidan finns alltid i listan
 Live	Spänningsförande
 Load WASM plugin…	Läs in WASM-plugin…
 Load losses	Belastningsförluster

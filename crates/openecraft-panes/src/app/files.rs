@@ -37,16 +37,17 @@ pub enum Done {
 /// The project a job works for: its window and its ID, as another one may be opened there meanwhile.
 pub type ProjectKey = (u32, String);
 
-/// The choice of a working section by its name: empty for the whole project.
-pub fn section_combo(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, name: &mut String) {
+/// The choice of a working section by its name: empty for the whole project. Answers the field.
+pub fn section_combo(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, name: &mut String) -> egui::Response {
     let title = |d: &openecraft_core::forms::ViewDef| if d.title.is_empty() { d.name.clone() } else { d.title.to_string() };
     let shown = openecraft_core::working_sections::find(prj, name).map_or_else(|_| tr("Entire project").to_string(), title);
-    egui::ComboBox::from_id_salt("working_section").selected_text(shown).show_ui(ui, |ui| {
+    let combo = egui::ComboBox::from_id_salt("working_section").selected_text(shown).show_ui(ui, |ui| {
         ui.selectable_value(name, String::new(), tr("Entire project"));
         for d in openecraft_core::working_sections::all(prj) {
             ui.selectable_value(name, d.name.clone(), title(d));
         }
     });
+    combo.response
 }
 
 /// What a reorganisation of the project folder did.

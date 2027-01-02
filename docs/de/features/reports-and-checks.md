@@ -322,7 +322,11 @@ vorhandenen; `delete_working_section` löscht einen. Er hält keine Liste seiner
 Verwendung ausgewertet. `list_working_sections` listet sie mit der Anzahl ihrer Objekte, ihren Seiten und den
 Abschnitten, mit denen sie sich überschneiden. Im Editor zeigt *Projektdaten › Berichte › Arbeitsabschnitte* sie mit der
 Anzahl ihrer Objekte und ihren Überschneidungen und legt einen an, ändert oder löscht ihn, jeweils als ein
-Rückgängig-Schritt: *Vorschau* listet die Objekte, die der Filter auswählt, oder nennt, warum er fehlschlägt. Die Exporte von Seiten (PDF, HTML, SVG, Bilder, DXF, DWG, Visio) nehmen einen als
+Rückgängig-Schritt: *Vorschau* listet die Objekte, die der Filter auswählt, oder nennt, warum er fehlschlägt. Die Auswahl neben den Werkzeugen des Bereichs *Seiten* begrenzt dessen Liste auf einen
+Abschnitt, und *Vorherige Seite* und *Nächste Seite* blättern nur zu dessen Seiten; die geöffnete Seite bleibt gelistet. Jedes Projektfenster hat seine eigene Auswahl. Ein
+Filter von Seiten kann nach den darauf platzierten Funktionen fragen: `any(page_functions, definition = "Motor 3-phasig")` (die Namen in der
+Sprache der Oberfläche).
+`list_pages --working_section` listet die Seiten eines Abschnitts. Die Exporte von Seiten (PDF, HTML, SVG, Bilder, DXF, DWG, Visio) nehmen einen als
 `working_section`, auf der Kommandozeile, über MCP, in einem Exportprofil und im Fenster von *Datei › Export*: sie
 schreiben die Seiten des Abschnitts oder die, auf denen seine Betriebsmittel oder Kabel gezeichnet sind. Ein in
 diesem Fenster gewählter Abschnitt leert die Seite einer DXF- oder DWG-Zeichnung; eine danach eingegebene Seite wird nur

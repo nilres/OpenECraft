@@ -1121,6 +1121,7 @@ Fill:	フィル:
 Filled	塗りつぶし
 Filled arrow	塗りつぶし矢印
 Filter by kind, key or standard	種類、キー、規格でフィルター
+Filter fails	フィルターのエラー
 Filter…	フィルター…
 Find	検索
 Find a command	コマンドを検索
@@ -1578,6 +1579,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	リスト：
 List projects	プロジェクトを一覧表示
 Listening on {}	{} で待機中
+Lists and turns only the pages of a working section; the page open is always listed	作業セクションのページのみを一覧表示し、移動します。開いているページは常に表示されます
 Live	通電中
 Load WASM plugin…	WASM プラグインを読み込む…
 Load losses	負荷損

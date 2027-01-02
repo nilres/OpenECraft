@@ -100,6 +100,7 @@ pub mod records_ui;
 pub mod plug_sides_ui;
 pub mod plugs_ui;
 pub mod tables_ui;
+pub mod page_filter_ui;
 pub mod pages_ui;
 pub mod page_dnd;
 pub mod page_move_ui;
@@ -209,6 +210,8 @@ pub struct ShellState {
     pub frame_stats: bool,
     /// How cross references of new projects name the target page.
     pub xref_page: openecraft_core::model::XrefPage,
+    /// The name of the working section the page list was limited to last, for the next start; empty: all pages.
+    pub page_filter: String,
     /// Extend the schematic placement crosshair to the edges of the canvas.
     pub full_crosshair: bool,
     /// Multiple copy places the copies with the mouse, not at a distance in mm.
@@ -306,6 +309,7 @@ impl Default for ShellState {
             view_3d: crate::panel_ui::Prefs3d::default(),
             frame_stats: false,
             xref_page: openecraft_core::model::XrefPage::Full,
+            page_filter: String::new(),
             full_crosshair: false,
             copy_with_mouse: false,
             dynamic_input: true,

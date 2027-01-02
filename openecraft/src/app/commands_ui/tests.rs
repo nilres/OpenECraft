@@ -686,6 +686,32 @@ fn pages_are_duplicated_copied_and_pasted_by_their_place() {
     }
 }
 
+/// Issue #2024: a working section limits Previous and Next page, and the pages it hides are no longer marked.
+#[test]
+fn the_page_filter_limits_turning_pages_and_forgets_hidden_marks() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let (first, kept) = (prj.pages[0].name.clone(), prj.pages[2].name.clone());
+    prj.forms.view_defs.push(openecraft_core::forms::ViewDef { name: "some".into(), filter: format!("page.name = \"{kept}\""), working_section: true, ..Default::default() });
+    let (mut app, ctx) = app_with(prj);
+    app.active_doc = Pane::Page;
+    app.session.page = 0;
+    let rows: Vec<usize> = (0..app.session.prj.pages.len()).collect();
+    app.page_marks.click(1, 0, app.page_stamp(), &rows, true, false);
+    app.page_filter = page_filter_ui::PageFilter::new("some".into());
+    for _ in 0..500 {
+        app.page_filter.follow(&app.session, &ctx);
+        if app.page_filter.kept().is_some() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    assert!(!app.page_marks.chosen(0, rows.len(), app.page_stamp()).contains(&1));
+    assert!(!app.cmd_enabled(Cmd::PreviousPage), "{first} has no kept page before it");
+    app.exec(&ctx, Cmd::NextPage);
+    assert_eq!(app.session.page, 2);
+    assert!(!app.cmd_enabled(Cmd::NextPage) && !app.cmd_enabled(Cmd::PreviousPage));
+}
+
 /// Runs the keys of the commands with `events` in one frame; the events left for the page.
 fn keys_left(app: &mut App, ctx: &egui::Context, events: Vec<egui::Event>) -> Vec<egui::Event> {
     let mut left = Vec::new();

@@ -1151,6 +1151,7 @@ Fill:	Výplň:
 Filled	Vyplněné
 Filled arrow	Vyplněná šipka
 Filter by kind, key or standard	Filtrovat podle druhu, klíče nebo normy
+Filter fails	Filtr selhal
 Filter…	Filtr…
 Find	Najít
 Find a command	Najít příkaz
@@ -1624,6 +1625,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Seznam pro
 List projects	Vypsat projekty
 Listening on {}	Naslouchá na {}
+Lists and turns only the pages of a working section; the page open is always listed	Zobrazuje a listuje jen stránky pracovní sekce; otevřená stránka je v seznamu vždy
 Live	Pod napětím
 Load WASM plugin…	Načíst plugin WASM…
 Load losses	Ztráty nakrátko

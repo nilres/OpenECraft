@@ -1199,6 +1199,7 @@ Fill:	Dolgu:
 Filled	Dolu
 Filled arrow	Dolu ok
 Filter by kind, key or standard	Türe, anahtara veya standarda göre filtrele
+Filter fails	Filtre başarısız
 Filter…	Filtre…
 Find	Bul
 Find a command	Komut bul
@@ -1689,6 +1690,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Liste:
 List projects	Projeleri listele
 Listening on {}	{} üzerinde dinleniyor
+Lists and turns only the pages of a working section; the page open is always listed	Yalnızca bir çalışma bölümünün sayfalarını listeler ve gezer; açık sayfa her zaman listelenir
 Live	Gerilim altında
 Load WASM plugin…	WASM eklentisi yükle…
 Load losses	Yük kayıpları

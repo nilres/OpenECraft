@@ -307,7 +307,11 @@ lenguaje de formatos (`filter`, `page.location = "+CAB1"`; vacío: todos), y cam
 `delete_working_section` elimina una. No guarda ninguna lista de objetos: el filtro se evalúa en cada uso.
 `list_working_sections` las lista con el número de sus objetos, sus páginas y las secciones con las que se solapan. En el
 editor, *Datos de proyecto › Informes › Secciones de trabajo* las muestra con el número de sus objetos y sus solapamientos, y crea,
-cambia o elimina una, cada vez en un solo paso de deshacer: *Vista previa* lista los objetos que selecciona el filtro, o dice por qué falla. Las
+cambia o elimina una, cada vez en un solo paso de deshacer: *Vista previa* lista los objetos que selecciona el filtro, o dice por qué falla. La elección junto a las herramientas del panel *Páginas* limita su lista
+a una sección, y *Página anterior* y *Página siguiente* solo pasan a sus páginas; la página abierta sigue en la lista. Cada ventana de proyecto tiene su propia elección. Un
+filtro de páginas puede preguntar por las funciones colocadas en ellas: `any(page_functions, definition = "Motor trifásico")` (los nombres en el
+idioma de la interfaz).
+`list_pages --working_section` lista las páginas de una sección. Las
 exportaciones de páginas (PDF, HTML, SVG, imágenes, DXF, DWG, Visio) aceptan una como `working_section`, en la línea de comandos, por
 MCP, en un perfil de exportación y en la ventana de *Archivo › Exportar*: escriben las páginas de la sección, o
 aquellas en las que están dibujados sus dispositivos o cables. Una sección elegida en esa ventana vacía la

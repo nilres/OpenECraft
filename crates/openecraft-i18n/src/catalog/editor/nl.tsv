@@ -1151,6 +1151,7 @@ Fill:	Vulling:
 Filled	Gevuld
 Filled arrow	Gevulde pijl
 Filter by kind, key or standard	Filteren op soort, sleutel of norm
+Filter fails	Filter mislukt
 Filter…	Filter…
 Find	Zoeken
 Find a command	Een opdracht zoeken
@@ -1624,6 +1625,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lijst voor
 List projects	Projecten weergeven
 Listening on {}	Luistert op {}
+Lists and turns only the pages of a working section; the page open is always listed	Toont en doorbladert alleen de pagina's van een werksectie; de geopende pagina staat altijd in de lijst
 Live	Onder spanning
 Load WASM plugin…	WASM-plugin laden…
 Load losses	Kortsluitverliezen

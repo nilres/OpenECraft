@@ -1151,6 +1151,7 @@ Fill:	Wypełnienie:
 Filled	Wypełniony
 Filled arrow	Strzałka wypełniona
 Filter by kind, key or standard	Filtruj według rodzaju, klucza lub normy
+Filter fails	Błąd filtra
 Filter…	Filtr…
 Find	Znajdź
 Find a command	Znajdź polecenie
@@ -1625,6 +1626,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lista dla
 List projects	Wyświetl projekty
 Listening on {}	Nasłuchuje na {}
+Lists and turns only the pages of a working section; the page open is always listed	Wyświetla i przegląda tylko strony sekcji roboczej; otwarta strona jest zawsze na liście
 Live	Pod napięciem
 Load WASM plugin…	Wczytaj wtyczkę WASM…
 Load losses	Straty obciążeniowe

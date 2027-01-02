@@ -1785,6 +1785,7 @@ Filled	Gefüllt	Rempli	Relleno
 Filled arrow	Gefüllter Pfeil	Flèche pleine	Flecha rellena
 Filter by kind, key or hash	Nach Art, Schlüssel oder Hash filtern	Filtrer par type, clé ou hash	Filtrar por tipo, clave o hash
 Filter by kind, key or standard	Nach Art, Schlüssel oder Norm filtern	Filtrer par type, clé ou norme	Filtrar por tipo, clave o norma
+Filter fails	Filter schlägt fehl	Le filtre échoue	El filtro falla
 Filter…	Filter …	Filtre…	Filtro…
 Find	Suchen	Rechercher	Buscar
 Find a command	Befehl suchen	Rechercher une commande	Buscar un comando
@@ -2487,6 +2488,7 @@ List a warning per line instead of reconnecting moved devices	Je Linie eine Warn
 List for	Liste für	Liste pour	Lista para
 List projects	Projekte auflisten	Lister les projets	Listar proyectos
 Listening on {}	Erreichbar unter {}	À l'écoute sur {}	Escuchando en {}
+Lists and turns only the pages of a working section; the page open is always listed	Listet und blättert nur die Seiten eines Arbeitsabschnitts; die geöffnete Seite ist immer gelistet	Ne liste et ne parcourt que les pages d'une section de travail ; la page ouverte est toujours listée	Lista y recorre solo las páginas de una sección de trabajo; la página abierta siempre aparece
 Lists the files that links of texts, properties and parts name by a path. Taken into the project, they are in its archives, backups and copies; the originals stay.	Listet die Dateien, die Links von Texten, Eigenschaften und Artikeln mit einem Pfad nennen. Ins Projekt übernommen sind sie in seinen Archiven, Sicherungen und Kopien enthalten; die Originale bleiben.	Liste les fichiers que des liens de textes, de propriétés et d'articles nomment par un chemin. Repris dans le projet, ils sont dans ses archives, sauvegardes et copies ; les originaux restent.	Lista los archivos que enlaces de textos, propiedades y artículos nombran por una ruta. Incorporados al proyecto, están en sus archivos comprimidos, copias de seguridad y copias; los originales se quedan.
 Lists the symbols, title blocks, plot frames, layers, schemes and other library items of the project that nothing in it refers to	Listet die Symbole, Schriftfelder, Planrahmen, Ebenen, Schemata und anderen Bibliothekselemente des Projekts auf, auf die nichts darin verweist	Liste les symboles, cartouches, cadres, calques, schémas et autres éléments de bibliothèque du projet auxquels rien n'y fait référence	Lista los símbolos, cajetines, marcos, capas, esquemas y otros elementos de biblioteca del proyecto a los que nada en él hace referencia
 Lists what Generate would do; nothing is changed	Listet auf, was Erzeugen tun würde; nichts wird geändert	Liste ce que ferait Générer ; rien n'est modifié	Lista lo que haría Generar; no se cambia nada

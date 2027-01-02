@@ -1151,6 +1151,7 @@ Fill:	Riempimento:
 Filled	Pieno
 Filled arrow	Freccia piena
 Filter by kind, key or standard	Filtra per tipo, chiave o norma
+Filter fails	Il filtro non riesce
 Filter…	Filtro…
 Find	Trova
 Find a command	Trova un comando
@@ -1624,6 +1625,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Elenco per
 List projects	Elenca progetti
 Listening on {}	In ascolto su {}
+Lists and turns only the pages of a working section; the page open is always listed	Elenca e sfoglia solo le pagine di una sezione di lavoro; la pagina aperta è sempre in elenco
 Live	In tensione
 Load WASM plugin…	Carica plugin WASM…
 Load losses	Perdite a carico

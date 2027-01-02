@@ -1151,6 +1151,7 @@ Fill:	Udfyldning:
 Filled	Udfyldt
 Filled arrow	Udfyldt pil
 Filter by kind, key or standard	Filtrer efter type, nøgle eller standard
+Filter fails	Filteret mislykkes
 Filter…	Filtrer…
 Find	Søg
 Find a command	Find en kommando
@@ -1624,6 +1625,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Liste for
 List projects	Vis projekter
 Listening on {}	Lytter på {}
+Lists and turns only the pages of a working section; the page open is always listed	Viser og bladrer kun i siderne i en arbejdssektion; den åbne side er altid på listen
 Live	Spændingsførende
 Load WASM plugin…	Indlæs WASM-plugin…
 Load losses	Belastningstab

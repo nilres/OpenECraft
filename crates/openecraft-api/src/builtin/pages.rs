@@ -34,7 +34,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "list_pages",
         help: tr_const!("Lists the pages of the project"),
-        params: &[optional("work_area", Kind::Str, tr_const!("Only the pages of this work area (list_structure)"))],
+        params: &[optional("work_area", Kind::Str, tr_const!("Only the pages of this work area (list_structure)")), openecraft_core::exporters::WORKING_SECTION],
         run: |c, a| list_pages(c.project(), a),
     },
     CtxSpec {
@@ -472,7 +472,15 @@ fn list_pages(prj: &Project, a: &Args) -> Result<Value, String> {
         Some(name) => Some(prj.structures.work_area(name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No work area named {}", name)))?),
         None => None,
     };
-    let pages = prj.pages.iter().enumerate().filter(|(_, pg)| area.is_none_or(|w| w.shows_page(pg))).map(|(i, pg)| {
+    let section = match a.str("working_section").map(str::trim).filter(|s| !s.is_empty()) {
+        Some(name) => {
+            let def = openecraft_core::working_sections::find(prj, name).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
+            Some(openecraft_core::working_sections::members(prj, def)?.pages(prj))
+        }
+        None => None,
+    };
+    let shown = |i: usize, pg: &Page| area.is_none_or(|w| w.shows_page(pg)) && section.as_ref().is_none_or(|s| s.binary_search(&i).is_ok());
+    let pages = prj.pages.iter().enumerate().filter(|(i, pg)| shown(*i, pg)).map(|(i, pg)| {
         let mut v = page_json(pg);
         v["section"] = sections::full_number(prj, sections::of_page(prj, i)).into();
         v["symbols"] = pg.symbols.len().into();

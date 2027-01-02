@@ -1153,6 +1153,7 @@ Fill:	Kitöltés:
 Filled	Kitöltött
 Filled arrow	Kitöltött nyíl
 Filter by kind, key or standard	Szűrés fajta, kulcs vagy szabvány szerint
+Filter fails	A szűrő hibás
 Filter…	Szűrés…
 Find	Keresés
 Find a command	Parancs keresése
@@ -1626,6 +1627,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lista ehhez:
 List projects	Projektek listázása
 Listening on {}	Figyel: {}
+Lists and turns only the pages of a working section; the page open is always listed	Csak egy munkaszakasz oldalait listázza és lapozza; a megnyitott oldal mindig szerepel a listában
 Live	Feszültség alatt
 Load WASM plugin…	WASM-bővítmény betöltése…
 Load losses	Rövidzárási veszteségek

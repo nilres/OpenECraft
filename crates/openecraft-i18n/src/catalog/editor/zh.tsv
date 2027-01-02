@@ -1118,6 +1118,7 @@ Fill and stroke	填充与描边
 Fill:	填充:
 Filled	已填充
 Filter by kind, key or standard	按类型、键或标准筛选
+Filter fails	筛选器出错
 Filter…	筛选…
 Find	查找
 Find a command	查找命令
@@ -1575,6 +1576,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	列表：
 List projects	列出项目
 Listening on {}	运行于 {}
+Lists and turns only the pages of a working section; the page open is always listed	仅列出并翻阅工作部分的页；打开的页始终列出
 Live	带电
 Load WASM plugin…	加载 WASM 插件…
 Load losses	负载损耗

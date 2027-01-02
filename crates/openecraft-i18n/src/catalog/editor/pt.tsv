@@ -1151,6 +1151,7 @@ Fill:	Preenchimento:
 Filled	Preenchido
 Filled arrow	Seta preenchida
 Filter by kind, key or standard	Filtrar por tipo, chave ou norma
+Filter fails	O filtro falha
 Filter…	Filtrar…
 Find	Localizar
 Find a command	Localizar um comando
@@ -1624,6 +1625,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lista para
 List projects	Listar projetos
 Listening on {}	Escutando em {}
+Lists and turns only the pages of a working section; the page open is always listed	Lista e percorre apenas as páginas de uma seção de trabalho; a página aberta sempre aparece
 Live	Energizado
 Load WASM plugin…	Carregar plug-in WASM…
 Load losses	Perdas em carga

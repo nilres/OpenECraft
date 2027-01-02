@@ -1119,6 +1119,7 @@ Fill:	채움:
 Filled	채움
 Filled arrow	채운 화살표
 Filter by kind, key or standard	종류, 키 또는 표준으로 필터
+Filter fails	필터 오류
 Filter…	필터…
 Find	찾기
 Find a command	명령 찾기
@@ -1576,6 +1577,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	목록:
 List projects	프로젝트 나열
 Listening on {}	{}에서 수신 대기 중
+Lists and turns only the pages of a working section; the page open is always listed	작업 구역의 페이지만 표시하고 이동합니다. 열린 페이지는 항상 표시됩니다
 Live	통전 중
 Load WASM plugin…	WASM 플러그인 불러오기…
 Load losses	부하 손실
