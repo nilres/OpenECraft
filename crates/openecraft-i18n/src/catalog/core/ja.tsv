@@ -3250,3 +3250,7 @@ yellow	黄
 {}{} is {} mm off its position (tolerance {} mm)	{}{} は位置から {} mm ずれています (許容差 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 長さは推定値: コネクターのどの電線にも長さがありません
 Ø{} has two exceptions	Ø{} の例外が 2 つあります
+Text the machine prints at the end of every wire (as text_from)	機械が各電線の終端に印字するテキスト（text_from と同様）
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	機械が各電線の始端に印字するテキスト、例: {wire} {to}。{wire}, {from}, {to}, {harness}, {color}、{section} は電線の値を表します
+Text the machine prints between the ends of every wire (as text_from)	機械が各電線の両端の間に印字するテキスト（text_from と同様）
+Unknown placeholder {} in the text of a wire, use {}	電線のテキストに不明なプレースホルダー {} があります。使用できるもの: {}

@@ -60,6 +60,11 @@ Abisolierlängen, Kontakten und Dichtungen), auch in den Formaten von Komax
 Topologie, Schutzelemente, Befestigungen, Endenbehandlung und weitere Teile von der
 Kommandozeile und über MCP.
 
+**Texte auf den Leitungen:** Ein Automat, der auf die Leitungen druckt, bekommt je einen Text für Anfang, Ende und Mitte
+jeder Leitung (`text_from`, `text_to`, `text_middle` der Listen für Komax, Schleuniger und Rittal). `{wire}`, `{from}`,
+`{to}`, `{harness}`, `{color}` und `{section}` stehen für die Werte der Leitung: `{wire} {to}` druckt ihre Nummer und ihr
+Ziel. Die Liste hat dann die Spalten `TextFrom`, `TextTo` und `TextMiddle`; ein Exportprofil behält die Texte je Automat.
+
 ## Nagelbrettzeichnungen
 
 Maßstäbliche Nagelbretter: das Bündel als Äste von einem gemeinsamen Knoten zu den

@@ -424,3 +424,22 @@ fn a_pdf_takes_the_zoom_of_links_and_the_order_of_bookmarks() {
     assert!(run(json!({ "zoom": "huge" })).is_err());
     assert!(run(json!({ "bookmarks": "colour" })).is_err());
 }
+
+#[test]
+fn the_wire_machine_lists_take_the_texts_to_print() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    for name in ["wire_komax", "wire_schleuniger", "wire_rittal"] {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        let run = |a: Value| {
+            let a = args(a);
+            openecraft_core::params::check(&e.params, &a)?;
+            (e.run)(&prj, &an, &Args(&a)).map(|x| x.text().unwrap())
+        };
+        let plain = run(json!({})).unwrap();
+        assert!(!plain.contains("TextFrom") && run(json!({ "text_from": " " })).unwrap() == plain, "{name}");
+        let printed = run(json!({ "text_from": "to {to}", "text_middle": "{wire}" })).unwrap();
+        assert!(printed.contains("TextFrom") && printed.contains("to -"), "{name}: {printed}");
+        assert!(run(json!({ "text_to": "{device}" })).unwrap_err().contains("{device}"), "{name}");
+    }
+}

@@ -3384,3 +3384,7 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} avviker {} mm från sin position (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ längd antagen: ingen ledning i kontaktdonet har en längd
 Ø{} has two exceptions	Ø{} har två undantag
+Text the machine prints at the end of every wire (as text_from)	Text som maskinen skriver ut i slutet av varje ledare (som text_from)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Text som maskinen skriver ut i början av varje ledare, t.ex. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} och {section} står för ledarens värden
+Text the machine prints between the ends of every wire (as text_from)	Text som maskinen skriver ut mellan ändarna på varje ledare (som text_from)
+Unknown placeholder {} in the text of a wire, use {}	Okänd platshållare {} i texten för en ledare, använd {}

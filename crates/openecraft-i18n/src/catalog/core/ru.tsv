@@ -3376,3 +3376,7 @@ yellow	жёлтый
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
 Ø{} has two exceptions	Для Ø{} задано два исключения
+Text the machine prints at the end of every wire (as text_from)	Текст, который станок печатает в конце каждого провода (как text_from)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Текст, который станок печатает в начале каждого провода, напр. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} и {section} обозначают значения провода
+Text the machine prints between the ends of every wire (as text_from)	Текст, который станок печатает между концами каждого провода (как text_from)
+Unknown placeholder {} in the text of a wire, use {}	Неизвестный заполнитель {} в тексте провода, используйте {}

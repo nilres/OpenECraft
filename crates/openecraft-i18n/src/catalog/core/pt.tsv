@@ -3386,3 +3386,7 @@ yellow	amarelo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} está deslocado {} mm de sua posição (tolerância {} mm)
 ~ length assumed: no wire of the connector has a length	~ comprimento presumido: nenhum fio do conector tem comprimento
 Ø{} has two exceptions	Ø{} tem duas exceções
+Text the machine prints at the end of every wire (as text_from)	Texto que a máquina imprime no fim de cada fio (como text_from)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Texto que a máquina imprime no início de cada fio, p. ex. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} e {section} representam os valores do fio
+Text the machine prints between the ends of every wire (as text_from)	Texto que a máquina imprime entre as extremidades de cada fio (como text_from)
+Unknown placeholder {} in the text of a wire, use {}	Marcador desconhecido {} no texto de um fio, use {}

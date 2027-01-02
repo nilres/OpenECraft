@@ -3408,3 +3408,7 @@ yellow	żółty
 {}{} is {} mm off its position (tolerance {} mm)	{}{} odbiega o {} mm od swojej pozycji (tolerancja {} mm)
 ~ length assumed: no wire of the connector has a length	~ długość przyjęta: żaden przewód złącza nie ma długości
 Ø{} has two exceptions	Ø{} ma dwa wyjątki
+Text the machine prints at the end of every wire (as text_from)	Tekst drukowany przez maszynę na końcu każdego przewodu (jak text_from)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Tekst drukowany przez maszynę na początku każdego przewodu, np. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} i {section} oznaczają wartości przewodu
+Text the machine prints between the ends of every wire (as text_from)	Tekst drukowany przez maszynę między końcami każdego przewodu (jak text_from)
+Unknown placeholder {} in the text of a wire, use {}	Nieznany symbol zastępczy {} w tekście przewodu, użyj {}

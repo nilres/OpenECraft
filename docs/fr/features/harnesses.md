@@ -61,6 +61,11 @@ coupe, longueurs de dénudage, contacts et joints), aussi aux formats de Komax
 topologie, les protections, les fixations, le traitement d'extrémité et les autres
 pièces depuis la ligne de commande et MCP.
 
+**Textes sur les fils :** une machine qui imprime sur les fils reçoit un texte pour le début, la fin et le milieu de chaque
+fil (`text_from`, `text_to`, `text_middle` des listes pour Komax, Schleuniger et Rittal). `{wire}`, `{from}`, `{to}`,
+`{harness}`, `{color}` et `{section}` représentent les valeurs du fil : `{wire} {to}` imprime son numéro et sa destination.
+La liste a alors les colonnes `TextFrom`, `TextTo` et `TextMiddle` ; un profil d'exportation garde les textes d'une machine.
+
 ## Plans de clouage
 
 Planches à l'échelle : le toron sous forme de branches allant d'un noeud commun aux

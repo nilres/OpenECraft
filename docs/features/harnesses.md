@@ -56,6 +56,11 @@ Wire Terminal (`wire_rittal`, CSV); the plugin
 *Harnesses* edits topology, protections, fixings, end treatment and further parts from
 the command line and MCP.
 
+**Texts on the wires:** a machine that prints on the wires gets a text for the start, the end and the middle of each
+wire (`text_from`, `text_to`, `text_middle` of the lists for Komax, Schleuniger and Rittal). `{wire}`, `{from}`, `{to}`,
+`{harness}`, `{color}` and `{section}` stand for the values of the wire: `{wire} {to}` prints its number and where it goes.
+The list then has the columns `TextFrom`, `TextTo` and `TextMiddle`; an export profile keeps the texts for a machine.
+
 ## Nailboard drawings
 
 Formboards to scale: the bundle as branches from a common node to the connectors, each

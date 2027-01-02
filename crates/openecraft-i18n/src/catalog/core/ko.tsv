@@ -3230,3 +3230,7 @@ yellow	노랑
 {}{} is {} mm off its position (tolerance {} mm)	{}{}이(가) 위치에서 {} mm 벗어났습니다(허용 오차 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 길이 가정됨: 커넥터의 어떤 전선에도 길이가 없습니다
 Ø{} has two exceptions	Ø{}에 예외가 두 개 있습니다
+Text the machine prints at the end of every wire (as text_from)	기계가 각 전선의 끝에 인쇄하는 텍스트(text_from과 동일)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	기계가 각 전선의 시작에 인쇄하는 텍스트, 예: {wire} {to}; {wire}, {from}, {to}, {harness}, {color} 및 {section}은 전선의 값을 나타냅니다
+Text the machine prints between the ends of every wire (as text_from)	기계가 각 전선의 양 끝 사이에 인쇄하는 텍스트(text_from과 동일)
+Unknown placeholder {} in the text of a wire, use {}	전선 텍스트에 알 수 없는 자리 표시자 {}, 사용 가능: {}

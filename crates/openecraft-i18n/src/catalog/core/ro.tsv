@@ -3377,3 +3377,7 @@ yellow	galben
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
 Ø{} has two exceptions	Ø{} are două excepții
+Text the machine prints at the end of every wire (as text_from)	Textul pe care mașina îl tipărește la sfârșitul fiecărui fir (ca text_from)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Textul pe care mașina îl tipărește la începutul fiecărui fir, de ex. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} și {section} reprezintă valorile firului
+Text the machine prints between the ends of every wire (as text_from)	Textul pe care mașina îl tipărește între capetele fiecărui fir (ca text_from)
+Unknown placeholder {} in the text of a wire, use {}	Substituent necunoscut {} în textul unui fir, folosiți {}
