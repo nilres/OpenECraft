@@ -2407,7 +2407,6 @@ Parts store	Alkatrész-törzsadatbázis
 Parts with functions: the device gets the part, its first function is placed.	Funkciókkal rendelkező alkatrészek: a készülék megkapja az alkatrészt, első funkciója elhelyezésre kerül.
 Parts without a device ({})	Alkatrészek készülék nélkül ({})
 Parts: {}	Alkatrészek: {}
-Paste	Beillesztés
 Paste and keep tags	Beillesztés az azonosítók megtartásával
 Paste pages adapted	Oldalak beillesztése módosítva
 Paste pages adapted…	Oldalak beillesztése módosítva…

@@ -2402,7 +2402,6 @@ Parts store	База изделий
 Parts with functions: the device gets the part, its first function is placed.	Изделия с функциями: устройство получает изделие, его первая функция размещается.
 Parts without a device ({})	Изделия без устройства ({})
 Parts: {}	Изделия: {}
-Paste	Вставить из буфера
 Paste and keep tags	Вставить и сохранить обозначения
 Paste pages adapted	Вставить листы с изменениями
 Paste pages adapted…	Вставить листы с изменениями…

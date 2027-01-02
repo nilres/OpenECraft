@@ -2334,7 +2334,6 @@ Parts store	部件库
 Parts with functions: the device gets the part, its first function is placed.	带功能的部件：设备获得该部件，并放置其第一个功能。
 Parts without a device ({})	没有设备的部件 ({})
 Parts: {}	部件：{}
-Paste	粘贴
 Paste and keep tags	粘贴并保留标识符
 Paste pages adapted	调整后粘贴页
 Paste pages adapted…	调整后粘贴页…
