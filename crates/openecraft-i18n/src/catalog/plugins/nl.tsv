@@ -94,6 +94,7 @@ An outline needs {} points at least	Een contour heeft minimaal {} punten nodig
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Verankering langs de as: free, start:<mm>, center:<mm>, end:<mm> of stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Hoek in graden, tegen de klok in
 Another machine id (snake_case) than the one of the file, to have both	Een ander machine-id (snake_case) dan dat van het bestand, om beide te hebben
+Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Vraagt een eigenschapseditor naar een object: de waarden die hij aanbiedt, de velden van zijn dialoogvenster of de waarde van de opgegeven velden. Wijzigt niets: set_properties schrijft de waarde
 Aspects separated by commas, e.g. function,location	Aspecten gescheiden door komma's, bijv. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspecten gescheiden door komma's, bijv. function,location,document (document: de documentsoort & van de pagina-aanduiding; weglaten verwijdert de codes ervan)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspecten gescheiden door komma's, bijv. function,location,document; leeg: één niveau per pagina-aanduiding
@@ -344,6 +345,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Apparaataanduidingen van de leden in plaatsvolgorde, gescheiden door komma's of spaties
 Device {} already exists; with merge, {} joins it	Apparaat {} bestaat al; met merge wordt {} ermee samengevoegd
 Device {} is not numbered: it is on a released page or not among the devices to number	Apparaat {} wordt niet genummerd: het staat op een vrijgegeven pagina of hoort niet bij de te nummeren apparaten
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Apparaten die het project al heeft: new (standaard; de kopieën zijn apparaten met eigen aanduidingen) of keep (de gekopieerde functies komen bij het apparaat met dezelfde aanduiding)
 Devices with parts that are phased out or discontinued, and their change to the successors	Apparaten met artikelen die uitlopen of niet meer leverbaar zijn, en hun omzetting naar de opvolgers
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Apparaten, draden, potentialen, kabels, klemmenstroken, PLC, kast, fluïdtechniek, elektrische berekeningen, structuur en vertalingen
 Diameter in mm	Diameter in mm
@@ -745,6 +747,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	Geeft een lijst van de apparaten met kruisverwijzingen en toegewezen artikelen
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Toont de apparaten met hun lettercodeklasse (ingesteld voor het apparaat in device.letter_class, van hun symbool of uit de productgroep van hun artikel) en of hun letters bij het schema van het project passen
 Lists the dimensions on the faces of an enclosure with what they measure	Geeft de maatvoering op de vlakken van een kast met de gemeten waarden
+Lists the editors for the values of properties: the keys of their properties, and whether they have a dialog or offer values	Toont de editors voor waarden van eigenschappen: de sleutels van hun eigenschappen, en of ze een dialoogvenster hebben of waarden aanbieden
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Geeft een lijst van de behuizingen met hun systeem, componenten (samenstel), elementen per vlak en samenstellen
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Toont de exports (ingebouwd en van plugins): naam voor export, titel, bestandsextensie en parameters
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Geeft een lijst van de vloeistoftechnische apparaatgroepen (ventieleilanden, verzorgingseenheden, verdeelblokken) met hun apparaten in plaatsvolgorde
@@ -860,6 +863,7 @@ Mounting height above the floor in mm (default: that of the part)	Montagehoogte 
 Mounting plane: its name or its number in the cabinet (1 is the first)	Montagevlak: de naam of het nummer in de kast (1 is het eerste)
 Mounting plate size as width and height; empty object restores the centred plate	Grootte van de montageplaat als breedte en hoogte; een leeg object herstelt de gecentreerde plaat
 Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	Montagepunt: line (overal, standaard), start (linker- of bovenuiteinde), center of end van een rail; top_left tot bottom_right van het vlak of van de voorkant van een element; hole1, hole2 … van een element
+Mounting sites the project uses	Montageplaatsen die het project gebruikt
 Mounting size must contain a positive width and height	De montagegrootte moet een positieve breedte en hoogte bevatten
 Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	Monteert een element met een puntenpaar: het grijppunt komt op een montagepunt van een rail, van het vlak of van een ander element (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Verplaatst een kolom van een markeringsschema vóór een andere kolom; de geëxporteerde markering volgt deze volgorde
@@ -904,6 +908,7 @@ Name of the block	Naam van het blok
 Name of the check	Naam van de controle
 Name of the checkpoint	Naam van het controlepunt
 Name of the customer rule set to remove	Naam van de te verwijderen klantspecifieke regelset
+Name of the editor, see list_property_editors	Naam van de editor, zie list_property_editors
 Name of the file with its extension (.ldt or .ies)	Naam van het bestand met zijn extensie (.ldt of .ies)
 Name of the files without extension (placeholders {project}, {enclosure}, {face})	Naam van de bestanden zonder extensie (plaatshouders {project}, {enclosure}, {face})
 Name of the frame	Naam van het kader
@@ -987,6 +992,7 @@ No plot frame named {}	Geen plotkader met de naam {}
 No plugin offers a numbering scheme {} for the kind {}	Geen plugin biedt een nummeringsschema {} voor de soort {}
 No potential definition {}	Geen potentiaaldefinitie {}
 No project function definition {}	Geen projectfunctiedefinitie {}
+No property editor {}	Geen eigenschapseditor {}
 No reference drawing {}	Geen referentietekening {}
 No region with id {}	Geen gebied met id {}
 No report definition named {}	Geen rapportdefinitie met de naam {}
@@ -1125,6 +1131,7 @@ Page name (default: all pages)	Paginanaam (standaard: alle pagina's)
 Page name (default: next number)	Paginanaam (standaard: volgend nummer)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Pagina van het doel: full (standaard) of local (nummer binnen de sectie als beide pagina's in dezelfde sectie liggen)
 Page template (list_page_templates) instead of kind	Paginasjabloon (list_page_templates) in plaats van kind
+Page the copies go to (default: the same page)	Pagina waarop de kopieën komen (standaard: dezelfde pagina)
 Page to move it to (default: its page)	Pagina waarnaar het wordt verplaatst (standaard: zijn eigen pagina)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} kan het paginatype {} niet aannemen: het is niet gebaseerd op het type van haar soort ({})
 Page {} holds functions, which a graphic page type does not take: {}	Pagina {} bevat functies, die een grafisch paginatype niet aanneemt: {}
@@ -1627,6 +1634,7 @@ The devices on the pages get the new structure too (default true)	De componenten
 The drawing as DXF text	De tekening als DXF-tekst
 The end: from or to	Het uiteinde: from of to
 The feedback (CSV with header or JSON)	De terugmelding (CSV met koprij of JSON)
+The fields of its dialog with their values	De velden van zijn dialoogvenster met hun waarden
 The file the new revision was read from, to link instead (default: the linked file stays)	Het bestand waaruit de nieuwe revisie is gelezen, om in plaats daarvan te koppelen (standaard: het gekoppelde bestand blijft)
 The first page number must not be negative	Het eerste paginanummer mag niet negatief zijn
 The format xlsx needs a path	De indeling xlsx vereist een pad
@@ -1681,6 +1689,7 @@ The project has no library item {} of the kind {}	Het project heeft geen bibliot
 The project has no numbering scheme of the kind {}	Het project heeft geen nummeringsschema van de soort {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Het project van de mergebasis, als de JSON van een projectbestand (geen: er werd niets gedeeld)
 The project of the other side, as the JSON of a project file	Het project van de andere kant, als de JSON van een projectbestand
+The property editor {} is not for {} of {}	De eigenschapseditor {} is niet voor {} van {}
 The reference drawing {} has no layer {}	De referentietekening {} heeft geen laag {}
 The reference point of the plot has no latitude and longitude: give both	Het referentiepunt van het perceel heeft geen breedtegraad en lengtegraad: geef beide op
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	De gebieden die een punt of een symbool bevatten, het binnenste eerst, en de structuur die daar geldt
@@ -1943,7 +1952,7 @@ main (default), supplementary or functional	main (standaard), supplementary of f
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (decimale inches) of fraction (inches met breuken tot 1/16)
 mounted, problem or open	mounted, problem of open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond of accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (standaard), manufacturer, product_group, structure of location van de apparaten
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (standaard), manufacturer, product_group, structure of location van de apparaten, of de sleutel van een eigenschap van het artikel of het apparaat (part.supplier); meerdere niveaus gescheiden door komma's, het buitenste eerst (location,manufacturer)
 numbers or letters	numbers of letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (op dakhaken), tilted (schuin) of east_west (oost-west, platte daken); vrijstaand: ground (op palen)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (standaard: een nummer eenmaal per sectie) of per_designation (&EFS/1 en &EMA/1)

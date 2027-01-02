@@ -124,6 +124,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 **Devices and symbols**
 
 - The outline of a device box that is no rectangle and its texts in the scale of the page (`SymbolInst::outline`, `scale_texts`, F04.5).
+- The mark of a symbol whose tag was adopted from its neighbour (`SymbolInst::adopted`, F04.4); without it the tag counts as typed.
 - A retired symbol (`UserSymbol::retired`, F05.4).
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 
@@ -147,6 +148,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 **Terminals and plugs**
 
 - The definition of a plug and the plug pins a part of a device is on (`PlugData::definition`, `PartRef::pins`, F08.15).
+- The reports a terminal strip is left out of (`StripData::left_out`, F08.1).
 - The side of those pins (`PartRef::side`, F08.17).
 
 **Cables and routes**

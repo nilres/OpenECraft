@@ -206,6 +206,7 @@ Adds the mounting planes, the area of the mounting plate and the settings of ite
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Adiciona os dispositivos planejados da macro ao segmento; uma identificação que o segmento já tem é omitida
 Adds the project files and archives of a folder and its subfolders	Adiciona os arquivos de projeto e arquivos compactados de uma pasta e de suas subpastas
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Adiciona os espaços de trabalho de um arquivo exportado neste ou em outro computador; um nome em uso recebe um número
+Adds to the selection everything of the same type in the smallest structure box, region or device box around it	Adiciona à seleção tudo do mesmo tipo na menor caixa de estrutura, região ou caixa de dispositivo em volta dela
 Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Adiciona à seleção tudo do mesmo tipo na página: os mesmos símbolos, fios, textos, formas …
 Adds up the prices per currency in the total row below the last row of the report	Soma os preços por moeda na linha de total abaixo da última linha do relatório
 Adds user defined properties, function definitions and schemes of a property library file	Adiciona propriedades definidas pelo usuário, definições de função e esquemas de um arquivo de biblioteca de propriedades
@@ -2374,6 +2375,7 @@ Parts with functions: the device gets the part, its first function is placed.	Pe
 Parts without a device ({})	Peças sem dispositivo ({})
 Parts: {}	Peças: {}
 Paste	Colar
+Paste and keep tags	Colar e manter identificadores
 Paste pages adapted	Colar páginas adaptadas
 Paste pages adapted…	Colar páginas adaptadas…
 Paste rows	Colar linhas
@@ -2984,6 +2986,7 @@ Select none	Não selecionar nada
 Select objects on the page first	Selecione primeiro objetos na página
 Select on this page	Selecionar nesta página
 Select same type	Selecionar o mesmo tipo
+Select same type in frame	Selecionar o mesmo tipo na caixa
 Select the devices to number on the page.	Selecione na página os dispositivos a numerar.
 Select wire	Selecionar fio
 Select wires on this page	Selecionar fios nesta página
@@ -3507,6 +3510,7 @@ The part of the placed symbol could not be assigned.	Não foi possível atribuir
 The part picture is no longer in the symbol	A imagem da peça não está mais no símbolo
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	O banco de dados de peças é compartilhado por todos os projetos. As peças são copiadas para um projeto quando são atribuídas a um dispositivo.
 The parts take the project symbols their functions name along, for projects that lack them	As peças levam os símbolos do projeto que as suas funções nomeiam, para projetos que não os têm
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	As funções coladas mantêm seus identificadores de dispositivo: passam a fazer parte do dispositivo com o mesmo identificador em vez de formar um novo
 The plane C0 of its light distribution turns with it	O plano C0 de sua distribuição luminosa gira junto
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A tampa plástica do painel; sem ela veem-se o quadro, os trilhos e a fiação atrás dela
 The plastic covers of all panels of the field grid of this enclosure	As tampas plásticas de todos os campos da grade de campos deste gabinete
@@ -3652,6 +3656,7 @@ The year of the room is calculated sky patch by sky patch	O ano da sala é calcu
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	O ano de clima do terreno: lido de um arquivo de clima (EPW), composto de dias típicos para seu local, ou removido novamente
 Their places, sizes and busbars are set in the Buildings pane.	Os seus lugares, medidas e barramentos são definidos no painel Edifícios.
 Theme	Tema
+Then by…	Depois por…
 There are several planned devices {} in the segment: change the tag of one of them	Há vários dispositivos planejados {} no segmento: altere a identificação de um deles
 There are several segments {}: rename one of them	Há vários segmentos {}: renomeie um deles
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Esses aspectos permanecem na página e seus dispositivos os herdam, mas o nome completo da página, as referências cruzadas e os números de página os omitem

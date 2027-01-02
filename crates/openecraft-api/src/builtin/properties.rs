@@ -18,18 +18,29 @@ use openecraft_core::property_gallery;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Map, Value};
 
+mod editors;
 mod placement;
 
 /// The property gallery of the enabled plugins of a host, kept current by `Plugins`.
 pub type Gallery = std::sync::Arc<std::sync::RwLock<Vec<property_gallery::Entry>>>;
 
+/// The property editors of the enabled plugins of a host, kept current by `Plugins`.
+pub type Editors = std::sync::Arc<std::sync::RwLock<Vec<crate::PropertyEditor>>>;
+
+/// What the enabled plugins of a host offer the commands of properties.
+#[derive(Clone, Default)]
+pub struct Offered {
+    pub gallery: Gallery,
+    pub editors: Editors,
+}
+
 pub struct Properties {
-    gallery: Gallery,
+    offered: Offered,
 }
 
 impl Properties {
-    pub fn new(gallery: Gallery) -> Properties {
-        Properties { gallery }
+    pub fn new(offered: Offered) -> Properties {
+        Properties { offered }
     }
 }
 
@@ -43,7 +54,7 @@ impl Plugin for Properties {
         reg.gallery.extend(property_gallery::builtin());
         // The entries are read when a command runs: those of other plugins may come later.
         let entries = |g: &Gallery| g.read().map(|g| g.clone()).unwrap_or_default();
-        let g = self.gallery.clone();
+        let g = self.offered.gallery.clone();
         reg.command_ctx(
             "list_property_gallery",
             tr_const!("Lists the premade properties that ship with the program or come from plugins, each with what it gives at an object: none is part of the project until add_gallery_property adds it"),
@@ -53,7 +64,7 @@ impl Plugin for Properties {
             ],
             move |c, a| list_gallery(c.project(), a, &entries(&g)),
         );
-        let g = self.gallery.clone();
+        let g = self.offered.gallery.clone();
         reg.command_ctx(
             "add_gallery_property",
             tr_const!("Adds a premade property to the project as a user defined one, whose format can be changed"),
@@ -63,6 +74,7 @@ impl Plugin for Properties {
             ],
             move |c, a| c.edit(|prj| add_gallery(prj, a, &entries(&g))),
         );
+        editors::register(reg, &self.offered.editors);
         Ok(())
     }
 }

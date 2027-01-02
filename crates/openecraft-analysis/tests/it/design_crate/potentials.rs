@@ -606,6 +606,17 @@ fn a_project_adds_colour_codes_beside_those_of_iec_60757() {
     assert_eq!(codes.last(), Some(&("DBU".to_string(), "dark blue".to_string(), [20, 40, 140])));
 }
 
+/// F06.4: a wire colour code has a name, two codes both names.
+#[test]
+fn a_wire_colour_has_a_name() {
+    let own = [ColorCode { code: "LBU".into(), name: "light blue".into(), rgb: [120, 190, 240] }, ColorCode { code: "XX".into(), ..Default::default() }];
+    let palette = Palette::new(&own);
+    for (code, name) in [("BU", "blue"), ("gn/ye", "green-yellow"), ("lbu", "light blue"), ("WH/BU", "white/blue"), ("WH/LBU", "white/light blue"), ("XX", ""), ("WHXX", ""), ("7", ""), ("", "")] {
+        assert_eq!(palette.name(code), name, "{code}");
+    }
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || assert_eq!(palette.name("WH/BU"), "weiß/blau"));
+}
+
 #[test]
 fn a_colour_code_of_the_project_is_letters_and_none_of_iec_60757() {
     assert_eq!(own_color_code(" lbu "), Ok("LBU".to_string()));
