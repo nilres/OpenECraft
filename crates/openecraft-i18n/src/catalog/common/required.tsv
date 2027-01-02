@@ -166,6 +166,7 @@ Coil voltage	Spulenspannung	Tension de bobine	Tensión de bobina
 Collision class	Kollisionsklasse	Classe de collision	Clase de colisión
 Colour	Farbe	Couleur	Color
 Column	Spalte	Colonne	Columna
+Column by column	Spalte für Spalte	Colonne par colonne	Columna por columna
 Column numbering	Spaltennummerierung	Numérotation des colonnes	Numeración de columnas
 Columns	Spalten	Colonnes	Columnas
 Comment	Kommentar	Commentaire	Comentario
@@ -219,7 +220,9 @@ Correction of the time estimate	Korrektur der Zeitschätzung	Correction de l'est
 Cost of running closer than the segregation distance	Kosten für einen Verlauf näher als der Trennabstand	Coût d'un passage plus proche que la distance de séparation	Coste de pasar más cerca que la distancia de separación
 Count	Anzahl	Nombre	Cantidad
 Count once for the whole device or terminal strip	Einmal für das gesamte Gerät oder die Klemmenleiste zählen	Compter une seule fois pour tout l’appareil ou bornier	Contar una vez para todo el dispositivo o regleta de bornes
+Counter starts again for	Zähler beginnt neu für	Le compteur recommence pour	El contador vuelve a empezar para
 Counterpart	Gegenstecker	Contre-connecteur	Conector complementario
+Counting order	Zählreihenfolge	Ordre de comptage	Orden de conteo
 Cover sheet	Deckblatt	Page de garde	Portada
 Created by	Erstellt von	Créé par	Creado por
 Cross reference	Querverweis	Renvoi	Referencia cruzada
@@ -263,6 +266,7 @@ Designation	Bezeichnung	Désignation	Designación
 Device	Betriebsmittel	Appareil	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Betriebsmittel (PV-Generator), zu dem die Module gehören; seine Artikel zählen sie dann in der Stückliste	Appareil (générateur photovoltaïque) auquel appartiennent les modules ; ses articles les comptent alors dans la nomenclature	Dispositivo (generador fotovoltaico) al que pertenecen los módulos; sus artículos los cuentan entonces en la lista de materiales
 Device box	Gerätebox	Boîte d'appareil	Caja de dispositivo
+Device by device	Gerät für Gerät	Appareil par appareil	Dispositivo por dispositivo
 Device connection point	Geräteanschlusspunkt	Point de connexion d'appareil	Punto de conexión del dispositivo
 Device description	Gerätebeschreibung	Description d'appareil	Descripción de dispositivo
 Device name only	Nur Gerätename	Nom d'appareil seul	Solo nombre del dispositivo
@@ -334,8 +338,11 @@ Equipotential bonding	Potentialausgleich	Liaison équipotentielle	Conexión equi
 Error	Fehler	Erreur	Error
 Errors	Fehler	Erreurs	Errores
 Escape route	Rettungsweg	Chemin d'évacuation	Ruta de evacuación
+Every function (=)	Jede Funktion (=)	Chaque fonction (=)	Cada función (=)
+Every location (+)	Jeder Einbauort (+)	Chaque emplacement (+)	Cada ubicación (+)
 Every page	Jede Seite	Chaque page	Cada página
 Every potential	Jedes Potenzial	Chaque potentiel	Cada potencial
+Every structure designation	Jedes Strukturkennzeichen	Chaque désignation de structure	Cada designación de estructura
 Every wire	Jede Leitung	Chaque fil	Cada hilo
 Exclude from bill of materials	Von der Stückliste ausschließen	Exclure de la nomenclature	Excluir de la lista de materiales
 Export	Export	Export	Exportación
@@ -381,6 +388,7 @@ Fluid device groups	Fluid-Gerätegruppen	Groupes d'appareils fluidiques	Grupos d
 Fluid netlist	Fluid-Netzliste	Liste des réseaux fluidiques	Lista de redes de fluidos
 Fluid power	Fluidtechnik	Technique des fluides	Técnica de fluidos
 Format	Format	Format	Formato
+Format (expression)	Format (Ausdruck)	Format (expression)	Formato (expresión)
 Format (placeholders)	Format (Platzhalter)	Format (espaces réservés)	Formato (marcadores)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Format des Projekts, das sagt, ob der Block gilt, z. B. project.name = \"Line 1\"; ein Block, der nicht gilt, hat keine Seiten; leer: er gilt	Format du projet qui dit si le bloc s'applique, p. ex. project.name = \"Line 1\" ; un bloc qui ne s'applique pas n'a pas de pages ; vide : il s'applique	Formato del proyecto que dice si el bloque se aplica, p. ej. project.name = \"Line 1\"; un bloque que no se aplica no tiene páginas; vacío: se aplica
 Forms and frames	Formulare und Rahmen	Formulaires et cadres	Formularios y marcos
@@ -518,6 +526,7 @@ Last changed by	Zuletzt geändert von	Dernière modification par	Última modific
 Layer	Ebene	Calque	Capa
 Layers	Ebenen	Calques	Capas
 Leave out checkpoints, release projects and wiring marks	Zwischenstände, Projektstände der Freigaben und Verdrahtungsmarkierungen weglassen	Omettre les points de contrôle, les projets des diffusions et les marques de câblage	Omitir los puntos de control, los proyectos de las liberaciones y las marcas de cableado
+Leave out the first counter	Ersten Zähler weglassen	Omettre le premier compteur	Omitir el primer contador
 Leave out the history of the project folder (who changed what and when)	Den Verlauf des Projektordners weglassen (wer was wann geändert hat)	Omettre l'historique du dossier de projet (qui a modifié quoi et quand)	Omitir el historial de la carpeta de proyecto (quién cambió qué y cuándo)
 Left	Links	Gauche	Izquierda
 Left side	Linke Seite	Côté gauche	Lado izquierdo
@@ -777,6 +786,8 @@ Number of the copy of {}	Nummer der Kopie von {}	Numéro de la copie de {}	Núme
 Number the sections 1, 2, 3 … on every level first	Zuerst die Abschnitte auf jeder Ebene mit 1, 2, 3 … nummerieren	Numéroter d'abord les sections 1, 2, 3 … à chaque niveau	Numerar primero las secciones 1, 2, 3 … en cada nivel
 Numbering schemes of the revision index	Nummerierungsschemata des Revisionsindex	Schémas de numérotation de l'indice de révision	Esquemas de numeración del índice de revisión
 Numbering schemes of wires and devices	Nummerierungsschemata für Leitungen und Betriebsmittel	Schémas de numérotation des fils et des appareils	Esquemas de numeración de hilos y dispositivos
+Numbers kept for each page with connections, where the next page starts after them (0: none)	Nummern, die für jede Seite mit Verbindungen freigehalten werden; die nächste Seite beginnt dahinter (0: keine)	Numéros réservés à chaque page avec des liaisons ; la page suivante commence après eux (0 : aucun)	Números reservados para cada página con conexiones; la página siguiente empieza después de ellos (0: ninguno)
+Numbers kept per page	Freigehaltene Nummern je Seite	Numéros réservés par page	Números reservados por página
 Numbers the slots of the cards of a rack in the order of its table	Nummeriert die Steckplätze der Karten eines Baugruppenträgers in der Reihenfolge seiner Tabelle	Numérote les emplacements des cartes d'un châssis dans l'ordre de son tableau	Numera las ranuras de las tarjetas de un bastidor en el orden de su tabla
 OK	OK	OK	OK
 Object	Objekt	Objet	Objeto
@@ -809,6 +820,7 @@ Operations	Arbeitsgänge	Opérations	Operaciones
 Option	Option	Option	Opción
 Option {}: {} is not one of its choices	Option {}: {} ist keiner ihrer Auswahlwerte	Option {} : {} ne fait pas partie de ses choix	Opción {}: {} no es una de sus opciones
 Order number	Bestellnummer	Référence de commande	Número de pedido
+Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)	Reihenfolge, in der die Verbindungen gezählt werden: columns oder rows (Spalten oder Zeilen, Seite für Seite) oder devices (Gerät für Gerät, nach dem Kennzeichen der Quelle)	Ordre de comptage des liaisons : columns ou rows (colonnes ou lignes, page par page) ou devices (appareil par appareil, selon le repère de la source)	Orden en que se cuentan las conexiones: columns o rows (columnas o filas, página por página) o devices (dispositivo por dispositivo, según el identificador del origen)
 Orientation	Ausrichtung	Orientation	Orientación
 Origin	Herkunft	Origine	Origen
 Other	Sonstiges	Autre	Otro
@@ -1066,6 +1078,7 @@ Route {} has no stretch {} beside another route	Verlegung {} hat keinen Abschnit
 Routing	Verlegung	Cheminement	Tendido
 Routing rule {}: step {} is overruled by routing rule {}	Verlegeregel {}: Schritt {} wird von Verlegeregel {} überstimmt	Règle de routage {0} : la règle de routage {2} l'emporte sur l'étape {1}	Regla de tendido {}: el paso {} queda anulado por la regla de tendido {}
 Routing rules	Verlegeregeln	Règles de routage	Reglas de tendido
+Row by row	Zeile für Zeile	Ligne par ligne	Fila por fila
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Zeile für Zeile (von links nach rechts, dann nach unten) statt Spalte für Spalte (von oben nach unten, dann nach rechts)	Rangée par rangée (de gauche à droite, puis vers le bas) au lieu de colonne par colonne (de haut en bas, puis vers la droite)	Fila por fila (de izquierda a derecha, luego hacia abajo) en lugar de columna por columna (de arriba abajo, luego a la derecha)
 Rows	Reihen	Rangées	Filas
 Rows of modules (east-west: rows of pairs)	Modulreihen (Ost-West: Reihen von Paaren)	Rangées de modules (est-ouest : rangées de paires)	Filas de módulos (este-oeste: filas de pares)
@@ -1233,6 +1246,7 @@ The copies get the next number after the highest one of their structure or secti
 The door and its devices dashed over the mounting plate	Die Tür und ihre Betriebsmittel gestrichelt über der Montageplatte	La porte et ses appareils en tirets sur la plaque de montage	La puerta y sus aparatos en trazos sobre la placa de montaje
 The doors shown closed (otherwise they are left out and the inside shows)	Die Türen geschlossen gezeigt (sonst werden sie weggelassen und das Innere ist zu sehen)	Les portes montrées fermées (sinon elles sont omises et l'intérieur est visible)	Las puertas mostradas cerradas (si no, se omiten y se ve el interior)
 The drawing has more than {} objects	Die Zeichnung hat mehr als {} Objekte	Le dessin a plus de {} objets	El dibujo tiene más de {} objetos
+The first number with a text has no counter: 24V, 24V.2, 24V.3	Die erste Nummer mit einem Text hat keinen Zähler: 24V, 24V.2, 24V.3	Le premier numéro avec un texte n'a pas de compteur : 24V, 24V.2, 24V.3	El primer número con un texto no tiene contador: 24V, 24V.2, 24V.3
 The first {} of {} rows	Die ersten {} von {} Zeilen	Les {} premières lignes sur {}	Las primeras {} de {} filas
 The freestanding PV array {} stands outside the plot boundary	Die Freiflächenanlage {} steht außerhalb der Grundstücksgrenze	Le champ au sol {} se trouve hors de la limite du terrain	El campo sobre suelo {} está fuera del límite de la parcela
 The front on the left, the top above the bottom beside it; views placed by hand go back to the automatic places	Links die Vorderansicht, daneben die Ansicht von oben über der von unten; von Hand platzierte Ansichten gehen an ihre automatischen Plätze zurück	L'avant à gauche, à côté le dessus au-dessus du dessous ; ces vues placées à la main reviennent à leur place automatique	El frente a la izquierda y, al lado, la vista de arriba sobre la de abajo; las vistas colocadas a mano vuelven a su lugar automático

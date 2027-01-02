@@ -2003,6 +2003,7 @@ Named copy of this form, for report blocks	Nazwana kopia tego formularza, dla bl
 Names as its author	Podaje jako autora
 Names of the programs	Nazwy programów
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nazwy: letter (litery identyfikacyjne), n (licznik), page, column i row (miejsce umieszczenia urządzenia), połączone znakiem &; pad_digits(page, 2) zapisuje stronę 9 jako 09. Bez n drugie urządzenie w tym samym miejscu otrzymuje .2.
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	Nazwy: n (licznik), page, column, row, potential, kind, color, cross_section, a z wartością za nimi page, connection, potential, source, target i object: source.tag, potential.voltage. alpha(n, \"AKS\") liczy A, K, S, AA; pad(n, 3, \"_\") dopełnia licznik; hide_if(row, row = \"A\") pomija wartość.
 Navigators	Nawigatory
 Negated	Zanegowany
 Nested in {}	Zagnieżdżone w {}

@@ -1545,6 +1545,7 @@ Number of undo steps	Antal ångra-steg
 Numbering schemes of terminals and pins	Numreringsscheman för plintar och stift
 Numbering schemes of the library items	Numreringsscheman för biblioteksobjekten
 Numbers (1, 2, 3)	Siffror (1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	Nummer reserveras per sida bara när räknaren löper vidare från sida till sida: inte när den börjar om på varje sida eller räknar enhet för enhet
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekt kopieras endast till en kretsschema-, översikts- eller grafiksida; sida {} är ingen av dem
 Observer {}	Observatör {}
@@ -2475,6 +2476,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	Kabeln för {} behöver minst {} ledare
 The cell holds a formula without a value: {}	Cellen innehåller en formel utan värde: {}
 The change would change what {} stands for in another element	Ändringen skulle ändra vad {} står för i ett annat element
+The characters of a counter are two or more different letters from A to Z, not '{}'	Tecknen i en räknare är två eller fler olika bokstäver från A till Z, inte '{}'
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Det valda kontrollschemat finns inte längre i någon standard i projektet och gäller inte: välj ett annat eller återställ dess fil
 The codes set class by class for this project; a project template passes them on	Koderna som angetts klass för klass för detta projekt; en projektmall för dem vidare
 The comment does not end	Kommentaren avslutas inte
@@ -2519,6 +2521,7 @@ The file of the machine is too large	Maskinens fil är för stor
 The file of the machine lacks the setting {}	Maskinens fil saknar inställningen {}
 The file {} is outside the folder that may be used	Filen {} ligger utanför den mapp som får användas
 The first column must be Key	Den första kolumnen måste vara Key
+The first counter can only be left out of a format in the format language that has more than its counter	Den första räknaren kan bara utelämnas i ett format i formatspråket som har mer än sin räknare
 The first value of a variable has to be a constant	Startvärdet för en variabel måste vara en konstant
 The folder {} already holds the project {}: a split project needs a folder of its own	Mappen {} innehåller redan projektet {}: ett delat projekt behöver en egen mapp
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Mappen {} innehåller filer som inte hör till något projekt ({}): ett delat projekt behöver en egen mapp
@@ -2587,6 +2590,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	Operationsjournalen kan inte skrivas ({}): {}
 The operation journal stopped: its lines are not written	Operationsjournalen har stoppats: dess rader skrivs inte
 The option needs a name	Alternativet behöver ett namn
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	Räknarens alternativ gäller inte här: numren räknar per sida och kolumn, eller så har deras format ingen räknare
 The outer walls of a room are 0 to 2000 mm thick	Ett rums ytterväggar är 0 till 2000 mm tjocka
 The outline encloses no area	Konturen omsluter ingen yta
 The outline of region {} on page {} crosses itself	Konturen av området {} på sidan {} korsar sig själv

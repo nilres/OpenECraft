@@ -2002,6 +2002,7 @@ Named copy of this form, for report blocks	Benoemde kopie van dit formulier, voo
 Names as its author	Noemt als auteur
 Names of the programs	Namen van de programma's
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Namen: letter (kenletters), n (teller), page, column en row (waar het apparaat geplaatst wordt), verbonden met &; pad_digits(page, 2) schrijft pagina 9 als 09. Zonder n krijgt een tweede apparaat op dezelfde plek .2.
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	Namen: n (teller), page, column, row, potential, kind, color, cross_section, en met een waarde erachter page, connection, potential, source, target en object: source.tag, potential.voltage. alpha(n, \"AKS\") telt A, K, S, AA; pad(n, 3, \"_\") vult de teller op; hide_if(row, row = \"A\") laat een waarde weg.
 Navigators	Navigators
 Negated	Omgekeerd
 Nested in {}	Genest in {}

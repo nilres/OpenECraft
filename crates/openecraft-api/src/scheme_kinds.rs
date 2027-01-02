@@ -153,13 +153,34 @@ const DESIGNATION: Field = field(
         ("PageColumn", tr_const!("Page / column (3.4.1)")),
         ("Potential", tr_const!("Potential name (L1, +24V, otherwise counted)")),
         ("Format", tr_const!("Format (placeholders)")),
+        ("Expression", tr_const!("Format (expression)")),
     ]),
 );
-const FORMAT: Field = field("format", tr_const!("Format"), tr_const!("Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}"), Edit::Text);
+const FORMAT: Field = field("format", tr_const!("Format"), tr_const!("Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}; expression: page & \".\" & n"), Edit::Text);
 const PREFIX: Field = field("prefix", tr_const!("Prefix"), "", Edit::Text);
 const START: Field = field("start", tr_const!("Start at"), "", Edit::Count(1));
 const STEP: Field = field("step", tr_const!("Step"), "", Edit::Count(1));
 const DIGITS: Field = field("digits", tr_const!("Digits"), tr_const!("Minimum digits of the counter (leading zeros)"), Edit::Count(0));
+const ORDER: Field = field(
+    "order",
+    tr_const!("Counting order"),
+    tr_const!("Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)"),
+    Edit::Choice(&[("columns", tr_const!("Column by column")), ("rows", tr_const!("Row by row")), ("devices", tr_const!("Device by device"))]),
+);
+const RESET: Field = field(
+    "reset",
+    tr_const!("Counter starts again for"),
+    "",
+    Edit::Choice(&[
+        ("project", tr_const!("Whole project")),
+        ("function", tr_const!("Every function (=)")),
+        ("location", tr_const!("Every location (+)")),
+        ("structure", tr_const!("Every structure designation")),
+        ("page", tr_const!("Every page")),
+    ]),
+);
+const RESERVE: Field = field("reserve", tr_const!("Numbers kept per page"), tr_const!("Numbers kept for each page with connections, where the next page starts after them (0: none)"), Edit::Count(0));
+const SKIP_FIRST: Field = field("skip_first", tr_const!("Leave out the first counter"), tr_const!("The first number with a text has no counter: 24V, 24V.2, 24V.3"), Edit::Flag);
 /// A subcounter of a group (`designation_schemes::SubCounter`).
 const SUB: &[Field] = &[
     field("scope", tr_const!("Starts again for"), "", Edit::Choice(&[("potential", tr_const!("Every potential")), ("page", tr_const!("Every page")), ("project", tr_const!("Whole project"))])),
@@ -193,6 +214,10 @@ const GROUPS: &[Field] = &[
     START,
     STEP,
     DIGITS,
+    ORDER,
+    RESET,
+    RESERVE,
+    SKIP_FIRST,
     field("sub", tr_const!("Subcounter"), tr_const!("Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2"), Edit::Optional(SUB)),
     SKIPPED,
     ONLY_TRADES,
@@ -207,6 +232,10 @@ const WIRES: &[Field] = &[
     START,
     STEP,
     DIGITS,
+    ORDER,
+    RESET,
+    RESERVE,
+    SKIP_FIRST,
     field("hidden", tr_const!("Do not show the numbers on the pages"), tr_const!("Labels placed on a wire still show them"), Edit::Flag),
     SKIPPED,
     ONLY_TRADES,

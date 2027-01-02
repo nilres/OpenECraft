@@ -1953,6 +1953,7 @@ Named copy of this form, for report blocks	보고서 블록용으로 이 양식�
 Names as its author	작성자로 표시된 이름
 Names of the programs	프로그램 이름
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	이름: letter(식별 문자), n(카운터), page, column 및 row(장치가 배치되는 위치)를 &로 연결; pad_digits(page, 2)는 페이지 9를 09로 씁니다. n이 없으면 같은 위치의 두 번째 장치는 .2를 받습니다.
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	이름: n(카운터), page, column, row, potential, kind, color, cross_section, 그리고 뒤에 값이 오는 page, connection, potential, source, target, object: source.tag, potential.voltage. alpha(n, \"AKS\")는 A, K, S, AA로 계산하고 pad(n, 3, \"_\")는 카운터를 채우며 hide_if(row, row = \"A\")는 값을 생략합니다.
 Navigators	탐색기
 Negated	부정
 Neutral conductor (N)	중성선(N)

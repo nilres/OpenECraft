@@ -2000,6 +2000,7 @@ Named copy of this form, for report blocks	Іменована копія ціє�
 Names as its author	Вказує автором
 Names of the programs	Імена програм
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Імена: letter (літерний код), n (лічильник), page, column і row (місце розміщення пристрою), з'єднані знаком &; pad_digits(page, 2) записує сторінку 9 як 09. Без n другий пристрій у тому самому місці отримує .2.
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	Імена: n (лічильник), page, column, row, potential, kind, color, cross_section, а зі значенням після них page, connection, potential, source, target і object: source.tag, potential.voltage. alpha(n, \"AKS\") рахує A, K, S, AA; pad(n, 3, \"_\") доповнює лічильник; hide_if(row, row = \"A\") пропускає значення.
 Navigators	Навігатори
 Negated	Інвертовано
 Nested in {}	Вкладено в {}

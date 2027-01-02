@@ -1,11 +1,12 @@
 //! The numbering schemes of wires and devices with the filters of a run (roadmap F25.3): a library kind whose items
 //! the project keeps by a name. A project numbers by its own copy of a scheme ([`Project::wire_numbering`],
 //! [`Project::device_tags`]), so a scheme changed later changes nothing until it is taken again. Which connections a
-//! filter keeps, and how the groups of a numbering (roadmap F25.4) number, is `crate::wirenum` of `openecraft-design`.
+//! filter keeps, and how the groups of a numbering (roadmap F25.4) and their counters (F25.6) number, is `crate::wirenum` of `openecraft-design`.
 
 use super::allocation::DeviceTags;
 use super::potentials::PotentialKind;
 use super::{NumberPer, NumberScheme, Project, WireNumbering};
+use openecraft_base::tag_format::wire::{self, WireFormat};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde::{Deserialize, Serialize};
 
@@ -138,6 +139,8 @@ pub struct NumberGroup {
     pub digits: u8,
     #[serde(skip_serializing_if = "super::is_one", default = "super::one")]
     pub step: u32,
+    #[serde(flatten)]
+    pub counter: CounterOptions,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sub: Option<SubCounter>,
 }
@@ -145,6 +148,99 @@ pub struct NumberGroup {
 impl Default for NumberGroup {
     fn default() -> Self {
         WireNumbering::default().rest()
+    }
+}
+
+/// How the counter of a numbering or of a group runs (roadmap F25.6).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CounterOptions {
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub order: CountOrder,
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub reset: ResetRange,
+    /// Numbers kept for each page with connections: the second one of a range starts after them. 0: none.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub reserve: u32,
+    /// The first number with a text has no counter and no fixed text right before it (`24V`, `24V.2` …).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub skip_first: bool,
+}
+
+/// The order connections are counted in, page after page.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CountOrder {
+    /// Column after column, each from top to bottom.
+    #[default]
+    Columns,
+    /// Row after row, each from left to right.
+    Rows,
+    /// Device after device, by the tags of the sources.
+    Devices,
+}
+
+impl CountOrder {
+    pub const ALL: [CountOrder; 3] = [CountOrder::Columns, CountOrder::Rows, CountOrder::Devices];
+
+    pub const fn key(self) -> &'static str {
+        match self {
+            CountOrder::Columns => "columns",
+            CountOrder::Rows => "rows",
+            CountOrder::Devices => "devices",
+        }
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
+    pub fn title(self) -> &'static str {
+        tr(match self {
+            CountOrder::Columns => tr_const!("Column by column"),
+            CountOrder::Rows => tr_const!("Row by row"),
+            CountOrder::Devices => tr_const!("Device by device"),
+        })
+    }
+}
+
+/// Where a counter starts again: with another structure identifier of the page a connection starts on, or on every page.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ResetRange {
+    /// Nowhere.
+    #[default]
+    Project,
+    /// The higher-level function (`=`).
+    Function,
+    /// The location (`+`).
+    Location,
+    /// Every structure identifier of the page.
+    Structure,
+    Page,
+}
+
+impl ResetRange {
+    pub const ALL: [ResetRange; 5] = [ResetRange::Project, ResetRange::Function, ResetRange::Location, ResetRange::Structure, ResetRange::Page];
+
+    pub const fn key(self) -> &'static str {
+        match self {
+            ResetRange::Project => "project",
+            ResetRange::Function => "function",
+            ResetRange::Location => "location",
+            ResetRange::Structure => "structure",
+            ResetRange::Page => "page",
+        }
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
+    pub fn title(self) -> &'static str {
+        tr(match self {
+            ResetRange::Project => tr_const!("Whole project"),
+            ResetRange::Function => tr_const!("Every function (=)"),
+            ResetRange::Location => tr_const!("Every location (+)"),
+            ResetRange::Structure => tr_const!("Every structure designation"),
+            ResetRange::Page => tr_const!("Every page"),
+        })
     }
 }
 
@@ -300,7 +396,45 @@ impl NumberGroup {
 
     /// Whether its format has no counter: all connections with the same text get one designation.
     pub fn same_text(&self) -> bool {
-        self.scheme == NumberScheme::Format && !self.format.trim().is_empty() && !self.format.contains("{n}")
+        match self.scheme {
+            NumberScheme::Format => !self.format.trim().is_empty() && !self.format.contains("{n}"),
+            NumberScheme::Expression => WireFormat::parse(&self.format).is_ok_and(|f| !f.counts()),
+            _ => false,
+        }
+    }
+
+    /// Another scheme, with the format and the options of the counter it can have.
+    pub fn set_scheme(&mut self, scheme: NumberScheme) {
+        // The format of every other scheme has placeholders in braces.
+        match (self.scheme == NumberScheme::Expression, scheme == NumberScheme::Expression) {
+            (false, true) => self.format = wire::from_placeholders(&self.format),
+            (true, false) => self.format.clear(),
+            _ => {}
+        }
+        self.scheme = scheme;
+        if scheme == NumberScheme::PageColumn {
+            self.counter = CounterOptions::default();
+        }
+        self.counter.skip_first &= scheme == NumberScheme::Expression;
+    }
+
+    /// Why its format is none or the options of its counter do not go with it.
+    pub fn check_counter(&self) -> Result<(), String> {
+        let format = if self.scheme == NumberScheme::Expression { Some(WireFormat::parse(&self.format)?) } else { None };
+        let c = self.counter;
+        if c == CounterOptions::default() {
+            return Ok(());
+        }
+        if self.scheme == NumberScheme::PageColumn || self.same_text() {
+            return Err(tr("The options of the counter do not apply here: the numbers count per page and column, or their format has no counter").into());
+        }
+        if c.reserve > 0 && (c.reset == ResetRange::Page || c.order == CountOrder::Devices) {
+            return Err(tr("Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device").into());
+        }
+        if c.skip_first && !format.is_some_and(|f| f.has_text()) {
+            return Err(tr("The first counter can only be left out of a format in the format language that has more than its counter").into());
+        }
+        Ok(())
     }
 
     fn check(&self, at: usize) -> Result<(), String> {
@@ -343,14 +477,34 @@ impl WireNumbering {
             format: self.format.clone(),
             digits: self.digits,
             step: self.step,
+            counter: self.counter,
             sub: None,
         }
+    }
+
+    /// [`NumberGroup::set_scheme`] of the connections no group takes.
+    pub fn set_scheme(&mut self, scheme: NumberScheme) {
+        let mut rest = self.rest();
+        rest.set_scheme(scheme);
+        (self.scheme, self.format, self.counter) = (rest.scheme, rest.format, rest.counter);
+    }
+
+    /// Whether a counter starts again somewhere, so that a number can be there more than once.
+    pub fn starts_again(&self) -> bool {
+        self.counter.reset != ResetRange::Project || self.groups.iter().any(|g| g.counter.reset != ResetRange::Project)
     }
 
     /// Why it cannot number.
     pub fn check(&self) -> Result<(), String> {
         check_counter(self.step, self.digits)?;
-        self.groups.iter().enumerate().try_for_each(|(at, g)| g.check(at))
+        self.groups.iter().enumerate().try_for_each(|(at, g)| g.check(at))?;
+        self.check_counters()
+    }
+
+    /// [`NumberGroup::check_counter`] of the settings and of every group.
+    pub fn check_counters(&self) -> Result<(), String> {
+        self.rest().check_counter()?;
+        self.groups.iter().enumerate().try_for_each(|(at, g)| g.check_counter().map_err(|e| format!("{}: {e}", g.title(at))))
     }
 
     /// The groups by a device the project does not have: they take no connection.

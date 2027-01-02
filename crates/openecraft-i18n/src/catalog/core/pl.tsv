@@ -1555,6 +1555,7 @@ Number of undo steps	Liczba kroków cofania
 Numbering schemes of terminals and pins	Schematy numeracji zacisków i pinów
 Numbering schemes of the library items	Schematy numeracji elementów biblioteki
 Numbers (1, 2, 3)	Liczby (1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	Numery są rezerwowane na stronę tylko wtedy, gdy licznik biegnie dalej ze strony na stronę: nie, gdy na każdej stronie zaczyna od nowa lub liczy urządzenie po urządzeniu
 OK, Not OK or Not applicable	OK, Nie OK lub Nie dotyczy
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Obiekty są kopiowane tylko na stronę schematu, przeglądu lub grafiki; strona {} nie jest żadną z nich
 Observer {}	Obserwator {}
@@ -2491,6 +2492,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	Kabel {} wymaga co najmniej {} żył
 The cell holds a formula without a value: {}	Komórka zawiera formułę bez wartości: {}
 The change would change what {} stands for in another element	Zmiana zmieniłaby znaczenie {} w innym elemencie
+The characters of a counter are two or more different letters from A to Z, not '{}'	Znaki licznika to co najmniej dwie różne litery od A do Z, nie '{}'
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Wybranego schematu kontroli nie ma już w żadnej normie projektu i nie obowiązuje: wybierz inny lub przywróć jego plik
 The codes set class by class for this project; a project template passes them on	Kody ustawione klasa po klasie dla tego projektu; szablon projektu przekazuje je dalej
 The comment does not end	Komentarz nie jest zakończony
@@ -2535,6 +2537,7 @@ The file of the machine is too large	Plik maszyny jest za duży
 The file of the machine lacks the setting {}	W pliku maszyny brakuje ustawienia {}
 The file {} is outside the folder that may be used	Plik {} znajduje się poza dozwolonym folderem
 The first column must be Key	Pierwsza kolumna musi być Key
+The first counter can only be left out of a format in the format language that has more than its counter	Pierwszy licznik można pominąć tylko w formacie języka formatów, który ma coś więcej niż licznik
 The first value of a variable has to be a constant	Wartość początkowa zmiennej musi być stałą
 The folder {} already holds the project {}: a split project needs a folder of its own	Folder {} zawiera już projekt {}: projekt podzielony wymaga własnego folderu
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Folder {} zawiera pliki, które nie należą do żadnego projektu ({}): projekt podzielony wymaga własnego folderu
@@ -2603,6 +2606,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	Nie można zapisać dziennika operacji ({}): {}
 The operation journal stopped: its lines are not written	Dziennik operacji zatrzymał się: jego wiersze nie są zapisywane
 The option needs a name	Opcja wymaga nazwy
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	Opcje licznika nie mają tu zastosowania: numery liczą na stronę i kolumnę albo ich format nie ma licznika
 The outer walls of a room are 0 to 2000 mm thick	Ściany zewnętrzne pomieszczenia mają grubość od 0 do 2000 mm
 The outline encloses no area	Obrys nie obejmuje żadnej powierzchni
 The outline of region {} on page {} crosses itself	Obrys obszaru {} na stronie {} przecina sam siebie

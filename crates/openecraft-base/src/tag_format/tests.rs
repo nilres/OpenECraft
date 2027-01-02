@@ -83,6 +83,9 @@ fn a_counter_has_digits_with_a_filler_or_letters() {
     assert_eq!(tag("letter & pad(n, 3, \"_\")", "K", "1", "1", "A", 1234), "K1234");
     let alpha = |n| tag("letter & page & \".\" & alpha(n)", "K", "3", "1", "A", n);
     assert_eq!([1, 2, 26, 27, 52, 53, 702, 703].map(alpha), ["K3.A", "K3.B", "K3.Z", "K3.AA", "K3.AZ", "K3.BA", "K3.ZZ", "K3.AAA"]);
+    let own = |n| tag("letter & page & \".\" & alpha(n, \"AKS\")", "K", "3", "1", "A", n);
+    assert_eq!([1, 2, 3, 4, 5].map(own), ["K3.A", "K3.K", "K3.S", "K3.AA", "K3.AK"]);
+    assert!(TagFormat::parse("letter & page & \".\" & alpha(n, \"AKA\")").is_err());
     // What is written is read again.
     for count in [Count::default(), Count::wide(3), Count { fill: '_', ..Count::wide(3) }, Count { alpha: true, ..Count::default() }] {
         for n in [1, 9, 26, 27, 702, 703, 18278, 18279, u64::from(u32::MAX), u64::from(u32::MAX) + 1, u64::MAX] {

@@ -2001,6 +2001,7 @@ Named copy of this form, for report blocks	Copie denumită a acestui formular, p
 Names as its author	Indică drept autor
 Names of the programs	Numele programelor
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nume: letter (litere de identificare), n (contor), page, column și row (unde este plasat dispozitivul), unite cu &; pad_digits(page, 2) scrie pagina 9 ca 09. Fără n, un al doilea dispozitiv în același loc primește .2.
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	Nume: n (contor), page, column, row, potential, kind, color, cross_section și, cu o valoare după ele, page, connection, potential, source, target și object: source.tag, potential.voltage. alpha(n, \"AKS\") numără A, K, S, AA; pad(n, 3, \"_\") completează contorul; hide_if(row, row = \"A\") omite o valoare.
 Navigators	Navigatoare
 Negated	Negat
 Nested in {}	Imbricat în {}

@@ -2003,6 +2003,7 @@ Named copy of this form, for report blocks	Az űrlap elnevezett másolata kimuta
 Names as its author	Szerzőjeként megadva
 Names of the programs	A programok nevei
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nevek: letter (azonosító betűk), n (számláló), page, column és row (ahová az eszköz kerül), & jellel összefűzve; pad_digits(page, 2) a 9. oldalt 09-ként írja. n nélkül egy második eszköz ugyanazon a helyen .2-t kap.
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	Nevek: n (számláló), page, column, row, potential, kind, color, cross_section, valamint értékkel mögöttük page, connection, potential, source, target és object: source.tag, potential.voltage. alpha(n, \"AKS\") így számol: A, K, S, AA; pad(n, 3, \"_\") kitölti a számlálót; hide_if(row, row = \"A\") elhagy egy értéket.
 Navigators	Navigátorok
 Negated	Negált
 Nested in {}	Beágyazva ebbe: {}

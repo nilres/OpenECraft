@@ -1544,6 +1544,7 @@ Number of undo steps	Geri alma adımı sayısı
 Numbering schemes of terminals and pins	Klemenslerin ve pinlerin numaralandırma şemaları
 Numbering schemes of the library items	Kütüphane öğelerinin numaralandırma şemaları
 Numbers (1, 2, 3)	Sayılar (1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	Numaralar sayfa başına yalnızca sayaç sayfadan sayfaya sürerken ayrılır: her sayfada yeniden başladığında veya cihaz cihaz saydığında ayrılmaz
 OK, Not OK or Not applicable	OK, Not OK veya Uygulanamaz
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Nesneler yalnızca şema, genel bakış veya grafik sayfasına kopyalanır; {} sayfası bunlardan hiçbiri değil
 Observer {}	Gözlemci {}
@@ -2477,6 +2478,7 @@ The cable of {} needs at least {} cores	{} kablosu en az {} damar gerektirir
 The cards of the station of a CPU or bus coupler: rack, slot, linked tag, description and linked location of each	Bir CPU veya bus kuplörü istasyonunun kartları: her birinin rack'i, slotu, bağlantılı etiketi, açıklaması ve bağlantılı konumu
 The cell holds a formula without a value: {}	Hücre değeri olmayan bir formül içeriyor: {}
 The change would change what {} stands for in another element	Değişiklik, {} adının başka bir öğedeki anlamını değiştirir
+The characters of a counter are two or more different letters from A to Z, not '{}'	Bir sayacın karakterleri A ile Z arasında iki veya daha fazla farklı harftir, '{}' değil
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Seçilen denetim şeması artık projenin hiçbir standardında yok ve geçerli değil: başka birini seçin veya dosyasını geri yükleyin
 The codes set class by class for this project; a project template passes them on	Bu proje için sınıf sınıf belirlenen kodlar; bir proje şablonu bunları aktarır
 The comment does not end	Açıklama sonlanmıyor
@@ -2522,6 +2524,7 @@ The file of the machine is too large	Makinenin dosyası çok büyük
 The file of the machine lacks the setting {}	Makinenin dosyasında {} ayarı eksik
 The file {} is outside the folder that may be used	{} dosyası izin verilen klasörün dışında
 The first column must be Key	İlk sütun Key olmalıdır
+The first counter can only be left out of a format in the format language that has more than its counter	İlk sayaç yalnızca format dilinde, sayacından fazlasını içeren bir formatta atlanabilir
 The first value of a variable has to be a constant	Bir değişkenin başlangıç değeri sabit olmalıdır
 The folder {} already holds the project {}: a split project needs a folder of its own	{} klasörü zaten {} projesini içeriyor: bölünmüş bir proje kendi klasörüne ihtiyaç duyar
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	{} klasörü hiçbir projeye ait olmayan dosyalar içeriyor ({}): bölünmüş bir proje kendi klasörüne ihtiyaç duyar
@@ -2590,6 +2593,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	İşlem günlüğü yazılamıyor ({}): {}
 The operation journal stopped: its lines are not written	İşlem günlüğü durdu: satırları yazılmıyor
 The option needs a name	Seçenek için bir ad gerekli
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	Sayacın seçenekleri burada geçerli değil: numaralar sayfa ve sütun başına sayar veya formatlarında sayaç yok
 The outer walls of a room are 0 to 2000 mm thick	Bir odanın dış duvarları 0 ila 2000 mm kalınlığındadır
 The outline encloses no area	Dış hat hiçbir alanı çevrelemiyor
 The outline of region {} on page {} crosses itself	{} bölgesinin (sayfa {}) dış hattı kendini kesiyor

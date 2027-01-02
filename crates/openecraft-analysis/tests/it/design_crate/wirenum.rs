@@ -1,7 +1,7 @@
 use openecraft_core::wirenum::*;
 // uses of the module
 use openecraft_core::model::*;
-use openecraft_core::model::designation_schemes::{Extent, GroupBy, GroupDevice, NumberGroup, SubCounter, SubScope};
+use openecraft_core::model::designation_schemes::{CountOrder, CounterOptions, Extent, GroupBy, GroupDevice, NumberGroup, ResetRange, SubCounter, SubScope};
 use openecraft_core::model::plc_hw::PointGroup;
 use openecraft_core::netlist::{Net, Netlist};
 use std::collections::{HashMap, HashSet};
@@ -659,4 +659,209 @@ fn a_group_by_wire_leaves_the_edits_of_the_connections_it_does_not_take() {
     // Taken by a group by wire, each wire has its own.
     prj.wire_numbering.groups = vec![NumberGroup { by: GroupBy::General, ..by_wire_elsewhere() }];
     assert_eq!(unit_of_wire(&prj, &open, 23).unwrap().wires, [(0, 23)]);
+}
+
+/// Coils by their tags and places, each on a wire of its own, on pages of these functions (`=`).
+fn coils(pages: &[(&str, &[(&str, f32, f32)])]) -> Project {
+    use openecraft_core::geom::p;
+    let mut prj = Project::default();
+    let empty = prj.pages[0].clone();
+    let def = openecraft_core::symbols::builtin("coil").unwrap();
+    prj.pages = pages.iter().enumerate().map(|(pi, (function, coils))| {
+        let base = 1000 * (pi as u64 + 1);
+        let mut page = Page { id: base, name: (pi + 1).to_string(), function: function.to_string(), ..empty.clone() };
+        for (i, &(tag, x, y)) in coils.iter().enumerate() {
+            let (id, at) = (base + 2 * i as u64 + 1, def.pin_world(0, p(x, y), 0, false));
+            page.symbols.push(SymbolInst { id, sym: "coil".into(), pos: p(x, y), tag: tag.into(), pins: def.pins.iter().map(|x| x.label.to_string()).collect(), ..Default::default() });
+            page.wires.push(Wire { id: id + 1, a: p(at.x, at.y - 10.0), b: at, ..Default::default() });
+        }
+        page
+    }).collect();
+    with_device_ids(prj)
+}
+
+/// The numbers of the wires of all pages after a run with `settings`, in the order they were drawn.
+fn numbers_by(prj: &mut Project, settings: WireNumbering) -> Vec<String> {
+    assert_eq!(check(prj, &settings), Ok(()));
+    prj.wire_numbering = settings;
+    let (open, bridged) = nets(prj);
+    renumber(prj, &open, &bridged, false);
+    drawn(prj)
+}
+
+fn drawn(prj: &Project) -> Vec<String> {
+    let numbers = wire_numbers(prj, &Netlist::build(prj, false), None);
+    prj.pages.iter().flat_map(|p| &p.wires).map(|w| numbers.get(&w.id).cloned().unwrap_or_default()).collect()
+}
+
+fn expression(format: &str) -> WireNumbering {
+    WireNumbering { scheme: NumberScheme::Expression, format: format.into(), ..Default::default() }
+}
+
+static ROW: [(&str, f32, f32); 3] = [("-K1", 60.0, 100.0), ("-K2", 160.0, 100.0), ("-K3", 260.0, 100.0)];
+
+/// F25.6, done when: a format with page, column, row and counter.
+#[test]
+fn a_format_with_page_column_row_and_counter_gives_the_numbers() {
+    let mut prj = coils(&[("", &ROW), ("", &ROW[..1])]);
+    let frame = openecraft_core::frame::of_page(&prj, 0);
+    let place = |prj: &Project, page: usize, wire: usize| {
+        let a = prj.pages[page].wires[wire].a;
+        (frame.column_index(a) + 1, frame.row_of(a))
+    };
+    let places = [place(&prj, 0, 0), place(&prj, 0, 1), place(&prj, 0, 2), place(&prj, 1, 0)];
+    let row = &places[0].1;
+    assert_eq!(numbers_by(&mut prj, expression("page & \".\" & row & \"-\" & pad(n, 2)")), [format!("1.{row}-01"), format!("1.{row}-02"), format!("1.{row}-03"), format!("2.{row}-01")]);
+    let all = numbers_by(&mut prj, expression("page & \".\" & column & row & \"-\" & n"));
+    let expected: Vec<String> = [1, 1, 1, 2].iter().zip(&places).map(|(page, (column, row))| format!("{page}.{column}{row}-1")).collect();
+    assert_eq!(all, expected);
+    // The settings besides the format count as in the other schemes.
+    let settings = WireNumbering { prefix: "W".into(), start: 10, step: 5, digits: 3, ..expression("n") };
+    assert_eq!(numbers_by(&mut prj, settings), ["W010", "W015", "W020", "W025"]);
+}
+
+/// The formats with placeholders number as before, and as their expression does.
+#[test]
+fn the_expression_of_a_format_with_placeholders_gives_the_same_numbers() {
+    for format in ["{page}.{column}{row}.{n}", "{potential}{kind}-{color}{cross_section}-{n}", "{page}/{n}"] {
+        let run = |scheme: NumberScheme, format: String| {
+            let mut prj = demo_project();
+            let (open, bridged) = nets(&prj);
+            prj.wire_numbering = WireNumbering { scheme, format, prefix: "W".into(), digits: 2, ..Default::default() };
+            renumber(&mut prj, &open, &bridged, true);
+            drawn(&prj)
+        };
+        let mut settings = WireNumbering { scheme: NumberScheme::Format, format: format.into(), ..Default::default() };
+        let old = run(settings.scheme, settings.format.clone());
+        settings.set_scheme(NumberScheme::Expression);
+        assert_eq!(old, run(settings.scheme, settings.format), "{format}");
+    }
+}
+
+/// F25.6, done when: a reset range starts the counter again with another structure identifier.
+#[test]
+fn a_counter_starts_again_in_its_range() {
+    let pages: [(&str, &[(&str, f32, f32)]); 4] = [("A1", &ROW[..2]), ("A1", &ROW[..1]), ("B1", &ROW[..2]), ("A1", &ROW[..1])];
+    let mut prj = coils(&pages);
+    let with = |reset: ResetRange| WireNumbering { counter: CounterOptions { reset, ..Default::default() }, ..Default::default() };
+    assert_eq!(numbers_by(&mut prj, with(ResetRange::Project)), ["1", "2", "3", "4", "5", "6"]);
+    assert_eq!(numbers_by(&mut prj, with(ResetRange::Location)), ["1", "2", "3", "4", "5", "6"], "one location");
+    assert_eq!(numbers_by(&mut prj, with(ResetRange::Page)), ["1", "2", "1", "1", "2", "1"]);
+    for reset in [ResetRange::Structure, ResetRange::Function] {
+        assert_eq!(numbers_by(&mut prj, with(reset)), ["1", "2", "3", "1", "2", "4"], "it runs on where =A1 goes on");
+    }
+    // A run of one wire gives it the number that is free in its range.
+    let (open, bridged) = nets(&prj);
+    let wire = prj.pages[2].wires[0].id;
+    renumber_only(&mut prj, &open, &bridged, &HashSet::from([wire]));
+    assert_eq!(drawn(&prj), ["1", "2", "3", "1", "2", "4"]);
+    // A number set by hand is given nowhere again.
+    let net = open.net_of_wire(prj.pages[0].wires[0].id).unwrap();
+    set(&mut prj, net, "1", true);
+    renumber(&mut prj, &open, &bridged, false);
+    assert_eq!(drawn(&prj), ["1", "2", "3", "2", "3", "4"]);
+}
+
+/// A group beside one whose counter starts again gets none of its numbers.
+#[test]
+fn a_counter_that_starts_again_leaves_the_numbers_of_others() {
+    let mut prj = coils(&[("A1", &ROW), ("B1", &ROW[..2])]);
+    let k2 = NumberGroup { by: GroupBy::Device, device: Some(GroupDevice::of(&prj, "-K2").unwrap()), ..Default::default() };
+    let settings = WireNumbering { groups: vec![k2], counter: CounterOptions { reset: ResetRange::Function, ..Default::default() }, ..Default::default() };
+    let numbers = numbers_by(&mut prj, settings);
+    assert_eq!(numbers.iter().filter(|n| **n == numbers[1]).count(), 1, "{numbers:?}");
+    assert_eq!(numbers.iter().filter(|n| **n == numbers[4]).count(), 1, "{numbers:?}");
+    assert_ne!(numbers[0], numbers[2]);
+    assert_eq!(numbers[0], numbers[3], "the first of each function");
+}
+
+/// F25.6, done when: a counter with the characters A, K, S.
+#[test]
+fn a_counter_counts_in_its_own_characters() {
+    let all: Vec<(&str, f32, f32)> = ["-K1", "-K2", "-K3", "-K4", "-K5"].into_iter().zip([40.0, 80.0, 120.0, 160.0, 200.0]).map(|(t, x)| (t, x, 100.0)).collect();
+    let mut prj = coils(&[("", &all[..])]);
+    assert_eq!(numbers_by(&mut prj, expression("alpha(n, \"AKS\")")), ["A", "K", "S", "AA", "AK"]);
+    assert_eq!(numbers_by(&mut prj, WireNumbering { start: 0, ..expression("\"W\" & alpha(n)") }), ["WA", "WB", "WC", "WD", "WE"]);
+}
+
+#[test]
+fn a_format_reads_the_source_the_target_and_the_object() {
+    let mut prj = coils(&[("A1", &ROW[..2])]);
+    // One wire from -K1 to -K2.
+    let (a, b) = (prj.pages[0].wires[0].b, prj.pages[0].wires[1].b);
+    prj.pages[0].wires = vec![Wire { id: 1500, a, b, ..Default::default() }];
+    prj.pages[0].description = "Feed".into();
+    let k2 = prj.pages[0].symbols[1].id;
+    prj.put_function_value(k2, "function.signal", "Run");
+    let pin = prj.pages[0].symbols[0].pins[0].clone();
+    assert_eq!(numbers_by(&mut prj, expression("source.tag & \">\" & target.tag & \"/\" & target.signal")), ["-K1>-K2/Run"]);
+    assert_eq!(numbers_by(&mut prj, expression("source.pin & \"/\" & source.page & \"/\" & source.page.description & page.description")), [format!("{pin}/1/FeedFeed")]);
+    let columns = numbers_by(&mut prj, expression("source.column & \"-\" & target.column"));
+    let frame = openecraft_core::frame::of_page(&prj, 0);
+    assert_eq!(columns, [format!("{}-{}", frame.column_index(a) + 1, frame.column_index(b) + 1)]);
+    // The object is the device the group numbers by, else the source.
+    let by = NumberGroup { by: GroupBy::Device, device: Some(GroupDevice::of(&prj, "-K2").unwrap()), scheme: NumberScheme::Expression, format: "object.tag & \".\" & n".into(), ..Default::default() };
+    assert_eq!(numbers_by(&mut prj, WireNumbering { groups: vec![by], ..Default::default() }), ["-K2.1"]);
+    assert_eq!(numbers_by(&mut prj, expression("object.tag & \".\" & n")), ["-K1.1"]);
+}
+
+#[test]
+fn a_connection_with_one_end_has_no_target() {
+    let mut prj = coils(&[("", &ROW[..2])]);
+    assert_eq!(numbers_by(&mut prj, expression("source.tag & target.tag & \".\" & n")), ["-K1.1", "-K2.1"]);
+    assert_eq!(numbers_by(&mut prj, expression("target.tag")), ["1", "2"], "a connection without a text is counted");
+}
+
+#[test]
+fn a_format_fills_and_leaves_out_values() {
+    let mut prj = coils(&[("", &ROW[..1])]);
+    assert_eq!(numbers_by(&mut prj, expression("join(\"/\", page, potential, connection.cable) & \"/\" & pad(n, 3, \"_\")")), ["1/__1"]);
+    assert_eq!(numbers_by(&mut prj, expression("pad(page, 3) & hide_if(page, page = \"1\") & \".\" & n")), ["001.1"]);
+}
+
+#[test]
+fn the_connections_are_counted_in_the_order_of_the_settings() {
+    // In schematic order: the left column from top to bottom, then the right one.
+    let mut prj = coils(&[("", &[("-K10", 60.0, 60.0), ("-K1", 60.0, 220.0), ("-K2", 300.0, 60.0)])]);
+    let with = |order: CountOrder| WireNumbering { counter: CounterOptions { order, ..Default::default() }, ..Default::default() };
+    assert_eq!(numbers_by(&mut prj, with(CountOrder::Columns)), ["1", "2", "3"]);
+    assert_eq!(numbers_by(&mut prj, with(CountOrder::Rows)), ["1", "3", "2"]);
+    assert_eq!(numbers_by(&mut prj, with(CountOrder::Devices)), ["3", "1", "2"]);
+}
+
+#[test]
+fn numbers_are_kept_for_every_page_with_connections() {
+    let mut prj = coils(&[("A1", &ROW[..2]), ("A1", &[]), ("A1", &ROW[..1]), ("B1", &ROW[..1])]);
+    let with = |reserve: u32, reset: ResetRange| WireNumbering { start: 101, counter: CounterOptions { reserve, reset, ..Default::default() }, ..Default::default() };
+    assert_eq!(numbers_by(&mut prj, with(100, ResetRange::Project)), ["101", "102", "201", "301"]);
+    assert_eq!(numbers_by(&mut prj, with(1, ResetRange::Project)), ["101", "102", "103", "104"], "a page with more goes on into the next one");
+    assert_eq!(numbers_by(&mut prj, with(100, ResetRange::Function)), ["101", "102", "201", "101"]);
+}
+
+#[test]
+fn the_first_number_of_a_text_can_stand_without_its_counter() {
+    let mut prj = coils(&[("", &ROW), ("", &ROW[..1])]);
+    let settings = |format: &str| WireNumbering { counter: CounterOptions { skip_first: true, ..Default::default() }, ..expression(format) };
+    assert_eq!(numbers_by(&mut prj, settings("page & \".\" & n")), ["1", "1.2", "1.3", "2"]);
+    assert_eq!(numbers_by(&mut prj, settings("\"P\" & page & n")), ["P1", "P12", "P13", "P2"]);
+    // A text that is taken already keeps its counter.
+    let open = Netlist::build(&prj, false);
+    let last = open.net_of_wire(prj.pages[0].wires[2].id).unwrap();
+    set(&mut prj, last, "1", true);
+    assert_eq!(numbers_by(&mut prj, settings("page & \".\" & n")), ["1.1", "1.2", "1", "2"]);
+}
+
+#[test]
+fn a_format_that_reads_what_is_not_there_is_refused() {
+    let prj = coils(&[("", &ROW[..1])]);
+    for bad in ["source.bogus & n", "source & n", "connection.number & n", "potential.bogus", "page.bogus & n", "target.page.bogus", "{page}.{n}"] {
+        assert!(check(&prj, &expression(bad)).is_err(), "{bad}");
+        let group = NumberGroup { scheme: NumberScheme::Expression, format: bad.into(), ..Default::default() };
+        assert!(check(&prj, &WireNumbering { groups: vec![group], ..Default::default() }).is_err(), "{bad}");
+    }
+    for good in ["", "connection.group & n", "potential.voltage & n", "target.page.name & n", "source.device.part.manufacturer & n"] {
+        assert_eq!(check(&prj, &expression(good)), Ok(()), "{good}");
+    }
+    // Settings as before are not looked at.
+    assert_eq!(check(&prj, &WireNumbering { scheme: NumberScheme::Format, format: "{bogus}".into(), step: 0, ..Default::default() }), Ok(()));
 }

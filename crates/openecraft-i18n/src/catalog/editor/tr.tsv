@@ -2079,6 +2079,7 @@ Named copy of this form, for report blocks	Rapor blokları için bu formun adlan
 Names as its author	Yazarı olarak belirttiği
 Names of the programs	Programların adları
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Adlar: letter (tanım harfleri), n (sayaç), page, column ve row (cihazın yerleştirildiği yer), & ile birleştirilir; pad_digits(page, 2) sayfa 9'u 09 olarak yazar. n olmadan aynı yerdeki ikinci cihaz .2 alır.
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	Adlar: n (sayaç), page, column, row, potential, kind, color, cross_section ve arkalarında bir değerle page, connection, potential, source, target ve object: source.tag, potential.voltage. alpha(n, \"AKS\") A, K, S, AA diye sayar; pad(n, 3, \"_\") sayacı doldurur; hide_if(row, row = \"A\") bir değeri atlar.
 Navigators	Gezginler
 Negated	Ters
 Nested in {}	{} içinde

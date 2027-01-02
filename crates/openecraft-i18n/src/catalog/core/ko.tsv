@@ -1460,6 +1460,7 @@ Number of undo steps	실행 취소 단계 수
 Numbering schemes of terminals and pins	단자와 핀의 번호 체계
 Numbering schemes of the library items	라이브러리 항목의 번호 체계
 Numbers (1, 2, 3)	숫자(1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	카운터가 페이지에서 페이지로 이어질 때만 페이지마다 번호를 확보할 수 있습니다: 페이지마다 다시 시작하거나 장치 순서로 계산할 때는 사용할 수 없습니다
 OK, Not OK or Not applicable	OK, 불합격 또는 해당 없음
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	개체는 회로도, 개요 또는 그래픽 페이지에만 복사됩니다. 페이지 {}은(는) 그중 어느 것도 아닙니다
 Observer {}	관찰자 {}
@@ -2359,6 +2360,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	{}의 케이블에는 최소 {}개의 심선이 필요합니다
 The cell holds a formula without a value: {}	셀에 값이 없는 수식이 있습니다: {}
 The change would change what {} stands for in another element	이 변경은 다른 요소에서 {}의 의미를 바꿉니다
+The characters of a counter are two or more different letters from A to Z, not '{}'	카운터의 문자는 A부터 Z까지의 서로 다른 글자 두 개 이상이어야 하며 '{}'은(는) 사용할 수 없습니다
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	선택한 검사 구성표가 더 이상 프로젝트의 어느 표준에도 없어 적용되지 않습니다. 다른 것을 선택하거나 파일을 복원하십시오
 The codes set class by class for this project; a project template passes them on	이 프로젝트에서 클래스별로 설정한 코드. 프로젝트 템플릿이 이를 전달합니다
 The comment does not end	주석이 끝나지 않았습니다
@@ -2398,6 +2400,7 @@ The file of the machine is too large	기계 파일이 너무 큽니다
 The file of the machine lacks the setting {}	기계 파일에 설정 {}이(가) 없습니다
 The file {} is outside the folder that may be used	파일 {}은(는) 사용할 수 있는 폴더 밖에 있습니다
 The first column must be Key	첫 번째 열은 Key여야 합니다
+The first counter can only be left out of a format in the format language that has more than its counter	첫 번째 카운터는 카운터 외에 다른 내용이 있는 형식 언어의 형식에서만 생략할 수 있습니다
 The first value of a variable has to be a constant	변수의 초기값은 상수여야 합니다
 The folder {} already holds the project {}: a split project needs a folder of its own	폴더 {}에 이미 프로젝트 {}이(가) 있습니다. 분할 프로젝트에는 전용 폴더가 필요합니다
 The folder {} holds the files of a Save as that did not finish: empty it or choose another folder	폴더 {}에 완료되지 않은 다른 이름으로 저장의 파일이 있습니다. 폴더를 비우거나 다른 폴더를 선택하십시오
@@ -2459,6 +2462,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	작업 저널을 쓸 수 없습니다({}): {}
 The operation journal stopped: its lines are not written	작업 저널이 중지되었습니다: 해당 줄이 기록되지 않았습니다
 The option needs a name	옵션에는 이름이 필요합니다
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	카운터 옵션은 여기에 적용되지 않습니다: 번호가 페이지와 열마다 계산되거나 형식에 카운터가 없습니다
 The outer walls of a room are 0 to 2000 mm thick	방의 외벽 두께는 0~2000 mm입니다
 The outline encloses no area	외곽선이 면적을 둘러싸지 않습니다
 The outline of region {} on page {} crosses itself	페이지 {1}의 영역 {0}의 윤곽이 자기 자신과 교차합니다

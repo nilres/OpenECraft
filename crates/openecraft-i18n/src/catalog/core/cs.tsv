@@ -1542,6 +1542,7 @@ Number of undo steps	Počet kroků zpět
 Numbering schemes of terminals and pins	Schémata číslování svorek a pinů
 Numbering schemes of the library items	Schémata číslování položek knihovny
 Numbers (1, 2, 3)	Čísla (1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	Čísla se pro každou stranu rezervují, jen když čítač pokračuje ze strany na stranu: ne když na každé straně začíná znovu nebo počítá přístroj po přístroji
 OK, Not OK or Not applicable	OK, Nevyhovuje nebo Nehodí se
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekty se kopírují pouze na stránku schématu, přehledu nebo grafiky; stránka {} není žádnou z nich
 Observer {}	Pozorovatel {}
@@ -2471,6 +2472,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	Kabel {} potřebuje alespoň {} žil
 The cell holds a formula without a value: {}	Buňka obsahuje vzorec bez hodnoty: {}
 The change would change what {} stands for in another element	Změna by změnila význam {} v jiném prvku
+The characters of a counter are two or more different letters from A to Z, not '{}'	Znaky čítače jsou dvě nebo více různých písmen od A do Z, ne '{}'
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Zvolené schéma kontrol už není v žádné normě projektu a neplatí: zvolte jiné, nebo obnovte jeho soubor
 The codes set class by class for this project; a project template passes them on	Kódy nastavené třídu po třídě pro tento projekt; šablona projektu je předává dál
 The comment does not end	Komentář není ukončen
@@ -2515,6 +2517,7 @@ The file of the machine is too large	Soubor stroje je příliš velký
 The file of the machine lacks the setting {}	V souboru stroje chybí nastavení {}
 The file {} is outside the folder that may be used	Soubor {} je mimo složku, která se smí používat
 The first column must be Key	První sloupec musí být Key
+The first counter can only be left out of a format in the format language that has more than its counter	První čítač lze vynechat jen ve formátu v jazyce formátů, který má víc než čítač
 The first value of a variable has to be a constant	Počáteční hodnota proměnné musí být konstanta
 The folder {} already holds the project {}: a split project needs a folder of its own	Složka {} již obsahuje projekt {}: rozdělený projekt potřebuje vlastní složku
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Složka {} obsahuje soubory, které nepatří k žádnému projektu ({}): rozdělený projekt potřebuje vlastní složku
@@ -2583,6 +2586,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	Deník operací nelze zapsat ({}): {}
 The operation journal stopped: its lines are not written	Deník operací se zastavil: jeho řádky se nezapisují
 The option needs a name	Volba potřebuje název
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	Volby čítače zde neplatí: čísla se počítají podle strany a sloupce, nebo jejich formát nemá čítač
 The outer walls of a room are 0 to 2000 mm thick	Vnější stěny místnosti jsou tlusté 0 až 2000 mm
 The outline encloses no area	Obrys neuzavírá žádnou plochu
 The outline of region {} on page {} crosses itself	Obrys oblasti {} na stránce {} protíná sám sebe

@@ -1952,6 +1952,7 @@ Named copy of this form, for report blocks	此表单的命名副本，用于报�
 Names as its author	自称的作者
 Names of the programs	程序名称
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	名称：letter（标识字母）、n（计数器）、page、column 和 row（设备放置的位置），用 & 连接；pad_digits(page, 2) 将第 9 页写为 09。没有 n 时，同一位置的第二个设备得到 .2。
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	名称：n（计数器）、page、column、row、potential、kind、color、cross_section，以及后面带值的 page、connection、potential、source、target 和 object：source.tag、potential.voltage。alpha(n, \"AKS\") 按 A, K, S, AA 计数；pad(n, 3, \"_\") 填充计数器；hide_if(row, row = \"A\") 省略一个值。
 Navigators	导航器
 Negated	取反
 Neutral conductor (N)	中性导体 (N)

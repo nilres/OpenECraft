@@ -132,6 +132,7 @@ Coil voltage	Напруга котушки
 Collision class	Клас колізій
 Colour	Колір
 Column	Стовпець
+Column by column	Стовпець за стовпцем
 Column numbering	Нумерація стовпців
 Columns	Стовпці
 Comment	Коментар
@@ -180,7 +181,9 @@ Corner radius	Радіус кута
 Correction of the time estimate	Корекція оцінки часу
 Cost of running closer than the segregation distance	Вартість проходження ближче за відстань розділення
 Count	Кількість
+Counter starts again for	Лічильник починається знову для
 Counterpart	Відповідна частина
+Counting order	Порядок лічби
 Cover sheet	Титульний аркуш
 Created by	Створено
 Cross reference text	Текст перехресного посилання
@@ -222,6 +225,7 @@ Designation	Позначення
 Device	Пристрій
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Пристрій (фотоелектричний генератор), до якого належать модулі; його вироби тоді враховують їх у специфікації
 Device box	Блок пристрою
+Device by device	Пристрій за пристроєм
 Device connection point	Точка підключення пристрою
 Device description	Опис пристрою
 Device tag	Позначення пристрою
@@ -279,8 +283,11 @@ Equipotential bonding	Вирівнювання потенціалів
 Error	Помилка
 Errors	Помилки
 Escape route	Евакуаційний шлях
+Every function (=)	Кожна функція (=)
+Every location (+)	Кожне розташування (+)
 Every page	Кожна сторінка
 Every potential	Кожен потенціал
+Every structure designation	Кожне позначення структури
 Every wire	Кожен провід
 Export	Експорт
 Export as CSV…	Експортувати як CSV…
@@ -318,6 +325,7 @@ Fluid device groups	Групи гідропневматичних пристро
 Fluid netlist	Список гідропневматичних мереж
 Fluid power	Гідропневматика
 Format	Формат
+Format (expression)	Формат (вираз)
 Format (placeholders)	Формат (заповнювачі)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Формат проєкту, який каже, чи діє блок, наприклад project.name = \"Line 1\"; блок, що не діє, не має сторінок; порожньо: діє
 Forms and frames	Форми та рамки
@@ -434,6 +442,7 @@ Last changed by	Останню зміну вніс
 Layer	Шар
 Layers	Шари
 Leave out checkpoints, release projects and wiring marks	Не включати контрольні точки, проєкти затверджень та позначки монтажу проводів
+Leave out the first counter	Пропустити перший лічильник
 Left	Ліворуч
 Left side	Ліва сторона
 Legal and privacy	Правова інформація та конфіденційність
@@ -645,6 +654,8 @@ Number of down conductors (0: as many as the class needs for the walls)	Кіль
 Number the sections 1, 2, 3 … on every level first	Спочатку пронумерувати розділи 1, 2, 3 … на кожному рівні
 Numbering schemes of the revision index	Схеми нумерації індексу ревізії
 Numbering schemes of wires and devices	Схеми нумерації проводів і пристроїв
+Numbers kept for each page with connections, where the next page starts after them (0: none)	Номери, що резервуються для кожної сторінки зі з’єднаннями; наступна сторінка починається після них (0: немає)
+Numbers kept per page	Резерв номерів на сторінку
 Numbers the slots of the cards of a rack in the order of its table	Нумерує слоти плат стійки в порядку її таблиці
 OK	OK
 Object	Об’єкт
@@ -673,6 +684,7 @@ Operations	Операції
 Option	Параметр
 Option {}: {} is not one of its choices	Параметр {}: {} не є одним із його варіантів вибору
 Order number	Номер для замовлення
+Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)	Порядок лічби з’єднань: columns або rows (стовпці або рядки, сторінка за сторінкою) або devices (пристрій за пристроєм, за позначенням джерела)
 Orientation	Орієнтація
 Origin	Походження
 Other	Інше
@@ -903,6 +915,7 @@ Round	Круглий
 Route	Обхід
 Routing	Прокладання
 Routing rules	Правила прокладання
+Row by row	Рядок за рядком
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	По рядках (зліва направо, потім униз), а не по стовпцях (згори вниз, потім праворуч)
 Rows	Ряди
 Rows of modules (east-west: rows of pairs)	Ряди модулів (схід-захід: ряди пар)
@@ -1046,6 +1059,7 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	Копії отримують наступний номер після найбільшого у своїй структурі або розділі
 The doors shown closed (otherwise they are left out and the inside shows)	Двері показано зачиненими (інакше їх пропущено і видно внутрішність)
 The drawing has more than {} objects	У кресленні понад {} об'єктів
+The first number with a text has no counter: 24V, 24V.2, 24V.3	Перший номер із певним текстом не має лічильника: 24V, 24V.2, 24V.3
 The first {} of {} rows	Перші {} з {} рядків
 The freestanding PV array {} stands outside the plot boundary	Наземне фотоелектричне поле {} стоїть за межею ділянки
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Засліплення оцінюється на припущених місцях: у сітці, сидячи, дивлячись уздовж обох осей приміщення

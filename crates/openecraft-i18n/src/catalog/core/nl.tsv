@@ -1547,6 +1547,7 @@ Number of undo steps	Aantal stappen ongedaan maken
 Numbering schemes of terminals and pins	Nummeringsschema's van klemmen en pennen
 Numbering schemes of the library items	Nummeringsschema's van de bibliotheekitems
 Numbers (1, 2, 3)	Cijfers (1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	Nummers worden alleen per pagina gereserveerd als de teller van pagina tot pagina doorloopt: niet als hij op elke pagina opnieuw begint of apparaat voor apparaat telt
 OK, Not OK or Not applicable	OK, Niet OK of Niet van toepassing
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objecten worden alleen op een schema-, overzichts- of grafiekpagina gekopieerd; pagina {} is geen van deze
 Observer {}	Waarnemer {}
@@ -2480,6 +2481,7 @@ The change gives object {} on page {} a value that is not a finite number	De wij
 The change gives page {} a value that is not a finite number	De wijziging geeft pagina {} een waarde die geen eindig getal is
 The change gives {} a value that is not a finite number	De wijziging geeft {} een waarde die geen eindig getal is
 The change would change what {} stands for in another element	De wijziging zou veranderen waar {} in een ander element voor staat
+The characters of a counter are two or more different letters from A to Z, not '{}'	De tekens van een teller zijn twee of meer verschillende letters van A tot Z, niet '{}'
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Het gekozen controleschema staat in geen enkele norm van het project meer en geldt niet: kies een ander of herstel het bestand
 The codes set class by class for this project; a project template passes them on	De codes die klasse voor klasse voor dit project zijn ingesteld; een projectsjabloon geeft ze door
 The comment does not end	Het commentaar wordt niet afgesloten
@@ -2524,6 +2526,7 @@ The file of the machine is too large	Het bestand van de machine is te groot
 The file of the machine lacks the setting {}	In het bestand van de machine ontbreekt de instelling {}
 The file {} is outside the folder that may be used	Het bestand {} ligt buiten de map die gebruikt mag worden
 The first column must be Key	De eerste kolom moet Key zijn
+The first counter can only be left out of a format in the format language that has more than its counter	De eerste teller kan alleen wegblijven in een indeling in de opmaaktaal die meer heeft dan haar teller
 The first value of a variable has to be a constant	De beginwaarde van een variabele moet een constante zijn
 The folder {} already holds the project {}: a split project needs a folder of its own	De map {} bevat al het project {}: een gesplitst project heeft een eigen map nodig
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	De map {} bevat bestanden die bij geen project horen ({}): een gesplitst project heeft een eigen map nodig
@@ -2592,6 +2595,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	Het bewerkingsjournaal kan niet worden geschreven ({}): {}
 The operation journal stopped: its lines are not written	Het bewerkingsjournaal is gestopt: de regels ervan worden niet geschreven
 The option needs a name	De optie heeft een naam nodig
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	De opties van de teller gelden hier niet: de nummers tellen per pagina en kolom, of hun indeling heeft geen teller
 The outer walls of a room are 0 to 2000 mm thick	De buitenwanden van een ruimte zijn 0 tot 2000 mm dik
 The outline encloses no area	De contour omsluit geen oppervlak
 The outline of region {} on page {} crosses itself	De omtrek van gebied {} op pagina {} kruist zichzelf

@@ -95,12 +95,14 @@ pub fn wires(merged: &Project, ours: &Project, theirs: &Project) -> Vec<WireClas
         (_, group) => group.scheme == NumberScheme::Potential && !unit.pins.is_empty() && wirenum::potential_of(merged, unit, &bridged).is_some_and(|p| p.named && p.name == *number),
     };
     // Connections with the same text or potential get the same numbers with a subcounter where it counts again.
+    // So does a counter that starts again (roadmap F25.6).
     let scope = |u: usize, unit: &Net| {
         let group = plan.group(u);
-        if unit.fluid || !group.same_text() && group.scheme != NumberScheme::Potential { 0 } else { plan.scope(u, unit) }
+        let again = if unit.fluid { 0 } else { plan.range(u, unit) };
+        (if unit.fluid || !group.same_text() && group.scheme != NumberScheme::Potential { 0 } else { plan.scope(u, unit) }, again)
     };
     // The connections by number: the units of each with the sides that have the number on it.
-    let mut by_number: BTreeMap<(String, usize), Connections> = BTreeMap::new();
+    let mut by_number: BTreeMap<(String, (usize, usize)), Connections> = BTreeMap::new();
     for (i, unit) in units.iter().enumerate() {
         let number = wirenum::number_in(merged, &points, unit);
         if number.is_empty() || shared(i, unit, &number) {
@@ -112,7 +114,7 @@ pub fn wires(merged: &Project, ours: &Project, theirs: &Project) -> Vec<WireClas
         of.push(i);
     }
     let first = |unit: usize| units[unit].wires.iter().map(|w| w.1).min().unwrap_or_default();
-    let clash = |((number, _), connections): ((String, usize), Connections)| {
+    let clash = |((number, _), connections): ((String, (usize, usize)), Connections)| {
         let [ours, theirs] = apart(connections.values().map(|(on, of)| (first(of[0]), *on)))?;
         let automatic = [0, 1].map(|side| connections.values().filter(|(on, _)| on[side]).flat_map(|(_, of)| of).all(|&i| !wirenum::fixed_in(merged, &points, &units[i])));
         Some(WireClash { clash: Clash { number, ours, theirs }, automatic })

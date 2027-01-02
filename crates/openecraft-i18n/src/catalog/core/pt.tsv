@@ -1544,6 +1544,7 @@ Number of undo steps	Número de passos de desfazer
 Numbering schemes of terminals and pins	Esquemas de numeração de bornes e pinos
 Numbering schemes of the library items	Esquemas de numeração dos itens de biblioteca
 Numbers (1, 2, 3)	Números (1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	Números só são reservados por página enquanto o contador continua de página em página: não quando recomeça em cada página ou conta dispositivo por dispositivo
 OK, Not OK or Not applicable	OK, Não OK ou Não aplicável
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Os objetos só são copiados para uma página de esquema elétrico, visão geral ou gráficos; a página {} não é nenhuma delas
 Observer {}	Observador {}
@@ -2476,6 +2477,7 @@ The change gives object {} on page {} a value that is not a finite number	A alte
 The change gives page {} a value that is not a finite number	A alteração dá à página {} um valor que não é um número finito
 The change gives {} a value that is not a finite number	A alteração dá a {} um valor que não é um número finito
 The change would change what {} stands for in another element	A alteração mudaria o que {} representa em outro elemento
+The characters of a counter are two or more different letters from A to Z, not '{}'	Os caracteres de um contador são duas ou mais letras diferentes de A a Z, não '{}'
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de verificação escolhido já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The codes set class by class for this project; a project template passes them on	Os códigos definidos classe a classe para este projeto; um modelo de projeto os transmite
 The comment does not end	O comentário não termina
@@ -2520,6 +2522,7 @@ The file of the machine is too large	O arquivo da máquina é grande demais
 The file of the machine lacks the setting {}	Falta a configuração {} no arquivo da máquina
 The file {} is outside the folder that may be used	O arquivo {} está fora da pasta permitida
 The first column must be Key	A primeira coluna deve ser Key
+The first counter can only be left out of a format in the format language that has more than its counter	O primeiro contador só pode ser omitido em um formato da linguagem de formatos que tenha mais do que o contador
 The first value of a variable has to be a constant	O valor inicial de uma variável deve ser uma constante
 The folder {} already holds the project {}: a split project needs a folder of its own	A pasta {} já contém o projeto {}: um projeto dividido precisa de uma pasta própria
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	A pasta {} contém arquivos que não pertencem a nenhum projeto ({}): um projeto dividido precisa de uma pasta própria
@@ -2588,6 +2591,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	Não é possível gravar o diário de operações ({}): {}
 The operation journal stopped: its lines are not written	O diário de operações parou: as suas linhas não são gravadas
 The option needs a name	A opção precisa de um nome
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	As opções do contador não se aplicam aqui: os números contam por página e coluna, ou o formato não tem contador
 The outer walls of a room are 0 to 2000 mm thick	As paredes externas de uma sala têm de 0 a 2000 mm de espessura
 The outline encloses no area	O contorno não envolve nenhuma área
 The outline of region {} on page {} crosses itself	O contorno da região {} na página {} cruza a si mesmo

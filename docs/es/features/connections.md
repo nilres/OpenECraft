@@ -634,6 +634,34 @@ de comandos, `set_wire_numbering` y `set_designation_scheme` admiten `groups`, c
  { "name": "Supply", "by": "device", "device": "-T1", "extent": "wire", "scheme": "Potential", "sub": { "scope": "potential" } }]
 ```
 
+**Formatos de los números de hilo**: *Formato (expresión)* escribe el número en el lenguaje de formatos, en la numeración
+de hilos, en un esquema y en un grupo. Al elegirlo, un formato con marcadores de posición se convierte en su expresión;
+los formatos con marcadores de posición numeran como antes.
+
+```json
+{ "scheme": "expression", "format": "page & \".\" & column & row & \".\" & pad(n, 2)", "reset": "function" }
+```
+
+| Nombre | Lo que da |
+| --- | --- |
+| `n` | el contador: `n`, `pad(n, 3, "_")`, `alpha(n)` (de A a Z, luego AA) o `alpha(n, "AKS")` (A, K, S, luego AA) |
+| `page`, `column`, `row` | dónde empieza la conexión; `page.` con una propiedad de la página (`page.description`) |
+| `source`, `target` | su primer y su último punto de conexión: `source.tag`, `source.pin`, `source.page`, `source.column`, `source.row`, `target.page.description` o una propiedad de la función (`target.signal`) |
+| `object` | el dispositivo o el punto de conexión de PLC por el que numera su grupo; si no, el origen |
+| `connection` | `color`, `cross_section`, `wire_type`, `part`, `class`, `layer`, `cable`, `core`, `group` |
+| `potential` | `name`, `kind`, `voltage`, `frequency`, `color`, `cross_section`, `wire_type`, `part`, `description` |
+
+Las funciones del lenguaje fijan las cifras y el carácter de relleno (`pad(page, 3)`), omiten un valor
+(`hide_if(row, row = "A")`) y unen valores sin los vacíos (`join("/", page, potential)`). Un formato con un nombre o una
+propiedad que no existe se rechaza con el motivo.
+
+El contador tiene opciones, en los ajustes y en cada grupo: el *Orden de conteo* columna por columna, fila por fila o
+dispositivo por dispositivo (según el identificador del origen); *El contador vuelve a empezar para* cada función,
+ubicación, designación de estructura o página, donde un número solo puede repetirse en otro ámbito; *Números reservados
+por página*, de modo que con 100 la primera página con conexiones cuenta desde 1 y la siguiente desde 101; y *Omitir el
+primer contador*, que da `24V`, `24V.2`, `24V.3`. Una opción que no va con los números se rechaza con el motivo.
+`set_wire_numbering` las toma como `order`, `reset`, `reserve` y `skip_first`, también en `groups`.
+
 La numeración de dispositivos toma todos los dispositivos, los de la página actual, los seleccionados en la
 página o los de una estructura con todo lo que hay debajo (`=A1` toma también los dispositivos de
 `=A1.P2`). *Solo identificadores con signo de interrogación* numera los dispositivos que se numeran después

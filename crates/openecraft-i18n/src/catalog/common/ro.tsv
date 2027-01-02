@@ -132,6 +132,7 @@ Coil voltage	Tensiunea bobinei
 Collision class	Clasă de coliziune
 Colour	Culoare
 Column	Coloană
+Column by column	Coloană cu coloană
 Column numbering	Numerotarea coloanelor
 Columns	Coloane
 Comment	Comentariu
@@ -180,7 +181,9 @@ Corner radius	Rază de colț
 Correction of the time estimate	Corecția estimării de timp
 Cost of running closer than the segregation distance	Costul trecerii mai aproape decât distanța de separare
 Count	Număr
+Counter starts again for	Contorul reîncepe pentru
 Counterpart	Contrapiesă
+Counting order	Ordinea de numărare
 Cover sheet	Pagină de copertă
 Created by	Creat de
 Cross reference text	Textul referinței încrucișate
@@ -222,6 +225,7 @@ Designation	Denumire
 Device	Dispozitiv
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispozitivul (generator fotovoltaic) căruia îi aparțin modulele; piesele lui le numără atunci în lista de materiale
 Device box	Casetă de dispozitiv
+Device by device	Dispozitiv cu dispozitiv
 Device connection point	Punct de conexiune al dispozitivului
 Device description	Descriere de dispozitiv
 Device tag	Identificator de dispozitiv
@@ -279,8 +283,11 @@ Equipotential bonding	Legătură echipotențială
 Error	Eroare
 Errors	Erori
 Escape route	Cale de evacuare
+Every function (=)	Fiecare funcție (=)
+Every location (+)	Fiecare amplasament (+)
 Every page	Fiecare pagină
 Every potential	Fiecare potențial
+Every structure designation	Fiecare denumire de structură
 Every wire	Fiecare conductor
 Export	Export
 Export as CSV…	Export ca CSV…
@@ -318,6 +325,7 @@ Fluid device groups	Grupuri de dispozitive de fluid
 Fluid netlist	Listă de rețele de fluid
 Fluid power	Tehnică fluidică
 Format	Format
+Format (expression)	Format (expresie)
 Format (placeholders)	Format (substituenți)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Format al proiectului care spune dacă blocul se aplică, de ex. project.name = \"Line 1\"; un bloc care nu se aplică nu are pagini; gol: se aplică
 Forms and frames	Formulare și chenare
@@ -434,6 +442,7 @@ Last changed by	Ultima modificare de
 Layer	Strat
 Layers	Straturi
 Leave out checkpoints, release projects and wiring marks	Omiterea punctelor de control, a proiectelor aprobărilor și a marcajelor de cablare
+Leave out the first counter	Omite primul contor
 Left	Stânga
 Left side	Partea stângă
 Legal and privacy	Informații legale și confidențialitate
@@ -645,6 +654,8 @@ Number of down conductors (0: as many as the class needs for the walls)	Numărul
 Number the sections 1, 2, 3 … on every level first	Numerotează mai întâi secțiunile 1, 2, 3 … pe fiecare nivel
 Numbering schemes of the revision index	Scheme de numerotare a indicelui de revizie
 Numbering schemes of wires and devices	Scheme de numerotare ale conductoarelor și dispozitivelor
+Numbers kept for each page with connections, where the next page starts after them (0: none)	Numere rezervate pentru fiecare pagină cu conexiuni; pagina următoare începe după ele (0: niciunul)
+Numbers kept per page	Numere rezervate pe pagină
 Numbers the slots of the cards of a rack in the order of its table	Numerotează sloturile cardurilor unui rack în ordinea tabelului său
 OK	OK
 Object	Obiect
@@ -673,6 +684,7 @@ Operations	Operații
 Option	Opțiune
 Option {}: {} is not one of its choices	Opțiunea {}: {} nu este una dintre opțiunile sale de alegere
 Order number	Număr de comandă
+Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)	Ordinea în care se numără conexiunile: columns sau rows (coloane sau rânduri, pagină cu pagină) sau devices (dispozitiv cu dispozitiv, după identificatorul sursei)
 Orientation	Orientare
 Origin	Origine
 Other	Altele
@@ -903,6 +915,7 @@ Round	Rotund
 Route	Traseu
 Routing	Pozare
 Routing rules	Reguli de pozare
+Row by row	Rând cu rând
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Rând cu rând (de la stânga la dreapta, apoi în jos) în loc de coloană cu coloană (de sus în jos, apoi la dreapta)
 Rows	Rânduri
 Rows of modules (east-west: rows of pairs)	Rânduri de module (est-vest: rânduri de perechi)
@@ -1046,6 +1059,7 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	Copiile primesc numărul următor celui mai mare din structura sau secțiunea lor
 The doors shown closed (otherwise they are left out and the inside shows)	Ușile afișate închise (altfel sunt omise și se vede interiorul)
 The drawing has more than {} objects	Desenul are mai mult de {} obiecte
+The first number with a text has no counter: 24V, 24V.2, 24V.3	Primul număr cu un text nu are contor: 24V, 24V.2, 24V.3
 The first {} of {} rows	Primele {} din {} rânduri
 The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol {} se află în afara limitei terenului
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Orbirea este evaluată la locuri presupuse: pe o grilă, așezat, privind de-a lungul ambelor axe ale încăperii

@@ -170,6 +170,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The numbering schemes of terminals and pins (`Project::member_numberings`, F08.13), a library kind of their own (folder layout 34, archive version 25).
 - The numbering schemes of wires and devices (`Project::designation_schemes`, F25.3), a library kind of their own (folder layout 35, archive version 26), and the filter and the hidden numbers of the wire numbering (`WireNumbering::filter`, whose lists `trades`, `functions` and `conductors` are stored beside `skip_kinds`, and `WireNumbering::hidden`); 0.1.8 drops them, numbers every connection of the other kinds and shows the numbers.
 - The groups of the wire numbering (`WireNumbering::groups`, F25.4), in the project and in its schemes; 0.1.8 drops them and numbers all connections by the settings alone, in the next run.
+- The options of the counter of wire numbers (`WireNumbering` and its groups: `order`, `reset`, `reserve`, `skip_first`, F25.6); 0.1.8 drops them and counts without them in the next run. The scheme `Expression` (`NumberScheme::Expression`) is a new value: 0.1.8 cannot read a project or a scheme that uses it.
 - The main terminals of a strip with the parts of their areas (`SymbolInst::area_start`, `area_part`, `StripData::no_main_terminals`, F08.5).
 - The designation a function template of a part gives the terminal that fills it (`FunctionTemplate::designation`, F08.13).
 - The stripping length and the tightening torque of a connection point (`ConnectionPoint::strip`, `min_torque`, `max_torque`, F06.15).

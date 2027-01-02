@@ -2002,6 +2002,7 @@ Named copy of this form, for report blocks	Navngiven kopi af denne formular til 
 Names as its author	Angiver som sin forfatter
 Names of the programs	Programmernes navne
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Navne: letter (kendingsbogstaver), n (tæller), page, column og row (hvor enheden placeres), forbundet med &; pad_digits(page, 2) skriver side 9 som 09. Uden n får en anden enhed på samme sted .2.
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	Navne: n (tæller), page, column, row, potential, kind, color, cross_section og med en værdi efter sig page, connection, potential, source, target og object: source.tag, potential.voltage. alpha(n, \"AKS\") tæller A, K, S, AA; pad(n, 3, \"_\") udfylder tælleren; hide_if(row, row = \"A\") udelader en værdi.
 Navigators	Navigatorer
 Negated	Negeret
 Nested in {}	Indlejret i {}

@@ -14,10 +14,12 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 
 mod counting;
 mod filter;
+mod format;
 mod parts;
 mod plan;
 use counting::Counting;
 pub use filter::Chosen;
+pub use format::check;
 pub use parts::Parts;
 pub use plan::Plan;
 
@@ -479,6 +481,7 @@ pub fn numbers_drawn_by_page(prj: &Project, open: &Netlist) -> Vec<NumbersDrawn>
 /// Schematic order: page, column, top to bottom, left to right.
 type Order = (usize, usize, i64, i64);
 
+#[derive(Clone)]
 struct Start {
     net: usize,
     page: usize,
@@ -487,12 +490,16 @@ struct Start {
     /// The column as the numbers show it, continued after the numbering of the frame.
     shown_col: usize,
     row: String,
+    /// The index of the row.
+    row_at: usize,
+    /// On its page, in tenths of a millimetre.
+    at: (i64, i64),
 }
 
 /// Connections that get a number (they have wires and connect something), in
 /// schematic order (page, column, top to bottom), with the place where they start.
 fn connections_in_order(prj: &Project, nets: &[Cow<Net>]) -> Vec<Start> {
-    let mut v: Vec<(Order, usize, String)> = Vec::new();
+    let mut v: Vec<(Order, usize, (usize, String))> = Vec::new();
     let offsets = crate::frame::column_offsets(prj);
     for (ni, net) in nets.iter().enumerate() {
         if net.wires.is_empty() || net.pins.is_empty() {
@@ -504,7 +511,7 @@ fn connections_in_order(prj: &Project, nets: &[Cow<Net>]) -> Vec<Start> {
             .filter_map(|(pi, id)| prj.pages[*pi].wires.iter().find(|w| w.id == *id).map(|w| (*pi, w)))
             .flat_map(|(pi, w)| {
                 let frame = crate::frame::of_page(prj, pi);
-                [w.a, w.b].map(|q| ((pi, frame.column_index(q) + 1, (q.y * 10.0) as i64, (q.x * 10.0) as i64), frame.row_of(q)))
+                [w.a, w.b].map(|q| ((pi, frame.column_index(q) + 1, (q.y * 10.0) as i64, (q.x * 10.0) as i64), (frame.row_index(q), frame.row_of(q))))
             })
             .min_by(|a, b| a.0.cmp(&b.0));
         if let Some((start, row)) = start {
@@ -512,7 +519,7 @@ fn connections_in_order(prj: &Project, nets: &[Cow<Net>]) -> Vec<Start> {
         }
     }
     v.sort_by_key(|a| a.0);
-    v.into_iter().map(|((page, col, _, _), net, row)| Start { net, page, col, shown_col: col + offsets[page], row }).collect()
+    v.into_iter().map(|((page, col, y, x), net, (row_at, row))| Start { net, page, col, shown_col: col + offsets[page], row, row_at, at: (x, y) }).collect()
 }
 
 /// The potential (bridged net) a connection belongs to.
@@ -565,8 +572,9 @@ pub fn renumber_by(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwri
 
 fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_fixed: bool, only: Option<&HashSet<u64>>) -> usize {
     let units = units(prj, open);
-    let order = connections_in_order(prj, &units);
+    let mut order = connections_in_order(prj, &units);
     let plan = Plan::new(prj, open, bridged, &units);
+    plan.sort(prj, &units, &mut order);
     // The connections that carry one number ([`Plan::number`]) take that of the first of them.
     let mut shared: HashMap<usize, String> = HashMap::new();
     let points = crate::model::connection::Index::all(prj);
@@ -580,10 +588,11 @@ fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_f
         left = (0..units.len()).filter(|&u| !named.contains(&plan.number(u))).collect();
         for &u in &left {
             let number = number_in(prj, &points, &units[u]);
-            if !fixed_in(prj, &points, &units[u]) {
-                counting.stays(u, &number);
+            if fixed_in(prj, &points, &units[u]) {
+                counting.used.insert(number);
+            } else {
+                counting.stays(u, number);
             }
-            counting.used.insert(number);
         }
     }
     let mut todo = Vec::new();
@@ -616,6 +625,8 @@ fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_f
         let number = shared.entry(plan.number(st.net)).or_insert_with(|| counting.next(&st)).clone();
         numbers.push((st.net, number));
     }
+    // It reads the project until here.
+    drop(counting);
     let count = numbers.len();
     let mut all: Vec<(&[(usize, u64)], &str)> = numbers.iter().map(|(ni, n)| (units[*ni].wires.as_slice(), n.as_str())).collect();
     all.extend(skipped.iter().map(|ni| (units[*ni].wires.as_slice(), "")));

@@ -1452,6 +1452,7 @@ Number of undo steps	撤销步数
 Numbering schemes of terminals and pins	端子和引脚的编号方案
 Numbering schemes of the library items	库条目的编号方案
 Numbers (1, 2, 3)	数字（1、2、3）
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	仅当计数器逐页连续计数时才能为每页保留编号：在每页重新开始或逐个设备计数时不能
 OK, Not OK or Not applicable	OK、不合格或不适用
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	对象只能复制到原理图页、概览页或图形页；页 {} 不属于其中任何一种
 Observer {}	观察者 {}
@@ -2352,6 +2353,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	{} 的电缆至少需要 {} 芯
 The cell holds a formula without a value: {}	单元格包含没有值的公式：{}
 The change would change what {} stands for in another element	此更改会改变 {} 在另一个元素中的含义
+The characters of a counter are two or more different letters from A to Z, not '{}'	计数器的字符是 A 到 Z 中两个或更多不同的字母，不能是 '{}'
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	所选检查方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The codes set class by class for this project; a project template passes them on	为本项目逐类设定的代码；项目模板会将其传递下去
 The comment does not end	注释没有结束
@@ -2391,6 +2393,7 @@ The file of the machine is too large	机器的文件太大
 The file of the machine lacks the setting {}	机器的文件缺少设置 {}
 The file {} is outside the folder that may be used	文件 {} 位于允许使用的文件夹之外
 The first column must be Key	第一列必须是 Key
+The first counter can only be left out of a format in the format language that has more than its counter	只有格式语言中除计数器外还有其他内容的格式才能省略第一个计数器
 The first value of a variable has to be a constant	变量的初始值必须是常量
 The folder {} already holds the project {}: a split project needs a folder of its own	文件夹 {} 已包含项目 {}：拆分项目需要单独的文件夹
 The folder {} holds the files of a Save as that did not finish: empty it or choose another folder	文件夹 {} 中有未完成的另存为的文件：请清空该文件夹或选择其他文件夹
@@ -2452,6 +2455,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	无法写入操作日志（{}）：{}
 The operation journal stopped: its lines are not written	操作日志已停止：其中的行未写入
 The option needs a name	选项需要名称
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	计数器的选项在此不适用：编号按页和列计数，或其格式没有计数器
 The outer walls of a room are 0 to 2000 mm thick	房间的外墙厚 0 到 2000 mm
 The outline encloses no area	轮廓没有围成面积
 The outline of region {} on page {} crosses itself	区域 {}（页 {}）的轮廓自相交

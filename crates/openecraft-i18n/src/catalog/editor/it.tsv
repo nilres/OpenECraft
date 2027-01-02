@@ -2002,6 +2002,7 @@ Named copy of this form, for report blocks	Copia con nome di questo modulo, per 
 Names as its author	Indica come autore
 Names of the programs	Nomi dei programmi
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nomi: letter (lettere identificative), n (contatore), page, column e row (dove viene posizionato il dispositivo), uniti con &; pad_digits(page, 2) scrive la pagina 9 come 09. Senza n, un secondo dispositivo nello stesso punto riceve .2.
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	Nomi: n (contatore), page, column, row, potential, kind, color, cross_section e, seguiti da un valore, page, connection, potential, source, target e object: source.tag, potential.voltage. alpha(n, \"AKS\") conta A, K, S, AA; pad(n, 3, \"_\") riempie il contatore; hide_if(row, row = \"A\") omette un valore.
 Navigators	Navigatori
 Negated	Negato
 Nested in {}	Annidato in {}

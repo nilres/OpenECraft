@@ -132,6 +132,7 @@ Coil voltage	Tensão da bobina
 Collision class	Classe de colisão
 Colour	Cor
 Column	Coluna
+Column by column	Coluna por coluna
 Column numbering	Numeração das colunas
 Columns	Colunas
 Comment	Comentário
@@ -180,7 +181,9 @@ Corner radius	Raio do canto
 Correction of the time estimate	Correção da estimativa de tempo
 Cost of running closer than the segregation distance	Custo de passar mais perto que a distância de segregação
 Count	Quantidade
+Counter starts again for	O contador recomeça para
 Counterpart	Contraparte
+Counting order	Ordem de contagem
 Cover sheet	Folha de rosto
 Created by	Criado por
 Cross reference text	Texto da referência cruzada
@@ -222,6 +225,7 @@ Designation	Designação
 Device	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispositivo (gerador fotovoltaico) ao qual os módulos pertencem; suas peças então os contam na lista de materiais
 Device box	Caixa de dispositivo
+Device by device	Dispositivo por dispositivo
 Device connection point	Ponto de conexão do dispositivo
 Device description	Descrição de dispositivo
 Device tag	Identificador de dispositivo
@@ -279,8 +283,11 @@ Equipotential bonding	Equipotencialização
 Error	Erro
 Errors	Erros
 Escape route	Rota de fuga
+Every function (=)	Cada função (=)
+Every location (+)	Cada localização (+)
 Every page	Cada página
 Every potential	Cada potencial
+Every structure designation	Cada designação de estrutura
 Every wire	Cada fio
 Export	Exportação
 Export as CSV…	Exportar como CSV…
@@ -318,6 +325,7 @@ Fluid device groups	Grupos de dispositivos de fluido
 Fluid netlist	Lista de redes de fluido
 Fluid power	Tecnologia de fluidos
 Format	Formato
+Format (expression)	Formato (expressão)
 Format (placeholders)	Formato (espaços reservados)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formato do projeto que diz se o bloco se aplica, p. ex. project.name = \"Line 1\"; um bloco que não se aplica não tem páginas; vazio: aplica-se
 Forms and frames	Formulários e molduras
@@ -434,6 +442,7 @@ Last changed by	Última alteração por
 Layer	Camada
 Layers	Camadas
 Leave out checkpoints, release projects and wiring marks	Omitir pontos de verificação, projetos de liberações e marcas de fiação
+Leave out the first counter	Omitir o primeiro contador
 Left	Esquerda
 Left side	Lado esquerdo
 Legal and privacy	Aviso legal e privacidade
@@ -645,6 +654,8 @@ Number of down conductors (0: as many as the class needs for the walls)	Número 
 Number the sections 1, 2, 3 … on every level first	Numerar primeiro as seções 1, 2, 3 … em cada nível
 Numbering schemes of the revision index	Esquemas de numeração do índice de revisão
 Numbering schemes of wires and devices	Esquemas de numeração de fios e dispositivos
+Numbers kept for each page with connections, where the next page starts after them (0: none)	Números reservados para cada página com conexões; a página seguinte começa depois deles (0: nenhum)
+Numbers kept per page	Números reservados por página
 Numbers the slots of the cards of a rack in the order of its table	Numera as ranhuras dos cartões de um rack na ordem da sua tabela
 OK	OK
 Object	Objeto
@@ -673,6 +684,7 @@ Operations	Operações
 Option	Opção
 Option {}: {} is not one of its choices	Opção {}: {} não é uma de suas opções
 Order number	Número de pedido
+Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)	Ordem em que as conexões são contadas: columns ou rows (colunas ou linhas, página por página) ou devices (dispositivo por dispositivo, pela identificação da origem)
 Orientation	Orientação
 Origin	Origem
 Other	Outro
@@ -903,6 +915,7 @@ Round	Redondo
 Route	Rotear
 Routing	Roteamento
 Routing rules	Regras de roteamento
+Row by row	Linha por linha
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Linha por linha (da esquerda para a direita, depois para baixo) em vez de coluna por coluna (de cima para baixo, depois para a direita)
 Rows	Fileiras
 Rows of modules (east-west: rows of pairs)	Fileiras de módulos (leste-oeste: fileiras de pares)
@@ -1046,6 +1059,7 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	As cópias recebem o número seguinte ao mais alto da sua estrutura ou seção
 The doors shown closed (otherwise they are left out and the inside shows)	As portas mostradas fechadas (caso contrário, são omitidas e o interior aparece)
 The drawing has more than {} objects	O desenho tem mais de {} objetos
+The first number with a text has no counter: 24V, 24V.2, 24V.3	O primeiro número com um texto não tem contador: 24V, 24V.2, 24V.3
 The first {} of {} rows	As primeiras {} de {} linhas
 The freestanding PV array {} stands outside the plot boundary	O arranjo FV no solo {} fica fora do limite do terreno
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	O ofuscamento é avaliado em assentos presumidos: em uma grade, sentados, olhando ao longo dos dois eixos da sala

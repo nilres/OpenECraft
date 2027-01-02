@@ -672,6 +672,34 @@ Betriebsmittel nach seinem Kennzeichen:
  { "name": "Supply", "by": "device", "device": "-T1", "extent": "wire", "scheme": "Potential", "sub": { "scope": "potential" } }]
 ```
 
+**Formate der Leitungsnummern**: *Format (Ausdruck)* schreibt die Nummer in der Formatsprache, in der
+Leitungsnummerierung, in einem Schema und in einer Gruppe. Die Wahl macht aus einem Format mit Platzhaltern seinen
+Ausdruck; Formate mit Platzhaltern nummerieren wie bisher.
+
+```json
+{ "scheme": "expression", "format": "page & \".\" & column & row & \".\" & pad(n, 2)", "reset": "function" }
+```
+
+| Name | Was er liefert |
+| --- | --- |
+| `n` | den Zähler: `n`, `pad(n, 3, "_")`, `alpha(n)` (A bis Z, dann AA) oder `alpha(n, "AKS")` (A, K, S, dann AA) |
+| `page`, `column`, `row` | wo die Verbindung beginnt; `page.` mit einer Eigenschaft der Seite (`page.description`) |
+| `source`, `target` | ihren ersten und ihren letzten Anschluss: `source.tag`, `source.pin`, `source.page`, `source.column`, `source.row`, `target.page.description` oder eine Eigenschaft der Funktion (`target.signal`) |
+| `object` | das Betriebsmittel oder den SPS-Anschluss, nach dem ihre Gruppe nummeriert, sonst die Quelle |
+| `connection` | `color`, `cross_section`, `wire_type`, `part`, `class`, `layer`, `cable`, `core`, `group` |
+| `potential` | `name`, `kind`, `voltage`, `frequency`, `color`, `cross_section`, `wire_type`, `part`, `description` |
+
+Die Funktionen der Sprache legen Stellen und Füllzeichen fest (`pad(page, 3)`), lassen einen Wert weg
+(`hide_if(row, row = "A")`) und verbinden Werte ohne die leeren (`join("/", page, potential)`). Ein Format mit einem Namen
+oder einer Eigenschaft, die es nicht gibt, wird mit dem Grund abgelehnt.
+
+Der Zähler hat Optionen, in den Einstellungen und in jeder Gruppe: die *Zählreihenfolge* Spalte für Spalte, Zeile für
+Zeile oder Gerät für Gerät (nach dem Kennzeichen der Quelle); *Zähler beginnt neu für* jede Funktion, jeden Einbauort,
+jedes Strukturkennzeichen oder jede Seite, wobei eine Nummer nur in einem anderen Bereich wiederkommen darf;
+*Freigehaltene Nummern je Seite*, sodass mit 100 die erste Seite mit Verbindungen ab 1 zählt, die nächste ab 101; und
+*Ersten Zähler weglassen*, was `24V`, `24V.2`, `24V.3` ergibt. Eine Option, die nicht zu den Nummern passt, wird mit dem
+Grund abgelehnt. `set_wire_numbering` nimmt sie als `order`, `reset`, `reserve` und `skip_first`, auch in `groups`.
+
 Die Betriebsmittelnummerierung nimmt alle Betriebsmittel, die auf der aktuellen Seite, die auf der Seite
 ausgewählten oder die einer Struktur mit allem darunter (`=A1` nimmt auch die Betriebsmittel von
 `=A1.P2`). *Nur Kennzeichen mit Fragezeichen* nummeriert die Betriebsmittel, die später nummeriert werden

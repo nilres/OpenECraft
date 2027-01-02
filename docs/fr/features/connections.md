@@ -643,6 +643,34 @@ ligne de commande, `set_wire_numbering` et `set_designation_scheme` acceptent `g
  { "name": "Supply", "by": "device", "device": "-T1", "extent": "wire", "scheme": "Potential", "sub": { "scope": "potential" } }]
 ```
 
+**Formats des numéros de fils** : *Format (expression)* écrit le numéro dans le langage de format, dans la numérotation
+des fils, dans un schéma et dans un groupe. Ce choix transforme un format à espaces réservés en son expression ; les
+formats à espaces réservés numérotent comme avant.
+
+```json
+{ "scheme": "expression", "format": "page & \".\" & column & row & \".\" & pad(n, 2)", "reset": "function" }
+```
+
+| Nom | Ce qu'il donne |
+| --- | --- |
+| `n` | le compteur : `n`, `pad(n, 3, "_")`, `alpha(n)` (A à Z, puis AA) ou `alpha(n, "AKS")` (A, K, S, puis AA) |
+| `page`, `column`, `row` | où la liaison commence ; `page.` avec une propriété de la page (`page.description`) |
+| `source`, `target` | son premier et son dernier point de raccordement : `source.tag`, `source.pin`, `source.page`, `source.column`, `source.row`, `target.page.description` ou une propriété de la fonction (`target.signal`) |
+| `object` | l'appareil ou le point de raccordement d'automate selon lequel son groupe numérote, sinon la source |
+| `connection` | `color`, `cross_section`, `wire_type`, `part`, `class`, `layer`, `cable`, `core`, `group` |
+| `potential` | `name`, `kind`, `voltage`, `frequency`, `color`, `cross_section`, `wire_type`, `part`, `description` |
+
+Les fonctions du langage fixent les chiffres et le caractère de remplissage (`pad(page, 3)`), omettent une valeur
+(`hide_if(row, row = "A")`) et joignent des valeurs sans les vides (`join("/", page, potential)`). Un format avec un nom ou
+une propriété qui n'existe pas est refusé avec la raison.
+
+Le compteur a des options, dans les réglages et dans chaque groupe : l'*Ordre de comptage* colonne par colonne, ligne par
+ligne ou appareil par appareil (selon le repère de la source) ; *Le compteur recommence pour* chaque fonction,
+emplacement, désignation de structure ou page, un numéro ne pouvant revenir que dans une autre plage ; *Numéros réservés
+par page*, si bien qu'avec 100 la première page avec des liaisons compte à partir de 1, la suivante à partir de 101 ; et
+*Omettre le premier compteur*, qui donne `24V`, `24V.2`, `24V.3`. Une option qui ne va pas avec les numéros est refusée
+avec la raison. `set_wire_numbering` les prend comme `order`, `reset`, `reserve` et `skip_first`, aussi dans `groups`.
+
 La numérotation des appareils prend tous les appareils, ceux de la page courante, ceux sélectionnés sur la
 page ou ceux d'une structure avec tout ce qui est en dessous (`=A1` prend aussi les appareils de
 `=A1.P2`). *Seulement les repères avec un point d'interrogation* numérote les appareils à numéroter plus

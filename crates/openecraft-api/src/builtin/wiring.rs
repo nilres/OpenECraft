@@ -7,7 +7,7 @@ use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, designation_schemes, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::limits::COUNTER;
-use openecraft_core::model::designation_schemes::{ConductorType, Trade};
+use openecraft_core::model::designation_schemes::{ConductorType, CountOrder, ResetRange, Trade};
 use openecraft_core::model::potentials::PotentialKind;
 use openecraft_core::model::{ConnectionEnd, NumberPer, NumberScheme, Project};
 use openecraft_core::production::{self, EndTreatment, FerruleCode, Termination, Twin};
@@ -95,19 +95,23 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "set_wire_numbering",
         help: tr_const!("Sets the numbering scheme of the wires (only the given settings) and shows it"),
         params: &[
-            optional_values("scheme", tr_const!("sequential, page_column, potential or format"), &NumberScheme::KEYS),
+            optional_values("scheme", tr_const!("sequential, page_column, potential, format or expression"), &NumberScheme::KEYS),
             optional_values("per", tr_const!("connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)"), &NumberPer::KEYS),
-            optional("format", Kind::Str, tr_const!("Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}")),
+            optional("format", Kind::Str, tr_const!("Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}; expression: page & \".\" & n")),
             optional("prefix", Kind::Str, tr_const!("Put in front of the numbers, e.g. W")),
             optional("start", Kind::Int, tr_const!("First counter value (default 1)")).range(0, COUNTER as i64),
             optional("step", Kind::Int, tr_const!("Counting step (default 1)")).range(1, COUNTER as i64),
             optional("digits", Kind::Int, tr_const!("Minimum digits of the counter (leading zeros)")).range(0, 9),
+            optional_values("order", tr_const!("Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)"), &CountOrder::KEYS),
+            optional_values("reset", tr_const!("Where the counter starts again: project (nowhere), function (=), location (+), structure (the whole structure designation) or page"), &ResetRange::KEYS),
+            optional("reserve", Kind::Int, tr_const!("Numbers kept for each page with connections, where the next page starts after them (0: none)")).range(0, COUNTER as i64),
+            optional("skip_first", Kind::Bool, tr_const!("The first number with a text has no counter: 24V, 24V.2, 24V.3")),
             optional("skip_kinds", Kind::Str, tr_const!("Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)")),
             optional("trades", Kind::Str, tr_const!("Only the connections of these trades get a number, separated by commas (electrical, fluid, process; empty: all)")),
             optional("functions", Kind::List, tr_const!("Only connections at a function with one of these function definitions get a number: the keys of list_function_definitions (empty: all)")),
             optional("conductors", Kind::Str, tr_const!("Only connections carried by these get a number, separated by commas: wire (single wires), cable (cable cores), bundle (wires of harnesses); hoses and pipes stay (empty: all)")),
             optional("hidden", Kind::Bool, tr_const!("Do not show the numbers on the pages")),
-            optional("groups", Kind::List, tr_const!("Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)")),
+            optional("groups", Kind::List, tr_const!("Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format, Expression), format, prefix, start, step, digits, order, reset, reserve, skip_first, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)")),
         ],
         run: set_wire_numbering,
     },
@@ -227,6 +231,7 @@ fn renumber_wires(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             Some(name) => Some(designation_schemes::run_filter(prj, name)?),
             None => None,
         };
+        wirenum::check(prj, &prj.wire_numbering)?;
         let an = Analysis::build(prj);
         let overwrite = a.flag("overwrite_fixed");
         let n = match &filter {
@@ -243,6 +248,7 @@ fn scheme_code(s: NumberScheme) -> &'static str {
         NumberScheme::PageColumn => "page_column",
         NumberScheme::Potential => "potential",
         NumberScheme::Format => "format",
+        NumberScheme::Expression => "expression",
     }
 }
 
@@ -271,6 +277,12 @@ fn coded_list<T: Copy>(name: &str, text: &str, all: &[T], code: fn(T) -> &'stati
     words.map(|w| all.iter().copied().find(|v| code(*v) == w).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown value {} for {}", w, name)))).collect()
 }
 
+/// The value `text` of the parameter `name` names by its code.
+fn one_of<T: Copy>(name: &str, text: &str, all: &[T], code: fn(T) -> &'static str) -> Result<T, String> {
+    let text = text.trim().to_ascii_lowercase();
+    all.iter().copied().find(|v| code(*v) == text).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown value {} for {}", text, name)))
+}
+
 /// The placeholders of a format of the wire numbering.
 const PLACEHOLDERS: &[&str] = &["n", "page", "column", "row", "potential", "kind", "color", "cross_section"];
 
@@ -280,14 +292,16 @@ fn set_wire_numbering(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let s = &mut prj.wire_numbering;
         if let Some(v) = a.str("scheme") {
             let v = v.trim().to_ascii_lowercase();
-            s.scheme = NumberScheme::ALL.into_iter().find(|x| scheme_code(*x) == v).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown numbering scheme: {}", v)))?;
+            s.set_scheme(NumberScheme::ALL.into_iter().find(|x| scheme_code(*x) == v).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown numbering scheme: {}", v)))?);
         }
         if let Some(v) = a.str("per") {
             let v = v.trim().to_ascii_lowercase();
             s.per = NumberPer::ALL.into_iter().find(|x| per_code(*x) == v).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown value for per: {} (connection or wire)", v)))?;
         }
         if let Some(v) = a.str("format") {
-            check_placeholders(v, PLACEHOLDERS)?;
+            if s.scheme != NumberScheme::Expression {
+                check_placeholders(v, PLACEHOLDERS)?;
+            }
             s.format = v.trim().to_string();
         }
         if let Some(v) = a.str("prefix") {
@@ -301,6 +315,18 @@ fn set_wire_numbering(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(v) = int_in(a, "digits", 0, 9)? {
             s.digits = v as u8;
+        }
+        if let Some(v) = a.str("order") {
+            s.counter.order = one_of("order", v, &CountOrder::ALL, CountOrder::key)?;
+        }
+        if let Some(v) = a.str("reset") {
+            s.counter.reset = one_of("reset", v, &ResetRange::ALL, ResetRange::key)?;
+        }
+        if let Some(v) = int_in(a, "reserve", 0, u32::MAX.into())? {
+            s.counter.reserve = v as u32;
+        }
+        if a.value("skip_first").is_some_and(|v| !v.is_null()) {
+            s.counter.skip_first = a.flag("skip_first");
         }
         if let Some(v) = a.str("skip_kinds") {
             let mut kinds = Vec::new();
@@ -322,15 +348,17 @@ fn set_wire_numbering(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             s.hidden = a.flag("hidden");
         }
         if let Some(groups) = groups {
-            for g in &groups {
+            for g in groups.iter().filter(|g| g.scheme != NumberScheme::Expression) {
                 check_placeholders(&g.format, PLACEHOLDERS)?;
             }
             s.groups = groups;
             s.check()?;
         }
         let s = &prj.wire_numbering;
+        wirenum::check(prj, s)?;
         Ok(json!({
             "scheme": scheme_code(s.scheme), "per": per_code(s.per), "format": s.format, "prefix": s.prefix, "start": s.start, "step": s.step, "digits": s.digits,
+            "order": s.counter.order, "reset": s.counter.reset, "reserve": s.counter.reserve, "skip_first": s.counter.skip_first,
             "skip_kinds": s.filter.skip_kinds.iter().map(|k| kind_code(*k)).collect::<Vec<_>>(),
             "trades": s.filter.trades, "functions": s.filter.functions, "conductors": s.filter.conductors, "hidden": s.hidden,
             "groups": designation_schemes::groups_json(prj, &s.groups), "groups_without_device": s.without_device(prj)

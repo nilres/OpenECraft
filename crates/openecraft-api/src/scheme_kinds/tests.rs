@@ -13,11 +13,11 @@ fn sample(k: &SchemeKind) -> Value {
         "workflow_bundle" => json!({ "name": "Supplier", "description": "Handover", "schemes": {} }),
         "designation_scheme" => {
             let filter = json!({ "skip_kinds": ["Pe", "DcPlus"], "trades": ["electrical", "process"], "functions": ["fn.no"], "conductors": ["wire", "bundle"] });
-            let mut wires = json!({ "per": "Wire", "scheme": "Format", "format": "{page}.{n}", "prefix": "W", "start": 5, "step": 2, "digits": 3, "hidden": true });
+            let mut wires = json!({ "per": "Wire", "scheme": "Expression", "format": "page & \".\" & n", "prefix": "W", "start": 5, "step": 2, "digits": 3, "order": "rows", "reset": "function", "reserve": 10, "skip_first": true, "hidden": true });
             wires.as_object_mut().unwrap().extend(filter.as_object().unwrap().clone());
             let mut group = json!({
-                "name": "Cards", "by": "device", "device": { "id": 7, "project": "p" }, "group": "Safety", "extent": "potential", "scheme": "Format",
-                "format": "{page}.{n}", "prefix": "D", "start": 5, "step": 2, "digits": 3, "sub": { "scope": "page", "separator": "-" }
+                "name": "Cards", "by": "device", "device": { "id": 7, "project": "p" }, "group": "Safety", "extent": "potential", "scheme": "Expression",
+                "format": "page & \".\" & n", "prefix": "D", "start": 5, "step": 2, "digits": 3, "order": "rows", "reset": "location", "reserve": 5, "skip_first": true, "sub": { "scope": "page", "separator": "-" }
             });
             group.as_object_mut().unwrap().extend(filter.as_object().unwrap().clone());
             wires["groups"] = json!([group]);
@@ -98,6 +98,16 @@ fn the_fields_cover_what_a_scheme_holds() {
     }
 }
 
+/// The sample without the options of the counter that do not go with every value of `key`.
+fn without_options(numbering: &mut Value, key: &str) {
+    if ["scheme", "order", "reset"].contains(&key) {
+        numbering["reserve"] = json!(0);
+    }
+    if key == "scheme" {
+        (numbering["order"], numbering["reset"], numbering["skip_first"]) = (json!("columns"), json!("project"), json!(false));
+    }
+}
+
 /// Every value a field offers is one the kind knows.
 #[test]
 fn every_choice_of_a_numbering_scheme_is_taken() {
@@ -112,6 +122,9 @@ fn every_choice_of_a_numbering_scheme_is_taken() {
             };
             for v in values {
                 let mut scheme = k.complete(sample(k));
+                if top.key == "wires" {
+                    without_options(&mut scheme[top.key], f.key);
+                }
                 scheme[top.key][f.key] = v.clone();
                 let mut s = new_session();
                 let (command, args) = k.set(&scheme);
@@ -132,6 +145,9 @@ fn every_choice_of_a_group_is_taken() {
     for (key, v, sub) in choices(GROUPS).into_iter().map(|(k, v)| (k, v, false)).chain(choices(SUB).into_iter().map(|(k, v)| (k, v, true))) {
         let mut scheme = k.complete(sample(k));
         let group = &mut scheme["wires"]["groups"][0];
+        if !sub {
+            without_options(group, key);
+        }
         let at = if sub { &mut group["sub"] } else { group };
         at[key] = json!(v);
         let mut s = new_session();

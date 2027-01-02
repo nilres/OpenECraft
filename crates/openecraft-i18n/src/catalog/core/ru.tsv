@@ -1540,6 +1540,7 @@ Number of undo steps	Число шагов отмены
 Numbering schemes of terminals and pins	Схемы нумерации клемм и контактов
 Numbering schemes of the library items	Схемы нумерации элементов библиотеки
 Numbers (1, 2, 3)	Цифры (1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	Номера резервируются для страницы, только пока счётчик продолжается от страницы к странице: не тогда, когда он начинается заново на каждой странице или считает устройство за устройством
 OK, Not OK or Not applicable	OK, Не OK или Не применимо
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Объекты копируются только на лист схемы, обзора или графики; лист {} не относится ни к одному из них
 Observer {}	Наблюдатель {}
@@ -2468,6 +2469,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	Кабелю {} нужно не менее {} жил
 The cell holds a formula without a value: {}	Ячейка содержит формулу без значения: {}
 The change would change what {} stands for in another element	Изменение изменило бы значение {} в другом элементе
+The characters of a counter are two or more different letters from A to Z, not '{}'	Символы счётчика — две или более разных букв от A до Z, а не '{}'
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Выбранной схемы проверки больше нет ни в одном стандарте проекта, и она не действует: выберите другую или восстановите её файл
 The codes set class by class for this project; a project template passes them on	Коды, заданные по классам для этого проекта; шаблон проекта передаёт их дальше
 The comment does not end	Комментарий не закрыт
@@ -2512,6 +2514,7 @@ The file of the machine is too large	Файл станка слишком бол
 The file of the machine lacks the setting {}	В файле станка нет настройки {}
 The file {} is outside the folder that may be used	Файл {} находится вне разрешённой папки
 The first column must be Key	Первый столбец должен быть Key
+The first counter can only be left out of a format in the format language that has more than its counter	Первый счётчик можно опустить только в формате языка форматов, в котором есть что-то кроме счётчика
 The first value of a variable has to be a constant	Начальное значение переменной должно быть константой
 The folder {} already holds the project {}: a split project needs a folder of its own	Папка {} уже содержит проект {}: разделённому проекту нужна собственная папка
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Папка {} содержит файлы, не относящиеся ни к одному проекту ({}): разделённому проекту нужна собственная папка
@@ -2580,6 +2583,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	Не удаётся записать журнал операций ({}): {}
 The operation journal stopped: its lines are not written	Журнал операций остановлен: его строки не записываются
 The option needs a name	Для опции требуется имя
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	Параметры счётчика здесь не применяются: номера считаются по странице и столбцу или в их формате нет счётчика
 The outer walls of a room are 0 to 2000 mm thick	Наружные стены помещения имеют толщину от 0 до 2000 mm
 The outline encloses no area	Контур не охватывает никакой площади
 The outline of region {} on page {} crosses itself	Контур области {} на листе {} пересекает сам себя

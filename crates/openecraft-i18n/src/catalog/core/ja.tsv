@@ -1474,6 +1474,7 @@ Number of undo steps	元に戻す手順の数
 Numbering schemes of terminals and pins	端子とピンの番号体系
 Numbering schemes of the library items	ライブラリ項目の番号体系
 Numbers (1, 2, 3)	数字 (1、2、3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	ページごとに番号を確保できるのは、カウンターがページをまたいで続く場合だけです: ページごとに再開する場合や機器ごとに数える場合は使えません
 OK, Not OK or Not applicable	OK、不合格、該当なし
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	オブジェクトは回路図、概要、図形のいずれかのページにのみコピーされます。ページ {} はそのいずれでもありません
 Observer {}	観測者 {}
@@ -2378,6 +2379,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	{} のケーブルには少なくとも {} 本の心線が必要です
 The cell holds a formula without a value: {}	セルに値のない数式があります: {}
 The change would change what {} stands for in another element	この変更により、別の要素で {} が指すものが変わります
+The characters of a counter are two or more different letters from A to Z, not '{}'	カウンターの文字は A から Z の異なる 2 文字以上です。'{}' は使えません
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	選択されたチェックスキームはプロジェクトのどの規格にもなくなり、適用されません。別のものを選択するか、ファイルを復元してください
 The codes set class by class for this project; a project template passes them on	このプロジェクトでクラスごとに設定したコード。プロジェクトテンプレートが引き継ぎます
 The comment does not end	コメントが閉じられていません
@@ -2417,6 +2419,7 @@ The file of the machine is too large	機械のファイルが大きすぎます
 The file of the machine lacks the setting {}	機械のファイルに設定 {} がありません
 The file {} is outside the folder that may be used	ファイル {} は使用できるフォルダーの外にあります
 The first column must be Key	最初の列は Key である必要があります
+The first counter can only be left out of a format in the format language that has more than its counter	最初のカウンターを省略できるのは、カウンター以外も含む書式言語の書式だけです
 The first value of a variable has to be a constant	変数の初期値は定数である必要があります
 The folder {} already holds the project {}: a split project needs a folder of its own	フォルダー {} には既にプロジェクト {} があります。分割プロジェクトには専用のフォルダーが必要です
 The folder {} holds the files of a Save as that did not finish: empty it or choose another folder	フォルダー {} には完了しなかった別名保存のファイルがあります。空にするか、別のフォルダーを選択してください
@@ -2478,6 +2481,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	操作ジャーナルを書き込めません（{}）：{}
 The operation journal stopped: its lines are not written	操作ジャーナルが停止しました：その行は書き込まれていません
 The option needs a name	オプションには名前が必要です
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	カウンターの設定はここでは使えません: 番号がページと列ごとに数えられるか、書式にカウンターがありません
 The outer walls of a room are 0 to 2000 mm thick	部屋の外壁は0～2000 mmの厚さです
 The outline encloses no area	輪郭が面積を囲んでいません
 The outline of region {} on page {} crosses itself	ページ {1} の領域 {0} の輪郭が自己交差しています

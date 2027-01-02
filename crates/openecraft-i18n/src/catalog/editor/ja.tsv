@@ -1955,6 +1955,7 @@ Named copy of this form, for report blocks	このフォームの名前付きコ�
 Names as its author	作成者として記載
 Names of the programs	プログラムの名前
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	名前：letter（識別文字）、n（カウンター）、page、column と row（デバイスを配置する位置）を & で連結。pad_digits(page, 2) はページ 9 を 09 と書きます。n がない場合、同じ位置の 2 つ目のデバイスは .2 になります。
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	名前: n (カウンター)、page、column、row、potential、kind、color、cross_section、後ろに値を付けて page、connection、potential、source、target、object: source.tag、potential.voltage。alpha(n, \"AKS\") は A, K, S, AA と数え、pad(n, 3, \"_\") はカウンターを埋め、hide_if(row, row = \"A\") は値を省略します。
 Navigators	ナビゲーター
 Negated	否定
 Neutral conductor (N)	中性線 (N)

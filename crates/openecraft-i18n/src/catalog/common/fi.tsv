@@ -164,6 +164,7 @@ Coil voltage	Kelan jännite
 Collision class	Törmäysluokka
 Colour	Väri
 Column	Sarake
+Column by column	Sarake sarakkeelta
 Column numbering	Sarakkeiden numerointi
 Columns	Sarakkeet
 Comment	Kommentti
@@ -214,7 +215,9 @@ Correction of the time estimate	Aika-arvion korjaus
 Cost of running closer than the segregation distance	Kustannus kulkemisesta erotteluetäisyyttä lähempänä
 Count	Lukumäärä
 Count once for the whole device or terminal strip	Laske kerran koko laitteelle tai riviliitinrimoille
+Counter starts again for	Laskuri alkaa alusta kohteelle
 Counterpart	Vastaliitin
+Counting order	Laskentajärjestys
 Cover sheet	Kansilehti
 Created by	Luonut
 Cross reference	Ristiviittaus
@@ -258,6 +261,7 @@ Designation	Nimitys
 Device	Laite
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Laite (aurinkosähkögeneraattori), johon moduulit kuuluvat; sen osat laskevat ne silloin osaluetteloon
 Device box	Laitelaatikko
+Device by device	Laite laitteelta
 Device connection point	Laitteen liitäntäpiste
 Device description	Laitekuvaus
 Device name only	Vain laitenimi
@@ -327,8 +331,11 @@ Equipotential bonding	Potentiaalintasaus
 Error	Virhe
 Errors	Virheet
 Escape route	Poistumisreitti
+Every function (=)	Jokainen toiminto (=)
+Every location (+)	Jokainen sijainti (+)
 Every page	Jokainen sivu
 Every potential	Jokainen potentiaali
+Every structure designation	Jokainen rakennetunnus
 Every wire	Jokainen johto
 Exclude from bill of materials	Jätä pois osaluettelosta
 Export	Vienti
@@ -374,6 +381,7 @@ Fluid device groups	Fluidilaiteryhmät
 Fluid netlist	Fluidiverkkoluettelo
 Fluid power	Fluiditekniikka
 Format	Muoto
+Format (expression)	Muoto (lauseke)
 Format (placeholders)	Muoto (paikkamerkit)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Projektin muoto, joka kertoo koskeeko lohko projektia, esim. project.name = \"Line 1\"; lohkolla, joka ei koske, ei ole sivuja; tyhjä: koskee
 Forms and frames	Lomakkeet ja kehykset
@@ -510,6 +518,7 @@ Last changed by	Viimeksi muuttanut
 Layer	Taso
 Layers	Tasot
 Leave out checkpoints, release projects and wiring marks	Jätä pois tarkistuspisteet, vapautusten projektit ja johdotusmerkinnät
+Leave out the first counter	Jätä ensimmäinen laskuri pois
 Leave out the history of the project folder (who changed what and when)	Jätä pois projektikansion historia (kuka muutti mitä ja milloin)
 Left	Vasen
 Left side	Vasen puoli
@@ -764,6 +773,8 @@ Number of slots (0: no limit)	Paikkojen määrä (0: ei rajoitusta)
 Number the sections 1, 2, 3 … on every level first	Numeroi ensin osiot 1, 2, 3 … jokaisella tasolla
 Numbering schemes of the revision index	Revisioindeksin numerointikaaviot
 Numbering schemes of wires and devices	Johtojen ja laitteiden numerointikaavat
+Numbers kept for each page with connections, where the next page starts after them (0: none)	Numerot, jotka varataan jokaiselle sivulle, jolla on yhteyksiä; seuraava sivu alkaa niiden jälkeen (0: ei yhtään)
+Numbers kept per page	Varatut numerot sivua kohti
 Numbers the slots of the cards of a rack in the order of its table	Numeroi kehikon korttien korttipaikat taulukkonsa järjestyksessä
 OK	OK
 Object	Objekti
@@ -795,6 +806,7 @@ Operations	Työvaiheet
 Option	Vaihtoehto
 Option {}: {} is not one of its choices	Vaihtoehto {}: {} ei ole sen valinnoissa
 Order number	Tilausnumero
+Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)	Järjestys, jossa yhteydet lasketaan: columns tai rows (sarakkeet tai rivit, sivu sivulta) tai devices (laite laitteelta, lähteen tunnuksen mukaan)
 Orientation	Suunta
 Origin	Alkuperä
 Other	Muu
@@ -1048,6 +1060,7 @@ Route {} has no stretch {} beside another route	Reitillä {} ei ole osuutta {} t
 Routing	Reititys
 Routing rule {}: step {} is overruled by routing rule {}	Reitityssääntö {}: vaiheen {} ohittaa reitityssääntö {}
 Routing rules	Reitityssäännöt
+Row by row	Rivi riviltä
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Riveittäin (vasemmalta oikealle, sitten alas) sarakkeittain numeroimisen (ylhäältä alas, sitten oikealle) sijaan
 Rows	Rivit
 Rows of modules (east-west: rows of pairs)	Moduulirivit (itä-länsi: paririvit)
@@ -1210,6 +1223,7 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	Kopiot saavat rakenteensa tai osionsa suurinta numeroa seuraavan numeron
 The doors shown closed (otherwise they are left out and the inside shows)	Ovet näytetään suljettuina (muuten ne jätetään pois ja sisäpuoli näkyy)
 The drawing has more than {} objects	Piirustuksessa on yli {} objektia
+The first number with a text has no counter: 24V, 24V.2, 24V.3	Ensimmäisessä numerossa, jolla on tietty teksti, ei ole laskuria: 24V, 24V.2, 24V.3
 The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Häikäisyä arvioidaan oletetuilla istumapaikoilla: ruudukossa, istuen, tilan molempia akseleita pitkin katsoen
