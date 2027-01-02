@@ -711,6 +711,7 @@ Connection definition point: defines number, colour, cross-section and cable cor
 Connection point designations	Anslutningspunktsbeteckningar
 Connection points 1 and 2 are connected inside	Anslutningspunkt 1 och 2 är internt förbundna
 Connection points both have: {}	Anslutningspunkter som båda har: {}
+Connection preview	Förhandsgranskning av förbindelser
 Connection:	Förbindelse:
 Connections ({})	Förbindelser ({})
 Connections / harness	Förbindelser / kabelstam
@@ -748,11 +749,9 @@ Copies the saved workspaces, describes them, exports them one by one or puts a b
 Copies the selected projects into a folder, each stored as its original	Kopierar de markerade projekten till en mapp, vart och ett lagrat som sitt original
 Copies the selection for the following I/O points of the card	Kopierar markeringen för kortets följande I/O-punkter
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopierar sidans markering, eller utan markering den aktuella sidan, till ett annat öppet projekt med nya id:n, ritat enligt det projektets standard; markeringen hamnar på sidan som visas i det andra projektets fönster (en kretsschema-, översikts- eller grafiksida), på samma ställe som på sin egen sida; en sida kan också dras från sidlistan till det andra projektets fönster. Kräver ett andra projekt i ett eget fönster (Visa › Fönster › Öppna projekt i nytt fönster…)
-Copies the selection several times; devices get new tags, terminals new numbers.	Kopierar markeringen flera gånger; apparater får nya beteckningar, plintar nya nummer.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Kopierar pluginernas symboler till projektbiblioteket, där Infogningscenter erbjuder dem; projektet ritar dem sedan utan pluginerna
 Copies to {}	Kopierar till {}
 Copper busbar system: click start and end point	Samlingsskenesystem av koppar: klicka på start- och slutpunkt
-Copy / cut / paste (devices get new tags)	Kopiera / klipp ut / klistra in (apparater får nya beteckningar)
 Copy as a new machine	Kopiera som ny maskin
 Copy as new	Kopiera som ny
 Copy built-in…	Kopiera inbyggd…
@@ -944,6 +943,7 @@ Device properties	Apparategenskaper
 Device selection	Apparatval
 Device tags ({} of {} change)	Apparatbeteckningar ({} av {} ändras)
 Device tags, separated by commas	Apparatbeteckningar, åtskilda med kommatecken
+Device tags…	Apparatbeteckningar…
 Device {} exists: {} joins it with its functions, parts and places.	Apparaten {} finns: {} slås ihop med den med funktioner, artiklar och platser.
 Device {} with part {} placed in {}	Apparat {} med artikel {} placerad i {}
 Device, terminal, wire and cable markers for marking software	Apparat-, plint-, lednings- och kabelmärkningar för märkningsprogram
@@ -1675,6 +1675,7 @@ Keep the identifying letters of each cable	Behåll varje kabels identifieringsbo
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Behåll nyckeln i systemets autentiseringsarkiv; annars gäller den tills redigeraren stängs
 Keep the luminaires on the ceiling	Behåll armaturerna i taket
 Keep the numbers given	Behåll tilldelade nummer
+Keep the tags	Behåll beteckningarna
 Keep the terminal designations	Behåll plintbeteckningarna
 Keep the values	Behåll värdena
 Keep their part	Behåll deras artikel
@@ -2079,6 +2080,7 @@ New subsection	Nytt underavsnitt
 New swing frame	Ny svängram
 New symbol	Ny symbol
 New tag for {}	Ny beteckning för {}
+New tags	Nya beteckningar
 New terminal strip	Ny plintrad
 New terminal strip…	Ny plintrad…
 New title block	Nytt ritningshuvud
@@ -2532,6 +2534,8 @@ Paste pages adapted	Klistra in sidor anpassade
 Paste pages adapted…	Klistra in sidor anpassade…
 Paste rows	Klistra in rader
 Paste to number later	Klistra in för senare numrering
+Paste with new tags	Klistra in med nya beteckningar
+Pasted devices the project has already get new tags, or what Device tags… sets for pasting	Inklistrade apparater som redan finns i projektet får nya beteckningar, eller det som Apparatbeteckningar… anger för inklistring
 Patches of sunlight	Solfläckar
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Väg för kablar, slangar eller ledningar över plåten: klicka på hörnen, dubbelklicka eller tryck på Enter för att avsluta
 Path function text	Strömvägens funktionstext
@@ -3476,6 +3480,7 @@ Table import failed: {}	Tabellimporten misslyckades: {}
 Tablet mode	Surfplatteläge
 Tag field	Beteckningsfält
 Tag placed by hand	Beteckning placerad manuellt
+Tags to be numbered later (-K1?)	Beteckningar som numreras senare (-K1?)
 Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Använd lediga nummer från startvärdet och uppåt; annars fortsätt efter det högsta numret bland det som inte numreras
 Take multi-line from the open page	Ta flerpolig från den öppna sidan
 Take off all plastic covers	Ta av alla plastkåpor
@@ -3704,6 +3709,7 @@ The open symbol has objects: import the drawing as a new symbol or append it to 
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Projektets operationsjournal kan inte skrivas och projektets filer väntar: på ditt svar om det nyaste filformatet, eller på att ett jobb eller en sammanslagning i mappen blir klar. Till dess finns ändringarna bara i det här programmets minne. Låt det vara öppet; Spara säger vad filerna väntar på.
 The order of the terminals on the strip changes	Plintarnas ordning på plintraden ändras
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	De ordnade standarder som projektets biblioteksobjekt söks i, listorna för enskilda slag och varje objekt med sin standard och fästning
+The other paste commands go before this setting.	De andra inklistringskommandona går före den här inställningen.
 The other way round than the rules for cables say; the reports of the cable follow	Tvärtom mot vad reglerna för kablar säger; kabelns rapporter följer med
 The page belongs to a switched-off option – read only	Sidan hör till ett avstängt alternativ – skrivskyddad
 The page has changed	Sidan har ändrats
@@ -3720,6 +3726,7 @@ The part picture is no longer in the symbol	Artikelbilden finns inte längre i s
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen delas av alla projekt. Artiklar kopieras till ett projekt när de tilldelas en apparat.
 The parts of {} have no open function to place	Artiklarna för {} har ingen öppen funktion att placera
 The parts take the project symbols their functions name along, for projects that lack them	Artiklarna tar med sig de projektsymboler som deras funktioner anger, för projekt som saknar dem
+The pasted devices are new ones with the next free tags, whatever the project sets for pasting	De inklistrade apparaterna är nya med nästa lediga beteckningar, oavsett vad projektet anger för inklistring
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	De inklistrade apparaterna får beteckningar med frågetecken (-K1?); apparatnumreringen ger dem deras nummer
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	De inklistrade funktionerna behåller sina apparatbeteckningar: de hör till apparaten med samma beteckning i stället för att bli en ny
 The plane C0 of its light distribution turns with it	Planet C0 i dess ljusfördelning vrids med
@@ -4109,6 +4116,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan	Hjul: zoom · dra: 
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Hjul: zooma · dra: flytta · klicka på ett rum: dess planritning · dra ett hörn av tomtgränsen
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Hjul: zooma · högerklick: avbryt · grafik fäster mot 0,5 mm, anslutningspunkter mot 4 mm-rutnätet
 When a symbol is placed	När en symbol placeras
+When devices the project has already are pasted	När apparater som redan finns i projektet klistras in
 When it differs from the page	När den skiljer sig från sidan
 Where	Läge
 Where it is on its way; drag to put it there by hand	Var den befinner sig på sträckan; dra för att ställa den där manuellt
@@ -4122,6 +4130,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Where {} is used	Var {} används
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Om kolumnerna börjar om på varje sida eller fortsätter över projektets sidor eller sidorna i samma struktur
 Which representation types refer to each other	Vilka representationstyper som hänvisar till varandra
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	Medan en apparat flyttas eller placeras, tunna linjer till de apparater i skåpet den är förbunden med
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Medan ett verktyg väntar på en punkt: skriv den i mm som x y från baspunkten, @dx dy eller @längd<vinkel från senaste punkten, eller !x y på sidan; fungerar som ett klick
 Who created the project on the project server and when; not the drawing author below	Vem som skapade projektet på projektservern och när; inte ritningens författare nedan
 Who deleted an object is shown once the changes are saved	Vem som tog bort ett objekt visas när ändringarna har sparats
