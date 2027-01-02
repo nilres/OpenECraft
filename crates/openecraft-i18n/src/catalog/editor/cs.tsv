@@ -10,6 +10,7 @@
 (included)	(obsaženo)
 (no cable highlighted)	(žádný kabel není zvýrazněn)
 (no category)	(bez kategorie)
+(not in this project)	(není v tomto projektu)
 (project default)	(výchozí nastavení projektu)
 (repairable)	(opravitelné)
 (set, type to replace)	(nastaven, pište pro nahrazení)
@@ -64,7 +65,9 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = zatím není ve schématu
 A ? is the place of a number not given yet	Znak ? stojí na místě dosud nepřiděleného čísla
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Katalog BMEcat, který s sebou nese svůj klasifikační systém, nebo seznam CSV se sloupci code, name a parent nebo level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Výkres DXF nebo DWG jako grafika na otevřené stránce, ve zvoleném měřítku
+A DXF or DWG drawing becomes a macro	Z výkresu DXF nebo DWG se stane makro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Soubor DXF nebo DWG jiné profese pod výkresem: propojený se svým souborem, uložený jako vložená kopie, umístěný podle svého původu
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Plugin WASM běží bez přístupu k souborům a síti. Načte se ze souboru ZIP se svým plugin.json a svým modulem a zůstane uložen pro další relace.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Deska navržená v KiCadu jako box zařízení s připojovacím bodem pro každý pin jejích konektorů, podle jejího seznamu sítí
@@ -340,6 +343,7 @@ Aspects of the pages	Aspekty stránek
 Aspects, identifiers and work areas as a file for other projects	Aspekty, identifikátory a pracovní oblasti jako soubor pro jiné projekty
 Assembly {}	Sestava {}
 Assembly: {}	Sestava: {}
+Assign	Přiřadit
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Přiřazení spojení: ve schématu vyberte vodiče mezi dvěma přístroji › Přiřadit ke svazku.
 Assign crossed wires	Přiřadit překřížené vodiče
 Assign numbers	Přidělit čísla
@@ -567,7 +571,10 @@ Circle	Kružnice
 Circuits of a generic manifold	Okruhy obecného rozdělovače
 Circuits of the schematic	Obvody schématu
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Třída ochrany před bleskem: vzdálenost svodů, oko plochých střech a ochranný úhel
+Class of the parts	Třída artiklů
 Class {}	Třída {}
+Class {} assigned to {} parts	Třída {} přiřazena artiklům: {}
+Classes (CSV, BMEcat)	Třídy (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor a další agenti mohou používat projekt otevřený v editoru přes Model Context Protocol. Přístup mají jen programy na tomto počítači, které mají token.
 Clear	Vymazat
 Clear the search	Vymazat hledání
@@ -611,6 +618,7 @@ Click to add to the selected text.	Kliknutím přidáte k vybranému textu.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Kliknutím nakreslíte další část · dosud nenakreslené přípojné body: {} · Esc ukončí
 Click to insert · Esc cancel	Kliknutím vložíte · Esc zruší
 Click to place a comment	Kliknutím umístíte komentář
+Click to place a copy, as often as needed · Esc or right click to finish	Kliknutím umístíte kopii, kolikrát je třeba · Esc nebo pravé tlačítko ukončí
 Click to place the markup text	Kliknutím umístíte text značky
 Click to place the text from the field below	Kliknutím umístíte text z pole níže
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Kliknutím umístíte {} z {}, potom ještě {} · {} otočit · {} zrcadlit · Esc nebo pravé tlačítko pro ukončení
@@ -893,6 +901,7 @@ Delete shaft	Odstranit šachtu
 Delete stair	Smazat schodiště
 Delete string	Smazat string
 Delete template	Odstranit šablonu
+Delete terminal	Odstranit svorku
 Delete the group	Odstranit skupinu
 Delete the layer; its items move to the default layer	Odstranit vrstvu; její objekty se přesunou do výchozí vrstvy
 Delete the property	Smazat vlastnost
@@ -924,6 +933,7 @@ Description {}	Popis {}
 Descriptions	Popisy
 Deselect	Zrušit výběr
 Designation side	Strana označení
+Designations	Označení
 Designations of the parts	Označení z artiklů
 Designations separated by blanks; empty: those of the symbol	Označení oddělená mezerami; prázdné: označení symbolu
 Designations with letters	Označení s písmeny
@@ -970,7 +980,6 @@ Diameter / bends	Průměr / ohyby
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	Průměr kulatého drátu; 0: pásek 30 x 3,5 mm
 Diameter of the rod	Průměr tyče
 Dictionary for translators: one column per language	Slovník pro překladatele: jeden sloupec na jazyk
-Digits	Číslice
 Dimension	Kóta
 Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Kótovat výšku mezi dvěma body zobrazené plochy: klikněte na oba, potom na místo čáry; konec na bodu prvku ho následuje
 Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Kótovat přímou vzdálenost mezi dvěma body zobrazené plochy: klikněte na oba, potom na místo čáry; konec na bodu prvku ho následuje
@@ -1108,6 +1117,7 @@ Each cable takes the first part of the list with enough cores for its connection
 Each click into the page places the next one; Esc ends it	Každé kliknutí do stránky umístí další; Esc to ukončí
 Each device tag of the column links to its device on a report page	Každé označení zařízení ve sloupci odkazuje na stránce sestavy na své zařízení
 Each example builds on the one before and shows more of the features.	Každý příklad navazuje na předchozí a ukazuje více funkcí.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Každá skupina čísluje spojení, která bere, po svém, nastavení zde číslují zbytek. Chcete-li skupiny změnit, uložte schéma, upravte je a znovu použijte
 Each point-to-point connection can belong to a harness	Každé spojení bod–bod může patřit ke kabelovému svazku
 Each request can still be taken back with one undo or Restore	Každý požadavek lze stále vrátit jedním krokem zpět nebo tlačítkem Obnovit
 Earlier in the order of the pages	Dříve v pořadí stránek
@@ -1131,6 +1141,7 @@ Edit harness	Upravit kabelový svazek
 Edit in table	Upravit v tabulce
 Edit in table…	Upravit v tabulce…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Režim úprav: přetáhněte budovy na jejich místa v situačním plánu a otočte je; kliknutí na místnost ji už neotevře
+Edit schemes…	Upravit schémata…
 Edit several identifiers	Upravit více identifikátorů
 Edit template	Upravit šablonu
 Editable copy of this plot frame	Upravitelná kopie tohoto rámečku výkresu
@@ -1177,6 +1188,7 @@ Evenness	Největší ku nejmenší
 Every change of the assistant is an undo step of its own	Každá změna asistenta je samostatný krok zpět
 Every command of the editor and of the plugins by name	Každý příkaz editoru a pluginů podle názvu
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Každé spojení dostane jedno číslo pro všechny své vodiče; obě strany svorky jsou samostatná spojení.
+Every designation is a terminal of its own	Každé označení je samostatná svorka
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Každý soubor, který oprava mění, se nejprve zkopíruje vedle složky projektu. Všechny ostatní soubory zůstanou beze změny.
 Every hole and cutout is made as drawn.	Každý otvor a výřez se vyrobí podle výkresu.
 Every item of the scope that meets the conditions must meet the requirement.	Každý prvek rozsahu, který splňuje podmínky, musí splňovat požadavek.
@@ -1382,6 +1394,8 @@ Generate pages from macros by options and rules	Vytvořit stránky z maker podle
 Generate report pages per strip, plug, cable or device	Vytvořit stránky výkazů pro každou svorkovnici, konektor, kabel nebo přístroj
 Generate schematic from this page	Generovat schéma zapojení z této stránky
 Generate single-line diagram	Generovat jednopólové schéma
+Generate terminals	Vytvořit svorky
+Generate terminals…	Vytvořit svorky…
 Generated by the configurator	Vytvořeno konfigurátorem
 Generated page – edit via page properties	Vygenerovaná stránka – upravte ve vlastnostech stránky
 Generates the pages of all report blocks again	Znovu vytvoří stránky všech bloků výkazů
@@ -1392,9 +1406,9 @@ Generator junction box	Generátorová přípojková skříň
 Generic	Obecné
 German zones (DIN 18015-3)	Německé zóny (DIN 18015-3)
 Getting started	Začínáme
-Give a tag to be numbered later (-K1?)	Přidělit označení k pozdějšímu očíslování (-K1?)
 Give new ID	Přidělit nové ID
 Give these pages the next free numbers	Dát těmto stránkám další volná čísla
+Gives all imported parts a class and, by the import scheme, its product group	Dá všem importovaným artiklům třídu a podle schématu importu jejich skupinu produktů
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Přidělí přístrojům, jejichž písmena neodpovídají, kód jejich třídy (všem jejich funkcím); obsazené označení dostane další číslo
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Přidělí složce projektu nové ID projektu, např. ručně zkopírované složce, která má být samostatným projektem
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Přiřadí oknům vybrané místnosti běžné stínění, spustí nebo zvedne jejich stínění nebo je odebere; denní světlo v určitém okamžiku se počítá s nimi
@@ -1425,7 +1439,9 @@ Group as assembly	Seskupit jako sestavu
 Group column	Sloupec seskupení
 Group in the symbol list, e.g. your company	Skupina v seznamu symbolů, např. vaše firma
 Group the devices by their type (%, the type number of their part)	Seskupit přístroje podle typu (%, typové číslo jejich artiklu)
+Groups by a device that is not in this project, which number nothing: {}	Skupiny podle přístroje, který není v tomto projektu, a proto nic nečíslují: {}
 Groups shown	Zobrazené skupiny
+Groups, in this order: {}	Skupiny, v tomto pořadí: {}
 Guides (not imported)	Vodítka (neimportují se)
 HEATER=yes	TOPENI=ano
 Half down	Napůl dole
@@ -1434,6 +1450,7 @@ Handed off as job {}	Předáno jako zakázka {}
 Handle	Úchopový bod
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Úchopový bod, posunutí, odstupy, vystředění, opakování a délka umísťovaného prvku. Náhled ukazuje, co kliknutí udělá.
 Handle: {} · {}: next handle	Úchopový bod: {} · {}: další bod
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Zavěsí kopii výběru na kurzor: každé kliknutí umístí jednu s novými označeními přístrojů, dokud to neukončí Esc nebo pravé tlačítko; schránka zůstane beze změny
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfigurace hardwaru a proměnné PLC pro TIA Portal a další nástroje PLC
 Harness navigator	Navigátor kabelových svazků
 Harness {} cannot be told from another one by its tag: rename it	Svazek {} nelze podle značky rozlišit od jiného: přejmenujte ho
@@ -1675,7 +1692,6 @@ Keep the identifying letters of each cable	Ponechat kódová písmena každého 
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Uchovat klíč ve správci pověření systému; jinak platí do zavření editoru
 Keep the luminaires on the ceiling	Ponechat svítidla na stropě
 Keep the numbers given	Zachovat přidělená čísla
-Keep the tags	Ponechat označení
 Keep the terminal designations	Zachovat označení svorek
 Keep the values	Ponechat hodnoty
 Keep their part	Zachovat jejich artikl
@@ -1737,7 +1753,6 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Vynechat stropy
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Ve 3D zobrazení vynechá víka všech kabelových kanálů: vodiče v nich jsou vidět
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Vynechat moduly FV polí ve 3D pohledu: jsou vidět lišty, střešní háky, podpěry, uzemnění a kabeláž
 Leave repeated values of the first column blank	Opakované hodnoty prvního sloupce ponechat prázdné
-Leave the device without a tag	Ponechat přístroj bez označení
 Left / top edge	Levý / horní okraj
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Ponecháno beze změny ({}): není místo, vede přes ně kabelový kanál nebo by něco na nich namontovaného bylo za koncem
 Left button	Levé tlačítko
@@ -1851,6 +1866,7 @@ Macro {} inserted as page {}	Makro {} vloženo jako stránka {}
 Macro {} inserted as {} pages, the first is {}	Makro {} vloženo, počet stránek: {}, první je {}
 Macro {} saved	Makro {} uloženo
 Macro, page or state	Makro, stránka nebo stav
+Macros (JSON, EMA, EDZ, DXF, DWG)	Makra (JSON, EMA, EDZ, DXF, DWG)
 Macros ({})	Makra ({})
 Macros inserted from now on are recorded as macro boxes.	Makra vložená od této chvíle se zaznamenávají jako rámečky maker.
 Macros not read ({})	Nenačtená makra ({})
@@ -2008,7 +2024,6 @@ Named copy of this form, for report blocks	Pojmenovaná kopie tohoto formuláře
 Names as its author	Jako autora uvádí
 Names of the programs	Názvy programů
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Názvy: letter (identifikační písmena), n (čítač), page, column a row (kde je zařízení umístěno), spojené znakem &; pad_digits(page, 2) zapíše stranu 9 jako 09. Bez n dostane druhé zařízení na stejném místě .2.
-Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Názvy: letter (identifikační písmena), n (čítač), page, column a row (kde je hlavní funkce), spojené znakem &
 Navigators	Navigátory
 Negated	Negovaný
 Nested in {}	Vnořeno do {}
@@ -2080,9 +2095,9 @@ New subsection	Nový pododdíl
 New swing frame	Nový výklopný rám
 New symbol	Nový symbol
 New tag for {}	Nové označení pro {}
-New tags	Nová označení
 New terminal strip	Nová svorkovnice
 New terminal strip…	Nová svorkovnice…
+New terminals of {}, to be placed from the navigator later	Nové svorky {}, k pozdějšímu umístění z navigátoru
 New title block	Nové razítko
 New token	Nový token
 New tool	Nový nástroj
@@ -2121,6 +2136,7 @@ No changes since revision {}.	Žádné změny od revize {}.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Zde není žádné spojení bez kabelu. Spojení mezi umístěními vyžadují umístění (+) v označení obou přístrojů.
 No data of other systems imported yet.	Zatím nebyla importována žádná data jiných systémů.
 No designation changes.	Žádné označení se nemění.
+No device	Žádný přístroj
 No device has its main function in the box.	Žádný přístroj nemá hlavní funkci v rámečku.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Zatím žádný přístroj nemá montážní data: přiřaďte přístrojům artikly s rozměry (Vlastnosti › Artikly).
 No differences to {}.	Žádné rozdíly oproti {}.
@@ -2147,7 +2163,6 @@ No macro box fits the filter.	Filtru neodpovídá žádný rámeček makra.
 No macros yet. Select items in a schematic and save them as a macro.	Zatím žádná makra. Vyberte prvky ve schématu a uložte je jako makro.
 No modules: plug in PLC cards of the schematic.	Žádné moduly: zasuňte karty PLC ze schématu.
 No neighbour to adopt the tag from; it keeps the one it had	Žádný soused, od kterého by se dalo označení převzít; dosavadní zůstává
-No numbers for	Bez čísel pro
 No option fits the filter.	Filtru neodpovídá žádná volba.
 No other cabinet in the project	V projektu není jiný rozváděč
 No other symbol fits these placements	Těmto umístěním nevyhovuje žádný jiný symbol
@@ -2258,11 +2273,11 @@ Number devices	Očíslovat přístroje
 Number of points	Počet bodů
 Number of recently used entries	Počet naposledy použitých položek
 Number of rungs	Počet příček
+Number of terminals	Počet svorek
 Number of uses	Počet použití
 Number pins	Očíslovat piny
 Number prefix	Předpona čísla
 Number terminals	Očíslovat svorky
-Number the device	Očíslovat přístroj
 Number the pages with every generation	Číslovat stránky při každém vytvoření
 Number the parts	Očíslovat artikly
 Number wires	Očíslovat vodiče
@@ -2336,6 +2351,7 @@ Open arrow	Otevřená šipka
 Open as copy	Otevřít jako kopii
 Open as project	Otevřít jako projekt
 Open cable ducts	Otevřít kabelové kanály
+Open classes…	Otevřít třídy…
 Open demo project	Otevřít ukázkový projekt
 Open door	Otevřít dveře
 Open in a new page tab	Otevřít v nové kartě stránky
@@ -2418,6 +2434,7 @@ Other service (OpenAI compatible)	Jiná služba (kompatibilní s OpenAI)
 Other values ({})	Další hodnoty ({})
 Otherwise everything keeps its place	Jinak vše zůstane na svém místě
 Otherwise from the plant layout, or next to the other line-ups	Jinak z dispozice zařízení nebo vedle ostatních řad skříní
+Otherwise the designations are the levels of one terminal	Jinak jsou označení patry jedné svorky
 Out since {} (pages locked)	Vyčleněno od {} (stránky zamčeny)
 Outer diameter (e.g. 8 mm) or DN	Vnější průměr (např. 8 mm) nebo DN
 Outer walls	Vnější stěny
@@ -2660,7 +2677,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Ztrátový výkon, který artikly nepokrývají (technické údaje Power loss: 7.5 W)
 Power: {} W	Výkon: {} W
 Pre-planning (CSV, Excel)	Předběžné plánování (CSV, Excel)
-Prefix	Předpona
 Prefix by the kind of the target page	Předpona podle druhu cílové stránky
 Press a key…	Stiskněte klávesu…
 Pressure: {} bar	Tlak: {} bar
@@ -2755,7 +2771,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Lišty, kanály a př
 Raised	Zvednuto
 Rated current of the supply	Jmenovitý proud přívodu
 Read a file of the other system (CSV or JSON) and review the changes	Načíst soubor jiného systému (CSV nebo JSON) a zkontrolovat změny
+Read with the import scheme {}	Přečteno se schématem importu {}
 Readdress card	Přeadresovat kartu
+Reading the classes	Čtení tříd
 Reading the folder…	Čtení složky…
 Reading the parts file	Čtení souboru dílů
 Reading the project folder	Čtení složky projektu
@@ -3380,7 +3398,6 @@ Star a command in Plugin commands to pin it here	Označte příkaz hvězdičkou 
 Star: the first point refers to all, the others to it	Hvězda: první bod odkazuje na všechny, ostatní na něj
 Start again when the page structure changes	Začít znovu, když se změní struktura stránky
 Start angle	Počáteční úhel
-Start at	Začít od
 Start byte	Počáteční bajt
 Start of a move: Keep connections the other way round	Začátek přesunu: Zachovat propojení obráceně
 Start of the arc	Začátek oblouku
@@ -3477,7 +3494,6 @@ Table import failed: {}	Import tabulky se nezdařil: {}
 Tablet mode	Režim tabletu
 Tag field	Pole označení
 Tag placed by hand	Označení umístěno ručně
-Tags to be numbered later (-K1?)	Označení k pozdějšímu očíslování (-K1?)
 Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Přidělovat volná čísla od počáteční hodnoty; jinak pokračovat za nejvyšším číslem toho, co se nečísluje
 Take multi-line from the open page	Převzít vícepólové z otevřené stránky
 Take off all plastic covers	Sejmout všechny plastové kryty
@@ -3530,6 +3546,7 @@ Terminal number, PLC address, potential name …	Číslo svorky, adresa PLC, ná
 Terminal strips, plugs and PLC cards keep their tags	Svorkovnice, konektory a karty PLC si ponechají svá označení
 Terminals and pins	Svorky a kolíky
 Terminals at least	Svorky alespoň
+Terminals by a numbering pattern, to be placed later	Svorky podle vzoru číslování, k pozdějšímu umístění
 Terminals with the same jumper number are bridged (same potential). Spare terminals are counted in the bill of materials.	Svorky se stejným číslem propojky jsou propojeny (stejný potenciál). Rezervní svorky se započítávají do kusovníku.
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Výrazy oddělené ';': klíč=hodnota (rovná se), klíč~text (obsahuje) nebo text kdekoli
 Test connection	Otestovat připojení
@@ -3748,6 +3765,7 @@ The plugin of wiring is switched off	Plugin zapojování je vypnutý
 The plugin {} is switched off	Zásuvný modul {} je vypnutý
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Pluginy uložené z dřívějších relací nelze přečíst. Zůstanou, jak jsou; pluginy načtené nyní ze souboru platí jen pro tuto relaci.
 The plugins of the last session are still being read. Try again in a moment.	Pluginy z poslední relace se ještě čtou. Zkuste to za okamžik znovu.
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	Bod výkresu, za který makro při vkládání visí na kurzoru, od jeho levého horního rohu
 The point of the page the macro hangs on the cursor by when it is inserted	Bod stránky, za který makro při vkládání visí na kurzoru
 The point the handle is on; choosing one moves the item there	Bod, na kterém leží úchopový bod; výběr tam prvek přesune
 The point the item is held by when it is moved or mounted	Bod, za který se prvek drží při přesunu nebo montáži
@@ -3755,6 +3773,7 @@ The point's coordinates in the coordinate reference system	Souřadnice bodu v so
 The post; its accessories are the table beams, rails and clamps	Sloupek; jeho příslušenstvím jsou nosníky stolu, lišty a svorky
 The pre-planning plugin is switched off	Plugin předběžného plánování je vypnutý
 The profile is not there any more	Profil už neexistuje
+The program brings no classes: open a file with those of your classification system.	Program žádné třídy neobsahuje: otevřete soubor s třídami svého klasifikačního systému.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Program, který má projekt otevřený, tento počítač ještě nepustil dovnitř: vaše změny jsou jen v tomto okně a nebyly odeslány. Nechte je otevřené, dokud tento počítač nebude připuštěn, nebo změny uložte na jiné místo pomocí Uložit jako.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Program, který PLC v simulaci vykonává (strukturovaný text), a jeho vstupy, výstupy a proměnné ke sledování a ručnímu nastavení
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projekt již nelze uchovávat v souborovém systému prohlížeče; od této chvíle se uchovává v databázi prohlížeče.
@@ -3780,7 +3799,6 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Server projektů neodpovídá: změny se na něj neukládají, dokud se spojení neobnoví
 The project server has confirmed no save of this session yet	Projektový server zatím nepotvrdil žádné uložení této relace
 The project server {} could not open {}.	Server projektů {} nemohl otevřít {}.
-The project uses the schemes of {}	Projekt používá schémata z {}
 The project would be saved as {}. There is a project already, which would be replaced.	Projekt by se uložil jako {}. Tam už projekt je a byl by nahrazen.
 The project's list; a change here gives the kind a list of its own.	Seznam projektu; změna zde dá druhu vlastní seznam.
 The project's own page templates as a file	Vlastní šablony stránek projektu jako soubor
@@ -3901,6 +3919,7 @@ This editor has the project open: close it, then try again	Tento editor má proj
 This end is connected; with the other end the wire is wired	Tento konec je připojen; s druhým koncem je vodič zapojen
 This format is saved when the property is saved in the property database.	Tento formát se uloží, až se vlastnost uloží v databázi vlastností.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Tento grafický ovladač vykresluje okno bez záhlaví systému posunuté vůči ukazateli myši: OpenECraft si ho ponechá
+This group numbers nothing: choose its device in this project	Tato skupina nic nečísluje: zvolte její přístroj v tomto projektu
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Tato instalace se aktualizuje správcem balíčků nebo ručně: OpenECraft jen oznámí novou verzi.
 This page	Tato stránka
 This page contains schematic content which is not evaluated on non-schematic pages.	Tato stránka obsahuje obsah schématu, který se na stránkách jiného typu než schéma nevyhodnocuje.
@@ -3915,6 +3934,7 @@ This representation has no drawing to place	Toto zobrazení nemá výkres k umí
 This value is no longer followed	Tato hodnota se již nesleduje
 This value is set by hand	Tato hodnota je nastavena ručně
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Toto okno zobrazuje panely několika projektů: přetáhněte projekt do hlavního okna nebo do okna některého projektu
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Označení první svorky, oddělená čárkami, nejprve spodní patro: 1, 1a, 1b, 1PE. Jejich první číslo se zvyšuje. Rozsah na konci říká, kolik jich je: 1, 1a, 1b, 1PE, 2-4PE nebo 1-6.
 Those the function templates of the parts name; a row without one stays as it is	Ta, která uvádějí šablony funkcí artiklů; řádek bez něj zůstane, jak je
 Three fingers	Tři prsty
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Zde se musí stýkat tři vodiče: jeden v jeho směru a dva napříč. Do té doby je spojení řetězeno v pořadí ve schématu.
@@ -4024,7 +4044,6 @@ Use for all	Použít pro všechny
 Use for all pages	Použít pro všechny stránky
 Use key	Použít klíč
 Use main terminals	Používat hlavní svorky
-Use schemes	Použít schémata
 Use the project's list	Použít seznam projektu
 Use the title bar of the system	Použít záhlaví systému
 Used and unused	Použité i nepoužité
@@ -4113,8 +4132,6 @@ Wheel and touch	Kolečko a dotyk
 Wheel: zoom · drag: move · click on a room: its floor plan	Kolečko: zoom · tažení: posun · klik na místnost: její půdorys
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Kolečko: zoom · tažení: posun · klik na místnost: její půdorys · tažení rohu hranice pozemku
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Kolečko: zoom · pravé tlačítko: zrušit · grafika se přichytává na 0,5 mm, přípojné body na rastr 4 mm
-When a symbol is placed	Při umístění symbolu
-When devices the project has already are pasted	Při vložení přístrojů, které projekt již obsahuje
 When it differs from the page	Pokud se liší od stránky
 Where	Poloha
 Where it is on its way; drag to put it there by hand	Kde se na své dráze nachází; tažením jej tam nastavíte ručně
@@ -4137,7 +4154,6 @@ Whole building	Celá budova
 Whole line-up	Celá řada
 Whole page	Celá stránka
 Whole page: {}	Celá stránka: {}
-Whole project	Celý projekt
 Whole words	Celá slova
 Width / going	Šířka / stupeň
 Width / height (mm)	Šířka / výška (mm)
@@ -4457,6 +4473,7 @@ x {}, z {}	x {}, z {}
 {} could not be imported.	{} se nepodařilo importovat.
 {} could not be removed from the browser: {}	{} se nepodařilo odebrat z prohlížeče: {}
 {} could not be repaired.	{} se nepodařilo opravit.
+{} designations:	Označení ({}):
 {} details	Podrobnosti: {}
 {} device descriptions imported	Importováno popisů zařízení: {}
 {} devices	Přístroje: {}
@@ -4540,6 +4557,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, odebráno
 {} modules	{} modulů
 {} modules, {} kWp	{} modulů, {} kWp
+{} more: search for a code or a name	Dalších {}: hledejte kód nebo název
 {} moved	{} přesunuto
 {} names were taken there and were given new ones.	Názvy ({}) tam již byly použity a dostaly nové.
 {} new texts in the dictionary	Nové texty ve slovníku: {}
