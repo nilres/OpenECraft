@@ -116,6 +116,7 @@ fn with_tags(was: &Page, now: &Page, tags: &mut HashSet<String>) -> Option<Optio
     for (a, b) in page.symbols.iter_mut().zip(&now.symbols).filter(|(a, b)| a.tag != b.tag) {
         tags.extend([a.tag.clone(), b.tag.clone()]);
         a.set_tag(b.tag.clone());
+        a.adopted = b.adopted;
     }
     Some(Some(page))
 }

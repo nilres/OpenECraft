@@ -222,5 +222,15 @@ pub fn windows_1252(bytes: &[u8]) -> String {
     bytes.iter().map(|&b| if (0x80..0xA0).contains(&b) { high(b) } else { b as char }).collect()
 }
 
+/// `text` in the bytes of Windows-1252 ([`windows_1252`]); an error with the first character it lacks.
+pub fn to_windows_1252(text: &str) -> Result<Vec<u8>, char> {
+    let byte = |c: char| match u32::from(c) {
+        n @ (0..=0x7F | 0xA0..=0xFF) => u8::try_from(n).ok(),
+        // The bytes without a character stand for themselves in the table: they are none of the set.
+        n => (0x80u8..0xA0).find(|b| n > 0xFF && u32::from(WINDOWS_1252_HIGH[usize::from(b - 0x80)]) == n),
+    };
+    text.chars().map(|c| byte(c).ok_or(c)).collect()
+}
+
 #[cfg(test)]
 mod tests;

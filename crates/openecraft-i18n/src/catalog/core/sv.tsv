@@ -34,6 +34,7 @@ A column of a view has only a header, a format and a width	En kolumn i en vy har
 A corner of the region is no finite number	Ett hörn i området är inget ändligt tal
 A corner of the region lies more than {} mm from the origin	Ett hörn av området ligger mer än {} mm från origo
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	En dagsljusfaktor ligger mellan 0 och 100 %; 0 tar den för användningen
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	En apparat eller ett tillbehör är skruvat på en plåt, men dess artikel anger inga fästhål, eller så sitter en apparat i dörren och dess artikel anger inget urtag. Borrmönstret och maskinernas program antar då två hål i motsatta hörn, eller ett urtag efter konturen (Ø 22.5 mm för manöver- och signalapparater), vilket kanske inte passar. Åtgärd: ange artikelns fästhål eller urtag från tillverkarens ritning, eller stäng av Bearbetning för objektet och gör dem för hand.
 A device tag must not be empty	En apparatbeteckning får inte vara tom
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Ett tyg släpper igenom 0 till 1 av ljuset, och dess öppningar är högst så stora
 A harness goes with the source harness, an enclosure with the source panel	En kabelstam hör till källan harness, en kapsling till källan panel
@@ -327,6 +328,7 @@ Changeover switch, cam operated	Omkopplare, kammanövrerad
 Changeover switch, cam profile operated	Omkopplare, kurvmanövrerad
 Changeover switch, manually operated	Omkopplare, handmanövrerad
 Changeover switch, roller operated	Omkopplare, rullmanövrerad
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Listans teckenuppsättning: utf-8 (standard), utf-8-bom (med BOM) eller windows-1252; ett tecken som saknas i den är ett fel
 Check schemes	Kontrollscheman
 Check valve	Backventil
 Checked	Kontrollerad
@@ -568,6 +570,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Beteckningen {} 
 Device tag {} must not contain the reserved character {}	Apparatbeteckningen {} får inte innehålla det reserverade tecknet {}
 Device tag {} must start with -, =, + or #	Beteckningen {} måste börja med -, =, + eller #
 Device {} does not exist	Apparat {} finns inte
+Device {} is not on the pages to copy	Apparat {} finns inte på sidorna som ska kopieras
 Devices and connection points	Apparater och anslutningspunkter
 Devices by structure	Apparater efter struktur
 Devices by type	Apparater efter typ
@@ -631,6 +634,7 @@ Drawing number	Ritningsnummer
 Drill	Borr
 Drilling	Borrning
 Drilling and milling centre	Borr- och fräscenter
+Drilling data	Borrdata
 Drive type	Drivtyp
 Driven by	Drivs av
 Driven machine	Driven maskin
@@ -1418,6 +1422,7 @@ No luminaires	Inga armaturer
 No option content is kept without a page under the id {}	Inget alternativinnehåll är bevarat utan sida under id {}
 No option {}	Inget alternativ {}
 No page or page item with id {}	Ingen sida och inget sidobjekt med ID {}
+No part of a device has this ID: it was removed since the export, or the file is of another project	Ingen artikel i en apparat har detta ID: den har tagits bort sedan exporten eller så hör filen till ett annat projekt
 No pin {} on plug {}	Inget stift {} i kontaktdonet {}
 No plugs	Inga kontakter
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	Ingen egenskap i filen har samma namn som en egenskap i projektet: definiera en med det namnet eller tilldela dem med map
@@ -1436,6 +1441,7 @@ No symbol {} in the project	Ingen symbol {} i projektet
 No template of the user is named {}	Ingen av användarens mallar heter {}
 No terminal {}	Ingen plint {}
 No window {}	Inget fönster {}
+No wire {} in the list	Ingen ledning {} i listan
 No wires at the pins of {}	Inga ledare vid stiften på {}
 Nominal discharge current	Nominell avledningsström
 Non-return valve	Backventil
@@ -1510,6 +1516,8 @@ OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekt kopieras endast till en kretsschema-, översikts- eller grafiksida; sida {} är ingen av dem
 Observer {}	Observatör {}
 Octagon	Åttkant
+Of the free space	Det fria utrymmets
+Of the nearest rail or duct	Närmaste skenas eller kanals
 Office	Kontor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
@@ -1530,6 +1538,7 @@ Only another enclosure can be bayed there	Där kan bara en annan kapsling byggas
 Only devices are mounted on a rail	Endast apparater monteras på en skena
 Only revisions that are not released can be submitted	Endast revisioner som inte är frisläppta kan skickas
 Only symbols of the symbol library can be scaled	Endast symboler i symbolbiblioteket kan skalas
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Endast dessa ledningar, åtskilda med semikolon, var och en med sina två ändar (-S1:13|-K1:A1), sitt nummer eller sitt ID; mellan samma ändar anger ett nummer efter dem en ledning (-S1:13|-K1:A1|12), #2 den andra (standard: alla ledningar i källan)
 Only {}	Endast {}
 Only {} of {} items were sent: {} cannot be written ({})	Endast {} av {} objekt skickades: det går inte att skriva {} ({})
 Open area	Öppen yta
@@ -1641,7 +1650,7 @@ Page / column (3.4.1)	Sida / kolumn (3.4.1)
 Page by page	Sida för sida
 Page designation	Sidbeteckning
 Page designation (=A1+CAB1&EFS)	Sidbeteckning (=A1+CAB1&EFS)
-Page name	Sidnamn
+Page list	Sidlista
 Page number	Sidnummer
 Page numbers used more than once	Sidnummer som används mer än en gång
 Page order	Sidordning
@@ -1683,8 +1692,6 @@ Part accessories	Artikeltillbehör
 Part description	Artikelbeskrivning
 Part differs	Artikeln skiljer sig
 Part note	Artikelanmärkning
-Part numbers	Artikelnummer
-Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part {} contains itself: {}	Artikeln {} innehåller sig själv: {}
 Part {} has no position number in the bill of materials	Artikel {} har inget positionsnummer i stycklistan
 Part {} is {} in the PLM system (used by {})	Artikel {} är {} i PLM-systemet (används av {})
@@ -2120,6 +2127,7 @@ Sensor	Givare
 Sensor and measurement	Givare och mätning
 Sensor, measuring transducer	Givare, mätomvandlare
 Sensors	Givare
+Separator of the fields: semicolon (default), comma or tab	Fältavgränsare: semicolon (semikolon, standard), comma (komma) eller tab
 Sequential (1, 2, 3 …)	Löpande (1, 2, 3 …)
 Serial number	Serienummer
 Service unit	Luftberedningsaggregat
@@ -2289,7 +2297,6 @@ Suitable for drag chains	Lämplig för släpkedjor
 Sum	Summa
 Sun {} h a year, {} h where it shines longest	Sol {} h per år, {} h där den lyser längst
 Supplementary bonding	Kompletterande skyddspotentialutjämning
-Supplementary field	Tilläggsfält
 Supplementary fields	Tilläggsfält
 Suppliers	Leverantörer
 Supply and metering	Matning och mätning
@@ -2405,6 +2412,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Tillverkaren av koppl
 The board has no outline on the layer Edge.Cuts	Kretskortet har ingen kontur på lagret Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Skåpraden i sitt rum: L-format planritning, innervägg, dörr och fönster, skåpraden på sin plats, en skena med ett vägguttag, en väggmonterad nödbelysning och en kabelstege under taket.
 The cable of {} needs at least {} cores	Kabeln för {} behöver minst {} ledare
+The cell holds a formula without a value: {}	Cellen innehåller en formel utan värde: {}
 The change would change what {} stands for in another element	Ändringen skulle ändra vad {} står för i ett annat element
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Det valda kontrollschemat finns inte längre i någon standard i projektet och gäller inte: välj ett annat eller återställ dess fil
 The codes set class by class for this project; a project template passes them on	Koderna som angetts klass för klass för detta projekt; en projektmall för dem vidare
@@ -2424,7 +2432,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-in- och utgångar, skåplayout med skenor, kabelkanaler och dörrapparater, dörrkabelstam och motorkabel.
 The drawing has more than one symbol (block OEC_SYMBOL)	Ritningen har mer än en symbol (block OEC_SYMBOL)
 The drawing has more than {} MB	Ritningen är större än {} MB
-The drawing has more than {} objects	Ritningen har fler än {} objekt
 The drawing has more than {} points	Ritningen har fler än {} punkter
 The drawing has no closed outline	Ritningen har ingen sluten kontur
 The drawing of page {} cannot be read: {}	Ritningen på sidan {} kan inte läsas: {}
@@ -2436,6 +2443,7 @@ The exception for Ø{} needs a drill, on a punching machine a round punch: T{} i
 The export lacks the linked file {}: it is not collected in the project	Exporten saknar den länkade filen {}: den är inte insamlad i projektet
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Exportprofilen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	En observatörs ögon är minst 300 mm över golvet och under taket på {} mm
+The file has this ID more than once; the first row counts	Filen har detta ID mer än en gång; den första raden gäller
 The file holds no symbols: export the symbol library itself in EPLAN	Filen innehåller inga symboler: exportera själva symbolbiblioteket i EPLAN
 The file is damaged or not a project of Elektroplanung	Filen är skadad eller inget projekt från Elektroplanung
 The file is empty	Filen är tom
@@ -2583,6 +2591,10 @@ The revision is not approved	Revisionen är inte godkänd
 The revision is not in review	Revisionen är inte under granskning
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Den valda revisionsstilen finns inte längre i någon standard i projektet och gäller inte: välj en annan eller återställ dess fil
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Rummet med skåpraden och dess pumpar: pumpmotorer matade genom kabelförskruvningar i skåpens tak, en pump och en tank på golvet, kulventiler och en manometer på väggen och vattenkretsens DN25-rör dragna i 3D längs en rörgata på väggen.
+The row has no ID	Raden har inget ID
+The row has no quantity	Raden har inget antal
+The row is for the part {}, the project has {} there	Raden gäller artikeln {}, projektet har {} där
+The rows of the part have different position numbers: {}	Artikelns rader har olika positionsnummer: {}
 The scale must be greater than 0	Skalan måste vara större än 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Avsnittet [mill_lift] måste lyfta verktyget på en rad före {x} och {y} och sänka det på en rad efter dem
 The section [{}] needs the placeholders {}	Avsnittet [{}] behöver platshållarna {}
@@ -2644,6 +2656,7 @@ This is no file of a CNC machine	Det här är ingen fil för en CNC-maskin
 This is subproject {} of {}	Det här är delprojekt {} av {}
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Det här programmet skär hållflikarna: en bit som fortfarande sitter i plåten lossnar. Bryt ut eller håll fast bitarna först
 This project is not a subproject	Det här projektet är inte ett delprojekt
+This quantity is counted by the program: change what it counts	Detta antal räknas av programmet: ändra det som räknas
 Thousand circular mils	Tusen circular mils
 Threads	Gängor
 Through hole	Genomgående hål
@@ -2735,6 +2748,7 @@ Two connection symbols on page {} lie on the same point	Två förbindelsesymbole
 Two devices of this run would get the tag {}	Två apparater i den här numreringen skulle få beteckningen {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Två nummer intill varandra går inte att skilja åt: ge det ena en bredd, som i {number:3}
 Two pages would get the same name	Två sidor skulle få samma namn
+Two pages would have the same full name: {}. Rename or renumber them first	Två sidor skulle få samma fullständiga namn: {}. Byt namn eller nummer på dem först
 Two points of an escape route lie on each other	Två punkter på en utrymningsväg ligger på varandra
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Två program skulle få samma namn: det behövs {enclosure} eller {enclosure_number}, och {sheet} eller {number}
 Two-way switch (installation)	Trappströmställare (installation)
@@ -2754,20 +2768,22 @@ Unit of length of imported 3D models that name none	Längdenhet för importerade
 Unit of measurement	Måttenhet
 Unit price	Enhetspris
 Unknown cable {}	Okänd kabel {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Okänd teckenuppsättning {}, använd utf-8, utf-8-bom eller windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Okänt kopieringsomfång {}: ange full, without_reports, header eller interactive
 Unknown function {}	Okänd funktion {}
 Unknown function {} in the formula	Okänd funktion {} i formeln
-Unknown handle: {}	Okänd greppunkt: {}
 Unknown job {}	Okänd order {}
 Unknown kind of furniture: {}	Okänd typ av möbel: {}
 Unknown letter-code class: {}	Okänd bokstavskodsklass: {}
 Unknown mounting point: {}	Okänd monteringspunkt: {}
 Unknown object: {}	Okänt objekt: {}
 Unknown order of the bookmarks: {}	Okänd ordning för bokmärkena: {}
+Unknown page aspect: {}	Okänd sidaspekt: {}
 Unknown placeholder {} in the file name	Okänd platshållare {} i filnamnet
 Unknown placeholder {} in the text of the bookmarks	Okänd platshållare {} i bokmärkenas text
 Unknown revision	Okänd revision
 Unknown scope {}, use all or new	Okänd omfattning {}, använd all eller new
+Unknown separator {}, use semicolon, comma or tab	Okänd avgränsare {}, använd semicolon, comma eller tab
 Unknown settings level: {}	Okänd inställningsnivå: {}
 Unknown source {}, use panel, harness or all	Okänd källa {}, använd panel, harness eller all
 Unknown symbol '{}'	Okänd symbol '{}'
@@ -2840,6 +2856,7 @@ Wattmeter and varmeter, recording	Watt- och varmeter, registrerande
 Wattmeter, recording	Wattmeter, registrerande
 Wavemeter	Våglängdsmätare
 Wearing part	Slitdel
+Weight (kg)	Vikt (kg)
 Weld stud	Svetsbult
 Weld studs	Svetsbultar
 Wetted material	Medieberört material
@@ -2854,6 +2871,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	Vem
 Whole drawing	Hela ritningen
 Width (mm)	Bredd (mm)
 Winding connection	Lindningskoppling
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 saknar tecknet {} ({}): spara listan i UTF-8 eller ändra texten
 Wire assigned to unknown cable {}	Ledning tilldelad okänd kabel {}
 Wire colour GNYE is reserved for protective conductors ({})	Ledarfärgen GNYE är reserverad för skyddsledare ({})
 Wire colours and cross-sections	Ledarfärger och tvärsnitt
@@ -3032,6 +3050,7 @@ yellow	gul
 {} (the files as they were: {})	{} (filerna som de var: {})
 {} (unused)	{} (oanvänd)
 {} ({}) is not connected to the equipotential bonding	{} ({}) är inte ansluten till potentialutjämningen
+{} and {}	{} och {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} och {} är båda en kopplingsplint, ett kontaktdon eller ett PLC-kort och kan inte slås ihop
 {} and {} are not selective	{} och {} är inte selektiva
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} och {} har båda resultat i besiktnings- och provningsprotokollet; ta först bort resultaten för den ena
@@ -3281,6 +3300,7 @@ yellow	gul
 {}: mounting planes {} and {} run into each other	{}: monteringsplanen {} och {} går in i varandra
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: inga förbrukningsdata för {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: inga borrdata, hål eller urtag på {} är antagna: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen bygelartikel för bygel {} (tekniska data Jumper för plintartikeln)
 {}: no light	{}: inget ljus
 {}: no part assigned	{}: ingen artikel tilldelad
