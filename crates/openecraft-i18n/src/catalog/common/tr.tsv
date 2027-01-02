@@ -494,6 +494,7 @@ Mounting layout	Montaj planı
 Mounting layout {}	Montaj planı {}
 Mounting plate	Montaj plakası
 Mounting rail	Montaj rayı
+Multi-line	Çok hatlı
 NC contact	NK kontak
 NO contact	NA kontak
 Name	Ad
@@ -683,7 +684,7 @@ Part picture	Parça resmi
 Part {}	Parça {}
 Partition	Ayırma plakası
 Parts	Parçalar
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Parçalar (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Parçalar (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Geçti
 Password	Parola
 Phase sequence	Faz sırası
@@ -905,6 +906,7 @@ Signed in with Cloudflare Access	Cloudflare Access ile oturum açıldı
 Signed out	Oturum kapatıldı
 Signing in…	Oturum açılıyor…
 Simulation	Simülasyon
+Single-line	Tek hatlı
 Single-line / multi-line	Tek hatlı / çok hatlı
 Single-line diagram	Tek hat şeması
 Site	Arsa
@@ -979,6 +981,7 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	Kopyalar, yapılarındaki veya bölümlerindeki en yüksek numaradan sonraki numarayı alır
 The door and its devices dashed over the mounting plate	Montaj plakasının üstünde kapak ve cihazları kesik çizgiyle
 The doors shown closed (otherwise they are left out and the inside shows)	Kapılar kapalı gösterilir (aksi halde çıkarılır ve iç kısım görünür)
+The drawing has more than {} objects	Çizimde {} nesneden fazlası var
 The first {} of {} rows	İlk {} satır (toplam {})
 The freestanding PV array {} stands outside the plot boundary	Arazi tipi PV dizisi {} arsa sınırının dışında duruyor
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Kamaşma varsayılan oturma yerlerinde değerlendirilir: ızgara üzerinde, oturarak, odanın her iki ekseni boyunca bakarak

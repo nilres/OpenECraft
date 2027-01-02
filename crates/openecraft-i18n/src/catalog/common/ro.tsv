@@ -493,6 +493,7 @@ Mounting layout	Plan de montaj
 Mounting layout {}	Plan de montaj {}
 Mounting plate	Placă de montaj
 Mounting rail	Șină de montaj
+Multi-line	Multifilar
 NC contact	Contact normal închis
 NO contact	Contact normal deschis
 Name	Nume
@@ -682,7 +683,7 @@ Part picture	Imaginea articolului
 Part {}	Articolul {}
 Partition	Perete despărțitor
 Parts	Articole
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Articole (CSV, JSON, BMEcat, XML EPLAN, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Articole (CSV, JSON, BMEcat, XML EPLAN, EDZ, AASX, ZIP)
 Passed	Admis
 Password	Parolă
 Phase sequence	Succesiunea fazelor
@@ -903,6 +904,7 @@ Signed in with Cloudflare Access	Autentificat cu Cloudflare Access
 Signed out	Deconectat
 Signing in…	Se conectează…
 Simulation	Simulare
+Single-line	Monofilar
 Single-line / multi-line	Monofilar / multifilar
 Single-line diagram	Schemă monofilară
 Site	Teren
@@ -976,6 +978,7 @@ The changes are listed as files only: {}	Modificările sunt listate doar ca fiș
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Comenzile în ordinea lor: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Copiile primesc numărul următor celui mai mare din structura sau secțiunea lor
 The doors shown closed (otherwise they are left out and the inside shows)	Ușile afișate închise (altfel sunt omise și se vede interiorul)
+The drawing has more than {} objects	Desenul are mai mult de {} obiecte
 The first {} of {} rows	Primele {} din {} rânduri
 The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol {} se află în afara limitei terenului
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Orbirea este evaluată la locuri presupuse: pe o grilă, așezat, privind de-a lungul ambelor axe ale încăperii

@@ -2260,6 +2260,7 @@ Strip (mm)	Decapagem (mm)
 Strip element {}	Elemento da régua de bornes {}
 Strip elements	Elementos da régua de bornes
 Strip {} already has {} spare terminals	A régua {} já tem {} bornes de reserva
+Strip {} does not use main terminals: its parts are those of the whole strip	A régua {} não usa bornes principais: suas peças são as da régua inteira
 Stripping from (mm)	Decapagem de (mm)
 Stripping to (mm)	Decapagem para (mm)
 Stroke	Curso
@@ -2368,6 +2369,7 @@ Terminal strip overview	Visão geral de réguas de bornes
 Terminal strip {}	Régua de bornes {}
 Terminal strips and PLC addresses	Réguas de bornes e endereços de CLP
 Terminal {}	Borne {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	O borne {} da régua {} tem o artigo {} da sua área: altere o artigo da área no seu borne principal
 Terminal, square (CH)	Borne, quadrado (CH)
 Termination (from)	Terminação (de)
 Termination (to)	Terminação (para)
@@ -2423,7 +2425,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	O projeto de demonstração: entradas e saídas do CLP, layout do painel com trilhos, canaletas e dispositivos de porta, chicote da porta e cabo do motor.
 The drawing has more than one symbol (block OEC_SYMBOL)	O desenho tem mais de um símbolo (bloco OEC_SYMBOL)
 The drawing has more than {} MB	O desenho tem mais de {} MB
-The drawing has more than {} objects	O desenho tem mais de {} objetos
 The drawing has more than {} points	O desenho tem mais de {} pontos
 The drawing has no closed outline	O desenho não tem contorno fechado
 The drawing of page {} cannot be read: {}	Não é possível ler o desenho da página {}: {}
@@ -3303,6 +3304,8 @@ yellow	amarelo
 {}: operations per year needed for the B10d of {}	{}: manobras por ano necessárias para o B10d de {}
 {}: part {} is not in the project parts	{}: a peça {} não está nas peças do projeto
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: a peça {} não está nas peças do projeto (Gerenciamento de peças › sincronizar)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: a peça {} do borne principal {} não tem modelo de função para os bornes {}, que ficam sem peça
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: a peça {} do borne principal {} não é conhecida, os bornes {} não têm peça
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: corrente de crista de curto-circuito {} kA no sistema de barramento {} acima da sua corrente nominal de crista admissível {} kA
 {}: pin {} is not a pin of the part {}	{}: o pino {} não é um pino da peça {}
 {}: pin {} placed {} times	{}: pino {} posicionado {} vezes
@@ -3337,7 +3340,9 @@ yellow	amarelo
 {}: terminal {} does not stand next to its block {}	{}: o borne {} não está ao lado do seu bloco {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: o borne {} já existe; um segundo símbolo nesse nível seria o mesmo borne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: o borne {} tem no arquivo do projeto um nível que não é de 1 a 9; conta como nenhum nível
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: o borne {} está no mesmo bloco que o borne {} antes dele, somente o primeiro borne de um bloco pode ser um borne principal
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: o borne {} está no bloco de um borne que não está na régua
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: o borne {} está no bloco do borne {}, mas em outra área
 {}: terminal {} uses {} levels, its part {} has {}	{}: o borne {} usa {} níveis, sua peça {} tem {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: os bornes {} estão a {} mm acima do piso, são necessários pelo menos {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: o modelo 3D de {} mede {} mm, o gabinete {} mm: não é usado, a vista 3D mostra paredes simples

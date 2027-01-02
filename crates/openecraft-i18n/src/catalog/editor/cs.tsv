@@ -95,6 +95,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	Podlaží nad nejvyšším
 A local file opens locally, a server project is opened on the project server again	Místní soubor se otevře místně, projekt ze serveru se znovu otevře na serveru projektů
 A local file or a project on the project server	Místní soubor nebo projekt na serveru projektů
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	Hlavní svorka začíná oblast svorkovnice, která sahá po další hlavní svorku: přístroj na liště, který může mít vlastní artikl
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Pohyb je to, čím obvod pohybuje: válec se vysouvá, dokud je jeho ventil zapnutý, díl se posouvá, dokud běží motor. Polohové spínače jsou aktivovány na části dráhy.
 A mounting plane is made on the machine of the sheet metal faces	Montážní rovina se vyrábí na stroji pro plechové plochy
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Montážní rovina na distančních sloupcích: klikněte ve 3D pohledu na montážní desku nebo stěnu skříně (nebo na zobrazenou plochu), tím ji umístíte před ni; pak ji přesunete tažením za úchyty
@@ -304,6 +305,8 @@ Approving needs an approver; you are \"{}\".	Schvalovat může jen schvalovatel;
 Arc	Oblouk
 Archive and version	Archiv a verze
 Archive project…	Archivovat projekt…
+Area {}	Oblast {}
+Area {} to {}	Oblast {} až {}
 Arrange	Uspořádat
 Array	Pole
 Arrow at the end	Šipka na konci
@@ -1767,6 +1770,8 @@ Macro…	Makro…
 Main earthing busbar	Hlavní uzemňovací přípojnice
 Main part of the device	Hlavní artikl zařízení
 Main working window	Hlavní pracovní okno
+Make main terminals	Změnit na hlavní svorky
+Make ordinary terminals	Změnit na běžné svorky
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Vytvářejte vlastní výkazy z formátů: objekty, filtr, skupiny, řazení a sloupce, s náhledem
 Make the selected elements of this project equal to the compared ones	Sladit vybrané prvky tohoto projektu s porovnávanými
 Maker	Výrobce
@@ -1885,7 +1890,6 @@ Moves to the top level as page {}	Přejde na nejvyšší úroveň jako stránka 
 Moves to {}	Přejde do {}
 Moves to {} as page {}	Přejde do {} jako stránka {}
 Moving	Přesouvání
-Multi-line	Vícepólové
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Vícepólové silové symboly a vodiče pro jednopólové symboly aktuální stránky na nové stránce
 Multiple copy	Vícenásobná kopie
 Multiple copy…	Vícenásobná kopie…
@@ -2368,6 +2372,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Artikl zařízení podle pozice
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Pouze součást označení stránky (=A1+CAB1&EFS/3): přístroje jej nedědí. Vypnutí odstraní jeho kódy
 Part of the profile: generic types or parts from the parts store	Artikl profilu: obecné typy nebo artikly z kmene artiklů
+Part of the strip	Artikl svorkovnice
 Part of this function	Artikl této funkce
 Part prices	Ceny artiklů
 Part selection from the parts database	Výběr artiklu z databáze artiklů
@@ -3147,7 +3152,6 @@ Simulation control	Řízení simulace
 Simulation speed	Rychlost simulace
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Simulace: kliknutím tlačítko nebo spínač ovládáte, s klávesou Shift zůstane tlačítko stisknuté
 Single step	Jednotlivý krok
-Single-line	Jednopólové
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Jednopólové symboly pro silové přístroje schématu zapojení, které je ještě nemají, na nové přehledové stránce
 Site plan, building {}	Situační plán, budova {}
 Size {} × {} mm	Velikost {} × {} mm
@@ -3489,6 +3493,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Makro přepsalo ručně změněné hodnoty: {}
 The macro {} does not hold a whole page	Makro {} neobsahuje celou stránku
 The main project is closed: nothing can be copied into it.	Hlavní projekt je zavřený: nelze do něj nic kopírovat.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	Hlavní svorky dělí svorkovnici na oblasti s vlastními artikly; bez toho je svorkovnice jeden přístroj s vlastními artikly
 The merge or update of a branch of {} needs your answer in the Project branches pane	Sloučení nebo aktualizace větve projektu {} čeká na vaši odpověď v panelu Project branches
 The messages are those of an earlier state: check the project again before exporting them	Zprávy odpovídají dřívějšímu stavu: před exportem projekt znovu zkontrolujte
 The messages of the project check go along with the request	Zprávy kontroly projektu se odešlou s požadavkem
@@ -3807,6 +3812,7 @@ Use as my default	Použít jako mé výchozí
 Use as project default	Použít jako výchozí nastavení projektu
 Use for all pages	Použít pro všechny stránky
 Use key	Použít klíč
+Use main terminals	Používat hlavní svorky
 Use schemes	Použít schémata
 Use the project's list	Použít seznam projektu
 Use the title bar of the system	Použít záhlaví systému
@@ -4328,6 +4334,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	{} na uvolněných stránkách zůstalo beze změny
 {} on {}	{} na {}
 {} on {}: {}	{} na {}: {}
+{} open templates	{} volných šablon
 {} options switched	Přepnuto {} voleb
 {} pages copied to {}	Stránky ({}) zkopírovány do {}
 {} pages copied to {}, with 1 definition it lacked	Stránky ({}) zkopírovány do {} s 1 definicí, která tam chyběla

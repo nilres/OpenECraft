@@ -95,6 +95,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	En våning ovanför den högsta
 A local file opens locally, a server project is opened on the project server again	En lokal fil öppnas lokalt, ett serverprojekt öppnas igen på projektservern
 A local file or a project on the project server	En lokal fil eller ett projekt på projektservern
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	En huvudplint inleder ett område av plintraden som sträcker sig till nästa: en apparat på skenan som kan ha en egen artikel
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	En rörelse är det som kretsen flyttar: en cylinder går ut så länge dess ventil är på, en detalj förflyttas så länge motorn går. Lägesbrytare är påverkade på en del av sträckan.
 A mounting plane is made on the machine of the sheet metal faces	Ett monteringsplan görs i maskinen för plåtytorna
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Monteringsplan på distanser: klicka på monteringsplåten eller en vägg i skåpet i 3D-vyn (eller på den visade ytan) för att placera det framför och dra sedan i greppen för att flytta det
@@ -305,6 +306,8 @@ Approving needs an approver; you are \"{}\".	Godkännande kräver en godkännare
 Arc	Båge
 Archive and version	Arkiv och version
 Archive project…	Arkivera projekt…
+Area {}	Område {}
+Area {} to {}	Område {} till {}
 Arrange	Ordna
 Array	Fält
 Arrow at the end	Pil i slutet
@@ -1768,6 +1771,8 @@ Macro…	Makro…
 Main earthing busbar	Huvudjordningsskena
 Main part of the device	Enhetens huvudartikel
 Main working window	Huvudarbetsfönster
+Make main terminals	Gör till huvudplintar
+Make ordinary terminals	Gör till vanliga plintar
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Skapa egna rapporter av format: objekten, filter, grupper, sorteringar och kolumner, med förhandsgranskning
 Make the selected elements of this project equal to the compared ones	Gör de markerade elementen i det här projektet lika med de jämförda
 Maker	Tillverkare
@@ -1886,7 +1891,6 @@ Moves to the top level as page {}	Flyttas till översta nivån som sida {}
 Moves to {}	Flyttas till {}
 Moves to {} as page {}	Flyttas till {} som sida {}
 Moving	Flytta
-Multi-line	Flerpolig
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Kraftsymboler och ledare i flerlinjeutförande för enlinjesymbolerna på den aktuella sidan, på en ny sida
 Multiple copy	Multipelkopiera
 Multiple copy…	Multipelkopiera…
@@ -2369,6 +2373,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Enhetens artikel efter position
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Endast en del av sidbeteckningen (=A1+CAB1&EFS/3): apparater ärver den inte. Att stänga av den tar bort dess koder
 Part of the profile: generic types or parts from the parts store	Profilens artikel: generiska typer eller artiklar från artikellagret
+Part of the strip	Plintradens artikel
 Part of this function	Artikel för denna funktion
 Part prices	Artikelpriser
 Part selection from the parts database	Artikelval från artikeldatabasen
@@ -3148,7 +3153,6 @@ Simulation control	Simuleringsstyrning
 Simulation speed	Simuleringshastighet
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Simulering: klicka på en tryckknapp eller en brytare för att manövrera den; med Shift förblir en tryckknapp intryckt
 Single step	Enkelsteg
-Single-line	Enlinje
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Enlinjesymboler för de kraftapparater i kretsschemat som ännu saknar sådana, på en ny översiktssida
 Site plan, building {}	Situationsplan, byggnad {}
 Size {} × {} mm	Storlek {} × {} mm
@@ -3493,6 +3497,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Makrot skrev över värden som ändrats för hand: {}
 The macro {} does not hold a whole page	Makro {} innehåller inte en hel sida
 The main project is closed: nothing can be copied into it.	Huvudprojektet är stängt: inget kan kopieras dit.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	Huvudplintarna delar plintraden i områden med egna artiklar; utan detta är plintraden en apparat med egna artiklar
 The merge or update of a branch of {} needs your answer in the Project branches pane	Sammanslagningen eller uppdateringen av en gren i {} behöver ditt svar i panelen Project branches
 The messages are those of an earlier state: check the project again before exporting them	Meddelandena gäller ett tidigare tillstånd: kontrollera projektet igen innan du exporterar dem
 The messages of the project check go along with the request	Projektkontrollens meddelanden följer med förfrågan
@@ -3811,6 +3816,7 @@ Use as my default	Använd som min standard
 Use as project default	Använd som projektstandard
 Use for all pages	Använd för alla sidor
 Use key	Använd nyckel
+Use main terminals	Använd huvudplintar
 Use schemes	Använd scheman
 Use the project's list	Använd projektets lista
 Use the title bar of the system	Använd systemets namnlist
@@ -4332,6 +4338,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	{} på frisläppta sidor lämnades oförändrade
 {} on {}	{} på {}
 {} on {}: {}	{} på {}: {}
+{} open templates	{} öppna mallar
 {} options switched	{} alternativ växlade
 {} pages copied to {}	{} sidor kopierade till {}
 {} pages copied to {}, with 1 definition it lacked	{} sidor kopierade till {}, med 1 definition som saknades

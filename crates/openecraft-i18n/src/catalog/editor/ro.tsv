@@ -95,6 +95,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	Un nivel deasupra celui mai înalt
 A local file opens locally, a server project is opened on the project server again	Un fișier local se deschide local, un proiect de pe server este redeschis pe serverul de proiecte
 A local file or a project on the project server	Un fișier local sau un proiect de pe serverul de proiecte
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	O bornă principală începe o zonă a șirului care ajunge până la următoarea: un aparat pe șină care poate avea un articol propriu
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	O mișcare este ceea ce mișcă circuitul: un cilindru avansează cât timp supapa lui este activată, o piesă se deplasează cât timp motorul merge. Limitatoarele de cursă sunt acționate pe o parte a cursei.
 A mounting plane is made on the machine of the sheet metal faces	Un plan de montaj se face pe mașina pentru fețele din tablă
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Plan de montaj pe distanțiere: faceți clic în vederea 3D pe placa de montaj sau pe un perete al dulapului (sau pe fața afișată) pentru a-l așeza în fața acesteia, apoi glisați mânerele pentru a-l muta
@@ -304,6 +305,8 @@ Approving needs an approver; you are \"{}\".	Doar un avizator poate aviza; sunte
 Arc	Arc
 Archive and version	Arhivă și versiune
 Archive project…	Arhivare proiect…
+Area {}	Zona {}
+Area {} to {}	Zona {} până la {}
 Arrange	Aranjare
 Array	Câmp
 Arrow at the end	Săgeată la sfârșit
@@ -1767,6 +1770,8 @@ Macro…	Macro…
 Main earthing busbar	Bara principală de împământare
 Main part of the device	Articolul principal al echipamentului
 Main working window	Fereastra de lucru principală
+Make main terminals	Transformă în borne principale
+Make ordinary terminals	Transformă în borne obișnuite
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Creați rapoarte proprii din formate: obiectele, filtrul, grupurile, sortările și coloanele, cu previzualizare
 Make the selected elements of this project equal to the compared ones	Face elementele selectate ale acestui proiect egale cu cele comparate
 Maker	Producător
@@ -1885,7 +1890,6 @@ Moves to the top level as page {}	Trece la nivelul superior ca pagina {}
 Moves to {}	Trece în {}
 Moves to {} as page {}	Trece în {} ca pagina {}
 Moving	Mutare
-Multi-line	Multifilar
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Simboluri de putere multifilare și conductoare pentru simbolurile monofilare ale paginii curente, pe o pagină nouă
 Multiple copy	Copiere multiplă
 Multiple copy…	Copiere multiplă…
@@ -2368,6 +2372,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Articolul echipamentului după poziție
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Doar parte din denumirea paginii (=A1+CAB1&EFS/3): dispozitivele nu îl moștenesc. Dezactivarea lui îi elimină codurile
 Part of the profile: generic types or parts from the parts store	Articolul profilului: tipuri generice sau articole din catalogul de articole
+Part of the strip	Articolul șirului
 Part of this function	Articolul acestei funcții
 Part prices	Prețurile articolelor
 Part selection from the parts database	Selecție articol din baza de date de articole
@@ -3147,7 +3152,6 @@ Simulation control	Controlul simulării
 Simulation speed	Viteza simulării
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Simulare: faceți clic pe un buton sau pe un comutator pentru a-l acționa; cu Shift, un buton rămâne apăsat
 Single step	Un singur pas
-Single-line	Monofilar
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Simboluri monofilare pentru dispozitivele de putere din schemă care nu au încă unul, pe o pagină de ansamblu nouă
 Site plan, building {}	Plan de situație, clădirea {}
 Size {} × {} mm	Dimensiune {} × {} mm
@@ -3489,6 +3493,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Macro-ul a suprascris valori modificate manual: {}
 The macro {} does not hold a whole page	Macro-ul {} nu conține o pagină întreagă
 The main project is closed: nothing can be copied into it.	Proiectul principal este închis: nu se poate copia nimic în el.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	Bornele principale împart șirul în zone cu articole proprii; fără aceasta, șirul este un singur aparat cu articole proprii
 The merge or update of a branch of {} needs your answer in the Project branches pane	Îmbinarea sau actualizarea unei ramuri din {} așteaptă răspunsul dvs. în panoul Project branches
 The messages are those of an earlier state: check the project again before exporting them	Mesajele sunt ale unei stări anterioare: verificați din nou proiectul înainte de a le exporta
 The messages of the project check go along with the request	Mesajele verificării proiectului însoțesc cererea
@@ -3806,6 +3811,7 @@ Use as my default	Folosește ca implicit al meu
 Use as project default	Utilizare ca implicit pentru proiect
 Use for all pages	Utilizare pentru toate paginile
 Use key	Folosește cheia
+Use main terminals	Folosește borne principale
 Use schemes	Folosește schemele
 Use the project's list	Folosește lista proiectului
 Use the title bar of the system	Folosește bara de titlu a sistemului
@@ -4327,6 +4333,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	{} de pe pagini aprobate au fost lăsate neschimbate
 {} on {}	{} pe {}
 {} on {}: {}	{} pe {}: {}
+{} open templates	{} șabloane libere
 {} options switched	{} opțiuni comutate
 {} pages copied to {}	{} pagini copiate în {}
 {} pages copied to {}, with 1 definition it lacked	{} pagini copiate în {}, cu 1 definiție care lipsea

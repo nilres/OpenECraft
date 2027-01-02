@@ -493,6 +493,7 @@ Mounting layout	Montážní plán
 Mounting layout {}	Montážní plán {}
 Mounting plate	Montážní deska
 Mounting rail	Montážní lišta
+Multi-line	Vícepólové
 NC contact	Rozpínací kontakt
 NO contact	Spínací kontakt
 Name	Název
@@ -682,7 +683,7 @@ Part picture	Obrázek artiklu
 Part {}	Artikl {}
 Partition	Přepážka
 Parts	Artikly
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikly (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikly (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Vyhovuje
 Password	Heslo
 Phase sequence	Sled fází
@@ -903,6 +904,7 @@ Signed in with Cloudflare Access	Přihlášeno přes Cloudflare Access
 Signed out	Odhlášeno
 Signing in…	Přihlašování…
 Simulation	Simulace
+Single-line	Jednopólové
 Single-line / multi-line	Jednopólové / vícepólové
 Single-line diagram	Jednopólové schéma
 Site	Pozemek
@@ -976,6 +978,7 @@ The changes are listed as files only: {}	Změny jsou uvedeny jen jako soubory: {
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Příkazy v jejich pořadí: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopie dostanou číslo následující po nejvyšším v jejich struktuře nebo sekci
 The doors shown closed (otherwise they are left out and the inside shows)	Dveře zobrazené zavřené (jinak jsou vynechány a je vidět vnitřek)
+The drawing has more than {} objects	Výkres má více než {} objektů
 The first {} of {} rows	Prvních {} z {} řádků
 The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Oslnění se hodnotí na předpokládaných místech k sezení: v mřížce, vsedě, s pohledem podél obou os místnosti

@@ -2275,6 +2275,7 @@ Strip (mm)	Odizolowanie (mm)
 Strip element {}	Element listwy zaciskowej {}
 Strip elements	Elementy listwy zaciskowej
 Strip {} already has {} spare terminals	Listwa {} ma już {} zacisków rezerwowych
+Strip {} does not use main terminals: its parts are those of the whole strip	Listwa {} nie używa zacisków głównych: jej artykuły to artykuły całej listwy
 Stripping from (mm)	Odizolowanie od (mm)
 Stripping to (mm)	Odizolowanie do (mm)
 Stroke	Skok
@@ -2384,6 +2385,7 @@ Terminal strip overview	Przegląd listew zaciskowych
 Terminal strip {}	Listwa zaciskowa {}
 Terminal strips and PLC addresses	Listwy zaciskowe i adresy PLC
 Terminal {}	Zacisk {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Zacisk {} listwy {} ma artykuł {} swojego obszaru: zmień artykuł obszaru przy jego zacisku głównym
 Terminal, square (CH)	Zacisk, kwadratowy (CH)
 Termination (from)	Zakończenie (od)
 Termination (to)	Zakończenie (do)
@@ -2438,7 +2440,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Projekt demonstracyjny: wejścia i wyjścia PLC, rozmieszczenie w obudowie z szynami, korytkami i urządzeniami na drzwiach, wiązka drzwiowa i kabel silnika.
 The drawing has more than one symbol (block OEC_SYMBOL)	Rysunek ma więcej niż jeden symbol (blok OEC_SYMBOL)
 The drawing has more than {} MB	Rysunek ma więcej niż {} MB
-The drawing has more than {} objects	Rysunek ma więcej niż {} obiektów
 The drawing has more than {} points	Rysunek ma więcej niż {} punktów
 The drawing has no closed outline	Rysunek nie ma zamkniętego obrysu
 The drawing of page {} cannot be read: {}	Nie można odczytać rysunku strony {}: {}
@@ -3325,6 +3326,8 @@ yellow	żółty
 {}: operations per year needed for the B10d of {}	{}: wymagana liczba cykli łączeniowych na rok dla B10d {}
 {}: part {} is not in the project parts	{}: artykułu {} nie ma wśród artykułów projektu
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: artykułu {} nie ma wśród artykułów projektu (Zarządzanie artykułami › synchronizuj)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: artykuł {} zacisku głównego {} nie ma szablonu funkcji dla zacisków {}, nie mają one artykułu
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: artykuł {} zacisku głównego {} nie jest znany, zaciski {} nie mają artykułu
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: prąd udarowy zwarciowy {} kA na systemie szyn zbiorczych {} powyżej jego znamionowego prądu szczytowego wytrzymywanego {} kA
 {}: pin {} is not a pin of the part {}	{}: pin {} nie jest pinem części {}
 {}: pin {} placed {} times	{}: pin {} umieszczony {} razy
@@ -3359,7 +3362,9 @@ yellow	żółty
 {}: terminal {} does not stand next to its block {}	{}: zacisk {} nie stoi obok swojego bloku {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: zacisk {} już istnieje; drugi symbol na tym piętrze byłby tym samym zaciskiem
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: zacisk {} ma w pliku projektu piętro spoza 1 do 9; liczy się jako brak piętra
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: zacisk {} stoi na jednym bloku z poprzedzającym go zaciskiem {}, tylko pierwszy zacisk bloku może być zaciskiem głównym
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: zacisk {} stoi na bloku zacisku, którego nie ma na listwie
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: zacisk {} stoi na bloku zacisku {}, ale w innym obszarze
 {}: terminal {} uses {} levels, its part {} has {}	{}: zacisk {} wykorzystuje {} pięter, jego artykuł {} ma {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: zaciski {} znajdują się {} mm nad podłogą, wymagane co najmniej {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: model 3D {} ma {} mm, obudowa {} mm: nie jest używany, widok 3D pokazuje proste ściany

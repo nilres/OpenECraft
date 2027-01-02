@@ -497,6 +497,7 @@ Mounting layout	Plan montażu
 Mounting layout {}	Plan montażu {}
 Mounting plate	Płyta montażowa
 Mounting rail	Szyna montażowa
+Multi-line	Wielokreskowy
 NC contact	Styk rozwierny
 NO contact	Styk zwierny
 Name	Nazwa
@@ -686,7 +687,7 @@ Part picture	Obraz artykułu
 Part {}	Artykuł {}
 Partition	Przegroda
 Parts	Artykuły
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artykuły (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artykuły (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Pozytywny
 Password	Hasło
 Phase sequence	Kolejność faz
@@ -907,6 +908,7 @@ Signed in with Cloudflare Access	Zalogowano przez Cloudflare Access
 Signed out	Wylogowano
 Signing in…	Logowanie…
 Simulation	Symulacja
+Single-line	Jednokreskowy
 Single-line / multi-line	Jednokreskowy / wielokreskowy
 Single-line diagram	Schemat jednokreskowy
 Site	Działka
@@ -980,6 +982,7 @@ The changes are listed as files only: {}	Zmiany są wymienione tylko jako pliki:
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Polecenia w kolejności: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopie otrzymują numer następny po najwyższym w swojej strukturze lub sekcji
 The doors shown closed (otherwise they are left out and the inside shows)	Drzwi pokazane jako zamknięte (w przeciwnym razie są pomijane i widać wnętrze)
+The drawing has more than {} objects	Rysunek ma więcej niż {} obiektów
 The first {} of {} rows	Pierwsze {} z {} wierszy
 The freestanding PV array {} stands outside the plot boundary	Naziemne pole PV {} stoi poza granicą działki
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Olśnienie jest oceniane na przyjętych miejscach siedzących: w siatce, na siedząco, patrząc wzdłuż obu osi pomieszczenia

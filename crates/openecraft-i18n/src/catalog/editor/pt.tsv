@@ -95,6 +95,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	Um piso acima do mais alto
 A local file opens locally, a server project is opened on the project server again	Um arquivo local abre localmente, um projeto do servidor é reaberto no servidor de projetos
 A local file or a project on the project server	Um arquivo local ou um projeto no servidor de projetos
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	Um borne principal inicia uma área da régua que vai até o próximo: um dispositivo no trilho que pode ter uma peça própria
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Um movimento é o que o circuito move: um cilindro avança enquanto sua válvula está ativada, uma peça se desloca enquanto o motor gira. As chaves de posição são acionadas em uma parte do curso.
 A mounting plane is made on the machine of the sheet metal faces	Um plano de montagem é feito na máquina das faces de chapa
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Plano de montagem sobre espaçadores: clique na placa de montagem ou numa parede do armário na vista 3D (ou na face mostrada) para colocá-lo à frente e depois arraste as alças para movê-lo
@@ -304,6 +305,8 @@ Approving needs an approver; you are \"{}\".	A aprovação requer um aprovador; 
 Arc	Arco
 Archive and version	Arquivo compactado e versão
 Archive project…	Arquivar projeto…
+Area {}	Área {}
+Area {} to {}	Área {} a {}
 Arrange	Organizar
 Array	Arranjo
 Arrow at the end	Seta no fim
@@ -1767,6 +1770,8 @@ Macro…	Macro…
 Main earthing busbar	Barramento de equipotencialização principal
 Main part of the device	Peça principal do equipamento
 Main working window	Janela de trabalho principal
+Make main terminals	Tornar bornes principais
+Make ordinary terminals	Tornar bornes comuns
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Criar relatórios próprios a partir de formatos: os objetos, filtro, grupos, ordenações e colunas, com pré-visualização
 Make the selected elements of this project equal to the compared ones	Igualar os elementos selecionados deste projeto aos comparados
 Maker	Fabricante
@@ -1885,7 +1890,6 @@ Moves to the top level as page {}	Vai para o nível superior como página {}
 Moves to {}	Passa para {}
 Moves to {} as page {}	Vai para {} como página {}
 Moving	Mover
-Multi-line	Multifilar
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Símbolos de potência multifilares e condutores para os símbolos unifilares da página atual, em uma nova página
 Multiple copy	Cópia múltipla
 Multiple copy…	Cópia múltipla…
@@ -2368,6 +2372,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Peça do equipamento pela posição
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Somente parte da designação da página (=A1+CAB1&EFS/3): os dispositivos não o herdam. Desativá-lo remove seus códigos
 Part of the profile: generic types or parts from the parts store	Peça do perfil: tipos genéricos ou peças do cadastro de peças
+Part of the strip	Peça da régua
 Part of this function	Peça desta função
 Part prices	Preços dos artigos
 Part selection from the parts database	Seleção de peças do banco de dados de peças
@@ -3147,7 +3152,6 @@ Simulation control	Controle da simulação
 Simulation speed	Velocidade da simulação
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Simulação: clique em um botão ou em uma chave para acioná-lo; com Shift, um botão permanece pressionado
 Single step	Passo único
-Single-line	Unifilar
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Símbolos unifilares para os dispositivos de potência do esquema elétrico que ainda não têm nenhum, em uma nova página de visão geral
 Site plan, building {}	Planta de situação, edifício {}
 Size {} × {} mm	Tamanho {} × {} mm
@@ -3489,6 +3493,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	A macro sobrescreveu valores alterados manualmente: {}
 The macro {} does not hold a whole page	A macro {} não contém uma página inteira
 The main project is closed: nothing can be copied into it.	O projeto principal está fechado: nada pode ser copiado para ele.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	Os bornes principais dividem a régua em áreas com peças próprias; sem isso, a régua é um único dispositivo com suas próprias peças
 The merge or update of a branch of {} needs your answer in the Project branches pane	A mesclagem ou atualização de uma ramificação de {} precisa da sua resposta no painel Project branches
 The messages are those of an earlier state: check the project again before exporting them	As mensagens são de um estado anterior: verifique o projeto novamente antes de exportá-las
 The messages of the project check go along with the request	As mensagens da verificação do projeto acompanham a solicitação
@@ -3807,6 +3812,7 @@ Use as my default	Usar como meu padrão
 Use as project default	Usar como padrão do projeto
 Use for all pages	Usar para todas as páginas
 Use key	Usar chave
+Use main terminals	Usar bornes principais
 Use schemes	Usar esquemas
 Use the project's list	Usar a lista do projeto
 Use the title bar of the system	Usar a barra de título do sistema
@@ -4328,6 +4334,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	{} em páginas liberadas foram mantidas como estão
 {} on {}	{} em {}
 {} on {}: {}	{} em {}: {}
+{} open templates	{} modelos livres
 {} options switched	{} opções comutadas
 {} pages copied to {}	{} páginas copiadas para {}
 {} pages copied to {}, with 1 definition it lacked	{} páginas copiadas para {}, com 1 definição que faltava

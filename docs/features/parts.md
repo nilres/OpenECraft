@@ -462,12 +462,31 @@ Commands: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`;
   [panel layout](panel-layout.md#restricted-areas)). The macro, the EPLAN project
   (`.zw1`), the STEP file and the PDF documents are stored as attachments.
 - **ZIP archives** as manufacturers offer them for download: without a bill of materials
-  an archive is read by the files in it. All its EDZ files, EPLAN parts XML (of a single
-  part with the macros and pictures beside it), BMEcat, CSV and JSON files are imported at
+  an archive is read by the files in it. All its EDZ files, EPLAN parts XML (with the
+  macros, pictures and data sheets beside it), BMEcat, CSV and JSON files are imported at
   once, their parts merged into the known ones as below; of a part in several of the files
   the first is taken, in this order. An archive with only EPLAN macros is no part: the
   message names them. It may have 10,000 files and unpack to 1 GB, the EDZ files in it
-  included; ZIP archives inside it are not opened.
+  included; ZIP archives inside it are opened in CAD packages alone.
+- **Asset Administration Shells** (`.aasx`, IEC 63278; metamodel 2.0 and 3.0, XML and
+  JSON): the nameplate gives manufacturer, order number, type and designation, every
+  other value becomes a line of the technical data (`Input/Voltage: 18 … 30`), named
+  parts the accessories. Documents, drawings and models in the package are stored as
+  attachments, web addresses as links; a DXF drawing gives the front view, the only
+  STEP model the 3D model.
+- **DXF packages of the EPLAN Data Portal** (ZIP with `commercialdata.csv` and the
+  macros as drawings): the commercial data give the parts; a multi-line drawing becomes
+  a symbol with its connection points for each of its black boxes, and the function
+  template of the part; single-line and overview drawings become symbols without
+  connection points in the netlist, the panel layout the front view and the size.
+- **Packages of WSCAD Universe** (`.wspak`, also several in a ZIP archive): the part
+  with its data and connection points, and its symbol, which can be placed in any
+  project. What a package has without a counterpart in the part is reported.
+- **CAD packages** (ZIP of manufacturers and CAD portals with `<number>_front.dxf`,
+  `<number>_left.dxf`, …, a STEP model or an EDZ file, also in ZIP archives of their
+  own): the views give size and front view, those of an enclosure with
+  `CAD_MPL_…_front.dxf` also `Mounting size`. A size that differs from the one the
+  drawing states is left open. What a package leaves unclear is reported, not guessed.
 - **A part already known:** an EDZ file, an EPLAN parts XML or an enclosure package
   whose part is already in the parts database, on the parts server or in a catalog
   shipped with OpenECraft is merged into that part instead of replacing it (the editor,

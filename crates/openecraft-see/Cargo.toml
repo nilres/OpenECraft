@@ -1,0 +1,13 @@
+[package]
+name = "openecraft-see"
+version.workspace = true
+edition = "2021"
+description = "SEE Electrical project import for openecraft-core: the tables of an .sep file and the drawings of its pages"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+base64 = { workspace = true }
+openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-import = { path = "../openecraft-import" }
+serde_json = { workspace = true }

@@ -95,6 +95,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	Поверх над найвищим
 A local file opens locally, a server project is opened on the project server again	Локальний файл відкривається локально, проєкт сервера знову відкривається на сервері проєктів
 A local file or a project on the project server	Локальний файл або проєкт на сервері проєктів
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	Головна клема починає область колодки, яка сягає наступної головної клеми: апарат на рейці, що може мати власний виріб
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Рух — це те, що переміщує схема: циліндр висувається, поки ввімкнено його клапан, деталь переміщується, поки працює двигун. Кінцеві вимикачі задіяно на частині шляху.
 A mounting plane is made on the machine of the sheet metal faces	Монтажна площина виготовляється на верстаті для граней з листового металу
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Монтажна площина на стійках: клацніть у 3D-вигляді по монтажній панелі або стінці шафи (або по показаній поверхні), щоб розмістити її перед нею, потім перетягніть маркери, щоб перемістити
@@ -304,6 +305,8 @@ Approving needs an approver; you are \"{}\".	Погоджувати може л�
 Arc	Дуга
 Archive and version	Архів і версія
 Archive project…	Архівувати проєкт…
+Area {}	Область {}
+Area {} to {}	Область від {} до {}
 Arrange	Розташувати
 Array	Поле
 Arrow at the end	Стрілка в кінці
@@ -1766,6 +1769,8 @@ Macro…	Макрос…
 Main earthing busbar	Головна заземлювальна шина
 Main part of the device	Основний виріб пристрою
 Main working window	Головне робоче вікно
+Make main terminals	Зробити головними клемами
+Make ordinary terminals	Зробити звичайними клемами
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Створюйте власні звіти з форматів: об'єкти, фільтр, групи, сортування та стовпці, з попереднім переглядом
 Make the selected elements of this project equal to the compared ones	Зробити вибрані елементи цього проєкту такими самими, як порівнювані
 Maker	Виробник
@@ -1884,7 +1889,6 @@ Moves to the top level as page {}	Переходить на верхній рі�
 Moves to {}	Переходить до {}
 Moves to {} as page {}	Переходить до {} як сторінка {}
 Moving	Переміщення
-Multi-line	Багатолінійна
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Багатолінійні силові символи та провідники для однолінійних символів поточної сторінки на новій сторінці
 Multiple copy	Багаторазове копіювання
 Multiple copy…	Багаторазове копіювання…
@@ -2367,6 +2371,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Виріб пристрою за позицією
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Лише частина позначення сторінки (=A1+CAB1&EFS/3): пристрої його не успадковують. Вимкнення видаляє його коди
 Part of the profile: generic types or parts from the parts store	Вироби профілю: загальні типи або вироби з довідника виробів
+Part of the strip	Виріб колодки
 Part of this function	Виріб цієї функції
 Part prices	Ціни виробів
 Part selection from the parts database	Вибір виробу з бази даних виробів
@@ -3146,7 +3151,6 @@ Simulation control	Керування симуляцією
 Simulation speed	Швидкість симуляції
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Симуляція: клацніть кнопку або вимикач, щоб привести в дію; із Shift кнопка залишається натиснутою
 Single step	Один крок
-Single-line	Однолінійна
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Однолінійні символи для силових пристроїв схеми, які їх ще не мають, на новій оглядовій сторінці
 Site plan, building {}	Ситуаційний план, будівля {}
 Size {} × {} mm	Розмір {} × {} мм
@@ -3488,6 +3492,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Макрос перезаписав значення, змінені вручну: {}
 The macro {} does not hold a whole page	Макрос {} не містить усієї сторінки
 The main project is closed: nothing can be copied into it.	Основний проєкт закрито: до нього нічого не можна скопіювати.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	Головні клеми ділять колодку на області з власними виробами; без цього колодка — один апарат зі своїми виробами
 The merge or update of a branch of {} needs your answer in the Project branches pane	Злиття або оновлення гілки проєкту {} потребує вашої відповіді на панелі Project branches
 The messages are those of an earlier state: check the project again before exporting them	Повідомлення стосуються попереднього стану: перед експортом перевірте проєкт знову
 The messages of the project check go along with the request	Повідомлення перевірки проєкту додаються до запиту
@@ -3806,6 +3811,7 @@ Use as my default	Використати як моє типове значенн
 Use as project default	Використовувати як стандарт проєкту
 Use for all pages	Використовувати для всіх сторінок
 Use key	Використати ключ
+Use main terminals	Використовувати головні клеми
 Use schemes	Використати схеми
 Use the project's list	Використати список проєкту
 Use the title bar of the system	Використовувати заголовок вікна системи
@@ -4327,6 +4333,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	На затверджених сторінках залишено без змін: {}
 {} on {}	{} на {}
 {} on {}: {}	{} на {}: {}
+{} open templates	Вільних шаблонів: {}
 {} options switched	Перемкнуто опцій: {}
 {} pages copied to {}	Сторінки ({}) скопійовано до {}
 {} pages copied to {}, with 1 definition it lacked	Сторінки ({}) скопійовано до {} разом з 1 визначенням, якого там не було

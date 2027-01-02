@@ -2255,6 +2255,7 @@ Strip (mm)	Зачищення (мм)
 Strip element {}	Елемент клемної колодки {}
 Strip elements	Елементи клемної колодки
 Strip {} already has {} spare terminals	Клемна колодка {} вже має {} резервних клем
+Strip {} does not use main terminals: its parts are those of the whole strip	Колодка {} не використовує головні клеми: її вироби — це вироби всієї колодки
 Stripping from (mm)	Зачищення від (мм)
 Stripping to (mm)	Зачищення до (мм)
 Stroke	Хід
@@ -2363,6 +2364,7 @@ Terminal strip overview	Огляд клемних колодок
 Terminal strip {}	Клемна колодка {}
 Terminal strips and PLC addresses	Клемні колодки та адреси ПЛК
 Terminal {}	Клема {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Клема {} клемника {} має виріб {} своєї області: змініть виріб області біля її головної клеми
 Terminal, square (CH)	Клема, квадратна (CH)
 Termination (from)	Оконцювання (від)
 Termination (to)	Оконцювання (до)
@@ -2415,7 +2417,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстраційний проєкт: входи та виходи ПЛК, компонування шафи з рейками, кабель-каналами та пристроями на дверях, джгут дверей і кабель двигуна.
 The drawing has more than one symbol (block OEC_SYMBOL)	У кресленні більше одного символу (блок OEC_SYMBOL)
 The drawing has more than {} MB	Креслення більше за {} МБ
-The drawing has more than {} objects	У кресленні понад {} об'єктів
 The drawing has more than {} points	Креслення має понад {} точок
 The drawing has no closed outline	Креслення не має замкненого контуру
 The drawing of page {} cannot be read: {}	Не вдається прочитати креслення сторінки {}: {}
@@ -3292,6 +3293,8 @@ yellow	жовтий
 {}: operations per year needed for the B10d of {}	{}: для B10d {} потрібна кількість циклів комутації на рік
 {}: part {} is not in the project parts	{}: виробу {} немає серед виробів проєкту
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: виробу {} немає у виробах проєкту (Керування виробами › синхронізувати)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: виріб {} головної клеми {} не має шаблону функції для клем {}, вони не мають виробу
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: виріб {} головної клеми {} невідомий, клеми {} не мають виробу
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: ударний струм короткого замикання {} kA на системі збірних шин {} вище її номінального пікового витримуваного струму {} kA
 {}: pin {} is not a pin of the part {}	{}: контакт {} не є контактом виробу {}
 {}: pin {} placed {} times	{}: штир {} розміщено {} раз(и)
@@ -3326,7 +3329,9 @@ yellow	жовтий
 {}: terminal {} does not stand next to its block {}	{}: клема {} стоїть не поруч зі своїм блоком {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клема {} уже є; другий символ на цьому ярусі був би тією самою клемою
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеми {} у файлі проєкту ярус не від 1 до 9; він вважається відсутнім
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: клема {} стоїть на одному блоці з клемою {} перед нею, головною клемою може бути лише перша клема блока
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: клема {} стоїть на блоці клеми, якої немає на колодці
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: клема {} стоїть на блоці клеми {}, але в іншій області
 {}: terminal {} uses {} levels, its part {} has {}	{}: клема {} використовує ярусів: {}, її виріб {} має {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: клеми {} розташовано на {} мм над підлогою, потрібно щонайменше {} мм
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-модель {} має розмір {} мм, корпус {} мм: вона не використовується, 3D-вигляд показує прості стінки

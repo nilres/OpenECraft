@@ -2566,6 +2566,13 @@ pub struct SymbolInst {
     /// leaves the blocks as they are ([`terminal_blocks`], roadmap 2.21).
     #[serde(skip_serializing_if = "stored_default")]
     pub block: u64,
+    /// Terminals: a main terminal, which begins an area of its strip that reaches to the next one (roadmap F08.5,
+    /// `strips::areas`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub area_start: bool,
+    /// Main terminals: number of the part of their area; empty: the parts of the strip.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub area_part: String,
     /// The function template of its device's parts it was paired with: its place in the
     /// templates of the parts, from 1; 0 is none ([`crate::parts::pair_templates`], roadmap 2.22).
     #[serde(skip_serializing_if = "is_zero")]
@@ -2888,6 +2895,8 @@ impl Default for SymbolInst {
             level: None,
             sort_key: String::new(),
             block: 0,
+            area_start: false,
+            area_part: String::new(),
             template: 0,
             shield: 0,
             props: Vec::new(),
@@ -3533,6 +3542,10 @@ pub struct StripData {
     /// The lower side of the terminals is the external one in the reports instead of the upper side.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub external_below: bool,
+    /// The strip is one device: its main terminals ([`SymbolInst::area_start`]) begin no areas, and the parts are those of
+    /// the strip alone.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub no_main_terminals: bool,
     /// The reports the strip is left out of.
     #[serde(skip_serializing_if = "std::collections::BTreeSet::is_empty")]
     pub left_out: std::collections::BTreeSet<StripReport>,

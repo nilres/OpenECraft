@@ -586,6 +586,7 @@ Mounting layout	Montageplan	Implantation	Distribución de montaje
 Mounting layout {}	Montageplan {}	Implantation {}	Distribución de montaje {}
 Mounting plate	Montageplatte	Plaque de montage	Placa de montaje
 Mounting rail	Tragschiene	Rail de montage	Carril de montaje
+Multi-line	Mehrpolig	Multifilaire	Multifilar
 NC contact	Öffner	Contact NF	Contacto NC
 NO contact	Schließer	Contact NO	Contacto NA
 Name	Name	Nom	Nombre
@@ -812,7 +813,7 @@ Part quantity exceeds the supported range	Die Bauteilmenge überschreitet den un
 Part {}	Artikel {}	Article {}	Artículo {}
 Partition	Trennwand	Séparation	Pared de separación
 Parts	Artikel	Articles	Artículos
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikel (CSV, JSON, BMEcat, EPLAN-XML, EDZ, ZIP)	Articles (CSV, JSON, BMEcat, XML EPLAN, EDZ, ZIP)	Artículos (CSV, JSON, BMEcat, XML de EPLAN, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikel (CSV, JSON, BMEcat, EPLAN-XML, EDZ, AASX, ZIP)	Articles (CSV, JSON, BMEcat, XML EPLAN, EDZ, AASX, ZIP)	Artículos (CSV, JSON, BMEcat, XML de EPLAN, EDZ, AASX, ZIP)
 Parts of the project as saved filters, which exports and reports can be limited to	Teile des Projekts als gespeicherte Filter, auf die sich Exporte und Berichte beschränken lassen	Parties du projet sous forme de filtres enregistrés, auxquelles les exports et les rapports peuvent être limités	Partes del proyecto como filtros guardados, a las que se pueden limitar las exportaciones y los informes
 Passed	Bestanden	Conforme	Aprobado
 Password	Passwort	Mot de passe	Contraseña
@@ -1060,6 +1061,7 @@ Signed in with Cloudflare Access	Mit Cloudflare Access angemeldet	Connecté avec
 Signed out	Abgemeldet	Déconnecté	Sesión cerrada
 Signing in…	Anmeldung…	Connexion…	Iniciando sesión…
 Simulation	Simulation	Simulation	Simulación
+Single-line	Einpolig	Unifilaire	Unifilar
 Single-line / multi-line	Einpolig / allpolig	Unifilaire / multifilaire	Unifilar / multifilar
 Single-line diagram	Übersichtsschaltplan	Schéma unifilaire	Esquema unifilar
 Site	Grundstück	Terrain	Parcela
@@ -1143,6 +1145,7 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	Die Kopien erhalten die nächste Nummer nach der höchsten ihrer Struktur oder ihres Abschnitts	Les copies reçoivent le numéro suivant le plus élevé de leur structure ou de leur section	Las copias reciben el número siguiente al más alto de su estructura o sección
 The door and its devices dashed over the mounting plate	Die Tür und ihre Betriebsmittel gestrichelt über der Montageplatte	La porte et ses appareils en tirets sur la plaque de montage	La puerta y sus aparatos en trazos sobre la placa de montaje
 The doors shown closed (otherwise they are left out and the inside shows)	Die Türen geschlossen gezeigt (sonst werden sie weggelassen und das Innere ist zu sehen)	Les portes montrées fermées (sinon elles sont omises et l'intérieur est visible)	Las puertas mostradas cerradas (si no, se omiten y se ve el interior)
+The drawing has more than {} objects	Die Zeichnung hat mehr als {} Objekte	Le dessin a plus de {} objets	El dibujo tiene más de {} objetos
 The first {} of {} rows	Die ersten {} von {} Zeilen	Les {} premières lignes sur {}	Las primeras {} de {} filas
 The freestanding PV array {} stands outside the plot boundary	Die Freiflächenanlage {} steht außerhalb der Grundstücksgrenze	Le champ au sol {} se trouve hors de la limite du terrain	El campo sobre suelo {} está fuera del límite de la parcela
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Die Blendung wird an angenommenen Sitzplätzen bewertet: in einem Raster, sitzend, mit Blick entlang beider Achsen des Raums	L'éblouissement est évalué à des places supposées : sur une grille, assis, regardant le long des deux axes de la salle	El deslumbramiento se evalúa en asientos supuestos: sobre una retícula, sentado, mirando a lo largo de ambos ejes de la sala

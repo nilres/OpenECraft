@@ -485,6 +485,7 @@ Mounting layout	장착 레이아웃
 Mounting layout {}	장착 레이아웃 {}
 Mounting plate	장착 플레이트
 Mounting rail	장착 레일
+Multi-line	다선
 NC contact	b접점
 NO contact	a접점
 Name	이름
@@ -673,7 +674,7 @@ Part picture	부품 이미지
 Part {}	부품 {}
 Partition	격벽
 Parts	부품
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	부품(CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	부품(CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	합격
 Password	암호
 Phase sequence	상순
@@ -892,6 +893,7 @@ Signed in with Cloudflare Access	Cloudflare Access(으)로 로그인했습니다
 Signed out	로그아웃됨
 Signing in…	로그인 중…
 Simulation	시뮬레이션
+Single-line	단선
 Single-line / multi-line	단선 / 복선
 Single-line diagram	단선도
 Site	부지

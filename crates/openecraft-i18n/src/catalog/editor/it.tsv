@@ -95,6 +95,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	Un piano sopra il più alto
 A local file opens locally, a server project is opened on the project server again	Un file locale si apre in locale, un progetto del server viene riaperto sul server dei progetti
 A local file or a project on the project server	Un file locale o un progetto sul server dei progetti
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	Un morsetto principale inizia un’area della morsettiera che arriva fino al successivo: un apparecchio sulla guida che può avere un proprio articolo
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Un movimento è ciò che il circuito muove: un cilindro esce finché la sua valvola è attivata, un pezzo avanza finché il motore gira. Gli interruttori di posizione sono azionati su una parte della corsa.
 A mounting plane is made on the machine of the sheet metal faces	Un piano di montaggio si fa sulla macchina delle facce in lamiera
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Piano di montaggio su distanziali: fare clic sulla piastra di montaggio o su una parete dell'armadio nella vista 3D (o sulla faccia mostrata) per posizionarlo davanti, quindi trascinare le maniglie per spostarlo
@@ -305,6 +306,8 @@ Approving needs an approver; you are \"{}\".	Solo un approvatore può approvare;
 Arc	Arco
 Archive and version	Archivio e versione
 Archive project…	Archivia progetto…
+Area {}	Area {}
+Area {} to {}	Area da {} a {}
 Arrange	Disponi
 Array	Campo
 Arrow at the end	Freccia alla fine
@@ -1768,6 +1771,8 @@ Macro…	Macro…
 Main earthing busbar	Collettore principale di terra
 Main part of the device	Articolo principale del dispositivo
 Main working window	Finestra di lavoro principale
+Make main terminals	Rendi morsetti principali
+Make ordinary terminals	Rendi morsetti ordinari
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Crea report personalizzati da formati: oggetti, filtro, gruppi, ordinamenti e colonne, con anteprima
 Make the selected elements of this project equal to the compared ones	Rendi gli elementi selezionati di questo progetto uguali a quelli confrontati
 Maker	Produttore
@@ -1886,7 +1891,6 @@ Moves to the top level as page {}	Passa al livello superiore come pagina {}
 Moves to {}	Passa a {}
 Moves to {} as page {}	Passa in {} come pagina {}
 Moving	Spostamento
-Multi-line	Multifilare
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Simboli di potenza e conduttori multifilari per i simboli unifilari della pagina corrente, su una nuova pagina
 Multiple copy	Copia multipla
 Multiple copy…	Copia multipla…
@@ -2369,6 +2373,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Articolo del dispositivo per posizione
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Solo parte della designazione della pagina (=A1+CAB1&EFS/3): i dispositivi non lo ereditano. Disattivarlo rimuove i suoi codici
 Part of the profile: generic types or parts from the parts store	Articolo del profilo: tipi generici o articoli dell'archivio articoli
+Part of the strip	Articolo della morsettiera
 Part of this function	Articolo di questa funzione
 Part prices	Prezzi degli articoli
 Part selection from the parts database	Selezione articoli dal database articoli
@@ -3148,7 +3153,6 @@ Simulation control	Controllo della simulazione
 Simulation speed	Velocità della simulazione
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Simulazione: fai clic su un pulsante o un interruttore per azionarlo; con Maiusc un pulsante resta premuto
 Single step	Passo singolo
-Single-line	Unifilare
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Simboli unifilari per i dispositivi di potenza dello schema che non ne hanno ancora, su una nuova pagina panoramica
 Site plan, building {}	Planimetria, edificio {}
 Size {} × {} mm	Dimensioni {} × {} mm
@@ -3493,6 +3497,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	La macro ha sovrascritto valori modificati a mano: {}
 The macro {} does not hold a whole page	La macro {} non contiene una pagina intera
 The main project is closed: nothing can be copied into it.	Il progetto principale è chiuso: non è possibile copiarvi nulla.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	I morsetti principali dividono la morsettiera in aree con articoli propri; senza di essi la morsettiera è un unico apparecchio con i propri articoli
 The merge or update of a branch of {} needs your answer in the Project branches pane	L'unione o l'aggiornamento di un ramo di {} richiede una risposta nel riquadro Project branches
 The messages are those of an earlier state: check the project again before exporting them	I messaggi sono quelli di uno stato precedente: verifica di nuovo il progetto prima di esportarli
 The messages of the project check go along with the request	I messaggi della verifica del progetto accompagnano la richiesta
@@ -3811,6 +3816,7 @@ Use as my default	Usa come mio predefinito
 Use as project default	Usa come predefinito del progetto
 Use for all pages	Usa per tutte le pagine
 Use key	Usa chiave
+Use main terminals	Usa morsetti principali
 Use schemes	Usa schemi
 Use the project's list	Usa l'elenco del progetto
 Use the title bar of the system	Usa la barra del titolo del sistema
@@ -4332,6 +4338,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	{} su pagine rilasciate sono stati lasciati invariati
 {} on {}	{} su {}
 {} on {}: {}	{} su {}: {}
+{} open templates	{} modelli liberi
 {} options switched	{} opzioni commutate
 {} pages copied to {}	{} pagine copiate in {}
 {} pages copied to {}, with 1 definition it lacked	{} pagine copiate in {}, con 1 definizione che gli mancava
