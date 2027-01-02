@@ -49,6 +49,8 @@ pub enum Step {
     NewConnDef(usize, u64),
     /// The cable definition at page row and id takes the cable (a tag), and its crossed wires get cores of it.
     PickCable(usize, u64, String),
+    /// The cable (a tag) gets the cores typed.
+    Cores(String, String),
     /// The cores of the cable of the definition at page row and id are numbered after its wires and assigned.
     NumberCores(usize, u64),
     /// The crossed wires of the cable definition at page row and id get cores.
@@ -60,12 +62,17 @@ pub enum Step {
     /// Interruption points made incoming or outgoing in a chain (`Incoming`, `Outgoing`), or with an empty value taken
     /// from their arrows again (page row, symbol rows and ids).
     InterruptionDirection(usize, Vec<(usize, u64)>, String),
+    /// The connection of the wire `line` takes the data of `connection` ([`openecraft_core::conndef::place`]) at the share
+    /// `t` of the wire.
+    UseConnection { connection: u64, page: usize, line: u64, t: f32 },
     /// Interruption points made the source of a star or not (page row, symbol rows and ids).
     StarSource(usize, Vec<(usize, u64)>, bool),
     /// What the interruption points of the whole project refer to.
     InterruptionMode(InterruptionMode),
     /// Interruption points given one name (page row, symbol rows and ids).
     InterruptionName(usize, Vec<(usize, u64)>, String),
+    /// A command and its arguments: how a net is wired ([`super::wiring_order`]), its points joined in one.
+    Run(&'static str, serde_json::Value),
     /// The placement scheme (ID or name) placed again at the symbol with the id.
     ApplyScheme(u64, String),
     /// The properties placed at the symbol with the id saved as a scheme of the name.
@@ -325,6 +332,13 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             })?;
             Ok(assignment(&session.prj, page, id))
         }
+        Step::Cores(cable, text) => {
+            edit_copy(session, "set_cable", |prj| {
+                let index = prj.cables.iter().position(|c| c.tag == cable).ok_or_else(|| tr_fmt!("No cable {}", cable))?;
+                cabledef::set_cores(prj, index, &text).map(|_| ())
+            })?;
+            Ok(Done::Nothing)
+        }
         Step::NumberCores(page, id) => {
             edit_copy(session, "number_cable_cores", |prj| {
                 let def = check(prj, page, id, |pg| pg.cable_defs.as_slice(), |c| c.id)?.clone();
@@ -362,6 +376,10 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             run_named(session, plugins, "set_interruption_direction", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "direction": direction }))?;
             Ok(Done::Nothing)
         }
+        Step::UseConnection { connection, page, line, t } => {
+            run_named(session, plugins, "place_connection", json!({ "connection": connection, "page": page_name(&session.prj, page)?, "line": line, "t": t }))?;
+            Ok(Done::Nothing)
+        }
         Step::StarSource(page, rows, source) => {
             let ids = symbol_ids(&session.prj, page, &rows)?;
             run_named(session, plugins, "set_star_source", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "source": source }))?;
@@ -374,6 +392,10 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
         Step::InterruptionName(page, rows, name) => {
             let ids = symbol_ids(&session.prj, page, &rows)?;
             run_named(session, plugins, "rename_interruption_points", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "name": name }))?;
+            Ok(Done::Nothing)
+        }
+        Step::Run(name, args) => {
+            run_named(session, plugins, name, args)?;
             Ok(Done::Nothing)
         }
         Step::ApplyScheme(id, name) => {
