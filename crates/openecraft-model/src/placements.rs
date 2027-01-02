@@ -54,6 +54,20 @@ impl SymbolInst {
             f => f,
         }
     }
+
+    /// The conductor of the primary runs through the current transformer in one piece (`function.conductor_passes`,
+    /// roadmap F06.10): P1 and P2 only show where, nothing is connected to them. Asked of the function itself: a further
+    /// placement is not evaluated ([`SymbolInst::func`]).
+    pub fn conductor_passes(&self) -> bool {
+        self.values.conductor_passes() == "true" && self.conductor_can_pass()
+    }
+
+    /// Whether [`SymbolInst::conductor_passes`] can be set: a shipped symbol of a current transformer. A symbol of the
+    /// project has no kind here, where there is no project to ask.
+    pub fn conductor_can_pass(&self) -> bool {
+        let transformer = || crate::symbols::iec_kind(crate::symbols::iec_equivalent(&self.sym).unwrap_or(&self.sym)) == Some(openecraft_parts::FnKind::CurrentTransformer);
+        !self.is_placement() && self.pins.len() > 1 && transformer()
+    }
 }
 
 /// Where the functions were last found: page and symbol index by hidden id. Every hit is checked

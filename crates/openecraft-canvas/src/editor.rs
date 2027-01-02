@@ -88,6 +88,8 @@ pub enum Tool {
     DeviceBox,
     /// Device box: the corners of an outline of any shape.
     DeviceBoxOutline,
+    /// The point of the page a macro that is being saved hangs on the cursor by (`Editor::macro_handle`).
+    MacroHandle,
 }
 
 impl Tool {
@@ -849,6 +851,8 @@ pub struct Editor {
     /// The window macro (with its placeholder values) `insert` comes from: recorded as
     /// a macro box when placed.
     pub insert_macro: Option<(openecraft_core::macros::Macro, std::collections::BTreeMap<String, String>)>,
+    /// The point picked with `Tool::MacroHandle`, until the application takes it.
+    pub macro_handle: Option<P>,
     /// The items and the number of copies while `insert` shows Multiple copy: the click gives the distance.
     pub insert_copies: Option<(BTreeSet<u64>, usize)>,
     /// Macro boxes are drawn.
@@ -1191,6 +1195,7 @@ impl Default for Editor {
             read_only_reason: String::new(),
             review_layer: true,
             insert_macro: None,
+            macro_handle: None,
             insert_copies: None,
             show_macro_boxes: true,
             review_selected: None,
@@ -1530,12 +1535,14 @@ impl Editor {
                 "Click where four wires meet: the bridge leads the connection from one side to the three others, the opposite side first · {} turns it · Esc or right click to finish",
                 self.cmd_key(Cmd::Rotate)
             ),
+            Tool::Junction(JunctionKind::Break) => tr("Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish").to_string(),
             Tool::CableDef if self.cable_target.is_empty() => tr("Draw a line across the wires that are cores of a new cable · Esc or right click to finish").to_string(),
             Tool::CableDef => tr_fmt!("Draw a line across the wires that are cores of cable {} · Esc or right click to finish", self.cable_target),
             Tool::StructureBox => tr("Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish").to_string(),
             Tool::Region => tr_fmt!("Click the corners of the region · double click, {} or right click ends the outline, then set its identifiers in the properties · Esc to finish", self.key(finish)),
             Tool::Insert if self.insert_copies.is_some() => tr("Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel").to_string(),
             Tool::Insert => tr("Click to insert · Esc cancel").to_string(),
+            Tool::MacroHandle => tr("Click the point the macro is to hang on the cursor by · Esc or right click to cancel").to_string(),
             Tool::Comment => tr("Click to place a comment").to_string(),
             Tool::Markup(..) => tr("Click to place the markup text").to_string(),
         }
@@ -1629,9 +1636,10 @@ impl Editor {
         }
     }
 
-    /// [`Self::cancel`] where the tool goes on, on another page; Multiple copy ends, its items are on this one.
+    /// [`Self::cancel`] where the tool goes on, on another page; Multiple copy and the handle of a macro end, their items are
+    /// on this one.
     fn stop(&mut self) {
-        if self.insert_copies.is_some() {
+        if self.insert_copies.is_some() || self.tool == Tool::MacroHandle {
             self.set_tool(Tool::Select);
         }
         self.wire_start = None;
@@ -2106,7 +2114,7 @@ impl Editor {
                 .map(|d| (0..d.pins.len()).any(|i| d.pin_world(i, s.pos, s.rot, s.mirror).same(q)))
                 .unwrap_or(false)
         });
-        pin || page.wires.iter().any(|w| w.a.same(q) || w.b.same(q) || w.contact_inside(q)) || page.junctions.iter().any(|j| j.pos.same(q))
+        pin || page.wires.iter().any(|w| w.a.same(q) || w.b.same(q) || w.contact_inside(q)) || page.junctions.iter().any(|j| !j.is_break() && j.pos.same(q))
     }
 
     /// The connection symbol the tool would place at `q`: a T-junction or a corner
@@ -2410,6 +2418,15 @@ impl Editor {
             // The fingers navigate.
         } else if self.tool.is_review() {
             self.review_mouse(&resp, world, &mut out);
+        } else if self.tool == Tool::MacroHandle {
+            // Nothing of the page changes: released pages too.
+            let clicked = resp.clicked_by(PointerButton::Primary).then_some(snapped).flatten();
+            if let Some(q) = clicked.or_else(|| self.typed.take()) {
+                self.macro_handle = Some(q);
+                self.set_tool(Tool::Select);
+            } else if self.gestures.clicked(MouseAction::CancelTool, &resp, ui.input(|i| i.modifiers)) {
+                self.set_tool(Tool::Select);
+            }
         } else if self.view_measure.is_some() || self.view_region.is_some() {
             // The points go to the view of the mounting layout.
         } else if editable && self.text_mode {
@@ -2591,7 +2608,7 @@ impl Editor {
                 self.previews(&mut g, prj, an, page_i, w, sn);
             }
             if (self.tool != Tool::Select || self.full_crosshair || placement_drag)
-                && (editable || self.tool.is_review() || self.tool == Tool::Select)
+                && (editable || self.tool.is_review() || matches!(self.tool, Tool::Select | Tool::MacroHandle))
             {
                 let point = self.crosshair_point(&prj.pages[page_i], w, snapped.unwrap_or(w));
                 let center = self.w2s(rect, point);
@@ -2958,7 +2975,7 @@ impl Editor {
                     draw_hints(g, &routing::autoconnect_junction(&prj.symbol_table(), page, &j));
                 }
             }
-            Tool::Comment | Tool::Markup(..) => {}
+            Tool::Comment | Tool::Markup(..) | Tool::MacroHandle => {}
             Tool::Insert => {
                 if let Some(clip) = &self.insert {
                     let d = ops::paste_offset(clip, sn);
@@ -3427,7 +3444,7 @@ impl Editor {
                 }
             }
             Tool::CableDef => {
-                let id = cabledef::add(prj, page_i, pts[0], pts[1], &self.cable_target);
+                let id = openecraft_core::core_rules::draw(prj, page_i, [pts[0], pts[1]], &self.cable_target);
                 if let Some(c) = prj.pages[page_i].cable_defs.iter().find(|c| c.id == id) {
                     let result = cabledef::plan(prj, page_i, c.a, c.b, &c.cable);
                     out.message = Some(result.summary());
@@ -3819,6 +3836,13 @@ impl Editor {
             out.message = Some(tr("There is a connection symbol at this point already").to_string());
             return;
         }
+        if kind == JunctionKind::Break {
+            let removed = routing::break_wires(prj, page_i, sn);
+            let id = prj.new_id();
+            prj.pages[page_i].junctions.push(Junction { id, ..Junction::new(kind, sn) });
+            out.message = (removed > 0).then(|| tr("The connection was removed at the break point").to_string());
+            return;
+        }
         let mut j = self.junction_at(prj, &prj.pages[page_i], sn, kind);
         j.id = prj.new_id();
         let id = j.id;
@@ -3835,6 +3859,7 @@ impl Editor {
             match kind {
                 JunctionKind::Corner => tr("Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points").to_string(),
                 JunctionKind::Tee => tr("Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points").to_string(),
+                JunctionKind::Break => String::new(),
                 JunctionKind::Crossing | JunctionKind::Bridge => tr("Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points").to_string(),
             }
         })

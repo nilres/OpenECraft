@@ -133,7 +133,8 @@ Draht steht, und die Variablen eines SPS-Exports ändern sich nicht. Das Fenster
 der Installation. Ihre Berichte nennen die geöffneten Klemmen in einer eigenen Zeile, und die Projektprüfung führt jede auf.
 
 **Typ einer Klemme** (Eigenschaft *Klemmentyp*: Durchgang, Trennklemme, Sicherung, Schaltklemme, Diode, PE, N …): Das Leistenfenster hat ihn in
-der Spalte *Typ*, `get_strip` als `type`. Ist keiner eingegeben, kommt er vom Symbol (PE-, N-, Trenn- und Sicherungsklemmen), sonst aus den technischen Daten
+der Spalte *Typ*, der Klemmenplan in *Klemmentyp*, wenn das Berichtsformular sie nennt, Auswertungsdefinitionen über Klemmen als `type` und
+`get_strip` als `type`. Ist keiner eingegeben, kommt er vom Symbol (PE-, N-, Trenn- und Sicherungsklemmen), sonst aus den technischen Daten
 `Terminal type` des Artikels, sonst ist es eine Durchgangsklemme. Die Prüfung der Leiste nennt auch eine Klemme, deren Anschlüsse innen verbunden
 sind, aber verschiedene Potentialarten haben (Attribut `potential_type` der Anschlüsse).
 
@@ -362,4 +363,5 @@ Importtabellen für Phoenix Contact CLIP PROJECT, Weidmüller M-Print PRO, Brady
 Murrplastik und Partex (Ausgangspunkte – kopieren und an die Programmversion anpassen),
 eigene Schemata werden im Projekt gespeichert; eines aus einer Norm des Projekts hat Vorrang und wird zum Ändern kopiert (Befehle `marking_schemes`,
 `set_marking_scheme`, `move_marking_column`, Exporter `marking` / `marking_xlsx` mit
-`scheme`).
+`scheme`). Ein Schema kann auch den Artikel des Beschrifteten zeigen – den Hauptartikel des Betriebsmittels, den Artikel
+der Klemme oder des Kabels: `PartNumber`, `TypeNumber`, `OrderNumber`, `Manufacturer`, `Description`.
