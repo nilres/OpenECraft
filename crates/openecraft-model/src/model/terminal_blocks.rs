@@ -44,7 +44,7 @@ pub fn key(s: &SymbolInst, base: Option<&str>) -> String {
 /// for the first terminal on the block of another, not for each.
 pub struct Keys<'a> {
     prj: &'a Project,
-    /// The first symbol with each ID, as [`crate::properties::find_symbol`] finds it.
+    /// The first symbol with each ID, as [`base`] finds it.
     by_id: OnceCell<HashMap<u64, &'a SymbolInst>>,
 }
 
@@ -64,7 +64,7 @@ impl<'a> Keys<'a> {
         self.by_id.get_or_init(|| {
             crate::properties::walked();
             let mut by_id = HashMap::new();
-            for s in self.prj.pages.iter().flat_map(|pg| pg.symbols.iter()) {
+            for s in self.prj.pages.iter().flat_map(|pg| pg.symbols.iter()).chain(self.prj.unplaced_functions()) {
                 by_id.entry(s.id).or_insert(s);
             }
             by_id
