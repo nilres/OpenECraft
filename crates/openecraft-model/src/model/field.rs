@@ -60,7 +60,7 @@ pub struct Segment {
     pub divider: bool,
     /// Share of the cross-section kept free, percent.
     pub reserve: f32,
-    /// Part number of the carrier (bill of materials per metre).
+    /// Part number of the carrier (bill of materials per metre, or in pieces of its stock length).
     pub part: String,
     /// Length in metres; 0 = from the node positions.
     pub length: f32,

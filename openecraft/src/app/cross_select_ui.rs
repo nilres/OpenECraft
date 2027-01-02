@@ -157,6 +157,12 @@ impl App {
         if let Some((tag, part)) = out.replace {
             self.parts_ui.replace_for(&tag, &part);
         }
+        if let Some(e) = out.export.and_then(|name| self.plugins.exporter(name).cloned()) {
+            self.run_exporter_with(ctx, &e, None, Default::default());
+        }
+        if out.import {
+            self.io.open(ctx, Purpose::BillQuantities);
+        }
         let Some(tag) = out.show else { return };
         self.session.probe = cross_select::probe::Probe { tag: Some(tag.clone()), function: None };
         let shown = self.session.probe.shown(&self.session.prj, &self.session.analysis, self.session.page, &[], &[]);

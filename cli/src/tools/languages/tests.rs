@@ -88,9 +88,11 @@ fn the_missing_words_of_two_pages_go_out_per_language_and_come_back_as_one_step(
     }
     std::fs::write(&xlsx, openecraft_core::xlsx::write_exact(&[("Sheet1".into(), rows)])).unwrap();
     let before = s.project().unwrap().clone();
-    let dry = run(&mut s, "import_into", json!({ "path": xlsx.to_str().unwrap() })).unwrap();
+    let several = run(&mut s, "import_into", json!({ "path": xlsx.to_str().unwrap() })).unwrap_err();
+    assert!(several.contains("missing_words, bill_quantities") || several.contains("bill_quantities, missing_words"), "{several}");
+    let dry = run(&mut s, "import_into", json!({ "path": xlsx.to_str().unwrap(), "merger": "missing_words" })).unwrap();
     assert_eq!((dry["merger"].as_str(), dry["applied"].as_bool(), dry["changed"].as_u64()), (Some("missing_words"), Some(false), Some(german as u64)));
     assert_eq!(s.project().unwrap(), &before);
-    one_step(&mut s, "import_into", json!({ "path": xlsx.to_str().unwrap(), "dry_run": false }), "import_into");
+    one_step(&mut s, "import_into", json!({ "path": xlsx.to_str().unwrap(), "merger": "missing_words", "dry_run": false }), "import_into");
     assert_eq!((open(&mut s, "de"), open(&mut s, "fr")), (0, french));
 }

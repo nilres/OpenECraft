@@ -727,7 +727,7 @@ fn mixed() -> Project {
     prj
 }
 
-fn on(paper: Paper, margin: f32) -> Options {
+fn on(paper: Paper, margin: f32) -> Options<'static> {
     Options { paper: Some(OnPaper::new(paper, margin).unwrap()), ..Default::default() }
 }
 
@@ -920,6 +920,12 @@ fn a_comment_goes_to_the_page_it_was_made_on() {
     let selection = document_pages_with(&prj, &an, &[2, 4], Options::default());
     assert_eq!(add(&mut prj, noted(&selection, 1, "Selection")), one);
     assert_eq!(page_of(&prj, "Selection"), Some(ids[4]));
+    // The second language shows the same pages: the same note there is the same comment.
+    let parts = ["A", "B"].map(|title| part(&prj, &an, &[2, 4], Options::default(), title.into())).into();
+    let languages = document_of_parts(&prj, parts, Options::default());
+    assert_eq!(add(&mut prj, noted(&languages, 2, "Language")), one);
+    assert_eq!(page_of(&prj, "Language"), Some(ids[2]));
+    assert_eq!(add(&mut prj, noted(&languages, 0, "Language")).skipped, 1);
     // Pages moved since the export, and a page deleted since.
     let all = document_with(&prj, &an);
     prj.pages.swap(0, 3);
@@ -988,4 +994,94 @@ fn bookmarks_are_grouped_by_page_type() {
     assert_eq!(pdf.matches("/Parent 4 0 R").count(), types.len(), "only the groups at the top");
     assert!(types.iter().all(|t| pdf.contains(&format!("/Title ({t}) /Parent 4 0 R"))), "{types:?}");
     assert!(pdf.contains(&format!("/Count {} >>", types.len() + prj.pages.len())), "every page has its bookmark");
+}
+
+#[test]
+fn a_pattern_gives_the_texts_of_the_bookmarks() {
+    let mut prj = demo_project();
+    prj.info.properties.insert("lot".into(), "7".into());
+    for page in &mut prj.pages {
+        page.description.clear();
+    }
+    prj.pages[0].description = "Feed\nand drive".into();
+    let titles = |text| {
+        let pdf = export(&prj, Options { bookmark_text: text, ..Default::default() });
+        [0, 1].map(|i| page_title(&prj, i, text)).map(|t| (pdf.contains(&format!("/Title {}", text_string(&t))), t))
+    };
+    assert_eq!(titles("Lot {prop:lot}: {sheet}"), [(true, "Lot 7: 1".into()), (true, "Lot 7: 2".into())]);
+    // In one line; without a value the page has the bookmark it has without a pattern.
+    assert_eq!(titles("{page.description}"), [(true, "Feed and drive".into()), (true, openecraft_core::structure::page_full_name(&prj.pages[1]))]);
+    // The groups by page type keep their names.
+    let pdf = export(&prj, Options { bookmark_text: "{sheet}", bookmarks: Bookmarks::PageType, ..Default::default() });
+    assert!(pdf.contains(&format!("/Title {} /Parent 4 0 R", text_string(&prj.page_type(&prj.pages[0]).title()))));
+}
+
+#[test]
+fn a_document_of_several_languages_holds_an_attached_file_once() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    let mut doc = openecraft_core::model::Page::new(id, "8", "Data sheet", PageKind::Document);
+    *doc.graphics_mut().document_mut() = Some(openecraft_core::document::Document::new("sheet.pdf", b"%PDF-1.4 test"));
+    prj.pages.push(doc);
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let sel: Vec<usize> = (0..prj.pages.len()).collect();
+    for options in [Options::default(), Options { pdfa: true, ..Default::default() }] {
+        let parts = ["A", "B"].map(|title| part(&prj, &an, &sel, options, title.into())).into();
+        let pdf = document_of_parts(&prj, parts, options);
+        assert_eq!(pdf.matches("/Type /EmbeddedFile ").count(), 1);
+        assert_eq!(pdf.matches("/Subtype /FileAttachment").count(), 2, "an icon on the page of each language");
+    }
+}
+
+#[test]
+fn the_pages_of_the_devices_follow_with_links_both_ways() {
+    let prj = demo_project();
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let options = Options { devices: Some(&Default::default()), ..Default::default() };
+    let devices = device_pages::pages(&prj, &an, &(0..prj.pages.len()).collect::<Vec<_>>(), &Default::default());
+    let (n, all) = (prj.pages.len(), prj.pages.len() + devices.len());
+    let k1 = n + devices.iter().position(|d| d.tag == "-K1").unwrap();
+    // The pages the links of page `k` of a PDF lead to.
+    let targets = |pdf: &str, k: usize| -> Vec<usize> {
+        let page = pdf.lines().filter(|l| l.starts_with("<< /Type /Page ")).nth(k).unwrap();
+        let list = &page[page.find("/Annots [").unwrap() + 9..];
+        let objects = list[..list.find(']').unwrap()].split(" 0 R").map(str::trim).filter(|o| !o.is_empty());
+        objects.filter_map(|o| pdf[pdf.find(&format!("\n{o} 0 obj\n"))?..].lines().nth(2)?.split_once("/Dest [")?.1.split(' ').next()?.parse::<usize>().ok()).map(|o| (o - 6) / 3).collect()
+    };
+    let e = &an.index.devices["-K1"];
+    let home = e.mains[0].page;
+    let pdf = document_pages_with(&prj, &an, &(0..n).collect::<Vec<_>>(), options);
+    assert_eq!(pdf.matches("/Type /Page ").count(), all);
+    assert!(targets(&pdf, home).contains(&k1), "from the main function to the page of the device");
+    let back = targets(&pdf, k1);
+    assert!(back.contains(&home) && e.auxs.iter().all(|l| back.contains(&l.page)), "and to every placement: {back:?}");
+    assert!(pdf.contains("/Title (Devices)") && pdf.contains("/Title (-K1)"));
+    // Only the devices that match: the others have neither a page nor a link to one.
+    let k1_only = device_pages::Choice::new(&prj, "-k1", "", "", "").unwrap();
+    let chosen = document_pages_with(&prj, &an, &(0..n).collect::<Vec<_>>(), Options { devices: Some(&k1_only), ..Default::default() });
+    assert_eq!(chosen.matches("/Type /Page ").count(), n + devices.iter().filter(|d| d.tag == "-K1").count());
+    assert!((0..n).flat_map(|i| targets(&chosen, i)).filter(|t| *t >= n).all(|t| t == n) && targets(&chosen, home).contains(&n));
+    // In two languages each part has its own.
+    let parts = ["A", "B"].map(|title| part(&prj, &an, &(0..n).collect::<Vec<_>>(), options, title.into())).into();
+    let two = document_of_parts(&prj, parts, options);
+    assert_eq!(two.matches("/Type /Page ").count(), 2 * all);
+    assert!(targets(&two, all + home).contains(&(all + k1)) && targets(&two, all + k1).iter().all(|t| *t >= all));
+    // A note on the page of a device belongs to no page of the project.
+    let at = pdf.match_indices("/Annots [").nth(k1).unwrap().0 + "/Annots [".len();
+    let noted = format!("{}<< /Type /Annot /Subtype /Text /Rect [100 100 120 120] /Contents (Here) >> {}", &pdf[..at], &pdf[at..]);
+    let done = crate::pdf_comments::import(&mut prj.clone(), noted.as_bytes(), "me", &[], "2026-12-28").unwrap();
+    assert_eq!((done.comments, done.outside), (0, 1));
+    assert!(!document_with(&prj, &an).contains("/Title (Devices)"));
+}
+
+#[test]
+fn a_chain_of_links_leads_on_within_a_page_too() {
+    let prj = demo_project();
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let e = &an.index.devices["-K1"];
+    let page = e.mains[0].page;
+    let count = |jump_chain: bool| document_pages_with(&prj, &an, &[page], Options { jump_chain, ..Default::default() }).matches("/Subtype /Link").count();
+    let areas = device_pages::links(&prj, &an, &[page], &[], true);
+    assert!(!areas[&page].is_empty());
+    assert_eq!(count(true) - count(false), areas[&page].len());
 }

@@ -29,13 +29,18 @@ fn cabinet(depth: f32) -> (Project, Vec<Connection>) {
         color: String::new(),
         cross_section: "1.5".into(),
         wire_type: String::new(),
+        feedthroughs: Vec::new(),
         number: b.to_string(),
         cable: String::new(),
         core: String::new(),
         harness: "-WH1".into(),
         joint: "",
         wires: Arc::new([]),
+        part: String::new(),
+        length: 0.0,
+        description: String::new(),
         route_traced: false,
+        planned: false,
     };
     let conns = vec![conn(0, 1), conn(2, 3)];
     (prj, conns)

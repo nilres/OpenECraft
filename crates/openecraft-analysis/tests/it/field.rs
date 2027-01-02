@@ -97,3 +97,61 @@ fn lengths_are_taken_over_and_material_counted() {
     let bom = &openecraft_analysis::checked_analysis(&prj).report(&prj, ReportKind::BillOfMaterials).unwrap();
     assert!(bom.rows.iter().any(|r| r[3] == "TRAY-100" && r[1] == "10"));
 }
+
+/// F09.13: carriers are ordered in pieces of the length they are sold in (E-09-080).
+#[test]
+fn carriers_are_ordered_in_pieces_of_their_stock_length() {
+    use openecraft_core::model::Part;
+    let (mut prj, _, s) = plant();
+    for (id, length) in [(s[0], 7.3), (s[2], 5.0), (s[3], 5.5)] {
+        let seg = prj.field.segments.iter_mut().find(|x| x.id == id).unwrap();
+        (seg.length, seg.part) = (length, if id == s[0] { "TRAY-3" } else { "TRAY-2" }.into());
+    }
+    // A part the project does not have: metres, and no pieces.
+    assert!(carriers(&prj).iter().all(|c| c.stock.is_none() && c.pieces().is_none()));
+    assert_eq!(material(&prj).iter().find(|m| m.0 == "TRAY-3").unwrap().1, 7.3);
+
+    let part = |number: &str, unit: &str, stock: &str| Part { number: number.into(), description: "Tray".into(), quantity_unit: unit.into(), tech_data: stock.into(), ..Default::default() };
+    prj.parts.push(part("TRAY-3", "pcs", "Stock length: 3 m"));
+    prj.parts.push(part("TRAY-2", "m", "Stock length: 2000"));
+    let quantity = |prj: &Project, number: &str| material(prj).into_iter().find(|m| m.0 == number).unwrap().1;
+    // 7.3 m in pieces of 3 m are 3; a part sold by the metre keeps its metres.
+    assert_eq!((quantity(&prj, "TRAY-3"), quantity(&prj, "TRAY-2")), (3.0, 10.5));
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let bom = an.report(&prj, ReportKind::BillOfMaterials).unwrap();
+    assert!(bom.rows.iter().any(|r| r[3] == "TRAY-3" && r[1] == "3" && r[7] == "T1"));
+    let totals = an.report(&prj, ReportKind::DuctsRailsTotals).unwrap();
+    let row = |number: &str| totals.rows.iter().find(|r| r[0] == number).unwrap()[1..].to_vec();
+    assert_eq!(row("TRAY-3"), ["Tray", "1", "7300", "3000", "3"]);
+    // 5 m and 5.5 m: two whole pieces each, the rests of 1 m and 1.5 m one more each.
+    assert_eq!(row("TRAY-2"), ["Tray", "2", "10500", "2000", "6"]);
+    // Without a stock length nothing is guessed.
+    prj.parts.iter_mut().find(|p| p.number == "TRAY-3").unwrap().tech_data.clear();
+    assert_eq!(quantity(&prj, "TRAY-3"), 7.3);
+    let an = openecraft_analysis::checked_analysis(&prj);
+    assert_eq!(an.report(&prj, ReportKind::DuctsRailsTotals).unwrap().rows.iter().find(|r| r[0] == "TRAY-3").unwrap()[4..], ["–", "–"]);
+}
+
+#[test]
+fn a_device_adds_its_extra_length_to_the_field_cables_that_end_at_it() {
+    use openecraft_core::field::EXTRA_LENGTH;
+    use openecraft_core::properties::{set, Object};
+    let (mut prj, _, _) = plant();
+    let before = planned(&prj).cable("-W1").unwrap().clone();
+    assert_eq!(before.extra, [0.0; 2]);
+    let motor = Object::Device("-M1".into());
+    set(&mut prj, &motor, EXTRA_LENGTH, "150 cm").unwrap();
+    let after = planned(&prj).cable("-W1").unwrap().clone();
+    let at = after.ends.iter().position(|e| e == "-M1").unwrap();
+    assert_eq!((after.extra[at], after.extra[1 - at]), (1.5, 0.0));
+    assert!((after.length - before.length - 1.5).abs() < 1e-3 && after.cut >= after.length - 1e-3);
+    assert_eq!((after.network, &after.segments), (before.network, &before.segments));
+    // The other end adds its own; a device without a field cable adds nothing.
+    set(&mut prj, &Object::Device(after.ends[1 - at].clone()), EXTRA_LENGTH, "0.5").unwrap();
+    assert!((planned(&prj).cable("-W1").unwrap().length - before.length - 2.0).abs() < 1e-3);
+    // A negative length is reported and shortens nothing.
+    prj.put_device_value("-M1", EXTRA_LENGTH, "-3");
+    let plan = planned(&prj);
+    assert!((plan.cable("-W1").unwrap().length - before.length - 0.5).abs() < 1e-3);
+    assert_eq!(plan.issues.iter().filter(|i| i.message().starts_with("-M1: the extra length")).count(), 1);
+}
