@@ -160,9 +160,11 @@ impl Table {
 }
 
 /// The columns with the lengths of cables in the two units a project can choose: one column with two headers.
-const LENGTHS: [[&str; 2]; 2] = [
+const LENGTHS: [[&str; 2]; 4] = [
     [tr_const!("Length (m)"), tr_const!("Length (ft)")],
     [tr_const!("Total length (m)"), tr_const!("Total length (ft)")],
+    [tr_const!("Longest cable (m)"), tr_const!("Longest cable (ft)")],
+    [tr_const!("Drum length (m)"), tr_const!("Drum length (ft)")],
 ];
 
 /// The header of the same column in the other unit of cable lengths.
