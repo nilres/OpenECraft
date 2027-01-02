@@ -1059,7 +1059,8 @@ Die Adern eines Kabels führen Verbindungen über deren Schlüssel (Roadmap 2.29
 freigegeben) lehnt eine Verbindung ab, die eine andere Ader führt, `set_core_spare` markiert
 eine Reserveader, `add_shield` (`extent` `all`, `group` mit den `cores`, die er umfasst,
 `external` oder `none` für ein Kabel ohne Schirm) und `remove_shield` bearbeiten die Schirme, und
-`list_cable_cores` listet Adern und Schirme mit ihren IDs und Enden. Der Schirm über alle Adern
+`list_cable_cores` listet Adern und Schirme mit ihren IDs und Enden und die Definitionslinien des Kabels (`lines`). `show_shield` (`page`, `id` einer
+Definitionslinie, `name`) zeichnet den Schirm dieses Namens an der Linie, `shown` false nimmt ihn ab. Der Schirm über alle Adern
 oder einer mit dem Umfang `none` sagt, ob das Kabel geschirmt ist und wo sein Schirm aufgelegt
 ist (`set_cable_shield` schreibt ihn); ohne ihn sagen es Typ und Bus des Kabels. `add_shield` mit dem Gegenteil dieses Schirms stellt ihn um, statt einen weiteren anzulegen. `set_shield_point` (`id`, `cable`, optional `shield`) bindet ein platziertes Symbol `cable_shield` an einen Schirm, dessen Anschluss es dann zeichnet. `shielded` und
 `shield_ends` einer älteren Datei werden zu diesem Schirm. Ein eingefügtes Kabel führt keine Verbindung. Die Prüfung `cable_cores`
@@ -1826,7 +1827,7 @@ Der gemeinsame Befehl `list_cross_references` liefert für jede Funktion `id`, `
 `tag`, mehrzeiligen `text` und `references` (`text`, Zielseite `page`, null für fehlende
 Ziele, und `id`, das Symbol, zu dem er führt, null bei einem verknüpften Fluidgerät). Eine
 mehrfach gezeichnete Funktion listet ihre weiteren Platzierungen nach den anderen Funktionen,
-nach Darstellungsart (je eine mit `first_only`); eine Platzierung verweist auf ihre Funktion. Die optionalen Filter `id` und `page` verwenden native Symbol-IDs und
+nach Darstellungsart (je eine mit `first_only`); eine Platzierung verweist auf ihre Funktion. Auch eine Kabeldefinitionslinie hat eine Zeile: ihre `id`, das `tag` ihres Kabels und die Linien des Kabels auf anderen Seiten. Die optionalen Filter `id` und `page` verwenden native Symbol-IDs und
 Seitennamen. Die Eigenschaft ist auch über `get_properties` und Eigenschaftsauswahlen
 verfügbar; `set_properties` weist Versuche zurück, ihren berechneten Wert einzufrieren.
 

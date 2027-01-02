@@ -15,7 +15,7 @@ pub(super) fn scan(prj:&Project,page:&Page,sides:Sides,bases:&BlockBases)->PageS
             let ends=[a.a,a.b].iter().any(|p|p.same(b.a)||p.same(b.b));
             let interior=!a.requires_explicit_junctions(page) && !b.requires_explicit_junctions(page)
                 && ([a.a,a.b].iter().any(|p|inside(b,*p)) || [b.a,b.b].iter().any(|p|inside(a,*p)));
-            let junction=page.junctions.iter().any(|p|touches(p.pos,a) && touches(p.pos,b));
+            let junction=page.junctions.iter().any(|p|!p.is_break() && touches(p.pos,a) && touches(p.pos,b));
             if ends||interior||junction {uf.union(wire_nodes[i],wire_nodes[j]);}
         }
     }
@@ -117,7 +117,7 @@ struct PointCounts {
 /// does not branch off to the wires ending there ([`device_points`]).
 fn point_counts(page:&Page,q:P,at:&[(u64,u8,bool)],pins_only:bool)->PointCounts {
     let mut uf=Uf {parent:Vec::new()};let mut wires:Vec<(&crate::model::Wire,usize,bool)>=Vec::new();let mut sizes=Vec::new();
-    let junction=page.junctions.iter().any(|j|j.pos.same(q));
+    let junction=page.junctions.iter().any(|j|!j.is_break() && j.pos.same(q));
     for w in &page.wires {
         if !touches(q,w) {continue;}
         let endpoint=q.same(w.a)||q.same(w.b);let n=uf.add();sizes.push((n,if endpoint {1}else{2}));
@@ -162,7 +162,7 @@ fn all_counts(prj:&Project,page:&Page)->HashMap<(i64,i64),PointCounts> {
     let pins=pins_at(prj,page);
     let pins_only=device_points(prj,page);
     let mut points:HashMap<_,_>=page.wires.iter().flat_map(|w|[w.a,w.b]).map(|q|(q.key(),q)).collect();
-    for j in &page.junctions {points.insert(j.pos.key(),j.pos);}
+    for j in page.junctions.iter().filter(|j|!j.is_break()) {points.insert(j.pos.key(),j.pos);}
     points.into_iter().map(|(key,q)|(key,point_counts(page,q,pins.get(&key).map(Vec::as_slice).unwrap_or_default(),pins_only.contains(&key)))).collect()
 }
 

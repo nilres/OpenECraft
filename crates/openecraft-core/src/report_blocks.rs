@@ -626,6 +626,26 @@ fn rows_of_page(table: &Table, rows: &[usize], part: &ReportPart, per_page: usiz
     rows.iter().skip(part.first).take(most).copied().collect()
 }
 
+/// Whether a block applies to the project ([`ReportBlock::condition`]). A condition that does not parse or fails is an
+/// error: the block would lose its pages without a word.
+pub fn applies(prj: &Project, b: &ReportBlock) -> Result<bool, String> {
+    use crate::block_format::{describe, evaluate_text};
+    let text = b.condition.trim();
+    if text.is_empty() {
+        return Ok(true);
+    }
+    match evaluate_text(prj, &crate::properties::Object::Project, text).map(|c| c.value) {
+        Ok(crate::format_lang::Value::Error(e)) => Err(tr_fmt!("The condition of the report block {} fails: {}", b.name, e)),
+        Ok(v) => Ok(v.truth()),
+        Err(e) => Err(tr_fmt!("The condition of the report block {} fails: {}", b.name, describe(text, &e))),
+    }
+}
+
+/// The names of the blocks that show the report `kind`.
+pub fn blocks_of(prj: &Project, kind: ReportId) -> Vec<String> {
+    prj.report_blocks.iter().filter(|b| b.kind == kind).map(|b| b.name.clone()).collect()
+}
+
 /// The pages of a block: (group, first row) per page.
 pub fn block_pages(prj: &Project, an: &Analysis, block: &ReportBlock) -> Vec<(Option<String>, usize)> {
     block_pages_of(prj, an.report(prj, block.kind).as_deref(), block)
@@ -635,6 +655,9 @@ pub fn block_pages(prj: &Project, an: &Analysis, block: &ReportBlock) -> Vec<(Op
 pub fn block_pages_of(prj: &Project, table: Option<&Table>, block: &ReportBlock) -> Vec<(Option<String>, usize)> {
     let form = forms::report_form(prj, block.kind, &block.scheme);
     let Some(table) = table.filter(|t| !t.failed) else { return vec![(None, 0)] };
+    if applies(prj, block) == Ok(false) {
+        return Vec::new();
+    }
     let table = scheme_table(table, form);
     let per_page = page_rows(block.kind, form, form.is_none_or(|f| f.layout.is_none()) && view_graphic(block.kind, form, &block.view));
     // The first row of each page of the rows `own`, `fits` of which a page takes from a row on.
@@ -733,7 +756,11 @@ fn result(prj: &Project, an: &Analysis, b: &ReportBlock) -> Option<String> {
     let shown = scheme_table(&table, form);
     let gc = group_column(&shown, form);
     let rows: Vec<&Vec<String>> = shown.rows.iter().filter(|r| matches(&b.groups, r.get(gc).map(String::as_str).unwrap_or(""))).collect();
-    let content = serde_json::to_vec(&(b.kind.as_str(), &b.scheme, block_pages_of(prj, Some(&table), b), shown.header_keys(), rows)).ok()?;
+    let mut content = serde_json::to_vec(&(b.kind.as_str(), &b.scheme, block_pages_of(prj, Some(&table), b), shown.header_keys(), rows)).ok()?;
+    // Only once used: the hashes of older files stay as they are.
+    if !b.condition.is_empty() {
+        content.extend(b.condition.as_bytes());
+    }
     Some(format!("{}:{}", openecraft_i18n::lang().code(), &blake3::hash(&content).to_hex()[..16]))
 }
 
@@ -988,6 +1015,7 @@ fn generate_pages(prj: &mut Project, an: &Analysis, block: usize) -> Result<usiz
     if !available(prj, an, b.kind) && prj.pages.iter().any(mine) {
         return Ok(prj.pages.iter().filter(|p| mine(p)).count());
     }
+    applies(prj, &b)?;
     let want = block_pages(prj, an, &b);
     if want.is_empty() && !prj.pages.is_empty() && prj.pages.iter().all(mine) {
         return Err(tr("The last page cannot be deleted").into());

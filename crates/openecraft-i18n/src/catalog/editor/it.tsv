@@ -411,6 +411,7 @@ Bottom right	In basso a destra
 Bottom right corner	Angolo inferiore destro
 Boundary	Confine
 Boxes	Scatole
+Break point: automatic connections do not run across it; a connection drawn there is removed	Punto di taglio: i collegamenti automatici non lo attraversano; un collegamento disegnato lì viene rimosso
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Potere di interruzione rispetto alla corrente di cortocircuito di ogni dispositivo di protezione della rete, interruzione alla corrente di guasto minima alla fine del suo circuito, tenuta al cortocircuito dei cavi e selettività con il dispositivo a monte.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Ponte: quattro conduttori; il collegamento entra da un lato e va agli altri tre, prima al lato opposto
 Bring forward	Porta avanti
@@ -556,6 +557,7 @@ Clearance	Distanza minima
 Click	Clic
 Click a text or a cross reference: follow its link	Clic su un testo o un riferimento incrociato: seguire il suo link
 Click an element in the drawing to edit it.	Fai clic su un elemento del disegno per modificarlo.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Fai clic tra due punti di connessione: nessun collegamento automatico attraversa il punto di taglio, quello disegnato lì viene rimosso · Esc o clic destro per terminare
 Click both ends of the diameter, then the side of the semicircle	Fare clic sulle due estremità del diametro, poi sul lato del semicerchio
 Click centre, then a point on the circle	Fai clic sul centro, poi su un punto del cerchio
 Click in a room to place {}	Fare clic in un locale per posizionare {}
@@ -684,7 +686,6 @@ Connect an AI service…	Collega un servizio IA…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Collega il servizio IA che preferisci: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un modello su questo computer (Ollama, LM Studio) o qualsiasi servizio con l'interfaccia OpenAI.
 Connected to:	Collegato a:
 Connection classes	Classi di collegamento
-Connection definition point	Punto di definizione collegamento
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Punto di definizione collegamento: definisce numero, colore, sezione e anima del cavo di un collegamento
 Connection point designations	Designazioni dei punti di connessione
 Connection points 1 and 2 are connected inside	I punti di connessione 1 e 2 sono collegati internamente
@@ -971,6 +972,7 @@ Do the gesture…	Eseguire il gesto…
 Dock	Aggancia
 Dock pane	Aggancia riquadro
 Document {} embedded ({})	Documento {} incorporato ({})
+Does not apply to this project	Non vale per questo progetto
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Non installa l'aggiornamento scaricato quando chiudi OpenECraft questa volta; viene riproposto al prossimo avvio
 Does not offer this release of OpenECraft again; a newer one is offered as before	Non propone più questa versione di OpenECraft; una più recente viene proposta come prima
 Done ones too	Anche quelli completati
@@ -1113,6 +1115,7 @@ Enclosures, devices to place and placed devices	Armadi, dispositivi da posiziona
 End	Fine
 End angle	Angolo finale
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Supporti terminali e coperchi terminali dai dati tecnici degli articoli morsetto (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Fine di uno spostamento: le sigle riprese dei dispositivi restano come sono
 End of the arc	Fine dell'arco
 End point	Punto finale
 Enter a user name: other users see it on your locks.	Immetti un nome utente: gli altri utenti lo vedono sui tuoi blocchi.
@@ -1528,7 +1531,6 @@ Index	Indice
 Indices	Indici
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Verifica iniziale (IEC 60364-6, DIN VDE 0100-600): compilata dallo schema, i risultati inseriti qui
 Inner walls	Pareti interne
-Input bytes	Byte di ingresso
 Input of the PLC	Ingresso del PLC
 Inputs	Ingressi
 Insert	Inserisci
@@ -1569,6 +1571,7 @@ Invert the direction of panning by scrolling	Inverti la direzione dello spostame
 Invert vertically	Inverti verticalmente
 Inverter or charge controller (devices with PV input data)	Inverter o regolatore di carica (dispositivi con dati di ingresso FV)
 Isolines	Isolinee
+It lies on a wire: the connection is not interrupted.	Si trova su un conduttore: il collegamento non è interrotto.
 It stands through the working plane: the points in it are no part of the plane	Attraversa il piano di lavoro: i punti al suo interno non fanno parte del piano
 It takes the place of the bundled template of this name.	Sostituisce il modello incluso con questo nome.
 Items copied: {}	Elementi copiati: {}
@@ -2056,6 +2059,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Nessun riquadro macro corrisponde al filtro.
 No macros yet. Select items in a schematic and save them as a macro.	Ancora nessuna macro. Seleziona elementi in uno schema e salvali come macro.
 No modules: plug in PLC cards of the schematic.	Nessun modulo: inserisci le schede PLC dello schema.
+No neighbour to adopt the tag from; it keeps the one it had	Nessun vicino da cui riprendere la sigla; resta quella precedente
 No numbers for	Nessun numero per
 No option fits the filter.	Nessuna opzione corrisponde al filtro.
 No other cabinet in the project	Nessun altro armadio nel progetto
@@ -2310,7 +2314,6 @@ Outer walls	Pareti esterne
 Outlets	Prese
 Outlets, switches, heating	Prese, interruttori, riscaldamento
 Outlines	Contorni
-Output bytes	Byte di uscita
 Output failed: {}	Emissione non riuscita: {}
 Output of the PLC	Uscita del PLC
 Output to another project	Emetti in un altro progetto
@@ -3427,6 +3430,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Il commento o la marcatura non è più nel progetto
 The comparison scheme {} is not there any more	Lo schema di confronto {} non esiste più
 The connection runs from {} to {} now	Ora la connessione va da {} a {}
+The connection was removed at the break point	Il collegamento nel punto di taglio è stato rimosso
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	I collegamenti sono disegnati con il tipo e lo spessore di linea del livello, e con il suo colore dove non mostrano un colore del conduttore; nascondere il livello non li nasconde
 The coordinates start from the page origin again	Le coordinate ripartono dall'origine della pagina
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	La copia viene creata dallo stato salvato sul server di progetto. Le modifiche che altri utenti non hanno ancora salvato non ne fanno parte. Sessioni, blocchi e diritti di accesso non vengono copiati; l'originale resta com'è.
@@ -3855,9 +3859,7 @@ User / group	Utente / gruppo
 User defined property	Proprietà definita dall'utente
 User names, separated by commas	Nomi utente, separati da virgole
 User setting: the page of the target in projects created with New project	Impostazione utente: la pagina della destinazione nei progetti creati con Nuovo progetto
-Value set	Set di valori
 Value sets	Set di valori
-Values	Valori
 Values (KEY=value; …)	Valori (KEY=valore; …)
 Values separated by commas	Valori separati da virgole
 Values without a property definition (free project properties, removed definitions)	Valori senza definizione di proprietà (proprietà di progetto libere, definizioni rimosse)

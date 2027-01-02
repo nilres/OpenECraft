@@ -25,6 +25,28 @@ fn cable_label_hit_areas_follow_the_drawn_text_without_changing_its_layout() {
 }
 
 #[test]
+fn the_name_of_a_drawn_shield_stands_before_the_start_of_the_line() {
+    let mut prj = Project::default();
+    prj.cables.push(Cable { id: 10, tag: "-W1".into(), ..Default::default() });
+    for (a, b, at) in [(p(40., 60.), p(80., 60.), p(38.8, 60.)), (p(80., 60.), p(40., 60.), p(81.2, 60.)), (p(60., 40.), p(60., 80.), p(60., 38.)), (p(60., 80.), p(60., 40.), p(60., 82.))] {
+        let mut cd = CableDef { id: 20, a, b, cable: "-W1".into(), shield: true, shield_name: "S1".into(), ..Default::default() };
+        let texts = |cd: &CableDef| {
+            let mut draw = Rec::default();
+            draw_cable_def(&mut draw, &prj, &prj.pages[0], cd, Ink::Line);
+            draw.texts.iter().map(|t| (t.0, t.1.clone())).collect::<Vec<_>>()
+        };
+        let drawn = texts(&cd);
+        assert_eq!((drawn.len(), &drawn[1].1), (2, &"S1".to_string()));
+        assert!(drawn[1].0.dist(at) < 0.001, "{:?}", drawn[1].0);
+        let areas = cable_def_text_bounds(&prj, &prj.pages[0], &cd);
+        assert_eq!(areas.len(), 2);
+        assert!(!areas[1].crosses(a, b) && !areas[1].overlaps(&areas[0]));
+        cd.shield = false;
+        assert_eq!((texts(&cd).len(), cable_def_text_bounds(&prj, &prj.pages[0], &cd).len()), (1, 1), "no shield drawn, no name");
+    }
+}
+
+#[test]
 fn frame_artwork_uses_live_page_properties_without_page_objects() {
     use crate::symbols::{PropertyBlock,BlockAlign};
     let mut project=Project::default();
@@ -4233,4 +4255,71 @@ fn a_moved_shield_is_drawn_and_found_at_its_place() {
         crate::svg::page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 0)
     });
     assert_ne!(moved, plain, "the export shows the place too");
+}
+
+/// The cable -W1 with a definition line on page 1 and one on page 2, and -W2 on page 1 only.
+fn cable_on_two_pages() -> Project {
+    let mut prj = Project::default();
+    prj.pages.push(crate::model::Page::new(2, "2", "", PageKind::Schematic));
+    for (id, tag) in [(10, "-W1"), (11, "-W2")] {
+        prj.cables.push(Cable { id, tag: tag.into(), cable_type: "NYM-J".into(), cores: "1 2 3".into(), cross_section: "1.5".into(), ..Default::default() });
+    }
+    for (page, id, cable, y) in [(0, 20, "-W1", 60.), (1, 21, "-W1", 100.), (0, 22, "-W2", 160.)] {
+        prj.pages[page].cable_defs.push(CableDef { id, a: p(40., y), b: p(80., y), cable: cable.into(), ..Default::default() });
+    }
+    prj
+}
+
+#[test]
+fn a_cable_on_two_pages_names_the_other_line_at_each_of_its_lines() {
+    let prj = cable_on_two_pages();
+    let idx = Index::build(&prj);
+    let targets = |page: usize, line: usize| cable_reference_targets(&prj, &idx, page, &prj.pages[page].cable_defs[line]).into_iter().map(|(_, page, id)| (page, id)).collect::<Vec<_>>();
+    assert_eq!(targets(0, 0), [(1, 21)]);
+    assert_eq!(targets(1, 0), [(0, 20)]);
+    assert_eq!(targets(0, 1), [], "a cable drawn once has no other line");
+    let text = references::text(&references::cable_lines(&prj, &idx, 0, &prj.pages[0].cable_defs[0]));
+    assert!(text.starts_with("/2."), "{text}");
+}
+
+#[test]
+fn the_references_of_a_cable_line_stand_beyond_its_label_in_all_directions() {
+    let mut prj = cable_on_two_pages();
+    for (a, b) in [(p(40., 60.), p(80., 60.)), (p(80., 60.), p(40., 60.)), (p(60., 40.), p(60., 80.)), (p(60., 80.), p(60., 40.))] {
+        (prj.pages[0].cable_defs[0].a, prj.pages[0].cable_defs[0].b) = (a, b);
+        let idx = Index::build(&prj);
+        let cd = &prj.pages[0].cable_defs[0];
+        let area = cable_reference_targets(&prj, &idx, 0, cd)[0].0;
+        assert!(cable_def_text_bounds(&prj, &prj.pages[0], cd).iter().all(|r| !r.overlaps(&area)), "{a:?} {b:?}");
+        assert!(!area.crosses(a, b), "{a:?} {b:?}");
+    }
+}
+
+#[test]
+fn a_page_draws_the_references_of_its_cable_lines_unless_they_are_left_out() {
+    let prj = cable_on_two_pages();
+    let idx = Index::build(&prj);
+    let nets = netlist::Netlist::build(&prj, true);
+    let links = |hide: bool| {
+        let mut d = Rec::default();
+        let opts = Opts { hide_cross_references: hide, ..Default::default() };
+        draw_sheet(&mut d, &prj, &idx, (&nets, &nets), 0, &opts, (&[], &Default::default()));
+        d.link_symbols
+    };
+    assert_eq!(links(false), [21]);
+    assert_eq!(links(true), [0u64; 0]);
+}
+
+#[test]
+fn cable_lines_follow_the_settings_of_the_cross_references() {
+    let mut prj = cable_on_two_pages();
+    prj.pages.push(crate::model::Page::new(3, "3", "", PageKind::Schematic));
+    // Two lines at one place of the page read the same: one reference.
+    for (id, y) in [(30, 60.), (31, 60.)] {
+        prj.pages[2].cable_defs.push(CableDef { id, a: p(40., y), b: p(80., y), cable: "-W1".into(), ..Default::default() });
+    }
+    let refs = |prj: &Project| references::cable_lines(prj, &Index::build(prj), 0, &prj.pages[0].cable_defs[0]).iter().map(|r| r.sym_id).collect::<Vec<_>>();
+    assert_eq!(refs(&prj), [21, 30]);
+    prj.xref.first_only = true;
+    assert_eq!(refs(&prj), [21]);
 }

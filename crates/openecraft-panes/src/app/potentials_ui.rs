@@ -501,7 +501,7 @@ fn places_card(ui: &mut egui::Ui, session: &Session, asked: &mut Asked) {
     for p in &all {
         let title = if prj.potential(&p.name).is_some() { p.name.clone() } else { tr_fmt!("{} (not defined)", p.name) };
         egui::CollapsingHeader::new(title).id_salt(("potential_places", &p.name)).show(ui, |ui| {
-            let pages: Vec<&str> = p.pages().into_iter().filter_map(|i| prj.pages.get(i)).map(|pg| pg.name.as_str()).collect();
+            let pages: Vec<String> = p.pages().into_iter().filter_map(|i| prj.pages.get(i)).map(|pg| prj.page_full_name(pg)).collect();
             ui.weak(tr_fmt!("Pages: {}", pages.join(", ")));
             ui.horizontal_wrapped(|ui| {
                 for q in &p.symbols {
