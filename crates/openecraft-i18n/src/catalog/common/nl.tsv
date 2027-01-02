@@ -142,6 +142,7 @@ Connected to	Verbonden met
 Connecting…	Verbinden…
 Connection class	Verbindingsklasse
 Connection class {} already exists	Verbindingsklasse {} bestaat al
+Connection definition point	Verbindingsdefinitiepunt
 Connection point	Aansluitpunt
 Connection point {}	Aansluitpunt {}
 Connection points	Aansluitpunten
@@ -590,6 +591,7 @@ Not a title block file: {}	Geen titelblokbestand: {}
 Not a valid part: {}	Geen geldig artikel: {}
 Not a valid rule set file: {}	Geen geldig regelsetbestand: {}
 Not applicable	Niet van toepassing
+Not imported	Niet geïmporteerd
 Not in the schematic	Niet in het schema
 Not passed	Afgekeurd
 Not placed	Niet geplaatst
@@ -1018,6 +1020,7 @@ Thermal	Thermisch
 Thickest sheet or bar, mm	Dikste plaat of rail, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Deze pagina plaatst geen cookies, gebruikt geen tracking en laadt niets van andere servers.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Schroefdraden of buitendiameters van de poorten van een fluïdumartikel, bijv. G1/4 of 8 mm: één voor alle aansluitpunten, of één voor elk in hun volgorde, gescheiden door puntkomma's
+Tightening torque	Aanhaalmoment
 Time	Tijd
 Time per drilling, punching or bending operation, s	Tijd per boor-, pons- of buigbewerking, s
 Time per tool change, s	Tijd per gereedschapswissel, s

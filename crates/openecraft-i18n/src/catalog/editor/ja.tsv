@@ -571,6 +571,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	曲線が通る点をクリック · ダブルクリック、{} または右クリックでスプラインを確定 · Esc で終了
 Click to add a node of the route network	クリックしてルートネットワークのノードを追加します
 Click to add to the selected text.	クリックして選択したテキストに追加します。
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	クリックで次の部分を描画 · まだ描画されていない接続ポイント: {} · Esc で終了
 Click to insert · Esc cancel	クリックで挿入 · Esc でキャンセル
 Click to place a comment	クリックしてコメントを配置します
 Click to place the markup text	クリックしてマークアップテキストを配置します
@@ -609,6 +610,7 @@ Close door	扉を閉じる
 Close page tab	ページタブを閉じる
 Close project	プロジェクトを閉じる
 Close shared project	共有プロジェクトを閉じる
+Close terminals	端子を閉じる
 Closed arrow	閉じた矢印
 Closed curve	閉じた曲線
 Closed segment	閉止された区間
@@ -665,7 +667,6 @@ Connect an AI service…	AI サービスを接続…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	任意の AI サービスを接続します: Anthropic (Claude)、OpenAI、Google Gemini、Mistral、OpenRouter、このコンピューター上のモデル (Ollama、LM Studio)、または OpenAI インターフェースを持つ任意のサービス。
 Connected to:	接続先:
 Connection classes	接続クラス一覧
-Connection definition point	接続定義ポイント
 Connection definition point: defines number, colour, cross-section and cable core of a connection	接続定義ポイント: 接続の番号、色、断面積、ケーブル心線を定義します
 Connection point designations	接続ポイントの名称
 Connection points 1 and 2 are connected inside	接続ポイント 1 と 2 は内部で接続されています
@@ -1377,6 +1378,9 @@ Highest phase unbalance	最大相不平衡
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	最高電圧（最低温度での開放電圧）、平均・最低電圧（平均・最高温度での最大出力時）、最大出力時の電流、ピーク出力
 Highest: the lowest voltage	最高：最低電圧
 Highlight device	デバイスを強調表示
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	選択した電線のネットをすべてのページで、機器と端子の次の接続点まで強調表示します。もう一度実行するとオフになります
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	選択した電線の電位をすべてのページで、電位を渡すすべての機器を通して強調表示します。もう一度実行するとオフになります
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	選択した電線の信号をすべてのページで、端子と保護機器を通して開閉する接点と負荷まで強調表示します。もう一度実行するとオフになります
 Hinge	ヒンジ
 Hold the view	ビューを保持
 Holder distance	支持金具の間隔
@@ -2165,6 +2169,7 @@ Open project	プロジェクトを開く
 Open project in new window…	新しいウィンドウでプロジェクトを開く…
 Open project server	プロジェクトサーバーを開く
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Autodesk Vault からプロジェクトとファイルを開き、プロジェクト、エクスポート、3D モデルを Vault に格納します
+Open terminals	端子を開く
 Open the disk image	ディスクイメージを開く
 Open the project	プロジェクトを開く
 Open the selection: its properties, in the floor plan its face	選択を開く：プロパティ、平面図ではその面
@@ -2220,6 +2225,7 @@ Option	オプション
 Option {}	オプション {}
 Optional	任意
 Options	オプション
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	または心線数と断面積: 4x1.5、4G1.5 (保護導体を含む)、2x2x0.5 (対)
 Orbit direction	回転方向
 Orbit the 3D view	3D ビューを回転
 Order	順序
@@ -3544,6 +3550,7 @@ The share of the light the slats reflect	スラットが反射する光の割合
 The share of the opening its frame and bars take	枠と桟が占める開口部の割合
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	使用時間の少なくとも半分で昼光だけで足りる作業面の割合
 The side of {} is open	{} の側面は開放されています
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	開放端子の両側は、図面とリストでは別々のネットです。保護、ケーブルサイジング、負荷、短絡は端子を閉じた状態で計算します
 The standard {} has a macro of this name: that one is inserted.	規格 {} に同じ名前のマクロがあります。挿入されるのはそのマクロです。
 The standard {} has a template of this name: choose another name	規格 {} にこの名前のテンプレートがあります。別の名前を選んでください
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存の状態はステータスバーとプロジェクトサーバーのペインに表示されます: 保存済み、未保存、保存中、サーバー待ち、失敗、一部保存。ローカル復元コピーは別に保持されますが、プロジェクトサーバーへの保存ではありません。
@@ -3619,6 +3626,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	3 本指
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	ここで3本の接続線が交わる必要があります：1本はその方向に、2本は横方向に。それまでは接続は回路図の順序でつながれます。
 Three-phase short-circuit current at the supply point	電源供給点での三相短絡電流
+Tighten with {} Nm	{} Nm で締め付ける
 Tilt	傾斜角
 Time for the way	行程の時間
 Time span	時間範囲
@@ -3648,6 +3656,10 @@ Top right corner	右上の角
 Total row	合計行
 Total selectivity	完全選択遮断
 Touch screen	タッチスクリーン
+Track net	ネットを追跡
+Track potential	電位を追跡
+Track signal	信号を追跡
+Tracked over {} wires on pages {}	{} 本の電線を追跡しました (ページ {})
 Transfer project parts to database	プロジェクト部品をデータベースに転送
 Translate the project texts; documentation per language	プロジェクトテキストを翻訳します。言語ごとのドキュメント
 Translate the values	値を翻訳
@@ -4045,6 +4057,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{}（なし）
 {} (no such device)	{} (デバイスが存在しません)
 {} (not placed in the layout)	{} (レイアウトに配置されていません)
+{} (open)	{} (開放)
 {} (own list)	{}（独自のリスト）
 {} (pinned to {}, which does not have it)	{}（{} に固定、そこにはありません）
 {} (pinned)	{}（固定）
@@ -4317,6 +4330,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}：被覆除去 {} mm、{}
 {}: the daylight of every hour of the year	{}: 1年の各時間の昼光
 {}: the year of {}	{}: {} の年
+{}: tighten with {} Nm	{}: {} Nm で締め付ける
 {}: {} %, {} of {} items alike	{}: {} %、近い要素 {} / {}
 {}: {} addresses changed	{}: {} 個のアドレスを変更しました
 {}: {} changes in the open project (not saved yet)	{}: 開いているプロジェクトで {} 件の変更 (未保存)

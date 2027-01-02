@@ -173,6 +173,7 @@ Connected to	Verbunden mit	Relié à	Conectado a
 Connecting…	Verbinde …	Connexion…	Conectando…
 Connection class	Verbindungsklasse	Classe de liaison	Clase de conexión
 Connection class {} already exists	Verbindungsklasse {} existiert bereits	La classe de liaison {} existe déjà	La clase de conexión {} ya existe
+Connection definition point	Verbindungsdefinitionspunkt	Point de définition de liaison	Punto de definición de conexión
 Connection point	Anschluss	Point de raccordement	Punto de conexión
 Connection point index {} is out of range	Anschlussindex {} liegt außerhalb des Bereichs	L’indice de port {} est hors limites	El índice de puerto {} está fuera de rango
 Connection point {}	Anschlusspunkt {}	Point de connexion {}	Punto de conexión {}
@@ -594,6 +595,7 @@ Name (default: the name of the file)	Name (Standard: der Name der Datei)	Nom (pa
 Name of the copy	Name der Kopie	Nom de la copie	Nombre de la copia
 Name of the plot, e.g. the cadastral parcel	Name des Grundstücks, z. B. das Flurstück	Nom du terrain, p. ex. la parcelle cadastrale	Nombre de la parcela, p. ej. la parcela catastral
 Name of the point, e.g. a survey point	Name des Punkts, z. B. ein Vermessungspunkt	Nom du point, p. ex. un point géodésique	Nombre del punto, p. ej. un punto topográfico
+Name of the shield	Name des Schirms	Nom du blindage	Nombre de la pantalla
 Name of the template	Name der Vorlage	Nom du modèle	Nombre de la plantilla
 Name of the title block	Name des Schriftfelds	Nom du cartouche	Nombre del cajetín
 Name of the title block (one of the project's own is replaced)	Name des Schriftfelds (ein eigenes des Projekts wird ersetzt)	Nom du cartouche (un cartouche propre au projet est remplacé)	Nombre del cajetín (uno propio del proyecto se sustituye)
@@ -617,6 +619,7 @@ No PLC named {}	Keine SPS namens {}	Aucun automate nommé {}	Ningún PLC llamado
 No Vault item matches a part of the project	Kein Vault-Element passt zu einem Artikel des Projekts	Aucun élément Vault ne correspond à un article du projet	Ningún elemento de Vault coincide con un artículo del proyecto
 No accessory list {}	Keine Zubehörliste {}	Aucune liste d'accessoires {}	No existe la lista de accesorios {}
 No building named {}	Kein Gebäude namens {}	Aucun bâtiment nommé {}	Ningún edificio llamado {}
+No cable definition {}	Keine Kabeldefinition {}	Aucune définition de câble {}	No existe la definición de cable {}
 No cable {}	Kein Kabel {}	Aucun câble {}	No hay manguera {}
 No circuit {}	Kein Stromkreis {}	Aucun circuit {}	Ningún circuito {}
 No circuits found	Keine Stromkreise gefunden	Aucun circuit trouvé	No se encontraron circuitos
@@ -706,6 +709,7 @@ Not a valid design specification: {}	Keine gültige Entwurfsspezifikation: {}	Sp
 Not a valid part: {}	Kein gültiger Artikel: {}	Article non valide : {}	No es un artículo válido: {}
 Not a valid rule set file: {}	Keine gültige Regelwerksdatei: {}	Fichier de règles non valide : {}	Archivo de reglas no válido: {}
 Not applicable	Entfällt	Sans objet	No aplicable
+Not imported	Nicht importiert	Non importé	No importado
 Not in the file	Nicht in der Datei	Absent du fichier	No está en el archivo
 Not in the schematic	Nicht im Schaltplan	Pas dans le schéma	No está en el esquema
 Not passed	Nicht bestanden	Non conforme	No aprobado
@@ -1209,6 +1213,7 @@ This page sets no cookies, uses no tracking and loads nothing from other servers
 This text cannot be typed into	In diesen Text kann nicht geschrieben werden	Ce texte ne peut pas être saisi	En este texto no se puede escribir
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gewinde oder Außendurchmesser der Anschlüsse eines Fluidartikels, z. B. G1/4 oder 8 mm: einer für alle Anschlusspunkte oder je einer in ihrer Reihenfolge, durch Semikolons getrennt	Filetages ou diamètres extérieurs des orifices d'un article fluidique, p. ex. G1/4 ou 8 mm : un pour tous les points de connexion, ou un pour chacun dans leur ordre, séparés par des points-virgules	Roscas o diámetros exteriores de las conexiones de un artículo de fluidos, p. ej. G1/4 u 8 mm: uno para todos los puntos de conexión, o uno para cada uno en su orden, separados por punto y coma
 Thyristor, triac, transistor	Thyristor, Triac, Transistor	Thyristor, triac, transistor	Tiristor, triac, transistor
+Tightening torque	Anzugsdrehmoment	Couple de serrage	Par de apriete
 Time	Zeit	Temps	Tiempo
 Time per drilling, punching or bending operation, s	Zeit pro Bohr-, Stanz- oder Biegevorgang, s	Temps par perçage, poinçonnage ou pliage, s	Tiempo por taladrado, punzonado o doblado, s
 Time per tool change, s	Zeit pro Werkzeugwechsel, s	Temps par changement d'outil, s	Tiempo por cambio de herramienta, s

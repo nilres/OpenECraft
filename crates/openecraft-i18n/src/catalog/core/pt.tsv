@@ -2,6 +2,7 @@
 (any)	(qualquer)
 (missing main function)	(função principal ausente)
 (no part)	(sem peça)
+(open)	(aberto)
 - - closes a loop, not to scale	- - fecha um laço, fora de escala
 // branch not to scale	// derivação fora de escala
 1 · First circuit: push buttons and lamps	1 · Primeiro circuito: botões e sinaleiros
@@ -166,6 +167,7 @@ Arms {} and {}	Braços {} e {}
 Assemblies that contain themselves	Conjuntos que contêm a si mesmos
 Asset number	Número do ativo
 Assumed	Presumido
+At most {} pieces can be drawn at once	No máximo {} partes podem ser desenhadas de uma vez
 Author of the last revision	Autor da última revisão
 Autotransformer 1-phase	Autotransformador monofásico
 Autotransformer 1-phase, adjustable	Autotransformador monofásico, ajustável
@@ -293,6 +295,7 @@ Cable {} is a {} cable on a {} connection	O cabo {} é um cabo {} em uma conexã
 Cable {} is used for {} bus connections	O cabo {} é usado para {} conexões de barramento
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	O cabo {} precisa de um raio de curvatura de {} mm, a esteira porta-cabos {} tem {} mm
 Cables and wire numbers	Cabos e números de fio
+Calculated with these opened terminals closed: {}	Calculado com estes bornes abertos considerados fechados: {}
 Cam profile switch NC	Chave de came de perfil NF
 Cam profile switch NO	Chave de came de perfil NA
 Cam switch NC	Chave de came NF
@@ -2377,6 +2380,7 @@ Terminal strip {}	Régua de bornes {}
 Terminal strips and PLC addresses	Réguas de bornes e endereços de CLP
 Terminal {}	Borne {}
 Terminal {} is drawn with {} connection points, its template has {}	O borne {} está desenhado com {} pontos de conexão, o seu modelo tem {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	O borne {} está aberto: seus lados são redes separadas; proteção, dimensionamento de cabos, cargas e curto-circuito são calculados com o borne fechado
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	O borne {} da régua {} tem o artigo {} da sua área: altere o artigo da área no seu borne principal
 Terminal, square (CH)	Borne, quadrado (CH)
 Termination (from)	Terminação (de)
@@ -2668,7 +2672,6 @@ Through-beam sensor, 3-wire	Sensor de barreira, 3 fios
 Through-beam sensor, 4-wire	Sensor de barreira, 4 fios
 Through-beam transmitter	Emissor de barreira
 Thyristor	Tiristor
-Tightening torque	Torque de aperto
 Tilted on a flat roof	Inclinado em telhado plano
 Time a key point stays marked after the pointer left it	Tempo que um ponto-chave fica marcado depois que o ponteiro o deixa
 Time function	Função de tempo
@@ -3129,6 +3132,7 @@ yellow	amarelo
 {} is no luminaire for the ceiling	{} não é uma luminária para o teto
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} não é um nome de entrada: letras minúsculas, dígitos e _, não uma palavra da linguagem de formato
 {} is no structure: enter it as =A1+CAB1	{} não é uma estrutura: introduza-a como =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} não é um borne: só um borne pode ser desenhado em partes
 {} is no valid library item of the kind {}: it was not applied	{} não é um item de biblioteca válido do tipo {}: não foi aplicado
 {} is no valid name: letters, digits and _, not starting with a digit	{} não é um nome válido: letras, dígitos e _, sem começar com um dígito
 {} is not a busbar machine	{} não é uma máquina de processamento de barramentos
@@ -3231,6 +3235,7 @@ yellow	amarelo
 {}: PV arrays {} and {} lie over each other	{}: os sistemas fotovoltaicos {} e {} sobrepõem-se
 {}: \"{}\" is not one of {}	{}: \"{}\" não é um de {}
 {}: a TT system needs a residual current device	{}: um sistema TT requer um dispositivo DR
+{}: a cable has 1 to {} cores	{}: um cabo tem de 1 a {} veias
 {}: a layer name has at most {} characters	{}: um nome de camada tem no máximo {} caracteres
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: um nome de camada tem somente letras de A a Z, dígitos e os caracteres _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: uma blindagem está desenhada, mas o cabo está definido sem blindagem
@@ -3253,6 +3258,7 @@ yellow	amarelo
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: os caracteres deste nome que poderiam terminar um comentário ou uma linha são escritos como _ no programa
 {}: column {} holds a formula without a value: {}	{}: a coluna {} contém uma fórmula sem valor: {}
 {}: compression method not supported	{}: método de compactação sem suporte
+{}: conductors of different cross-sections are entered as a list of cores	{}: condutores de seções diferentes são inseridos como lista de veias
 {}: connection point {} of terminal {} is drawn {} times	{}: o ponto de conexão {} do borne {} está desenhado {} vezes
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: os pontos de conexão {} do símbolo estão ligados; só um desenho sem fios pode ser uma referência cruzada de par
 {}: connection points {} used by {} functions (pages {})	{}: pontos de conexão {} usados por {} funções (páginas {})
@@ -3301,6 +3307,7 @@ yellow	amarelo
 {}: mounting planes {} and {} run into each other	{}: os planos de montagem {} e {} atravessam-se
 {}: mounting problem {}: {}	{}: problema de montagem {}: {}
 {}: no consumption data for {}	{}: nenhum dado de consumo para {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: sem seção, p. ex. 4x1.5 ou 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: sem dados de furação, furos ou recortes em {} são supostos: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nenhuma peça de ponte para a ponte {} (dados técnicos Jumper da peça de borne)
 {}: no light	{}: sem luz
@@ -3352,6 +3359,7 @@ yellow	amarelo
 {}: symbol {} has not as many connection points as the terminal	{}: o símbolo {} não tem tantos pontos de conexão quanto o borne
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: o símbolo {} tem {} pontos de conexão, o símbolo desenhado tem {}
 {}: symbol {} is no function of this device	{}: o símbolo {} não é uma função deste dispositivo
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: o borne {} não pode ser aberto, seu tipo é {}; bornes seccionáveis, de comutação e com fusível podem
 {}: terminal {} does not stand next to its block {}	{}: o borne {} não está ao lado do seu bloco {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: o borne {} já existe; um segundo símbolo nesse nível seria o mesmo borne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: o borne {} tem no arquivo do projeto um nível que não é de 1 a 9; conta como nenhum nível
@@ -3393,6 +3401,7 @@ yellow	amarelo
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a proteção contra descargas atmosféricas não tem paredes para acompanhar: o edifício não tem ambientes nem telhados
 {}: the module {} of PV array {} has no electrical data	{}: o módulo {} do sistema fotovoltaico {} não tem dados elétricos
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: os pares pelos quais a corrente passa não correspondem aos pontos de conexão de sua definição de função, os cálculos param ali
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: a peça do borne {} não indica nenhum ponto de conexão que ainda não esteja desenhado; indique o número de partes
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: o projeto voltou ao seu estado ({}), ou o histórico não mostra que o da origem foi feito a partir dele. Só é substituído quando escolhe o item
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: a corrente nominal \"{}\" definida para o dispositivo não é um número maior que 0, os cálculos usam a da sua peça
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: a potência nominal \"{}\" definida para o dispositivo não é um número maior que 0, os cálculos usam a da sua peça

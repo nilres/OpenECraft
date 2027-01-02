@@ -5,7 +5,7 @@ pub(super) fn enabled(prj:&Project,page:&Page)->bool {
     page.values.explicit_wire_junctions() || page.wires.iter().any(|w|w.explicit_junctions.is_some()) || page.symbols.iter().any(|s|prj.symbol(&s.sym).is_some_and(|d|!d.pin_directions.is_empty()))
 }
 
-pub(super) fn scan(prj:&Project,page:&Page,bridge_terminals:bool,bases:&BlockBases)->PageScan {
+pub(super) fn scan(prj:&Project,page:&Page,sides:Sides,bases:&BlockBases)->PageScan {
     let mut uf=Uf {parent:Vec::new()};
     let wire_nodes:Vec<_>=page.wires.iter().map(|_|uf.add()).collect();
     let pins_only=device_points(prj,page);
@@ -52,7 +52,7 @@ pub(super) fn scan(prj:&Project,page:&Page,bridge_terminals:bool,bases:&BlockBas
             scan.pieces.extend(nodes.iter().enumerate().map(|(i,&n)|((s.function,i),n)));
             continue;
         }
-        if bridge_terminals || !def.func.is_feedthrough() {
+        if sides.joins(s) || !def.func.is_feedthrough() {
             for &(a,b) in &def.bridges {bridges.push((nodes[a],nodes[b]));}
         }
         if let Some(&n)=nodes.first() {
@@ -64,7 +64,7 @@ pub(super) fn scan(prj:&Project,page:&Page,bridge_terminals:bool,bases:&BlockBas
             match def.func {
                 Func::Potential if !s.label.is_empty()=>scan.named.push((format!("pot:{}",s.label),n)),
                 Func::Interruption if !s.label.is_empty()=>scan.named.push((format!("int:{}",s.interruption_key()),n)),
-                Func::Connection if bridge_terminals && s.shield!=0 && s.is_shield_point()=>scan.named.push((format!("shield:{}",s.shield),n)),
+                Func::Connection if sides!=Sides::Apart && s.shield!=0 && s.is_shield_point()=>scan.named.push((format!("shield:{}",s.shield),n)),
                 _=>{}
             }
         }

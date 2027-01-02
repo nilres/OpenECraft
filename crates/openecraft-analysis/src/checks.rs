@@ -1341,7 +1341,8 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[o
 
 /// The core rows and shields of the cables: a row of a core the cable lacks, a core that carries a connection
 /// not drawn, a connection carried by two cores, a core of a hose or pipe line on an electrical connection or of
-/// another line on a hose, a group shield over a core the cable lacks, and what does not fit of the shield points.
+/// another line on a hose, a group shield over a core the cable lacks, a drawn shield that does not fit its cable, and what
+/// does not fit of the shield points.
 fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
     let drawn: BTreeSet<connection::ConnectionKey> = connections.iter().map(|c| c.key).collect();
     // The hoses only where a line is one: they cost a walk of every fluid net.
@@ -1369,6 +1370,7 @@ fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_co
             }
         }
     }
+    v.extend(openecraft_core::shield_symbol::problems(prj, connections));
     for (key, cores) in carried.iter().filter(|(_, cores)| cores.len() > 1) {
         v.push(openecraft_core::issue!(Severity::Error, None, "Connection {} is carried by {} cores", key, cores.len()).about(cores.iter().copied()).discriminated(key.to_string()));
     }
@@ -1520,6 +1522,9 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
         let place = ids.first().and_then(|id| Some((*pages.get(id)?, *id)));
         Issue::plain(severity, message, place).about(ids)
     };
+    // Once for all strips.
+    let (tags, pieces) = (openecraft_core::strips::strip_tags(prj), prj.pieces());
+    let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     for strip in prj.strips.keys() {
         let chains = openecraft_core::strips::chains(prj, strip);
         for p in openecraft_core::strips::link_problems(prj, strip) {
@@ -1535,14 +1540,18 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
             let severity = if j.problem == Some(openecraft_core::strips::JumperProblem::NoPart) { Severity::Info } else { Severity::Warning };
             v.push(at_terminals(severity, message, chains.iter().find(|c| c.number == j.number).map(|c| c.ids.clone()).unwrap_or_default()));
         }
-        v.extend(openecraft_core::strips::level_findings(prj, strip).into_iter().map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
+        v.extend(openecraft_core::strips::level_findings_with(prj, strip, &pieces).into_iter().map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
     }
     // A strip without data of its own can have areas with a part and distributed terminals too.
     let drawn: BTreeSet<&str> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| (s.area_start || s.is_piece()) && !prj.strips.contains_key(&s.tag)).map(|s| s.tag.as_str()).collect();
     for strip in drawn {
         let of_areas = openecraft_core::strips::areas::findings(prj, strip);
-        let of_pieces = openecraft_core::strips::distributed::findings(prj, strip);
+        let of_pieces = openecraft_core::strips::distributed::findings(prj, strip, &pieces);
         v.extend(of_areas.into_iter().chain(of_pieces).map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
+    }
+    for (page, s) in openecraft_core::netlist::opened_terminals(prj) {
+        let name = format!("{}:{}", s.tag, prj.terminal_key(s));
+        v.push(openecraft_core::issue!(Severity::Info, Some((page, s.id)), "Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed", name).discriminated("opened"));
     }
     for tag in prj.devices.keys() {
         for (id, part) in openecraft_core::strips::unused_terminal_parts(prj, tag) {

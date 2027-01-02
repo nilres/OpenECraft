@@ -458,7 +458,7 @@ Copper bar cutting list	Kuparikiskojen leikkuuluettelo
 Core designation	Johtimen nimitys
 Core designation to put it before; without it: at the end	Sen johtimen nimitys, jonka eteen se sijoitetaan; ilman: loppuun
 Core designations a group shield covers, separated by blanks	Ryhmäsuojan kattamat johdintunnukset välilyönnein erotettuina
-Core designations separated by blanks, e.g. BN BK GY GNYE	Johdintunnukset välilyönnein erotettuina, esim. BN BK GY GNYE
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Johdintunnukset välilyönnein erotettuina, esim. BN BK GY GNYE, tai johtimien määrä ja poikkipinta: 4x1.5, 4G1.5 (yksi niistä suojajohdin GNYE), 2x2x0.5 (parit)
 Corner of the identifiers: top_left, top_right, bottom_left or bottom_right	Tunnusten kulma: top_left, top_right, bottom_left tai bottom_right
 Corner points in metres	Kulmapisteet metreinä
 Corner points on the mounting plate in mm	Kulmapisteet asennuslevyllä millimetreinä
@@ -684,6 +684,8 @@ Distance of the start from the face, mm (default: half the thickness, lying on t
 Distance of two numbers (default 1)	Kahden numeron väli (oletus 1)
 Distance to move it towards side A in mm	Siirtomatka sivua A kohti millimetreinä
 Distance to move the wall outwards in mm	Matka, jonka seinää siirretään ulospäin millimetreinä
+Distance to the next piece downwards in mm (default 0)	Etäisyys seuraavaan palaan alaspäin millimetreinä (oletus 0)
+Distance to the next piece to the right in mm (default 20)	Etäisyys seuraavaan palaan oikealle millimetreinä (oletus 20)
 Distance to the next point in x, mm (default: 8 along a horizontal edge)	Etäisyys seuraavaan pisteeseen x-suunnassa, mm (oletus: 8 vaakareunaa pitkin)
 Distance to the next point in y, mm (default: 8 along a vertical edge)	Etäisyys seuraavaan pisteeseen y-suunnassa, mm (oletus: 8 pystyreunaa pitkin)
 Distribute vertically (default horizontally)	Jaa pystysuunnassa (oletus vaakasuunnassa)
@@ -712,6 +714,7 @@ Draws a page as SVG as its preview shows it; options: in black and white, centre
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Piirtää alueen, jonka ääriviiva voi olla minkä muotoinen tahansa: laitteet, joiden päätoiminto on sen sisällä, saavat sen rakennetunnukset sivun tunnusten sijaan
 Draws a shape on a page: a line, rectangle, circle, ellipse, arc, sector, polyline or polygon; returns the shape with its id	Piirtää muodon sivulle: viiva, suorakulmio, ympyrä, ellipsi, kaari, sektori, murtoviiva tai monikulmio; palauttaa muodon ID:nsä kanssa
 Draws a structure box: the devices whose main function lies in it take its identifiers instead of the page's	Piirtää rakennekehyksen: laitteet, joiden päätoiminto on sen sisällä, perivät sen tunnukset sivun tunnusten sijaan
+Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)	Piirtää riviliittimen paloina riviin piirikaaviosivulle; jokainen pala näyttää osansa seuraavat liitäntäpisteet: niin monta palaa, että kaikki on piirretty, tai count. Jokainen pala johdotetaan siinä, missä se on, ja se on liitetty riviliittimeen (katso place_function)
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Piirtää johdon kahden liitäntäpisteen välille, esim. -K1:A1 kohteeseen -S1:14 (#id:pin moniselitteisille, nimi potentiaaleille, 1, 2… pisteille ilman merkintää)
 Draws a wire through two or more points	Piirtää johdon kahden tai useamman pisteen kautta
 Draws every placement of a symbol in the project with another symbol, each at its scale, in one step; placements on released and generated pages and on pages that working sections keep stay as they are	Piirtää symbolin jokaisen sijoituksen projektissa toisella symbolilla, kunkin omassa mittakaavassaan, yhtenä askeleena; julkaistujen ja luotujen sivujen sekä työosioiden pitämien sivujen sijoitukset pysyvät ennallaan
@@ -831,6 +834,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	Kuparikiskon levityskuva (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Kaikkien kuparikiskojen levityskuvat (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Tasakatot ja maa-asennus: suunta, johon moduulit osoittavat, asteina, vastapäivään ylhäältä katsottuna (0: kohti +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Seuraa johtimen yhteyttä kaikilla sivuilla: sen verkkoa seuraaviin liitäntäpisteisiin asti, sen signaalia riviliittimien ja suojalaitteiden läpi tai sen potentiaalia myös kytkinlaitteiden läpi
 Font: default or mono	Fontti: default tai mono
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Symbolille: sen ohjelman mukana tulevan symbolin avain, jonka tilalle se piirretään, esim. coil; molemmilla on oltava samat liitäntäpisteet
 For all terminals of the strip, in place of terminals or ids	Kaikille riman riviliittimille parametrien terminals tai ids sijaan
@@ -1171,6 +1175,7 @@ Item id of the function it shows; 0: a function of its own	Näytettävän toimin
 Item id of the symbol (list_placements)	Symbolin kohteen tunniste (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Toiminnon tai sen jonkin sijoituksen symbolin kohteen tunniste (list_placements)
 Item id of the symbol or the panel item (list_placements)	Symbolin tai kaappiasennuksen kohteen tunniste (list_placements)
+Item id of the terminal or of one of its pieces (get_strip)	Riviliittimen tai jonkin sen palan kohteen tunniste (get_strip)
 Item ids	Kohteiden tunnisteet
 Item ids (default for multi_line and single_line: the whole page)	Elementtitunnukset (oletus muodoille multi_line ja single_line: koko sivu)
 Item ids of the macro	Makron elementtitunnukset
@@ -1714,7 +1719,6 @@ Name of the scheme	Mallin nimi
 Name of the scheme (empty: the selected one)	Mallin nimi (tyhjä: valittu)
 Name of the script	Skriptin nimi
 Name of the segment	Segmentin nimi
-Name of the shield	Suojan nimi
 Name of the symbol	Symbolin nimi
 Name of the table	Taulukon nimi
 Name of the table, e.g. wire_colours; replace(value, \"wire_colours\") reads it	Taulukon nimi, esim. wire_colours; replace(value, \"wire_colours\") lukee sen
@@ -1780,7 +1784,6 @@ No air-termination rod {} on building {}	Ei ukkosenjohdatintankoa {} rakennukses
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Sisäänrakennettua tarkistusta nimeltä {} ei ole: asetus koskee samannimistä laajennuksen tarkistusta (list_checks)
 No built-in page type {}	Ei sisäänrakennettua sivutyyppiä {}
 No bus system {}	Ei väyläjärjestelmää {}
-No cable definition {}	Kaapelimääritystä {} ei ole
 No cable duct {}	Ei johtokourua {}
 No cable duct, routing path or door crossing {}	Ei johtokourua, reitityspolkua tai oven ylitystä {}
 No cable part of the list has {} cores	Millään luettelon kaapeliosalla ei ole {} johdinta
@@ -1914,6 +1917,7 @@ Number of equal bars	Samanlaisten kiskojen määrä
 Number of indexed values (0 = a single value)	Indeksoitujen arvojen määrä (0 = yksi arvo)
 Number of indexes in the preview (default 5)	Indeksien määrä esikatselussa (oletus 5)
 Number of objects of the group to skip (default 0)	Ohitettavien ryhmän kohteiden määrä (oletus 0)
+Number of pieces (default: until all connection points of the part are drawn)	Palojen määrä (oletus: kunnes kaikki osan liitäntäpisteet on piirretty)
 Number of points (default: one per designation, else 1)	Pisteiden lukumäärä (oletus: yksi kutakin tunnusta kohden, muuten 1)
 Number of rows	Rivien määrä
 Number of the control point along the route, from 1	Ohjauspisteen numero reitin varrella, alkaen 1:stä
@@ -2058,7 +2062,9 @@ Opaque background in the colour of the paper	Peittävä tausta paperin värisen�
 Opaque background in the paper colour	Peittävä tausta paperin värillä
 Open assemblies support only the mounting face	Avoimet kokoonpanot tukevat vain asennuspintaa
 Open mounting assembly without enclosure walls	Avoin asennuskokoonpano ilman kotelon seiniä
+Open; false: closed again	Auki; false: jälleen kiinni
 Openings: auto (punch of the size, else contour) or contour	Aukot: auto (koon mukainen lävistin, muuten muoto) tai contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Avaa tai sulkee riviliitinriman erotus-, kytkin- ja sulakeliittimiä: avoimen puolet ovat piirustuksessa, luetteloissa ja riviliitinraporteissa erillisiä verkkoja; suojaus, kaapelimitoitus, kuormat ja oikosulku lasketaan liitin kiinni
 Operating pressure in bar (0 = hose ratings are not checked)	Käyttöpaine bareina (0 = letkujen painemitoitusta ei tarkisteta)
 Operator and value: =, !=, <, <=, >, >= or ~ (contains), e.g. "> 5 kW"; without it every object with a value	Operaattori ja arvo: =, !=, <, <=, >, >= tai ~ (sisältää), esim. "> 5 kW"; ilman tätä jokainen kohde, jolla on arvo
 Option name	Vaihtoehdon nimi
@@ -3082,6 +3088,7 @@ The part does not work without it: it is added when the part is placed or select
 The part is placed with this function; false takes the mark away	Osa sijoitetaan tällä toiminnolla; false poistaa merkinnän
 The parts of an accessory list are part numbers or objects with part and count	Lisävarusteluettelon osat ovat osanumeroita tai objekteja, joissa on part ja count
 The pattern length must be from 0 to 1000 mm	Kuvion pituuden on oltava välillä 0–1000 mm
+The pieces would lie on one another: give dx or dy	Palat olisivat päällekkäin: anna dx tai dy
 The pitch of a row is a multiple of 4 mm	Rivin jako on 4 mm:n monikerta
 The plinth height must not be negative	Sokkelin korkeus ei saa olla negatiivinen
 The plot frame {} is in use	Piirustuskehys {} on käytössä
@@ -3318,6 +3325,7 @@ Unknown door hinge: {}	Tuntematon saranapuoli: {}
 Unknown door leaves: {}	Tuntemattomat ovilehdet: {}
 Unknown earth electrode: {}	Tuntematon maadoituselektrodi: {}
 Unknown earthing system: {}	Tuntematon maadoitusjärjestelmä: {}
+Unknown extent {}: net, signal or potential	Tuntematon laajuus {}: net, signal tai potential
 Unknown face {}	Tuntematon pinta {}
 Unknown fastening: {}	Tuntematon kiinnitys: {}
 Unknown field object: {}	Tuntematon kenttäobjekti: {}
@@ -3534,6 +3542,7 @@ X of one corner in mm	Yhden kulman X millimetreinä
 X of the opposite corner in mm	Vastakkaisen kulman X millimetreinä
 X of the point in mm from the left of the enclosure	Pisteen X millimetreinä kotelon vasemmasta reunasta
 X position in mm	X-sijainti millimetreinä
+X position of the first piece in mm	Ensimmäisen palan X-sijainti millimetreinä
 X position of the first point in mm (on the outline of the box)	Ensimmäisen pisteen X-sijainti millimetreinä (laatikon ääriviivalla)
 X position of the top left corner in mm	Vasemman yläkulman X-sijainti millimetreinä
 Y in mm	Y millimetreinä
@@ -3542,6 +3551,7 @@ Y of one corner in mm (downwards)	Yhden kulman Y millimetreinä (alaspäin)
 Y of the opposite corner in mm	Vastakkaisen kulman Y millimetreinä
 Y of the point in mm from the top of the enclosure	Pisteen Y millimetreinä kotelon yläreunasta
 Y position in mm (downwards)	Y-sijainti millimetreinä (alaspäin)
+Y position of the first piece in mm (downwards)	Ensimmäisen palan Y-sijainti millimetreinä (alaspäin)
 Y position of the first point in mm (downwards)	Ensimmäisen pisteen Y-sijainti millimetreinä (alaspäin)
 Y position of the top left corner in mm (downwards)	Vasemman yläkulman Y-sijainti millimetreinä (alaspäin)
 Z of the point in mm from the rear wall of the enclosure; on a face: how far it is lifted off it (0 if missing)	Pisteen Z-koordinaatti mm:nä kotelon takaseinästä; pinnalla: kuinka kauas siitä se on nostettu (0, jos puuttuu)
@@ -3619,6 +3629,7 @@ mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (desi
 mm, or degrees of an angle	mm tai kulman asteet
 mm, or degrees of an angle; what is measured now by default	mm tai kulman asteet; oletuksena nyt mitattu arvo
 mounted, problem or open	mounted, problem tai open
+net, signal or potential (default)	net, signal tai potential (oletus)
 never (a freed number is not given again) or fill_gaps (the lowest free number)	never (vapautunutta numeroa ei anneta uudelleen) tai fill_gaps (pienin vapaa numero)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond tai accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (oletus), manufacturer, product_group, laitteiden structure tai location, tai osan tai laitteen ominaisuuden avain (part.supplier); useita tasoja pilkuin erotettuna, uloin ensin (location,manufacturer)

@@ -242,6 +242,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Listă de debitare a barelor de cupru
 Core designation	Denumirea firului
 Core designation to put it before; without it: at the end	Denumirea firului înaintea căruia să fie plasat; fără: la sfârșit
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Denumirile firelor, separate prin spații, de ex. BN BK GY GNYE, sau numărul de fire cu secțiunea lor: 4x1.5, 4G1.5 (unul dintre ele conductorul de protecție GNYE), 2x2x0.5 (perechi)
 Corner points in metres	Puncte de colț în metri
 Corner points on the mounting plate in mm	Colțuri pe placa de montaj în mm
 Corner radius of a rectangular cutout in mm	Raza de colț a unui decupaj dreptunghiular în mm
@@ -374,6 +375,8 @@ Distance of the border from the paper edge in mm	Distanța chenarului față de 
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	Distanța liniei față de primul punct în mm: pozitivă deasupra unei cote orizontale, la dreapta uneia verticale
 Distance of the points of the calculation in mm; 0: by the size of the room	Distanța dintre punctele calculului în mm; 0: după dimensiunea încăperii
 Distance of two numbers (default 1)	Distanța dintre două numere (implicit 1)
+Distance to the next piece downwards in mm (default 0)	Distanța până la partea următoare în jos, în mm (implicit 0)
+Distance to the next piece to the right in mm (default 20)	Distanța până la partea următoare spre dreapta, în mm (implicit 20)
 Distribute vertically (default horizontally)	Distribuire verticală (implicit orizontală)
 Distributes symbols, texts and graphics evenly between the first and the last one	Distribuie simbolurile, textele și grafica uniform între primul și ultimul
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Factorul de simultaneitate al consumatorilor (0: IEC 61439-1, tabelul 101)
@@ -391,6 +394,7 @@ Draws a circuit from a description on a new page	Desenează un circuit după o d
 Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Desenează încă o dată o funcție a unui dispozitiv, de ex. monofilar sau pe o pagină de prezentare generală: noul simbol afișează datele ei. O funcție desenată doar monofilar își primește astfel simbolul multifilar. O bornă desenată încă o dată pe o pagină de schemă este o parte a ei: cablată acolo, unită cu borna și o singură bornă în șir. Tipul de reprezentare rezultă din pagină și din simbol. Cu enclosure în loc de page și symbol plasează dispozitivul unei funcții principale în amplasarea în tablou
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Desenează o pagină ca SVG așa cum o arată previzualizarea; opțiuni: alb-negru, centrată pe elemente, cu elementele straturilor care nu se tipăresc, fără referințe încrucișate (fiecare dezactivată implicit)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Desenează o regiune cu un contur de orice formă: dispozitivele a căror funcție principală se află în ea preiau identificatorii ei de structură în locul celor ai paginii
+Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)	Desenează o bornă în părți, pe un rând, pe o pagină de schemă, fiecare cu următoarele puncte de conexiune ale articolului ei: atâtea câte sunt necesare până când toate sunt desenate, sau count. Fiecare parte este cablată acolo unde se află și unită cu borna (vezi place_function)
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Desenează un conductor între două puncte de conexiune, de ex. -K1:A1 la -S1:14 (#id:pin pentru cele ambigue, numele pentru potențiale, 1, 2… pentru punctele fără denumire)
 Draws a wire through two or more points	Desenează un conductor prin două sau mai multe puncte
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Desenează conductoarele pe paginile de schemă și în exportul PDF / SVG în culoarea lor sau în negru
@@ -467,6 +471,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	Desfășurata unei bare de cupru (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Desfășuratele tuturor barelor de cupru (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Acoperișuri plate și la sol: direcția în care sunt orientate modulele în grade, în sens antiorar văzut de sus (0: spre +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Urmărește conexiunea unui conductor pe toate paginile: rețeaua până la următoarele puncte de conectare, semnalul prin borne și dispozitive de protecție sau potențialul și prin dispozitive de comutare
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Pentru un simbol: cheia simbolului livrat în locul căruia este desenat, de ex. coil; ambele au nevoie de aceleași puncte de conexiune
 Forgets the whole record instead: every wire is new again	Uită în schimb întreaga înregistrare: fiecare conductor este din nou nou
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (scheme de borne și de cabluri ca desene), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -656,6 +661,7 @@ Item id of the function it shows; 0: a function of its own	Id-ul elementului fun
 Item id of the symbol (list_placements)	ID-ul de element al simbolului (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	ID-ul de element al simbolului funcției sau al uneia dintre plasările ei (list_placements)
 Item id of the symbol or the panel item (list_placements)	ID-ul de element al simbolului sau al elementului din amplasarea în tablou (list_placements)
+Item id of the terminal or of one of its pieces (get_strip)	ID-ul de element al bornei sau al uneia dintre părțile ei (get_strip)
 Item ids	ID-uri elemente
 Item ids to release from the box	Id-urile elementelor de eliberat din casetă
 Item ids to take into the box	Id-urile elementelor de inclus în casetă
@@ -1057,6 +1063,7 @@ Number of cores of the cable (default: 3, three-phase 5)	Numărul de fire al cab
 Number of equal bars	Număr de bare identice
 Number of indexed values (0 = a single value)	Număr de valori indexate (0 = o singură valoare)
 Number of objects of the group to skip (default 0)	Numărul de obiecte ale grupului de omis (implicit 0)
+Number of pieces (default: until all connection points of the part are drawn)	Numărul de părți (implicit: până când toate punctele de conexiune ale articolului sunt desenate)
 Number of rows	Număr de rânduri
 Number of the control point along the route, from 1	Numărul punctului de trecere de-a lungul traseului, de la 1
 Number of the control point along the route, from 1 (all if missing)	Numărul punctului de trecere de-a lungul traseului, de la 1 (toate dacă lipsește)
@@ -1129,7 +1136,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Doar wire, cable sau tube
 Only wires with this state: open, one_end, locked, wired, changed or problem	Doar conductoarele cu această stare: open, one_end, locked, wired, changed sau problem
 Opaque background in the paper colour	Fundal opac în culoarea hârtiei
+Open; false: closed again	Deschise; false: din nou închise
 Openings: auto (punch of the size, else contour) or contour	Decupaje: auto (poanson de mărimea respectivă, altfel contur) sau contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Deschide sau închide bornele cu separare, de comutare și cu siguranță fuzibilă ale unui șir: laturile uneia deschise sunt rețele separate în desen, în liste și în rapoartele de borne; protecția, dimensionarea cablurilor, sarcinile și scurtcircuitul se calculează cu borna închisă
 Operating pressure in bar (0 = hose ratings are not checked)	Presiune de lucru în bar (0 = presiunile nominale ale furtunurilor nu se verifică)
 Option name	Nume opțiune
 Option name, e.g. STARTER	Nume opțiune, de ex. STARTER
@@ -1710,6 +1719,7 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	Standardele ordonate ale proiectului în care sunt căutate elementele de bibliotecă, de la prima potrivire până la General
 The pages do not use the aspect {}	Paginile nu folosesc aspectul {}
 The pages to move (names separated by commas)	Paginile de mutat (nume separate prin virgule)
+The pieces would lie on one another: give dx or dy	Părțile s-ar suprapune: indicați dx sau dy
 The plinth height must not be negative	Înălțimea soclului nu trebuie să fie negativă
 The plot frame {} is in use	Chenarul {} este în uz
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Chenarul {} este folosit de paginile {}: după această modificare niciun standard al proiectului nu l-ar avea
@@ -1833,6 +1843,7 @@ Unknown door hinge: {}	Parte necunoscută a balamalelor: {}
 Unknown door leaves: {}	Canaturi de ușă necunoscute: {}
 Unknown earth electrode: {}	Priză de pământ necunoscută: {}
 Unknown earthing system: {}	Sistem de legare la pământ necunoscut: {}
+Unknown extent {}: net, signal or potential	Întindere necunoscută {}: net, signal sau potential
 Unknown face {}	Față necunoscută {}
 Unknown fastening: {}	Fixare necunoscută: {}
 Unknown field object: {}	Obiect de câmp necunoscut: {}
@@ -1954,8 +1965,10 @@ Write the table to this file: an Excel workbook when its name ends in .xlsx, els
 Writes the text of a prompt of list_prompts for the project	Scrie textul unui prompt din list_prompts pentru proiect
 X of the point in mm from the left of the enclosure	X al punctului în mm de la stânga carcasei
 X position in mm	Poziția X în mm
+X position of the first piece in mm	Poziția X a primei părți în mm
 Y of the point in mm from the top of the enclosure	Y al punctului în mm de la partea de sus a carcasei
 Y position in mm (downwards)	Poziția Y în mm (în jos)
+Y position of the first piece in mm (downwards)	Poziția Y a primei părți în mm (în jos)
 \"{}\" is no corner: two numbers with a comma, e.g. 60,40	„{}” nu este un colț: două numere cu virgulă, de ex. 60,40
 along needs the side auto	along necesită partea auto
 any, wires, cables or tubes	any, wires, cables sau tubes
@@ -1995,6 +2008,7 @@ limit must be at least 1 and offset at least 0	limit trebuie să fie cel puțin 
 main (default), supplementary or functional	main (implicit), supplementary sau functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (inci zecimali) sau fraction (inci cu fracții până la 1/16)
 mounted, problem or open	mounted, problem sau open
+net, signal or potential (default)	net, signal sau potential (implicit)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond sau accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (implicit), manufacturer, product_group, structure sau location ale dispozitivelor, sau cheia unei proprietăți a articolului sau a dispozitivului (part.supplier); mai multe niveluri separate prin virgule, cel exterior primul (location,manufacturer)
 numbers or letters	numbers sau letters

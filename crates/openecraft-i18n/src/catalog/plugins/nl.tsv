@@ -242,6 +242,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Zaaglijst koperrails
 Core designation	Aanduiding van de ader
 Core designation to put it before; without it: at the end	Aanduiding van de ader waarvóór hij komt; zonder: aan het einde
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Aderbenamingen, gescheiden door spaties, bijv. BN BK GY GNYE, of het aantal aders met hun doorsnede: 4x1.5, 4G1.5 (een daarvan de beschermingsleiding GNYE), 2x2x0.5 (paren)
 Corner points in metres	Hoekpunten in meter
 Corner points on the mounting plate in mm	Hoekpunten op de montageplaat in mm
 Corner radius of a rectangular cutout in mm	Hoekradius van een rechthoekige uitsparing in mm
@@ -375,6 +376,8 @@ Distance of the border from the paper edge in mm	Afstand van de rand tot de papi
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	Afstand van de lijn tot het eerste punt in mm: positief boven een horizontale, rechts van een verticale maat
 Distance of the points of the calculation in mm; 0: by the size of the room	Afstand van de punten van de berekening in mm; 0: naar de grootte van de ruimte
 Distance of two numbers (default 1)	Afstand tussen twee nummers (standaard 1)
+Distance to the next piece downwards in mm (default 0)	Afstand tot het volgende deel naar beneden in mm (standaard 0)
+Distance to the next piece to the right in mm (default 20)	Afstand tot het volgende deel naar rechts in mm (standaard 20)
 Distribute vertically (default horizontally)	Verticaal verdelen (standaard horizontaal)
 Distributes symbols, texts and graphics evenly between the first and the last one	Verdeelt symbolen, teksten en grafiek gelijkmatig tussen de eerste en de laatste
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Gelijktijdigheidsfactor van de belastingen (0: IEC 61439-1, tabel 101)
@@ -392,6 +395,7 @@ Draws a circuit from a description on a new page	Tekent een stroomkring volgens 
 Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Tekent een functie van een apparaat nog een keer, bijv. eenlijnig of op een overzichtspagina: het nieuwe symbool toont de gegevens ervan. Een functie die alleen eenlijnig is getekend, krijgt zo haar meerlijnige symbool. Een klem die nog een keer op een schemapagina wordt getekend, is een deel ervan: daar bedraad, met de klem verbonden en in de strook één klem. Het weergavetype volgt uit de pagina en het symbool. Met enclosure in plaats van page en symbol plaatst het het apparaat van een hoofdfunctie in de kastlay-out
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Tekent een pagina als SVG zoals de voorvertoning haar toont; opties: zwart-wit, gecentreerd op elementen, met de elementen van lagen die niet worden afgedrukt, zonder kruisverwijzingen (elk standaard uit)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Tekent een gebied met een omtrek van willekeurige vorm: de apparaten waarvan de hoofdfunctie erin ligt krijgen zijn structuuraanduidingen in plaats van die van de pagina
+Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)	Tekent een klem in delen op een rij op een schemapagina, elk met de volgende aansluitpunten van haar artikel: zo veel als nodig tot alle zijn getekend, of count. Elk deel wordt bedraad waar het staat en is met de klem verbonden (zie place_function)
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Tekent een draad tussen twee aansluitpunten, bijv. -K1:A1 naar -S1:14 (#id:pin bij dubbelzinnige, de naam bij potentialen, 1, 2… bij punten zonder benaming)
 Draws a wire through two or more points	Tekent een draad door twee of meer punten
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Tekent de draden in hun kleur op de schemapagina's en in de PDF- / SVG-export, of in zwart
@@ -468,6 +472,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	Uitslag van een koperrail (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Uitslagen van alle koperrails (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Platte daken en vrijstaand: richting waarin de modules wijzen in graden, tegen de klok in van bovenaf gezien (0: naar +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Volgt de verbinding van een draad over alle pagina's: het net tot de volgende aansluitpunten, het signaal verder door klemmen en beveiligingsapparaten, of de potentiaal ook door schakelapparaten
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Voor een symbool: de sleutel van het meegeleverde symbool in plaats waarvan het wordt getekend, bijv. coil; beide moeten dezelfde aansluitpunten hebben
 Forgets the whole record instead: every wire is new again	Vergeet in plaats daarvan de hele registratie: elke draad is weer nieuw
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formulier: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klem- en kabelschema's als tekening), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -657,6 +662,7 @@ Item id of the function it shows; 0: a function of its own	Item-id van de functi
 Item id of the symbol (list_placements)	Element-id van het symbool (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Element-id van het symbool van de functie of van een van haar plaatsingen (list_placements)
 Item id of the symbol or the panel item (list_placements)	Element-id van het symbool of van het element in de kastlay-out (list_placements)
+Item id of the terminal or of one of its pieces (get_strip)	Element-id van de klem of van een van haar delen (get_strip)
 Item ids	Element-id's
 Item ids to release from the box	Id's van de elementen die uit het kader gaan
 Item ids to take into the box	Id's van de elementen die in het kader komen
@@ -1058,6 +1064,7 @@ Number of cores of the cable (default: 3, three-phase 5)	Aantal aders van de kab
 Number of equal bars	Aantal gelijke rails
 Number of indexed values (0 = a single value)	Aantal geïndexeerde waarden (0 = één enkele waarde)
 Number of objects of the group to skip (default 0)	Aantal objecten van de groep om over te slaan (standaard 0)
+Number of pieces (default: until all connection points of the part are drawn)	Aantal delen (standaard: tot alle aansluitpunten van het artikel zijn getekend)
 Number of rows	Aantal rijen
 Number of the control point along the route, from 1	Nummer van het steunpunt langs de route, vanaf 1
 Number of the control point along the route, from 1 (all if missing)	Nummer van het steunpunt langs de route, vanaf 1 (alle als het ontbreekt)
@@ -1130,7 +1137,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Alleen wire, cable of tube
 Only wires with this state: open, one_end, locked, wired, changed or problem	Alleen draden met deze status: open, one_end, locked, wired, changed of problem
 Opaque background in the paper colour	Dekkende achtergrond in de papierkleur
+Open; false: closed again	Open; false: weer gesloten
 Openings: auto (punch of the size, else contour) or contour	Uitsparingen: auto (stempel van de maat, anders contour) of contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Opent of sluit scheidings-, schakel- en zekeringklemmen van een strook: de zijden van een open klem zijn gescheiden netten in de tekening, de lijsten en de klemmenrapporten; beveiliging, kabeldimensionering, belastingen en kortsluiting worden met gesloten klem berekend
 Operating pressure in bar (0 = hose ratings are not checked)	Werkdruk in bar (0 = drukklassen van de slangen worden niet gecontroleerd)
 Option name	Optienaam
 Option name, e.g. STARTER	Optienaam, bijv. STARTER
@@ -1711,6 +1720,7 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	De geordende normen van het project waarin bibliotheekitems worden gezocht, eerste treffer tot aan General
 The pages do not use the aspect {}	De pagina's gebruiken het aspect {} niet
 The pages to move (names separated by commas)	De te verplaatsen pagina's (namen gescheiden door komma's)
+The pieces would lie on one another: give dx or dy	De delen zouden op elkaar liggen: geef dx of dy op
 The plinth height must not be negative	De sokkelhoogte mag niet negatief zijn
 The plot frame {} is in use	Het plotkader {} is in gebruik
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Plotkader {} wordt gebruikt door de pagina's {}: na deze wijziging zou geen norm van het project het hebben
@@ -1834,6 +1844,7 @@ Unknown door hinge: {}	Onbekende scharnierzijde: {}
 Unknown door leaves: {}	Onbekende deurvleugels: {}
 Unknown earth electrode: {}	Onbekende aardelektrode: {}
 Unknown earthing system: {}	Onbekend aardingsstelsel: {}
+Unknown extent {}: net, signal or potential	Onbekend bereik {}: net, signal of potential
 Unknown face {}	Onbekend vlak {}
 Unknown fastening: {}	Onbekende bevestiging: {}
 Unknown field object: {}	Onbekend veldobject: {}
@@ -1955,8 +1966,10 @@ Write the table to this file: an Excel workbook when its name ends in .xlsx, els
 Writes the text of a prompt of list_prompts for the project	Schrijft de tekst van een prompt van list_prompts voor het project
 X of the point in mm from the left of the enclosure	X van het punt in mm vanaf links in de behuizing
 X position in mm	X-positie in mm
+X position of the first piece in mm	X-positie van het eerste deel in mm
 Y of the point in mm from the top of the enclosure	Y van het punt in mm vanaf boven in de behuizing
 Y position in mm (downwards)	Y-positie in mm (naar beneden)
+Y position of the first piece in mm (downwards)	Y-positie van het eerste deel in mm (naar beneden)
 \"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\" is geen hoek: twee getallen met een komma, bijv. 60,40
 along needs the side auto	along vereist de zijde auto
 any, wires, cables or tubes	any, wires, cables of tubes
@@ -1996,6 +2009,7 @@ limit must be at least 1 and offset at least 0	limit moet minstens 1 zijn en off
 main (default), supplementary or functional	main (standaard), supplementary of functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (decimale inches) of fraction (inches met breuken tot 1/16)
 mounted, problem or open	mounted, problem of open
+net, signal or potential (default)	net, signal of potential (standaard)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond of accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (standaard), manufacturer, product_group, structure of location van de apparaten, of de sleutel van een eigenschap van het artikel of het apparaat (part.supplier); meerdere niveaus gescheiden door komma's, het buitenste eerst (location,manufacturer)
 numbers or letters	numbers of letters

@@ -142,6 +142,7 @@ Connected to	Conectado a
 Connecting…	Conectando…
 Connection class	Classe de conexão
 Connection class {} already exists	A classe de conexão {} já existe
+Connection definition point	Ponto de definição de conexão
 Connection point	Ponto de conexão
 Connection point {}	Ponto de conexão {}
 Connection points	Pontos de conexão
@@ -590,6 +591,7 @@ Not a title block file: {}	Não é um arquivo de selo: {}
 Not a valid part: {}	Não é uma peça válida: {}
 Not a valid rule set file: {}	Não é um arquivo de conjunto de regras válido: {}
 Not applicable	Não aplicável
+Not imported	Não importado
 Not in the schematic	Não está no esquema elétrico
 Not passed	Reprovado
 Not placed	Não posicionado
@@ -1019,6 +1021,7 @@ Thickest sheet or bar, mm	Chapa ou barra mais espessa, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Esta página não define cookies, não usa rastreamento e não carrega nada de outros servidores.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Roscas ou diâmetros externos das conexões de um item de fluidos, por exemplo G1/4 ou 8 mm: um para todos os pontos de conexão, ou um para cada um na sua ordem, separados por ponto e vírgula
 Thyristor, triac, transistor	Tiristor, triac, transistor
+Tightening torque	Torque de aperto
 Time	Tempo
 Time per drilling, punching or bending operation, s	Tempo por operação de furação, puncionamento ou dobra, s
 Time per tool change, s	Tempo por troca de ferramenta, s

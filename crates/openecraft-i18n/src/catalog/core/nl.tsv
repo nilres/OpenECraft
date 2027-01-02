@@ -2,6 +2,7 @@
 (any)	(willekeurig)
 (missing main function)	(hoofdfunctie ontbreekt)
 (no part)	(geen artikel)
+(open)	(open)
 - - closes a loop, not to scale	- - sluit een lus, niet op schaal
 // branch not to scale	// aftakking niet op schaal
 1 · First circuit: push buttons and lamps	1 · Eerste stroomkring: drukknoppen en signaallampen
@@ -167,6 +168,7 @@ Arms {} and {}	Armen {} en {}
 Assemblies that contain themselves	Samenstellingen die zichzelf bevatten
 Asset number	Assetnummer
 Assumed	Aangenomen
+At most {} pieces can be drawn at once	Er kunnen hoogstens {} delen tegelijk worden getekend
 Author of the last revision	Auteur van de laatste revisie
 Autotransformer 1-phase	Spaartransformator 1-fasig
 Autotransformer 1-phase, adjustable	Spaartransformator 1-fasig, instelbaar
@@ -294,6 +296,7 @@ Cable {} is a {} cable on a {} connection	Kabel {} is een {}-kabel op een {}-ver
 Cable {} is used for {} bus connections	Kabel {} wordt gebruikt voor {} busverbindingen
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} heeft een buigradius van {} mm nodig, sleepketting {} heeft {} mm
 Cables and wire numbers	Kabels en draadnummers
+Calculated with these opened terminals closed: {}	Berekend met deze geopende klemmen als gesloten: {}
 Cam profile switch NC	Curveschakelaar verbreekcontact
 Cam profile switch NO	Curveschakelaar maakcontact
 Cam switch NC	Nokkenschakelaar verbreekcontact
@@ -2381,6 +2384,7 @@ Terminal strip {}	Klemmenstrook {}
 Terminal strips and PLC addresses	Klemmenstroken en PLC-adressen
 Terminal {}	Klem {}
 Terminal {} is drawn with {} connection points, its template has {}	Klem {} is getekend met {} aansluitpunten, zijn functiesjabloon heeft er {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Klem {} is open: haar zijden zijn gescheiden netten; beveiliging, kabeldimensionering, belastingen en kortsluiting worden met gesloten klem berekend
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klem {} van klemmenstrook {} heeft het artikel {} van zijn gebied: wijzig het artikel van het gebied bij de hoofdklem
 Terminal, square (CH)	Klem, vierkant (CH)
 Termination (from)	Afwerking (van)
@@ -2672,7 +2676,6 @@ Through-beam sensor, 3-wire	Eenrichtingslichtsluis, 3-draads
 Through-beam sensor, 4-wire	Eenrichtingslichtsluis, 4-draads
 Through-beam transmitter	Eenrichtingslichtsluis zender
 Thyristor	Thyristor
-Tightening torque	Aanhaalmoment
 Tilted on a flat roof	Schuin op een plat dak
 Time a key point stays marked after the pointer left it	Tijd dat een sleutelpunt gemarkeerd blijft nadat de aanwijzer het verliet
 Time function	Tijdfunctie
@@ -3134,6 +3137,7 @@ yellow	geel
 {} is no luminaire for the ceiling	{} is geen armatuur voor het plafond
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} is geen naam van een invoer: kleine letters, cijfers en _, geen woord van de opmaaktaal
 {} is no structure: enter it as =A1+CAB1	{} is geen structuur: voer deze in als =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} is geen klem: alleen een klem kan in delen worden getekend
 {} is no valid library item of the kind {}: it was not applied	{} is geen geldig bibliotheekitem van de soort {}: het is niet toegepast
 {} is no valid name: letters, digits and _, not starting with a digit	{} is geen geldige naam: letters, cijfers en _, niet beginnend met een cijfer
 {} is not a busbar machine	{} is geen railbewerkingsmachine
@@ -3236,6 +3240,7 @@ yellow	geel
 {}: PV arrays {} and {} lie over each other	{}: PV-velden {} en {} liggen over elkaar
 {}: \"{}\" is not one of {}	{}: \"{}\" is niet een van {}
 {}: a TT system needs a residual current device	{}: een TT-stelsel heeft een aardlekbeveiliging nodig
+{}: a cable has 1 to {} cores	{}: een kabel heeft 1 tot {} aders
 {}: a layer name has at most {} characters	{}: een laagnaam heeft hoogstens {} tekens
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: een laagnaam heeft alleen letters A tot Z, cijfers en de tekens _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: er is een afscherming getekend, maar de kabel is ingesteld zonder afscherming
@@ -3258,6 +3263,7 @@ yellow	geel
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tekens van deze naam die een opmerking of een regel kunnen beëindigen, staan als _ in het programma
 {}: column {} holds a formula without a value: {}	{}: kolom {} bevat een formule zonder waarde: {}
 {}: compression method not supported	{}: compressiemethode wordt niet ondersteund
+{}: conductors of different cross-sections are entered as a list of cores	{}: geleiders met verschillende doorsneden worden als lijst van aders ingevoerd
 {}: connection point {} of terminal {} is drawn {} times	{}: aansluitpunt {} van klem {} is {} keer getekend
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: aansluitpunten {} van het symbool zijn bedraad; alleen een tekening zonder draden kan een paarkruisverwijzing zijn
 {}: connection points {} used by {} functions (pages {})	{}: aansluitpunten {} gebruikt door {} functies (pagina's {})
@@ -3306,6 +3312,7 @@ yellow	geel
 {}: mounting planes {} and {} run into each other	{}: de montagevlakken {} en {} doorsnijden elkaar
 {}: mounting problem {}: {}	{}: montageprobleem {}: {}
 {}: no consumption data for {}	{}: geen verbruiksgegevens voor {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: geen doorsnede, bijv. 4x1.5 of 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: geen boorgegevens, gaten of uitsparingen op {} zijn aangenomen: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: geen brugartikel voor brug {} (technische gegevens Jumper van het klemartikel)
 {}: no light	{}: geen licht
@@ -3357,6 +3364,7 @@ yellow	geel
 {}: symbol {} has not as many connection points as the terminal	{}: symbool {} heeft niet evenveel aansluitpunten als de klem
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbool {} heeft {} aansluitpunten, het getekende symbool heeft er {}
 {}: symbol {} is no function of this device	{}: symbool {} is geen functie van dit apparaat
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: klem {} kan niet worden geopend, het type is {}; dat kan bij scheidings-, schakel- en zekeringklemmen
 {}: terminal {} does not stand next to its block {}	{}: klem {} staat niet naast zijn blok {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klem {} bestaat al; een tweede symbool op die etage zou dezelfde klem zijn
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klem {} heeft in het projectbestand een etage die niet 1 tot 9 is; die telt als geen etage
@@ -3398,6 +3406,7 @@ yellow	geel
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: de bliksembeveiliging heeft geen muren om langs te lopen: het gebouw heeft geen ruimten of daken
 {}: the module {} of PV array {} has no electrical data	{}: de module {} van PV-veld {} heeft geen elektrische gegevens
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: de paren waar de stroom doorheen gaat passen niet bij de aansluitpunten van zijn functiedefinitie, de berekeningen stoppen daar
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: het artikel van klem {} noemt geen aansluitpunt dat nog niet is getekend; geef het aantal delen op
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: het project is teruggegaan naar zijn toestand ({}), of de geschiedenis toont niet dat die van de bron daaruit is gemaakt. Deze wordt alleen vervangen als u het item kiest
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: de voor het apparaat ingestelde nominale stroom \"{}\" is geen getal boven 0, de berekeningen nemen die van het artikel
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: het voor het apparaat ingestelde nominale vermogen \"{}\" is geen getal boven 0, de berekeningen nemen dat van het artikel

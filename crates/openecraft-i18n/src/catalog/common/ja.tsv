@@ -138,6 +138,7 @@ Connected to	接続先
 Connecting…	接続中…
 Connection class	接続クラス
 Connection class {} already exists	接続クラス {} は既に存在します
+Connection definition point	接続定義ポイント
 Connection point	接続ポイント
 Connection point {}	接続ポイント {}
 Connection points	接続ポイント
@@ -582,6 +583,7 @@ Not a title block file: {}	表題欄ファイルではありません: {}
 Not a valid part: {}	有効な部品ではありません: {}
 Not a valid rule set file: {}	有効なルールセットファイルではありません: {}
 Not applicable	該当なし
+Not imported	未インポート
 Not in the schematic	回路図にありません
 Not passed	不合格
 Not placed	未配置
@@ -1003,6 +1005,7 @@ Thickest sheet or bar, mm	最大の板厚またはバー厚 (mm)
 This page sets no cookies, uses no tracking and loads nothing from other servers.	このページは Cookie を設定せず、トラッキングを使わず、他のサーバーから何も読み込みません。
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部品のポートのねじまたは外径、例: G1/4 または 8 mm。すべての接続点に 1 つ、または順番に 1 つずつセミコロンで区切って指定します
 Thyristor, triac, transistor	サイリスター、トライアック、トランジスター
+Tightening torque	締付トルク
 Time	時間
 Time per drilling, punching or bending operation, s	穴あけ、パンチング、曲げ 1 回あたりの時間 (s)
 Time per tool change, s	工具交換 1 回あたりの時間 (s)

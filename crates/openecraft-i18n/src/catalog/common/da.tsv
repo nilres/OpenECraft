@@ -142,6 +142,7 @@ Connected to	Forbundet med
 Connecting…	Opretter forbindelse…
 Connection class	Forbindelsesklasse
 Connection class {} already exists	Forbindelsesklassen {} findes allerede
+Connection definition point	Forbindelsesdefinitionspunkt
 Connection point	Tilslutningspunkt
 Connection point {}	Tilslutningspunkt {}
 Connection points	Tilslutningspunkter
@@ -590,6 +591,7 @@ Not a title block file: {}	Ikke en tegningshovedfil: {}
 Not a valid part: {}	Ikke en gyldig artikel: {}
 Not a valid rule set file: {}	Ikke en gyldig regelsætfil: {}
 Not applicable	Ikke relevant
+Not imported	Ikke importeret
 Not in the schematic	Ikke i diagrammet
 Not passed	Ikke godkendt
 Not placed	Ikke placeret
@@ -1018,6 +1020,7 @@ Thermal	Termik
 Thickest sheet or bar, mm	Tykkeste plade eller skinne, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Denne side sætter ingen cookies, bruger ingen sporing og indlæser intet fra andre servere.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gevind eller udvendige diametre for portene på en fluidkomponent, f.eks. G1/4 eller 8 mm: én for alle tilslutningspunkter eller én for hvert i deres rækkefølge, adskilt af semikolon
+Tightening torque	Tilspændingsmoment
 Time	Tid
 Time per drilling, punching or bending operation, s	Tid pr. bore-, stanse- eller bukkeoperation, s
 Time per tool change, s	Tid pr. værktøjsskift, s

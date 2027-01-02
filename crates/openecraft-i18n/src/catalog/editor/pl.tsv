@@ -585,6 +585,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kliknij punkty, przez które przechodzi krzywa · dwuklik, {} lub prawy przycisk kończy splajn · Esc kończy
 Click to add a node of the route network	Kliknij, aby dodać węzeł sieci tras
 Click to add to the selected text.	Kliknij, aby dodać do zaznaczonego tekstu.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Kliknij, aby narysować następną część · punkty połączeń jeszcze nienarysowane: {} · Esc kończy
 Click to insert · Esc cancel	Kliknij, aby wstawić · Esc anuluje
 Click to place a comment	Kliknij, aby umieścić komentarz
 Click to place the markup text	Kliknij, aby umieścić tekst adnotacji
@@ -623,6 +624,7 @@ Close door	Zamknij drzwi
 Close page tab	Zamknij kartę strony
 Close project	Zamknij projekt
 Close shared project	Zamknij projekt współdzielony
+Close terminals	Zamknij zaciski
 Closed arrow	Strzałka zamknięta
 Closed curve	Krzywa zamknięta
 Closed segment	Zamknięty odcinek
@@ -682,7 +684,6 @@ Connect an AI service…	Połącz usługę AI…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Połącz wybraną usługę AI: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, model na tym komputerze (Ollama, LM Studio) lub dowolną usługę z interfejsem OpenAI.
 Connected to:	Połączono z:
 Connection classes	Klasy połączeń
-Connection definition point	Punkt definicji połączenia
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Punkt definicji połączenia: określa numer, kolor, przekrój i żyłę kabla połączenia
 Connection point designations	Oznaczenia punktów połączeń
 Connection points 1 and 2 are connected inside	Punkty połączeń 1 i 2 są połączone wewnętrznie
@@ -1412,6 +1413,9 @@ Highest phase unbalance	Największa asymetria faz
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Najwyższe napięcie (jałowe przy najniższej temperaturze), średnie i najniższe napięcie (przy mocy maksymalnej w średniej i najwyższej temperaturze), prąd przy mocy maksymalnej, moc szczytowa
 Highest: the lowest voltage	Najwyższa: najniższe napięcie
 Highlight device	Wyróżnij urządzenie
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Wyróżnia sieć wybranego przewodu na każdej stronie, do następnych punktów przyłączeniowych urządzeń i zacisków; ponownie wyłącza
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Wyróżnia potencjał wybranego przewodu na każdej stronie, dalej przez każde urządzenie, które go przekazuje; ponownie wyłącza
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Wyróżnia sygnał wybranego przewodu na każdej stronie, dalej przez zaciski i urządzenia zabezpieczające do styków łączących i odbiorników; ponownie wyłącza
 Hinge	Zawias
 Hold the view	Zatrzymaj widok
 Holder distance	Odstęp uchwytów
@@ -2229,6 +2233,7 @@ Open project	Otwórz projekt
 Open project in new window…	Otwórz projekt w nowym oknie…
 Open project server	Otwórz serwer projektów
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Otwieraj projekty i pliki z Autodesk Vault, umieszczaj projekt, eksporty i modele 3D w magazynie Vault
+Open terminals	Otwórz zaciski
 Open the disk image	Otwórz obraz dysku
 Open the project	Otwórz projekt
 Open the selection: its properties, in the floor plan its face	Otwarcie zaznaczenia: jego właściwości, w rzucie jego widok
@@ -2284,6 +2289,7 @@ Option	Opcja
 Option {}	Opcja {}
 Optional	Opcjonalna
 Options	Opcje
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Albo żyły i przekrój: 4x1.5, 4G1.5 (z przewodem ochronnym), 2x2x0.5 (pary)
 Orbit direction	Kierunek obrotu
 Orbit the 3D view	Obracanie widoku 3D
 Order	Kolejność
@@ -3658,6 +3664,7 @@ The share of the light the slats reflect	Udział światła, który odbijają lam
 The share of the opening its frame and bars take	Udział otworu, który zajmują jego rama i szprosy
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Udział płaszczyzny roboczej, na którym samo światło dzienne wystarcza w co najmniej połowie godzin użytkowania
 The side of {} is open	Strona {} jest otwarta
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Strony otwartego zacisku to osobne sieci na rysunku i na listach; zabezpieczenia, dobór kabli, obciążenia i zwarcia są obliczane przy zamkniętym zacisku
 The standard {} has a macro of this name: that one is inserted.	Norma {} ma makro o tej nazwie: wstawiane jest makro z normy.
 The standard {} has a template of this name: choose another name	Norma {} ma szablon o tej nazwie: wybierz inną nazwę
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Stan zapisu jest widoczny na pasku stanu i w panelu Serwer projektów: zapisano, jeszcze nie zapisano, zapisywanie, oczekiwanie na serwer, niepowodzenie lub zapisano częściowo. Lokalna kopia odzyskiwania jest prowadzona dodatkowo; nie jest zapisem na serwerze projektów.
@@ -3733,6 +3740,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	Trzy palce
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Tutaj muszą spotkać się trzy przewody: jeden w jego kierunku i dwa poprzeczne. Do tego czasu połączenie jest łączone w kolejności na schemacie.
 Three-phase short-circuit current at the supply point	Trójfazowy prąd zwarciowy w punkcie zasilania
+Tighten with {} Nm	Dokręcić momentem {} Nm
 Tilt	Nachylenie
 Time for the way	Czas przebycia drogi
 Time span	Przedział czasu
@@ -3763,6 +3771,10 @@ Top right corner	Prawy górny róg
 Total row	Wiersz sumy
 Total selectivity	Selektywność pełna
 Touch screen	Ekran dotykowy
+Track net	Śledź sieć
+Track potential	Śledź potencjał
+Track signal	Śledź sygnał
+Tracked over {} wires on pages {}	Prześledzono {} przewodów na stronach {}
 Transfer project parts to database	Przenieś artykuły projektu do bazy danych
 Translate the project texts; documentation per language	Tłumacz teksty projektu; dokumentacja w każdym języku
 Translate the values	Tłumacz wartości
@@ -4173,6 +4185,7 @@ x {}, z {}	x {}, z {}
 {} (no such device)	{} (brak takiego urządzenia)
 {} (not placed in the layout)	{} (nie umieszczono w zabudowie)
 {} (older link)	{} (starsze powiązanie)
+{} (open)	{} (otwarty)
 {} (own list)	{} (własna lista)
 {} (pinned to {}, which does not have it)	{} (przypięty do {}, która go nie ma)
 {} (pinned)	{} (przypięty)
@@ -4456,6 +4469,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: odizolować {} mm, {}
 {}: the daylight of every hour of the year	{}: światło dzienne każdej godziny roku
 {}: the year of {}	{}: rok z {}
+{}: tighten with {} Nm	{}: dokręcić momentem {} Nm
 {}: {} %, {} of {} items alike	{}: {} %, podobne elementy: {} z {}
 {}: {} addresses changed	{}: zmienione adresy: {}
 {}: {} changes in the open project (not saved yet)	{}: {} zmian w otwartym projekcie (jeszcze niezapisanych)

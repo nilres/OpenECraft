@@ -242,6 +242,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Rézsínek szabási listája
 Core designation	Ér megnevezése
 Core designation to put it before; without it: at the end	Annak az érnek a megnevezése, amely elé kerül; nélküle: a végére
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Érmegnevezések szóközzel elválasztva, pl. BN BK GY GNYE, vagy az erek száma a keresztmetszetükkel: 4x1.5, 4G1.5 (az egyik a GNYE védővezető), 2x2x0.5 (érpárok)
 Corner points in metres	Sarokpontok méterben
 Corner points on the mounting plate in mm	Sarokpontok a szerelőlapon mm-ben
 Corner radius of a rectangular cutout in mm	Téglalap alakú kivágás sarokrádiusza mm-ben
@@ -374,6 +375,8 @@ Distance of the border from the paper edge in mm	A keret távolsága a papír sz
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	A vonal távolsága az első ponttól mm-ben: pozitív a vízszintes méretezés felett, a függőlegestől jobbra
 Distance of the points of the calculation in mm; 0: by the size of the room	A számítási pontok távolsága mm-ben; 0: a helyiség mérete szerint
 Distance of two numbers (default 1)	Két szám távolsága (alapértelmezett: 1)
+Distance to the next piece downwards in mm (default 0)	Távolság a következő részig lefelé, mm-ben (alapértelmezés: 0)
+Distance to the next piece to the right in mm (default 20)	Távolság a következő részig jobbra, mm-ben (alapértelmezés: 20)
 Distribute vertically (default horizontally)	Függőleges elosztás (alapértelmezés: vízszintes)
 Distributes symbols, texts and graphics evenly between the first and the last one	Egyenletesen osztja el a szimbólumokat, szövegeket és grafikákat az első és az utolsó között
 Diversity factor of the loads (0: IEC 61439-1, table 101)	A fogyasztók egyidejűségi tényezője (0: IEC 61439-1, 101. táblázat)
@@ -391,6 +394,7 @@ Draws a circuit from a description on a new page	Leírás alapján áramkört ra
 Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Még egyszer megrajzolja egy készülék funkcióját, pl. egyvonalasan vagy egy áttekintő oldalon: az új szimbólum a funkció adatait mutatja. A csak egyvonalasan megrajzolt funkció így kapja meg többvonalas szimbólumát. Egy kapcsolásirajz-oldalon még egyszer megrajzolt sorkapocs a sorkapocs egy része: ott van bekötve, össze van kötve a sorkapoccsal, és a lécen egyetlen sorkapocs. Az ábrázolástípus az oldalból és a szimbólumból adódik. Ha page és symbol helyett enclosure van megadva, egy főfunkció készülékét helyezi el a szekrényelrendezésben
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Egy oldalt SVG-ként rajzol meg úgy, ahogy az előnézete mutatja; beállítások: fekete-fehéren, elemekre középre igazítva, a nem nyomtatott rétegek elemeivel, kereszthivatkozások nélkül (alapértelmezésben mind kikapcsolva)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Tetszőleges alakú körvonalú tartományt rajzol: azok a készülékek, amelyek főfunkciója benne van, az oldal helyett az ő struktúrajelölőit kapják
+Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)	Egy sorkapcsot részekben, egy sorban rajzol meg egy kapcsolásirajz-oldalon, mindegyiket az alkatrésze következő csatlakozási pontjaival: annyit, amennyi az összes megrajzolásához kell, vagy count darabot. Minden rész ott van bekötve, ahol áll, és össze van kötve a sorkapoccsal (lásd place_function)
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Vezetéket rajzol két csatlakozási pont között, pl. -K1:A1 és -S1:14 között (#id:pin a nem egyértelműeknél, potenciáloknál a név, megnevezés nélküli pontoknál 1, 2…)
 Draws a wire through two or more points	Vezetéket rajzol két vagy több ponton át
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	A vezetékeket a kapcsolásirajz-oldalakon és a PDF- / SVG-exportban a saját színükben vagy feketén rajzolja
@@ -467,6 +471,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	Egy rézsín kiterítése (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Minden rézsín kiterítése (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Lapostetők és szabadföldi mezők: az irány, amerre a modulok néznek, fokban, felülről nézve az óramutató járásával ellentétesen (0: +z felé)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Követi egy vezeték összeköttetését az összes oldalon: a hálózatát a következő csatlakozási pontokig, a jelét sorkapcsokon és védőkészülékeken keresztül, vagy a potenciálját kapcsolókészülékeken keresztül is
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Szimbólumnál: annak a programmal szállított szimbólumnak a kulcsa, amely helyett rajzolódik, pl. coil; mindkettőnek azonos csatlakozási pontok kellenek
 Forgets the whole record instead: every wire is new again	Ehelyett a teljes nyilvántartást elfelejti: minden vezeték újra új
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Űrlap: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (sorkapocs- és kábeltervek rajzként), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -656,6 +661,7 @@ Item id of the function it shows; 0: a function of its own	A megjelenített funk
 Item id of the symbol (list_placements)	A szimbólum elemazonosítója (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	A funkció szimbólumának vagy egyik elhelyezésének elemazonosítója (list_placements)
 Item id of the symbol or the panel item (list_placements)	A szimbólum vagy a szekrényelrendezés elemének azonosítója (list_placements)
+Item id of the terminal or of one of its pieces (get_strip)	A sorkapocs vagy egyik részének elemazonosítója (get_strip)
 Item ids	Elemazonosítók
 Item ids to release from the box	A dobozból elengedendő elemek azonosítói
 Item ids to take into the box	A dobozba felveendő elemek azonosítói
@@ -1057,6 +1063,7 @@ Number of cores of the cable (default: 3, three-phase 5)	A kábel ereinek száma
 Number of equal bars	Azonos sínek száma
 Number of indexed values (0 = a single value)	Indexelt értékek száma (0 = egyetlen érték)
 Number of objects of the group to skip (default 0)	A csoport kihagyandó objektumainak száma (alapértelmezés: 0)
+Number of pieces (default: until all connection points of the part are drawn)	A részek száma (alapértelmezés: amíg az alkatrész összes csatlakozási pontja meg nincs rajzolva)
 Number of rows	Sorok száma
 Number of the control point along the route, from 1	A támpont sorszáma a nyomvonal mentén, 1-től
 Number of the control point along the route, from 1 (all if missing)	A támpont sorszáma a nyomvonal mentén, 1-től (az összes, ha hiányzik)
@@ -1129,7 +1136,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Csak wire, cable vagy tube
 Only wires with this state: open, one_end, locked, wired, changed or problem	Csak az ilyen állapotú vezetékek: open, one_end, locked, wired, changed vagy problem
 Opaque background in the paper colour	Fedő háttér papírszínben
+Open; false: closed again	Nyitott; false: újra zárt
 Openings: auto (punch of the size, else contour) or contour	Nyílások: auto (méretnek megfelelő lyukasztó, különben kontúr) vagy contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Egy léc bontható, kapcsoló- és biztosítós sorkapcsait nyitja vagy zárja: a nyitottak oldalai a rajzban, a listákban és a sorkapocsjelentésekben külön hálózatok; a védelem, a kábelméretezés, a terhelések és a rövidzárlat zárt sorkapoccsal számolódnak
 Operating pressure in bar (0 = hose ratings are not checked)	Üzemi nyomás bar-ban (0 = a tömlők névleges nyomása nincs ellenőrizve)
 Option name	Opció neve
 Option name, e.g. STARTER	Opció neve, pl. STARTER
@@ -1710,6 +1719,7 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	A projekt rendezett szabványai, amelyekben a könyvtárelemeket keresik, az első találattól a General-ig
 The pages do not use the aspect {}	Az oldalak nem használják a(z) {} aspektust
 The pages to move (names separated by commas)	Az áthelyezendő oldalak (nevek vesszővel elválasztva)
+The pieces would lie on one another: give dx or dy	A részek egymáson feküdnének: adja meg a dx vagy dy értékét
 The plinth height must not be negative	A lábazat magassága nem lehet negatív
 The plot frame {} is in use	A(z) {} rajzkeret használatban van
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	A(z) {} rajzkeretet a(z) {} oldalak használják: e módosítás után a projekt egyik szabványában sem lenne meg
@@ -1833,6 +1843,7 @@ Unknown door hinge: {}	Ismeretlen zsanéroldal: {}
 Unknown door leaves: {}	Ismeretlen ajtószárnyak: {}
 Unknown earth electrode: {}	Ismeretlen földelő: {}
 Unknown earthing system: {}	Ismeretlen földelési rendszer: {}
+Unknown extent {}: net, signal or potential	Ismeretlen kiterjedés: {}: net, signal vagy potential
 Unknown face {}	Ismeretlen felület: {}
 Unknown fastening: {}	Ismeretlen rögzítés: {}
 Unknown field object: {}	Ismeretlen terepi objektum: {}
@@ -1954,8 +1965,10 @@ Write the table to this file: an Excel workbook when its name ends in .xlsx, els
 Writes the text of a prompt of list_prompts for the project	Megírja a list_prompts egy promptjának szövegét a projekthez
 X of the point in mm from the left of the enclosure	A pont X koordinátája mm-ben a szekrény bal szélétől
 X position in mm	X pozíció mm-ben
+X position of the first piece in mm	Az első rész X pozíciója mm-ben
 Y of the point in mm from the top of the enclosure	A pont Y koordinátája mm-ben a szekrény tetejétől
 Y position in mm (downwards)	Y pozíció mm-ben (lefelé)
+Y position of the first piece in mm (downwards)	Az első rész Y pozíciója mm-ben (lefelé)
 \"{}\" is no corner: two numbers with a comma, e.g. 60,40	„{}” nem sarok: két szám vesszővel, pl. 60,40
 along needs the side auto	az along az auto oldalt igényli
 any, wires, cables or tubes	any, wires, cables vagy tubes
@@ -1995,6 +2008,7 @@ limit must be at least 1 and offset at least 0	A limit legalább 1, az offset le
 main (default), supplementary or functional	main (alapértelmezett), supplementary vagy functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (tizedes hüvelyk) vagy fraction (hüvelyk törtekkel 1/16-ig)
 mounted, problem or open	mounted, problem vagy open
+net, signal or potential (default)	net, signal vagy potential (alapértelmezett)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond vagy accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (alapértelmezett), manufacturer, product_group, a készülékek structure vagy location értéke, vagy az alkatrész vagy a készülék egy tulajdonságának kulcsa (part.supplier); több szint vesszővel elválasztva, a legkülső elöl (location,manufacturer)
 numbers or letters	numbers vagy letters
