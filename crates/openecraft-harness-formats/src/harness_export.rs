@@ -12,8 +12,10 @@ use crate::harness::topology::{self, Topology};
 use crate::harness::{self, Harness, HarnessWire, Wired};
 use crate::model::line::{Shield, ShieldExtent};
 use crate::model::{natural_cmp, Cable, Project};
+use crate::wire_way::{Ways, COLUMNS, THEN};
 use openecraft_parts::vec3::{add, box_triangles, cross, dist, norm, sub, Tri, V3};
 use serde_json::{json, Value};
+use std::collections::HashSet;
 
 pub const FORMAT: &str = "openecraft.harness";
 pub const FORMAT_VERSION: u32 = 1;
@@ -24,6 +26,11 @@ fn r1(v: f32) -> f64 {
 
 fn r3(v: f32) -> f64 {
     (f64::from(v) * 1000.0).round() / 1000.0
+}
+
+/// The cross-section of a wire as the processing list writes it, mm².
+pub(crate) fn section(cross_section: &str) -> String {
+    format!("{}", r3(crate::production::cross_section_mm2(cross_section).unwrap_or(0.0)))
 }
 
 fn point(q: V3) -> Value {
@@ -194,9 +201,12 @@ pub fn document(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Value
 }
 
 /// Columns of the wire processing list (machine readable, not translated).
-pub const PROCESSING_COLUMNS: [&str; 18] = [
-    "sequence", "harness", "wire", "cable", "core", "color", "cross_section_mm2", "length_mm", "cut_length_mm", "from", "strip_from_mm", "terminal_from", "seal_from", "to", "strip_to_mm", "terminal_to", "seal_to", "marking",
+pub const PROCESSING_COLUMNS: [&str; 22] = [
+    "sequence", "harness", "wire", "cable", "core", "color", "cross_section_mm2", "length_mm", "cut_length_mm", "from", "strip_from_mm", "terminal_from", "seal_from", "to", "strip_to_mm", "terminal_to", "seal_to", "marking", "bundle", "direction_from", "direction_to", "track",
 ];
+
+/// Where the stable ID of a wire ([`wire_id`]) stands in a row of [`rows_of`]: behind `marking`. It is no column of the list.
+const ID: usize = 17;
 
 /// A row of the processing list with its sort keys: cross-section, colour, terminals
 /// and seals of both ends, cut length.
@@ -205,16 +215,35 @@ type ProcessingRow = (f32, String, (String, String, String, String), f32, Vec<St
 /// The wire processing list: one row per wire for cutting, stripping and crimping
 /// machines, in processing order (cross-section, colour, terminals, longest first).
 pub fn processing_list(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<String, String> {
-    let mut out = PROCESSING_COLUMNS.join(";") + "\n";
-    for (i, row) in processing_rows(prj, an, tag)?.iter().enumerate() {
+    processing_list_of(prj, an, Source::Harness(tag))
+}
+
+/// [`processing_list`] of the wires of `source`.
+pub fn processing_list_of(prj: &Project, an: &Analysis, source: Source) -> Result<String, String> {
+    Ok(processing_text(&rows_of(prj, an, source)?))
+}
+
+/// The rows of [`rows_of`] as the processing list.
+pub fn processing_text(rows: &[Vec<String>]) -> String {
+    processing_text_by(rows, ';')
+}
+
+/// [`processing_text`] with another separator; a field that holds it is quoted.
+pub fn processing_text_by(rows: &[Vec<String>], separator: char) -> String {
+    let mut out = PROCESSING_COLUMNS.join(&separator.to_string()) + "\n";
+    for (i, row) in rows.iter().enumerate() {
         out.push_str(&(i + 1).to_string());
-        for f in row {
-            out.push(';');
-            out.push_str(&openecraft_parts::csv_escape(f));
+        for (_, f) in row.iter().enumerate().filter(|(k, _)| *k != ID) {
+            out.push(separator);
+            if f.contains([separator, '"', '\n', '\r']) {
+                out.push_str(&format!("\"{}\"", f.replace('"', "\"\"")));
+            } else {
+                out.push_str(f);
+            }
         }
         out.push('\n');
     }
-    Ok(out)
+    out
 }
 
 /// The fields of [`PROCESSING_COLUMNS`] after `sequence`, one row per wire in processing
@@ -222,7 +251,7 @@ pub fn processing_list(prj: &Project, an: &Analysis, tag: Option<&str>) -> Resul
 pub fn processing_rows(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<Vec<String>>, String> {
     let mut rows = processing_rows_with_ids(prj, an, tag)?;
     rows.iter_mut().for_each(|r| {
-        r.pop();
+        r.remove(ID);
     });
     Ok(rows)
 }
@@ -244,23 +273,124 @@ pub fn wire_id(prj: &Project, w: &HarnessWire) -> String {
     prj.guid(text.bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ u64::from(b)).wrapping_mul(0x100_0000_01b3)))
 }
 
-/// [`processing_rows`] with the stable ID of each wire ([`wire_id`]) as a last field; the wire
-/// machine formats ([`crate::wire_machines`]) are built on them.
+/// Whose wires a processing list holds.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Source<'a> {
+    /// The wires of the harness named, of all harnesses without one.
+    Harness(Option<&'a str>),
+    /// The single wires routed in the panel layout that belong to no harness: those that start in
+    /// an enclosure (its row), or all.
+    Panel(Option<usize>),
+    /// Those of all harnesses and of the whole panel layout.
+    All,
+}
+
+/// [`processing_rows`] with the stable ID of each wire ([`wire_id`]) behind `marking`.
 pub fn processing_rows_with_ids(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<Vec<String>>, String> {
+    rows_of(prj, an, Source::Harness(tag))
+}
+
+/// The rows of the wires of `source` in processing order, with the stable ID of each behind
+/// `marking`; the wire machine formats ([`crate::wire_machines`]) are built on them. An error if the
+/// panel layout is asked for and no wire is there.
+pub fn rows_of(prj: &Project, an: &Analysis, source: Source) -> Result<Vec<Vec<String>>, String> {
+    let rows = rows_if_any(prj, an, source)?;
+    if rows.is_empty() && !matches!(source, Source::Harness(_)) {
+        return Err(openecraft_i18n::tr("No single wire is routed in the panel layout: place the devices and check the open wires").into());
+    }
+    Ok(rows)
+}
+
+/// [`rows_of`], none where no wire is there.
+pub(crate) fn rows_if_any(prj: &Project, an: &Analysis, source: Source) -> Result<Vec<Vec<String>>, String> {
+    let mut ways = Ways::new(prj, an);
+    let mut rows = match source {
+        Source::Harness(tag) => harness_rows(prj, an, tag, &mut ways)?,
+        Source::Panel(enclosure) => panel_rows(prj, an, enclosure, &ways),
+        Source::All => {
+            let mut rows = harness_rows(prj, an, None, &mut ways)?;
+            rows.extend(panel_rows(prj, an, None, &ways));
+            rows
+        }
+    };
+    rows.sort_by(|x, y| x.0.total_cmp(&y.0).then_with(|| natural_cmp(&x.1, &y.1)).then_with(|| x.2.cmp(&y.2)).then(y.3.total_cmp(&x.3)).then_with(|| natural_cmp(&x.4[1], &y.4[1])));
+    Ok(rows.into_iter().map(|r| r.4).collect())
+}
+
+/// The single wires of the panel layout. Not in the list: cable cores, the wires of a harness
+/// (they are in its list) and the connections the layout could not route, which have no length.
+/// A wire into another enclosure is at the one it starts in, so that it is cut once. A twin
+/// ferrule is at the first of its two wires, if that one is in the list; the other is only stripped.
+fn panel_rows(prj: &Project, an: &Analysis, enclosure: Option<usize>, ways: &Ways) -> Vec<ProcessingRow> {
+    let wires: Vec<_> = harness::panel_wires(prj, an).into_iter().filter(|(w, _)| w.length > 0.0 && enclosure.is_none_or(|e| w.enclosure == e)).collect();
+    let listed: HashSet<[String; 2]> = wires.iter().map(|(w, _)| harness::key(&w.from, &w.to)).collect();
+    // The ends whose twin ferrule is named at one of two wires between the same points and still goes onto the other.
+    let mut open: HashSet<[String; 2]> = HashSet::new();
+    // Part and stripping length of the end `at` of the wire to `to`.
+    let mut end = |at: &str, to: &str, cross_section: &str| {
+        let Some(e) = an.ends.end(prj, at, to, cross_section) else { return (String::new(), 0.0) };
+        let named = an.ends.twin(prj, at, to).is_some_and(|t| {
+            if t.with != to {
+                return e.shared && listed.contains(&harness::key(at, &t.with));
+            }
+            let this = [at.to_string(), to.to_string()];
+            let second = open.remove(&this);
+            if !second {
+                open.insert(this);
+            }
+            second
+        });
+        (if named { String::new() } else { e.part() }, e.strip)
+    };
+    let none = String::new;
+    wires
+        .iter()
+        .map(|(w, key)| {
+            let (a, b) = (end(&w.from, &w.to, &w.cross_section), end(&w.to, &w.from, &w.cross_section));
+            let cs = crate::production::cross_section_mm2(&w.cross_section).unwrap_or(0.0);
+            let cut = cut_length(prj, w.length);
+            let mut fields = vec![
+                none(),
+                w.number.clone(),
+                none(),
+                none(),
+                w.color.clone(),
+                section(&w.cross_section),
+                format!("{}", r1(w.length)),
+                format!("{}", r1(cut)),
+                w.from.clone(),
+                format!("{}", r1(a.1)),
+                a.0.clone(),
+                none(),
+                w.to.clone(),
+                format!("{}", r1(b.1)),
+                b.0.clone(),
+                none(),
+                w.number.clone(),
+                wire_id(prj, &HarnessWire { key: *key, ..Default::default() }),
+            ];
+            fields.extend(ways.of_panel(w));
+            (cs, w.color.clone(), (a.0, none(), b.0, none()), cut, fields)
+        })
+        .collect()
+}
+
+fn harness_rows(prj: &Project, an: &Analysis, tag: Option<&str>, ways: &mut Ways) -> Result<Vec<ProcessingRow>, String> {
     let mut rows: Vec<ProcessingRow> = Vec::new();
     for h in selected(prj, tag)? {
-        for w in an.harness_wires(prj, h).iter() {
+        let t = an.harness_topology(prj, h);
+        for (i, w) in an.harness_wires(prj, h).iter().enumerate() {
             let a = harness::end_parts(prj, h, &w.from.0, &w.from.1, &w.cross_section);
             let b = harness::end_parts(prj, h, &w.to.0, &w.to.1, &w.cross_section);
             let cs = crate::production::cross_section_mm2(&w.cross_section).unwrap_or(0.0);
             let cut = cut_length(prj, w.length);
-            let fields = vec![
+            let mut fields = vec![
                 h.tag.clone(),
                 w.number.clone(),
                 w.cable.clone(),
                 w.core.clone(),
                 w.color.clone(),
-                format!("{}", r3(cs)),
+                section(&w.cross_section),
                 format!("{}", r1(w.length)),
                 format!("{}", r1(cut)),
                 harness::joined(&w.from),
@@ -274,11 +404,16 @@ pub fn processing_rows_with_ids(prj: &Project, an: &Analysis, tag: Option<&str>)
                 w.number.clone(),
                 wire_id(prj, w),
             ];
+            let mut way: [String; COLUMNS] = ways.of_harness(w);
+            // Along the segments of the harness where they are set; derived ones have no name that stays.
+            if let Some(Some(route)) = t.routes.get(i).filter(|_| t.source == topology::Source::Stored) {
+                way[COLUMNS - 1] = route.iter().map(|&s| t.segments[s].name.as_str()).collect::<Vec<_>>().join(THEN);
+            }
+            fields.extend(way);
             rows.push((cs, w.color.clone(), (a.0, a.1, b.0, b.1), cut, fields));
         }
     }
-    rows.sort_by(|x, y| x.0.total_cmp(&y.0).then_with(|| natural_cmp(&x.1, &y.1)).then_with(|| x.2.cmp(&y.2)).then(y.3.total_cmp(&x.3)).then_with(|| natural_cmp(&x.4[1], &y.4[1])));
-    Ok(rows.into_iter().map(|r| r.4).collect())
+    Ok(rows)
 }
 
 // ---------------------------------------------------------------------- 3D

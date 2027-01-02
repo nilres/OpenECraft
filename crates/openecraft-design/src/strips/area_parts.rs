@@ -1,0 +1,95 @@
+//! Choosing the part of an area of a terminal strip (roadmap F08.5): which terminal parts fit the terminals from a main
+//! terminal to the next one, and the connection point designations their function templates give. Nothing outside the
+//! area is looked at or changed.
+
+use super::areas::{areas, templates, Area};
+use super::{is_pe_part, is_pe_symbol, is_terminal_part, part_by_number, part_levels, Terminal};
+use crate::model::{Project, SymbolInst};
+use crate::parts::Part;
+use openecraft_i18n::{tr, tr_fmt};
+
+/// What the terminals of an area need of its part.
+pub struct Wanted {
+    /// Each terminal in strip order: key, connection points drawn, PE.
+    terminals: Vec<(String, usize, bool)>,
+}
+
+/// The area a part chosen at terminal `id` of `strip` is for: from that terminal to the next main terminal.
+pub fn area_from(prj: &Project, strip: &str, id: u64) -> Result<Area, String> {
+    if prj.strips.get(strip).is_some_and(|d| d.no_main_terminals) {
+        return Err(tr_fmt!("Strip {} does not use main terminals: its parts are those of the whole strip", strip));
+    }
+    let mut found = areas(prj, strip).into_iter().find(|a| a.terminals.iter().any(|t| t.id == id)).ok_or_else(|| tr_fmt!("No terminal {} on strip {}", id, strip))?;
+    if found.main != Some(id) {
+        let at = found.terminals.iter().position(|t| t.id == id).unwrap_or_default();
+        found = Area { main: Some(id), part: String::new(), templates: 0, terminals: found.terminals.split_off(at) };
+    }
+    Ok(found)
+}
+
+fn points(prj: &Project, s: &SymbolInst) -> usize {
+    prj.symbol(&s.sym).map_or(0, |d| d.pins.len())
+}
+
+/// What `area` needs of its part ([`Wanted::fits`]).
+pub fn wanted(prj: &Project, area: &Area) -> Wanted {
+    let of = |t: &Terminal| {
+        let s = &prj.pages[t.page].symbols[t.sym];
+        (t.key.clone(), points(prj, s), is_pe_symbol(prj, &s.sym))
+    };
+    Wanted { terminals: area.terminals.iter().map(of).collect() }
+}
+
+/// The connection points of terminal `i` of a device with `part`; empty where the part does not say them for one level.
+fn template_points(part: &Part, i: usize) -> Vec<String> {
+    match part.functions.as_slice() {
+        [one] if part_levels(part) == 1 && i == 0 => one.pin_list(),
+        [_] => Vec::new(),
+        all => all.get(i).map(|f| f.pin_list()).unwrap_or_default(),
+    }
+}
+
+impl Wanted {
+    /// The function templates `part` leaves open on the area, or why it does not fit: a terminal would have no template
+    /// or more connection points than its template, or a part of one terminal is no PE terminal where the area is, or
+    /// the other way round.
+    pub fn fits(&self, part: &Part) -> Result<usize, String> {
+        if !is_terminal_part(part) {
+            return Err(tr_fmt!("{} is not a terminal part", part.number));
+        }
+        let given = templates(part);
+        if given < self.terminals.len() {
+            return Err(tr_fmt!("The part is {} terminals, the area has {}", given, self.terminals.len()));
+        }
+        for (i, (key, drawn, pe)) in self.terminals.iter().enumerate() {
+            let named = template_points(part, i).len();
+            if named > 0 && named < *drawn {
+                return Err(tr_fmt!("Terminal {} is drawn with {} connection points, its template has {}", key, drawn, named));
+            }
+            if given == 1 && is_pe_part(part) != *pe {
+                return Err(if *pe { tr("The terminal is a PE terminal, the part is not") } else { tr("The part is a PE terminal, the terminal is not") }.into());
+            }
+        }
+        Ok(given - self.terminals.len())
+    }
+}
+
+/// Gives the terminals of the area that begins at main terminal `id` the connection point designations of the templates
+/// they fill. A terminal with another number of points than its template keeps its own. Returns the terminals that changed
+/// with the designations they had.
+pub fn take_points(prj: &mut Project, strip: &str, id: u64) -> Result<Vec<(u64, Vec<String>)>, String> {
+    let area = area_from(prj, strip, id)?;
+    let Some(part) = part_by_number(prj, &area.part).map(|p| p.into_owned()) else { return Ok(Vec::new()) };
+    let mut out = Vec::new();
+    for (i, t) in area.filled().iter().enumerate() {
+        let given = template_points(&part, i);
+        if given.is_empty() || points(prj, &prj.pages[t.page].symbols[t.sym]) != given.len() {
+            continue;
+        }
+        let s = &mut prj.pages[t.page].symbols[t.sym];
+        if s.pins != given {
+            out.push((t.id, std::mem::replace(&mut s.pins, given)));
+        }
+    }
+    Ok(out)
+}

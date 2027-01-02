@@ -96,7 +96,7 @@ fn a_damaged_file_in_the_archive_is_named() {
 #[test]
 fn a_bill_of_materials_makes_an_enclosure_package() {
     let bytes = zip(&[("CSV_article_list\\bill-of-material.csv", b"1360000;1;Pc(s.);AX Compact enclosure;4028177813168\n"), ("part.xml", &part_xml("ACME.1", ""))]);
-    assert!(is_package(&bytes));
+    assert_eq!(Format::of_archive(&bytes), Some(Format::Configurator));
     assert_eq!(numbers(&load(&bytes).unwrap()), ["1360000"]);
 }
 
@@ -133,4 +133,11 @@ fn the_manufacturers_of_the_database_name_the_parts_of_every_file() {
     assert_eq!(maker(crate::folder::read_with_library(std::path::Path::new("a.edz"), &edz, &[], &makers)), "Sample Cables");
     assert_eq!(maker(read(&zip(&[("a.edz", &edz)]), None, &[], &makers)), "Sample Cables");
     assert_eq!(maker(load(&zip(&[("part.xml", &xml)]))), "Schneider Electric");
+}
+
+#[test]
+fn a_model_beside_several_edz_files_does_not_replace_their_parts() {
+    let step: StepReader = |_, _| Err("not read".to_string());
+    let both = zip(&[("a.edz", &edz("A", 0)), ("b.edz", &edz("B", 0)), ("model.stp", b"ISO-10303-21;")]);
+    assert_eq!(numbers(&read(&both, Some(step), &[], &openecraft_parts::BUILT_IN).unwrap()), ["A", "B"]);
 }

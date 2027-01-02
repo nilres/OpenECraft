@@ -1,0 +1,15 @@
+[package]
+name = "openecraft-acade"
+version.workspace = true
+edition = "2021"
+description = "AutoCAD Electrical project import for openecraft-core: the project file and the block attributes of its DWG drawings"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+acadrust = { version = "0.6.6", default-features = false }
+encoding_rs = "0.8"
+openecraft-core = { path = "../openecraft-core" }
+openecraft-dwg = { path = "../openecraft-dwg" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-import = { path = "../openecraft-import" }
+serde_json = { workspace = true }

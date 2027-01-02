@@ -47,6 +47,8 @@ impl App {
                 }
             });
             ui.weak(tr("In the window Cables and in the reports of cables. The bill of materials keeps the unit of its parts."));
+            openecraft_ui::ui_kit::card_header(ui, tr("Wiring order of nets"));
+            wiring_rules(ui, &mut s.wiring_rules);
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
             openecraft_ui::ui_kit::card_header(ui, tr("Moving"));
