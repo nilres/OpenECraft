@@ -379,6 +379,10 @@ den Weg der Kette. Ohne Reihenfolge von Hand gilt die des Schaltplans (*Schaltpl
 gesetzter Punkt kommt nach den sortierten. *Namen* neben dem Namen bietet die verwendeten Namen an, die ohne Gegenstück zuerst. Befehle:
 `list_interruption_points`, `sort_interruption_points`.
 
+Der Bereich *Unterbrechungspunkte* (*Verbindungen › Navigatoren*) listet alle Namen mit ihren Punkten in der Reihenfolge: worauf jeder verweist,
+die Punkte ohne Gegenstück (auch nur diese Namen), und dasselbe Verschieben nach oben und unten. Der Knopf neben einem Namen platziert mit
+dem nächsten Klick auf die Seite einen weiteren Punkt mit ihm.
+
 Der Text des Querverweises ist ein Muster mit Platzhaltern, *Querverweistext* im
 selben Dialog: `{ref}` der Querverweis wie oben (Standard), `{page}`, `{column}` und `{row}` des
 Gegenstücks, `{label}` sein Name, `{device}` das Kennzeichen des Betriebsmittels, das
@@ -616,11 +620,33 @@ Fragezeichen* nummeriert sie in einem Lauf und lässt alle anderen Kennzeichen. 
 sie die Prüfung `open_tags`, ebenso Kabel mit einem solchen Kennzeichen. Befehle: `copy_items`
 mit `tags` `later`, `renumber_devices` mit `only_open`.
 
+*Start › Duplizieren* (`D`, auch im Kontextmenü der Auswahl) hängt eine Kopie der Auswahl an
+den Mauszeiger. Jeder Klick platziert eine mit den nächsten freien Kennzeichen, wie *Einfügen mit
+neuen Kennzeichen*, als eigenen Schritt zum Rückgängigmachen, und die nächste Kopie hängt wieder dort, auch auf
+einer anderen Seite. Esc oder ein Rechtsklick beendet es. Was mit *Kopieren* kopiert wurde,
+bleibt in der Zwischenablage.
+
 *Betriebsmittelkennzeichen…* legt für das Projekt fest, was *Einfügen* und *Mehrfach kopieren…* mit
 Betriebsmitteln tun, die es schon hat: neue Kennzeichen (Standard), Kennzeichen behalten oder später zu nummerierende
 Kennzeichen. *Einfügen mit neuen Kennzeichen* und die beiden Befehle oben gehen dem vor. Befehle: `device_tags` mit
 `paste`; `copy_items` ohne `tags` folgt der Einstellung. Makros folgen ihr nicht: Ihre Betriebsmittel
 erhalten immer neue Kennzeichen.
+
+Mit *Bei jedem Einfügen fragen, mit dieser Auswahl zuerst* fragen *Einfügen* und `Strg+V`, welche Kennzeichen die
+Betriebsmittel bekommen, bevor etwas eingefügt wird. *In diesem Projekt immer so einfügen* übernimmt die Antwort als
+Auswahl des Projekts und beendet die Frage. *Mehrfach kopieren…* fragt ebenso, Makros nicht. Befehl: `device_tags` mit
+`paste_ask`; Befehle fragen nie.
+
+Derselbe Dialog schaltet die automatische Nummerierung für Gruppen von Betriebsmitteln ab: allgemeine Betriebsmittel,
+Fluid-Betriebsmittel, Geräteboxen, Klemmenleisten, Stecker und SPS-Karten. Ein Betriebsmittel einer solchen Gruppe
+behält beim Einfügen sein Kennzeichen und bekommt beim Platzieren eines zum späteren Nummerieren (`-K1?`). *Einfügen
+mit neuen Kennzeichen* und die in einem Befehl gewählten Kennzeichen gehen dem vor. Befehl:
+`device_tags` mit `not_numbered` (`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
+
+Wo Kennzeichen eine Zahl vor den Kennbuchstaben haben (`-2K5`, `-1CR`), kann derselbe Dialog Kopien mit neuen
+Kennzeichen diese Zahl hochzählen lassen: Aus `-2K5` wird `-3K5` und aus `-2K6` daneben `-3K6`, statt des nächsten
+Kennzeichens `-K` ohne sie. Kennzeichen ohne eine solche Zahl werden wie bisher nummeriert. Befehl: `device_tags` mit
+`paste_prefix`.
 
 ## Texte
 

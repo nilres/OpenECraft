@@ -15,9 +15,11 @@ use openecraft_core::model::{JumperKind, Project, StripReport};
 use openecraft_core::panel;
 use openecraft_core::parts::PartsDb;
 use openecraft_core::strips::{self, area_parts, ElementKind};
+use openecraft_core::terminal_gen::{self, Pattern};
 use openecraft_core::terminal_optimize::{self, Class, Optimized, Options};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_core::terminal_join;
+use openecraft_core::terminal_sides;
 use serde_json::{json, Value};
 
 pub struct Terminals;
@@ -154,6 +156,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Adds a spare terminal at the end of a strip and returns its designation; the Strips / plugs navigator places it into a page"),
         params: &[STRIP],
         run: |c, a| c.edit(|p| add_spare_terminal(p, a)),
+    },
+    CtxSpec {
+        name: "generate_terminals",
+        help: tr_const!("Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal"),
+        params: &[
+            STRIP,
+            param("designations", Kind::Str, tr_const!("Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)")),
+            optional("count", Kind::Int, tr_const!("How many terminals with these designations (1 without it)")).range(1, strips::MAX_SPARES as i64),
+            optional("single", Kind::Bool, tr_const!("Every designation is a terminal of its own instead of a level of one terminal")),
+            optional("dry_run", Kind::Bool, tr_const!("Only lists the designations, nothing is changed")),
+        ],
+        run: generate_terminals,
     },
     CtxSpec {
         name: "get_strip",
@@ -314,6 +328,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: swap_terminal_sides,
     },
     CtxSpec {
+        name: "terminal_sides_by_location",
+        help: tr_const!("Makes the side of each terminal of a strip the external one whose directly connected devices are at another location than the strip; terminals where the locations do not decide stay as they are and are listed"),
+        params: &[STRIP, optional("dry_run", Kind::Bool, tr_const!("Only lists the terminals, nothing is changed"))],
+        run: terminal_sides_by_location,
+    },
+    CtxSpec {
         name: "number_terminals",
         help: tr_const!("Numbers the terminals of a strip by rule: start, step, prefix and suffix, the sequence, and what becomes of letters, the levels of a block and N and PE terminals; jumpers, blocks and the order stay"),
         params: &[
@@ -383,6 +403,27 @@ fn add_spare_terminal(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "strip": strip, "terminal": label, "spares": prj.strips[&strip].spares }))
 }
 
+fn generate_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let count = int_in(a, "count", 1, i64::from(strips::MAX_SPARES))?.unwrap_or(1) as u32;
+    let pattern = Pattern::read(a.req("designations"), count, a.flag("single"))?;
+    let strip = strip_tag(ctx.project(), a);
+    if a.flag("dry_run") {
+        let prj = ctx.project();
+        if existing(prj, &strip).is_err() {
+            if let Some(problem) = openecraft_core::ops::new_strip_problem(prj, &strip) {
+                return Err(problem);
+            }
+        }
+        return Ok(json!({ "strip": strip, "generated": terminal_gen::plan(prj, &strip, &pattern)? }));
+    }
+    ctx.edit(|prj| {
+        let made = panel::refitting(prj, &strip, |prj| terminal_gen::generate(prj, &strip, &pattern))?;
+        let mut out = get_strip(prj, a)?;
+        out["generated"] = json!(made);
+        Ok(out)
+    })
+}
+
 fn kind_code(k: JumperKind) -> &'static str {
     k.code()
 }
@@ -418,6 +459,9 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
     let strip = &strip_tag(prj, a);
     existing(prj, strip)?;
     let an = Analysis::build(prj);
+    // The terminals on no page yet by their keys: the id to place each with.
+    let unplaced = strips::unplaced_terminals(prj, strip);
+    let unplaced_id = |r: &strips::Row| unplaced.iter().find(|t| r.terminal.is_none() && t.key == r.label).map(|t| t.id);
     // Where else a distributed terminal is drawn (F08.9).
     let drawn = prj.pieces();
     let pieces = |r: &strips::Row| -> Vec<Value> {
@@ -428,7 +472,7 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
         .into_iter()
         .map(|r| {
             json!({
-                "terminal": r.label, "id": r.terminal.as_ref().map(|t| t.id), "key": r.terminal.as_ref().map(|t| t.key.clone()), "level": r.level, "jumper": r.jumper, "spare": r.terminal.is_none(), "type": r.terminal.as_ref().map(|t| strips::terminal_type(prj, &prj.pages[t.page].symbols[t.sym])), "open": r.terminal.as_ref().is_some_and(|t| prj.pages[t.page].symbols[t.sym].opened), "sides_swapped": r.terminal.as_ref().is_some_and(|t| prj.pages[t.page].symbols[t.sym].sides_swapped), "external": r.external,
+                "terminal": r.label, "id": r.terminal.as_ref().map(|t| t.id), "key": r.terminal.as_ref().map(|t| t.key.clone()), "level": r.level, "jumper": r.jumper, "spare": r.terminal.is_none(), "unplaced_id": unplaced_id(&r), "type": r.terminal.as_ref().map(|t| strips::terminal_type(prj, &prj.pages[t.page].symbols[t.sym])), "open": r.terminal.as_ref().is_some_and(|t| prj.pages[t.page].symbols[t.sym].opened), "sides_swapped": r.terminal.as_ref().is_some_and(|t| prj.pages[t.page].symbols[t.sym].sides_swapped), "external": r.external,
                 "internal": r.internal, "potential": r.potential, "location": r.location, "function_text": r.function_text, "pieces": pieces(&r)
             })
         })
@@ -448,7 +492,7 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
                 ElementKind::EndPlate => "end_plate",
             };
             let block = matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_)).then(|| e.kind.title());
-            json!({ "kind": kind, "block": block, "terminals": e.designations(), "part": e.part, "own_part": matches!(e.kind, ElementKind::Terminal(_)) && own.next().unwrap_or_default(), "width_mm": e.width })
+            json!({ "kind": kind, "block": block, "terminals": e.designations(), "part": e.part, "own_part": matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_)) && own.next().unwrap_or_default(), "width_mm": e.width })
         })
         .collect();
     let jumpers: Vec<Value> = strips::strip_jumpers(prj, strip)
@@ -765,6 +809,26 @@ fn swap_terminal_sides(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         existing(prj, &strip)?;
         strips::swap_sides(prj, &strip, &a.ids("ids"))?;
         get_strip(prj, a)
+    })
+}
+
+fn terminal_sides_by_location(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let strip = strip_tag(prj, a);
+    existing(prj, &strip)?;
+    let found = terminal_sides::by_location(prj, &Analysis::build(prj).connections, &strip);
+    let result = |prj: &Project| -> Result<Value, String> {
+        let mut out = get_strip(prj, a)?;
+        out["swapped"] = json!(found.swap);
+        out["undecided"] = json!(found.open);
+        Ok(out)
+    };
+    if a.flag("dry_run") || found.swap.is_empty() {
+        return result(ctx.project());
+    }
+    edit_unreleased(ctx, |prj| {
+        strips::swap_sides(prj, &strip, &found.swap)?;
+        result(prj)
     })
 }
 

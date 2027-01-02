@@ -80,7 +80,7 @@ von ihnen steht daher in der Verbindungsliste als diese Brücke und wird nicht v
 abgelängt oder beschriftet, und eine Kette von Betriebsmitteln bekommt keinen zweiten
 Draht zu ihnen; eine Kabelader bleibt eine Ader. Ein Draht zwischen zwei Klemmen einer Leiste (eine Drahtbrücke oder eine Linie ohne Brücke) wird verdrahtet: Er steht mit seiner Länge in der Verdrahtungs-Checkliste, als Verbindung innerhalb der Leiste, die nicht durch die Kanäle gelegt wird. Befehle:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `jumpers_from_drawing`, `set_strip`,
-`move_terminal`, `set_terminals_open`, `swap_terminal_sides`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `optimize_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
+`move_terminal`, `set_terminals_open`, `terminal_sides_by_location`, `swap_terminal_sides`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `optimize_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
 
 **Brücken aus der Zeichnung** (Leistenfenster, *Zwischen Klemmen gezeichnete Linien*): Eine Linie zwischen zwei Klemmen einer Leiste, die nebeneinander auf einer Etage stehen und denselben Artikel haben, wird mit *Linien zu Brücken machen* eine Sattelbrücke, eine Steckbrücke oder eine Sammelschiene (`jumpers_from_drawing`). Das Fenster nennt jede Linie, die ein Draht bleibt, und warum: andere Klemmen oder ein Abschlussdeckel dazwischen, verschiedene Etagen, verschiedene Artikel oder eine Klemme, die diese Art Brücke nicht aufnimmt. Die Linien bleiben in der Zeichnung und werden dann als diese Brücke geführt.
 
@@ -176,6 +176,10 @@ untere.
 Leiste es sagt, z. B. bei einer Klemme, deren Feldkabel von der anderen Seite kommt. Der
 Klemmenplan, der Klemmenanschlussplan und die Reihenfolge nach externen Kabeln folgen, und das
 Fenster kennzeichnet eine solche Klemme. Ein zweites Mal macht es rückgängig; die Zeichnung bleibt.
+*Externe Seite nach Einbauort* (`terminal_sides_by_location`) macht es einmalig für die ganze Leiste: Extern wird die Seite, deren
+direkt angeschlossene Betriebsmittel an einem anderen Einbauort als die Leiste sind. Der Einbauort ist der des Kennzeichens, sonst der
+der Seite. Klemmen, bei denen die Einbauorte nichts entscheiden (keiner angegeben oder ein anderer an keiner oder beiden Seiten),
+bleiben; der Befehl listet sie als `undecided`.
 
 **Anschlussbezeichnungen** einer Klemme (z. B. `a` / `b`, `a` … `d` an der Klemme mit
 vier Anschlusspunkten) werden in *Eigenschaften › Anschlusspunkte* eingetragen und an den
@@ -304,6 +308,8 @@ sich in die Seite ziehen lässt.
 filtert sie, ein Klick auf eine Überschrift sortiert, *Spalten* wählt die Spalten, und *Ansicht wählen* nimmt eine andere
 Ansicht der Wurzel `plug_side` mit eigenem Filter, eigener Sortierung und eigenen Gruppen. Die Liste und das
 Steckerfenster zeigen dieselben Spalten.
+
+**Klemmen nach einem Muster** (**Klemmen erzeugen…** im Menü einer Leiste im Navigator und im Leistenfenster; `generate_terminals`): die Bezeichnungen der ersten Klemme, durch Kommas getrennt und mit der untersten Etage zuerst, und die Anzahl der Klemmen. Die erste Zahl jeder Bezeichnung zählt hoch: 1, 1a, 1b, 1PE für vier Klemmen ergibt 16 Bezeichnungen auf vier Klemmen mit vier Etagen. Ein Bereich am Ende sagt dasselbe in einer Zeile (`1,1a,1b,1PE,2-4PE`, oder `1-6` für sechs Klemmen). Mit *Jede Bezeichnung ist eine eigene Klemme* stehen sie nebeneinander. Eine Bezeichnung mit PE ist eine Schutzleiterklemme. Der Dialog führt auf, was entsteht, und eine Bezeichnung, die die Leiste schon hat, wird abgelehnt. Die Klemmen sind sofort auf ihrer Leiste, auf der Schiene, in der Stückliste und als Reserveklemmen im Klemmenplan, aber noch auf keiner Seite. Der Navigator führt jede als *nicht platziert* auf: In eine Seite gezogen oder mit `place_unplaced_function` platziert bleibt sie dieselbe Klemme auf ihrem Block, und **Klemme löschen** in ihrem Menü entfernt sie. Brücken und Etagen werden gesetzt, sobald eine Klemme platziert ist.
 
 ## SPS-Navigator
 

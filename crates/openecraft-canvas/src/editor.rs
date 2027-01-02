@@ -859,6 +859,8 @@ pub struct Editor {
     pub macro_handle: Option<P>,
     /// The items and the number of copies while `insert` shows Multiple copy: the click gives the distance.
     pub insert_copies: Option<(BTreeSet<u64>, usize)>,
+    /// Duplicate: after a click the next copy of `insert` hangs at the pointer.
+    pub insert_again: bool,
     /// Macro boxes are drawn.
     pub show_macro_boxes: bool,
     pub show_revision_marks: bool,
@@ -1015,6 +1017,9 @@ pub struct Editor {
     pub clip: Option<Clip>,
     /// The text of that clip as put on the clipboard.
     pub clip_text: String,
+    /// The application asks for the tags of pasted devices when the project says so ([`CanvasOutput::ask_paste`]);
+    /// without it a paste follows the project's choice.
+    pub can_ask_paste: bool,
     /// The page (id) the clip was copied or cut from.
     pub clip_page: Option<u64>,
     /// Symbols of the page that belong to the devices selected in the page worked in (on
@@ -1207,6 +1212,7 @@ impl Default for Editor {
             insert_macro: None,
             macro_handle: None,
             insert_copies: None,
+            insert_again: false,
             show_macro_boxes: true,
             review_selected: None,
             wire_start: None,
@@ -1260,6 +1266,7 @@ impl Default for Editor {
             keys_active: true,
             clip: None,
             clip_text: String::new(),
+            can_ask_paste: false,
             clip_page: None,
             linked: BTreeSet::new(),
             tracking: None,
@@ -1306,6 +1313,8 @@ pub struct CanvasOutput {
     pub open_properties: bool,
     /// Message for the status line.
     pub message: Option<String>,
+    /// The clip (now that of Home › Paste) is to be pasted once the user said which tags its devices get.
+    pub ask_paste: bool,
     /// A comment or markup to add (review tools).
     pub review: Option<ReviewInput>,
     /// Click with the select tool (world position), for picking comments and markup.
@@ -1464,6 +1473,7 @@ impl Editor {
         self.place_stored = None;
         self.place_part = None;
         self.insert_copies = None;
+        self.insert_again = false;
         self.pts.clear();
         self.coords.picking_base = false;
         self.dynamic.typing = None;
@@ -1562,6 +1572,7 @@ impl Editor {
             Tool::StructureBox => tr("Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish").to_string(),
             Tool::Region => tr_fmt!("Click the corners of the region · double click, {} or right click ends the outline, then set its identifiers in the properties · Esc to finish", self.key(finish)),
             Tool::Insert if self.insert_copies.is_some() => tr("Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel").to_string(),
+            Tool::Insert if self.insert_again => tr("Click to place a copy, as often as needed · Esc or right click to finish").to_string(),
             Tool::Insert => tr("Click to insert · Esc cancel").to_string(),
             Tool::MacroHandle => tr("Click the point the macro is to hang on the cursor by · Esc or right click to cancel").to_string(),
             Tool::Comment => tr("Click to place a comment").to_string(),
@@ -1618,11 +1629,15 @@ impl Editor {
     /// of another program becomes the clip of Home › Paste. Devices get their tags by the setting of the project.
     pub fn paste(&mut self, prj: &mut Project, page_i: usize, clip: &Clip, text: &str) -> BTreeSet<u64> {
         let at = self.paste_at(prj, page_i, clip, text);
+        self.take_clip(clip, text);
+        ops::paste_as(prj, page_i, clip, at, prj.device_tags.paste_rule()).items
+    }
+
+    /// A clip of another program becomes the clip of Home › Paste.
+    fn take_clip(&mut self, clip: &Clip, text: &str) {
         if !self.is_copied(text) {
             (self.clip, self.clip_text, self.clip_page) = (Some(clip.clone()), text.to_string(), None);
         }
-        let tags = prj.device_tags.paste;
-        ops::paste_as(prj, page_i, clip, at, tags).items
     }
 
     /// True while a multi-click operation (wire, rectangle) is in progress.
@@ -1895,6 +1910,7 @@ impl Editor {
         to.place_ctx = std::mem::take(&mut self.place_ctx);
         to.insert = self.insert.take();
         to.insert_macro = self.insert_macro.take();
+        to.insert_again = std::mem::take(&mut self.insert_again);
         to.text_proto = self.text_proto.take();
         to.place_once = self.place_once.take();
         to.place_queue = std::mem::take(&mut self.place_queue);
@@ -3379,7 +3395,10 @@ impl Editor {
                 }
                 egui::Event::Paste(text) => {
                     if let Some(clip) = Clip::from_text(&text) {
-                        if !clip.is_empty() {
+                        if self.can_ask_paste && ops::asks_for_tags(prj, &clip) {
+                            self.take_clip(&clip, &text);
+                            out.ask_paste = true;
+                        } else if !clip.is_empty() {
                             self.selection = self.paste(prj.write(), page_i, &clip, &text);
                             self.set_tool(Tool::Select);
                             out.message = Some(if self.selection.len() == 1 { tr("1 object pasted").to_string() } else { tr_fmt!("{} objects pasted", self.selection.len()) });
@@ -4122,6 +4141,13 @@ impl Editor {
                     out.place_copies = self.insert_copies.take().map(|(items, count)| PlaceCopies { items, count, by });
                     self.insert = None;
                     self.set_tool(Tool::Select);
+                }
+            }
+            Tool::Insert if self.insert_again => {
+                // The second click of a double click would put a copy onto the one just placed.
+                let once = !resp.double_clicked_by(PointerButton::Primary) && !resp.triple_clicked_by(PointerButton::Primary);
+                if let (Some(sn), Some(clip)) = (click.filter(|_| once), &self.insert) {
+                    ops::paste(prj.write(), page_i, clip, sn);
                 }
             }
             Tool::Insert => {

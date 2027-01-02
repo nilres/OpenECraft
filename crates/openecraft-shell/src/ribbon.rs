@@ -95,7 +95,7 @@ pub static TABS: &[Tab] = &[
         key_tip: 'H',
         context: false,
         groups: &[
-            g("clipboard", tr_const!("Clipboard"), &[L(C::Paste), S(C::PasteNewTags), S(C::PasteKeepTags), S(C::PasteNumberLater), S(C::Cut), S(C::CutSection), S(C::Copy), S(C::MultipleCopy), S(C::CopyToProject)]),
+            g("clipboard", tr_const!("Clipboard"), &[L(C::Paste), S(C::PasteNewTags), S(C::PasteKeepTags), S(C::PasteNumberLater), S(C::Cut), S(C::CutSection), S(C::Copy), S(C::Duplicate), S(C::MultipleCopy), S(C::CopyToProject)]),
             g(
                 "page",
                 tr_const!("Page"),
@@ -209,7 +209,7 @@ pub static TABS: &[Tab] = &[
         key_tip: 'C',
         context: false,
         groups: &[
-            g("navigators", tr_const!("Navigators"), &[S(C::ConnectionsPane), S(C::CablesPane)]),
+            g("navigators", tr_const!("Navigators"), &[S(C::ConnectionsPane), S(C::CablesPane), S(C::InterruptionPoints)]),
             g("numbering", tr_const!("Numbering"), &[L(C::WireNumbering), S(C::NumberCables)]),
             g("ends", tr_const!("Source and target"), &[L(C::ExchangeConnectionEnds)]),
             g("cables", tr_const!("Cables"), &[L(C::CableEditor), L(C::GenerateCables), S(C::SelectCableParts), S(C::RenameCable), S(C::AlignCoreLabels)]),

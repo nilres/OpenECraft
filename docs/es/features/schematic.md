@@ -379,6 +379,10 @@ orden manual es el del esquema (*Orden del esquema* vuelve a él); un punto colo
 ordenados. *Nombres* junto al nombre ofrece los nombres en uso, primero los que no tienen contraparte. Comandos:
 `list_interruption_points`, `sort_interruption_points`.
 
+El panel *Puntos de interrupción* (*Conexiones › Navegadores*) lista todos los nombres con sus puntos en orden: a qué remite cada uno, los
+puntos sin contraparte (también solo esos nombres), y los mismos movimientos hacia arriba y hacia abajo. El botón junto a un nombre coloca un
+punto más con él con el próximo clic en la página.
+
 El texto de la referencia cruzada es un patrón con marcadores, *Texto de la referencia
 cruzada* en el mismo diálogo: `{ref}` la referencia como arriba (por defecto), `{page}`,
 `{column}` y `{row}` de la contraparte, `{label}` su nombre, `{device}` la designación del
@@ -609,11 +613,32 @@ identificadores con signo de interrogación* los numera de una vez y deja todos 
 entonces los nombra la comprobación `open_tags`, igual que los cables con un identificador así.
 Comandos: `copy_items` con `tags` `later`, `renumber_devices` con `only_open`.
 
+*Inicio › Duplicar* (`D`, también en el menú contextual de la selección) cuelga del cursor una
+copia de la selección. Cada clic coloca una con los siguientes identificadores libres, como
+*Pegar con identificadores nuevos*, en un paso de deshacer propio, y la copia siguiente vuelve a colgar allí, también en
+otra página. Esc o un clic derecho termina. Lo copiado con *Copiar* queda en el portapapeles.
+
 *Identificadores de los equipos…* fija para el proyecto qué hacen *Pegar* y *Copia múltiple…* con los
 dispositivos que ya tiene: identificadores nuevos (predeterminado), conservar los identificadores o identificadores para
 numerar después. *Pegar con identificadores nuevos* y los dos comandos anteriores tienen prioridad. Comandos:
 `device_tags` con `paste`; `copy_items` sin `tags` lo sigue. Las macros no: sus dispositivos reciben siempre
 identificadores nuevos.
+
+Con *Preguntar en cada pegado, con esta opción primero*, *Pegar* y `Ctrl+V` preguntan qué identificadores reciben los
+dispositivos antes de pegar nada. *Pegar siempre así en este proyecto* toma la respuesta como opción del proyecto y pone
+fin a la pregunta. *Copia múltiple…* pregunta igual, las macros no. Comando: `device_tags` con `paste_ask`; los comandos
+nunca preguntan.
+
+El mismo diálogo desactiva la numeración automática de grupos de dispositivos: dispositivos generales, dispositivos de
+fluidos, cajas de dispositivo, regletas de bornes, conectores y tarjetas PLC. Un dispositivo de un grupo así conserva
+su identificador al pegarlo y recibe uno para numerar después (`-K1?`) al colocarlo. *Pegar con identificadores
+nuevos* y los identificadores elegidos en un comando tienen prioridad. Comando: `device_tags` con
+`not_numbered` (`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
+
+Cuando los identificadores llevan un número delante de las letras (`-2K5`, `-1CR`), el mismo cuadro de diálogo puede
+hacer que las copias con identificadores nuevos cuenten ese número: `-2K5` pasa a `-3K5` y `-2K6` a su lado a `-3K6`, en
+lugar del siguiente identificador `-K` sin él. Los identificadores sin ese número se numeran como antes. Comando:
+`device_tags` con `paste_prefix`.
 
 ## Textos
 

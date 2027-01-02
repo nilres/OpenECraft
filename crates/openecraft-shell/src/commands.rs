@@ -58,6 +58,7 @@ pub enum Cmd {
     PasteNewTags,
     PasteKeepTags,
     PasteNumberLater,
+    Duplicate,
     MultipleCopy,
     CopyToProject,
     NewSchematicPage,
@@ -288,6 +289,7 @@ pub enum Cmd {
     CableEditor,
     Potentials,
     ConnectionClasses,
+    InterruptionPoints,
     TerminalStrips,
     NewDevice,
     NewTerminalStrip,
@@ -590,6 +592,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::SendBackward
             | Cmd::SendToBack
             | Cmd::MoveBy
+            | Cmd::Duplicate
             | Cmd::MultipleCopy
             | Cmd::Align
             | Cmd::Distribute
@@ -657,6 +660,7 @@ pub fn draws(cmd: Cmd) -> bool {
             | Cmd::SendBackward
             | Cmd::SendToBack
             | Cmd::MoveBy
+            | Cmd::Duplicate
             | Cmd::MultipleCopy
             | Cmd::Align
             | Cmd::Distribute
@@ -842,6 +846,9 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one")),
     d(C::PasteNumberLater, "paste_number_later", tr_const!("Paste to number later"), I::Paste)
         .tip(tr_const!("The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers")),
+    d(C::Duplicate, "duplicate", tr_const!("Duplicate"), I::MultiCopy)
+        .keys("D")
+        .tip(tr_const!("Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is")),
     d(C::MultipleCopy, "multiple_copy", tr_const!("Multiple copy…"), I::MultiCopy),
     d(C::CopyToProject, "copy_to_project", tr_const!("Copy to project"), I::Copy).menu()
         .tip(tr_const!("Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)")),
@@ -1194,6 +1201,9 @@ pub static ALL: &[Def] = &[
     d(C::ConnectionClasses, "connection_classes", tr_const!("Connection classes"), I::Wire)
         .tool(ToolPane::ConnectionClasses)
         .tip(tr_const!("Colour, cross-section and wire type that wires take by class, without joining their nets")),
+    d(C::InterruptionPoints, "interruption_points", tr_const!("Interruption points"), I::Interruption)
+        .tool(ToolPane::InterruptionPoints)
+        .tip(tr_const!("The names of the interruption points with their points in order, those without a counterpart, and a name to place again")),
     d(C::TerminalStrips, "terminal_strips", tr_const!("Terminal strips"), I::Terminal).tool(ToolPane::TerminalStrips),
     d(C::NewDevice, "new_device", tr_const!("New device…"), I::Device).tip(tr_const!("Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later")),
     d(C::NewTerminalStrip, "new_terminal_strip", tr_const!("New terminal strip…"), I::Terminal).tip(tr_const!("A terminal strip without terminals: add spare terminals to it, or place terminals with its tag")),

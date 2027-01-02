@@ -377,9 +377,9 @@ pub fn installation_at(prj: &Project, plan: &SitePlan, frame: &Frame, p: Pos2) -
 /// schematic `circuits` (from their distribution board from device to device; those of
 /// the protective device `highlight` thicker) and the socket outlets, switches and
 /// lights as symbols of installation plans (IEC 60617-11) in the colour of their
-/// circuit.
-pub fn paint_installation(ui: &egui::Ui, size: Rect, prj: &Project, plan: &SitePlan, circuits: &[openecraft_core::installation::Circuit], highlight: Option<&str>) {
-    use openecraft_core::installation as inst;
+/// circuit. The connections run as in the 3D `routing`.
+#[allow(clippy::too_many_arguments)]
+pub fn paint_installation(ui: &egui::Ui, size: Rect, prj: &Project, routing: &openecraft_core::routing3d::Routing, plan: &SitePlan, circuits: &[openecraft_core::installation::Circuit], highlight: Option<&str>) {
     let painter = ui.painter_at(size);
     let frame = frame(size, prj, plan);
     let items = installation_items(prj, plan);
@@ -388,11 +388,9 @@ pub fn paint_installation(ui: &egui::Ui, size: Rect, prj: &Project, plan: &SiteP
     for (k, c) in circuits.iter().enumerate() {
         let width = if highlight == Some(c.breaker.as_str()) { 3.0 } else { 1.3 };
         for l in c.legs.iter().filter(|l| shown(&l.from) || shown(&l.to)) {
-            let (Some(a), Some(b)) = (inst::plan_point(prj, &poses, &l.from), inst::plan_point(prj, &poses, &l.to)) else { continue };
-            // Along the walls: first along x, then along z.
-            let (a, b) = (frame.at(a), frame.at(b));
-            let corner = pos2(b.x, a.y);
-            painter.extend(egui::Shape::dashed_line(&[a, corner, b], Stroke::new(width, circuit_color(k)), 5.0, 3.0));
+            let Some(way) = plan_page::way(prj, routing, &poses, l) else { continue };
+            let way: Vec<Pos2> = way.into_iter().map(|q| frame.at(q)).collect();
+            painter.extend(egui::Shape::dashed_line(&way, Stroke::new(width, circuit_color(k)), 5.0, 3.0));
         }
     }
     // The symbols as on installation plan pages, drawn at 3 points per millimetre.
