@@ -34,6 +34,7 @@ Add link	링크 추가
 Add to favorites	즐겨찾기에 추가
 Address	주소
 Administrator	관리자
+All connections of the filter	필터의 모든 연결
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	모든 단어가 있어야 합니다. AND, OR, NOT은 대문자로, 텍스트는 따옴표로, * 와 ? 는 와일드카드
 Aluminium	알루미늄
 Ambient temperature	주위 온도
@@ -107,12 +108,15 @@ Check settings	검사 설정
 Check {} failed: {}	검사 {} 실패: {}
 Checking the project	프로젝트 검사 중
 Checks	검사
+Choose class…	클래스 선택…
 Circuit	회로
 Circuit breaker	차단기
 Circuits	회로
 Class	클래스
+Class name	클래스 이름
 Classes	클래스
 Classification	분류
+Classification system	분류 체계
 Clear filters	필터 지우기
 Clearance bottom	아래쪽 이격 거리
 Clearance top	위쪽 이격 거리
@@ -121,6 +125,7 @@ Client	의뢰인
 Close	닫기
 Closed: nothing is routed along it	닫힘: 이 경로로는 아무것도 배선되지 않음
 Code	코드
+Code of the class	클래스의 코드
 Coding: {}	코딩: {}
 Coil voltage	코일 전압
 Collision class	충돌 클래스
@@ -143,6 +148,7 @@ Connect	연결
 Connected devices	연결된 장치
 Connected to	연결 대상
 Connecting…	연결 중…
+Connection	연결
 Connection class	연결 클래스
 Connection class {} already exists	연결 클래스 {}이(가) 이미 있습니다
 Connection definition point	연결 정의점
@@ -272,6 +278,9 @@ Equipotential bonding	등전위 본딩
 Error	오류
 Errors	오류
 Escape route	피난 경로
+Every page	페이지마다
+Every potential	전위마다
+Every wire	전선마다
 Export	내보내기
 Export as CSV…	CSV로 내보내기…
 Export as JSON…	JSON으로 내보내기…
@@ -340,6 +349,8 @@ Grid	그리드
 Group	그룹
 Group by	그룹화 기준
 Group the pages by structure	구조별로 페이지 그룹화
+Grouping	그룹화
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	연결의 그룹화(비어 있음 = 없음): 전선 번호 지정의 그룹은 값이 같은 모든 연결을 포함할 수 있습니다
 Groups	그룹
 Harness	하네스
 Harness data	하네스 데이터
@@ -365,6 +376,7 @@ Image	이미지
 Images (PNG, JPEG)	이미지(PNG, JPEG)
 Import	가져오기
 Import schemes	가져오기 구성표
+Import schemes of parts	부품 가져오기 스키마
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML(예: TIA Portal에서 내보냄)에서 PLC 하드웨어 구성을 가져옵니다: 스테이션, 모듈, 주소, 서브넷, 포트 연결 및 태그 주석
 Inch	인치
 Incomplete	미완료
@@ -684,6 +696,7 @@ PLC address {} used on several cards: {}	PLC 주소 {0}이(가) 여러 카드에
 PLC address {} used {} times on card {}	PLC 주소 {0}이(가) 카드 {2}에서 {1}번 사용됨
 PLC card	PLC 카드
 PLC channels	PLC 채널
+PLC connection points	PLC 연결점
 PV array	태양광 어레이
 PVC (70 °C)	PVC(70 °C)
 Packaging quantity	포장 수량
@@ -989,6 +1002,7 @@ Successor	후속 제품
 Summary	요약
 Supplementary field	추가 필드
 Supplier	공급업체
+Suppliers	공급업체
 Supply	공급
 Supply system	전원 계통
 Swing frame	회전 프레임
@@ -1024,7 +1038,9 @@ Text height in mm	텍스트 높이(mm)
 Text to find	찾을 텍스트
 Texts	텍스트
 The PLC plugin is switched off	PLC 플러그인이 꺼져 있습니다
+The catalog cannot be read: {}	카탈로그를 읽을 수 없습니다: {}
 The change could not be made an undo step and was not made	이 변경을 실행 취소 단계로 만들 수 없어 적용하지 않았습니다
+The classes cannot be read: {}	클래스를 읽을 수 없습니다: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	순서대로 나열한 명령: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	사본은 해당 구조 또는 구역의 가장 큰 번호 다음 번호를 받습니다
 The doors shown closed (otherwise they are left out and the inside shows)	문을 닫힌 상태로 표시(그렇지 않으면 생략되어 내부가 보임)
@@ -1049,6 +1065,7 @@ The project changed: the simulation starts at rest again	프로젝트가 변경�
 The project has no circuits fed from the mains	프로젝트에 전원에서 공급되는 회로가 없습니다
 The project has no collected file {}	프로젝트에 수집된 파일 {}이(가) 없습니다
 The project has no numbering scheme {}	프로젝트에 번호 체계 {}이(가) 없습니다
+The project has no parts import scheme {}	프로젝트에 부품 가져오기 스키마 {}이(가) 없습니다
 The project name is empty	프로젝트 이름이 비어 있습니다
 The reference drawing {} has no linked file	참조 도면 {}에 연결된 파일이 없습니다
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	부지의 기준점에 위도와 경도가 없어 태양의 위치를 정할 수 없습니다
@@ -1059,6 +1076,7 @@ The short and long names of the manufacturers and suppliers	제조업체와 공�
 The sign-in was cancelled	로그인이 취소되었습니다
 The symbol is placed in the project	심볼이 프로젝트에 배치되어 있습니다
 The template has no parameter {}	템플릿에 매개 변수 {}이(가) 없습니다
+The text is no BMEcat catalog	텍스트가 BMEcat 카탈로그가 아닙니다
 There is a connection symbol at this point already	이 지점에는 이미 연결 기호가 있습니다
 There is no room for the items side by side	항목을 나란히 배치할 공간이 없습니다
 Thermal	열
@@ -1159,6 +1177,7 @@ Weight	무게
 When a symbol is placed	심볼을 배치할 때
 When devices the project has already are pasted	프로젝트에 이미 있는 장치를 붙여넣을 때
 White	흰색
+Whole project	전체 프로젝트
 Why the message is accepted	메시지를 승인한 이유
 Width	너비
 Width and height must be greater than 0	너비와 높이는 0보다 커야 합니다
@@ -1213,6 +1232,7 @@ yes	예
 {} ({})	{}({})
 {} already has a mounting plane {}	{}에 이미 장착면 {}이(가) 있음
 {} cannot be operated by hand	{}은(는) 수동으로 조작할 수 없습니다
+{} cannot be read: {}	{}을(를) 읽을 수 없습니다: {}
 {} circuits	회로 {}개
 {} does not stand on the floor: choose a part marked for floor mounting	{}은(는) 바닥 설치형이 아닙니다: 바닥 설치로 표시된 부품을 선택하십시오
 {} errors, {} warnings	오류 {}개, 경고 {}개

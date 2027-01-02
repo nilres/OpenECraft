@@ -95,6 +95,7 @@ Folder of the skill, made if it is missing, for example .claude/skills/openecraf
 Folder the copies go into	사본이 저장될 폴더
 Folder with project files	프로젝트 파일이 있는 폴더
 Folder with project files (instead of a database; default: the current folder)	프로젝트 파일이 있는 폴더(데이터베이스 대신, 기본값: 현재 폴더)
+For a BMEcat catalog: name of the parts import scheme of the open project (default: the one for its supplier)	BMEcat 카탈로그의 경우: 열린 프로젝트의 부품 가져오기 스키마 이름 (기본값: 해당 공급업체의 스키마)
 Further parameters of the export as name=value, separated by commas	name=value 형식의 추가 내보내기 매개 변수(쉼표로 구분)
 GSDML or ESI file	GSDML 또는 ESI 파일
 Generates a schematic page per planned device that has a macro and is not in the schematic yet	매크로가 있고 아직 회로도에 없는 계획된 장치마다 회로도 페이지를 생성합니다

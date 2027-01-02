@@ -40,6 +40,7 @@ A device or a cable has a tag with a question mark, or a device has no tag: it w
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Egy készülék vagy tartozék lemezre van csavarozva, de a cikke nem ad meg rögzítőfuratokat, vagy egy készülék az ajtóban van, és a cikke nem ad meg kivágást. A furatkép és a gépek programjai ekkor két furatot tételeznek fel az átellenes sarkokban, vagy a körvonala szerinti kivágást (Ø 22.5 mm a kezelő- és jelzőkészülékeknél), ami nem biztos, hogy illik. Javítás: adja meg a cikk rögzítőfuratait vagy kivágását a gyártó rajza alapján, vagy kapcsolja ki az elemnél a Megmunkálás beállítást, és készítse el kézzel.
 A device tag must not be empty	Az eszközazonosító nem lehet üres
 A fabric lets 0 to 1 of the light through, and its openings are at most that	A szövet a fény 0–1 részét engedi át, nyílásai legfeljebb ennyi
+A feature cannot go to the property {}	Egy jellemző nem kerülhet a(z) {} tulajdonságba
 A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Egy funkció a keresési irányban lévő szomszédjától veszi át a jelölését, de ott nincs egy sem, vagy a szomszédnak most más jelölése van. A funkció megtartja a korábbi jelölését. Megoldás: helyezze a készüléke mellé, vegye át a jelölést a tulajdonságaiban, vagy írja be a jelölését, hogy a sajátja legyen.
 A harness goes with the source harness, an enclosure with the source panel	A kábelköteg a harness forráshoz, a szekrény a panel forráshoz tartozik
 A harness or a cable accessory shows a tag other than the name of its device	Egy kábelköteg vagy kábeltartozék a készüléke nevétől eltérő azonosítót mutat
@@ -937,6 +938,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Hálózat- és rendszervédelmi relé (feszültség és frekvencia)
 Ground floor	Földszint
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	A földelt vezetőknek fehérnek vagy szürkének kell lenniük (NFPA 79, 13.2.3)
+Group {}	{}. csoport
 HMI	HMI
 HTML document for printing	HTML-dokumentum nyomtatáshoz
 Half landing (two flights)	Félpihenős (két kar)
@@ -2090,6 +2092,8 @@ Rule check {}	{}. szabályellenőrzés
 Rule checks	Szabályellenőrzések
 Rule set verification	Ellenőrzés szabálykészletek alapján
 Rule sets	Szabálykészletek
+Rule {} of the features needs a feature and a property	A jellemzők {}. szabályához jellemző és tulajdonság szükséges
+Rule {} of the product groups needs a class and a product group	A termékcsoportok {}. szabályához osztály és termékcsoport szükséges
 Rule {}: no macro {}	{}. szabály: nincs {} makró
 Rule {}: the macro {} does not hold a whole page	{}. szabály: a(z) {} makró nem tartalmaz teljes oldalt
 Rule {}: {}	{}. szabály: {}
@@ -2348,7 +2352,6 @@ Supplementary field of the page's document kind (structure management)	Az oldal 
 Supplementary field of the page's function (structure management)	Az oldal funkciójának kiegészítő mezője (struktúrakezelés)
 Supplementary field of the page's location (structure management)	Az oldal szerelési helyének kiegészítő mezője (struktúrakezelés)
 Supplementary fields	Kiegészítő mezők
-Suppliers	Szállítók
 Supply and metering	Betáplálás és mérés
 Supply network	Hálózattípus
 Supply voltage	Tápfeszültség
@@ -2598,7 +2601,9 @@ The part is {} terminals, the area has {}	Az alkatrész {} sorkapocs, a terület
 The part numbers {} differ only in case	A(z) {} cikkszámok csak kis- és nagybetűkben térnek el
 The part {} belongs in {}	A(z) {} alkatrész helye: {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Az alkatrészek a(z) {} megnevezést többször adják, vagy egy nem számozott sorkapocsnak már ez van; jelölje ki a számozandó sorokat
+The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} cikkimportálási séma a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	A PDF jelszava legfeljebb 127 betű, számjegy és jel az angol billentyűzetről
+The pattern has an unknown placeholder {}	A mintában ismeretlen helyőrző van: {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	A terv más végeken rajzolja az árnyékolást, mint amit a kábel megad; a kapcsolatlista a tervet követi. Megoldás: helyezzen kábelárnyékolás szimbólumot minden végre, ahol az árnyékolás csatlakozik, vagy módosítsa a kábel árnyékolásának végeit.
 The plot boundary crosses itself	A telekhatár önmagát metszi
 The plot boundary encloses no area	A telekhatár nem zár körül területet
@@ -2622,6 +2627,7 @@ The project has no copper bars	A projektben nincsenek rézsínek
 The project has no device of this tag	A projektben nincs ilyen jelölésű eszköz
 The project has no linked files collected in it	A projektben nincsenek összegyűjtött hivatkozott fájlok
 The project has no panel layout	A projektnek nincs szekrényelrendezése
+The project has no project ID yet, which a group by device needs: save it as a new project first	A projektnek még nincs projektazonosítója, amelyre a készülék szerinti csoportnak szüksége van: előbb mentse új projektként
 The project has no report blocks	A projektnek nincsenek kimutatásblokkjai
 The project has several copper bars: name one	A projektben több rézsín van: nevezzen meg egyet
 The project has several enclosures: name one	A projektben több szekrény van: nevezzen meg egyet
@@ -2659,6 +2665,7 @@ The row has no quantity	A sorban nincs mennyiség
 The row is for the part {}, the project has {} there	A sor a(z) {} alkatrészre vonatkozik, a projektben ott {} van
 The rows of the part have different position numbers: {}	Az alkatrész soraiban eltérő pozíciószámok vannak: {}
 The scale must be greater than 0	A méretaránynak 0-nál nagyobbnak kell lennie
+The scheme has too many rules or a text that is too long	A sémában túl sok szabály vagy túl hosszú szöveg van
 The scheme {} holds no settings of wires or devices, only a filter	A(z) {} séma nem tartalmaz vezeték- vagy készülékbeállítást, csak szűrőt
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	A [mill_lift] szakasznak az {x} és {y} előtti sorban fel kell emelnie a szerszámot, és az utánuk következő sorban le kell engednie
 The section [{}] needs the placeholders {}	A(z) [{}] szakasznak szüksége van ezekre a helyőrzőkre: {}
@@ -3322,6 +3329,8 @@ yellow	sárga
 {}: \"{}\" is not one of {}	{}: \"{}\" nem szerepel ezek között: {}
 {}: a TT system needs a residual current device	{}: a TT-rendszerhez áram-védőkapcsoló szükséges
 {}: a cable has 1 to {} cores	{}: egy kábelnek 1–{} ere van
+{}: a group by device needs a device	{}: a készülék szerinti csoporthoz készülék kell
+{}: a group by grouping needs its value	{}: a csoportosítás szerinti csoporthoz annak értéke kell
 {}: a layer name has at most {} characters	{}: a rétegnév legfeljebb {} karakter
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: a rétegnév csak A–Z betűkből, számjegyekből és a _ - $ . karakterekből állhat
 {}: a new row cannot make a page of the type {}	{}: új sor nem hozhat létre {} típusú oldalt
