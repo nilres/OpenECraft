@@ -178,6 +178,7 @@ fn a_page_of_a_copied_cover_template_is_edited_by_commands() {
 
 #[test]
 fn a_page_template_of_the_project_gets_a_page_type() {
+    use crate::builtin::step_testing::{setup, step};
     let (p, prj) = setup();
     let i = prj.pages.iter().position(|pg| pg.kind == openecraft_core::model::PageKind::Graphic || pg.kind == openecraft_core::model::PageKind::Schematic).unwrap();
     let (name, base) = (prj.page_full_name(&prj.pages[i]), openecraft_core::model::page_types::key_of(prj.pages[i].kind));
