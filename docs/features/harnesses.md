@@ -13,6 +13,11 @@ assignments follow renamed devices, missing connections are reported by the chec
 harness's field length) and end treatment, the harness window shows the connectors with
 their pin assignment and the bundle diameter.
 
+The *Harness navigator* (*Connections › Harness navigator*) lists the harnesses with their connectors, wires,
+protections, fixings and parts. A click on a row selects it on its page and in the panel layout; the wire or the
+connector selected on the page is marked in the list. *Edit harness* in the context menu of a harness opens its
+window. The rows are those of the view `harness_items`, which can be copied into the project and changed.
+
 ## 3D harness geometry
 
 Nodes and segments with centre curves derived from the 3D routes of the panel layout
@@ -88,6 +93,19 @@ and core it was. A wire without a length waits until it has one, and a copy of t
 starts without the record. *Taken out*
 (`forget_exported_wires`) clears the deleted and changed ones, `wire_export_status` counts
 them all. The production wire list (`wire_list`) always holds every wire.
+
+**Only the wires selected:** *Save selected wires…* in the same place saves the list of the
+wires selected on the page shown; parameter `wires` names them in the four lists. They are not
+recorded as exported. The general list also names the bundle of each wire, the direction it
+leaves its ends in and the ducts and routing paths it runs through, and takes another
+separator and character set (`separator`, `encoding`).
+
+**Texts on the wires:** a machine that prints on the wires gets a text for the start, the end and the middle of each
+wire (`text_from`, `text_to`, `text_middle` of the lists for Komax, Schleuniger and Rittal). `{wire}`, `{from}`, `{to}`,
+`{harness}`, `{color}` and `{section}` stand for the values of the wire: `{wire} {to}` prints its number and where it goes.
+The list then has the columns `TextFrom`, `TextTo` and `TextMiddle`; an export profile keeps the texts for a machine.
+A single wire of a cabinet has no `{harness}`. *Save new wires…* and *Save selected wires…* write the list without
+texts: export it with `scope=new` or `wires` and the texts instead, after `scope=new` then `mark_wires_exported`.
 
 ## Nailboard drawings
 

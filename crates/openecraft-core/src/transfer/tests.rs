@@ -1240,3 +1240,17 @@ fn a_copied_shield_point_has_the_shield_of_the_copied_cable() {
     assert_ne!(copy.shield, shield);
     assert!(to.cable(&copy.tag).unwrap().shields.iter().any(|s| s.id == copy.shield), "{}", copy.tag);
 }
+
+/// A wiring order copied with its page names the copies, without the connection points on a page that is not copied.
+#[test]
+fn a_copied_wiring_order_leaves_out_what_is_not_copied() {
+    use crate::model::connection::PinKey;
+    let (mut src, pages) = across_pages();
+    let [a, far] = [0, 1].map(|i| src.pages[i].symbols[0].id);
+    let id = src.new_id();
+    src.pages[0].conn_defs.push(ConnDef { id, order: vec![PinKey(far, 0), PinKey(a, 1)], ..Default::default() });
+    let mut to = Project::new_default();
+    let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    let alone = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
+    assert_eq!(alone.conn_defs[0].order, [PinKey(alone.symbols[0].id, 1)]);
+}

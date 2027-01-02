@@ -567,3 +567,64 @@ fn a_pdf_holds_the_pages_once_per_language_with_bookmarks_for_each() {
     let two = run(json!({ "languages": "de, fr", "pages": "1", "bookmarks": "page_type", "since": "", "pdfa": true })).unwrap();
     assert_eq!((pages(&two), top(&two)), (2, 2));
 }
+
+#[test]
+fn the_processing_list_takes_named_wires_a_separator_and_a_character_set() {
+    let prj = openecraft_core::sample::demo_project();
+    let mut an = Analysis::build(&prj);
+    let all = builtin();
+    let e = all.iter().find(|e| e.name == "harness_processing").unwrap();
+    let run = |prj: &openecraft_core::model::Project, an: &Analysis, args: serde_json::Value| (e.run)(prj, an, &Args(args.as_object().unwrap())).map(|x| x.content.into_bytes());
+    let list = run(&prj, &an, serde_json::json!({ "source": "all" })).unwrap();
+    assert_eq!(run(&prj, &an, serde_json::json!({ "source": "all", "separator": "semicolon", "encoding": "utf-8" })).unwrap(), list);
+    let text = String::from_utf8(list.clone()).unwrap();
+    let fields: Vec<&str> = text.lines().last().unwrap().split(';').collect();
+    let ends = format!("{}|{}", fields[9], fields[13]);
+    // A wire is found wherever it is, also without the source.
+    let one = String::from_utf8(run(&prj, &an, serde_json::json!({ "wires": ends, "separator": "tab" })).unwrap()).unwrap();
+    assert!(one.lines().skip(1).all(|l| l.contains(&format!("\t{}\t", fields[9]))) && one.lines().count() > 1, "{one}");
+    for name in ["wire_komax", "wire_schleuniger", "wire_rittal"] {
+        let e = all.iter().find(|e| e.name == name).unwrap();
+        let args = serde_json::json!({ "wires": "-X9|-X8" });
+        assert_eq!((e.run)(&prj, &an, &Args(args.as_object().unwrap())).err().as_deref(), Some("No wire -X9|-X8 in the list"), "{name}");
+    }
+    assert_eq!(run(&prj, &an, serde_json::json!({ "source": "all", "encoding": "utf-8-bom" })).unwrap(), [b"\xEF\xBB\xBF".to_vec(), list.clone()].concat());
+    assert!(run(&prj, &an, serde_json::json!({ "separator": "dot" })).unwrap_err().starts_with("Unknown separator dot"));
+    assert!(run(&prj, &an, serde_json::json!({ "encoding": "ascii" })).unwrap_err().starts_with("Unknown character set ascii"));
+    // Wire numbers Windows-1252 has, and one it lacks.
+    let encoded = |an: &Analysis| run(&prj, an, serde_json::json!({ "source": "panel", "encoding": "windows-1252" }));
+    an.wiring.iter_mut().for_each(|w| w.number = "\u{dc}1".into());
+    let bytes = encoded(&an).unwrap();
+    assert!(bytes.windows(4).any(|b| b == b";\xdc1;") && std::str::from_utf8(&bytes).is_err());
+    an.wiring.iter_mut().for_each(|w| w.number = "\u{3a9}1".into());
+    assert!(encoded(&an).unwrap_err().starts_with("Windows-1252 has no character \u{3a9} (\u{3a9}1)"));
+}
+
+#[test]
+fn the_wire_machine_lists_take_the_texts_to_print() {
+    let mut prj = demo_project();
+    // By it the new wires are recognised.
+    prj.info.id = "0198c0de-0000-7000-8000-000000000003".into();
+    let an = Analysis::build(&prj);
+    for name in ["wire_komax", "wire_schleuniger", "wire_rittal"] {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        let run = |a: Value| {
+            let a = args(a);
+            openecraft_core::params::check(&e.params, &a)?;
+            (e.run)(&prj, &an, &Args(&a)).map(|x| x.text().unwrap())
+        };
+        let plain = run(json!({})).unwrap();
+        assert!(!plain.contains("TextFrom") && run(json!({ "text_from": " " })).unwrap() == plain, "{name}");
+        let printed = run(json!({ "text_from": "to {to}", "text_middle": "{wire}" })).unwrap();
+        assert!(printed.contains("TextFrom") && printed.contains("to -"), "{name}: {printed}");
+        let cabinet = run(json!({ "source": "panel", "text_to": "at {harness}{from}" })).unwrap();
+        assert!(cabinet.contains("TextTo") && cabinet.contains("at -"), "{name}: {cabinet}");
+        // Only the new wires, and only those named.
+        let all = run(json!({ "source": "all", "text_to": "{to}" })).unwrap();
+        assert_eq!(run(json!({ "source": "all", "scope": "new", "text_to": "{to}" })).unwrap(), all, "{name}: nothing was exported yet");
+        let w = openecraft_harness_formats::wire_record::rows(&prj, &an, openecraft_harness_formats::harness_export::Source::Panel(None).into()).unwrap().remove(0);
+        let one = run(json!({ "wires": format!("{}|{}", w[8], w[12]), "text_to": "goes to {to}" })).unwrap();
+        assert!(one.len() < all.len() && one.contains("TextTo") && one.contains(&format!("goes to {}", w[12])), "{name}: {one}");
+        assert!(run(json!({ "text_to": "{device}" })).unwrap_err().contains("{device}"), "{name}");
+    }
+}
