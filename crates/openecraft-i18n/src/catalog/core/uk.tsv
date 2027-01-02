@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Шафи керування в ряд
 9 · Electrical room	9 · Електрощитова
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Документ PDF/A не допускає ні пароля, ні виведення лише для читання
 A blind is lowered by 0 to 1 of its window	Сонцезахист опущено на 0–1 висоти його вікна
 A checkpoint needs a name	Контрольній точці потрібна назва
 A column of a view has only a header, a format and a width	Стовпець подання має лише заголовок, формат і ширину
@@ -136,6 +137,7 @@ An enclosure cannot be its own template	Корпус не може бути вл
 An enclosure or panel item shows a tag other than the name of its device	Корпус або елемент компонування показує позначення, відмінне від імені свого пристрою
 An escape route has at least two points	Евакуаційний шлях має щонайменше дві точки
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Евакуаційний шлях має ширину від {} до {} mm; ширший є антипанічною зоною або кількома шляхами
+An export profile cannot keep a password: everyone who opens the project could read it	Профіль експорту не може зберігати пароль: його міг би прочитати кожен, хто відкриє проєкт
 An observer has to stand in the floor plan of {}	Спостерігач має стояти на плані {}
 An option cannot hide all pages	Опція не може приховати всі сторінки
 An outline has 3 to {} corners, not {}	Контур має від 3 до {} кутів, а не {}
@@ -1347,6 +1349,7 @@ NO contact, on-delay KT (GOST)	Замикальний контакт, із за�
 NO contact, on-delay TLR (JIS)	Замикальний контакт, із затримкою ввімкнення TLR (JIS)
 NO contact, timed closing (NFPA)	Замикальний контакт із затримкою замикання (NFPA)
 Nailboard {}	Шаблон джгута {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Ім'я кожного файлу із заповнювачами основних написів, / між папками, напр. {page.function}/{page.name} {page.description}; {prop:…} для будь-якої властивості сторінки або проєкту (типово: повна назва сторінки)
 Name written as creator and editor	Ім’я, що записується як автор і редактор
 Names building level {}, which the files do not have	Посилається на поверх {}, якого немає у файлах
 Names enclosure {}, which the files do not have	Посилається на корпус {}, якого немає у файлах
@@ -1617,6 +1620,7 @@ Page {}: its enclosure no longer exists	Сторінка {}: її корпус �
 Page {}: mounting layout pages stay in the main project	Сторінка {}: сторінки плану монтажу залишаються в основному проєкті
 Page {}: pages of the panel layout and of buildings stay in their project	Сторінка {}: сторінки компонування шафи та будівель залишаються у своєму проєкті
 Page {}: unknown symbol {}	Сторінка {}: невідомий символ {}
+Pages as PDF documents (ZIP)	Сторінки як документи PDF (ZIP)
 Pages of subproject {} cannot be taken out again	Сторінки підпроєкту {} не можна винести повторно
 Panel 1	Шафа 1
 Panel 2	Шафа 2
@@ -1651,6 +1655,7 @@ Passing NO contact, both directions	Імпульсний замикальний 
 Passing NO contact, on actuation	Імпульсний замикальний контакт, під час спрацьовування
 Passing NO contact, on release	Імпульсний замикальний контакт, під час відпускання
 Passive components	Пасивні компоненти
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Пароль, який програма читання запитує перед відкриттям PDF, з літер, цифр і знаків англійської клавіатури; файл шифрується AES-256 (не з pdfa)
 Performance level (PL)	Рівень ефективності (PL)
 Permitted (s)	Допустимо (s)
 Phase (L)	Фазний провідник (L)
@@ -2328,6 +2333,7 @@ The DXF file is incomplete: its end is missing	Файл DXF неповний: б
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Документ FreeCAD не містить пристроїв OpenECraft (об’єктів із властивістю OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) використовується більше одного разу
 The KiCad symbol library has no symbols	Бібліотека символів KiCad не містить символів
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF можна читати, друкувати й копіювати, але не змінювати чи коментувати; програми читання дотримуються цього правила, це не замок (не з pdfa)
 The PDF has no pages that can be read	PDF не містить сторінок, які можна прочитати
 The PLC has no input or output {}	ПЛК не має входу або виходу {}
 The SolidCraft design has no bodies	У проєкті SolidCraft немає тіл
@@ -2459,6 +2465,7 @@ The pages were changed after the submission; submit the revision again	Стор�
 The pairs the current passes through name connection point {}, which the definition does not have	Пари, через які проходить струм, називають точку підключення {}, якої немає у визначенні
 The part numbers {} differ only in case	Номери виробів {} відрізняються лише регістром
 The part {} belongs in {}	Виріб {} має бути в {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Пароль PDF має до 127 літер, цифр і знаків англійської клавіатури
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	На схемі екран показано на інших кінцях, ніж указано для кабелю; список з'єднань відповідає схемі. Рішення: розмістіть символ екрана кабелю на кожному кінці, де екран під'єднано, або змініть кінці екрана кабелю.
 The plot boundary crosses itself	Межа ділянки перетинає сама себе
 The plot boundary encloses no area	Межа ділянки не охоплює площі
@@ -2679,6 +2686,7 @@ Unknown kind of furniture: {}	Невідомий вид меблів: {}
 Unknown letter-code class: {}	Невідомий клас літерного коду: {}
 Unknown mounting point: {}	Невідома точка монтажу: {}
 Unknown object: {}	Невідомий об’єкт: {}
+Unknown placeholder {} in the file name	Невідомий заповнювач {} в імені файлу
 Unknown revision	Невідома ревізія
 Unknown settings level: {}	Невідомий рівень налаштувань: {}
 Unknown symbol '{}'	Невідомий символ '{}'
