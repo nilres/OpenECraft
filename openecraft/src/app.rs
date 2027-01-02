@@ -383,7 +383,7 @@ pub struct App {
     /// The pages copied in the page list (Ctrl+C there).
     page_clip: Option<Box<transfer_ui::PageClip>>,
     /// The dialog that adapts the copied pages while they are pasted, and the project it is asked in.
-    adapt_pages: Option<(u32, openecraft_panes::app::adapt_ui::AdaptPages)>,
+    adapt_pages: Option<(u32, Box<openecraft_panes::app::adapt_ui::AdaptPages>)>,
     /// Section whose properties are shown.
     section_props: Option<u64>,
     message: Option<(Message, f64)>,

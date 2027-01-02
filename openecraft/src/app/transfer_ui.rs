@@ -150,7 +150,7 @@ impl App {
         }
         let Some(clip) = &self.page_clip else { return };
         let state = AdaptPages::new(clip.source.clone(), clip.pages.clone(), clip.folder.clone(), &self.session.prj);
-        self.adapt_pages = Some((self.current, state));
+        self.adapt_pages = Some((self.current, Box::new(state)));
     }
 
     /// The dialog of [`App::open_adapt_pages`].
