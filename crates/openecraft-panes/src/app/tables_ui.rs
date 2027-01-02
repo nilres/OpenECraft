@@ -362,7 +362,7 @@ pub fn tables_pane(session: &mut Session, plugins: &Plugins, st: &mut TablesUi, 
                             let (mut text, response) = match edited {
                                 // By the row, so that a list does not stay open at a row that took the place of its own.
                                 Some((def, object)) => ui.push_id(&id, |ui| ui.with_layout(egui::Layout::right_to_left(egui::Align::Min), |ui| {
-                                    let own = if column < columns.len() { cell.clone() } else { properties::stored(&session.prj, &object, &def.key).unwrap_or_default().into_owned() };
+                                    let own = if column < columns.len() { cell.to_string() } else { properties::stored(&session.prj, &object, &def.key).unwrap_or_default().into_owned() };
                                     let asked = Field { plugins, prj: &session.prj, objects: std::slice::from_ref(&object), key: &def.key, def, value: &own };
                                     given = property_editors_ui::buttons(ui, &mut st.editor, &asked).map(|value| as_typed(def, &value));
                                     field(ui)
