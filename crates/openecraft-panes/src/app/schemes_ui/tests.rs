@@ -118,3 +118,17 @@ fn a_bundle_shows_its_schemes_and_is_used_in_one_step() {
     session.undo();
     assert_eq!(openecraft_core::model::Project::clone(&session.prj), before);
 }
+
+/// Another pane opens a scheme here, or a new one of its kind.
+#[test]
+fn another_pane_shows_a_scheme_or_a_new_one() {
+    let (mut session, plugins, mut st, ctx) = kit();
+    run_named(&mut session, &plugins, "set_macro_update_scheme", json!({ "name": "Drives", "macros": ["Drive*"] })).unwrap();
+    st.show(&session.prj, "macro_update_scheme", "Drives");
+    let texts = frame(&ctx, Vec::new(), &mut |ui| schemes_pane(&mut session, &plugins, &mut st, ui)).1;
+    assert!(texts.iter().any(|(t, _)| t == "Update schemes of macros"), "{texts:?}");
+    let draft = st.draft.as_ref().unwrap();
+    assert_eq!((draft.of.as_deref(), &draft.scheme["macros"]), (Some("Drives"), &json!(["Drive*"])));
+    st.show(&session.prj, "macro_update_scheme", "");
+    assert!(st.draft.as_ref().is_some_and(|d| d.of.is_none()));
+}
