@@ -227,6 +227,7 @@ Bridge rectifier block	桥式整流器（块）
 Bridge rectifier, form B	桥式整流器，B 型
 Bridge rectifier, form C	桥式整流器，C 型
 Bridge rectifier, form D	桥式整流器，D 型
+Brought forward	承上页
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	将各页的平面图在布局空间中建成带楼层和房间的建筑，包括门和设备；这样的页成为其楼层的安装平面图页
 Building (levels and rooms as locations)	建筑（楼层和房间作为位置）
 Building 1	建筑 1
@@ -301,6 +302,7 @@ Capacitive sensor, 2-wire	电容式传感器，2 线制
 Capacitive sensor, 3-wire	电容式传感器，3 线制
 Capacitor	电容器
 Capacitor, polarized	电容器，极性
+Carried forward	转下页
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	电池温度：{} °C（U 最大），{} °C（U 平均），{} °C（U 最小）
 Centre horizontally	水平居中
 Centre vertically	垂直居中
@@ -2628,6 +2630,7 @@ Tool {} has no usable size	刀具 {} 没有可用的尺寸
 Total length (m)	总长度 (m)
 Total length (mm)	总长度 (mm)
 Total price	总价
+Total {}	合计 {}
 Touch sensor, 2-wire	触摸传感器，2 线制
 Touch sensor, 3-wire	触摸传感器，3 线制
 Trade	专业
@@ -3100,6 +3103,7 @@ yellow	黄色
 {} lx, at most {} : 1	{} lx，至多 {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx，均匀度 {}，UGR 至多 {}
 {} lx, uniformity {}, UGR {}	{} lx，均匀度 {}，UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} 不能成为设备：它是附件，或其产品组未说明其功能
 {} min {} s	{} min {} s
 {} mm above the floor	距地面 {} mm
 {} mounting marks belong to items that no longer exist	{} 个安装标记属于已不存在的元件
