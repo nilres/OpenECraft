@@ -2106,6 +2106,7 @@ Number of switch positions	Kytkinasentojen määrä
 Number of symbols	Symbolien määrä
 Number of undo steps	Kumoamisvaiheiden määrä
 Number replaced in a rescue copy	Luku korvattu pelastuskopiossa
+Numbering schemes of terminals and pins	Riviliittimien ja nastojen numerointikaavat
 Numbering schemes of the library items	Kirjaston nimikkeiden numerointikaaviot
 Numbering units	Numerointiyksiköt
 Numbers (0, 1, 2)	Numerot (0, 1, 2)
@@ -3625,6 +3626,7 @@ The numbering scheme of the kind {} comes from standard {}, further down the lis
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lajin {} numerointikaavio tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The numbering scheme of the revision index {} comes from standard {}, further down the list than {}	Revisioindeksin numerointimalli {} tulee standardista {}, joka on luettelossa alempana kuin {}
 The numbering scheme of the revision index {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Revisioindeksin numerointimalli {} tulee standardista {}: muuttaaksesi projektin omaa mallia poista se standardista tai poista standardi luettelosta
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Numerointikaava {} tulee standardista {}: jos haluat muuttaa projektin omaa, poista se standardista tai poista standardi luettelosta
 The object at {} has fewer than {} keys	Kohteella sijainnissa {} on vähemmän kuin {} avainta
 The object at {} has the key {}, which the schema of the file does not allow	Kohteella sijainnissa {} on avain {}, jota tiedoston skeema ei salli
 The object at {} lacks the key {}	Kohteelta sijainnissa {} puuttuu avain {}

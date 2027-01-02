@@ -2069,6 +2069,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Nincsenek fektetett vezetékek: helyezze el a készülékeket a szekrényelrendezésben.
 No saved views yet.	Még nincsenek mentett nézetek.
 No saved workspaces yet.	Még nincsenek mentett munkaterületek.
+No scheme	Nincs séma
 No segments yet: add one, or import a CSV / Excel file.	Még nincsenek szegmensek: adjon hozzá egyet, vagy importáljon egy CSV- / Excel-fájlt.
 No segments yet: draw them in the plant layout.	Még nincsenek szakaszok: rajzolja meg őket a létesítmény-elrendezésben.
 No shortcut	Nincs billentyűparancs
@@ -2681,6 +2682,7 @@ Remove numbers	Számok eltávolítása
 Remove part	Alkatrész eltávolítása
 Remove profile	Profil eltávolítása
 Remove property	Tulajdonság eltávolítása
+Remove scheme	Séma eltávolítása
 Remove segment	Szegmens eltávolítása
 Remove station	Állomás eltávolítása
 Remove the definition (pages and devices keep the identifier)	A definíció eltávolítása (az oldalak és a készülékek megtartják az azonosítót)
@@ -3618,6 +3620,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	A szint helyiségei egymás mellett; kattintson ismét a szintre a teljes létesítményhez
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	A helyiségek az előírt és elért megvilágítással és egyenletességgel; egy kattintás megmutatja a helyiséget
 The same position number: {}	Azonos pozíciószám: {}
+The scheme has this rule already	A sémában már szerepel ez a szabály
 The second fault is checked at the line-to-earth voltage	A második hibát a fázis–föld feszültséggel ellenőrzi
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	A kijelölt készülék minden oldalon ki van emelve: a tekercs az összes érintkezőjével, a készülék többi funkciója
 The selected devices side by side on the selected rail, from its left end	A kijelölt készülékek egymás mellett a kijelölt sínen, annak bal végétől

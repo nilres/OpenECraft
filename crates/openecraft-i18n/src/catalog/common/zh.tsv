@@ -972,6 +972,7 @@ The line crosses no wire	该线未穿过任何导线
 The long side of the modules along the rows	组件长边沿行方向
 The macro needs a name	宏需要名称
 The month is 1 to 12 and the day one of that month	月份为 1 到 12，日期为该月中的一天
+The numbering scheme needs a name	编号方案需要名称
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	标注总宽度和总高度（顶视图中为深度；等轴测视图中不标注）
 The part number must not be empty	部件编号不能为空
 The plugin Project management is switched off	项目管理插件已关闭
@@ -981,6 +982,7 @@ The price refers to this many units	价格对应的单位数量
 The project changed: the simulation starts at rest again	项目已更改：仿真重新从初始状态开始
 The project has no circuits fed from the mains	项目中没有由电网供电的回路
 The project has no collected file {}	项目中没有已收集的文件 {}
+The project has no numbering scheme {}	项目中没有编号方案 {}
 The project name is empty	项目名称为空
 The reference drawing {} has no linked file	参考图纸 {} 没有关联文件
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	场地的参考点没有纬度和经度：无法确定太阳的位置

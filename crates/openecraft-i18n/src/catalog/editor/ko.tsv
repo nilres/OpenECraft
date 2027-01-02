@@ -2011,6 +2011,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	배선 경로가 지정된 전선이 없습니다. 패널 레이아웃에 장치를 배치하세요.
 No saved views yet.	아직 저장된 보기가 없습니다.
 No saved workspaces yet.	아직 저장된 작업 공간이 없습니다.
+No scheme	체계 없음
 No segments yet: add one, or import a CSV / Excel file.	아직 세그먼트가 없습니다. 세그먼트를 추가하거나 CSV / Excel 파일을 가져오세요.
 No segments yet: draw them in the plant layout.	아직 구간이 없습니다. 플랜트 레이아웃에서 그리세요.
 No shortcut	바로 가기 키 없음
@@ -2597,6 +2598,7 @@ Remove numbers	번호 제거
 Remove part	부품 제거
 Remove profile	프로필 제거
 Remove property	속성 제거
+Remove scheme	체계 제거
 Remove segment	세그먼트 제거
 Remove station	스테이션 제거
 Remove the definition (pages and devices keep the identifier)	정의 제거(페이지와 장치는 식별자를 유지함)
@@ -3503,6 +3505,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	층의 실을 나란히 표시. 층을 다시 클릭하면 설비 전체
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	요구된 조도와 균제도 및 도달한 값이 있는 방. 클릭하면 방이 표시됩니다
 The same position number: {}	같은 위치 번호: {}
+The scheme has this rule already	이 체계에는 이미 이 규칙이 있습니다
 The second fault is checked at the line-to-earth voltage	이중 고장은 대지 전압으로 검사됩니다
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	선택한 장치를 모든 페이지에서 강조 표시합니다: 코일과 모든 접점, 장치의 다른 기능
 The selected devices side by side on the selected rail, from its left end	선택한 장치를 선택한 레일의 왼쪽 끝부터 나란히 배치
