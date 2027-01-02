@@ -312,6 +312,7 @@ Glare rating	眩光评级
 Graphics	图形
 Grid	栅格
 Group	组
+Group by	分组依据
 Group the pages by structure	按结构对页分组
 Groups	组
 Harness	线束
@@ -494,6 +495,7 @@ Net	网络
 Never	从不
 New	新建
 New group	新建组
+New identifier	新标识符
 New installation	新安装
 New name	新名称
 New part number	新部件编号
@@ -558,6 +560,7 @@ No terminal strip {}	端子排 {} 不存在
 No terminal {} on strip {}	端子排 {1} 上不存在端子 {0}
 No title block named {}	没有名为 {} 的标题栏
 No title block of the project named {}	项目中没有名为 {} 的标题栏
+No update scheme {}	没有更新方案 {}
 No user defined property {}	用户定义属性 {} 不存在
 No wire with id {}	没有 ID 为 {} 的导线
 No workspace named {}	不存在名为 {} 的工作区
@@ -593,6 +596,7 @@ Off	关
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	较早版本的 OpenECraft（包括同事使用的版本）无法打开转换后的项目。
 On	开
 Only rows containing this text	仅包含此文本的行
+Only the boxes this update scheme takes	仅此更新方案选取的边框
 Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
 Only {} connected	仅 {} 已连接
 Open	待完成
@@ -689,6 +693,7 @@ Plugs	插头
 Polarity	极性
 Poles	极数
 Ports	端口
+Pos	位
 Position	位置
 Position switch, proximity sensor	位置开关、接近开关
 Position switches	位置开关
@@ -1036,6 +1041,7 @@ Unknown symbol: {}	未知符号：{}
 Unknown view: {}	未知视图：{}
 Unplaced	未放置
 Update	更新
+Update schemes of macros	宏更新方案
 Upload	上传
 Uploading {}…	正在上传 {}…
 Use	用途

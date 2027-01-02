@@ -319,6 +319,7 @@ Glare rating	Indice di abbagliamento
 Graphics	Grafica
 Grid	Griglia
 Group	Gruppo
+Group by	Raggruppa per
 Group the pages by structure	Raggruppa le pagine per struttura
 Groups	Gruppi
 Harness	Cablaggio
@@ -503,6 +504,7 @@ Never	Mai
 New	Nuovo
 New accessory list	Nuovo elenco accessori
 New group	Nuovo gruppo
+New identifier	Nuovo identificatore
 New installation	Nuovo impianto
 New name	Nuovo nome
 New part number	Nuovo codice articolo
@@ -567,6 +569,7 @@ No terminal strip {}	Nessuna morsettiera {}
 No terminal {} on strip {}	Nessun morsetto {} sulla morsettiera {}
 No title block named {}	Nessun cartiglio di nome {}
 No title block of the project named {}	Nessun cartiglio del progetto di nome {}
+No update scheme {}	Nessuno schema di aggiornamento {}
 No user defined property {}	Nessuna proprietà definita dall'utente {}
 No wire with id {}	Nessun conduttore con ID {}
 No workspace named {}	Nessuna area di lavoro di nome {}
@@ -602,6 +605,7 @@ Off	Disattivato
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Le versioni precedenti di OpenECraft, anche quelle dei colleghi, non possono aprire il progetto convertito.
 On	Attivato
 Only rows containing this text	Solo righe che contengono questo testo
+Only the boxes this update scheme takes	Solo i riquadri presi da questo schema di aggiornamento
 Only web and e-mail addresses (http, https, mailto) are links	Solo gli indirizzi web ed e-mail (http, https, mailto) sono link
 Only {} connected	Solo {} collegato
 Open	Aperto
@@ -698,6 +702,7 @@ Plugs	Connettori
 Polarity	Polarità
 Poles	Poli
 Ports	Porte
+Pos	Pos.
 Position	Posizione
 Position switch, proximity sensor	Interruttore di posizione, sensore di prossimità
 Position switches	Interruttori di posizione
@@ -1052,6 +1057,7 @@ Unknown symbol: {}	Simbolo sconosciuto: {}
 Unknown view: {}	Vista sconosciuta: {}
 Unplaced	Non posizionati
 Update	Aggiorna
+Update schemes of macros	Schemi di aggiornamento delle macro
 Upload	Carica
 Uploading {}…	Caricamento di {}…
 Use	Uso
