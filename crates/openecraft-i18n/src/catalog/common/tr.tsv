@@ -624,6 +624,7 @@ Object	Nesne
 Off	Kapalı
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	OpenECraft'ın eski sürümleri, iş arkadaşlarınızınkiler de dahil, dönüştürülen projeyi açamaz.
 On	Açık
+Only cables with a question mark in their tag get a number	Yalnızca etiketinde soru işareti olan kablolar numara alır
 Only rows containing this text	Yalnızca bu metni içeren satırlar
 Only the boxes this update scheme takes	Yalnızca bu güncelleme şemasının aldığı kutular
 Only web and e-mail addresses (http, https, mailto) are links	Yalnızca web ve e-posta adresleri (http, https, mailto) bağlantı olabilir
@@ -714,6 +715,7 @@ Place	Yer
 Placed	Yerleştirildi
 Placement	Yerleştirme
 Placement scheme	Yerleştirme şeması
+Placement schemes	Yerleştirme şemaları
 Plate on stand-offs	Mesafe parçalı plaka
 Plate standoff	Plaka mesafe parçası
 Plinth	Kaide
@@ -962,6 +964,7 @@ Supplier	Tedarikçi
 Supply	Besleme
 Supply system	Besleme şebekesi
 Swing frame	Döner çerçeve
+Switched off	Kapalı
 Symbol	Sembol
 Symbol key	Sembol anahtarı
 Symbol: {}	Sembol: {}
@@ -1071,6 +1074,7 @@ Unknown command: {}	Bilinmeyen komut: {}
 Unknown connector: {}	Bilinmeyen bağlayıcı: {}
 Unknown device: {}	Bilinmeyen cihaz: {}
 Unknown enclosure system: {}	Bilinmeyen pano sistemi: {}
+Unknown face {}	Bilinmeyen yüzey {}
 Unknown face: {}	Bilinmeyen yüzey: {}
 Unknown field: {}	Bilinmeyen alan: {}
 Unknown format: {}	Bilinmeyen biçim: {}
@@ -1106,6 +1110,7 @@ Upload	Karşıya yükle
 Uploading {}…	{} karşıya yükleniyor…
 Use	Kullanım
 Used	Kullanılan
+Used for	Kullanıldığı yer
 User	Kullanıcı
 User name	Kullanıcı adı
 Users	Kullanıcılar
@@ -1195,6 +1200,7 @@ yes	evet
 {} exists already: pass overwrite to replace it	{} zaten var: değiştirmek için overwrite verin
 {} is missing at this revision	{} bu revizyonda yok
 {} is not a PNG or JPEG image	{} bir PNG veya JPEG görüntüsü değil
+{} is not a language of the project	{} projenin bir dili değil
 {} is not a number	{} bir sayı değil
 {} is not defined	{} tanımlı değil
 {} is used by: {}	{} şunlar tarafından kullanılıyor: {}
@@ -1203,6 +1209,7 @@ yes	evet
 {} mm	{} mm
 {} must not be negative	{} negatif olamaz
 {} on page {}	{}, {} sayfasında
+{} pages	{} sayfa
 {} parts	{} parça
 {} projects	{} proje
 {} users	{} kullanıcı

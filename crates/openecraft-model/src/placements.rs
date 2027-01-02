@@ -418,6 +418,26 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
     Ok(())
 }
 
+/// Makes the terminal symbol `id` a piece of the terminal `function` (roadmap F08.9): it stays wired where it stands and
+/// gives up what it was as a terminal of its own; its further placements and pieces become those of `function`. Its place
+/// among the jumpers of the strip is up to the caller.
+pub fn into_piece(prj: &mut Project, id: u64, function: u64) {
+    if id == function {
+        return;
+    }
+    prj.property_rows.remove_where(|o| o == id);
+    for s in linked_mut(prj).filter(|s| s.function == id) {
+        s.function = function;
+    }
+    if let Some(s) = symbol_mut(prj, id) {
+        take_data(s, &SymbolInst::default());
+        (s.function, s.piece) = (function, true);
+        (s.block, s.opened, s.area_start) = (0, false, false);
+        s.area_part.clear();
+        s.sort_key.clear();
+    }
+}
+
 /// Whether [`link`] makes the symbol `placement` a further placement of `function` (not 0) without a refusal.
 pub fn can_link(prj: &Project, placement: u64, function: u64) -> bool {
     function != 0 && linkable(prj, placement, function).is_ok()

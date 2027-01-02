@@ -315,7 +315,7 @@ fn devices_without_a_symbol_are_listed_until_they_are_placed() {
     now.retain(|t| !before.contains(t));
     assert_eq!(now, ["-Q90", "-Q91"]);
     assert_eq!((prj.devices["-Q91"].description.as_str(), prj.devices["-Q91"].parts[0].number.as_str()), ("Pump", "GEN.LMP-GN-24"));
-    let first = first_function(&prj, None, "-Q90").expect("the lamp");
+    let first = &open_functions(&prj, None, "-Q90")[0];
     assert_eq!((first.tag.as_str(), first.pins.len()), ("-Q90", 2));
     // A symbol with the tag, on any page, takes it off the list; without it the device is back with its data.
     let mut s = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag == "-K1").unwrap().clone();

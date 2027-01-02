@@ -688,6 +688,12 @@ pub(super) const ROWS: &[Row] = &[
     r("function.tag_search_direction", tr_const!("Search direction of tag adoption"), Function, General, Choice, "").of(&["Across", "Boxes only"]),
     // A current transformer the conductor of its primary runs through in one piece (F06.10).
     r("function.conductor_passes", tr_const!("The conductor passes through"), Function, Electrical, Bool, ""),
+    // The report scheme the pages of this device or cable take in a block with pages per group (F14.4).
+    r("device.report_scheme", tr_const!("Report scheme"), Device, General, Text, ""),
+    r("cable.report_scheme", tr_const!("Report scheme"), Cable, General, Text, ""),
+    // What the tools of the connection symbols begin with, a setting of the user (F06.9).
+    r("project.junctions_as_dots", tr_const!("New T-junctions, crossings and bridges are drawn as a dot"), Project, General, Bool, "").setting(),
+    r("cable.core_pairs", tr_const!("Core pairs"), Cable, General, Text, "").field(),
     // The pairs of connection points of a splice a conductor runs through uncut (F06.10).
     r("function.continuous_points", tr_const!("Continuous connections"), Function, Electrical, Text, ""),
 ];
