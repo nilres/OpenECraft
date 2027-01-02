@@ -128,6 +128,8 @@ mais ont des types de potentiel différents (attribut `potential_type` des point
 
 **Adresse API derrière une borne ou une broche** : le plan de bornes et le plan de connecteurs ont la colonne *Adresse API* avec les adresses des points API auxquels mène une borne ou une broche, aussi à travers d'autres bornes, ponts et connecteurs. La forme tableau la montre quand le formulaire de rapport la nomme ; les définitions de rapport sur les bornes et les broches l'ont comme `plc_address`. Les potentiels d'alimentation ne nomment aucune adresse.
 
+**Rapports d'un bornier** (fenêtre des borniers, *Rapports* ; `set_strip left_out_of=…`) : un bornier peut être laissé hors du plan de bornes, du plan de raccordement des bornes, de la vue d'ensemble des borniers ou de l'alignement des bornes, chacun pour soi. Partout ailleurs il reste un bornier : sur le rail, dans la nomenclature, dans la liste des réseaux et dans les contrôles. Les blocs de rapport perdent les pages d'un bornier laissé hors du rapport à leur prochaine génération. Vos propres définitions de rapport sur les bornes, les borniers et les éléments de bornier montrent chaque bornier ; le nom `listed` (`terminal.listed`, `terminal_strip.listed`, `strip_element.listed`) dit si le rapport intégré le montre, aussi comme filtre.
+
 **Même numéro de fil des deux côtés** (fenêtre du bornier, `set_strip same_number=true`) :
 les bornes du bornier sont des bornes de passage pour les numéros de fil. Lors de la
 numérotation des liaisons, les fils des deux côtés d'une borne reçoivent un seul numéro,

@@ -977,7 +977,7 @@ lose the class and take their values from the potential or the default again
 none; an unknown name is refused).
 
 The `physical_wire_routes` feature advertises contact-aware conductor tracing.
-`list_connections` includes `route_traced` and `wires` (native page ID and wire ID).
+`list_connections` includes `route_traced`, `color_name`, `description` and `wires` (native page ID and wire ID).
 Each connection also has a `key`, its two connection points sorted, written
 `<symbol id>:<pin>-<symbol id>:<pin>` (pin index from 0): exchanging the ends, a
 rename and a move keep it, reconnecting an end changes it. The points of a net of three or
@@ -1958,7 +1958,7 @@ derive them from the pages:
       "key": "12:0-34:1",
       "from": { "page": 0, "symbol": 12, "pin": 0, "device": "-K1", "designation": "-K1:A1" },
       "to": { "page": 0, "symbol": 34, "pin": 1, "device": "-X1", "designation": "-X1:3" },
-      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "",
+      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "", "description": "",
       "cable": "", "core": "", "harness": "", "joint": "", "route_traced": true,
       "wires": [{ "page": 0, "id": 56 }] }],
     "nets": [{

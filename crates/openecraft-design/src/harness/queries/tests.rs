@@ -70,6 +70,7 @@ fn harnesses(n: u64) -> (Project, Conns) {
         harness: format!("-WH{h}"),
         joint: "",
         wires: Arc::new([]),
+        description: String::new(),
         route_traced: false,
     });
     let an = Conns(conns.collect(), Netlist::default(), Routing::default());
