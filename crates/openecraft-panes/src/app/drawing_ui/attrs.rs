@@ -213,10 +213,14 @@ pub fn visit(object: &mut Object, on: &On<'_>, f: &mut dyn FnMut(&mut Attr)) {
             field!(f, WireType, w.wire_type);
             field!(f, Class, w.class);
         }
+        // One for the number only holds no other value.
+        Object::ConnDef(c) if c.number_only => {}
         Object::ConnDef(c) => {
             field!(f, WireColor, c.color);
             field!(f, CrossSection, c.cross_section);
+            field!(f, WireType, c.wire_type);
             field!(f, Class, c.class);
+            field!(f, Layer, c.layer);
         }
         Object::Junction(j) => {
             let tee = j.kind == JunctionKind::Tee;
@@ -477,6 +481,7 @@ impl PropertiesState<'_> {
             color: graphics::color(prj, &layer),
             prj,
             auto: wire.map(|w| potentials::props_of_wire(prj, &an.netlist, &an.open, w)).unwrap_or_default(),
+            data: wire.map(|w| super::wire_data(ui, self.session, w)).unwrap_or_default(),
             held: objects.iter().find_map(|o| if let Object::Symbol(s) = o { function_held(prj, &self.limits, pi, s) } else { None }),
             suggested: Default::default(),
         };

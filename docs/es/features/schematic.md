@@ -570,7 +570,16 @@ que nombra un solo objeto (designación, número y nivel de borne, dirección y 
 conductor) no aparece. *Inicio › Buscar › Seleccionar el mismo tipo*, también en el menú
 contextual de la selección, añade todo lo del mismo tipo en la página: los mismos símbolos,
 hilos, textos, formas de la misma clase; los elementos de una capa oculta o bloqueada quedan
-fuera. Comando: `set_properties` con `objects`.
+fuera. *Seleccionar el mismo tipo en el recuadro*, en los mismos lugares, toma solo lo que está
+en el recuadro más pequeño alrededor de la selección: un recuadro de estructura, una región o una
+caja de dispositivo. Un símbolo o un texto está dentro por su punto de inserción, todo lo demás
+por completo. Comando: `set_properties` con `objects`.
+
+*Pegar* convierte los dispositivos copiados en nuevos con los siguientes identificadores
+libres. *Pegar conservando los identificadores* (`Shift+V`) los deja como están: las funciones
+se unen al dispositivo del mismo identificador, una función principal más como función
+auxiliar; los cables reciben en ambos casos identificadores propios. Comando: `copy_items` con
+`tags` y `to_page`.
 
 ## Textos
 
@@ -894,7 +903,7 @@ armario, en la vista 2D y en la 3D. Un clic lleva allí. Comando: `list_placemen
 
 Páginas (opcionalmente agrupadas por estructura con las descripciones de la
 gestión de identificadores de estructura), dispositivos (seleccionar en la página,
-colocar más funciones, renombrar), conexiones (filtrar, mostrar, seleccionar, añadir una
+colocar más funciones, renombrar, seleccionar un artículo), conexiones (filtrar, mostrar, seleccionar, añadir una
 definición de conexión), cables (conductores en su orden con sus hilos, *Subir* / *Bajar*, definiciones de cable,
 dibujar una definición de cable), capas y la comprobación.
 La pestaña *No colocados* lista lo que los datos del proyecto tienen y el esquema no:
@@ -905,6 +914,13 @@ definidos en el proyecto que ningún punto de conexión de potencial lleva todav
 arrastre uno a la página (o haga clic en él y después en la página) para colocarlo con
 identificador, dirección y designaciones. Comando:
 `list_unplaced`.
+
+La pestaña *Dispositivos* lista también los dispositivos sin símbolo, marcados con *(sin símbolo)*: los
+previstos de antemano y aquellos cuyos símbolos se eliminaron mientras sus datos quedaron.
+*Nuevo dispositivo…* (el botón de la pestaña y *Dispositivos › Dispositivos* de la cinta) los crea con identificador,
+artículo y descripción, uno o una serie cuyo último número se sigue contando (`-K08`, `-K09`, `-K10`). Su menú contextual
+coloca el dispositivo con la función conservada con sus datos o, si no la hay, con el símbolo de su artículo, selecciona un artículo o elimina el dispositivo con
+sus datos. Comandos: `create_devices`, `list_unplaced_devices`, `delete_device`.
 
 *Quitar de la página* (menú contextual de un símbolo) conserva una función de un dispositivo en la
 pestaña *No colocados*, en *Conservadas con sus datos*: identificador, texto de función, puntos de

@@ -24,6 +24,7 @@ Above {} V: no SELV or PELV	Over {} V: hverken SELV eller PELV
 Access token	Adgangstoken
 Accessories	Tilbehør
 Accessory	Tilbehør
+Active	Aktiv
 Actuated	Aktiveret
 Add	Tilføj
 Add a PDF of all pages	Tilføj en PDF med alle sider
@@ -33,6 +34,7 @@ Add link	Tilføj link
 Add to favorites	Føj til favoritter
 Address	Adresse
 Administrator	Administrator
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Alle ord skal findes; AND, OR og NOT med store bogstaver, tekster i anførselstegn, * og ? som jokertegn
 Aluminium	Aluminium
 Ambient temperature	Omgivelsestemperatur
 Angle	Vinkel
@@ -41,6 +43,7 @@ Approve	Godkend
 Approvers	Godkendere
 Archive	Arkiv
 Area	Område
+As drawn	Som tegnet
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Som på alle websteder modtager serveren, der leverer denne side, din enheds IP-adresse for at kunne svare.
 Aspect	Aspekt
 At rest	I hvile
@@ -58,11 +61,13 @@ Bold	Fed
 Bottom	Bund
 Bottom with removable gland plate	Bund med aftagelig flangeplade
 Brake	Bremse
+Break point	Brudpunkt
 Breaking capacity	Brydeevne
 Breaking capacity of {} below the fault current at the origin	Brydeevne for {} under fejlstrømmen ved forsyningspunktet
 Bridge	Bro
 Building	Bygning
 Buildings	Bygninger
+Built-in	Indbygget
 Built-in scheme: copy it to change it.	Indbygget skema: kopiér det for at ændre det.
 Bundles	Bundter
 Bus coupler	Buskobler
@@ -109,6 +114,7 @@ Circuit breaker	Automatsikring
 Circuits	Kredse
 Class	Klasse
 Classes	Klasser
+Classification	Klassifikation
 Clear filters	Ryd filtre
 Clearance bottom	Afstand nederst
 Clearance top	Afstand øverst
@@ -123,6 +129,8 @@ Coil voltage	Spolespænding
 Collision class	Kollisionsklasse
 Colour	Farve
 Column	Kolonne
+Column numbering	Kolonnenummerering
+Columns	Kolonner
 Comment	Kommentar
 Commercial data	Kommercielle data
 Compacting the database…	Komprimerer databasen…
@@ -140,6 +148,7 @@ Connected to	Forbundet med
 Connecting…	Opretter forbindelse…
 Connection class	Forbindelsesklasse
 Connection class {} already exists	Forbindelsesklassen {} findes allerede
+Connection definition point	Forbindelsesdefinitionspunkt
 Connection point	Tilslutningspunkt
 Connection point {}	Tilslutningspunkt {}
 Connection points	Tilslutningspunkter
@@ -295,6 +304,7 @@ Fluid device groups	Fluidenhedsgrupper
 Fluid netlist	Fluidnetliste
 Fluid power	Fluidteknik
 Format	Format
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Projektformat, der siger, om blokken gælder, f.eks. project.name = \"Line 1\"; en blok, der ikke gælder, har ingen sider; tom: den gælder
 Forms and frames	Formularer og rammer
 Frame	Ramme
 Frequency	Frekvens
@@ -353,6 +363,7 @@ Inch	Tomme
 Incomplete	Ufuldstændig
 Info	Info
 Input	Indgang
+Input bytes	Indgangsbytes
 Insert after this page (default: at the end)	Indsæt efter denne side (standard: til sidst)
 Inspection and test report	Eftersyns- og afprøvningsrapport
 Inspector	Kontrollant
@@ -414,6 +425,7 @@ Length from which an edge of a cutout gets two holding tabs, mm	Længde, fra hvi
 Letter-code class	Bogstavkodeklasse
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Bogstaverne A til Z, yderligere tilladte koder efter | (QA|FC); tom: symbolernes bogstaver
 Level	Niveau
+Library	Bibliotek
 Library items	Bibliotekselementer
 Lifecycle	Livscyklus
 Light	Lys
@@ -492,6 +504,7 @@ Mounting layout	Monteringslayout
 Mounting layout {}	Monteringslayout {}
 Mounting plate	Monteringsplade
 Mounting rail	Monteringsskinne
+Multi-line	Flerpolet
 NC contact	Brydekontakt
 NO contact	Sluttekontakt
 Name	Navn
@@ -588,6 +601,7 @@ Not a title block file: {}	Ikke en tegningshovedfil: {}
 Not a valid part: {}	Ikke en gyldig artikel: {}
 Not a valid rule set file: {}	Ikke en gyldig regelsætfil: {}
 Not applicable	Ikke relevant
+Not imported	Ikke importeret
 Not in the schematic	Ikke i diagrammet
 Not passed	Ikke godkendt
 Not placed	Ikke placeret
@@ -599,9 +613,11 @@ Note	Bemærkning
 Notes	Noter
 Number	Nummer
 Number of cables	Antal kabler
+Number of devices	Antal enheder
 Number of down conductors (0: as many as the class needs for the walls)	Antal nedledere (0: så mange som klassen kræver for væggene)
 Number the sections 1, 2, 3 … on every level first	Nummerér først afsnittene 1, 2, 3 … på hvert niveau
 Numbering schemes of the revision index	Nummereringsskemaer for revisionsindekset
+Numbers the slots of the cards of a rack in the order of its table	Nummererer pladserne for kortene i et rack i den rækkefølge, de står i dets tabel
 OK	OK
 Object	Objekt
 Off	Fra
@@ -621,6 +637,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Åbning
 Operating pressure	Driftstryk
 Operations	Operationer
+Option	Indstilling
 Option {}: {} is not one of its choices	Indstillingen {}: {} er ikke en af dens valgmuligheder
 Order number	Bestillingsnummer
 Orientation	Retning
@@ -630,6 +647,7 @@ Other aspect	Andet aspekt
 Outer diameter	Udvendig diameter
 Outline	Omrids
 Output	Udgang
+Output bytes	Udgangsbytes
 Output file; without it the content is returned	Outputfil; uden den returneres indholdet
 Output voltage (V)	Udgangsspænding (V)
 Overlap of nibbling hits (0 … 0.9)	Overlapning af niblingsslag (0 … 0.9)
@@ -676,12 +694,13 @@ Part data is maintained in the parts management	Artikeldata vedligeholdes i arti
 Part number	Artikelnummer
 Part number already exists	Artikelnummeret findes allerede
 Part number of the luminaire	Armaturens artikelnummer
+Part numbers	Artikelnumre
 Part numbers that differ only in case	Artikelnumre, der kun adskiller sig ved store og små bogstaver
 Part picture	Artikelbillede
 Part {}	Artikel {}
 Partition	Skillevæg
 Parts	Artikler
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikler (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikler (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Godkendt
 Password	Adgangskode
 Phase sequence	Faserækkefølge
@@ -844,6 +863,7 @@ Route	Før
 Routing	Føring
 Routing rules	Føringsregler
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Række for række (fra venstre mod højre, derefter ned) i stedet for kolonne for kolonne (oppefra og ned, derefter mod højre)
+Rows	Rækker
 Rows of modules (east-west: rows of pairs)	Modulrækker (øst-vest: rækker af par)
 Rule	Regel
 Rule set	Regelsæt
@@ -903,12 +923,14 @@ Signed in with Cloudflare Access	Logget ind med Cloudflare Access
 Signed out	Logget af
 Signing in…	Logger på…
 Simulation	Simulering
+Single-line	Enstreget
 Single-line / multi-line	Enstreget / flerstreget
 Single-line diagram	Enstregsdiagram
 Site	Grund
 Site plan	Situationsplan
 Size	Størrelse
 Slot	Slot
+Slot number	Slotnummer
 Smallest illuminance	Mindste belysningsstyrke
 Solenoid not linked	Magnetspole ikke tilknyttet
 Sort by	Sortér efter
@@ -976,14 +998,17 @@ The changes are listed as files only: {}	Ændringerne vises kun som filer: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Kommandoerne i deres rækkefølge: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopierne får det næste nummer efter det højeste i deres struktur eller afsnit
 The doors shown closed (otherwise they are left out and the inside shows)	Dørene vist lukket (ellers udelades de, og indersiden ses)
+The drawing has more than {} objects	Tegningen har mere end {} objekter
 The first {} of {} rows	De første {} af {} rækker
 The freestanding PV array {} stands outside the plot boundary	Det jordmonterede solcellefelt {} står uden for grundgrænsen
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Blændingen vurderes på antagne siddepladser: i et gitter, siddende, med blik langs rummets to akser
 The glare rating UGR {} is above its limit of {}	Blændingsvurderingen UGR {} ligger over sin grænse på {}
 The identifier must not be empty	Betegnelsen må ikke være tom
+The line crosses no wire	Linjen krydser ingen ledning
 The long side of the modules along the rows	Modulernes lange side langs rækkerne
 The macro needs a name	Makroen skal have et navn
 The month is 1 to 12 and the day one of that month	Måneden er 1 til 12, og dagen en dag i denne måned
+The numbering scheme needs a name	Nummereringsskemaet skal have et navn
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Den samlede bredde og højde målsat (dybden i en visning ovenfra; ikke i en isometrisk visning)
 The pages of a group take the function and location of its device tag instead of those of the block	Siderne i en gruppe får funktion og placering fra gruppens betegnelse i stedet for blokkens
 The part number must not be empty	Artikelnummeret må ikke være tomt
@@ -994,6 +1019,7 @@ The price refers to this many units	Prisen gælder for dette antal enheder
 The project changed: the simulation starts at rest again	Projektet er ændret: simuleringen starter i hvile igen
 The project has no circuits fed from the mains	Projektet har ingen kredse forsynet fra nettet
 The project has no collected file {}	Projektet har ingen indsamlet fil {}
+The project has no numbering scheme {}	Projektet har intet nummereringsskema {}
 The project is in no commit yet	Projektet er endnu ikke i noget commit
 The project is not a project folder or split project	Projektet er hverken en projektmappe eller et opdelt projekt
 The project name is empty	Projektnavnet er tomt
@@ -1013,9 +1039,11 @@ Thermal	Termik
 Thickest sheet or bar, mm	Tykkeste plade eller skinne, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Denne side sætter ingen cookies, bruger ingen sporing og indlæser intet fra andre servere.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gevind eller udvendige diametre for portene på en fluidkomponent, f.eks. G1/4 eller 8 mm: én for alle tilslutningspunkter eller én for hvert i deres rækkefølge, adskilt af semikolon
+Tightening torque	Tilspændingsmoment
 Time	Tid
 Time per drilling, punching or bending operation, s	Tid pr. bore-, stanse- eller bukkeoperation, s
 Time per tool change, s	Tid pr. værktøjsskift, s
+Title	Titel
 Title block	Tegningshoved
 Title blocks	Tegningshoveder
 To	Til
@@ -1023,6 +1051,7 @@ To check	Skal kontrolleres
 Tools	Værktøjer
 Top	Øverst
 Total	I alt
+Total quantity	Samlet antal
 Total weight	Samlet vægt
 Transformer	Transformer
 Tutorial	Selvstudium
@@ -1080,6 +1109,8 @@ User name	Brugernavn
 Users	Brugere
 VAT ID	Momsnummer
 Value	Værdi
+Value set	Værdisæt
+Values	Værdier
 Variant	Variant
 Variant of the macro (default: its first)	Makroens variant (standard: den første)
 Version	Version
