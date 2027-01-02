@@ -803,6 +803,52 @@ fn the_wire_colours_of_a_page_follow_the_project_while_the_netlist_stays() {
     check(&prj, "a wire deleted");
 }
 
+/// F06.12: L1 through a fuse, a terminal on another page and a main contact, the net of 1L1 apart.
+#[test]
+fn a_connection_is_followed_as_net_signal_and_potential() {
+    let mut prj = Project::new_default();
+    let (supply, fused) = branch(&mut prj, "fuse");
+    // Over an interruption point to a second page, through a main contact there to a load.
+    let pin = prj.symbol("intr").unwrap().pin_world(0, p(0.0, 0.0), 0, false);
+    sym(&mut prj, "intr", 100.0 - pin.x, 140.0 - pin.y, "", "L1.1");
+    let there = prj.new_id();
+    prj.pages.push(Page::new(there, "2", "", PageKind::Schematic));
+    let mut at = |key: &str, y: f32, tag: &str, label: &str| {
+        let id = prj.new_id();
+        prj.pages[1].symbols.push(SymbolInst { id, sym: key.into(), pos: p(100.0, y), tag: tag.into(), label: label.into(), ..Default::default() });
+    };
+    at("intr", 60.0, "", "L1.1");
+    at("main1", 100.0, "-Q1", "");
+    let symbols = prj.symbol_table();
+    let pins = |prj: &Project, i: usize| -> Vec<openecraft_core::geom::P> {
+        let s = &prj.pages[1].symbols[i];
+        let d = symbols.get(&s.sym).unwrap();
+        (0..d.pins.len()).map(|k| d.pin_world(k, s.pos, s.rot, s.mirror)).collect()
+    };
+    let (point, poles) = (pins(&prj, 0)[0], pins(&prj, 1));
+    let (before, after) = (prj.new_id(), prj.new_id());
+    prj.pages[1].wires.push(Wire { id: before, a: point, b: poles[0], ..Default::default() });
+    prj.pages[1].wires.push(Wire { id: after, a: poles[1], b: poles[1] + p(0.0, 20.0), ..Default::default() });
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let wires = |wire: u64, extent| -> Vec<u64> {
+        let mut v: Vec<u64> = track(&prj, &nl, &open, wire, extent).unwrap().wires.into_iter().map(|w| w.1).collect();
+        v.sort_unstable();
+        v
+    };
+    assert_eq!(wires(fused, Extent::Net), [fused, before], "over the interruption point");
+    assert_eq!(wires(supply, Extent::Net), [supply]);
+    assert_eq!(wires(supply, Extent::Signal), [supply, fused, before], "through the fuse, up to the main contact");
+    assert_eq!(wires(after, Extent::Signal), [after]);
+    assert_eq!(wires(after, Extent::Potential), [supply, fused, before, after]);
+    assert_eq!(track(&prj, &nl, &open, after, Extent::Net).unwrap().potential, "L1");
+    assert!(track(&prj, &nl, &open, 999_999, Extent::Net).is_none());
+    // A potential of its own behind the fuse is another one.
+    sym(&mut prj, "pot_l1", 100.0, 136.0, "", "1L1");
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let found = track(&prj, &nl, &open, supply, Extent::Potential).unwrap();
+    assert_eq!(found.wires.iter().map(|w| w.1).collect::<Vec<_>>(), [supply]);
+}
+
 /// F06.4: wire type and part come from the wire or its point, else the class, the potential, the project; each
 /// level wins in turn and is named, and a project without them is stored as before.
 #[test]
@@ -934,4 +980,63 @@ fn a_protective_conductor_takes_no_default_colour() {
     prj.wire_defaults.through_potentials = true;
     let p = props(&prj, w);
     assert_eq!((p.color.as_str(), p.cross_section.as_str()), ("", "0.75 mm²"));
+}
+
+/// F06.12: a consumer between two potentials that do not go together is reported; without stated counter potentials
+/// nothing is, a protective conductor and a named one are right.
+#[test]
+fn a_consumer_between_wrong_potentials_is_reported() {
+    use openecraft_core::potentials::wrong_pairs;
+    let mut prj = Project::new_default();
+    sym(&mut prj, "lamp", 100.0, 100.0, "-P1", "");
+    let def = prj.symbol("lamp").unwrap();
+    for (i, name) in [(0, "L1"), (1, "0V")] {
+        let at = def.pin_world(i, p(100.0, 100.0), 0, false);
+        let pin = prj.symbol("pot").unwrap().pin_world(0, p(0.0, 0.0), 0, false);
+        sym(&mut prj, "pot", at.x - pin.x, at.y - pin.y, "", name);
+    }
+    let found = |prj: &Project| wrong_pairs(prj, &Netlist::build(prj, true)).into_iter().map(|w| (w.tag, w.potential, w.other)).collect::<Vec<_>>();
+    let set = |prj: &mut Project, name: &str, f: &dyn Fn(&mut PotentialDef)| f(prj.potentials.iter_mut().find(|d| d.name == name).unwrap());
+    let wrong = || vec![("-P1".to_string(), "L1".to_string(), "0V".to_string())];
+    assert_eq!(found(&prj), [], "not stated");
+    set(&mut prj, "L1", &|d| d.counters = vec!["N".into(), "L2".into()]);
+    assert_eq!(found(&prj), wrong());
+    let said = openecraft_analysis::checked_analysis(&prj).issues.iter().map(|i| i.message()).filter(|m| m.contains("counter potential")).collect::<Vec<_>>();
+    assert_eq!(said, ["-P1 is connected to L1 and 0V, which is no counter potential of L1"]);
+    set(&mut prj, "0V", &|d| d.counters = vec!["L1".into()]);
+    assert_eq!(found(&prj), [], "one of the two names the other");
+    set(&mut prj, "0V", &|d| d.counters.clear());
+    set(&mut prj, "0V", &|d| d.kind = PotentialKind::Pe);
+    assert_eq!(found(&prj), [], "a protective conductor");
+    openecraft_core::potentials::rename_counters(&mut prj.potentials, "N", "N1");
+    assert_eq!(prj.potential("L1").unwrap().counters, ["N1", "L2"]);
+    let read = Project::read_json(&prj.to_json()).unwrap();
+    assert_eq!(read.potentials, prj.potentials);
+    assert!(!Project::new_default().to_json().contains("counters"));
+}
+
+/// F06.12: the places of a potential are its symbols and interruption points on every page, defined or not.
+#[test]
+fn a_potential_is_found_at_its_places_on_every_page() {
+    use openecraft_core::potentials::places;
+    let mut prj = Project::new_default();
+    branch(&mut prj, "fuse");
+    sym(&mut prj, "pot_l1", 40.0, 96.0, "", "X9");
+    let first = wire(&mut prj, 40.0, 100.0, 40.0, 116.0);
+    let pin = prj.symbol("intr").unwrap().pin_world(0, p(0.0, 0.0), 0, false);
+    sym(&mut prj, "intr", 40.0 - pin.x, 116.0 - pin.y, "", "X9");
+    let id = prj.new_id();
+    let mut page = Page::new(id, "2", "", PageKind::Schematic);
+    let far = SymbolInst { id: prj.new_id(), ..prj.pages[0].symbols.last().unwrap().clone() };
+    page.symbols.push(far.clone());
+    prj.pages.push(page);
+    let all = places(&prj, &Netlist::build(&prj, true));
+    let of = |name: &str| all.iter().find(|p| p.name == name).unwrap_or_else(|| panic!("{name} in {all:?}"));
+    let ids = |name: &str| of(name).symbols.iter().map(|q| prj.pages[q.page].symbols[q.sym].id).collect::<Vec<_>>();
+    assert!(prj.potential("X9").is_none(), "without a definition");
+    assert_eq!((ids("X9").len(), of("X9").pages()), (3, vec![0, 1]));
+    assert_eq!(*ids("X9").last().unwrap(), far.id);
+    assert_eq!(of("X9").wires, [(0, first)]);
+    assert_eq!((ids("L1").len(), of("L1").pages()), (1, vec![0]));
+    assert!(of("N").symbols.is_empty() && of("N").wires.is_empty(), "defined, but not drawn");
 }

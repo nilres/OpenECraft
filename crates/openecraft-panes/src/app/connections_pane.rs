@@ -13,7 +13,7 @@ use std::collections::BTreeSet;
 use openecraft_core::forms::{ReportRoot, ViewDef};
 use openecraft_view::{ViewParams, WireUnit};
 
-const PLACE_HINT: &str = tr_const!("Click on the wire in the drawing: a connection definition point there gives its connection what is set on this one. Several go one after the other. An unplaced connection is drawn then.");
+const PLACE_HINT: &str = tr_const!("Click on the wire in the drawing: a connection definition point there gives its connection what is set on this one. Several go one after the other, or a drag across the wires takes them in order. An unplaced connection is drawn then.");
 
 /// A line of the pane.
 enum Line {

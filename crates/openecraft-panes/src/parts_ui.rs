@@ -7,6 +7,7 @@ use openecraft_core::issue::Issue;
 use openecraft_core::model::{unreadable::unknown, Project};
 use openecraft_core::parts::{self, Part, PartFilter, PartsDb};
 use openecraft_core::store::parts_index::Narrowing;
+use openecraft_core::strips::{self, area_parts};
 use egui::{vec2, RichText};
 use openecraft_ui::client::{FileUse, Reply, ServerClient};
 use openecraft_ui::part_editor::{self as pe, EditorState, ModelKind, PartTab};
@@ -145,6 +146,8 @@ struct SelectRequest {
     terminals: Option<TerminalScope>,
     /// The assigned part the chosen one replaces; `None` adds it to the device.
     replace: Option<String>,
+    /// The main terminal whose area of the terminal strip `tag` gets the part, instead of the whole device.
+    area: Option<u64>,
 }
 
 /// The part chosen in the part selection: `number` for the device `tag`, in place of its part
@@ -158,6 +161,26 @@ pub struct Choice {
     pub replace: Option<String>,
     /// The optional accessories and accessory lists chosen with the part.
     pub accessories: Vec<String>,
+    /// The main terminal whose area gets the part, and whether its terminals take the connection point designations.
+    pub area: Option<(u64, bool)>,
+}
+
+/// What the part selection knows of the area it chooses a part for.
+struct AreaWish {
+    /// The terminals of the area.
+    title: String,
+    wanted: area_parts::Wanted,
+}
+
+/// The area of `strip` that begins at terminal `id`, `None` once there is none.
+fn area_wish(prj: &Project, strip: &str, id: u64) -> Option<AreaWish> {
+    let area = area_parts::area_from(prj, strip, id).ok()?;
+    let title = match area.terminals.as_slice() {
+        [one] => tr_fmt!("Area {}", one.key),
+        [first, .., last] => tr_fmt!("Area {} to {}", first.key, last.key),
+        [] => return None,
+    };
+    Some(AreaWish { title, wanted: area_parts::wanted(prj, &area) })
 }
 
 /// The accessories of the marked part `part` in the part selection: the required ones, which come with it, and the
@@ -219,6 +242,8 @@ pub struct PartsUi {
     select: Option<SelectRequest>,
     sel_filter: PartFilter,
     sel_matching: bool,
+    /// The terminals of an area take the connection point designations of the chosen part.
+    sel_designations: bool,
     sel_part: Option<String>,
     /// The parts checked in the part selection, to compare them.
     candidates: bulk::Candidates,
@@ -265,6 +290,7 @@ impl Default for PartsUi {
             select: None,
             sel_filter: PartFilter::default(),
             sel_matching: true,
+            sel_designations: true,
             sel_part: None,
             candidates: Default::default(),
             sel_accessories: Default::default(),
@@ -479,17 +505,22 @@ impl PartsUi {
 
     /// Opens the part selection dialog for a device, to add a part to it.
     pub fn select_for(&mut self, tag: &str) {
-        self.open_selector(SelectRequest { tag: tag.to_string(), terminals: None, replace: None });
+        self.open_selector(SelectRequest { tag: tag.to_string(), terminals: None, replace: None, area: None });
     }
 
     /// Opens the part selection dialog for a device, to replace its part `old`.
     pub fn replace_for(&mut self, tag: &str, old: &str) {
-        self.open_selector(SelectRequest { tag: tag.to_string(), terminals: None, replace: Some(old.to_string()) });
+        self.open_selector(SelectRequest { tag: tag.to_string(), terminals: None, replace: Some(old.to_string()), area: None });
+    }
+
+    /// Opens the part selection dialog for the area of the terminal strip `strip` that begins at main terminal `id`.
+    pub fn select_for_area(&mut self, strip: &str, id: u64) {
+        self.open_selector(SelectRequest { tag: strip.to_string(), terminals: None, replace: None, area: Some(id) });
     }
 
     /// Opens the part selection dialog for terminals of the strip `tag`.
     pub fn terminals_for(&mut self, tag: &str, terminals: TerminalScope) {
-        self.open_selector(SelectRequest { tag: tag.to_string(), terminals: Some(terminals), replace: None });
+        self.open_selector(SelectRequest { tag: tag.to_string(), terminals: Some(terminals), replace: None, area: None });
     }
 
     fn open_selector(&mut self, request: SelectRequest) {
@@ -907,6 +938,13 @@ impl PartsUi {
         let tag = req.tag.clone();
         let terminals = req.terminals.clone();
         let mut replace = req.replace.clone();
+        let area = req.area;
+        let wish = area.and_then(|id| area_wish(prj, &tag, id));
+        if area.is_some() && wish.is_none() {
+            // The terminal is gone, or the strip does without main terminals now.
+            self.select = None;
+            return None;
+        }
         // The parts assigned to the device, each once: one of them can be replaced.
         let mut assigned: Vec<&str> = Vec::new();
         for r in prj.devices.get(&tag).map(|d| d.parts.as_slice()).unwrap_or_default() {
@@ -933,16 +971,20 @@ impl PartsUi {
         let main = parts::main_kind(prj, &tag);
         // The list takes the room left between the rows above and below it: sized from the
         // available height, the window grew by those rows every frame up to the screen.
-        let window = egui::Window::new(tr_fmt!("Part selection – {}", terminals.as_ref().map_or(&tag, |t| &t.name))).id(egui::Id::unique(SELECTOR));
+        let title = wish.as_ref().map_or_else(|| terminals.as_ref().map_or(&tag, |t| &t.name).clone(), |w| format!("{tag}: {}", w.title));
+        let window = egui::Window::new(tr_fmt!("Part selection – {}", title)).id(egui::Id::unique(SELECTOR));
         // Bounded like the floating panes, so that its title bar and close button stay on screen.
         let screen = ctx.content_rect();
         let max = vec2(screen.width() * 0.95, screen.height() * 0.9);
         window.open(&mut open).default_size([760.0, 480.0]).max_size(max).constrain(true).collapsible(false).show(ctx, |ui| {
             egui::Panel::top("sel_options").show(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
-                    ui.checkbox(&mut self.sel_matching, tr("Device selection"))
-                        .on_hover_text(tr("Only parts whose function template provides the device's main function"));
-                    if terminals.is_none() && (!assigned.is_empty() || replace.is_some()) {
+                    let hint = if wish.is_some() { tr("Only terminal parts whose function templates fit the terminals of the area") } else { tr("Only parts whose function template provides the device's main function") };
+                    ui.checkbox(&mut self.sel_matching, tr("Device selection")).on_hover_text(hint);
+                    if wish.is_some() {
+                        ui.checkbox(&mut self.sel_designations, tr("Take over the connection point designations"))
+                            .on_hover_text(tr("The terminals of the area get the connection point designations of the function templates they fill"));
+                    } else if terminals.is_none() && (!assigned.is_empty() || replace.is_some()) {
                         ui.separator();
                         let mode = |r: &Option<String>| r.as_ref().map_or_else(|| tr("Add to the device's parts").to_string(), |n| tr_fmt!("Replace {}", n));
                         egui::ComboBox::from_id_salt("sel_replace")
@@ -965,6 +1007,7 @@ impl PartsUi {
             egui::Panel::bottom("sel_buttons").show(ui, |ui| {
                 ui.horizontal(|ui| {
                     let button = |ui: &mut egui::Ui| match (&terminals, &replace) {
+                        _ if wish.is_some() => icons::text_button(ui, Icon::Check, tr("Assign to the area")),
                         (Some(t), _) if t.ids.is_none() => icons::text_button(ui, Icon::Check, tr("Use for the whole strip")),
                         (Some(t), _) if t.count == 1 => icons::text_button(ui, Icon::Check, tr("Use for this terminal")),
                         (Some(t), _) => icons::text_button(ui, Icon::Check, &tr_fmt!("Use for {} terminals", t.count)),
@@ -983,7 +1026,11 @@ impl PartsUi {
                 let shown: Vec<&Part> = all
                     .iter()
                     .copied()
-                    .filter(|p| !self.sel_matching || placed.is_empty() || parts::fits_device(p, &placed, main))
+                    .filter(|p| match &wish {
+                        // Any other part would be refused.
+                        Some(w) => if self.sel_matching { w.wanted.fits(p).is_ok() } else { strips::is_terminal_part(p) },
+                        None => !self.sel_matching || placed.is_empty() || parts::fits_device(p, &placed, main),
+                    })
                     .collect();
                 let h = ui.available_height();
                 ui.horizontal_top(|ui| {
@@ -1004,7 +1051,13 @@ impl PartsUi {
                     egui::ScrollArea::vertical().id_salt("selpart").show(ui, |ui| {
                         match self.sel_part.as_ref().and_then(|n| all.iter().copied().find(|p| &p.number == n)) {
                             Some(p) => {
-                                if replace.is_none() && terminals.is_none() {
+                                if let Some(w) = &wish {
+                                    match w.wanted.fits(p) {
+                                        Ok(0) => {}
+                                        Ok(open) => _ = ui.weak(tr_fmt!("{} open templates", open)),
+                                        Err(why) => _ = ui.colored_label(crate::style::warning(), why),
+                                    }
+                                } else if replace.is_none() && terminals.is_none() {
                                     offered_accessories(ui, prj, db, &tag, p, &mut self.sel_accessories.1);
                                 }
                                 // Of the project where the database has none of the number.
@@ -1016,6 +1069,7 @@ impl PartsUi {
                             }
                             None => {
                                 ui.weak(match (&terminals, &replace) {
+                                    _ if wish.is_some() => tr("Select a part. Double click assigns it to the area.").to_string(),
                                     (Some(t), _) => tr_fmt!("Select a part. Double click gives it to {}.", t.name),
                                     (None, Some(old)) => tr_fmt!("Select a part. Double click puts it in place of {}.", old),
                                     (None, None) => tr("Select a part. Double click adds it to the device.").to_string(),
@@ -1033,7 +1087,7 @@ impl PartsUi {
         }
         // A double click takes the part marked before it with its accessories, another part alone.
         let accessories = if chosen == self.sel_accessories.0 && replace.is_none() && terminals.is_none() { std::mem::take(&mut self.sel_accessories.1).into_iter().collect() } else { Vec::new() };
-        chosen.map(|number| Choice { tag, terminals, number, replace, accessories })
+        chosen.map(|number| Choice { tag, terminals, number, replace, accessories, area: area.map(|id| (id, self.sel_designations)) })
     }
 }
 

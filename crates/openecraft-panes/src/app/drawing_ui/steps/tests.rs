@@ -613,3 +613,14 @@ fn a_suggestion_chosen_for_a_free_text_sets_it_and_takes_its_translations_in_one
     assert_eq!(session.prj.pages[page].texts.iter().find(|t| t.id == 777_002).unwrap().text, "Main switch");
     refused(&mut session, Step::Suggestion { page, before: Object::Text(Box::new(before)), after: Object::Text(Box::new(after)), chosen });
 }
+
+/// F09.2: the name typed beside the shield of a cable definition line is one step of the command.
+#[test]
+fn the_name_of_a_drawn_shield_is_one_step() {
+    let mut session = session();
+    let (page, id, tag) = cable_definition(&mut session);
+    one_step(&mut session, "show_shield", |s| run(s, Step::NameShield(page, id, "S1".into())));
+    let def = session.prj.pages[page].cable_defs.iter().find(|c| c.id == id).unwrap();
+    assert_eq!((def.shield, def.shield_name.as_str()), (true, "S1"));
+    assert_eq!(session.prj.cable(&tag).unwrap().shields.iter().map(|s| s.name.as_str()).collect::<Vec<_>>(), ["S1"]);
+}
