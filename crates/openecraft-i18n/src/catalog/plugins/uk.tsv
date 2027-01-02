@@ -2,6 +2,7 @@
 . (default), empty for none or another character such as -	. (типово), порожньо для відсутності або інший символ, наприклад -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: від лівого / верхнього плеча прямо до іншого плеча, потім до ніжки · 2: те саме від правого / нижнього плеча · 3: від ніжки до лівого / верхнього плеча, потім до іншого · 4: від ніжки спочатку до правого / нижнього плеча (типово 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: верхній / лівий кінець лінії йде впоперек до правого / нижнього плеча · 2: до лівого / верхнього плеча (типово 2)
+A break point has nothing to change	У точки розділення немає чого змінювати
 A cable definition needs a start and an end point	Визначення кабелю потребує початкової та кінцевої точки
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Типовий сонцезахист: screen, roller_blind, blackout, venetian_25 або louvres_80
 A connection needs two different connection points	З'єднанню потрібні дві різні точки підключення
@@ -502,6 +503,7 @@ Functional assignment (==) the box sets; empty = inherited	Функціонал�
 Functional assignment (==) the region gives; empty = inherited	Функціональна належність (==), яку задає область; порожньо = успадковується
 Functional assignment aspect (==) of the page; the devices on the page move along	Аспект функціональної належності (==) сторінки; пристрої сторінки переміщуються разом із нею
 Functional assignment filter (==)	Фільтр функціональної належності (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Функції з перейнятим позначенням зберігають його й не переймають позначення нового сусіда
 Furniture: its id as list_lighting shows it	Меблі: їхній id, як його показує list_lighting
 Further device tags of the loop, separated by commas or blanks	Інші позначення пристроїв контуру, розділені комами або пробілами
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Додаткові параметри експорту у вигляді назва=значення через кому (див. list_exports), напр. harness=-WH1
@@ -1111,6 +1113,7 @@ Only schematic, overview and graphics pages keep a grid size	Крок сітки
 Only shows the package, no job is recorded	Лише показує пакет, завдання не реєструється
 Only shows what would change	Лише показує, що буде змінено
 Only the area around the items, in the middle	Лише область навколо елементів, посередині
+Only the blocks of this report, e.g. terminal_diagram	Лише блоки цього звіту, наприклад terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Лише пристрої цієї структури і того, що нижче неї, напр. =A1, +L1 або =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Лише пристрої, вставлені для пізнішої нумерації (-K1?); усі інші зберігають свої позначення
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Додаткове поле є лише в позначень аспекту, але не в кодів аспекту сторінки
@@ -1219,6 +1222,7 @@ Place of the second end on the face in mm, without other	Місце другог
 Placed by hand: X offset of its first contact from the insertion point in mm	Розміщено вручну: зміщення X першого контакту від точки вставлення в мм
 Placed by hand: Y offset of its first contact from the insertion point in mm	Розміщено вручну: зміщення Y першого контакту від точки вставлення в мм
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Значення заповнювачів KEY=значення; KEY2=значення (можна використовувати {OPTION})
+Places a break point: automatic connections do not run across it, and a connection drawn through it is removed up to the next connection point or branch on both sides	Розміщує точку розділення: автоматичні з’єднання через неї не проходять, а проведене через неї з’єднання видаляється з обох боків до наступної точки підключення або відгалуження
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Ставить міст, де сходяться чотири проводи: з'єднання надходить з одного боку і йде до трьох інших, спочатку до протилежного, потім до лівого / верхнього, потім до правого / нижнього
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Розміщує точку визначення з’єднання на проводі за його ID і часткою його довжини від початку; з’єднання бере її номер, колір, переріз і клас з’єднання
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Розміщує точку визначення з’єднання на проводі; з’єднання бере її номер, колір, переріз і клас з’єднання
@@ -1551,7 +1555,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Ламелі: ча�
 Slats: their distance in mm	Ламелі: їхня відстань у mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Ламелі: їхній нахил у градусах, від 0 горизонтально до 90 закрито із зовнішнім краєм донизу (від’ємне: зовнішній край догори)
 Slats: their width in mm	Ламелі: їхня ширина в mm
-Slot number	Номер слота
 Smallest bend radius in mm	Найменший радіус згину в мм
 Smallest distance in mm	Найменша відстань у мм
 Smallest distance of holes from the sheet edge	Найменша відстань від отворів до краю листа

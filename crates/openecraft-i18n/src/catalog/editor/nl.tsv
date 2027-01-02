@@ -411,6 +411,7 @@ Bottom right	Rechtsonder
 Bottom right corner	Hoek rechtsonder
 Boundary	Grens
 Boxes	Dozen
+Break point: automatic connections do not run across it; a connection drawn there is removed	Breekpunt: automatische verbindingen lopen er niet overheen; een daar getekende verbinding wordt verwijderd
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Uitschakelvermogen ten opzichte van de kortsluitstroom bij elk beveiligingsapparaat van het net, uitschakeling bij de laagste foutstroom aan het einde van de stroomkring, kortsluitvastheid van de kabels en selectiviteit met het voorgeschakelde apparaat.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Brug: vier draden; de verbinding komt aan één zijde binnen en gaat naar de drie andere, eerst de tegenoverliggende
 Bring forward	Naar voren
@@ -556,6 +557,7 @@ Clearance	Vrije ruimte
 Click	Klik
 Click a text or a cross reference: follow its link	Klik op een tekst of een kruisverwijzing: de koppeling volgen
 Click an element in the drawing to edit it.	Klik op een element in de tekening om het te bewerken.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Klik tussen twee aansluitpunten: geen automatische verbinding loopt over het breekpunt, een daar getekende wordt verwijderd · Esc of rechtsklik om te stoppen
 Click both ends of the diameter, then the side of the semicircle	Klik op beide uiteinden van de diameter en daarna op de kant van de halve cirkel
 Click centre, then a point on the circle	Klik op het middelpunt en daarna op een punt van de cirkel
 Click in a room to place {}	Klik in een ruimte om {} te plaatsen
@@ -684,7 +686,6 @@ Connect an AI service…	AI-dienst verbinden…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Verbind de AI-dienst van uw keuze: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, een model op deze computer (Ollama, LM Studio) of elke dienst met de OpenAI-interface.
 Connected to:	Verbonden met:
 Connection classes	Verbindingsklassen
-Connection definition point	Verbindingsdefinitiepunt
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Verbindingsdefinitiepunt: bepaalt nummer, kleur, doorsnede en kabelader van een verbinding
 Connection point designations	Aansluitbenamingen
 Connection points 1 and 2 are connected inside	Aansluitpunten 1 en 2 zijn intern verbonden
@@ -971,6 +972,7 @@ Do the gesture…	Maak het gebaar…
 Dock	Vastzetten
 Dock pane	Paneel vastzetten
 Document {} embedded ({})	Document {} ingesloten ({})
+Does not apply to this project	Geldt niet voor dit project
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Installeert de gedownloade update niet wanneer u OpenECraft deze keer sluit; die wordt bij de volgende start opnieuw aangeboden
 Does not offer this release of OpenECraft again; a newer one is offered as before	Biedt deze versie van OpenECraft niet meer aan; een nieuwere wordt zoals voorheen aangeboden
 Done ones too	Ook afgehandelde
@@ -1113,6 +1115,7 @@ Enclosures, devices to place and placed devices	Kasten, te plaatsen en geplaatst
 End	Einde
 End angle	Eindhoek
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Eindsteunen en afdekplaten uit de technische gegevens van de klemartikelen (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Einde van een verplaatsing: overgenomen apparaatcoderingen blijven zoals ze zijn
 End of the arc	Einde van de boog
 End point	Eindpunt
 Enter a user name: other users see it on your locks.	Voer een gebruikersnaam in: andere gebruikers zien deze bij je vergrendelingen.
@@ -1528,7 +1531,6 @@ Index	Index
 Indices	Indices
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Eerste inspectie (IEC 60364-6, DIN VDE 0100-600): ingevuld uit het schema, de resultaten hier ingevoerd
 Inner walls	Binnenwanden
-Input bytes	Ingangsbytes
 Input of the PLC	Ingang van de PLC
 Inputs	Ingangen
 Insert	Invoegen
@@ -1569,6 +1571,7 @@ Invert the direction of panning by scrolling	Richting van verschuiven door scrol
 Invert vertically	Verticaal omkeren
 Inverter or charge controller (devices with PV input data)	Omvormer of laadregelaar (apparaten met PV-ingangsgegevens)
 Isolines	Isolijnen
+It lies on a wire: the connection is not interrupted.	Het ligt op een draad: de verbinding is niet onderbroken.
 It stands through the working plane: the points in it are no part of the plane	Het staat dwars door het werkvlak: de punten erin maken geen deel uit van het vlak
 It takes the place of the bundled template of this name.	Deze vervangt de meegeleverde sjabloon met deze naam.
 Items copied: {}	Gekopieerde elementen: {}
@@ -2056,6 +2059,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Geen macrokader past bij het filter.
 No macros yet. Select items in a schematic and save them as a macro.	Nog geen macro's. Selecteer elementen in een schema en sla ze op als macro.
 No modules: plug in PLC cards of the schematic.	Geen modules: plaats PLC-kaarten uit het schema.
+No neighbour to adopt the tag from; it keeps the one it had	Geen buur om de codering van over te nemen; de vorige blijft
 No numbers for	Geen nummers voor
 No option fits the filter.	Geen optie voldoet aan het filter.
 No other cabinet in the project	Geen andere kast in het project
@@ -2310,7 +2314,6 @@ Outer walls	Buitenwanden
 Outlets	Contactdozen
 Outlets, switches, heating	Dozen, schakelaars, verwarming
 Outlines	Contouren
-Output bytes	Uitgangsbytes
 Output failed: {}	Uitvoer mislukt: {}
 Output of the PLC	Uitgang van de PLC
 Output to another project	Uitvoer naar een ander project
@@ -3427,6 +3430,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	De opmerking of markering staat niet meer in het project
 The comparison scheme {} is not there any more	Het vergelijkingsschema {} bestaat niet meer
 The connection runs from {} to {} now	De verbinding loopt nu van {} naar {}
+The connection was removed at the break point	De verbinding bij het breekpunt is verwijderd
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	De verbindingen worden getekend met het lijntype en de lijndikte van de laag, en met haar kleur waar ze geen draadkleur tonen; de laag verbergen verbergt ze niet
 The coordinates start from the page origin again	De coördinaten beginnen weer bij de oorsprong van de pagina
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	De kopie wordt gemaakt van de toestand die op de projectserver is opgeslagen. Wijzigingen die andere gebruikers nog niet hebben opgeslagen, horen er niet bij. Sessies, vergrendelingen en toegangsrechten worden niet gekopieerd; het origineel blijft zoals het is.
@@ -3855,9 +3859,7 @@ User / group	Gebruiker / groep
 User defined property	Door de gebruiker gedefinieerde eigenschap
 User names, separated by commas	Gebruikersnamen, gescheiden door komma's
 User setting: the page of the target in projects created with New project	Gebruikersinstelling: de pagina van het doel in projecten die met Nieuw project worden gemaakt
-Value set	Waardenset
 Value sets	Waardensets
-Values	Waarden
 Values (KEY=value; …)	Waarden (KEY=waarde; …)
 Values separated by commas	Waarden, gescheiden door komma's
 Values without a property definition (free project properties, removed definitions)	Waarden zonder eigenschapsdefinitie (vrije projecteigenschappen, verwijderde definities)
