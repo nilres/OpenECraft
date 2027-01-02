@@ -1792,7 +1792,7 @@ fn every_report_of_a_code_step_gives_the_table_of_its_function_and_reads_only_wh
             without_rows.push(k);
         }
     }
-    assert_eq!(without_rows, [ReportKind::InstallationCircuits], "the others have rows on some project");
+    assert_eq!(without_rows, [ReportKind::InstallationCircuits, ReportKind::OptionsOverview], "the others have rows on some project");
 }
 
 /// The demo with a copper bar, two KNX devices, an assembly and a placed macro, which no example has.

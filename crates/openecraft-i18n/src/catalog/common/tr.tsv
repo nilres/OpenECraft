@@ -24,6 +24,7 @@ Above {} V: no SELV or PELV	{} V üzerinde: SELV veya PELV değil
 Access token	Erişim belirteci
 Accessories	Aksesuarlar
 Accessory	Aksesuar
+Active	Etkin
 Actuated	Tahrik edilmiş
 Add	Ekle
 Add a PDF of all pages	Tüm sayfaların PDF'ini ekle
@@ -33,6 +34,7 @@ Add link	Bağlantı ekle
 Add to favorites	Sık kullanılanlara ekle
 Address	Adres
 Administrator	Yönetici
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Tüm sözcükler bulunmalıdır; AND, OR ve NOT büyük harfle, metinler tırnak içinde, * ve ? joker karakter olarak
 Aluminium	Alüminyum
 Ambient temperature	Ortam sıcaklığı
 Angle	Açı
@@ -65,6 +67,7 @@ Breaking capacity of {} below the fault current at the origin	{} kesme kapasites
 Bridge	Köprü
 Building	Bina
 Buildings	Binalar
+Built-in	Yerleşik
 Built-in scheme: copy it to change it.	Yerleşik şema: değiştirmek için kopyalayın.
 Bundles	Demetler
 Bus coupler	Bus kuplörü
@@ -126,6 +129,8 @@ Coil voltage	Bobin gerilimi
 Collision class	Çakışma sınıfı
 Colour	Renk
 Column	Sütun
+Column numbering	Sütun numaralandırması
+Columns	Sütunlar
 Comment	Açıklama
 Commercial data	Ticari veriler
 Compacting the database…	Veritabanı sıkıştırılıyor…
@@ -204,6 +209,7 @@ Depth	Derinlik
 Descending	Azalan
 Description	Açıklama
 Description (for a whole page: default the page description)	Açıklama (sayfanın tamamı için: varsayılan sayfa açıklaması)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Oluşturulan sayfaların açıklaması; {report}, {group}, {from}, {to}, {page}, {pages} ve süslü parantez içindeki sütun adları değiştirilir; boş: grupla birlikte raporun başlığı
 Designation	Tanım
 Device	Cihaz
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Modüllerin ait olduğu cihaz (PV jeneratörü); parçaları onları malzeme listesinde sayar
@@ -420,6 +426,7 @@ Length from which an edge of a cutout gets two holding tabs, mm	Bir kesim kenar�
 Letter-code class	Harf kodu sınıfı
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A ile Z arasındaki harfler, kabul edilen diğer kodlar | işaretinden sonra (QA|FC); boş: sembollerin harfleri
 Level	Seviye
+Library	Kütüphane
 Library items	Kütüphane öğeleri
 Lifecycle	Yaşam döngüsü
 Light	Açık
@@ -607,6 +614,7 @@ Note	Not
 Notes	Notlar
 Number	Numara
 Number of cables	Kablo sayısı
+Number of devices	Cihaz sayısı
 Number of down conductors (0: as many as the class needs for the walls)	İniş iletkeni sayısı (0: sınıfın duvarlar için gerektirdiği kadar)
 Number the sections 1, 2, 3 … on every level first	Önce bölümleri her düzeyde 1, 2, 3 … olarak numaralandır
 Numbering schemes of the revision index	Revizyon dizininin numaralama şemaları
@@ -616,6 +624,7 @@ Object	Nesne
 Off	Kapalı
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	OpenECraft'ın eski sürümleri, iş arkadaşlarınızınkiler de dahil, dönüştürülen projeyi açamaz.
 On	Açık
+Only cables with a question mark in their tag get a number	Yalnızca etiketinde soru işareti olan kablolar numara alır
 Only rows containing this text	Yalnızca bu metni içeren satırlar
 Only the boxes this update scheme takes	Yalnızca bu güncelleme şemasının aldığı kutular
 Only web and e-mail addresses (http, https, mailto) are links	Yalnızca web ve e-posta adresleri (http, https, mailto) bağlantı olabilir
@@ -628,6 +637,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Açıklık
 Operating pressure	Çalışma basıncı
 Operations	İşlemler
+Option	Seçenek
 Option {}: {} is not one of its choices	Seçenek {}: {} geçerli bir seçim değil
 Order number	Sipariş numarası
 Orientation	Yön
@@ -852,6 +862,7 @@ Route	Yönlendir
 Routing	Yönlendirme
 Routing rules	Yönlendirme kuralları
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Sütun sütun (yukarıdan aşağıya, sonra sağa) yerine satır satır (soldan sağa, sonra aşağıya)
+Rows	Sıralar
 Rows of modules (east-west: rows of pairs)	Modül sıraları (doğu-batı: çift sıraları)
 Rule	Kural
 Rule set	Kural seti
@@ -1001,6 +1012,7 @@ The macro needs a name	Makronun bir ada ihtiyacı var
 The month is 1 to 12 and the day one of that month	Ay 1 ila 12'dir ve gün o ayın bir günüdür
 The numbering scheme needs a name	Numaralandırma şemasının bir adı olmalı
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Toplam genişlik ve yükseklik ölçülendirilir (üstten görünüşte derinlik; izometrik görünüşte değil)
+The pages of a group take the function and location of its device tag instead of those of the block	Bir grubun sayfaları bloğunkiler yerine kendi cihaz etiketinin fonksiyonunu ve konumunu alır
 The part number must not be empty	Parça numarası boş olamaz
 The plugin Project management is switched off	Proje yönetimi eklentisi kapalı
 The plugin Sheets is switched off	Paftalar eklentisi kapalı
@@ -1035,6 +1047,7 @@ Tightening torque	Sıkma torku
 Time	Zaman
 Time per drilling, punching or bending operation, s	Delme, zımbalama veya bükme işlemi başına süre, sn
 Time per tool change, s	Takım değişimi başına süre, sn
+Title	Başlık
 Title block	Antet
 Title blocks	Antetler
 To	Hedef
@@ -1088,6 +1101,7 @@ Unknown symbol {}	Bilinmeyen sembol {}
 Unknown symbol: {}	Bilinmeyen sembol: {}
 Unknown view: {}	Bilinmeyen görünüm: {}
 Unplaced	Yerleştirilmemiş
+Unused	Kullanılmayan
 Update	Güncelle
 Update schemes of macros	Makro güncelleme şemaları
 Upload	Karşıya yükle
@@ -1183,6 +1197,7 @@ yes	evet
 {} exists already: pass overwrite to replace it	{} zaten var: değiştirmek için overwrite verin
 {} is missing at this revision	{} bu revizyonda yok
 {} is not a PNG or JPEG image	{} bir PNG veya JPEG görüntüsü değil
+{} is not a language of the project	{} projenin bir dili değil
 {} is not a number	{} bir sayı değil
 {} is not defined	{} tanımlı değil
 {} is used by: {}	{} şunlar tarafından kullanılıyor: {}
