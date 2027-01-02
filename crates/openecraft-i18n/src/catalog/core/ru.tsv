@@ -36,7 +36,7 @@ A column of a view has only a header, a format and a width	У столбца п�
 A corner of the region is no finite number	Угол области не является конечным числом
 A corner of the region lies more than {} mm from the origin	Угол области лежит дальше {} мм от начала координат
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коэффициент естественной освещённости лежит между 0 и 100 %; 0 берёт значение назначения
-A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	У устройства или кабеля обозначение с вопросительным знаком: оно вставлено для последующей нумерации. Решение: выполните нумерацию устройств или нумерацию кабелей для обозначений с вопросительным знаком либо задайте обозначение вручную.
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	У устройства или кабеля обозначение с вопросительным знаком, или у устройства нет обозначения: оно размещено или вставлено для последующей нумерации, и ни один отчёт не содержит устройств без обозначения. Решение: выполните для них нумерацию устройств или нумерацию кабелей либо задайте обозначение вручную.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Устройство или принадлежность прикручены к листу, но в изделии не указаны крепежные отверстия, или устройство стоит в двери, а в изделии не указан вырез. Тогда схема сверления и программы станков предполагают два отверстия в противоположных углах или вырез по контуру (Ø 22.5 мм для устройств управления и сигнализации), что может не подойти. Исправление: введите крепежные отверстия или вырез изделия по чертежу производителя либо выключите для элемента параметр Обработка и сделайте их вручную.
 A device tag must not be empty	Обозначение устройства не может быть пустым
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Ткань пропускает от 0 до 1 света, а её отверстия составляют не больше этой доли
@@ -53,6 +53,7 @@ A luminaire turns in steps of 90°	Светильник поворачивает
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Идёт слияние, rebase или cherry-pick: сначала прервите его (git merge --abort, git rebase --abort или git cherry-pick --abort), затем выполните resolve_client_clash
 A name expected at the end of the program	В конце программы ожидается имя
 A name expected instead of {}	Вместо {} ожидается имя
+A new row needs a value in the column {}	Новой строке нужно значение в столбце {}
 A number for every level	Номер для каждого яруса
 A page named {} already exists	Лист с именем {} уже существует
 A page needs a name	Странице нужно имя
@@ -154,6 +155,7 @@ An option cannot hide all pages	Опция не может скрыть все �
 An outline has 3 to {} corners, not {}	У контура от 3 до {} углов, а не {}
 Analog input module	Модуль аналоговых входов
 Analog output module	Модуль аналоговых выходов
+Analysed: its symbols and wires give devices, connections and reports	Анализируется: символы и провода листа дают устройства, соединения и отчёты
 Analysis	Анализ
 Another program changed library items of the master library during the send: the contents before that are in {}	Другая программа изменила элементы главной библиотеки во время отправки: прежнее содержимое находится в {}
 Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Другая программа, в которой открыт проект, имеет в журнале операций изменения, которых ещё нет в файлах: они оставлены ей
@@ -242,6 +244,7 @@ Bridge rectifier block	Мостовой выпрямитель (блок)
 Bridge rectifier, form B	Мостовой выпрямитель, форма B
 Bridge rectifier, form C	Мостовой выпрямитель, форма C
 Bridge rectifier, form D	Мостовой выпрямитель, форма D
+Brought forward	Перенос
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Построить планы помещений с листов как здание с уровнями и помещениями в монтажном пространстве, с их дверями и устройствами; такой лист становится страницей плана инсталляции своего уровня
 Building (levels and rooms as locations)	Здание (этажи и помещения как места установки)
 Building 1	Здание 1
@@ -321,6 +324,7 @@ Capacitive sensor, 2-wire	Ёмкостный датчик, 2-проводный
 Capacitive sensor, 3-wire	Ёмкостный датчик, 3-проводный
 Capacitor	Конденсатор
 Capacitor, polarized	Конденсатор, полярный
+Carried forward	К переносу
 Category tree of the part browser	Дерево категорий обозревателя изделий
 Ceiling	Потолок
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температуры элементов: {} °C (U макс.), {} °C (U средн.), {} °C (U мин.)
@@ -426,6 +430,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	Со
 Connections of the conductors	Соединения проводников
 Connector pin-outs and flat cables	Распиновки разъёмов и плоские кабели
 Connector pin-outs: mating faces and pin tables (SVG)	Распиновки разъёмов: стороны сочленения и таблицы контактов (SVG)
+Connects automatically: the connections are made from the drawing	Соединяет автоматически: соединения берутся из чертежа
 Contact material	Материал контактов
 Contactor (single-line)	Контактор (однолинейное изображение)
 Contactor at least (AC-3)	Контактор не менее (AC-3)
@@ -643,6 +648,7 @@ Downward shift of the connection point designations	Сдвиг обозначе�
 Downwards	Вниз
 Drag chain	Кабельная цепь
 Drawing number	Номер чертежа
+Drawing only: takes no functions	Только чертёж: не принимает функции
 Drawn	Чертёж
 Drill	Сверло
 Drilling	Сверление
@@ -1233,6 +1239,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Обновление рамки начертит вместо него макрос стандарта {}
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Макрос {}: схема обновления берёт только некоторые его рамки, а проект хранит один макрос с каждым именем. Обновите все его рамки
 Macros {} and {} have the same item number {}	Макросы {} и {} имеют одинаковый номер элемента {}
+Made from a report	Создан из отчёта
 Magnetic sensor	Магнитный датчик
 Magnetic trip current	Ток срабатывания электромагнитного расцепителя
 Main bonding	Основное уравнивание потенциалов
@@ -1495,6 +1502,7 @@ Not a valid property library: {}	Недопустимая библиотека �
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Не код цвета провода: {} (от одной до шести букв, например LBU)
 Not actuated	Не задействовано
 Not an Excel workbook (.xlsx)	Не книга Excel (.xlsx)
+Not analysed: its symbols and wires give no connections	Не анализируется: символы и провода листа не дают соединений
 Not connected	Не подключён
 Not found	Не найдено
 Not grouped	Без группировки
@@ -1683,7 +1691,10 @@ Page order	Порядок листов
 Page property of the property database (by key)	Свойство листа из базы данных свойств (по ключу)
 Page structure (=A1+CAB1)	Структура листа (=A1+CAB1)
 Page types	Типы листов
+Page {} already exists	Страница {} уже существует
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Лист {} не может принять тип листа {}: он не основан на типе его вида ({})
 Page {} has no single-line symbols	На листе {} нет однолинейных символов
+Page {} holds functions, which a graphic page type does not take: {}	Лист {} содержит функции, которые графический тип листа не принимает: {}
 Page {} is locked	Лист {} заблокирован
 Page {} is no schematic, overview or graphics page: it takes no objects	Лист {} не является листом схемы, обзора или графики: на нём нельзя размещать объекты
 Page {} is out in subproject {}: insert or discard the subproject first	Лист {} вынесен в подпроект {}: сначала вставьте подпроект обратно или отмените его
@@ -1720,6 +1731,8 @@ Part differs	Изделие отличается
 Part note	Примечание к изделию
 Part {} has no position number in the bill of materials	У изделия {} нет номера позиции в спецификации
 Part {} is {} in the PLM system (used by {})	Изделие {} в системе PLM имеет состояние {} (используется: {})
+Part {} names no connection points of a single terminal	Изделие {} не называет точек подключения отдельной клеммы
+Part {} names the designation of its terminal; all terminals that get it would be one	Изделие {} называет обозначение своей клеммы; все клеммы, которые его получат, стали бы одной
 Partial	Частично
 Partition {}	Перегородка {}
 Partly cloudy sky	Переменно облачное небо
@@ -2756,6 +2769,7 @@ Tool {} has no usable size	У инструмента {} нет пригодно�
 Total length (m)	Общая длина (м)
 Total length (mm)	Общая длина (мм)
 Total price	Общая стоимость
+Total {}	Итого {}
 Touch sensor, 2-wire	Датчик касания, 2-проводный
 Touch sensor, 3-wire	Датчик касания, 3-проводный
 Trade	Раздел
@@ -2862,6 +2876,7 @@ User symbols	Пользовательские символы
 Utilisation (%)	Загрузка (%)
 Utilization category	Категория применения
 Vacuum	Вакуум
+Values set for the whole project	Значения, заданные для всего проекта
 Valve function	Функция клапана
 Valve terminal	Пневмоостров
 Valve, solenoid valve	Клапан, электромагнитный клапан
@@ -2986,6 +3001,7 @@ auto: {} (cable {})	авто: {} (кабель {})
 auto: {} (connection class {})	авто: {} (класс соединения {})
 auto: {} (potential {})	авто: {} (потенциал {})
 auto: {} (project default)	авто: {} (по умолчанию для проекта)
+automatic	автоматический
 back-up {}	резервная защита {}
 bayed (open)	в ряду (открыто)
 below	снизу
@@ -3029,6 +3045,7 @@ in {}	в {}
 in-line	проходной
 incl.	вкл.
 instead of {}	вместо {}
+interactive	интерактивный
 intolerable	невыносимая
 ip (kA)	ip (kA)
 is	равно
@@ -3039,6 +3056,12 @@ is none of	ни одно из
 is not	не равно
 is not empty	не пусто
 is one of	одно из
+it has the part of its area	у неё изделие её области
+it is a level of a multi-level terminal	это ярус многоярусной клеммы
+it is open	она открыта
+it is placed by itself in the panel layout	она размещена в компоновке шкафа отдельно
+its page is not evaluated	её лист не обрабатывается
+its part names no connection points; give a part or their number	её изделие не называет точек подключения; укажите изделие или их количество
 leakage	утечка
 low	низкий
 measuring	измерение
@@ -3058,6 +3081,7 @@ on page {}	на листе {}
 on the door	на двери
 on the left	слева
 on the right	справа
+one drawing has {} connected connection points, the part has {}	у одного изображения подключено точек: {}, у изделия их {}
 orange	оранжевый
 over the door hinge, direct	через петлю двери, напрямую
 over the door hinge, via cable ducts	через петлю двери, по кабельным каналам
@@ -3115,6 +3139,7 @@ yellow	жёлтый
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} и {} — клеммники, разъёмы или карты ПЛК, их нельзя объединить
 {} and {} are not selective	{} и {} не селективны
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} и {} имеют результаты в протоколе осмотра и испытаний; сначала удалите результаты одного из них
+{} and {} have no different values of {}	У {} и {} нет разных значений: {}
 {} and {} join more than one connection	{} и {} соединяют более одного соединения
 {} cannot be changed	{} нельзя изменить
 {} cannot be removed	{} нельзя удалить
@@ -3126,6 +3151,7 @@ yellow	жёлтый
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Изменения журнала операций, противоречащие изменениям, внесённым тем временем в файлы: {}; файлы сохраняют свои значения
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Изменения журнала операций, которых ещё не было в файлах, применены повторно к файлам, которые тем временем изменила другая программа: {}
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Изменения целых полей в журнале операций нельзя применить повторно, журнал не содержит их значений: {}
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	подключено точек: {}, у изделия их {}; она разделяется, только если обозначения присваиваются заново
 {} differences taken over	Перенесено различий: {}
 {} does not take these values	{} не принимает такие значения
 {} does not take {} and {}	{} не принимает {} и {}
@@ -3149,11 +3175,13 @@ yellow	жёлтый
 {} has neither a light distribution nor a luminous flux	У {} нет ни светораспределения, ни светового потока
 {} has no MTTFd, B10d, PL or PFHd	У {} нет MTTFd, B10d, PL или PFHd
 {} has no copper bars	{}: нет медных шин
+{} has no device tag	{}: нет обозначения устройства
 {} has no door or window {}	У {} нет двери или окна {}
 {} has no input or output {}	У {} нет входа или выхода {}
 {} has no input {}	У {} нет входа {}
 {} has no number at its end to count on	{} не имеет в конце номера для продолжения счёта
 {} has no part {}	У {} нет изделия {}
+{} has no symbol for a function text	У {} нет символа для текста функции
 {} has nothing to manufacture	{}: нечего изготавливать
 {} has three phases: it needs a three-phase protective device	{} имеет три фазы: ему нужно трёхполюсное защитное устройство
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} содержит конфликт слияния git: две рабочие копии взяли один и тот же номер клиента. Прервите слияние (git merge --abort), выполните resolve_client_clash в копии одной из двух веток, сделайте коммит и выполните слияние снова (слияние, а не rebase: git pull --no-rebase); настройте драйвер слияния; выбор одной версии оставит дважды использованные ID
@@ -3186,6 +3214,7 @@ yellow	жёлтый
 {} is no ID: an ID is a whole number of a client and a counter	{} не является ID: ID — целое число из клиента и счётчика
 {} is no assignment of the form Set.Name=property	{} не является назначением вида Набор.Имя=свойство
 {} is no cabinet: only cabinets have mounting planes	{} не является шкафом: монтажные плоскости есть только у шкафов
+{} is no function of {}	{} не является функцией устройства {}
 {} is no input of the symbol	{} не является входом символа
 {} is no luminaire for the ceiling	{} не является светильником для потолка
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} не является именем входа: строчные латинские буквы, цифры и _, не слово языка форматов
@@ -3298,6 +3327,7 @@ yellow	жёлтый
 {}: a cable has 1 to {} cores	{}: в кабеле от 1 до {} жил
 {}: a layer name has at most {} characters	{}: имя слоя содержит не более {} знаков
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: имя слоя содержит только буквы от A до Z, цифры и знаки _ - $ .
+{}: a new row cannot make a page of the type {}	{}: новая строка не может создать страницу типа {}
 {}: a shield is drawn, but the cable is set to have none	{}: экран нарисован, но для кабеля задано отсутствие экрана
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: номер клеммы с ярусом задаётся через set_terminal, таблицу клемм или свойства редактора
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: провод {} мм² толще, чем принимает точка подключения (не более {} мм²)
@@ -3380,6 +3410,8 @@ yellow	жёлтый
 {}: no service space of {} mm in front of {} (the door is too close)	{}: нет зоны обслуживания {} мм перед {} (дверь слишком близко)
 {}: none for this cross-section	{}: нет для этого сечения
 {}: not in the single-line diagram	{}: нет на однолинейной схеме
+{}: not optimized, nothing is changed: a potential would be parted	{}: не оптимизировано, ничего не изменено: потенциал был бы разделён
+{}: not optimized, nothing is changed: two potentials would be connected	{}: не оптимизировано, ничего не изменено: два потенциала были бы соединены
 {}: not placed in the panel layout	{}: не размещено в компоновке шкафа
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: не проверено, в данных изделия сборной шины {} за ним нет номинального тока или размера шин
 {}: only a single-line or overview symbol can be a further placement	{}: дополнительным размещением может быть только однолинейный или обзорный символ

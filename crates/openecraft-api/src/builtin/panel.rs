@@ -1722,7 +1722,7 @@ fn place_part_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         accessory_part(prj, &number)?;
         // One of a shipped catalog comes into the project as it is stored, with its bases.
         openecraft_core::parts::copy_with_bases(prj, &number, &|n| shipped_part(n).cloned());
-        let tag = openecraft_core::part_devices::create(prj, &openecraft_core::parts::PartsDb::default(), ei, &number, a.str("tag"))?;
+        let tag = openecraft_core::part_devices::create(prj, &super::devices::accessory_db(), ei, &number, a.str("tag"))?;
         let mut item = put_device(prj, a, ei, &tag)?;
         item["function_definition"] = json!(openecraft_core::properties::function_def(prj, &openecraft_core::properties::Object::Device(tag)).map(|d| &d.key));
         Ok(item)
@@ -1893,6 +1893,12 @@ fn changed_item(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String>
         let mut it = e.items[idx].clone();
         if !panel::take_part_size(prj, e, &mut it) {
             return Err(tr_fmt!("The part of item {} has no size", id));
+        }
+        // As in the properties: it stays where it is, its anchor takes the new distances.
+        if ax.is_none() && ay.is_none() {
+            it.anchor = it.anchor.capture(&it, e.face_size(it.face));
+        } else {
+            panel::apply_one_anchor(e, &mut it);
         }
         prj.layout.enclosures[ei].items[idx] = it;
     }

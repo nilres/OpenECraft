@@ -208,6 +208,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: copy_page_template,
     },
     CtxSpec {
+        name: "set_page_template_type",
+        help: tr_const!("Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions"),
+        params: &[param("name", Kind::Str, tr_const!("Name of the template")), param("type", Kind::Str, tr_const!("Key of the type (list_page_types)"))],
+        run: |c, a| {
+            let (name, key) = (a.req("name"), a.req("type").trim());
+            c.edit(|prj| page_templates::set_type(prj, name, key))?;
+            Ok(json!({ "name": name, "type": key }))
+        },
+    },
+    CtxSpec {
         name: "edit_cover_layout",
         help: tr_const!("Puts the built-in layout of a cover sheet on the page as texts and a box to edit, move or delete like any other (their values special texts that follow the project) and switches the built-in layout off (page property page.cover_layout)"),
         params: &[PAGE],
@@ -687,6 +697,7 @@ fn list_page_templates(prj: &Project, _: &Args) -> Result<Value, String> {
             "builtin": page_templates::is_builtin(&t.name) && prj.resolve("page_template", &t.name).is_none(),
             "standard": prj.resolve("page_template", &t.name).map(|r| r.standard),
             "kind": kind_name(t.kind),
+            "type": prj.page_type_of(t.kind, &t.type_key).key,
             "frame": t.frame,
             "title_block": t.title_block,
             "description": t.description,

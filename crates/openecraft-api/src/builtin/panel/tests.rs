@@ -1269,4 +1269,9 @@ fn an_item_has_its_size_and_clearances_from_its_part_or_by_hand() {
     assert!(now["clearances"].is_object());
     assert_eq!(set(json!({ "part_clearances": true })).unwrap().get("clearances"), None);
     assert!(set(json!({ "clearance_below": -5 })).is_err());
+    // One anchored to the right edge stays where it is, also at the next change.
+    let wide = set(json!({ "anchor_x": "end:20", "width": 120 })).unwrap();
+    let back = set(json!({ "part_size": true })).unwrap();
+    assert_eq!((&back["x"], &back["w"]), (&wide["x"], &json!(90.0)));
+    assert_eq!(set(json!({ "depth": 60 })).unwrap()["x"], wide["x"]);
 }
