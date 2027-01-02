@@ -206,6 +206,7 @@ Adds the mounting planes, the area of the mounting plate and the settings of ite
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Lägger till makrots planerade enheter i segmentet; en beteckning som segmentet redan har utelämnas
 Adds the project files and archives of a folder and its subfolders	Lägger till projektfilerna och arkiven i en mapp och dess undermappar
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Lägger till arbetsytorna i en fil som exporterats på den här eller en annan dator; ett upptaget namn får ett nummer
+Adds to the selection everything of the same type in the smallest structure box, region or device box around it	Lägger till allt av samma typ i den minsta strukturrutan, det minsta området eller den minsta apparatboxen runt markeringen
 Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Lägger till allt av samma typ på sidan i markeringen: samma symboler, ledare, texter, former …
 Adds up the prices per currency in the total row below the last row of the report	Summerar priserna per valuta i summaraden under rapportens sista rad
 Adds user defined properties, function definitions and schemes of a property library file	Lägger till användardefinierade egenskaper, funktionsdefinitioner och scheman från en egenskapsbiblioteksfil
@@ -557,6 +558,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Klicka på en sida för att rita funktionen en gång till, t.ex. på en enlinje- eller översiktssida · {} rotera · {} spegla · Esc eller högerklick avbryter
 Click on a roof of building {}	Klicka på ett tak på byggnad {}
 Click on a wall	Klicka på en vägg
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Klicka på en ledning eller dra över flera: varje punkt anger nummer, färg, tvärsnitt och kabelledare för sin förbindelse · Esc eller högerklick avslutar
 Click on a wire to place the connection definition point	Klicka på en ledning för att placera förbindelsedefinitionspunkten
 Click on the 4 mm grid	Klicka på 4 mm-rutnätet
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klicka på monteringsplåten, en vägg, taket eller botten i skåpet
@@ -2371,6 +2373,7 @@ Parts with functions: the device gets the part, its first function is placed.	Ar
 Parts without a device ({})	Artiklar utan apparat ({})
 Parts: {}	Artiklar: {}
 Paste	Klistra in
+Paste and keep tags	Klistra in och behåll beteckningar
 Paste pages adapted	Klistra in sidor anpassade
 Paste pages adapted…	Klistra in sidor anpassade…
 Paste rows	Klistra in rader
@@ -2980,6 +2983,7 @@ Select none	Markera ingen
 Select objects on the page first	Markera först objekt på sidan
 Select on this page	Markera på den här sidan
 Select same type	Markera samma typ
+Select same type in frame	Markera samma typ i ramen
 Select the devices to number on the page.	Välj de apparater på sidan som ska numreras.
 Select wire	Välj ledare
 Select wires on this page	Markera ledningar på den här sidan
@@ -3505,6 +3509,7 @@ The part of the placed symbol could not be assigned.	Artikeln för den placerade
 The part picture is no longer in the symbol	Artikelbilden finns inte längre i symbolen
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen delas av alla projekt. Artiklar kopieras till ett projekt när de tilldelas en apparat.
 The parts take the project symbols their functions name along, for projects that lack them	Artiklarna tar med sig de projektsymboler som deras funktioner anger, för projekt som saknar dem
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	De inklistrade funktionerna behåller sina apparatbeteckningar: de hör till apparaten med samma beteckning i stället för att bli en ny
 The plane C0 of its light distribution turns with it	Planet C0 i dess ljusfördelning vrids med
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Fältets plastkåpa; utan den syns ramen, skenorna och ledningsdragningen bakom den
 The plastic covers of all panels of the field grid of this enclosure	Plastkåporna på alla fält i fältrastret i denna kapsling
@@ -3650,6 +3655,7 @@ The year of the room is calculated sky patch by sky patch	Rummets år beräknas 
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Tomtens väderår: läst från en väderfil (EPW), sammansatt av typiska dagar för dess plats, eller borttaget igen
 Their places, sizes and busbars are set in the Buildings pane.	Deras platser, mått och skenor ställs in i fönstret Byggnader.
 Theme	Tema
+Then by…	Sedan efter…
 There are several planned devices {} in the segment: change the tag of one of them	Det finns flera planerade apparater {} i segmentet: ändra beteckningen på en av dem
 There are several segments {}: rename one of them	Det finns flera segment {}: byt namn på ett av dem
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Dessa aspekter stannar på sidan och dess apparater ärver dem, men sidans fullständiga namn, korsreferenser och sidnummer utelämnar dem

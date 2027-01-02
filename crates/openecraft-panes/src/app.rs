@@ -119,6 +119,7 @@ pub mod connection_classes_ui;
 pub mod interruptions_ui;
 pub mod projects_ui;
 pub mod properties_ui;
+pub mod property_editors_ui;
 pub mod structure_bulk_ui;
 pub mod structure_ui;
 pub mod preplanning_ui;
