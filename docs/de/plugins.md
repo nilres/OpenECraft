@@ -1460,6 +1460,13 @@ angegeben ist, bleibt, ein leerer Wert wird entfernt. `define_macro_box`, `make_
 ist veraltet, wenn sein Makro eine andere `version` hat, sofern beide eine haben. `update_macro` nennt in `data_replaced`, was an den
 Kästen eingegeben war (`macro_box` mit den früheren Werten) und nun das des Makros ist.
 
+`set_macro_update_scheme` hält ein Schema der Makrokästen fest, die eine Aktualisierung nimmt (`macros`, `pages`: Listen von Namen mit `*` und
+`?`, leer: alle; `new_version`: nur Makros, die eine andere Version angeben als der Kasten), ein Bibliothekselement der Art
+`macro_update_scheme`; `list_macro_update_schemes` listet sie mit `boxes` auf, der Zahl der Kästen, auf die ihre Namen passen, und mit
+`unmatched`, den Namen, die nichts im Projekt hat. `update_macro` mit `scheme` aktualisiert nur die seiner Kästen, die das Schema nimmt.
+Das Projekt behält ein Makro mit Parametern je Namen: Nimmt das Schema nur einige seiner Kästen, wird keiner aktualisiert, und `refused`
+sagt es.
+
 `define_macro` nimmt auch `components` an, die Makros, die ein Makro enthält, in einem
 `items`-Array mit `key`, `macro`, `count`, `enable`, `values` und `structure`; `macro` muss
 dann die Bibliothek mit deren Makros sein, wenn das Projekt sie nicht behält.
@@ -1894,7 +1901,7 @@ Der Befehl `field_edit_segment` (Plugin `field`; `segment` und wahlweise `a`, `b
 Projekts (Artikel, Symbole, Schriftfelder, Plotrahmen, Makros, Auswertungsschemata und die
 übrigen Arten, die ein Projektordner als Dateien von `library/` schreibt), jedes mit
 `standard` (`general` oder die Norm des Projekts, die es enthält), `kind`,
-`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`; ein
+`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme`; ein
 anderer Name ist ein Fehler, der diese aufzählt.
 
 `pin_library_revision` (`kind`, `key`; `unpin` nimmt es zurück) heftet ein Bibliothekselement

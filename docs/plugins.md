@@ -1372,6 +1372,12 @@ JSON of a macro they are in `data` (`version`, `source_project`, `reference`), l
 another `version`, if both have one. `update_macro` lists in `data_replaced` what had been entered at the boxes (`macro_box` with the values
 it had) and is that of the macro now.
 
+`set_macro_update_scheme` keeps a scheme of the macro boxes an update takes (`macros`, `pages`: lists of names with `*` and `?`, empty: all;
+`new_version`: only macros that state another version than the box), a library item of the kind `macro_update_scheme`;
+`list_macro_update_schemes` lists them with `boxes`, how many boxes their names fit, and `unmatched`, the names nothing in the project
+has. `update_macro` with `scheme` updates only those of its boxes the scheme takes. The project keeps one macro with parameters of a
+name: where the scheme takes only some of its boxes, none is updated and `refused` says so.
+
 `define_macro` also takes `components`, the macros a macro contains, in an `items` array
 with `key`, `macro`, `count`, `enable`, `values` and `structure`; `macro` then has to be the
 library with their macros, unless the project keeps them. `show_component_tree` resolves
@@ -1773,7 +1779,7 @@ The command `field_edit_segment` (plugin `field`; `segment`, and optionally `a`,
 (parts, symbols, title blocks, plot frames, macros, report schemes and the other kinds a
 project folder writes as files of `library/`), each with `standard` (`general`, or the
 standard of the project that holds it), `kind`, `key`, `id` and `hash`.
-`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`; another name is an error that
+`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme`; another name is an error that
 lists these.
 
 `pin_library_revision` (`kind`, `key`; `unpin` takes it back) pins a library item at the
