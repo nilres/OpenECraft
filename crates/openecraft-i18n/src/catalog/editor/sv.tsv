@@ -2454,7 +2454,6 @@ Port B	Port B
 Portrait	Stående
 Position X {} mm, Y {} mm	Position X {} mm, Y {} mm
 Position in the parts list	Position i artikellistan
-Position number	Positionsnummer
 Position numbers	Positionsnummer
 Position of the cursor	Markörens position
 Position of the cursor from the base point	Markörens position från baspunkten
@@ -2573,6 +2572,7 @@ Reading the reference drawing failed: {}	Det gick inte att läsa referensritning
 Reading the reference drawings	Läser referensritningarna
 Reading {}	Läser {}
 Reads a new revision from another file and links that file	Läser en ny revision från en annan fil och länkar den filen
+Reads the edited table and shows what it would change	Läser den redigerade tabellen och visar vad den skulle ändra
 Reads the linked file again: placement and the layers switched stay	Läser den länkade filen igen: placeringen och de växlade lagren finns kvar
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Läser referensritningarnas länkade filer igen; placeringen och de växlade lagren finns kvar
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Läser en plats väderår från en väderfil (EPW): solen och himlen för var och en av dess 8760 timmar
@@ -3535,6 +3535,7 @@ The project's own title blocks and report schemes	Projektets egna namnrutor och 
 The properties of the open project; changing them locks the project data	Egenskaperna för det öppna projektet; att ändra dem låser projektdata
 The properties of the selection in a window beside the page	Markeringens egenskaper i ett fönster bredvid sidan
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Egenskaperna har under tiden ändrats på projektservern. Läs in igen visar dem; dina inmatningar ersätts.
+The quantity of every device as a table to edit in a spreadsheet and import again	Antalet för varje apparat som en tabell att redigera i ett kalkylprogram och importera igen
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Skenan eller monteringsfoten; dess tillbehör är krokar, klämmor och ballast
 The recalculation keeps frozen routes as long as they are still possible	Omberäkningen behåller frysta dragningar så länge de fortfarande är möjliga
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Återställningskopian från den senaste sessionen kunde inte öppnas; den behålls tills det öppna projektet ändras.

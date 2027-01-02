@@ -1399,6 +1399,7 @@ No luminaires	Nincsenek lámpatestek
 No option content is kept without a page under the id {}	A(z) {} azonosító alatt nincs oldal nélkül megőrzött opciótartalom
 No option {}	Nincs ilyen opció: {}
 No page or page item with id {}	Nincs {} azonosítójú oldal vagy oldalelem
+No part of a device has this ID: it was removed since the export, or the file is of another project	Egyik készülék alkatrészének sincs ilyen azonosítója: az exportálás óta eltávolították, vagy a fájl másik projekté
 No pin {} on plug {}	Nincs {} láb a(z) {} csatlakozódugón
 No plugs	Nincsenek csatlakozók
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	A fájl egyik tulajdonsága sem viseli a projekt egyik tulajdonságának nevét: definiáljon egyet ezzel a névvel, vagy rendelje hozzá őket a map paraméterrel
@@ -2374,6 +2375,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	A berendezés gyárt�
 The board has no outline on the layer Edge.Cuts	A NYÁK-nak nincs körvonala az Edge.Cuts rétegen
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	A szekrénysor a helyiségében: L alakú alaprajz, belső fal, ajtó és ablak, a szekrénysor a helyén, egy sín dugaszolóaljzattal a falon, falra szerelt vészvilágító lámpa és kábeltálca a mennyezet alatt.
 The cable of {} needs at least {} cores	A(z) {} kábelének legalább {} érre van szüksége
+The cell holds a formula without a value: {}	A cella érték nélküli képletet tartalmaz: {}
 The change would change what {} stands for in another element	A módosítás megváltoztatná, mit jelent {} egy másik elemben
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	A választott ellenőrzési séma már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The codes set class by class for this project; a project template passes them on	Az ehhez a projekthez osztályonként megadott kódok; a projektsablon továbbadja őket
@@ -2405,6 +2407,7 @@ The exception for Ø{} needs a drill, on a punching machine a round punch: T{} i
 The export lacks the linked file {}: it is not collected in the project	Az exportból hiányzik a hivatkozott {} fájl: nincs összegyűjtve a projektben
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} exportálási profil a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	A megfigyelő szeme legalább 300 mm-rel van a padló felett és a mennyezet alatt {} mm-nél
+The file has this ID more than once; the first row counts	A fájlban ez az azonosító többször szerepel; az első sor számít
 The file holds no symbols: export the symbol library itself in EPLAN	A fájl nem tartalmaz szimbólumot: magát a szimbólumkönyvtárat exportáld az EPLAN-ban
 The file is damaged or not a project of Elektroplanung	A fájl sérült, vagy nem Elektroplanung-projekt
 The file is empty	A fájl üres
@@ -2547,6 +2550,10 @@ The revision is not approved	A revízió nincs jóváhagyva
 The revision is not in review	A revízió nincs véleményezés alatt
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	A választott revízióstílus már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A szekrénysor helyisége a szivattyúival: a szivattyúmotorok a szekrénytetők kábeltömszelencéin át kapnak tápot, egy szivattyú és egy tartály a padlón, golyóscsapok és egy nyomásmérő a falon, a vízkör DN25-ös csövei pedig 3D-ben egy fali csővezeték-nyomvonal mentén haladnak.
+The row has no ID	A sorban nincs azonosító
+The row has no quantity	A sorban nincs mennyiség
+The row is for the part {}, the project has {} there	A sor a(z) {} alkatrészre vonatkozik, a projektben ott {} van
+The rows of the part have different position numbers: {}	Az alkatrész soraiban eltérő pozíciószámok vannak: {}
 The scale must be greater than 0	A méretaránynak 0-nál nagyobbnak kell lennie
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	A [mill_lift] szakasznak az {x} és {y} előtti sorban fel kell emelnie a szerszámot, és az utánuk következő sorban le kell engednie
 The section [{}] needs the placeholders {}	A(z) [{}] szakasznak szüksége van ezekre a helyőrzőkre: {}
@@ -2606,6 +2613,7 @@ This is no file of a CNC machine	Ez nem egy CNC-gép fájlja
 This is subproject {} of {}	Ez a(z) {} alprojekt, szülőprojekt: {}
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Ez a program levágja a tartóhidakat: a még a lemezben lévő darab kiesik. Előbb törje ki vagy rögzítse a darabokat
 This project is not a subproject	Ez a projekt nem alprojekt
+This quantity is counted by the program: change what it counts	Ezt a mennyiséget a program számolja: módosítsa azt, amit számol
 Thousand circular mils	Ezer circular mil
 Threads	Menetek
 Through hole	Átmenő furat

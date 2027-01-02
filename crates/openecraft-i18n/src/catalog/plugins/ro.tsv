@@ -122,6 +122,8 @@ Bend radius of tubes as a multiple of the diameter	Raza de curbură a tuburilor 
 Bend radius of wires as a multiple of the diameter	Raza de curbură a conductoarelor ca multiplu al diametrului
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Îndoiri între segmente: unghi, e pentru pe muchie, r<rază>, de ex. 90; -90 e; 45 r10
 Between page and column (default .)	Între pagină și coloană (implicit .)
+Bill of materials to edit (CSV)	Listă de materiale de editat (CSV)
+Bill of materials to edit (Excel)	Listă de materiale de editat (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Leagă un simbol de ecran de cablu de un ecran al unui cablu: conexiunile sale sunt cele ale ecranului
 Black on white, as printed in black and white	Negru pe alb, ca la tipărirea alb-negru
 Bonding point	Punct de legătură echipotențială
@@ -1245,6 +1247,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Pune pe o pagină conținutul opțiunilor de proiect păstrat fără pagină (îl indică check_project_data), iar o pagină păstrată după aceasta; conținutul unei opțiuni inactive rămâne dezactivat acolo
 Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	Pune dintr-o dată mai multe aparate ale schemei într-un dulap, în ordinea din tags, fiecare lângă cel anterior: de-a lungul șinei pe care se află primul, altfel pe față. Ce stă în cale este sărit, aparatele deja plasate se mută, iar cele fără loc rămân cum sunt și sunt enumerate în left
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Plasează pe tavanul unei încăperi cel mai mic câmp regulat de corpuri de iluminat ale unui articol care atinge iluminarea cerută (vezi estimate_luminaires), în locul corpurilor de iluminat care atârnă acolo; furnizează câmpul și elementele plasate
+Quantities of the bill of materials (.csv, .xlsx)	Cantitățile din lista de materiale (.csv, .xlsx)
 Quantity (default 1)	Cantitate (implicit 1)
 Quantity per end (default 1)	Cantitate pe capăt (implicit 1)
 R/X ratio of the supply impedance	Raportul R/X al impedanței rețelei de alimentare
@@ -1253,6 +1256,7 @@ Rail id (action rail)	ID șină (acțiunea rail)
 Rail id; the nearest rail on the face of the device by default	ID-ul șinei; implicit cea mai apropiată șină de pe fața aparatului
 Rated current of the supply in A (0: not limited)	Curentul nominal al alimentării în A (0: nelimitat)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Puterea nominală a transformatorului care alimentează rețeaua, în kVA (0: niciunul, curenții de scurtcircuit sunt indicați)
+Reads the edited table of the export bill_quantities_csv back: lists the quantities and position numbers it changes and the rows it cannot take with the reason; with dry_run false it makes the changes as one undo step. import_into reads the file itself, also as an Excel workbook	Recitește tabelul editat al exportului bill_quantities_csv: listează cantitățile și numerele de poziție pe care le modifică și rândurile care nu pot fi preluate, cu motivul; cu dry_run false face modificările într-un singur pas de anulare. import_into citește fișierul însuși, și ca registru Excel
 Rear left corner of the line-up in mm, to the right	Colțul din stânga spate al rândului de carcase în mm, spre dreapta
 Rear left corner of the line-up in mm, towards the front	Colțul din stânga spate al rândului de carcase în mm, spre față
 Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Înregistrează conductoarele unei liste de prelucrare ca date mașinii de conductoare, astfel încât următoarea listă cu scope=new să conțină numai ce este nou sau modificat
@@ -1591,6 +1595,7 @@ The classes may overlap (no collision)	Clasele se pot suprapune (fără coliziun
 The clocks run in the time zone of the longitude of the plot again	Ceasurile merg din nou în fusul orar al longitudinii terenului
 The configuration (JSON)	Configurația (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Punctele de conexiune ale simbolului {} ({}) nu sunt cele ale unei funcții a articolului {} ({})
+The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Conținutul fișierului CSV cu coloanele id, part_number, quantity și, pentru a modifica și pozițiile, position
 The content of the file (JSON)	Conținutul fișierului (JSON)
 The copies would leave the page	Copiile ar ieși din pagină
 The counters this computer kept for the project, by client number	Contoarele păstrate de acest calculator pentru proiect, după numărul de client

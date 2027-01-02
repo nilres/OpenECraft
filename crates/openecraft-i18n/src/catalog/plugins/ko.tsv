@@ -118,6 +118,8 @@ Bend radius of tubes as a multiple of the diameter	직경의 배수로 나타낸
 Bend radius of wires as a multiple of the diameter	직경의 배수로 나타낸 전선 굽힘 반경
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	구간 사이의 굽힘: 각도, e는 에지와이즈, r<반경>(예: 90; -90 e; 45 r10)
 Between page and column (default .)	페이지와 열 사이(기본값 .)
+Bill of materials to edit (CSV)	편집용 자재 명세서 (CSV)
+Bill of materials to edit (Excel)	편집용 자재 명세서 (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	케이블 실드 심볼을 케이블의 실드에 연결합니다: 그 연결은 실드의 연결입니다
 Black on white, as printed in black and white	흰색 위에 검은색, 단색 인쇄처럼
 Bonding point	본딩 지점
@@ -1228,6 +1230,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	페이지 없이 보관된 프로젝트 옵션 내용(check_project_data가 표시)을 페이지에 배치하고, 보관된 페이지는 그 다음에 배치합니다. 비활성 옵션의 내용은 그곳에서도 꺼진 상태로 유지됩니다
 Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	회로도의 여러 장치를 tags 순서대로 한 번에 함에 배치하며 각각 앞 장치 옆에 놓습니다. 첫 장치가 있는 레일을 따라, 없으면 면 위에 놓습니다. 중간에 있는 것은 피하고, 이미 배치한 장치는 이동하며, 자리가 없는 장치는 그대로 남고 left에 표시됩니다
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	요구 조도에 도달하는 부품의 가장 작은 규칙적 조명기구 배열(estimate_luminaires 참조)을 방 천장에, 그곳에 매달린 조명기구를 대신해 놓습니다. 배열과 배치된 항목을 제공합니다
+Quantities of the bill of materials (.csv, .xlsx)	자재 명세서의 수량 (.csv, .xlsx)
 Quantity (default 1)	수량(기본값 1)
 Quantity per end (default 1)	끝당 수량(기본값 1)
 R/X ratio of the supply impedance	전원 임피던스의 R/X 비
@@ -1236,6 +1239,7 @@ Rail id (action rail)	레일 ID(작업 rail)
 Rail id; the nearest rail on the face of the device by default	레일 ID, 기본값은 기기의 면에서 가장 가까운 레일
 Rated current of the supply in A (0: not limited)	전원 공급의 정격 전류(A, 0: 제한 없음)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	전원을 공급하는 변압기의 정격 용량(kVA, 0: 없음, 단락 전류가 지정됨)
+Reads the edited table of the export bill_quantities_csv back: lists the quantities and position numbers it changes and the rows it cannot take with the reason; with dry_run false it makes the changes as one undo step. import_into reads the file itself, also as an Excel workbook	내보내기 bill_quantities_csv의 편집한 표를 다시 읽습니다: 변경되는 수량과 위치 번호, 그리고 가져올 수 없는 행과 그 이유를 나열합니다. dry_run이 false이면 실행 취소 1단계로 변경합니다. import_into는 Excel 통합 문서를 포함하여 파일 자체를 읽습니다
 Rear left corner of the line-up in mm, to the right	열 배치의 왼쪽 뒤 모서리(mm), 오른쪽 방향
 Rear left corner of the line-up in mm, towards the front	열 배치의 왼쪽 뒤 모서리(mm), 앞쪽 방향
 Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	가공 목록의 전선을 전선 가공 기계에 전달한 것으로 기록하여 다음 scope=new 목록에 새로운 것과 변경된 것만 포함되게 합니다
@@ -1571,6 +1575,7 @@ The classes may overlap (no collision)	클래스가 겹칠 수 있음(충돌 아
 The clocks run in the time zone of the longitude of the plot again	시계가 다시 부지 경도의 시간대로 갑니다
 The configuration (JSON)	구성(JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	기호 {}의 연결점({})이 부품 {}의 어떤 기능의 연결점과도 일치하지 않습니다({})
+The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	id, part_number, quantity 열과 위치 번호도 변경하려면 position 열이 있는 CSV 파일의 내용
 The content of the file (JSON)	파일의 내용(JSON)
 The copies would leave the page	복사본이 페이지 밖으로 나갑니다
 The counting step must be at least 1	번호 증가 단계는 1 이상이어야 합니다

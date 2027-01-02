@@ -122,6 +122,8 @@ Bend radius of tubes as a multiple of the diameter	Promień gięcia węży jako 
 Bend radius of wires as a multiple of the diameter	Promień gięcia przewodów jako wielokrotność średnicy
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Gięcia między odcinkami: kąt, e dla gięcia na płask, r<promień>, np. 90; -90 e; 45 r10
 Between page and column (default .)	Między stroną a kolumną (domyślnie .)
+Bill of materials to edit (CSV)	Zestawienie materiałów do edycji (CSV)
+Bill of materials to edit (Excel)	Zestawienie materiałów do edycji (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Wiąże symbol ekranu kabla z ekranem kabla: jego połączenia są połączeniami ekranu
 Black on white, as printed in black and white	Czarne na białym, jak w druku czarno-białym
 Bonding point	Punkt połączenia wyrównawczego
@@ -1247,6 +1249,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Umieszcza zawartość opcji projektu zachowaną bez strony (podaje ją check_project_data) na stronie, a zachowaną stronę za nią; zawartość nieaktywnej opcji pozostaje tam wyłączona
 Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	Umieszcza naraz kilka urządzeń schematu w szafie, w kolejności tags, każde obok poprzedniego: wzdłuż szyny, na której leży pierwsze, w przeciwnym razie na powierzchni. To, co stoi na drodze, jest pomijane, urządzenia już umieszczone są przenoszone, a te, dla których brak miejsca, pozostają bez zmian i są wymienione w left
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Umieszcza na suficie pomieszczenia najmniejsze regularne pole opraw danego artykułu, które osiąga wymagane natężenie oświetlenia (zob. estimate_luminaires), w miejsce wiszących tam opraw; podaje pole i umieszczone elementy
+Quantities of the bill of materials (.csv, .xlsx)	Ilości z zestawienia materiałów (.csv, .xlsx)
 Quantity (default 1)	Ilość (domyślnie 1)
 Quantity per end (default 1)	Ilość na koniec (domyślnie 1)
 R/X ratio of the supply impedance	Stosunek R/X impedancji sieci zasilającej
@@ -1255,6 +1258,7 @@ Rail id (action rail)	Identyfikator szyny (akcja rail)
 Rail id; the nearest rail on the face of the device by default	ID szyny; domyślnie najbliższa szyna na płaszczyźnie urządzenia
 Rated current of the supply in A (0: not limited)	Prąd znamionowy zasilania w A (0: bez ograniczenia)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Moc znamionowa transformatora zasilającego w kVA (0: brak, prądy zwarciowe są podane)
+Reads the edited table of the export bill_quantities_csv back: lists the quantities and position numbers it changes and the rows it cannot take with the reason; with dry_run false it makes the changes as one undo step. import_into reads the file itself, also as an Excel workbook	Wczytuje z powrotem edytowaną tabelę eksportu bill_quantities_csv: podaje ilości i numery pozycji, które zmienia, oraz wiersze, których nie można przejąć, z powodem; z dry_run false wprowadza zmiany w jednym kroku cofania. import_into czyta sam plik, także jako skoroszyt programu Excel
 Rear left corner of the line-up in mm, to the right	Tylny lewy narożnik szeregu szaf w mm, w prawo
 Rear left corner of the line-up in mm, towards the front	Tylny lewy narożnik szeregu szaf w mm, do przodu
 Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Odnotowuje przewody listy obróbki jako przekazane maszynie do przewodów, aby następna lista ze scope=new zawierała tylko nowe lub zmienione
@@ -1593,6 +1597,7 @@ The classes may overlap (no collision)	Klasy mogą się nakładać (brak kolizji
 The clocks run in the time zone of the longitude of the plot again	Zegary znów chodzą w strefie czasowej długości geograficznej działki
 The configuration (JSON)	Konfiguracja (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Punkty przyłączeniowe symbolu {} ({}) nie są punktami żadnej funkcji artykułu {} ({})
+The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Zawartość pliku CSV z kolumnami id, part_number, quantity oraz, aby zmienić także pozycje, position
 The content of the file (JSON)	Zawartość pliku (JSON)
 The copies would leave the page	Kopie wyszłyby poza stronę
 The counters this computer kept for the project, by client number	Liczniki, które ten komputer zachował dla projektu, według numeru klienta

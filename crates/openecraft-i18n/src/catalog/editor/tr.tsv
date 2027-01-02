@@ -2530,7 +2530,6 @@ Port B	Port B
 Portrait	Dikey
 Position X {} mm, Y {} mm	Konum X {} mm, Y {} mm
 Position in the parts list	Parça listesindeki konum
-Position number	Pozisyon numarası
 Position numbers	Pozisyon numaraları
 Position of the cursor	İmlecin konumu
 Position of the cursor from the base point	İmlecin temel noktaya göre konumu
@@ -2653,6 +2652,7 @@ Reading the reference drawing failed: {}	Referans çiziminin okunması başarıs
 Reading the reference drawings	Referans çizimleri okunuyor
 Reading {}	{} okunuyor
 Reads a new revision from another file and links that file	Başka bir dosyadan yeni bir revizyon okur ve bu dosyayı ilişkilendirir
+Reads the edited table and shows what it would change	Düzenlenen tabloyu okur ve neyi değiştireceğini gösterir
 Reads the linked file again: placement and the layers switched stay	İlişkilendirilmiş dosyayı yeniden okur: yerleşim ve değiştirilen katmanlar kalır
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Referans çizimlerinin ilişkilendirilmiş dosyalarını yeniden okur; yerleşim ve değiştirilen katmanlar kalır
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Bir yerin hava durumu yılını bir hava durumu dosyasından (EPW) okur: 8760 saatinin her birinin güneşi ve gökyüzü
@@ -3649,6 +3649,7 @@ The project's own title blocks and report schemes	Projenin kendi antetleri ve ra
 The properties of the open project; changing them locks the project data	Açık projenin özellikleri; bunları değiştirmek proje verilerini kilitler
 The properties of the selection in a window beside the page	Seçimin özellikleri sayfanın yanındaki bir pencerede
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Özellikler bu arada proje sunucusunda değiştirildi. Yeniden yükle bunları gösterir; girdikleriniz değiştirilir.
+The quantity of every device as a table to edit in a spreadsheet and import again	Bir elektronik tabloda düzenlenip yeniden içe aktarılacak tablo olarak her cihazın miktarı
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Ray veya montaj tabanı; aksesuarları kancalar, kelepçeler ve balasttır
 The recalculation keeps frozen routes as long as they are still possible	Yeniden hesaplama, mümkün olduğu sürece dondurulmuş güzergâhları korur
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Son oturumun kurtarma kopyası açılamadı; açık proje değişene kadar saklanır.

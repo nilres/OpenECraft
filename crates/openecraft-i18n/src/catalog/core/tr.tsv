@@ -1404,6 +1404,7 @@ No luminaires	Armatür yok
 No option content is kept without a page under the id {}	{} id değeriyle sayfasız saklanan seçenek içeriği yok
 No option {}	{} seçeneği yok
 No page or page item with id {}	{} kimlikli sayfa veya sayfa öğesi yok
+No part of a device has this ID: it was removed since the export, or the file is of another project	Hiçbir cihaz parçası bu ID'ye sahip değil: dışa aktarmadan sonra kaldırıldı veya dosya başka bir projeye ait
 No pin {} on plug {}	{1} fişinde {0} pini yok
 No plugs	Konnektör yok
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	Dosyanın hiçbir özelliği projedeki bir özelliğin adını taşımıyor: bu adda bir özellik tanımlayın veya map ile atayın
@@ -2384,6 +2385,7 @@ The board has no outline on the layer Edge.Cuts	Kartın Edge.Cuts katmanında d�
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Odasındaki yan yana panolar: L biçimli kat planı, iç duvar, kapı ve pencere, yerindeki pano dizisi, bir duvarda prizli bir ray, duvara monte acil durum aydınlatması ve tavan altında bir kablo tavası.
 The cable of {} needs at least {} cores	{} kablosu en az {} damar gerektirir
 The cards of the station of a CPU or bus coupler: rack, slot, linked tag, description and linked location of each	Bir CPU veya bus kuplörü istasyonunun kartları: her birinin rack'i, slotu, bağlantılı etiketi, açıklaması ve bağlantılı konumu
+The cell holds a formula without a value: {}	Hücre değeri olmayan bir formül içeriyor: {}
 The change would change what {} stands for in another element	Değişiklik, {} adının başka bir öğedeki anlamını değiştirir
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Seçilen denetim şeması artık projenin hiçbir standardında yok ve geçerli değil: başka birini seçin veya dosyasını geri yükleyin
 The codes set class by class for this project; a project template passes them on	Bu proje için sınıf sınıf belirlenen kodlar; bir proje şablonu bunları aktarır
@@ -2415,6 +2417,7 @@ The exception for Ø{} needs a drill, on a punching machine a round punch: T{} i
 The export lacks the linked file {}: it is not collected in the project	Dışa aktarmada bağlantılı {} dosyası eksik: projede toplanmamış
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Dışa aktarma profili {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Bir gözlemcinin gözleri tabandan en az 300 mm yukarıda ve tavanın {} mm altındadır
+The file has this ID more than once; the first row counts	Dosyada bu ID birden fazla kez var; ilk satır geçerlidir
 The file holds no symbols: export the symbol library itself in EPLAN	Dosyada sembol yok: EPLAN'da sembol kütüphanesinin kendisini dışa aktarın
 The file is damaged or not a project of Elektroplanung	Dosya bozuk veya bir Elektroplanung projesi değil
 The file is empty	Dosya boş
@@ -2558,6 +2561,10 @@ The revision is not approved	Revizyon onaylanmadı
 The revision is not in review	Revizyon incelemede değil
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Seçilen revizyon stili artık projenin hiçbir standardında yok ve geçerli değil: başka birini seçin veya dosyasını geri yükleyin
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Pano dizilimi ve pompalarıyla oda: panoların tavanlarındaki kablo rakorlarından beslenen pompa motorları, zeminde duran bir pompa ve tank, duvarda küresel vanalar ve bir manometre, ve duvardaki boru güzergâhı boyunca 3D olarak döşenen su devresinin DN25 boruları.
+The row has no ID	Satırda ID yok
+The row has no quantity	Satırda miktar yok
+The row is for the part {}, the project has {} there	Satır {} parçası için, projede orada {} var
+The rows of the part have different position numbers: {}	Parçanın satırlarında farklı pozisyon numaraları var: {}
 The scale must be greater than 0	Ölçek 0’dan büyük olmalıdır
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	[mill_lift] bölümü takımı {x} ve {y} öncesindeki bir satırda kaldırmalı, sonrasındaki bir satırda indirmelidir
 The section [{}] needs the placeholders {}	[{}] bölümü şu yer tutucuları gerektirir: {}
@@ -2619,6 +2626,7 @@ This is no file of a CNC machine	Bu bir CNC makinesi dosyası değil
 This is subproject {} of {}	Bu, {1} projesinin {0} alt projesidir
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Bu program tutma köprülerini keser: hâlâ sacda olan bir parça serbest kalır. Önce parçaları kırıp çıkarın veya sabitleyin
 This project is not a subproject	Bu proje bir alt proje değil
+This quantity is counted by the program: change what it counts	Bu miktarı program sayar: saydığı şeyi değiştirin
 Thousand circular mils	Bin dairesel mil
 Threads	Dişler
 Through hole	Geçiş deliği

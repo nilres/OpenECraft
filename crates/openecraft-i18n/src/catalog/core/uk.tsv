@@ -1399,6 +1399,7 @@ No luminaires	Немає світильників
 No option content is kept without a page under the id {}	Під id {} немає вмісту опцій, збереженого без сторінки
 No option {}	Немає опції {}
 No page or page item with id {}	Немає сторінки чи елемента сторінки з ідентифікатором {}
+No part of a device has this ID: it was removed since the export, or the file is of another project	Жоден виріб пристрою не має цього ID: його вилучено після експорту або файл належить до іншого проєкту
 No pin {} on plug {}	Немає контакту {} на штекері {}
 No plugs	Немає роз'ємів
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	Жодна властивість файлу не має назви властивості проєкту: визначте властивість із такою назвою або призначте їх через map
@@ -2374,6 +2375,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Слід вказат
 The board has no outline on the layer Edge.Cuts	Плата не має контуру на шарі Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Ряд шаф у своєму приміщенні: Г-подібний план, внутрішня стіна, двері та вікно, ряд шаф на своєму місці, рейка з розеткою на стіні, настінний аварійний світильник і кабельний лоток під стелею.
 The cable of {} needs at least {} cores	Кабелю {} потрібно щонайменше {} жил
+The cell holds a formula without a value: {}	Клітинка містить формулу без значення: {}
 The change would change what {} stands for in another element	Зміна змінила б значення {} в іншому елементі
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Вибраної схеми перевірки більше немає в жодному стандарті проєкту, і вона не діє: виберіть іншу або відновіть її файл
 The codes set class by class for this project; a project template passes them on	Коди, задані за класами для цього проєкту; шаблон проєкту передає їх далі
@@ -2405,6 +2407,7 @@ The exception for Ø{} needs a drill, on a punching machine a round punch: T{} i
 The export lacks the linked file {}: it is not collected in the project	В експорті немає пов'язаного файлу {}: його не зібрано в проєкті
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Профіль експорту {} походить зі стандарту {}: щоб змінити профіль проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Очі спостерігача розташовані щонайменше на 300 mm над підлогою та під стелею на {} mm
+The file has this ID more than once; the first row counts	Цей ID трапляється у файлі кілька разів; враховується перший рядок
 The file holds no symbols: export the symbol library itself in EPLAN	Файл не містить символів: експортуйте в EPLAN саму бібліотеку символів
 The file is damaged or not a project of Elektroplanung	Файл пошкоджено або це не проєкт Elektroplanung
 The file is empty	Файл порожній
@@ -2547,6 +2550,10 @@ The revision is not approved	Ревізію не погоджено
 The revision is not in review	Ревізія не на рецензуванні
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Вибраного стилю ревізій більше немає в жодному стандарті проєкту, і він не діє: виберіть інший або відновіть його файл
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Приміщення з рядом шаф і насосами: двигуни насосів, живлені через кабельні вводи в дахах шаф, насос і бак на підлозі, кульові крани та манометр на стіні, а також труби DN25 водяного контуру, прокладені в 3D уздовж траси трубопроводу на стіні.
+The row has no ID	У рядку немає ID
+The row has no quantity	У рядку немає кількості
+The row is for the part {}, the project has {} there	Рядок стосується виробу {}, а в проєкті там {}
+The rows of the part have different position numbers: {}	У рядках виробу вказано різні номери позицій: {}
 The scale must be greater than 0	Масштаб має бути більшим за 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Розділ [mill_lift] має підняти інструмент у рядку перед {x} і {y} та опустити його в рядку після них
 The section [{}] needs the placeholders {}	Розділу [{}] потрібні підстановки {}
@@ -2606,6 +2613,7 @@ This is no file of a CNC machine	Це не файл верстата з ЧПК
 This is subproject {} of {}	Це підпроєкт {} проєкту {}
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Ця програма зрізає утримувальні перемички: деталь, яка ще є в листі, відокремиться. Спочатку виламайте або закріпіть деталі
 This project is not a subproject	Цей проєкт не є підпроєктом
+This quantity is counted by the program: change what it counts	Цю кількість рахує програма: змініть те, що вона рахує
 Thousand circular mils	Тисяча кругових мілів
 Threads	Різьби
 Through hole	Наскрізний отвір

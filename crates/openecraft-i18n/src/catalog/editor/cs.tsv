@@ -2453,7 +2453,6 @@ Port B	Port B
 Portrait	Na výšku
 Position X {} mm, Y {} mm	Poloha X {} mm, Y {} mm
 Position in the parts list	Pozice v seznamu dílů
-Position number	Číslo pozice
 Position numbers	Čísla pozic
 Position of the cursor	Poloha kurzoru
 Position of the cursor from the base point	Poloha kurzoru od základního bodu
@@ -2572,6 +2571,7 @@ Reading the reference drawing failed: {}	Načtení referenčního výkresu selha
 Reading the reference drawings	Načítání referenčních výkresů
 Reading {}	Čtení {}
 Reads a new revision from another file and links that file	Načte novou revizi z jiného souboru a tento soubor propojí
+Reads the edited table and shows what it would change	Načte upravenou tabulku a ukáže, co by změnila
 Reads the linked file again: placement and the layers switched stay	Znovu načte propojený soubor: umístění a přepnuté vrstvy zůstanou
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Znovu načte propojené soubory referenčních výkresů; umístění a přepnuté vrstvy zůstanou
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Načte meteorologický rok místa ze souboru počasí (EPW): slunce a oblohu každé z jeho 8760 hodin
@@ -3531,6 +3531,7 @@ The project's own title blocks and report schemes	Vlastní rohová razítka a sc
 The properties of the open project; changing them locks the project data	Vlastnosti otevřeného projektu; jejich změna zamkne data projektu
 The properties of the selection in a window beside the page	Vlastnosti výběru v okně vedle stránky
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Vlastnosti byly mezitím na projektovém serveru změněny. Načíst znovu je zobrazí; vaše zadání budou nahrazena.
+The quantity of every device as a table to edit in a spreadsheet and import again	Množství každého přístroje jako tabulka k úpravě v tabulkovém procesoru a opětovnému importu
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Lišta nebo montážní podstavec; jeho příslušenstvím jsou háky, svorky a zátěž
 The recalculation keeps frozen routes as long as they are still possible	Přepočet zachová zmrazené trasy, dokud jsou možné
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Obnovovací kopii poslední relace nelze otevřít; zůstane zachována, dokud se otevřený projekt nezmění.

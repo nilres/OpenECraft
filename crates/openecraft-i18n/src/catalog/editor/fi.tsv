@@ -3484,7 +3484,6 @@ Port function	Liitännän toiminto
 Portrait	Pystysuunta
 Position X {} mm, Y {} mm	Sijainti X {} mm, Y {} mm
 Position in the parts list	Sijainti osaluettelossa
-Position number	Positionumero
 Position numbers	Positionumerot
 Position of the cursor	Kohdistimen sijainti
 Position of the cursor from the base point	Kohdistimen sijainti peruspisteestä
@@ -3679,6 +3678,7 @@ Reading {}	Luetaan {}
 Reads a file of another system, such as a device list, and shows what it would add and change in the open project before anything is imported	Lukee toisen järjestelmän tiedoston, kuten laiteluettelon, ja näyttää ennen tuontia, mitä se lisäisi ja muuttaisi avoimessa projektissa
 Reads a new revision from another file and links that file	Lukee uuden version toisesta tiedostosta ja linkittää sen tiedoston
 Reads every library file of the project folder and applies those another program changed, added or removed as one undo step; the editor also looks every 2 seconds, this check finds every change (desktop only)	Lukee projektikansion kaikki kirjastotiedostot ja ottaa toisen ohjelman muuttamat, lisäämät tai poistamat tiedostot käyttöön yhtenä kumoamisvaiheena; editori tarkistaa tilanteen myös 2 sekunnin välein, tämä tarkistus löytää kaikki muutokset (vain työpöytäversio)
+Reads the edited table and shows what it would change	Lukee muokatun taulukon ja näyttää, mitä se muuttaisi
 Reads the history of the project folder again	Lukee projektikansion historian uudelleen
 Reads the linked file again: placement and the layers switched stay	Lukee linkitetyn tiedoston uudelleen: sijoitus ja vaihdetut tasot säilyvät
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Lukee viitepiirustusten linkitetyt tiedostot uudelleen; sijoitus ja vaihdetut tasot säilyvät
@@ -5117,6 +5117,7 @@ The project's own title blocks and report schemes	Projektin omat nimiöt ja rapo
 The properties of the open project; changing them locks the project data	Avoimen projektin ominaisuudet; niiden muuttaminen lukitsee projektin tiedot
 The properties of the selection in a window beside the page	Valinnan ominaisuudet ikkunassa sivun vieressä
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Ominaisuuksia on sillä välin muutettu projektipalvelimella. Lataa uudelleen näyttää ne; syöttämäsi tiedot korvataan.
+The quantity of every device as a table to edit in a spreadsheet and import again	Jokaisen laitteen määrä taulukkona, jota voi muokata taulukkolaskennassa ja tuoda takaisin
 The quick fixes of all open messages of this kind in the project: one undo step	Kaikkien projektin tämänkaltaisten avointen viestien pikakorjaukset: yksi kumoamisaskel
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Kisko tai kiinnitysjalka; sen lisävarusteita ovat koukut, puristimet ja painolasti
 The recalculation keeps frozen routes as long as they are still possible	Uudelleenlaskenta säilyttää lukitut reitit niin kauan kuin ne ovat mahdollisia

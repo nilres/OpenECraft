@@ -2454,7 +2454,6 @@ Port B	Poort B
 Portrait	Staand
 Position X {} mm, Y {} mm	Positie X {} mm, Y {} mm
 Position in the parts list	Positie in de onderdelenlijst
-Position number	Positienummer
 Position numbers	Positienummers
 Position of the cursor	Positie van de cursor
 Position of the cursor from the base point	Positie van de cursor vanaf het basispunt
@@ -2573,6 +2572,7 @@ Reading the reference drawing failed: {}	Het inlezen van de referentietekening i
 Reading the reference drawings	Referentietekeningen worden ingelezen
 Reading {}	{} lezen
 Reads a new revision from another file and links that file	Leest een nieuwe revisie uit een ander bestand en koppelt dat bestand
+Reads the edited table and shows what it would change	Leest de bewerkte tabel en toont wat zij zou wijzigen
 Reads the linked file again: placement and the layers switched stay	Leest het gekoppelde bestand opnieuw in: plaatsing en geschakelde lagen blijven behouden
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Leest de gekoppelde bestanden van de referentietekeningen opnieuw in; plaatsing en geschakelde lagen blijven behouden
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Leest het weerjaar van een plaats uit een weerbestand (EPW): de zon en de hemel van elk van zijn 8760 uren
@@ -3535,6 +3535,7 @@ The project's own title blocks and report schemes	De eigen titelblokken en rappo
 The properties of the open project; changing them locks the project data	De eigenschappen van het geopende project; wijzigen vergrendelt de projectgegevens
 The properties of the selection in a window beside the page	De eigenschappen van de selectie in een venster naast de pagina
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	De eigenschappen zijn intussen op de projectserver gewijzigd. Opnieuw laden toont ze; je invoer wordt vervangen.
+The quantity of every device as a table to edit in a spreadsheet and import again	Het aantal van elk apparaat als tabel om in een spreadsheet te bewerken en weer te importeren
 The rail or mounting base; its accessories are the hooks, clamps and ballast	De rail of montagevoet; zijn toebehoren zijn de haken, klemmen en ballast
 The recalculation keeps frozen routes as long as they are still possible	De herberekening behoudt bevroren routes zolang deze nog mogelijk zijn
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	De herstelkopie van de laatste sessie kon niet worden geopend; deze blijft bewaard totdat het geopende project verandert.

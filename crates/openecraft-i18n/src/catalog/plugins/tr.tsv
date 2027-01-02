@@ -130,6 +130,8 @@ Bend radius of wires as a multiple of the diameter	Çapın katı olarak tellerin
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Segmentler arasındaki bükümler: açı, dik büküm için e, r<yarıçap>, ör. 90; -90 e; 45 r10
 Between column and row when row is shown (default: same as separator; empty string joins them, e.g. /3.4B)	Satır gösterildiğinde sütun ile satır arasında (varsayılan: ayırıcı ile aynı; boş bırakılırsa bitişik yazılır, örn. /3.4B)
 Between page and column (default .)	Sayfa ile sütun arasında (varsayılan .)
+Bill of materials to edit (CSV)	Düzenlenecek malzeme listesi (CSV)
+Bill of materials to edit (Excel)	Düzenlenecek malzeme listesi (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Kablo ekranı sembolünü bir kablonun ekranına bağlar: bağlantıları ekranın bağlantılarıdır
 Black on white, as printed in black and white	Siyah beyaz yazdırılmış gibi beyaz üzerine siyah
 Bonding point	Kuşaklama noktası
@@ -1307,6 +1309,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Proje seçeneklerinin sayfasız saklanan içeriğini (check_project_data belirtir) bir sayfaya, saklanan bir sayfayı da onun arkasına yerleştirir; etkin olmayan bir seçeneğin içeriği orada kapalı kalır
 Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	Şemanın birkaç cihazını tags sırasıyla bir kerede panoya yerleştirir, her birini öncekinin yanına: ilkinin bulunduğu ray boyunca, yoksa yüzeyin üzerine. Yolda duranlar atlanır, daha önce yerleştirilen cihazlar taşınır, yer bulamayanlar olduğu gibi kalır ve left içinde listelenir
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Bir parçanın istenen aydınlık şiddetine ulaşan en küçük düzenli armatür alanını (bkz. estimate_luminaires) bir odanın tavanına, orada asılı armatürlerin yerine yerleştirir; alanı ve yerleştirilen öğeleri verir
+Quantities of the bill of materials (.csv, .xlsx)	Malzeme listesinin miktarları (.csv, .xlsx)
 Quantity (default 1)	Miktar (varsayılan 1)
 Quantity per end (default 1)	Uç başına miktar (varsayılan 1)
 R/X ratio of the supply impedance	Besleme empedansının R/X oranı
@@ -1315,6 +1318,7 @@ Rail id (action rail)	Ray kimliği (rail eylemi)
 Rail id; the nearest rail on the face of the device by default	Ray kimliği; varsayılan olarak cihazın yüzeyindeki en yakın ray
 Rated current of the supply in A (0: not limited)	A cinsinden beslemenin anma akımı (0: sınırsız)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Beslemeyi sağlayan transformatörün kVA cinsinden anma gücü (0: yok, kısa devre akımları verilmiştir)
+Reads the edited table of the export bill_quantities_csv back: lists the quantities and position numbers it changes and the rows it cannot take with the reason; with dry_run false it makes the changes as one undo step. import_into reads the file itself, also as an Excel workbook	bill_quantities_csv dışa aktarımının düzenlenen tablosunu geri okur: değiştirdiği miktarları ve pozisyon numaralarını, alınamayan satırları da nedeniyle listeler; dry_run false ile değişiklikleri tek bir geri alma adımında yapar. import_into dosyanın kendisini okur, Excel çalışma kitabı olarak da
 Rear left corner of the line-up in mm, to the right	Pano dizisinin mm cinsinden arka sol köşesi, sağa doğru
 Rear left corner of the line-up in mm, towards the front	Pano dizisinin mm cinsinden arka sol köşesi, öne doğru
 Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Bir işleme listesinin tellerini tel makinesine verilmiş olarak kaydeder, böylece scope=new içeren sonraki liste yalnızca yeni veya değişmiş olanı içerir
@@ -1667,6 +1671,7 @@ The classes may overlap (no collision)	Sınıflar üst üste binebilir (çakış
 The clocks run in the time zone of the longitude of the plot again	Saatler yeniden arsanın boylamının saat diliminde işler
 The configuration (JSON)	Yapılandırma (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	{} sembolünün bağlantı noktaları ({}), {} parçasının hiçbir işlevinin bağlantı noktaları değil ({})
+The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	id, part_number, quantity ve pozisyonları da değiştirmek için position sütunlarını içeren CSV dosyasının içeriği
 The content of the file (JSON)	Dosyanın içeriği (JSON)
 The copies would leave the page	Kopyalar sayfanın dışına çıkar
 The counters this computer kept for the project, by client number	Bu bilgisayarın proje için tuttuğu sayaçlar, istemci numarasına göre

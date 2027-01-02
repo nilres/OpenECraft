@@ -122,6 +122,8 @@ Bend radius of tubes as a multiple of the diameter	Buigradius van slangen als ve
 Bend radius of wires as a multiple of the diameter	Buigradius van draden als veelvoud van de diameter
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Buigingen tussen de segmenten: hoek, e voor op kant, r<radius>, bijv. 90; -90 e; 45 r10
 Between page and column (default .)	Tussen pagina en kolom (standaard .)
+Bill of materials to edit (CSV)	Stuklijst om te bewerken (CSV)
+Bill of materials to edit (Excel)	Stuklijst om te bewerken (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Koppelt een symbool kabelafscherming aan een afscherming van een kabel: de verbindingen zijn die van de afscherming
 Black on white, as printed in black and white	Zwart op wit, zoals zwart-wit afgedrukt
 Bonding point	Aansluitpunt van de potentiaalvereffening
@@ -1246,6 +1248,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Zet inhoud van projectopties die zonder pagina is bewaard (check_project_data noemt die) op een pagina, een bewaarde pagina erachter; inhoud van een inactieve optie blijft daar uitgeschakeld
 Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	Plaatst meerdere apparaten van het schema in één keer in een kast, in de volgorde van tags, elk naast het vorige: langs de rail waarop het eerste ligt, anders op het vlak. Wat in de weg staat wordt overgeslagen, al geplaatste apparaten verhuizen, en die zonder plaats blijven zoals ze zijn en staan in left
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Zet het kleinste regelmatige veld armaturen van een artikel dat de gevraagde verlichtingssterkte haalt (zie estimate_luminaires) op het plafond van een ruimte, in plaats van de armaturen die daar hangen; geeft het veld en de geplaatste posities
+Quantities of the bill of materials (.csv, .xlsx)	Aantallen van de stuklijst (.csv, .xlsx)
 Quantity (default 1)	Aantal (standaard 1)
 Quantity per end (default 1)	Aantal per einde (standaard 1)
 R/X ratio of the supply impedance	R/X-verhouding van de netimpedantie
@@ -1254,6 +1257,7 @@ Rail id (action rail)	Rail-id (actie rail)
 Rail id; the nearest rail on the face of the device by default	ID van de rail; standaard de dichtstbijzijnde rail op het vlak van het apparaat
 Rated current of the supply in A (0: not limited)	Nominale stroom van de voeding in A (0: onbeperkt)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Nominaal vermogen van de voedende transformator in kVA (0: geen, de kortsluitstromen zijn opgegeven)
+Reads the edited table of the export bill_quantities_csv back: lists the quantities and position numbers it changes and the rows it cannot take with the reason; with dry_run false it makes the changes as one undo step. import_into reads the file itself, also as an Excel workbook	Leest de bewerkte tabel van de export bill_quantities_csv terug: toont de aantallen en positienummers die zij wijzigt en de rijen die niet kunnen worden overgenomen, met de reden; met dry_run false worden de wijzigingen in één ongedaanmaakstap uitgevoerd. import_into leest het bestand zelf, ook als Excel-werkmap
 Rear left corner of the line-up in mm, to the right	Linkerachterhoek van de kastrij in mm, naar rechts
 Rear left corner of the line-up in mm, towards the front	Linkerachterhoek van de kastrij in mm, naar voren
 Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Legt de draden van een bewerkingslijst vast als aan de draadmachine gegeven, zodat de volgende lijst met scope=new alleen het nieuwe of gewijzigde bevat
@@ -1592,6 +1596,7 @@ The classes may overlap (no collision)	De klassen mogen overlappen (geen botsing
 The clocks run in the time zone of the longitude of the plot again	De klokken lopen weer in de tijdzone van de lengtegraad van het perceel
 The configuration (JSON)	De configuratie (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	De aansluitpunten van symbool {} ({}) zijn niet die van een functie van artikel {} ({})
+The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	De inhoud van het CSV-bestand met de kolommen id, part_number, quantity en, om ook die te wijzigen, position
 The content of the file (JSON)	De inhoud van het bestand (JSON)
 The copies would leave the page	De kopieën zouden buiten de pagina komen
 The counters this computer kept for the project, by client number	De tellers die deze computer voor het project bijhield, per clientnummer

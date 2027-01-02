@@ -2455,7 +2455,6 @@ Port B	Port B
 Portrait	Pionowo
 Position X {} mm, Y {} mm	Pozycja X {} mm, Y {} mm
 Position in the parts list	Pozycja w wykazie części
-Position number	Numer pozycji
 Position numbers	Numery pozycji
 Position of the cursor	Położenie kursora
 Position of the cursor from the base point	Pozycja kursora od punktu bazowego
@@ -2574,6 +2573,7 @@ Reading the reference drawing failed: {}	Wczytanie rysunku referencyjnego nie po
 Reading the reference drawings	Wczytywanie rysunków referencyjnych
 Reading {}	Odczyt {}
 Reads a new revision from another file and links that file	Wczytuje nową wersję z innego pliku i łączy ten plik
+Reads the edited table and shows what it would change	Wczytuje edytowaną tabelę i pokazuje, co by zmieniła
 Reads the linked file again: placement and the layers switched stay	Wczytuje powiązany plik ponownie: położenie i przełączone warstwy pozostają
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Wczytuje ponownie powiązane pliki rysunków referencyjnych; położenie i przełączone warstwy pozostają
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Odczytuje rok pogodowy miejsca z pliku pogodowego (EPW): słońce i niebo każdej z jego 8760 godzin
@@ -3536,6 +3536,7 @@ The project's own title blocks and report schemes	Własne tabliczki rysunkowe i 
 The properties of the open project; changing them locks the project data	Właściwości otwartego projektu; ich zmiana blokuje dane projektu
 The properties of the selection in a window beside the page	Właściwości zaznaczenia w oknie obok strony
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	W międzyczasie właściwości zostały zmienione na serwerze projektów. Wczytaj ponownie pokazuje je; Twoje wpisy zostaną zastąpione.
+The quantity of every device as a table to edit in a spreadsheet and import again	Ilość dla każdego urządzenia jako tabela do edycji w arkuszu kalkulacyjnym i ponownego importu
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Szyna lub podstawa montażowa; jej akcesoria to haki, zaciski i balast
 The recalculation keeps frozen routes as long as they are still possible	Ponowne obliczanie zachowuje zamrożone trasy, dopóki są one możliwe
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Nie można otworzyć kopii odzyskiwania z ostatniej sesji; jest zachowana, dopóki otwarty projekt się nie zmieni.

@@ -252,6 +252,8 @@ Bend radius of wires as a multiple of the diameter	Johtojen taivutussäde halkai
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Taivutukset osuuksien välillä: kulma, e syrjälleen, r<säde>, esim. 90; -90 e; 45 r10
 Between column and row when row is shown (default: same as separator; empty string joins them, e.g. /3.4B)	Sarakkeen ja rivin välissä, kun rivi näytetään (oletus: sama kuin erotin; tyhjä merkkijono yhdistää ne, esim. /3.4B)
 Between page and column (default .)	Sivun ja sarakkeen välissä (oletus .)
+Bill of materials to edit (CSV)	Muokattava osaluettelo (CSV)
+Bill of materials to edit (Excel)	Muokattava osaluettelo (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Sitoo kaapelin suojan symbolin kaapelin suojaan: sen liitännät ovat suojan liitäntöjä
 Black on white, as printed in black and white	Mustaa valkoisella, kuten mustavalkoisena tulostettuna
 Bold letters	Lihavoidut kirjaimet
@@ -2115,7 +2117,6 @@ Part of the key or name	Osa avaimesta tai nimestä
 Part of the key, name or description	Osa avaimesta, nimestä tai kuvauksesta
 Part of the picture the rooms are found in: its top left and bottom right corner in pixels; no points for all of it	Kuvan osa, josta huoneet tunnistetaan: sen vasen yläkulma ja oikea alakulma pikseleinä; ilman pisteitä koko kuva
 Part of the rod (empty: the one of its material and diameter)	Tangon osa (tyhjä: sen materiaalin ja halkaisijan mukainen)
-Part quantity exceeds the supported range	Osamäärä ylittää tuetun alueen
 Part {} has no drilling pattern {}	Osalla {} ei ole porauskaaviota {}
 Part {} has no function with a symbol	Osalla {} ei ole symbolillista toimintoa
 Part {} has no function {}	Osalla {} ei ole toimintoa {}
@@ -2302,6 +2303,7 @@ Puts several devices of the schematic into an enclosure in one go, in the order 
 Puts the built-in layout of a cover sheet on the page as texts and a box to edit, move or delete like any other (their values special texts that follow the project) and switches the built-in layout off (page property page.cover_layout)	Lisää kansilehden sisäänrakennetun asettelun sivulle teksteinä ja kehyksenä, joita voi muokata, siirtää ja poistaa kuten muitakin (niiden arvot projektia seuraavina erikoisteksteinä), ja kytkee sisäänrakennetun asettelun pois päältä (sivun ominaisuus page.cover_layout)
 Puts the display languages of a text on one line with this text between them, e.g. \" / \"; empty: one below the other	Asettaa tekstin näyttökielet samalle riville tämä teksti välissään, esim. \" / \"; tyhjä: allekkain
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Sijoittaa tilan katolle osan pienimmän säännöllisen valaisinkentän, joka saavuttaa vaaditun valaistusvoimakkuuden (katso estimate_luminaires), siellä roikkuvien valaisimien tilalle; antaa kentän ja sijoitetut nimikkeet
+Quantities of the bill of materials (.csv, .xlsx)	Osaluettelon määrät (.csv, .xlsx)
 Quantity (default 1)	Määrä (oletus 1)
 Quantity per end (default 1)	Määrä päätä kohden (oletus 1)
 R/X ratio of the supply impedance	Syöttöimpedanssin R/X-suhde
@@ -2317,6 +2319,7 @@ Rated peak withstand current Ipk in kA	Nimellinen sysäysoikosulkuvirran kestoky
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Syöttävän muuntajan mitoitusteho kVA (0: ei muuntajaa, oikosulkuvirrat on annettu)
 Rated short-time withstand current Icw in kA	Nimellinen lyhytaikainen oikosulkuvirran kestokyky Icw (kA)
 Ratings of the assemblies (IEC 61439: the line-ups of the panel layout) verified against the mains: rated current with the incoming and outgoing circuits and the rated diversity factor, short-circuit ratings against the currents at the incoming terminals; optionally changes the ratings of one	Keskusyhdistelmien mitoitusarvot (IEC 61439: keskusasettelun rivitykset) tarkistettuna verkkoa vasten: nimellisvirta syöttö- ja lähtöpiireineen sekä nimellinen samanaikaisuuskerroin, oikosulkukestoisuus syöttöliittimien virtoja vasten; muuttaa valinnaisesti yhden kokoonpanon mitoitusarvoja
+Reads the edited table of the export bill_quantities_csv back: lists the quantities and position numbers it changes and the rows it cannot take with the reason; with dry_run false it makes the changes as one undo step. import_into reads the file itself, also as an Excel workbook	Lukee viennin bill_quantities_csv muokatun taulukon takaisin: luettelee määrät ja positionumerot, jotka se muuttaa, sekä rivit, joita ei voi ottaa, syineen; kun dry_run on false, muutokset tehdään yhtenä kumoamisvaiheena. import_into lukee itse tiedoston, myös Excel-työkirjana
 Reads the library files of the project folder that another program changed, added or removed (a text editor, a copy, a pull) back into the project as one undo step library_files; every file is read and compared by its hash. The answer lists the items applied as <kind>:<key> and a message for every file not applied (no library item of its folder, or one the project cannot read), which stays in the folder as it is	Lukee projektikansion kirjastotiedostot, joita jokin toinen ohjelma muutti, lisäsi tai poisti (tekstieditori, kopiointi, pull), takaisin projektiin yhtenä kumoamisvaiheena library_files; jokainen tiedosto luetaan ja verrataan tiivisteen perusteella. Vastaus luettelee sovelletut kohteet muodossa <kind>:<key> sekä ilmoituksen jokaisesta soveltamattomasta tiedostosta (ei kansionsa kirjastokohde tai tiedosto, jota projekti ei voi lukea), joka jää kansioon sellaisenaan
 Reads the symbol definitions of an EPLAN project export (PXF) into the project symbol library, so that window macros get their connection points; a definition of the same key is replaced	Lukee EPLAN-projektiviennin (PXF) symbolimääritykset projektin symbolikirjastoon, jotta ikkunamakrot saavat liitäntäpisteensä; samalla avaimella oleva määritys korvataan
 Rear left corner in the floor plan of the building, x in mm	Takavasen kulma rakennuksen pohjapiirroksessa, x millimetreinä
@@ -2915,6 +2918,7 @@ The configuration (JSON)	Konfiguraatio (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Symbolin {} liitäntäpisteet ({}) eivät ole osan {} minkään toiminnon liitäntäpisteet ({})
 The constraint needs a second item	Rajoite tarvitsee toisen kohteen
 The contact image cannot be turned	Kosketinpeiliä ei voi kääntää
+The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	CSV-tiedoston sisältö, jossa on sarakkeet id, part_number, quantity ja, jos myös positioita muutetaan, position
 The content of the file (JSON)	Tiedoston sisältö (JSON)
 The copies would leave the page	Kopiot joutuisivat sivun ulkopuolelle
 The core is a spare	Johdin on varajohdin
@@ -3466,7 +3470,6 @@ Y position in mm (downwards)	Y-sijainti millimetreinä (alaspäin)
 Y position of the first point in mm (downwards)	Ensimmäisen pisteen Y-sijainti millimetreinä (alaspäin)
 Y position of the top left corner in mm (downwards)	Vasemman yläkulman Y-sijainti millimetreinä (alaspäin)
 Z of the point in mm from the rear wall of the enclosure; on a face: how far it is lifted off it (0 if missing)	Pisteen Z-koordinaatti mm:nä kotelon takaseinästä; pinnalla: kuinka kauas siitä se on nostettu (0, jos puuttuu)
-Zero quantity requires total counting mode	Nollamäärä vaatii kokonaismäärän laskentatavan
 Zero-based PLC channel index	Nollapohjainen PLC-kanavaindeksi
 Zero-based connection point index	Nollapohjainen liitäntäpisteindeksi
 \"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\" ei ole kulma: kaksi lukua ja pilkku, esim. 60,40

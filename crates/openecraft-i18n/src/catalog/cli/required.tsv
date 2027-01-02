@@ -301,7 +301,6 @@ Nothing was written: {} already has other files with the names of the skill, or 
 Number of hits to skip	Anzahl zu überspringender Treffer	Nombre de résultats à ignorer	Número de resultados que se omiten
 Only list the files (default: true)	Die Dateien nur auflisten (Vorgabe: true)	Lister seulement les fichiers (par défaut : true)	Solo listar los archivos (predeterminado: true)
 Only list the new values, change nothing	Nur die neuen Werte auflisten, nichts ändern	Seulement lister les nouvelles valeurs, ne rien modifier	Solo listar los valores nuevos, no cambiar nada
-Only list what the import would change (default: true)	Nur auflisten, was der Import ändern würde (Standard: true)	Lister seulement ce que l'import modifierait (par défaut : true)	Solo listar lo que cambiaría la importación (por defecto: true)
 Only list what would go (default true); false removes it	Nur auflisten, was entfernt würde (Standard true); false entfernt es	Lister seulement ce qui partirait (true par défaut) ; false le supprime	Solo listar lo que se eliminaría (true por defecto); false lo elimina
 Only lists the conflicts, changes nothing	Listet nur die Konflikte, ändert nichts	Liste seulement les conflits, ne modifie rien	Solo lista los conflictos, no cambia nada
 Only show the changes, write nothing	Nur die Änderungen zeigen, nichts schreiben	Afficher seulement les modifications, ne rien écrire	Solo mostrar los cambios, no escribir nada

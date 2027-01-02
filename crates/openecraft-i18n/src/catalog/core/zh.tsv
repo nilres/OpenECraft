@@ -1321,6 +1321,7 @@ No luminaires	无灯具
 No option content is kept without a page under the id {}	id {} 下没有不带页而保留的选项内容
 No option {}	选项 {} 不存在
 No page or page item with id {}	不存在 ID 为 {} 的页或页元素
+No part of a device has this ID: it was removed since the export, or the file is of another project	没有设备的部件具有此 ID：它在导出后已被删除，或者文件属于另一个项目
 No pin {} on plug {}	插头 {1} 上不存在引脚 {0}
 No plugs	没有插头
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	文件中没有任何属性与项目的属性同名：请定义一个同名属性，或用 map 分配
@@ -2266,6 +2267,7 @@ The archive was written by a newer version (archive version {})	该归档由更�
 The assembly manufacturer must be named (IEC 61439-1, 6.1)	必须指明成套设备制造商 (IEC 61439-1, 6.1)
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	并柜后的控制柜在其房间中：L 形平面图、内墙、门和窗、放置到位的并柜、墙上带插座的导轨、墙装应急灯以及顶部下方的电缆桥架。
 The cable of {} needs at least {} cores	{} 的电缆至少需要 {} 芯
+The cell holds a formula without a value: {}	单元格包含没有值的公式：{}
 The change would change what {} stands for in another element	此更改会改变 {} 在另一个元素中的含义
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	所选检查方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The codes set class by class for this project; a project template passes them on	为本项目逐类设定的代码；项目模板会将其传递下去
@@ -2291,6 +2293,7 @@ The exception for Ø{} needs a drill, on a punching machine a round punch: T{} i
 The export lacks the linked file {}: it is not collected in the project	导出中缺少链接的文件 {}：它未收集到项目中
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	导出配置 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	观察者的眼睛至少距地面 300 mm，且位于天花板下方 {} mm 处
+The file has this ID more than once; the first row counts	文件中多次出现此 ID；以第一行为准
 The file holds no symbols: export the symbol library itself in EPLAN	文件中没有符号：请在 EPLAN 中导出符号库本身
 The file is damaged or not a project of Elektroplanung	文件已损坏或不是 Elektroplanung 项目
 The file is empty	文件为空
@@ -2422,6 +2425,10 @@ The revision is not approved	该修订未获批准
 The revision is not in review	该修订不在审阅中
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	所选修订样式已不在项目的任何标准中，不再适用：请选择其他样式或恢复其文件
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	并柜排列所在的房间及其泵：泵电机经柜顶的电缆密封接头供电，泵和储罐落地放置，球阀和压力表装在墙上，水回路的 DN25 管道沿墙面管道走线进行 3D 布线。
+The row has no ID	该行没有 ID
+The row has no quantity	该行没有数量
+The row is for the part {}, the project has {} there	该行对应部件 {}，而项目中该处为 {}
+The rows of the part have different position numbers: {}	该部件的各行具有不同的位置编号：{}
 The scale must be greater than 0	比例必须大于 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	段 [mill_lift] 必须在 {x} 和 {y} 之前的一行抬起刀具，并在其后的一行放下刀具
 The section [{}] needs the placeholders {}	段 [{}] 需要占位符 {}
@@ -2477,6 +2484,7 @@ This is no file of a CNC machine	这不是 CNC 机器的文件
 This is subproject {} of {}	这是 {1} 的子项目 {0}
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	此程序切除连接点：仍在板材中的工件会脱落。请先取出或固定工件
 This project is not a subproject	此项目不是子项目
+This quantity is counted by the program: change what it counts	此数量由程序计算：请更改被计算的内容
 Threads	螺纹
 Through hole	通孔
 Through hole with nut	带螺母的通孔

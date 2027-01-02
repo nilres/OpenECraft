@@ -118,6 +118,8 @@ Bend radius of tubes as a multiple of the diameter	管子弯曲半径，为直�
 Bend radius of wires as a multiple of the diameter	导线弯曲半径，为直径的倍数
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	段之间的折弯：角度，e 表示立弯，r<半径>，例如 90; -90 e; 45 r10
 Between page and column (default .)	页与列之间（默认 .）
+Bill of materials to edit (CSV)	可编辑的物料清单 (CSV)
+Bill of materials to edit (Excel)	可编辑的物料清单 (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	将电缆屏蔽符号关联到电缆的屏蔽: 其连接即为屏蔽的连接
 Black on white, as printed in black and white	白底黑色，如黑白打印
 Bonding point	联结点
@@ -1228,6 +1230,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	将不带页而保留的项目选项内容（由 check_project_data 指出）放到某一页上，保留的页放在其后；未激活选项的内容在那里仍保持关闭
 Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	按 tags 的顺序一次将原理图的多个设备放入机柜，每个位于前一个旁边：沿第一个设备所在的导轨，否则在面上。途中被占用的位置会被跳过，已放置的设备会移动，放不下的设备保持原样并列在 left 中
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	在房间天花板上放置某部件达到所要求照度的最小规则灯具阵列（见 estimate_luminaires），取代原来悬挂在那里的灯具；给出该阵列和所放置的项目
+Quantities of the bill of materials (.csv, .xlsx)	物料清单的数量 (.csv, .xlsx)
 Quantity (default 1)	数量（默认 1）
 Quantity per end (default 1)	每端数量（默认 1）
 R/X ratio of the supply impedance	电源阻抗的 R/X 比
@@ -1236,6 +1239,7 @@ Rail id (action rail)	导轨 ID（操作 rail）
 Rail id; the nearest rail on the face of the device by default	导轨 ID；默认为设备所在面上最近的导轨
 Rated current of the supply in A (0: not limited)	电源进线的额定电流 (A)（0：不限）
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	供电变压器的额定功率，单位 kVA（0：无，短路电流已给定）
+Reads the edited table of the export bill_quantities_csv back: lists the quantities and position numbers it changes and the rows it cannot take with the reason; with dry_run false it makes the changes as one undo step. import_into reads the file itself, also as an Excel workbook	读回导出 bill_quantities_csv 的已编辑表格：列出它更改的数量和位置编号，以及无法采用的行及其原因；dry_run 为 false 时以一个撤销步骤进行更改。import_into 读取文件本身，也可以是 Excel 工作簿
 Rear left corner of the line-up in mm, to the right	柜排左后角，单位 mm，向右
 Rear left corner of the line-up in mm, towards the front	柜排左后角，单位 mm，向前
 Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	将加工列表中的导线记录为已交给导线加工机，使下一个 scope=new 的列表只包含新增或更改的内容
@@ -1571,6 +1575,7 @@ The classes may overlap (no collision)	这些类别允许重叠（无碰撞）
 The clocks run in the time zone of the longitude of the plot again	时钟再次按场地经度所在的时区运行
 The configuration (JSON)	配置 (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	符号 {} 的连接点（{}）与部件 {} 的任何功能的连接点都不相同（{}）
+The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	CSV 文件的内容，包含列 id、part_number、quantity，如需同时更改位置编号，还包含 position
 The content of the file (JSON)	文件的内容 (JSON)
 The copies would leave the page	副本将移出页面
 The counting step must be at least 1	计数步长必须至少为 1

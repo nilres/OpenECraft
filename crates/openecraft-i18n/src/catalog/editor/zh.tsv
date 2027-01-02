@@ -2379,7 +2379,6 @@ Port B	端口 B
 Portrait	纵向
 Position X {} mm, Y {} mm	位置 X {} mm，Y {} mm
 Position in the parts list	在部件清单中的位置
-Position number	位置编号
 Position numbers	位置编号
 Position of the cursor	光标位置
 Position of the cursor from the base point	光标相对基点的位置
@@ -2491,6 +2490,7 @@ Reading the folder…	正在读取文件夹…
 Reading the reference drawing failed: {}	读取参考图纸失败：{}
 Reading the reference drawings	正在读取参考图纸
 Reads a new revision from another file and links that file	从另一个文件读取新版本并关联该文件
+Reads the edited table and shows what it would change	读取已编辑的表格并显示它将更改的内容
 Reads the linked file again: placement and the layers switched stay	重新读取关联文件：放置和已切换的图层保持不变
 Reads the linked files of the reference drawings again; placement and the layers switched stay	重新读取参考图纸的关联文件；放置和已切换的图层保持不变
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	从气象文件 (EPW) 读取某地一年的气象：其 8760 小时中每小时的太阳和天空
@@ -3417,6 +3417,7 @@ The project's own title blocks and report schemes	项目自己的标题栏和报
 The properties of the open project; changing them locks the project data	打开的项目的属性；更改它们会锁定项目数据
 The properties of the selection in a window beside the page	在页面旁的窗口中显示所选内容的属性
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	属性已在项目服务器上被更改。重新加载会显示它们；您输入的内容将被替换。
+The quantity of every device as a table to edit in a spreadsheet and import again	将每个设备的数量导出为表格，可在电子表格中编辑并重新导入
 The rail or mounting base; its accessories are the hooks, clamps and ballast	导轨或安装底座；其附件为挂钩、压块和压载
 The recalculation keeps frozen routes as long as they are still possible	只要仍然可行，重新计算会保留冻结的布线
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	无法打开上次会话的恢复副本；在打开的项目更改之前会保留它。

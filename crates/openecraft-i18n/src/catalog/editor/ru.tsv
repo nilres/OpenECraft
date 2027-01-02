@@ -2452,7 +2452,6 @@ Port B	Порт B
 Portrait	Книжная
 Position X {} mm, Y {} mm	Положение X {} мм, Y {} мм
 Position in the parts list	Позиция в перечне элементов
-Position number	Номер позиции
 Position numbers	Номера позиций
 Position of the cursor	Положение курсора
 Position of the cursor from the base point	Положение курсора от базовой точки
@@ -2571,6 +2570,7 @@ Reading the reference drawing failed: {}	Не удалось прочитать 
 Reading the reference drawings	Чтение опорных чертежей
 Reading {}	Чтение {}
 Reads a new revision from another file and links that file	Читает новую ревизию из другого файла и связывает этот файл
+Reads the edited table and shows what it would change	Считывает изменённую таблицу и показывает, что она изменит
 Reads the linked file again: placement and the layers switched stay	Заново читает связанный файл: размещение и переключённые слои сохраняются
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Заново читает связанные файлы опорных чертежей; размещение и переключённые слои сохраняются
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Читает год погоды места из файла погоды (EPW): солнце и небо каждого из его 8760 часов
@@ -3530,6 +3530,7 @@ The project's own title blocks and report schemes	Собственные осн�
 The properties of the open project; changing them locks the project data	Свойства открытого проекта; их изменение блокирует данные проекта
 The properties of the selection in a window beside the page	Свойства выделенного в окне рядом с листом
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Тем временем свойства были изменены на сервере проектов. Перезагрузка покажет их; введённое вами будет заменено.
+The quantity of every device as a table to edit in a spreadsheet and import again	Количество для каждого устройства в виде таблицы для изменения в электронной таблице и повторного импорта
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Рейка или монтажное основание; его принадлежности — крюки, зажимы и балласт
 The recalculation keeps frozen routes as long as they are still possible	При пересчёте зафиксированные трассы сохраняются, пока это возможно
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Не удалось открыть копию восстановления последнего сеанса; она сохраняется, пока открытый проект не изменится.

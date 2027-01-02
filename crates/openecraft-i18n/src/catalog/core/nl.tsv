@@ -1403,6 +1403,7 @@ No luminaires	Geen armaturen
 No option content is kept without a page under the id {}	Onder id {} is geen optie-inhoud zonder pagina bewaard
 No option {}	Geen optie {}
 No page or page item with id {}	Geen pagina of pagina-element met de ID {}
+No part of a device has this ID: it was removed since the export, or the file is of another project	Geen artikel van een apparaat heeft deze ID: het is sinds de export verwijderd of het bestand hoort bij een ander project
 No pin {} on plug {}	Geen pin {} op stekker {}
 No plugs	Geen connectoren
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	Geen eigenschap van het bestand heeft de naam van een eigenschap van het project: definieer er een met die naam of wijs ze toe met map
@@ -2383,6 +2384,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	De fabrikant van de v
 The board has no outline on the layer Edge.Cuts	De printplaat heeft geen contour op de laag Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	De kastenrij in haar ruimte: L-vormige plattegrond, binnenwand, deur en raam, de kastenrij op haar plaats, een montagerail met een wandcontactdoos, een op de wand gemonteerde noodverlichting en een kabelgoot onder het plafond.
 The cable of {} needs at least {} cores	De kabel van {} heeft minstens {} aders nodig
+The cell holds a formula without a value: {}	De cel bevat een formule zonder waarde: {}
 The change gives object {} on page {} a value that is not a finite number	De wijziging geeft object {} op pagina {} een waarde die geen eindig getal is
 The change gives page {} a value that is not a finite number	De wijziging geeft pagina {} een waarde die geen eindig getal is
 The change gives {} a value that is not a finite number	De wijziging geeft {} een waarde die geen eindig getal is
@@ -2417,6 +2419,7 @@ The exception for Ø{} needs a drill, on a punching machine a round punch: T{} i
 The export lacks the linked file {}: it is not collected in the project	In de export ontbreekt het gekoppelde bestand {}: het is niet in het project verzameld
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het exportprofiel {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	De ogen van een waarnemer zijn minstens 300 mm boven de vloer en onder het plafond op {} mm
+The file has this ID more than once; the first row counts	Het bestand bevat deze ID meer dan eens; de eerste rij telt
 The file holds no symbols: export the symbol library itself in EPLAN	Het bestand bevat geen symbolen: exporteer in EPLAN de symboolbibliotheek zelf
 The file is damaged or not a project of Elektroplanung	Het bestand is beschadigd of geen project van Elektroplanung
 The file is empty	Het bestand is leeg
@@ -2559,6 +2562,10 @@ The revision is not approved	De revisie is niet goedgekeurd
 The revision is not in review	De revisie is niet in review
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	De gekozen revisiestijl staat in geen enkele norm van het project meer en geldt niet: kies een andere of herstel het bestand
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	De ruimte van de koppeling met de pompen: pompmotoren gevoed via kabelwartels in de daken van de kasten, een pomp en een tank op de vloer, kogelkranen en een manometer aan de wand, en de DN25-leidingen van het watercircuit in 3D gelegd langs een leidingtracé aan de wand.
+The row has no ID	De rij heeft geen ID
+The row has no quantity	De rij heeft geen aantal
+The row is for the part {}, the project has {} there	De rij is voor het artikel {}, het project heeft daar {}
+The rows of the part have different position numbers: {}	De rijen van het artikel hebben verschillende positienummers: {}
 The scale must be greater than 0	De schaal moet groter zijn dan 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	De sectie [mill_lift] moet het gereedschap in een regel vóór {x} en {y} optillen en in een regel erna laten zakken
 The section [{}] needs the placeholders {}	De sectie [{}] heeft de plaatsaanduidingen {} nodig
@@ -2618,6 +2625,7 @@ This is no file of a CNC machine	Dit is geen bestand van een CNC-machine
 This is subproject {} of {}	Dit is deelproject {} van {}
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Dit programma snijdt de bevestigingsbruggen: een stuk dat nog in de plaat zit, komt los. Breek de stukken eerst uit of houd ze vast
 This project is not a subproject	Dit project is geen deelproject
+This quantity is counted by the program: change what it counts	Dit aantal telt het programma: wijzig wat het telt
 Thousand circular mils	Duizend circular mils
 Threads	Schroefdraden
 Through hole	Doorgaand gat

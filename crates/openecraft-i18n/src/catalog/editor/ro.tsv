@@ -2453,7 +2453,6 @@ Port B	Port B
 Portrait	Portret
 Position X {} mm, Y {} mm	Poziție X {} mm, Y {} mm
 Position in the parts list	Poziția în lista de piese
-Position number	Număr de poziție
 Position numbers	Numere de poziție
 Position of the cursor	Poziția cursorului
 Position of the cursor from the base point	Poziția cursorului față de punctul de bază
@@ -2572,6 +2571,7 @@ Reading the reference drawing failed: {}	Citirea desenului de referință a eșu
 Reading the reference drawings	Se citesc desenele de referință
 Reading {}	Se citește {}
 Reads a new revision from another file and links that file	Citește o revizie nouă dintr-un alt fișier și leagă acel fișier
+Reads the edited table and shows what it would change	Citește tabelul editat și arată ce ar modifica
 Reads the linked file again: placement and the layers switched stay	Citește din nou fișierul legat: plasarea și straturile comutate rămân
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Citește din nou fișierele legate ale desenelor de referință; plasarea și straturile comutate rămân
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Citește anul meteorologic al unui loc dintr-un fișier meteo (EPW): soarele și cerul fiecăreia dintre cele 8760 de ore ale sale
@@ -3530,6 +3530,7 @@ The project's own title blocks and report schemes	Cartușele și schemele de rap
 The properties of the open project; changing them locks the project data	Proprietățile proiectului deschis; modificarea lor blochează datele proiectului
 The properties of the selection in a window beside the page	Proprietățile selecției într-o fereastră lângă pagină
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Între timp, proprietățile au fost modificate pe serverul de proiecte. Reîncărcarea le afișează; ce ați introdus este înlocuit.
+The quantity of every device as a table to edit in a spreadsheet and import again	Cantitatea fiecărui dispozitiv ca tabel de editat într-o foaie de calcul și de importat din nou
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Șina sau baza de montaj; accesoriile ei sunt cârligele, clemele și balastul
 The recalculation keeps frozen routes as long as they are still possible	Recalcularea păstrează traseele fixate atât timp cât sunt încă posibile
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Copia de recuperare a ultimei sesiuni nu a putut fi deschisă; este păstrată până când proiectul deschis se schimbă.

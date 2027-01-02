@@ -2453,7 +2453,6 @@ Port B	Porta B
 Portrait	Retrato
 Position X {} mm, Y {} mm	Posição X {} mm, Y {} mm
 Position in the parts list	Posição na lista de peças
-Position number	Número de posição
 Position numbers	Números de posição
 Position of the cursor	Posição do cursor
 Position of the cursor from the base point	Posição do cursor a partir do ponto base
@@ -2572,6 +2571,7 @@ Reading the reference drawing failed: {}	Falha ao ler o desenho de referência: 
 Reading the reference drawings	Lendo os desenhos de referência
 Reading {}	Lendo {}
 Reads a new revision from another file and links that file	Lê uma nova revisão de outro arquivo e vincula esse arquivo
+Reads the edited table and shows what it would change	Lê a tabela editada e mostra o que ela alteraria
 Reads the linked file again: placement and the layers switched stay	Lê novamente o arquivo vinculado: o posicionamento e as camadas alternadas permanecem
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Lê novamente os arquivos vinculados dos desenhos de referência; o posicionamento e as camadas alternadas permanecem
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Lê o ano de clima de um local a partir de um arquivo de clima (EPW): o sol e o céu de cada uma de suas 8760 horas
@@ -3531,6 +3531,7 @@ The project's own title blocks and report schemes	Os selos e esquemas de relató
 The properties of the open project; changing them locks the project data	As propriedades do projeto aberto; alterá-las bloqueia os dados do projeto
 The properties of the selection in a window beside the page	As propriedades da seleção em uma janela ao lado da página
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	As propriedades foram alteradas no servidor de projetos nesse meio-tempo. Recarregar as mostra; o que você digitou é substituído.
+The quantity of every device as a table to edit in a spreadsheet and import again	A quantidade de cada dispositivo como tabela para editar em uma planilha e importar novamente
 The rail or mounting base; its accessories are the hooks, clamps and ballast	O trilho ou a base de montagem; seus acessórios são os ganchos, grampos e lastro
 The recalculation keeps frozen routes as long as they are still possible	O recálculo mantém as rotas congeladas enquanto ainda forem possíveis
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Não foi possível abrir a cópia de recuperação da última sessão; ela é mantida até que o projeto aberto mude.

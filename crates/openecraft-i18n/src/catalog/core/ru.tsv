@@ -1399,6 +1399,7 @@ No luminaires	Нет светильников
 No option content is kept without a page under the id {}	Под id {} нет содержимого опций, сохранённого без листа
 No option {}	Нет опции {}
 No page or page item with id {}	Нет листа или элемента листа с идентификатором {}
+No part of a device has this ID: it was removed since the export, or the file is of another project	Ни у одного изделия устройства нет такого ID: оно удалено после экспорта или файл относится к другому проекту
 No pin {} on plug {}	Нет контакта {} на штекере {}
 No plugs	Нет разъёмов
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	Ни одно свойство файла не носит имя свойства проекта: определите свойство с таким именем или назначьте их через map
@@ -2375,6 +2376,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Должен быть
 The board has no outline on the layer Edge.Cuts	У платы нет контура на слое Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Ряд шкафов в своём помещении: Г-образный план, внутренняя стена, дверь и окно, ряд шкафов на своём месте, рейка с розеткой на стене, настенный аварийный светильник и кабельный лоток под потолком.
 The cable of {} needs at least {} cores	Кабелю {} нужно не менее {} жил
+The cell holds a formula without a value: {}	Ячейка содержит формулу без значения: {}
 The change would change what {} stands for in another element	Изменение изменило бы значение {} в другом элементе
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Выбранной схемы проверки больше нет ни в одном стандарте проекта, и она не действует: выберите другую или восстановите её файл
 The codes set class by class for this project; a project template passes them on	Коды, заданные по классам для этого проекта; шаблон проекта передаёт их дальше
@@ -2406,6 +2408,7 @@ The exception for Ø{} needs a drill, on a punching machine a round punch: T{} i
 The export lacks the linked file {}: it is not collected in the project	В экспорте отсутствует связанный файл {}: он не собран в проекте
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Профиль экспорта {} взят из стандарта {}: чтобы изменить профиль проекта, удалите его из стандарта или уберите стандарт из списка
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Глаза наблюдателя находятся не менее чем в 300 mm над полом и ниже потолка на {} mm
+The file has this ID more than once; the first row counts	Этот ID встречается в файле несколько раз; учитывается первая строка
 The file holds no symbols: export the symbol library itself in EPLAN	Файл не содержит символов: экспортируйте в EPLAN саму библиотеку символов
 The file is damaged or not a project of Elektroplanung	Файл повреждён или не является проектом Elektroplanung
 The file is empty	Файл пуст
@@ -2548,6 +2551,10 @@ The revision is not approved	Ревизия не утверждена
 The revision is not in review	Ревизия не находится на рецензировании
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Выбранного стиля ревизий больше нет ни в одном стандарте проекта, и он не действует: выберите другой или восстановите его файл
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Помещение с рядом шкафов и насосами: двигатели насосов, питаемые через кабельные вводы в крышах шкафов, насос и бак на полу, шаровые краны и манометр на стене, а также трубы DN25 водяного контура, проложенные в 3D вдоль трассы трубопровода на стене.
+The row has no ID	В строке нет ID
+The row has no quantity	В строке нет количества
+The row is for the part {}, the project has {} there	Строка относится к изделию {}, а в проекте там {}
+The rows of the part have different position numbers: {}	В строках изделия указаны разные номера позиций: {}
 The scale must be greater than 0	Масштаб должен быть больше 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Раздел [mill_lift] должен поднять инструмент в строке перед {x} и {y} и опустить его в строке после них
 The section [{}] needs the placeholders {}	Разделу [{}] нужны подстановки {}
@@ -2607,6 +2614,7 @@ This is no file of a CNC machine	Это не файл станка с ЧПУ
 This is subproject {} of {}	Это подпроект {} проекта {}
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Эта программа срезает удерживающие перемычки: деталь, которая ещё находится в листе, отделится. Сначала выломайте или закрепите детали
 This project is not a subproject	Этот проект не является подпроектом
+This quantity is counted by the program: change what it counts	Это количество считает программа: измените то, что она считает
 Thousand circular mils	Тысяча круговых милов
 Threads	Резьбы
 Through hole	Сквозное отверстие

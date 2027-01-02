@@ -2454,7 +2454,6 @@ Port B	Porta B
 Portrait	Verticale
 Position X {} mm, Y {} mm	Posizione X {} mm, Y {} mm
 Position in the parts list	Posizione nell'elenco componenti
-Position number	Numero di posizione
 Position numbers	Numeri di posizione
 Position of the cursor	Posizione del cursore
 Position of the cursor from the base point	Posizione del cursore dal punto base
@@ -2573,6 +2572,7 @@ Reading the reference drawing failed: {}	Lettura del disegno di riferimento non 
 Reading the reference drawings	Lettura dei disegni di riferimento
 Reading {}	Lettura di {}
 Reads a new revision from another file and links that file	Legge una nuova revisione da un altro file e collega quel file
+Reads the edited table and shows what it would change	Legge la tabella modificata e mostra che cosa cambierebbe
 Reads the linked file again: placement and the layers switched stay	Rilegge il file collegato: posizionamento e livelli commutati restano
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Rilegge i file collegati dei disegni di riferimento; posizionamento e livelli commutati restano
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Legge l'anno meteorologico di un luogo da un file meteo (EPW): il sole e il cielo di ciascuna delle sue 8760 ore
@@ -3535,6 +3535,7 @@ The project's own title blocks and report schemes	I cartigli e gli schemi di rep
 The properties of the open project; changing them locks the project data	Le proprietà del progetto aperto; modificarle blocca i dati del progetto
 The properties of the selection in a window beside the page	Le proprietà della selezione in una finestra accanto alla pagina
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Nel frattempo le proprietà sono state modificate sul server di progetto. Ricarica le mostra; i tuoi inserimenti vengono sostituiti.
+The quantity of every device as a table to edit in a spreadsheet and import again	La quantità di ogni dispositivo come tabella da modificare in un foglio di calcolo e importare di nuovo
 The rail or mounting base; its accessories are the hooks, clamps and ballast	La guida o la base di montaggio; i suoi accessori sono ganci, morsetti e zavorra
 The recalculation keeps frozen routes as long as they are still possible	Il ricalcolo mantiene i percorsi congelati finché sono ancora possibili
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Impossibile aprire la copia di ripristino dell'ultima sessione; viene conservata finché il progetto aperto non cambia.

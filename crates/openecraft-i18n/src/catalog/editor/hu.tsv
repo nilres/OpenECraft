@@ -2457,7 +2457,6 @@ Port B	B port
 Portrait	Álló
 Position X {} mm, Y {} mm	Pozíció: X {} mm, Y {} mm
 Position in the parts list	Pozíció az alkatrészlistában
-Position number	Pozíciószám
 Position numbers	Pozíciószámok
 Position of the cursor	A kurzor helyzete
 Position of the cursor from the base point	A kurzor helyzete a bázisponttól
@@ -2576,6 +2575,7 @@ Reading the reference drawing failed: {}	A referenciarajz beolvasása nem siker�
 Reading the reference drawings	Referenciarajzok beolvasása
 Reading {}	{} beolvasása
 Reads a new revision from another file and links that file	Új változatot olvas be egy másik fájlból, és ezt a fájlt kapcsolja
+Reads the edited table and shows what it would change	Beolvassa a szerkesztett táblázatot, és megmutatja, mit módosítana
 Reads the linked file again: placement and the layers switched stay	Újra beolvassa a kapcsolt fájlt: az elhelyezés és az átkapcsolt rétegek megmaradnak
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Újra beolvassa a referenciarajzok kapcsolt fájljait; az elhelyezés és az átkapcsolt rétegek megmaradnak
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Egy hely időjárási évét olvassa be egy időjárási fájlból (EPW): a nap és az ég a 8760 óra mindegyikében
@@ -3535,6 +3535,7 @@ The project's own title blocks and report schemes	A projekt saját szövegmezői
 The properties of the open project; changing them locks the project data	A megnyitott projekt tulajdonságai; módosításuk zárolja a projektadatokat
 The properties of the selection in a window beside the page	A kijelölés tulajdonságai az oldal melletti ablakban
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	A tulajdonságokat időközben módosították a projektszerveren. Az újratöltés megmutatja őket; a beírt adatok lecserélődnek.
+The quantity of every device as a table to edit in a spreadsheet and import again	Minden készülék mennyisége táblázatként, amely táblázatkezelőben szerkeszthető és újra importálható
 The rail or mounting base; its accessories are the hooks, clamps and ballast	A sín vagy szerelőtalp; tartozékai a kampók, szorítók és ballaszt
 The recalculation keeps frozen routes as long as they are still possible	Az újraszámítás megtartja a rögzített nyomvonalakat, amíg lehetséges
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Az előző munkamenet helyreállítási másolata nem nyitható meg; megmarad, amíg a megnyitott projekt meg nem változik.
