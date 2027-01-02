@@ -525,7 +525,6 @@ Circuits of a generic manifold	通用分配器的回路数
 Circuits of the schematic	原理图的回路
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	防雷系统的类别：引下线间距、平屋顶网格和保护角
 Class {}	类别 {}
-Classification	分类
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code、Claude Desktop、VS Code、Cursor 和其他智能体可通过 Model Context Protocol 使用编辑器中打开的项目。只有此计算机上持有令牌的程序才能访问。
 Clear	清除
 Clear the search	清除搜索
@@ -2303,6 +2302,7 @@ Parts with functions: the device gets the part, its first function is placed.	�
 Parts without a device ({})	没有设备的部件 ({})
 Parts: {}	部件：{}
 Paste	粘贴
+Paste and keep tags	粘贴并保留标识符
 Paste pages adapted	调整后粘贴页
 Paste pages adapted…	调整后粘贴页…
 Paste rows	粘贴行
@@ -3396,6 +3396,7 @@ The part of the placed symbol could not be assigned.	无法分配已放置符号
 The part picture is no longer in the symbol	部件图片已不在符号中
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部件数据库由所有项目共享。将部件分配给设备时，部件会被复制到项目中。
 The parts take the project symbols their functions name along, for projects that lack them	部件会带上其功能所使用的项目符号，用于没有这些符号的项目
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	粘贴的功能保留其设备标识符：它们归入具有相同标识符的设备，而不是成为新设备
 The plane C0 of its light distribution turns with it	其配光的 C0 平面随之转动
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	面板的塑料盖板；去掉后可看到框架、导轨及其后面的接线
 The plastic covers of all panels of the field grid of this enclosure	此机柜区域网格中所有面板的塑料盖板

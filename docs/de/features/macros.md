@@ -408,6 +408,7 @@ hinzugefügte Zeilen ohne Schlüssel werden nicht übernommen und genannt);
 Zeilen auf freigegebenen Seiten
 bleiben unverändert. Das Umbenennen eines Betriebsmittels nimmt seine Leisten-, Stecker-
 und SPS-Kartendaten mit.
+Die Projektartikel sind eine eigene Tabelle: Texte, Nummern, Preis, elektrische Werte, Größe und Gewicht.
 Der Hin- und Rückweg funktioniert auch mit **Excel**-Dateien (`.xlsx`: exportieren,
 ändern, importieren) und ohne den Editor: `table_get --table devices --path devices.xlsx`
 schreibt eine Tabelle, `table_import` übernimmt die geänderte Datei (CSV oder Excel, am

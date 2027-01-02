@@ -1160,6 +1160,14 @@ again for one `tag` or every device and lists `changed` (`tag`, `old`, `part`) a
 (by language code) and `prices` (by currency, each `price` and `price_unit`) beside `description`, `note` and
 `price`; the setting `project.part_currency` chooses the currency reports and exports show.
 
+`paste_part_data` puts `areas` of the data of the part `from` on many `parts` of the project as one step: `texts`,
+`classification`, `purchasing`, `technical`, `documents`, `mounting`, `functions`, `macros`, `accessories`,
+`components`, `graphics` and `lifecycle`. An area is taken as a whole; the numbers and the manufacturer stay. The
+answer lists `changed` (`part`, `areas`). `compare_parts` gives 2 to 10 `parts` value by value as `rows` (`field`,
+`area`, `key` of a technical value, `values` in the order of the parts, `differs`), with `differences` only those that differ.
+`copy_project_part` makes a new part `to` of the part `part` and copies its `variants` (or `all_variants`) along: they
+belong to the copy, and the answer has their new numbers.
+
 `set_part_macro` gives a part of the project the macros of its maker (`native_macro` of the part data): `macro` is a
 window macro as JSON, `panel_macro` the name of a 3D macro of the project with an item of the part; without either
 the part has none. `place_part` without `variant` and `tag` then draws the window macro, and the answer has its `ids`,

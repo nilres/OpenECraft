@@ -339,6 +339,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	쉼표나 공백으로 구분된 구성원의 장치 태그(자리 순서)
 Device {} already exists; with merge, {} joins it	장치 {}이(가) 이미 있습니다. merge를 사용하면 {}을(를) 결합합니다
 Device {} is not numbered: it is on a released page or not among the devices to number	장치 {}에 번호를 매기지 않습니다: 릴리스된 페이지에 있거나 번호를 매길 장치에 포함되지 않습니다
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	프로젝트에 이미 있는 장치: new(기본값, 복사본은 고유한 태그를 가진 장치가 됨) 또는 keep(복사한 기능이 같은 태그의 장치에 합쳐짐)
 Devices with parts that are phased out or discontinued, and their change to the successors	단종 예정 또는 단종된 부품을 사용하는 장치 및 후속 부품으로의 전환
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	장치, 전선, 전위, 케이블, 단자대, PLC, 패널, 유체, 전기 계산, 구조 및 번역
 Diameter in mm	직경(mm)
@@ -1110,6 +1111,7 @@ Page (svg: required, dxf, dwg: default all pages)	페이지(svg: 필수, dxf, dw
 Page name (default: all pages)	페이지 이름 (기본: 모든 페이지)
 Page name (default: next number)	페이지 이름(기본값: 다음 번호)
 Page template (list_page_templates) instead of kind	kind 대신 페이지 템플릿(list_page_templates)
+Page the copies go to (default: the same page)	복사본을 넣을 페이지(기본값: 같은 페이지)
 Page to move it to (default: its page)	이동할 대상 페이지(기본값: 심볼이 있는 페이지)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	페이지 {0}은(는) 페이지 유형 {1}을(를) 가질 수 없습니다: 그 종류의 유형({2})을 기반으로 하지 않습니다
 Page {} holds functions, which a graphic page type does not take: {}	페이지 {}에 그래픽 페이지 유형이 받지 않는 기능이 있습니다: {}

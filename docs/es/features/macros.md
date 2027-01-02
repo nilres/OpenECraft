@@ -396,6 +396,7 @@ cambios en una hoja de cálculo (filas por clave, solo se aplican las celdas cam
 las filas añadidas sin clave no se aplican y se nombran);
 las filas de páginas liberadas quedan sin cambios. Renombrar un dispositivo se lleva
 consigo sus datos de regleta, de conector y de tarjeta de PLC.
+Los artículos del proyecto son una tabla propia: textos, números, precio, valores eléctricos, tamaño y peso.
 El viaje de ida y vuelta funciona también con archivos **Excel** (`.xlsx`: exportar,
 cambiar, importar), y sin el editor: `table_get --table devices --path devices.xlsx`
 escribe una tabla, `table_import` aplica el archivo cambiado (CSV o Excel, reconocido por

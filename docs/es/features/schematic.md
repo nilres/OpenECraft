@@ -575,6 +575,12 @@ en el recuadro más pequeño alrededor de la selección: un recuadro de estructu
 caja de dispositivo. Un símbolo o un texto está dentro por su punto de inserción, todo lo demás
 por completo. Comando: `set_properties` con `objects`.
 
+*Pegar* convierte los dispositivos copiados en nuevos con los siguientes identificadores
+libres. *Pegar conservando los identificadores* (`Shift+V`) los deja como están: las funciones
+se unen al dispositivo del mismo identificador, una función principal más como función
+auxiliar; los cables reciben en ambos casos identificadores propios. Comando: `copy_items` con
+`tags` y `to_page`.
+
 ## Textos
 
 Textos libres con giro (0 … 359°, p. ej. para leer hacia arriba a lo largo de una
