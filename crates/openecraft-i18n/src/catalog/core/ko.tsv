@@ -2986,8 +2986,8 @@ yellow	노랑
 {} cannot be sent: another item of the master library has its file {}	{}을(를) 보낼 수 없습니다: 마스터 라이브러리의 다른 항목이 해당 파일 {}을(를) 사용합니다
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{}을(를) 보낼 수 없습니다: 마스터 라이브러리의 다른 항목에 이 키가 있습니다 (그 항목도 보내거나 이 항목의 이름을 바꾸세요)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{}을(를) 보낼 수 없습니다: 프로젝트가 자체 파일에 보관하지 않습니다 (키 또는 파일 이름이 고유하지 않음)
-{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	연결 지점 {}개가 연결되어 있지만 부품에는 {}개 있습니다. 명칭을 새로 지정할 때만 분리됩니다
 {} cannot exchange its tag with itself	{}은(는) 자기 자신과 태그를 교환할 수 없습니다
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	연결 지점 {}개가 연결되어 있지만 부품에는 {}개 있습니다. 명칭을 새로 지정할 때만 분리됩니다
 {} differences taken over	차이점 {}개 가져옴
 {} does not take these values	{}은(는) 이러한 값을 받지 않습니다
 {} does not take {} and {}	{}은(는) {} 및 {}을(를) 받지 않습니다

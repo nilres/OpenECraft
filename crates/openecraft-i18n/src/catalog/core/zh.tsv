@@ -2975,8 +2975,8 @@ yellow	黄色
 {} cannot be sent: another item of the master library has its file {}	无法发送 {}：主库的另一个条目占用了其文件 {}
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	无法发送 {}：主库的另一个条目具有此键（请同时发送该条目，或重命名此条目）
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	无法发送 {}：项目没有将其保存在单独的文件中（其键或文件名重复）
-{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	已连接 {} 个连接点，部件有 {} 个；只有重新分配标识时才会拆分它
 {} cannot exchange its tag with itself	{} 不能与自身交换标识符
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	已连接 {} 个连接点，部件有 {} 个；只有重新分配标识时才会拆分它
 {} differences taken over	已采用 {} 处差异
 {} does not take these values	{} 不接受这些值
 {} does not take {} and {}	{} 不接受 {} 和 {}
