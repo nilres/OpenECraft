@@ -1574,6 +1574,9 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
         let addresses: Vec<&str> = points.iter().map(|p| p.address.as_str()).collect();
         v.push(openecraft_core::issue!(Severity::Error, Some((points[1].page, points[1].id)), "Symbolic address {} used by {} points: {}", symbol, points.len(), addresses.join(", ")).discriminated(format!("symbol|{symbol}")));
     }
+    for (symbol, addresses) in openecraft_core::plc::duplicate_free_symbols(prj, nl) {
+        v.push(openecraft_core::issue!(Severity::Error, None, "Symbolic address {} used by {} points: {}", symbol, addresses.len(), addresses.join(", ")).discriminated(format!("free symbol|{symbol}")));
+    }
     let points = openecraft_core::plc::points(prj, nl);
     for ((card, channel), pair) in openecraft_core::plc::safety_pairs(&points) {
         let active = pair.iter().filter(|p| p.active).count();

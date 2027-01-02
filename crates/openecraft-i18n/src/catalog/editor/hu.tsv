@@ -3405,7 +3405,6 @@ Symbols using it keep their placed properties	Az azt használó szimbólumok meg
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Szimbólumok, makrók, készülékek és el nem helyezett funkciók: keresés, kedvencek, legutóbb használt
 Synchronize	Szinkronizálás
 Synchronize function texts	Funkciószövegek szinkronizálása
-Synchronize project parts from database	Projektalkatrészek szinkronizálása az adatbázisból
 T-connections	T-csatlakozások
 Tab	Tabulátor
 Table import failed: {}	Sikertelen táblázatimportálás: {}
@@ -3917,7 +3916,6 @@ Update scheme	Frissítési séma
 Update {} changed macros	{} módosult makró frissítése
 Updates	Frissítések
 Updates are looked for at every start of this installation ({})	A frissítéseket e telepítés minden indításakor keresi ({})
-Updates the project parts with the current database data	Frissíti a projektalkatrészeket az adatbázis aktuális adataival
 Updating the 3D routing	3D nyomvonalvezetés frissítése
 Upgrade	Átalakítás
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Átalakítja a(z) {} projektet a(z) {} fájlformátumról {} formátumra? A mentés felülírja az eredetit: nem készül biztonsági másolat.
