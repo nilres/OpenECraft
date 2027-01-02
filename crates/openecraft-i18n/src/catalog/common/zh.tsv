@@ -707,6 +707,7 @@ Place	位置
 Placed	已放置
 Placement	放置
 Placement scheme	放置方案
+Placement schemes	放置方案
 Plate on stand-offs	支座上的板
 Plate standoff	板支座
 Plinth	底座
@@ -951,6 +952,7 @@ Supplier	供应商
 Supply	供给
 Supply system	供电系统
 Swing frame	旋转框架
+Switched off	未激活
 Symbol	符号
 Symbol key	符号键
 Symbol: {}	符号：{}
@@ -1088,6 +1090,7 @@ Upload	上传
 Uploading {}…	正在上传 {}…
 Use	用途
 Used	已使用
+Used for	用于
 User	用户
 User name	用户名
 Users	用户

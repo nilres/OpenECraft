@@ -246,6 +246,7 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     let line = c.prepare("add_cable_definition", across.clone())["id"].clone();
     c.step("show_shield", json!({ "page": across["page"], "id": line, "name": "S1" }));
     c.step("set_core_values", json!({ "cable": "-W1", "core": "BN", "color": "VT" }));
+    c.step("set_core_pairs", json!({ "cable": "-W1", "size": 2 }));
     c.step("select_line", json!({ "cable": "-W5", "parts": "GEN.CBL-5G2.5" }));
     let bare = c.prepare("list_connections", json!({})).as_array().unwrap().iter().find(|x| x["cable"] == "" && x["from"]["symbol"] != x["to"]["symbol"]).unwrap()["key"].clone();
     c.step("generate_lines", json!({ "connections": bare }));
@@ -1220,6 +1221,58 @@ fn the_values_of_a_core_are_read_by_its_connection() {
     run(&mut s, "set_core_values", json!({ "cable": "-W1", "core": core, "color": "", "cross_section": "" })).unwrap();
     assert_eq!(read(&mut s), before);
     assert!(run(&mut s, "set_core_values", json!({ "cable": "-W1", "core": "XX", "color": "RD" })).unwrap_err().contains("No core"));
+}
+
+/// The cores of a cable twisted with each other (roadmap F06.6): typed or grouped, with the cores when they move, from
+/// the part, and in the lists.
+#[test]
+fn the_cores_of_a_cable_are_twisted_in_pairs() {
+    let mut s = demo();
+    run(&mut s, "add_cable", json!({ "tag": "-W77", "cores": "WH BN GN YE GNYE" })).unwrap();
+    let set = |s: &mut Session, args: Value| {
+        let mut args = args;
+        args["cable"] = json!("-W77");
+        run(s, "set_core_pairs", args).map(|v| v["pairs"].as_str().unwrap().to_string())
+    };
+    let listed = |s: &mut Session| run(s, "list_cable_cores", json!({ "cable": "-W77" })).unwrap()["cores"].as_array().unwrap().iter().map(|c| c["pair"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+    assert_eq!(set(&mut s, json!({ "size": 2 })).unwrap(), "1 1 2 2");
+    assert_eq!(listed(&mut s), ["1", "1", "2", "2", ""], "the protective conductor is in none");
+    assert_eq!(set(&mut s, json!({ "size": 3 })).unwrap(), "1 1 1", "only whole groups");
+    assert_eq!(set(&mut s, json!({ "size": 4 })).unwrap(), "1 1 1 1");
+    assert_eq!(set(&mut s, json!({ "pairs": "A - A  -" })).unwrap(), "A - A");
+    run(&mut s, "move_cable_core", json!({ "cable": "-W77", "core": "GN", "before": "WH" })).unwrap();
+    let c = s.project().unwrap().cable("-W77").unwrap().clone();
+    assert_eq!((c.cores.as_str(), c.core_pairs.as_str()), ("GN WH BN YE GNYE", "A A"), "the pairs go with their cores");
+    for wrong in [json!({}), json!({ "size": 1 }), json!({ "size": 2, "pairs": "1 1" }), json!({ "pairs": "1 1 2 2 3 3" })] {
+        assert!(set(&mut s, wrong.clone()).is_err(), "{wrong}");
+    }
+    assert_eq!(set(&mut s, json!({ "pairs": "" })).unwrap(), "");
+    // A connection says the pair of its core.
+    run(&mut s, "set_core_pairs", json!({ "cable": "-W1", "size": 2 })).unwrap();
+    let cable = s.project().unwrap().cable("-W1").unwrap().clone();
+    let on: Vec<Value> = connections(&mut s).into_iter().filter(|c| c["cable"] == "-W1").collect();
+    assert!(!on.is_empty() && on.iter().all(|c| c["pair"] == cable.pair_of(c["core"].as_str().unwrap())));
+    assert!(on.iter().any(|c| c["pair"] == "1"));
+}
+
+/// The part of a cable brings its pairs; one that names none leaves those typed by hand while it has as many cores.
+#[test]
+fn a_cable_takes_the_pairs_of_its_part() {
+    let mut s = demo();
+    run(&mut s, "add_cable", json!({ "tag": "-W77", "cores": "1 2 3 4" })).unwrap();
+    let part = |number: &str, cores: &str, pairs: &str| {
+        let mut p = openecraft_core::parts::Part { number: number.into(), group: "Cables".into(), tech_data: format!("Cores: {cores}"), ..Default::default() };
+        if !pairs.is_empty() {
+            p.tech_data += &format!("\nCore pairs: {pairs}");
+        }
+        p
+    };
+    s.project_mut().unwrap().parts.extend([part("ZZ.2X2", "WH BN GN YE", "1 1 2 2"), part("ZZ.4", "1 2 3 4", ""), part("ZZ.3", "1 2 3", "")]);
+    let mut pairs = |number: &str| {
+        run(&mut s, "apply_cable_part", json!({ "cable": "-W77", "part": number })).unwrap();
+        s.project().unwrap().cable("-W77").unwrap().core_pairs.clone()
+    };
+    assert_eq!([pairs("ZZ.4"), pairs("ZZ.2X2"), pairs("ZZ.4"), pairs("ZZ.3")], ["", "1 1 2 2", "1 1 2 2", ""]);
 }
 
 /// F09.10: which cores the part has, and those of the part the cable lacks; `null` where the part says nothing.
