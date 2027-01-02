@@ -2262,6 +2262,7 @@ Terminal, square (CH)	角形端子 (CH)
 Termination (from)	端末処理（始点）
 Termination (to)	端末処理（終点）
 Text file	テキストファイル
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	各ページのしおりの文字列。表題欄のプレースホルダーを使用、例: {sheet} {page.description}；{prop:…} はページまたはプロジェクトの任意のプロパティ（既定: 完全なページ名と説明）
 Text sizes are heights of the capitals (ISO 3098)	テキストサイズは大文字の高さです (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	機能に別のテキストがあるため、追加の配置のテキストを削除しました: {}
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
@@ -2602,6 +2603,7 @@ Unknown mounting point: {}	不明な取付点: {}
 Unknown object: {}	不明なオブジェクト: {}
 Unknown order of the bookmarks: {}	不明なしおりの並び: {}
 Unknown placeholder {} in the file name	ファイル名に不明なプレースホルダー {} があります
+Unknown placeholder {} in the text of the bookmarks	しおりの文字列に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
 Unknown settings level: {}	不明な設定レベル: {}
 Unknown symbol '{}'	不明なシンボル '{}'

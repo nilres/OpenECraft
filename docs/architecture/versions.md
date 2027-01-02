@@ -186,6 +186,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The options `page`, `since` and `style` of an export profile can be empty (F21.7); 0.1.8 keeps them until the profile is changed there.
 - The parameter `fast_web_view` of the PDF export in an export profile (F21.7); 0.1.8 treats it in the same way.
 - The parameters `zoom` and `bookmarks` of the PDF export in an export profile (F21.7); 0.1.8 treats them in the same way.
+- The parameter `bookmark_text` of the PDF export in an export profile (F21.7); 0.1.8 treats it in the same way.
 
 **Checks, safety and sizing**
 
