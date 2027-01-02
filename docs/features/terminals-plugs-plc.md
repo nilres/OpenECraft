@@ -73,7 +73,7 @@ a busbar or on the mounting rail are connected already, so a line drawn between 
 listed in the connection list as that jumper and not wired, cut or marked, and a chain of devices
 takes no second wire to them; a cable core stays a core. A wire between two terminals of one strip (a wire jumper, or a line without a jumper) is wired: it is in the wiring checklist with its length, as a link of the strip that is not laid through the ducts. Commands:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `set_strip`,
-`move_terminal`, `renumber_strip`, `renumber_jumpers`.
+`move_terminal`, `set_main_terminals`, `set_area_part`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
 
 **Part of one terminal**: a terminal can have a part of its own instead of that of the strip. On the *Parts* tab of a terminal *Applies to* says whether a chosen part is for this terminal, the selected terminals or the whole strip, and *Back to the part of the strip* takes the terminal's own part away; several selected terminals show the same card. The other terminals keep their part, except that terminals without any part take the first one the strip gets, which a message says. A part that is no terminal, such as an end bracket, an end plate or a jumper, is refused. Command: `set_terminal_part`, with `terminals`, `ids` or `whole_strip`, and `part` (without it: the part of the strip again).
 
@@ -118,7 +118,13 @@ it but have different potential types (attribute `potential_type` of the points)
 
 **PLC address behind a terminal or pin**: the terminal diagram and the plug diagram have the column *PLC address* with the addresses of the PLC points a terminal or pin leads to, also through further terminals, jumpers and plugs. The table form shows it when the report form names it; report definitions over terminals and plug pins have it as `plc_address`. Supply potentials name no address.
 
+**Numbering by rule** (strip window and plug window, *Number by rule…*; `number_terminals`, `number_plug_pins`): start value, step, prefix and suffix, the sequence (in the order shown, page by page, level by level, by external cables and their cores) and what becomes of designations with letters: they stay, keep their letters with a new number, or give way to the number. One number per block turns the levels `7`, `8a`, `9b` into `1`, `1a`, `1b`. N and PE terminals can stay, with or without a number left out for them. Only marked rows, or only designations with a `?` in place of a number, can be numbered; the numbers of all others are left out. The window lists every change before it is made. Jumpers and blocks stay on their terminals, everything keeps its place unless sorting is chosen, and the pins of a coupled counterpart plug follow, so that they still mate.
+
+A rule used again is kept as a **numbering scheme**, a library item with a name: *Save scheme* in the card, *Scheme* takes one (`set_member_numbering`, `list_member_numberings`; `number_terminals` and `number_plug_pins` with `scheme`, the other parameters given change its rule). It serves strips and plugs alike, a standard of the project can bring it, and saving or removing one renumbers nothing.
+
 **Reports of a strip** (strip window, *Reports*; `set_strip left_out_of=…`): a strip can be left out of the terminal diagram, the terminal connection diagram, the terminal strip overview or the terminal line-up, each by itself. It stays a strip everywhere else: on the rail, in the bill of materials, in the netlist and in the checks. Report blocks lose the pages of a strip left out with their next generation. Report definitions of your own over terminals, terminal strips and strip elements show every strip; the name `listed` (`terminal.listed`, `terminal_strip.listed`, `strip_element.listed`) tells whether the built-in report shows it, also as a filter.
+
+**Main terminals and areas** (strip window, *Make main terminals* for the marked rows; `set_main_terminals`): a main terminal begins an area of the strip that reaches to the next main terminal, a device on the rail that can have a part of its own (*Strip on the rail*, the list of areas; `set_area_part`). The part counts once in the bill of materials, and the terminals of the area fill its function templates in strip order: one per terminal function, or one per level of a part with a single one. A terminal beyond the last template has no part, is named by the check and never takes one of the next area; `get_strip` lists the areas with what is open. What stands before the first main terminal, and an area without a part, has the parts of the strip. A block stands in one area, so only its first terminal can be a main terminal. Without *Use main terminals* (`set_strip` with `main_terminals`) the strip is one device with its own parts.
 
 **Same wire number on both sides** (strip window, `set_strip same_number=true`): the
 terminals of the strip are feed-through terminals for the wire numbers. When the
@@ -147,7 +153,7 @@ potential passes through, the two sides are separate connections (wire numbers,
 cables). A plug can be coupled to a counterpart plug with another tag (`couple_plugs`, `uncouple_plugs`; `get_plug` names the
 counterpart): their pins of the same designation mate in the same way, and the check reports a counterpart that is no
 plug, is gone or is not coupled back. Pins are numbered per plug when placed; the plug window and the *plug
-diagram* report list the pins in plug order (`move_plug_pin`, `sort_plug_pins`; a new pin takes its place by designation) with the socket side, the pin side and
+diagram* report list the pins in plug order (`move_plug_pin`, `number_plug_pins`, `sort_plug_pins`; a new pin takes its place by designation) with the socket side, the pin side and
 the potential; parts with `Plug pin` functions give the pin count (unused pins are
 listed as spare). The check reports pins placed twice and more pins than the plug
 parts have; the KBL export names the housing part of plug connectors with all

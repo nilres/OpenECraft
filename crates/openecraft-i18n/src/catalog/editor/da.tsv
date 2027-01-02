@@ -62,6 +62,7 @@
 3D view in new window	3D-visning i nyt vindue
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = endnu ikke i diagrammet
+A ? is the place of a number not given yet	Et ? holder pladsen for et nummer, der endnu ikke er tildelt
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	En DXF- eller DWG-tegning som grafik på den åbne side, i den valgte skala
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	En DXF eller DWG fra et andet fag under tegningen: knyttet til sin fil, gemt som en indlejret kopi, placeret efter sin oprindelse
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Et WASM-plugin kører uden adgang til filer og netværk. Det indlæses fra en ZIP-fil med dets plugin.json og dets modul og beholdes til de næste sessioner.
@@ -94,6 +95,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	En etage over den øverste
 A local file opens locally, a server project is opened on the project server again	En lokal fil åbnes lokalt, et serverprojekt åbnes igen på projektserveren
 A local file or a project on the project server	En lokal fil eller et projekt på projektserveren
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	En hovedklemme indleder et område af klemrækken, der rækker til den næste: en enhed på skinnen, der kan have sin egen artikel
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	En bevægelse er det, kredsløbet bevæger: en cylinder kører ud, så længe dens ventil er til, et emne vandrer, så længe motoren kører. Positionsafbrydere er aktiveret på en del af vejen.
 A mounting plane is made on the machine of the sheet metal faces	Et monteringsplan laves på maskinen til pladefladerne
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Monteringsplan på afstandsbolte: klik på monteringspladen eller en væg i skabet i 3D-visningen (eller på den viste flade) for at placere det foran, og træk derefter i håndtagene for at flytte det
@@ -245,6 +247,7 @@ All own title blocks as library file	Alle egne tegningshoveder som biblioteksfil
 All pages	Alle sider
 All pages in the simulated state (PDF)	Alle sider i simuleret tilstand (PDF)
 All report pages	Alle rapportsider
+All rows are numbered; mark rows to number only these.	Alle rækker nummereres; markér rækker for kun at nummerere dem.
 All states	Alle tilstande
 All the way down	Helt nede
 All user symbols as library file	Alle brugersymboler som biblioteksfil
@@ -303,6 +306,8 @@ Approving needs an approver; you are \"{}\".	Kun en godkender kan godkende; du e
 Arc	Bue
 Archive and version	Arkiv og version
 Archive project…	Arkivér projekt…
+Area {}	Område {}
+Area {} to {}	Område {} til {}
 Arrange	Arranger
 Array	Felt
 Arrow at the end	Pil i slutningen
@@ -328,6 +333,7 @@ Assembly {}	Samling {}
 Assembly: {}	Samling: {}
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Tildel forbindelser: Vælg ledningerne mellem to enheder i diagrammet › Tildel til ledningsnet.
 Assign crossed wires	Tildel krydsede ledninger
+Assign numbers	Tildel numre
 Assign page	Tildel side
 Assign selection	Tildel markering
 Assign to cable	Tildel til kabel
@@ -558,6 +564,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Klik på en side for at tegne funktionen en gang til, f.eks. på en enstreget side eller en oversigtsside · {} rotér · {} spejl · Esc eller højreklik annullerer
 Click on a roof of building {}	Klik på et tag på bygning {}
 Click on a wall	Klik på en væg
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Klik på en ledning, eller træk hen over flere: hvert punkt fastlægger nummer, farve, tværsnit og kabelleder for sin forbindelse · Esc eller højreklik afslutter
 Click on a wire to place the connection definition point	Klik på en ledning for at placere forbindelsesdefinitionspunktet
 Click on the 4 mm grid	Klik på 4 mm-gitteret
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klik på monteringspladen, en væg, taget eller bunden af skabet
@@ -880,6 +887,7 @@ Descriptions	Beskrivelser
 Deselect	Fravælg
 Designation side	Betegnelsens side
 Designations separated by blanks; empty: those of the symbol	Betegnelser adskilt af mellemrum; tom: symbolets
+Designations with letters	Betegnelser med bogstaver
 Destination: each end shows the connection point at the other end	Destination: Hver ende viser tilslutningspunktet i den anden ende
 Device box with corners	Enhedsboks med hjørner
 Device description (GSDML, ESI)	Enhedsbeskrivelse (GSDML, ESI)
@@ -1194,6 +1202,7 @@ File {}	Fil {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Filer fra andre systemer (CSV, JSON, KiCad, FreeCAD)
 Fill	Udfyld
 Fill and stroke	Udfyldning og streg
+Fill gaps	Udfyld huller
 Fill:	Udfyldning:
 Filled	Udfyldt
 Filled arrow	Udfyldt pil
@@ -1674,6 +1683,7 @@ Level on top	Etage øverst
 Level {} added to building {}; new rooms go onto it	Etage {} tilføjet til bygning {}; nye rum kommer på den
 Level {} of building {}	Etage {} i bygning {}
 Levels	Etager
+Levels of a block	Etager i en blok
 Library	Bibliotek
 Library files changed by another program were applied ({}): {}	Biblioteksfiler ændret af et andet program blev anvendt ({}): {}
 Light grey	Lysegrå
@@ -1761,6 +1771,8 @@ Macro…	Makro…
 Main earthing busbar	Hovedjordskinne
 Main part of the device	Enhedens hovedartikel
 Main working window	Hovedarbejdsvindue
+Make main terminals	Gør til hovedklemmer
+Make ordinary terminals	Gør til almindelige klemmer
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Opret egne rapporter ud fra formater: objekterne, filter, grupper, sorteringer og kolonner, med forhåndsvisning
 Make the selected elements of this project equal to the compared ones	Gør de valgte elementer i dette projekt lig med de sammenlignede
 Maker	Producent
@@ -1777,6 +1789,8 @@ Mark as not mountable; describe the problem in the note	Markér som ikke monterb
 Mark as not wirable; describe the problem in the note	Markér som ikke mulig at trække; beskriv problemet i bemærkningen
 Mark as open	Markér som åben
 Mark as wired	Markér som trukket
+Mark the row; with Shift all rows from the one marked last	Markér rækken; med Skift alle rækker fra den sidst markerede
+Marked rows: {}	Markerede rækker: {}
 Marker material	Mærkatmateriale
 Marking…	Mærkater…
 Marks of items that no longer exist	Markeringer af elementer, der ikke længere findes
@@ -1904,6 +1918,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigatorer
 Negated	Negeret
 Nested in {}	Indlejret i {}
+Neutral conductor (N)	Nulleder (N)
 Neutral exchange file…	Neutral udvekslingsfil…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Tælles aldrig med: fastgørelsesmateriale, afstandsstykker til skinner, samleskinneholdere, slanger og rør
 New barrier	Ny afskærmning
@@ -2003,6 +2018,7 @@ No cables yet. Draw a cable definition across wires or add a cable.	Endnu ingen 
 No change requests yet.	Endnu ingen ændringsanmodninger.
 No changes since revision {}.	Ingen ændringer siden revision {}.
 No data of other systems imported yet.	Der er endnu ikke importeret data fra andre systemer.
+No designation changes.	Ingen betegnelser ændres.
 No device has its main function in the box.	Ingen enhed har sin hovedfunktion i boksen.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Ingen enhed har monteringsdata endnu: tildel enhederne artikler med mål (Egenskaber › Artikler).
 No differences to {}.	Ingen forskelle i forhold til {}.
@@ -2051,6 +2067,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Ingen førte ledninger: Placer enhederne i tavlelayoutet.
 No saved views yet.	Der er endnu ingen gemte visninger.
 No saved workspaces yet.	Der er endnu ingen gemte arbejdsområder.
+No scheme	Intet skema
 No segments yet: add one, or import a CSV / Excel file.	Ingen segmenter endnu: tilføj et, eller importér en CSV- / Excel-fil.
 No segments yet: draw them in the plant layout.	Ingen afsnit endnu: tegn dem i anlægslayoutet.
 No shortcut	Ingen genvej
@@ -2118,13 +2135,16 @@ Nothing to show	Intet at vise
 Nothing to show.	Intet at vise.
 Nothing to show: the other sections are hidden.	Intet at vise: de andre afsnit er skjult.
 Nothing was taken over	Intet blev overtaget
+Number by rule…	Nummerér efter regel…
 Number contacts automatically (13/14, 21/22 …)	Nummerér kontakter automatisk (13/14, 21/22 …)
 Number cores	Nummerér ledere
 Number devices	Nummerér enheder
 Number of points	Antal punkter
 Number of recently used entries	Antal senest brugte poster
 Number of rungs	Antal trin
+Number pins	Nummerér ben
 Number prefix	Nummerpræfiks
+Number terminals	Nummerér klemmer
 Number the parts	Nummerer artiklerne
 Number wires	Nummerér ledninger
 Number within the section if the target is in the same section	Nummer i afsnittet, hvis målet er i samme afsnit
@@ -2163,6 +2183,7 @@ One, two and three per edge from	En, to og tre pr. kant fra
 Only a join has separators	Kun en join har skilletegn
 Only a project folder (.oecproj) has a project ID	Kun en projektmappe (.oecproj) har et projekt-ID
 Only describe the page	Beskriver kun siden
+Only designations with ?	Kun betegnelser med ?
 Only devices on the current page	Kun enheder på den aktuelle side
 Only frames no page uses can be deleted	Kun rammer, som ingen side bruger, kan slettes
 Only in the project	Kun i projektet
@@ -2265,6 +2286,7 @@ Origin z	Oprindelse z
 Original designation	Oprindelig betegnelse
 Other service (OpenAI compatible)	Anden tjeneste (OpenAI-kompatibel)
 Other values ({})	Andre værdier ({})
+Otherwise everything keeps its place	Ellers beholder alt sin plads
 Otherwise from the plant layout, or next to the other line-ups	Ellers fra anlægslayoutet eller ved siden af de andre sammenbygninger
 Out since {} (pages locked)	Udtaget siden {} (sider låst)
 Outer diameter (e.g. 8 mm) or DN	Udvendig diameter (f.eks. 8 mm) eller DN
@@ -2352,6 +2374,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Enhedens artikel efter position
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Kun en del af sidebetegnelsen (=A1+CAB1&EFS/3): enheder arver den ikke. Slås den fra, fjernes dens koder
 Part of the profile: generic types or parts from the parts store	Profilens artikel: generiske typer eller artikler fra artikellageret
+Part of the strip	Klemrækkens artikel
 Part of this function	Artikel for denne funktion
 Part prices	Artikelpriser
 Part selection from the parts database	Artikelvalg fra artikeldatabasen
@@ -2556,6 +2579,7 @@ Property placement	Placering af egenskaber
 Property removed with {} values	Egenskab fjernet med {} værdier
 Protection {} added	Beskyttelse {} tilføjet
 Protections	Beskyttelser
+Protective conductor (PE)	Beskyttelsesleder (PE)
 Publish	Udgiv
 Punch of the size, else contour	Stempel i størrelsen, ellers kontur
 Punching code	Stansekode
@@ -2655,6 +2679,7 @@ Remove numbers	Fjern numre
 Remove part	Fjern artikel
 Remove profile	Fjern profil
 Remove property	Fjern egenskab
+Remove scheme	Fjern skema
 Remove segment	Fjern segment
 Remove station	Fjern station
 Remove the definition (pages and devices keep the identifier)	Fjern definitionen (sider og enheder beholder betegnelsen)
@@ -3001,6 +3026,7 @@ Send backward	Flyt bagud
 Send back…	Send tilbage…
 Send to back	Placer bagerst
 Separator	Separator
+Sequence	Rækkefølge
 Server URL	Server-URL
 Server address and sign-in	Serveradresse og login
 Server project properties	Egenskaber for serverprojektet
@@ -3154,6 +3180,7 @@ Someone at a place who looks one way: the glare of the luminaires is rated there
 Sort	Sortering
 Sort by designation	Sortér efter betegnelse
 Sort by number	Sortér efter nummer
+Sort by the new designations	Sortér efter de nye betegnelser
 Sort order	Sorteringsrækkefølge
 Sort pages by designation	Sortér sider efter betegnelse
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sorterer betegnelserne på hvert niveau én gang; derefter kan de igen flyttes i hånden
@@ -3193,6 +3220,8 @@ Start byte	Startbyte
 Start of a move: Keep connections the other way round	Start af en flytning: Bevar forbindelser omvendt
 Start of the arc	Buens start
 Start point	Startpunkt
+Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow	Startværdi, trin, præfiks, rækkefølge og hvad der sker med bogstaver, N og PE; benene i et koblet modstykke følger med
+Start, step, prefix, sequence and what becomes of letters, levels, N and PE	Startværdi, trin, præfiks, rækkefølge og hvad der sker med bogstaver, etager, N og PE
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Starter simuleringen af projektet i hvile, en gang til afslutter den; mens den kører, kan siderne ikke redigeres
 Stations	Stationer
 Stations and racks	Stationer og racks
@@ -3238,6 +3267,7 @@ Subproject {} inserted: {} pages replaced by {}	Delprojekt {} indsat: {} sider e
 Subprojects	Delprojekter
 Subsystem {}	Delsystem {}
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	For eksempel =A1+CAB1 eller =A*, med niveauerne under. Dele, oversættelser, egenskabsopstillinger og sidekoder har ingen plads i strukturen og bliver så stående.
+Suffix	Suffiks
 Suggested texts	Foreslåede tekster
 Sum of the prices	Sum af priserne
 Sums the column in a row below the last row of the report	Summerer kolonnen i en række under rapportens sidste række
@@ -3286,6 +3316,7 @@ Table import failed: {}	Tabelimporten mislykkedes: {}
 Tablet mode	Tablettilstand
 Tag field	Mærkningsfelt
 Tag placed by hand	Mærkning placeret manuelt
+Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Brug ledige numre fra startværdien og opefter; ellers fortsæt efter det højeste nummer blandt det, der ikke nummereres
 Take multi-line from the open page	Tag flerpolet fra den åbne side
 Take off all plastic covers	Tag alle plastafdækninger af
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	Tag plastafdækningerne af alle felter i feltrastrene i hvert kabinet: rammerne, skinnerne og ledningsføringen bag dem ses; igen for at sætte dem alle på
@@ -3468,6 +3499,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Makroen har overskrevet værdier, der var ændret i hånden: {}
 The macro {} does not hold a whole page	Makroen {} indeholder ikke en hel side
 The main project is closed: nothing can be copied into it.	Hovedprojektet er lukket: intet kan kopieres ind i det.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	Hovedklemmerne deler klemrækken i områder med egne artikler; uden dette er klemrækken én enhed med egne artikler
 The merge or update of a branch of {} needs your answer in the Project branches pane	Fletningen eller opdateringen af en gren i {} kræver dit svar i panelet Project branches
 The messages are those of an earlier state: check the project again before exporting them	Meddelelserne er fra en tidligere tilstand: kontrollér projektet igen, før du eksporterer dem
 The messages of the project check go along with the request	Projektkontrollens meddelelser følger med anmodningen
@@ -3588,6 +3620,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	Etagens rum side om side; klik på etagen igen for hele anlægget
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Rummene med krævet og opnået belysningsstyrke og jævnhed; et klik viser rummet
 The same position number: {}	Samme positionsnummer: {}
+The scheme has this rule already	Skemaet har allerede denne regel
 The second fault is checked at the line-to-earth voltage	Dobbeltfejlen kontrolleres ved spændingen fase–jord
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Den valgte enhed fremhæves på alle sider: en spole med alle dens kontakter, enhedens øvrige funktioner
 The selected devices side by side on the selected rail, from its left end	De markerede enheder side om side på den markerede skinne, fra dens venstre ende
@@ -3784,6 +3817,7 @@ Use as my default	Brug som min standard
 Use as project default	Brug som projektstandard
 Use for all pages	Brug til alle sider
 Use key	Brug nøgle
+Use main terminals	Brug hovedklemmer
 Use schemes	Brug skemaer
 Use the project's list	Brug projektets liste
 Use the title bar of the system	Brug systemets titellinje
@@ -3993,6 +4027,7 @@ all, or e.g. K, Q	alle, eller f.eks. K, Q
 along z	langs z
 always	altid
 always last	altid sidst
+and {} more	og {} mere
 any	vilkårligt
 both ends	begge ender
 built-in	indbygget
@@ -4304,6 +4339,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	{} på frigivne sider blev ikke ændret
 {} on {}	{} på {}
 {} on {}: {}	{} på {}: {}
+{} open templates	{} åbne skabeloner
 {} options switched	{} optioner skiftet
 {} pages copied to {}	{} sider kopieret til {}
 {} pages copied to {}, with 1 definition it lacked	{} sider kopieret til {}, med 1 definition, som manglede

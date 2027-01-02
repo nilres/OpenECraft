@@ -261,7 +261,7 @@ Plugin `project_views` bringt `devices_by_structure` und `devices_by_type` mit, 
 `pages` und `pages_by_structure` (Ebenen `section`, `page_tree` und `panel_layout`), die Tabelle `page_list` sowie `connections` und `cables`.
 Die Wurzel `wire_unit` listet die Nummerierungseinheiten der Verbindungen, aus der Analyse; eine
 Einheit ist das Objekt `wire:<id>` ihrer ersten Leitung, und ihre Formate lesen `wire.number`,
-`wire.points` und `wire.name`. Die Ansichten `messages` (Wurzel `issue`: die Meldungen der Prüfung nach der
+`wire.points`, `wire.name`, `wire.source`, `wire.target` (die Betriebsmittel ihrer ersten Verbindung), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` und `wire.page`. Die Ansichten `messages` (Wurzel `issue`: die Meldungen der Prüfung nach der
 Kategorie ihrer Prüfung, jede das Objekt `issue:<key>` ihres Befunds; Namen `issue.severity`, `issue.check`,
 `issue.message`, `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) und `comments`
 (Wurzel `comment`: die Kommentare des Reviews, `comment:<id>`; Namen `comment.number`, `comment.status`,
@@ -1018,7 +1018,7 @@ entfernt eine: Ihre Verbindungen und Definitionspunkte verlieren die Klasse und
 unbekannter Name wird abgelehnt).
 
 Das Merkmal `physical_wire_routes` gibt die kontaktbewusste Leiterverfolgung bekannt.
-`list_connections` enthält `route_traced` und `wires` (native Seiten-ID und Leiter-ID).
+`list_connections` enthält `route_traced`, `kind`, `administration`, `part`, `length`, `color_name`, `description` und `wires` (native Seiten-ID und Leiter-ID).
 Jede Verbindung hat außerdem einen `key`, ihre beiden Anschlüsse sortiert, geschrieben
 `<Symbol-ID>:<Anschluss>-<Symbol-ID>:<Anschluss>` (Anschlussindex ab 0): Das Tauschen der
 Enden, ein Umbenennen und ein Verschieben behalten ihn, das Umklemmen eines Endes ändert ihn.
@@ -1049,6 +1049,11 @@ meldet `orphan_definition_point`. Dieselbe Verbindung erneut zu planen ändert i
 Punkt; einen geplanten Punkt, dessen Verbindung gezeichnet ist, meldet
 `conflicting_definition_points`. Die automatische Nummerierung vergibt seine Nummer an
 keine andere Verbindung.
+`place_definition_points` (`page`, eine Linie aus zwei `points`, nicht am Raster gefangen) setzt einen Punkt auf jeden Leiter,
+den die Linie kreuzt, und antwortet mit `ids`, `points` (`id`, `line`, `x`, `y`) und `wires_changed`; ein Punkt,
+der dort schon liegt, wird wieder verwendet. `update_definition_points` (`page`, `ids`) ändert nur die angegebenen Werte.
+Mit `number_only` gibt ein Punkt nur die Nummer seiner Verbindung an (`ConnDef.number_only`): Die Befehle, die ihn setzen oder ändern, nehmen ihm
+seine anderen Werte und lehnen neue ab; die Leiter behalten ihre.
 Die Adern eines Kabels führen Verbindungen über deren Schlüssel (Roadmap 2.29): `assign_core`
 (`cable`, `core`, `connection` als `key` aus `list_connections`; ohne ihn wird die Ader
 freigegeben) lehnt eine Verbindung ab, die eine andere Ader führt, `set_core_spare` markiert
@@ -1919,7 +1924,7 @@ Der Befehl `field_edit_segment` (Plugin `field`; `segment` und wahlweise `a`, `b
 Projekts (Artikel, Symbole, Schriftfelder, Plotrahmen, Makros, Auswertungsschemata und die
 übrigen Arten, die ein Projektordner als Dateien von `library/` schreibt), jedes mit
 `standard` (`general` oder die Norm des Projekts, die es enthält), `kind`,
-`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme`; ein
+`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme`, `member_numbering`; ein
 anderer Name ist ein Fehler, der diese aufzählt.
 
 `pin_library_revision` (`kind`, `key`; `unpin` nimmt es zurück) heftet ein Bibliothekselement
@@ -2090,7 +2095,7 @@ Plugin sie nicht aus den Seiten ableiten muss:
       "key": "12:0-34:1",
       "from": { "page": 0, "symbol": 12, "pin": 0, "device": "-K1", "designation": "-K1:A1" },
       "to": { "page": 0, "symbol": 34, "pin": 1, "device": "-X1", "designation": "-X1:3" },
-      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "",
+      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "", "part": "", "length": 0.0, "description": "",
       "cable": "", "core": "", "harness": "", "joint": "", "route_traced": true,
       "wires": [{ "page": 0, "id": 56 }] }],
     "nets": [{

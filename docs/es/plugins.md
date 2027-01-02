@@ -259,8 +259,8 @@ conserva los objetos en los que uno de sus formatos (`of`) lo contiene. El plugi
 `project_views` aporta `devices_by_structure` y `devices_by_type`, para las páginas
 `pages` y `pages_by_structure` (niveles `section`, `page_tree` y `panel_layout`), la tabla `page_list`, y `connections` y `cables`. La raíz
 `wire_unit` lista las unidades de numeración de las conexiones, a partir del análisis; una unidad es
-el objeto `wire:<id>` de su primer hilo y sus formatos leen `wire.number`, `wire.points` y
-`wire.name`. Las vistas `messages` (raíz `issue`: los mensajes de la comprobación por la categoría de su
+el objeto `wire:<id>` de su primer hilo y sus formatos leen `wire.number`, `wire.points`,
+`wire.name`, `wire.source`, `wire.target` (los dispositivos de su primera conexión), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` y `wire.page`. Las vistas `messages` (raíz `issue`: los mensajes de la comprobación por la categoría de su
 comprobación, cada uno el objeto `issue:<key>` de su hallazgo; nombres `issue.severity`, `issue.check`,
 `issue.message`, `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) y `comments`
 (raíz `comment`: los comentarios de la revisión, `comment:<id>`; nombres `comment.number`, `comment.status`,
@@ -1018,7 +1018,7 @@ rechaza).
 
 La característica `physical_wire_routes` anuncia el seguimiento de conductores con
 conocimiento de los contactos.
-`list_connections` incluye `route_traced` y `wires` (identificador nativo de página e
+`list_connections` incluye `route_traced`, `kind`, `administration`, `part`, `length`, `color_name`, `description` y `wires` (identificador nativo de página e
 identificador de hilo).
 Cada conexión tiene además una `key`, sus dos puntos de conexión ordenados, escrita
 `<id de símbolo>:<pin>-<id de símbolo>:<pin>` (índice del pin desde 0): intercambiar los
@@ -1047,6 +1047,11 @@ ya no existe lo informa `orphan_definition_point`. Planificar de nuevo la misma 
 su punto; un punto planificado cuya conexión está dibujada lo informa
 `conflicting_definition_points`. La numeración automática no da su número a
 otra conexión.
+`place_definition_points` (`page`, una línea de dos `points`, sin ajustar a la cuadrícula) coloca un punto en cada hilo
+que cruza la línea y responde `ids`, `points` (`id`, `line`, `x`, `y`) y `wires_changed`; un punto
+que ya está allí se reutiliza. `update_definition_points` (`page`, `ids`) cambia solo los valores indicados.
+Con `number_only`, un punto da solo el número de su conexión (`ConnDef.number_only`): los comandos que lo colocan o lo cambian le quitan
+sus otros valores y rechazan otros nuevos; los hilos conservan los suyos.
 Los conductores de un cable llevan conexiones por su clave (hoja de ruta 2.29): `assign_core`
 (`cable`, `core`, `connection` como la `key` de `list_connections`; sin ella, el conductor
 queda libre) rechaza una conexión que lleva otro conductor, `set_core_spare` marca un
@@ -1921,7 +1926,7 @@ El comando `field_edit_segment` (plugin `field`; `segment` y, opcionalmente, `a`
 proyecto (artículos, símbolos, cajetines, marcos, macros, esquemas de informes y los demás
 tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno con
 `standard` (`general`, o la norma del proyecto que lo contiene), `kind`,
-`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme`; otro
+`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme`, `member_numbering`; otro
 nombre es un error que los enumera.
 
 `pin_library_revision` (`kind`, `key`; `unpin` lo quita) fija un elemento de biblioteca en la
@@ -2089,7 +2094,7 @@ tenga que deducirlos de las páginas:
       "key": "12:0-34:1",
       "from": { "page": 0, "symbol": 12, "pin": 0, "device": "-K1", "designation": "-K1:A1" },
       "to": { "page": 0, "symbol": 34, "pin": 1, "device": "-X1", "designation": "-X1:3" },
-      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "",
+      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "", "part": "", "length": 0.0, "description": "",
       "cable": "", "core": "", "harness": "", "joint": "", "route_traced": true,
       "wires": [{ "page": 0, "id": 56 }] }],
     "nets": [{
