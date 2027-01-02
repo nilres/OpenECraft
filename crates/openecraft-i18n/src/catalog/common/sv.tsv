@@ -212,10 +212,12 @@ Descending	Fallande
 Description	Beskrivning
 Description (for a whole page: default the page description)	Beskrivning (för en hel sida: standard är sidbeskrivningen)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Beskrivning av de genererade sidorna; {report}, {group}, {from}, {to}, {page}, {pages} och kolumnnamn inom klamrar ersätts; tomt: rapportens titel med gruppen
+Description of the macro	Makrots beskrivning
 Designation	Beteckning
 Device	Apparat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhet (solcellsgenerator) som modulerna tillhör; dess artiklar räknar dem då i materiallistan
 Device box	Apparatbox
+Device boxes	Apparatboxar
 Device connection point	Apparatanslutningspunkt
 Device description	Enhetsbeskrivning
 Device tag	Apparatbeteckning

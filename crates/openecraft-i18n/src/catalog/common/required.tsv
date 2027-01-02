@@ -252,10 +252,12 @@ Descending	Absteigend	Décroissant	Descendente
 Description	Beschreibung	Description	Descripción
 Description (for a whole page: default the page description)	Beschreibung (für eine ganze Seite: Standard die Seitenbeschreibung)	Description (pour une page entière : par défaut la description de la page)	Descripción (para una página entera: por defecto la descripción de la página)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Beschreibung der erzeugten Seiten; {report}, {group}, {from}, {to}, {page}, {pages} und Spaltennamen in geschweiften Klammern werden ersetzt; leer: der Titel der Auswertung mit der Gruppe	Description des pages générées ; {report}, {group}, {from}, {to}, {page}, {pages} et les noms de colonnes entre accolades sont remplacés ; vide : le titre du rapport avec le groupe	Descripción de las páginas generadas; {report}, {group}, {from}, {to}, {page}, {pages} y los nombres de columnas entre llaves se sustituyen; vacío: el título del informe con el grupo
+Description of the macro	Beschreibung des Makros	Description de la macro	Descripción de la macro
 Designation	Bezeichnung	Désignation	Designación
 Device	Betriebsmittel	Appareil	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Betriebsmittel (PV-Generator), zu dem die Module gehören; seine Artikel zählen sie dann in der Stückliste	Appareil (générateur photovoltaïque) auquel appartiennent les modules ; ses articles les comptent alors dans la nomenclature	Dispositivo (generador fotovoltaico) al que pertenecen los módulos; sus artículos los cuentan entonces en la lista de materiales
 Device box	Gerätebox	Boîte d'appareil	Caja de dispositivo
+Device boxes	Geräteboxen	Boîtes d'appareil	Cajas de dispositivo
 Device connection point	Geräteanschlusspunkt	Point de connexion d'appareil	Punto de conexión del dispositivo
 Device description	Gerätebeschreibung	Description d'appareil	Descripción de dispositivo
 Device name only	Nur Gerätename	Nom d'appareil seul	Solo nombre del dispositivo
@@ -351,6 +353,7 @@ Files	Dateien	Fichiers	Archivos
 Files are left that are not merged here: resolve them with git first	Es bleiben Dateien, die hier nicht zusammengeführt werden: Lösen Sie sie zuerst mit git	Il reste des fichiers qui ne sont pas fusionnés ici : résolvez-les d'abord avec git	Quedan archivos que no se fusionan aquí: resuélvalos primero con git
 Fill level	Füllgrad	Taux de remplissage	Grado de llenado
 Filter	Filter	Filtre	Filtro
+Filter cables…	Kabel filtern…	Filtrer les câbles…	Filtrar cables…
 Filter channels…	Kanäle filtern…	Filtrer les canaux…	Filtrar canales…
 Filter circuits…	Stromkreise filtern…	Filtrer les circuits…	Filtrar circuitos…
 Filter connections…	Verbindungen filtern…	Filtrer les liaisons…	Filtrar conexiones…

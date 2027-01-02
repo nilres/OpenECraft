@@ -134,7 +134,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The mark of a symbol whose tag was adopted from its neighbour (`SymbolInst::adopted`, F04.4); without it the tag counts as typed.
 - Where a function looks for the tag it adopts (built-in property 568, `function.tag_search_direction`, F04.4); 0.1.8 keeps the value and does not read it.
 - A retired symbol (`UserSymbol::retired`, F05.4).
-- The tag a newly placed symbol gets (`DeviceTags::insertion`, F25.8), left out at its default.
+- The tags a newly placed symbol and a pasted device get (`DeviceTags::insertion`, `paste`) and the groups of devices that get no number (`not_numbered`, F25.8), left out at their default.
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 - Whether a conductor runs through a current transformer in one piece (built-in property 569, `function.conductor_passes`, F06.10); 0.1.8 draws two connections.
 - Splices and line connectors, a function of a symbol of their own (`Func::Splice`, F06.10), which 0.1.8 cannot read, and the pairs of their connection points a conductor runs through uncut (built-in property 574, `function.continuous_points`).
@@ -165,6 +165,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The terminal types *Switching* and *Diode* (`terminal.type`, F08.2); 0.1.8 keeps the value and does not offer it.
 - The PLC address and the type of a terminal in a report definition (`plc_address`, F08.14; `type`, F08.2) and as columns a report form names; 0.1.8 keeps the names, shows an error in such a column of a definition and leaves those of a form out.
 - The terminals drawn open (`SymbolInst::opened`, F08.8).
+- The terminals with swapped sides (`SymbolInst::sides_swapped`, F08.3).
 - A further placement that is a piece of a distributed terminal (`SymbolInst::piece`, F08.9); 0.1.8 would also take the wires at a piece for open.
 - The numbering schemes of terminals and pins (`Project::member_numberings`, F08.13), a library kind of their own (folder layout 34, archive version 25).
 - The main terminals of a strip with the parts of their areas (`SymbolInst::area_start`, `area_part`, `StripData::no_main_terminals`, F08.5).
@@ -181,6 +182,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The rules for the wiring order of the nets (`WireSettings::wiring_rules`, F06.13) and whether an order was worked out by them (`ConnDef::worked_out`, F06.13).
 - The wiring order of every net a release keeps (`Revision::wiring`, F06.13).
 - The frequency of a potential and its counter potentials (`PotentialDef::frequency`, `counters`, F06.12).
+- The core pair a connection definition point asks for (`ConnDef::pair`, F06.6).
 
 **Cables and routes**
 
@@ -217,6 +219,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - What a user took out of the generated set (`MacroBox::detached`, roadmap 2.24).
 - The configurations of the project (`Configuration::instances`) and the components of a macro (`Macro::components`), both roadmap 2.24.
 - A macro can have a version, a source project and a source (`Macro::data`), and a macro box holds them with the description of its macro and the names of what was entered at the box (`MacroBox::data`, `description`, `data_typed`, F12.4).
+- A macro keeps the layers its graphics are on (`Clip::layers`, F12.1), left out when empty. 0.1.8 ignores them: the graphics keep the names of their layers, which are then new layers with default settings where it inserts the macro.
 - A macro can hold several pages (`Macro::pages`, `MacroVariant::pages`, F12.1), and its kind is then `Pages` (`MacroKind`), which a build without them does not read: it refuses the file, also a macro library file, instead of dropping the further pages. The editor stores such macros apart from the others of its library (`macro_pages` beside `macros`), so that 0.1.8 still reads those and keeps these.
 - A project option can be a choice of a group (`ModelOption::group`, F12.6) and have sections (`ModelOption::sections`, F12.6).
 - The update schemes of macros (`Project::macro_update_schemes`, F12.5), a library kind of their own (folder layout 33, archive version 24).
@@ -280,8 +283,10 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The dimensions on the faces of an enclosure (`Enclosure::face_dimensions`) and the units the panel layout is shown in (`Layout::units`, left out for mm).
 - The saved views of the 3D view (`Layout::views`).
 - A saved view can name the setting that leaves the harnesses out (`layout_hide_harnesses` in `LayoutView::shown`, roadmap 2.42), which a build that does not know it passes over.
+- A saved view can name the setting that shows the connection preview (`layout_connection_preview` in `LayoutView::shown`, F16.2), which a build that does not know it passes over.
 - A cutout can be a slotted hole, a hexagon or an octagon, have a corner radius and be turned (`PanelItem::cutout`, F16.10), left out for a rectangle along the axes and a round one, or have the outline of its own corners (`PanelItem::outline`), left out for every other shape; 0.1.8 would cut a rectangle and drop it on a save.
 - An item whose holes and cutouts the machine does not make (`PanelItem::not_machined`, F26.1); 0.1.8 would make them and drop it on a save. The field is left out while the item has no setting of its own; false says that the machine makes them although the surface is made by hand.
+- The clearances of an item given by hand (`PanelItem::clearances`, F16.2), left out without one; 0.1.8 would check those of the part and drop them on a save.
 
 **Manufacturing and wiring**
 

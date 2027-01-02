@@ -698,7 +698,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("snap_lines", &["geom", "model", "symbols"]),
     ("spatial", &["geom", "graphics", "model", "render"]),
     // cable_selection: what the connections of a cable need of its part (F09.9)
-    ("cable_selection", &["cablegen", "model", "netlist", "ops", "parts", "production", "sizing", "units"]),
+    ("cable_selection", &["cablegen", "model", "netlist", "ops", "parts", "production", "units"]),
     // shield_symbol: the shields drawn at cable definition lines (F09.2)
     ("shield_symbol", &["cabledef", "issue", "model", "netlist", "shield_point"]),
     // cable_numbering: the devices the connections of a cable join (F09.8)
@@ -726,6 +726,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // symlib: the names a parameter can have (2.24)
     ("config", &["line", "macro_boxes", "macro_class", "macros", "model", "ops", "sections", "structure", "symlib"]),
     ("macro_class", &["geom", "macros", "model", "ops", "placements", "properties", "schema", "symbol_inputs", "symlib"]),
+    // letter_codes: the letters of a device made from a part (F16.2)
+    ("part_devices", &["functions", "letter_codes", "model", "parts", "structure"]),
     ("part_macros", &["macros", "model", "ops", "panel", "parts"]),
     // macros: the baseline of a text of an EPLAN symbol that becomes a text of the page (2.49)
     ("macros", &["device_boxes", "draw", "geom", "line", "macro_boxes", "macro_class", "model", "ops", "properties", "symbols", "symlib"]),
@@ -767,7 +769,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("device_boxes", &["geom", "model", "ops", "structure", "symbols"]),
     ("preplanning", &["index", "issue", "macro_class", "macros", "model", "planning", "structure"]),
     ("dxf", &["analysis", "dxf_geometry", "dxf_header", "frame", "geom", "graphics", "model", "ref_drawing", "render", "symbols", "text", "text_height"]),
-    ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "interchange", "model", "ops", "settings", "structure", "symbols", "symlib", "text"]),
+    ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "graphics", "interchange", "model", "ops", "settings", "structure", "symbols", "symlib", "text"]),
     ("dxf_views", &["dxf_geometry", "geom", "parts", "symbols"]),
     ("ref_drawing", &["document", "dxf_geometry", "frame", "geom", "model", "symbols", "zip"]),
     ("dxf_geometry", &["draw", "dxf_header", "geom", "graphics", "model", "symbols", "symlib"]),

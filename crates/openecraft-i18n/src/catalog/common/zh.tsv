@@ -207,10 +207,12 @@ Descending	降序
 Description	描述
 Description (for a whole page: default the page description)	描述（整页：默认为页描述）
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	生成页面的描述；{report}, {group}, {from}, {to}, {page}, {pages} 和花括号中的列名会被替换；空：报表标题加组
+Description of the macro	宏的描述
 Designation	标识
 Device	设备
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	组件所属的设备（光伏发电机）；其部件在物料清单中计算组件数量
 Device box	设备框
+Device boxes	设备框
 Device connection point	设备连接点
 Device description	设备描述
 Device tag	设备标识符

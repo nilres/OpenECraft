@@ -43,9 +43,11 @@ pub struct CablesPane {
     def: ViewDef,
     /// Drawn since the last [`CablesPane::update`]: a hidden pane asks for nothing.
     shown: bool,
-    /// The generation of the project and the language the view was last asked for, also when it could
-    /// not be had: the error holds until the project changes.
-    asked: Option<(u64, openecraft_i18n::Lang)>,
+    /// The text of the filter box: the first input of the view.
+    pub filter: String,
+    /// The generation of the project, the language and the filter the view was last asked for, also when
+    /// it could not be had: the error holds until one of them changes.
+    asked: Option<(u64, openecraft_i18n::Lang, String)>,
     /// The tags of the cables shown, below the heading of their group.
     kept: Option<Vec<(String, Vec<String>)>>,
     /// The wires of each cable, and the project and the analysis they are of.
@@ -92,7 +94,7 @@ pub struct CablesCan<'a> {
 impl CablesPane {
     /// Whether the cables are those of the project of the moment.
     pub fn is_current(&self, session: &Session) -> bool {
-        self.asked == Some((session.prj.generation(), openecraft_i18n::lang()))
+        self.asked.as_ref().is_some_and(|(generation, lang, filter)| (*generation, *lang) == (session.prj.generation(), openecraft_i18n::lang()) && *filter == self.filter)
     }
 
     /// The tags of the cables shown, in their order.
@@ -110,8 +112,9 @@ impl CablesPane {
             return;
         }
         self.def = def;
-        self.asked = Some((session.prj.generation(), openecraft_i18n::lang()));
-        match session.view(plugins, &self.def.name, &ViewParams::default()) {
+        self.asked = Some((session.prj.generation(), openecraft_i18n::lang(), self.filter.clone()));
+        let params = ViewParams { inputs: pane_views::inputs(&self.def, &self.filter), ..Default::default() };
+        match session.view(plugins, &self.def.name, &params) {
             Ok((tree, rows)) => {
                 let tag = |i: usize| if let Object::Cable(t) = &rows.rows[i].object { Some(t.clone()) } else { None };
                 self.kept = Some(pane_views::groups(&self.def, &tree, &[]).into_iter().map(|(heading, at)| (heading, at.into_iter().filter_map(tag).collect())).collect());
@@ -136,6 +139,8 @@ impl CablesPane {
                     out.show_cables = true;
                 }
             });
+            let w = ui.available_width().max(80.0);
+            ui.add_enabled(pane_views::takes_filter(&self.def), egui::TextEdit::singleline(&mut self.filter).hint_text(tr("Filter cables…")).desired_width(w));
         });
         self.shown = true;
         if !self.is_current(session) {
@@ -275,6 +280,8 @@ impl CablesPane {
             }
             if prj.cables.is_empty() {
                 ui.weak(tr("No cables yet. Draw a cable definition across wires or add a cable."));
+            } else if self.error.is_none() && self.kept.as_ref().is_some_and(|k| k.iter().all(|g| g.1.is_empty())) {
+                ui.weak(tr("No cable matches the filter"));
             }
         });
         out
@@ -383,6 +390,7 @@ pub fn reassigned(prj: &Project, connections: &[Connection], answer: &Value) -> 
         let ends = connection_label(prj, connections, key).unwrap_or_else(|| key.to_string());
         Some(match n["reason"].as_str()? {
             "kind" => tr_fmt!("{}: the cable has no core for its kind of conductor", ends),
+            "pair" => tr_fmt!("{}: no core belongs to its pair", ends),
             "color" => tr_fmt!("{}: no core has its colour", ends),
             "cross_section" => tr_fmt!("{}: no core states a sufficient cross-section", ends),
             _ => tr_fmt!("{}: the cores that fit are in use", ends),

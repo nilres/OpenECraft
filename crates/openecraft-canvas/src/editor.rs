@@ -1615,13 +1615,14 @@ impl Editor {
     }
 
     /// Pastes `clip` (clipboard text `text`) on a page ([`Editor::paste_at`]); a clip
-    /// of another program becomes the clip of Home › Paste.
+    /// of another program becomes the clip of Home › Paste. Devices get their tags by the setting of the project.
     pub fn paste(&mut self, prj: &mut Project, page_i: usize, clip: &Clip, text: &str) -> BTreeSet<u64> {
         let at = self.paste_at(prj, page_i, clip, text);
         if !self.is_copied(text) {
             (self.clip, self.clip_text, self.clip_page) = (Some(clip.clone()), text.to_string(), None);
         }
-        ops::paste(prj, page_i, clip, at)
+        let tags = prj.device_tags.paste_rule();
+        ops::paste_as(prj, page_i, clip, at, tags).items
     }
 
     /// True while a multi-click operation (wire, rectangle) is in progress.
