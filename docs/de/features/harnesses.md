@@ -14,6 +14,12 @@ Schaltschrankaufbau verlegt oder die im Kabelbaum eingetragene Länge) und Enden
 Kabelbaumfenster zeigt die Steckverbinder mit ihrer Pinbelegung und den
 Bündeldurchmesser.
 
+Der *Kabelbaum-Navigator* (*Verbindungen › Kabelbaum-Navigator*) listet die Kabelbäume mit ihren Steckern,
+Leitungen, Schutzelementen, Befestigungen und Artikeln auf. Ein Klick auf eine Zeile wählt sie auf ihrer Seite und im
+Schaltschrankaufbau aus; die auf der Seite ausgewählte Leitung oder der ausgewählte Stecker ist in der Liste markiert.
+*Kabelbaum bearbeiten* im Kontextmenü eines Kabelbaums öffnet sein Fenster. Die Zeilen sind die der Ansicht
+`harness_items`, die ins Projekt kopiert und geändert werden kann.
+
 ## 3D-Kabelbaumgeometrie
 
 Knoten und Segmente mit Mittellinien, abgeleitet aus den 3D-Verlegungen des
@@ -24,6 +30,19 @@ Segment hat seinen Bündeldurchmesser; Band, Schläuche, Wellrohre, Geflechtschl
 Schrumpfschlauch auf (Teilen von) Segmenten, Clips, Kabelbinder, Tüllen und Halter an
 Positionen; die Prüfung meldet unterbrochene Topologien und zu kleine Biegeradien;
 Export des Bündels in 3D (glTF, JT, SolidCraft).
+
+Die 3D-Ansicht des Schaltschrankaufbaus zeigt die Bündel der Kabelbäume mit gespeicherter
+Topologie: ihre Segmente so dick wie ihr Bündel, mit den Schutz- und
+Befestigungselementen darauf. Ein Klick auf ein Segment zeigt seine Länge, seinen
+Durchmesser, was darauf sitzt und seine Leitungen; eine gewählte Leitung markiert die
+Segmente, durch die sie läuft. *Anzeigen › Kabelbäume ausblenden* lässt die Bündel weg.
+
+Das gewählte Segment zeigt Griffe: ein Knoten oder ein Punkt seiner Kurve wird gezogen,
+auch auf die Montagepunkte einer Platte oder eines Objekts; ein Knoten auf einem Gerät
+geht mit dem Gerät. Das Kontextmenü teilt das Segment am Zeiger, verbindet zwei an einem
+Knoten, zeichnet ein neues von einem Knoten aus, fügt eine Befestigung oder einen Schutz
+hinzu, schließt oder löscht das Segment und führt eine Leitung hindurch oder hält sie
+fern (eine Verlegungsregel).
 
 In einem Kabelbaum, der in einem Schrank liegt, läuft ein Kabel als Ganzes im Bündel: es
 zählt mit seinem Außendurchmesser, seine Adern haben eine Länge, und die Exporte nennen
@@ -59,6 +78,46 @@ Abisolierlängen, Kontakten und Dichtungen), auch in den Formaten von Komax
 (`wire_rittal`, CSV); das Plugin *Kabelbäume* bearbeitet
 Topologie, Schutzelemente, Befestigungen, Endenbehandlung und weitere Teile von der
 Kommandozeile und über MCP.
+
+Auch die Einzeladern eines Schaltschranks kommen in diese vier Listen: `source` wählt
+`harness`, `panel` (die im Schaltschrankaufbau verlegten Leitungen, die zu keinem Kabelbaum
+gehören und keine Kabelader sind) oder `all`, `enclosure` einen Schrank. Ohne sie enthalten
+die Listen die Kabelbäume, in einem Projekt ohne Kabelbäume die Schrankleitungen. Eine
+Leitung, die in einen anderen Schrank weiterläuft, steht in der Liste des Schranks, in dem
+sie beginnt, und wird so nur einmal zugeschnitten. Die Längen sind die der Verlegung im
+Schrank, Abisolierlängen und Aderendhülsen die der Leitungsenden; bei einer Zwillingshülse
+steht der Artikel einmal, bei der ersten ihrer beiden Leitungen, die in der Liste ist.
+Verbindungen, die der Schaltschrankaufbau nicht verlegen konnte, haben keine Länge und
+fehlen: zuerst die offenen Leitungen prüfen.
+
+**Nur Neues:** Das Projekt kann festhalten, welche Leitungen der Automat bekam. *Neue
+Leitungen speichern…* unter *Layoutbereich › Bearbeitung* speichert die Leitungen, die seit
+der letzten Liste neu oder geändert sind, und hält sie fest (Parameter `scope=new` der vier
+Listen, danach `mark_wires_exported`). Eine Leitung gilt als geändert, wenn Nummer, Farbe,
+Querschnitt, Zuschnittlänge, Abisolierlängen, Kontakte oder Dichtungen abweichen, nicht wenn
+ein Gerät umbenannt wird. `wire_removals` listet die exportierten Leitungen, die nicht mehr
+gebraucht werden: `deleted` (gelöscht), `changed` (der zuvor gefertigte Stand) und
+`not_routed` (noch verbunden, aber jetzt ohne Weg oder ohne Länge). Auch eine Einzelleitung,
+die zur Kabelader wurde, und eine Ader, die zur Einzelleitung wurde, gelten als geändert; die
+Liste nennt das Kabel und die Ader von damals. Eine Leitung ohne Länge wartet, bis sie eine
+hat, und eine Kopie des Projekts beginnt ohne diese Aufzeichnung. *Ausgebaut*
+(`forget_exported_wires`) entfernt die gelöschten und geänderten, `wire_export_status` zählt
+alle. Die Produktions-Leitungsliste (`wire_list`) enthält immer jede Leitung.
+
+**Nur die ausgewählten Leitungen:** *Ausgewählte Leitungen speichern…* an derselben Stelle
+speichert die Liste der Leitungen, die auf der angezeigten Seite ausgewählt sind; der
+Parameter `wires` benennt sie in den vier Listen. Als exportiert vermerkt werden sie nicht.
+Die allgemeine Liste nennt außerdem das Bündel jeder Leitung, die Richtung, in der sie ihre
+Enden verlässt, und die Kabelkanäle und Verlegewege, durch die sie läuft, und nimmt ein
+anderes Trennzeichen und einen anderen Zeichensatz (`separator`, `encoding`).
+
+**Texte auf den Leitungen:** Ein Automat, der auf die Leitungen druckt, bekommt je einen Text für Anfang, Ende und Mitte
+jeder Leitung (`text_from`, `text_to`, `text_middle` der Listen für Komax, Schleuniger und Rittal). `{wire}`, `{from}`,
+`{to}`, `{harness}`, `{color}` und `{section}` stehen für die Werte der Leitung: `{wire} {to}` druckt ihre Nummer und ihr
+Ziel. Die Liste hat dann die Spalten `TextFrom`, `TextTo` und `TextMiddle`; ein Exportprofil behält die Texte je Automat.
+Eine Einzelleitung eines Schaltschranks hat kein `{harness}`. *Neue Leitungen speichern…* und *Ausgewählte
+Leitungen speichern…* schreiben die Liste ohne Texte: stattdessen mit `scope=new` oder `wires` und den Texten
+exportieren, nach `scope=new` dann `mark_wires_exported`.
 
 ## Nagelbrettzeichnungen
 

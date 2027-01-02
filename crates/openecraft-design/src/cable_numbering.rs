@@ -96,7 +96,10 @@ pub fn plan(prj: &Project, conns: &[Connection], o: &Options) -> Plan {
         let group = if o.by_ends && !ends.0.is_empty() { (first[&ends], ends) } else { (at, Default::default()) };
         (o.manual_first && c.generated, group, at, c.id)
     });
-    let moving: HashSet<&str> = todo.iter().map(|c| c.tag.as_str()).collect();
+    // A tag an ordinary device has too stays taken: only the cable that has it may keep it.
+    let own: HashMap<&str, &str> = todo.iter().map(|c| (c.tag.as_str(), "")).collect();
+    let shared = crate::ops::ordinary_device_tags(prj, &own);
+    let moving: HashSet<&str> = own.keys().copied().filter(|t| !shared.contains(t)).collect();
     let mut used: HashSet<String> = prj.all_tags().into_iter().chain(prj.unplaced_tags().map(String::from)).filter(|t| !moving.contains(t.as_str())).collect();
     used.extend(prj.cables.iter().map(|c| &c.tag).chain(prj.harnesses.iter().map(|h| &h.tag)).filter(|t| !moving.contains(t.as_str())).cloned());
     let letters = crate::letter_codes::letter_for(prj, Some("cable"), "W");
@@ -110,7 +113,7 @@ pub fn plan(prj: &Project, conns: &[Connection], o: &Options) -> Plan {
         let new = loop {
             let tag = format!("{head}{n}");
             *n += u64::from(o.step.max(1));
-            if used.insert(tag.clone()) {
+            if used.insert(tag.clone()) || (tag == c.tag && shared.contains(tag.as_str())) {
                 break tag;
             }
         };

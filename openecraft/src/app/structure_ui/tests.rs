@@ -5,7 +5,7 @@ use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::Level;
-use openecraft_core::structure::{Aspect, Dt, PageAspectKind, PageNumbers, WorkArea, PAGE_ASPECTS};
+use openecraft_core::structure::{Aspect, Dt, PageAspectKind, PageNumbers, SortBy, WorkArea, PAGE_ASPECTS};
 use openecraft_core::structure_edit::{self, Edit};
 use openecraft_panes::app::structure_bulk_ui::Bulk;
 
@@ -102,6 +102,7 @@ fn every_click_is_one_step() {
         Step::DefineCode(kind, "EFS".into(), "Circuit diagrams".into()),
         Step::DefineCode(kind, "EMA".into(), String::new()),
         Step::MoveCode(kind, "EMA".into(), Some("EFS".into())),
+        Step::Sort(Level::Page(kind), SortBy::Identifier),
         Step::RemoveCode(kind, "EMA".into()),
         Step::PageTree(vec![Level::Aspect(Aspect::Function), Level::Page(kind)]),
         Step::PageNumbers(PageNumbers::PerDesignation),
@@ -293,6 +294,41 @@ fn replacing_and_pasting_identifiers_is_one_step_each() {
     let edit = Edit::Replace { aspect: Some(Aspect::Function), find: "B1".into(), with: "B2".into(), match_case: true, identifiers: true, descriptions: false };
     let click = bulk(&session, edit, false);
     assert!(refused(&mut session, |s| step(s, click)).contains("=B2"));
+}
+
+#[test]
+fn sorting_by_the_description_is_one_step() {
+    let mut prj = demo();
+    prj.structures.define(Aspect::Function, "A1", "Pump");
+    prj.structures.define(Aspect::Function, "A2", "Feed");
+    prj.sync_device_ids();
+    let mut session = Session::new(prj, None);
+    let first = |s: &Session| s.prj.structures.entries().find(|e| e.aspect == Aspect::Function && ["A1", "A2"].contains(&e.identifier.as_str())).unwrap().identifier.clone();
+    one_step(&mut session, "sort_structure", |s| step(s, Step::Sort(Level::Aspect(Aspect::Function), SortBy::Description))).unwrap();
+    assert_eq!(first(&session), "A2");
+    one_step(&mut session, "sort_structure", |s| step(s, Step::Sort(Level::Aspect(Aspect::Function), SortBy::Identifier))).unwrap();
+    assert_eq!(first(&session), "A1");
+}
+
+#[test]
+fn a_translation_typed_is_an_open_edit_of_the_dictionary() {
+    let mut prj = demo();
+    prj.structures.define(Aspect::Function, "A1", "Feed");
+    prj.languages.targets = vec!["de".into()];
+    let mut session = Session::new(prj, None);
+    let (before, rev) = (project(&session), session.history.rev);
+    for text in ["Z", "Zu", "Zuführung"] {
+        open_translation(&mut session, "Feed", "de", text.into()).unwrap();
+    }
+    assert_eq!(session.history.rev, rev, "nothing committed while typing");
+    assert!(session.commit(true));
+    assert_eq!(session.history.rev, rev + 1);
+    assert_eq!(session.prj.languages.translate("Feed", "de"), "Zuführung");
+    assert_eq!(session.prj.structures.entry(Aspect::Function, "A1").unwrap().description, "Feed");
+    session.undo();
+    assert_eq!(project(&session), before);
+    assert!(open_translation(&mut session, "Feed", "de", "Zuführung %1".into()).is_err(), "a placeholder the text does not have");
+    assert!(!session.has_open_ops());
 }
 
 #[test]

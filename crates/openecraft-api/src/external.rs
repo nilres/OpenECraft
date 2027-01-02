@@ -12,9 +12,9 @@
 //! `"graphics": false` (of the manifest, or of an entry of `describe`): the project is sent without
 //! the drawings of its pages, and a command's answer keeps those on disk (`answered_project`).
 
-use crate::params::{Param, Text};
+use crate::params::{Args, Param, Text};
 use crate::trust::{may_change, Abilities, Archive, ArchiveFiles, Judge, Signature, Unchanged};
-use crate::{Charset, Effect, Export, Exported, Imported, LetterScheme, Registry, Table};
+use crate::{Charset, Effect, Export, Exported, Imported, LetterScheme, PropertyAsk, PropertyChoice, Registry, Table};
 use crate::{Info, Plugin, API_VERSION};
 use openecraft_core::model::{graphics_apart, Project};
 use openecraft_core::report_queries::{Area, Reader};
@@ -41,10 +41,19 @@ const EVENT_TIMEOUT: Duration = Duration::from_secs(30);
 /// Longest it may take to check a deletion, for which the user waits.
 const REMOVAL_TIMEOUT: Duration = Duration::from_secs(2);
 
+/// Longest a property editor may take: it runs beside the window, but the user waits for its answer.
+const EDITOR_TIMEOUT: Duration = Duration::from_secs(30);
+
+/// The requests of a property editor.
+const EDITOR_METHODS: [&str; 3] = ["property_choices", "property_form", "property_value"];
+
 /// The time a program gets for `request`, with `longest` for a command.
 fn time_for(request: &Value, longest: Duration) -> Duration {
     if request["method"] == "before_removal" {
         return longest.min(REMOVAL_TIMEOUT);
+    }
+    if request["method"].as_str().is_some_and(|m| EDITOR_METHODS.contains(&m)) {
+        return longest.min(EDITOR_TIMEOUT);
     }
     if request["method"] == "event" || request["method"] == "events" { longest.min(EVENT_TIMEOUT) } else { longest }
 }
@@ -195,6 +204,9 @@ struct Description {
     operations: Vec<OperationDesc>,
     /// Checks asked before objects are deleted: answered by `before_removal`.
     before_removal: Vec<RemovalDesc>,
+    /// Editors for the values of properties: answered by `property_choices`, or with `dialog` by `property_form` and
+    /// `property_value`.
+    property_editors: Vec<PropertyEditorDesc>,
     /// PLCs outside the simulation: programs started once per run, talked to in JSON lines ([`gateway`]).
     plc_gateways: Vec<gateway::GatewayDesc>,
 }
@@ -345,6 +357,19 @@ struct RemovalDesc {
     /// The kinds of object it is asked about; empty: all.
     #[serde(default)]
     kinds: Vec<String>,
+}
+
+#[derive(Deserialize)]
+struct PropertyEditorDesc {
+    name: String,
+    /// Whether it reads the drawings of the pages; without it, as the plugin's manifest says.
+    #[serde(default)]
+    graphics: Option<bool>,
+    #[serde(default)]
+    title: String,
+    keys: Vec<String>,
+    #[serde(default)]
+    dialog: bool,
 }
 
 #[derive(Deserialize)]
@@ -634,6 +659,9 @@ struct ExporterDesc {
     /// lists what it changed under `changed` of its answer.
     #[serde(default)]
     accepts: Option<Charset>,
+    /// The plugin translates by itself into the languages of its parameter `languages`.
+    #[serde(default)]
+    own_languages: bool,
 }
 
 #[derive(Deserialize)]
@@ -734,6 +762,27 @@ fn archived_file(archive: &ArchiveFiles, file: &str) -> Result<Vec<u8>, String> 
 }
 
 impl External {
+    fn add_property_editor(&self, reg: &mut Registry, e: PropertyEditorDesc) {
+        let of = (self.transport.clone(), e.name.clone(), e.graphics.unwrap_or(self.graphics));
+        let (title, keys): (_, Vec<&str>) = (text(e.title, &e.name), e.keys.iter().map(String::as_str).collect());
+        if !e.dialog {
+            reg.property_choices(e.name, title, &keys, move |q| {
+                #[derive(Deserialize)]
+                struct Answer {
+                    choices: Vec<PropertyChoice>,
+                }
+                let a: Answer = decode(ask_editor(&of, "property_choices", q, None)?)?;
+                Ok(a.choices)
+            });
+            return;
+        }
+        let form = of.clone();
+        reg.property_dialog(e.name, title, &keys, move |q| decode(ask_editor(&form, "property_form", q, None)?), move |q, fields| {
+            let answer = ask_editor(&of, "property_value", q, Some(fields))?;
+            answer.get("value").and_then(Value::as_str).map(str::to_string).ok_or_else(|| tr_fmt!("Invalid answer of the plugin: {}", "value"))
+        });
+    }
+
     fn add_operation(&self, reg: &mut Registry, o: OperationDesc, own: &crate::builtin::records::Kinds) {
         let (c, t, kinds, id) = (o.command, self.transport.clone(), own.clone(), self.info.id.clone());
         let (name, g) = (c.name.clone(), c.graphics.unwrap_or(self.graphics));
@@ -1126,6 +1175,17 @@ fn text(s: String, name: &str) -> Text {
     Text::Owned(if s.is_empty() { name.to_string() } else { s })
 }
 
+/// The answer of a property editor to `method`; `fields`: its dialog filled in. The editor is given by the transport of its
+/// plugin, its name and whether it reads drawings.
+fn ask_editor((t, name, graphics): &(Transport, String, bool), method: &str, q: &PropertyAsk, fields: Option<&Args>) -> Result<Value, String> {
+    let objects: Vec<String> = q.objects.iter().map(|o| openecraft_core::schema::path::reference(q.prj, o)).collect();
+    let mut request = json!({ "method": method, "name": name, "objects": objects, "key": q.key, "value": q.value, "project": project_value(q.prj, *graphics)? });
+    if let Some(fields) = fields {
+        request["fields"] = json!(fields.0);
+    }
+    ask(t, request)
+}
+
 /// The targets of the rows of a table as the plugin answers them (`report_table`).
 fn table_targets(table: &Table) -> Vec<Value> {
     table.targets.iter().map(|t| t.map_or(Value::Null, |(page, item)| json!({ "page": page, "item": item }))).collect()
@@ -1299,10 +1359,17 @@ impl Plugin for External {
                     None | Some(Value::Null) => Vec::new(),
                     Some(v) => serde_json::from_value(v.clone()).map_err(|_| tr_fmt!("Invalid answer of the plugin: {}", "changed"))?,
                 };
-                Ok(Exported { content, changed })
+                let left_out = match answer.get("left_out") {
+                    None | Some(Value::Null) => Vec::new(),
+                    Some(v) => serde_json::from_value(v.clone()).map_err(|_| tr_fmt!("Invalid answer of the plugin: {}", "left_out"))?,
+                };
+                Ok(Exported { content, changed, left_out })
             });
             if let Some(charset) = e.accepts {
                 reg.accepts(charset);
+            }
+            if e.own_languages {
+                reg.own_languages();
             }
         }
         for i in desc.importers {
@@ -1403,6 +1470,9 @@ impl Plugin for External {
                 let answer = ask(&t, json!({ "method": "before_removal", "name": name, "removed": removed, "project": project_value(prj, g)? }))?;
                 Ok(answer.get("refuse").and_then(Value::as_str).filter(|r| !r.is_empty()).map(String::from))
             });
+        }
+        for e in desc.property_editors {
+            self.add_property_editor(reg, e);
         }
         let own: crate::builtin::records::Kinds = Arc::new(std::sync::RwLock::new(desc.record_kinds.iter().map(|k| (format!("{}.{}", self.info.id, k.name), k.kind.clone())).collect()));
         for o in desc.operations {

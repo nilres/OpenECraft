@@ -56,7 +56,7 @@ pub fn rows(prj: &Project, a: &Args) -> Result<Vec<Vec<String>>, String> {
 
 /// The names of the pages, their symbols and the cables by id.
 fn names(prj: &Project) -> BTreeMap<u64, String> {
-    let pages = prj.pages.iter().flat_map(|p| p.symbols.iter().map(|s| (s.id, s.tag.clone())).chain([(p.id, crate::structure::page_full_name(p))]));
+    let pages = prj.pages.iter().flat_map(|p| p.symbols.iter().map(|s| (s.id, s.tag.clone())).chain([(p.id, prj.page_full_name(p))]));
     pages.chain(prj.cables.iter().map(|c| (c.id, c.tag.clone()))).collect()
 }
 
@@ -112,8 +112,8 @@ pub fn workbook(rows: Vec<Vec<String>>) -> Vec<u8> {
     xlsx::write_exact(&[("Missing words".into(), rows)])
 }
 
-/// The cells of the CSV or the first sheet of the workbook `bytes`.
-fn read(bytes: &[u8]) -> Result<Vec<Vec<Cell>>, String> {
+/// The cells of the CSV ([`csv`]) or the first sheet of the workbook `bytes`, as a spreadsheet saved it.
+pub fn read(bytes: &[u8]) -> Result<Vec<Vec<Cell>>, String> {
     if bytes.starts_with(b"PK") {
         return Ok(xlsx::read_cells(bytes)?.into_iter().next().map(|(_, rows)| rows).unwrap_or_default());
     }
