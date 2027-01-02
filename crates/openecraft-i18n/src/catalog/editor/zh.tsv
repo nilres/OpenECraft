@@ -1121,6 +1121,10 @@ Export library…	导出库…
 Export macros (JSON)…	导出宏 (JSON)…
 Export marking (CSV)…	导出标记 (CSV)…
 Export marking (Excel)…	导出标记 (Excel)…
+Export profile	导出配置
+Export profile {} deleted	已删除导出配置 {}
+Export profile {} saved	已保存导出配置 {}
+Export profile {} saved, without the password	已保存导出配置 {}，不含密码
 Export settings…	导出设置…
 Export symbol table (CSV)…	导出符号表 (CSV)…
 Export the messages as CSV	将消息导出为 CSV
@@ -1527,6 +1531,7 @@ Keep the values	保留数值
 Keep this route when recalculating, as long as it is still possible	重新计算时保留此布线（只要仍然可行）
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	保持页不变：交叉引用和导航器中的跳转在第二页中打开其目标
 Keeps the rows that do not match the filter	显示与筛选不匹配的行
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	以此名称保存设置，替换同名配置的设置；从不保存密码
 Kept changes	保留的更改
 Kept in the settings file of the user and used by every project.	保存在用户的设置文件中，所有项目都使用。
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	保存在用户的设置文件中。项目可以设置自己的撤销步数；名称和最近项目是这台计算机的设置。
@@ -3259,6 +3264,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	该机柜的左侧紧靠所选机柜的右侧；导线通过电缆过孔在它们之间穿过
 The enclosures bayed with this one beside it, as they stand in the line-up	与此机柜并柜的机柜在其旁边，按并柜排列
 The endpoint cannot start: {}	端点无法启动：{}
+The export profile {} belongs to another export: choose another name	导出配置 {} 属于另一种导出：请选择其他名称
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	板所平行的机柜面：其位置和距离在该面上并从该面量起
 The file could not be imported as parts.	无法将该文件作为部件导入。
 The file has settings this version does not know, they are left out: {}	文件中有此版本不认识的设置，将被略去：{}
@@ -3437,6 +3443,7 @@ The service answered with an error: {}	服务返回错误：{}
 The service cannot be reached: {}	无法访问服务：{}
 The service is busy or the limit of the account is reached ({}): {}	服务负载过高或已达到帐户限制（{}）：{}
 The service refused the key ({}): {}	服务拒绝了密钥（{}）：{}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	此窗口的设置，以名称保存在项目中；文件 › 导出和命令行使用这些设置执行导出
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	窗玻璃上污垢留下的日光占比：定期清洁的窗为 0.9，洁净玻璃为 1
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	织物中开孔的占比：光线和阳光从那里直接通过
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	仅靠日光即达到要求照度的使用小时占比，为工作面上的平均值

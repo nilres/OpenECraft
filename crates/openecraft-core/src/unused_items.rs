@@ -38,7 +38,7 @@ pub const JUDGED: [&str; 15] = [
 
 /// The kinds a person starts by hand, which leaves no trace of the item in the project: one nothing
 /// mentions may be in use all the same. It stays and is named.
-pub const BY_HAND: [&str; 12] =
+pub const BY_HAND: [&str; 13] =
     ["macro", "component_class", "page_template", "report_form", "report_definition", "view_definition", "import_scheme", "export_profile", "script", "comparison_scheme", "workflow_bundle", "macro_update_scheme", "member_numbering"];
 
 /// The kinds this module leaves alone: [`crate::maintenance::compress`] judges the parts, the property
