@@ -31,6 +31,9 @@ et le PE dans d'autres couleurs, les valeurs manuelles qui diffèrent de la déf
 les potentiels sans définition. *Affichage › Couleurs des fils* (enregistré avec le
 projet) dessine les fils dans leur couleur sur le schéma et dans l'export PDF / SVG ; les
 fils bicolores tels que GNYE sont dessinés en pointillé dans leur seconde couleur.
+Les conducteurs des câbles sont dessinés dans la couleur du conducteur. *Couleur des conducteurs des câbles* dans *Liaisons ›
+Croisements de fils…* (`set_wire_colors --cores potential`) les dessine dans la couleur de leur potentiel ; une couleur
+définie sur le fil lui-même l'emporte, et les rapports gardent la couleur du conducteur.
 Les *codes de couleur du projet* (dans la même fenêtre, ou `set_wire_color_code`)
 complètent ceux de l'IEC 60757, chacun avec son nom et la couleur dans laquelle il est
 dessiné, par exemple `LBU` bleu clair pour le neutre et `DBU` bleu foncé pour les circuits
@@ -150,6 +153,10 @@ de deux valeurs, celle entre les conducteurs compte. Choisir un autre article qu
 supérieure est une erreur. Des données manquantes ne valent jamais accord : sans tension assignée, avec une liaison dont le potentiel
 n'en indique aucune, ou avec plusieurs phases de 230 V entre lesquelles il peut y avoir 400 V, la réponse est non vérifié.
 `list_cable_voltages` liste la comparaison.
+
+Le champ de filtre du navigateur des câbles garde les câbles dont le repère, le type, l'article ou la
+description contient le texte. *Choisir la vue* dans le menu du volet (`⋯`) propose *Câbles par structure*,
+*Câbles par type* et *Câbles par article* ; `run_view` affiche les mêmes vues, avec le texte comme entrée `text`.
 
 Pour un câble avec article, le navigateur de câbles compare les conducteurs à ceux que l'article indique : un conducteur
 marqué *absent de l'article* n'existe pas dans l'article, et une ligne sous les conducteurs nomme ceux de l'article qui

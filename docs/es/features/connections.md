@@ -32,6 +32,9 @@ en otros colores, valores manuales que difieren de la definición y potenciales 
 definición. *Ver › Colores de los hilos* (se guarda con el proyecto) dibuja los hilos en
 su color en el esquema y en la exportación PDF / SVG; los hilos bicolores como GNYE se
 dibujan discontinuos en su segundo color.
+Los conductores de los cables se dibujan en el color del conductor. *Color de los conductores de los cables* en *Conexiones ›
+Cruces de cables…* (`set_wire_colors --cores potential`) los dibuja en el color de su potencial; un color puesto en el
+propio hilo prevalece, y los informes mantienen el color del conductor.
 Los *códigos de color del proyecto* (en la misma ventana, o `set_wire_color_code`)
 completan los de IEC 60757, cada uno con su nombre y el color con el que se dibuja, por
 ejemplo `LBU` azul claro para el neutro y `DBU` azul oscuro para los circuitos de mando
@@ -149,6 +152,10 @@ de dos valores cuenta la que hay entre los conductores. Elegir otro artículo qu
 mayor es un error. La falta de datos nunca se da por buena: sin tensión nominal, con una conexión cuyo potencial no indica
 ninguna, o con varias fases de 230 V entre las que puede haber 400 V, la respuesta es no verificado.
 `list_cable_voltages` lista la comparación.
+
+El campo de filtro del navegador de cables conserva los cables cuyo identificador, tipo, artículo o
+descripción contiene el texto. *Elegir vista* en el menú del panel (`⋯`) ofrece *Cables por estructura*,
+*Cables por tipo* y *Cables por artículo*; `run_view` muestra las mismas vistas, con el texto como entrada `text`.
 
 En un cable con artículo, el navegador de cables compara los conductores con los que indica el artículo: un conductor
 marcado *no está en el artículo* no existe en el artículo, y una línea debajo de los conductores nombra los del artículo
