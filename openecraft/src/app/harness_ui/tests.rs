@@ -412,3 +412,15 @@ fn of_two_members_with_the_same_text_the_menu_removes_the_one_clicked() {
     assert_eq!(row_menu(&ctx, "-W900", 1, &mut pane), [tr("Remove from the harness")]);
     assert_eq!(choose(&ctx, tr("Remove from the harness"), &mut pane).last(), Some(&vec![lines[0]]));
 }
+
+#[test]
+fn what_the_bill_of_materials_has_of_the_harnesses_is_one_step_and_the_material_is_drawn() {
+    use openecraft_core::settings::{harness_material, HarnessMaterial};
+    let mut session = session();
+    one_step(&mut session, "set_setting", |s| step(s, Step::Bill(HarnessMaterial::Both))).unwrap();
+    assert_eq!(harness_material(&session.prj), HarnessMaterial::Both);
+    session.analysis_now(&plugins());
+    let before = project(&session);
+    pane_context().run_ui(input(), |ui| material_section(ui, &session.prj, &session.analysis, 0)).drop_without_applying_deltas();
+    assert_eq!(project(&session), before);
+}

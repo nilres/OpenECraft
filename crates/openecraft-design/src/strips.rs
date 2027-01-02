@@ -2,7 +2,7 @@
 //! jumpers), multi-level terminals, spare terminals, the part of every terminal and
 //! the layout of the strip on the rail.
 
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::model::*;
 use crate::netlist::{PinRef, pin_designation, Netlist};
 use crate::parts::FnKind;
@@ -936,6 +936,59 @@ fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow
     crate::parts::find_part(prj, None, number)
 }
 
+/// The choices of the property `terminal.type`, which a part can name as `Terminal type`.
+pub const TERMINAL_TYPES: [&str; 11] = [
+    tr_const!("Feed-through"),
+    tr_const!("PE"),
+    tr_const!("N"),
+    tr_const!("Disconnect"),
+    tr_const!("Fuse"),
+    tr_const!("Sensor"),
+    tr_const!("Actuator"),
+    tr_const!("Multi-level"),
+    tr_const!("Shield"),
+    tr_const!("Switching"),
+    tr_const!("Diode"),
+];
+
+/// What kind of terminal `s` is (one of [`TERMINAL_TYPES`]): as entered, else as its symbol shows, else as its part says,
+/// else a feed-through terminal.
+pub fn terminal_type(prj: &Project, s: &SymbolInst) -> &'static str {
+    let known = |t: &str| TERMINAL_TYPES.into_iter().find(|k| k.eq_ignore_ascii_case(t.trim()));
+    let by_symbol = || match prj.origin_symbol(&s.sym) {
+        PE_SYMBOL => Some("PE"),
+        "term_n" => Some("N"),
+        "term_disc" => Some("Disconnect"),
+        "term_fuse" => Some("Fuse"),
+        _ => None,
+    };
+    let by_part = || {
+        let part = own_part(prj, prj.function_of(s)).or_else(|| terminal_part(prj, &s.tag, false))?;
+        // A strip with nothing but a PE part gives that one to every terminal.
+        part.data_value("Terminal type").and_then(|t| known(&t)).filter(|t| *t != "PE")
+    };
+    prj.function_of(s).own(prj, "terminal.type").and_then(|t| known(&t)).or_else(by_symbol).or_else(by_part).unwrap_or(TERMINAL_TYPES[0])
+}
+
+/// The potential types (attribute `potential_type`) of the connection points of terminal `s` that are connected inside
+/// it, where they differ.
+fn mixed_potentials(prj: &Project, s: &SymbolInst) -> Option<String> {
+    let def = prj.symbol(&s.sym)?;
+    let s = prj.function_of(s);
+    // The points connected with each other have one number.
+    let mut group: Vec<usize> = (0..def.pins.len()).collect();
+    for &(a, b) in &def.bridges {
+        let (keep, gone) = (*group.get(a)?, *group.get(b)?);
+        group.iter_mut().filter(|g| **g == gone).for_each(|g| *g = keep);
+    }
+    let types = |of: usize| -> std::collections::BTreeSet<String> {
+        let points = (0..group.len()).filter(|&pin| group[pin] == of);
+        points.filter_map(|pin| s.point_value(&def, pin, "potential_type")).map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect()
+    };
+    let mixed = (0..group.len()).map(types).find(|t| t.len() > 1)?;
+    Some(mixed.into_iter().collect::<Vec<_>>().join(", "))
+}
+
 /// What sits on the rail at one place of a strip.
 #[derive(Clone, Debug, PartialEq)]
 pub enum ElementKind {
@@ -1293,37 +1346,47 @@ pub fn strip_jumpers(prj: &Project, strip: &str) -> Vec<Jumper> {
 /// Multi-level blocks with more levels than their part has (tech data `Levels`), a level
 /// missing between the lowest and the highest of a block (from level 1, unless no terminal
 /// of the block is on it), two terminals on one level, a terminal on the block of one that is
-/// not in the strip, and one that does not stand next to its block in strip order.
+/// not in the strip, one that does not stand next to its block in strip order, and one whose
+/// connection points have different potential types.
 pub fn level_problems(prj: &Project, strip: &str) -> Vec<String> {
+    level_findings(prj, strip).into_iter().map(|(message, _)| message).collect()
+}
+
+/// [`level_problems`], each with the ids of the terminals it is about.
+pub fn level_findings(prj: &Project, strip: &str) -> Vec<(String, Vec<u64>)> {
     let mut v = Vec::new();
     let layout = strip_layout(prj, strip);
     let list = terminals(prj, strip);
     for e in &layout {
         let ElementKind::Terminal(label) = &e.kind else { continue };
+        let block = || list.iter().filter(|t| e.designations().contains(&t.key.as_str())).map(|t| t.id).collect::<Vec<_>>();
         let top = e.levels.iter().map(|(l, _)| *l).max().unwrap_or(1);
         let has = part_by_number(prj, &e.part).map_or(1, |p| part_levels(&p));
         if top > has {
-            v.push(tr_fmt!("{}: terminal {} uses {} levels, its part {} has {}", strip, label, top, e.part, has));
+            v.push((tr_fmt!("{}: terminal {} uses {} levels, its part {} has {}", strip, label, top, e.part, has), block()));
         }
         let mut taken: Vec<u8> = if e.bottom_free { Vec::new() } else { vec![1] };
         for (l, _) in &e.levels {
             if taken.contains(l) {
-                v.push(tr_fmt!("{}: block {} has two terminals on level {}", strip, label, l));
+                v.push((tr_fmt!("{}: block {} has two terminals on level {}", strip, label, l), block()));
             }
             taken.push(*l);
         }
         let low = taken.iter().copied().min().unwrap_or(1);
         for l in (low + 1..top).filter(|l| !taken.contains(l)) {
-            v.push(tr_fmt!("{}: block {} has no terminal on level {}", strip, label, l));
+            v.push((tr_fmt!("{}: block {} has no terminal on level {}", strip, label, l), block()));
         }
     }
     for (i, t) in list.iter().enumerate() {
         let s = &prj.pages[t.page].symbols[t.sym];
+        if let Some(types) = mixed_potentials(prj, s) {
+            v.push((tr_fmt!("{}: terminal {} connects points of different potential types: {}", strip, t.key, types), vec![t.id]));
+        }
         if s.level.is_some_and(|l| l > MAX_LEVEL) {
-            v.push(tr_fmt!("{}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level", strip, t.label));
+            v.push((tr_fmt!("{}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level", strip, t.label), vec![t.id]));
         }
         if s.block != 0 && t.level > 1 && !list.iter().any(|o| o.id == s.block) {
-            v.push(tr_fmt!("{}: terminal {} stands on the block of a terminal that is not in the strip", strip, t.key));
+            v.push((tr_fmt!("{}: terminal {} stands on the block of a terminal that is not in the strip", strip, t.key), vec![t.id]));
             continue;
         }
         let Some(base) = base_of(prj, &list, i) else { continue };
@@ -1331,7 +1394,7 @@ pub fn level_problems(prj: &Project, strip: &str) -> Vec<String> {
         // Between the terminal and its block only terminals of the same block.
         let (lo, hi) = (i.min(b), i.max(b));
         if (lo..=hi).any(|k| k != b && base_of(prj, &list, k) != Some(base)) {
-            v.push(tr_fmt!("{}: terminal {} does not stand next to its block {}", strip, t.key, list[b].key));
+            v.push((tr_fmt!("{}: terminal {} does not stand next to its block {}", strip, t.key, list[b].key), vec![t.id, list[b].id]));
         }
     }
     v
