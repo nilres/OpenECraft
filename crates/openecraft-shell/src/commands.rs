@@ -56,6 +56,7 @@ pub enum Cmd {
     Copy,
     Paste,
     PasteKeepTags,
+    PasteNumberLater,
     MultipleCopy,
     CopyToProject,
     NewSchematicPage,
@@ -563,6 +564,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::CutSection
             | Cmd::Paste
             | Cmd::PasteKeepTags
+            | Cmd::PasteNumberLater
             | Cmd::ReplaceSymbol
             | Cmd::CopySymbolToProject
             | Cmd::Delete
@@ -821,6 +823,8 @@ pub static ALL: &[Def] = &[
     d(C::PasteKeepTags, "paste_keep_tags", tr_const!("Paste and keep tags"), I::Paste)
         .keys("Shift+V")
         .tip(tr_const!("The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one")),
+    d(C::PasteNumberLater, "paste_number_later", tr_const!("Paste to number later"), I::Paste)
+        .tip(tr_const!("The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers")),
     d(C::MultipleCopy, "multiple_copy", tr_const!("Multiple copy…"), I::MultiCopy),
     d(C::CopyToProject, "copy_to_project", tr_const!("Copy to project"), I::Copy).menu()
         .tip(tr_const!("Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)")),

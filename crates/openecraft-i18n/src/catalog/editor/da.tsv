@@ -1718,6 +1718,7 @@ Left out when it is empty in every row	Udelades, når den er tom i hver række
 Legend plates (door devices)	Betegnelsesskilte (dørenheder)
 Length from the node to the device	Længde fra knuden til enheden
 Length inside an enclosure	Længde inde i en kapsling
+Length known	Længden kendt
 Length of a shield pigtail where there is no shield clamp	Længde af en skærmpigtail, hvor der ikke er en skærmklemme
 Length of the rod	Spydets længde
 Length of wires that are not routed in the panel layout	Længde af ledninger, der ikke er trukket i tavlelayoutet
@@ -2482,6 +2483,7 @@ Paste and keep tags	Indsæt og behold betegnelser
 Paste pages adapted	Indsæt sider tilpasset
 Paste pages adapted…	Indsæt sider tilpasset…
 Paste rows	Indsæt rækker
+Paste to number later	Indsæt til senere nummerering
 Patches of sunlight	Solpletter
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Vej for kabler, slanger eller ledninger over pladen: Klik på hjørnerne, dobbeltklik eller tryk på Enter for at afslutte
 Path function text	Strømvejsfunktionstekst
@@ -3142,6 +3144,7 @@ Settings scheme (JSON)	Indstillingsskema (JSON)
 Settings taken over: {}	Indstillinger overtaget: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Indstillinger, derefter et afsnit med linjer for hvert trin i et program. Navnene i krøllede parenteser erstattes; med store bogstaver bliver teksten det også.
 Settings…	Indstillinger…
+Several are called {}: give each a name of its own first	Flere hedder {}: giv først hver sit eget navn
 Several pages marked in the page list become one macro	Flere sider markeret i sidelisten bliver til én makro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Der ligger flere vinduer under markøren: klik på det, objekterne skal slippes i, og træk dem igen.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Der ligger flere vinduer under markøren: klik på det, siden skal slippes i, og træk siden igen.
@@ -3409,7 +3412,6 @@ Symbols using it keep their placed properties	Symboler, der bruger det, beholder
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Symboler, makroer, enheder og ikke-placerede funktioner: søgning, favoritter, senest brugt
 Synchronize	Synkroniser
 Synchronize function texts	Synkronisér funktionstekster
-Synchronize project parts from database	Synkroniser projektartikler fra databasen
 T-connections	T-forbindelser
 Tab	Tabulator
 Table import failed: {}	Tabelimporten mislykkedes: {}
@@ -3491,6 +3493,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	Assistenten bruger den AI-tjeneste, du forbinder, med din egen nøgle. Nøgler gemmes i systemets lager til legitimationsoplysninger (Windows, macOS) eller kun i denne session; aldrig i indstillingerne eller projektet.
 The assistant wants to change the project: {}	Assistenten vil ændre projektet: {}
 The band of 500 mm around the task area, as far as it lies in the room	Båndet på 500 mm omkring synsopgaveområdet, for så vidt det ligger i rummet
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	Kroppen til {} følger af system og størrelse: vælg en producents artikel, eller ret dem i tavlelayoutet
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	Browseren kan ikke længere gemme projektet, og der prøves ikke igen: ændringerne findes kun i denne sides hukommelse. Lad den være åben, og brug Gem, som henter projektet som en fil.
 The browser keeps no settings file: the environment keeps the program default.	Browseren har ingen indstillingsfil: miljøet beholder programmets standard.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browseren har ingen indstillingsfil: navnet og de seneste projekter beholder programmets standard; antallet af fortryd-trin kommer fra projektet eller programmets standard.
@@ -3581,6 +3584,7 @@ The key {} cannot be written in a format.	Nøglen {} kan ikke skrives i et forma
 The labeling scheme comes from the standard {}: copy it to change it	Mærkningsskemaet kommer fra standarden {}: kopiér det for at ændre det
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Det største lukkede omrids i en DXF- eller DWG-tegning bliver udskæringen
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Den seneste lagring mislykkedes: {}. Dine ændringer er ikke gemt på projektserveren; den automatiske lagring prøver igen.
+The length entered stays: planning the routes does not write over it	Den angivne længde bevares: planlægningen af vejene overskriver den ikke
 The level whose rooms the lighting view shows, or all levels beside each other	Det niveau, hvis rum belysningsvisningen viser, eller alle niveauer ved siden af hinanden
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Niveauerne for siderne grupperet efter struktur: navigator, PDF-bogmærker, indholdsfortegnelse og sortering. Uden niveauer grupperes siderne efter hele deres betegnelse.
 The library in {} was read. It is shown once the open dialog is closed	Biblioteket i {} er læst. Det vises, når den åbne dialog er lukket
@@ -3647,6 +3651,7 @@ The part of the placed symbol could not be assigned.	Artiklen for det placerede 
 The part picture is no longer in the symbol	Artikelbilledet er ikke længere i symbolet
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen deles af alle projekter. Artikler kopieres til et projekt, når de tildeles en enhed.
 The parts take the project symbols their functions name along, for projects that lack them	Artiklerne tager de projektsymboler, som deres funktioner angiver, med til projekter, der mangler dem
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	De indsatte enheder får betegnelser med spørgsmålstegn (-K1?); nummereringen af enheder giver dem deres numre
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	De indsatte funktioner beholder deres enhedsmærkninger: De hører til enheden med samme betegnelse i stedet for at blive en ny
 The plane C0 of its light distribution turns with it	Planet C0 i dens lysfordeling drejer med
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Feltets plastafdækning; uden den ses rammen, skinnerne og ledningsføringen bag den
@@ -3820,6 +3825,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Denne side
 This page contains schematic content which is not evaluated on non-schematic pages.	Denne side indeholder diagramindhold, som ikke evalueres på sider, der ikke er diagramsider.
 This page in the simulated state (SVG)	Denne side i simuleret tilstand (SVG)
+This place is no longer in the project	Dette sted findes ikke længere i projektet
 This plugin is not started before you allow it. What it says about itself is not proven.	Dette plugin startes ikke, før du tillader det. Det, det siger om sig selv, er ikke bevist.
 This project folder looks like a copy of {}. Give it a new project ID?	Denne projektmappe ligner en kopi af {}. Skal den have et nyt projekt-ID?
 This project has changed since the check	Dette projekt er ændret siden kontrollen
@@ -3920,7 +3926,6 @@ Update scheme	Opdateringsskema
 Update {} changed macros	Opdater {} ændrede makroer
 Updates	Opdateringer
 Updates are looked for at every start of this installation ({})	Der søges efter opdateringer ved hver start af denne installation ({})
-Updates the project parts with the current database data	Opdaterer projektartiklerne med de aktuelle data fra databasen
 Updating the 3D routing	Opdaterer 3D-føringen
 Upgrade	Konvertér
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Konvertér {} fra filformat {} til {}? Gem overskriver originalen: der gemmes ingen sikkerhedskopi.

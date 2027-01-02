@@ -978,6 +978,7 @@ impl App {
                 }
             }
             T::Parts => {
+                self.parts_ui.follow_project(self.current);
                 self.parts_ui.kept = self.limits().find_map(|l| l.parts().map(String::from));
                 let (actions, refused) = super::windows::parts_pane(&mut self.session, &mut self.view_copy, &mut self.parts_ui, &mut self.parts_db, self.closed, ui);
                 if let Some(e) = refused {
