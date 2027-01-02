@@ -205,7 +205,7 @@ Column and row strips	Kolom- en rijstroken
 Column mapping {field code: column name}	Kolomtoewijzing {veldcode: kolomnaam}
 Column name, e.g. Description	Kolomnaam, bijv. Description
 Column to move (its header)	Te verplaatsen kolom (de kop ervan)
-Column to move: Material, Category, Text, Count, Enclosure, Group, No	Te verplaatsen kolom: Material, Category, Text, Count, Enclosure, Group, No
+Column to move: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Te verplaatsen kolom: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Column to put it before; without it: at the end	Kolom waarvóór hij komt; zonder: aan het einde
 Column {} is listed twice	Kolom {} staat er twee keer in
 Columns of the pattern	Kolommen van het patroon
@@ -213,6 +213,8 @@ Columns per page (page), continued over the project (project) or over the pages 
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Kolommen, gescheiden door komma's: Material, Category, Text, Count, Enclosure, Group, No
 Comparison scheme	Vergelijkingsschema
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Voltooide planningsgegevens: geplande apparaten die zijn verfijnd tot een apparaat met hun waarden, en de containers en segmenten waar verder niets in zit; ook hun geplande vermogen en spanning verdwijnen (standaard: false)
+Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Kolommen, gescheiden door komma's: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
+Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Vergelijkingsschema voor een project zonder gemeenschappelijke geschiedenis: objecten worden gekoppeld via zijn koppelsleutels, niet via ID (standard: het meegeleverde schema)
 Conductive frame that needs equipotential bonding	Geleidend frame dat in de potentiaalvereffening moet worden opgenomen
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Configuratie van een behuizing voor de configurator van de behuizingsfabrikant: systeem, maat, componenten, toebehoren en bewerking
 Configurator condition, e.g. HEATER=yes (empty: switched by hand)	Configuratorvoorwaarde, bijv. HEATER=yes (leeg: handmatig geschakeld)

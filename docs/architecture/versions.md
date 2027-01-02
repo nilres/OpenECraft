@@ -178,6 +178,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - A page can show the report *Cutout legend* (`ReportKind::CutoutLegend`, F26.7); 0.1.8 cannot read it.
 - A page can show the report *Connection tracking* (`ReportKind::ConnectionTracking`, F14.2); 0.1.8 cannot read it.
 - The position numbers of the bill of materials (`Project::bill_numbers`, F13.13).
+- A labeling scheme can have the columns for the part of what is marked (`Column::PartNumber`, `TypeNumber`, `OrderNumber`, `Manufacturer`, `Description`, F14.12); 0.1.8 cannot read it.
 
 **Exports**
 

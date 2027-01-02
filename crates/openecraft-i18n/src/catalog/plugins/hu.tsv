@@ -205,7 +205,7 @@ Column and row strips	Oszlop- és sorsávok
 Column mapping {field code: column name}	Oszlop-hozzárendelés {mezőkód: oszlopnév}
 Column name, e.g. Description	Oszlopnév, pl. Description
 Column to move (its header)	Az áthelyezendő oszlop (a fejléce)
-Column to move: Material, Category, Text, Count, Enclosure, Group, No	Az áthelyezendő oszlop: Material, Category, Text, Count, Enclosure, Group, No
+Column to move: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Az áthelyezendő oszlop: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Column to put it before; without it: at the end	Az az oszlop, amely elé kerül; nélküle: a végére
 Column {} is listed twice	A(z) {} oszlop kétszer szerepel
 Columns of the pattern	A minta oszlopai
@@ -213,6 +213,8 @@ Columns per page (page), continued over the project (project) or over the pages 
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Oszlopok, vesszővel elválasztva: Material, Category, Text, Count, Enclosure, Group, No
 Comparison scheme	Összehasonlítási séma
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Befejezett tervezési adatok: tervezett készülékek, amelyekből az értékeiket tartalmazó készülék lett, valamint a tárolók és szegmensek, amelyekben nincs más; a tervezett teljesítményük és feszültségük is törlődik (alapértelmezés: false)
+Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Oszlopok, vesszővel elválasztva: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
+Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Összehasonlítási séma közös előzmény nélküli projekthez: az objektumokat a párosítási kulcsai párosítják, nem az azonosító (standard: a szállított séma)
 Conductive frame that needs equipotential bonding	Vezetőképes váz, amelyet be kell kötni a potenciálkiegyenlítésbe
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Egy szekrény konfigurációja a szekrénygyártó konfigurátorához: rendszer, méret, komponensek, tartozékok és megmunkálás
 Configurator condition, e.g. HEATER=yes (empty: switched by hand)	Konfigurátorfeltétel, pl. HEATER=yes (üres: kézi kapcsolás)
