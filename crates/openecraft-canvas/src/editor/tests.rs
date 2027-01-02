@@ -1534,6 +1534,23 @@ fn the_crossing_tool_connects_crossing_wires_and_turns_with_r() {
     assert_eq!((ed.symbol_proto.kind, ed.symbol_proto.dir), (JunctionKind::Bridge, TeeDir::Up));
 }
 
+/// F06.1: the tool removes the connection drawn through the point clicked.
+#[test]
+fn the_break_point_tool_interrupts_a_wire() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 5, a: p(40.0, 60.0), b: p(120.0, 60.0), ..Default::default() });
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Junction(JunctionKind::Break));
+    ed.typed = Some(p(80.0, 60.0));
+    let out = frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    assert!(prj.pages[0].wires.is_empty());
+    assert_eq!(prj.pages[0].junctions.iter().map(|j| (j.kind, j.pos)).collect::<Vec<_>>(), [(JunctionKind::Break, p(80.0, 60.0))]);
+    assert!(out.message.is_some());
+}
+
 #[test]
 fn a_placed_connection_symbol_keeps_its_routing_when_the_next_one_changes() {
     // Regression (#96): changing the orientation after a placement changed the

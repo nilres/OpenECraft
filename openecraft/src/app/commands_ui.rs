@@ -117,6 +117,7 @@ impl App {
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice => self.selected_tag().is_some_and(|tag| !self.name_outside(&tag)),
+            Cmd::ExchangeDeviceTags => !self.view_only() && self.plugins.command("exchange_device_tags").is_some() && self.two_selected_devices().is_some_and(|(a, b)| !self.name_outside(&a) && !self.name_outside(&b)),
             Cmd::PartSelection => self.selected_tag().is_some_and(|tag| !self.device_outside(&tag)),
             Cmd::EditSymbol => self.selected_symbol().is_some(),
             Cmd::ReplaceSymbol => !self.view_only() && self.plugins.command("update_symbol").is_some() && !self.replace_targets().is_empty(),
@@ -125,6 +126,7 @@ impl App {
             Cmd::CopySymbolToProject => !self.view_only() && self.plugins.command("copy_symbol_to_project").is_some() && self.selected_builtin_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some_and(|id| !self.cable_outside(id)) && self.page_unlocked() && !self.view_only() && self.can_rename_cable(),
+            Cmd::NewDevice => !self.view_only() && self.plugins.command("create_devices").is_some(),
             Cmd::NewTerminalStrip => !self.view_only(),
             Cmd::Git | Cmd::GitSetUp | Cmd::GitCommit | Cmd::GitSync | Cmd::GitBranches | Cmd::GitPullRequest | Cmd::GitClone => openecraft_ui::io::has_file_system(),
             Cmd::SyncLibrary => openecraft_ui::io::has_file_system() && !self.view_only(),
@@ -393,6 +395,7 @@ impl App {
             Cmd::CornerTool => *tool == Tool::Junction(JunctionKind::Corner),
             Cmd::CrossingTool => *tool == Tool::Junction(JunctionKind::Crossing),
             Cmd::BridgeTool => *tool == Tool::Junction(JunctionKind::Bridge),
+            Cmd::BreakPointTool => *tool == Tool::Junction(JunctionKind::Break),
             Cmd::DiagonalTool => *tool == Tool::Diagonal,
             Cmd::LineTool => *tool == Tool::Line,
             Cmd::RectTool => *tool == Tool::Rect,
@@ -512,6 +515,15 @@ impl App {
             Target::Page { page, id } => self.goto(page, id),
             Target::Layout { enclosure, id, three_d } => self.show_layout_item(enclosure, id, three_d),
         }
+    }
+
+    /// The tags of the devices selected on the page, when they are exactly two.
+    pub(super) fn two_selected_devices(&self) -> Option<(String, String)> {
+        let prj = &self.session.prj;
+        let selected = prj.pages.get(self.session.page)?.symbols.iter().filter(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty() && prj.cable(&s.tag).is_none());
+        let mut tags = selected.map(|s| s.tag.clone()).collect::<std::collections::BTreeSet<_>>().into_iter();
+        let two = (tags.next()?, tags.next()?);
+        tags.next().is_none().then_some(two)
     }
 
     /// Draws a function once more as the canvas asks (Place in another representation), through the command
@@ -911,6 +923,7 @@ impl App {
                 self.io.open(ctx, Purpose::Document);
             }
             Cmd::NewSection => self.new_section(ctx),
+            Cmd::NewDevice => self.open_new_device(),
             Cmd::NewTerminalStrip => self.eng.new_strip = Some(openecraft_core::ops::next_strip_tag(&self.session.prj)),
             Cmd::RenumberPages => self.numbering_ui.show_pages = true,
             Cmd::DuplicatePage => self.duplicate_pages(ctx),
@@ -1049,6 +1062,7 @@ impl App {
             Cmd::CornerTool => self.set_tool(Tool::Junction(JunctionKind::Corner)),
             Cmd::CrossingTool => self.set_tool(Tool::Junction(JunctionKind::Crossing)),
             Cmd::BridgeTool => self.set_tool(Tool::Junction(JunctionKind::Bridge)),
+            Cmd::BreakPointTool => self.set_tool(Tool::Junction(JunctionKind::Break)),
             Cmd::DiagonalTool => self.set_tool(Tool::Diagonal),
             Cmd::InterruptionPoint => self.set_tool(Tool::Place("intr")),
             Cmd::PotentialPoint => self.set_tool(Tool::Place("pot")),
@@ -1158,6 +1172,11 @@ impl App {
             Cmd::EditFormat => self.open_format_any(),
             Cmd::RenameCable => {
                 if let Some(id) = self.selected_cable() { self.open_cable_rename(id); }
+            }
+            Cmd::ExchangeDeviceTags => {
+                if let Some((a, b)) = self.two_selected_devices() {
+                    self.exchange_device_tags(ctx, &a, &b);
+                }
             }
             Cmd::RenameDevice => {
                 if let Some(tag) = self.selected_tag() {
