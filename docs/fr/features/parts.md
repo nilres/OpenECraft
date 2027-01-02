@@ -410,6 +410,20 @@ projet qu'aucun appareil, câble, faisceau ou appareil planifié ni rien dans l'
 n'utilise. Glissé par son numéro sur une page de schéma, un article y devient un appareil.
 Commandes : `list_parts_without_device`, `place_part`.
 
+**Articles surveillés** (onglet *Appareils*, un volet) : les articles que le projet doit utiliser, saisis avant ou pendant
+le dessin du schéma, chacun avec le nombre autorisé, la partie de l'installation et une description. Un article peut avoir
+plusieurs entrées ; leurs nombres s'additionnent. Le volet montre combien sont utilisés et combien il en reste, comptés
+comme dans la nomenclature, et liste les articles utilisés absents de la liste. Le contrôle `monitored_parts` avertit
+d'un article utilisé plus souvent qu'autorisé et signale ce qui reste à utiliser. La liste ne modifie ni les appareils ni
+la nomenclature.
+*Placer l'appareil* sur une entrée accroche l'article au pointeur : le prochain clic sur une page place un appareil avec
+lui. Un article utilisé qui n'est pas dans la liste peut aussi être glissé sur une page. *Importer CSV / Excel* lit des
+entrées d'un fichier CSV ou d'un classeur Excel avec les colonnes `Part`, `Allowed`, `Section` et `Description`, ajoutées
+à la liste ou à sa place ; l'export les écrit avec les quantités utilisées et restantes. Une ligne illisible fait refuser
+le fichier.
+Commandes : `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part` ; de la ligne de commande
+`import_monitored_parts` ; exports `monitored_parts_csv` et `monitored_parts_xlsx`.
+
 ## Import et export
 
 - **CSV** (séparé par `;`, noms d'en-tête) et **JSON**, import et export.

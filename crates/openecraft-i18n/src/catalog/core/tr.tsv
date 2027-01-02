@@ -2344,6 +2344,7 @@ Termination (from)	Sonlandırma (başlangıç)
 Termination (to)	Sonlandırma (bitiş)
 Tessellation quality of imported 3D models	İçe aktarılan 3B modellerin mozaikleme kalitesi
 Text file	Metin dosyası
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Her sayfanın yer imi metni, antet yer tutucularıyla, örn. {sheet} {page.description}; {prop:…} sayfanın veya projenin herhangi bir özelliği için (varsayılan: tam sayfa adı ve açıklama)
 Text sizes are heights of the capitals (ISO 3098)	Metin boyutları büyük harf yükseklikleridir (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Fonksiyonlarında başka metinler olduğundan ek yerleştirmelerin metinleri silindi: {}
 Texts of symbols that show a parameter of the placed symbol	Yerleştirilen sembolün bir parametresini gösteren sembol metinleri
@@ -2466,6 +2467,8 @@ The mounting plate of {} does not fit into {}	{} panosunun montaj plakası {} i�
 The netlist has no component {} with connected pins	Net listesinde pinleri bağlı bir {} bileşeni yok
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Net listesinde konnektör yok (referanslar J, P, X, CN, TB): pinleri kartın bağlantıları olan bileşenleri belirtin
 The next free id is already in use	Sonraki boş kimlik zaten kullanımda
+The node {} does not lie between two segments	Düğüm {} iki bölüm arasında değil
+The node {} has connectors: its segments end there	Düğüm {} konnektörlere sahip: bölümleri orada biter
 The number of the simulation step is too large: {}	Simülasyon adımının sayısı çok büyük: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Revizyon dizini için seçilen numaralandırma şeması artık projenin hiçbir standardında yok ve geçerli değil: başka birini seçin veya dosyasını geri yükleyin
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	{0} türünün numaralandırma şeması, listede {2} standardından daha aşağıdaki {1} standardından geliyor
@@ -2543,6 +2546,7 @@ The scale must be greater than 0	Ölçek 0’dan büyük olmalıdır
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	[mill_lift] bölümü takımı {x} ve {y} öncesindeki bir satırda kaldırmalı, sonrasındaki bir satırda indirmelidir
 The section [{}] needs the placeholders {}	[{}] bölümü şu yer tutucuları gerektirir: {}
 The section needs a name	Bölümün bir ada ihtiyacı var
+The segment {} has no length to split there	Bölüm {} orada ayrılacak uzunluğa sahip değil
 The separator of join stays its first argument	join ayırıcısı ilk bağımsız değişkeni olarak kalır
 The sides of the outline cross or touch each other	Dış hattın kenarları kesişiyor veya birbirine değiyor
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simülasyon {} s anında {} adımında durdu: devrenin ve PLC programının hesaplayacağı çok fazla şey var. Daha kısa bekleyin veya PLC'ye daha uzun bir çevrim verin
@@ -2718,6 +2722,7 @@ Unknown mounting point: {}	Bilinmeyen montaj noktası: {}
 Unknown object: {}	Bilinmeyen nesne: {}
 Unknown order of the bookmarks: {}	Bilinmeyen yer imi düzeni: {}
 Unknown placeholder {} in the file name	Dosya adında bilinmeyen yer tutucu {}
+Unknown placeholder {} in the text of the bookmarks	Yer imi metninde bilinmeyen yer tutucu {}
 Unknown revision	Bilinmeyen revizyon
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
 Unknown symbol '{}'	Bilinmeyen sembol '{}'
