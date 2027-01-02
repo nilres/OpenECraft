@@ -77,6 +77,13 @@ at the only line that shows a shield, it renames it. The name stands before the 
 takes no core off the shield. The check of cable cores reports a name the cable has no shield of and a crossed core the
 shield does not cover; `show_shield` with the same name adds the core.
 
+**Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
+cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
+whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
+states it too. A core without a cross-section is no answer to a connection that asks for one.
+Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
+core fits stays where it is and is named. Spare cores are left free.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.

@@ -192,6 +192,7 @@ Bonding conductor {} refers to the unknown bonding point {}	等电位联结导�
 Bonding conductor {} – {} has no cross-section	等电位联结导体 {} – {} 没有截面积
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	等电位联结导体 {} – {} 为 {} mm²，至少需要 {} mm²
 Bonding {}	等电位联结 {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	书签按页面树（structure，默认）或按页面类型分组（page_type）
 Both ends	两端
 Bounce time	弹跳时间
 Brake (electromagnetic)	制动器（电磁）
@@ -696,6 +697,7 @@ Fail-safe	故障安全
 Fan 1-phase	单相风扇
 Fan 3-phase	三相风扇
 Fan 3-phase, 6 terminals	三相风扇，6 个接线端
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	快速网页显示：无需先加载整个文件，即可显示网页服务器上 PDF 的页面
 Feeder 1	馈线 1
 Feeder 2	馈线 2
 Ferrule from	起点端冷压端子
@@ -2234,6 +2236,7 @@ Terminal, square (CH)	方形端子 (CH)
 Termination (from)	端接（起点）
 Termination (to)	端接（终点）
 Text file	文本文件
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	每页书签的文本，使用标题栏的占位符，例如 {sheet} {page.description}；{prop:…} 用于页面或项目的任何属性（默认：完整页名和描述）
 Text sizes are heights of the capitals (ISO 3098)	文本尺寸为大写字母高度 (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	附加放置的文本已丢弃, 因为其功能有其他文本: {}
 Texts of symbols that show a parameter of the placed symbol	显示所放置符号的参数的符号文本
@@ -2570,7 +2573,9 @@ Unknown kind of furniture: {}	未知的家具类型：{}
 Unknown letter-code class: {}	未知的字母代码类别：{}
 Unknown mounting point: {}	未知的安装点：{}
 Unknown object: {}	未知对象：{}
+Unknown order of the bookmarks: {}	未知的书签排列：{}
 Unknown placeholder {} in the file name	文件名中有未知的占位符 {}
+Unknown placeholder {} in the text of the bookmarks	书签文本中有未知的占位符 {}
 Unknown revision	未知修订
 Unknown settings level: {}	未知的设置级别：{}
 Unknown symbol '{}'	未知符号“{}”
@@ -2578,6 +2583,7 @@ Unknown tool {}	未知刀具 {}
 Unknown type {}	未知类型 {}
 Unknown use of a room: {}	未知的房间用途：{}
 Unknown variable {}	未知变量 {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	未知缩放 {}：keep、page 或 10 至 1600 的百分比
 Unused connection points	未使用的连接点
 Upper limit of the setting range	设定范围上限
 Upstream	上级
@@ -2641,6 +2647,7 @@ Wearing part	易损件
 Weld stud	焊接螺柱
 Weld studs	焊接螺柱
 Wetted material	接液材料
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	指向页面某处的链接显示的内容：keep（查看器的缩放，默认）、page（整页）或图纸尺寸的百分比，例如 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	窗玻璃上污垢留下的日光大于 0 且至多为 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	平面图页在房间旁边绘制的内容，例如图例和说明
 Where {} wires that end on a reference continue: no reference of the other sheet points back	{} 根在引用处结束的导线在哪里继续：另一页没有指回的引用

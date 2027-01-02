@@ -140,6 +140,8 @@ ein Bibliotheksabgleich übernimmt sie aus der Stammbibliothek der Firma (`set_l
 `sync_library`), und auf der Kommandozeile finden `import_into` und `export` auch eines der Stammbibliothek, das dem
 Projekt fehlt (das des Projekts mit demselben Namen, sein eigenes oder das einer seiner Normen, hat Vorrang). Auch eine Norm des Projekts kann sie enthalten. Ein Ordner eines älteren
 Layouts hält sie bis zum nächsten Speichern in seinem Index.
+Ein leeres `style` oder `since` des Profils zählt (der eingebaute Stil, die letzte freigegebene Revision), ein leeres
+`page` bedeutet alle Seiten auch im Editor, der sonst die geöffnete Seite angibt; andere Optionen ohne Wert entfallen.
 
 Die Zeichnungsexporte PDF, SVG, HTML, DXF und DWG nehmen eine eigene Revisionsmarkierung:
 `style` (ein Revisionsstil des Projekts über seinen Namen; leer: der eingebaute) und `since`
@@ -1063,7 +1065,9 @@ Querschnitt des Kabels). `unused_cores` listet die Adern eines Kabels, die keine
 Reihenfolge; ohne sie die Kabelartikel mit mindestens dem Querschnitt des Kabels, der nächstliegende
 und dann die wenigsten Adern zuerst): den ersten mit genug Adern
 für die benutzten Adern und `spares`; eine Ader, deren Bezeichnung der Artikel nicht hat, nimmt
-eine freie. `generate_lines` erzeugt für jedes Gerätepaar, dessen Verbindungen kein Kabel haben,
+eine freie. `reassign_cores` legt die Verbindungen eines Kabels auf Adern ihrer Art, Farbe und ihres Querschnitts
+(`all`, `dry_run`) und nennt in `not_fitting` die, zu denen keine Ader passt. `generate_lines` erzeugt für jedes
+Gerätepaar, dessen Verbindungen kein Kabel haben,
 ein Kabel mit dem nächsten freien BMK und einer Ader je Verbindung (die angegebenen
 `connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. Die Prüfung
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.
