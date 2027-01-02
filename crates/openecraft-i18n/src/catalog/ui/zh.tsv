@@ -72,7 +72,6 @@ Front cutouts	前面板开孔
 Function type {}	功能类型 {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	部件提供的功能。用于设备选择、触点映像（备用触点）、项目检查以及分配连接点标识。标识按符号连接点顺序列出，以空格分隔。
 Generate from function template	从功能模板生成
-Group by	分组依据
 Hides this form and takes a screenshot of the window as it is now	隐藏此表单，并按窗口当前的样子截图
 Identifying letter of devices using this part (K, Q, S …)	使用此部件的设备的标识字母（K、Q、S …）
 Import LDT / IES…	导入 LDT / IES…
