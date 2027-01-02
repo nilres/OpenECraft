@@ -7,6 +7,7 @@ use openecraft_model::{changes, devdesc, document, draw, engine, frame, function
 pub mod adoption;
 pub mod beyond;
 pub mod bill;
+pub mod cable_voltage;
 pub mod cable_numbering;
 pub mod cable_selection;
 pub mod cabledef;
@@ -70,5 +71,6 @@ pub mod structure_boxes;
 pub mod structure_edit;
 pub mod symbol_inputs;
 pub mod tracking;
+pub mod terminal_gen;
 pub mod terminal_optimize;
 pub mod wirenum;

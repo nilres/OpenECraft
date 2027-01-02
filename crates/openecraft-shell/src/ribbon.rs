@@ -95,7 +95,7 @@ pub static TABS: &[Tab] = &[
         key_tip: 'H',
         context: false,
         groups: &[
-            g("clipboard", tr_const!("Clipboard"), &[L(C::Paste), S(C::PasteNewTags), S(C::PasteKeepTags), S(C::PasteNumberLater), S(C::Cut), S(C::CutSection), S(C::Copy), S(C::MultipleCopy), S(C::CopyToProject)]),
+            g("clipboard", tr_const!("Clipboard"), &[L(C::Paste), S(C::PasteNewTags), S(C::PasteKeepTags), S(C::PasteNumberLater), S(C::Cut), S(C::CutSection), S(C::Copy), S(C::Duplicate), S(C::MultipleCopy), S(C::CopyToProject)]),
             g(
                 "page",
                 tr_const!("Page"),
