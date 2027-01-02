@@ -109,6 +109,7 @@ Circuit breaker	Wyłącznik nadprądowy
 Circuits	Obwody
 Class	Klasa
 Classes	Klasy
+Classification	Klasyfikacja
 Clear filters	Wyczyść filtry
 Clearance bottom	Odstęp dolny
 Clearance top	Odstęp górny
@@ -677,6 +678,7 @@ Part data is maintained in the parts management	Dane artykułów są utrzymywane
 Part number	Numer artykułu
 Part number already exists	Numer artykułu już istnieje
 Part number of the luminaire	Numer artykułu oprawy
+Part numbers	Numery artykułów
 Part numbers that differ only in case	Numery artykułów różniące się tylko wielkością liter
 Part picture	Obraz artykułu
 Part {}	Artykuł {}
@@ -712,6 +714,7 @@ Poles	Bieguny
 Ports	Porty
 Pos	Poz.
 Position	Pozycja
+Position number	Numer pozycji
 Position switch, proximity sensor	Łącznik pozycyjny, czujnik zbliżeniowy
 Position switches	Łączniki pozycyjne
 Potential	Potencjał
@@ -935,6 +938,7 @@ Subproject name	Nazwa podprojektu
 Subsystem	Podsystem
 Successor	Następca
 Summary	Podsumowanie
+Supplementary field	Pole dodatkowe
 Supplier	Dostawca
 Supply	Zasilanie mediami
 Supply system	Sieć zasilająca
@@ -1042,6 +1046,7 @@ Unknown face: {}	Nieznana ściana: {}
 Unknown field: {}	Nieznane pole: {}
 Unknown format: {}	Nieznany format: {}
 Unknown function definition: {}	Nieznana definicja funkcji: {}
+Unknown handle: {}	Nieznany punkt chwytu: {}
 Unknown kind of library item: {}	Nieznany rodzaj elementu biblioteki: {}
 Unknown kind of library item: {} (kinds: {})	Nieznany rodzaj elementu biblioteki: {} (rodzaje: {})
 Unknown language: {}	Nieznany język: {}

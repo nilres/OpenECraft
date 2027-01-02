@@ -172,7 +172,10 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   seinen eigenen. Preise werden nie umgerechnet: Ein Artikel ohne Preis in der gewählten Währung
   zeigt `?`, ebenso die Summen, zu denen er gehört. CSV-Spalte `Prices` (ein JSON-Objekt nach
   Währung). Auf der Kommandozeile / MCP setzt `set_part_data` die Texte, die Preise und die
-  Variantenregel eines Projektartikels.
+  Variantenregel eines Projektartikels, `paste_part_data` überträgt gewählte Bereiche eines Artikels auf
+  viele andere, und `compare_parts` stellt Artikel nebeneinander. In der Artikelverwaltung tun
+  *Daten übertragen…* und *Artikel vergleichen* dasselbe mit den im Baum angehakten Artikeln. *Kopieren* fragt, welche
+  Varianten des Artikels mitkopiert werden (`copy_project_part`).
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
   links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab
@@ -321,7 +324,8 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   Projektartikel entfernen.
 - Dialog **Artikelauswahl** mit *Gerätewahl* (nur Artikel, die die Hauptfunktion des
   Betriebsmittels bereitstellen); mehrere Artikel je Betriebsmittel mit Menge (Schütz +
-  Hilfsschalterblock).
+  Hilfsschalterblock). *Artikel vergleichen* stellt die in seinem Baum angehakten Artikel
+  nebeneinander; der dort gewählte geht an das Betriebsmittel.
 - **Artikel ersetzen:** *Artikelauswahl…* im Kontextmenü eines Betriebsmittels ersetzt
   seinen Hauptartikel, *Artikel ersetzen…* neben einem Artikel im Register Artikel der
   Eigenschaften diesen Artikel; eine Liste im Dialog wechselt zwischen Ersetzen und
@@ -391,6 +395,16 @@ Tabelle bei ihrem Artikel eingegeben; hat sie schon ein anderer Artikel, steht d
 Report zeigt die Nummern als Position. Ein Artikel ohne Nummer hat dort keine Position, und die
 Prüfung `bill_numbers` nennt ihn, ebenso eine an mehrere Artikel vergebene Nummer. Befehle:
 `number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
+
+*CSV exportieren…* und *Excel exportieren…* in diesem Bereich schreiben die Mengen als Tabelle zum
+Bearbeiten: eine Zeile je Artikel jedes Betriebsmittels mit einer ID, die ihn wiederfindet.
+*CSV / Excel importieren…* liest die bearbeitete Tabelle und zeigt zuerst, was sie ändern würde;
+Zeilen, die nicht übernommen werden können, werden mit dem Grund gelistet. Was übernommen wird, ist
+ein Rückgängig-Schritt. Zurückgelesen werden die Spalten `quantity` und `position`, und die
+Positionsnummer gilt für den Artikel in allen seinen Zeilen. Spalten dürfen verschoben oder ergänzt
+werden; eine fehlende Zeile und eine leere Position ändern nichts. Zeilen mit `no` unter `editable`
+zählt das Programm, etwa Kabel, Gehäuse und Verdrahtung. Exporte: `bill_quantities_csv`,
+`bill_quantities_xlsx`; Befehl: `import_bill_quantities`.
 
 *Artikel ohne Betriebsmittel* in diesem Bereich zeigt statt der Stückliste die Artikel des
 Projekts, die kein Betriebsmittel, kein Kabel, kein Kabelbaum, kein geplantes Betriebsmittel und

@@ -109,6 +109,7 @@ Circuit breaker	Automatsikring
 Circuits	Kredse
 Class	Klasse
 Classes	Klasser
+Classification	Klassifikation
 Clear filters	Ryd filtre
 Clearance bottom	Afstand nederst
 Clearance top	Afstand øverst
@@ -673,6 +674,7 @@ Part data is maintained in the parts management	Artikeldata vedligeholdes i arti
 Part number	Artikelnummer
 Part number already exists	Artikelnummeret findes allerede
 Part number of the luminaire	Armaturens artikelnummer
+Part numbers	Artikelnumre
 Part numbers that differ only in case	Artikelnumre, der kun adskiller sig ved store og små bogstaver
 Part picture	Artikelbillede
 Part {}	Artikel {}
@@ -708,6 +710,7 @@ Poles	Poler
 Ports	Porte
 Pos	Pos
 Position	Position
+Position number	Positionsnummer
 Position switch, proximity sensor	Positionsafbryder, nærhedsføler
 Position switches	Positionsafbrydere
 Potential	Potentiale
@@ -931,6 +934,7 @@ Subproject name	Delprojektets navn
 Subsystem	Delsystem
 Successor	Efterfølger
 Summary	Resumé
+Supplementary field	Ekstra felt
 Supplier	Leverandør
 Supply	Forsyning
 Supply system	Forsyningsnet
@@ -1037,6 +1041,7 @@ Unknown face: {}	Ukendt flade: {}
 Unknown field: {}	Ukendt felt: {}
 Unknown format: {}	Ukendt format: {}
 Unknown function definition: {}	Ukendt funktionsdefinition: {}
+Unknown handle: {}	Ukendt grebspunkt: {}
 Unknown kind of library item: {}	Ukendt type bibliotekselement: {}
 Unknown kind of library item: {} (kinds: {})	Ukendt type bibliotekselement: {} (typer: {})
 Unknown language: {}	Ukendt sprog: {}

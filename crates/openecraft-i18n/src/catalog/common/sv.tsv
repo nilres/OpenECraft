@@ -109,6 +109,7 @@ Circuit breaker	Dvärgbrytare
 Circuits	Kretsar
 Class	Klass
 Classes	Klasser
+Classification	Klassificering
 Clear filters	Rensa filter
 Clearance bottom	Avstånd nedåt
 Clearance top	Avstånd uppåt
@@ -673,6 +674,7 @@ Part data is maintained in the parts management	Artikeldata underhålls i artike
 Part number	Artikelnummer
 Part number already exists	Artikelnumret finns redan
 Part number of the luminaire	Armaturens artikelnummer
+Part numbers	Artikelnummer
 Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part picture	Artikelbild
 Part {}	Artikel {}
@@ -708,6 +710,7 @@ Poles	Poler
 Ports	Portar
 Pos	Pos
 Position	Position
+Position number	Positionsnummer
 Position switch, proximity sensor	Lägesbrytare, närhetsgivare
 Position switches	Lägesbrytare
 Potential	Potential
@@ -931,6 +934,7 @@ Subproject name	Delprojektets namn
 Subsystem	Delsystem
 Successor	Efterföljare
 Summary	Sammanfattning
+Supplementary field	Tilläggsfält
 Supplier	Leverantör
 Supply	Försörjning
 Supply system	Matningsnät
@@ -1038,6 +1042,7 @@ Unknown face: {}	Okänd yta: {}
 Unknown field: {}	Okänt fält: {}
 Unknown format: {}	Okänt format: {}
 Unknown function definition: {}	Okänd funktionsdefinition: {}
+Unknown handle: {}	Okänd greppunkt: {}
 Unknown kind of library item: {}	Okänd typ av biblioteksobjekt: {}
 Unknown kind of library item: {} (kinds: {})	Okänd typ av biblioteksobjekt: {} (typer: {})
 Unknown language: {}	Okänt språk: {}

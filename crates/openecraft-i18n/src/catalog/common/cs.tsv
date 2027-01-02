@@ -109,6 +109,7 @@ Circuit breaker	Jistič
 Circuits	Obvody
 Class	Třída
 Classes	Třídy
+Classification	Klasifikace
 Clear filters	Vymazat filtry
 Clearance bottom	Odstup dole
 Clearance top	Odstup nahoře
@@ -673,6 +674,7 @@ Part data is maintained in the parts management	Data artiklů se spravují ve sp
 Part number	Číslo artiklu
 Part number already exists	Číslo artiklu již existuje
 Part number of the luminaire	Číslo artiklu svítidla
+Part numbers	Čísla artiklů
 Part numbers that differ only in case	Čísla artiklů lišící se jen velikostí písmen
 Part picture	Obrázek artiklu
 Part {}	Artikl {}
@@ -708,6 +710,7 @@ Poles	Póly
 Ports	Porty
 Pos	Poz.
 Position	Poloha
+Position number	Číslo pozice
 Position switch, proximity sensor	Polohový spínač, přibližovací snímač
 Position switches	Polohové spínače
 Potential	Potenciál
@@ -931,6 +934,7 @@ Subproject name	Název podprojektu
 Subsystem	Subsystém
 Successor	Nástupce
 Summary	Shrnutí
+Supplementary field	Doplňkové pole
 Supplier	Dodavatel
 Supply	Zásobování
 Supply system	Napájecí síť
@@ -1038,6 +1042,7 @@ Unknown face: {}	Neznámá plocha: {}
 Unknown field: {}	Neznámé pole: {}
 Unknown format: {}	Neznámý formát: {}
 Unknown function definition: {}	Neznámá definice funkce: {}
+Unknown handle: {}	Neznámý úchopový bod: {}
 Unknown kind of library item: {}	Neznámý druh položky knihovny: {}
 Unknown kind of library item: {} (kinds: {})	Neznámý druh položky knihovny: {} (druhy: {})
 Unknown language: {}	Neznámý jazyk: {}

@@ -204,6 +204,14 @@ montre d'abord ce qui change et ne réunit des identificateurs que si *Réunir l
 identificateurs qui reçoivent le même texte* est activé. Un renommage y a l'option *Avec
 les niveaux en dessous*.
 
+**Textes et ordre des identificateurs.** Un identificateur a une description et un *Champ supplémentaire*, un second
+texte (`define_structure --supplement`). Les deux sont traduits comme les autres textes du projet : dans un projet qui a
+des langues cibles, *Langue* au-dessus du tableau les montre et les modifie dans l'une d'elles (commande
+`set_translation`), et les mots manquants les citent. *Désignation d'origine* est le nom d'un identificateur avant son
+premier renommage ; les niveaux en dessous, qui ne font que suivre, gardent la leur. *Tri* met les identificateurs d'un
+aspect, niveau par niveau, ou les codes d'un aspect de page dans l'ordre de leur texte ou de leur description (commande
+`sort_structure`). Le tri se fait une fois : ils peuvent ensuite de nouveau être déplacés à la main.
+
 **Codes lettres.** *Gestion des identificateurs de structure › Codes lettres* choisit
 comment s'écrivent les lettres des repères d'appareil : IEC 81346-2:2009 avec une
 lettre (`-K1` relais, `-Q1` contacteur) ou deux lettres (`-KF1`, `-QA1`), IEC

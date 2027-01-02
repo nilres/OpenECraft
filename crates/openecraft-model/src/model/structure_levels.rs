@@ -118,10 +118,9 @@ impl Structures {
             let Some(new) = new else { continue };
             match holders.get(&new).copied() {
                 Some(j) => {
-                    let (defined, description) = (self.segments[i].defined, std::mem::take(&mut self.segments[i].description));
-                    if defined && !self.segments[j].defined {
-                        self.segments[j].defined = true;
-                        self.segments[j].description = description;
+                    if self.segments[i].defined && !self.segments[j].defined {
+                        let row = self.segments[i].clone();
+                        self.segments[j].define_as(row);
                     }
                     gone.insert(i);
                     joined.push((self.segments[i].id, self.segments[j].id));
@@ -133,7 +132,16 @@ impl Structures {
                         self.segments[i].sort_key.clear();
                     }
                     holders.insert(new.clone(), i);
-                    self.segments[i].identifier = new;
+                    let row = &mut self.segments[i];
+                    if !follows(aspect, &row.identifier, &new, to) {
+                        // Back to what it was called first: as if it was never renamed.
+                        if row.original == new {
+                            row.original.clear();
+                        } else if row.original.is_empty() {
+                            row.original = row.identifier.clone();
+                        }
+                    }
+                    row.identifier = new;
                 }
             }
         }
@@ -159,6 +167,11 @@ fn parent(aspect: Aspect, id: &str) -> Option<&str> {
     split_level(aspect, id).map(|(up, _, _)| up)
 }
 
+/// Whether the row `old` gets its text `new` only from a level above it that `to` renames.
+fn follows(aspect: Aspect, old: &str, new: &str, to: &dyn Fn(&str) -> Option<String>) -> bool {
+    split_level(aspect, old).is_some_and(|(up, join, text)| to(up).is_some_and(|up| format!("{up}{join}{text}") == new))
+}
+
 /// Why a level cannot be renamed by an operation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RenameError {
@@ -167,7 +180,8 @@ pub enum RenameError {
     /// The row does not hold the identifier the operation expects.
     Stale,
     /// The rename would join the level with another one (a merge), would move a level with a
-    /// manual place to another level, or the rows are not in order.
+    /// manual place to another level or one away from its original designation that it has again,
+    /// or the rows are not in order.
     Invalid,
 }
 
@@ -190,6 +204,11 @@ impl Project {
         // The key of a row moved to another level is dropped, which this op could not undo.
         let keyed = self.structures.segments.iter().any(|s| s.id == id && !s.sort_key.is_empty());
         if keyed && parent(aspect, before) != parent(aspect, after) {
+            return Err(RenameError::Invalid);
+        }
+        // Renames of the levels above gave the row its original text again: the rename back would
+        // clear what the row keeps now.
+        if self.structures.segments.iter().any(|s| s.id == id && s.original == before) {
             return Err(RenameError::Invalid);
         }
         if before == after || !self.structures.rows_sorted() || !clear_texts || !self.structures.segments.iter().all(|s| s.aspect != aspect || clear(&s.identifier)) {

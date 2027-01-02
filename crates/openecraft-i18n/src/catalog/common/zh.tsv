@@ -105,6 +105,7 @@ Circuit breaker	断路器
 Circuits	回路
 Class	类别
 Classes	类别
+Classification	分类
 Clear filters	清除筛选器
 Clearance bottom	底部间距
 Clearance top	顶部间距
@@ -664,6 +665,7 @@ Part data is maintained in the parts management	部件数据在部件管理中�
 Part number	部件编号
 Part number already exists	部件编号已存在
 Part number of the luminaire	灯具的部件号
+Part numbers	部件编号
 Part numbers that differ only in case	仅大小写不同的部件编号
 Part picture	部件图片
 Part {}	部件 {}
@@ -699,6 +701,7 @@ Poles	极数
 Ports	端口
 Pos	位
 Position	位置
+Position number	位置编号
 Position switch, proximity sensor	位置开关、接近开关
 Position switches	位置开关
 Potential	电位
@@ -919,6 +922,7 @@ Subproject name	子项目名称
 Subsystem	子系统
 Successor	后续产品
 Summary	摘要
+Supplementary field	附加字段
 Supplier	供应商
 Supply	供给
 Supply system	供电系统
@@ -1022,6 +1026,7 @@ Unknown face: {}	未知面：{}
 Unknown field: {}	未知字段：{}
 Unknown format: {}	未知格式：{}
 Unknown function definition: {}	未知功能定义：{}
+Unknown handle: {}	未知的固定点：{}
 Unknown kind of library item: {}	未知的库条目类型：{}
 Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown language: {}	未知语言：{}

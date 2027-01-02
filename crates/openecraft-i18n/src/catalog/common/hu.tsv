@@ -110,6 +110,7 @@ Circuit breaker	Kismegszakító
 Circuits	Áramkörök
 Class	Osztály
 Classes	Osztályok
+Classification	Osztályozás
 Clear filters	Szűrők törlése
 Clearance bottom	Szabad tér alul
 Clearance top	Szabad tér felül
@@ -676,6 +677,7 @@ Part data is maintained in the parts management	Az alkatrészadatok karbantartá
 Part number	Cikkszám
 Part number already exists	A cikkszám már létezik
 Part number of the luminaire	A lámpatest cikkszáma
+Part numbers	Cikkszámok
 Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
 Part picture	Alkatrész képe
 Part {}	Alkatrész {}
@@ -711,6 +713,7 @@ Poles	Pólusok
 Ports	Portok
 Pos	Poz.
 Position	Pozíció
+Position number	Pozíciószám
 Position switch, proximity sensor	Helyzetkapcsoló, közelítéskapcsoló
 Position switches	Helyzetkapcsolók
 Potential	Potenciál
@@ -935,6 +938,7 @@ Subproject name	Alprojekt neve
 Subsystem	Alrendszer
 Successor	Utód
 Summary	Összefoglalás
+Supplementary field	Kiegészítő mező
 Supplier	Szállító
 Supply	Ellátás
 Supply system	Tápláló hálózat
@@ -1042,6 +1046,7 @@ Unknown face: {}	Ismeretlen felület: {}
 Unknown field: {}	Ismeretlen mező: {}
 Unknown format: {}	Ismeretlen formátum: {}
 Unknown function definition: {}	Ismeretlen funkciódefiníció: {}
+Unknown handle: {}	Ismeretlen fogópont: {}
 Unknown kind of library item: {}	Ismeretlen könyvtárelem-fajta: {}
 Unknown kind of library item: {} (kinds: {})	Ismeretlen könyvtárelem-fajta: {} (fajták: {})
 Unknown language: {}	Ismeretlen nyelv: {}

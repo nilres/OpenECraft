@@ -182,7 +182,10 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   sien. Les prix ne sont jamais convertis : un article sans prix dans la devise choisie montre `?`,
   de même que les sommes dont il fait partie. Colonne CSV `Prices` (un objet JSON par devise). En
   ligne de commande / MCP, `set_part_data` définit les textes, les prix et la règle de variante d'un
-  article du projet.
+  article du projet, `paste_part_data` reporte des domaines choisis d'un article sur plusieurs autres et
+  `compare_parts` met des articles côte à côte. Dans la gestion des articles, *Reporter des données…* et
+  *Comparer les articles* font de même avec les articles cochés dans l'arborescence. *Copier* demande quelles
+  variantes de l'article sont copiées aussi (`copy_project_part`).
 - **Données de montage typées** par article (onglet *Montage*) : distances (haut, bas,
   gauche, droite, avant, CEM, espace de service), trous de fixation avec filetage,
   découpes de porte, frontales et de face (plusieurs par article, chacune ronde ou rectangulaire
@@ -331,7 +334,8 @@ pièce.
   base de données, supprimer les articles du projet inutilisés.
 - Boîte de dialogue **Sélection d'article** avec *sélection d'appareil* (seulement les
   articles qui fournissent la fonction principale de l'appareil) ; plusieurs articles par
-  appareil avec quantité (contacteur + bloc auxiliaire).
+  appareil avec quantité (contacteur + bloc auxiliaire). *Comparer les articles* met côte à
+  côte les articles cochés dans son arbre ; celui qui y est choisi va à l'appareil.
 - **Remplacer un article :** *Sélection d'article…* dans le menu contextuel d'un appareil
   remplace son article principal, *Remplacer l'article…* à côté d'un article dans
   l'onglet Articles des propriétés cet article ; une liste dans la boîte de dialogue
@@ -403,6 +407,16 @@ tableau, où il est indiqué si un autre article l'a déjà. Le rapport montre l
 position. Un article sans numéro n'y a pas de position, et le contrôle `bill_numbers` le nomme,
 ainsi qu'un numéro attribué à plusieurs articles. Commandes : `number_bill_of_materials`,
 `set_bill_position`, `remove_bill_positions`.
+
+*Exporter en CSV…* et *Exporter en Excel…* dans ce volet écrivent les quantités dans un tableau à
+modifier : une ligne par article de chaque appareil, avec un ID qui le retrouve. *Importer CSV /
+Excel…* lit le tableau modifié et montre d'abord ce qu'il changerait ; les lignes qui ne peuvent pas
+être reprises sont listées avec la raison. Ce qui est appliqué forme une seule étape d'annulation.
+Les colonnes `quantity` et `position` sont relues, et le numéro de position vaut pour l'article dans
+toutes ses lignes. Des colonnes peuvent être déplacées ou ajoutées ; une ligne absente et une
+position vide ne changent rien. Les lignes avec `no` sous `editable` sont comptées par le programme,
+comme les câbles, les armoires et le câblage. Exports : `bill_quantities_csv`,
+`bill_quantities_xlsx` ; commande : `import_bill_quantities`.
 
 *Articles sans appareil* dans ce volet montre, à la place de la nomenclature, les articles du
 projet qu'aucun appareil, câble, faisceau ou appareil planifié ni rien dans l'implantation

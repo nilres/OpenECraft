@@ -109,6 +109,7 @@ Circuit breaker	Installatieautomaat
 Circuits	Stroomkringen
 Class	Klasse
 Classes	Klassen
+Classification	Classificatie
 Clear filters	Filters wissen
 Clearance bottom	Afstand onder
 Clearance top	Afstand boven
@@ -673,6 +674,7 @@ Part data is maintained in the parts management	Artikelgegevens worden in het ar
 Part number	Artikelnummer
 Part number already exists	Artikelnummer bestaat al
 Part number of the luminaire	Artikelnummer van het armatuur
+Part numbers	Artikelnummers
 Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
 Part picture	Artikelafbeelding
 Part {}	Artikel {}
@@ -708,6 +710,7 @@ Poles	Polen
 Ports	Poorten
 Pos	Pos
 Position	Positie
+Position number	Positienummer
 Position switch, proximity sensor	Positieschakelaar, naderingsschakelaar
 Position switches	Positieschakelaars
 Potential	Potentiaal
@@ -931,6 +934,7 @@ Subproject name	Naam van het deelproject
 Subsystem	Subsysteem
 Successor	Opvolger
 Summary	Samenvatting
+Supplementary field	Aanvullend veld
 Supplier	Leverancier
 Supply	Voorziening
 Supply system	Voedingsnet
@@ -1037,6 +1041,7 @@ Unknown face: {}	Onbekend vlak: {}
 Unknown field: {}	Onbekend veld: {}
 Unknown format: {}	Onbekende indeling: {}
 Unknown function definition: {}	Onbekende functiedefinitie: {}
+Unknown handle: {}	Onbekend grijppunt: {}
 Unknown kind of library item: {}	Onbekende soort bibliotheekitem: {}
 Unknown kind of library item: {} (kinds: {})	Onbekende soort bibliotheekitem: {} (soorten: {})
 Unknown language: {}	Onbekende taal: {}

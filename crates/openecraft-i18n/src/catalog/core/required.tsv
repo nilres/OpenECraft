@@ -332,6 +332,7 @@ Approvers: {}	Genehmiger: {}	Approbateurs : {}	Aprobadores: {}
 Arc fault detection device	Brandschutzschalter (AFDD)	Détecteur d'arc électrique (DDA)	Detector de arco eléctrico (AFDD)
 Areas filled with a colour of their own are filled in the colour of their line.	Flächen mit einer eigenen Füllfarbe werden in der Farbe ihrer Linie gefüllt.	Les surfaces remplies d'une couleur propre sont remplies de la couleur de leur ligne.	Las áreas rellenas con un color propio se rellenan con el color de su línea.
 Arms {} and {}	Arme {} und {}	Bras {} et {}	Brazos {} y {}
+As drawn	Wie gezeichnet	Comme dessiné	Como se dibuja
 Assemblies that contain themselves	Baugruppen, die sich selbst enthalten	Ensembles qui se contiennent eux-mêmes	Conjuntos que se contienen a sí mismos
 Assembly	Schaltgerätekombination	Ensemble	Conjunto
 Asset number	Anlagennummer	Numéro d'inventaire	Número de activo
@@ -561,6 +562,7 @@ Changeover switch, cam profile operated	Umschalter, kurvenbetätigt	Inverseur, �
 Changeover switch, manually operated	Umschalter, handbetätigt	Inverseur, à commande manuelle	Conmutador, accionado manualmente
 Changeover switch, roller operated	Umschalter, rollenbetätigt	Inverseur, à galet	Conmutador, accionado por rodillo
 Changes of released pages	Änderungen freigegebener Seiten	Modifications de pages libérées	Cambios de páginas liberadas
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Zeichensatz der Liste: utf-8 (Vorgabe), utf-8-bom (mit Byte Order Mark) oder windows-1252; ein Zeichen, das ihm fehlt, ist ein Fehler	Jeu de caractères de la liste : utf-8 (par défaut), utf-8-bom (avec indicateur d'ordre des octets) ou windows-1252 ; un caractère qui y manque est une erreur	Juego de caracteres de la lista: utf-8 (por defecto), utf-8-bom (con marca de orden de bytes) o windows-1252; un carácter que le falte es un error
 Charging point {}	Ladepunkt {}	Point de charge {}	Punto de carga {}
 Check scheme in use	Verwendetes Prüfschema	Schéma de vérification utilisé	Esquema de comprobación en uso
 Check scheme {} comes from standard {}, further down the list than {}	Das Prüfschema {} kommt aus der Norm {}, weiter unten in der Liste als {}	Le schéma de vérification {} vient de la norme {}, plus bas dans la liste que {}	El esquema de comprobación {} viene de la norma {}, más abajo en la lista que {}
@@ -1975,6 +1977,7 @@ No option {}	Keine Option {}	Aucune option {}	No hay ninguna opción {}
 No page or page item with id {}	Keine Seite und kein Seitenelement mit der ID {}	Aucune page ni élément de page avec l'ID {}	No hay ninguna página ni elemento de página con el ID {}
 No page template {}	Keine Seitenvorlage {}	Aucun modèle de page {}	No hay plantilla de página {}
 No part found: {}	Kein Artikel gefunden: {}	Aucun article trouvé : {}	Ningún artículo encontrado: {}
+No part of a device has this ID: it was removed since the export, or the file is of another project	Kein Artikel eines Betriebsmittels hat diese ID: Er wurde seit dem Export entfernt, oder die Datei gehört zu einem anderen Projekt	Aucun article d'un appareil n'a cet ID : il a été supprimé depuis l'export, ou le fichier est d'un autre projet	Ningún artículo de un dispositivo tiene este ID: se eliminó desde la exportación o el archivo es de otro proyecto
 No path function text	Kein Pfad-Funktionstext	Aucun texte de fonction de chemin	Ningún texto de función de camino
 No pin view with this id on the page	Keine Anschlussansicht mit dieser ID auf der Seite	Aucune vue de connexions avec cet ID sur la page	Ninguna vista de conexiones con este ID en la página
 No pin {} on plug {}	Kein Pin {} am Stecker {}	Aucune broche {} sur le connecteur {}	Ningún pin {} en el conector {}
@@ -2018,6 +2021,7 @@ No twin ferrule for {} at {} (wire to {})	Keine Zwillingsaderendhülse für {} a
 No wall near the point	Keine Wand in der Nähe des Punkts	Aucun mur près du point	No hay ninguna pared cerca del punto
 No wall {}	Keine Wand {}	Pas de mur {}	No hay pared {}
 No window {}	Kein Fenster {}	Aucune fenêtre {}	Ninguna ventana {}
+No wire {} in the list	Keine Leitung {} in der Liste	Aucun fil {} dans la liste	Ningún hilo {} en la lista
 No wires at the pins of {}	Keine Verbindungen an den Pins von {}	Aucun fil aux broches de {}	No hay cables en los pines de {}
 No working section named {}	Kein Arbeitsabschnitt namens {}	Aucune section de travail nommée {}	No hay ninguna sección de trabajo llamada {}
 No {} replacement table {}	Keine Ersetzungstabelle {1} auf Ebene {0}	Aucune table de remplacement {1} au niveau {0}	Ninguna tabla de sustitución {1} en el nivel {0}
@@ -2129,6 +2133,8 @@ Objects are copied onto a schematic, overview or graphics page only; page {} is 
 Objects of records	Objekte von Datensätzen	Objets des enregistrements	Objetos de registros
 Observer {}	Beobachter {}	Observateur {}	Observador {}
 Octagon	Achteck	Octogone	Octógono
+Of the free space	Des freien Raums	De l'espace libre	Del espacio libre
+Of the nearest rail or duct	Der nächsten Schiene oder des nächsten Kanals	Du rail ou de la goulotte la plus proche	Del carril o canal más cercano
 Office	Büro	Bureau	Oficina
 Ohm	Ohm	Ohm	Ohmio
 Ohmmeter	Widerstandsmesser	Ohmmètre	Óhmetro
@@ -2158,6 +2164,7 @@ Only symbols of the symbol library can be scaled	Nur Symbole der Symbolbibliothe
 Only the command {} changes what is protected	Nur der Befehl {} ändert, was geschützt ist	Seule la commande {} modifie ce qui est protégé	Solo el comando {} cambia lo que está protegido
 Only the last name of {} may have an index	Nur der letzte Name von {} darf einen Index haben	Seul le dernier nom de {} peut avoir un indice	Solo el último nombre de {} puede tener un índice
 Only the pages of this working section (list_working_sections): its pages, or those its devices or cables are drawn on	Nur die Seiten dieses Arbeitsabschnitts (list_working_sections): seine Seiten oder die, auf denen seine Betriebsmittel oder Kabel gezeichnet sind	Seulement les pages de cette section de travail (list_working_sections) : ses pages, ou celles où ses appareils ou câbles sont dessinés	Solo las páginas de esta sección de trabajo (list_working_sections): sus páginas, o aquellas en las que están dibujados sus dispositivos o cables
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Nur diese Leitungen, durch Semikolon getrennt, jede mit ihren beiden Enden (-S1:13|-K1:A1), ihrer Nummer oder ihrer ID; zwischen denselben Enden benennt eine Nummer dahinter eine Leitung (-S1:13|-K1:A1|12), #2 die zweite (Vorgabe: alle Leitungen der Quelle)	Seulement ces fils, séparés par des points-virgules, chacun par ses deux extrémités (-S1:13|-K1:A1), son numéro ou son ID ; entre les mêmes extrémités, un numéro à la suite désigne un fil (-S1:13|-K1:A1|12), #2 le deuxième (par défaut : tous les fils de la source)	Solo estos hilos, separados por punto y coma, cada uno por sus dos extremos (-S1:13|-K1:A1), su número o su ID; entre los mismos extremos, un número a continuación designa un hilo (-S1:13|-K1:A1|12), #2 el segundo (por defecto: todos los hilos de la fuente)
 Only {}	Nur {}	Seulement {}	Solo {}
 Only {} of {} items were sent: {} cannot be written ({})	Nur {} von {} Elementen wurden gesendet: {} kann nicht geschrieben werden ({})	Seuls {} éléments sur {} ont été envoyés : impossible d'écrire {} ({})	Solo se enviaron {} de {} elementos: no se puede escribir {} ({})
 Open area	Antipanikbereich	Zone antipanique	Zona antipánico
@@ -2308,6 +2315,7 @@ Pack upwards	Nach oben zusammenschieben	Serrer vers le haut	Juntar hacia arriba
 Page / column (3.4.1)	Seite / Spalte (3.4.1)	Page / colonne (3.4.1)	Página / columna (3.4.1)
 Page designation	Seitenkennzeichnung	Désignation de page	Designación de página
 Page designation (=A1+CAB1&EFS)	Seitenkennzeichnung (=A1+CAB1&EFS)	Désignation de page (=A1+CAB1&EFS)	Designación de página (=A1+CAB1&EFS)
+Page list	Seitenliste	Liste des pages	Lista de páginas
 Page name {}: a subpage is missing after a period	Seitenname {}: Nach einem Punkt fehlt die Unterseite	Nom de page {} : la sous-page manque après un point	Nombre de página {}: falta la subpágina después de un punto
 Page name {}: no /, comma or semicolon, and no structure sign at its start	Seitenname {}: kein /, Komma oder Semikolon und kein Strukturkennzeichen am Anfang	Nom de page {} : pas de /, de virgule ni de point-virgule, et pas de signe de structure au début	Nombre de página {}: sin /, coma ni punto y coma, y sin signo de estructura al principio
 Page name {}: the page number is missing before the subpage	Seitenname {}: Vor der Unterseite fehlt die Seitennummer	Nom de page {} : le numéro de page manque devant la sous-page	Nombre de página {}: falta el número de página delante de la subpágina
@@ -2377,7 +2385,6 @@ Part accessories	Artikelzubehör	Accessoires d'articles	Accesorios de artículos
 Part description	Artikelbeschreibung	Description de l'article	Descripción del artículo
 Part differs	Artikel abweichend	Article différent	Artículo distinto
 Part note	Artikelbemerkung	Remarque sur l'article	Nota del artículo
-Part numbers	Artikelnummern	Références d'article	Números de artículo
 Part variants that are their own base	Artikelvarianten, die ihre eigene Basis sind	Variantes d'articles qui sont leur propre base	Variantes de artículos que son su propia base
 Part {} contains itself: {}	Artikel {} enthält sich selbst: {}	L'article {} se contient lui-même : {}	El artículo {} se contiene a sí mismo: {}
 Part {} has no position number in the bill of materials	Artikel {} hat keine Positionsnummer in der Stückliste	L'article {} n'a pas de numéro de position dans la nomenclature	El artículo {} no tiene número de posición en la lista de materiales
@@ -2764,7 +2771,6 @@ Report scheme {} comes from standard {}, further down the list than {}	Auswertun
 Report schemes	Auswertungsschemata	Schémas de rapport	Esquemas de informe
 Report {} is not available: the plugin that provides it is not loaded	Auswertung {} ist nicht verfügbar: Das Plugin, das sie liefert, ist nicht geladen	Le rapport {} n'est pas disponible : le plugin qui le fournit n'est pas chargé	El informe {} no está disponible: el plugin que lo proporciona no está cargado
 Require explicit wire junctions	Explizite Drahtverbindungen verlangen	Exiger des jonctions explicites	Exigir uniones explícitas
-Required accessories	Erforderliches Zubehör	Accessoires obligatoires	Accesorios obligatorios
 Residual current circuit breaker 1-pole + N (RCBO)	FI/LS-Schalter 1-polig + N (RCBO)	Disjoncteur différentiel 1 pôle + N (RCBO)	Interruptor diferencial combinado 1 polo + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	FI/LS-Schalter 2-polig (RCBO)	Disjoncteur différentiel 2 pôles (RCBO)	Interruptor diferencial combinado 2 polos (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	FI/LS-Schalter 3-polig + N (RCBO)	Disjoncteur différentiel 3 pôles + N (RCBO)	Interruptor diferencial combinado 3 polos + N (RCBO)
@@ -2972,6 +2978,7 @@ Sensor	Sensor	Capteur	Sensor
 Sensor and measurement	Sensorik und Messung	Capteurs et mesure	Sensores y medición
 Sensor, measuring transducer	Sensor, Messumformer	Capteur, transmetteur de mesure	Sensor, transductor de medida
 Sensors	Sensoren	Capteurs	Sensores
+Separator of the fields: semicolon (default), comma or tab	Trennzeichen der Felder: semicolon (Semikolon, Vorgabe), comma (Komma) oder tab (Tabulator)	Séparateur des champs : semicolon (point-virgule, par défaut), comma (virgule) ou tab (tabulation)	Separador de los campos: semicolon (punto y coma, por defecto), comma (coma) o tab (tabulador)
 Separator {} of {} is the prefix of {}: {} would read as a level of {} or as {}	Das Trennzeichen {} von {} ist das Präfix von {}: {} wäre eine Ebene von {} oder {}	Le séparateur {} de {} est le préfixe de {} : {} se lirait comme un niveau de {} ou comme {}	El separador {} de {} es el prefijo de {}: {} se leería como un nivel de {} o como {}
 Separator {} of {} must not contain letters, digits, blanks, the signs & / : or reserved characters	Das Trennzeichen {} von {} darf keine Buchstaben, Ziffern, Leerzeichen, die Zeichen & / : oder reservierte Zeichen enthalten	Le séparateur {} de {} ne doit contenir ni lettres, ni chiffres, ni espaces, ni les signes & / :, ni caractères réservés	El separador {} de {} no debe contener letras, dígitos, espacios, los signos & / : ni caracteres reservados
 Sequential (1, 2, 3 …)	Fortlaufend (1, 2, 3 …)	Séquentiel (1, 2, 3 …)	Secuencial (1, 2, 3 …)
@@ -3185,7 +3192,6 @@ Suitable for drag chains	Schleppkettentauglich	Adapté aux chaînes porte-câble
 Sum	Summe	Somme	Suma
 Sun {} h a year, {} h where it shines longest	Sonne {} h im Jahr, {} h, wo sie am längsten scheint	Soleil {} h par an, {} h là où il brille le plus longtemps	Sol {} h al año, {} h donde da más tiempo
 Supplementary bonding	Zusätzlicher Schutzpotentialausgleich	Liaison équipotentielle supplémentaire	Conexión equipotencial suplementaria
-Supplementary field	Zusatzfeld	Champ supplémentaire	Campo adicional
 Supplementary fields	Zusatzfelder	Champs supplémentaires	Campos adicionales
 Suppliers	Lieferanten	Fournisseurs	Proveedores
 Supply and metering	Einspeisung und Messung	Alimentation et comptage	Alimentación y medida
@@ -3389,6 +3395,7 @@ The cable of {} needs at least {} cores	Das Kabel von {} braucht mindestens {} A
 The cable tag {} cannot be built from its structure and name; it is kept as written	Das Kabelkennzeichen {} lässt sich nicht aus Struktur und Name aufbauen; es bleibt wie geschrieben erhalten	Le repère de câble {} ne peut pas être construit à partir de sa structure et de son nom ; il est conservé tel quel	La designación de cable {} no se puede construir con su estructura y nombre; se conserva tal como está escrita
 The calculation has no finite result	Die Berechnung hat kein endliches Ergebnis	Le calcul ne donne pas de résultat fini	El cálculo no tiene un resultado finito
 The cards of the station of a CPU or bus coupler: rack, slot, linked tag, description and linked location of each	Die Karten der Station einer CPU oder eines Buskopplers: Baugruppenträger, Steckplatz, verknüpftes Kennzeichen, Beschreibung und verknüpfte Position	Les cartes de la station d'une CPU ou d'un coupleur de bus : châssis, emplacement, repère lié, description et position liée de chacune	Las tarjetas de la estación de una CPU o un acoplador de bus: bastidor, ranura, identificador enlazado, descripción y posición enlazada de cada una
+The cell holds a formula without a value: {}	Die Zelle enthält eine Formel ohne Wert: {}	La cellule contient une formule sans valeur : {}	La celda contiene una fórmula sin valor: {}
 The cell of \"{}\" is a formula without a text: {}	Die Zelle von \"{}\" ist eine Formel ohne Text: {}	La cellule de \"{}\" est une formule sans texte : {}	La celda de \"{}\" es una fórmula sin texto: {}
 The change gives object {} on page {} a value that is not a finite number	Die Änderung gibt Objekt {} auf Seite {} einen Wert, der keine endliche Zahl ist	La modification donne à l'objet {} de la page {} une valeur qui n'est pas un nombre fini	El cambio da al objeto {} de la página {} un valor que no es un número finito
 The change gives object {} on page {} a value that is not a number	Die Änderung gibt Objekt {} auf Seite {} einen Wert, der keine Zahl ist	La modification donne à l'objet {} de la page {} une valeur qui n'est pas un nombre	El cambio da al objeto {} de la página {} un valor que no es un número
@@ -3486,6 +3493,7 @@ The export profile {} comes from the standard {}: to change the project's own, r
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Die Augen eines Beobachters liegen mindestens 300 mm über dem Boden und unter der Decke bei {} mm	Les yeux d'un observateur sont à au moins 300 mm au-dessus du sol et sous le plafond à {} mm	Los ojos de un observador están al menos a 300 mm sobre el suelo y por debajo del techo a {} mm
 The file has more than one column {}	Die Datei hat mehr als eine Spalte {}	Le fichier a plus d'une colonne {}	El archivo tiene más de una columna {}
 The file has no column {}	Die Datei hat keine Spalte {}	Le fichier n'a pas de colonne {}	El archivo no tiene la columna {}
+The file has this ID more than once; the first row counts	Die Datei hat diese ID mehr als einmal; die erste Zeile zählt	Le fichier contient cet ID plusieurs fois ; la première ligne compte	El archivo tiene este ID más de una vez; cuenta la primera fila
 The file has this text more than once; the first row counts	Die Datei hat diesen Text mehr als einmal; die erste Zeile zählt	Le fichier contient ce texte plus d'une fois ; la première ligne compte	El archivo tiene este texto más de una vez; cuenta la primera fila
 The file has {} records; none of them changes the project	Die Datei hat {} Datensätze; keiner davon ändert das Projekt	Le fichier contient {} enregistrements ; aucun ne modifie le projet	El archivo tiene {} registros; ninguno de ellos cambia el proyecto
 The file holds a number that is too large for {}. Correct the value: until then what holds it cannot be saved.	Die Datei enthält eine Zahl, die für {} zu groß ist. Korrigieren Sie den Wert: Bis dahin lässt sich nicht speichern, was sie enthält.	Le fichier contient un nombre trop grand pour {}. Corrigez la valeur : d'ici là, ce qui la contient ne peut pas être enregistré.	El archivo contiene un número demasiado grande para {}. Corrija el valor: hasta entonces no se puede guardar lo que lo contiene.
@@ -3813,7 +3821,11 @@ The revision style chosen is in no standard of the project any more and does not
 The revision style {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Der Revisionsstil {} kommt aus der Norm {}: Um den des Projekts zu ändern, entfernen Sie ihn aus der Norm oder nehmen Sie die Norm aus der Liste	Le style de révision {} vient de la norme {} : pour modifier celui du projet, retirez-le de la norme ou retirez la norme de la liste	El estilo de revisión {} viene de la norma {}: para cambiar el del proyecto, quítelo de la norma o quite la norma de la lista
 The revision {} cannot be read: a copy would lack it. Put back its files first.	Die Revision {} lässt sich nicht lesen: Einer Kopie würde sie fehlen. Stellen Sie zuerst ihre Dateien wieder her.	La révision {} ne peut pas être lue : elle manquerait dans une copie. Rétablissez d'abord ses fichiers.	No se puede leer la revisión {}: faltaría en una copia. Restaure primero sus archivos.
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Der Raum der Anreihung mit seinen Pumpen: Pumpenmotoren, durch Kabelverschraubungen in den Schrankdächern versorgt, eine Pumpe und ein Behälter auf dem Boden, Kugelhähne und ein Manometer an der Wand und die DN25-Rohrleitungen des Wasserkreislaufs, in 3D entlang einer Rohrtrasse an der Wand verlegt.	La salle de la juxtaposition avec ses pompes : moteurs de pompe alimentés par des presse-étoupes dans les toits des armoires, une pompe et un réservoir posés au sol, des vannes à boisseau sphérique et un manomètre au mur, et les tuyaux DN25 du circuit d'eau posés en 3D le long d'un chemin de tuyauterie au mur.	La sala de la alineación con sus bombas: motores de bomba alimentados a través de prensaestopas en los techos de los armarios, una bomba y un depósito de pie sobre el suelo, válvulas de bola y un manómetro en la pared, y las tuberías DN25 del circuito de agua tendidas en 3D a lo largo de un recorrido de tuberías en la pared.
+The row has no ID	Die Zeile hat keine ID	La ligne n'a pas d'ID	La fila no tiene ID
+The row has no quantity	Die Zeile hat keine Menge	La ligne n'a pas de quantité	La fila no tiene cantidad
+The row is for the part {}, the project has {} there	Die Zeile ist für den Artikel {}, das Projekt hat dort {}	La ligne concerne l'article {}, le projet y a {}	La fila es del artículo {}, el proyecto tiene allí {}
 The row lies on a released page	Die Zeile liegt auf einer freigegebenen Seite	La ligne se trouve sur une page validée	La fila está en una página liberada
+The rows of the part have different position numbers: {}	Die Zeilen des Artikels haben verschiedene Positionsnummern: {}	Les lignes de l'article ont des numéros de position différents : {}	Las filas del artículo tienen números de posición distintos: {}
 The rule of the variant {} fails at {}: {}	Die Regel der Variante {} schlägt bei {} fehl: {}	La règle de la variante {} échoue sur {} : {}	La regla de la variante {} falla en {}: {}
 The rules ask for a surge arrester in the main supply: one is planned	Die Regeln verlangen einen Überspannungsableiter in der Hauptstromversorgung: einer ist eingeplant	Les règles exigent un parafoudre dans l'alimentation principale : un est prévu	Las reglas exigen un descargador de sobretensiones en la alimentación principal: se prevé uno
 The rules of several variants of {} hold at {}: {}	Die Regeln mehrerer Varianten von {} treffen bei {} zu: {}	Les règles de plusieurs variantes de {} s'appliquent à {} : {}	Las reglas de varias variantes de {} se cumplen en {}: {}
@@ -3967,6 +3979,7 @@ This program cuts the holding tabs: a piece that is still in the sheet comes loo
 This project is not a subproject	Dieses Projekt ist kein Teilprojekt	Ce projet n'est pas un sous-projet	Este proyecto no es un subproyecto
 This project lets programs change no check settings: use suggest_check_change, a person confirms it in the check settings of the editor	In diesem Projekt dürfen Programme keine Prüfeinstellungen ändern: Verwenden Sie suggest_check_change, eine Person bestätigt es in den Prüfeinstellungen des Editors	Ce projet ne permet aux programmes de modifier aucun réglage de vérification : utilisez suggest_check_change, une personne confirme dans les réglages de vérification de l'éditeur	Este proyecto no permite a los programas cambiar ningún ajuste de comprobación: use suggest_check_change, una persona lo confirma en los ajustes de comprobación del editor
 This project lets programs only suggest changes of the safety checks and the rule sets, and lower performance levels of the safety functions: use suggest_check_change, a person confirms it in the check settings of the editor	In diesem Projekt dürfen Programme Änderungen der Sicherheitsprüfungen und Regelsätze sowie niedrigere Performance Level der Sicherheitsfunktionen nur vorschlagen: mit suggest_check_change, eine Person bestätigt es in den Prüfeinstellungen des Editors	Ce projet permet aux programmes seulement de proposer des modifications des vérifications de sécurité et des jeux de règles, et des niveaux de performance plus bas des fonctions de sécurité : utilisez suggest_check_change, une personne confirme dans les réglages de vérification de l'éditeur	Este proyecto solo permite a los programas proponer cambios de las comprobaciones de seguridad y los conjuntos de reglas, y niveles de prestaciones más bajos de las funciones de seguridad: use suggest_check_change, una persona lo confirma en los ajustes de comprobación del editor
+This quantity is counted by the program: change what it counts	Diese Menge zählt das Programm: Ändern Sie, was es zählt	Cette quantité est comptée par le programme : modifiez ce qu'il compte	Esta cantidad la cuenta el programa: cambie lo que cuenta
 This report cannot be limited to the working section {}: its rows are not each about one object of the kind it selects	Dieser Bericht lässt sich nicht auf den Arbeitsabschnitt {} beschränken: seine Zeilen stehen nicht jeweils für ein Objekt der Art, die er auswählt	Ce rapport ne peut pas être limité à la section de travail {} : ses lignes ne portent pas chacune sur un seul objet du type qu'elle sélectionne	Este informe no se puede limitar a la sección de trabajo {}: sus filas no tratan cada una de un solo objeto del tipo que selecciona
 Thousand circular mils	Tausend Circular Mil	Mille circular mils	Mil circular mils
 Thread	Gewinde	Filetage	Rosca
@@ -4107,13 +4120,13 @@ Units {} to {} are outside the rack ({} U)	Die Einheiten {} bis {} liegen außer
 Units {} to {} are taken by {}	Die Einheiten {} bis {} sind durch {} belegt	Les unités {} à {} sont occupées par {}	Las unidades {} a {} están ocupadas por {}
 Unknown attribute target: {} (tag, function_text, label, part or device.<property>)	Unbekanntes Attributziel: {} (tag, function_text, label, part oder device.<Eigenschaft>)	Cible d'attribut inconnue : {} (tag, function_text, label, part ou device.<propriété>)	Destino de atributo desconocido: {} (tag, function_text, label, part o device.<propiedad>)
 Unknown cable {}	Unbekanntes Kabel {}	Câble inconnu {}	Cable desconocido {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Unbekannter Zeichensatz {}, möglich sind utf-8, utf-8-bom oder windows-1252	Jeu de caractères inconnu {}, utiliser utf-8, utf-8-bom ou windows-1252	Juego de caracteres desconocido {}, usar utf-8, utf-8-bom o windows-1252
 Unknown connection point attribute: {}	Unbekanntes Attribut eines Anschlusspunkts: {}	Attribut de point de connexion inconnu : {}	Atributo de punto de conexión desconocido: {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Unbekannter Kopierumfang {}: full, without_reports, header oder interactive angeben	Étendue de copie {} inconnue : indiquez full, without_reports, header ou interactive	Alcance de copia {} desconocido: indique full, without_reports, header o interactive
 Unknown field {} in the format	Unbekanntes Feld {} im Format	Champ inconnu {} dans le format	Campo desconocido {} en el formato
 Unknown flag {} of a regular expression (use i, m, s or x)	Unbekannte Option {} eines regulären Ausdrucks (i, m, s oder x verwenden)	Option {} inconnue d'une expression régulière (utilisez i, m, s ou x)	Opción {} desconocida de una expresión regular (use i, m, s o x)
 Unknown function {}	Unbekannte Funktion {}	Fonction inconnue {}	Función desconocida {}
 Unknown function {} in the formula	Unbekannte Funktion {} in der Formel	Fonction inconnue {} dans la formule	Función desconocida {} en la fórmula
-Unknown handle: {}	Unbekannter Anfasspunkt: {}	Point d'accroche inconnu : {}	Punto de agarre desconocido: {}
 Unknown job {}	Unbekannter Auftrag {}	Ordre inconnu {}	Orden desconocida {}
 Unknown kind of furniture: {}	Unbekannte Art von Möbelstück: {}	Type de meuble inconnu : {}	Tipo de mueble desconocido: {}
 Unknown letter-code class: {}	Unbekannte Kennbuchstabenklasse: {}	Classe des codes lettres inconnue : {}	Clase del código de letras desconocida: {}
@@ -4131,6 +4144,7 @@ Unknown property {} in the format	Unbekannte Eigenschaft {} im Format	Propriét�
 Unknown replacement table {} in the format	Unbekannte Ersetzungstabelle {} im Format	Table de remplacement {} inconnue dans le format	Tabla de sustitución {} desconocida en el formato
 Unknown revision	Unbekannte Revision	Révision inconnue	Revisión desconocida
 Unknown scope {}, use all or new	Unbekannter Umfang {}, möglich sind all oder new	Étendue inconnue {}, utiliser all ou new	Alcance desconocido {}, usar all o new
+Unknown separator {}, use semicolon, comma or tab	Unbekanntes Trennzeichen {}, möglich sind semicolon, comma oder tab	Séparateur inconnu {}, utiliser semicolon, comma ou tab	Separador desconocido {}, usar semicolon, comma o tab
 Unknown settings level: {}	Unbekannte Einstellungsebene: {}	Niveau de réglages inconnu : {}	Nivel de ajustes desconocido: {}
 Unknown source {}, use panel, harness or all	Unbekannte Quelle {}, panel, harness oder all verwenden	Source inconnue {}, utilisez panel, harness ou all	Fuente desconocida {}, use panel, harness o all
 Unknown symbol	Unbekanntes Symbol	Symbole inconnu	Símbolo desconocido
@@ -4222,6 +4236,7 @@ Wattmeter and varmeter, recording	Wirk- und Blindleistungsschreiber	Wattmètre e
 Wattmeter, recording	Leistungsschreiber	Wattmètre enregistreur	Vatímetro registrador
 Wavemeter	Wellenlängenmesser	Ondemètre	Ondámetro
 Wearing part	Verschleißteil	Pièce d'usure	Pieza de desgaste
+Weight (kg)	Gewicht (kg)	Poids (kg)	Peso (kg)
 Weld stud	Schweißbolzen	Goujon soudé	Espárrago soldado
 Weld studs	Schweißbolzen	Goujons soudés	Espárragos soldados
 Wetted material	Werkstoff medienberührt	Matériau en contact avec le fluide	Material en contacto con el medio
@@ -4242,6 +4257,7 @@ Width (mm)	Breite (mm)	Largeur (mm)	Ancho (mm)
 Width of the picture in pixels, 100 to 10000 (default: 2000)	Breite des Bilds in Pixeln, 100 bis 10000 (Standard: 2000)	Largeur de l'image en pixels, de 100 à 10000 (par défaut : 2000)	Anchura de la imagen en píxeles, de 100 a 10000 (por defecto: 2000)
 Winding connection	Wicklungsschaltung	Couplage des enroulements	Conexión del devanado
 Window or door contact	Fenster- oder Türkontakt	Contact de fenêtre ou de porte	Contacto de ventana o puerta
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 hat das Zeichen {} nicht ({}): die Liste in UTF-8 speichern oder den Text ändern	Windows-1252 n'a pas le caractère {} ({}) : enregistrer la liste en UTF-8 ou modifier le texte	Windows-1252 no tiene el carácter {} ({}): guardar la lista en UTF-8 o cambiar el texto
 Wire assigned to unknown cable {}	Leitung einem unbekannten Kabel zugewiesen {}	Fil affecté à un câble inconnu {}	Hilo asignado a un cable desconocido {}
 Wire colour GNYE is reserved for protective conductors ({})	Die Aderfarbe GNYE ist Schutzleitern vorbehalten ({})	La couleur GNYE est réservée aux conducteurs de protection ({})	El color GNYE está reservado a los conductores de protección ({})
 Wire colours and cross-sections	Aderfarben und Querschnitte	Couleurs et sections des fils	Colores y secciones de los cables

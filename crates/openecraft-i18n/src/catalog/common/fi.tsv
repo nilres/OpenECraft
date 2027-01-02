@@ -140,6 +140,7 @@ Circuit breaker	Johdonsuojakatkaisija
 Circuits	Virtapiirit
 Class	Luokka
 Classes	Luokat
+Classification	Luokitus
 Clear filters	Tyhjennä suodattimet
 Clearance bottom	Etäisyys alhaalla
 Clearance top	Etäisyys ylhäällä
@@ -722,6 +723,7 @@ Off	Pois
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	OpenECraftin vanhemmat versiot, myös työtovereiden, eivät voi avata muunnettua projektia.
 On	Päällä
 On the head station	Pääasemalla
+Only list what the import would change (default: true)	Luettele vain, mitä tuonti muuttaisi (oletus: true)
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
 Only the boxes this update scheme takes	Vain laatikot, jotka tämä päivityskaavio ottaa
 Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
@@ -793,9 +795,11 @@ Part data is maintained in the parts management	Osien tietoja ylläpidetään os
 Part number	Osanumero
 Part number already exists	Osanumero on jo olemassa
 Part number of the luminaire	Valaisimen osanumero
+Part numbers	Osanumerot
 Part numbers given twice	Kahdesti annetut osanumerot
 Part numbers that differ only in case	Osanumerot, jotka eroavat vain kirjainkoolta
 Part picture	Osan kuva
+Part quantity exceeds the supported range	Osamäärä ylittää tuetun alueen
 Part {}	Osa {}
 Partition	Väliseinä
 Parts	Osat
@@ -833,6 +837,7 @@ Poles	Navat
 Ports	Portit
 Pos	Pos
 Position	Paikka
+Position number	Positionumero
 Position switch, proximity sensor	Asentokytkin, läheisyysanturi
 Position switches	Asentokytkimet
 Potential	Potentiaali
@@ -944,6 +949,7 @@ Reports	Raportit
 Representation types	Esitystyypit
 Represented by	Edustaja
 Required	Vaadittu
+Required accessories	Vaaditut tarvikkeet
 Required illuminance	Vaadittu valaistusvoimakkuus
 Required uniformity	Vaadittu tasaisuus
 Reserve	Varaus
@@ -1079,6 +1085,7 @@ Subproject name	Aliprojektin nimi
 Subsystem	Osajärjestelmä
 Successor	Seuraaja
 Summary	Yhteenveto
+Supplementary field	Lisäkenttä
 Supplier	Toimittaja
 Supply	Syöttö
 Supply system	Syöttöverkko
@@ -1219,6 +1226,7 @@ Unknown face: {}	Tuntematon pinta: {}
 Unknown field: {}	Tuntematon kenttä: {}
 Unknown format: {}	Tuntematon muoto: {}
 Unknown function definition: {}	Tuntematon toimintomäärittely: {}
+Unknown handle: {}	Tuntematon tartuntapiste: {}
 Unknown kind of library item: {}	Tuntematon kirjaston nimikkeen laji: {}
 Unknown kind of library item: {} (kinds: {})	Tuntematon kirjaston kohteen laji: {} (lajit: {})
 Unknown language: {}	Tuntematon kieli: {}
@@ -1308,6 +1316,7 @@ Y position in mm, downwards (not for a whole page)	Y-sijainti millimetreinä, al
 Yes	Kyllä
 Yes / no	Kyllä / ei
 Your company decides about this plugin: your answer would change nothing	Yrityksesi päättää tästä lisäosasta: vastauksesi ei muuttaisi mitään
+Zero quantity requires total counting mode	Nollamäärä vaatii kokonaismäärän laskentatavan
 Zoom in	Lähennä
 Zoom out	Loitonna
 Zs max (Ω)	Zs maks. (Ω)

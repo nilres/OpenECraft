@@ -153,7 +153,10 @@ used, so a large database opens quickly.
   reports, the bill of materials and exports show; without it each part shows its own. Prices are
   never converted: a part without a price in the chosen currency shows `?`, and so do the sums it
   is part of. CSV column `Prices` (a JSON object by currency). On the command line / MCP
-  `set_part_data` sets the texts, the prices and the variant rule of a part of the project.
+  `set_part_data` sets the texts, the prices and the variant rule of a part of the project,
+  `paste_part_data` puts chosen areas of a part on many others and `compare_parts` sets parts side by side. In the parts management,
+  *Paste data…* and *Compare parts* do the same with the parts checked in the tree. *Copy* asks which variants of
+  the part are copied along (`copy_project_part`).
 - **Typed mounting data** per part (tab *Mounting*): clearances (top, bottom, left,
   right, front, EMC, service space), mounting holes with thread, door, front and face cutouts
   (several per part, each round or rectangular with its centre from the middle of the
@@ -286,7 +289,8 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
 - **Project parts**: parts are copied into the project when assigned; synchronize
   project ← database, transfer project → database, remove unused project parts.
 - **Part selection** dialog with *device selection* (only parts providing the device's
-  main function); several parts per device with quantity (contactor + aux block).
+  main function); several parts per device with quantity (contactor + aux block). *Compare parts*
+  sets the parts checked in its tree side by side; the one chosen there goes to the device.
 - **Replacing a part:** *Part selection…* in the context menu of a device replaces its
   main part, *Replace part…* beside a part in the Parts tab of the properties that part;
   a list in the dialog switches between replacing a part and adding one. The new part
@@ -351,6 +355,15 @@ typed at its part below the table, and a number that another part has is told th
 shows the numbers as position. A part without one has no position there, and the check
 `bill_numbers` names it, as well as a number given to several parts. Commands:
 `number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
+
+*Export CSV…* and *Export Excel…* in that pane write the quantities as a table to edit: a row for
+each part of each device with an ID that finds it again. *Import CSV / Excel…* reads the edited
+table and first shows what it would change; rows that cannot be taken are listed with the reason.
+What is applied is one undo step. The columns `quantity` and `position` are read back, and the
+position number counts for the part in all its rows. Columns may be moved or added; a row that is
+missing and an empty position change nothing. Rows with `no` under `editable` are counted by the
+program, such as cables, enclosures and wiring. Exports: `bill_quantities_csv`,
+`bill_quantities_xlsx`; command: `import_bill_quantities`.
 
 *Parts without a device* in that pane shows, instead of the bill, the parts the project holds that
 no device, cable, harness or planned device and nothing in the panel layout uses. Drag one by its
