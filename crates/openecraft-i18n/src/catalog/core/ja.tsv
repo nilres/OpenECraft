@@ -24,6 +24,7 @@
 8 · Control cabinets in a line-up	8 · 列盤の制御盤
 9 · Electrical room	9 · 電気室
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	PDF/A 文書にはパスワードも読み取り専用の出力も使えません
 A blind is lowered by 0 to 1 of its window	ブラインドは窓の0～1だけ下ろされます
 A checkpoint needs a name	チェックポイントには名前が必要です
 A column of a view has only a header, a format and a width	ビューの列には見出し、書式、幅だけを設定できます
@@ -125,6 +126,7 @@ An enclosure cannot be its own template	エンクロージャーを自分自身�
 An enclosure or panel item shows a tag other than the name of its device	エンクロージャーまたは盤アイテムに、そのデバイスの名前と異なるタグが表示されています
 An escape route has at least two points	避難経路には2点以上が必要です
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	避難経路の幅は {} ～ {} mm です。これより広いものは開放領域または複数の経路です
+An export profile cannot keep a password: everyone who opens the project could read it	エクスポートプロファイルにパスワードは保存できません。プロジェクトを開く人は誰でも読めてしまいます
 An observer has to stand in the floor plan of {}	観測者は {} の平面図内に立つ必要があります
 An option cannot hide all pages	オプションですべてのページを非表示にすることはできません
 An outline has 3 to {} corners, not {}	輪郭の角は 3 から {} 個です。{} 個ではありません
@@ -192,6 +194,7 @@ Bonding conductor {} refers to the unknown bonding point {}	ボンディング�
 Bonding conductor {} – {} has no cross-section	ボンディング導体 {} – {} に断面積がありません
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	ボンディング導体 {} – {} は {} mm² ですが、{} mm² 以上が必要です
 Bonding {}	等電位ボンディング {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	しおりをページツリー順（structure、既定）またはページタイプごとのグループ（page_type）で並べる
 Both ends	両端
 Bounce time	バウンス時間
 Brake (electromagnetic)	ブレーキ (電磁)
@@ -700,6 +703,7 @@ Fail-safe	フェールセーフ
 Fan 1-phase	単相ファン
 Fan 3-phase	三相ファン
 Fan 3-phase, 6 terminals	三相ファン (端子 6 個)
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	高速ウェブ表示：ファイル全体を読み込む前に、ウェブサーバー上の PDF のページを表示します
 Feeder 1	フィーダー 1
 Feeder 2	フィーダー 2
 Ferrule from	接続元側のフェルール
@@ -1128,6 +1132,7 @@ Macro {} has version {} and version {} (page {})	マクロ {} にバージョン
 Macro {}: the macro changed since this box was placed. Update the box first	マクロ {}：このボックスの配置後にマクロが変更されました。先にボックスを更新してください
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。先に枠を更新してください
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。枠を更新すると、代わりに規格 {} のマクロが描かれます
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	マクロ {}: 更新スキームはそのボックスの一部だけを対象としますが、プロジェクトは名前ごとに 1 つのマクロを保持します。すべてのボックスを更新してください
 Macros {} and {} have the same item number {}	マクロ {} と {} の項目番号が同じです: {}
 Magnetic sensor	磁気センサー
 Magnetic trip current	瞬時引き外し電流
@@ -1296,6 +1301,7 @@ NO contact, on-delay KT (GOST)	a接点 (オンディレー) KT (GOST)
 NO contact, on-delay TLR (JIS)	限時動作 a接点 TLR (JIS)
 NO contact, timed closing (NFPA)	a接点、限時閉路 (NFPA)
 Nailboard {}	布線板 {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	各ファイルの名前。表題欄のプレースホルダーを使用、フォルダーの区切りは /、例: {page.function}/{page.name} {page.description}；{prop:…} はページまたはプロジェクトの任意のプロパティ（既定: 完全なページ名）
 Name written as creator and editor	作成者と編集者として書き込む名前
 Names building level {}, which the files do not have	ファイルにない階 {} を参照しています
 Names enclosure {}, which the files do not have	ファイルにないエンクロージャー {} を参照しています
@@ -1317,7 +1323,6 @@ No connection between {} and {}	{} と {} の間に接続がありません
 No devices to add to the single-line diagram	単線結線図に追加するデバイスはありません
 No document embedded - choose a file in the page properties	ドキュメントが埋め込まれていません - ページプロパティでファイルを選択してください
 No enclosure has a hole or a cutout	穴や切り欠きのあるエンクロージャーがありません
-No enclosure in the panel layout yet.	盤レイアウトにエンクロージャーがまだありません。
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	ケーブルが出られる面にケーブルグランドの空きがありません：場所を空けるか、ケーブル引込みフランジを追加してください
 No furniture and no task area {}	家具も作業領域 {} もありません
 No identifying letter for the device tag.	デバイスタグの識別文字がありません。
@@ -1373,6 +1378,7 @@ Not actuated	非操作
 Not an Excel workbook (.xlsx)	Excel ブック (.xlsx) ではありません
 Not connected	未接続
 Not found	見つかりません
+Not grouped	グループ化なし
 Not in the single-line diagram	単線結線図にありません
 Not of the form the reader takes: {}	読み取りが受け付ける形式ではありません: {}
 Not reached	未達
@@ -1555,6 +1561,7 @@ Page {}: its enclosure no longer exists	ページ {}: エンクロージャー�
 Page {}: mounting layout pages stay in the main project	ページ {}: 取付図のページはメインプロジェクトに残ります
 Page {}: pages of the panel layout and of buildings stay in their project	ページ {}: 盤レイアウトと建物のページはそのプロジェクトに残ります
 Page {}: unknown symbol {}	ページ {}: 不明なシンボル {}
+Pages as PDF documents (ZIP)	ページを PDF 文書として (ZIP)
 Pages of subproject {} cannot be taken out again	サブプロジェクト {} のページを再度切り出すことはできません
 Panel 1	盤 1
 Panel 2	盤 2
@@ -1578,6 +1585,7 @@ Part differs	部品が異なります
 Part note	部品の備考
 Part numbers	部品番号
 Part numbers that differ only in case	大文字と小文字だけが異なる部品番号
+Part {} has no position number in the bill of materials	部品 {} には部品表の位置番号がありません
 Part {} is {} in the PLM system (used by {})	部品 {} は PLM システムで {} です ({} で使用)
 Partial	部分的
 Partition {}	仕切り板 {}
@@ -1588,6 +1596,9 @@ Passing NO contact, both directions	パッシング a接点 (両方向)
 Passing NO contact, on actuation	パッシング a接点 (動作時)
 Passing NO contact, on release	パッシング a接点 (復帰時)
 Passive components	受動部品
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	PDF を開く前に閲覧ソフトが求めるパスワード。英語キーボードの文字、数字、記号を使用。ファイルは AES-256 で暗号化されます（pdfa とは同時に使用不可）
+Per manufacturer	メーカーごと
+Per product group	製品グループごと
 Performance level (PL)	パフォーマンスレベル (PL)
 Permitted (s)	許容 (s)
 Phase (L)	相導体 (L)
@@ -1642,8 +1653,9 @@ Pollution degree	汚損度
 Port size	ポートサイズ
 Port {} has more than {} cables	ポート {} に {} 本を超えるケーブルがあります
 Port {} is connected more than once	ポート {} が複数回接続されています
-Pos	位置
 Position (mm)	位置 (mm)
+Position number {} of the bill of materials is given to several parts: {}	部品表の位置番号 {} が複数の部品に割り当てられています: {}
+Position numbers of the bill of materials	部品表の位置番号
 Position of the main function	主機能の位置
 Position switch NC	位置スイッチ b接点
 Position switch NC LS (JIS)	リミットスイッチ b接点 LS (JIS)
@@ -1918,6 +1930,8 @@ Row without a key not taken: {}	キーのない行は取り込まれません: {
 Row {} not found	行 {} が見つかりません
 Row {}: no job	行 {}: ジョブなし
 Row {}: unknown status {}	行 {}: 不明なステータス {}
+Row {}: {}	行 {}: {}
+Rows {} and {} have the same identifier {}	行 {} と行 {} の識別子が同じです: {}
 Rule check {}	ルールチェック {}
 Rule checks	ルールチェック
 Rule set verification	ルールセットの検証
@@ -2009,6 +2023,7 @@ Setting range	設定範囲
 Setting range of the motor protection switch	モーター保護スイッチの設定範囲
 Setting {} takes a single value, not a list or an object: its value is left out	設定 {} は単一の値を取り、リストやオブジェクトは取りません: 値は省略されます
 Setting {} takes a whole number from {} to {}: {} is read as {}	設定 {} は {} から {} の整数を取ります: {} は {} として読み込まれます
+Several pages would have the same full name: {}. Rename or renumber them first	複数のページの完全な名前が同じになります: {}。先にページの名前または番号を変更してください
 Sheath colour	シースの色
 Sheath material	シースの材質
 Shed roof	片流れ屋根
@@ -2248,6 +2263,7 @@ Terminal, square (CH)	角形端子 (CH)
 Termination (from)	端末処理（始点）
 Termination (to)	端末処理（終点）
 Text file	テキストファイル
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	各ページのしおりの文字列。表題欄のプレースホルダーを使用、例: {sheet} {page.description}；{prop:…} はページまたはプロジェクトの任意のプロパティ（既定: 完全なページ名と説明）
 Text sizes are heights of the capitals (ISO 3098)	テキストサイズは大文字の高さです (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	機能に別のテキストがあるため、追加の配置のテキストを削除しました: {}
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
@@ -2255,6 +2271,7 @@ The 3D macro {} comes from the standard {}: to change the project's own, remove 
 The DXF file contains nothing that can be imported	DXF ファイルにインポートできる内容がありません
 The DXF file is incomplete: its end is missing	DXF ファイルが不完全です: 終わりがありません
 The ID {} ({}) is used more than once	ID {} ({}) が複数回使われています
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF の閲覧、印刷、コピーはできますが、変更や注釈の追加はできません。閲覧ソフトが守る規則であり、錠ではありません（pdfa とは同時に使用不可）
 The PDF has no pages that can be read	PDF に読み取り可能なページがありません
 The PLC has no input or output {}	PLC に入力または出力 {} がありません
 The answer is OK, Not OK or Not applicable, not {}	回答は OK、不合格、該当なしのいずれかです（{} ではありません）
@@ -2346,6 +2363,8 @@ The middle of the task area has to lie in the floor plan of {}	作業領域の�
 The missing history of {} library items was added to the master library	{} 個のライブラリ項目の不足している履歴をマスターライブラリに追加しました
 The mounting plate of {} does not fit into {}	{} の取付板は {} に入りません
 The next free id is already in use	次の空き ID はすでに使用されています
+The node {} does not lie between two segments	ノード{}は2つのセグメントの間にありません
+The node {} has connectors: its segments end there	ノード{}にはコネクタがあり、セグメントはそこで終わります
 The number of the simulation step is too large: {}	シミュレーションのステップの数値が大きすぎます: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	リビジョン番号用に選択された番号体系はプロジェクトのどの規格にもなくなり、適用されません。別のものを選択するか、ファイルを復元してください
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	種類 {} の番号体系は規格 {} からのもので、リストで {} より下にあります
@@ -2368,12 +2387,14 @@ The pages were changed after the submission; submit the revision again	提出後
 The pairs the current passes through name connection point {}, which the definition does not have	電流が通過するペアの接続ポイント {} は定義にありません
 The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
 The part {} belongs in {}	部品 {} は {} に属します
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	PDF のパスワードは英語キーボードの文字、数字、記号で 127 文字までです
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	図面のシールドの接続端がケーブルの設定と異なります。接続リストは図面に従います。対処: シールドを接続する各端にケーブルシールドのシンボルを配置するか、ケーブルのシールドの端の設定を変更してください。
 The plot boundary crosses itself	敷地境界が自己交差しています
 The plot boundary encloses no area	敷地境界が面積を囲んでいません
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	敷地境界が多角形ではありません：自己交差しているか、頂点が3つ未満です
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	図枠 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	印刷スタイルテーブルは規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The position numbers would go beyond {}: choose a smaller start or step	位置番号が {} を超えます。開始または増分を小さくしてください
 The program name is longer than {} characters	プログラム名が {} 文字を超えています
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	プログラム名 {} は最初のプログラムの名前のような番号ではありません。末尾に数字を設定してください (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	プログラム名 {} は使用済み、予約済み、または長すぎます。プログラムの名前は {} になります
@@ -2388,6 +2409,7 @@ The project has no report blocks	プロジェクトにレポートブロック�
 The project has several enclosures: name one	プロジェクトに複数のエンクロージャーがあります: 1 つを指定してください
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	このプロジェクトはファイル形式 {} で、より新しいバージョンの OpenECraft で書き込まれています。このバージョン（{}）が開けるのはファイル形式 {} までです。開くには OpenECraft を更新してください。
 The project is in the older file format {}: upgrade it first	プロジェクトは古いファイル形式 {} です: 先にアップグレードしてください
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	プロジェクトは部品表の位置番号を保持していますが、番号のない部品があるか、複数の部品が同じ番号を持つため、位置で部品を示すリストがあいまいになります。対処: ペイン「部品表」で番号のない部品に番号を付けるか、そこで番号の一つを変更してください。
 The project name must not contain these characters: {}	プロジェクト名に次の文字は使用できません: {}
 The project name must not end in a dot or a space	プロジェクト名の末尾をピリオドまたはスペースにすることはできません
 The project name must not start with a dot	プロジェクト名をピリオドで始めることはできません
@@ -2416,6 +2438,7 @@ The scale must be greater than 0	尺度は 0 より大きくしてください
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	セクション [mill_lift] は {x} と {y} より前の行で工具を上げ、後の行で下げる必要があります
 The section [{}] needs the placeholders {}	セクション [{}] にはプレースホルダー {} が必要です
 The section needs a name	セクションには名前が必要です
+The segment {} has no length to split there	セグメント{}にはそこで分割できる長さがありません
 The separator of join stays its first argument	join の区切り文字は最初の引数のままです
 The sides of the outline cross or touch each other	輪郭の辺が交差または接触しています
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	シミュレーションは {} s でステップ {} の途中で停止しました: 回路と PLC プログラムの計算が多すぎます。待ち時間を短くするか、PLC のサイクルを長くしてください
@@ -2429,10 +2452,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	テンプレートにセクションがありません
 The template is longer than {} characters	テンプレートが {} 文字を超えています
 The template of {} has no section [{}]	{} のテンプレートにセクション [{}] がありません
+The text to find must not be empty	検索するテキストを空にすることはできません
 The time of day is 0 to 24 hours	時刻は0～24時間です
 The time zone is -12 to 14 hours from UTC	タイムゾーンは UTC から -12～14 時間です
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	表題欄 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The turn or the corner radius is not a number	回転または角の半径が数値ではありません
+The update scheme needs a name	更新スキームには名前が必要です
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	更新スキーム {} は規格 {} のものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The view {} has no input named {}	ビュー {} に {} という名前の入力はありません
 The wall zone and the distance of the points cannot be negative	壁際帯と点の間隔は負にできません
 The weather file has {} of the 8760 hours of a year	気象ファイルには1年の8760時間のうち {} 時間があります
@@ -2581,6 +2607,9 @@ Unknown kind of furniture: {}	不明な家具の種類: {}
 Unknown letter-code class: {}	不明な英字コードのクラス: {}
 Unknown mounting point: {}	不明な取付点: {}
 Unknown object: {}	不明なオブジェクト: {}
+Unknown order of the bookmarks: {}	不明なしおりの並び: {}
+Unknown placeholder {} in the file name	ファイル名に不明なプレースホルダー {} があります
+Unknown placeholder {} in the text of the bookmarks	しおりの文字列に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
 Unknown settings level: {}	不明な設定レベル: {}
 Unknown symbol '{}'	不明なシンボル '{}'
@@ -2588,6 +2617,7 @@ Unknown tool {}	不明な工具 {}
 Unknown type {}	不明な型 {}
 Unknown use of a room: {}	不明な部屋の用途: {}
 Unknown variable {}	不明な変数 {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	不明なズーム {}: keep、page、または 10～1600 パーセント
 Unused connection points	未使用の接続ポイント
 Upper limit of the setting range	設定範囲の上限
 Upstream	上位
@@ -2654,6 +2684,7 @@ Wearing part	消耗部品
 Weld stud	溶接スタッド
 Weld studs	溶接スタッド
 Wetted material	接液部材質
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	ページ上の場所へのリンクの表示: keep（ビューアーのズーム、既定）、page（ページ全体）、または図面サイズに対する割合、例: 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	ガラスの汚れが残す昼光は0より大きく1以下です
 What the floor plan sheets draw beside their rooms, such as legends and notes	平面図シートが部屋の横に描いているもの (凡例や注記など)
 Where {} wires that end on a reference continue: no reference of the other sheet points back	参照で終わる {} 本の電線の続き: 他のシートに戻る参照がありません

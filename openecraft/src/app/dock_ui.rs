@@ -401,6 +401,11 @@ impl App {
                 let out = super::windows::reports_pane(&mut self.session, &self.plugins, &mut self.report_filter, &mut self.report_kind, &mut self.report_section, ui);
                 self.reports_asked(ui.ctx(), out);
             }
+            T::BillOfMaterials => {
+                let (sections, view_only) = (self.sections(), self.view_only());
+                let out = openecraft_panes::app::bill_ui::bill_pane(&mut self.session, &self.plugins, &mut self.bill_ui, self.current, view_only, &sections, ui);
+                self.bill_asked(ui.ctx(), out);
+            }
             T::Tables => {
                 let sections = self.sections();
                 let out = super::tables_ui::tables_pane(&mut self.session, &mut self.tables_ui, &sections, ui);
@@ -483,6 +488,22 @@ impl App {
                     self.goto(page, id);
                 }
             }
+            T::MonitoredParts => {
+                let out = openecraft_panes::app::monitored_ui::monitored_pane(&mut self.session, &self.plugins, &mut self.monitored_ui, ui);
+                let ctx = ui.ctx().clone();
+                if let Some(e) = out.error {
+                    self.notify_error(&ctx, e);
+                }
+                if let Some(part) = out.place {
+                    self.pick_up_part(&ctx, part);
+                }
+                if let Some(replace) = out.import {
+                    self.io.open(&ctx, Purpose::MonitoredParts(replace));
+                }
+                if let Some((name, filter, bytes)) = out.export {
+                    self.export_bytes(&ctx, name, filter, &bytes);
+                }
+            }
             T::Plugs => {
                 let sections = self.sections();
                 let out = super::plugs_ui::plugs_pane(&mut self.session, &self.plugins, &mut self.shell.pane_views, &mut self.plugs_ui, &sections, ui);
@@ -555,6 +576,10 @@ impl App {
                         self.run_exporter_with(&ctx, &e, None, args);
                     }
                 }
+            }
+            T::Machining => {
+                let out = super::machining_ui::machining_pane(&mut self.session, &self.plugins, &mut self.machining_ui, self.panel_ui.enclosure, ui);
+                self.machining_asked(ui.ctx(), out);
             }
             T::FieldWiring => {
                 let out = super::field_ui::field_pane(&mut self.session, &self.plugins, &mut self.field_ui, ui);
@@ -842,7 +867,9 @@ impl App {
                 self.projects_asked(ui.ctx(), out);
             }
             T::Structure => {
-                let out = super::structure_ui::structure_pane(&mut self.session, &self.plugins, &mut self.structure_ui, ui);
+                let (view_only, sections) = (self.view_only(), self.sections());
+                let st = self.structure_ui.entry(self.current).or_default();
+                let out = super::structure_ui::structure_pane(&mut self.session, &self.plugins, st, view_only, &sections, ui);
                 let ctx = ui.ctx().clone();
                 if let Some(e) = out.error {
                     self.notify_error(&ctx, e);
@@ -1310,7 +1337,7 @@ impl App {
                 });
                 icons::before_text(ui, &menu.response, Icon::ToFront, false);
             }
-            for c in [Cmd::MoveBy, Cmd::MultipleCopy, Cmd::AutoConnectSelection, Cmd::SaveSelectionAsMacro].into_iter().filter(|c| shown(*c)) {
+            for c in [Cmd::SelectSameType, Cmd::MoveBy, Cmd::MultipleCopy, Cmd::AutoConnectSelection, Cmd::SaveSelectionAsMacro].into_iter().filter(|c| shown(*c)) {
                 self.cmd_button(ui, c);
             }
             ui.separator();

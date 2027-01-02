@@ -92,6 +92,8 @@ impl App {
             Cmd::Paste => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
             Cmd::AlignCoreLabels => self.core_label_definition().is_some(),
+            // The text mode selects texts of symbols and wires, not items.
+            Cmd::SelectSameType => has_sel && !self.editor.text_mode,
             Cmd::Align => self.editor.selection.len() >= 2,
             Cmd::Distribute => self.editor.selection.len() >= 3,
             // The views of the page editor, while it is the document worked in.
@@ -179,7 +181,7 @@ impl App {
             Cmd::LayoutOpenWalls => self.panel_ui.view == crate::panel_ui::View::ThreeD && self.panel_ui.in_room,
             Cmd::LayoutCoversOff => openecraft_core::panel::fit::covers(&self.session.prj, None) != (0, 0),
             Cmd::LayoutDoorOpen | Cmd::LayoutFramesOpen => self.panel_ui.view == crate::panel_ui::View::ThreeD && !self.panel_ui.in_room,
-            Cmd::LayoutLineup | Cmd::LayoutSite | Cmd::LayoutHideFrontWalls | Cmd::LayoutHideCeiling | Cmd::LayoutHidePvModules | Cmd::LayoutSeeThroughPv | Cmd::LayoutOpenDucts | Cmd::LayoutSection => self.panel_ui.view == crate::panel_ui::View::ThreeD,
+            Cmd::LayoutLineup | Cmd::LayoutSite | Cmd::LayoutHideFrontWalls | Cmd::LayoutHideCeiling | Cmd::LayoutHidePvModules | Cmd::LayoutSeeThroughPv | Cmd::LayoutHideHarnesses | Cmd::LayoutOpenDucts | Cmd::LayoutSection => self.panel_ui.view == crate::panel_ui::View::ThreeD,
             Cmd::SimulationPause | Cmd::SimulationReset | Cmd::SimulationExport => self.simulation.sim.running(),
             Cmd::SimulationStep => self.simulation.sim.running() && self.simulation.sim.paused,
             // A point is typed while a tool waits for one (or for the base point), on a page
@@ -952,6 +954,7 @@ impl App {
                 let pg = &self.session.prj.pages[page];
                 self.editor.selection = ops::all_ids(pg).into_iter().filter(|id| graphics::item_layer(pg, *id).is_none_or(|l| !graphics::locked(&self.session.prj, l))).collect();
             }
+            Cmd::SelectSameType => self.editor.selection = ops::same_type(&self.session.prj, page, &self.editor.selection),
             Cmd::SelectTool => self.set_tool(Tool::Select),
             // ------------------------------------------------------------ insert
             Cmd::PathFunctionText => {

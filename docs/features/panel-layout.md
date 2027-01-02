@@ -537,6 +537,14 @@ same name, or Windows reserves it, a checksum is added and the plan names it. A 
 enclosure or a sheet before it is added or removed. A Heidenhain program holds the same name inside,
 and a template has it as `{program}`.
 
+*Layout space › Machining* opens the machining of an enclosure: every machined face, mounting plane
+and the copper bars with their machine, operations, time and CNC program, and below the table what is
+not made as drawn, with the reason. The machine of a face is chosen in the table. *Machining strategy*
+has the settings of `machining_strategy`, and *Machines and tools* the machines with their tools,
+exceptions, program format and names; a changed machine is stored with *Apply*, as one undo step. The
+icon of a row saves its program, *Save programs…* all of them in one ZIP file (the export
+`cnc_programs`), and *Hand off as a job* records them as a job of the production.
+
 ## Virtual wiring and duct fill levels
 
 Every schematic connection between placed devices is routed from its connection point

@@ -547,7 +547,8 @@ fn set_station(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         };
         if prj.plc.station(&name).is_none() {
             let id = prj.new_id();
-            prj.plc.stations.push(Station { id, name: name.clone(), ..Default::default() });
+            let scheme = plc_hw::default_scheme(prj);
+            prj.plc.stations.push(Station { id, name: name.clone(), scheme, ..Default::default() });
         }
         let i = prj.plc.stations.iter().position(|st| st.name == name).unwrap();
         let old_scheme = prj.plc.stations[i].scheme;

@@ -203,11 +203,15 @@ impl App {
         }
         match out.action {
             Some(MacroAction::Insert(i)) => self.insert_listed_macro(ctx, i),
-            Some(MacroAction::UpdateBoxes(name)) => {
+            Some(MacroAction::UpdateBoxes { name, scheme }) => {
                 let sections = self.sections();
-                let (boxes, outside) = kept_boxes(&self.session.prj, &self.macro_lib, name.as_deref(), &sections);
+                let (boxes, outside) = kept_boxes(&self.session.prj, &self.macro_lib, macro_boxes::Choice { name: name.as_deref(), scheme: scheme.as_ref() }, &sections);
                 let held = self.pages_held_by_others().into_iter().chain(boxes).collect();
-                self.engineering_step(ctx, Step::UpdateBoxes { name, held, outside: outside.map(|(count, why)| Outside { count, why }) });
+                self.engineering_step(ctx, Step::UpdateBoxes { name, scheme, held, outside: outside.map(|(count, why)| Outside { count, why }) });
+            }
+            Some(MacroAction::EditScheme(name)) => {
+                self.schemes_ui.show(&self.session.prj, openecraft_core::model::macro_box::UPDATE_SCHEME, &name);
+                self.show_pane(Pane::Tool(ToolPane::Schemes));
             }
             Some(MacroAction::GotoBox(pi, id)) => {
                 if pi != self.session.page {

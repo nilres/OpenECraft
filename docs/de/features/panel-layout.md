@@ -608,6 +608,15 @@ denselben Namen oder reserviert Windows ihn, kommt eine Prüfsumme dazu, und der
 Nummer ändert sich, wenn davor ein Schrank oder ein Blech dazukommt oder wegfällt. Ein
 Heidenhain-Programm trägt denselben Namen im Inneren, und eine Vorlage hat ihn als `{program}`.
 
+*Layoutbereich › Bearbeitung* öffnet die Bearbeitung eines Gehäuses: jede bearbeitete Fläche, jede
+Montageebene und die Kupferschienen mit Maschine, Arbeitsgängen, Zeit und CNC-Programm, und unter der
+Tabelle, was nicht wie gezeichnet gefertigt wird, mit dem Grund. Die Maschine einer Fläche wird in der
+Tabelle gewählt. *Bearbeitungsstrategie* hat die Einstellungen von `machining_strategy`, *Maschinen und
+Werkzeuge* die Maschinen mit ihren Werkzeugen, Ausnahmen, ihrem Programmformat und ihren Namen; eine
+geänderte Maschine wird mit *Übernehmen* gespeichert, als ein Schritt zum Rückgängigmachen. Das Symbol
+einer Zeile speichert ihr Programm, *Programme speichern…* alle in einer ZIP-Datei (der Export
+`cnc_programs`), und *Als Auftrag übergeben* hält sie als Auftrag der Fertigung fest.
+
 ## Virtuelle Verdrahtung und Füllgrade der Kabelkanäle
 
 Jede Schaltplanverbindung zwischen platzierten Betriebsmitteln wird von ihrem

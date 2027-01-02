@@ -239,6 +239,24 @@ fn property_rows_are_merged_by_object_and_property() {
     assert_eq!(properties::get(&merged, &Object::Device(other), "user.a"), "ours too", "ours is kept");
 }
 
+/// Two people who number the parts of the bill of materials lose no number: those of different parts are joined, and a part
+/// given two different ones is a conflict that is told.
+#[test]
+fn position_numbers_of_the_bill_are_merged_by_part() {
+    let base = demo_project();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.bill_numbers.numbers.insert("B.1".into(), 2);
+    theirs.bill_numbers.numbers.insert("C.1".into(), 2);
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let numbers = |prj: &Project| prj.bill_numbers.numbers.iter().map(|(part, n)| (part.clone(), *n)).collect::<Vec<_>>();
+    assert_eq!(numbers(&merged), [("B.1".to_string(), 2), ("C.1".to_string(), 2)]);
+    theirs.bill_numbers.numbers.insert("B.1".into(), 3);
+    let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.len() == 1 && conflicts[0].contains("bill_numbers"), "{conflicts:?}");
+    assert_eq!(merged.bill_numbers.numbers["B.1"], 2, "ours is kept");
+}
+
 #[test]
 fn two_sides_moving_different_identifiers_do_not_conflict() {
     use crate::structure::Aspect::{Function as F, Location as L};
