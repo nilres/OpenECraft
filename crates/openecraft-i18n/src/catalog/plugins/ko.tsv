@@ -256,7 +256,7 @@ Creates or changes a formula of the template: a value worked out from the parame
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	시뮬레이션의 모션을 만들거나 변경합니다: 회로가 움직이는 대상(실린더, 슬라이드, 컨베이어 위의 공작물, 수위), 이를 움직이는 장치, 이동 경로의 일부 구간에서 작동되는 위치 스위치. 실린더의 태그를 가진 모션은 해당 실린더용으로 만들어진 모션을 대체합니다
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	템플릿의 매개 변수를 만들거나 변경합니다: 템플릿에서 프로젝트를 시작할 때 입력을 요청하며 프로젝트 텍스트의 {NAME}을 채우는 값
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	프로젝트의 플롯 프레임을 만들거나 변경합니다(기본 제공 프레임은 새 이름으로 복사됨)
-Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	전위 정의를 만들거나 변경합니다. 전선에 설정되지 않은 경우 해당 전선이 색상과 단면적을 상속합니다
+Creates or changes a potential definition; its wires take the colour, cross-section, wire type and part unless set on the wire or its connection class	전위 정의를 만들거나 변경합니다. 전선이나 그 연결 클래스에 설정되지 않은 경우 해당 전선이 색상, 단면적, 전선 유형, 부품을 상속합니다
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	보고서 블록(함께 생성되는 보고서 페이지, 예: 단자대별 단자 다이어그램 하나)을 만들거나 변경합니다
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	시뮬레이션 시나리오를 만들거나 변경합니다: 장치를 조작하고, 시간을 경과시키며, 예상 결과를 지정하는 단계. 프로젝트 검사는 시나리오를 실행하고 예상과 다른 결과를 보고합니다
 Creates or changes a title block of the project (built-in ones are copied under a new name)	프로젝트의 표제란을 만들거나 변경합니다(기본 제공 표제란은 새 이름으로 복사됨)
@@ -1416,7 +1416,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	표제란을 선택하지 않은 모든 페이지 또는 한 유형의 페이지 표제란을 설정합니다
 Sets the translation of a line of the project texts (empty removes it)	프로젝트 텍스트 줄의 번역을 설정합니다(비우면 제거)
 Sets the units the panel layout shows its sizes and dimensions in; all values stay stored and entered in mm	레이아웃이 크기와 치수를 표시하는 단위를 설정합니다. 모든 값은 계속 mm로 저장되고 입력됩니다
-Sets the wire colour and cross-section of nets without a defined potential (empty = none)	정의된 전위가 없는 네트의 전선 색상과 단면적을 설정합니다(비우면 없음)
+Sets the wire colour, cross-section, wire type and part of nets without a defined potential (empty = none)	정의된 전위가 없는 네트의 전선 색상, 단면적, 전선 유형, 부품을 설정합니다(비우면 없음)
 Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	페이지 이름에서 구역과 페이지 번호 사이에 올 문자를 설정합니다(C.1, C1, C-1). 페이지 이름도 함께 변경됩니다
 Sets what the lighting calculation knows of a room: its use or a required illuminance, the working plane, the reflectances of ceiling, walls and floor and the maintenance factor	조명 계산이 방에 대해 아는 것을 설정합니다: 용도 또는 필요 조도, 작업면, 천장, 벽, 바닥의 반사율, 보수율
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	외함을 나가면서 빈 글랜드를 찾지 못한 케이블이 크기에 맞는 글랜드를 받을지 설정합니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면(기본값: 켜짐)

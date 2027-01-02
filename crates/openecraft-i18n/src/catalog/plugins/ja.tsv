@@ -256,7 +256,7 @@ Creates or changes a formula of the template: a value worked out from the parame
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	シミュレーションのモーションを作成または変更します: 回路が動かすもの (シリンダー、スライド、コンベヤー上のワーク、充填レベル)、それを動かすデバイス、行程の一部で操作される位置スイッチ。シリンダーのタグを持つモーションは、そのシリンダー用に作成されたモーションを置き換えます
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	テンプレートのパラメーターを作成または変更します: テンプレートからプロジェクトを開始するときに入力を求められ、プロジェクトのテキスト内の {NAME} を置き換える値
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	プロジェクトの図枠を作成または変更します (組み込みの図枠は新しい名前でコピーされます)
-Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	電位定義を作成または変更します。電線に設定がない限り、その電線は色と断面積を引き継ぎます
+Creates or changes a potential definition; its wires take the colour, cross-section, wire type and part unless set on the wire or its connection class	電位定義を作成または変更します。電線またはその接続クラスに設定がない限り、その電線は色、断面積、電線タイプ、部品を引き継ぎます
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	レポートブロック (まとめて生成されるレポートページ、例: 端子台ごとに 1 つの端子図) を作成または変更します
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	シミュレーションのシナリオを作成または変更します: デバイスを操作し、時間を進め、期待する結果を指定するステップ。プロジェクトチェックはシナリオを実行し、期待と異なる結果を報告します
 Creates or changes a title block of the project (built-in ones are copied under a new name)	プロジェクトの表題欄を作成または変更します（組み込みのものは新しい名前でコピーされます）
@@ -1416,7 +1416,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	表題欄を選んでいないすべてのページ、またはある種類のページの表題欄を設定します
 Sets the translation of a line of the project texts (empty removes it)	プロジェクトテキストの行の翻訳を設定します (空の場合は削除)
 Sets the units the panel layout shows its sizes and dimensions in; all values stay stored and entered in mm	レイアウトが大きさと寸法を表示する単位を設定します。値の保存と入力は mm のままです
-Sets the wire colour and cross-section of nets without a defined potential (empty = none)	電位が定義されていないネットの電線色と断面積を設定します (空 = なし)
+Sets the wire colour, cross-section, wire type and part of nets without a defined potential (empty = none)	電位が定義されていないネットの電線色、断面積、電線タイプ、部品を設定します (空 = なし)
 Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	ページ名でセクションとページ番号の間に置く文字を設定します（C.1、C1、C-1）。ページの名前も変わります
 Sets what the lighting calculation knows of a room: its use or a required illuminance, the working plane, the reflectances of ceiling, walls and floor and the maintenance factor	照明計算が部屋について把握する内容を設定します: その用途または必要照度、作業面、天井・壁・床の反射率、保守率
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	盤から出て空いているグランドが見つからないケーブルが、そのサイズのグランドを得るかどうかを設定します：室内の機器には天井面、フィールドまたは壁掛けの盤には底面（既定でオン）
