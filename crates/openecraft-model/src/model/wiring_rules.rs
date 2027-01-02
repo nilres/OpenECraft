@@ -15,7 +15,8 @@ pub struct WiringRule {
     #[serde(skip_serializing_if = "String::is_empty")]
     pub potential: String,
     pub shape: Shape,
-    /// The device whose connection point comes first, tags as in [`WiringRule::potential`]; empty: the software chooses.
+    /// The device whose connection point comes first, tags as in [`WiringRule::potential`], with or without the structure;
+    /// empty: the software chooses.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub first: String,
     /// The devices of an enclosure one after the other, so that as few wires as can be leave it.
@@ -58,9 +59,10 @@ impl WiringRule {
         self.kind.is_none_or(|k| k == kind) && (self.potential.trim().is_empty() || names(&self.potential, name))
     }
 
-    /// Whether the device `tag` is one the rule puts first.
+    /// Whether the device `tag` is one the rule puts first: by its complete tag or by the part after its structure, so
+    /// that `-X1` is also `=A1+C1-X1`.
     pub fn puts_first(&self, tag: &str) -> bool {
-        names(&self.first, tag)
+        names(&self.first, tag) || tag.find('-').is_some_and(|i| names(&self.first, &tag[i..]))
     }
 }
 
