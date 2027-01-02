@@ -147,9 +147,14 @@ takes no core off the shield. The check of cable cores reports a name the cable 
 shield does not cover; `show_shield` with the same name adds the core.
 The cores of a cable are typed as designations separated by blanks (`BN BK GY GNYE`) or as a
 notation: `4x1.5` gives the cores 1 to 4 of 1.5 mm², `4G1.5` three cores and the protective conductor
-GNYE, `2x2x0.5` two pairs, `3x14 AWG` a size in AWG, and `4G` the cores alone. The wires stay on the
+GNYE, `2x2x0.5` two twisted pairs, `3x14 AWG` a size in AWG, and `4G` the cores alone. The wires stay on the
 cores at their place. Enter or leaving the field takes the cores; a notation that gives no cable
 (`3x120+70`, `0x1.5`) is refused with the reason. `add_cable` and `set_cable` take the same in `cores`.
+
+**Core pairs** in the context menu of a cable in the cable navigator says which cores are twisted with each other: in pairs or in star quads, in the order of the
+cores, without the protective conductor. Entering the cores as `2x2x0.5` does it too, and so does a cable part whose data names them
+(`Core pairs: 1 1 2 2`). The property *Core pairs* of the cable takes any other division. Each core shows its pair in the
+navigator, and the check `cable_cores` reports a pair with a single core.
 
 *Extra length of field cables* in the properties of a device adds its length to every field cable that ends at the device, once per
 end, e.g. for the way inside a machine from the last node to the motor. It comes on top of the reserve and the length inside an enclosure
@@ -207,6 +212,11 @@ Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it cr
 fit them, with its cross-section; the new cable has only these cores and takes neither the part nor its type. A
 connection no core fits gets none, and the check of the definition line names it. Drawn over wires of a cable, the line
 is one of that cable and gives its free cores to the other connections.
+
+*Length known* in the context menu of a cable in the cable navigator (`set_cable --cable -W1 --length 12 --fixed_length true`) keeps
+the length you entered, e.g. that of a ready-made cable: *Take over cut lengths* of the *Field wiring* (`field_plan --apply true`)
+and *Write cable lengths* of the building installation leave it alone. The check *Field wiring* reports a known length that is
+shorter than the planned route with its drops and reserves, and a cable marked this way without a length.
 
 ## Connection and cable definitions
 
@@ -431,6 +441,10 @@ A connection symbol placed on another one **takes its place**: a T-junction on a
 wired to the connection point its new arm faces. A symbol without an arm for one of the wires there is refused, and a break point replaces nothing.
 While a symbol tool is active, *Dot* in the Properties pane draws the next symbols as a dot, for all tools until it is switched off; *Settings › 2D and 3D
 environment* says with which the tools begin. Commands: `replace` of `add_t_junction`, `add_corner`, `add_crossing` and `add_bridge`.
+
+A **diagonal connection** (*Insert › Connections › Diagonal connection*) runs straight between the two points clicked, also at an angle: two of them
+change the places of two phases. Diagonals that cross do not join, and no connection symbol goes onto the end of one. Command: `add_wire` with the two
+points.
 
 A **break point** (*Insert › Connections › Break point*) keeps two connection points that face each other
 apart: automatic connections do not run across it. Placed on a wire, it removes the connection up to the next
