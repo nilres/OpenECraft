@@ -145,6 +145,7 @@ Accepted messages ({})	Принятые сообщения ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Принятые сообщения, которые больше не найдены, исчезают; остальные сообщения остаются как есть
 Across flats	Размер под ключ
 Active	Активна
+Active: a filter that is not active stays in the form and keeps every row	Активен: неактивный фильтр остаётся в форме и сохраняет все строки
 Actuators on the door	Органы управления на двери
 Add I/O point texts	Добавить тексты точки ввода-вывода
 Add a command	Добавить команду
@@ -1517,6 +1518,7 @@ Keep the luminaires on the ceiling	Оставить светильники на 
 Keep the values	Оставить значения
 Keep this route when recalculating, as long as it is still possible	Сохранять эту трассу при пересчёте, пока это возможно
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Оставляет лист на месте: перекрёстные ссылки и переходы из навигаторов открывают цель на втором листе
+Keeps the rows that do not match the filter	Сохраняет строки, которые не соответствуют фильтру
 Kept changes	Сохранённые изменения
 Kept in the settings file of the user and used by every project.	Хранится в файле настроек пользователя и используется всеми проектами.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Хранятся в файле настроек пользователя. Проект может задать собственное число шагов отмены; имя и последние проекты являются настройками этого компьютера.
@@ -1814,6 +1816,7 @@ Names as its author	Указывает автором
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Имена: letter (буквенный код), n (счётчик), page, column и row (место размещения устройства), соединённые знаком &; pad_digits(page, 2) записывает страницу 9 как 09. Без n второе устройство в том же месте получает .2.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Имена: letter (буквенный код), n (счётчик), page, column и row (место главной функции), соединённые знаком &
 Navigators	Навигаторы
+Negated	Инвертирован
 Nested in {}	Вложено в {}
 Neutral exchange file…	Нейтральный файл обмена…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Никогда не учитываются: крепёж, проставки реек, держатели сборных шин, шланги и трубки
@@ -2870,7 +2873,6 @@ Shafts	Шахты
 Share of the capacity kept free for later additions	Доля ёмкости, оставляемая свободной для последующих дополнений
 Share of the working plane that has it	Доля рабочей плоскости, которая его имеет
 Shared project {} – revision {}, user {}	Общий проект {} – ревизия {}, пользователь {}
-Shield	Экран
 Shield pigtail	Косичка экрана
 Shielded	Экранированный
 Shielded analogue cables	Экранированные аналоговые кабели
