@@ -12,10 +12,12 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::Arc;
 pub use crate::model::harness::{sort_ends, End, ExtraPart, Fixing, FixingKind, Harness, PartKind, Place, Protection, ProtectionKind};
 
+pub mod edit;
 pub mod material;
 pub mod queries;
 pub mod routes;
 pub mod rules;
+pub mod shapes;
 pub mod space;
 pub mod topology;
 
@@ -348,6 +350,18 @@ fn measured(h: &Harness, steps: &[rules::WireSteps], mut v: Vec<HarnessWire>) ->
         }
     }
     v
+}
+
+/// The single wires routed in the panel layout, each with the key of its connection: no cable
+/// cores and no wires of a harness.
+pub fn panel_wires<'a>(prj: &Project, an: &'a dyn Wired) -> Vec<(&'a crate::panel::RoutedWire, ConnectionKey)> {
+    let single: HashMap<[String; 2], ConnectionKey> = an
+        .connections()
+        .iter()
+        .filter(|c| c.cable.is_empty() && c.harness.is_empty() && c.joint.is_empty())
+        .map(|c| (key(&pin_designation(prj, c.a), &pin_designation(prj, c.b)), c.key))
+        .collect();
+    an.wiring().iter().filter(|w| w.cable.is_empty()).filter_map(|w| Some((w, *single.get(&key(&w.from, &w.to))?))).collect()
 }
 
 /// Device ends of the wires with their pin assignment.

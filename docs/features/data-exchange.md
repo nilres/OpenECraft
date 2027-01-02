@@ -11,7 +11,8 @@ references and report rows (links to pages left out are dropped); texts beyond L
 Greek or Cyrillic are written with an embedded subset of the Ubuntu font, searchable
 and copyable, on request scaled to a paper format with a margin (export options `paper` and `margin`, e.g. an A3
 project on A4; comments made on it are read back at their place), links that open with a zoom of your choice
-(`zoom`: `page` or a percentage) and bookmarks by the page tree or per page type (`bookmarks`), on request read-only (`read_only`: readers refuse changes
+(`zoom`: `page` or a percentage) and bookmarks by the page tree or per page type (`bookmarks`) with a text of your choice
+(`bookmark_text`, e.g. `{sheet} {page.description}`), on request read-only (`read_only`: readers refuse changes
 and comments, a rule and no lock) or with a password to open it (`password`: encrypted with AES-256; a saved export profile
 never keeps it) or for fast web view (`fast_web_view`: a viewer shows the pages of a file on a web server before it has
 loaded all of it), **DXF** and **DWG** (AutoCAD 2004 in
@@ -67,6 +68,12 @@ models of the parts.
 (*Save*), takes them back from the list and deletes them. *File › Export* lists the profiles under *Export profiles of
 the project* and the command line runs one with `export --profile Customer --path plan.pdf`. A profile names a page only
 when another one than the page open is entered; a page left empty means all pages. A password is never kept.
+
+The files the links of the project name go along with the export *PDF document with its linked documents (ZIP)*
+(`pdf_documents`): the PDF and beside it a folder `documents` with the files collected into the project
+(`collect_referenced_files`), which the links of texts lead to; the files on the disk are not read. When linked files are not collected,
+the export names them and makes no file; with `skip_missing` it leaves them out and says which. A password protects the PDF,
+not the documents beside it.
 
 **A drawing on the open page** (*Insert › Graphics › DXF / DWG…*): a DXF or DWG file is
 placed like a picture, at the next click. A dialog shows its size first and takes the scale,
