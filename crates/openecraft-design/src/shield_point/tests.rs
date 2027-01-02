@@ -97,7 +97,7 @@ fn a_shield_hangs_on_its_net_beside_the_wiring_order() {
     assert_eq!(named("-W1:SH"), None);
     let order = ["-X4:PE", "-X1:PE", "-X3:PE"].map(|t| named(t).unwrap()).to_vec();
     let line = net.wires[0].1;
-    crate::conndef::set_order(&mut prj, &open, 0, line, order, false).unwrap();
+    crate::conndef::set_order(&mut prj, &open, 0, line, order, false, false).unwrap();
     let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
     let mut ends: Vec<String> = connections(&prj, &nl, &open).iter().map(|c| [c.a, c.b].map(|e| pin_designation(&prj, e))).filter(|e| !e.contains(&"-X2:PE".to_string())).map(|mut e| { e.sort(); e.join(" ") }).collect();
     ends.sort();
