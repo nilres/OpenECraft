@@ -84,6 +84,20 @@ Aktualisierung ersetzt das Eingegebene durch das, was das Makro angibt, und meld
 Generieren abgelehnt. Befehle: `set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) und dieselben
 Parameter von `define_macro_box`, `make_macro`, `define_macro` und `save_macro`.
 
+**Einfügegriff**: Beim Speichern einer Auswahl als Makro nimmt *Mit einem Klick setzen* im Dialog *Als Makro speichern* den nächsten Klick in
+die Seite als den Punkt, an dem das Makro beim Einfügen am Mauszeiger hängt; ohne ihn ist es die linke obere Ecke der Elemente. Der Griff
+gehört zur Variante, bleibt beim Zurückspeichern eines Makrokastens erhalten und ist der Punkt, den `x` / `y` von `insert_macro` nennen.
+Befehle: `handle_x` und `handle_y` (mm auf der Seite) von `make_macro` und `save_macro`. Der Dialog nimmt auch die Version, das Quellprojekt
+(mit dem offenen Projekt ausgefüllt) und die Quelle.
+
+**Makros mit mehreren Seiten**: Sind in der Seitenliste mehrere Seiten markiert, speichert *Seite als Makro speichern…* sie als ein Makro,
+und *➕ Als neue Seiten einfügen* fügt alle in einem Rückgängig-Schritt nach der offenen Seite ein. Jede Seite behält ihre Struktur, ihre
+Beschreibung und ob sie eine Übersichtsseite ist; ein Betriebsmittel, Kabel, eine Klemmenleiste oder ein Stecker auf mehreren von ihnen
+bleibt eines und erhält ein neues Kennzeichen, wo das Projekt seines schon hat. Ein solches Makro ist für Zeichnungsseiten, hat keine
+Parameter oder Komponenten und hinterlässt keinen Makrokasten, eine Aktualisierung erreicht seine Seiten also nicht. Konfigurationen,
+Vorplanung und Darstellungsarten nehmen Makros mit einer Seite und melden das. Eine Version von OpenECraft, die diese Makros nicht kennt,
+lehnt eine Bibliotheksdatei mit einem solchen ab. Befehle: `pages` von `make_macro` und `save_macro`.
+
 **3D-Makros** des Aufbauplans: eine aus einem 3D-Makro eingefügte Baugruppe merkt sich
 das Makro. Wird ein 3D-Makro unter seinem Namen erneut gespeichert (*Als 3D-Makro
 speichern…*) oder durch *Bibliothek abgleichen*

@@ -3467,6 +3467,10 @@ pub struct Cable {
     /// `shielded` and `shield_ends` of older files were (`Cable::migrate_shield`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub shields: Vec<line::Shield>,
+    /// Made by the automatic cable generation, whose next run may replace it; off for a cable
+    /// made or taken over by hand.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub generated: bool,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
@@ -5191,6 +5195,9 @@ pub struct CableDef {
     /// type and cores with cross-section ([`CableDef::shown_keys`]).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub shown: Option<Vec<String>>,
+    /// Drawn by the automatic cable generation, whose next run may replace it.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub generated: bool,
 }
 
 device_ref::ref_pairs!(CableDef, |w| [device_ref::pair::cable(w.cable_ref, &w.cable), 0], |w, [id, _]| if id != 0 {

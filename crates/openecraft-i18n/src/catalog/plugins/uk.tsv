@@ -91,6 +91,7 @@ Also the terminal parts that do not fit, with the reason	Також вироби
 Also what inactive project options switch off; these hits name their option	Також те, що вимикають неактивні опції проєкту; у цих результатах вказано їхню опцію
 Altitude of the site in m	Висота місця встановлення в м
 Ambient temperature of the conductors in °C	Температура навколишнього середовища провідників у °C
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	Точка захоплення має і handle_x, і handle_y; вона для макросу з елементів сторінки
 An object without a value of its own takes the value of the innermost region that contains it and has one	Об'єкт без власного значення отримує значення найвнутрішнішої області, що його містить і має значення
 An outline is the shape and the size of the cutout	Контур — це форма та розмір вирізу
 An outline needs {} points at least	Контуру потрібно щонайменше {} точок
@@ -149,6 +150,7 @@ CNC programs for drilling, milling and punching machines, copper bar bending, en
 Cable tag (default: the next free -W)	Позначення кабелю (за замовчуванням: наступне вільне -W)
 Cable tag, e.g. -W1	Позначення кабелю, напр. -W1
 Cable type (default: NYM-J for its cores and cross-section)	Тип кабелю (за замовчуванням: NYM-J для його жил і перерізу)
+Cable {} was not generated	Кабель {} не було створено автоматично
 Calculates the daylight factor of a room or of every room: the light on the working plane under an overcast sky in percent of the light outside under the open sky, through the windows in outer walls and the roof windows and reflected by ceiling, walls, floor and furniture, the luminaires off. For every room the average, the median (what half of the working plane reaches), the smallest and the largest value, the daylight factor asked for with the share of the working plane that has it, and its windows; with points the value of every point	Розраховує коефіцієнт денного світла приміщення або кожного приміщення: світло на робочій площині під похмурим небом у відсотках від світла просто неба на відкритому просторі, через вікна в зовнішніх стінах і вікна в даху та відбите стелею, стінами, підлогою та меблями, світильники вимкнені. Для кожного приміщення середнє, медіану (що досягає половина робочої площини), найменше та найбільше значення, потрібний коефіцієнт денного світла з часткою робочої площини, яка його має, та його вікна; з points значення кожної точки
 Calculates the daylight of a room or of every room at the moment of the plot (set_daylight): the illuminance on the working plane in lx under the sun where it stands then and the sky of that hour, clear, partly cloudy or overcast, through the windows and reflected by the room, the luminaires off. For every room the average, the value half of the working plane reaches, the darkest and the brightest point, how many patches of sunlight lie on its floor and walls and how many hours the sun shines into it on that day, and the glare from the windows at the observers or, without any, at assumed seats: the daylight glare probability (DGP) at the seat with the most and its class, imperceptible, perceptible, disturbing or intolerable. The plot needs the latitude and the longitude of its reference point	Розраховує денне світло приміщення або кожного приміщення в момент часу ділянки (set_daylight): освітленість на робочій площині в lx під сонцем там, де воно тоді стоїть, і небом тієї години, ясним, частково хмарним або похмурим, через вікна та відбите приміщенням, світильники вимкнені. Для кожного приміщення середнє, значення, яке досягає половина робочої площини, найтемнішу та найяскравішу точку, скільки плям сонячного світла лежить на його підлозі та стінах і скільки годин цього дня сонце світить у нього, та засліплення від вікон у спостерігачів або, за їх відсутності, на припущених місцях: імовірність засліплення денним світлом (DGP) на місці з найбільшим значенням і її клас, непомітне, помітне, заважаюче або нестерпне. Ділянці потрібні широта та довгота її опорної точки
 Calculates the daylight of a room or of every room over the year of weather of the plot (set_weather), the luminaires off: the daylight autonomy – the share of the hours of use in which daylight alone gives the illuminance the room asks for – on average over the working plane and the share of the plane where it is at least half, the shares of the hours of use in which the plane is too dark (below 100 lx), lit of use and too bright (above 3000 lx), the hours in which the sun shines on the plane through the bare windows, the hours of use with the blinds lowered, the illuminance on average in the hours of use of each month and the share of the hours of use with disturbing glare from the windows (a daylight glare probability above 0.40) at the observers or at assumed seats. The blinds of a room are lowered as they are set in the hours in which the sun shines on its working plane, or stay so all year (set_room_lighting, blinds_fixed). The hours of use follow the use of the room. A room takes some seconds	Розраховує денне світло приміщення або кожного приміщення протягом року погоди ділянки (set_weather), світильники вимкнені: автономність за денним світлом – частку годин використання, у які одне денне світло дає освітленість, яку вимагає приміщення, – у середньому по робочій площині та частку площини, де вона становить щонайменше половину, частки годин використання, у які площина занадто темна (нижче 100 lx), корисно освітлена та занадто яскрава (вище 3000 lx), години, у які сонце світить на площину через відкриті вікна, години використання з опущеним сонцезахистом, середню освітленість у години використання кожного місяця та частку годин використання з заважаючим засліпленням від вікон (імовірність засліплення денним світлом вище 0,40) у спостерігачів або на припущених місцях. Сонцезахист приміщення опускається так, як задано, у години, коли сонце світить на його робочу площину, або залишається таким увесь рік (set_room_lighting, blinds_fixed). Години використання відповідають призначенню приміщення. Одне приміщення займає кілька секунд
@@ -403,6 +405,7 @@ Draws a wire through two or more points	Малює провід через дв�
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Малює проводи на сторінках схем і в експорті PDF / SVG їхнім кольором або чорним
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	Проводить проводи між вільними точками підключення символів, розташованими навпроти, і до вільних плечей Т-подібних вузлів і кутів
 Drilling list of a sheet (CSV)	Список отворів листа (CSV)
+Drilling pattern for those of the devices whose part has it; empty for the part's own	Схема свердління для тих пристроїв, виріб яких її має; порожньо: власна схема виробу
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	Класи ЕМС кабелів (вихід приводу, аналогові, силові, сигнальні, екран) і проблеми ЕМС
 Each end of a dimension needs a place (x and y) or an item	Кожному кінцю розміру потрібне місце (x і y) або елемент
 Earth electrode: its name	Заземлювач: його назва
@@ -509,6 +512,7 @@ Functional assignment filter (==)	Фільтр функціональної на
 Functions with an adopted tag keep it instead of adopting that of their new neighbour	Функції з перейнятим позначенням зберігають його й не переймають позначення нового сусіда
 Furniture: its id as list_lighting shows it	Меблі: їхній id, як його показує list_lighting
 Further device tags of the loop, separated by commas or blanks	Інші позначення пристроїв контуру, розділені комами або пробілами
+Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	Додаткові сторінки для макроса з кількох сторінок у порядку вставлення після page: назви сторінок через кому (не разом з ids)
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Додаткові параметри експорту у вигляді назва=значення через кому (див. list_exports), напр. harness=-WH1
 Fuse overview	Огляд запобіжників
 Gap between devices side by side	Проміжок між пристроями, розташованими поруч
@@ -523,8 +527,10 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Ге�
 Give a device tag or a part number	Вкажіть позначення пристрою або номер виробу
 Give a macro box, the name of a macro or all	Укажіть рамку макросу, назву макросу або всі
 Give a macro or the name of one the project has	Укажіть макрос або назву макросу проєкту
+Give connections, pages or devices, not several of them	Вкажіть з’єднання, сторінки або пристрої, а не кілька з них
 Give either a page or a building and a level	Вкажіть або сторінку, або будівлю та поверх
 Give either before or steps	Вкажіть або before, або steps
+Give either ids or pages: a macro of several pages holds them whole	Вкажіть або ids, або pages: макрос із кількох сторінок містить їх повністю
 Give either view or definition	Вкажіть або view, або definition
 Give items to add or to release	Укажіть елементи, які слід додати або звільнити
 Give only one of {}	Вкажіть лише одне з {}
@@ -639,6 +645,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Внутрішня висота в мм (0 = без обмежень)
 Inner radius as a multiple of the thickness	Внутрішній радіус як кратне товщини
 Inner width in mm (0 = no limit)	Внутрішня ширина в мм (0 = без обмежень)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Точка захоплення – точка сторінки, що потрапляє в x і y під час вставлення макросу: x у мм (типово: лівий верхній кут елементів)
+Insertion handle: y in mm, downwards	Точка захоплення: y у мм, донизу
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Вставляє 3D-макрос як збірку: прив’язані елементи – на їхнє місце, інші – відносно x / y на грані
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Вставляє нативний макрос із його визначеннями символів: на сторінку як рамку макросу або, якщо він містить усю сторінку, як нову сторінку після неї
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	План електроустановки: показувані аспекти позначень пристроїв через кому (assignment, function, installation, location, other, product або ==, =, ++, +, #, -); all: повне позначення
@@ -1122,7 +1130,7 @@ Only the area around the items, in the middle	Лише область навко
 Only the blocks of this report, e.g. terminal_diagram	Лише блоки цього звіту, наприклад terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Лише пристрої цієї структури і того, що нижче неї, напр. =A1, +L1 або =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Лише пристрої, вставлені для пізнішої нумерації (-K1?); усі інші зберігають свої позначення
-Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Додаткове поле є лише в позначень аспекту, але не в кодів аспекту сторінки
+Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	Лише отвори та вирізи цих елементів через кому: позначення пристроїв або ідентифікатори елементів (типово: усі)
 Only the items of this kind, e.g. part, symbol or title_block	Лише елементи цього виду, наприклад part, symbol або title_block
 Only the items whose number starts with these segments, e.g. 1.10	Лише елементи, номер яких починається з цих сегментів, напр. 1.10
 Only the objects of this work area	Лише об'єкти цієї робочої області
@@ -1133,6 +1141,7 @@ Only the settings that come from this level: default, company, workstation, user
 Only the symbols of this device or the cable definitions of this cable (its tag)	Лише символи цього пристрою або визначення кабелю цього кабелю (його позначення)
 Only the texts of this symbol, wire or cable definition line	Лише тексти цього символу, проводу або лінії визначення кабелю
 Only these devices (tags separated by commas)	Лише ці пристрої (позначення через кому)
+Only these faces, separated by commas: plate, door, left, right, rear, roof or bottom; door_left, door_right, plane1, plane2, ... for single sheets (default: all)	Лише ці грані через кому: plate, door, left, right, rear, roof, bottom; door_left, door_right, plane1, plane2, ... для окремих листів (типово: усі)
 Only these identifying letters (separated by commas, e.g. K,Q)	Лише ці літерні коди (через кому, напр. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Лише ці елементи, у вигляді <kind>:<key> через кому (імена, які перелічує відповідь). Елемент із позначкою uncertain надсилається, лише якщо названий тут: історія не показує, що його стан отримано зі стану в головній бібліотеці, який надсилання перезапише для всіх
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Лише ці типи через кому: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
@@ -1538,6 +1547,8 @@ Shows the settings of the project check: checks switched off, changed message le
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Показує стандарти проєкту в їх порядку, списки окремих видів, закріплені елементи та скільки елементів містить кожен стандарт
 Shows which standard a key of a library item resolves from and which standards have it	Показує, з якого стандарту знаходиться ключ елемента бібліотеки і які стандарти його мають
 Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Показує, які проводи отримали верстати обробки проводів: скільки відтоді нових або змінених, та експортовані проводи, які видалено або змінено
+Side from which the holes of the horizontal mounting rails and cable ducts are counted: left, right or even (evenly spaced between both ends)	Сторона, від якої відлічують отвори горизонтальних рейок і кабельних каналів: left (зліва), right (справа) або even (рівномірно між кінцями)
+Side from which the holes of the vertical mounting rails and cable ducts are counted: top, bottom or even (evenly spaced between both ends)	Сторона, від якої відлічують отвори вертикальних рейок і кабельних каналів: top (зверху), bottom (знизу) або even (рівномірно між кінцями)
 Side of the plug the cable leaves: socket or pin (default: socket)	Бік роз'єму, з якого виходить кабель: socket або pin (типово: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Сторона стійки, з якої монтується деталь: front (типово) або rear (на задніх профілях)
 Side the connection comes from: left, right, up or down (default up)	Бік, з якого надходить з'єднання: left, right, up або down (типово up)
@@ -1605,8 +1616,9 @@ Structure of the target page: different (default), always or never	Структ�
 Subprojects, model options and the project data check	Підпроєкти, опції моделі та перевірка даних проєкту
 Suggest parts	Запропонувати вироби
 Suggests parts for the devices that have none	Пропонує вироби для пристроїв, які їх не мають
-Supplementary field: a second text beside the description; not for a code of a page aspect	Додаткове поле: другий текст поруч з описом; не для коду аспекту сторінки
+Supplementary field: a second text beside the description	Додаткове поле: другий текст поруч з описом
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Живлення (напруга, тип системи заземлення, струми короткого замикання) та умови прокладання провідників; змінює вказані значення
+Surfaces whose holes and cutouts are made by hand, unless an item says otherwise, separated by commas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; empty: none	Поверхні, отвори та вирізи яких роблять вручну, якщо елемент не задає інше, через кому: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; порожньо: жодної
 Switch checks off, change message levels, accept messages as checked	Вимикати перевірки, змінювати рівні повідомлень, приймати повідомлення як перевірені
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Вмикає або вимикає перевірку, задає рівень її повідомлень або її категорію в схемі перевірки, яку використовує проєкт (назви, як їх показує list_checks)
 Switches the project options with a condition by the configurator options	Перемикає опції проєкту з умовою відповідно до опцій конфігуратора
@@ -1642,6 +1654,7 @@ Takes over an enclosure configured in the configurator of the enclosure maker (J
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Переносить зворотний зв’язок виробництва (CSV або JSON): завдання, програма, операція, елемент, стан, відхилення, час, повідомлення
 Takes pages or page items out of their project option (hidden content is shown again)	Вилучає сторінки або елементи сторінок з їхньої опції проєкту (прихований вміст знову показується)
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Прибирає видалені та змінені проводи зі списку на видалення, коли майстерня їх вийняла
+Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	Знімає власне налаштування обробки елемента: на верстаті або вручну, як його поверхня (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	Знімає закріплення: синхронізація знову пропонує новіші копії елемента
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Переводить розміри текстів проєкту, створеного до того, як вони стали висотами великих літер (ISO 3098): scale зберігає висоту під час друку, scale_round округлює її до 0,1 мм, keep залишає числа (тексти друкуються приблизно на 11 % більшими)
 Target language code	Код цільової мови
@@ -1860,7 +1873,6 @@ Unknown door leaves: {}	Невідомі стулки дверей: {}
 Unknown earth electrode: {}	Невідомий заземлювач: {}
 Unknown earthing system: {}	Невідомий тип системи заземлення: {}
 Unknown extent {}: net, signal or potential	Невідоме охоплення {}: net, signal або potential
-Unknown face {}	Невідома грань {}
 Unknown fastening: {}	Невідоме кріплення: {}
 Unknown field object: {}	Невідомий польовий об’єкт: {}
 Unknown group kind: {}	Невідомий вид групи: {}
@@ -1900,11 +1912,13 @@ Unknown separator: {}	Невідомий роздільник: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Невідома форма {}: rect, round, slot, hexagon або octagon
 Unknown shield ends: {}	Невідомі кінці екрана: {}
 Unknown side of a rack: {} (front or rear)	Невідома сторона стійки: {} (front або rear)
+Unknown side {}	Невідома сторона {}
 Unknown side {} (socket or pin)	Невідомий бік {} (socket або pin)
 Unknown side: {}	Невідома сторона: {}
 Unknown source rule: {}	Невідоме правило джерела: {}
 Unknown state: {}	Невідомий стан: {}
 Unknown station kind: {}	Невідомий вид станції: {}
+Unknown surface {}	Невідома поверхня {}
 Unknown termination: {}	Невідоме оконцювання: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Невідоме текстове поле: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable або cable_definition)
 Unknown units: {} (mm, in or fraction)	Невідомі одиниці: {} (mm, in або fraction)
@@ -2001,7 +2015,7 @@ designation (default), page (page by page, left to right), cable (by the cables 
 designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation (забуває порядок, заданий вручну), page (сторінка за сторінкою, зліва направо), cable (за зовнішніми кабелями та їхніми жилами), jumper (клеми однієї перемички поруч) або numeric (за першим числом)
 device (default), position, cross_section or number	device (за замовчуванням), position, cross_section або number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection або inspection_data
-drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (типово): задана довжина; free: довжина вільного місця, де він розташований; neighbour: довжина найближчої рейки, каналу або шинної системи того самого напрямку, з обома кінцями, якщо вона поруч
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (типово): задана довжина; free: довжина вільного місця, де він розташований; face: довжина поверхні або монтажної панелі від краю до краю; neighbour: довжина найближчої рейки, каналу або шинної системи того самого напрямку, з обома кінцями, якщо вона поруч
 error, warning, info, off, or default to take the change back	error, warning, info, off або default, щоб скасувати зміну
 false takes the acceptance back (default true)	false скасовує прийняття (за замовчуванням true)
 foundation, ring or rod	foundation, ring або rod

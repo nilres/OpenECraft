@@ -746,6 +746,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Flugtvej {}: {} lx i det mørkeste punkt på dens midterbånd i nøddrift, {} lx er krævet
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Flugtvej {}: {} m af den ligger uden for rummene på dens niveau eller i møbler og beregnes ikke
 Estimated	Estimeret
+Evenly spaced	Jævnt fordelt
 Every page and all data of the project	Alle sider og alle data i projektet
 Every page but the report pages; the report blocks stay to generate them again	Alle sider undtagen rapportsiderne; rapportblokkene bliver, så de kan genereres igen
 Every wire of the list was exported already and has not changed since	Hver ledning på listen er allerede eksporteret og er ikke ændret siden
@@ -830,6 +831,8 @@ Foot switch NO	Fodafbryder, slutte
 Foot switch NO (NFPA)	Fodafbryder, slutte (NFPA)
 Force	Kraft
 Fork terminal	Gaffelkabelsko
+Form of the report {}: nothing fills in the placeholder {}	Formular for rapporten {}: intet udfylder pladsholderen {}
+Form of the report {}: the report has no column {}	Formular for rapporten {}: rapporten har ingen kolonne {}
 Form {}	Form {}
 Format (placeholders)	Format (pladsholdere)
 Forms documentation	Formulardokumentation
@@ -1225,6 +1228,7 @@ Machine number	Maskinnummer
 Macro {} comes from standard {}, further down the list than {}	Makroen {} kommer fra standarden {}, længere nede i listen end {}
 Macro {} has no variant {}	Makroen {} har ingen variant {}
 Macro {} has version {} and version {} (page {})	Makroen {} har version {} og version {} (side {})
+Macro {}: a macro of several pages cannot have parameters or components	Makro {}: en makro med flere sider kan ikke have parametre eller komponenter
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makroen er ændret, siden denne boks blev placeret. Opdater boksen først
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. Opdater boksen først
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. En opdatering af boksen tegner i stedet den fra standarden {}
@@ -1539,6 +1543,7 @@ Observer {}	Observatør {}
 Octagon	Ottekant
 Of the free space	Det frie rums
 Of the nearest rail or duct	Nærmeste skinnes eller kanals
+Of the whole face	Hele fladens
 Office	Kontor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
@@ -1759,6 +1764,7 @@ Pipe	Rørledning
 Piston diameter	Stempeldiameter
 Piston rod diameter	Stempelstangsdiameter
 Placed macros	Placerede makroer
+Placeholders and columns of the forms	Pladsholdere og kolonner i formularerne
 Planned	Planlagt
 Plant	Anlæg
 Plant number	Anlægsnummer
@@ -1770,6 +1776,7 @@ Plate {}	Plade {}
 Plot frame documentation	Plotrammedokumentation
 Plot frame of the page	Sidens plotramme
 Plot frame {} comes from standard {}, further down the list than {}	Plotrammen {} kommer fra standarden {}, længere nede i listen end {}
+Plot frame {}: nothing fills in the placeholder {}	Tegningsramme {}: intet udfylder pladsholderen {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Stik med deres artikler: en sensor på M12 og en ventil på M8, en ventilator og dens termostat på GX16- og GX12-stik, en summer på et D-sub 9 og et betjeningspanel på et fladkabel mellem to IDC-bøsninger; stikvinduet viser benforbindelsen for hvert stik på dets stiksider med ledernes farver.
 Plug data of {} without pins	Stikdata for {} uden ben
 Plug female socket	Stik hunbøsning
@@ -1876,7 +1883,9 @@ Project property of the property database (by key)	Projektegenskab i egenskabsda
 Project revision	Projektrevision
 Project symbols	Projektsymboler
 Proof test interval	Prøvningsinterval
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Egenskaber for et apparat på dets side i rækkefølge, adskilt af ;, efter navn eller egenskabsnøgle, hver med eget navn efter =, f.eks. device.description=Formål (standard: dem, der er angivet for apparatet)
 Properties of an IFC file (.ifc)	Egenskaber i en IFC-fil (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Egenskaber for hver artikel på et apparats side (som device_properties), f.eks. part.manufacturer; part.price (standard: de tekniske data, uden priser og leverandører)
 Prospective short-circuit current	Prospektiv kortslutningsstrøm
 Protection against electric shock: the measures and their components	Beskyttelse mod elektrisk stød: foranstaltningerne og deres dele
 Protection class	Beskyttelsesklasse
@@ -2117,11 +2126,14 @@ Scenario	Scenarie
 Scenario step	Scenarietrin
 Schematic (multi-line)	Diagram (flerstreget)
 Schematic A4 portrait	Diagram A4 stående
+Scheme {} of the report {}: nothing fills in the placeholder {}	Skema {} for rapporten {}: intet udfylder pladsholderen {}
+Scheme {} of the report {}: the report has no column {}	Skema {} for rapporten {}: rapporten har ingen kolonne {}
 Screen fabric, 5 % open	Screenstof, 5 % åbent
 Search direction of tag adoption	Søgeretning for overtagelse af mærke
 Second	Sekund
 Second end only	Kun anden ende
 Secondary voltage	Sekundærspænding
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Afsnit på apparaternes sider i rækkefølge, adskilt af kommaer: properties, parts, placements (standard: alle)
 Segment definitions	Segmentdefinitioner
 Segregation: {} run together with power conductors over {} mm	Adskillelse: {} løber sammen med kraftledere over {} mm
 Selective up to (A)	Selektiv op til (A)
@@ -2193,6 +2205,7 @@ Short circuit between {} and {}	Kortslutning mellem {} og {}
 Short circuit between {} and {} through {}	Kortslutning mellem {} og {} via {}
 Shut-off valve	Afspærringsventil
 Side of the connection point designations	Side for tilslutningsbetegnelserne
+Side panel	Sidevæg
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signal
 Signal and operating devices	Signal- og betjeningsenheder
@@ -2268,6 +2281,7 @@ Square metre	Kvadratmeter
 Square millimetre	Kvadratmillimeter
 Stainless steel	Rustfrit stål
 Stainless steel V4A	Rustfrit stål V4A
+Stamp: nothing fills in the placeholder {}	Stempel: intet udfylder pladsholderen {}
 Star	Stjerne
 Star contactor	Stjernekontaktor
 Star time	Tid i stjernekobling
@@ -2331,6 +2345,9 @@ Suitable for drag chains	Egnet til slæbekæder
 Sum	Sum
 Sun {} h a year, {} h where it shines longest	Sol {} h om året, {} h, hvor den skinner længst
 Supplementary bonding	Supplerende udligning
+Supplementary field of the page's document kind (structure management)	Ekstra felt for sidens dokumenttype (strukturstyring)
+Supplementary field of the page's function (structure management)	Ekstra felt for sidens funktion (strukturstyring)
+Supplementary field of the page's location (structure management)	Ekstra felt for sidens placering (strukturstyring)
 Supplementary fields	Ekstra felter
 Suppliers	Leverandører
 Supply and metering	Forsyning og måling
@@ -2472,6 +2489,7 @@ The corner radius is at most half the short side: {} mm	Hjørneradius er højst 
 The corners of the plot boundary must be numbers	Grundgrænsens hjørner skal være tal
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Grundens dagslys er sat til et tidspunkt, og dens referencepunkt har ingen breddegrad og længdegrad: solen kan ikke placeres
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-ind- og udgange, tavlelayout med skinner, kabelkanaler og dørkomponenter, dørkabelbundt og motorkabel.
+The device pages have the property {} twice	Apparaternes sider har egenskaben {} to gange
 The drawing has more than one symbol (block OEC_SYMBOL)	Tegningen har mere end ét symbol (blok OEC_SYMBOL)
 The drawing has more than {} MB	Tegningen er større end {} MB
 The drawing has more than {} points	Tegningen har mere end {} punkter
@@ -2536,6 +2554,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Armaturen kan hænge 0 til {
 The machine cannot be read: {}	Maskinen kan ikke læses: {}
 The macro box has no items left	Makroboksen har ikke flere elementer
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makroen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
+The macro {} holds several pages: it can only be inserted as pages	Makroen {} indeholder flere sider: den kan kun indsættes som sider
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Artiklens makro {} har samme navn som en anden i standarden {}: en opdatering af makroboksene ville erstatte dens tegning
 The maintenance factor is above 0 and at most 1	Vedligeholdelsesfaktoren er over 0 og højst 1
 The matching key {} cannot be computed for {}: {}	Tilordningsnøglen {} kan ikke beregnes for {}: {}
@@ -2644,6 +2663,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	Sektionen [{}] skal have pladsholderne {}
 The section needs a name	Afsnittet skal have et navn
 The segment {} has no length to split there	Segmentet {} har ingen længde at dele der
+The selection has no hole or cutout to make	Valget har intet hul og ingen udskæring at lave
 The separator of join stays its first argument	Separatoren for join forbliver dens første argument
 The sides of the outline cross or touch each other	Omridsets sider krydser eller rører hinanden
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stoppede ved {} s i trinnet {}: kredsløbet og PLC-programmet har for meget at beregne. Vent kortere tid, eller giv PLC'en en længere cyklus
@@ -2703,6 +2723,7 @@ This project is not a subproject	Dette projekt er ikke et delprojekt
 This quantity is counted by the program: change what it counts	Dette antal tælles af programmet: Ret det, der tælles
 Thousand circular mils	Tusind circular mils
 Threads	Gevind
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Tre links på hvert symbol: til venstre til det næste sted for dets apparat, til højre til det forrige, i midten til hovedfunktionen, derfra til apparatets side (med device_pages)
 Through hole	Gennemgående hul
 Through hole with nut	Gennemgående hul med møtrik
 Through-beam receiver, 3-wire	Gennemstrålingsmodtager, 3-leder
@@ -2730,6 +2751,7 @@ Timer coil, on-delay	Tidsrelæspole, tiltrækningsforsinket
 Timer relay coil, off-delay	Spole til tidsrelæ, frafaldsforsinket
 Timer relay coil, on-delay	Spole til tidsrelæ, tiltrækningsforsinket
 Title block {} comes from standard {}, further down the list than {}	Tegningshovedet {} kommer fra standarden {}, længere nede i listen end {}
+Title block {}: nothing fills in the placeholder {}	Titelfelt {}: intet udfylder pladsholderen {}
 Title blocks and report forms	Tegningshoveder og rapportformularer
 Title page	Titelside
 To order	Skal bestilles
@@ -2828,6 +2850,7 @@ Unknown placeholder {} in the text of a wire, use {}	Ukendt pladsholder {} i tek
 Unknown placeholder {} in the text of the bookmarks	Ukendt pladsholder {} i bogmærkernes tekst
 Unknown revision	Ukendt revision
 Unknown scope {}, use all or new	Ukendt omfang {}, brug all eller new
+Unknown section of the device pages: {}, use properties, parts or placements	Ukendt afsnit på apparaternes sider: {}, brug properties, parts eller placements
 Unknown separator {}, use semicolon, comma or tab	Ukendt separator {}, brug semicolon, comma eller tab
 Unknown settings level: {}	Ukendt indstillingsniveau: {}
 Unknown source {}, use panel, harness or all	Ukendt kilde {}, brug panel, harness eller all
@@ -3363,6 +3386,7 @@ yellow	gul
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen broartikel til broen {} (tekniske data Jumper for klemmeartiklen)
 {}: no light	{}: intet lys
 {}: no part assigned	{}: ingen artikel tildelt
+{}: no report has a scheme {}, so its pages take that of the report block	{}: ingen rapport har et skema {}, så siderne bruger rapportblokkens
 {}: no second program can cut the holding tabs, its program format names no path	{}: intet andet program kan skære holdetapperne, programformatet angiver ingen bane
 {}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: intet andet program kan skære holdetapperne, skabelonen har intet afsnit [rework] med en linje, der stopper maskinen
 {}: no service space of {} mm in front of {} (the door is too close)	{}: intet serviceområde på {} mm foran {} (døren er for tæt på)

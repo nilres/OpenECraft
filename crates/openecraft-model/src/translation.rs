@@ -389,6 +389,7 @@ fn visit(prj: &mut Project, f: &mut dyn FnMut(&mut String, Place)) {
     }
     for c in prj.structures.page_aspects.iter_mut().flat_map(|p| &mut p.entries) {
         f(&mut c.description, place("identifier", None, &c.id, "description"));
+        f(&mut c.supplement, place("identifier", None, &c.id, "supplement"));
     }
 }
 

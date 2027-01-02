@@ -169,6 +169,26 @@ Ende, z. B. für den Weg in einer Maschine vom letzten Knoten bis zum Motor. Sie
 die Regeln der *Feldverdrahtung* jedem Kabel geben; danach wird die Schnittlänge aufgerundet. `field_plan` zeigt beide Enden als
 `extra_m`. Eine negative Länge wird gemeldet und nicht addiert. In 3D verlegte Kabel in einem Schaltschrank lesen sie nicht.
 
+**Kabel erzeugen…** in *Verbindungen › Kabel* erzeugt Kabel für die Verbindungen ohne Kabel:
+die zwischen Geräten verschiedener Einbauorte (`+`) im ganzen Projekt oder auf der aktuellen Seite
+oder alle Verbindungen der ausgewählten Geräte. Jedes Gerätepaar erhält ein Kabel mit einer Ader je
+Verbindung, oder jedes Symbol eines Geräts sein eigenes (der Motor und seine Bremse); der
+Schutzleiter nimmt die grün-gelbe Ader. Der Dialog listet die Kabel, bevor sich etwas ändert, und
+quer über die nebeneinander laufenden Leitungen wird eine Kabeldefinitionslinie gezeichnet. Ein
+Querschnitt, den keine Verbindung nennt, bleibt leer. Ein weiterer Lauf, auch mit anderen
+Einstellungen, ersetzt die zuvor erzeugten Kabel; ein Kabel, das noch eine Verbindung führt, behält
+Kennzeichen, Artikel und Länge. Von Hand angelegte Kabel werden nie geändert: *Als manuelle Kabel
+behalten* macht erzeugte zu solchen, *Erzeugte Kabel löschen* entfernt sie. Kabel auf
+freigegebenen Seiten bleiben, wie sie sind, und Verbindungen, die auf einer freigegebenen Seite
+enden, bleiben ohne Kabel; der Dialog nennt ihre Anzahl.
+
+**Kabel nummerieren…** in *Verbindungen › Nummerierung* gibt den Kabeln neue Kennzeichen in der
+Reihenfolge der Zeichnung, gezählt je Struktur und Kennbuchstaben, zuerst mit einer Liste der alten
+und neuen Kennzeichen. *Vorhandene Kabelkennzeichen behalten* nummeriert nur die Kabel mit einem
+Fragezeichen im Kennzeichen (`-W?`). Jedes Kabel behält seine Buchstaben, solange
+*Kennbuchstaben jedes Kabels behalten* an ist. Die Kabel freigegebener Seiten behalten ihre Kennzeichen und
+werden genannt.
+
 **Adern neu zuordnen** im Kontextmenü eines Kabels im Kabel-Navigator legt seine Verbindungen auf
 passende Adern: einen Schutzleiter auf eine Schutzleiterader, einen Schirm auf einen Schirm und eine
 Verbindung, deren Leitung oder Potenzial einen Querschnitt oder deren Leitung eine Farbe angibt, nur
@@ -455,6 +475,15 @@ Symbol ist eine Liste von
 Verknüpfungen zwischen seinen Armen; wo eine Leitung ein anderes Symbol erreicht, gibt
 dieses Symbol die
 Betriebsmittel der Arme weiter, die mit dem verknüpft sind, an dem die Leitung ankommt.
+
+Ein Verbindungssymbol, das auf ein anderes platziert wird, **nimmt dessen Platz ein**: ein T-Stück auf einer Ecke behält die zwei Leitungen, dreht sich nach ihnen
+und wird mit *Autoverbinden* mit dem Anschluss verbunden, der seinem neuen Arm gegenüberliegt. Ein Symbol ohne Arm für eine der Leitungen dort wird
+abgelehnt, und ein Trennpunkt ersetzt nichts. Solange ein Symbolwerkzeug aktiv ist, zeichnet *Punkt* im Bereich Eigenschaften die nächsten Symbole als Punkt, für alle Werkzeuge, bis es
+ausgeschaltet wird; *Einstellungen › 2D- und 3D-Umgebung* sagt, womit die Werkzeuge beginnen. Befehle: `replace` von `add_t_junction`, `add_corner`, `add_crossing` und `add_bridge`.
+
+Eine **diagonale Verbindung** (*Einfügen › Verbindungen › Diagonale Verbindung*) läuft gerade zwischen den zwei angeklickten Punkten, auch schräg: zwei
+davon tauschen die Plätze zweier Phasen. Diagonalen, die sich kreuzen, verbinden sich nicht, und auf das Ende einer Diagonale gehört kein
+Verbindungssymbol. Befehl: `add_wire` mit den zwei Punkten.
 
 Ein **Trennpunkt** (*Einfügen › Verbindungen › Trennpunkt*) hält zwei einander zugewandte Anschlüsse
 getrennt: Automatische Verbindungen laufen nicht darüber. Auf eine Leitung gesetzt, entfernt er die Verbindung bis zum
