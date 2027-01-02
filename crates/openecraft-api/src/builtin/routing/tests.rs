@@ -246,6 +246,7 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     let line = c.prepare("add_cable_definition", across.clone())["id"].clone();
     c.step("show_shield", json!({ "page": across["page"], "id": line, "name": "S1" }));
     c.step("set_core_values", json!({ "cable": "-W1", "core": "BN", "color": "VT" }));
+    c.step("set_core_pairs", json!({ "cable": "-W1", "size": 2 }));
     c.step("select_line", json!({ "cable": "-W5", "parts": "GEN.CBL-5G2.5" }));
     let bare = c.prepare("list_connections", json!({})).as_array().unwrap().iter().find(|x| x["cable"] == "" && x["from"]["symbol"] != x["to"]["symbol"]).unwrap()["key"].clone();
     c.step("generate_lines", json!({ "connections": bare }));
@@ -254,9 +255,11 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     let bare = c.prepare("list_connections", json!({})).as_array().unwrap().iter().find(|x| x["cable"] == "" && x["from"]["symbol"] != x["to"]["symbol"]).unwrap()["key"].clone();
     c.step("generate_lines", json!({ "connections": bare }));
     c.step("delete_generated_cables", json!({}));
-    c.step("delete_cable", json!({ "cable": "-W5" }));
     c.step("assign_core", json!({ "cable": "-W1", "core": "BK" }));
     c.step("reassign_cores", json!({ "cable": "-W1" }));
+    c.step("cable_selection", json!({ "list": [{ "part": "GEN.CBL-5G2.5", "max_voltage": 500 }, "GEN.CBL-NYY-12X2.5"], "spares": 1 }));
+    c.step("select_cable_parts", json!({ "manual": true }));
+    c.step("delete_cable", json!({ "cable": "-W5" }));
     c.step("number_cables", json!({ "start": 10 }));
     c.step("standard_cable", json!({ "part": "GEN.CBL-5G2.5" }));
 
@@ -1218,6 +1221,58 @@ fn the_values_of_a_core_are_read_by_its_connection() {
     assert!(run(&mut s, "set_core_values", json!({ "cable": "-W1", "core": "XX", "color": "RD" })).unwrap_err().contains("No core"));
 }
 
+/// The cores of a cable twisted with each other (roadmap F06.6): typed or grouped, with the cores when they move, from
+/// the part, and in the lists.
+#[test]
+fn the_cores_of_a_cable_are_twisted_in_pairs() {
+    let mut s = demo();
+    run(&mut s, "add_cable", json!({ "tag": "-W77", "cores": "WH BN GN YE GNYE" })).unwrap();
+    let set = |s: &mut Session, args: Value| {
+        let mut args = args;
+        args["cable"] = json!("-W77");
+        run(s, "set_core_pairs", args).map(|v| v["pairs"].as_str().unwrap().to_string())
+    };
+    let listed = |s: &mut Session| run(s, "list_cable_cores", json!({ "cable": "-W77" })).unwrap()["cores"].as_array().unwrap().iter().map(|c| c["pair"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+    assert_eq!(set(&mut s, json!({ "size": 2 })).unwrap(), "1 1 2 2");
+    assert_eq!(listed(&mut s), ["1", "1", "2", "2", ""], "the protective conductor is in none");
+    assert_eq!(set(&mut s, json!({ "size": 3 })).unwrap(), "1 1 1", "only whole groups");
+    assert_eq!(set(&mut s, json!({ "size": 4 })).unwrap(), "1 1 1 1");
+    assert_eq!(set(&mut s, json!({ "pairs": "A - A  -" })).unwrap(), "A - A");
+    run(&mut s, "move_cable_core", json!({ "cable": "-W77", "core": "GN", "before": "WH" })).unwrap();
+    let c = s.project().unwrap().cable("-W77").unwrap().clone();
+    assert_eq!((c.cores.as_str(), c.core_pairs.as_str()), ("GN WH BN YE GNYE", "A A"), "the pairs go with their cores");
+    for wrong in [json!({}), json!({ "size": 1 }), json!({ "size": 2, "pairs": "1 1" }), json!({ "pairs": "1 1 2 2 3 3" })] {
+        assert!(set(&mut s, wrong.clone()).is_err(), "{wrong}");
+    }
+    assert_eq!(set(&mut s, json!({ "pairs": "" })).unwrap(), "");
+    // A connection says the pair of its core.
+    run(&mut s, "set_core_pairs", json!({ "cable": "-W1", "size": 2 })).unwrap();
+    let cable = s.project().unwrap().cable("-W1").unwrap().clone();
+    let on: Vec<Value> = connections(&mut s).into_iter().filter(|c| c["cable"] == "-W1").collect();
+    assert!(!on.is_empty() && on.iter().all(|c| c["pair"] == cable.pair_of(c["core"].as_str().unwrap())));
+    assert!(on.iter().any(|c| c["pair"] == "1"));
+}
+
+/// The part of a cable brings its pairs; one that names none leaves those typed by hand while it has as many cores.
+#[test]
+fn a_cable_takes_the_pairs_of_its_part() {
+    let mut s = demo();
+    run(&mut s, "add_cable", json!({ "tag": "-W77", "cores": "1 2 3 4" })).unwrap();
+    let part = |number: &str, cores: &str, pairs: &str| {
+        let mut p = openecraft_core::parts::Part { number: number.into(), group: "Cables".into(), tech_data: format!("Cores: {cores}"), ..Default::default() };
+        if !pairs.is_empty() {
+            p.tech_data += &format!("\nCore pairs: {pairs}");
+        }
+        p
+    };
+    s.project_mut().unwrap().parts.extend([part("ZZ.2X2", "WH BN GN YE", "1 1 2 2"), part("ZZ.4", "1 2 3 4", ""), part("ZZ.3", "1 2 3", "")]);
+    let mut pairs = |number: &str| {
+        run(&mut s, "apply_cable_part", json!({ "cable": "-W77", "part": number })).unwrap();
+        s.project().unwrap().cable("-W77").unwrap().core_pairs.clone()
+    };
+    assert_eq!([pairs("ZZ.4"), pairs("ZZ.2X2"), pairs("ZZ.4"), pairs("ZZ.3")], ["", "1 1 2 2", "1 1 2 2", ""]);
+}
+
 /// F09.10: which cores the part has, and those of the part the cable lacks; `null` where the part says nothing.
 #[test]
 fn the_cores_of_a_cable_are_listed_beside_those_of_its_part() {
@@ -1313,6 +1368,28 @@ fn cables_are_generated_beside_a_released_page() {
     assert_eq!(run(&mut s, "keep_generated_cables", json!({})).unwrap()["released"], gone["released"]);
 }
 
+/// F09.7 to F09.9: generated, numbered and given parts in one step; the settings are refused when wrong.
+#[test]
+fn one_run_generates_numbers_and_selects() {
+    let mut s = demo();
+    let key = connections(&mut s).into_iter().find(|c| c["cable"] == "" && c["from"]["symbol"] != c["to"]["symbol"]).unwrap()["key"].clone();
+    assert!(run(&mut s, "cable_selection", json!({ "list": ["NOPE"] })).unwrap_err().contains("No part"));
+    assert!(run(&mut s, "cable_selection", json!({ "list": [{ "part": "GEN.CBL-5G2.5", "max_voltage": -1 }] })).unwrap_err().contains("voltage"));
+    assert!(run(&mut s, "cable_selection", json!({ "list": [{ "part": "GEN.CBL-5G2.5", "max_voltage": "300 V" }] })).unwrap_err().contains("voltage"));
+    assert!(run(&mut s, "cable_selection", json!({ "list": [{ "part": "GEN.CBL-5G2.5", "voltage": 300 }] })).unwrap_err().contains("Unknown parameter"));
+    let set = run(&mut s, "cable_selection", json!({ "list": ["GEN.CBL-NYY-12X2.5"], "spares": 2 })).unwrap();
+    assert_eq!(set, run(&mut s, "cable_selection", json!({})).unwrap());
+    let args = |dry: bool| json!({ "connections": key, "number": true, "select": true, "dry_run": dry });
+    let dry = run(&mut s, "generate_lines", args(true)).unwrap();
+    let made = run(&mut s, "generate_lines", args(false)).unwrap();
+    assert_eq!(made, dry);
+    assert_eq!((made["parts"][0]["part"].as_str(), made["parts"][0]["cores_needed"].as_u64()), (Some("GEN.CBL-NYY-12X2.5"), Some(3)));
+    let tag = made["parts"][0]["cable"].as_str().unwrap();
+    assert_eq!(s.project().unwrap().cable(tag).unwrap().part, "GEN.CBL-NYY-12X2.5");
+    run(&mut s, "set_cable", json!({ "cable": tag, "manual_part": true })).unwrap();
+    assert_eq!(run(&mut s, "select_cable_parts", json!({})).unwrap()["cables"], json!([]));
+}
+
 /// Plan 2.29, PR 5: `select_line` takes the first part of the list with enough cores for the used
 /// cores and spares, the cores keep their connections, and `unused_cores` lists the rest.
 #[test]
@@ -1337,6 +1414,20 @@ fn a_line_takes_the_first_part_with_enough_cores_and_keeps_its_connections() {
     assert_eq!(c.core_rows.iter().find(|r| r.connection.is_some()).map(|r| (r.name.as_str(), r.connection.unwrap().to_string())), Some(("1", k1.clone())));
     assert!(run(&mut s, "select_line", json!({ "cable": "-W77", "parts": "TWO", "spares": 5 })).unwrap_err().contains("No cable part"));
     assert!(run(&mut s, "select_line", json!({ "cable": "-W77", "parts": "NOPE" })).unwrap_err().contains("No part"));
+}
+
+/// The refusal names what no part of the list has, not always the cores.
+#[test]
+fn a_line_without_a_part_says_what_is_missing() {
+    let mut s = demo();
+    let (key, _) = two_keys(&mut s);
+    s.project_mut().unwrap().parts.push(openecraft_core::parts::Part { number: "THIN".into(), group: "Cables".into(), voltage: "24 V".into(), tech_data: "Cores: 1 2 3\nCross-section: 1.5 mm²".into(), ..Default::default() });
+    let id = s.project_mut().unwrap().new_id();
+    s.project_mut().unwrap().cables.push(Cable { id, tag: "-W79".into(), cores: "1 2 3".into(), cross_section: "2.5 mm²".into(), ..Default::default() });
+    run(&mut s, "assign_core", json!({ "cable": "-W79", "core": "1", "connection": key })).unwrap();
+    let refused = |s: &mut Session, spares: u32| run(s, "select_line", json!({ "cable": "-W79", "parts": "THIN", "spares": spares })).unwrap_err();
+    assert_eq!(refused(&mut s, 1), "No cable part of the list with 2 cores has at least 2.5 mm²");
+    assert_eq!(refused(&mut s, 8), "No cable part of the list has 9 cores");
 }
 
 /// Without a list no thinner cable than the planned one is taken, and blank parameters count as missing.

@@ -359,7 +359,6 @@ PV rail connector	PV ray bağlantısı
 Part (source)	Parça (kaynak)
 Part (target)	Parça (hedef)
 Part files (documents, images, models, macros)	Parça dosyaları (belgeler, görüntüler, modeller, makrolar)
-Part {} exists already	{} parçası zaten var
 Part {} not found	{} parçası bulunamadı
 Parts import failed: {}	Parça içe aktarma başarısız oldu: {}
 Parts per catalog	Kataloğa göre parçalar

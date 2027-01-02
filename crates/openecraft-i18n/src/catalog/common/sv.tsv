@@ -91,6 +91,7 @@ Cable overview	Kabelöversikt
 Cable tag	Kabelbeteckning
 Cable tag, e.g. -W20	Kabelbeteckning, t.ex. -W20
 Cables	Kablar
+Cables made by hand too	Även kablar gjorda för hand
 Calculate	Beräkna
 Calculating …	Beräknar …
 Cancel	Avbryt
@@ -179,6 +180,7 @@ Controller	Styrenhet
 Cooling	Kylning
 Copper	Koppar
 Copper bars	Kopparskenor
+Copy	Kopiera
 Core	Ledare
 Cores	Ledare
 Corner	Hörn
@@ -253,6 +255,7 @@ Documentation	Dokumentation
 Documents	Dokument
 Done	Klar
 Door	Dörr
+Door (inside)	Dörr (insida)
 Door cutout	Dörrurtag
 Dotted	Prickad
 Download	Ladda ned
@@ -342,6 +345,7 @@ Function definitions	Funktionsdefinitioner
 Function template	Funktionsmall
 Function test	Funktionsprov
 Function text	Funktionstext
+Function texts	Funktionstexter
 Functional safety	Funktionssäkerhet
 Functions	Funktioner
 Fuse	Säkring
@@ -732,12 +736,14 @@ Part numbers	Artikelnummer
 Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part picture	Artikelbild
 Part {}	Artikel {}
+Part {} exists already	Artikeln {} finns redan
 Partition	Skiljevägg
 Parts	Artiklar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artiklar (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Godkänd
 Password	Lösenord
 Per piece	Per del
+Paste	Klistra in
 Phase sequence	Fasföljd
 Phases	Faser
 Phone	Telefon
@@ -751,6 +757,7 @@ Placed	Placerad
 Placement	Placering
 Placement scheme	Placeringsschema
 Plan symbol	Planens symbol
+Placement schemes	Placeringsscheman
 Plate on stand-offs	Plåt på distanser
 Plate standoff	Plåtdistans
 Plinth	Sockel
@@ -1006,6 +1013,7 @@ Supply	Försörjning
 Supply system	Matningsnät
 Surge protection	Överspänningsskydd
 Swing frame	Svängram
+Switched off	Avstängda
 Symbol	Symbol
 Symbol key	Symbolnyckel
 Symbol: {}	Symbol: {}
@@ -1149,6 +1157,7 @@ Upload	Ladda upp
 Uploading {}…	Laddar upp {}…
 Use	Användning
 Used	Används
+Used for	Används för
 User	Användare
 User name	Användarnamn
 Users	Användare

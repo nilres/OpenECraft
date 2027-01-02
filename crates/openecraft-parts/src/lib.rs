@@ -38,6 +38,7 @@ mod catalog;
 pub mod certificate;
 pub mod changelog;
 pub mod chosen;
+pub mod compare;
 mod connection;
 pub mod connector;
 mod csv;

@@ -30,6 +30,7 @@ add_plugin_symbols	gap	symbols of a plugin	crates/openecraft-panes/src/app/plugi
 add_project_property	command	set_project_info
 add_reference_point	command	set_reference_point
 add_report_filter	command	set_report_form set_report_scheme
+add_report_heading	command	set_report_form set_report_scheme
 add_request	gap	change requests	crates/openecraft-panes/src/app/requests_ui.rs
 add_scheme_property	gap	edit_property_schemes changes settings; not certain that it adds a property	crates/openecraft-panes/src/app/properties_ui.rs
 add_sort_key	command	set_report_form set_report_scheme
@@ -156,6 +157,7 @@ remove_pv_array	command	set_pv_array
 remove_pv_string	command	set_pv_string
 remove_reference_point	command	set_reference_point
 remove_report_filter	command	set_report_form set_report_scheme
+remove_report_heading	command	set_report_form set_report_scheme
 remove_roof	command	set_roof
 remove_roof_window	command	set_roof_window
 remove_scheme_property	gap	edit_property_schemes removes pin labels and contact images only	crates/openecraft-panes/src/app/properties_ui.rs
@@ -244,8 +246,9 @@ crates/openecraft-canvas/src/editor.rs::plan_page	gap	moves what an installation
 crates/openecraft-canvas/src/editor.rs::rotate_while_dragging	gap	as rotate
 crates/openecraft-canvas/src/editor.rs::select_mouse	command	move_items move_wire_end autoconnect
 crates/openecraft-canvas/src/editor.rs::settle	command	move_items
-crates/openecraft-canvas/src/editor/mounting.rs::delete_of_views	command	set_mounting_view set_mounting_dimension
+crates/openecraft-canvas/src/editor/mounting.rs::delete_of_views	command	set_mounting_view set_mounting_dimension set_model_view set_model_dimension
 crates/openecraft-canvas/src/editor/mounting.rs::drag_legend	command	set_page
+crates/openecraft-canvas/src/editor/mounting.rs::model_views_mut	command	set_model_view set_model_dimension
 crates/openecraft-canvas/src/editor/mounting.rs::views_mut	command	set_mounting_view set_mounting_dimension
 crates/openecraft-canvas/src/editor/text_frame.rs::write_text_frame	gap	update_text for free texts; not certain for the texts of symbols and wires
 crates/openecraft-canvas/src/editor/text_mode.rs::format_bar	command	format_text reset_text copy_text_settings

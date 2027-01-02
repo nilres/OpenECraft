@@ -91,6 +91,7 @@ Cable overview	Kabeloverzicht
 Cable tag	Kabelaanduiding
 Cable tag, e.g. -W20	Kabelcode, bijv. -W20
 Cables	Kabels
+Cables made by hand too	Ook met de hand gemaakte kabels
 Calculate	Berekenen
 Calculating …	Berekenen …
 Cancel	Annuleren
@@ -180,6 +181,7 @@ Controller	Controller
 Cooling	Koeling
 Copper	Koper
 Copper bars	Koperrails
+Copy	Kopiëren
 Core	Ader
 Cores	Aders
 Corner	Hoek
@@ -254,6 +256,7 @@ Documentation	Documentatie
 Documents	Documenten
 Done	Gereed
 Door	Deur
+Door (inside)	Deur (binnenkant)
 Door cutout	Deuruitsparing
 Dotted	Gestippeld
 Download	Downloaden
@@ -343,6 +346,7 @@ Function definitions	Functiedefinities
 Function template	Functiesjabloon
 Function test	Functietest
 Function text	Functietekst
+Function texts	Functieteksten
 Functional safety	Functionele veiligheid
 Functions	Functies
 Fuse	Zekering
@@ -733,12 +737,14 @@ Part numbers	Artikelnummers
 Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
 Part picture	Artikelafbeelding
 Part {}	Artikel {}
+Part {} exists already	Artikel {} bestaat al
 Partition	Scheidingswand
 Parts	Artikelen
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikelen (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Goedgekeurd
 Password	Wachtwoord
 Per piece	Per stuk
+Paste	Plakken
 Phase sequence	Fasevolgorde
 Phases	Fasen
 Phone	Telefoon
@@ -752,6 +758,7 @@ Placed	Geplaatst
 Placement	Plaatsing
 Placement scheme	Plaatsingsschema
 Plan symbol	Plansymbool
+Placement schemes	Plaatsingsschema's
 Plate on stand-offs	Plaat op afstandsbouten
 Plate standoff	Afstandsbout voor plaat
 Plinth	Sokkel
@@ -1007,6 +1014,7 @@ Supply	Voorziening
 Supply system	Voedingsnet
 Surge protection	Overspanningsbeveiliging
 Swing frame	Zwenkframe
+Switched off	Uitgeschakeld
 Symbol	Symbool
 Symbol key	Symboolsleutel
 Symbol: {}	Symbool: {}
@@ -1149,6 +1157,7 @@ Upload	Uploaden
 Uploading {}…	{} uploaden…
 Use	Gebruik
 Used	Gebruikt
+Used for	Gebruikt voor
 User	Gebruiker
 User name	Gebruikersnaam
 Users	Gebruikers

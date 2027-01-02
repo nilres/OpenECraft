@@ -722,6 +722,8 @@ pub fn insert_center_pane(session: &Session, macro_lib: &MacroLibrary, parts_db:
                     }
                 });
                 ui.separator();
+                ui.checkbox(&mut st.center.all_functions, tr("Place all functions of a device")).on_hover_text(tr("After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it"));
+                ui.separator();
                 if ui.button(tr("Export favorites…")).clicked() {
                     out.export = Some(st.center.favorites_json());
                     ui.close();

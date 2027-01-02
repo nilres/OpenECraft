@@ -92,6 +92,7 @@ Cable overview	Kábeláttekintés
 Cable tag	Kábelazonosító
 Cable tag, e.g. -W20	Kábel jelölése, pl. -W20
 Cables	Kábelek
+Cables made by hand too	A kézzel készített kábelek is
 Calculate	Számítás
 Calculating …	Számítás …
 Cancel	Mégse
@@ -180,6 +181,7 @@ Controller	Vezérlő
 Cooling	Hűtés
 Copper	Réz
 Copper bars	Rézsínek
+Copy	Másolás
 Core	Ér
 Cores	Erek
 Corner	Sarok
@@ -254,6 +256,7 @@ Documentation	Dokumentáció
 Documents	Dokumentumok
 Done	Kész
 Door	Ajtó
+Door (inside)	Ajtó (belülről)
 Door cutout	Ajtókivágás
 Dotted	Pontozott
 Download	Letöltés
@@ -345,6 +348,7 @@ Function definitions	Funkciódefiníciók
 Function template	Funkciósablon
 Function test	Működéspróba
 Function text	Funkciószöveg
+Function texts	Funkciószövegek
 Functional safety	Funkcionális biztonság
 Functions	Funkciók
 Fuse	Biztosító
@@ -734,12 +738,14 @@ Part numbers	Cikkszámok
 Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
 Part picture	Alkatrész képe
 Part {}	Alkatrész {}
+Part {} exists already	A(z) {} alkatrész már létezik
 Partition	Válaszfal
 Parts	Alkatrészek
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Alkatrészek (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Megfelelt
 Password	Jelszó
 Per piece	Darabonként
+Paste	Beillesztés
 Phase sequence	Fázissorrend
 Phases	Fázisok
 Phone	Telefon
@@ -753,6 +759,7 @@ Placed	Elhelyezve
 Placement	Elhelyezés
 Placement scheme	Elhelyezési séma
 Plan symbol	Alaprajzi jel
+Placement schemes	Elhelyezési sémák
 Plate on stand-offs	Lap távtartókon
 Plate standoff	Laptávtartó
 Plinth	Lábazat
@@ -1009,6 +1016,7 @@ Supply	Ellátás
 Supply system	Tápláló hálózat
 Surge protection	Túlfeszültség-védelem
 Swing frame	Lengőkeret
+Switched off	Kikapcsolva
 Symbol	Szimbólum
 Symbol key	Szimbólumkulcs
 Symbol: {}	Szimbólum: {}
@@ -1152,6 +1160,7 @@ Upload	Feltöltés
 Uploading {}…	{} feltöltése…
 Use	Használat
 Used	Használatban
+Used for	Felhasználás
 User	Felhasználó
 User name	Felhasználónév
 Users	Felhasználók

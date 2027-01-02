@@ -91,6 +91,7 @@ Cable overview	Visão geral de cabos
 Cable tag	Identificador do cabo
 Cable tag, e.g. -W20	Identificação do cabo, p. ex. -W20
 Cables	Cabos
+Cables made by hand too	Também os cabos criados à mão
 Calculate	Calcular
 Calculating …	Calculando …
 Cancel	Cancelar
@@ -180,6 +181,7 @@ Controller	Controlador
 Cooling	Refrigeração
 Copper	Cobre
 Copper bars	Barras de cobre
+Copy	Copiar
 Core	Veia
 Cores	Veias
 Corner	Canto
@@ -254,6 +256,7 @@ Documentation	Documentação
 Documents	Documentos
 Done	Concluído
 Door	Porta
+Door (inside)	Porta (lado interno)
 Door cutout	Recorte da porta
 Dotted	Pontilhado
 Download	Baixar
@@ -343,6 +346,7 @@ Function definitions	Definições de função
 Function template	Modelo de função
 Function test	Teste de funcionamento
 Function text	Texto de função
+Function texts	Textos de função
 Functional safety	Segurança funcional
 Functions	Funções
 Fuse	Fusível
@@ -733,12 +737,14 @@ Part numbers	Números de peça
 Part numbers that differ only in case	Números de peça que diferem apenas em maiúsculas e minúsculas
 Part picture	Imagem da peça
 Part {}	Peça {}
+Part {} exists already	A peça {} já existe
 Partition	Divisória
 Parts	Peças
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Peças (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Aprovado
 Password	Senha
 Per piece	Por peça
+Paste	Colar
 Phase sequence	Sequência de fases
 Phases	Fases
 Phone	Telefone
@@ -752,6 +758,7 @@ Placed	Posicionado
 Placement	Posicionamento
 Placement scheme	Esquema de posicionamento
 Plan symbol	Símbolo da planta
+Placement schemes	Esquemas de posicionamento
 Plate on stand-offs	Placa sobre espaçadores
 Plate standoff	Espaçador de placa
 Plinth	Base
@@ -1007,6 +1014,7 @@ Supply	Abastecimento
 Supply system	Rede de alimentação
 Surge protection	Proteção contra surtos
 Swing frame	Quadro basculante
+Switched off	Desativadas
 Symbol	Símbolo
 Symbol key	Chave do símbolo
 Symbol: {}	Símbolo: {}
@@ -1150,6 +1158,7 @@ Upload	Enviar
 Uploading {}…	Enviando {}…
 Use	Uso
 Used	Usado
+Used for	Usado para
 User	Usuário
 User name	Nome de usuário
 Users	Usuários

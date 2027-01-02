@@ -91,6 +91,7 @@ Cable overview	Przegląd kabli
 Cable tag	Oznaczenie kabla
 Cable tag, e.g. -W20	Oznaczenie kabla, np. -W20
 Cables	Kable
+Cables made by hand too	Także kable utworzone ręcznie
 Calculate	Oblicz
 Calculating …	Obliczanie …
 Cancel	Anuluj
@@ -180,6 +181,7 @@ Controller	Sterownik
 Cooling	Chłodzenie
 Copper	Miedź
 Copper bars	Szyny miedziane
+Copy	Kopiuj
 Core	Żyła
 Cores	Żyły
 Corner	Narożnik
@@ -255,6 +257,7 @@ Documentation	Dokumentacja
 Documents	Dokumenty
 Done	Wykonano
 Door	Drzwi
+Door (inside)	Drzwi (wnętrze)
 Door cutout	Wycięcie w drzwiach
 Dotted	Kropkowana
 Download	Pobierz
@@ -347,6 +350,7 @@ Function definitions	Definicje funkcji
 Function template	Szablon funkcji
 Function test	Próba działania
 Function text	Tekst funkcji
+Function texts	Teksty funkcji
 Functional safety	Bezpieczeństwo funkcjonalne
 Functions	Funkcje
 Fuse	Bezpiecznik
@@ -737,12 +741,14 @@ Part numbers	Numery artykułów
 Part numbers that differ only in case	Numery artykułów różniące się tylko wielkością liter
 Part picture	Obraz artykułu
 Part {}	Artykuł {}
+Part {} exists already	Artykuł {} już istnieje
 Partition	Przegroda
 Parts	Artykuły
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artykuły (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Pozytywny
 Password	Hasło
 Per piece	Na sztukę
+Paste	Wklej
 Phase sequence	Kolejność faz
 Phases	Fazy
 Phone	Telefon
@@ -756,6 +762,7 @@ Placed	Umieszczone
 Placement	Umieszczenie
 Placement scheme	Schemat rozmieszczenia
 Plan symbol	Symbol planu
+Placement schemes	Schematy rozmieszczenia
 Plate on stand-offs	Płyta na kołkach dystansowych
 Plate standoff	Kołek dystansowy płyty
 Plinth	Cokół
@@ -1011,6 +1018,7 @@ Supply	Zasilanie mediami
 Supply system	Sieć zasilająca
 Surge protection	Ochrona przeciwprzepięciowa
 Swing frame	Rama uchylna
+Switched off	Wyłączone
 Symbol	Symbol
 Symbol key	Klucz symbolu
 Symbol: {}	Symbol: {}
@@ -1154,6 +1162,7 @@ Upload	Prześlij
 Uploading {}…	Przesyłanie {}…
 Use	Przeznaczenie
 Used	Użyte
+Used for	Używany do
 User	Użytkownik
 User name	Nazwa użytkownika
 Users	Użytkownicy

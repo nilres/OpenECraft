@@ -43,9 +43,11 @@ pub struct CablesPane {
     def: ViewDef,
     /// Drawn since the last [`CablesPane::update`]: a hidden pane asks for nothing.
     shown: bool,
-    /// The generation of the project and the language the view was last asked for, also when it could
-    /// not be had: the error holds until the project changes.
-    asked: Option<(u64, openecraft_i18n::Lang)>,
+    /// The text of the filter box: the first input of the view.
+    pub filter: String,
+    /// The generation of the project, the language and the filter the view was last asked for, also when
+    /// it could not be had: the error holds until one of them changes.
+    asked: Option<(u64, openecraft_i18n::Lang, String)>,
     /// The tags of the cables shown, below the heading of their group.
     kept: Option<Vec<(String, Vec<String>)>>,
     /// The wires of each cable, and the project and the analysis they are of.
@@ -92,7 +94,7 @@ pub struct CablesCan<'a> {
 impl CablesPane {
     /// Whether the cables are those of the project of the moment.
     pub fn is_current(&self, session: &Session) -> bool {
-        self.asked == Some((session.prj.generation(), openecraft_i18n::lang()))
+        self.asked.as_ref().is_some_and(|(generation, lang, filter)| (*generation, *lang) == (session.prj.generation(), openecraft_i18n::lang()) && *filter == self.filter)
     }
 
     /// The tags of the cables shown, in their order.
@@ -110,8 +112,9 @@ impl CablesPane {
             return;
         }
         self.def = def;
-        self.asked = Some((session.prj.generation(), openecraft_i18n::lang()));
-        match session.view(plugins, &self.def.name, &ViewParams::default()) {
+        self.asked = Some((session.prj.generation(), openecraft_i18n::lang(), self.filter.clone()));
+        let params = ViewParams { inputs: pane_views::inputs(&self.def, &self.filter), ..Default::default() };
+        match session.view(plugins, &self.def.name, &params) {
             Ok((tree, rows)) => {
                 let tag = |i: usize| if let Object::Cable(t) = &rows.rows[i].object { Some(t.clone()) } else { None };
                 self.kept = Some(pane_views::groups(&self.def, &tree, &[]).into_iter().map(|(heading, at)| (heading, at.into_iter().filter_map(tag).collect())).collect());
@@ -136,6 +139,8 @@ impl CablesPane {
                     out.show_cables = true;
                 }
             });
+            let w = ui.available_width().max(80.0);
+            ui.add_enabled(pane_views::takes_filter(&self.def), egui::TextEdit::singleline(&mut self.filter).hint_text(tr("Filter cables…")).desired_width(w));
         });
         self.shown = true;
         if !self.is_current(session) {
@@ -242,6 +247,11 @@ impl CablesPane {
                                 out.rename = Some(c.id);
                                 ui.close();
                             }
+                            let mut by_hand = c.manual_part;
+                            if ui.add_enabled(cores, egui::Checkbox::new(&mut by_hand, tr("Choose the part by hand only"))).on_hover_text(tr("Select cable parts leaves this cable alone")).on_disabled_hover_text(row.unwrap_or_default()).clicked() {
+                                out.command = Some(("set_cable", json!({ "cable": c.tag, "manual_part": by_hand })));
+                                ui.close();
+                            }
                             if c.generated && ui.add_enabled(cores, egui::Button::new(tr("Keep as manual cable"))).on_hover_text(tr("Later runs of Generate cables leave it alone")).on_disabled_hover_text(row.unwrap_or_default()).clicked() {
                                 out.command = Some(("keep_generated_cables", json!({ "cables": c.tag })));
                                 ui.close();
@@ -255,15 +265,23 @@ impl CablesPane {
                                     ui.close();
                                 }
                             }
+                            let mut known = c.length_known(prj);
+                            if ui.add_enabled(can.cores, egui::Checkbox::new(&mut known, tr("Length known"))).on_hover_text(tr("The length entered stays: planning the routes does not write over it")).clicked() {
+                                out.command = Some(("set_cable", json!({ "cable": c.tag, "fixed_length": known })));
+                                ui.close();
+                            }
                             if ui.add_enabled(line.is_none(), egui::Button::new(tr("Draw cable definition"))).on_disabled_hover_text(line.unwrap_or_default()).clicked() {
                                 out.draw = Some(c.tag.clone());
                             }
+                            ui.add_enabled_ui(cores, |ui| pairs_menu(ui, c, &mut out.command));
                         });
                     }
                 });
             }
             if prj.cables.is_empty() {
                 ui.weak(tr("No cables yet. Draw a cable definition across wires or add a cable."));
+            } else if self.error.is_none() && self.kept.as_ref().is_some_and(|k| k.iter().all(|g| g.1.is_empty())) {
+                ui.weak(tr("No cable matches the filter"));
             }
         });
         out
@@ -287,6 +305,10 @@ fn core_row(
     if ui.checkbox(&mut spare, tr("Spare")).on_hover_text(tr("Reserved, not used")).changed() {
         *command = Some(("set_core_spare", json!({ "cable": c.tag, "core": core, "spare": spare })));
     }
+    let pair = c.pair_of(core);
+    if !pair.is_empty() {
+        ui.weak(tr_fmt!("Pair {}", pair)).on_hover_text(tr("Twisted with the other cores of this pair"));
+    }
     if drawn.named.contains(&(c.tag.clone(), core.to_string())) {
         if let Some(text) = connections.iter().find(|k| k.cable == c.tag && k.core == core).and_then(|k| ends(prj, k)) {
             ui.weak(text).on_hover_text(tr("The wires of the drawing name this core: change it there"));
@@ -307,6 +329,22 @@ fn core_row(
         for (key, label) in choices.iter().flat_map(|c| &c.2) {
             if ui.selectable_label(carried == Some(*key), label.as_str()).clicked() {
                 *command = Some(assign(&c.tag, core, Some(*key)));
+            }
+        }
+    });
+}
+
+/// Which cores of `c` are twisted with each other, for its context menu.
+fn pairs_menu(ui: &mut egui::Ui, c: &Cable, command: &mut Option<(&'static str, Value)>) {
+    ui.menu_button(tr("Core pairs"), |ui| {
+        for (args, text) in [
+            (json!({ "cable": c.tag, "size": 2 }), tr("In pairs, in the order of the cores")),
+            (json!({ "cable": c.tag, "size": 4 }), tr("In star quads, in the order of the cores")),
+            (json!({ "cable": c.tag, "pairs": "" }), tr("No pairs")),
+        ] {
+            if ui.button(text).clicked() {
+                *command = Some(("set_core_pairs", args));
+                ui.close();
             }
         }
     });

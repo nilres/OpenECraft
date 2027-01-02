@@ -91,6 +91,7 @@ Cable overview	Обзор кабелей
 Cable tag	Обозначение кабеля
 Cable tag, e.g. -W20	Обозначение кабеля, напр. -W20
 Cables	Кабели
+Cables made by hand too	Также кабели, созданные вручную
 Calculate	Рассчитать
 Calculating …	Расчёт …
 Cancel	Отмена
@@ -179,6 +180,7 @@ Controller	Контроллер
 Cooling	Охлаждение
 Copper	Медь
 Copper bars	Медные шины
+Copy	Копировать
 Core	Жила
 Cores	Жилы
 Corner	Угол
@@ -253,6 +255,7 @@ Documentation	Документация
 Documents	Документы
 Done	Выполнено
 Door	Дверь
+Door (inside)	Дверь (изнутри)
 Door cutout	Вырез в двери
 Dotted	Пунктирная
 Download	Скачать
@@ -342,6 +345,7 @@ Function definitions	Определения функций
 Function template	Шаблон функции
 Function test	Проверка функционирования
 Function text	Текст функции
+Function texts	Тексты функций
 Functional safety	Функциональная безопасность
 Functions	Функции
 Fuse	Предохранитель
@@ -731,12 +735,14 @@ Part numbers	Номера изделий
 Part numbers that differ only in case	Номера изделий, различающиеся только регистром
 Part picture	Изображение изделия
 Part {}	Изделие {}
+Part {} exists already	Изделие {} уже существует
 Partition	Разделительная пластина
 Parts	Изделия
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Изделия (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Пройдено
 Password	Пароль
 Per piece	На часть
+Paste	Вставить из буфера
 Phase sequence	Чередование фаз
 Phases	Фазы
 Phone	Телефон
@@ -750,6 +756,7 @@ Placed	Размещено
 Placement	Размещение
 Placement scheme	Схема размещения
 Plan symbol	Символ плана
+Placement schemes	Схемы размещения
 Plate on stand-offs	Панель на стойках
 Plate standoff	Стойка панели
 Plinth	Цоколь
@@ -1005,6 +1012,7 @@ Supply	Снабжение
 Supply system	Питающая сеть
 Surge protection	Защита от перенапряжений
 Swing frame	Поворотная рама
+Switched off	Отключённые
 Symbol	Символ
 Symbol key	Ключ символа
 Symbol: {}	Символ: {}
@@ -1148,6 +1156,7 @@ Upload	Выгрузить
 Uploading {}…	Выгрузка {}…
 Use	Назначение
 Used	Используется
+Used for	Используется для
 User	Пользователь
 User name	Имя пользователя
 Users	Пользователи

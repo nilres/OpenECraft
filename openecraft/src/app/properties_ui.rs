@@ -1,4 +1,4 @@
-use openecraft_i18n::tr;
+use openecraft_i18n::{tr, tr_fmt};
 use super::after_files::Need;
 use super::App;
 use crate::io::Purpose;
@@ -18,6 +18,13 @@ impl App {
             Action::EditFormat(key) => self.open_format(&key),
             Action::FormatDraft => self.open_format_of_draft(),
             Action::EditFamily(key) => self.symed.edit_family(&key),
+            Action::Show(object) => match uses::place(&self.session.prj, &object) {
+                Some((page, id)) => self.goto(page, id),
+                None => {
+                    let text = tr_fmt!("{} has no place on a page", object.title(&self.session.prj));
+                    self.notify(ctx, text);
+                }
+            },
         }
     }
 

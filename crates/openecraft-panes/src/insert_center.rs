@@ -391,6 +391,8 @@ pub struct InsertCenter {
     pub hidden: BTreeSet<String>,
     /// How many recently used entries are shown (`None`: all [`RECENT`]).
     pub recent_shown: Option<usize>,
+    /// After the main function of a device its other functions are placed by the next clicks.
+    pub all_functions: bool,
     #[serde(skip)]
     pub query: String,
     #[serde(skip)]

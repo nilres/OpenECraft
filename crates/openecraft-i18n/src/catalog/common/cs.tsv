@@ -91,6 +91,7 @@ Cable overview	Přehled kabelů
 Cable tag	Označení kabelu
 Cable tag, e.g. -W20	Označení kabelu, např. -W20
 Cables	Kabely
+Cables made by hand too	I ručně vytvořené kabely
 Calculate	Vypočítat
 Calculating …	Počítá se …
 Cancel	Zrušit
@@ -179,6 +180,7 @@ Controller	Řídicí systém
 Cooling	Chlazení
 Copper	Měď
 Copper bars	Měděné přípojnice
+Copy	Kopírovat
 Core	Žíla
 Cores	Žíly
 Corner	Roh
@@ -253,6 +255,7 @@ Documentation	Dokumentace
 Documents	Dokumenty
 Done	Hotovo
 Door	Dveře
+Door (inside)	Dveře (vnitřní strana)
 Door cutout	Výřez ve dveřích
 Dotted	Tečkovaná
 Download	Stáhnout
@@ -342,6 +345,7 @@ Function definitions	Definice funkcí
 Function template	Šablona funkce
 Function test	Zkouška funkce
 Function text	Text funkce
+Function texts	Texty funkcí
 Functional safety	Funkční bezpečnost
 Functions	Funkce
 Fuse	Pojistka
@@ -731,12 +735,14 @@ Part numbers	Čísla artiklů
 Part numbers that differ only in case	Čísla artiklů lišící se jen velikostí písmen
 Part picture	Obrázek artiklu
 Part {}	Artikl {}
+Part {} exists already	Artikl {} již existuje
 Partition	Přepážka
 Parts	Artikly
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikly (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Vyhovuje
 Password	Heslo
 Per piece	Na kus
+Paste	Vložit ze schránky
 Phase sequence	Sled fází
 Phases	Fáze
 Phone	Telefon
@@ -750,6 +756,7 @@ Placed	Umístěno
 Placement	Umístění
 Placement scheme	Schéma umístění
 Plan symbol	Symbol plánu
+Placement schemes	Schémata umístění
 Plate on stand-offs	Deska na distančních sloupcích
 Plate standoff	Distanční sloupek desky
 Plinth	Sokl
@@ -1005,6 +1012,7 @@ Supply	Zásobování
 Supply system	Napájecí síť
 Surge protection	Přepěťová ochrana
 Swing frame	Výklopný rám
+Switched off	Vypnuté
 Symbol	Symbol
 Symbol key	Klíč symbolu
 Symbol: {}	Symbol: {}
@@ -1148,6 +1156,7 @@ Upload	Nahrát
 Uploading {}…	Nahrávání {}…
 Use	Využití
 Used	Použito
+Used for	Použito pro
 User	Uživatel
 User name	Uživatelské jméno
 Users	Uživatelé
