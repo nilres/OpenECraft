@@ -66,6 +66,8 @@ pub struct EngineeringUi {
     pub boxes_by_page: bool,
     /// The macro box whose data are open in the list.
     pub box_data: Option<BoxForm>,
+    /// The update scheme chosen above the list, by its name; empty: every box.
+    pub update_scheme: String,
 }
 
 /// The version, source and description of a macro box as typed so far.
@@ -91,8 +93,10 @@ pub enum MacroAction {
     Insert(usize),
     Export,
     Import,
-    /// The outdated boxes of the macro given, of every macro without one.
-    UpdateBoxes(Option<String>),
+    /// The outdated boxes of the macro given, of every macro without one, and of the update scheme given.
+    UpdateBoxes { name: Option<String>, scheme: Option<macro_box::MacroUpdateScheme> },
+    /// The update scheme of this name is opened in the pane of the schemes; empty: a new one.
+    EditScheme(String),
     GotoBox(usize, u64),
     SaveBox(steps::BoxAt),
     RemoveBox(steps::BoxAt),
@@ -187,13 +191,13 @@ fn box_levels<'a>(prj: &Project, boxes: &'a [Placed], by_page: bool, state: Opti
     let mut levels: BTreeMap<(usize, &str), Vec<&Placed>> = BTreeMap::new();
     for b in boxes {
         let (page, _, name, now) = b;
-        if state.is_none_or(|s| s == *now) && (wanted.is_empty() || has(name) || has(state_name(*now)) || has(&prj.pages[*page].full_name())) {
+        if state.is_none_or(|s| s == *now) && (wanted.is_empty() || has(name) || has(state_name(*now)) || has(&prj.page_full_name(&prj.pages[*page]))) {
             levels.entry(if by_page { (*page, "") } else { (0, name.as_str()) }).or_default().push(b);
         }
     }
     let level = |((page, name), boxes): ((usize, &str), _)| {
         let pg = &prj.pages[page];
-        let (page, name) = if by_page { (pg.id, tr_fmt!("Page {}", pg.full_name())) } else { (0, name.to_string()) };
+        let (page, name) = if by_page { (pg.id, tr_fmt!("Page {}", prj.page_full_name(pg))) } else { (0, name.to_string()) };
         BoxLevel { page, name, boxes }
     };
     let mut levels: Vec<BoxLevel> = levels.into_iter().map(level).collect();
@@ -216,6 +220,36 @@ fn box_filter(ui: &mut egui::Ui, st: &mut EngineeringUi) {
             ui.selectable_value(&mut st.boxes_state, Some(state), state_name(state));
         }
     });
+}
+
+/// The choice of the update scheme `chosen` above the list of the macro boxes; gives the one chosen, and nothing for one
+/// the project does not have any more, as after an undo: then nothing is updated until another one is chosen.
+fn scheme_row<'a>(ui: &mut egui::Ui, prj: &'a Project, chosen: &mut String, action: &mut Option<MacroAction>) -> Result<Option<&'a macro_box::MacroUpdateScheme>, ()> {
+    let schemes = macro_boxes::schemes::schemes(prj);
+    ui.horizontal_wrapped(|ui| {
+        ui.label(tr("Update scheme"));
+        // Buttons, as a list that opens would close the menu it is in.
+        ui.selectable_value(chosen, String::new(), tr("All macro boxes"));
+        for s in &schemes {
+            ui.selectable_value(chosen, s.name.clone(), &s.name);
+        }
+        let known = schemes.iter().any(|s| s.name == *chosen);
+        if ui.small_button(if known { tr("Edit scheme…") } else { tr("New scheme…") }).clicked() {
+            *action = Some(MacroAction::EditScheme(if known { chosen.clone() } else { String::new() }));
+        }
+    });
+    if chosen.is_empty() {
+        return Ok(None);
+    }
+    let Some(scheme) = schemes.into_iter().find(|s| s.name == *chosen) else {
+        ui.colored_label(crate::style::warning(), tr_fmt!("No update scheme {}", chosen));
+        return Err(());
+    };
+    let unmatched = macro_boxes::schemes::unmatched(prj, scheme);
+    if !unmatched.is_empty() {
+        ui.colored_label(crate::style::warning(), tr_fmt!("Nothing in the project fits: {}", unmatched.join(", ")));
+    }
+    Ok(Some(scheme))
 }
 
 /// The Macros pane: the library with the macro selected in it, changed in place. `selection`: something is selected
@@ -256,13 +290,13 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                     .collect();
                 let at = |pi: usize, id: u64| steps::BoxAt { page: pi, page_id: session.prj.pages[pi].id, id };
                 // Counted only while the text is shown.
-                let left = |lib: &MacroLibrary, name: Option<&str>| vec![kept_boxes(&session.prj, lib, name, sections).1.map(|(count, why)| Outside { count, why }.label())];
-                let mut told = |button: egui::Response, lib: &MacroLibrary, name: Option<&str>| {
+                let left = |lib: &MacroLibrary, choice: macro_boxes::Choice| vec![kept_boxes(&session.prj, lib, choice, sections).1.map(|(count, why)| Outside { count, why }.label())];
+                let mut told = |button: egui::Response, lib: &MacroLibrary, choice: macro_boxes::Choice| {
                     if sections.is_empty() || !button.hovered() {
                         return button;
                     }
                     asked = true;
-                    match &answers.of(session, sections, &format!("boxes {name:?}"), || left(lib, name))[0] {
+                    match &answers.of(session, sections, &format!("boxes {choice:?}"), || left(lib, choice))[0] {
                         Some(left) => button.on_hover_text(left),
                         None => button,
                     }
@@ -273,9 +307,16 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                     // Also those that are current while the project has another macro of the name; looked up only while the list is open.
                     let offered: std::collections::BTreeSet<u64> =
                         macro_boxes::all(&session.prj).into_iter().filter(|(_, b)| macro_boxes::to_update(&session.prj, lib, b)).map(|(_, b)| b.id).collect();
-                    let update = ui.add_enabled(!offered.is_empty(), egui::Button::new(tr_fmt!("Update {} changed macros", offered.len()))).on_hover_text(tr("Replaces the content of the macro boxes whose macro changed in the library"));
-                    if told(update, lib, None).clicked() {
-                        out.action = Some(MacroAction::UpdateBoxes(None));
+                    let scheme = scheme_row(ui, &session.prj, &mut st.update_scheme, &mut out.action);
+                    let choice = macro_boxes::Choice { name: None, scheme: scheme.unwrap_or_default() };
+                    let chosen = match scheme {
+                        Ok(Some(_)) => macro_boxes::all(&session.prj).into_iter().filter(|(pi, b)| offered.contains(&b.id) && choice.takes(&session.prj, lib, &session.prj.pages[*pi], b)).count(),
+                        Ok(None) => offered.len(),
+                        Err(()) => 0,
+                    };
+                    let update = ui.add_enabled(chosen > 0, egui::Button::new(tr_fmt!("Update {} changed macros", chosen))).on_hover_text(tr("Replaces the content of the macro boxes whose macro changed in the library"));
+                    if told(update, lib, choice).clicked() {
+                        out.action = Some(MacroAction::UpdateBoxes { name: None, scheme: choice.scheme.cloned() });
                         ui.close();
                     }
                     ui.separator();
@@ -329,8 +370,8 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                                             });
                                         }
                                         let update = offered.contains(id).then(|| icons::button(ui, Icon::Download, tr("Update every placement of this macro")));
-                                        if update.is_some_and(|b| told(b, lib, Some(name)).clicked()) {
-                                            out.action = Some(MacroAction::UpdateBoxes(Some(name.clone())));
+                                        if update.is_some_and(|b| told(b, lib, Some(name.as_str()).into()).clicked()) {
+                                            out.action = Some(MacroAction::UpdateBoxes { name: Some(name.clone()), scheme: None });
                                         }
                                         if icons::button(ui, Icon::Save, tr("Save the box content as the macro in the library")).clicked() {
                                             out.action = Some(MacroAction::SaveBox(at(*pi, *id)));
@@ -969,6 +1010,8 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
         out.errors.extend(steps::number_terminal(session, id, &text).err());
     }
     let rows = strips::rows(&session.prj, &strip, &session.analysis.netlist, &session.analysis.open);
+    let scope = openecraft_api::CheckRun { scope: openecraft_api::RunScope::Items(rows.iter().filter_map(|r| r.terminal.as_ref()).map(|t| (t.page, t.id)).collect()), ..Default::default() };
+    let mut check = false;
     let layout = strips::strip_layout(&session.prj, &strip);
     let jumpers = strips::strip_jumpers(&session.prj, &strip);
     let level_problems = strips::level_problems(&session.prj, &strip);
@@ -1096,8 +1139,39 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     });
                 }
             });
-            for problem in &level_problems {
-                ui.colored_label(crate::style::lock(), problem);
+            // The findings of the last check that are about a terminal of the strip.
+            let covers = scope.covering(&session.prj);
+            let findings: Vec<_> = session.analysis.issues.iter().filter(|i| !i.accepted && covers(i)).collect();
+            let shown: Vec<String> = findings.iter().map(|i| i.message()).collect();
+            // The check leaves out the levels of a strip without data of its own.
+            let others: Vec<&String> = level_problems.iter().filter(|p| !shown.contains(p)).collect();
+            for problem in &others {
+                ui.colored_label(crate::style::lock(), *problem);
+            }
+            ui.horizontal(|ui| {
+                // Without a check of the project as it is, none found is no result.
+                if !session.issues_current() {
+                    ui.weak(tr("The findings are those of an earlier state of the project"));
+                    let why = tr("Only while the messages are of an earlier state and the project as it is now is analysed");
+                    check = ui.add_enabled(session.can_check_scoped(), egui::Button::new(tr("Check this strip"))).on_disabled_hover_text(why).clicked();
+                } else if findings.is_empty() && others.is_empty() {
+                    ui.weak(tr("The check found nothing about the terminals of this strip"));
+                } else if !findings.is_empty() {
+                    ui.label(tr_fmt!("Findings of the check: {}", findings.len()));
+                }
+            });
+            for (i, message) in findings.iter().zip(&shown) {
+                let text = RichText::new(message).color(if i.severity == openecraft_core::issue::Severity::Error { crate::style::error() } else { crate::style::lock() });
+                match i.target.filter(|t| t.1 != 0) {
+                    Some(target) => {
+                        if ui.add(egui::Label::new(text).sense(egui::Sense::click())).on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+                            out.jump = Some(target);
+                        }
+                    }
+                    None => {
+                        ui.label(text);
+                    }
+                }
             }
             ui.weak(tr("Terminals with the same jumper number are bridged (same potential). Spare terminals are counted in the bill of materials."));
         });
@@ -1275,6 +1349,9 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
             menu.end_at(row_ui, &[row.response().rect]);
         });
     });
+    if check {
+        session.check_scoped(plugins, &scope);
+    }
     if spares != data.spares {
         opens.insert(0, Open::Spares { strip: strip.clone(), spares });
     }

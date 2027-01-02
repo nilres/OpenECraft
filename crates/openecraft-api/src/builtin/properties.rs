@@ -18,18 +18,29 @@ use openecraft_core::property_gallery;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Map, Value};
 
+mod editors;
 mod placement;
 
 /// The property gallery of the enabled plugins of a host, kept current by `Plugins`.
 pub type Gallery = std::sync::Arc<std::sync::RwLock<Vec<property_gallery::Entry>>>;
 
+/// The property editors of the enabled plugins of a host, kept current by `Plugins`.
+pub type Editors = std::sync::Arc<std::sync::RwLock<Vec<crate::PropertyEditor>>>;
+
+/// What the enabled plugins of a host offer the commands of properties.
+#[derive(Clone, Default)]
+pub struct Offered {
+    pub gallery: Gallery,
+    pub editors: Editors,
+}
+
 pub struct Properties {
-    gallery: Gallery,
+    offered: Offered,
 }
 
 impl Properties {
-    pub fn new(gallery: Gallery) -> Properties {
-        Properties { gallery }
+    pub fn new(offered: Offered) -> Properties {
+        Properties { offered }
     }
 }
 
@@ -43,7 +54,7 @@ impl Plugin for Properties {
         reg.gallery.extend(property_gallery::builtin());
         // The entries are read when a command runs: those of other plugins may come later.
         let entries = |g: &Gallery| g.read().map(|g| g.clone()).unwrap_or_default();
-        let g = self.gallery.clone();
+        let g = self.offered.gallery.clone();
         reg.command_ctx(
             "list_property_gallery",
             tr_const!("Lists the premade properties that ship with the program or come from plugins, each with what it gives at an object: none is part of the project until add_gallery_property adds it"),
@@ -53,7 +64,7 @@ impl Plugin for Properties {
             ],
             move |c, a| list_gallery(c.project(), a, &entries(&g)),
         );
-        let g = self.gallery.clone();
+        let g = self.offered.gallery.clone();
         reg.command_ctx(
             "add_gallery_property",
             tr_const!("Adds a premade property to the project as a user defined one, whose format can be changed"),
@@ -63,6 +74,7 @@ impl Plugin for Properties {
             ],
             move |c, a| c.edit(|prj| add_gallery(prj, a, &entries(&g))),
         );
+        editors::register(reg, &self.offered.editors);
         Ok(())
     }
 }
@@ -194,7 +206,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_properties",
         help: tr_const!("Sets property values of an object; an empty value removes it"),
-        params: &[OBJECT, param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}"))],
+        params: &[
+            optional("object", Kind::Str, OBJECT_HELP),
+            optional("objects", Kind::List, tr_const!("Several objects instead of object, each written as object: all of them get the values or none")),
+            param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}")),
+        ],
         run: |c, a| c.edit(|prj| set_properties(prj, a)),
     },
     CtxSpec {
@@ -373,7 +389,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
-const OBJECT: super::Param = param("object", Kind::Str, tr_const!("project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>"));
+const OBJECT_HELP: &str = tr_const!("project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>");
+const OBJECT: super::Param = param("object", Kind::Str, OBJECT_HELP);
 
 fn class_of(text: &str) -> Result<ObjectClass, String> {
     ObjectClass::from_key(text).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown object class: {}", text)))
@@ -662,9 +679,29 @@ fn get_properties(prj: &Project, a: &Args) -> Result<Value, String> {
 
 fn set_properties(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let values: Map<String, Value> = a.value("values").and_then(Value::as_object).cloned().unwrap_or_default();
-    let obj = Object::parse(prj, a.req("object"))?;
+    let all = match (a.str("object"), a.value("objects").and_then(Value::as_array)) {
+        (Some(one), None) => return set_values(prj, one, &values),
+        (None, Some(all)) if !all.is_empty() => all,
+        (Some(_), Some(_)) => return Err(tr_fmt!("Give only one of {}", "object, objects")),
+        _ => return Err(tr_fmt!("Missing parameter: {}", "object")),
+    };
+    let mut done: Vec<&str> = Vec::new();
+    let mut answers = Vec::new();
+    for object in all {
+        let object = object.as_str().ok_or_else(|| tr_fmt!("Parameter {} must be {} (got {})", "objects", "array of strings", object))?;
+        if !done.contains(&object) {
+            done.push(object);
+            answers.push(set_values(prj, object, &values).map_err(|e| tr_fmt!("{}: {}", object, e))?);
+        }
+    }
+    Ok(answers.into())
+}
+
+/// Sets `values` on the object written as `object`.
+fn set_values(prj: &mut Project, object: &str, values: &Map<String, Value>) -> Result<Value, String> {
+    let obj = Object::parse(prj, object)?;
     let mut set = Map::new();
-    for (k, v) in &values {
+    for (k, v) in values {
         let text = match v {
             Value::String(t) => t.clone(),
             Value::Null => String::new(),

@@ -19,7 +19,7 @@ pub struct SwitchedOffUi {
     /// The item clicked and where: the window offers to switch its option on.
     pub offer: Option<(u64, egui::Pos2)>,
     /// The page shown in a window.
-    pub page: Option<OffPage>,
+    pub page: Option<Box<OffPage>>,
     pub rows: PageRows,
 }
 
@@ -56,7 +56,7 @@ impl PageRows {
             let row = PageRow {
                 id: pg.id,
                 kind: pg.kind,
-                name: if by_structure { pg.name.clone() } else { structure::page_full_name(pg) },
+                name: if by_structure { pg.name.clone() } else { prj.page_full_name(pg) },
                 description: pg.description.clone(),
             };
             let (list, page) = match ((0..at).rev().find(same), (at..prj.pages.len()).find(same)) {

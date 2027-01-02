@@ -68,6 +68,26 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   placer » avec leurs dimensions réelles issues des données d'articles (contacteur +
   bloc auxiliaire s'additionnent en profondeur, les borniers sont aussi longs que
   leurs bornes et leurs réserves) et accrochés sur les rails ; rotation, suppression.
+- Plusieurs appareils en une fois : Ctrl+clic ou Maj+clic les choisit dans la liste, *Placer
+  … appareils en rangée* prend tous ceux qu'elle montre (le filtre la réduit). Un clic pose
+  le premier et chaque autre à côté du précédent : dans la direction et avec l'*Écart*
+  réglés au-dessus de la vue (`R` tourne la direction), au-delà de ce qui gêne. Une rangée
+  suit le rail où se trouve le premier et finit avec lui ; à côté d'un rail elle finit avec
+  la face, et en travers de son rail elle n'a qu'un appareil. Ceux qui ne trouvent pas de
+  place restent à placer au clic suivant. Dans une salle, les appareils se placent un par un.
+  Commande : `place_devices_in_row`.
+- Les *Options de placement* au-dessus de la vue disent comment un appareil, une rangée, un accessoire,
+  un rail, une goulotte ou un jeu de barres est placé dans une armoire, et l'aperçu montre ce que fait
+  le clic. *Point d'accroche* : le point qui pend au pointeur, pour une rangée celui de son premier
+  appareil. *Décalage* : à quelle distance du point cliqué il va. *Centré* : au milieu de l'espace
+  libre, entre ses voisins, sinon sur son rail ou sa face : un appareil le long de son rail, une rangée
+  entière, un rail ou une goulotte le long de sa longueur. Ce qui ne tient pas entre eux va comme sans
+  l'option. *Nombre* (accessoires, rails, goulottes, barres) le répète dans une direction avec un écart,
+  autant de fois qu'il y a de place. *Longueur* (rails, goulottes, barres) prend celle de l'espace libre
+  ou celle du rail ou de la goulotte la plus proche de même direction : les deux extrémités de celui
+  d'à côté, la longueur de celui en ligne. Les options restent réglées jusqu'à *Réinitialiser*. Les
+  commandes `place_cabinet_device`, `place_devices_in_row`, `place_accessory` et `place_profile`
+  prennent les mêmes options.
 - **Point d'accroche et point de montage.** Un élément glissé seul ou placé est tenu par l'un
   de ses points, le *point d'accroche* (rouge) : les bords et le milieu du clip de rail d'un
   appareil, les coins, les milieux des bords et le milieu de son dos, ou les perçages et les points d'accroche de son
@@ -452,6 +472,16 @@ par armoire et par face en DXF ou DWG (contour, un calque par diamètre de trou,
 découpes, celles qui sont tournées ou arrondies par leur contour) ou CSV (avec la
 rotation et le rayon d'angle de chaque découpe).
 
+Un article sans trous de fixation, ou sans découpe pour la porte, est percé par
+supposition : deux trous dans des coins opposés, une découpe selon son contour (Ø 22,5 mm
+pour les appareils de commande et de signalisation). Le contrôle *Données de perçage*
+nomme ces éléments, et `machining_plan` et `cnc_program` les listent (`assumed`).
+*Usinage* dans les propriétés d'un élément, désactivé (`set_panel_item machining=false`),
+omet ses trous et découpes du plan de perçage et des programmes, pour ce qui est fait à la
+main ou déjà présent (`left_out` liste l'élément). Ses vis restent dans la nomenclature,
+le plan d'implantation montre toujours ses trous et découpes, et les contrôles comptent
+toujours leurs distances.
+
 Un rail de montage est toujours vissé ou riveté (*Fixation* dans ses propriétés : trou
 taraudé, trou de passage avec écrou, écrou à sertir, rivet aveugle ou goujon soudé ;
 `set_panel_item fastening=rivet`) : ses points de fixation se trouvent dans les trous
@@ -590,6 +620,15 @@ chiffres, `-` et `_`, et il doit distinguer les armoires et les tôles. Si deux 
 avaient quand même le même nom, ou si Windows le réserve, une somme de contrôle est ajoutée et le plan
 le dit. Un numéro change quand une armoire ou une tôle est ajoutée ou supprimée avant lui. Un programme
 Heidenhain porte le même nom à l'intérieur, et un modèle l'a comme `{program}`.
+
+*Espace de montage › Usinage* ouvre l'usinage d'une armoire : chaque face usinée, chaque plan de montage
+et les barres de cuivre avec leur machine, leurs opérations, leur temps et leur programme CNC, et sous
+le tableau ce qui n'est pas fait comme dessiné, avec la raison. La machine d'une face se choisit dans le
+tableau. *Stratégie d'usinage* a les réglages de `machining_strategy`, *Machines et outils* les machines
+avec leurs outils, leurs exceptions, leur format de programme et leurs noms ; une machine modifiée est
+enregistrée avec *Appliquer*, en une seule étape d'annulation. L'icône d'une ligne enregistre son
+programme, *Enregistrer les programmes…* tous dans un fichier ZIP (l'export `cnc_programs`), et
+*Transmettre comme ordre* les enregistre comme ordre de fabrication.
 
 ## Câblage virtuel et taux de remplissage des goulottes
 

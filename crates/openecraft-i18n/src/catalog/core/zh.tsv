@@ -2,6 +2,7 @@
 (any)	（任意）
 (missing main function)	(缺失主功能)
 (no part)	（无部件）
+- - closes a loop, not to scale	- - 闭合回路，不按比例
 // branch not to scale	// 分支未按比例
 1 · First circuit: push buttons and lamps	1 · 第一个电路：按钮和指示灯
 10 · Pump room	10 · 泵房
@@ -23,14 +24,17 @@
 8 · Control cabinets in a line-up	8 · 并柜排列的控制柜
 9 · Electrical room	9 · 电气室
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	PDF/A 文档既不允许密码也不允许只读输出
 A blind is lowered by 0 to 1 of its window	遮阳帘降下其窗户的 0 到 1
 A checkpoint needs a name	检查点需要名称
 A column of a view has only a header, a format and a width	视图的列只有标题、格式和宽度
 A corner of the region is no finite number	区域的一个角点不是有限数
 A corner of the region lies more than {} mm from the origin	区域的一个角点距原点超过 {} mm
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	采光系数介于 0 和 100 % 之间；0 采用用途的值
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	设备或附件用螺钉固定在板上，但其部件没有给出安装孔，或者设备在门上而其部件没有给出开孔。此时钻孔图和机器程序假定对角的两个孔，或按其外形的开孔（控制和信号设备为 Ø 22.5 mm），这可能不合适。解决方法：按制造商图纸输入部件的安装孔或开孔，或者关闭该项目的加工并手工制作。
 A device tag must not be empty	设备标识不能为空
 A fabric lets 0 to 1 of the light through, and its openings are at most that	织物透过 0 到 1 的光，其开孔至多为该值
+A harness goes with the source harness, an enclosure with the source panel	线束与来源 harness 一起使用，机柜与来源 panel 一起使用
 A harness or a cable accessory shows a tag other than the name of its device	线束或电缆附件显示的标识符与其设备名称不同
 A let line is a variable, not an element	let 行是变量，不是元素
 A letter code has the letters A to Z only: {}	字母代码只能包含字母 A 到 Z：{}
@@ -112,6 +116,7 @@ Align right	右对齐
 Align top	顶端对齐
 All aspects (with product)	所有方面（含产品）
 All devices of page {} are in the schematic already	页 {} 的所有设备都已在原理图中
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	即使链接的文件未收集到项目中：将其省略（默认：拒绝导出）
 American wire gauge	美国线规 (AWG)
 Ammeter	电流表
 Ammeter, reactive current	电流表，无功电流
@@ -123,6 +128,7 @@ An enclosure cannot be its own template	机柜不能作为自己的模板
 An enclosure or panel item shows a tag other than the name of its device	机柜或布局元件显示的标识符与其设备名称不同
 An escape route has at least two points	疏散路线至少有两个点
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	疏散路线宽 {} 至 {} mm；更宽的是开放区域或多条路线
+An export profile cannot keep a password: everyone who opens the project could read it	导出配置文件不能保存密码：任何打开项目的人都可以读到它
 An observer has to stand in the floor plan of {}	观察者必须位于 {} 的平面图内
 An option cannot hide all pages	选项不能隐藏所有页
 An outline has 3 to {} corners, not {}	轮廓有 3 到 {} 个角，而不是 {} 个
@@ -141,6 +147,7 @@ Approvals	认证
 Approved by	批准人
 Areas filled with a colour of their own are filled in the colour of their line.	以自身颜色填充的区域将以其线条颜色填充。
 Arms {} and {}	分支{}和{}
+As drawn	按绘制长度
 Asset number	资产编号
 Assumed	假定
 Author of the last revision	最新修订的作者
@@ -189,6 +196,7 @@ Bonding conductor {} refers to the unknown bonding point {}	等电位联结导�
 Bonding conductor {} – {} has no cross-section	等电位联结导体 {} – {} 没有截面积
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	等电位联结导体 {} – {} 为 {} mm²，至少需要 {} mm²
 Bonding {}	等电位联结 {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	书签按页面树（structure，默认）或按页面类型分组（page_type）
 Both ends	两端
 Bounce time	弹跳时间
 Brake (electromagnetic)	制动器（电磁）
@@ -287,6 +295,7 @@ Changeover switch, cam operated	转换开关，凸轮操作
 Changeover switch, cam profile operated	转换开关，曲线凸轮操作
 Changeover switch, manually operated	转换开关，手动操作
 Changeover switch, roller operated	转换开关，滚轮操作
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	列表的字符集：utf-8（默认）、utf-8-bom（带 BOM）或 windows-1252；其中没有的字符会报错
 Check schemes	检查方案
 Check valve	止回阀
 Checked	已检查
@@ -519,6 +528,7 @@ Device tag {} must not contain blanks or the separators ; | , :	设备标识 {} 
 Device tag {} must not contain the reserved character {}	设备标识 {} 不得包含保留字符 {}
 Device tag {} must start with -, =, + or #	设备标识 {} 必须以 -、=、+ 或 # 开头
 Device {} does not exist	设备 {} 不存在
+Device {} is not on the pages to copy	设备 {} 不在要复制的页上
 Devices and connection points	设备和连接点
 Devices by structure	按结构列出设备
 Devices by type	按类型列出设备
@@ -576,11 +586,13 @@ Door leaf {} (front view)	门扇 {}（正视图）
 Double socket outlet with PE	带 PE 的双联插座
 Downstream	下级
 Downward shift of the connection point designations	连接点标识向下偏移
+Downwards	向下
 Drag chain	拖链
 Drawing number	图号
 Drill	钻头
 Drilling	钻孔
 Drilling and milling centre	钻铣加工中心
+Drilling data	钻孔数据
 Drive type	传动方式
 Driven by	驱动设备
 Driven machine	被驱动机器
@@ -641,6 +653,7 @@ Enclosure body	柜体
 Enclosure climate	机柜温控
 Enclosure light	机柜照明灯
 Enclosure not found - choose another one in the page properties	未找到机柜 - 请在页属性中选择其他机柜
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	列出其单根导线的机柜，例如 +CAB1（默认：全部）
 Enclosures and panel items bound to the device of their tag	机柜和布局元件已关联到其标识符对应的设备
 Encoder	编码器
 End bracket	终端固定件
@@ -677,9 +690,11 @@ Escape route {}: {} m of it lie outside the rooms of its level or in furniture a
 Estimated	估算
 Every page and all data of the project	项目的所有页和所有数据
 Every page but the report pages; the report blocks stay to generate them again	除报表页之外的所有页；保留报表块以便重新生成报表页
+Every wire of the list was exported already and has not changed since	列表中的每根导线都已导出，此后没有更改
 Excel workbook	Excel 工作簿
 Exhaust {} open to the atmosphere (no silencer)	排气口 {} 向大气开放（无消声器）
 Explosion protection marking	防爆标志
+Exported wires that were deleted or changed (CSV)	已删除或更改的已导出导线 (CSV)
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	导出含物料主数据的物料清单；导入 ERP 编号、价格、库存和交货期
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	导出用于 PCB 设计的设备和点对点连接；导入元器件的部件分配和描述
 Exports the engineering BOM (locations, devices, parts); imports item IDs, revisions and lifecycle states	导出工程物料清单（位置、设备、部件）；导入物料 ID、修订和生命周期状态
@@ -693,6 +708,7 @@ Fail-safe	故障安全
 Fan 1-phase	单相风扇
 Fan 3-phase	三相风扇
 Fan 3-phase, 6 terminals	三相风扇，6 个接线端
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	快速网页显示：无需先加载整个文件，即可显示网页服务器上 PDF 的页面
 Feeder 1	馈线 1
 Feeder 2	馈线 2
 Ferrule from	起点端冷压端子
@@ -1073,6 +1089,7 @@ Limit switch NO (NFPA)	限位开关 常开触点 (NFPA)
 Line reactor	进线电抗器
 Linear motor 3-phase	三相直线电机
 Lines of the type {} are drawn dashed.	类型为 {} 的线条绘制为虚线。
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	未收集到项目中的链接文件：{}。请先收集它们，或在不包含它们的情况下导出 (skip_missing)
 List of values	值列表
 Lists of devices outside the pages bound to the device of their tag	页面之外的设备列表已关联到其标识符对应的设备
 Literal braces	大括号（原义）
@@ -1109,6 +1126,7 @@ Macro {} has version {} and version {} (page {})	宏 {} 有版本 {} 和版本 {
 Macro {}: the macro changed since this box was placed. Update the box first	宏 {}：放置此边框后宏已更改。请先更新边框
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	宏 {}：项目中已没有放置此宏框时所用的宏。请先更新该宏框
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	宏 {}：项目中已没有放置此宏框时所用的宏。更新该宏框会改为绘制标准 {} 中的宏
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	宏 {}：更新方案只选取它的部分边框，而项目对每个名称只保留一个宏。请更新它的所有边框
 Macros {} and {} have the same item number {}	宏 {} 和 {} 的条目编号相同：{}
 Magnetic sensor	磁性传感器
 Magnetic trip current	电磁脱扣电流
@@ -1272,6 +1290,7 @@ NO contact, on-delay KT (GOST)	常开触点，通电延时 KT (GOST)
 NO contact, on-delay TLR (JIS)	常开触点，通电延时 TLR (JIS)
 NO contact, timed closing (NFPA)	常开触点，延时闭合 (NFPA)
 Nailboard {}	钉板图 {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	每个文件的名称，使用标题栏的占位符，文件夹之间用 /，例如 {page.function}/{page.name} {page.description}；{prop:…} 用于页面或项目的任何属性（默认：完整页名）
 Name written as creator and editor	作为创建者和编辑者写入的名称
 Names building level {}, which the files do not have	引用了文件中不存在的楼层 {}
 Names enclosure {}, which the files do not have	引用了文件中不存在的机柜 {}
@@ -1293,7 +1312,6 @@ No connection between {} and {}	{} 和 {} 之间没有连接
 No devices to add to the single-line diagram	没有要添加到单线图的设备
 No document embedded - choose a file in the page properties	未嵌入文档 - 请在页属性中选择文件
 No enclosure has a hole or a cutout	没有机柜有孔或开孔
-No enclosure in the panel layout yet.	面板布局中还没有机柜。
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	电缆可穿出的面上没有空位安装电缆密封接头：请留出空间或添加电缆入口法兰
 No furniture and no task area {}	没有家具和任务区 {}
 No identifying letter for the device tag.	设备标识符没有标识字母。
@@ -1308,6 +1326,7 @@ No luminaires	无灯具
 No option content is kept without a page under the id {}	id {} 下没有不带页而保留的选项内容
 No option {}	选项 {} 不存在
 No page or page item with id {}	不存在 ID 为 {} 的页或页元素
+No part of a device has this ID: it was removed since the export, or the file is of another project	没有设备的部件具有此 ID：它在导出后已被删除，或者文件属于另一个项目
 No pin {} on plug {}	插头 {1} 上不存在引脚 {0}
 No plugs	没有插头
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	文件中没有任何属性与项目的属性同名：请定义一个同名属性，或用 map 分配
@@ -1317,6 +1336,7 @@ No revision style with the ID {}	没有 ID 为 {} 的修订样式
 No revision style {}	没有修订样式 {}
 No room has luminaires or asks for light	没有房间含有灯具或要求光线
 No segment template named {}	没有名为 {} 的规划段模板
+No single wire is routed in the panel layout: place the devices and check the open wires	安装板布局中没有已布线的单根导线：请放置设备并检查未布线的导线
 No subproject {}	子项目 {} 不存在
 No such page or level	没有这样的页或楼层
 No such reference drawing on the page	页上没有这样的参考图纸
@@ -1325,6 +1345,7 @@ No symbol {} in the project	项目中没有符号 {}
 No template of the user is named {}	没有名为 {} 的用户模板
 No terminal {}	没有端子 {}
 No window {}	没有窗 {}
+No wire {} in the list	列表中没有导线 {}
 No wires at the pins of {}	{} 的引脚上没有导线
 Nominal discharge current	标称放电电流
 Non-return valve	单向阀
@@ -1349,6 +1370,7 @@ Not actuated	未动作
 Not an Excel workbook (.xlsx)	不是 Excel 工作簿 (.xlsx)
 Not connected	未连接
 Not found	未找到
+Not grouped	不分组
 Not in the single-line diagram	不在单线图中
 Not of the form the reader takes: {}	不是读取器接受的形式：{}
 Not reached	未达到
@@ -1388,6 +1410,8 @@ OK, Not OK or Not applicable	OK、不合格或不适用
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	对象只能复制到原理图页、概览页或图形页；页 {} 不属于其中任何一种
 Observer {}	观察者 {}
 Octagon	8边形
+Of the free space	按空闲空间
+Of the nearest rail or duct	按最近的导轨或线槽
 Office	办公室
 Ohm	欧姆
 Ohmmeter	欧姆表
@@ -1406,6 +1430,7 @@ Only another enclosure can be bayed there	那里只能并接另一个机柜
 Only devices are mounted on a rail	只有设备可以安装在导轨上
 Only revisions that are not released can be submitted	只能提交尚未发布的修订
 Only symbols of the symbol library can be scaled	只能缩放符号库中的符号
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	仅这些导线，用分号分隔，每根按其两端 (-S1:13|-K1:A1)、编号或 ID 指定；两端相同时，后面的编号指定一根导线 (-S1:13|-K1:A1|12)，#2 指定第二根（默认：来源的所有导线）
 Only {}	仅 {}
 Only {} of {} items were sent: {} cannot be written ({})	仅发送了 {} 个条目，共 {} 个：无法写入 {} ({})
 Open area	开放区域
@@ -1470,6 +1495,7 @@ PCT loop {}: devices not in the schematic yet: {}	PCT 回路 {}：设备尚未�
 PCT loops	PCT 回路
 PDF document	PDF 文档
 PDF document (bookmarks, linked cross references)	PDF 文档（书签、链接的交叉引用）
+PDF document with its linked documents (ZIP)	PDF 文档及其链接的文档 (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM 文档和元数据 (JSON)
 PE	PE
@@ -1512,7 +1538,7 @@ Pack upwards	向上靠紧
 Page / column (3.4.1)	页 / 列 (3.4.1)
 Page designation	页标识
 Page designation (=A1+CAB1&EFS)	页标识 (=A1+CAB1&EFS)
-Page name	页名
+Page list	页面列表
 Page number	页码
 Page numbers used more than once	重复使用的页码
 Page order	页顺序
@@ -1531,6 +1557,7 @@ Page {}: its enclosure no longer exists	页 {}：其机柜已不存在
 Page {}: mounting layout pages stay in the main project	页 {}：安装布局页保留在主项目中
 Page {}: pages of the panel layout and of buildings stay in their project	页 {}：安装板布局页和建筑页保留在其项目中
 Page {}: unknown symbol {}	页 {}：未知符号 {}
+Pages as PDF documents (ZIP)	页面作为 PDF 文档 (ZIP)
 Pages of subproject {} cannot be taken out again	子项目 {} 的页不能再次移出
 Panel 1	机柜 1
 Panel 2	机柜 2
@@ -1552,8 +1579,7 @@ Part accessories	部件附件
 Part description	部件描述
 Part differs	部件不同
 Part note	部件备注
-Part numbers	部件编号
-Part numbers that differ only in case	仅大小写不同的部件编号
+Part {} has no position number in the bill of materials	部件 {} 在物料清单中没有位置编号
 Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}（被 {} 使用）
 Partial	部分
 Partition {}	隔板 {}
@@ -1563,6 +1589,9 @@ Passing NO contact, both directions	瞬时常开触点，双向
 Passing NO contact, on actuation	瞬时常开触点，动作时
 Passing NO contact, on release	瞬时常开触点，释放时
 Passive components	无源元件
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	打开 PDF 前阅读器要求输入的密码，由英文键盘上的字母、数字和符号组成；文件使用 AES-256 加密（不能与 pdfa 同时使用）
+Per manufacturer	按制造商
+Per product group	按产品组
 Performance level (PL)	性能等级 (PL)
 Permitted (s)	允许时间 (s)
 Phase (L)	相线 (L)
@@ -1617,8 +1646,9 @@ Pollution degree	污染等级
 Port size	接口尺寸
 Port {} has more than {} cables	端口 {} 有超过 {} 根电缆
 Port {} is connected more than once	端口 {} 被多次连接
-Pos	位
 Position (mm)	位置 (mm)
+Position number {} of the bill of materials is given to several parts: {}	物料清单的位置编号 {} 分配给了多个部件: {}
+Position numbers of the bill of materials	物料清单的位置编号
 Position of the main function	主功能的位置
 Position switch NC	位置开关 常闭触点
 Position switch NC LS (JIS)	位置开关，常闭 LS (JIS)
@@ -1891,6 +1921,8 @@ Row without a key not taken: {}	未导入没有键的行: {}
 Row {} not found	未找到行 {}
 Row {}: no job	第 {} 行：无作业
 Row {}: unknown status {}	第 {} 行：未知状态 {}
+Row {}: {}	第 {} 行：{}
+Rows {} and {} have the same identifier {}	第 {} 行和第 {} 行的标识符相同：{}
 Rule check {}	规则检查 {}
 Rule checks	规则检查
 Rule set verification	规则集验证
@@ -1973,6 +2005,7 @@ Sensor	传感器
 Sensor and measurement	传感与测量
 Sensor, measuring transducer	传感器、测量变送器
 Sensors	传感器
+Separator of the fields: semicolon (default), comma or tab	字段分隔符：semicolon（分号，默认）、comma（逗号）或 tab
 Sequential (1, 2, 3 …)	连续（1、2、3 …）
 Serial number	序列号
 Service unit	气源处理单元
@@ -1982,6 +2015,8 @@ Setting range	设定范围
 Setting range of the motor protection switch	电机保护开关的设定范围
 Setting {} takes a single value, not a list or an object: its value is left out	设置 {} 只接受单个值，不接受列表或对象：其值不被读取
 Setting {} takes a whole number from {} to {}: {} is read as {}	设置 {} 接受 {} 到 {} 的整数：{} 读作 {}
+Several copper bars are named {}: use the id	多个铜排的名称为 {}：请使用 ID
+Several pages would have the same full name: {}. Rename or renumber them first	多个页的完整名称将相同：{}。请先重命名这些页或重新编号
 Sheath colour	护套颜色
 Sheath material	护套材料
 Shed roof	单坡屋顶
@@ -2136,7 +2171,6 @@ Suitable for drag chains	适用于拖链
 Sum	总和
 Sun {} h a year, {} h where it shines longest	全年日照 {} h，最长处 {} h
 Supplementary bonding	辅助等电位联结
-Supplementary field	附加字段
 Supplementary fields	附加字段
 Suppliers	供应商
 Supply and metering	供电与计量
@@ -2220,6 +2254,7 @@ Terminal, square (CH)	方形端子 (CH)
 Termination (from)	端接（起点）
 Termination (to)	端接（终点）
 Text file	文本文件
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	每页书签的文本，使用标题栏的占位符，例如 {sheet} {page.description}；{prop:…} 用于页面或项目的任何属性（默认：完整页名和描述）
 Text sizes are heights of the capitals (ISO 3098)	文本尺寸为大写字母高度 (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	附加放置的文本已丢弃, 因为其功能有其他文本: {}
 Texts of symbols that show a parameter of the placed symbol	显示所放置符号的参数的符号文本
@@ -2227,6 +2262,7 @@ The 3D macro {} comes from the standard {}: to change the project's own, remove 
 The DXF file contains nothing that can be imported	DXF 文件中没有可导入的内容
 The DXF file is incomplete: its end is missing	DXF 文件不完整: 缺少结尾
 The ID {} ({}) is used more than once	ID {}（{}）被多次使用
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF 可以阅读、打印和复制，但不能更改或添加注释；这是阅读器遵循的规则，不是锁（不能与 pdfa 同时使用）
 The PDF has no pages that can be read	PDF 中没有可读取的页
 The PLC has no input or output {}	PLC 没有输入或输出 {}
 The answer is OK, Not OK or Not applicable, not {}	答案应为 OK、不合格或不适用，而不是 {}
@@ -2238,6 +2274,7 @@ The archive was written by a newer version (archive version {})	该归档由更�
 The assembly manufacturer must be named (IEC 61439-1, 6.1)	必须指明成套设备制造商 (IEC 61439-1, 6.1)
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	并柜后的控制柜在其房间中：L 形平面图、内墙、门和窗、放置到位的并柜、墙上带插座的导轨、墙装应急灯以及顶部下方的电缆桥架。
 The cable of {} needs at least {} cores	{} 的电缆至少需要 {} 芯
+The cell holds a formula without a value: {}	单元格包含没有值的公式：{}
 The change would change what {} stands for in another element	此更改会改变 {} 在另一个元素中的含义
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	所选检查方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The codes set class by class for this project; a project template passes them on	为本项目逐类设定的代码；项目模板会将其传递下去
@@ -2260,8 +2297,10 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The embedded copy of the reference drawing is damaged	参考图纸的嵌入副本已损坏
 The embedded document {} is damaged	嵌入的文档 {} 已损坏
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Ø{} 的例外需要钻头（冲床上为圆形冲头）：T{} 不是
+The export lacks the linked file {}: it is not collected in the project	导出中缺少链接的文件 {}：它未收集到项目中
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	导出配置 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	观察者的眼睛至少距地面 300 mm，且位于天花板下方 {} mm 处
+The file has this ID more than once; the first row counts	文件中多次出现此 ID；以第一行为准
 The file holds no symbols: export the symbol library itself in EPLAN	文件中没有符号：请在 EPLAN 中导出符号库本身
 The file is damaged or not a project of Elektroplanung	文件已损坏或不是 Elektroplanung 项目
 The file is empty	文件为空
@@ -2318,6 +2357,8 @@ The middle of the task area has to lie in the floor plan of {}	任务区的中�
 The missing history of {} library items was added to the master library	已将 {} 个库条目缺少的历史添加到主库
 The mounting plate of {} does not fit into {}	{} 的安装板放不进 {}
 The next free id is already in use	下一个空闲 ID 已被占用
+The node {} does not lie between two segments	节点{}不在两个分段之间
+The node {} has connectors: its segments end there	节点{}有连接器：其分段在此结束
 The number of the simulation step is too large: {}	仿真步骤中的数值过大：{}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	为修订索引选择的编号方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	类型 {} 的编号方案来自标准 {}，在列表中位于 {} 之后
@@ -2340,12 +2381,14 @@ The pages were changed after the submission; submit the revision again	提交后
 The pairs the current passes through name connection point {}, which the definition does not have	电流通过的连接点对中有定义没有的连接点 {}
 The part numbers {} differ only in case	部件编号 {} 仅大小写不同
 The part {} belongs in {}	部件 {} 应位于 {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	PDF 的密码最多包含 127 个英文键盘上的字母、数字和符号
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	图纸中屏蔽的连接端与电缆的设置不同; 连接列表以图纸为准。解决方法: 在屏蔽连接的每一端放置电缆屏蔽符号, 或更改电缆屏蔽的端部设置。
 The plot boundary crosses itself	场地边界自相交
 The plot boundary encloses no area	场地边界未围成面积
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	场地边界不是多边形：它自相交或少于三个角点
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	图框 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	打印样式表来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The position numbers would go beyond {}: choose a smaller start or step	位置编号将超过 {}: 请选择较小的开始值或步长
 The program name is longer than {} characters	程序名称超过 {} 个字符
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	程序名称 {} 不像第一个程序的名称那样是数字：请将其结尾设置为数字 (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	程序名称 {} 已被占用、被保留或太长：程序名为 {}
@@ -2354,12 +2397,17 @@ The project does not have the macro {}: its macro library is needed to change th
 The project does not open: {}	项目无法打开：{}
 The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）
+The project has no ID yet, by which its wires are recognised: save it first	项目还没有用于识别其导线的 ID：请先保存
+The project has no copper bars	项目没有铜排
 The project has no device of this tag	项目中没有此标识的设备
+The project has no linked files collected in it	项目中没有已收集的链接文件
 The project has no panel layout	项目没有安装板布局
 The project has no report blocks	项目中没有报表块
+The project has several copper bars: name one	项目有多个铜排：请指定一个
 The project has several enclosures: name one	项目有多个机柜：请指定一个
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	该项目的文件格式为 {}，由较新版本的 OpenECraft 写入；此版本（{}）最多可打开文件格式 {}。请更新 OpenECraft 以打开它。
 The project is in the older file format {}: upgrade it first	该项目为较旧的文件格式 {}：请先升级
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	项目为物料清单保存位置编号，但有部件没有编号，或多个部件的编号相同，因此按位置指明部件的清单不明确。解决: 在物料清单窗格中为没有编号的部件编号，或在那里更改其中一个编号。
 The project name must not contain these characters: {}	项目名称不得包含以下字符：{}
 The project name must not end in a dot or a space	项目名称不得以点或空格结尾
 The project name must not start with a dot	项目名称不得以点开头
@@ -2384,10 +2432,15 @@ The revision is not approved	该修订未获批准
 The revision is not in review	该修订不在审阅中
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	所选修订样式已不在项目的任何标准中，不再适用：请选择其他样式或恢复其文件
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	并柜排列所在的房间及其泵：泵电机经柜顶的电缆密封接头供电，泵和储罐落地放置，球阀和压力表装在墙上，水回路的 DN25 管道沿墙面管道走线进行 3D 布线。
+The row has no ID	该行没有 ID
+The row has no quantity	该行没有数量
+The row is for the part {}, the project has {} there	该行对应部件 {}，而项目中该处为 {}
+The rows of the part have different position numbers: {}	该部件的各行具有不同的位置编号：{}
 The scale must be greater than 0	比例必须大于 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	段 [mill_lift] 必须在 {x} 和 {y} 之前的一行抬起刀具，并在其后的一行放下刀具
 The section [{}] needs the placeholders {}	段 [{}] 需要占位符 {}
 The section needs a name	分节需要名称
+The segment {} has no length to split there	分段{}在该处没有可拆分的长度
 The separator of join stays its first argument	join 的分隔符仍是其第一个参数
 The sides of the outline cross or touch each other	轮廓的边相交或接触
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	仿真在 {} s 时停在步骤 {}：电路和 PLC 程序的计算量过大。请缩短等待时间或加长 PLC 的周期
@@ -2401,10 +2454,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	模板没有任何段
 The template is longer than {} characters	模板超过 {} 个字符
 The template of {} has no section [{}]	{} 的模板没有段 [{}]
+The text to find must not be empty	要查找的文本不能为空
 The time of day is 0 to 24 hours	一天中的时间为 0 到 24 小时
 The time zone is -12 to 14 hours from UTC	时区为相对 UTC -12 到 14 小时
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	标题栏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The turn or the corner radius is not a number	旋转或圆角半径不是数字
+The update scheme needs a name	更新方案需要名称
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	更新方案 {} 来自标准 {}：要更改项目自身的方案，请将其从标准中删除，或将该标准从列表中移除
 The view {} has no input named {}	视图 {} 没有名为 {} 的输入
 The wall zone and the distance of the points cannot be negative	墙区和点距不能为负
 The weather file has {} of the 8760 hours of a year	气象文件有一年 8760 小时中的 {} 小时
@@ -2435,6 +2491,7 @@ This is no file of a CNC machine	这不是 CNC 机器的文件
 This is subproject {} of {}	这是 {1} 的子项目 {0}
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	此程序切除连接点：仍在板材中的工件会脱落。请先取出或固定工件
 This project is not a subproject	此项目不是子项目
+This quantity is counted by the program: change what it counts	此数量由程序计算：请更改被计算的内容
 Threads	螺纹
 Through hole	通孔
 Through hole with nut	带螺母的通孔
@@ -2466,6 +2523,8 @@ Timer relay coil, on-delay	时间继电器线圈，通电延时
 Title block {} comes from standard {}, further down the list than {}	标题栏 {} 来自标准 {}，在列表中位于 {} 之后
 Title blocks and report forms	标题栏和报表表单
 To order	待订购
+To the left	向左
+To the right	向右
 Tool number {} is used twice	刀具编号 {} 使用了两次
 Tool {} has no usable size	刀具 {} 没有可用的尺寸
 Total length (m)	总长度 (m)
@@ -2522,6 +2581,7 @@ Two connection symbols on page {} lie on the same point	第 {} 页上有两个�
 Two devices of this run would get the tag {}	此次编号中有两个设备会得到标识符 {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	两个相邻的编号无法区分：请为其中一个指定宽度，如 {number:3}
 Two pages would get the same name	两页将得到相同的名称
+Two pages would have the same full name: {}. Rename or renumber them first	两个页会有相同的全名：{}。请先重命名或重新编号
 Two points of an escape route lie on each other	疏散路线的两个点重合
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	两个程序会得到相同的名称：需要 {enclosure} 或 {enclosure_number}，以及 {sheet} 或 {number}
 Two-way switch (installation)	双控开关（建筑安装）
@@ -2540,25 +2600,34 @@ Unexpected {}	意外的 {}
 Unit of measurement	计量单位
 Unit price	单价
 Unknown cable {}	未知电缆 {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	未知字符集 {}，请使用 utf-8、utf-8-bom 或 windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	未知的复制范围 {}：请指定 full、without_reports、header 或 interactive
 Unknown function {}	未知功能 {}
 Unknown function {} in the formula	公式中有未知运算 {}
-Unknown handle: {}	未知的固定点：{}
 Unknown job {}	未知作业 {}
 Unknown kind of furniture: {}	未知的家具类型：{}
 Unknown letter-code class: {}	未知的字母代码类别：{}
 Unknown mounting point: {}	未知的安装点：{}
 Unknown object: {}	未知对象：{}
+Unknown order of the bookmarks: {}	未知的书签排列：{}
+Unknown page aspect: {}	未知的页方面：{}
+Unknown placeholder {} in the file name	文件名中有未知的占位符 {}
+Unknown placeholder {} in the text of the bookmarks	书签文本中有未知的占位符 {}
 Unknown revision	未知修订
+Unknown scope {}, use all or new	未知范围 {}，请使用 all 或 new
+Unknown separator {}, use semicolon, comma or tab	未知分隔符 {}，请使用 semicolon、comma 或 tab
 Unknown settings level: {}	未知的设置级别：{}
+Unknown source {}, use panel, harness or all	未知来源 {}，请使用 panel、harness 或 all
 Unknown symbol '{}'	未知符号“{}”
 Unknown tool {}	未知刀具 {}
 Unknown type {}	未知类型 {}
 Unknown use of a room: {}	未知的房间用途：{}
 Unknown variable {}	未知变量 {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	未知缩放 {}：keep、page 或 10 至 1600 的百分比
 Unused connection points	未使用的连接点
 Upper limit of the setting range	设定范围上限
 Upstream	上级
+Upwards	向上
 User defined	用户定义
 User symbols	用户符号
 Utilisation (%)	利用率 (%)
@@ -2616,18 +2685,22 @@ Wattmeter and varmeter, recording	有功和无功功率记录仪
 Wattmeter, recording	功率记录仪
 Wavemeter	波长计
 Wearing part	易损件
+Weight (kg)	重量 (kg)
 Weld stud	焊接螺柱
 Weld studs	焊接螺柱
 Wetted material	接液材料
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	指向页面某处的链接显示的内容：keep（查看器的缩放，默认）、page（整页）或图纸尺寸的百分比，例如 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	窗玻璃上污垢留下的日光大于 0 且至多为 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	平面图页在房间旁边绘制的内容，例如图例和说明
 Where {} wires that end on a reference continue: no reference of the other sheet points back	{} 根在引用处结束的导线在哪里继续：另一页没有指回的引用
 Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	文件的哪个属性填入项目的哪个属性：Set.Name=属性键，以分号分隔（默认：项目中定义的同名属性）
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	另一页上哪个引用接续导线：{} 对引用已按顺序连接
+Which wires: all (default) or new, those no machine got yet or got otherwise (mark_wires_exported)	哪些导线：all（全部，默认）或 new，即尚未交给任何机器或交给时不同的导线 (mark_wires_exported)
 Who approved the last revision (review); {rev.2.approved_by}: the one before	最新修订的批准者（审阅）；{rev.2.approved_by}：再前一次
 Whole drawing	整个图纸
 Width (mm)	宽度 (mm)
 Winding connection	绕组接法
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 没有字符 {} ({})：请以 UTF-8 保存列表或更改文本
 Wire assigned to unknown cable {}	导线分配给了未知电缆 {}
 Wire colour GNYE is reserved for protective conductors ({})	导线颜色 GNYE 专用于保护导体（{}）
 Wire colours and cross-sections	导线颜色和截面积
@@ -2643,6 +2716,7 @@ Wire refers to unknown connection class {}	连接引用了未知的连接类别 
 Wire {} – {} changed after it was wired	导线 {} – {} 在接线后已更改
 Wire {} – {} changed after one end of it was connected	导线 {} – {} 在一端连接后已更改
 Wires at connection points	连接点处的导线
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	列表中的导线：harness、panel（安装板布局的单根导线）或 all（默认：harness，没有线束的项目为 panel）
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	导线、电缆符号、连接定义、电缆定义、总线连接和现场电缆已关联到其标识符对应的电缆
 Wires, cables and tubes	导线、电缆和管子
 Wiring machine	导线加工机
@@ -2654,6 +2728,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	柜列中间，落地式
 Within a suite, wall mounted	柜列中间，壁挂式
 Within a suite, wall mounted, roof covered	柜列中间，壁挂式，顶部遮盖
+Without a node: {}	无节点：{}
 Word document	Word 文档
 Working line	工作管路
 Workshop, fine work	车间，精细工作
@@ -2803,6 +2878,7 @@ yellow	黄色
 {} (the files as they were: {})	{}(原来的文件:{})
 {} (unused)	{}（未使用）
 {} ({}) is not connected to the equipotential bonding	{} ({}) 未连接到等电位联结
+{} and {}	{} 和 {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} 和 {} 都是端子排、插头或 PLC 卡，不能合并
 {} and {} are not selective	{} 和 {} 不具有选择性
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} 和 {} 在检验和测试报告中都有结果；请先删除其中一个的结果
@@ -2835,6 +2911,7 @@ yellow	黄色
 {} has an unknown placeholder. Known are: {}	{} 含有未知的占位符。已知的有：{}
 {} has neither a light distribution nor a luminous flux	{} 既没有配光也没有光通量
 {} has no MTTFd, B10d, PL or PFHd	{} 没有 MTTFd、B10d、PL 或 PFHd
+{} has no copper bars	{} 没有铜排
 {} has no door or window {}	{0} 没有门或窗 {1}
 {} has no input or output {}	{} 没有输入或输出 {}
 {} has no input {}	{} 没有输入 {}
@@ -3035,6 +3112,7 @@ yellow	黄色
 {}: mounting planes {} and {} run into each other	{}：安装平面 {} 与 {} 相互穿过
 {}: mounting problem {}: {}	{}：安装问题 {}：{}
 {}: no consumption data for {}	{}：没有 {} 的消耗数据
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}：无钻孔数据，{} 上的孔或开孔为假定值：{}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}：跳线 {} 没有跳线部件（端子部件的技术数据 Jumper）
 {}: no light	{}：无光
 {}: no part assigned	{}：未分配部件

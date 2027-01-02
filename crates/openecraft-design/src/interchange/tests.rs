@@ -341,3 +341,27 @@ fn an_imported_part_of_a_plug_is_its_housing_and_not_its_contact() {
     apply(&mut prj, &p);
     assert_eq!(prj.devices["-X10"].parts.iter().map(|r| (r.number.as_str(), r.pins.len())).collect::<Vec<_>>(), [("T.HOUSING", 0), ("T.PIN", 1)]);
 }
+
+#[test]
+fn an_export_profile_keeps_no_password() {
+    let mut prj = Project::default();
+    let mut profile = ExportProfile { name: "Customer".into(), exporter: "pdf".into(), ..Default::default() };
+    profile.options.insert("password".into(), " ".into());
+    assert!(put_profile(&mut prj, profile.clone()).is_ok(), "an empty one is dropped");
+    profile.options.insert("password".into(), "secret".into());
+    assert!(put_profile(&mut prj, profile).is_err());
+    assert!(prj.integration.export_profiles[0].options.is_empty());
+}
+
+#[test]
+fn an_export_profile_keeps_the_empty_options_that_say_something() {
+    let mut prj = Project::default();
+    let options = [("style", ""), ("since", " "), ("page", ""), ("scale", "")].map(|(k, v)| (k.to_string(), v.to_string())).into();
+    put_profile(&mut prj, ExportProfile { name: "All".into(), exporter: "dxf".into(), options, ..Default::default() }).unwrap();
+    let p = &prj.integration.export_profiles[0];
+    assert_eq!(p.options.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect::<Vec<_>>(), [("page", ""), ("since", ""), ("style", "")]);
+    let params = ["page", "since", "style"].map(|n| openecraft_base::params::optional(n, openecraft_base::params::Kind::Str, ""));
+    let args = profile_args(p, &params).unwrap();
+    assert!(!args.contains_key("page"), "all pages: {args:?}");
+    assert_eq!((args["style"].as_str(), args["since"].as_str()), (Some(""), Some("")));
+}

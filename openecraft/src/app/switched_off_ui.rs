@@ -7,7 +7,7 @@ impl App {
     /// Shows the switched-off page `id` in a window; the page worked in stays.
     pub(super) fn open_switched_off_page(&mut self, id: u64) {
         let prj = &self.session.prj;
-        self.switched_off_ui.page = OffPage::open(prj, prj.generation(), id, &self.editor);
+        self.switched_off_ui.page = OffPage::open(prj, prj.generation(), id, &self.editor).map(Box::new);
     }
 
     pub(super) fn switched_off_windows(&mut self, ctx: &egui::Context) {
@@ -47,7 +47,7 @@ impl App {
             return;
         }
         let Some((option, by_hand)) = self.option_off(view.id) else { return };
-        let name = openecraft_core::structure::page_full_name(view.page());
+        let name = self.session.prj.page_full_name(view.page());
         let (window, esc) = self.dialogs.window(ctx, tr_fmt!("Page {}", name), "switched_off_page", None);
         let (mut open, mut on) = (!esc, false);
         window.open(&mut open).default_size([840.0, 620.0]).show(ctx, |ui| {

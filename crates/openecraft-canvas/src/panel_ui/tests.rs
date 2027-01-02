@@ -1546,13 +1546,14 @@ pub(super) fn clipping_in_3d_of(prj: &Project, an: &Analysis, only: Option<usize
         let label = |t: &routing_ui::RouteRef| match t {
             routing_ui::RouteRef::Wire(wi) => format!("wire {} - {}", an.wiring[*wi].from, an.wiring[*wi].to),
             routing_ui::RouteRef::Item(key) => key.clone(),
+            routing_ui::RouteRef::Segment((tag, name)) => format!("{tag}:{name}"),
             routing_ui::RouteRef::None => "?".into(),
         };
         let ends_of = |t: &routing_ui::RouteRef| -> Vec<u64> {
             match t {
                 routing_ui::RouteRef::Wire(wi) => vec![an.wiring[*wi].items.0, an.wiring[*wi].items.1],
                 routing_ui::RouteRef::Item(key) => an.routing.item(key).map(|i| i.ends.iter().filter_map(|e| e.item).collect()).unwrap_or_default(),
-                routing_ui::RouteRef::None => Vec::new(),
+                routing_ui::RouteRef::Segment(_) | routing_ui::RouteRef::None => Vec::new(),
             }
         };
         // The tubes: way, radius, name, the items at the ends.
@@ -1896,7 +1897,7 @@ fn tight_in_3d(prj: &Project) -> (usize, Vec<String>) {
                     Some(it) if (2.0 * half - it.diameter).abs() < 0.01 => (it.radii.iter().copied().fold(0.0, f32::max), key.clone()),
                     _ => continue,
                 },
-                routing_ui::RouteRef::None => continue,
+                routing_ui::RouteRef::Segment(_) | routing_ui::RouteRef::None => continue,
             };
             all += 1;
             if let Some((at, r)) = bundles::tight_bends(points, radius).first() {
@@ -2309,7 +2310,7 @@ fn bent_terminations(prj: &Project) -> (usize, Vec<(f32, String)>) {
                     let name = match target {
                         routing_ui::RouteRef::Wire(wi) => format!("{} - {}", an.wiring[*wi].from, an.wiring[*wi].to),
                         routing_ui::RouteRef::Item(key) => key.clone(),
-                        routing_ui::RouteRef::None => String::new(),
+                        routing_ui::RouteRef::Segment(_) | routing_ui::RouteRef::None => String::new(),
                     };
                     bent.push((worst, format!("{name} end {k}: {worst:.2} mm off within {length} mm")));
                 }
@@ -2764,6 +2765,10 @@ fn points_move_on_the_face_they_are_seen_on() {
     let segments = [((), [0.0, 0.0, 0.0], [100.0, 0.0, 50.0])].into_iter();
     let (at, d) = routing_ui::nearest_on(segments, |_, v| Some(p(v[0], v[1])), p(40.0, 3.0)).unwrap();
     assert!(vec3::dist(at, [40.0, 0.0, 20.0]) < 1e-3 && (d - 3.0).abs() < 1e-3, "{at:?} {d}");
+    // In perspective the middle of the picture of a stretch into the depth is nearer to the eye than its middle.
+    let deep = [((), [0.0, 0.0, 100.0], [100.0, 0.0, 300.0])].into_iter();
+    let (at, _) = routing_ui::nearest_on(deep, |_, v| Some(p(600.0 * v[0] / v[2], 0.0)), p(100.0, 0.0)).unwrap();
+    assert!(vec3::dist(at, [25.0, 0.0, 150.0]) < 1e-2, "{at:?}");
 }
 
 #[test]
@@ -4343,7 +4348,7 @@ fn solid_and_glass(ui: &mut PanelUi, prj: &Project, an: &Analysis) -> [BTreeSet<
     let (eye, right, up, fwd) = default_cam(prj, &shown).basis();
     let rect = Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0));
     let camera = gpu3d::Camera { eye, right, up, fwd, f: rect.height() * 1.3 };
-    let prims = view3d::project(&scene, &[], &ui.highlight_3d(an, &shown), &camera, rect, 1.0, false);
+    let prims = view3d::project(&scene, &[], &ui.highlight_3d(prj, an, &shown), &camera, rect, 1.0, false);
     let items = |solid: bool| {
         let of = |prim: &view3d::Prim| match prim {
             view3d::Prim::Face { item: Some((_, id)), color, .. } if (color.a() == 255) == solid => Some(*id),

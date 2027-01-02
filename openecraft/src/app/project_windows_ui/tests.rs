@@ -70,6 +70,30 @@ fn panes_show_the_project_of_the_window_in_front() {
 }
 
 #[test]
+fn every_window_has_a_page_filter_of_its_own() {
+    let (mut app, _ctx) = app();
+    app.session.prj.test_edit().forms.view_defs.push(openecraft_core::forms::ViewDef { name: "some".into(), working_section: true, ..Default::default() });
+    let kept = |app: &mut App| {
+        let ctx = egui::Context::default();
+        for _ in 0..500 {
+            app.page_filter.follow(&app.session, &ctx);
+            if app.page_filter.kept().is_some() {
+                return true;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+        false
+    };
+    app.page_filter = page_filter_ui::PageFilter::new("some".into());
+    assert!(kept(&mut app));
+    let n = second(&mut app, "Second");
+    app.activate(n);
+    assert!(app.page_filter.kept().is_none(), "its pages are not those of the first project");
+    app.activate(MAIN);
+    assert!(app.page_filter.kept().is_some());
+}
+
+#[test]
 fn closing_a_window_closes_its_project_unless_it_has_unsaved_changes() {
     let (mut app, ctx) = app();
     let a = second(&mut app, "A");
@@ -809,6 +833,25 @@ fn a_translation_run_stays_with_its_project() {
     app.languages_ui.run = Some(run(&app));
     app.replace_project(Project::new_default(), None);
     assert!(app.languages_ui.run.is_none(), "another project took its place");
+}
+
+/// The machine being edited in the Machining pane is not stored in the project of another window.
+#[test]
+fn a_machine_being_edited_stays_with_its_project() {
+    let (mut app, _ctx) = app();
+    let n = second(&mut app, "Second");
+    app.activate(MAIN);
+    let machine = openecraft_core::manufacturing::machines::get(&app.session.prj, "drill_mill_iso").unwrap();
+    let draft = crate::app::machining_ui::Draft { machine, from: None };
+    app.machining_ui.draft = Some(draft.clone());
+    app.machining_ui.open = true;
+    app.activate(n);
+    assert!(app.machining_ui.draft.is_none(), "not shown over the other project");
+    assert!(app.machining_ui.open, "the pane asked for still opens");
+    app.activate(MAIN);
+    assert_eq!(app.machining_ui.draft, Some(draft));
+    app.replace_project(Project::new_default(), None);
+    assert!(app.machining_ui.draft.is_none(), "another project took its place");
 }
 
 #[test]

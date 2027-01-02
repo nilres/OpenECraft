@@ -13,6 +13,11 @@ assignments follow renamed devices, missing connections are reported by the chec
 harness's field length) and end treatment, the harness window shows the connectors with
 their pin assignment and the bundle diameter.
 
+The *Harness navigator* (*Connections › Harness navigator*) lists the harnesses with their connectors, wires,
+protections, fixings and parts. A click on a row selects it on its page and in the panel layout; the wire or the
+connector selected on the page is marked in the list. *Edit harness* in the context menu of a harness opens its
+window. The rows are those of the view `harness_items`, which can be copied into the project and changed.
+
 ## 3D harness geometry
 
 Nodes and segments with centre curves derived from the 3D routes of the panel layout
@@ -22,6 +27,20 @@ through the segments, each segment has its bundle diameter; tape, tubes, corruga
 tubes, sleeves and heat shrink on (parts of) segments, clips, cable ties, grommets and
 brackets at locations; the check reports broken topologies and too small bend radii;
 export of the bundle in 3D (glTF, JT, SolidCraft).
+
+The 3D view of the panel layout shows the bundles of the harnesses with a stored topology:
+their segments as thick as their bundle, with the protections and fixings on them. A
+click on a segment shows its length, its diameter, what is on it and its wires; a wire
+chosen marks the segments it runs through. *Show › Hide harnesses* leaves the bundles out.
+
+The segment chosen shows handles: a node or a point of its curve is dragged, also onto the
+mounting points of a plate or an item; a node on a device goes with the device. The
+context menu splits the segment at the pointer, joins two at a node, draws a new one
+from a node, adds a fixing or a protection, closes or deletes the segment and leads a wire
+through it or keeps it out (a routing rule).
+
+In a harness laid out in an enclosure a cable runs in the bundle as a whole: it counts
+with its own outer diameter, its cores have one length, and the exports name its shield.
 
 ## Material
 
@@ -53,6 +72,34 @@ Wire Terminal (`wire_rittal`, CSV); the plugin
 *Harnesses* edits topology, protections, fixings, end treatment and further parts from
 the command line and MCP.
 
+The single wires of a cabinet reach these four lists too: `source` chooses `harness`,
+`panel` (the wires routed in the panel layout that belong to no harness and are no cable
+core) or `all`, `enclosure` one cabinet. Without them the lists hold the harnesses, and the
+panel wires in a project without any. A wire that runs on into another cabinet is in the
+list of the one it starts in, so that it is cut once. The lengths are those of the panel
+routing, stripping lengths and ferrules those of the wire ends; of a twin ferrule the list
+names the part once, at the first of its two wires that is in the list. Connections the panel
+layout could not route have no length and are not listed: check the open wires first.
+
+**Only what is new:** the project can keep which wires the machine got. *Save new wires…* in
+*Layout space › Machining* saves the wires that are new or changed since the last list and
+records them (parameter `scope=new` of the four lists, then `mark_wires_exported`). A wire
+counts as changed when its number, colour, cross-section, cut length, stripping lengths,
+terminals or seals differ, not when a device is renamed. `wire_removals` lists the exported
+wires that are of no use any more: `deleted`, `changed` (the state made before) and
+`not_routed` (still connected, but without a way or a length now). A single wire that became
+a cable core, or a core that became a single wire, is changed too; the list names the cable
+and core it was. A wire without a length waits until it has one, and a copy of the project
+starts without the record. *Taken out*
+(`forget_exported_wires`) clears the deleted and changed ones, `wire_export_status` counts
+them all. The production wire list (`wire_list`) always holds every wire.
+
+**Only the wires selected:** *Save selected wires…* in the same place saves the list of the
+wires selected on the page shown; parameter `wires` names them in the four lists. They are not
+recorded as exported. The general list also names the bundle of each wire, the direction it
+leaves its ends in and the ducts and routing paths it runs through, and takes another
+separator and character set (`separator`, `encoding`).
+
 ## Nailboard drawings
 
 Formboards to scale: the bundle as branches from a common node to the connectors, each
@@ -60,3 +107,10 @@ as long as the wire lengths require and as thick as its bundle, with nails, bran
 lengths and the pin table of every connector, on A3 at the smallest standard scale that
 fits (harness window › *Nailboard (SVG)…*, exporter `nailboard`, command
 `harness_nailboard`).
+
+A harness whose topology is stored is drawn with that topology: every segment in its set
+length and as thick as the wires through it, the branches where they leave the bundle, a
+nail at every node, protections and fixings at their place and listed with their parts
+below. Branches keep apart, so directions are those of the board and not of the
+cabinet. A segment that closes a loop is a dashed line, one too short for the scale has
+a break mark. A large bundle gets a larger sheet, up to A0.

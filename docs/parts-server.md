@@ -562,3 +562,8 @@ ZIP…* saves a catalog as a ZIP archive of its parts folder, *Import ZIP…* im
 lists the parts that failed) and *Users*
 (administrators) the accounts and roles. *Logos* beside the language menu shows or hides
 the logos in the list of catalogs (remembered).
+
+*Check parts* checks all parts of the server as `check_parts --library true` of the
+[command line](command-line.md) does and lists what it finds; a click on a line opens the
+part. The parts found are marked in the tree as well, and the list follows each saved
+change while it is open. *Checks* switches single checks off (remembered).
