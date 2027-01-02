@@ -28,6 +28,17 @@ tubes, sleeves and heat shrink on (parts of) segments, clips, cable ties, gromme
 brackets at locations; the check reports broken topologies and too small bend radii;
 export of the bundle in 3D (glTF, JT, SolidCraft).
 
+The 3D view of the panel layout shows the bundles of the harnesses with a stored topology:
+their segments as thick as their bundle, with the protections and fixings on them. A
+click on a segment shows its length, its diameter, what is on it and its wires; a wire
+chosen marks the segments it runs through. *Show › Hide harnesses* leaves the bundles out.
+
+The segment chosen shows handles: a node or a point of its curve is dragged, also onto the
+mounting points of a plate or an item; a node on a device goes with the device. The
+context menu splits the segment at the pointer, joins two at a node, draws a new one
+from a node, adds a fixing or a protection, closes or deletes the segment and leads a wire
+through it or keeps it out (a routing rule).
+
 In a harness laid out in an enclosure a cable runs in the bundle as a whole: it counts
 with its own outer diameter, its cores have one length, and the exports name its shield.
 

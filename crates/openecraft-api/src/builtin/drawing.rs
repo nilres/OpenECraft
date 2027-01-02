@@ -21,6 +21,7 @@ use openecraft_core::symlib::{Order, Symbols};
 use openecraft_core::arrange::{self, Align};
 use openecraft_core::netlist::junctions;
 use openecraft_core::store::library_sync::macro_diff;
+use openecraft_core::model::macro_box::{MacroUpdateScheme, UPDATE_SCHEME};
 use openecraft_core::{cabledef, conndef, flow, graphics, macro_boxes, placement_ops, placing, render, representation, routing, shield_point, symbol_inputs, translation};
 use openecraft_core::macro_class::{components, MacroClassExt};
 use openecraft_core::macros::{self, MacroExt, MacroKind, MacroLibrary};
@@ -41,6 +42,7 @@ macro_rules! on_its_page {
 }
 const JUNCTION_POLICY:Param=optional("junction_policy",Kind::Str,tr_const!("Wire junction policy: inherit, explicit or implicit"));
 const MACRO_OR_NAME: &str = tr_const!("Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name");
+const UNPLACED_ID: Param = param("id", Kind::Int, tr_const!("Id of the unplaced function (list_unplaced)"));
 const NAME_OF_MACRO: &str = tr_const!("Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first");
 /// What is stated of a macro besides its description, as `given_data` reads it.
 const MACRO_VERSION: Param = optional("version", Kind::Str, tr_const!("Version of the macro, e.g. 1.2"));
@@ -163,6 +165,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             optional("macro", Kind::Str, MACRO_OR_NAME),
             optional("name", Kind::Str, NAME_OF_MACRO),
+            optional("scheme", Kind::Str, tr_const!("Only the boxes this update scheme takes")),
             optional("dry_run", Kind::Bool, tr_const!("Only list what the update would change")),
         ],
         run: |c, a| if a.flag("dry_run") { update_macro(&mut c.project().clone(), a) } else { c.edit(|p| update_macro(p, a)) },
@@ -209,6 +212,24 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("all", Kind::Bool, tr_const!("Every macro box of the project")),
         ],
         run: |c, a| c.edit(|p| remove_macro_boxes(p, a)),
+    },
+    CtxSpec {
+        name: "list_macro_update_schemes",
+        help: tr_const!("Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)"),
+        params: &[],
+        run: |c, _| Ok(macro_update_schemes(c.project())),
+    },
+    CtxSpec {
+        name: "set_macro_update_scheme",
+        help: tr_const!("Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the scheme")),
+            optional("macros", Kind::List, tr_const!("Names of the macros, e.g. [\"Drive*\"] (empty: every macro)")),
+            optional("pages", Kind::List, tr_const!("Names of the pages, with their structure or without (empty: every page)")),
+            optional("new_version", Kind::Bool, tr_const!("Only macros that state another version than the box")),
+            optional("remove", Kind::Bool, tr_const!("Remove the scheme instead")),
+        ],
+        run: |c, a| c.beside_pages().edit(|p| set_macro_update_scheme(p, a)),
     },
     CtxSpec {
         name: "make_macro",
@@ -363,6 +384,43 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout"),
         params: &[param("id", Kind::Int, tr_const!("Item id of the symbol or the panel item (list_placements)"))],
         run: |c, a| c.edit(|p| remove_placement(p, a)),
+    },
+    CtxSpec {
+        name: "unplace_function",
+        help: tr_const!("Takes a function of a device off its page and keeps it unplaced with its id, tag, text, connection points and properties, to be placed again with place_unplaced_function; its wires stay with open ends"),
+        params: &[PLACEMENT_ID],
+        run: |c, a| c.edit(|p| unplace_function(p, a)),
+    },
+    CtxSpec {
+        name: "place_unplaced_function",
+        help: tr_const!("Places a function the project keeps unplaced (kind stored in list_unplaced) on a page: it keeps its id and data"),
+        params: &[
+            UNPLACED_ID,
+            crate::builtin::common::PAGE,
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+            ROTATION,
+            MIRROR,
+            optional("exact", Kind::Bool, tr_const!("Keep the position as given instead of rounding it to the grid of the page")),
+        ],
+        run: |c, a| c.edit(|p| place_unplaced_function(p, a)),
+    },
+    CtxSpec {
+        name: "create_unplaced_function",
+        help: tr_const!("Creates a function of a device without placing it, drawn by a symbol when place_unplaced_function places it; the device is made when it is missing"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")),
+            optional("pins", Kind::Str, tr_const!("Connection point designations separated by commas, e.g. 13,14 (default: those of the symbol)")),
+            optional("function_text", Kind::Str, tr_const!("Function text")),
+        ],
+        run: |c, a| c.edit(|p| create_unplaced_function(p, a)),
+    },
+    CtxSpec {
+        name: "delete_unplaced_function",
+        help: tr_const!("Deletes a function the project keeps unplaced, with its data; the device stays"),
+        params: &[UNPLACED_ID],
+        run: |c, a| c.edit(|p| delete_unplaced_function(p, a)),
     },
     CtxSpec {
         name: "link_placement",
@@ -1843,6 +1901,46 @@ fn remove_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "removed": id, "tag": tag, "function": function }))
 }
 
+fn unplace_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let (_, id) = placed(prj, a)?;
+    placement_ops::unplace(prj, id)?;
+    let tag = prj.unplaced_functions().find(|s| s.id == id).map(|s| s.tag.clone());
+    Ok(json!({ "id": id, "tag": tag }))
+}
+
+fn place_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = a.int("id").unwrap_or_default() as u64;
+    let i = editable(prj, a.req("page"))?;
+    let (x, y) = (num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default());
+    let (rot, mirror) = (rotation(a)?.unwrap_or(0), a.flag("mirror"));
+    let kept = prj.unplaced_functions().find(|s| s.id == id).map(|s| SymbolInst { rot, mirror, ..s.clone() });
+    let pos = match &kept {
+        Some(s) if !a.flag("exact") => symbol_on_page(prj, i, s, x, y)?,
+        _ => on_paper(prj, i, x, y)?,
+    };
+    let cut = placement_ops::place_unplaced(prj, id, i, pos, rot, mirror)?;
+    let symbols = prj.symbol_table();
+    let mut out = symbol_json(prj, &symbols, prj.pages[i].symbols.last().expect("placed"));
+    if cut > 0 {
+        out["wires_cut"] = json!(cut);
+    }
+    Ok(out)
+}
+
+fn create_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let pins: Vec<String> = a.str("pins").unwrap_or_default().split(',').map(str::trim).filter(|p| !p.is_empty()).map(String::from).collect();
+    let tag = a.req("tag").trim();
+    let id = placement_ops::create_unplaced(prj, tag, a.req("symbol").trim(), &pins, a.str("function_text").unwrap_or_default().trim())?;
+    Ok(json!({ "id": id, "tag": tag }))
+}
+
+fn delete_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = a.int("id").unwrap_or_default() as u64;
+    let gone = prj.take_unplaced(id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No unplaced function with id {}", id)))?;
+    prj.property_rows.remove_where(|o| o == id);
+    Ok(json!({ "deleted": id, "tag": gone.tag }))
+}
+
 fn link_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = placed_id(prj, a)?;
     let function = a.int("function").unwrap_or_default() as u64;
@@ -2368,6 +2466,35 @@ fn remove_macro_boxes(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "removed": removed, "locked": locked }))
 }
 
+fn macro_update_schemes(prj: &Project) -> Value {
+    let schemes = macro_boxes::schemes::schemes(prj).into_iter().map(|s| {
+        // Whether the versions differ is known only with the library of the update.
+        let boxes = macro_boxes::all(prj).into_iter().filter(|(page, b)| macro_boxes::schemes::names_fit(s, &prj.pages[*page], b)).count();
+        let standard = prj.resolve(UPDATE_SCHEME, &s.name).map(|r| r.standard);
+        json!({ "name": s.name, "macros": s.macros, "pages": s.pages, "new_version": s.new_version, "boxes": boxes, "unmatched": macro_boxes::schemes::unmatched(prj, s), "standard": standard })
+    });
+    json!({ "schemes": schemes.collect::<Vec<_>>() })
+}
+
+fn set_macro_update_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let name = a.req("name").trim();
+    if a.flag("remove") {
+        macro_boxes::schemes::remove_scheme(prj, name)?;
+        return Ok(macro_update_schemes(prj));
+    }
+    let mut scheme = prj.library_macro_update_scheme(name).cloned().unwrap_or_else(|| MacroUpdateScheme { name: name.into(), ..Default::default() });
+    for (key, list) in [("macros", &mut scheme.macros), ("pages", &mut scheme.pages)] {
+        if let Some(given) = a.value(key).filter(|v| !v.is_null()) {
+            *list = serde_json::from_value(given.clone()).map_err(|_| tr_fmt!("{} needs a list of names", key))?;
+        }
+    }
+    if a.value("new_version").is_some_and(|v| !v.is_null()) {
+        scheme.new_version = a.flag("new_version");
+    }
+    macro_boxes::schemes::set_scheme(prj, scheme)?;
+    Ok(macro_update_schemes(prj))
+}
+
 fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let (m, lib) = macro_asked(prj, a)?;
     let whole = macros::as_kept(&m);
@@ -2380,9 +2507,14 @@ fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     };
     let differences = had.map(|had| macro_diff(&had, &whole)).unwrap_or_default();
     let name = m.name;
+    let scheme = match a.str("scheme").map(str::trim).filter(|s| !s.is_empty()) {
+        Some(scheme) => Some(macro_boxes::schemes::scheme(prj, scheme)?.clone()),
+        None => None,
+    };
+    let choice = macro_boxes::Choice { name: Some(&name), scheme: scheme.as_ref() };
     let limits = openecraft_core::collab::held::read_only(prj);
-    let (kept, left) = openecraft_core::collab::kept_boxes(prj, &lib, Some(&name), &[&limits]);
-    let done = macro_boxes::update_except(prj, &lib, Some(&name), &kept);
+    let (kept, left) = openecraft_core::collab::kept_boxes(prj, &lib, choice, &[&limits]);
+    let done = macro_boxes::update_except(prj, &lib, choice, &kept);
     let mut told = json!({ "macro": name, "standard": standard, "differences": differences, "updated": done.updated, "locked": done.locked, "refused": done.refused, "pages": done.pages, "kept_by_working_sections": done.held, "data_replaced": done.data_replaced });
     if let Some((_, why)) = left {
         told["kept_because"] = why.into();

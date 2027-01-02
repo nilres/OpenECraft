@@ -31,6 +31,9 @@ su descripción y el número de páginas y dispositivos que lo llevan, los nivel
 de páginas primero: la leyenda al principio de la documentación. *Totales de cables por
 tipo* suma las longitudes de cable por artículo (los cables sin artículo por tipo,
 núcleos y sección) con una fila de total; los cables sin longitud añaden `+ ?`.
+Indica el cable más largo y, para un artículo con `Stock length: 70 m` en sus datos, las bobinas
+que hay que pedir: ningún cable se compone de dos trozos, así que tres cables de 40 m necesitan
+tres bobinas de 70 m.
 *Totales de canaletas y carriles (barras)* suma las longitudes de corte de las canaletas
 y los carriles de montaje de todas las envolventes por artículo y da las barras que hay
 que pedir: de la longitud en los datos del artículo `Stock length: 2000 mm`, si no de la
@@ -184,6 +187,11 @@ que el bloque conserve una (*Una página sin filas mientras ningún grupo tenga*
 llega el primer grupo y cuando desaparece el último; solo su descripción se escribe de nuevo cada vez.
 
 ## Formularios
+
+**Página nueva cuando cambia un valor**: cada columna elegida en *Nueva página* empieza una página nueva del informe donde su
+valor difiere del de la fila anterior. Ordene las filas por la columna para que las páginas
+de un valor queden juntas. En `set_report_scheme` y
+`set_report_form` (formulario estándar): `new_page`.
 
 Los cajetines son listas de líneas, rectángulos, textos con marcadores de posición
 (`{project}`, `{page}`, `{sheet}`, `{page.previous}` / `{page.next}`, `{rev.date}`,

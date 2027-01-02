@@ -71,6 +71,8 @@ pub enum Purpose {
     DeviceDescription,
     /// Structure template (JSON) to apply to the project.
     StructureTemplate,
+    /// A CNC machine with its tools (JSON) for the machining of the enclosures.
+    CncMachine,
     /// A file to embed as a document page.
     Document,
     /// A bitmap to place on a page.
@@ -97,6 +99,8 @@ pub enum Purpose {
     PdfComments,
     /// Pre-planning segments and devices (CSV, Excel).
     Preplanning,
+    /// Entries of the list of monitored parts (CSV, Excel): added to it, or (`true`) in its place.
+    MonitoredParts(bool),
     /// Check scheme (JSON): checks switched off and message levels.
     CheckScheme,
     /// A scheme of the pane *Schemes* (#1126).
@@ -152,6 +156,7 @@ impl FileKind for Purpose {
             Purpose::ChangeRequests => (tr("Change requests (CSV, JSON)"), &["csv", "json", "txt"]),
             Purpose::PdfComments => (tr("PDF with comments"), &["pdf"]),
             Purpose::Preplanning => (tr("Pre-planning (CSV, Excel)"), &["csv", "xlsx", "txt"]),
+            Purpose::MonitoredParts(_) => (tr("Monitored parts (CSV, Excel)"), &["csv", "xlsx", "txt"]),
             Purpose::CheckScheme => (tr("Check scheme (JSON)"), &["json"]),
             Purpose::Scheme => (tr("Scheme (JSON)"), &["json"]),
             Purpose::SettingsScheme => (tr("Settings scheme (JSON)"), &["json"]),
@@ -163,6 +168,7 @@ impl FileKind for Purpose {
             Purpose::Symbols => (tr("Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)"), &["json", "ema", "ems", "edz", "kicad_sym", "esl", "epj", "dxf", "dwg"]),
             Purpose::Forms => (tr("Title blocks and report schemes (JSON, DXF, DWG, SVG)"), &["json", "dxf", "dwg", "svg"]),
             Purpose::StructureTemplate => (tr("OpenECraft structure template (JSON)"), &["json"]),
+            Purpose::CncMachine => (tr("CNC machine (JSON)"), &["json"]),
             Purpose::PageTemplates => (tr("OpenECraft page templates (JSON)"), &["json"]),
             Purpose::RuleSets => (tr("OpenECraft rule sets (JSON)"), &["json"]),
             Purpose::PropertyLibrary => (tr("OpenECraft property library (JSON)"), &["json"]),

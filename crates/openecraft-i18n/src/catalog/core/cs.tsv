@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Rozvaděče v řadě
 9 · Electrical room	9 · Elektrická místnost
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Dokument PDF/A nepřipouští heslo ani výstup jen pro čtení
 A blind is lowered by 0 to 1 of its window	Stínění je spuštěno o 0 až 1 svého okna
 A checkpoint needs a name	Kontrolní bod potřebuje název
 A column of a view has only a header, a format and a width	Sloupec pohledu má jen záhlaví, formát a šířku
@@ -136,6 +137,7 @@ An enclosure cannot be its own template	Skříň nemůže být svou vlastní ša
 An enclosure or panel item shows a tag other than the name of its device	Skříň nebo prvek rozváděče zobrazuje jiné označení než název svého přístroje
 An escape route has at least two points	Úniková cesta má alespoň dva body
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Úniková cesta je široká {} až {} mm; širší je protipanická oblast nebo několik cest
+An export profile cannot keep a password: everyone who opens the project could read it	Profil exportu nemůže uchovávat heslo: mohl by si ho přečíst každý, kdo projekt otevře
 An observer has to stand in the floor plan of {}	Pozorovatel musí stát v půdorysu místnosti {}
 An option cannot hide all pages	Volba nemůže skrýt všechny stránky
 An outline has 3 to {} corners, not {}	Obrys má 3 až {} rohů, ne {}
@@ -209,6 +211,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Vodič pospojování
 Bonding conductor {} – {} has no cross-section	Vodič pospojování {} – {} nemá průřez
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vodič pospojování {} – {} má {} mm², vyžaduje se alespoň {} mm²
 Bonding {}	Pospojování {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Záložky podle stromu stránek (structure, výchozí) nebo ve skupině pro každý typ stránky (page_type)
 Both ends	Oba konce
 Bounce time	Doba zákmitů
 Brake (electromagnetic)	Brzda (elektromagnetická)
@@ -732,6 +735,7 @@ Fail-safe	Bezpečný při poruše
 Fan 1-phase	Ventilátor 1fázový
 Fan 3-phase	Ventilátor 3fázový
 Fan 3-phase, 6 terminals	Ventilátor 3fázový, 6 svorek
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Rychlé zobrazení na webu: prohlížeč ukáže stránky PDF na webovém serveru, aniž by nejprve načetl celý soubor
 Feeder 1	Vývod 1
 Feeder 2	Vývod 2
 Ferrule from	Dutinka od
@@ -1180,6 +1184,7 @@ Macro {} has version {} and version {} (page {})	Makro {} má verzi {} a verzi {
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makro se od umístění tohoto rámečku změnilo. Nejprve aktualizujte rámeček
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projekt už nemá makro, ze kterého byl tento rámeček umístěn. Nejprve rámeček aktualizujte
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projekt už nemá makro, ze kterého byl tento rámeček umístěn. Aktualizace rámečku místo něj nakreslí makro normy {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: schéma aktualizace bere jen některé z jeho rámečků a projekt uchovává jedno makro od každého názvu. Aktualizujte všechny jeho rámečky
 Macros {} and {} have the same item number {}	Makra {} a {} mají stejné číslo položky {}
 Magnetic sensor	Magnetický senzor
 Magnetic trip current	Magnetický vybavovací proud
@@ -1351,6 +1356,7 @@ NO contact, on-delay KT (GOST)	Spínací kontakt, zpožděný přítah KT (GOST)
 NO contact, on-delay TLR (JIS)	Spínací kontakt, zpožděný přítah TLR (JIS)
 NO contact, timed closing (NFPA)	Spínací kontakt, zpožděné sepnutí (NFPA)
 Nailboard {}	Formovací deska {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Název každého souboru se zástupnými symboly rohových razítek, / mezi složkami, např. {page.function}/{page.name} {page.description}; {prop:…} pro libovolnou vlastnost stránky nebo projektu (výchozí: úplný název stránky)
 Name written as creator and editor	Jméno zapisované jako autor a editor
 Names building level {}, which the files do not have	Odkazuje na podlaží {}, které soubory nemají
 Names enclosure {}, which the files do not have	Odkazuje na skříň {}, kterou soubory nemají
@@ -1374,7 +1380,6 @@ No connection between {} and {}	Žádné spojení mezi {} a {}
 No devices to add to the single-line diagram	Žádné přístroje k přidání do jednopólového schématu
 No document embedded - choose a file in the page properties	Není vložen žádný dokument - vyberte soubor ve vlastnostech stránky
 No enclosure has a hole or a cutout	Žádná skříň nemá otvor ani výřez
-No enclosure in the panel layout yet.	V panelovém uspořádání zatím není žádná skříň.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Na plochách, kterými může kabel vystupovat, není volné místo pro vývodku: uvolněte místo nebo přidejte přírubu kabelových vstupů
 No furniture and no task area {}	Žádný nábytek ani oblast zrakového úkolu {}
 No identifying letter for the device tag.	Žádné kódové písmeno pro označení přístroje.
@@ -1437,6 +1442,7 @@ Not actuated	Neaktivováno
 Not an Excel workbook (.xlsx)	Není sešit aplikace Excel (.xlsx)
 Not connected	Nepřipojeno
 Not found	Nenalezeno
+Not grouped	Bez seskupení
 Not in the single-line diagram	Není v jednopólovém schématu
 Not of the form the reader takes: {}	Nemá tvar, který čtečka přijímá: {}
 Not reached	Nedosaženo
@@ -1622,6 +1628,7 @@ Page {}: its enclosure no longer exists	Stránka {}: její skříň již neexist
 Page {}: mounting layout pages stay in the main project	Stránka {}: stránky montážního plánu zůstávají v hlavním projektu
 Page {}: pages of the panel layout and of buildings stay in their project	Stránka {}: stránky rozvržení rozváděče a budov zůstávají ve svém projektu
 Page {}: unknown symbol {}	Stránka {}: neznámý symbol {}
+Pages as PDF documents (ZIP)	Stránky jako dokumenty PDF (ZIP)
 Pages of subproject {} cannot be taken out again	Stránky podprojektu {} nelze znovu vyčlenit
 Panel 1	Rozváděč 1
 Panel 2	Rozváděč 2
@@ -1647,6 +1654,7 @@ Part note	Poznámka k artiklu
 Part numbers	Čísla artiklů
 Part numbers that differ only in case	Čísla artiklů lišící se jen velikostí písmen
 Part {} contains itself: {}	Díl {} obsahuje sám sebe: {}
+Part {} has no position number in the bill of materials	Artikl {} nemá v kusovníku číslo pozice
 Part {} is {} in the PLM system (used by {})	Artikl {} je v systému PLM ve stavu {} (používá {})
 Partial	Částečně
 Partition {}	Přepážka {}
@@ -1657,6 +1665,9 @@ Passing NO contact, both directions	Průchozí spínací kontakt, v obou směrec
 Passing NO contact, on actuation	Průchozí spínací kontakt, při ovládání
 Passing NO contact, on release	Průchozí spínací kontakt, při uvolnění
 Passive components	Pasivní součástky
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Heslo, na které se prohlížeč zeptá před otevřením PDF, z písmen, číslic a znaků anglické klávesnice; soubor je šifrován pomocí AES-256 (ne s pdfa)
+Per manufacturer	Pro každého výrobce
+Per product group	Pro každou skupinu produktů
 Performance level (PL)	Úroveň vlastností (PL)
 Permitted (s)	Přípustné (s)
 Phase (L)	Fázový vodič (L)
@@ -1711,8 +1722,9 @@ Pollution degree	Stupeň znečištění
 Port size	Velikost přípojky
 Port {} has more than {} cables	Port {} má více než {} kabelů
 Port {} is connected more than once	Port {} je připojen vícekrát
-Pos	Poz.
 Position (mm)	Poloha (mm)
+Position number {} of the bill of materials is given to several parts: {}	Číslo pozice {} v kusovníku má více artiklů: {}
+Position numbers of the bill of materials	Čísla pozic kusovníku
 Position of the main function	Poloha hlavní funkce
 Position switch NC	Polohový spínač rozpínací
 Position switch NC LS (JIS)	Polohový spínač, rozpínací LS (JIS)
@@ -1989,6 +2001,8 @@ Row without a key not taken: {}	Řádek bez klíče nebyl převzat: {}
 Row {} not found	Řádek {} nenalezen
 Row {}: no job	Řádek {}: žádná zakázka
 Row {}: unknown status {}	Řádek {}: neznámý stav {}
+Row {}: {}	Řádek {}: {}
+Rows {} and {} have the same identifier {}	Řádky {} a {} mají stejný identifikátor {}
 Rule check {}	Kontrola pravidla {}
 Rule checks	Kontroly pravidel
 Rule set verification	Ověření podle sad pravidel
@@ -2082,6 +2096,7 @@ Setting range	Rozsah nastavení
 Setting range of the motor protection switch	Rozsah nastavení motorového spouštěče
 Setting {} takes a single value, not a list or an object: its value is left out	Nastavení {} přijímá jedinou hodnotu, ne seznam ani objekt: jeho hodnota se vynechává
 Setting {} takes a whole number from {} to {}: {} is read as {}	Nastavení {} přijímá celé číslo od {} do {}: {} se čte jako {}
+Several pages would have the same full name: {}. Rename or renumber them first	Několik stránek by mělo stejný úplný název: {}. Nejprve je přejmenujte nebo přečíslujte
 Sheath colour	Barva pláště
 Sheath material	Materiál pláště
 Shed roof	Pultová střecha
@@ -2325,6 +2340,7 @@ Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)
 Tessellation quality of imported 3D models	Kvalita teselace importovaných 3D modelů
 Text file	Textový soubor
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Text záložky každé stránky se zástupnými symboly rohových razítek, např. {sheet} {page.description}; {prop:…} pro libovolnou vlastnost stránky nebo projektu (výchozí: úplný název stránky a popis)
 Text sizes are heights of the capitals (ISO 3098)	Velikosti textů jsou výšky velkých písmen (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Texty dalších umístění zahozeny, protože jejich funkce mají jiné: {}
 Texts of symbols that show a parameter of the placed symbol	Texty symbolů, které zobrazují parametr umístěného symbolu
@@ -2334,6 +2350,7 @@ The DXF file is incomplete: its end is missing	Soubor DXF je neúplný: chybí j
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD neobsahuje žádné přístroje z OpenECraft (objekty s vlastností OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) je použito víckrát
 The KiCad symbol library has no symbols	Knihovna symbolů KiCad neobsahuje žádné symboly
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF lze číst, tisknout a kopírovat, ale ne měnit ani komentovat; prohlížeče toto pravidlo dodržují, není to zámek (ne s pdfa)
 The PDF has no pages that can be read	PDF nemá žádné čitelné stránky
 The PLC has no input or output {}	PLC nemá vstup ani výstup {}
 The SolidCraft design has no bodies	Návrh SolidCraft neobsahuje žádná tělesa
@@ -2443,6 +2460,8 @@ The mounting plate of {} does not fit into {}	Montážní deska z {} se nevejde 
 The netlist has no component {} with connected pins	Seznam sítí neobsahuje součástku {} s připojenými piny
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Seznam sítí neobsahuje žádné konektory (reference J, P, X, CN, TB): uveďte součástky, jejichž piny jsou přípojkami desky
 The next free id is already in use	Další volné ID je již použito
+The node {} does not lie between two segments	Uzel {} neleží mezi dvěma úseky
+The node {} has connectors: its segments end there	Uzel {} má konektory: jeho úseky tam končí
 The number of the simulation step is too large: {}	Číslo v kroku simulace je příliš velké: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schéma číslování zvolené pro index revize už není v žádné normě projektu a neplatí: zvolte jiné, nebo obnovte jeho soubor
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schéma číslování druhu {} pochází z normy {}, níže v seznamu než {}
@@ -2465,12 +2484,14 @@ The pages were changed after the submission; submit the revision again	Stránky 
 The pairs the current passes through name connection point {}, which the definition does not have	Páry, kterými prochází proud, uvádějí přípojný bod {}, který definice nemá
 The part numbers {} differ only in case	Čísla artiklů {} se liší jen velikostí písmen
 The part {} belongs in {}	Artikl {} patří do {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Heslo PDF má nejvýše 127 písmen, číslic a znaků anglické klávesnice
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schéma kreslí stínění na jiných koncích, než uvádí kabel; seznam spojení se řídí schématem. Náprava: umístěte symbol stínění kabelu na každý konec, kde je stínění připojeno, nebo změňte konce stínění kabelu.
 The plot boundary crosses itself	Hranice pozemku protíná sama sebe
 The plot boundary encloses no area	Hranice pozemku neohraničuje žádnou plochu
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Hranice pozemku není mnohoúhelník: protíná sama sebe nebo má méně než tři rohy
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rámeček výkresu {} pochází z normy {}: chcete-li změnit rámeček projektu, odeberte jej z normy nebo odeberte normu ze seznamu
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabulka stylů tisku pochází z normy {}: chcete-li změnit tabulku projektu, odeberte ji z normy nebo odeberte normu ze seznamu
+The position numbers would go beyond {}: choose a smaller start or step	Čísla pozic by překročila {}: zvolte menší začátek nebo krok
 The program name is longer than {} characters	Název programu je delší než {} znaků
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Název programu {} není číslo jako název prvního programu: nastavte jako jeho konec číslice (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Název programu {} je obsazený, vyhrazený nebo příliš dlouhý: program se jmenuje {}
@@ -2487,6 +2508,7 @@ The project has no report blocks	Projekt nemá žádné bloky výkazů
 The project has several enclosures: name one	Projekt má několik skříní: uveďte jednu
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekt je ve formátu souboru {}, zapsaném novější verzí OpenECraft; tato verze ({}) otevírá formáty souborů do {}. Aktualizujte OpenECraft, abyste jej mohli otevřít.
 The project is in the older file format {}: upgrade it first	Projekt je ve starším formátu souboru {}: nejprve jej převeďte
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	Projekt vede čísla pozic kusovníku, ale některý artikl žádné nemá nebo více artiklů má stejné, takže seznam, který uvádí artikly podle pozice, není jednoznačný. Náprava: očíslujte artikly bez čísla v podokně Kusovník nebo tam jedno z čísel změňte.
 The project name must not contain these characters: {}	Název projektu nesmí obsahovat tyto znaky: {}
 The project name must not end in a dot or a space	Název projektu nesmí končit tečkou ani mezerou
 The project name must not start with a dot	Název projektu nesmí začínat tečkou
@@ -2517,6 +2539,7 @@ The scale must be greater than 0	Měřítko musí být větší než 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sekce [mill_lift] musí nástroj zvednout na řádku před {x} a {y} a spustit na řádku za nimi
 The section [{}] needs the placeholders {}	Sekce [{}] potřebuje zástupné symboly {}
 The section needs a name	Oddíl potřebuje název
+The segment {} has no length to split there	Úsek {} tam nemá délku k rozdělení
 The separator of join stays its first argument	Oddělovač funkce join zůstává jejím prvním argumentem
 The sides of the outline cross or touch each other	Strany obrysu se kříží nebo dotýkají
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simulace se zastavila v čase {} s v kroku {}: obvod a program PLC mají příliš mnoho k výpočtu. Čekejte kratší dobu nebo dejte PLC delší cyklus
@@ -2531,10 +2554,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Šablona nemá žádnou sekci
 The template is longer than {} characters	Šablona je delší než {} znaků
 The template of {} has no section [{}]	Šablona stroje {} nemá sekci [{}]
+The text to find must not be empty	Hledaný text nesmí být prázdný
 The time of day is 0 to 24 hours	Denní doba je 0 až 24 hodin
 The time zone is -12 to 14 hours from UTC	Časové pásmo je -12 až 14 hodin od UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rohové razítko {} pochází z normy {}: chcete-li změnit razítko projektu, odeberte je z normy nebo odeberte normu ze seznamu
 The turn or the corner radius is not a number	Otočení nebo poloměr rohu není číslo
+The update scheme needs a name	Schéma aktualizace potřebuje název
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma aktualizace {} pochází z normy {}: chcete-li změnit vlastní schéma projektu, odeberte je z normy nebo vyjměte normu ze seznamu
 The view {} has no input named {}	Pohled {} nemá vstup s názvem {}
 The wall zone and the distance of the points cannot be negative	Okrajová zóna a vzdálenost bodů nemohou být záporné
 The weather file has {} of the 8760 hours of a year	Soubor počasí má {} z 8760 hodin roku
@@ -2685,6 +2711,9 @@ Unknown kind of furniture: {}	Neznámý druh nábytku: {}
 Unknown letter-code class: {}	Neznámá třída písmenného kódu: {}
 Unknown mounting point: {}	Neznámý montážní bod: {}
 Unknown object: {}	Neznámý objekt: {}
+Unknown order of the bookmarks: {}	Neznámé uspořádání záložek: {}
+Unknown placeholder {} in the file name	Neznámý zástupný symbol {} v názvu souboru
+Unknown placeholder {} in the text of the bookmarks	Neznámý zástupný symbol {} v textu záložek
 Unknown revision	Neznámá revize
 Unknown settings level: {}	Neznámá úroveň nastavení: {}
 Unknown symbol '{}'	Neznámý symbol '{}'
@@ -2692,6 +2721,7 @@ Unknown tool {}	Neznámý nástroj {}
 Unknown type {}	Neznámý typ {}
 Unknown use of a room: {}	Neznámé využití místnosti: {}
 Unknown variable {}	Neznámá proměnná {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Neznámé přiblížení {}: keep, page nebo 10 až 1600 procent
 Unused connection points	Nepoužité připojovací body
 Upper limit of the setting range	Horní mez rozsahu nastavení
 Upstream	Předřazený
@@ -2757,6 +2787,7 @@ Wearing part	Rychle opotřebitelný díl
 Weld stud	Přivařovací svorník
 Weld studs	Přivařovací svorníky
 Wetted material	Materiál ve styku s médiem
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Co ukáže odkaz na místo na stránce: keep (přiblížení prohlížeče, výchozí), page (celá stránka) nebo procento velikosti výkresu, např. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	To, co znečištění ponechá z denního světla na skle, je nad 0 a nanejvýš 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Co listy půdorysů kreslí vedle svých místností, například legendy a poznámky
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Kde pokračují vodiče končící na odkazu ({}): žádný odkaz druhého listu neukazuje zpět
