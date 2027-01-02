@@ -69,6 +69,11 @@ braucht.
 Kabel, das stückweise gezählt wird, behält seine Menge von einem Stück, wenn keine Länge
 angegeben ist.
 
+Auch eine einzelne Leitung ist Material, wenn ein Verbindungsdefinitionspunkt ihren Artikel nennt: Meterware
+zählt mit der am Punkt gesetzten Länge, sonst mit der im Schaltschrank-Layout verlegten Länge, sonst als `?`; jeder andere
+Artikel einmal je Verbindung. Adern eines Kabels, die Leitungen eines Kabelbaums, dessen eigener Artikel gezählt wird, und die Brücken einer Leiste
+werden nicht noch einmal gezählt.
+
 Kabelartikel können in ihren technischen Daten `Outer diameter: 6.3 mm` angeben. Das
 Auswählen
 des Artikels übernimmt dieses Maß für die Verlegung; ein Artikel ohne gültiges Maß

@@ -13,7 +13,7 @@ use crate::parts::vec3::{add, cross, dot, norm, scale, sub, Tri, V3};
 use crate::parts::{Cutout, Part, PlacedCutout};
 pub use crate::model::panel::{CutoutForm, CutoutShape, FerruleCode, Termination, WireTermination};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fmt::Write;
 
 pub mod nc_dxf;
@@ -1667,6 +1667,46 @@ impl Taken {
         let (a, b) = if natural_cmp(to, &tw.with).is_le() { (to.to_string(), tw.with) } else { (tw.with, to.to_string()) };
         self.twins.insert((at.to_string(), a, b))
     }
+}
+
+/// The single wires needed of one part ([`wire_material`]).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct WireMaterial {
+    /// Metres for a part sold by the metre, else one per connection.
+    pub quantity: f32,
+    /// A part sold by the metre has connections without a length: the quantity is not all of it.
+    pub unknown: bool,
+}
+
+/// The parts of the single wires, as their definition points name them ([`Connection::part`]), by part
+/// number. A connection is as long as its definition point says, else as it is routed in the panel
+/// layout, else its length is not known. The cores of a cable, the wires of a harness whose part
+/// the bill of materials has and the jumpers of a strip are material of those.
+pub fn wire_material(prj: &Project, conns: &[Connection], wiring: &[crate::panel::RoutedWire]) -> BTreeMap<String, WireMaterial> {
+    let mut out: BTreeMap<String, WireMaterial> = BTreeMap::new();
+    let made: HashSet<&str> = prj.harnesses.iter().filter(|h| crate::harness::material::billed(prj, h).0).map(|h| h.tag.as_str()).collect();
+    let wires = |c: &&Connection| !c.part.is_empty() && c.cable.is_empty() && c.joint.is_empty() && !made.contains(c.harness.as_str());
+    // The routed lengths in mm by their ends, each for one of the parallel wires.
+    let ends = |a: String, b: String| if a <= b { (a, b) } else { (b, a) };
+    let mut routed: HashMap<(String, String), Vec<f32>> = HashMap::new();
+    if conns.iter().any(|c| wires(&c)) {
+        for w in wiring.iter().filter(|w| w.cable.is_empty() && w.length > 0.0) {
+            routed.entry(ends(w.from.clone(), w.to.clone())).or_default().push(w.length);
+        }
+    }
+    for c in conns.iter().filter(wires) {
+        // Taken also where the point gives the length: this wire is that one of the parallel ones.
+        let laid = routed.get_mut(&ends(crate::netlist::pin_designation(prj, c.a), crate::netlist::pin_designation(prj, c.b))).and_then(Vec::pop);
+        let metres = if c.length > 0.0 { Some(c.length) } else { laid.map(|mm| mm / 1000.0) };
+        let metered = crate::harness::material::metered(prj, &c.part);
+        let m = out.entry(c.part.clone()).or_default();
+        match metres {
+            _ if !metered => m.quantity += 1.0,
+            Some(l) => m.quantity += l,
+            None => m.unknown = true,
+        }
+    }
+    out
 }
 
 /// Ferrules and terminals needed for the routed wires of the panel: (part, count); a

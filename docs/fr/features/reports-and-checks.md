@@ -67,6 +67,11 @@ qui a besoin d'une longueur.
 Un câble compté à la pièce garde sa quantité d'une pièce quand aucune longueur n'est
 fournie.
 
+Un fil simple est aussi du matériel quand un point de définition de liaison nomme son article : un article vendu au
+mètre compte avec la longueur fixée au point, sinon avec la longueur posée dans l'implantation d'armoire, sinon comme `?` ;
+tout autre article compte une fois par liaison. Les conducteurs d'un câble, les fils d'un faisceau dont l'article propre est compté et les
+pontages d'un bornier ne sont pas comptés une seconde fois.
+
 Les articles de câble peuvent fournir `Outer diameter: 6.3 mm` dans leurs données
 techniques. Sélectionner l'article applique cette dimension au cheminement ; un article
 sans dimension valide revient à l'estimation d'après ses conducteurs et sa section.

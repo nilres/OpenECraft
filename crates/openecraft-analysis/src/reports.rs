@@ -791,6 +791,13 @@ pub(crate) fn bom_groups_of(prj: &Project, bill: Vec<openecraft_core::bill::Bill
     for (part, n) in openecraft_core::production::terminal_material_beside(prj, ends, an.wiring(), taken) {
         add(&part, n as f32, &mut std::iter::once("wiring".to_string()));
     }
+    // The single wires whose definition points name a part.
+    for (part, m) in openecraft_core::production::wire_material(prj, an.connections(), an.wiring()) {
+        add(&part, m.quantity, &mut std::iter::once("wiring".to_string()));
+        if m.unknown {
+            open.insert(part);
+        }
+    }
     // Marker material.
     for (part, n) in openecraft_core::marking::material_counts(prj, idx, an.connections()) {
         add(&part, n as f32, &mut std::iter::once("marking".to_string()));

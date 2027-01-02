@@ -60,6 +60,11 @@ shows the known quantity plus `?`. Prices and the report sum also indicate the
 unknown portion. The cable check names each metered cable needing a length.
 Cable counted by piece keeps its one-piece quantity when no length is supplied.
 
+A single wire is material too when a connection definition point names its part: a part sold by the metre is
+counted with the length set on the point, else with the length routed in the panel layout, else as `?`; any other
+part once per connection. Cores of a cable, the wires of a harness whose own part is counted and the jumpers of a strip are not counted
+again.
+
 Cable parts may supply `Outer diameter: 6.3 mm` in their technical data. Selecting
 the part applies this dimension to routing; a part without a valid dimension
 returns to the estimate from its cores and section. `apply_cable_part` exposes the
