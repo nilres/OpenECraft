@@ -2418,8 +2418,8 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Схемы размещения
 Placements: {} of {} checked	Размещения: отмечено {} из {}
 Places	Места
-Places in the drawing	Места на чертеже
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Размещает сразу все устройства списка, каждое рядом с предыдущим. Ctrl+щелчок или Shift+щелчок в списке выбирает некоторые из них.
+Places in the drawing	Места на чертеже
 Placing symbols	Размещение символов
 Placing {}	Размещение {}
 Placing {} devices in a row	Размещение {} устройств в ряд

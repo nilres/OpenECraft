@@ -2420,8 +2420,8 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Schemi di posizionamento
 Placements: {} of {} checked	Posizionamenti: {} di {} selezionati
 Places	Posti
-Places in the drawing	Posizioni nel disegno
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Posiziona in una volta tutti gli apparecchi elencati, ciascuno accanto al precedente. Ctrl+clic o Maiusc+clic nell'elenco ne sceglie alcuni.
+Places in the drawing	Posizioni nel disegno
 Placing symbols	Posizionare simboli
 Placing {}	Posizionamento di {}
 Placing {} devices in a row	Posizionamento di {} apparecchi in fila

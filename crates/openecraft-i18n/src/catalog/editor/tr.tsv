@@ -2495,8 +2495,8 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Yerleştirme şemaları
 Placements: {} of {} checked	Yerleşimler: {} / {} işaretli
 Places	Yerler
-Places in the drawing	Çizimdeki yerler
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Listelenen tüm cihazları bir kerede, her birini öncekinin yanına yerleştirir. Listede Ctrl+tıklama veya Shift+tıklama bazılarını seçer.
+Places in the drawing	Çizimdeki yerler
 Placing symbols	Sembolleri yerleştirme
 Placing {}	{} yerleştiriliyor
 Placing {} devices in a row	{} cihaz sıra halinde yerleştiriliyor

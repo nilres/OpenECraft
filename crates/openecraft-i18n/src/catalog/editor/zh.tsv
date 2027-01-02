@@ -2347,8 +2347,8 @@ Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {ro
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	占位符: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	放置方案
 Places	位置数
-Places in the drawing	图纸中的位置
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	一次放置列表中的所有设备，每个位于前一个旁边。在列表中 Ctrl+单击或 Shift+单击可选择其中一些。
+Places in the drawing	图纸中的位置
 Placing symbols	放置符号
 Placing {}	正在放置 {}
 Placing {} devices in a row	正在成排放置 {} 个设备
