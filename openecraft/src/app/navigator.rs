@@ -272,5 +272,6 @@ impl App {
         if let Some(id) = out.delete {
             self.named_step(ctx, "delete_unplaced_function", serde_json::json!({ "id": id }));
         }
+        self.editor.place_in_sequence(out.place_all);
     }
 }

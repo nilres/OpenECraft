@@ -693,6 +693,7 @@ pub(super) const ROWS: &[Row] = &[
     r("cable.report_scheme", tr_const!("Report scheme"), Cable, General, Text, ""),
     // What the tools of the connection symbols begin with, a setting of the user (F06.9).
     r("project.junctions_as_dots", tr_const!("New T-junctions, crossings and bridges are drawn as a dot"), Project, General, Bool, "").setting(),
+    r("cable.core_pairs", tr_const!("Core pairs"), Cable, General, Text, "").field(),
     // Every new terminal a device of its own on the rail (F08.5).
     r("project.new_main_terminals", tr_const!("New terminals are main terminals"), Project, General, Bool, "").setting(),
 ];

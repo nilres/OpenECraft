@@ -119,17 +119,55 @@ pub fn core_notation(text: &str) -> Result<Option<(String, String)>, String> {
     Ok(Some((numbered_cores(cores - usize::from(pe), pe), format!("{value} {unit}"))))
 }
 
+/// A core designation of a protective conductor.
+pub fn is_protective_core(name: &str) -> bool {
+    let bare: String = name.chars().filter(|c| c.is_alphanumeric()).collect::<String>().to_uppercase();
+    matches!(bare.as_str(), "GNYE" | "YEGN" | "PE")
+}
+
+/// The pair index of each of `cores` twisted in groups of `size` in their order. Protective conductors and the cores
+/// left over by whole groups are in none.
+pub fn core_groups(cores: &[String], size: usize) -> Vec<String> {
+    let twisted = |c: &&String| !is_protective_core(c);
+    let whole = cores.iter().filter(twisted).count() / size.max(1) * size;
+    let mut at = 0;
+    cores.iter().map(|c| {
+        if size < 2 || !twisted(&c) || at >= whole {
+            return String::new();
+        }
+        at += 1;
+        ((at - 1) / size + 1).to_string()
+    }).collect()
+}
+
+/// The cores of a group in a notation [`core_notation`] takes: the second of its three numbers, 1 without one.
+fn group_size(notation: &str) -> usize {
+    match notation.split(['x', 'X', '×']).collect::<Vec<_>>()[..] {
+        [_, each, _] => each.trim().parse().unwrap_or(1),
+        _ => 1,
+    }
+}
+
 /// Takes `text` as the cores of `cable`: designations separated by blanks, or a notation
-/// ([`core_notation`]), which gives the cross-section too.
+/// ([`core_notation`]), which gives the cross-section and the pairs too.
 pub fn enter_cores(cable: &mut Cable, text: &str) -> Result<(), String> {
     match core_notation(text)? {
         Some((cores, cross_section)) => {
             cable.cores = cores;
+            let pairs = core_groups(&cable.core_list(), group_size(text));
+            cable.set_pairs(pairs.iter().map(String::as_str));
             if !cross_section.is_empty() {
                 cable.cross_section = cross_section;
             }
         }
-        None => cable.cores = text.split_whitespace().collect::<Vec<_>>().join(" "),
+        None => {
+            let cores: Vec<&str> = text.split_whitespace().collect();
+            // Renamed cores keep their pairs, by their places.
+            if cores.len() != cable.core_list().len() {
+                cable.core_pairs.clear();
+            }
+            cable.cores = cores.join(" ");
+        }
     }
     Ok(())
 }
