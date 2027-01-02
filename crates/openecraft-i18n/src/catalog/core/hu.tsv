@@ -2,6 +2,7 @@
 (any)	(bármely)
 (missing main function)	(hiányzik a főfunkció)
 (no part)	(nincs alkatrész)
+(open)	(nyitott)
 - - closes a loop, not to scale	- - hurkot zár, nem méretarányos
 // branch not to scale	// az elágazás nem méretarányos
 1 · First circuit: push buttons and lamps	1 · Első áramkör: nyomógombok és jelzőlámpák
@@ -49,6 +50,7 @@ A luminaire turns in steps of 90°	A lámpatest 90°-os lépésekben forog
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Egyesítés, rebase vagy cherry-pick van folyamatban: előbb szakítsa meg (git merge --abort, git rebase --abort vagy git cherry-pick --abort), majd futtassa a resolve_client_clash parancsot
 A name expected at the end of the program	A program végén név várható
 A name expected instead of {}	{} helyett név várható
+A number for every level	Minden szinthez egy szám
 A page named {} already exists	Már létezik {} nevű oldal
 A page needs a name	Az oldalnak nevet kell adni
 A page of the PDF file has no size or is too large	A PDF-fájl egyik oldalának nincs mérete, vagy túl nagy
@@ -75,6 +77,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	A látási feladat területe legalább 100 mm széles és mély
 A task area lies between the floor and the ceiling at {} mm	A látási feladat területe a padló és a mennyezet között van, {} mm magasságban
 A template writes programs of sheets, not of copper bars	A sablon lemezek programjait írja, nem rézsínekét
+A terminal has at most {} levels	Egy sorkapocsnak legfeljebb {} szintje lehet
 A text of {} is closer than {} mm to a text of {}	{} egyik szövege {} mm-nél közelebb van {} egyik szövegéhez
 A text of {} is {} mm high, less than the least height of {} mm	{} egyik szövege {} mm magas, kevesebb mint a {} mm-es alsó magassághatár
 A text of {} is {} mm high, less than {} mm	{} egyik szövege {} mm magas, kevesebb mint {} mm
@@ -160,9 +163,9 @@ Approvals	Engedélyek
 Approved by	Jóváhagyta
 Areas filled with a colour of their own are filled in the colour of their line.	A saját színnel kitöltött területek a vonaluk színével lesznek kitöltve.
 Arms {} and {}	Karok {} és {}
-As drawn	Ahogy rajzolva
 Asset number	Eszköznyilvántartási szám
 Assumed	Feltételezett
+At most {} pieces can be drawn at once	Egyszerre legfeljebb {} rész rajzolható meg
 Author of the last revision	Az utolsó revízió szerzője
 Autotransformer 1-phase	Takarékkapcsolású transzformátor, egyfázisú
 Autotransformer 1-phase, adjustable	Takarékkapcsolású transzformátor, egyfázisú, állítható
@@ -248,7 +251,11 @@ Busbar systems	Gyűjtősín-rendszerek
 Buzzer	Zümmer
 Buzzer BZ (JIS)	Zümmer BZ (JIS)
 By cross-section (thickest first)	Keresztmetszet szerint (először a legvastagabb)
+By designation	Megnevezés szerint
 By device	Készülék szerint
+By external cables	Külső kábelek szerint
+By jumpers	Áthidalások szerint
+By number	Szám szerint
 By position (top left first)	Pozíció szerint (először bal felül)
 By wire number	Vezetékszám szerint
 CH (Switzerland)	CH (Svájc)
@@ -286,6 +293,7 @@ Cable {} is a {} cable on a {} connection	A(z) {} kábel {}-kábel egy {}-kapcso
 Cable {} is used for {} bus connections	A(z) {} kábelt {} buszkapcsolathoz használják
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	A(z) {} kábelhez {} mm hajlítási sugár szükséges, a(z) {} energialáncé {} mm
 Cables and wire numbers	Kábelek és vezetékszámok
+Calculated with these opened terminals closed: {}	Ezen nyitott sorkapcsok zárt állapotával számolva: {}
 Cam profile switch NC	Vezérlőpályás kapcsoló, nyitóérintkező
 Cam profile switch NO	Vezérlőpályás kapcsoló, záróérintkező
 Cam switch NC	Bütykös kapcsoló, nyitóérintkező
@@ -1001,6 +1009,7 @@ In engineering	Tervezés alatt
 In production	Gyártás alatt
 In the ceiling, along the walls	A mennyezetben, a falak mentén
 In the floor, along the walls	A padlóban, a falak mentén
+In the order shown	A megjelenített sorrendben
 Inches, decimal	Hüvelyk, tizedes
 Inches, fractions	Hüvelyk, törtek
 Incoming supply	Betáp
@@ -1090,6 +1099,7 @@ Junction box with terminals	Kötődoboz kapcsokkal
 Junction box with terminals three-phase	Háromfázisú kötődoboz kapcsokkal
 Keep a backup of a project file when it is saved	Mentéskor a projektfájl biztonsági másolatának megtartása
 Keep free	Szabadon tartás
+Keep the letters, renew the number	Betűk megtartása, szám megújítása
 Kelvin	Kelvin
 Key switch NC	Kulcsos kapcsoló, nyitóérintkező
 Key switch NC, latching	Kulcsos kapcsoló, nyitóérintkező, reteszelő
@@ -1130,6 +1140,9 @@ Lead time (days)	Szállítási idő (nap)
 Leakage current	Szivárgási áram
 Leakage line	Szivárgóolaj-vezeték
 Least height of the texts on the pages	Az oldalak szövegeinek alsó magassághatára
+Leave out	Kihagyás
+Leave these designations	E megnevezések meghagyása
+Leave, but count	Meghagyás, de beleszámolva
 Left door leaf	Bal ajtószárny
 Left door leaf (front view)	Bal ajtószárny (elölnézet)
 Left side panel	Bal oldalfal
@@ -1142,6 +1155,7 @@ Letter codes of the project	A projekt betűkódjai
 Letter landscape	Letter fekvő
 Letters (A, B, C)	Betűk (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Betűk az IEC 81346 előtt: -K1 relé és mágneskapcsoló, -H1 jelzőlámpa, -V1 dióda, -Y1 mágnesszelep
+Level by level	Szintenként egymás után
 Level sensor	Szintérzékelő
 Level switch	Szintkapcsoló
 Library items of the master library could not be put back: their former contents are in {}	A törzskönyvtár elemeit nem sikerült visszaállítani: korábbi tartalmuk itt van: {}
@@ -1233,6 +1247,8 @@ Manual switch NO	Kézi kapcsoló, záróérintkező
 Manual switch NO, latching	Kézi kapcsoló, záróérintkező, reteszelő
 Manufacturer's table	Gyártói táblázat
 Manufacturing line (stations as levels)	Gyártósor (állomások mint szintek)
+Mark at least two terminals to join	Jelöljön meg legalább két egyesítendő sorkapcsot
+Mark at least {} terminals for {} levels	Jelöljön meg legalább {} sorkapcsot {} szinthez
 Marker {}	{}. felirat
 Marking (CSV)	Feliratozás (CSV)
 Marking (Excel)	Feliratozás (Excel)
@@ -1428,6 +1444,7 @@ No wire {} in the list	Nincs {} vezeték a listában
 No wires at the pins of {}	Nincs vezeték a(z) {} lábain
 Nominal discharge current	Névleges levezetési áram
 Non-return valve	Visszacsapó szelep
+None of the marked terminals has several levels	A megjelölt sorkapcsok egyikének sincs több szintje
 Not a DWG file	Nem DWG-fájl
 Not a DXF file	Nem DXF-fájl
 Not a DXF file (binary DXF is not supported)	Nem DXF-fájl (a bináris DXF nem támogatott)
@@ -1472,6 +1489,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	Semmi sem lett elküldve: {} nem írható ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Semmi sem lett elküldve: {} éppen könyvtárelemeket küld ebbe a törzskönyvtárba ({}). Próbálja újra egy pillanat múlva
 Nothing would be left in the macro box of {}: remove the box instead	A(z) {} makródobozában semmi sem maradna: inkább távolítsa el a dobozt
+Number like the others	Számozás a többivel együtt
 Number of NC contacts	Nyitóérintkezők száma
 Number of NO contacts	Záróérintkezők száma
 Number of auxiliary functions	Segédfunkciók száma
@@ -1490,6 +1508,7 @@ Number of sheets	Lapok száma
 Number of switch positions	Kapcsolóállások száma
 Number of symbols	Szimbólumok száma
 Number of undo steps	Visszavonási lépések száma
+Numbering schemes of terminals and pins	Sorkapcsok és érintkezőtűk számozási sémái
 Numbering schemes of the library items	A könyvtárelemek számozási sémái
 Numbers (1, 2, 3)	Számok (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nem OK vagy Nem alkalmazható
@@ -1503,7 +1522,9 @@ Ohm	Ohm
 Ohmmeter	Ellenállásmérő
 Oil resistant	Olajálló
 On another computer, not looked at	Másik számítógépen, nem vizsgálva
+One number per block	Blokkonként egy szám
 One number per connection (shared by its wires)	Összeköttetésenként egy szám (közös a vezetékeinek)
+One number per designation	Megnevezésenként egy szám
 One number per wire (between two connection points)	Vezetékenként egy szám (két csatlakozási pont között)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Egy kapcsolási rajz oldal +24V / 0V potenciálokkal, nyomógombokkal, választókapcsolóval, jelzőlámpákkal és biztosítóval; alkatrészek és anyagjegyzék.
 One schematic page, the potentials of IEC 60204-1	Egy kapcsolásirajz-oldal, az IEC 60204-1 szerinti potenciálok
@@ -1625,6 +1646,7 @@ Pack to the left	Összetolás balra
 Pack to the right	Összetolás jobbra
 Pack upwards	Összetolás felfelé
 Page / column (3.4.1)	Oldal / oszlop (3.4.1)
+Page by page	Oldalanként egymás után
 Page designation	Oldaljelölés
 Page designation (=A1+CAB1&EFS)	Oldaljelölés (=A1+CAB1&EFS)
 Page list	Oldallista
@@ -1930,6 +1952,7 @@ Released pages cannot be deleted	A kiadott oldalak nem törölhetők
 Remote I/O	Decentralizált periféria
 Remote I/O {} has no controller	A(z) {} decentralizált perifériának nincs vezérlője
 Reopen the last project at start	Indításkor az utolsó projekt újbóli megnyitása
+Replace by the number	Csere a számra
 Replace needs the text to find	A cseréhez meg kell adni a keresendő szöveget
 Replacement part number	Helyettesítő cikkszám
 Replacement table {} comes from standard {}, further down the list than {}	A(z) {} helyettesítési táblázat a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
@@ -2243,6 +2266,7 @@ Strip (mm)	Csupaszolás (mm)
 Strip element {}	{}. sorkapocsléc-elem
 Strip elements	Sorkapocsléc-elemek
 Strip {} already has {} spare terminals	A(z) {} sorkapocslécnek már {} tartalék sorkapcsa van
+Strip {} does not use main terminals: its parts are those of the whole strip	A(z) {} sorkapocsléc nem használ fő sorkapcsokat: alkatrészei az egész léc alkatrészei
 Stripping from (mm)	Csupaszítás kezdete (mm)
 Stripping to (mm)	Csupaszítás vége (mm)
 Stroke	Löket
@@ -2351,6 +2375,9 @@ Terminal strip overview	Sorkapocsléc-áttekintés
 Terminal strip {}	{}. sorkapocsléc
 Terminal strips and PLC addresses	Sorkapocslécek és PLC-címek
 Terminal {}	{}. sorkapocs
+Terminal {} is drawn with {} connection points, its template has {}	A(z) {} sorkapocs {} csatlakozási ponttal van megrajzolva, a funkciósablonjában {} van
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	A(z) {} sorkapocs nyitott: a két oldala külön hálózat; a védelem, a kábelméretezés, a terhelések és a rövidzárlat zárt sorkapoccsal számolódnak
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	A(z) {1} sorkapocsléc {0} sorkapcsa a tartománya {2} cikkét kapja: a tartomány cikkét a fő sorkapcsánál módosítsa
 Terminal, square (CH)	Sorkapocs, négyzetes (CH)
 Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)
@@ -2403,7 +2430,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	A bemutató projekt: PLC be- és kimenetek, a szekrény elrendezése sínekkel, kábelcsatornákkal és ajtókészülékekkel, ajtókábelköteg és motorkábel.
 The drawing has more than one symbol (block OEC_SYMBOL)	A rajzban egynél több szimbólum van (OEC_SYMBOL blokk)
 The drawing has more than {} MB	A rajz nagyobb, mint {} MB
-The drawing has more than {} objects	A rajzban több mint {} objektum van
 The drawing has more than {} points	A rajz több mint {} pontot tartalmaz
 The drawing has no closed outline	A rajzon nincs zárt körvonal
 The drawing of page {} cannot be read: {}	A(z) {} oldal rajza nem olvasható: {}
@@ -2486,6 +2512,7 @@ The number of the simulation step is too large: {}	A szimulációs lépés szám
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	A revízióindexhez választott számozási séma már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	A(z) {} fajta számozási sémája a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} fajta számozási sémája a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} számozási séma a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The operation journal cannot be written ({}): {}	A műveletnapló nem írható ({}): {}
 The operation journal stopped: its lines are not written	A műveletnapló leállt: a sorai nem íródnak ki
 The option needs a name	Az opcióhoz név szükséges
@@ -2502,8 +2529,11 @@ The page {} belongs in {}	A(z) {} oldal helye: {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	A kézzel rajzolt oldalak a készülékeikkel; kimutatásoldalak, furatképek és modellnézetek nélkül
 The pages were changed after the submission; submit the revision again	Az oldalak a beküldés után módosultak; küldje be újra a revíziót
 The pairs the current passes through name connection point {}, which the definition does not have	Az áram által átjárt párok a(z) {} csatlakozási pontot nevezik meg, amely a definícióban nincs
+The part is a PE terminal, the terminal is not	Az alkatrész PE-sorkapocs, a sorkapocs nem az
+The part is {} terminals, the area has {}	Az alkatrész {} sorkapocs, a területen {} van
 The part numbers {} differ only in case	A(z) {} cikkszámok csak kis- és nagybetűkben térnek el
 The part {} belongs in {}	A(z) {} alkatrész helye: {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Az alkatrészek a(z) {} megnevezést többször adják, vagy egy nem számozott sorkapocsnak már ez van; jelölje ki a számozandó sorokat
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	A PDF jelszava legfeljebb 127 betű, számjegy és jel az angol billentyűzetről
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	A terv más végeken rajzolja az árnyékolást, mint amit a kábel megad; a kapcsolatlista a tervet követi. Megoldás: helyezzen kábelárnyékolás szimbólumot minden végre, ahol az árnyékolás csatlakozik, vagy módosítsa a kábel árnyékolásának végeit.
 The plot boundary crosses itself	A telekhatár önmagát metszi
@@ -2512,6 +2542,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} rajzkeret a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A nyomtatási stílustábla a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The position numbers would go beyond {}: choose a smaller start or step	A pozíciószámok meghaladnák ezt: {}; válasszon kisebb kezdést vagy lépésközt
+The prefix and the suffix cannot contain @, ? or a comma	Az előtag és az utótag nem tartalmazhat @, ? jelet és vesszőt
 The program name is longer than {} characters	A programnév hosszabb {} karakternél
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	A(z) {} programnév nem szám, mint az első programé: adjon meg számjegyeket a végének (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	A(z) {} programnév foglalt, fenntartott vagy túl hosszú: a program neve {}
@@ -2572,6 +2603,7 @@ The separator of join stays its first argument	A join elválasztója az első ar
 The sides of the outline cross or touch each other	A körvonal oldalai keresztezik vagy érintik egymást
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	A szimuláció {} s-nál megállt a(z) {} lépésben: az áramkörnek és a PLC-programnak túl sok a számítanivalója. Várjon rövidebb ideig, vagy adjon a PLC-nek hosszabb ciklust
 The slanted walls of {} rooms: they got corners at right angles	{} helyiség ferde falai: derékszögű sarkokat kaptak
+The start is 0 to {}, the step 1 to {}	A kezdőérték 0 és {} között, a lépésköz 1 és {} között lehet
 The subproject needs a name	Az alprojekthez név szükséges
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	A szimbólum egy kábel árnyékolását csatlakoztatja, de nincs kábel kiválasztva, vagy az árnyékolást eltávolították. Megoldás: válassza ki a kábelt és az árnyékolását a szimbólum tulajdonságaiban, vagy törölje a szimbólumot.
 The symbol has no connection points.	A szimbólumnak nincsenek csatlakozási pontjai.
@@ -2582,6 +2614,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	A sablonnak nincs szakasza
 The template is longer than {} characters	A sablon hosszabb {} karakternél
 The template of {} has no section [{}]	A(z) {} sablonjának nincs [{}] szakasza
+The terminal is a PE terminal, the part is not	A sorkapocs PE-sorkapocs, az alkatrész nem az
 The text to find must not be empty	A keresett szöveg nem lehet üres
 The time of day is 0 to 24 hours	A napszak 0–24 óra
 The time zone is -12 to 14 hours from UTC	Az időzóna -12–14 órával tér el az UTC-től
@@ -2633,7 +2666,6 @@ Through-beam sensor, 3-wire	Egyutas fénysorompó, 3 vezetékes
 Through-beam sensor, 4-wire	Egyutas fénysorompó, 4 vezetékes
 Through-beam transmitter	Egyutas fénysorompó adója
 Thyristor	Tirisztor
-Tightening torque	Meghúzási nyomaték
 Tilted on a flat roof	Döntve lapostetőn
 Time a key point stays marked after the pointer left it	Az idő, ameddig egy kulcspont jelölve marad, miután a mutató elhagyta
 Time function	Időfunkció
@@ -3091,6 +3123,7 @@ yellow	sárga
 {} is no luminaire for the ceiling	A(z) {} nem mennyezeti lámpatest
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} nem bemenetnév: kisbetűk, számjegyek és _, nem a formátumnyelv szava
 {} is no structure: enter it as =A1+CAB1	{} nem struktúra: adja meg így: =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} nem sorkapocs: csak sorkapocs rajzolható meg részekben
 {} is no valid library item of the kind {}: it was not applied	{} nem érvényes {} típusú könyvtárelem: nem lett alkalmazva
 {} is no valid name: letters, digits and _, not starting with a digit	A(z) {} nem érvényes név: betűk, számjegyek és _, nem kezdődhet számjeggyel
 {} is not a busbar machine	{} nem sínmegmunkáló gép
@@ -3099,6 +3132,7 @@ yellow	sárga
 {} is not a connection point, e.g. -K1:13	{} nem csatlakozási pont, pl. -K1:13
 {} is not a name	{} nem név
 {} is not a property of {}	{} nem tulajdonsága ennek: {}
+{} is not a terminal part	A(z) {} nem sorkapocs-alkatrész
 {} is not a time	A(z) {} nem időérték
 {} is not a variable for whole numbers	A(z) {} nem egész típusú változó
 {} is not an approver of this project	{} nem jóváhagyója ennek a projektnek
@@ -3192,6 +3226,7 @@ yellow	sárga
 {}: PV arrays {} and {} lie over each other	{}: a(z) {} és {} PV-mezők egymásra fekszenek
 {}: \"{}\" is not one of {}	{}: \"{}\" nem szerepel ezek között: {}
 {}: a TT system needs a residual current device	{}: a TT-rendszerhez áram-védőkapcsoló szükséges
+{}: a cable has 1 to {} cores	{}: egy kábelnek 1–{} ere van
 {}: a layer name has at most {} characters	{}: a rétegnév legfeljebb {} karakter
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: a rétegnév csak A–Z betűkből, számjegyekből és a _ - $ . karakterekből állhat
 {}: a shield is drawn, but the cable is set to have none	{}: árnyékolás van rajzolva, de a kábel árnyékolás nélkülire van állítva
@@ -3214,6 +3249,8 @@ yellow	sárga
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: a név azon karakterei, amelyek lezárhatnának egy megjegyzést vagy sort, a programban _ jelként szerepelnek
 {}: column {} holds a formula without a value: {}	{}: a(z) {} oszlop érték nélküli képletet tartalmaz: {}
 {}: compression method not supported	{}: a tömörítési módszer nem támogatott
+{}: conductors of different cross-sections are entered as a list of cores	{}: a különböző keresztmetszetű vezetőket erek listájaként kell megadni
+{}: connection point {} of terminal {} is drawn {} times	{0}: a(z) {2} sorkapocs {1} csatlakozási pontja {3} alkalommal van megrajzolva
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: a szimbólum {} csatlakozási pontjai be vannak kötve; csak vezetékek nélküli rajz lehet páros kereszthivatkozás
 {}: connection points {} used by {} functions (pages {})	{}: a(z) {} csatlakozási pontokat {} funkció használja (lapok {})
 {}: core {} is not a core of the cable ({})	{}: a(z) {} ér nem a kábel ere ({})
@@ -3261,6 +3298,7 @@ yellow	sárga
 {}: mounting planes {} and {} run into each other	{}: a(z) {} és a(z) {} szerelősík átmetszi egymást
 {}: mounting problem {}: {}	{}: {} szerelési probléma: {}
 {}: no consumption data for {}	{}: nincs fogyasztási adat ehhez: {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: nincs keresztmetszet, pl. 4x1.5 vagy 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: nincs fúrási adat, a furatok vagy kivágások itt: {} feltételezettek: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nincs áthidaló-alkatrész a(z) {} áthidaláshoz (a sorkapocs-alkatrész Jumper műszaki adata)
 {}: no light	{}: nincs fény
@@ -3278,6 +3316,8 @@ yellow	sárga
 {}: operations per year needed for the B10d of {}	{}: a(z) {} B10d-értékéhez szükséges az évenkénti kapcsolási szám
 {}: part {} is not in the project parts	{}: a(z) {} alkatrész nem szerepel a projekt alkatrészei között
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: a(z) {} alkatrész nincs a projekt alkatrészei között (Alkatrészkezelés › szinkronizálás)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: a(z) {} alkatrésznek (fő sorkapocs: {}) nincs funkciósablonja a(z) {} sorkapcsokhoz, ezeknek nincs alkatrészük
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: a(z) {} alkatrész (fő sorkapocs: {}) ismeretlen, a(z) {} sorkapcsoknak nincs alkatrészük
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: {} kA csúcszárlati áram a(z) {} gyűjtősínrendszeren, a névleges csúcszárlatállósági áram ({} kA) felett
 {}: pin {} is not a pin of the part {}	{}: a(z) {} láb nem a(z) {} alkatrész lába
 {}: pin {} placed {} times	{}: a(z) {} érintkezőtű {}-szor van elhelyezve
@@ -3307,12 +3347,17 @@ yellow	sárga
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: a(z) {} lengőkeret nem tud kifordulni: szabad éle a szekrény oldalának ütközne
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: a(z) {} lengőkeret nem tud kifordulni: a hátoldalán lévő {} a szekrény oldalának ütközne
 {}: symbol {} draws no main function; exchange the symbol first	{}: a(z) {} szimbólum nem főfunkciót ábrázol; előbb cserélje ki a szimbólumot
+{}: symbol {} has not as many connection points as the terminal	{}: a(z) {} szimbólumnak nincs annyi csatlakozási pontja, mint a sorkapocsnak
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: a(z) {} szimbólumnak {} csatlakozási pontja van, a megrajzolt szimbólumnak {}
 {}: symbol {} is no function of this device	{}: a(z) {} szimbólum nem ennek a készüléknek a funkciója
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: a(z) {} sorkapocs nem nyitható, típusa {}; a bontható, a kapcsoló- és a biztosítós sorkapcsok nyithatók
 {}: terminal {} does not stand next to its block {}	{}: a(z) {} sorkapocs nem a(z) {} blokkja mellett áll
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: a(z) {} sorkapocs már létezik; egy második szimbólum ezen a szinten ugyanaz a sorkapocs lenne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: a(z) {} sorkapocs szintje a projektfájlban nem 1 és 9 közötti; szint nélkülinek számít
+{}: terminal {} shows connection points {}, which part {} does not have	{}: a(z) {} sorkapocs olyan csatlakozási pontokat mutat ({}), amelyekkel a(z) {} alkatrész nem rendelkezik
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: a(z) {} sorkapocs egy blokkon van az előtte lévő {} sorkapoccsal, csak a blokk első sorkapcsa lehet fő sorkapocs
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: a(z) {} sorkapocs olyan sorkapocs blokkján áll, amely nincs a lécen
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: a(z) {} sorkapocs a(z) {} sorkapocs blokkján van, de másik tartományban
 {}: terminal {} uses {} levels, its part {} has {}	{}: a(z) {} sorkapocs {} szintet használ, a(z) {} alkatrésze {} szintes
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: a(z) {} sorkapcsok {} mm-rel vannak a padló felett, legalább {} mm szükséges
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: {} 3D-modellje {} mm, a szekrény {} mm: nincs használva, a 3D-nézet egyszerű falakat mutat
@@ -3347,6 +3392,7 @@ yellow	sárga
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a villámvédelemnek nincsenek falai, amelyek mentén futhatna: az épületnek nincsenek helyiségei vagy tetői
 {}: the module {} of PV array {} has no electrical data	{0}: a(z) {2} PV-mező {1} moduljának nincsenek elektromos adatai
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: az áram által átjárt párok nem illenek a funkciódefiníció csatlakozási pontjaihoz, a számítások ott megállnak
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: a(z) {} sorkapocs alkatrésze nem ad meg olyan csatlakozási pontot, amely még nincs megrajzolva; adja meg a részek számát
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: a projekt visszatért az állapotához ({}), vagy az előzmények nem mutatják, hogy a forrásé abból készült. Csak akkor cserélődik le, ha kiválasztja az elemet
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: a készüléknél megadott \"{}\" névleges áram nem 0-nál nagyobb szám, a számítások az alkatrészéét veszik
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: a készüléknél megadott \"{}\" névleges teljesítmény nem 0-nál nagyobb szám, a számítások az alkatrészéét veszik
@@ -3355,10 +3401,12 @@ yellow	sárga
 {}: the station has no port {}	{}: az állomásnak nincs {} portja
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: a(z) {} PV-mező stringjei {} modult kötnek be, a mezőnek {} van
 {}: the symbol is the function of further placements	{}: a szimbólum további elhelyezések funkciója
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: maga a sorkapocs a(z) {} oldalon van, amely nincs kiértékelve; egy részhez kapcsolásirajz-oldalon kell lennie
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: a(z) {} ({} x {} mm) nagyobb a(z) {} munkaterületénél
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: a(z) {} {} mm vastag, {} legfeljebb {} mm-t fogad
 {}: there is no letter-code class {}	{}: nincs {} betűkód-osztály
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: ez a főfunkció egyetlen elhelyezése; helyezze át a szerepet a set_main_function paranccsal, vagy törölje a készüléket a delete_device paranccsal
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: két sorkapocs is {} lenne; először számozza meg őket, hogy minden megnevezés csak egyszer szerepeljen
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: feszültségesés ellenőrizve {} A árammal, a legnagyobbal a(z) {} és az előtte lévő védelmi készülék névleges árama szerint
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: a feszültségesés a betáplálástól eddig: {} nincs igazolva: {} %, ha a fogyasztók a legnagyobb áramukat veszik fel, több mint {} %
 {}: voltage drop {} V ({} %) above {} %	{}: feszültségesés {} V ({} %), több mint {} %

@@ -1649,6 +1649,7 @@ fn paste_strip(prj: &mut Project, tag: &str, data: &StripData, ids: impl Fn(u64)
         strip.spares = data.spares;
         strip.manual_accessories = data.manual_accessories;
         strip.external_below = data.external_below;
+        strip.no_main_terminals = data.no_main_terminals;
         strip.left_out.clone_from(&data.left_out);
     }
     // A jumper begun on one terminal is shown by its place in the strip, not the number of the clip.
@@ -2090,6 +2091,8 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
         // Bound to its pasted line, or else to the wire it lands on.
         x.line = new_ids.iter().find(|(o, _)| *o == x.line).map_or(0, |(_, n)| *n);
         x.bind(&prj.pages[page_i].wires);
+        // The wiring order names the copies of its connection points.
+        x.order = x.order.iter().filter_map(|k| new_ids.iter().find(|(o, _)| *o == k.0).map(|(_, n)| crate::model::connection::PinKey(*n, k.1))).collect();
         new_ids.push((old, x.id));
         prj.pages[page_i].conn_defs.push(x);
     }
