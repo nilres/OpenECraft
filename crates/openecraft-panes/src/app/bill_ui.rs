@@ -351,7 +351,7 @@ impl Bill {
             [one] => GroupBy::ALL.iter().position(|b| b == one).unwrap_or(GroupBy::ALL.len()),
             _ => GroupBy::ALL.len(),
         };
-        let by = Some(by).filter(|_| !self.unplaced);
+        let by = (!self.unplaced).then_some(by);
         let key = ("bill", by, self.numbered && !self.unplaced);
         self.sort_rows(&cols, Table::new(ui, key, &columns).sort());
         if std::mem::take(&mut self.stale) {
