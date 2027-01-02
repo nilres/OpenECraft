@@ -56,7 +56,7 @@ pub fn rows(prj: &Project, a: &Args) -> Result<Vec<Vec<String>>, String> {
 
 /// The names of the pages, their symbols and the cables by id.
 fn names(prj: &Project) -> BTreeMap<u64, String> {
-    let pages = prj.pages.iter().flat_map(|p| p.symbols.iter().map(|s| (s.id, s.tag.clone())).chain([(p.id, crate::structure::page_full_name(p))]));
+    let pages = prj.pages.iter().flat_map(|p| p.symbols.iter().map(|s| (s.id, s.tag.clone())).chain([(p.id, prj.page_full_name(p))]));
     pages.chain(prj.cables.iter().map(|c| (c.id, c.tag.clone()))).collect()
 }
 

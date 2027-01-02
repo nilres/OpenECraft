@@ -98,7 +98,7 @@ impl App {
         if pages.is_empty() {
             return self.notify_error(ctx, tr("Pages of the panel layout and of buildings stay in their project"));
         }
-        let names: Vec<String> = pages.iter().map(|&i| structure::page_full_name(&self.session.prj.pages[i])).collect();
+        let names: Vec<String> = pages.iter().map(|&i| self.session.prj.page_full_name(&self.session.prj.pages[i])).collect();
         let text = names.join("\n");
         ctx.copy_text(text.clone());
         let n = pages.len();

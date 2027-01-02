@@ -860,13 +860,13 @@ impl<'a> EditorHost<'a> {
             None => return Err(coded(ErrorKind::NotFound, "No page is open".into())),
         };
         let id = prj.pages[page].id;
-        let name = |id: &u64| prj.pages.iter().find(|p| p.id == *id).map(openecraft_core::structure::page_full_name);
+        let name = |id: &u64| prj.pages.iter().find(|p| p.id == *id).map(|p| prj.page_full_name(p));
         if !self.tabs.contains(&id) {
-            return Err(coded(ErrorKind::NotFound, format!("Page {} has no open tab in the editor", openecraft_core::structure::page_full_name(&prj.pages[page]))));
+            return Err(coded(ErrorKind::NotFound, format!("Page {} has no open tab in the editor", prj.page_full_name(&prj.pages[page]))));
         }
         let close: Vec<u64> = if a.flag("others") { self.tabs.iter().copied().filter(|t| *t != id).collect() } else { vec![id] };
         if close.is_empty() || close.len() == self.tabs.len() {
-            return Err(coded(ErrorKind::Refused, format!("The tab of page {} is the only one open: the editor keeps one page tab open", openecraft_core::structure::page_full_name(&prj.pages[page]))));
+            return Err(coded(ErrorKind::Refused, format!("The tab of page {} is the only one open: the editor keeps one page tab open", prj.page_full_name(&prj.pages[page]))));
         }
         let closed: Vec<String> = close.iter().filter_map(name).collect();
         let shown = prj.pages.get(self.page).map(|p| p.id).filter(|s| close.contains(s));
@@ -880,8 +880,8 @@ impl<'a> EditorHost<'a> {
             }
         }
         let prj = self.project.work.project();
-        let open: Vec<String> = self.tabs.iter().filter_map(|id| prj.pages.iter().find(|p| p.id == *id).map(openecraft_core::structure::page_full_name)).collect();
-        let page = prj.pages.get(self.page).map(openecraft_core::structure::page_full_name);
+        let open: Vec<String> = self.tabs.iter().filter_map(|id| prj.pages.iter().find(|p| p.id == *id).map(|p| prj.page_full_name(p))).collect();
+        let page = prj.pages.get(self.page).map(|p| prj.page_full_name(p));
         Ok(json!({ "closed": closed, "open": open, "page": page }))
     }
 
@@ -929,7 +929,7 @@ fn items_to_select(prj: &Project, page: usize, a: &Args) -> Result<Vec<u64>, Str
         Some(tag) => {
             let ids: Vec<u64> = pg.symbols.iter().filter(|s| s.tag == tag).map(|s| s.id).collect();
             if ids.is_empty() {
-                return Err(coded(ErrorKind::NotFound, format!("Device {tag} has no function on page {}: open_page with device opens the page of its main function", openecraft_core::structure::page_full_name(pg))));
+                return Err(coded(ErrorKind::NotFound, format!("Device {tag} has no function on page {}: open_page with device opens the page of its main function", prj.page_full_name(pg))));
             }
             Ok(ids)
         }
@@ -937,7 +937,7 @@ fn items_to_select(prj: &Project, page: usize, a: &Args) -> Result<Vec<u64>, Str
             let all = openecraft_core::ops::all_ids(pg);
             let ids = a.ids("ids");
             match ids.iter().find(|id| !all.contains(id)) {
-                Some(id) => Err(coded(ErrorKind::NotFound, format!("No item with id {id} on page {}", openecraft_core::structure::page_full_name(pg)))),
+                Some(id) => Err(coded(ErrorKind::NotFound, format!("No item with id {id} on page {}", prj.page_full_name(pg)))),
                 None => Ok(ids),
             }
         }
@@ -1007,7 +1007,7 @@ pub fn selection_json(prj: &Project, page: usize, ids: &[u64]) -> Value {
             None => json!({ "id": id }),
         })
         .collect();
-    json!({ "page": openecraft_core::structure::page_full_name(pg), "description": pg.description, "selected": items })
+    json!({ "page": prj.page_full_name(pg), "description": pg.description, "selected": items })
 }
 
 impl Host for EditorHost<'_> {

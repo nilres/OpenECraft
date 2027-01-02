@@ -56,7 +56,7 @@ impl PageRows {
             let row = PageRow {
                 id: pg.id,
                 kind: pg.kind,
-                name: if by_structure { pg.name.clone() } else { structure::page_full_name(pg) },
+                name: if by_structure { pg.name.clone() } else { prj.page_full_name(pg) },
                 description: pg.description.clone(),
             };
             let (list, page) = match ((0..at).rev().find(same), (at..prj.pages.len()).find(same)) {

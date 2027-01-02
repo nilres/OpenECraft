@@ -2558,6 +2558,7 @@ Two connection symbols on page {} lie on the same point	ページ {} の2つの�
 Two devices of this run would get the tag {}	この番号付けでは 2 つのデバイスがタグ {} になります
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	隣り合う 2 つの番号は区別できません。{number:3} のように一方に幅を指定してください
 Two pages would get the same name	2 つのページが同じ名前になります
+Two pages would have the same full name: {}. Rename or renumber them first	2 つのページの完全名が同じになります: {}。先に名前または番号を変更してください
 Two points of an escape route lie on each other	避難経路の2点が重なっています
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	2 つのプログラムが同じ名前になります。{enclosure} または {enclosure_number} と、{sheet} または {number} が必要です
 Two-way switch (installation)	3 路スイッチ (屋内配線)
@@ -2843,6 +2844,7 @@ yellow	黄
 {} (the files as they were: {})	{} (元のファイル: {})
 {} (unused)	{} (未使用)
 {} ({}) is not connected to the equipotential bonding	{} ({}) は等電位ボンディングに接続されていません
+{} and {}	{} と {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} と {} はどちらも端子台、プラグまたは PLC カードのため、結合できません
 {} and {} are not selective	{} と {} は選択遮断されません
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} と {} はどちらも点検・試験報告書に結果があります。先に一方の結果を削除してください

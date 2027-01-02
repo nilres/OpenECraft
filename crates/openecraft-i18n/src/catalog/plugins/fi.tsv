@@ -2551,7 +2551,7 @@ Sets physical target paths of a user junction symbol	Asettaa käyttäjän haaroi
 Sets property values for the whole project, below the function definition and the object's own value; an empty value removes it	Asettaa ominaisuusarvot koko projektille toimintomäärityksen ja kohteen oman arvon alle; tyhjä arvo poistaa sen
 Sets property values of an object; an empty value removes it	Asettaa objektin ominaisuusarvot; tyhjä arvo poistaa sen
 Sets the arrow heads at the start and the end of a line, arc, polyline or open spline (only the given ends)	Asettaa nuolenpäät viivan, kaaren, murtoviivan tai avoimen splinin alkuun ja loppuun (vain annetut päät)
-Sets the aspects the pages use	Asettaa sivujen käyttämät aspektit
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	Asettaa sivujen käyttämät aspektit ja ne niistä, jotka vain kuvaavat sivua. Hylätään, jos kahdella sivulla olisi sen jälkeen sama koko nimi
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Asettaa tunnuksen, jonka kirjaintunnusluokan uudet laitteet saavat (esim. rele KF, kontaktori QA); skeemasta tulee projektin oma, alkaen aiemmin valitun tunnuksista, ja projektimalli välittää sen eteenpäin
 Sets the collision class of a panel item (empty: automatic)	Asettaa asennusosan törmäysluokan (tyhjä: automaattinen)
 Sets the colour and cross-section of a core of a cable; empty takes the colour its designation names and the cross-section of the cable again	Asettaa kaapelin johtimen värin ja poikkipinta-alan; tyhjä ottaa jälleen käyttöön merkinnän mukaisen värin ja kaapelin poikkipinta-alan
@@ -2980,6 +2980,7 @@ The numbering scheme of the revision index {} is the one the project uses: after
 The open project holds no working section named {} for a branch; on a branch, switch back to the project first	Avoimessa projektissa ei ole työosiota nimeltä {} haaralle; jos olet haarassa, vaihda ensin takaisin projektiin
 The operation {} changes {}, which it does not declare	Toiminto {} muuttaa kohdetta {}, mitä se ei ilmoita
 The ordered standards of the project that library items are looked up in, first match down to General	Projektin järjestetyt standardit, joista kirjaston kohteita haetaan, ensimmäisestä osumasta Generaliin asti
+The pages do not use the aspect {}	Sivut eivät käytä aspektia {}
 The pages to copy (names separated by commas)	Kopioitavat sivut (nimet pilkuin erotettuina)
 The pages to move (names separated by commas)	Siirrettävät sivut (nimet pilkuilla erotettuina)
 The part does not work without it: it is added when the part is placed or selected (default: as it is, off for a new one)	Osa ei toimi ilman sitä: se lisätään, kun osa sijoitetaan tai valitaan (oletus: nykyinen tila, uudella pois päältä)
@@ -3139,6 +3140,7 @@ Thickness of the roof in mm (default 300)	Katon paksuus millimetreinä (oletus 3
 This footprint represents only its own part	Tämä pohjakuva edustaa vain omaa osaansa
 This format needs an output file (path)	Tämä muoto vaatii tulostiedoston (path)
 This segment follows its points: move them instead	Tämä osuus seuraa pisteitään: siirrä sen sijaan niitä
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	Ne aspekteista, jotka vain kuvaavat sivua, pilkuin erotettuina: ne säilyvät sivulla ja sen laitteet perivät ne, mutta koko nimi jättää ne pois (tyhjä: kaikki aspektit nimeävät sivun)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Moduulien kallistus tasakatolla tai maa-asennettujen pöytien kallistus asteina
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Kyseisen hetken kellonaika paikan kellossa, tunteina keskiyöstä (13,5 on 13:30)
 Time of the rated short-time withstand current in s (0: 1 s)	Nimellisen lyhytaikaisen oikosulkuvirran kestoaika sekunteina (0: 1 s)

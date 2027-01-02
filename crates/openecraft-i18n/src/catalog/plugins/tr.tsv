@@ -1437,7 +1437,7 @@ Sets how cross references are shown (only the given settings) and shows the sett
 Sets how the terminals of a jumper are bridged	Bir köprünün klemenslerinin nasıl köprüleneceğini ayarlar
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Sonlandırması seçilmemiş tel uçlarının nasıl sonlandırılacağını belirler: yüksüklü veya çıplak, iki telin bir bağlantı noktasını paylaştığı yerlerde ikiz yüksüklü
 Sets property values of an object; an empty value removes it	Bir nesnenin özellik değerlerini ayarlar; boş değer onu kaldırır
-Sets the aspects the pages use	Sayfaların kullandığı yönleri ayarlar
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	Sayfaların kullandığı yönleri ve bunlardan hangilerinin yalnızca sayfayı açıkladığını ayarlar. Ardından iki sayfanın tam adı aynı olacaksa reddedilir
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Bir harf kodu sınıfının yeni cihazlarının aldığı kodu belirler (ör. röle KF, kontaktör QA); düzen, önceden seçilenin kodlarıyla başlayarak projenin kendi düzeni olur ve bir proje şablonu onu aktarır
 Sets the collision class of a panel item (empty: automatic)	Bir pano öğesinin çakışma sınıfını ayarlar (boş: otomatik)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	Aydınlatma hesaplaması için arsanın gün ışığını belirler: odaların armatürleri ve gün ışığıyla birlikte hesaplandığı açık, kapalı gökyüzü altındaki aydınlık şiddeti ve bir yılın gün ışığı saatlerinin yarısının yerinde ulaştığı dış aydınlık şiddeti. İkincisiyle, kullanımı gün ışığı isteyen bir oda, onda 300 lx veren gün ışığı faktörünü ister; her iki değeri ve bu gün ışığı faktörünü verir
@@ -1689,6 +1689,7 @@ The number of copies must be between 1 and 100	Kopya sayısı 1 ile 100 arasınd
 The number of cores must be from 1 to 60	Damar sayısı 1 ile 60 arasında olmalıdır
 The number of the first rung of the ladder (default 1)	Merdivenin ilk basamağının numarası (varsayılan 1)
 The ordered standards of the project that library items are looked up in, first match down to General	Kütüphane öğelerinin arandığı projenin sıralı standartları, ilk eşleşmeden General'e kadar
+The pages do not use the aspect {}	Sayfalar {} yönünü kullanmıyor
 The pages to move (names separated by commas)	Taşınacak sayfalar (adlar virgülle ayrılır)
 The plinth height must not be negative	Kaide yüksekliği negatif olamaz
 The plot frame {} is in use	Çizim çerçevesi {} kullanımda
@@ -1761,6 +1762,7 @@ Thermal simulation of the mounting plate: air temperatures, hot spot, heat sourc
 Thickest sheet or bar, mm	En kalın sac veya bara, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Dış duvarların mm cinsinden kalınlığı, 0 ila 2000 (varsayılan 300): pencerelerin açıklıkları o kadar derindir
 This format needs an output file (path)	Bu biçim bir çıktı dosyası (path) gerektirir
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	Yönlerden yalnızca sayfayı açıklayanlar, virgülle ayrılmış: sayfada kalırlar ve sayfanın cihazları onları devralır, ancak tam adı onları içermez (boş: tüm yönler sayfayı adlandırır)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Düz çatıdaki modüllerin veya arazi tipi masaların eğimi, derece
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	O anın yerin saatlerindeki zamanı, geceyarısından itibaren saat (13.5, 13:30'dur)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Yerin saatlerindeki zaman, geceyarısından itibaren saat (13.5, 13:30'dur)

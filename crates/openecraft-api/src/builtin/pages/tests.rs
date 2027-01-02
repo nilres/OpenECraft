@@ -97,10 +97,10 @@ fn set_page_stores_and_clears_the_grid_size_of_the_page() {
     assert_eq!(prj.pages[i].own_grid(), None);
     let after = step(&p, &prj, "set_page", json!({ "page": name, "grid": 8.0 }), true, &[page]);
     assert_eq!(after.pages[i].own_grid(), Some(8.0));
-    assert_eq!(page_json(&after.pages[i])["grid"], json!(8.0));
+    assert_eq!(page_json(&after, &after.pages[i])["grid"], json!(8.0));
     let cleared = step(&p, &after, "set_page", json!({ "page": name, "grid": 0 }), true, &[page]);
     assert_eq!(cleared.pages[i].own_grid(), None);
-    assert!(page_json(&cleared.pages[i]).get("grid").is_none());
+    assert!(page_json(&cleared, &cleared.pages[i]).get("grid").is_none());
     for bad in [0.1, 0.25, 3.7, 100.0, 200.0, -4.0] {
         let mut work = prj.clone();
         let mut h = History::new(&work);

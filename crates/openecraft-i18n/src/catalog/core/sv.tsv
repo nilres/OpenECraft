@@ -2665,6 +2665,7 @@ Two connection symbols on page {} lie on the same point	Två förbindelsesymbole
 Two devices of this run would get the tag {}	Två apparater i den här numreringen skulle få beteckningen {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Två nummer intill varandra går inte att skilja åt: ge det ena en bredd, som i {number:3}
 Two pages would get the same name	Två sidor skulle få samma namn
+Two pages would have the same full name: {}. Rename or renumber them first	Två sidor skulle få samma fullständiga namn: {}. Byt namn eller nummer på dem först
 Two points of an escape route lie on each other	Två punkter på en utrymningsväg ligger på varandra
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Två program skulle få samma namn: det behövs {enclosure} eller {enclosure_number}, och {sheet} eller {number}
 Two-way switch (installation)	Trappströmställare (installation)
@@ -2952,6 +2953,7 @@ yellow	gul
 {} (the files as they were: {})	{} (filerna som de var: {})
 {} (unused)	{} (oanvänd)
 {} ({}) is not connected to the equipotential bonding	{} ({}) är inte ansluten till potentialutjämningen
+{} and {}	{} och {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} och {} är båda en kopplingsplint, ett kontaktdon eller ett PLC-kort och kan inte slås ihop
 {} and {} are not selective	{} och {} är inte selektiva
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} och {} har båda resultat i besiktnings- och provningsprotokollet; ta först bort resultaten för den ena

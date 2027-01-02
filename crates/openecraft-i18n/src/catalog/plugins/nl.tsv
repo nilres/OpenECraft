@@ -1369,7 +1369,7 @@ Sets how cross references are shown (only the given settings) and shows the sett
 Sets how the terminals of a jumper are bridged	Stelt in hoe de klemmen van een brug worden doorverbonden
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Bepaalt hoe draadeinden zonder gekozen afwerking worden afgewerkt: met adereindhulzen of blank, en met dubbele adereindhulzen waar twee draden een aansluitpunt delen
 Sets property values of an object; an empty value removes it	Stelt eigenschapswaarden van een object in; een lege waarde verwijdert de waarde
-Sets the aspects the pages use	Stelt de aspecten in die de pagina's gebruiken
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	Stelt de aspecten in die de pagina's gebruiken en welke daarvan een pagina alleen beschrijven. Geweigerd als twee pagina's dan dezelfde volledige naam zouden hebben
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Stelt de code in die nieuwe apparaten van een lettercodeklasse krijgen (bijv. relais KF, magneetschakelaar QA); het schema wordt het eigen schema van het project, uitgaande van de codes van het eerder gekozen schema, en een projectsjabloon geeft het door
 Sets the collision class of a panel item (empty: automatic)	Stelt de botsingsklasse van een montage-element in (leeg: automatisch)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	Stelt het daglicht van het perceel in voor de verlichtingsberekening: de verlichtingssterkte onder de open, bewolkte hemel waarbij de ruimtes met hun armaturen en het daglicht samen worden berekend, en de verlichtingssterkte buiten die de helft van de daglichturen van een jaar op de plaats haalt. Met de tweede vraagt een ruimte waarvan het gebruik daglicht vraagt de daglichtfactor die er 300 lx van geeft; geeft beide waarden en die daglichtfactor
@@ -1611,6 +1611,7 @@ The number of copies must be between 1 and 100	Het aantal kopieën moet tussen 1
 The number of cores must be from 1 to 60	Het aantal aders moet tussen 1 en 60 liggen
 The number of the first rung of the ladder (default 1)	Het nummer van de eerste rung van de ladder (standaard 1)
 The ordered standards of the project that library items are looked up in, first match down to General	De geordende normen van het project waarin bibliotheekitems worden gezocht, eerste treffer tot aan General
+The pages do not use the aspect {}	De pagina's gebruiken het aspect {} niet
 The pages to move (names separated by commas)	De te verplaatsen pagina's (namen gescheiden door komma's)
 The plinth height must not be negative	De sokkelhoogte mag niet negatief zijn
 The plot frame {} is in use	Het plotkader {} is in gebruik
@@ -1680,6 +1681,7 @@ Thermal simulation of the mounting plate: air temperatures, hot spot, heat sourc
 Thickest sheet or bar, mm	Dikste plaat of rail, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Dikte van de buitenwanden in mm, 0 tot 2000 (standaard 300): de openingen van de ramen zijn even diep
 This format needs an output file (path)	Deze indeling heeft een uitvoerbestand nodig (path)
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	De aspecten die een pagina alleen beschrijven, gescheiden door komma's: ze blijven bij de pagina en de apparaten erop nemen ze over, maar de volledige naam laat ze weg (leeg: alle aspecten benoemen de pagina)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Hellingshoek van de modules op een plat dak of van vrijstaande tafels in graden
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Tijd van dat moment op de klokken van de plaats, uren vanaf middernacht (13,5 is 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Tijd op de klokken van de plaats, uren vanaf middernacht (13,5 is 13:30)

@@ -2001,6 +2001,7 @@ One level up	한 레벨 위로
 One row per label	라벨당 한 행
 Only a join has separators	구분자는 join에만 있습니다
 Only a project folder (.oecproj) has a project ID	프로젝트 폴더(.oecproj)만 프로젝트 ID를 가집니다
+Only describe the page	페이지를 설명만 함
 Only devices on the current page	현재 페이지의 장치만
 Only frames no page uses can be deleted	어떤 페이지도 사용하지 않는 프레임만 삭제할 수 있습니다
 Only in the project	프로젝트에만 있음
@@ -3365,6 +3366,7 @@ Their places, sizes and busbars are set in the Buildings pane.	위치, 치수 �
 Theme	테마
 There are several planned devices {} in the segment: change the tag of one of them	세그먼트에 계획된 장치 {}이(가) 여러 개 있습니다. 그중 하나의 태그를 바꾸십시오
 There are several segments {}: rename one of them	세그먼트 {}이(가) 여러 개 있습니다. 그중 하나의 이름을 바꾸십시오
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	이 측면은 페이지에 남고 그 장치가 상속하지만 페이지의 전체 이름, 상호 참조, 페이지 번호에는 포함되지 않습니다
 These options came along without their configurator condition, which the target does not have or does not meet: {}	이 옵션은 구성기 조건 없이 복사되었습니다. 대상에 해당 조건이 없거나 조건을 충족하지 않습니다: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	프로젝트의 다음 부품이 이 심볼을 지정합니다. 삭제하면 종류의 기본 제공 심볼이 대신 사용됩니다:
 These settings are edited in their panes:	이 설정은 각 창에서 편집합니다:

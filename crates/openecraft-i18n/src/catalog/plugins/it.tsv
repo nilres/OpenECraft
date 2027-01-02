@@ -1369,7 +1369,7 @@ Sets how cross references are shown (only the given settings) and shows the sett
 Sets how the terminals of a jumper are bridged	Imposta come vengono ponticellati i morsetti di un ponticello
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Imposta come vengono terminate le estremità dei conduttori senza terminazione scelta: con puntalini o spellate, e con puntalini doppi dove due conduttori condividono un punto di connessione
 Sets property values of an object; an empty value removes it	Imposta i valori delle proprietà di un oggetto; un valore vuoto lo rimuove
-Sets the aspects the pages use	Imposta gli aspetti usati dalle pagine
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	Imposta gli aspetti usati dalle pagine e quali di essi descrivono solo una pagina. Rifiutato se due pagine avrebbero poi lo stesso nome completo
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Imposta il codice che ricevono i nuovi dispositivi di una classe di codici letterali (ad es. relè KF, contattore QA); lo schema diventa quello proprio del progetto, partendo dai codici di quello scelto prima, e un modello di progetto lo trasmette
 Sets the collision class of a panel item (empty: automatic)	Imposta la classe di collisione di un elemento del layout (vuoto: automatico)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	Imposta la luce diurna del lotto per il calcolo dell'illuminazione: l'illuminamento con cielo aperto e coperto a cui i locali vengono calcolati con i loro apparecchi di illuminazione e la luce diurna insieme, e l'illuminamento esterno raggiunto da metà delle ore diurne di un anno nel luogo. Con il secondo, un locale il cui uso richiede luce diurna richiede il fattore di luce diurna che fornisce 300 lx con esso; restituisce entrambi i valori e tale fattore di luce diurna
@@ -1611,6 +1611,7 @@ The number of copies must be between 1 and 100	Il numero di copie deve essere co
 The number of cores must be from 1 to 60	Il numero di anime deve essere da 1 a 60
 The number of the first rung of the ladder (default 1)	Il numero del primo piolo della scala (predefinito 1)
 The ordered standards of the project that library items are looked up in, first match down to General	Le norme ordinate del progetto in cui si cercano gli elementi di libreria, dalla prima corrispondenza fino a General
+The pages do not use the aspect {}	Le pagine non usano l'aspetto {}
 The pages to move (names separated by commas)	Le pagine da spostare (nomi separati da virgole)
 The plinth height must not be negative	L'altezza dello zoccolo non deve essere negativa
 The plot frame {} is in use	La cornice di stampa {} è in uso
@@ -1680,6 +1681,7 @@ Thermal simulation of the mounting plate: air temperatures, hot spot, heat sourc
 Thickest sheet or bar, mm	Lamiera o barra più spessa, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Spessore delle pareti esterne in mm, da 0 a 2000 (predefinito 300): le aperture delle finestre hanno questa profondità
 This format needs an output file (path)	Questo formato richiede un file di output (path)
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	Gli aspetti che descrivono solo una pagina, separati da virgole: restano sulla pagina e i suoi dispositivi li ereditano, ma il suo nome completo li omette (vuoto: tutti gli aspetti danno il nome alla pagina)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Inclinazione dei moduli su un tetto piano o dei tavoli a terra in gradi
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Ora di quel momento sugli orologi del luogo, ore dalla mezzanotte (13.5 è 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Ora sugli orologi del luogo, ore dalla mezzanotte (13.5 è 13:30)

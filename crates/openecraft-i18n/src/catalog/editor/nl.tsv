@@ -2063,6 +2063,7 @@ One level up	Eén niveau omhoog
 One row per label	Eén rij per label
 Only a join has separators	Alleen een join heeft scheidingstekens
 Only a project folder (.oecproj) has a project ID	Alleen een projectmap (.oecproj) heeft een project-ID
+Only describe the page	Beschrijven alleen de pagina
 Only devices on the current page	Alleen apparaten op de huidige pagina
 Only frames no page uses can be deleted	Alleen kaders die door geen enkele pagina worden gebruikt, kunnen worden verwijderd
 Only in the project	Alleen in het project
@@ -3478,6 +3479,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Hun plaatsen, mat
 Theme	Thema
 There are several planned devices {} in the segment: change the tag of one of them	Er zijn meerdere geplande apparaten {} in het segment: wijzig de aanduiding van een ervan
 There are several segments {}: rename one of them	Er zijn meerdere segmenten {}: hernoem er een
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Deze aspecten blijven bij de pagina en de apparaten erop nemen ze over, maar de volledige naam van de pagina, kruisverwijzingen en paginanummers laten ze weg
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Deze opties zijn meegekomen zonder hun configuratorvoorwaarde, die het doel niet heeft of waaraan het niet voldoet: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Deze artikelen van het project noemen het symbool. Zonder dit symbool komt het ingebouwde symbool van de soort in de plaats:
 These settings are edited in their panes:	Deze instellingen worden in hun panelen bewerkt:

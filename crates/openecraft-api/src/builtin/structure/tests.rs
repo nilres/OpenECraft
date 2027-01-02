@@ -2,6 +2,7 @@ use super::*;
 use crate::builtin::step_testing::{changes, setup, step};
 use crate::builtin::TYPED;
 use openecraft_core::changes::Input;
+use openecraft_core::model::{PageKind, SymbolInst};
 use openecraft_core::sample::demo_project;
 
 /// A project with a defined function identifier, a code and a work area.
@@ -527,4 +528,73 @@ fn an_identifier_with_a_sign_of_the_notation_is_refused() {
     let run = |work: &mut Project, id: &str| p.run(p.command("define_structure").unwrap(), work, json!({ "aspect": "location", "id": id }).as_object().unwrap());
     assert!(run(&mut work, "CAB@1").unwrap_err().contains('@'));
     assert!(run(&mut work, "CAB1").is_ok());
+}
+
+/// Roadmap F03.1: an aspect that only describes a page leaves its full name, and stays on it and its devices.
+#[test]
+fn a_describing_aspect_leaves_the_page_name_and_a_clash_is_refused() {
+    let (p, _) = setup();
+    let mut prj = Project::new_default();
+    for (i, location) in ["CAB1", "CAB2"].into_iter().enumerate() {
+        if i > 0 {
+            openecraft_core::ops::add_page(&mut prj, PageKind::Schematic, i);
+        }
+        (prj.pages[i].function, prj.pages[i].location, prj.pages[i].name) = ("A1".into(), location.into(), (i + 1).to_string());
+    }
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), tag: "=A1+CAB1-K1".into(), ..Default::default() });
+    let args = json!({ "aspects": "function,location", "describing": "location" });
+    let after = step(&p, &prj, "set_structure_aspects", args.clone(), true, &[]);
+    assert_eq!(after.structures.describing, ["location"]);
+    assert_eq!((after.page_full_name(&after.pages[0]).as_str(), after.pages[0].location.as_str(), after.pages[0].symbols[0].tag.as_str()), ("=A1/1", "CAB1", "=A1+CAB1-K1"));
+    // The full name finds the page with and without the aspect that only describes it.
+    assert_eq!((structure::find_page(&after, "=A1/2").unwrap(), structure::find_page(&after, "=A1+CAB2/2").unwrap()), (Some(1), Some(1)));
+    let read = Project::from_json(&after.to_json()).unwrap();
+    assert_eq!(read.structures.describing, ["location"]);
+    // Two pages that only the location tells apart.
+    prj.pages[1].name = "1".into();
+    let mut work = prj.clone();
+    let e = p.run(p.command("set_structure_aspects").unwrap(), &mut work, args.as_object().unwrap()).unwrap_err();
+    assert!(e.contains("=A1+CAB1/1") && e.contains("=A1+CAB2/1"), "{e}");
+    // An aspect the pages do not use, and one no longer used.
+    assert!(p.run(p.command("set_structure_aspects").unwrap(), &mut work, json!({ "aspects": "function", "describing": "location" }).as_object().unwrap()).is_err());
+    let less = step(&p, &after, "set_structure_aspects", json!({ "aspects": "function" }), true, &[]);
+    assert!(less.structures.describing.is_empty());
+}
+
+/// Page numbers per designation count without the aspects that only describe a page, in every function that gives one.
+#[test]
+fn page_numbers_per_designation_leave_out_describing_aspects() {
+    let mut prj = Project::new_default();
+    prj.structures.page_numbers = PageNumbers::PerDesignation;
+    (prj.pages[0].location, prj.pages[0].name) = ("CAB1".into(), "1".into());
+    openecraft_core::ops::add_page(&mut prj, PageKind::Schematic, 1);
+    prj.pages[1].location = "CAB2".into();
+    let taken = |prj: &Project| structure::name_taken(prj, Some(1), "1", &prj.page_designation(&prj.pages[1]));
+    assert!(!taken(&prj));
+    prj.structures.describing = vec!["location".into()];
+    assert!(taken(&prj));
+    assert!(openecraft_core::sections::name_taken(&prj, "1", &prj.pages[1]));
+    let to = openecraft_core::ops::PageMove { pages: vec![1], to: vec![(structure::Aspect::Location, "CAB3".into())], devices: false, renumber: false };
+    prj.pages[1].name = "1".into();
+    assert_eq!(to.clashes(&prj), [1], "the move changes the location only");
+}
+
+/// At most ten pages of a clash are named, with the aspects that tell them apart.
+#[test]
+fn a_clash_of_page_names_lists_ten_pages_at_most() {
+    let mut prj = Project::new_default();
+    for i in 0..14 {
+        if i > 0 {
+            openecraft_core::ops::add_page(&mut prj, PageKind::Schematic, i);
+        }
+        (prj.pages[i].function, prj.pages[i].location, prj.pages[i].name) = ("A1".into(), format!("CAB{}", i % 2), (i / 2 + 1).to_string());
+    }
+    let alike = prj.pages_named_alike();
+    assert!(alike.is_empty());
+    prj.structures.describing = vec!["location".into()];
+    let e = prj.refuse_named_alike(&alike).unwrap_err();
+    assert_eq!(e.matches("=A1+CAB").count(), 10, "{e}");
+    assert!(e.contains('\u{2026}'), "{e}");
+    assert!(prj.refuse_named_alike(&prj.pages_named_alike()).is_ok(), "known before");
 }

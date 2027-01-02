@@ -1368,7 +1368,7 @@ Sets how cross references are shown (only the given settings) and shows the sett
 Sets how the terminals of a jumper are bridged	Beállítja, hogyan legyenek áthidalva egy áthidalás sorkapcsai
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Beállítja a kiválasztott lezárás nélküli vezetékvégek kialakítását: érvéghüvellyel vagy csupaszon, és iker érvéghüvellyel, ahol két vezeték osztozik egy csatlakozási ponton
 Sets property values of an object; an empty value removes it	Beállítja egy objektum tulajdonságértékeit; az üres érték eltávolítja az értéket
-Sets the aspects the pages use	Beállítja az oldalak által használt aspektusokat
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	Beállítja az oldalak által használt aspektusokat, és hogy ezek közül melyik csak leírja az oldalt. Elutasítva, ha utána két oldalnak azonos teljes neve lenne
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Beállítja a kódot, amelyet egy betűkód-osztály új eszközei kapnak (pl. relé KF, kontaktor QA); a séma a projekt saját sémája lesz, a korábban választott kódjaiból kiindulva, és a projektsablon továbbadja
 Sets the collision class of a panel item (empty: automatic)	Beállítja egy elrendezési elem ütközési osztályát (üres: automatikus)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	Beállítja a telek nappali fényét a világításszámításhoz: a megvilágítást nyílt, borult ég alatt, amelynél a helyiségeket a lámpatesteikkel és a nappali fénnyel együtt számítják, és a kinti megvilágítást, amelyet egy év nappali óráinak fele elér a helyen. A másodikkal a nappali fényt kérő használatú helyiség azt a nappali fénytényezőt kéri, amely mellette 300 lx-et ad; megadja mindkét értéket és ezt a nappali fénytényezőt
@@ -1610,6 +1610,7 @@ The number of copies must be between 1 and 100	A másolatok száma 1 és 100 kö
 The number of cores must be from 1 to 60	Az erek száma 1 és 60 között legyen
 The number of the first rung of the ladder (default 1)	A létra első létrafokának száma (alapértelmezés: 1)
 The ordered standards of the project that library items are looked up in, first match down to General	A projekt rendezett szabványai, amelyekben a könyvtárelemeket keresik, az első találattól a General-ig
+The pages do not use the aspect {}	Az oldalak nem használják a(z) {} aspektust
 The pages to move (names separated by commas)	Az áthelyezendő oldalak (nevek vesszővel elválasztva)
 The plinth height must not be negative	A lábazat magassága nem lehet negatív
 The plot frame {} is in use	A(z) {} rajzkeret használatban van
@@ -1679,6 +1680,7 @@ Thermal simulation of the mounting plate: air temperatures, hot spot, heat sourc
 Thickest sheet or bar, mm	Legvastagabb lemez vagy sín, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	A külső falak vastagsága mm-ben, 0–2000 (alapérték 300): az ablakok nyílásai ilyen mélyek
 This format needs an output file (path)	Ehhez a formátumhoz kimeneti fájl szükséges (path)
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	Azok az aspektusok, amelyek csak leírják az oldalt, vesszővel elválasztva: az oldalon maradnak, és az eszközei öröklik őket, de a teljes neve elhagyja őket (üres: minden aspektus megnevezi az oldalt)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	A modulok dőlésszöge lapostetőn vagy a szabadföldi asztaloké fokban
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Az időpont ideje a hely óráin, az éjféltől számított órákban (a 13.5 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Idő a hely óráin, az éjféltől számított órákban (a 13.5 13:30)

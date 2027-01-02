@@ -252,13 +252,13 @@ fn check_plot_frame_areas(frames: &[(PlotFrame, Option<usize>)]) -> Vec<Issue> {
     v
 }
 
-/// Pages whose full name (designation and number, `structure::page_full_name`) a page before them has: cross
+/// Pages whose full name (designation and number, `Project::page_full_name`) a page before them has: cross
 /// references and the pages a name finds cannot tell them apart. Pages of different designations may share a number.
 fn check_page_numbers(prj: &Project) -> Vec<Issue> {
     let mut seen: BTreeSet<String> = BTreeSet::new();
     let mut v = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
-        let full = openecraft_core::structure::page_full_name(pg);
+        let full = prj.page_full_name(pg);
         if !seen.insert(full.clone()) {
             let found = openecraft_core::issue!(Severity::Warning, Some((pi, 0)), "Page name {} is used more than once: cross references are ambiguous", full).about([pg.id]).discriminated("");
             v.push(if pg.locked { found } else { found.fixed_by(quick_fix(tr_const!("Give the page the next free page number"), &[], "renumber_page", json!({ "id": pg.id }))) });

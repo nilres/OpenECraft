@@ -2669,6 +2669,7 @@ Two connection symbols on page {} lie on the same point	Due simboli di collegame
 Two devices of this run would get the tag {}	Due dispositivi di questa numerazione riceverebbero la sigla {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Due numeri affiancati non si distinguono: dia una larghezza a uno, come in {number:3}
 Two pages would get the same name	Due pagine avrebbero lo stesso nome
+Two pages would have the same full name: {}. Rename or renumber them first	Due pagine avrebbero lo stesso nome completo: {}. Prima rinominarle o rinumerarle
 Two points of an escape route lie on each other	Due punti di una via di fuga sono sovrapposti
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Due programmi avrebbero lo stesso nome: servono {enclosure} o {enclosure_number}, e {sheet} o {number}
 Two-way switch (installation)	Deviatore (installazione)
@@ -2956,6 +2957,7 @@ yellow	giallo
 {} (the files as they were: {})	{} (i file com'erano: {})
 {} (unused)	{} (inutilizzato)
 {} ({}) is not connected to the equipotential bonding	{} ({}) non è collegato al collegamento equipotenziale
+{} and {}	{} e {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} e {} sono entrambi una morsettiera, un connettore o una scheda PLC e non possono essere uniti
 {} and {} are not selective	{} e {} non sono selettivi
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} e {} hanno entrambi risultati nel rapporto di verifica; cancellare prima quelli di uno dei due

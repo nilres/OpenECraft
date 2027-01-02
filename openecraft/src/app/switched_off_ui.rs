@@ -47,7 +47,7 @@ impl App {
             return;
         }
         let Some((option, by_hand)) = self.option_off(view.id) else { return };
-        let name = openecraft_core::structure::page_full_name(view.page());
+        let name = self.session.prj.page_full_name(view.page());
         let (window, esc) = self.dialogs.window(ctx, tr_fmt!("Page {}", name), "switched_off_page", None);
         let (mut open, mut on) = (!esc, false);
         window.open(&mut open).default_size([840.0, 620.0]).show(ctx, |ui| {
