@@ -399,7 +399,7 @@ impl PanelUi {
             None => snapped,
         };
         let options = self.options_here();
-        let changed = options.centred || options.offset != P::default() || (item.kind != ItemKind::Device && options.count > 1);
+        let changed = options.centred || options.offset != P::default() || !options.clearances.is_empty() || (item.kind != ItemKind::Device && options.count > 1);
         let options = changed.then(|| {
             // On the point that caught it, the options go on from there.
             let mut from = item.clone();

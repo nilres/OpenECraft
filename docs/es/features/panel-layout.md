@@ -42,6 +42,13 @@ los muestran.
   uno por fila (datos de artículo `Device rows`, si no uno por fila de sus
   `Module spaces`, separados `Row spacing`; cualquier otro campo con `Device rows: n`): los dispositivos se colocan en ellos y
   se mueven con el campo.
+- **Un dispositivo sin esquema:** un artículo arrastrado desde la gestión de artículos a una cara
+  de un armario se convierte allí en un dispositivo nuevo, salvo que sea accesorio del armario o
+  de un dispositivo que contiene. Tiene la definición de función del grupo de productos de su
+  artículo (un variador de frecuencia, un interruptor automático con los polos de su artículo), la
+  siguiente designación libre de sus letras y la estructura de los dispositivos del armario, y
+  trae los accesorios que exige su artículo. Un artículo cuyo grupo de productos no es un
+  dispositivo, como una etiqueta, no se acepta. Comando: `place_part_device`.
 - Un campo de la cuadrícula se dibuja tal como está construido: un bastidor de dos
   perfiles laterales, que lleva los carriles de un campo de distribución, sobre escuadras
   atornilladas a los soportes del armario que hay detrás, y delante su cubierta de
@@ -84,7 +91,9 @@ los muestran.
   como quepa. *Longitud* (carriles, canales, barras) toma la del espacio libre, la de toda la cara o
   placa de montaje, o la del carril o canal más cercano de la misma dirección: los dos extremos del que
   está al lado, la longitud del que está en línea. *Patrón de taladrado* (aparatos y accesorios cuyo
-  artículo tiene otros) lo monta con uno de ellos, en una fila cada aparato cuyo artículo lo tiene. Las opciones se mantienen hasta *Restablecer*. Los comandos `place_cabinet_device`,
+  artículo tiene otros) lo monta con uno de ellos, en una fila cada aparato cuyo artículo lo tiene. *Distancias* (aparatos y
+  accesorios) le da a mano espacio libre en cada lado. Las opciones se mantienen hasta
+  *Restablecer*. Los comandos `place_cabinet_device`, `place_part_device`,
   `place_devices_in_row`, `place_accessory` y `place_profile` tienen las mismas opciones.
 - **Punto de agarre y punto de montaje.** Un elemento arrastrado solo o colocado se sujeta por
   uno de sus puntos, el *punto de agarre* (rojo): los bordes y el centro del clip de carril de
@@ -380,6 +389,14 @@ necesita por encima y por debajo según sus datos de artículo (`Clearance: 25 m
 un dispositivo tiene un modelo 3D, se comprueba la penetración de los **modelos**, no
 solo de sus cajas. Las pletinas de cobre colocadas también se comprueban frente a los
 elementos y entre sí, un extremo unido no frente a aquello a lo que está unido.
+
+El tamaño de un aparato o accesorio viene de su artículo y se puede cambiar a mano en sus
+propiedades; *Tamaño del artículo* vuelve a tomar el del artículo. Las *Distancias* de allí
+(arriba, abajo, izquierda, derecha) valen antes que las del artículo, para las comprobaciones y
+para lo que se coloca en fila o repetido: dos de ellos quedan separados lo que dice la separación,
+o la mayor de sus distancias si es más. *Distancias del artículo* las quita. Comando:
+`set_panel_item` con `part_size`, `clearance_above`, `clearance_below`, `clearance_left`,
+`clearance_right` y `part_clearances`.
 
 ## Puerta del armario
 
