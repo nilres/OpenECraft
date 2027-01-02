@@ -182,7 +182,10 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   sien. Les prix ne sont jamais convertis : un article sans prix dans la devise choisie montre `?`,
   de même que les sommes dont il fait partie. Colonne CSV `Prices` (un objet JSON par devise). En
   ligne de commande / MCP, `set_part_data` définit les textes, les prix et la règle de variante d'un
-  article du projet.
+  article du projet, `paste_part_data` reporte des domaines choisis d'un article sur plusieurs autres et
+  `compare_parts` met des articles côte à côte. Dans la gestion des articles, *Reporter des données…* et
+  *Comparer les articles* font de même avec les articles cochés dans l'arborescence. *Copier* demande quelles
+  variantes de l'article sont copiées aussi (`copy_project_part`).
 - **Données de montage typées** par article (onglet *Montage*) : distances (haut, bas,
   gauche, droite, avant, CEM, espace de service), trous de fixation avec filetage,
   découpes de porte, frontales et de face (plusieurs par article, chacune ronde ou rectangulaire
@@ -331,7 +334,8 @@ pièce.
   base de données, supprimer les articles du projet inutilisés.
 - Boîte de dialogue **Sélection d'article** avec *sélection d'appareil* (seulement les
   articles qui fournissent la fonction principale de l'appareil) ; plusieurs articles par
-  appareil avec quantité (contacteur + bloc auxiliaire).
+  appareil avec quantité (contacteur + bloc auxiliaire). *Comparer les articles* met côte à
+  côte les articles cochés dans son arbre ; celui qui y est choisi va à l'appareil.
 - **Remplacer un article :** *Sélection d'article…* dans le menu contextuel d'un appareil
   remplace son article principal, *Remplacer l'article…* à côté d'un article dans
   l'onglet Articles des propriétés cet article ; une liste dans la boîte de dialogue

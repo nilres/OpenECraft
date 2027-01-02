@@ -400,6 +400,7 @@ CSV pour les modifications dans un tableur (lignes par clé, seules les cellules
 sont appliquées ;
 les lignes ajoutées sans clé ne sont pas reprises et sont nommées) ; les lignes sur des pages validées restent inchangées. Renommer un
 appareil entraîne ses données de bornier, de connecteur et de carte API.
+Les articles du projet sont un tableau à part : textes, numéros, prix, valeurs électriques, dimensions et poids.
 L'aller-retour fonctionne aussi avec des fichiers **Excel** (`.xlsx` : exporter,
 modifier, importer), et sans l'éditeur : `table_get --table devices --path devices.xlsx`
 écrit un tableau, `table_import` applique le fichier modifié (CSV ou Excel, reconnu à son
