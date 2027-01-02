@@ -180,6 +180,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_termination,
     },
     CtxSpec {
+        name: "set_stripping_length",
+        help: tr_const!("Sets the stripping length of a wire end by hand; without it the length follows from the termination"),
+        params: &[
+            param("at", Kind::Str, tr_const!("Connection point, e.g. -K1:13")),
+            param("to", Kind::Str, tr_const!("Other end of the wire, e.g. -X1:3")),
+            optional("length", Kind::Num, tr_const!("Stripping length in mm (0 or left out: that of the termination)")),
+        ],
+        run: set_stripping_length,
+    },
+    CtxSpec {
         name: "set_ferrule_length",
         help: tr_const!("Chooses the length of the ferrule at a wire end, or shortens it; by default the longest one is taken that fits the opening of the connection point (8 mm deep where the part does not tell it)"),
         params: &[
@@ -747,8 +757,18 @@ fn set_ferrule_length(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn set_stripping_length(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (at, to) = (a.req("at").trim().to_string(), a.req("to").trim().to_string());
+        let ends = Analysis::build(prj).ends;
+        production::set_strip(prj, &ends, &at, &to, a.num("length").unwrap_or(0.0))?;
+        let cs = ends.wires_at(&at).iter().find(|(other, _)| *other == to).map_or(String::new(), |(_, cs)| cs.clone());
+        Ok(end_json(&at, ends.end(prj, &at, &to, &cs), ends.twin(prj, &at, &to).as_ref()))
+    })
+}
+
 fn terminations(prj: &Project, _: &Args) -> Result<Value, String> {
-    let chosen: Vec<Value> = prj.layout.terminations.iter().map(|t| json!({ "at": t.at, "to": t.to, "termination": t.kind.key(), "ferrule_mm": (t.sleeve > 0.0).then_some(t.sleeve), "shortened_to_mm": (t.cut > 0.0).then_some(t.cut) })).collect();
+    let chosen: Vec<Value> = prj.layout.terminations.iter().map(|t| json!({ "at": t.at, "to": t.to, "termination": t.kind.key(), "ferrule_mm": (t.sleeve > 0.0).then_some(t.sleeve), "shortened_to_mm": (t.cut > 0.0).then_some(t.cut), "strip_mm": (t.strip > 0.0).then_some(t.strip) })).collect();
     let kinds: Vec<Value> = Termination::ALL.iter().map(|k| json!({ "key": k.key(), "name": k.title() })).collect();
     let codes: Vec<Value> = FerruleCode::ALL.iter().map(|c| json!({ "key": c.key(), "name": c.title() })).collect();
     Ok(json!({ "ferrules": prj.layout.ferrules, "twin_ferrules": prj.layout.twin_ferrules, "color_code": prj.layout.ferrule_code.key(), "chosen": chosen, "kinds": kinds, "color_codes": codes }))

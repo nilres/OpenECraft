@@ -118,6 +118,11 @@ libre (`P1`) ; un glissement sur plusieurs fils en place un sur chacun. La liais
 et de tout symbole de potentiel, définissent le potentiel : signal, type, tension, fréquence, contre-potentiels, couleur, section, type de
 conducteur, article et calque, pour tout le potentiel.
 
+**Extrémités du fil** dans les propriétés d'un fil et d'un point de définition de liaison choisissent, pour les deux extrémités de la liaison, la
+terminaison (nue, embout, cosse), la longueur de l'embout et la longueur de dénudage, comme l'implantation d'armoire ; la liste de câblage, les
+fichiers des machines à fils et la nomenclature les reprennent. Une longueur de dénudage fixée à la main, en millimètres entiers, reste jusqu'à
+*Réinitialiser* ou une autre terminaison. Commandes : `set_termination`, `set_ferrule_length`, `set_stripping_length`.
+
 Où rien n'est choisi à une extrémité, à son point de connexion ni à son appareil, les **valeurs par défaut** comptent : *Extrémités du fil* de la classe
 de liaison, puis du potentiel (un signal prend celles de son potentiel), puis du projet, avec une terminaison et une longueur de dénudage. Un niveau qui
 nomme une terminaison arrête la recherche ; sa longueur est celle à côté, sinon celle de la terminaison. Sans valeur par défaut, l'implantation décide

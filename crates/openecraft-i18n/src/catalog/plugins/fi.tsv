@@ -1831,7 +1831,6 @@ No transformer: set {} first	Ei muuntajaa: aseta ensin {}
 No view definition named {}	Näkymämääritystä nimeltä {} ei ole
 No wire at {} / {} mm	Kohdassa {} / {} mm ei ole johdinta
 No wire colour code {} in the project	Projektissa ei ole johtimen värikoodia {}
-No wire from {} to {}	Ei johtoa kohteesta {} kohteeseen {}
 No wire {} in the panel wiring	Ei johtoa {} kaapin johdotuksessa
 No work area named {}	Ei työaluetta nimeltä {}
 No {} {} is pinned	{} {} ei ole kiinnitetty

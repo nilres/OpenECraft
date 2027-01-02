@@ -118,6 +118,11 @@ Ziehen über mehrere Leitungen setzt auf jede einen. Die Verbindung zwischen den
 Potenzialsymbols, definieren das Potenzial: Signal, Typ, Spannung, Frequenz, Gegenpotenziale, Farbe, Querschnitt, Leitertyp, Artikel und Ebene, für
 das ganze Potenzial.
 
+**Verbindungsenden** in den Eigenschaften einer Leitung und eines Verbindungsdefinitionspunkts wählen für beide Enden der Verbindung die
+Endenbehandlung (blank, Aderendhülse, Kabelschuh), die Länge der Aderendhülse und die Abisolierlänge, wie der Schaltschrankaufbau; die
+Verdrahtungsliste, die Dateien der Konfektioniermaschinen und die Stückliste übernehmen sie. Eine von Hand gesetzte Abisolierlänge, in ganzen Millimetern,
+bleibt bis *Zurücksetzen* oder bis zu einer anderen Endenbehandlung. Befehle: `set_termination`, `set_ferrule_length`, `set_stripping_length`.
+
 Wo an einem Ende, seinem Anschluss und seinem Gerät nichts gewählt ist, zählen die **Vorgaben**: *Verbindungsenden* der Verbindungsklasse, dann des
 Potenzials (ein Signal nimmt die seines Potenzials), dann des Projekts, mit Endenbehandlung und Abisolierlänge. Eine Stufe, die eine Endenbehandlung
 nennt, beendet die Suche; ihre Länge ist die daneben, sonst die der Endenbehandlung. Ohne Vorgabe entscheidet der Aufbau (*Leitungsenden mit Aderendhülsen*). Die Eigenschaften der Leitung nennen die Stufe, von der die Vorgabe kommt. Die Vorgabe des Projekts erreicht die Verbindungen eines

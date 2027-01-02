@@ -676,6 +676,7 @@ No title block named {}	Nimiötä {} ei ole
 No title block of the project named {}	Projektissa ei ole nimiötä {}
 No update scheme {}	Ei päivityskaaviota {}
 No user defined property {}	Käyttäjän määrittämää ominaisuutta {} ei ole
+No wire from {} to {}	Ei johtoa kohteesta {} kohteeseen {}
 No wire with id {}	Ei johtoa tunnisteella {}
 No workspace named {}	Työtilaa nimeltä {} ei ole
 Nominal size	Nimelliskoko

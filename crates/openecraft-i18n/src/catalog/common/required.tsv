@@ -681,6 +681,7 @@ No title block named {}	Kein Schriftfeld namens {}	Aucun cartouche nommé {}	No 
 No title block of the project named {}	Kein Schriftfeld des Projekts namens {}	Aucun cartouche du projet nommé {}	No hay ningún cajetín del proyecto llamado {}
 No update scheme {}	Kein Aktualisierungsschema {}	Aucun schéma de mise à jour {}	Ningún esquema de actualización {}
 No user defined property {}	Keine benutzerdefinierte Eigenschaft {}	Aucune propriété utilisateur {}	No hay propiedad de usuario {}
+No wire from {} to {}	Keine Leitung von {} nach {}	Pas de fil de {} à {}	No hay hilo de {} a {}
 No wire with id {}	Keine Verbindung mit der ID {}	Aucun fil avec l'ID {}	Ningún cable con el ID {}
 No workspace named {}	Kein Arbeitsbereich namens {}	Aucun espace de travail nommé {}	No hay ningún espacio de trabajo llamado {}
 Nominal size	Nennweite	Diamètre nominal	Diámetro nominal

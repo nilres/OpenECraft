@@ -1520,6 +1520,10 @@ impl PropertiesState<'_> {
             let args = serde_json::json!({ "connection": connection, "page": self.session.prj.pages[page].name, "line": line, "t": t });
             out.steps.push(Step::Command { name: "place_connection", args });
         }
+        for change in super::drawing_ui::wire_ends(ui, self.session, id) {
+            let (name, args) = change.as_command();
+            out.steps.push(Step::Command { name, args });
+        }
         if !conns.is_empty() {
             ui.add_space(6.0);
             ui_kit::card(ui, |ui| {

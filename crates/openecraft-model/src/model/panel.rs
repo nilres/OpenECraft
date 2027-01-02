@@ -236,6 +236,9 @@ pub struct WireTermination {
     /// The ferrule is shortened: what is left of the metal sleeve, mm (0: all of it).
     #[serde(default, skip_serializing_if = "not_set")]
     pub cut: f32,
+    /// Stripping length set by hand, mm (0: the one of the termination).
+    #[serde(default, skip_serializing_if = "not_set")]
+    pub strip: f32,
 }
 
 fn not_set(v: &f32) -> bool {
