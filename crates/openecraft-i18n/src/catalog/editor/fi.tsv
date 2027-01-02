@@ -1004,7 +1004,6 @@ Connected with {} ({}). Waiting for it to let this computer in; the code is {}.	
 Connecting to the PLC	Muodostetaan yhteyttä PLC:hen
 Connection classes	Yhteysluokat
 Connection definition	Yhteysmääritys
-Connection definition point	Yhteyden määrityspiste
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Yhteyden määrityspiste: määrittää yhteyden numeron, värin, poikkipinta-alan ja kaapelin johtimen
 Connection lost: the server does not answer. It is tried again every 15 s; your changes stay here.	Yhteys katkesi: palvelin ei vastaa. Yhteyttä yritetään uudelleen 15 s välein; muutoksesi säilyvät täällä.
 Connection point designations	Liitäntäpisteiden merkinnät

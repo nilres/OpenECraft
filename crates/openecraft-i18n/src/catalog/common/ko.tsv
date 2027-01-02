@@ -133,6 +133,7 @@ Connected to	연결 대상
 Connecting…	연결 중…
 Connection class	연결 클래스
 Connection class {} already exists	연결 클래스 {}이(가) 이미 있습니다
+Connection definition point	연결 정의점
 Connection point	연결 지점
 Connection point {}	연결 지점 {}
 Connection points	연결 지점
@@ -559,6 +560,7 @@ Not a title block file: {}	표제란 파일이 아님: {}
 Not a valid part: {}	유효한 부품이 아님: {}
 Not a valid rule set file: {}	유효한 규칙 세트 파일이 아님: {}
 Not applicable	해당 없음
+Not imported	가져오지 않음
 Not in the schematic	회로도에 없음
 Not passed	불합격
 Not placed	배치 안 됨

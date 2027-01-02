@@ -138,6 +138,7 @@ Connected to	Připojeno k
 Connecting…	Připojování…
 Connection class	Třída spojení
 Connection class {} already exists	Třída spojení {} již existuje
+Connection definition point	Bod definice spojení
 Connection point	Přípojný bod
 Connection point {}	Přípojný bod {}
 Connection points	Přípojné body
@@ -568,6 +569,7 @@ Not a title block file: {}	Nejde o soubor rohových razítek: {}
 Not a valid part: {}	Neplatný artikl: {}
 Not a valid rule set file: {}	Neplatný soubor sady pravidel: {}
 Not applicable	Nehodí se
+Not imported	Neimportováno
 Not in the schematic	Není ve schématu
 Not passed	Nevyhovuje
 Not placed	Neumístěno

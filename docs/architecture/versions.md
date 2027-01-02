@@ -172,6 +172,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 - The workflow bundles and the comparison and import scheme a project uses (`Project::scheme_bundles`, roadmap 2.53).
 - A filter of a report form can be negated or switched off (`RowFilter::negated`, `inactive`, F14.4); 0.1.8 would apply such a filter the plain way round and drop them on a save.
+- What an import of a project left out (the record `import_report` of `Project::import_sources`, roadmap 4.1); 0.1.8 keeps the record and does not show it.
 - A page can show the report *Cutout legend* (`ReportKind::CutoutLegend`, F26.7); 0.1.8 cannot read it.
 - A page can show the report *Connection tracking* (`ReportKind::ConnectionTracking`, F14.2); 0.1.8 cannot read it.
 

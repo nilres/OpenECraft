@@ -301,6 +301,13 @@ the pages of each kind and those it could not read (one broken page does not sto
 placements whose symbol it cannot draw, connection markers, placeholders and transfers,
 and the records it did not understand. Potentials are not imported yet.
 
+The report *Import report* (*Reports*, `report --kind import_report` on the command line) lists all of it
+one by one, and stays in the project: every page left out, each symbol, device, cable and connection or
+potential point with its page and its ID in the file, each property the import does not read (by
+its number, with how often it occurs and its first value, so a lost function text shows) and the records
+beside the pages by their name. A row jumps to its object or its page. The attributes of the records
+themselves are not listed.
+
 The numbers in front of the page number of a page identifier (`1 2:5`) are not structure
 texts, and the export holds no link from them to the texts, so the structure of the pages
 is not imported: pages keep their numbers and devices their plain tags. Only a device or a

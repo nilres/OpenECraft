@@ -648,7 +648,6 @@ Connect an AI service…	Anslut en AI-tjänst…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Anslut valfri AI-tjänst: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, en modell på den här datorn (Ollama, LM Studio) eller valfri tjänst med OpenAI-gränssnittet.
 Connected to:	Ansluten till:
 Connection classes	Förbindelseklasser
-Connection definition point	Förbindelsedefinitionspunkt
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Förbindelsedefinitionspunkt: definierar nummer, färg, tvärsnitt och kabelledare för en förbindelse
 Connection point designations	Anslutningspunktsbeteckningar
 Connection points 1 and 2 are connected inside	Anslutningspunkt 1 och 2 är internt förbundna

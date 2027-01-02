@@ -323,6 +323,13 @@ fehlerhafte Seite stoppt den Import nicht), die Platzierungen, deren Symbol er n
 kann, Verbindungsmarken, Platzhalter und Übergaben und die Datensätze, die er nicht
 verstanden hat. Potenziale werden noch nicht importiert.
 
+Der Bericht *Importbericht* (*Berichte*, `report --kind import_report` auf der Befehlszeile) führt
+alles einzeln auf und bleibt im Projekt: jede ausgelassene Seite, jedes Symbol, Gerät und Kabel und
+jeden Verbindungs- oder Potenzialpunkt mit Seite und ID in der Datei, jede Eigenschaft, die der Import
+nicht liest (mit ihrer Nummer, ihrer Häufigkeit und ihrem ersten Wert, sodass ein verlorener Funktionstext
+auffällt), und die Datensätze neben den Seiten mit ihrem Namen. Eine Zeile springt zu ihrem Objekt oder
+ihrer Seite. Die Attribute der Datensätze selbst werden nicht aufgeführt.
+
 Die Zahlen vor der Seitennummer einer Seitenkennung (`1 2:5`) sind keine Strukturtexte, und der
 Export verknüpft sie nicht mit den Texten; die Struktur der Seiten wird deshalb nicht importiert:
 Seiten behalten ihre Nummern, Geräte ihre einfachen Kennzeichen. Nur ein Gerät oder Kabel in einem

@@ -474,6 +474,7 @@ Cable entry 5 x M25	Kabeleinführung 5 x M25	Entrée de câbles 5 x M25	Entrada 
 Cable gland	Kabelverschraubung	Presse-étoupe	Prensaestopas
 Cable ladder	Kabelleiter	Échelle à câbles	Escalera portacables
 Cable marker	Kabelmarkierer	Repère de câble	Marcador de manguera
+Cable not imported	Kabel nicht importiert	Câble non importé	Cable no importado
 Cable of each connection at its connection points	Kabel jeder Verbindung an ihren Anschlüssen	Câble de chaque connexion à ses points de connexion	Cable de cada conexión en sus puntos de conexión
 Cable route	Kabelweg	Cheminement du câble	Recorrido del cable
 Cable shield	Kabelschirm	Blindage de câble	Pantalla de cable
@@ -611,9 +612,11 @@ Collected files	Gesammelte Dateien	Fichiers collectés	Archivos recopilados
 Collecting the connections	Verbindungen werden gesammelt	Collecte des connexions	Reuniendo las conexiones
 Collision	Kollision	Collision	Colisión
 Colour depth in bits: 24 (default; a GIF has up to 256 colours instead), 8 (grey) or 1 (black and white, not for JPG)	Farbtiefe in Bit: 24 (Standard; ein GIF hat stattdessen bis zu 256 Farben), 8 (grau) oder 1 (schwarz-weiß, nicht für JPG)	Profondeur de couleur en bits : 24 (par défaut ; un GIF a jusqu'à 256 couleurs à la place), 8 (gris) ou 1 (noir et blanc, pas pour JPG)	Profundidad de color en bits: 24 (por defecto; un GIF tiene en su lugar hasta 256 colores), 8 (gris) o 1 (blanco y negro, no para JPG)
+Colour number	Farbnummer	Numéro de couleur	Número de color
 Colour of highlighted objects	Farbe hervorgehobener Objekte	Couleur des objets mis en évidence	Color de los objetos resaltados
 Colour of new objects being placed	Farbe neuer Objekte beim Platzieren	Couleur des nouveaux objets en cours de placement	Color de los objetos nuevos al colocarlos
 Colour of selected objects	Farbe ausgewählter Objekte	Couleur des objets sélectionnés	Color de los objetos seleccionados
+Colour or number of the connection	Farbe oder Nummer der Verbindung	Couleur ou numéro de la liaison	Color o número de la conexión
 Column Segment is missing	Spalte Segment fehlt	La colonne Segment manque	Falta la columna Segment
 Column of the main function	Spalte der Hauptfunktion	Colonne de la fonction principale	Columna de la función principal
 Column {} cannot be changed	Spalte {} kann nicht geändert werden	La colonne {} ne peut pas être modifiée	La columna {} no se puede cambiar
@@ -860,6 +863,7 @@ Device group {}: {} devices on {} places	Gerätegruppe {}: {} Geräte auf {} Pl�
 Device group {}: {} is not a fluid device	Gerätegruppe {}: {} ist kein Fluidgerät	Groupe d'appareils {} : {} n'est pas un appareil fluidique	Grupo de dispositivos {}: {} no es un dispositivo de fluidos
 Device group {}: {} is not a valve	Gerätegruppe {}: {} ist kein Ventil	Groupe d'appareils {} : {} n'est pas un distributeur	Grupo de dispositivos {}: {} no es una válvula
 Device group {}: {} is not in the schematic	Gerätegruppe {}: {} ist nicht im Schaltplan	Groupe d'appareils {} : {} n'est pas dans le schéma	Grupo de dispositivos {}: {} no está en el esquema
+Device left without its tag	Betriebsmittel ohne sein Kennzeichen	Appareil laissé sans son repère	Dispositivo dejado sin su identificador
 Device letters of the Chinese standard, as the GB symbols carry them: -KA1 relay, -KM1 contactor, -QF1 circuit breaker, -SB1 push button	Kennbuchstaben der chinesischen Norm, wie die GB-Symbole sie tragen: -KA1 Relais, -KM1 Schütz, -QF1 Leistungsschalter, -SB1 Taster	Lettres repères de la norme chinoise, telles que les portent les symboles GB : -KA1 relais, -KM1 contacteur, -QF1 disjoncteur, -SB1 bouton-poussoir	Letras de dispositivo de la norma china, como las llevan los símbolos GB: -KA1 relé, -KM1 contactor, -QF1 interruptor automático, -SB1 pulsador
 Device letters of the ESKD, as the GOST symbols carry them: -K1 relay, -KM1 contactor, -KK1 thermal relay, -SB1 push button	Kennbuchstaben der ESKD, wie die GOST-Symbole sie tragen: -K1 Relais, -KM1 Schütz, -KK1 Thermorelais, -SB1 Taster	Lettres repères de l'ESKD, telles que les portent les symboles GOST : -K1 relais, -KM1 contacteur, -KK1 relais thermique, -SB1 bouton-poussoir	Letras de dispositivo de la ESKD, como las llevan los símbolos GOST: -K1 relé, -KM1 contactor, -KK1 relé térmico, -SB1 pulsador
 Device letters of the Japanese standard, as the JIS symbols carry them: -R1 relay, -MC1 contactor, -MCCB1 circuit breaker, -PBS1 push button	Kennbuchstaben der japanischen Norm, wie die JIS-Symbole sie tragen: -R1 Relais, -MC1 Schütz, -MCCB1 Leistungsschalter, -PBS1 Taster	Lettres repères de la norme japonaise, telles que les portent les symboles JIS : -R1 relais, -MC1 contacteur, -MCCB1 disjoncteur, -PBS1 bouton-poussoir	Letras de dispositivo de la norma japonesa, como las llevan los símbolos JIS: -R1 relé, -MC1 contactor, -MCCB1 interruptor automático, -PBS1 pulsador
@@ -942,6 +946,7 @@ Double socket outlet with PE	Doppelsteckdose mit Schutzkontakt	Prise double avec
 Downstream	Nachgeschaltet	Aval	Aguas abajo
 Downward shift of the connection point designations	Abwärtsverschiebung der Anschlussbezeichnungen	Décalage vers le bas des désignations de connexion	Desplazamiento hacia abajo de las designaciones de conexión
 Drag chain	Energiekette	Chaîne porte-câbles	Cadena portacables
+Drawing element	Zeichnungselement	Élément de dessin	Elemento de dibujo
 Drawing number	Zeichnungsnummer	Numéro de plan	Número de plano
 Drill	Bohrer	Foret	Broca
 Drilling	Bohren	Perçage	Taladrado
@@ -993,6 +998,7 @@ Electronic (LSI)	Elektronisch (LSI)	Électronique (LSI)	Electrónico (LSI)
 Elektroplanung project (.epr)	Elektroplanung-Projekt (.epr)	Projet Elektroplanung (.epr)	Proyecto de Elektroplanung (.epr)
 Element	Element	Élément	Elemento
 Embedded document: attached to this page in the PDF export	Eingebettetes Dokument: im PDF-Export an diese Seite angehängt	Document intégré : joint à cette page dans l'export PDF	Documento incrustado: adjunto a esta página en la exportación PDF
+Embedded drawing	Eingebettete Zeichnung	Dessin incorporé	Dibujo incrustado
 Emergency light	Notleuchte	Bloc de secours	Luminaria de emergencia
 Emergency lighting, {} ({}): {} lx at the darkest point, asked for {}: {}	Notbeleuchtung, {} ({}): {} lx am dunkelsten Punkt, gefordert {}: {}	Éclairage de secours, {} ({}) : {} lx au point le plus sombre, demandé {} : {}	Alumbrado de emergencia, {} ({}): {} lx en el punto más oscuro, exigido {}: {}
 Emergency operation: no light	Notbetrieb: kein Licht	Fonctionnement de secours : pas de lumière	Funcionamiento de emergencia: sin luz
@@ -1190,6 +1196,7 @@ Function definitions {} and {} have the same item number {}	Die Funktionsdefinit
 Function designation	Funktionskennzeichen	Désignation de fonction	Designación de función
 Function of the page	Funktion der Seite	Fonction de la page	Función de la página
 Function text shown	Angezeigter Funktionstext	Texte de fonction affiché	Texto de función mostrado
+Function without a drawing	Funktion ohne Zeichnung	Fonction sans dessin	Función sin dibujo
 Function, installation site and location	Funktion, Aufstellungsort und Ort	Fonction, lieu d'installation et emplacement	Función, lugar de instalación y ubicación
 Functional assignment	Funktionale Zuordnung	Affectation fonctionnelle	Asignación funcional
 Functional assignment (==)	Funktionale Zuordnung (==)	Affectation fonctionnelle (==)	Asignación funcional (==)
@@ -1244,6 +1251,7 @@ Gateway	Gateway	Passerelle	Puerta de enlace
 Gear ratio	Übersetzung	Rapport de réduction	Relación de transmisión
 General supply	Allgemeinstrom	Services généraux	Servicios comunes
 Generate report blocks that are out of date again after a batch	Veraltete Auswertungsblöcke nach einem Stapel neu erzeugen	Générer à nouveau les blocs de rapports périmés après un lot	Generar de nuevo los bloques de informes desactualizados tras un lote
+Generated page	Generierte Seite	Page générée	Página generada
 Generated page {} is released	Erzeugte Seite {} ist freigegeben	La page générée {} est validée	La página generada {} está liberada
 Generic EtherCAT bus coupler	Generischer EtherCAT-Buskoppler	Coupleur de bus EtherCAT générique	Acoplador de bus EtherCAT genérico
 Generic PLC CPU with EtherCAT master	Generische SPS-CPU mit EtherCAT-Master	CPU d'automate générique avec maître EtherCAT	CPU de PLC genérica con maestro EtherCAT
@@ -1392,6 +1400,7 @@ I sc max (A)	I sc max (A)	I cc max (A)	I sc máx. (A)
 I/O point address	E/A-Punkt: Adresse	Adresse du point d'E/S	Dirección del punto de E/S
 I/O point description	E/A-Punkt: Beschreibung	Description du point d'E/S	Descripción del punto de E/S
 I/O point location	E/A-Punkt: Position	Emplacement du point d'E/S	Ubicación del punto de E/S
+ID in the file	ID in der Datei	ID dans le fichier	ID en el archivo
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (Maschinen: Außenleiter BK, DC-Steuerung BU)	IEC 60204-1 (machines : phases BK, commande CC BU)	IEC 60204-1 (máquinas: fases BK, mando CC BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (Außenleiter BN, BK, GY)	IEC 60445 (phases BN, BK, GY)	IEC 60445 (fases BN, BK, GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)	CEI 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
@@ -1487,6 +1496,7 @@ Interruption point '{}' goes on at page {}, where no point of its name comes in	
 Interruption point '{}' has no counterpart	Unterbrechungspunkt '{}' hat keine Gegenstelle	Le point d'interruption '{}' n'a pas de correspondant	El punto de interrupción '{}' no tiene contraparte
 Interruption point '{}' is set to incoming, but no earlier page has a point of its name	Unterbrechungspunkt '{}' ist als eingehend gesetzt, aber keine frühere Seite hat einen Punkt seines Namens	Le point d'interruption '{}' est défini comme entrant, mais aucune page précédente n'a de point de ce nom	El punto de interrupción '{}' está definido como entrante, pero ninguna página anterior tiene un punto con su nombre
 Interruption point '{}' is set to outgoing, but no later page has a point of its name	Unterbrechungspunkt '{}' ist als ausgehend gesetzt, aber keine spätere Seite hat einen Punkt seines Namens	Le point d'interruption '{}' est défini comme sortant, mais aucune page suivante n'a de point de ce nom	El punto de interrupción '{}' está definido como saliente, pero ninguna página posterior tiene un punto con su nombre
+Interruption point without a connection point in line	Unterbrechungspunkt ohne Anschlusspunkt in einer Linie	Point d'interruption sans point de connexion aligné	Punto de interrupción sin punto de conexión alineado
 Interruption point, compact	Unterbrechungspunkt, kompakt	Point d'interruption, compact	Punto de interrupción, compacto
 Invalid address area {}	Ungültiger Adressbereich {}	Plage d'adresses non valide {}	Área de direcciones no válida {}
 Invalid bend {}	Ungültige Biegung {}	Pliage invalide {}	Doblez no válido {}
@@ -1494,6 +1504,7 @@ Invalid configuration: {}	Ungültige Konfiguration: {}	Configuration invalide : 
 Invalid feedback: {}	Ungültige Rückmeldung: {}	Retour invalide : {}	Retroalimentación no válida: {}
 Invalid hole {}	Ungültige Bohrung {}	Trou invalide {}	Taladro no válido {}
 Invalid length {}	Ungültige Länge {}	Longueur invalide {}	Longitud no válida {}
+Invalid position	Ungültige Position	Position non valide	Posición no válida
 Invalid property key: {}	Ungültiger Eigenschaftsschlüssel: {}	Clé de propriété invalide : {}	Clave de propiedad no válida: {}
 Invalid regular expression {}: {}	Ungültiger regulärer Ausdruck {}: {}	Expression régulière {} non valide : {}	Expresión regular {} no válida: {}
 Inverter (single-line)	Wechselrichter (einpolig)	Onduleur (unifilaire)	Inversor (unifilar)
@@ -2290,9 +2301,11 @@ Page name {}: the page number is missing before the subpage	Seitenname {}: Vor d
 Page number	Seitennummer	Numéro de page	Número de página
 Page number {} is on different pages of the two sides	Die Seitennummer {} steht auf beiden Seiten des Merge auf verschiedenen Seiten	Le numéro de page {} est sur des pages différentes des deux côtés	El número de página {} está en páginas distintas de los dos lados
 Page numbers used more than once	Mehrfach vergebene Seitennummern	Numéros de page utilisés plusieurs fois	Números de página usados más de una vez
+Page of another type	Seite eines anderen Typs	Page d'un autre type	Página de otro tipo
 Page order	Seitenreihenfolge	Ordre des pages	Orden de páginas
 Page property of the property database (by key)	Seiteneigenschaft der Eigenschaftsdatenbank (über den Schlüssel)	Propriété de page de la base de propriétés (par clé)	Propiedad de página de la base de propiedades (por clave)
 Page structure (=A1+CAB1)	Seitenstruktur (=A1+CAB1)	Structure de la page (=A1+CAB1)	Estructura de la página (=A1+CAB1)
+Page that could not be read	Seite, die nicht gelesen werden konnte	Page qui n'a pas pu être lue	Página que no se pudo leer
 Page types	Seitentypen	Types de page	Tipos de página
 Page {} does not name its rule: generate the pages first, or make it your own in its properties	Seite {} nennt ihre Regel nicht: zuerst die Seiten erzeugen oder sie in ihren Eigenschaften zur eigenen Seite machen	La page {} ne nomme pas sa règle : générez d'abord les pages, ou faites-en votre page dans ses propriétés	La página {} no nombra su regla: genere primero las páginas o hágala suya en sus propiedades
 Page {} has fixed content	Die Seite {} hat einen festen Inhalt	La page {} a un contenu fixe	La página {} tiene un contenido fijo
@@ -2339,6 +2352,7 @@ Panel layout in 3D (STEP)	Schaltschrankaufbau in 3D (STEP)	Implantation d'armoir
 Panel layout in 3D (SolidCraft)	Schaltschrankaufbau in 3D (SolidCraft)	Implantation d'armoire en 3D (SolidCraft)	Diseño de armario en 3D (SolidCraft)
 Panel layout in 3D (glTF)	Schaltschrankaufbau in 3D (glTF)	Implantation d'armoire en 3D (glTF)	Diseño de armario en 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Schaltschrankaufbau in 3D für FreeCAD (Makro)	Implantation d'armoire en 3D pour FreeCAD (macro)	Diseño de armario en 3D para FreeCAD (macro)
+Panel layout or model view page	Seite mit Schaltschrankaufbau oder Modellansicht	Page d'implantation d'armoire ou de vue de modèle	Página de montaje de armario o de vista de modelo
 Panel layout settings	Einstellungen Schaltschrankaufbau	Paramètres d'implantation d'armoire	Ajustes del montaje del armario
 Panel legend	Schaltschranklegende	Légende de l'armoire	Leyenda del armario
 Paper format every page is scaled to (default: the format of its plot frame)	Papierformat, auf das jede Seite skaliert wird (Standard: das Format ihres Plotrahmens)	Format de papier auquel chaque page est mise à l'échelle (par défaut : le format de son cadre)	Formato de papel al que se escala cada página (por defecto: el formato de su marco)
@@ -2447,6 +2461,7 @@ Pipe connection (in / out)	Rohranschluss (Zu- / Ablauf)	Raccordement de tuyauter
 Pipe runs go on the walls, the ceiling or the floor inside the room	Rohrtrassen liegen an Wänden, Decke oder Boden im Raum	Les chemins de tuyauterie se posent sur les murs, le plafond ou le sol à l'intérieur de la pièce	Los recorridos de tubería van en las paredes, el techo o el suelo dentro de la sala
 Piston diameter	Kolbendurchmesser	Diamètre du piston	Diámetro del pistón
 Piston rod diameter	Kolbenstangendurchmesser	Diamètre de la tige de piston	Diámetro del vástago
+Placeholder object	Platzhalterobjekt	Objet de substitution	Objeto comodín
 Planned	Geplant	Planifiée	Planificado
 Planning container	Planungscontainer	Conteneur de planification	Contenedor de planificación
 Plant	Anlage	Installation	Instalación
@@ -2509,8 +2524,10 @@ Potential L2	Potenzial L2	Potentiel L2	Potencial L2
 Potential L3	Potenzial L3	Potentiel L3	Potencial L3
 Potential N	Potenzial N	Potentiel N	Potencial N
 Potential PE	Potenzial PE	Potentiel PE	Potencial PE
+Potential connection point	Potenzialanschlusspunkt	Point de connexion de potentiel	Punto de conexión de potencial
 Potential definitions	Potentialdefinitionen	Définitions de potentiels	Definiciones de potenciales
 Potential name (L1, +24V, otherwise counted)	Potenzialname (L1, +24V, sonst gezählt)	Nom du potentiel (L1, +24V, sinon compté)	Nombre del potencial (L1, +24V, si no, contado)
+Potential transfer in a device	Potenzialweitergabe in einem Betriebsmittel	Transmission de potentiel dans un appareil	Transferencia de potencial en un dispositivo
 Potential {} defined {} times	Potenzial {} ist {}-mal definiert	Potentiel {} défini {} fois	Potencial {} definido {} veces
 Potential {} has no definition (Connections › Potentials)	Potenzial {} hat keine Definition (Verbindungen › Potenziale)	Le potentiel {} n'a pas de définition (Liaisons › Potentiels)	El potencial {} no tiene definición (Conexiones › Potenciales)
 Potentials / Connectors	Potenziale / Stecker	Potentiels / connecteurs	Potenciales / conectores
@@ -2586,6 +2603,7 @@ Properties of an IFC file (.ifc)	Eigenschaften einer IFC-Datei (.ifc)	Propriét�
 Property arrangement {} comes from standard {}, further down the list than {}	Die Eigenschaftsanordnung {} kommt aus der Norm {}, weiter unten in der Liste als {}	La disposition de propriétés {} vient de la norme {}, plus bas dans la liste que {}	La disposición de propiedades {} viene de la norma {}, más abajo en la lista que {}
 Property arrangement {} is not used	Die Eigenschaftsanordnung {} wird nicht verwendet	La disposition de propriétés {} n'est pas utilisée	La disposición de propiedades {} no se usa
 Property arrangements	Eigenschaftsanordnungen	Dispositions des propriétés	Disposiciones de propiedades
+Property not read	Eigenschaft nicht gelesen	Propriété non lue	Propiedad no leída
 Property values at levels no longer allowed	Eigenschaftswerte auf nicht mehr erlaubten Ebenen	Valeurs de propriétés à des niveaux qui ne sont plus autorisés	Valores de propiedades en niveles que ya no se permiten
 Prospective short-circuit current	Unbeeinflusster Kurzschlussstrom	Courant de court-circuit présumé	Corriente de cortocircuito prevista
 Protection against electric shock: the measures and their components	Schutz gegen elektrischen Schlag: Schutzmaßnahmen und ihre Bestandteile	Protection contre les chocs électriques : les mesures et leurs composants	Protección contra el choque eléctrico: las medidas y sus componentes
@@ -2673,6 +2691,7 @@ Readability of the pages	Lesbarkeit der Seiten	Lisibilité des pages	Legibilidad
 Receptacle	Einbaudose	Embase	Base de conector
 Reception	Empfang	Accueil	Recepción
 Recessed light	Einbauleuchte	Encastré lumineux	Luminaria empotrada
+Record of the file	Datensatz der Datei	Enregistrement du fichier	Registro del archivo
 Record {} ({}): the object of the field {} does not exist	Datensatz {} ({}): Das Objekt des Feldes {} existiert nicht	Enregistrement {} ({}) : l'objet du champ {} n'existe pas	Registro {} ({}): el objeto del campo {} no existe
 Rectangular punch	Rechteckstempel	Poinçon rectangulaire	Punzón rectangular
 Rectifier	Gleichrichter	Redresseur	Rectificador
@@ -2970,6 +2989,7 @@ Sheet steel	Stahlblech	Tôle d'acier	Chapa de acero
 Sheets of a kind that is not known: {}	Blätter einer unbekannten Art: {}	Feuilles d'un type inconnu : {}	Hojas de un tipo desconocido: {}
 Shelf	Regal	Étagère	Estantería
 Shield clamp	Schirmklemme	Collier de blindage	Abrazadera de pantalla
+Shield connection point	Schirmanschlusspunkt	Point de connexion de blindage	Punto de conexión de pantalla
 Shield of bus cable {} is not connected at both ends	Schirm des Buskabels {} ist nicht an beiden Enden aufgelegt	Le blindage du câble de bus {} n'est pas raccordé aux deux extrémités	La pantalla del cable de bus {} no está conectada en ambos extremos
 Shield of motor cable {} must be connected at both ends	Schirm der Motorleitung {} muss beidseitig aufgelegt sein	Le blindage du câble moteur {} doit être raccordé aux deux extrémités	La pantalla del cable de motor {} debe conectarse en ambos extremos
 Shield of {} is connected with a pigtail at {}: use a shield clamp	Schirm von {} ist an {} mit einem Pigtail aufgelegt: Schirmklemme verwenden	Le blindage de {} est raccordé par une queue de cochon à {} : utiliser un collier de blindage	La pantalla de {} está conectada con una coleta en {}: use una abrazadera de pantalla
@@ -3190,6 +3210,7 @@ Switchgear assembly {}	Schaltgerätekombination {}	Ensemble d'appareillage {}	Co
 Switching	Schaltklemme	Commutation	Conmutación
 Switching frequency	Schalthäufigkeit	Fréquence de manœuvre	Frecuencia de maniobras
 Switching output	Schaltausgang	Sortie de commutation	Salida de conmutación
+Symbol without a drawing	Symbol ohne Zeichnung	Symbole sans dessin	Símbolo sin dibujo
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} gehört zu keinem Betriebsmittel: es ist keine Platzierung einer Funktion	Le symbole {} n'appartient à aucun appareil : ce n'est pas un placement d'une fonction	El símbolo {} no pertenece a ningún dispositivo: no es una colocación de una función
 Symbol {} is drawn as in standard {}, which comes after {} in the list of symbols or is not in it	Symbol {} wird wie in der Norm {} gezeichnet, die in der Liste der Symbole nach {} kommt oder nicht in ihr steht	Le symbole {} est dessiné comme dans la norme {}, qui vient après {} dans la liste des symboles ou n'y figure pas	El símbolo {} se dibuja como en la norma {}, que va después de {} en la lista de símbolos o no está en ella
 Symbol {} is no cable shield	Symbol {} ist kein Kabelschirm	Le symbole {} n'est pas un blindage de câble	El símbolo {} no es una pantalla de cable
@@ -3264,6 +3285,7 @@ Termination (to)	Abschluss (nach)	Terminaison (à)	Terminación (hasta)
 Tessellation quality of imported 3D models	Tessellierungsqualität importierter 3D-Modelle	Qualité de tessellation des modèles 3D importés	Calidad de teselado de los modelos 3D importados
 Test or derivation (10.10.2, 10.10.3)	Prüfung oder Ableitung (10.10.2, 10.10.3)	Essai ou dérivation (10.10.2, 10.10.3)	Ensayo o derivación (10.10.2, 10.10.3)
 Text file	Textdatei	Fichier texte	Archivo de texto
+Text of a property	Text einer Eigenschaft	Texte d'une propriété	Texto de una propiedad
 Text of the connected device	Text des verbundenen Betriebsmittels	Texte de l'appareil raccordé	Texto del aparato conectado
 Text sizes are heights of the capitals (ISO 3098)	Textgrößen sind Höhen der Großbuchstaben (ISO 3098)	Les tailles des textes sont des hauteurs des majuscules (ISO 3098)	Los tamaños de los textos son alturas de las mayúsculas (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Texte weiterer Platzierungen verworfen, da ihre Funktionen andere haben: {}	Textes de placements supplémentaires supprimés, car leurs fonctions en ont d'autres : {}	Textos de colocaciones adicionales descartados, porque sus funciones tienen otros: {}
@@ -3744,6 +3766,7 @@ The released state before the changes	Der freigegebene Stand vor den Änderungen
 The replacement table {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Die Ersetzungstabelle {} kommt aus der Norm {}: Um die des Projekts zu ändern, entfernen Sie sie aus der Norm oder nehmen Sie die Norm aus der Liste	La table de remplacement {} vient de la norme {} : pour modifier celle du projet, retirez-la de la norme ou retirez la norme de la liste	La tabla de sustitución {} viene de la norma {}: para cambiar la del proyecto, quítela de la norma o quite la norma de la lista
 The replacement table {} is used by the format of {}	Die Ersetzungstabelle {} wird vom Format von {} verwendet	La table de remplacement {} est utilisée par le format de {}	La tabla de sustitución {} la usa el formato de {}
 The replacement {} must be one of the accepted characters	Der Ersatz {} muss eines der angenommenen Zeichen sein	Le remplacement {} doit être l'un des caractères acceptés	El sustituto {} debe ser uno de los caracteres aceptados
+The report Import report lists what was left out, in {} entries	Der Bericht Importbericht führt in {} Einträgen auf, was ausgelassen wurde	Le rapport Rapport d'importation liste ce qui a été omis, en {} entrées	El informe Informe de importación enumera lo que se omitió, en {} entradas
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Die Auswertungsdefinition verwendet {}, das diese Version von OpenECraft nicht kennt: Sie benötigt möglicherweise eine neuere Version	La définition de rapport utilise {}, que cette version d'OpenECraft ne connaît pas : elle a peut-être besoin d'une version plus récente	La definición de informe usa {}, que esta versión de OpenECraft no conoce: puede que necesite una versión más reciente
 The report definition {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Die Auswertungsdefinition {} kommt aus der Norm {}: Um die des Projekts zu ändern, entfernen Sie sie aus der Norm oder nehmen Sie die Norm aus der Liste	La définition de rapport {} vient de la norme {} : pour modifier celle du projet, retirez-la de la norme ou retirez la norme de la liste	La definición de informe {} viene de la norma {}: para cambiar la del proyecto, quítela de la norma o quite la norma de la lista
 The report of block {} is not available	Die Auswertung des Blocks {} ist nicht verfügbar	Le rapport du bloc {} n'est pas disponible	El informe del bloque {} no está disponible

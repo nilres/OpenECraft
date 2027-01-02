@@ -139,6 +139,7 @@ Connected to	Csatlakoztatva ehhez
 Connecting…	Csatlakozás…
 Connection class	Összeköttetési osztály
 Connection class {} already exists	A(z) {} összeköttetési osztály már létezik
+Connection definition point	Összeköttetés-definíciós pont
 Connection point	Csatlakozási pont
 Connection point {}	{} csatlakozási pont
 Connection points	Csatlakozási pontok
@@ -571,6 +572,7 @@ Not a title block file: {}	Nem szövegmezőfájl: {}
 Not a valid part: {}	Nem érvényes alkatrész: {}
 Not a valid rule set file: {}	Nem érvényes szabálykészletfájl: {}
 Not applicable	Nem alkalmazható
+Not imported	Nem importálva
 Not in the schematic	Nincs a kapcsolási rajzon
 Not passed	Nem felelt meg
 Not placed	Nincs elhelyezve

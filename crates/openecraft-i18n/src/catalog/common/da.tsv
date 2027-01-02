@@ -138,6 +138,7 @@ Connected to	Forbundet med
 Connecting…	Opretter forbindelse…
 Connection class	Forbindelsesklasse
 Connection class {} already exists	Forbindelsesklassen {} findes allerede
+Connection definition point	Forbindelsesdefinitionspunkt
 Connection point	Tilslutningspunkt
 Connection point {}	Tilslutningspunkt {}
 Connection points	Tilslutningspunkter
@@ -568,6 +569,7 @@ Not a title block file: {}	Ikke en tegningshovedfil: {}
 Not a valid part: {}	Ikke en gyldig artikel: {}
 Not a valid rule set file: {}	Ikke en gyldig regelsætfil: {}
 Not applicable	Ikke relevant
+Not imported	Ikke importeret
 Not in the schematic	Ikke i diagrammet
 Not passed	Ikke godkendt
 Not placed	Ikke placeret

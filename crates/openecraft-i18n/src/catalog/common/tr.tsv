@@ -138,6 +138,7 @@ Connected to	Şuna bağlı
 Connecting…	Bağlanıyor…
 Connection class	Bağlantı sınıfı
 Connection class {} already exists	{} bağlantı sınıfı zaten var
+Connection definition point	Bağlantı tanım noktası
 Connection point	Bağlantı noktası
 Connection point {}	Bağlantı noktası {}
 Connection points	Bağlantı noktaları
@@ -569,6 +570,7 @@ Not a title block file: {}	Antet dosyası değil: {}
 Not a valid part: {}	Geçerli bir parça değil: {}
 Not a valid rule set file: {}	Geçerli bir kural seti dosyası değil: {}
 Not applicable	Uygulanamaz
+Not imported	İçe aktarılmadı
 Not in the schematic	Şemada değil
 Not passed	Geçmedi
 Not placed	Yerleştirilmedi

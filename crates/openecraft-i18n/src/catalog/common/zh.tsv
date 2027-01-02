@@ -133,6 +133,7 @@ Connected to	连接到
 Connecting…	正在连接…
 Connection class	连接类别
 Connection class {} already exists	连接类别 {} 已存在
+Connection definition point	连接定义点
 Connection point	连接点
 Connection point {}	连接点 {}
 Connection points	连接点
@@ -559,6 +560,7 @@ Not a title block file: {}	不是标题栏文件：{}
 Not a valid part: {}	不是有效的部件：{}
 Not a valid rule set file: {}	不是有效的规则集文件：{}
 Not applicable	不适用
+Not imported	未导入
 Not in the schematic	不在原理图中
 Not passed	未通过
 Not placed	未放置

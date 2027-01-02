@@ -325,6 +325,13 @@ omitió: las páginas de cada clase y las que no pudo leer (una página defectuo
 importación), las colocaciones cuyo símbolo no puede dibujar, marcas de conexión, marcadores de
 posición y transferencias, y los registros que no entendió. Los potenciales aún no se importan.
 
+El informe *Informe de importación* (*Informes*, `report --kind import_report` en la línea de comandos)
+lo enumera todo uno a uno y permanece en el proyecto: cada página omitida, cada símbolo, aparato, cable y
+punto de conexión o de potencial con su página y su ID en el archivo, cada propiedad que la importación no
+lee (por su número, con su frecuencia y su primer valor, de modo que se ve un texto de función perdido) y
+los registros fuera de las páginas por su nombre. Una fila lleva a su objeto o a su página. Los atributos
+de los propios registros no se enumeran.
+
 Los números delante del número de página de un identificador de página (`1 2:5`) no son textos de
 estructura, y la exportación no los vincula con los textos; por eso la estructura de las páginas no
 se importa: las páginas conservan sus números y los aparatos sus identificadores simples. Solo un

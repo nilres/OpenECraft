@@ -138,6 +138,7 @@ Connected to	Ansluten till
 Connecting…	Ansluter…
 Connection class	Förbindelseklass
 Connection class {} already exists	Förbindelseklassen {} finns redan
+Connection definition point	Förbindelsedefinitionspunkt
 Connection point	Anslutningspunkt
 Connection point {}	Anslutningspunkt {}
 Connection points	Anslutningspunkter
@@ -568,6 +569,7 @@ Not a title block file: {}	Inte en namnrutefil: {}
 Not a valid part: {}	Inte en giltig artikel: {}
 Not a valid rule set file: {}	Inte en giltig regelverksfil: {}
 Not applicable	Ej tillämplig
+Not imported	Inte importerat
 Not in the schematic	Inte i schemat
 Not passed	Underkänd
 Not placed	Inte placerad
