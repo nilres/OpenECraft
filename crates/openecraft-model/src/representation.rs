@@ -108,6 +108,17 @@ pub fn can_be_pair(prj: &Project, page: usize, s: &SymbolInst, at: usize, f: &Sy
     multi_line(page, s) && multi_line(at, f) && func(s).is_some() && func(s) == func(f) && s.pins == f.pins
 }
 
+/// The representation types between which the project chooses the cross references ([`crate::model::CrossRefs::unreferred`]).
+/// No symbol is drawn in `functional` yet ([`symbol_type`]), so there is nothing to choose for it.
+pub fn referring_types() -> impl Iterator<Item = &'static RepresentationType> {
+    TYPES.iter().filter(|t| t.counts_for_cross_reference && t.key != "functional")
+}
+
+/// Does a function drawn in `from` show its cross references to placements in `to`?
+pub fn refers(prj: &Project, from: &RepresentationType, to: &RepresentationType) -> bool {
+    !prj.xref.unreferred.iter().any(|(a, b)| a == from.key && b == to.key)
+}
+
 /// Whether the project uses the representation type.
 pub fn is_active(prj: &Project, ty: &RepresentationType) -> bool {
     let (list, _) = crate::settings::resolve(prj, ACTIVE_TYPES);
