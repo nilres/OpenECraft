@@ -986,6 +986,8 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
         out.errors.extend(steps::number_terminal(session, id, &text).err());
     }
     let rows = strips::rows(&session.prj, &strip, &session.analysis.netlist, &session.analysis.open);
+    let scope = openecraft_api::CheckRun { scope: openecraft_api::RunScope::Items(rows.iter().filter_map(|r| r.terminal.as_ref()).map(|t| (t.page, t.id)).collect()), ..Default::default() };
+    let mut check = false;
     let layout = strips::strip_layout(&session.prj, &strip);
     let jumpers = strips::strip_jumpers(&session.prj, &strip);
     let level_problems = strips::level_problems(&session.prj, &strip);
@@ -1112,8 +1114,39 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     });
                 }
             });
-            for problem in &level_problems {
-                ui.colored_label(crate::style::lock(), problem);
+            // The findings of the last check that are about a terminal of the strip.
+            let covers = scope.covering(&session.prj);
+            let findings: Vec<_> = session.analysis.issues.iter().filter(|i| !i.accepted && covers(i)).collect();
+            let shown: Vec<String> = findings.iter().map(|i| i.message()).collect();
+            // The check leaves out the levels of a strip without data of its own.
+            let others: Vec<&String> = level_problems.iter().filter(|p| !shown.contains(p)).collect();
+            for problem in &others {
+                ui.colored_label(crate::style::lock(), *problem);
+            }
+            ui.horizontal(|ui| {
+                // Without a check of the project as it is, none found is no result.
+                if !session.issues_current() {
+                    ui.weak(tr("The findings are those of an earlier state of the project"));
+                    let why = tr("Only while the messages are of an earlier state and the project as it is now is analysed");
+                    check = ui.add_enabled(session.can_check_scoped(), egui::Button::new(tr("Check this strip"))).on_disabled_hover_text(why).clicked();
+                } else if findings.is_empty() && others.is_empty() {
+                    ui.weak(tr("The check found nothing about the terminals of this strip"));
+                } else if !findings.is_empty() {
+                    ui.label(tr_fmt!("Findings of the check: {}", findings.len()));
+                }
+            });
+            for (i, message) in findings.iter().zip(&shown) {
+                let text = RichText::new(message).color(if i.severity == openecraft_core::issue::Severity::Error { crate::style::error() } else { crate::style::lock() });
+                match i.target.filter(|t| t.1 != 0) {
+                    Some(target) => {
+                        if ui.add(egui::Label::new(text).sense(egui::Sense::click())).on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+                            out.jump = Some(target);
+                        }
+                    }
+                    None => {
+                        ui.label(text);
+                    }
+                }
             }
             ui.weak(tr("Terminals with the same jumper number are bridged (same potential). Spare terminals are counted in the bill of materials."));
         });
@@ -1291,6 +1324,9 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
             menu.end_at(row_ui, &[row.response().rect]);
         });
     });
+    if check {
+        session.check_scoped(plugins, &scope);
+    }
     if spares != data.spares {
         opens.insert(0, Open::Spares { strip: strip.clone(), spares });
     }

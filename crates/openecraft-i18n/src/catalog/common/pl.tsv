@@ -16,6 +16,7 @@ A luminaire is calculated from its luminous flux alone: give its part a light di
 A motion named {} already exists	Ruch o nazwie {} już istnieje
 A routing path needs {} points at least	Ścieżka prowadzenia wymaga co najmniej {} punktów
 A scenario named {} already exists	Scenariusz o nazwie {} już istnieje
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Drugi program do każdego, który zostawia mostki podtrzymujące: przecina tylko te mostki, gdy elementy są wyłamane
 A section cannot be moved into itself	Sekcji nie można przenieść do niej samej
 Above	Powyżej
 Above {} V: no SELV or PELV	Powyżej {} V: ani SELV, ani PELV
@@ -160,6 +161,7 @@ Core	Żyła
 Cores	Żyły
 Corner	Narożnik
 Corner radius	Promień narożnika
+Correction of the time estimate	Korekta szacowania czasu
 Cost of running closer than the segregation distance	Koszt prowadzenia bliżej niż odległość separacji
 Count	Liczba
 Count once for the whole device or terminal strip	Licz raz dla całego aparatu lub listwy zaciskowej
@@ -174,6 +176,7 @@ Currency	Waluta
 Current	Prąd
 Current (A)	Prąd (A)
 Custom	Niestandardowy
+Cut threads on the machine	Nacinaj gwinty na maszynie
 Cutout	Wycięcie
 Cutouts	Wycięcia
 DCavg (%)	DCavg (%)
@@ -336,6 +339,7 @@ Highest short-circuit current	Największy prąd zwarciowy
 History	Historia
 Hose no.	Nr węża
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Jak blado jest rysowany, w procentach w stronę papieru (0: we własnych kolorach)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Jak nazywają się programy, bez rozszerzenia, z symbolami zastępczymi {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} i {number}; {number:4} ma cztery cyfry; puste: {enclosure}_{sheet}
 IT system	Układ IT
 Identifier	Identyfikator
 Identifying letter	Litera kodu
@@ -387,6 +391,9 @@ Label	Etykieta
 Labeling scheme	Schemat oznaczania
 Language	Język
 Languages	Języki
+Larger round holes are milled, mm	Większe otwory okrągłe są frezowane, mm
+Largest difference between hole and tool, mm	Największa różnica między otworem a narzędziem, mm
+Largest difference of the next tool from the hole, mm	Największa różnica między następnym narzędziem a otworem, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Największy dopuszczalny wskaźnik olśnienia (UGR), od 10 do 40; 0: wartość dla przeznaczenia
 Largest illuminance	Największe natężenie oświetlenia
 Last change	Ostatnia zmiana
@@ -402,6 +409,9 @@ Legal notice	Nota prawna
 Legal notice of the operator, disclaimer and privacy notice	Nota prawna operatora, wyłączenie odpowiedzialności i informacja o ochronie prywatności
 Length	Długość
 Length counted for what runs along it, in mm (0: as drawn)	Długość w mm liczona dla wszystkiego, co nią biegnie (0: jak narysowano)
+Length from which an edge of a cutout gets one holding tab, mm	Długość, od której krawędź wycięcia otrzymuje jeden mostek podtrzymujący, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Długość, od której krawędź wycięcia otrzymuje trzy mostki podtrzymujące, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Długość, od której krawędź wycięcia otrzymuje dwa mostki podtrzymujące, mm
 Letter-code class	Klasa kodu literowego
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Litery od A do Z, dalsze dopuszczalne kody po | (QA|FC); puste: litery symboli
 Level	Poziom
@@ -436,6 +446,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Strumień świetlny
 MTTFd (years)	MTTFd (lata)
 Machine	Maszyna
+Machine of the copper bars	Maszyna dla szyn miedzianych
+Machine of the sheet metal faces	Maszyna dla powierzchni blaszanych
 Macro	Makro
 Macro name	Nazwa makra
 Macro of the library (default: its only macro)	Makro z biblioteki (domyślnie: jej jedyne makro)
@@ -462,6 +474,7 @@ Messages	Komunikaty
 Metal carriers meeting at a node are connected	Metalowe nośniki kabli stykające się w węźle są połączone
 Metre	Metr
 Millimetre	Milimetr
+Milling feed, mm/min	Posuw frezowania, mm/min
 Minimum digits of the counter (leading zeros)	Minimalna liczba cyfr licznika (zera wiodące)
 Missing parameter: {}	Brak parametru: {}
 Missing value for --{}	Brak wartości dla --{}
@@ -509,6 +522,7 @@ No connection point {}	Brak punktu przyłączeniowego {}
 No connection {}	Brak połączenia {}
 No core {} on cable {}	Brak żyły {} w kablu {}
 No device {}	Brak urządzenia {}
+No enclosure in the panel layout yet.	W układzie szafy nie ma jeszcze obudowy.
 No enclosure named {}	Brak obudowy o nazwie {}
 No enclosure {}	Brak obudowy {}
 No escape route {}	Brak drogi ewakuacyjnej {}
@@ -603,6 +617,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft jest dostarczany bez gwarancji. Jego obliczenia i kontrole wspomagają projektowanie; wykwalifikowana osoba musi sprawdzić wyniki pod kątem obowiązujących norm i przepisów.
 Opening	Otwór
 Operating pressure	Ciśnienie robocze
+Operations	Operacje
 Option {}: {} is not one of its choices	Opcja {}: {} nie jest jedną z jej wartości do wyboru
 Order number	Numer zamówieniowy
 Orientation	Orientacja
@@ -614,6 +629,7 @@ Outline	Obrys
 Output	Wyjście
 Output file; without it the content is returned	Plik wyjściowy; bez niego zwracana jest zawartość
 Output voltage (V)	Napięcie wyjściowe (V)
+Overlap of nibbling hits (0 … 0.9)	Nakładanie się uderzeń przy nadkrawaniu (0 … 0.9)
 Overview	Przegląd
 Own item of the visual inspection	Własny punkt oględzin
 PCT loop	Pętla AKPiA
@@ -745,6 +761,7 @@ RCD trip time at 5 × IΔn (ms)	Czas zadziałania RCD przy 5 × IΔn (ms)
 Rack	Kaseta
 Rail	Szyna
 Range	Zakres
+Rapid traverse, mm/min	Posuw szybki, mm/min
 Rated current	Prąd znamionowy
 Rated diversity factor	Znamionowy współczynnik obciążenia
 Rated power	Moc znamionowa
@@ -855,6 +872,7 @@ Sheets	Arkusze
 Shield	Ekran
 Short-circuit current	Prąd zwarciowy
 Short-circuit voltage	Napięcie zwarcia
+Shortest path between the hits of a tool	Najkrótsza droga między uderzeniami narzędzia
 Show history	Pokaż historię
 Show the logos of the catalogs	Pokaż loga katalogów
 Show the page that was open last in the reopened project	Pokaż ostatnio otwartą stronę w ponownie otwartym projekcie
@@ -981,10 +999,13 @@ The template has no parameter {}	Szablon nie ma parametru {}
 There is a connection symbol at this point already	W tym punkcie jest już symbol połączenia
 There is no room for the items side by side	Brak miejsca na elementy obok siebie
 Thermal	Termika
+Thickest sheet or bar, mm	Najgrubsza blacha lub szyna, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ta strona nie zapisuje plików cookie, nie stosuje śledzenia i nie ładuje niczego z innych serwerów.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gwinty lub średnice zewnętrzne przyłączy elementu płynowego, np. G1/4 lub 8 mm: jeden dla wszystkich punktów przyłączenia albo po jednym dla każdego w ich kolejności, oddzielone średnikami
 Thyristor, triac, transistor	Tyrystor, triak, tranzystor
 Time	Czas
+Time per drilling, punching or bending operation, s	Czas na operację wiercenia, wykrawania lub gięcia, s
+Time per tool change, s	Czas na wymianę narzędzia, s
 Title block	Tabliczka rysunkowa
 Title blocks	Tabliczki rysunkowe
 To	Do
@@ -1068,6 +1089,7 @@ White	Biały
 Why the message is accepted	Dlaczego komunikat został zaakceptowany
 Width	Szerokość
 Width and height must be greater than 0	Szerokość i wysokość muszą być większe niż 0
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Szerokość mostków podtrzymujących, które trzymają element frezowanego wycięcia w blasze, mm; 0: brak
 Window	Okno
 Wire	Przewód
 Wire colour code {} is used {} times (wires, potentials, wire default)	Kod koloru przewodu {} jest użyty {} razy (przewody, potencjały, domyślny)

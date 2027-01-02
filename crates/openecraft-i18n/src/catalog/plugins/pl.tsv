@@ -13,11 +13,11 @@ A new page type needs the built-in type it is based on: {}	Nowy typ strony wymag
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Schemat numeracji wymaga segmentów, każdego z własnym kluczem i krokiem co najmniej 1
 A page type key is lower case letters, digits and _: {}	Klucz typu strony składa się z małych liter, cyfr i _: {}
 A page type that connects automatically must be analysed	Typ strony, który łączy automatycznie, musi być analizowany
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Hasło w opcjach nie może zaczynać się ani kończyć spacją, ani mieć przecinka na końcu lub dwóch przecinków z rzędu
 A pipe run keeps its corners: remove it and add it anew	Trasa rurociągu zachowuje swoje narożniki: usuń ją i dodaj ponownie
 A report definition named {} exists already	Definicja raportu o nazwie {} już istnieje
 A round cutout, a hexagon and an octagon have one size: give a diameter	Okrągłe wycięcie, sześciokąt i ośmiokąt mają jeden wymiar: podaj średnicę
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Reguła prowadzenia wymaga kanału kablowego, ścieżki prowadzenia lub przejścia drzwiowego, którym ma prowadzić lub które ma omijać
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Drugi program do każdego, który zostawia mostki podtrzymujące: przecina tylko te mostki, gdy elementy są wyłamane
 A segment cannot be moved below itself	Segmentu nie można przenieść pod niego samego
 A segment needs two different nodes	Odcinek wymaga dwóch różnych węzłów
 A standard cannot hold {} yet: only {}	Norma nie może jeszcze zawierać {}: tylko {}
@@ -137,6 +137,7 @@ Bus system {} exists already	System magistrali {} już istnieje
 Busbar machine program (CSV)	Program maszyny do obróbki szyn (CSV)
 CNC machine with its tools (JSON)	Maszyna CNC z narzędziami (JSON)
 CNC operations	Operacje CNC
+CNC programs (ZIP)	Programy CNC (ZIP)
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programy CNC dla wiertarek, frezarek i wykrawarek, gięcie szyn miedzianych, konfigurator obudów, przekazanie do produkcji i informacja zwrotna z produkcji
 Cable tag (default: the next free -W)	Oznaczenie kabla (domyślnie: następne wolne -W)
 Cable tag, e.g. -W1	Oznaczenie kabla, np. -W1
@@ -238,7 +239,6 @@ Corner points on the mounting plate in mm	Punkty narożne na płycie montażowej
 Corner radius of a rectangular cutout in mm	Promień narożnika prostokątnego wycięcia w mm
 Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Narożniki dowolnego wycięcia w mm od dowolnego punktu, x w prawo i y w dół, np. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Narożniki obrysu w mm, co najmniej 3, np. 0,0 100,0 100,80
-Correction of the time estimate	Korekta szacowania czasu
 Cost of free air against ducts and routing paths	Koszt prowadzenia swobodnego w porównaniu z kanałami i ścieżkami prowadzenia
 Counting step (default 1)	Krok liczenia (domyślnie 1)
 Covers fitted; false takes them off	Osłony założone; false je zdejmuje
@@ -278,7 +278,6 @@ Cut lengths of cables rounded up to this step in mm	Długości cięcia kabli zao
 Cut lengths of tubes rounded up to this step in mm	Długości cięcia węży zaokrąglane w górę do tego kroku w mm
 Cut lengths of wires rounded up to this step in mm	Długości cięcia przewodów zaokrąglane w górę do tego kroku w mm
 Cut lengths rounded up to this step in metres	Długości cięcia zaokrąglane w górę do tego kroku w metrach
-Cut threads on the machine	Nacinaj gwinty na maszynie
 Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	Wycina otwór w ścianie obudowy: prostokąt, okrągły, podłużny, sześciokąt lub ośmiokąt
 Cutting allowance per tube end in mm	Naddatek cięcia na koniec rury w mm
 Cycle time in ms (default: 10)	Czas cyklu w ms (domyślnie: 10)
@@ -562,7 +561,6 @@ How far below the middle of the line the shield is drawn, in mm	Jak daleko poni�
 How far it hangs below the ceiling in mm (0: on the ceiling)	Jak nisko wisi pod sufitem w mm (0: przy suficie)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Jak nisko jest opuszczona od górnej krawędzi okna, od 0 (podniesiona) do 1 (całkowicie opuszczona)
 How far right of the middle of the line the shield is drawn, in mm	Jak daleko na prawo od środka linii rysowany jest ekran, w mm
-How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Jak nazywają się programy, bez rozszerzenia, z symbolami zastępczymi {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} i {number}; {number:4} ma cztery cyfry; puste: {enclosure}_{sheet}
 Hyperlink (URL)	Hiperłącze (URL)
 ID of the routing path	ID ścieżki prowadzenia
 IP address or bus address	Adres IP lub adres magistrali
@@ -665,9 +663,6 @@ Ladder: how many rungs the text numbers from its position down (1 to 999), {rung
 Landscape (true) or portrait (false)	Poziomo (true) lub pionowo (false)
 Language of the project texts and reports (a project language, default the source language)	Język tekstów projektu i raportów (język projektu, domyślnie język źródłowy)
 Language the project texts are written in, e.g. en	Język, w którym są pisane teksty projektu, np. en
-Larger round holes are milled, mm	Większe otwory okrągłe są frezowane, mm
-Largest difference between hole and tool, mm	Największa różnica między otworem a narzędziem, mm
-Largest difference of the next tool from the hole, mm	Największa różnica między następnym narzędziem a otworem, mm
 Latitude in degrees, north positive; give it with the longitude	Szerokość geograficzna w stopniach, północ dodatnia; podaj ją razem z długością geograficzną
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Szerokość geograficzna roku bez pliku w stopniach, północ dodatnia; bez: wartość działki (z długością geograficzną)
 Layer name	Nazwa warstwy
@@ -692,9 +687,6 @@ Left side bayed (no side panel)	Lewa strona szeregowana (bez ściany bocznej)
 Length added at each cable end in metres	Naddatek na każdym końcu kabla w metrach
 Length added to each cable end in mm	Długość dodawana do każdego końca kabla w mm
 Length from the node to the device in metres	Długość od węzła do urządzenia w metrach
-Length from which an edge of a cutout gets one holding tab, mm	Długość, od której krawędź wycięcia otrzymuje jeden mostek podtrzymujący, mm
-Length from which an edge of a cutout gets three holding tabs, mm	Długość, od której krawędź wycięcia otrzymuje trzy mostki podtrzymujące, mm
-Length from which an edge of a cutout gets two holding tabs, mm	Długość, od której krawędź wycięcia otrzymuje dwa mostki podtrzymujące, mm
 Length in metres	Długość w metrach
 Length in metres (default from the node positions)	Długość w metrach (domyślnie z pozycji węzłów)
 Length in mm (action length)	Długość w mm (akcja length)
@@ -814,8 +806,6 @@ Machine id (default: the machine of the sheets)	Id maszyny (domyślnie: maszyna 
 Machine id (snake_case)	Identyfikator maszyny (snake_case)
 Machine id {} is not snake_case	Identyfikator maszyny {} nie jest w formacie snake_case
 Machine of that face (empty: the sheet machine)	Maszyna dla tej powierzchni (puste: maszyna do blach)
-Machine of the copper bars	Maszyna dla szyn miedzianych
-Machine of the sheet metal faces	Maszyna dla powierzchni blaszanych
 Machine {} is in use	Maszyna {} jest w użyciu
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Makro z biblioteki (domyślnie: jej jedyne makro) lub projektu; makro o tej nazwie z norm projektu ma pierwszeństwo
 Macro that generates its schematic	Makro, które generuje jego schemat
@@ -837,7 +827,6 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Środek pola PV w rzucie budynku (pole naziemne: w instalacji), z w mm
 Middle of the cutout from the left edge of the face in mm	Środek wycięcia od lewej krawędzi ściany w mm
 Middle of the cutout from the top edge of the face in mm	Środek wycięcia od górnej krawędzi ściany w mm
-Milling feed, mm/min	Posuw frezowania, mm/min
 Mirror the symbol	Odbij symbol
 Modification time of the linked file, seconds since 1970	Czas modyfikacji powiązanego pliku, sekundy od 1970
 Month of the moment the daylight is shown at, 1 to 12; give it with the day	Miesiąc momentu, dla którego pokazywane jest światło dzienne, od 1 do 12; podaj go razem z dniem
@@ -1079,7 +1068,6 @@ Only wires with this state: open, one_end, locked, wired, changed or problem	Tyl
 Opaque background in the paper colour	Nieprzezroczyste tło w kolorze papieru
 Openings: auto (punch of the size, else contour) or contour	Otwory: auto (stempel o danym rozmiarze, w przeciwnym razie kontur) lub contour
 Operating pressure in bar (0 = hose ratings are not checked)	Ciśnienie robocze w bar (0 = klasy ciśnienia węży nie są sprawdzane)
-Operations	Operacje
 Option name	Nazwa opcji
 Option name, e.g. STARTER	Nazwa opcji, np. STARTER
 Option {} needs the form name=value	Opcja {} wymaga postaci nazwa=wartość
@@ -1096,7 +1084,6 @@ Outer diameter in mm, 0 = estimated	Średnica zewnętrzna w mm, 0 = szacowana
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Długości zewnętrzne prostych odcinków, mm, np. 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Obrysy na stronie, których obiekty przejmują oznaczenia struktury i wartości właściwości
 Over a year the blinds of the room stay as they are set; without: they are lowered so in the hours in which the sun shines on the working plane, and raised in the others	W ciągu roku osłony pomieszczenia pozostają tak, jak ustawiono; bez: są tak opuszczone w godzinach, w których słońce świeci na płaszczyznę roboczą, a w pozostałych podniesione
-Overlap of nibbling hits (0 … 0.9)	Nakładanie się uderzeń przy nadkrawaniu (0 … 0.9)
 PCT loop {} already exists	Pętla AKPiA {} już istnieje
 PLC hardware: stations, cards, bus systems and port connections	Sprzęt PLC: stacje, karty, systemy magistral i połączenia portów
 PLC program of the simulation	Program PLC symulacji
@@ -1248,7 +1235,6 @@ R/X ratio of the supply impedance	Stosunek R/X impedancji sieci zasilającej
 Rack number	Numer kasety
 Rail id (action rail)	Identyfikator szyny (akcja rail)
 Rail id; the nearest rail on the face of the device by default	ID szyny; domyślnie najbliższa szyna na płaszczyźnie urządzenia
-Rapid traverse, mm/min	Posuw szybki, mm/min
 Rated current of the supply in A (0: not limited)	Prąd znamionowy zasilania w A (0: bez ograniczenia)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Moc znamionowa transformatora zasilającego w kVA (0: brak, prądy zwarciowe są podane)
 Rear left corner of the line-up in mm, to the right	Tylny lewy narożnik szeregu szaf w mm, w prawo
@@ -1417,7 +1403,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Prądy zwarciowe, zdolności wyłączania, czasy wyłączenia, wytrzymałość zwarciowa kabli i selektywność urządzeń zabezpieczających
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Moc zwarciowa sieci przed transformatorem w MVA (0: nieskończona)
 Short-circuit voltage of the transformer in %	Napięcie zwarcia transformatora w %
-Shortest path between the hits of a tool	Najkrótsza droga między uderzeniami narzędzia
 Shortest rail, duct or busbar	Najkrótsza szyna, kanał lub szyna zbiorcza
 Shortest straight length next to a bend	Najkrótsza prosta długość obok gięcia
 Show as \"Name: value\"	Pokaż jako \"Nazwa: wartość\"
@@ -1684,14 +1669,11 @@ The wire that jumps: vertical or horizontal	Przewód, który przeskakuje: vertic
 The wrap width must not be negative	Szerokość zawijania nie może być ujemna
 There is another machine {} already: replace it, or give the new one another id	Istnieje już inna maszyna {}: zastąp ją lub nadaj nowej inny id
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Symulacja termiczna płyty montażowej: temperatury powietrza, gorący punkt, źródła ciepła i temperatura przy każdym urządzeniu
-Thickest sheet or bar, mm	Najgrubsza blacha lub szyna, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Grubość ścian zewnętrznych w mm, od 0 do 2000 (domyślnie 300): tak głębokie są otwory okien
 This format needs an output file (path)	Ten format wymaga pliku wyjściowego (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Nachylenie modułów na dachu płaskim lub stołów pola naziemnego w stopniach
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Godzina tego momentu na zegarach miejsca, w godzinach od północy (13.5 to 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Godzina na zegarach miejsca, w godzinach od północy (13.5 to 13:30)
-Time per drilling, punching or bending operation, s	Czas na operację wiercenia, wykrawania lub gięcia, s
-Time per tool change, s	Czas na wymianę narzędzia, s
 Title block (list_title_blocks); empty = the project default	Tabliczka rysunkowa (list_title_blocks); pusta = domyślna projektu
 Title block of the pages with this frame that do not choose one; empty: the project default	Tabliczka stron z tą ramką, które żadnej nie wybierają; pusta: domyślna projektu
 Title block of the project (list_title_blocks)	Tabliczka rysunkowa projektu (list_title_blocks)
@@ -1827,7 +1809,6 @@ Which line the position is on: top (first), middle or bottom (last)	Wiersz, w kt
 Who accepted it	Kto go zaakceptował
 Whole words only	Tylko całe wyrazy
 Width in mm	Szerokość w mm
-Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Szerokość mostków podtrzymujących, które trzymają element frezowanego wycięcia w blasze, mm; 0: brak
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Szerokość liter względem ich zwykłej szerokości, 0,1 … 10 (0,8: wąskie pismo; domyślnie 1)
 Width of the path in mm (default 50)	Szerokość ścieżki w mm (domyślnie 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Szerokość drogi w mm, od 500 do 2000 (domyślnie 1000)
