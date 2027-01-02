@@ -708,8 +708,8 @@ impl DerivedRows {
     }
 
     /// The connections in the order of the connection list, each leading to the symbol at its source end: its cells
-    /// there, its key (parallel cores share one), the devices of its ends, where its target end is drawn, its harness and
-    /// whether its wires are drawn from end to end.
+    /// there, its key (parallel cores share one), the devices of its ends, where its target end is drawn, its harness,
+    /// whether its wires are drawn from end to end and the devices its conductor runs through.
     fn connections(prj: &Project, conns: &[Connection]) -> Self {
         let rows = conns
             .iter()
@@ -722,6 +722,7 @@ impl DerivedRows {
                     text_value(&crate::reports::pin_place(prj, c.b)),
                     text_value(&c.harness),
                     Value::Bool(c.route_traced),
+                    list_value(&c.feedthroughs),
                 ]);
                 (values, crate::reports::connection_target(prj, c))
             })

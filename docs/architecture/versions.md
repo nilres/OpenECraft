@@ -126,6 +126,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The outline of a device box that is no rectangle and its texts in the scale of the page (`SymbolInst::outline`, `scale_texts`, F04.5).
 - A retired symbol (`UserSymbol::retired`, F05.4).
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
+- Whether a conductor runs through a current transformer in one piece (built-in property 568, `function.conductor_passes`, F06.10); 0.1.8 draws two connections.
 
 **Parts**
 

@@ -565,3 +565,4 @@
 565	device.field_cable_extra_length
 566	plc.udt_name
 567	plc.udt_type
+568	function.conductor_passes

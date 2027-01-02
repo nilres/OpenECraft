@@ -336,6 +336,9 @@ pub fn primary_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usiz
     (!secondary).then(|| 1 - pin)
 }
 
+/// Property of a function: the conductor runs through the device in one piece ([`SymbolInst::conductor_passes`]).
+pub const CONDUCTOR_PASSES: &str = "function.conductor_passes";
+
 /// The other connection point of a pair the current passes through as the function
 /// definition of the symbol declares them ([`FunctionDef::through`]:
 /// a direct energy meter 1 ↔ 2 … N ↔ N'). A pair of its own names connection points by the

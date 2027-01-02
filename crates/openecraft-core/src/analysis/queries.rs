@@ -460,6 +460,7 @@ fn wire_conns(db: &Db, k: u64) -> Result<Wires, Error> {
             color: c.color.clone(),
             cross_section: c.cross_section.clone(),
             wire_type: String::new(),
+            feedthroughs: Vec::new(),
             number: c.number.clone(),
             cable: c.cable.clone(),
             core: String::new(),

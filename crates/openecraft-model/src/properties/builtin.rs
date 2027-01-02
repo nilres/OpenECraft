@@ -684,4 +684,6 @@ pub(super) const ROWS: &[Row] = &[
     // F10.6 (E-10-039): the user-defined data type a symbolic address is in.
     r("plc.udt_name", tr_const!("Name of the user-defined data type"), PlcPoint, Plc, Text, ""),
     r("plc.udt_type", tr_const!("User-defined data type"), PlcPoint, Plc, Text, ""),
+    // A current transformer the conductor of its primary runs through in one piece (F06.10).
+    r("function.conductor_passes", tr_const!("The conductor passes through"), Function, Electrical, Bool, ""),
 ];
