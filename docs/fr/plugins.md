@@ -141,6 +141,8 @@ et les profils d'exportation sont des éléments de bibliothèque (`import_schem
 bibliothèque maître de l'entreprise (`set_library_master`, `sync_library`), et en ligne de commande
 `import_into` et `export` trouvent aussi celui de la bibliothèque maître qui manque au projet (celui du projet du même nom, le sien ou celui d'une de ses normes, l'emporte). Une norme du projet peut aussi les contenir. Un dossier d'une disposition plus ancienne les garde dans son index jusqu'au
 prochain enregistrement.
+Un `style` ou un `since` vide du profil compte (le style intégré, la dernière révision validée), une `page` vide signifie
+toutes les pages, même dans l'éditeur, qui donne sinon la page ouverte ; les autres options sans valeur sont omises.
 
 Les exports de dessins PDF, SVG, HTML, DXF et DWG prennent leur propre marquage de révision :
 `style` (un style de révision du projet par son nom ; vide : le style intégré) et `since` (la

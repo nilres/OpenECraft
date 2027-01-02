@@ -137,6 +137,9 @@ importación y los perfiles de exportación son elementos de biblioteca (`import
 maestra de la empresa (`set_library_master`, `sync_library`), y en la línea de comandos `import_into` y
 `export` también encuentran uno de la biblioteca maestra que le falta al proyecto (el del proyecto con el mismo nombre, el propio o el de una de sus normas, tiene prioridad). Una norma del proyecto también puede contenerlos. Una carpeta de un diseño anterior los guarda en su índice hasta el
 siguiente guardado.
+Un `style` o un `since` vacío del perfil cuenta (el estilo integrado, la última revisión liberada), una `page` vacía
+significa todas las páginas también en el editor, que de lo contrario da la página abierta; las demás opciones sin valor
+se omiten.
 
 Las exportaciones de dibujos PDF, SVG, HTML, DXF y DWG admiten un marcado de revisión propio:
 `style` (un estilo de revisión del proyecto por su nombre; vacío: el integrado) y `since` (la
