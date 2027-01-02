@@ -647,6 +647,7 @@ Conductive frame	도전성 프레임
 Conflicts	충돌
 Connect an AI service in the settings first.	먼저 설정에서 AI 서비스를 연결하십시오.
 Connect an AI service…	AI 서비스 연결…
+Connect free cores to spare terminals	빈 심선을 예비 단자에 연결
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	원하는 AI 서비스를 연결하십시오: Anthropic(Claude), OpenAI, Google Gemini, Mistral, OpenRouter, 이 컴퓨터의 모델(Ollama, LM Studio) 또는 OpenAI 인터페이스를 갖춘 모든 서비스.
 Connected to:	연결 대상:
 Connection classes	연결 클래스 목록
@@ -707,6 +708,7 @@ Copy…	복사…
 Core designations separated by blanks	공백으로 구분된 심선 명칭
 Core labels placed by hand	수동으로 배치된 심선 레이블
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	교차된 전선에 심선 1, 2, 3 …, 그리고 GNYE
+Cores connected: {}, new spare terminals: {}.	연결된 심선: {}, 새 예비 단자: {}.
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	모서리: 직각으로 만나는 두 연결선. 자동 연결이 켜져 있으면 그 쪽을 마주하는 접속점이 여기에 배선됩니다
 Correct the element in its field, or switch to the Text tab to drop it.	필드에서 요소를 수정하거나 '텍스트' 탭으로 전환하여 버리십시오.
 Correct the tags in red to number the devices.	장치에 번호를 매기려면 빨간색 태그를 수정하세요.
@@ -1015,6 +1017,7 @@ Duct fill limit	덕트 충전율 한계
 Duplicate	복제
 Each device tag of the column links to its device on a report page	열의 각 장치 태그는 보고서 페이지에서 해당 장치로 연결됩니다
 Each example builds on the one before and shows more of the features.	각 예제는 이전 예제를 기반으로 더 많은 기능을 표시합니다.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	빈 심선마다 케이블의 두 단자대에 새 예비 단자가 생기며 나중에 배치합니다
 Each point-to-point connection can belong to a harness	각 점대점 연결은 하네스에 속할 수 있습니다
 Each request can still be taken back with one undo or Restore	각 요청은 실행 취소 한 번이나 복원으로 되돌릴 수 있습니다
 Earlier in the order of the pages	페이지 순서에서 앞으로
@@ -2896,6 +2899,7 @@ Shade every second row	한 줄 걸러 음영
 Share of the capacity kept free for later additions	나중에 추가할 수 있도록 비워 두는 용량 비율
 Share of the working plane that has it	이를 만족하는 작업면의 비율
 Shared project {} – revision {}, user {}	공유 프로젝트 {} – 개정 {}, 사용자 {}
+Shield cores left free: {}	비어 있는 차폐 심선: {}
 Shield pigtail	차폐 피그테일
 Shielded	차폐됨
 Shielded analogue cables	차폐된 아날로그 케이블
@@ -3214,6 +3218,7 @@ The band of 500 mm around the task area, as far as it lies in the room	작업 �
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	브라우저가 프로젝트를 더 이상 저장할 수 없으며 다시 시도하지 않습니다. 변경 내용은 이 페이지의 메모리에만 있습니다. 페이지를 열어 두고 저장을 사용하십시오. 프로젝트가 파일로 다운로드됩니다.
 The browser keeps no settings file: the environment keeps the program default.	브라우저에는 설정 파일이 없습니다. 환경은 프로그램 기본값을 유지합니다.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	브라우저는 설정 파일을 보관하지 않습니다: 이름과 최근 프로젝트는 프로그램 기본값을 유지하고, 실행 취소 단계 수는 프로젝트 또는 프로그램 기본값에서 가져옵니다.
+The cable has no free core to connect.	케이블에 연결할 빈 심선이 없습니다.
 The cable whose shield this symbol connects	이 심볼이 실드를 연결하는 케이블
 The cables are still being routed: their weight may change	케이블을 아직 배선하는 중입니다: 무게가 바뀔 수 있습니다
 The change request is gone	변경 요청이 더 이상 없습니다
@@ -4245,8 +4250,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 튜브 / 배관 목록
 🔎 Data portal	🔎 데이터 포털
 🗄 Parts database	🗄 부품 데이터베이스
-Connect free cores to spare terminals	빈 심선을 예비 단자에 연결
-Cores connected: {}, new spare terminals: {}.	연결된 심선: {}, 새 예비 단자: {}.
-Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	빈 심선마다 케이블의 두 단자대에 새 예비 단자가 생기며 나중에 배치합니다
-Shield cores left free: {}	비어 있는 차폐 심선: {}
-The cable has no free core to connect.	케이블에 연결할 빈 심선이 없습니다.

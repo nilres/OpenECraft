@@ -3165,6 +3165,7 @@ yellow	sárga
 {}: auxiliary function(s) without main function	{}: segédfunkció(k) főfunkció nélkül
 {}: block {} has no terminal on level {}	{}: a(z) {} blokkon nincs sorkapocs a(z) {}. szinten
 {}: block {} has two terminals on level {}	{}: a(z) {} blokkon két sorkapocs van a(z) {}. szinten
+{}: both ends are on the strip {}	{}: mindkét vége a(z) {} sorkapcson van
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: a(z) {} kA megszakítóképesség kisebb a(z) {} kA zárlati áramnál
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: a kábelcsatorna {} mm-nél {} %-ban telített (határérték: {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: a kábelcsatorna {} mm-nél túl kicsi: {} vezetéke nem fektethető egymás mellé
@@ -3202,6 +3203,7 @@ yellow	sárga
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: {} és {} furatai ezen: {} túl közel vannak ({} mm anyaghíd, legalább {} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: kb. {} °C-os forró pont a szerelőlap x = {} mm, y = {} mm pontjában (belső hőmérséklet legfeljebb {} °C)
 {}: invalid value \"{}\" ({})	{}: érvénytelen érték: \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: az erek több sorkapocspár között futnak
 {}: jumper {} connects terminals of different parts	{}: a(z) {} áthidalás különböző alkatrészek sorkapcsait köti össze
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: a(z) {} áthidalás különböző szinteken lévő sorkapcsokat köt össze; használjon huzaláthidalót
 {}: jumper {} crosses an end plate or end bracket	{}: a(z) {} áthidalás zárófedélen vagy végbakon halad át
@@ -3222,6 +3224,7 @@ yellow	sárga
 {}: mounting planes {} and {} run into each other	{}: a(z) {} és a(z) {} szerelősík átmetszi egymást
 {}: mounting problem {}: {}	{}: {} szerelési probléma: {}
 {}: no consumption data for {}	{}: nincs fogyasztási adat ehhez: {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: még egyetlen ér sem köt össze két sorkapcsot; először rajzolja meg a kábel egyik kapcsolatát
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nincs áthidaló-alkatrész a(z) {} áthidaláshoz (a sorkapocs-alkatrész Jumper műszaki adata)
 {}: no light	{}: nincs fény
 {}: no part assigned	{}: nincs hozzárendelt alkatrész
@@ -3389,6 +3392,3 @@ yellow	sárga
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
 Ø{} has two exceptions	A(z) Ø{} átmérőnek két kivétele van
-{}: both ends are on the strip {}	{}: mindkét vége a(z) {} sorkapcson van
-{}: its cores run between several pairs of terminal strips	{}: az erek több sorkapocspár között futnak
-{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: még egyetlen ér sem köt össze két sorkapcsot; először rajzolja meg a kábel egyik kapcsolatát

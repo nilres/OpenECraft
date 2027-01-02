@@ -224,6 +224,7 @@ Connection point designations separated by commas or blanks	Denumiri ale punctel
 Connection point designations, comma separated, e.g. 13,14	Denumiri ale punctelor de conexiune, separate prin virgulă, de ex. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Punct de conectare, de ex. -K1:13, sau un echipament, de ex. -K1 (toate punctele sale de conectare)
 Connector id (required unless removing)	ID conector (obligatoriu, cu excepția eliminării)
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Conectează conductoarele libere ale unui cablu între două șiruri de cleme: fiecare primește o nouă clemă de rezervă pe ambele, încă pe nicio pagină, un conductor de protecție o clemă de protecție. Indică conductoarele de ecran libere, care rămân libere
 Connects two connection points with wires routed around symbols and other wires	Conectează două puncte de conexiune cu conductoare care ocolesc simbolurile și alte conductoare
 Constraints of the panel layout	Constrângerile dispunerii dulapului
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Copiază un element de bibliotecă într-un standard diferit de General, așa cum îl rezolvă proiectul acum sau dintr-un alt standard
@@ -1043,6 +1044,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Doar pentru acest tip de element de bibliotecă (de ex. plot_frame): general singur îi dă doar General, o ordine goală îl readuce la lista proiectului
 Only lines without a translation into this language	Doar rândurile fără traducere în această limbă
 Only list the new tags, change nothing	Numai listează noii identificatori, nu modifică nimic
+Only list the terminals, change nothing	Doar listează clemele, nu modifică nimic
 Only list what would be sent (default true); false sends it	Doar listează ce s-ar trimite (implicit true); false trimite
 Only list what would change	Doar listează ce s-ar schimba
 Only lists the designations, nothing is changed	Doar listează denumirile, nu se modifică nimic
@@ -1974,5 +1976,3 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {}: part {} is discontinued	{}: articolul {} este scos din fabricație
 {}: part {} is discontinued, successor {}	{}: articolul {} este scos din fabricație, succesor {}
 {}: the program to run is missing	{}: lipsește programul de executat
-Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Conectează conductoarele libere ale unui cablu între două șiruri de cleme: fiecare primește o nouă clemă de rezervă pe ambele, încă pe nicio pagină, un conductor de protecție o clemă de protecție. Indică conductoarele de ecran libere, care rămân libere
-Only list the terminals, change nothing	Doar listează clemele, nu modifică nimic

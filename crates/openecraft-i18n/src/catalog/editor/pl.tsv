@@ -666,6 +666,7 @@ Conductive frame	Rama przewodząca
 Conflicts	Konflikty
 Connect an AI service in the settings first.	Najpierw połącz usługę AI w ustawieniach.
 Connect an AI service…	Połącz usługę AI…
+Connect free cores to spare terminals	Podłącz wolne żyły do zacisków rezerwowych
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Połącz wybraną usługę AI: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, model na tym komputerze (Ollama, LM Studio) lub dowolną usługę z interfejsem OpenAI.
 Connected to:	Połączono z:
 Connection classes	Klasy połączeń
@@ -727,6 +728,7 @@ Copy…	Kopiuj…
 Core designations separated by blanks	Oznaczenia żył oddzielone spacjami
 Core labels placed by hand	Opisy żył umieszczone ręcznie
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Żyły 1, 2, 3 … dla przeciętych przewodów oraz GNYE
+Cores connected: {}, new spare terminals: {}.	Podłączone żyły: {}, nowe zaciski rezerwowe: {}.
 Corner {}	Narożnik {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Narożnik: dwa przewody pod kątem prostym; przy włączonym automatycznym łączeniu punkty przyłączenia naprzeciw jego ramion są z nim łączone
 Correct the element in its field, or switch to the Text tab to drop it.	Popraw element w jego polu lub przejdź na kartę Tekst, aby go odrzucić.
@@ -1044,6 +1046,7 @@ Duct fill limit	Graniczne wypełnienie kanału
 Duplicate	Duplikuj
 Each device tag of the column links to its device on a report page	Każde oznaczenie urządzenia w kolumnie prowadzi do jego urządzenia na stronie raportu
 Each example builds on the one before and shows more of the features.	Każdy przykład opiera się na poprzednim i pokazuje więcej funkcji.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Każda wolna żyła otrzymuje na obu listwach zaciskowych kabla nowy zacisk rezerwowy, do późniejszego umieszczenia
 Each point-to-point connection can belong to a harness	Każde połączenie punkt-punkt może należeć do wiązki
 Each request can still be taken back with one undo or Restore	Każde żądanie można nadal wycofać jednym cofnięciem lub przyciskiem Przywróć
 Earlier in the order of the pages	Wcześniej w kolejności stron
@@ -2989,6 +2992,7 @@ Shafts	Szyby
 Share of the capacity kept free for later additions	Część pojemności pozostawiona wolna na późniejsze rozbudowy
 Share of the working plane that has it	Udział płaszczyzny roboczej, który je ma
 Shared project {} – revision {}, user {}	Projekt współdzielony {} – rewizja {}, użytkownik {}
+Shield cores left free: {}	Żyły ekranu pozostawione wolne: {}
 Shield pigtail	Pigtail ekranu
 Shielded	Ekranowany
 Shielded analogue cables	Ekranowane kable analogowe
@@ -3320,6 +3324,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Przeglądarka nie ma pliku ustawień: środowisko zachowuje ustawienie domyślne programu.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Przeglądarka nie przechowuje pliku ustawień: nazwa i ostatnie projekty zachowują wartość domyślną programu; liczba kroków cofania pochodzi z projektu lub z wartości domyślnej programu.
 The browser's file system cannot be used	Nie można użyć systemu plików przeglądarki
+The cable has no free core to connect.	Kabel nie ma wolnej żyły do podłączenia.
 The cable whose shield this symbol connects	Kabel, którego ekran podłącza ten symbol
 The cables are still being routed: their weight may change	Trasy kabli są jeszcze wyznaczane: ich masa może się zmienić
 The change request is gone	Wniosek o zmianę już nie istnieje
@@ -4389,8 +4394,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista rur / przewodów rurowych
 🔎 Data portal	🔎 Portal danych
 🗄 Parts database	🗄 Baza danych artykułów
-Connect free cores to spare terminals	Podłącz wolne żyły do zacisków rezerwowych
-Cores connected: {}, new spare terminals: {}.	Podłączone żyły: {}, nowe zaciski rezerwowe: {}.
-Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Każda wolna żyła otrzymuje na obu listwach zaciskowych kabla nowy zacisk rezerwowy, do późniejszego umieszczenia
-Shield cores left free: {}	Żyły ekranu pozostawione wolne: {}
-The cable has no free core to connect.	Kabel nie ma wolnej żyły do podłączenia.

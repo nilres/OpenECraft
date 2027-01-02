@@ -220,6 +220,7 @@ Connection point designations separated by commas or blanks	以逗号或空格�
 Connection point designations, comma separated, e.g. 13,14	连接点标识，以逗号分隔，例如 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	连接点，如 -K1:13，或设备，如 -K1（其所有连接点）
 Connector id (required unless removing)	接口 ID（除删除外必填）
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	连接两个端子排之间电缆的空闲线芯：每根在两个端子排上各得到一个新的备用端子，尚未在任何页面上，保护线芯得到保护接地端子。列出保持空闲的屏蔽线芯
 Connects two connection points with wires routed around symbols and other wires	用绕开符号和其他导线的导线连接两个连接点
 Constraints of the panel layout	柜体布局的约束
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	将库项复制到 General 以外的标准中，取项目当前解析到的版本或另一标准中的版本
@@ -1028,6 +1029,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	仅针对此类库项（如 plot_frame）：只写 general 则仅用 General，留空则恢复使用项目的列表
 Only lines without a translation into this language	仅限未翻译为此语言的行
 Only list the new tags, change nothing	仅列出新标识符，不做任何更改
+Only list the terminals, change nothing	仅列出端子，不做任何更改
 Only list what would be sent (default true); false sends it	仅列出将发送的内容（默认 true）；false 表示发送
 Only list what would change	仅列出将更改的内容
 Only lists the designations, nothing is changed	仅列出名称，不做任何更改
@@ -1948,5 +1950,3 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {}: part {} is discontinued	{}：部件 {} 已停产
 {}: part {} is discontinued, successor {}	{}：部件 {} 已停产，后续产品 {}
 {}: the program to run is missing	{}：缺少要运行的程序
-Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	连接两个端子排之间电缆的空闲线芯：每根在两个端子排上各得到一个新的备用端子，尚未在任何页面上，保护线芯得到保护接地端子。列出保持空闲的屏蔽线芯
-Only list the terminals, change nothing	仅列出端子，不做任何更改

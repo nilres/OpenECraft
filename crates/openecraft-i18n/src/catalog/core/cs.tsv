@@ -3170,6 +3170,7 @@ yellow	žlutá
 {}: auxiliary function(s) without main function	{}: pomocné funkce bez hlavní funkce
 {}: block {} has no terminal on level {}	{}: blok {} nemá svorku na patře {}
 {}: block {} has two terminals on level {}	{}: blok {} má dvě svorky na patře {}
+{}: both ends are on the strip {}	{}: oba konce jsou na svorkovnici {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: vypínací schopnost {} kA pod zkratovým proudem {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: kabelový kanál na {} mm zaplněn na {} % (mez {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: kabelový kanál na {} mm je příliš malý: jeho {} vodičů nelze položit vedle sebe
@@ -3207,6 +3208,7 @@ yellow	žlutá
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: otvory {} a {} na {} jsou příliš blízko ({} mm můstek, alespoň {} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: horké místo asi {} °C v bodě x = {} mm, y = {} mm montážní desky (vnitřní teplota nejvýše {} °C)
 {}: invalid value \"{}\" ({})	{}: neplatná hodnota \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: žíly vedou mezi více dvojicemi svorkovnic
 {}: jumper {} connects terminals of different parts	{}: propojka {} spojuje svorky různých artiklů
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: propojka {} spojuje svorky na různých patrech; použijte drátovou propojku
 {}: jumper {} crosses an end plate or end bracket	{}: propojka {} přechází přes koncový kryt nebo koncovou příchytku
@@ -3227,6 +3229,7 @@ yellow	žlutá
 {}: mounting planes {} and {} run into each other	{}: montážní roviny {} a {} se prolínají
 {}: mounting problem {}: {}	{}: problém s montáží {}: {}
 {}: no consumption data for {}	{}: žádné údaje o spotřebě pro {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: žádná žíla zatím nespojuje dvě svorkovnice; nejprve nakreslete jedno spojení kabelu
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: žádný artikl propojky pro propojku {} (technické údaje Jumper artiklu svorky)
 {}: no light	{}: žádné světlo
 {}: no part assigned	{}: není přiřazen žádný artikl
@@ -3394,6 +3397,3 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 Ø{} has two exceptions	Ø{} má dvě výjimky
-{}: both ends are on the strip {}	{}: oba konce jsou na svorkovnici {}
-{}: its cores run between several pairs of terminal strips	{}: žíly vedou mezi více dvojicemi svorkovnic
-{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: žádná žíla zatím nespojuje dvě svorkovnice; nejprve nakreslete jedno spojení kabelu

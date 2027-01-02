@@ -649,6 +649,7 @@ Conductive frame	導電性フレーム
 Conflicts	競合
 Connect an AI service in the settings first.	まず設定で AI サービスを接続してください。
 Connect an AI service…	AI サービスを接続…
+Connect free cores to spare terminals	空き芯線を予備端子に接続
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	任意の AI サービスを接続します: Anthropic (Claude)、OpenAI、Google Gemini、Mistral、OpenRouter、このコンピューター上のモデル (Ollama、LM Studio)、または OpenAI インターフェースを持つ任意のサービス。
 Connected to:	接続先:
 Connection classes	接続クラス一覧
@@ -709,6 +710,7 @@ Copy…	コピー…
 Core designations separated by blanks	スペース区切りの心線名称
 Core labels placed by hand	手動で配置した心線ラベル
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	横切った電線に心線 1、2、3 …、さらに GNYE
+Cores connected: {}, new spare terminals: {}.	接続した芯線: {}、新しい予備端子: {}。
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	コーナー：直角に交わる2本の接続線。自動接続が有効なとき、その側に向き合う接続点がここへ配線されます
 Correct the element in its field, or switch to the Text tab to drop it.	フィールドで要素を修正するか、「テキスト」タブに切り替えて破棄してください。
 Correct the tags in red to number the devices.	デバイスに番号を付けるには、赤いタグを修正してください。
@@ -1017,6 +1019,7 @@ Duct fill limit	ダクト充填率の上限
 Duplicate	複製
 Each device tag of the column links to its device on a report page	列の各機器タグはレポートページでその機器にリンクします
 Each example builds on the one before and shows more of the features.	各サンプルは前のものを基にしており、より多くの機能を示します。
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	空き芯線ごとに、ケーブルの両方の端子台に新しい予備端子が付きます。後で配置します
 Each point-to-point connection can belong to a harness	各ポイントツーポイント接続は 1 つのハーネスに属することができます
 Each request can still be taken back with one undo or Restore	各リクエストは、1 回の元に戻すまたは「復元」で取り消せます
 Earlier in the order of the pages	ページの順序で前へ
@@ -2899,6 +2902,7 @@ Shade every second row	1 行おきに色を付ける
 Share of the capacity kept free for later additions	将来の追加用に空けておく容量の割合
 Share of the working plane that has it	それを満たす作業面の割合
 Shared project {} – revision {}, user {}	共有プロジェクト {} – リビジョン {}、ユーザー {}
+Shield cores left free: {}	空きのままのシールド芯線: {}
 Shield pigtail	シールドピグテール
 Shielded	シールド付き
 Shielded analogue cables	シールド付きアナログケーブル
@@ -3217,6 +3221,7 @@ The band of 500 mm around the task area, as far as it lies in the room	作業領
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	ブラウザーはプロジェクトを保存できなくなり、再試行もされません。変更はこのページのメモリにのみあります。ページを開いたままにして「保存」を使用してください。プロジェクトがファイルとしてダウンロードされます。
 The browser keeps no settings file: the environment keeps the program default.	ブラウザーには設定ファイルがありません。環境はプログラムの既定値のままです。
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	ブラウザーは設定ファイルを保持しません: 名前と最近のプロジェクトはプログラムの既定値のままです。元に戻す回数はプロジェクトまたはプログラムの既定値から取られます。
+The cable has no free core to connect.	このケーブルには接続する空き芯線がありません。
 The cable whose shield this symbol connects	このシンボルがシールドを接続するケーブル
 The cables are still being routed: their weight may change	ケーブルはまだ配線中です: 重量は変わることがあります
 The change request is gone	変更依頼はもうありません
@@ -4250,8 +4255,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 チューブ / 配管リスト
 🔎 Data portal	🔎 データポータル
 🗄 Parts database	🗄 部品データベース
-Connect free cores to spare terminals	空き芯線を予備端子に接続
-Cores connected: {}, new spare terminals: {}.	接続した芯線: {}、新しい予備端子: {}。
-Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	空き芯線ごとに、ケーブルの両方の端子台に新しい予備端子が付きます。後で配置します
-Shield cores left free: {}	空きのままのシールド芯線: {}
-The cable has no free core to connect.	このケーブルには接続する空き芯線がありません。

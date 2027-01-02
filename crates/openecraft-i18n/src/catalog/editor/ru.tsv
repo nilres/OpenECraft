@@ -664,6 +664,7 @@ Conductive frame	Проводящая конструкция
 Conflicts	Конфликты
 Connect an AI service in the settings first.	Сначала подключите ИИ-службу в настройках.
 Connect an AI service…	Подключить ИИ-службу…
+Connect free cores to spare terminals	Подключить свободные жилы к резервным клеммам
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Подключите ИИ-службу на ваш выбор: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, модель на этом компьютере (Ollama, LM Studio) или любую службу с интерфейсом OpenAI.
 Connected to:	Соединено с:
 Connection classes	Классы соединений
@@ -725,6 +726,7 @@ Copy…	Копировать…
 Core designations separated by blanks	Обозначения жил через пробел
 Core labels placed by hand	Надписи жил размещены вручную
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жилы 1, 2, 3 … для пересекаемых проводов, плюс GNYE
+Cores connected: {}, new spare terminals: {}.	Подключено жил: {}, новых резервных клемм: {}.
 Corner {}	Угол {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Угол: два провода под прямым углом; при включённом автосоединении точки подключения напротив его плеч соединяются с ним
 Correct the element in its field, or switch to the Text tab to drop it.	Исправьте элемент в его поле или перейдите на вкладку «Текст», чтобы отбросить его.
@@ -1042,6 +1044,7 @@ Duct fill limit	Предел заполнения канала
 Duplicate	Дублировать
 Each device tag of the column links to its device on a report page	Каждое обозначение устройства в столбце ведёт к его устройству на странице отчёта
 Each example builds on the one before and shows more of the features.	Каждый пример основан на предыдущем и показывает больше функций.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Каждая свободная жила получает новую резервную клемму на обеих колодках кабеля, размещаемую позже
 Each point-to-point connection can belong to a harness	Каждое соединение «точка – точка» может входить в жгут
 Each request can still be taken back with one undo or Restore	Каждый запрос по-прежнему можно отменить одной отменой или кнопкой «Восстановить»
 Earlier in the order of the pages	Раньше в порядке листов
@@ -2986,6 +2989,7 @@ Shafts	Шахты
 Share of the capacity kept free for later additions	Доля ёмкости, оставляемая свободной для последующих дополнений
 Share of the working plane that has it	Доля рабочей плоскости, которая его имеет
 Shared project {} – revision {}, user {}	Общий проект {} – ревизия {}, пользователь {}
+Shield cores left free: {}	Жилы экрана, оставшиеся свободными: {}
 Shield pigtail	Косичка экрана
 Shielded	Экранированный
 Shielded analogue cables	Экранированные аналоговые кабели
@@ -3314,6 +3318,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Браузер не хранит файл настроек: среда сохраняет значения программы по умолчанию.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Браузер не хранит файл настроек: имя и последние проекты сохраняют значение программы по умолчанию; число шагов отмены берётся из проекта или из значения программы по умолчанию.
 The browser's file system cannot be used	Файловую систему браузера нельзя использовать
+The cable has no free core to connect.	У кабеля нет свободных жил для подключения.
 The cable whose shield this symbol connects	Кабель, экран которого подключает этот символ
 The cables are still being routed: their weight may change	Кабели ещё прокладываются: их масса может измениться
 The change request is gone	Запроса на изменение больше нет
@@ -4379,8 +4384,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Список труб / трубок
 🔎 Data portal	🔎 Портал данных
 🗄 Parts database	🗄 База данных изделий
-Connect free cores to spare terminals	Подключить свободные жилы к резервным клеммам
-Cores connected: {}, new spare terminals: {}.	Подключено жил: {}, новых резервных клемм: {}.
-Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Каждая свободная жила получает новую резервную клемму на обеих колодках кабеля, размещаемую позже
-Shield cores left free: {}	Жилы экрана, оставшиеся свободными: {}
-The cable has no free core to connect.	У кабеля нет свободных жил для подключения.

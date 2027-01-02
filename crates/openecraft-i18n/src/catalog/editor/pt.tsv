@@ -665,6 +665,7 @@ Conductive frame	Estrutura condutora
 Conflicts	Conflitos
 Connect an AI service in the settings first.	Primeiro conecte um serviço de IA nas configurações.
 Connect an AI service…	Conectar um serviço de IA…
+Connect free cores to spare terminals	Conectar condutores livres a bornes de reserva
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Conecte o serviço de IA de sua escolha: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, um modelo neste computador (Ollama, LM Studio) ou qualquer serviço com a interface da OpenAI.
 Connected to:	Conectado a:
 Connection classes	Classes de conexão
@@ -726,6 +727,7 @@ Copy…	Copiar…
 Core designations separated by blanks	Designações das veias separadas por espaços
 Core labels placed by hand	Rótulos das veias posicionados manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Veias 1, 2, 3 … para os fios cruzados, mais GNYE
+Cores connected: {}, new spare terminals: {}.	Condutores conectados: {}, novos bornes de reserva: {}.
 Corner {}	Canto {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Canto: dois fios em ângulo reto; com a autoconexão ativa, os pontos de conexão voltados para os seus braços são ligados a ele
 Correct the element in its field, or switch to the Text tab to drop it.	Corrija o elemento no seu campo ou mude para a guia Texto para descartá-lo.
@@ -1043,6 +1045,7 @@ Duct fill limit	Limite de ocupação da canaleta
 Duplicate	Duplicar
 Each device tag of the column links to its device on a report page	Cada identificação de dispositivo da coluna leva ao seu dispositivo em uma página de relatório
 Each example builds on the one before and shows more of the features.	Cada exemplo se baseia no anterior e mostra mais funções.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Cada condutor livre recebe um novo borne de reserva nas duas réguas de bornes do cabo, a posicionar mais tarde
 Each point-to-point connection can belong to a harness	Cada conexão ponto a ponto pode pertencer a um chicote
 Each request can still be taken back with one undo or Restore	Cada solicitação ainda pode ser desfeita com um desfazer ou Restaurar
 Earlier in the order of the pages	Antes na ordem das páginas
@@ -2987,6 +2990,7 @@ Shafts	Shafts
 Share of the capacity kept free for later additions	Parcela da capacidade mantida livre para futuras ampliações
 Share of the working plane that has it	Parcela do plano de trabalho que o atinge
 Shared project {} – revision {}, user {}	Projeto compartilhado {} – revisão {}, usuário {}
+Shield cores left free: {}	Condutores de blindagem que ficam livres: {}
 Shield pigtail	Rabicho da blindagem
 Shielded	Blindado
 Shielded analogue cables	Cabos analógicos blindados
@@ -3315,6 +3319,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	O navegador não guarda arquivo de configurações: o ambiente mantém o padrão do programa.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	O navegador não guarda arquivo de configurações: o nome e os projetos recentes mantêm o padrão do programa; o número de etapas de desfazer vem do projeto ou do padrão do programa.
 The browser's file system cannot be used	O sistema de arquivos do navegador não pode ser usado
+The cable has no free core to connect.	O cabo não tem nenhum condutor livre para conectar.
 The cable whose shield this symbol connects	O cabo cuja blindagem este símbolo conecta
 The cables are still being routed: their weight may change	Os cabos ainda estão sendo roteados: o peso deles pode mudar
 The change request is gone	A solicitação de alteração não existe mais
@@ -4380,8 +4385,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista de tubos / tubulações
 🔎 Data portal	🔎 Portal de dados
 🗄 Parts database	🗄 Banco de dados de peças
-Connect free cores to spare terminals	Conectar condutores livres a bornes de reserva
-Cores connected: {}, new spare terminals: {}.	Condutores conectados: {}, novos bornes de reserva: {}.
-Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Cada condutor livre recebe um novo borne de reserva nas duas réguas de bornes do cabo, a posicionar mais tarde
-Shield cores left free: {}	Condutores de blindagem que ficam livres: {}
-The cable has no free core to connect.	O cabo não tem nenhum condutor livre para conectar.

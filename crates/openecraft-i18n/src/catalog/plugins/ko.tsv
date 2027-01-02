@@ -220,6 +220,7 @@ Connection point designations separated by commas or blanks	쉼표나 공백으�
 Connection point designations, comma separated, e.g. 13,14	쉼표로 구분된 연결 지점 명칭(예: 13,14)
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	연결점(예: -K1:13) 또는 장치(예: -K1, 모든 연결점)
 Connector id (required unless removing)	커넥터 ID(제거하는 경우 외에는 필수)
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	두 단자대 사이 케이블의 빈 심선을 연결합니다. 각 심선은 양쪽 단자대에 아직 어느 페이지에도 없는 새 예비 단자를 받고, 보호 심선은 보호 접지 단자를 받습니다. 비어 있는 차폐 심선을 표시합니다
 Connects two connection points with wires routed around symbols and other wires	심볼과 다른 전선을 우회하는 경로의 전선으로 두 연결 지점을 연결합니다
 Constraints of the panel layout	패널 배치의 구속
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	라이브러리 항목을 General이 아닌 표준으로 복사합니다. 프로젝트가 지금 찾는 것 또는 다른 표준의 것을 사용합니다
@@ -1028,6 +1029,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	이 라이브러리 항목 종류에만 해당 (예: plot_frame): general만 쓰면 General만, 빈 순서는 프로젝트 목록으로 되돌립니다
 Only lines without a translation into this language	이 언어로 번역되지 않은 줄만
 Only list the new tags, change nothing	새 태그만 나열하고 아무것도 변경하지 않음
+Only list the terminals, change nothing	단자만 나열하고 아무것도 변경하지 않음
 Only list what would be sent (default true); false sends it	보낼 내용만 나열 (기본값 true); false이면 보냅니다
 Only list what would change	변경될 내용만 나열
 Only lists the designations, nothing is changed	명칭만 나열하고 아무것도 변경하지 않습니다
@@ -1948,5 +1950,3 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {}: part {} is discontinued	{}: 부품 {}이(가) 단종되었습니다
 {}: part {} is discontinued, successor {}	{}: 부품 {}이(가) 단종되었습니다. 후속 제품 {}
 {}: the program to run is missing	{}: 실행할 프로그램이 없습니다
-Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	두 단자대 사이 케이블의 빈 심선을 연결합니다. 각 심선은 양쪽 단자대에 아직 어느 페이지에도 없는 새 예비 단자를 받고, 보호 심선은 보호 접지 단자를 받습니다. 비어 있는 차폐 심선을 표시합니다
-Only list the terminals, change nothing	단자만 나열하고 아무것도 변경하지 않음

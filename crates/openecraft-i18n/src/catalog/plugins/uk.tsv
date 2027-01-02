@@ -224,6 +224,7 @@ Connection point designations separated by commas or blanks	Позначення
 Connection point designations, comma separated, e.g. 13,14	Позначення точок підключення через кому, напр. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Точка підключення, напр. -K1:13, або пристрій, напр. -K1 (усі його точки підключення)
 Connector id (required unless removing)	Ідентифікатор конектора (обов’язковий, крім вилучення)
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Під'єднує вільні жили кабелю між двома клемними колодками: кожна отримує нову резервну клему на обох, поки на жодній сторінці, захисна жила — клему захисного заземлення. Називає вільні жили екрана, які лишаються вільними
 Connects two connection points with wires routed around symbols and other wires	З’єднує дві точки підключення проводами, прокладеними в обхід символів та інших проводів
 Constraints of the panel layout	Залежності компонування шафи
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Копіює елемент бібліотеки до стандарту, відмінного від General, як його зараз знаходить проєкт, або з іншого стандарту
@@ -1043,6 +1044,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Лише для цього виду елементів бібліотеки (напр. plot_frame): лише general дає йому лише General, порожній порядок повертає його до списку проєкту
 Only lines without a translation into this language	Лише рядки без перекладу цією мовою
 Only list the new tags, change nothing	Лише перелічити нові позначення, нічого не змінювати
+Only list the terminals, change nothing	Лише показати клеми, нічого не змінювати
 Only list what would be sent (default true); false sends it	Лише перелічити, що було б надіслано (типово true); false надсилає
 Only list what would change	Лише перелічити, що змінилося б
 Only lists the designations, nothing is changed	Лише показує позначення, нічого не змінюється
@@ -1974,5 +1976,3 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {}: part {} is discontinued	{}: виріб {} знято з виробництва
 {}: part {} is discontinued, successor {}	{}: виріб {} знято з виробництва, наступник {}
 {}: the program to run is missing	{}: відсутня програма для запуску
-Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Під'єднує вільні жили кабелю між двома клемними колодками: кожна отримує нову резервну клему на обох, поки на жодній сторінці, захисна жила — клему захисного заземлення. Називає вільні жили екрана, які лишаються вільними
-Only list the terminals, change nothing	Лише показати клеми, нічого не змінювати

@@ -683,6 +683,7 @@ Conductive frame	İletken şasi
 Conflicts	Çakışmalar
 Connect an AI service in the settings first.	Önce ayarlarda bir yapay zeka hizmeti bağlayın.
 Connect an AI service…	Yapay zeka hizmeti bağla…
+Connect free cores to spare terminals	Boş damarları yedek klemenslere bağla
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Seçtiğiniz yapay zeka hizmetini bağlayın: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, bu bilgisayardaki bir model (Ollama, LM Studio) veya OpenAI arayüzüne sahip herhangi bir hizmet.
 Connected to:	Şuna bağlı:
 Connection classes	Bağlantı sınıfları
@@ -746,6 +747,7 @@ Copy…	Kopyala…
 Core designations separated by blanks	Boşlukla ayrılmış damar tanımları
 Core labels placed by hand	Damar etiketleri elle yerleştirildi
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Kesişen teller için 1, 2, 3 … damarları, artı GNYE
+Cores connected: {}, new spare terminals: {}.	Bağlanan damarlar: {}, yeni yedek klemensler: {}.
 Corner {}	Köşe {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Köşe: dik açılı iki tel; otomatik bağlama açıkken kollarına bakan bağlantı noktaları ona bağlanır
 Correct the element in its field, or switch to the Text tab to drop it.	Öğeyi alanında düzeltin veya atmak için Metin sekmesine geçin.
@@ -1086,6 +1088,7 @@ Duct fill limit	Kanal doluluk sınırı
 Duplicate	Çoğalt
 Each device tag of the column links to its device on a report page	Sütundaki her cihaz etiketi bir rapor sayfasında cihazına bağlanır
 Each example builds on the one before and shows more of the features.	Her örnek bir öncekinin üzerine kurulur ve özelliklerin daha fazlasını gösterir.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Her boş damar, kablonun iki klemens dizisinde de daha sonra yerleştirilecek yeni bir yedek klemens alır
 Each point-to-point connection can belong to a harness	Her noktadan noktaya bağlantı bir kablo demetine ait olabilir
 Each request can still be taken back with one undo or Restore	Her istek yine de tek bir geri alma veya Geri yükle ile geri alınabilir
 Earlier in the order of the pages	Sayfa sırasında daha önce
@@ -3074,6 +3077,7 @@ Shafts	Şaftlar
 Share of the capacity kept free for later additions	Sonraki eklemeler için boş bırakılan kapasite oranı
 Share of the working plane that has it	Bunu sağlayan çalışma düzlemi payı
 Shared project {} – revision {}, user {}	Paylaşılan proje {} – revizyon {}, kullanıcı {}
+Shield cores left free: {}	Boş bırakılan ekran damarları: {}
 Shield pigtail	Ekran pigtail
 Shielded	Ekranlı
 Shielded analogue cables	Ekranlı analog kabloları
@@ -3423,6 +3427,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Tarayıcı ayar dosyası tutmaz: ortam programın varsayılanını korur.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Tarayıcı ayar dosyası tutmaz: ad ve son projeler programın varsayılanını korur; geri alma adımı sayısı projeden veya programın varsayılanından gelir.
 The browser's file system cannot be used	Tarayıcının dosya sistemi kullanılamıyor
+The cable has no free core to connect.	Kabloda bağlanacak boş damar yok.
 The cable whose shield this symbol connects	Bu sembolün ekranını bağladığı kablo
 The cables are still being routed: their weight may change	Kablolar hâlâ döşeniyor: ağırlıkları değişebilir
 The change request is gone	Değişiklik talebi artık yok
@@ -4520,8 +4525,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Tüp / boru listesi
 🔎 Data portal	🔎 Veri portalı
 🗄 Parts database	🗄 Parça veritabanı
-Connect free cores to spare terminals	Boş damarları yedek klemenslere bağla
-Cores connected: {}, new spare terminals: {}.	Bağlanan damarlar: {}, yeni yedek klemensler: {}.
-Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Her boş damar, kablonun iki klemens dizisinde de daha sonra yerleştirilecek yeni bir yedek klemens alır
-Shield cores left free: {}	Boş bırakılan ekran damarları: {}
-The cable has no free core to connect.	Kabloda bağlanacak boş damar yok.

@@ -1017,6 +1017,7 @@ Conflicts of the operation journal	Toimintolokin ristiriidat
 Conflicts without a side: {}	Ristiriidat ilman valittua puolta: {}
 Connect an AI service in the settings first.	Yhdistä ensin tekoälypalvelu asetuksissa.
 Connect an AI service…	Yhdistä tekoälypalvelu…
+Connect free cores to spare terminals	Kytke vapaat johtimet varaliittimiin
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Yhdistä valitsemasi tekoälypalvelu: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, tämän tietokoneen malli (Ollama, LM Studio) tai mikä tahansa palvelu, jossa on OpenAI-rajapinta.
 Connected to the project server	Yhdistetty projektipalvelimeen
 Connected to:	Yhdistetty kohteeseen:
@@ -1111,6 +1112,7 @@ Copy…	Kopioi…
 Core designations separated by blanks	Johdinmerkinnät välilyönneillä erotettuina
 Core labels placed by hand	Johdinmerkinnät sijoitettu käsin
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Johtimet 1, 2, 3 … ristityille johdoille sekä GNYE
+Cores connected: {}, new spare terminals: {}.	Kytketyt johtimet: {}, uudet varaliittimet: {}.
 Corner {}	Kulma {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Kulma: kaksi johdinta suorassa kulmassa; automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen
 Corners	Kulmat
@@ -1549,6 +1551,7 @@ EPLAN master data: {}	EPLAN-perustiedot: {}
 Each cycle of the simulation is one cycle of the PLC: the simulation waits for it	Jokainen simulaation kierto on yksi PLC:n kierto: simulaatio odottaa sitä
 Each device tag of the column links to its device on a report page	Sarakkeen jokainen laitetunnus linkittää laitteeseensa raporttisivulla
 Each example builds on the one before and shows more of the features.	Jokainen esimerkki rakentuu edellisen päälle ja näyttää enemmän toiminnoista.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Jokainen vapaa johdin saa uuden varaliittimen kaapelin molempiin riviliittimiin, sijoitetaan myöhemmin
 Each point-to-point connection can belong to a harness	Jokainen pisteestä pisteeseen -yhteys voi kuulua johtosarjaan
 Each request can still be taken back with one undo or Restore	Jokaisen pyynnön voi edelleen perua yhdellä kumoamisella tai Palauta-toiminnolla
 Each side names only what a wire connects to the terminal there (device and connection point, cable and core) instead of every device of its potential	Kumpikin puoli ilmoittaa vain sen, minkä johdin kytkee riviliittimeen (laite ja liitäntäpiste, kaapeli ja johdin) kaikkien saman potentiaalin laitteiden sijaan
@@ -4242,6 +4245,7 @@ Share of the working plane that has it	Sen työtason osuus, jolla se on
 Shared project {} – revision {}, user {}	Jaettu projekti {} – revisio {}, käyttäjä {}
 Sheath up to the device	Vaippa laitteeseen asti
 Sheet	Piirustuslehti
+Shield cores left free: {}	Vapaiksi jätetyt suojavaipan johtimet: {}
 Shield pigtail	Suojavaipan punos
 Shielded	Suojavaipallinen
 Shielded analogue cables	Suojavaipalliset analogiakaapelit
@@ -4758,6 +4762,7 @@ The bundle moves with the enclosure, and its connectors stand where their device
 The bundle with protections, fixings and connectors in 3D	Johdinnippu suojauksineen, kiinnityksineen ja liittimineen 3D:nä
 The cable changed while this dialog was open. Reopen it to rename the cable.	Kaapeli muuttui tämän valintaikkunan ollessa auki. Avaa ikkuna uudelleen nimetäksesi kaapelin uudelleen.
 The cable ends here; from here on its cores run one by one to their connection points, through the slots of the cable ducts too	Kaapeli päättyy tähän; tästä eteenpäin sen johtimet kulkevat yksitellen liitäntäpisteisiinsä, myös johtokourujen aukkojen kautta
+The cable has no free core to connect.	Kaapelissa ei ole kytkettävää vapaata johdinta.
 The cable whose shield this symbol connects	Kaapeli, jonka suojan tämä symboli liittää
 The cables are still being routed: their weight may change	Kaapeleita reititetään vielä: niiden paino voi muuttua
 The canvas shows the symbol with these values; what is not there is faint and can still be selected	Piirtoalue näyttää symbolin näillä arvoilla; poissa olevat elementit näkyvät haaleina ja ne voidaan silti valita
@@ -6317,8 +6322,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Putki- / putkistoluettelo
 🔎 Data portal	🔎 Dataportaali
 🗄 Parts database	🗄 Osatietokanta
-Connect free cores to spare terminals	Kytke vapaat johtimet varaliittimiin
-Cores connected: {}, new spare terminals: {}.	Kytketyt johtimet: {}, uudet varaliittimet: {}.
-Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Jokainen vapaa johdin saa uuden varaliittimen kaapelin molempiin riviliittimiin, sijoitetaan myöhemmin
-Shield cores left free: {}	Vapaiksi jätetyt suojavaipan johtimet: {}
-The cable has no free core to connect.	Kaapelissa ei ole kytkettävää vapaata johdinta.

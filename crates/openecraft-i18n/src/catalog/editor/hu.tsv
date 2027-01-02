@@ -666,6 +666,7 @@ Conductive frame	Vezetőképes váz
 Conflicts	Ütközések
 Connect an AI service in the settings first.	Előbb csatlakoztasson egy MI-szolgáltatást a beállításokban.
 Connect an AI service…	MI-szolgáltatás csatlakoztatása…
+Connect free cores to spare terminals	Szabad erek bekötése tartalék kapcsokra
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Csatlakoztassa a választott MI-szolgáltatást: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, egy modell ezen a számítógépen (Ollama, LM Studio) vagy bármely szolgáltatás OpenAI-felülettel.
 Connected to:	Csatlakoztatva ehhez:
 Connection classes	Összeköttetési osztályok
@@ -727,6 +728,7 @@ Copy…	Másolás…
 Core designations separated by blanks	Érmegnevezések szóközzel elválasztva
 Core labels placed by hand	Kézzel elhelyezett érfeliratok
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	1, 2, 3 … erek a keresztezett vezetékekhez, továbbá GNYE
+Cores connected: {}, new spare terminals: {}.	Bekötött erek: {}, új tartalék kapcsok: {}.
 Corner {}	{}. sarok
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Sarok: két vezeték derékszögben; bekapcsolt automatikus csatlakoztatással a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek
 Correct the element in its field, or switch to the Text tab to drop it.	Javítsa az elemet a mezőjében, vagy váltson a Szöveg lapra az elvetéséhez.
@@ -1045,6 +1047,7 @@ Duplicate	Kettőzés
 EPLAN master data: {}	EPLAN-törzsadatok: {}
 Each device tag of the column links to its device on a report page	Az oszlop minden eszközjele egy jelentésoldalon az eszközére mutat
 Each example builds on the one before and shows more of the features.	Minden példa az előzőre épül, és több funkciót mutat be.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Minden szabad ér új tartalék kapcsot kap a kábel mindkét sorkapcsán, későbbi elhelyezésre
 Each point-to-point connection can belong to a harness	Minden pont-pont összeköttetés tartozhat egy kábelköteghez
 Each request can still be taken back with one undo or Restore	Minden kérés továbbra is visszavonható egyetlen visszavonással vagy a Visszaállítással
 Earlier in the order of the pages	Előbbre az oldalak sorrendjében
@@ -2991,6 +2994,7 @@ Shafts	Aknák
 Share of the capacity kept free for later additions	A kapacitás későbbi bővítésre szabadon hagyott része
 Share of the working plane that has it	A munkasík azon hányada, amely eléri
 Shared project {} – revision {}, user {}	{} megosztott projekt – {}. revízió, felhasználó: {}
+Shield cores left free: {}	Szabadon maradt árnyékoló erek: {}
 Shield pigtail	Árnyékolás-pigtail
 Shielded	Árnyékolt
 Shielded analogue cables	Árnyékolt analóg kábelek
@@ -3320,6 +3324,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	A böngészőnek nincs beállításfájlja: a környezet a program alapértékét tartja meg.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	A böngésző nem tárol beállításfájlt: a név és a legutóbbi projektek a program alapértelmezését tartják meg; a visszavonási lépések száma a projektből vagy a program alapértelmezéséből jön.
 The browser's file system cannot be used	A böngésző fájlrendszere nem használható
+The cable has no free core to connect.	A kábelnek nincs beköthető szabad ere.
 The cable whose shield this symbol connects	A kábel, amelynek árnyékolását ez a szimbólum csatlakoztatja
 The cables are still being routed: their weight may change	A kábelek útvonala még készül: a tömegük változhat
 The change request is gone	A módosítási kérelem már nincs meg
@@ -4385,8 +4390,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Cső- / tömlőanyag-lista
 🔎 Data portal	🔎 Adatportál
 🗄 Parts database	🗄 Alkatrész-adatbázis
-Connect free cores to spare terminals	Szabad erek bekötése tartalék kapcsokra
-Cores connected: {}, new spare terminals: {}.	Bekötött erek: {}, új tartalék kapcsok: {}.
-Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Minden szabad ér új tartalék kapcsot kap a kábel mindkét sorkapcsán, későbbi elhelyezésre
-Shield cores left free: {}	Szabadon maradt árnyékoló erek: {}
-The cable has no free core to connect.	A kábelnek nincs beköthető szabad ere.

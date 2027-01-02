@@ -665,6 +665,7 @@ Conductive frame	Cadru conductor
 Conflicts	Conflicte
 Connect an AI service in the settings first.	Conectați mai întâi un serviciu IA în setări.
 Connect an AI service…	Conectare serviciu IA…
+Connect free cores to spare terminals	Conectează conductoarele libere la cleme de rezervă
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Conectați serviciul IA ales: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un model pe acest computer (Ollama, LM Studio) sau orice serviciu cu interfața OpenAI.
 Connected to:	Conectat la:
 Connection classes	Clase de conexiune
@@ -726,6 +727,7 @@ Copy…	Copiere…
 Core designations separated by blanks	Denumirile firelor, separate prin spații
 Core labels placed by hand	Etichetele firelor plasate manual
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Fire 1, 2, 3 … pentru conductoarele intersectate, plus GNYE
+Cores connected: {}, new spare terminals: {}.	Conductoare conectate: {}, cleme de rezervă noi: {}.
 Corner {}	Colțul {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Colț: două fire în unghi drept; cu conectarea automată activă, punctele de conexiune aflate în fața brațelor sale sunt cablate la el
 Correct the element in its field, or switch to the Text tab to drop it.	Corectați elementul în câmpul său sau treceți la fila Text pentru a-l abandona.
@@ -1043,6 +1045,7 @@ Duct fill limit	Limită de umplere a canalului
 Duplicate	Duplicare
 Each device tag of the column links to its device on a report page	Fiecare marcaj de dispozitiv din coloană trimite la dispozitivul său pe o pagină de raport
 Each example builds on the one before and shows more of the features.	Fiecare exemplu se bazează pe cel anterior și arată mai multe funcții.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Fiecare conductor liber primește o nouă clemă de rezervă pe ambele șiruri de cleme ale cablului, de plasat mai târziu
 Each point-to-point connection can belong to a harness	Fiecare conexiune punct la punct poate aparține unui cablaj
 Each request can still be taken back with one undo or Restore	Fiecare cerere poate fi în continuare anulată cu o singură anulare sau cu Restaurare
 Earlier in the order of the pages	Mai devreme în ordinea paginilor
@@ -2987,6 +2990,7 @@ Shafts	Puțuri
 Share of the capacity kept free for later additions	Cota din capacitate păstrată liberă pentru extinderi ulterioare
 Share of the working plane that has it	Ponderea din planul util care o are
 Shared project {} – revision {}, user {}	Proiect partajat {} – revizia {}, utilizator {}
+Shield cores left free: {}	Conductoare de ecran rămase libere: {}
 Shield pigtail	Pigtail de ecran
 Shielded	Ecranat
 Shielded analogue cables	Cabluri analogice ecranate
@@ -3315,6 +3319,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Browserul nu păstrează un fișier de setări: mediul păstrează valoarea implicită a programului.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browserul nu păstrează un fișier de setări: numele și proiectele recente păstrează valoarea implicită a programului; numărul de pași de anulare vine din proiect sau din valoarea implicită a programului.
 The browser's file system cannot be used	Sistemul de fișiere al browserului nu poate fi folosit
+The cable has no free core to connect.	Cablul nu are niciun conductor liber de conectat.
 The cable whose shield this symbol connects	Cablul al cărui ecran este conectat de acest simbol
 The cables are still being routed: their weight may change	Cablurile sunt încă în curs de trasare: greutatea lor se poate schimba
 The change request is gone	Cererea de modificare nu mai există
@@ -4379,8 +4384,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Listă de tuburi / conducte
 🔎 Data portal	🔎 Portal de date
 🗄 Parts database	🗄 Bază de date de articole
-Connect free cores to spare terminals	Conectează conductoarele libere la cleme de rezervă
-Cores connected: {}, new spare terminals: {}.	Conductoare conectate: {}, cleme de rezervă noi: {}.
-Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Fiecare conductor liber primește o nouă clemă de rezervă pe ambele șiruri de cleme ale cablului, de plasat mai târziu
-Shield cores left free: {}	Conductoare de ecran rămase libere: {}
-The cable has no free core to connect.	Cablul nu are niciun conductor liber de conectat.

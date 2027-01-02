@@ -666,6 +666,7 @@ Conductive frame	Ledende ramme
 Conflicts	Konflikter
 Connect an AI service in the settings first.	Forbind først en AI-tjeneste i indstillingerne.
 Connect an AI service…	Forbind en AI-tjeneste…
+Connect free cores to spare terminals	Tilslut frie ledere til reserveklemmer
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Forbind den AI-tjeneste, du vil: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, en model på denne computer (Ollama, LM Studio) eller enhver tjeneste med OpenAI-grænsefladen.
 Connected to:	Forbundet med:
 Connection classes	Forbindelsesklasser
@@ -727,6 +728,7 @@ Copy…	Kopiér…
 Core designations separated by blanks	Lederbetegnelser adskilt af mellemrum
 Core labels placed by hand	Lederbetegnelser placeret manuelt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledere 1, 2, 3 … for de krydsede ledninger plus GNYE
+Cores connected: {}, new spare terminals: {}.	Tilsluttede ledere: {}, nye reserveklemmer: {}.
 Corner {}	Hjørne {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hjørne: to ledere i ret vinkel; med automatisk forbindelse slået til forbindes tilslutningspunkter over for dets arme med det
 Correct the element in its field, or switch to the Text tab to drop it.	Ret elementet i dets felt, eller skift til fanen Tekst for at kassere det.
@@ -1044,6 +1046,7 @@ Duct fill limit	Grænse for kanalfyldning
 Duplicate	Dupliker
 Each device tag of the column links to its device on a report page	Hver enhedsbetegnelse i kolonnen linker til sin enhed på en rapportside
 Each example builds on the one before and shows more of the features.	Hvert eksempel bygger på det forrige og viser flere af funktionerne.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Hver fri leder får en ny reserveklemme på begge kablets klemrækker, som placeres senere
 Each point-to-point connection can belong to a harness	Hver punkt-til-punkt-forbindelse kan høre til et ledningsnet
 Each request can still be taken back with one undo or Restore	Hver anmodning kan stadig tages tilbage med én fortrydelse eller Gendan
 Earlier in the order of the pages	Tidligere i sidernes rækkefølge
@@ -2988,6 +2991,7 @@ Shafts	Skakte
 Share of the capacity kept free for later additions	Andel af kapaciteten, der holdes fri til senere tilføjelser
 Share of the working plane that has it	Andel af arbejdsplanet, der har den
 Shared project {} – revision {}, user {}	Delt projekt {} – revision {}, bruger {}
+Shield cores left free: {}	Skærmledere, der forbliver frie: {}
 Shield pigtail	Skærmpigtail
 Shielded	Skærmet
 Shielded analogue cables	Skærmede analogkabler
@@ -3319,6 +3323,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Browseren har ingen indstillingsfil: miljøet beholder programmets standard.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browseren har ingen indstillingsfil: navnet og de seneste projekter beholder programmets standard; antallet af fortryd-trin kommer fra projektet eller programmets standard.
 The browser's file system cannot be used	Browserens filsystem kan ikke bruges
+The cable has no free core to connect.	Kablet har ingen fri leder at tilslutte.
 The cable whose shield this symbol connects	Kablet, hvis skærm dette symbol tilslutter
 The cables are still being routed: their weight may change	Kablerne føres stadig: deres vægt kan ændre sig
 The change request is gone	Ændringsanmodningen findes ikke mere
@@ -4384,8 +4389,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rør- / slangeliste
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabase
-Connect free cores to spare terminals	Tilslut frie ledere til reserveklemmer
-Cores connected: {}, new spare terminals: {}.	Tilsluttede ledere: {}, nye reserveklemmer: {}.
-Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Hver fri leder får en ny reserveklemme på begge kablets klemrækker, som placeres senere
-Shield cores left free: {}	Skærmledere, der forbliver frie: {}
-The cable has no free core to connect.	Kablet har ingen fri leder at tilslutte.

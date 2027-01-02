@@ -224,6 +224,7 @@ Connection point designations separated by commas or blanks	Oznaczenia punktów 
 Connection point designations, comma separated, e.g. 13,14	Oznaczenia punktów połączeń, oddzielone przecinkami, np. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Punkt przyłączenia, np. -K1:13, lub urządzenie, np. -K1 (wszystkie jego punkty przyłączenia)
 Connector id (required unless removing)	Identyfikator konektora (wymagany, chyba że profil jest usuwany)
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Podłącza wolne żyły kabla między dwiema listwami zaciskowymi: każda otrzymuje na obu listwach nowy zacisk rezerwowy, jeszcze na żadnej stronie, a żyła ochronna zacisk ochronny. Podaje wolne żyły ekranu, które pozostają wolne
 Connects two connection points with wires routed around symbols and other wires	Łączy dwa punkty połączeń przewodami prowadzonymi wokół symboli i innych przewodów
 Constraints of the panel layout	Wiązania zabudowy szafy
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopiuje element biblioteki do normy innej niż General, tak jak projekt go teraz rozwiązuje, lub z innej normy
@@ -1045,6 +1046,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Tylko dla tego rodzaju elementu biblioteki (np. plot_frame): samo general daje mu tylko General, pusta kolejność przywraca listę projektu
 Only lines without a translation into this language	Tylko wiersze bez tłumaczenia na ten język
 Only list the new tags, change nothing	Tylko wyświetl nowe oznaczenia, niczego nie zmieniaj
+Only list the terminals, change nothing	Tylko wyświetlić zaciski, nic nie zmieniać
 Only list what would be sent (default true); false sends it	Tylko wypisz, co zostałoby wysłane (domyślnie true); false wysyła
 Only list what would change	Tylko wypisz, co by się zmieniło
 Only lists the designations, nothing is changed	Tylko wyświetla oznaczenia, nic nie jest zmieniane
@@ -1978,5 +1980,3 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued	{}: artykuł {} jest wycofany
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
-Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Podłącza wolne żyły kabla między dwiema listwami zaciskowymi: każda otrzymuje na obu listwach nowy zacisk rezerwowy, jeszcze na żadnej stronie, a żyła ochronna zacisk ochronny. Podaje wolne żyły ekranu, które pozostają wolne
-Only list the terminals, change nothing	Tylko wyświetlić zaciski, nic nie zmieniać

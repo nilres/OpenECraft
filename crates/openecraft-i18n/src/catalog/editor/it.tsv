@@ -666,6 +666,7 @@ Conductive frame	Telaio conduttivo
 Conflicts	Conflitti
 Connect an AI service in the settings first.	Collega prima un servizio IA nelle impostazioni.
 Connect an AI service…	Collega un servizio IA…
+Connect free cores to spare terminals	Collega i conduttori liberi a morsetti di riserva
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Collega il servizio IA che preferisci: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un modello su questo computer (Ollama, LM Studio) o qualsiasi servizio con l'interfaccia OpenAI.
 Connected to:	Collegato a:
 Connection classes	Classi di collegamento
@@ -727,6 +728,7 @@ Copy…	Copia…
 Core designations separated by blanks	Designazioni delle anime separate da spazi
 Core labels placed by hand	Diciture delle anime posizionate manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Anime 1, 2, 3 … per i conduttori attraversati, più GNYE
+Cores connected: {}, new spare terminals: {}.	Conduttori collegati: {}, nuovi morsetti di riserva: {}.
 Corner {}	Angolo {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Angolo: due conduttori ad angolo retto; con la connessione automatica attiva, i punti di collegamento rivolti ai suoi bracci vi vengono cablati
 Correct the element in its field, or switch to the Text tab to drop it.	Correggi l'elemento nel suo campo o passa alla scheda Testo per scartarlo.
@@ -1044,6 +1046,7 @@ Duct fill limit	Limite di riempimento canalina
 Duplicate	Duplica
 Each device tag of the column links to its device on a report page	Ogni sigla di dispositivo della colonna rimanda al suo dispositivo su una pagina di report
 Each example builds on the one before and shows more of the features.	Ogni esempio si basa sul precedente e mostra più funzioni.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Ogni conduttore libero riceve un nuovo morsetto di riserva su entrambe le morsettiere del cavo, da posizionare in seguito
 Each point-to-point connection can belong to a harness	Ogni collegamento punto-punto può appartenere a un cablaggio
 Each request can still be taken back with one undo or Restore	Ogni richiesta si può comunque annullare con un solo annullamento o con Ripristina
 Earlier in the order of the pages	Prima nell'ordine delle pagine
@@ -2988,6 +2991,7 @@ Shafts	Cavedi
 Share of the capacity kept free for later additions	Quota della capacità lasciata libera per future aggiunte
 Share of the working plane that has it	Quota del piano di lavoro che lo raggiunge
 Shared project {} – revision {}, user {}	Progetto condiviso {} – revisione {}, utente {}
+Shield cores left free: {}	Conduttori di schermo rimasti liberi: {}
 Shield pigtail	Pigtail schermo
 Shielded	Schermato
 Shielded analogue cables	Cavi analogici schermati
@@ -3319,6 +3323,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Il browser non ha un file delle impostazioni: l'ambiente mantiene il valore predefinito del programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Il browser non conserva alcun file di impostazioni: il nome e i progetti recenti mantengono il valore predefinito del programma; il numero di passi di annullamento viene dal progetto o dal valore predefinito del programma.
 The browser's file system cannot be used	Il file system del browser non può essere utilizzato
+The cable has no free core to connect.	Il cavo non ha conduttori liberi da collegare.
 The cable whose shield this symbol connects	Il cavo il cui schermo è collegato da questo simbolo
 The cables are still being routed: their weight may change	I cavi sono ancora in fase di tracciamento: il loro peso può cambiare
 The change request is gone	La richiesta di modifica non esiste più
@@ -4384,8 +4389,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista tubi / tubazioni
 🔎 Data portal	🔎 Data Portal
 🗄 Parts database	🗄 Database articoli
-Connect free cores to spare terminals	Collega i conduttori liberi a morsetti di riserva
-Cores connected: {}, new spare terminals: {}.	Conduttori collegati: {}, nuovi morsetti di riserva: {}.
-Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Ogni conduttore libero riceve un nuovo morsetto di riserva su entrambe le morsettiere del cavo, da posizionare in seguito
-Shield cores left free: {}	Conduttori di schermo rimasti liberi: {}
-The cable has no free core to connect.	Il cavo non ha conduttori liberi da collegare.

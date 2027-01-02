@@ -3183,6 +3183,7 @@ yellow	sarı
 {}: auxiliary function(s) without main function	{}: ana fonksiyonu olmayan yardımcı fonksiyon(lar)
 {}: block {} has no terminal on level {}	{}: {} bloğunun {}. katında klemens yok
 {}: block {} has two terminals on level {}	{}: {} bloğunun {}. katında iki klemens var
+{}: both ends are on the strip {}	{}: her iki uç da {} klemens dizisinde
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: kesme kapasitesi {} kA, kısa devre akımı {} kA değerinin altında
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: {} mm'deki kablo kanalı %{} dolu (sınır %{})
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: {} mm'deki kablo kanalı çok küçük: {} tel yan yana döşenemez
@@ -3222,6 +3223,7 @@ yellow	sarı
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{0}: {3} üzerindeki {1} ve {2} delikleri birbirine çok yakın ({4} mm ara, en az {5} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{0}: montaj plakasının x = {2} mm, y = {3} mm noktasında yaklaşık {1} °C sıcak nokta (iç sıcaklık en fazla {4} °C)
 {}: invalid value \"{}\" ({})	{}: geçersiz değer \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: damarlar birden fazla klemens dizisi çifti arasında
 {}: jumper {} connects terminals of different parts	{}: {} köprüsü farklı parçaların klemenslerini bağlıyor
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: {} köprüsü farklı katlardaki klemensleri bağlıyor; tel köprü kullanın
 {}: jumper {} crosses an end plate or end bracket	{}: {} köprüsü bir uç kapağını veya klemens stoperini geçiyor
@@ -3242,6 +3244,7 @@ yellow	sarı
 {}: mounting planes {} and {} run into each other	{}: {} ve {} montaj düzlemleri birbirinin içinden geçiyor
 {}: mounting problem {}: {}	{}: montaj sorunu {}: {}
 {}: no consumption data for {}	{}: {} için tüketim verisi yok
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: henüz hiçbir damar iki klemens dizisini bağlamıyor; önce kablonun bir bağlantısını çizin
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: {} köprüsü için köprü parçası yok (klemens parçasının Jumper teknik verisi)
 {}: no light	{}: ışık yok
 {}: no part assigned	{}: atanmış parça yok
@@ -3410,6 +3413,3 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 Ø{} has two exceptions	Ø{} için iki istisna var
-{}: both ends are on the strip {}	{}: her iki uç da {} klemens dizisinde
-{}: its cores run between several pairs of terminal strips	{}: damarlar birden fazla klemens dizisi çifti arasında
-{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: henüz hiçbir damar iki klemens dizisini bağlamıyor; önce kablonun bir bağlantısını çizin

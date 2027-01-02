@@ -666,6 +666,7 @@ Conductive frame	Geleidend frame
 Conflicts	Conflicten
 Connect an AI service in the settings first.	Verbind eerst een AI-dienst in de instellingen.
 Connect an AI service…	AI-dienst verbinden…
+Connect free cores to spare terminals	Vrije aders op reserveklemmen aansluiten
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Verbind de AI-dienst van uw keuze: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, een model op deze computer (Ollama, LM Studio) of elke dienst met de OpenAI-interface.
 Connected to:	Verbonden met:
 Connection classes	Verbindingsklassen
@@ -727,6 +728,7 @@ Copy…	Kopiëren…
 Core designations separated by blanks	Aderbenamingen, gescheiden door spaties
 Core labels placed by hand	Aderopschriften handmatig geplaatst
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Aders 1, 2, 3 … voor de gekruiste draden, plus GNYE
+Cores connected: {}, new spare terminals: {}.	Aangesloten aders: {}, nieuwe reserveklemmen: {}.
 Corner {}	Hoek {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hoek: twee draden in een rechte hoek; met Auto-connect aan worden aansluitpunten tegenover zijn armen ermee verbonden
 Correct the element in its field, or switch to the Text tab to drop it.	Corrigeer het element in zijn veld of ga naar het tabblad Tekst om het te verwerpen.
@@ -1044,6 +1046,7 @@ Duct fill limit	Grenswaarde gootvulling
 Duplicate	Dupliceren
 Each device tag of the column links to its device on a report page	Elke apparaatcode van de kolom verwijst op een rapportpagina naar zijn apparaat
 Each example builds on the one before and shows more of the features.	Elk voorbeeld bouwt voort op het vorige en toont meer van de functies.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Elke vrije ader krijgt op beide klemmenstroken van de kabel een nieuwe reserveklem, later te plaatsen
 Each point-to-point connection can belong to a harness	Elke punt-tot-puntverbinding kan bij een kabelboom horen
 Each request can still be taken back with one undo or Restore	Elke aanvraag kan nog steeds met één keer ongedaan maken of Herstellen worden teruggedraaid
 Earlier in the order of the pages	Eerder in de volgorde van de pagina's
@@ -2988,6 +2991,7 @@ Shafts	Schachten
 Share of the capacity kept free for later additions	Deel van de capaciteit dat vrij blijft voor latere uitbreidingen
 Share of the working plane that has it	Aandeel van het werkvlak dat het haalt
 Shared project {} – revision {}, user {}	Gedeeld project {} – revisie {}, gebruiker {}
+Shield cores left free: {}	Vrij gebleven schermaders: {}
 Shield pigtail	Afschermingspigtail
 Shielded	Afgeschermd
 Shielded analogue cables	Afgeschermde analoge kabels
@@ -3319,6 +3323,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	De browser heeft geen instellingenbestand: de omgeving houdt de standaard van het programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	De browser bewaart geen instellingenbestand: de naam en de recente projecten houden de programmastandaard; het aantal ongedaanmaakstappen komt uit het project of de programmastandaard.
 The browser's file system cannot be used	Het bestandssysteem van de browser kan niet worden gebruikt
+The cable has no free core to connect.	De kabel heeft geen vrije ader om aan te sluiten.
 The cable whose shield this symbol connects	De kabel waarvan dit symbool de afscherming aansluit
 The cables are still being routed: their weight may change	De kabels worden nog gelegd: hun gewicht kan veranderen
 The change request is gone	Het wijzigingsverzoek bestaat niet meer
@@ -4384,8 +4389,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Buis- / leidinglijst
 🔎 Data portal	🔎 Dataportaal
 🗄 Parts database	🗄 Artikeldatabase
-Connect free cores to spare terminals	Vrije aders op reserveklemmen aansluiten
-Cores connected: {}, new spare terminals: {}.	Aangesloten aders: {}, nieuwe reserveklemmen: {}.
-Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Elke vrije ader krijgt op beide klemmenstroken van de kabel een nieuwe reserveklem, later te plaatsen
-Shield cores left free: {}	Vrij gebleven schermaders: {}
-The cable has no free core to connect.	De kabel heeft geen vrije ader om aan te sluiten.

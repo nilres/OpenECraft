@@ -665,6 +665,7 @@ Conductive frame	Vodivý rám
 Conflicts	Konflikty
 Connect an AI service in the settings first.	Nejprve připojte službu AI v nastavení.
 Connect an AI service…	Připojit službu AI…
+Connect free cores to spare terminals	Připojit volné žíly na rezervní svorky
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Připojte službu AI podle svého výběru: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, model na tomto počítači (Ollama, LM Studio) nebo libovolnou službu s rozhraním OpenAI.
 Connected to:	Připojeno k:
 Connection classes	Třídy spojení
@@ -726,6 +727,7 @@ Copy…	Kopírovat…
 Core designations separated by blanks	Označení žil oddělená mezerami
 Core labels placed by hand	Popisy žil umístěny ručně
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Žíly 1, 2, 3 … pro překřížené vodiče, plus GNYE
+Cores connected: {}, new spare terminals: {}.	Připojené žíly: {}, nové rezervní svorky: {}.
 Corner {}	Roh {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Roh: dva vodiče v pravém úhlu; při zapnutém automatickém spojování se k němu připojí připojovací body naproti jeho ramenům
 Correct the element in its field, or switch to the Text tab to drop it.	Opravte prvek v jeho poli, nebo jej zahoďte přepnutím na kartu Text.
@@ -1043,6 +1045,7 @@ Duct fill limit	Mez zaplnění kanálu
 Duplicate	Duplikovat
 Each device tag of the column links to its device on a report page	Každé označení zařízení ve sloupci odkazuje na stránce sestavy na své zařízení
 Each example builds on the one before and shows more of the features.	Každý příklad navazuje na předchozí a ukazuje více funkcí.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Každá volná žíla dostane na obou svorkovnicích kabelu novou rezervní svorku k pozdějšímu umístění
 Each point-to-point connection can belong to a harness	Každé spojení bod–bod může patřit ke kabelovému svazku
 Each request can still be taken back with one undo or Restore	Každý požadavek lze stále vrátit jedním krokem zpět nebo tlačítkem Obnovit
 Earlier in the order of the pages	Dříve v pořadí stránek
@@ -2987,6 +2990,7 @@ Shafts	Šachty
 Share of the capacity kept free for later additions	Podíl kapacity ponechaný volný pro pozdější rozšíření
 Share of the working plane that has it	Podíl pracovní roviny, který ho má
 Shared project {} – revision {}, user {}	Sdílený projekt {} – revize {}, uživatel {}
+Shield cores left free: {}	Stínicí žíly ponechané volné: {}
 Shield pigtail	Pigtail stínění
 Shielded	Stíněný
 Shielded analogue cables	Stíněné analogové kabely
@@ -3315,6 +3319,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Prohlížeč nemá soubor nastavení: prostředí ponechává výchozí hodnotu programu.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Prohlížeč neuchovává soubor nastavení: jméno a poslední projekty si ponechávají výchozí hodnotu programu; počet kroků zpět pochází z projektu nebo z výchozí hodnoty programu.
 The browser's file system cannot be used	Souborový systém prohlížeče nelze použít
+The cable has no free core to connect.	Kabel nemá žádnou volnou žílu k připojení.
 The cable whose shield this symbol connects	Kabel, jehož stínění tento symbol připojuje
 The cables are still being routed: their weight may change	Kabely se ještě trasují: jejich hmotnost se může změnit
 The change request is gone	Požadavek na změnu už neexistuje
@@ -4380,8 +4385,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Seznam trubek / potrubí
 🔎 Data portal	🔎 Datový portál
 🗄 Parts database	🗄 Databáze artiklů
-Connect free cores to spare terminals	Připojit volné žíly na rezervní svorky
-Cores connected: {}, new spare terminals: {}.	Připojené žíly: {}, nové rezervní svorky: {}.
-Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Každá volná žíla dostane na obou svorkovnicích kabelu novou rezervní svorku k pozdějšímu umístění
-Shield cores left free: {}	Stínicí žíly ponechané volné: {}
-The cable has no free core to connect.	Kabel nemá žádnou volnou žílu k připojení.

@@ -3048,6 +3048,7 @@ yellow	黄
 {}: auxiliary function(s) without main function	{}: 主機能のない補助機能
 {}: block {} has no terminal on level {}	{}: ブロック {} の段 {} に端子がありません
 {}: block {} has two terminals on level {}	{}: ブロック {} の段 {} に端子が2つあります
+{}: both ends are on the strip {}	{}: 両端が端子台 {} にあります
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: 遮断容量 {} kA が短絡電流 {} kA を下回っています
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: {} mm の位置の配線ダクトの充填率 {} % (上限 {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: {} mm の位置の配線ダクトが小さすぎます: {} 本の電線を並べて配線できません
@@ -3085,6 +3086,7 @@ yellow	黄
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{0}: {3} 上の {1} と {2} の穴が近すぎます (残し幅 {4} mm、最小 {5} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{0}: 取付板の x = {2} mm、y = {3} mm に約 {1} °C のホットスポットがあります (内部温度は最大 {4} °C)
 {}: invalid value \"{}\" ({})	{}: 無効な値「{}」({})
+{}: its cores run between several pairs of terminal strips	{}: 芯線が複数の端子台の組の間を通っています
 {}: jumper {} connects terminals of different parts	{}: ジャンパー {} が異なる部品の端子を接続しています
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: ジャンパー {} は異なる段の端子を接続しています。ワイヤージャンパーを使用してください
 {}: jumper {} crosses an end plate or end bracket	{}: ジャンパー {} がエンドカバーまたはエンドクランプをまたいでいます
@@ -3105,6 +3107,7 @@ yellow	黄
 {}: mounting planes {} and {} run into each other	{}: 取付面 {} と {} が互いに交差しています
 {}: mounting problem {}: {}	{}: 取付の問題 {}: {}
 {}: no consumption data for {}	{}: {} の消費データがありません
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: 2 つの端子台を接続する芯線がまだありません。先にケーブルの接続を 1 つ作図してください
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ジャンパー {} のジャンパー部品がありません (端子部品の技術データ Jumper)
 {}: no light	{}: 光なし
 {}: no part assigned	{}: 部品が割り当てられていません
@@ -3264,6 +3267,3 @@ yellow	黄
 {}{} is {} mm off its position (tolerance {} mm)	{}{} は位置から {} mm ずれています (許容差 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 長さは推定値: コネクターのどの電線にも長さがありません
 Ø{} has two exceptions	Ø{} の例外が 2 つあります
-{}: both ends are on the strip {}	{}: 両端が端子台 {} にあります
-{}: its cores run between several pairs of terminal strips	{}: 芯線が複数の端子台の組の間を通っています
-{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: 2 つの端子台を接続する芯線がまだありません。先にケーブルの接続を 1 つ作図してください
