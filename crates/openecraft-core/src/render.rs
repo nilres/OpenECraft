@@ -891,7 +891,8 @@ pub fn cable_def_text_bounds(prj: &Project, page: &Page, cd: &CableDef) -> Vec<R
 /// The symbol with the tag `tag` and the texts of its function, as its fields show them.
 fn with_function_texts(prj: &Project, s: &SymbolInst, tag: String) -> SymbolInst {
     let f = prj.function_of(s);
-    SymbolInst { tag, label: f.label.clone(), function_text: prj.languages.shown(&f.function_text), ..s.clone() }
+    let opened = if s.is_piece() { f.opened } else { s.opened };
+    SymbolInst { tag, label: f.label.clone(), function_text: prj.languages.shown(&f.function_text), opened, ..s.clone() }
 }
 
 /// A symbol of a page with its fields, references (`xrefs`) and annotations.
@@ -1012,6 +1013,15 @@ fn draw_symbol_resolved(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: 
         potential::draw_label(d, place, s, ink);
     } else if !labels {
         interruption::draw_label(d, def, s, ink);
+    }
+    // A terminal drawn open: a cross between its sides.
+    if s.opened && def.func == Func::Terminal && def.pins.len() > 1 {
+        let ends = [&def.pins[0], &def.pins[def.pins.len() - 1]].map(|q| q.pos);
+        let c = p((ends[0].x + ends[1].x) / 2.0, (ends[0].y + ends[1].y) / 2.0);
+        for (dx, dy) in [(1.5, 1.5), (1.5, -1.5)] {
+            let at = |k: f32| s.pos + p(c.x + k * dx, c.y + k * dy).transform(s.rot, s.mirror);
+            d.line(at(-1.0), at(1.0), SYMBOL_W * 1.5, ink, true);
+        }
     }
 }
 
