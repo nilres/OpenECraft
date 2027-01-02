@@ -54,6 +54,10 @@ dispositivos de protección (fusibles, interruptores automáticos) hasta los con
 también a través de los contactos e interruptores principales. El seguimiento termina donde un hilo tiene un nombre de potencial propio (`1L1` tras un interruptor automático). El comando
 `track_connection` (`wire`, `extent` net, signal o potential) lista las páginas, hilos y puntos de conexión alcanzados.
 
+**Solo el número de hilo** en las propiedades de un punto de definición de conexión (`number_only` de los comandos de los puntos de definición) lo convierte
+en un punto para el número y nada más: sus otros valores desaparecen, los comandos rechazan otros nuevos y los hilos conservan los suyos, también el conductor
+del cable. Un color introducido para la conexión en el panel Conexiones va a otro de sus puntos, o a uno nuevo.
+
 **Orden de cableado**: en las propiedades de un hilo o de un punto de definición de conexión en una red de tres o más puntos de conexión, *Orden de cableado*
 los lista en el orden en que se cablean. Las flechas mueven uno, *Uno tras otro* cablea cada uno con el siguiente, *Todos desde el primero* cablea cada
 otro con el primero. El orden se guarda en un punto de definición de conexión de la red y cuenta en la lista de
@@ -62,8 +66,32 @@ o en una página que usa sus destinos de hilo dibujados se cablea como está dib
 llegan más tarde siguen al final. Se queda con sus aparatos cuando se renombran, mueven o copian; la comprobación de los puntos de definición
 contradictorios notifica el que nombra un punto de conexión que ya no está en la red. Comando: `set_wiring_order`.
 *El más corto en la disposición del armario* pone los puntos de conexión en la cadena con los cables más cortos entre los aparatos tal como están colocados,
-llevados por las canaletas. `order_wiring` lo hace para cada red (`dry_run`: solo lista lo que ahorraría); una red con un orden de cableado se deja
-como está salvo que se nombre uno de sus hilos, y una con destinos dibujados, puentes, cables o aparatos sin colocar siempre.
+llevados por las canaletas. `order_wiring` lo hace para cada red (`dry_run`: solo lista lo que ahorraría); una red con un orden de cableado fijado a mano se deja
+como está salvo que se nombre uno de sus hilos, y una con destinos dibujados, puentes, cables o aparatos sin colocar siempre. Un orden que
+determinó lo determina de nuevo.
+
+**Reglas para el orden de cableado**: *Orden de cableado de las redes* en *Conexiones › Cruces de cables…* (`wiring_rules`) dice cómo se cablea una red sin
+destinos dibujados. Cuenta la primera regla para el tipo y el nombre de su potencial: *Uno tras otro* con los hilos más cortos, *Todos desde el primero* o
+*Como está dibujada*, que deja la red como está, por ejemplo un circuito de seguridad cuyo orden forma parte del diseño. *Primer aparato* nombra el aparato
+del que parte, como la barra de la tierra de protección `-XPE*` (con o sin su estructura); *Por armario* mantiene juntos los aparatos de un armario, para que salgan pocos hilos de
+él. *Según las reglas* en *Orden de cableado* las aplica a una red, `order_wiring` a todas. La comprobación *Orden de cableado de las redes* notifica una red
+cuyo orden no se puede determinar, por ejemplo porque un aparato no está colocado. Un orden una vez determinado se mantiene cuando se mueven aparatos, hasta
+que se determina de nuevo; en una página liberada no cambia.
+
+**Varios puntos en una conexión** se unen con *Unir los puntos de la conexión* en las propiedades de uno de ellos, o en todo el proyecto con
+`merge_definition_points` (`dry_run`: solo los lista): el punto que cuenta primero toma los valores que solo dan los demás y sus descripciones, y los demás
+desaparecen. La conexión conserva sus valores. Un punto con un conductor de cable de su propio hilo se queda, igual que los puntos de páginas liberadas.
+
+**Liberación**: una revisión liberada conserva el orden de cada red, también de aquellas para las que nadie fijó uno. Mientras las páginas de una red están
+liberadas, se cablea en ese orden en los informes, los datos de fabricación y la disposición del armario, aunque un aparato pase a otro armario; en cuanto una
+de sus páginas se cambia en la revisión siguiente, el orden vuelve a venir del punto de definición, del dibujo y de la disposición del armario. La comprobación
+*Orden de cableado de las redes* nombra una red que tiene otros puntos de conexión que en su liberación.
+
+Un potencial indica su **frecuencia** y sus **contrapotenciales**: aquellos a los que también puede conectarse un consumidor de él (`N`, `L2` y
+`L3` para `L1`). La comprobación de las definiciones de potencial notifica un motor, un calefactor, una bobina, una válvula, un freno, una lámpara o un
+enchufe entre dos potenciales de los que uno indica sus contrapotenciales y ninguno nombra al otro; un conductor de protección va con todo
+potencial. Solo conoce los potenciales que llegan al consumidor por su nombre, a través de fusibles o de contactos principales: una bobina tras un
+contacto de mando no se comprueba, y un potencial sin contrapotenciales tampoco. `set_potential` toma `frequency` y `counter_potentials`.
 
 ## Clases de conexión
 
@@ -265,6 +293,12 @@ comprobación notifica las líneas de cables desconocidos; la
 comprobación *Puntos de definición sin línea* (`orphan_definition_point`) notifica los
 puntos situados junto a los hilos.
 
+Arrastrar la herramienta *Punto de definición de conexión* a través de varios hilos coloca un
+punto en cada uno. Los puntos quedan seleccionados: el color, la sección y la clase de conexión
+escritos en las propiedades van a todos, y *Alinear* y *Distribuir* deslizan los puntos
+por sus hilos. Los comandos `place_definition_points` (una línea de dos `points`) y
+`update_definition_points` (`ids` y los valores) hacen lo mismo.
+
 Un punto de definición fija también el **tipo de conductor**, el **artículo** (la referencia del hilo) y la **longitud**
 en metros de su conexión. El tipo de conductor pasa a los hilos como el color; el artículo y la longitud se leen del
 punto. La longitud vale para una sola conexión: en hilos que comparten varias conexiones no se usa, y las listas
@@ -421,7 +455,7 @@ puntos toma sus valores, y la que estaba sin colocar desaparece. *Eliminar coloc
 la conserva sin colocar con sus valores (`unplace_connection`); un conductor de cable y una conexión de más de dos
 puntos de conexión se rechazan.
 *Colocar en un hilo* en el menú de una conexión, o debajo de los valores de las elegidas, lleva sus datos a otro hilo del dibujo: haga clic en el
-hilo, y con varias conexiones elegidas en uno tras otro. Un punto de definición de conexión da allí a la conexión del hilo lo que
+hilo, o arrastre sobre varios para colocar las conexiones elegidas en orden. Un punto de definición de conexión da allí a la conexión del hilo lo que
 está fijado en la colocada. Una conexión sin colocar queda entonces dibujada y ya no está entre las sin colocar; una dibujada conserva su número y su
 longitud (`place_connection`).
 Al revés, *Datos de una conexión existente* en las propiedades de un hilo o de un punto de definición de conexión lista las conexiones cuyos datos se

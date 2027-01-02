@@ -980,6 +980,7 @@ The freestanding PV array {} stands outside the plot boundary	Наземное �
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Блескость оценивается на предполагаемых местах: на сетке, сидя, глядя вдоль обеих осей помещения
 The glare rating UGR {} is above its limit of {}	Оценка блескости UGR {} выше предела {}
 The identifier must not be empty	Идентификатор не может быть пустым
+The line crosses no wire	Линия не пересекает ни одного провода
 The long side of the modules along the rows	Длинная сторона модулей вдоль рядов
 The macro needs a name	Макросу нужно имя
 The month is 1 to 12 and the day one of that month	Месяц от 1 до 12, а день — один из дней этого месяца

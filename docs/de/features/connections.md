@@ -54,6 +54,10 @@ Schutzgeräte (Sicherungen, Leitungsschutzschalter) bis zu den Hauptkontakten, d
 durch Hauptkontakte und Hauptschalter. Das Verfolgen endet, wo eine Leitung einen eigenen Potenzialnamen hat (`1L1` hinter einem Schutzschalter). Der Befehl
 `track_connection` (`wire`, `extent` net, signal oder potential) listet die erreichten Seiten, Leitungen und Anschlüsse.
 
+**Nur die Leitungsnummer** in den Eigenschaften eines Verbindungsdefinitionspunkts (`number_only` der Befehle der Definitionspunkte) macht ihn zu einem
+Punkt allein für die Nummer: Seine anderen Werte entfallen, die Befehle lehnen neue ab, und die Leiter behalten ihre, auch die Kabelader. Eine
+Farbe, die im Bereich Verbindungen für die Verbindung eingegeben wird, kommt an einen anderen ihrer Punkte oder an einen neuen.
+
 **Verdrahtungsreihenfolge**: In den Eigenschaften einer Leitung oder eines Verbindungsdefinitionspunkts auf einem Netz mit drei oder mehr Anschlüssen listet
 *Verdrahtungsreihenfolge* diese in der Reihenfolge, in der sie verdrahtet werden. Die Pfeile verschieben einen, *Einer nach dem anderen* verdrahtet jeden mit
 dem nächsten, *Alle vom ersten* jeden anderen mit dem ersten. Die Reihenfolge steht an einem Verbindungsdefinitionspunkt auf dem Netz und zählt in der
@@ -62,8 +66,33 @@ T-Stück oder auf einer Seite, die ihre gezeichneten Leitungsziele verwendet, wi
 werden; die Prüfung widersprüchlicher Definitionspunkte meldet eine, die einen Anschluss nennt, der nicht mehr auf dem Netz liegt. Befehl:
 `set_wiring_order`.
 *Kürzeste im Schaltschrankaufbau* bringt die Anschlüsse in die eine Kette mit den kürzesten Leitungen zwischen den Betriebsmitteln, wie sie platziert sind,
-geführt durch die Kabelkanäle. `order_wiring` tut es für jedes Netz (`dry_run`: listet nur, was es spart); ein Netz mit einer Verdrahtungsreihenfolge
-bleibt, wenn nicht eine seiner Leitungen genannt ist, und eines mit gezeichneten Zielen, Brücken, Kabeln oder nicht platzierten Betriebsmitteln immer.
+geführt durch die Kabelkanäle. `order_wiring` tut es für jedes Netz (`dry_run`: listet nur, was es spart); ein Netz mit einer von Hand gesetzten Verdrahtungsreihenfolge
+bleibt, wenn nicht eine seiner Leitungen genannt ist, und eines mit gezeichneten Zielen, Brücken, Kabeln oder nicht platzierten Betriebsmitteln immer. Eine Reihenfolge, die er
+ermittelt hat, ermittelt er neu.
+
+**Regeln für die Verdrahtungsreihenfolge**: *Verdrahtungsreihenfolge von Netzen* in *Verbindungen › Leitungskreuzungen…* (`wiring_rules`) sagt, wie ein Netz
+ohne gezeichnete Ziele verdrahtet wird. Es zählt die erste Regel für die Art und den Namen seines Potenzials: *Einer nach dem anderen* mit den kürzesten
+Leitungen, *Alle vom ersten* oder *Wie gezeichnet*, was das Netz lässt, wie es ist, etwa einen Sicherheitskreis, dessen Reihenfolge zur Auslegung gehört.
+*Erstes Betriebsmittel* nennt das Betriebsmittel, von dem es ausgeht, etwa die Schiene des Schutzleiters `-XPE*` (mit oder ohne seine Struktur); *Je Gehäuse* hält die Betriebsmittel eines
+Gehäuses zusammen, damit wenige Leitungen es verlassen. *Nach den Regeln* in *Verdrahtungsreihenfolge* wendet sie auf ein Netz an, `order_wiring` auf alle.
+Die Prüfung *Verdrahtungsreihenfolge von Netzen* meldet ein Netz, dessen Reihenfolge sich nicht ermitteln lässt, zum Beispiel weil ein Betriebsmittel nicht
+platziert ist. Eine einmal ermittelte Reihenfolge bleibt, wenn Betriebsmittel verschoben werden, bis sie neu ermittelt wird; auf einer freigegebenen Seite
+ändert sie sich nicht.
+
+**Mehrere Punkte auf einer Verbindung** fasst *Punkte der Verbindung zusammenfassen* in den Eigenschaften eines von ihnen zusammen, im ganzen Projekt
+`merge_definition_points` (`dry_run`: listet sie nur): Der Punkt, der zuerst zählt, übernimmt die Werte, die nur die anderen angeben, und ihre Beschreibungen,
+die anderen entfallen. Die Verbindung behält ihre Werte. Ein Punkt mit einer Kabelader seiner eigenen Leitung bleibt, ebenso Punkte auf freigegebenen Seiten.
+
+**Freigabe**: Eine Revision, die freigegeben wird, behält die Reihenfolge jedes Netzes, auch derer, für die niemand eine gesetzt hat. Solange die Seiten eines
+Netzes freigegeben sind, wird es in Auswertungen, Fertigungsdaten und im Schaltschrankaufbau in dieser Reihenfolge verdrahtet, auch wenn ein Betriebsmittel in
+ein anderes Gehäuse kommt; sobald eine seiner Seiten in der nächsten Revision geändert wird, ergibt sich die Reihenfolge wieder aus dem Definitionspunkt, der
+Zeichnung und dem Schaltschrankaufbau. Die Prüfung *Verdrahtungsreihenfolge von Netzen* nennt ein Netz, das andere Anschlüsse hat als bei seiner Freigabe.
+
+Ein Potenzial nennt seine **Frequenz** und seine **Gegenpotenziale**: die, an die ein Verbraucher an ihm auch angeschlossen sein darf (`N`, `L2`
+und `L3` für `L1`). Die Prüfung der Potenzialdefinitionen meldet einen Motor, eine Heizung, eine Spule, ein Ventil, eine Bremse, eine Leuchte oder
+eine Steckdose zwischen zwei Potenzialen, von denen eines seine Gegenpotenziale nennt und keines das andere; ein Schutzleiter passt zu jedem
+Potenzial. Sie kennt nur die Potenziale, die den Verbraucher mit Namen, durch Sicherungen oder Hauptkontakte erreichen: Eine Spule hinter einem
+Steuerkontakt wird nicht geprüft, ein Potenzial ohne Gegenpotenziale auch nicht. `set_potential` nimmt `frequency` und `counter_potentials`.
 
 ## Verbindungsklassen
 
@@ -276,6 +305,12 @@ Linien unbekannter Kabel; die Prüfung *Definitionspunkte auf keiner Verbindung*
 (`orphan_definition_point`) meldet Punkte neben
 Leitungen.
 
+Mit dem Werkzeug *Verbindungsdefinitionspunkt* über mehrere Leitungen ziehen setzt einen Punkt
+auf jede davon. Die Punkte sind danach ausgewählt: Farbe, Querschnitt und Verbindungsklasse,
+die in den Eigenschaften eingegeben werden, gelten für alle, und *Ausrichten* und *Verteilen* schieben die
+Punkte auf ihren Leitungen. Die Befehle `place_definition_points` (eine Linie aus zwei
+`points`) und `update_definition_points` (`ids` und die Werte) tun dasselbe.
+
 Ein Definitionspunkt legt auch den **Leitertyp**, den **Artikel** (die Artikelnummer der Leitung) und die **Länge** in
 Metern seiner Verbindung fest. Der Leitertyp geht wie die Farbe auf die Leitungen; Artikel und Länge werden vom
 Punkt gelesen. Die Länge gilt für eine Verbindung: Auf Leitungen, die sich mehrere Verbindungen teilen, wird sie nicht
@@ -447,7 +482,7 @@ gezeichnete Verbindung übernimmt ihre Werte, und die unplatzierte entfällt. *P
 behält sie als unplatzierte mit ihren Werten (`unplace_connection`); eine Kabelader und eine Verbindung von mehr als zwei
 Anschlüssen werden abgelehnt.
 *Auf eine Leitung platzieren* im Menü einer Verbindung, oder unter den Werten der gewählten, bringt ihre Daten auf eine andere Leitung der
-Zeichnung: auf die Leitung klicken, bei mehreren gewählten Verbindungen auf eine nach der anderen. Ein
+Zeichnung: auf die Leitung klicken, oder über mehrere ziehen, um die gewählten Verbindungen der Reihe nach zu platzieren. Ein
 Verbindungsdefinitionspunkt dort gibt der Verbindung der Leitung, was an der platzierten gesetzt ist. Eine unplatzierte Verbindung ist damit
 gezeichnet und nicht mehr unter den unplatzierten; eine gezeichnete behält Nummer und Länge für sich (`place_connection`).
 Umgekehrt listet *Daten einer vorhandenen Verbindung* in den Eigenschaften einer Leitung oder eines Verbindungsdefinitionspunkts die Verbindungen, deren

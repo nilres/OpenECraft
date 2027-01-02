@@ -984,6 +984,7 @@ The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföl
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	A káprázást feltételezett üléseknél értékelik: rácson, ülve, a helyiség mindkét tengelye mentén nézve
 The glare rating UGR {} is above its limit of {}	A káprázási érték UGR {} a határa, {} fölött van
 The identifier must not be empty	Az azonosító nem lehet üres
+The line crosses no wire	A vonal egyetlen vezetéket sem keresztez
 The long side of the modules along the rows	A modulok hosszabb oldala a sorok mentén
 The macro needs a name	A makrónak névre van szüksége
 The month is 1 to 12 and the day one of that month	A hónap 1–12, a nap pedig e hónap egyik napja
