@@ -1401,6 +1401,7 @@ impl App {
         Ok(self.export_args(e, lang, args, false))
     }
 
+    /// Runs an export whose file is called `name`, checked against the rights.
     pub(super) fn start_export(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>, name: String, args: Map<String, serde_json::Value>, to: Option<(String, String, String)>) {
         if !self.may_export(ctx) {
             return;
@@ -1968,6 +1969,7 @@ impl App {
             Purpose::OutputTarget => self.output_reports(ctx, loaded),
             Purpose::Aml | Purpose::DeviceDescription => self.plc_file_loaded(ctx, loaded.purpose, &loaded.name, &loaded.text()),
             Purpose::Weather => self.weather_file_loaded(ctx, &loaded.name, &loaded.text()),
+            Purpose::CncMachine => self.machine_loaded(ctx, &loaded.text()),
             Purpose::StructureTemplate => match structure::Structures::from_json(&loaded.text()) {
                 Ok(file) => match super::structure_ui::structure_step(&mut self.session, &self.plugins, super::structure_ui::Step::MergeTemplate(Box::new(file))) {
                     Ok(text) => self.notify(ctx, text.unwrap_or_default()),
