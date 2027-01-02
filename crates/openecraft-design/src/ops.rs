@@ -490,6 +490,34 @@ pub fn all_ids(page: &Page) -> Vec<u64> {
         .collect()
 }
 
+/// The items `sel` of the page `page` with every other item of it of their types: the same symbol (a copy of it in the
+/// project is the same one), the same form of a shape, the same kind of connection symbol, else the same kind of item.
+/// An item on a hidden or locked layer is not added.
+pub fn same_type(prj: &Project, page: usize, sel: &BTreeSet<u64>) -> BTreeSet<u64> {
+    let Some(page) = prj.pages.get(page).filter(|_| !sel.is_empty()) else { return sel.clone() };
+    let g = page.graphics();
+    let free = |layer: &str| crate::graphics::shown(prj, layer, false) && !crate::graphics::locked(prj, layer);
+    let plain = |kind: &'static str, id: u64| (id, (kind, String::new()), true);
+    let form = |s: &Shape| format!("{:?} {} {}", s.kind, s.pie, s.spline);
+    let items: Vec<(u64, (&str, String), bool)> = page
+        .symbols
+        .iter()
+        .map(|s| (s.id, ("symbol", prj.origin_symbol(&s.sym).to_string()), true))
+        .chain(page.wires.iter().map(|w| plain("wire", w.id)))
+        .chain(page.texts.iter().map(|t| (t.id, ("text", String::new()), free(&t.layer))))
+        .chain(g.shapes().iter().map(|s| (s.id, ("shape", form(s)), free(&s.layer))))
+        .chain(g.dimensions().iter().map(|d| (d.id, ("dimension", String::new()), free(&d.layer))))
+        .chain(g.images().iter().map(|i| (i.id, ("image", String::new()), free(&i.layer))))
+        .chain(page.conn_defs.iter().filter(|c| !c.hidden && c.planned().is_none()).map(|c| plain("connection_definition", c.id)))
+        .chain(page.cable_defs.iter().map(|c| plain("cable_definition", c.id)))
+        .chain(page.junctions.iter().map(|j| (j.id, ("junction", format!("{:?}", j.kind)), true)))
+        .chain(page.structure_boxes.iter().map(|b| plain("structure_box", b.id)))
+        .chain(page.regions.iter().map(|r| plain("region", r.id)))
+        .collect();
+    let types: BTreeSet<&(&str, String)> = items.iter().filter(|(id, ..)| sel.contains(id)).map(|(_, kind, _)| kind).collect();
+    items.iter().filter(|(_, kind, free)| *free && types.contains(kind)).map(|(id, ..)| *id).chain(sel.iter().copied()).collect()
+}
+
 /// Whether the selection holds a drawn item (shape, dimension, image), so that edits of
 /// symbols, wires and texts alone never take the drawn fields for writing. Decided by the
 /// ids of the drawn items alone: an id a drawn item shares with an engineering item (before
@@ -2691,20 +2719,33 @@ pub fn rename_level(prj: &mut Project, aspect: Aspect, old: &str, new: &str) -> 
     if old == new {
         return Ok(0);
     }
-    let plan = crate::structure::plan_rename(prj, aspect, &old, &new)?;
+    rename_levels_by(prj, &|a, id| if a == aspect { crate::structure::renamed(aspect, id, &old, &new) } else { None })
+}
+
+/// [`rename_level`] for any number of identifiers at once: `to` gives the new text of each (None: it stays), which is
+/// not checked here.
+pub fn rename_levels_by(prj: &mut Project, to: &dyn Fn(Aspect, &str) -> Option<String>) -> Result<usize, String> {
+    let plan = crate::structure::plan_rename_by(prj, to)?;
     // The rows of the levels exist before they are renamed, so that they keep their ids.
     prj.sync_structure_ids();
-    prj.rename_level_texts(aspect, &old, &new);
-    rename_level_devices(prj, aspect, &old, &new, &plan);
-    let joined = prj.structures.rename_rows(aspect, &old, &new);
+    prj.visit_levels(&mut |_, a, s| {
+        if let Some(new) = to(a, s) {
+            *s = new;
+        }
+    });
+    rename_level_devices(prj, to, &plan);
+    let mut joined = Vec::new();
+    for a in Aspect::ALL {
+        joined.extend(prj.structures.rename_rows_by(a, &|id| to(a, id)));
+    }
     // A level renamed onto one that exists brings its counters along: the further of two counts.
     prj.numbering.join_rows(&joined);
     Ok(plan.count)
 }
 
-/// The device part of [`rename_level`]: the tags (with all their data), cables, harnesses and further
-/// designations that carry the level.
-pub fn rename_level_devices(prj: &mut Project, aspect: Aspect, old: &str, new: &str, plan: &crate::structure::DeviceRenames) {
+/// The device part of [`rename_levels_by`]: the tags (with all their data), cables, harnesses and further
+/// designations that carry a renamed identifier.
+pub fn rename_level_devices(prj: &mut Project, to: &dyn Fn(Aspect, &str) -> Option<String>, plan: &crate::structure::DeviceRenames) {
     for (from, to) in &plan.renames {
         rename_device(prj, from, to);
         if let Some(c) = prj.cables.iter_mut().find(|c| c.tag == *from) {
@@ -2721,14 +2762,18 @@ pub fn rename_level_devices(prj: &mut Project, aspect: Aspect, old: &str, new: &
         let lines: Vec<String> = v
             .lines()
             .map(|l| {
-                let mut dt = crate::structure::Dt::parse(l.trim());
-                match crate::structure::renamed(aspect, dt.get(aspect), old, new) {
-                    Some(id) if crate::structure::is_designation(l.trim()) => {
-                        *dt.get_mut(aspect) = id;
-                        dt.tag()
-                    }
-                    _ => l.to_string(),
+                if !crate::structure::is_designation(l.trim()) {
+                    return l.to_string();
                 }
+                let mut dt = crate::structure::Dt::parse(l.trim());
+                let mut changed = false;
+                for a in Aspect::ALL {
+                    if let Some(id) = to(a, dt.get(a)) {
+                        *dt.get_mut(a) = id;
+                        changed = true;
+                    }
+                }
+                if changed { dt.tag() } else { l.to_string() }
             })
             .collect();
         let renamed = lines.join("\n");

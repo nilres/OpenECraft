@@ -28,6 +28,7 @@ fn job(key: &str, core: Option<CoreOf>) -> Job {
         shielded: false,
         wire: None,
         fixed: None,
+        bundled: None,
         extra: 0.0,
         bend: 0.0,
         straight: [0.0; 2],

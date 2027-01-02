@@ -78,7 +78,6 @@ Function type {}	Funktionstype {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funktioner, som artiklen leverer. Bruges til valg af enhed, kontaktbilledet (reservekontakter), projektkontrollen og til tildeling af tilslutningsbetegnelser. Betegnelser angives i symbolets tilslutningsrækkefølge, adskilt af mellemrum.
 Further prices	Flere priser
 Generate from function template	Generer fra funktionsskabelon
-Group by	Gruppér efter
 Hides this form and takes a screenshot of the window as it is now	Skjuler denne formular og tager et skærmbillede af vinduet, som det ser ud nu
 Identifying letter of devices using this part (K, Q, S …)	Kendebogstav for enheder, der bruger denne artikel (K, Q, S …)
 Import LDT / IES…	Importér LDT / IES…
