@@ -631,6 +631,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN 심볼 라이브러리 (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP 품목 마스터 및 부품 목록(CSV)
 ETIM class	ETIM 클래스
+Each one in the project counts once	프로젝트에서 각각 한 번 계산됩니다
 Earth electrode	접지극
 Earth rod	접지봉
 East-west on a flat roof	평지붕에 동서 방향
@@ -786,6 +787,9 @@ Fluid power and process	유체 동력 및 프로세스
 Fluid power settings	유체 동력 설정
 Flush-mounted in the floor	바닥 매입
 Flush-mounted in the wall	벽 매입
+Follows from the length of the cable	케이블 길이로 결정됩니다
+Follows from the length of the rail, duct or busbar in the panel layout	패널 레이아웃의 레일, 덕트 또는 부스바 길이로 결정됩니다
+Follows from the system, the size and the build of the enclosure	외함의 시스템, 크기 및 구성으로 결정됩니다
 Foot switch NC	풋 스위치 b접점
 Foot switch NO	풋 스위치 a접점
 Foot switch NO (NFPA)	풋 스위치 a접점(NFPA)
