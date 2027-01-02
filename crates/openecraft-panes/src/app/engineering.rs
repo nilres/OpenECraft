@@ -827,6 +827,7 @@ pub fn scheme_editor(ui: &mut egui::Ui, prj: &Project, s: &mut marking::Settings
         });
         ui.end_row();
     });
+    file_editor(ui, prj, x, &mut after);
     if after != before {
         click = Some(SchemeClick::Set(before, after));
     }
@@ -843,6 +844,71 @@ pub fn scheme_editor(ui: &mut egui::Ui, prj: &Project, s: &mut marking::Settings
         }
     }
     click
+}
+
+/// The labeling file of a scheme: what is typed goes into `x` (an open edit), the clicks into `after`.
+fn file_editor(ui: &mut egui::Ui, prj: &Project, x: &mut Scheme, after: &mut Scheme) {
+    use openecraft_core::marking::{Encoding, FileFormat};
+    use openecraft_core::model::{ReportId, ReportKind};
+    egui::CollapsingHeader::new(tr("Labeling file")).id_salt("marking_scheme_file").show(ui, |ui| {
+        ui.weak(tr("Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project"));
+        egui::Grid::new("marking_scheme_file_grid").num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| {
+            let file = &mut after.file;
+            ui.label(tr("Labels"));
+            let titles: Vec<(String, String)> = ReportKind::ALL.into_iter().map(|k| (k.name().to_string(), k.title().to_string())).chain(openecraft_core::forms::report_definitions(prj).into_iter().map(|d| (d.name.clone(), if d.title.is_empty() { d.name.clone() } else { d.title.clone() }))).collect();
+            let shown = match file.report.as_str() {
+                "" => tr("Markers").to_string(),
+                name => titles.iter().find(|t| t.0 == name).map_or_else(|| name.to_string(), |t| t.1.clone()),
+            };
+            let before = file.report.clone();
+            egui::ComboBox::from_id_salt("marking_scheme_report").width(260.0).selected_text(shown).show_ui(ui, |ui| {
+                ui.selectable_value(&mut file.report, String::new(), tr("Markers"));
+                for (name, title) in &titles {
+                    ui.selectable_value(&mut file.report, name.clone(), title);
+                }
+            });
+            if file.report != before {
+                file.report_scheme.clear();
+            }
+            ui.end_row();
+            if !file.report.is_empty() {
+                ui.label(tr("Scheme"));
+                let standard = tr("Standard form of the report");
+                egui::ComboBox::from_id_salt("marking_scheme_report_scheme").width(260.0).selected_text(if file.report_scheme.is_empty() { standard.to_string() } else { file.report_scheme.clone() }).show_ui(ui, |ui| {
+                    ui.selectable_value(&mut file.report_scheme, String::new(), standard);
+                    for name in openecraft_core::forms::scheme_names(prj, ReportId::new(&file.report)) {
+                        ui.selectable_value(&mut file.report_scheme, name.clone(), name);
+                    }
+                });
+                ui.end_row();
+            }
+            ui.label(tr("Format"));
+            ui.horizontal(|ui| {
+                for f in FileFormat::ALL {
+                    ui.selectable_value(&mut file.format, f, f.title());
+                }
+                ui.separator();
+                for e in Encoding::ALL {
+                    ui.selectable_value(&mut file.encoding, e, e.title());
+                }
+            });
+            ui.end_row();
+            for (title, text) in [(tr("Header area"), &mut x.file.header), (tr("Label"), &mut x.file.label), (tr("Footer area"), &mut x.file.footer)] {
+                ui.label(title);
+                ui.add(egui::TextEdit::multiline(text).desired_rows(1).desired_width(260.0).code_editor());
+                ui.end_row();
+            }
+            ui.label(tr("Labels side by side"));
+            ui.horizontal(|ui| {
+                ui.add(egui::DragValue::new(&mut x.file.across).range(0..=100).clamp_existing_to_range(false));
+                ui.label(tr("Rows per page"));
+                ui.add(egui::DragValue::new(&mut x.file.rows_per_page).range(0..=10_000).clamp_existing_to_range(false)).on_hover_text(tr("0: all labels on one page"));
+                ui.label(tr("Repetitions"));
+                ui.add(egui::DragValue::new(&mut x.file.repeat).range(0..=1_000).clamp_existing_to_range(false)).on_hover_text(tr("How often every label is written"));
+            });
+            ui.end_row();
+        });
+    });
 }
 
 /// A field for the level of a terminal (1 to 9) that hands the new level over only when

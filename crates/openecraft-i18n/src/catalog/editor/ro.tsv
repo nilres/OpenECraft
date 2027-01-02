@@ -34,6 +34,7 @@
 0 = not limited	0 = nelimitat
 0 = rated diversity factor of IEC 61439-1, table 101	0 = factorul de diversitate nominal conform IEC 61439-1, tabelul 101
 0 = typical value of the rated power	0 = valoare tipică pentru puterea nominală
+0: all labels on one page	0: toate etichetele pe o pagină
 0: by the size of the room	0: după dimensiunea încăperii
 0: no wrapping	0: fără rupere a rândurilor
 0: that of the use	0: cea a utilizării
@@ -1154,6 +1155,7 @@ Export symbol table (CSV)…	Export tabel de simboluri (CSV)…
 Export the messages as CSV	Export mesaje ca CSV
 Export this workspace	Exportul acestui spațiu de lucru
 Export workspaces…	Export spații de lucru…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	Export › Fișier de etichetare scrie etichetele după aceste texte; {…} înseamnă o coloană sau o valoare a proiectului
 Exported {}	S-a exportat {}
 Exporting {}	Se exportă {}
 Export…	Export…
@@ -1224,6 +1226,7 @@ Fluid and process	Fluide și procese
 Follows its condition: use Apply conditions	Urmează condiția sa: utilizați Aplicare condiții
 Font	Font
 Foot	Pornire
+Footer area	Zonă subsol
 For	Pentru
 For pages that choose none; before the plot frame's title block and the project default.	Pentru paginile care nu aleg unul; înaintea cartușului chenarului și a celui implicit al proiectului.
 For parts without Stock length; longer profiles have to be joined	Pentru articole fără Stock length; profilele mai lungi trebuie îmbinate
@@ -1351,6 +1354,7 @@ Harness {} cannot be told from another one by its tag: rename it	Cablajul {} nu 
 Harness {} has blanks around its tag: remove them	Cablajul {} are spații în jurul etichetei: eliminați-le
 Head (CPU / coupler)	Cap (CPU / cuplor)
 Header	Antet
+Header area	Zonă antet
 Header row	Rând de antet
 Heading {}	Titlu {}
 Headings	Titluri
@@ -1413,6 +1417,7 @@ How far outside the outer walls	Cât de mult în afara pereților exteriori
 How far the blind is lowered from the upper edge of the window	Cât de mult este coborâtă jaluzeaua de la muchia superioară a ferestrei
 How far the enclosure door opens in the 3D view of the panel layout	Cât de mult se deschide ușa carcasei în vizualizarea 3D a dispunerii tabloului
 How fast the time of the simulation runs: slower to watch relays and timers	Cât de repede curge timpul simulării: mai lent, pentru a observa releele și releele de timp
+How often every label is written	De câte ori este scrisă fiecare etichetă
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Cum se deschide canatul: balamale pe marginea stângă sau dreaptă (văzut din interiorul încăperii), spre interior sau spre exterior, sau glisant de-a lungul peretelui
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Cum este terminat conductorul la acest capăt; implicit cum s-a ales pentru punctul de conectare sau echipamentul său, altfel după setarea manșoanelor din amplasare
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Cât de groși sunt pereții exteriori ai încăperii: golurile ferestrelor ei au aceeași adâncime și ascund o parte din cer
@@ -1590,6 +1595,8 @@ KiCad netlist	Listă de conexiuni KiCad
 LM Studio (on this computer)	LM Studio (pe acest computer)
 Label (grey)	Etichetă (gri)
 Label field	Câmp de etichetă
+Labeling file	Fișier de etichetare
+Labels side by side	Etichete alăturate
 Ladder rungs	Trepte de scară
 Landscape	Vedere
 Large dot	Punct mare
@@ -2657,6 +2664,7 @@ Repair project folder	Repară dosarul proiectului
 Repair {} findings	Reparare {} constatări
 Repairing the project folder	Se repară dosarul proiectului
 Repeat	Repetă
+Repetitions	Repetări
 Replace	Înlocuire
 Replace all	Înlocuire totală
 Replace part…	Înlocuire articol…

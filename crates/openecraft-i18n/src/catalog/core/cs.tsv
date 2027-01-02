@@ -61,6 +61,7 @@ A reflectance lies between 0 and 1	Činitel odrazu leží mezi 0 a 1
 A region cannot belong to a model option	Oblast nemůže patřit k možnosti modelu
 A region has at most {} corners	Oblast má nejvýše {} rohů
 A region needs at least 3 corners	Oblast potřebuje alespoň 3 rohy
+A report scheme needs a report	Schéma výkazu potřebuje výkaz
 A room goes before or after another room	Místnost se přesouvá před jinou místnost nebo za ni
 A room needs at least four walls	Místnost potřebuje alespoň čtyři stěny
 A round cutout has no turn and no corner radius	Kruhový výřez nemá otočení ani poloměr rohu
@@ -716,6 +717,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Úniková cesta {}: {} lx v nejtmavším bodě jejího středního pásu v nouzovém provozu, požadováno je {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Úniková cesta {}: {} m z ní leží mimo místnosti jejího podlaží nebo v nábytku a nepočítají se
 Estimated	Odhadnuto
+Every label this often (default: as the scheme says)	Každý štítek tolikrát (výchozí: podle schématu)
 Every page and all data of the project	Všechny stránky a všechna data projektu
 Every page but the report pages; the report blocks stay to generate them again	Všechny stránky kromě stránek výkazů; bloky výkazů zůstanou, aby je bylo možné znovu vygenerovat
 Excel workbook	Sešit Excel
@@ -1104,6 +1106,7 @@ Kilowatt-hour	Kilowatthodina
 Kitchen	Kuchyně
 L = {}	L = {}
 LED	LED
+Labeling file of a scheme (text or XML)	Soubor popisků schématu (text nebo XML)
 Labeling scheme (default: the scheme selected in the project)	Schéma popisování (výchozí: schéma vybrané v projektu)
 Labeling scheme {} comes from standard {}, further down the list than {}	Schéma popisování {} pochází z normy {}, níže v seznamu než {}
 Labeling schemes	Schémata popisů
@@ -2367,6 +2370,7 @@ The board has no outline on the layer Edge.Cuts	Deska nemá obrys ve vrstvě Edg
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Řada rozvaděčů ve své místnosti: půdorys ve tvaru L, vnitřní stěna, dveře a okno, řada na svém místě, lišta se zásuvkou na stěně, nouzové svítidlo na stěně a kabelový žlab pod stropem.
 The cable of {} needs at least {} cores	Kabel {} potřebuje alespoň {} žil
 The change would change what {} stands for in another element	Změna by změnila význam {} v jiném prvku
+The character set {} does not have: {}	Znaková sada {} neobsahuje: {}
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Zvolené schéma kontrol už není v žádné normě projektu a neplatí: zvolte jiné, nebo obnovte jeho soubor
 The codes set class by class for this project; a project template passes them on	Kódy nastavené třídu po třídě pro tento projekt; šablona projektu je předává dál
 The comment does not end	Komentář není ukončen
@@ -3069,6 +3073,7 @@ yellow	žlutá
 {} is used before it is defined	{} se používá dříve, než je definováno
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} si ponechává svou strukturu: jeho hlavní funkce leží v různých rámečcích struktury nebo oblastech ({})
 {} keeps its structure: {} exists already	{} si ponechává svou strukturu: {} již existuje
+{} labels written {} times each make too large a file	{} štítků zapsaných každý {}krát vytvoří příliš velký soubor
 {} lies on the common edge of the regions {} and {}, which give it different values	{} leží na společné hraně oblastí {} a {}, které mu dávají různé hodnoty
 {} lies outside page {}	{} leží mimo stránku {}
 {} lx with daylight, uniformity {}	{} lx s denním světlem, rovnoměrnost {}

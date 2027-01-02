@@ -34,6 +34,7 @@
 0 = not limited	0 = sem limite
 0 = rated diversity factor of IEC 61439-1, table 101	0 = fator de diversidade nominal da IEC 61439-1, tabela 101
 0 = typical value of the rated power	0 = valor típico da potência nominal
+0: all labels on one page	0: todas as etiquetas numa página
 0: by the size of the room	0: conforme o tamanho da sala
 0: no wrapping	0: sem quebra de linha
 0: that of the use	0: o do uso
@@ -1154,6 +1155,7 @@ Export symbol table (CSV)…	Exportar tabela de símbolos (CSV)…
 Export the messages as CSV	Exportar as mensagens como CSV
 Export this workspace	Exportar este espaço de trabalho
 Export workspaces…	Exportar espaços de trabalho…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	Exportar › Arquivo de etiquetagem escreve as etiquetas segundo estes textos; {…} representa uma coluna ou um valor do projeto
 Exported {}	{} exportado
 Exporting {}	Exportando {}
 Export…	Exportar…
@@ -1224,6 +1226,7 @@ Fluid and process	Fluidos e processos
 Follows its condition: use Apply conditions	Segue sua condição: use Aplicar condições
 Font	Fonte
 Foot	Arranque
+Footer area	Área de rodapé
 For	Para
 For pages that choose none; before the plot frame's title block and the project default.	Para páginas que não escolhem nenhum; antes do selo da moldura de desenho e do padrão do projeto.
 For parts without Stock length; longer profiles have to be joined	Para peças sem Stock length; perfis mais longos precisam ser emendados
@@ -1351,6 +1354,7 @@ Harness {} cannot be told from another one by its tag: rename it	O chicote {} n�
 Harness {} has blanks around its tag: remove them	O chicote {} tem espaços em volta da etiqueta: remova-os
 Head (CPU / coupler)	Cabeçote (CPU / acoplador)
 Header	Cabeçalho
+Header area	Área de cabeçalho
 Header row	Linha de cabeçalho
 Heading {}	Cabeçalho {}
 Headings	Cabeçalhos
@@ -1413,6 +1417,7 @@ How far outside the outer walls	Distância para fora das paredes externas
 How far the blind is lowered from the upper edge of the window	Quanto a persiana está abaixada a partir da borda superior da janela
 How far the enclosure door opens in the 3D view of the panel layout	Quanto a porta do invólucro se abre na vista 3D do layout do painel
 How fast the time of the simulation runs: slower to watch relays and timers	Velocidade com que o tempo da simulação corre: mais devagar para observar relés e temporizadores
+How often every label is written	Quantas vezes cada etiqueta é escrita
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Como a folha abre: dobradiças na borda esquerda ou direita (vista de dentro do ambiente), para dentro ou para fora do ambiente, ou de correr ao longo da parede
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Como o fio é terminado nesta ponta; por padrão como escolhido para o ponto de conexão ou seu dispositivo, senão conforme a configuração de terminais tubulares do layout
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Qual a espessura das paredes externas da sala: as aberturas de suas janelas têm a mesma profundidade e ocultam parte do céu
@@ -1590,6 +1595,8 @@ KiCad netlist	Netlist do KiCad
 LM Studio (on this computer)	LM Studio (neste computador)
 Label (grey)	Rótulo (cinza)
 Label field	Campo de rótulo
+Labeling file	Arquivo de etiquetagem
+Labels side by side	Etiquetas lado a lado
 Ladder rungs	Degraus da escada
 Landscape	Paisagem
 Large dot	Ponto grande
@@ -2657,6 +2664,7 @@ Repair project folder	Reparar a pasta do projeto
 Repair {} findings	Reparar {} constatações
 Repairing the project folder	Reparando a pasta do projeto
 Repeat	Repetir
+Repetitions	Repetições
 Replace	Substituir
 Replace all	Substituir tudo
 Replace part…	Substituir peça…

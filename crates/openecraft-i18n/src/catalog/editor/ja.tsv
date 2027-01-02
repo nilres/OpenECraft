@@ -34,6 +34,7 @@
 0 = not limited	0 = 制限なし
 0 = rated diversity factor of IEC 61439-1, table 101	0 = IEC 61439-1、表 101 の定格分散率
 0 = typical value of the rated power	0 = 定格容量の標準値
+0: all labels on one page	0: すべてのラベルを 1 ページに
 0: by the size of the room	0: 部屋の大きさによる
 0: no wrapping	0: 折り返しなし
 0: that of the use	0: 用途の値
@@ -1125,6 +1126,7 @@ Export symbol table (CSV)…	シンボルテーブルをエクスポート (CSV)
 Export the messages as CSV	メッセージを CSV としてエクスポート
 Export this workspace	このワークスペースをエクスポート
 Export workspaces…	ワークスペースのエクスポート…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	エクスポート › ラベルファイル はこれらのテキストでラベルを書き出します。{…} は列またはプロジェクトの値です
 Exported {}	{} をエクスポートしました
 Export…	エクスポート…
 Expression	式
@@ -1192,6 +1194,7 @@ Fluid and process	流体とプロセス
 Follows its condition: use Apply conditions	条件に従います。[条件を適用] を使用してください
 Font	フォント
 Foot	上り口
+Footer area	フッター領域
 For	対象
 For pages that choose none; before the plot frame's title block and the project default.	表題欄を選んでいないページ用。図枠の表題欄とプロジェクトの既定より優先します。
 For parts without Stock length; longer profiles have to be joined	Stock length のない部品用。これより長いプロファイルは継ぎ足す必要があります
@@ -1318,6 +1321,7 @@ Harness {} cannot be told from another one by its tag: rename it	ハーネス {}
 Harness {} has blanks around its tag: remove them	ハーネス {} のタグの前後に空白があります。削除してください
 Head (CPU / coupler)	ヘッド (CPU / カプラー)
 Header	見出し
+Header area	ヘッダー領域
 Header row	ヘッダー行
 Heading {}	見出し {}
 Headings	見出し
@@ -1380,6 +1384,7 @@ How far outside the outer walls	外壁の外側への距離
 How far the blind is lowered from the upper edge of the window	窓の上端からブラインドをどこまで下ろすか
 How far the enclosure door opens in the 3D view of the panel layout	パネルレイアウトの 3D ビューで筐体のドアが開く角度
 How fast the time of the simulation runs: slower to watch relays and timers	シミュレーションの時間が進む速さ: 遅くするとリレーやタイマーの動作を確認できます
+How often every label is written	各ラベルを書き出す回数
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	扉の開き方：左または右の端に吊り元（室内から見て）、室内側または室外側へ開く、または壁に沿って引く
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	この端での電線の端末処理。既定では接続点またはその機器に選んだもの、なければレイアウトのフェルール設定に従います
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	部屋の外壁の厚さ: その窓の開口部も同じ深さで、空の一部を隠します
@@ -1548,6 +1553,8 @@ Keywords: {}	キーワード: {}
 LM Studio (on this computer)	LM Studio (このコンピューター上)
 Label (grey)	ラベル (グレー)
 Label field	ラベルフィールド
+Labeling file	ラベルファイル
+Labels side by side	横に並ぶラベル
 Ladder rungs	ラダーのラング
 Landscape	横
 Large dot	大きい点
@@ -2579,6 +2586,7 @@ Repair project folder	プロジェクトフォルダーを修復
 Repair {} findings	検出事項 {} 件を修復
 Repairing the project folder	プロジェクトフォルダーを修復しています
 Repeat	繰り返す
+Repetitions	繰り返し
 Replace	置換
 Replace all	すべて置換
 Replace part…	部品を置換…

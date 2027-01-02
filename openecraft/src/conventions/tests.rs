@@ -642,7 +642,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // parts, settings: what its material is counted in, and what of it the bill of materials has (2.42)
     ("harness", &["analysis", "geom", "issue", "model", "netlist", "panel", "parts", "plugs", "production", "routing3d", "settings", "shortest", "symbols"]),
     ("nailboard", &["analysis", "geom", "harness", "model", "render", "svg", "symbols"]),
-    ("marking", &["index", "model", "netlist", "panel", "strips", "structure", "xlsx"]),
+    ("marking", &["analysis", "forms", "index", "model", "netlist", "panel", "params", "report_blocks", "strips", "structure", "table", "xlsx", "xml"]),
     // the sizes of the ports and fittings from the parts of the devices (roadmap F17.11)
     ("fluid", &["issue", "model", "netlist", "panel", "parts", "symbols", "wirenum"]),
     ("interruption", &["geom", "model", "properties", "references", "symbols"]),

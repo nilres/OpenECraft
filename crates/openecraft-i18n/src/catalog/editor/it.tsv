@@ -34,6 +34,7 @@
 0 = not limited	0 = illimitato
 0 = rated diversity factor of IEC 61439-1, table 101	0 = fattore di contemporaneità nominale secondo IEC 61439-1, tabella 101
 0 = typical value of the rated power	0 = valore tipico della potenza nominale
+0: all labels on one page	0: tutte le etichette su una pagina
 0: by the size of the room	0: secondo le dimensioni del locale
 0: no wrapping	0: nessun a capo
 0: that of the use	0: quello dell'uso
@@ -1154,6 +1155,7 @@ Export symbol table (CSV)…	Esporta tabella dei simboli (CSV)…
 Export the messages as CSV	Esporta i messaggi come CSV
 Export this workspace	Esporta questa area di lavoro
 Export workspaces…	Esporta aree di lavoro…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	Esporta › File di etichettatura scrive le etichette secondo questi testi; {…} sta per una colonna o un valore del progetto
 Exported {}	{} esportato
 Exporting {}	Esportazione di {}
 Export…	Esporta…
@@ -1224,6 +1226,7 @@ Fluid and process	Fluidi e processo
 Follows its condition: use Apply conditions	Segue la sua condizione: usa Applica condizioni
 Font	Carattere
 Foot	Partenza
+Footer area	Area piè di pagina
 For	Per
 For pages that choose none; before the plot frame's title block and the project default.	Per le pagine che non ne scelgono uno; prima del cartiglio della cornice di stampa e di quello predefinito del progetto.
 For parts without Stock length; longer profiles have to be joined	Per articoli senza Stock length; i profili più lunghi devono essere giuntati
@@ -1351,6 +1354,7 @@ Harness {} cannot be told from another one by its tag: rename it	Il cablaggio {}
 Harness {} has blanks around its tag: remove them	Il cablaggio {} ha spazi intorno alla sigla: rimuoverli
 Head (CPU / coupler)	Testa (CPU / accoppiatore)
 Header	Intestazione
+Header area	Area di intestazione
 Header row	Riga di intestazione
 Heading {}	Intestazione {}
 Headings	Intestazioni
@@ -1413,6 +1417,7 @@ How far outside the outer walls	Distanza all'esterno dei muri esterni
 How far the blind is lowered from the upper edge of the window	Di quanto la schermatura solare è abbassata dal bordo superiore della finestra
 How far the enclosure door opens in the 3D view of the panel layout	Quanto si apre la porta dell'armadio nella vista 3D del layout del quadro
 How fast the time of the simulation runs: slower to watch relays and timers	Velocità con cui scorre il tempo della simulazione: più lenta per osservare relè e temporizzatori
+How often every label is written	Quante volte viene scritta ogni etichetta
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Come si apre l'anta: cerniere sul bordo sinistro o destro (visto dall'interno del locale), verso l'interno o l'esterno del locale, o scorrevole lungo la parete
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Come il filo è terminato a questa estremità; per impostazione predefinita come scelto per il punto di connessione o il suo dispositivo, altrimenti secondo l'impostazione dei puntalini del layout
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Lo spessore delle pareti esterne del locale: le aperture delle sue finestre hanno questa profondità e nascondono una parte del cielo
@@ -1590,6 +1595,8 @@ KiCad netlist	Netlist KiCad
 LM Studio (on this computer)	LM Studio (su questo computer)
 Label (grey)	Etichetta (grigia)
 Label field	Campo etichetta
+Labeling file	File di etichettatura
+Labels side by side	Etichette affiancate
 Ladder rungs	Pioli della scala
 Landscape	Orizzontale
 Large dot	Punto grande
@@ -2657,6 +2664,7 @@ Repair project folder	Ripara la cartella del progetto
 Repair {} findings	Ripara {} risultati
 Repairing the project folder	Riparazione della cartella del progetto
 Repeat	Ripeti
+Repetitions	Ripetizioni
 Replace	Sostituisci
 Replace all	Sostituisci tutto
 Replace part…	Sostituisci articolo…

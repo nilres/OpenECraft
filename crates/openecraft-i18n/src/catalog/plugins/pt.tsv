@@ -607,6 +607,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Os pontos de interrupção referem-se a: all (padrão), star, pairs ou chain
 Invalid answer of the plugin: {}	Resposta inválida do plug-in: {}
 Invalid form: {}	Formulário inválido: {}
+Invalid labeling file: {}	Arquivo de etiquetagem inválido: {}
 Invalid page numbering: {}	Numeração de páginas inválida: {}
 Invalid region type: {}	Tipo de região inválido: {}
 Invalid report definition: {}	Definição de relatório inválida: {}
@@ -664,6 +665,7 @@ Kind: machining, punching or busbar	Tipo: machining, punching ou busbar
 Known length of the cable in m (taken instead of the 3D route)	Comprimento conhecido do cabo em m (usado em vez da rota 3D)
 Label shown when the value is asked for	Rótulo exibido quando o valor é solicitado
 Label shown with the value	Rótulo exibido com o valor
+Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)	Arquivo de etiquetas (apenas as configurações indicadas): report e report_scheme (suas linhas como etiquetas; vazio: os marcadores), header, label e footer (textos com marcadores de posição como {Text}, {project}, {labels}, {file.page}), across (etiquetas lado a lado), between, rows_per_page, repeat, format (text ou xml), encoding (utf8, utf16 ou windows1252)
 Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	Escada: quantos degraus o texto numera a partir da sua posição para baixo (1 a 999), {rung} no texto é o número; as referências cruzadas indicam os símbolos à sua direita pelo degrau; 0: um texto comum
 Landscape (true) or portrait (false)	Paisagem (true) ou retrato (false)
 Language of the project texts and reports (a project language, default the source language)	Idioma dos textos e relatórios do projeto (um idioma do projeto, padrão o idioma de origem)
@@ -1774,7 +1776,6 @@ Unknown potential kind: {}	Tipo de potencial desconhecido: {}
 Unknown preset: {}	Predefinição desconhecida: {}
 Unknown program format {}	Formato de programa desconhecido {}
 Unknown prompt: {}	Prompt desconhecido: {}
-Unknown report scheme: {}	Esquema de relatório desconhecido: {}
 Unknown rule {}: none, smaller or bigger	Regra desconhecida {}: none, smaller ou bigger
 Unknown segment kind: {}	Tipo de trecho desconhecido: {}
 Unknown separator: {}	Separador desconhecido: {}

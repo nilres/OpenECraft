@@ -61,6 +61,7 @@ A reflectance lies between 0 and 1	Коефіцієнт відбиття леж�
 A region cannot belong to a model option	Область не може належати до опції моделі
 A region has at most {} corners	Область має щонайбільше {} кутів
 A region needs at least 3 corners	Області потрібно щонайменше 3 кути
+A report scheme needs a report	Схемі звіту потрібен звіт
 A room goes before or after another room	Приміщення переміщується лише перед іншим приміщенням або після нього
 A room needs at least four walls	Приміщенню потрібні щонайменше чотири стіни
 A round cutout has no turn and no corner radius	Круглий виріз не має повороту та радіуса кута
@@ -714,6 +715,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Евакуаційний шлях {}: {} lx у найтемнішій точці його середньої смуги в аварійному режимі, потрібно {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Евакуаційний шлях {}: {} m його лежать поза приміщеннями його рівня або в меблях і не розраховуються
 Estimated	Оцінено
+Every label this often (default: as the scheme says)	Кожна етикетка стільки разів (типово: як у схемі)
 Every page and all data of the project	Усі сторінки та всі дані проєкту
 Every page but the report pages; the report blocks stay to generate them again	Усі сторінки, крім сторінок звітів; блоки звітів залишаються, щоб згенерувати їх знову
 Excel workbook	Книга Excel
@@ -1102,6 +1104,7 @@ Kilowatt-hour	Кіловат-година
 Kitchen	Кухня
 L = {}	L = {}
 LED	Світлодіод
+Labeling file of a scheme (text or XML)	Файл маркування схеми (текст або XML)
 Labeling scheme (default: the scheme selected in the project)	Схема маркування (за замовчуванням: схема, вибрана в проєкті)
 Labeling scheme {} comes from standard {}, further down the list than {}	Схема маркування {} походить зі стандарту {}, нижче у списку, ніж {}
 Labeling schemes	Схеми маркування
@@ -2364,6 +2367,7 @@ The board has no outline on the layer Edge.Cuts	Плата не має конт�
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Ряд шаф у своєму приміщенні: Г-подібний план, внутрішня стіна, двері та вікно, ряд шаф на своєму місці, рейка з розеткою на стіні, настінний аварійний світильник і кабельний лоток під стелею.
 The cable of {} needs at least {} cores	Кабелю {} потрібно щонайменше {} жил
 The change would change what {} stands for in another element	Зміна змінила б значення {} в іншому елементі
+The character set {} does not have: {}	У наборі символів {} немає: {}
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Вибраної схеми перевірки більше немає в жодному стандарті проєкту, і вона не діє: виберіть іншу або відновіть її файл
 The codes set class by class for this project; a project template passes them on	Коди, задані за класами для цього проєкту; шаблон проєкту передає їх далі
 The comment does not end	Коментар не закрито
@@ -3064,6 +3068,7 @@ yellow	жовтий
 {} is used before it is defined	{} використовується до визначення
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} зберігає свою структуру: його головні функції знаходяться в різних рамках структури або областях ({})
 {} keeps its structure: {} exists already	{} зберігає свою структуру: {} вже існує
+{} labels written {} times each make too large a file	{} етикеток, записаних по {} разів, дають завеликий файл
 {} lies on the common edge of the regions {} and {}, which give it different values	{} лежить на спільній межі областей {} і {}, які задають йому різні значення
 {} lies outside page {}	{} знаходиться поза сторінкою {}
 {} lx with daylight, uniformity {}	{} lx із денним світлом, рівномірність {}

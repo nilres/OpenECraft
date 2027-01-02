@@ -61,6 +61,7 @@ A reflectance lies between 0 and 1	Uma refletância fica entre 0 e 1
 A region cannot belong to a model option	Uma região não pode pertencer a uma opção de modelo
 A region has at most {} corners	Uma região tem no máximo {} cantos
 A region needs at least 3 corners	Uma região precisa de pelo menos 3 cantos
+A report scheme needs a report	Um esquema de relatório precisa de um relatório
 A room goes before or after another room	Uma sala vai antes ou depois de outra sala
 A room needs at least four walls	Uma sala precisa de pelo menos quatro paredes
 A round cutout has no turn and no corner radius	Um recorte redondo não tem rotação nem raio do canto
@@ -716,6 +717,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Rota de fuga {}: {} lx no ponto mais escuro de sua faixa central em operação de emergência, são exigidos {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Rota de fuga {}: {} m dela ficam fora das salas de seu nível ou em mobília e não são calculados
 Estimated	Estimado
+Every label this often (default: as the scheme says)	Cada etiqueta tantas vezes (padrão: como no esquema)
 Every page and all data of the project	Todas as páginas e todos os dados do projeto
 Every page but the report pages; the report blocks stay to generate them again	Todas as páginas, exceto as páginas de relatório; os blocos de relatório permanecem para gerá-las novamente
 Excel workbook	Pasta de trabalho do Excel
@@ -1104,6 +1106,7 @@ Kilowatt-hour	Quilowatt-hora
 Kitchen	Cozinha
 L = {}	L = {}
 LED	LED
+Labeling file of a scheme (text or XML)	Arquivo de etiquetagem de um esquema (texto ou XML)
 Labeling scheme (default: the scheme selected in the project)	Esquema de etiquetagem (padrão: o esquema selecionado no projeto)
 Labeling scheme {} comes from standard {}, further down the list than {}	O esquema de etiquetagem {} vem da norma {}, mais abaixo na lista que {}
 Labeling schemes	Esquemas de etiquetagem
@@ -2372,6 +2375,7 @@ The change gives object {} on page {} a value that is not a finite number	A alte
 The change gives page {} a value that is not a finite number	A alteração dá à página {} um valor que não é um número finito
 The change gives {} a value that is not a finite number	A alteração dá a {} um valor que não é um número finito
 The change would change what {} stands for in another element	A alteração mudaria o que {} representa em outro elemento
+The character set {} does not have: {}	O conjunto de caracteres {} não tem: {}
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de verificação escolhido já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The codes set class by class for this project; a project template passes them on	Os códigos definidos classe a classe para este projeto; um modelo de projeto os transmite
 The comment does not end	O comentário não termina
@@ -3075,6 +3079,7 @@ yellow	amarelo
 {} is used before it is defined	{} é usado antes de ser definido
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} mantém sua estrutura: suas funções principais estão em caixas de estrutura ou regiões diferentes ({})
 {} keeps its structure: {} exists already	{} mantém sua estrutura: {} já existe
+{} labels written {} times each make too large a file	{} etiquetas escritas {} vezes cada geram um arquivo grande demais
 {} lies on the common edge of the regions {} and {}, which give it different values	{} está na borda comum das regiões {} e {}, que lhe dão valores diferentes
 {} lies outside page {}	{} está fora da página {}
 {} lx with daylight, uniformity {}	{} lx com luz do dia, uniformidade {}

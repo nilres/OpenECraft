@@ -1226,6 +1226,7 @@ Unknown parameter: {}	Tuntematon parametri: {}
 Unknown parameter: {} (known: {})	Tuntematon parametri: {} (tunnetut: {})
 Unknown part: {}	Tuntematon osa: {}
 Unknown property: {}	Tuntematon ominaisuus: {}
+Unknown report scheme: {}	Tuntematon raporttimalli: {}
 Unknown report step: {}	Tuntematon raporttivaihe: {}
 Unknown report: {}	Tuntematon raportti: {}
 Unknown representation type: {}	Tuntematon esitystyyppi: {}

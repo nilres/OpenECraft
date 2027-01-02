@@ -34,6 +34,7 @@
 0 = not limited	0 = onbeperkt
 0 = rated diversity factor of IEC 61439-1, table 101	0 = nominale gelijktijdigheidsfactor volgens IEC 61439-1, tabel 101
 0 = typical value of the rated power	0 = typische waarde voor het nominale vermogen
+0: all labels on one page	0: alle labels op één pagina
 0: by the size of the room	0: naar de grootte van de ruimte
 0: no wrapping	0: geen tekstterugloop
 0: that of the use	0: dat van het gebruik
@@ -1154,6 +1155,7 @@ Export symbol table (CSV)…	Symbooltabel exporteren (CSV)…
 Export the messages as CSV	De meldingen exporteren als CSV
 Export this workspace	Deze werkruimte exporteren
 Export workspaces…	Werkruimten exporteren…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	Exporteren › Labelbestand schrijft de labels volgens deze teksten; {…} staat voor een kolom of een waarde van het project
 Exported {}	{} geëxporteerd
 Exporting {}	{} exporteren
 Export…	Exporteren…
@@ -1224,6 +1226,7 @@ Fluid and process	Fluïdum en proces
 Follows its condition: use Apply conditions	Volgt de voorwaarde: gebruik Voorwaarden toepassen
 Font	Lettertype
 Foot	Aantrede begin
+Footer area	Voetgedeelte
 For	Voor
 For pages that choose none; before the plot frame's title block and the project default.	Voor pagina's die er geen kiezen; vóór het titelblok van het plotkader en de projectstandaard.
 For parts without Stock length; longer profiles have to be joined	Voor artikelen zonder Stock length; langere profielen moeten worden samengevoegd
@@ -1351,6 +1354,7 @@ Harness {} cannot be told from another one by its tag: rename it	Kabelboom {} is
 Harness {} has blanks around its tag: remove them	Kabelboom {} heeft spaties rond zijn tag: verwijder ze
 Head (CPU / coupler)	Kop (CPU / koppelaar)
 Header	Kop
+Header area	Kopgedeelte
 Header row	Koprij
 Heading {}	Kop {}
 Headings	Koppen
@@ -1413,6 +1417,7 @@ How far outside the outer walls	Hoe ver buiten de buitenmuren
 How far the blind is lowered from the upper edge of the window	Hoe ver de zonwering is neergelaten vanaf de bovenkant van het raam
 How far the enclosure door opens in the 3D view of the panel layout	Hoe ver de kastdeur opengaat in de 3D-weergave van de kastindeling
 How fast the time of the simulation runs: slower to watch relays and timers	Hoe snel de tijd van de simulatie loopt: langzamer om relais en tijdrelais te volgen
+How often every label is written	Hoe vaak elk label wordt geschreven
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Hoe het blad opent: scharnieren aan de linker- of rechterrand (gezien vanuit de ruimte), de ruimte in of uit, of schuivend langs de wand
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Hoe de draad aan dit uiteinde wordt afgewerkt; standaard zoals gekozen voor het aansluitpunt of zijn apparaat, anders zoals de layout adereindhulzen instelt
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Hoe dik de buitenwanden van de ruimte zijn: de openingen van de ramen zijn even diep en verbergen een deel van de hemel
@@ -1590,6 +1595,8 @@ KiCad netlist	KiCad-netlijst
 LM Studio (on this computer)	LM Studio (op deze computer)
 Label (grey)	Label (grijs)
 Label field	Labelveld
+Labeling file	Labelbestand
+Labels side by side	Labels naast elkaar
 Ladder rungs	Ladderrungen
 Landscape	Liggend
 Large dot	Grote punt
@@ -2657,6 +2664,7 @@ Repair project folder	Projectmap repareren
 Repair {} findings	{} bevindingen herstellen
 Repairing the project folder	Projectmap wordt gerepareerd
 Repeat	Herhalen
+Repetitions	Herhalingen
 Replace	Vervangen
 Replace all	Alles vervangen
 Replace part…	Artikel vervangen…

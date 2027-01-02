@@ -606,6 +606,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Точки разрыва ссылаются на: all (по умолчанию), star, pairs или chain
 Invalid answer of the plugin: {}	Недопустимый ответ плагина: {}
 Invalid form: {}	Недопустимая форма: {}
+Invalid labeling file: {}	Недопустимый файл маркировки: {}
 Invalid page numbering: {}	Недопустимая нумерация страниц: {}
 Invalid region type: {}	Недопустимый тип области: {}
 Invalid report definition: {}	Недопустимое определение отчёта: {}
@@ -663,6 +664,7 @@ Kind: machining, punching or busbar	Тип: machining, punching или busbar
 Known length of the cable in m (taken instead of the 3D route)	Известная длина кабеля в m (берётся вместо 3D-трассы)
 Label shown when the value is asked for	Надпись, показываемая при запросе значения
 Label shown with the value	Надпись, показываемая вместе со значением
+Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)	Файл этикеток (только указанные настройки): report и report_scheme (его строки как этикетки; пусто: маркировки), header, label и footer (тексты с заполнителями, например {Text}, {project}, {labels}, {file.page}), across (этикетки рядом), between, rows_per_page, repeat, format (text или xml), encoding (utf8, utf16 или windows1252)
 Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	Лестница: сколько ступеней нумерует текст от своей позиции вниз (от 1 до 999), {rung} в тексте — номер; перекрёстные ссылки указывают символы справа от него по ступени; 0: обычный текст
 Landscape (true) or portrait (false)	Альбомная (true) или книжная (false)
 Language of the project texts and reports (a project language, default the source language)	Язык текстов проекта и отчётов (язык проекта, по умолчанию исходный язык)
@@ -1773,7 +1775,6 @@ Unknown potential kind: {}	Неизвестный вид потенциала: {
 Unknown preset: {}	Неизвестный шаблон: {}
 Unknown program format {}	Неизвестный формат программы {}
 Unknown prompt: {}	Неизвестный промпт: {}
-Unknown report scheme: {}	Неизвестная схема отчёта: {}
 Unknown rule {}: none, smaller or bigger	Неизвестное правило {}: none, smaller или bigger
 Unknown segment kind: {}	Неизвестный вид участка: {}
 Unknown separator: {}	Неизвестный разделитель: {}

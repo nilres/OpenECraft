@@ -57,6 +57,7 @@ A reflectance lies between 0 and 1	반사율은 0~1 사이입니다
 A region cannot belong to a model option	영역은 모델 옵션에 속할 수 없습니다
 A region has at most {} corners	영역의 꼭짓점은 최대 {}개입니다
 A region needs at least 3 corners	영역에는 최소 3개의 꼭짓점이 필요합니다
+A report scheme needs a report	보고서 구성표에는 보고서가 필요합니다
 A room goes before or after another room	방은 다른 방의 앞이나 뒤로만 이동할 수 있습니다
 A room needs at least four walls	방에는 벽이 4개 이상 필요합니다
 A round cutout has no turn and no corner radius	원형 컷아웃에는 회전과 모서리 반경이 없습니다
@@ -682,6 +683,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	피난 경로 {}: 비상 운전 시 중간 띠의 가장 어두운 점 {} lx, {} lx 요구
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	피난 경로 {}: {} m가 레벨의 방 밖이나 가구 안에 있어 계산되지 않습니다
 Estimated	추정
+Every label this often (default: as the scheme says)	각 라벨의 횟수(기본값: 구성표에 따름)
 Every page and all data of the project	프로젝트의 모든 페이지와 모든 데이터
 Every page but the report pages; the report blocks stay to generate them again	보고서 페이지를 제외한 모든 페이지. 보고서 블록은 다시 생성할 수 있도록 유지됩니다
 Excel workbook	Excel 통합 문서
@@ -1037,6 +1039,7 @@ Keywords	키워드
 Kitchen	주방
 L = {}	L = {}
 LED	LED
+Labeling file of a scheme (text or XML)	구성표의 라벨 파일(텍스트 또는 XML)
 Labeling scheme (default: the scheme selected in the project)	라벨링 스키마(기본값: 프로젝트에서 선택한 스키마)
 Labeling scheme {} comes from standard {}, further down the list than {}	라벨링 스키마 {}은(는) 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 Labeling schemes	라벨 구성표
@@ -2263,6 +2266,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	조립품 제조업�
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	방 안의 외함 열: L자형 평면도, 내벽, 문과 창문, 제자리에 놓인 외함 열, 벽의 콘센트가 있는 레일, 벽에 설치된 비상등 및 천장 아래의 케이블 트레이.
 The cable of {} needs at least {} cores	{}의 케이블에는 최소 {}개의 심선이 필요합니다
 The change would change what {} stands for in another element	이 변경은 다른 요소에서 {}의 의미를 바꿉니다
+The character set {} does not have: {}	문자 집합 {}에 없음: {}
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	선택한 검사 구성표가 더 이상 프로젝트의 어느 표준에도 없어 적용되지 않습니다. 다른 것을 선택하거나 파일을 복원하십시오
 The codes set class by class for this project; a project template passes them on	이 프로젝트에서 클래스별로 설정한 코드. 프로젝트 템플릿이 이를 전달합니다
 The comment does not end	주석이 끝나지 않았습니다
@@ -2931,6 +2935,7 @@ yellow	노랑
 {} is used before it is defined	{}이(가) 정의되기 전에 사용됩니다
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{}의 구조가 유지됩니다: 주 기능이 서로 다른 구조 박스 또는 영역에 있습니다({})
 {} keeps its structure: {} exists already	{}의 구조가 유지됩니다: {}이(가) 이미 있습니다
+{} labels written {} times each make too large a file	레이블 {}개를 각각 {}번 쓰면 파일이 너무 커집니다
 {} lies on the common edge of the regions {} and {}, which give it different values	{}이(가) 영역 {}과(와) {}의 공통 가장자리에 있으며, 두 영역이 서로 다른 값을 줍니다
 {} lies outside page {}	{}이(가) 페이지 {} 밖에 있습니다
 {} lx with daylight, uniformity {}	주광 포함 {} lx, 균제도 {}

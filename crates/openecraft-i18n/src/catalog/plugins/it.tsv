@@ -607,6 +607,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	I punti di interruzione rimandano a: all (predefinito), star, pairs o chain
 Invalid answer of the plugin: {}	Risposta del plugin non valida: {}
 Invalid form: {}	Modulo non valido: {}
+Invalid labeling file: {}	File di etichettatura non valido: {}
 Invalid page numbering: {}	Numerazione delle pagine non valida: {}
 Invalid region type: {}	Tipo di regione non valido: {}
 Invalid report definition: {}	Definizione di report non valida: {}
@@ -664,6 +665,7 @@ Kind: machining, punching or busbar	Tipo: machining, punching o busbar
 Known length of the cable in m (taken instead of the 3D route)	Lunghezza nota del cavo in m (usata al posto del percorso 3D)
 Label shown when the value is asked for	Etichetta mostrata quando viene richiesto il valore
 Label shown with the value	Etichetta mostrata con il valore
+Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)	File di etichettatura (solo le impostazioni indicate): report e report_scheme (le sue righe come etichette; vuoto: le siglature), header, label e footer (testi con segnaposto come {Text}, {project}, {labels}, {file.page}), across (etichette affiancate), between, rows_per_page, repeat, format (text o xml), encoding (utf8, utf16 o windows1252)
 Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	Scala: quanti pioli numera il testo dalla sua posizione verso il basso (da 1 a 999), {rung} nel testo è il numero; i riferimenti incrociati indicano con il piolo i simboli alla sua destra; 0: un testo normale
 Landscape (true) or portrait (false)	Orizzontale (true) o verticale (false)
 Language of the project texts and reports (a project language, default the source language)	Lingua dei testi del progetto e dei report (una lingua del progetto, predefinita la lingua di origine)
@@ -1774,7 +1776,6 @@ Unknown potential kind: {}	Tipo di potenziale sconosciuto: {}
 Unknown preset: {}	Preimpostazione sconosciuta: {}
 Unknown program format {}	Formato di programma sconosciuto {}
 Unknown prompt: {}	Prompt sconosciuto: {}
-Unknown report scheme: {}	Schema di report sconosciuto: {}
 Unknown rule {}: none, smaller or bigger	Regola sconosciuta {}: none, smaller o bigger
 Unknown segment kind: {}	Tipo di tratto sconosciuto: {}
 Unknown separator: {}	Separatore sconosciuto: {}

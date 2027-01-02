@@ -148,6 +148,7 @@ A region cannot belong to a model option	Alue ei voi kuulua malliasetukseen
 A region has at most {} corners	Alueella on enintään {} kulmaa
 A region needs at least 3 corners	Alue tarvitsee vähintään 3 kulmaa
 A released revision is changed or deleted by a person only: in the Revisions pane of the editor	Julkaistua revisiota voi muuttaa tai sen voi poistaa vain ihminen: editorin Revisiot-paneelissa
+A report scheme needs a report	Raporttikaavio tarvitsee raportin
 A revision or checkpoint {} exists already	Revisio tai tarkistuspiste {} on jo olemassa
 A room goes before or after another room	Tila siirtyy toisen tilan eteen tai taakse
 A room needs at least four walls	Tilassa on oltava vähintään neljä seinää
@@ -1052,6 +1053,7 @@ Escape route {}: {} lx at the darkest point of its middle band in emergency oper
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Poistumisreitti {}: {} m siitä on kerroksensa tilojen ulkopuolella tai kalusteissa, eikä sitä lasketa
 Estimated	Arvioitu
 Every KNX device needs an individual address of its own (area.line.device), and every line a KNX power supply that gives at least the bus current its devices draw (10 mA where the part data states none). A line segment takes 64 devices. Fix: set the bus address of the device (the command number_knx_addresses numbers a line), add a power supply or a line repeater.	Jokaisella KNX-laitteella on oltava oma yksilöllinen osoite (alue.linja.laite) ja jokaisella linjalla KNX-teholähde, joka tuottaa vähintään sen laitteiden kuluttaman väylävirran (10 mA, jos osatiedoissa ei ole ilmoitettu arvoa). Linjasegmenttiin mahtuu 64 laitetta. Korjaus: aseta laitteen väyläosoite (komento number_knx_addresses numeroi linjan), lisää teholähde tai linjavahvistin.
+Every label this often (default: as the scheme says)	Jokainen etiketti näin monta kertaa (oletus: kaavion mukaan)
 Every page and all data of the project	Projektin kaikki sivut ja kaikki tiedot
 Every page but the report pages; the report blocks stay to generate them again	Kaikki sivut paitsi raporttisivut; raporttilohkot säilyvät, jotta ne voidaan luoda uudelleen
 Excel workbook	Excel-työkirja
@@ -1563,6 +1565,7 @@ Kitchen	Keittiö
 L = {}	L = {}
 L = {} mm	L = {} mm
 LED	LED
+Labeling file of a scheme (text or XML)	Kaavion merkintätiedosto (teksti tai XML)
 Labeling scheme (default: the scheme selected in the project)	Merkintäskeema (oletus: projektissa valittu skeema)
 Labeling scheme {} comes from standard {}, further down the list than {}	Merkintäskeema {} tulee standardista {}, listassa alempana kuin {}
 Labeling schemes	Merkintäkaaviot
@@ -3345,6 +3348,7 @@ The change gives page {} a value that is not a number	Muutos antaa sivulle {} ar
 The change gives {} a value that is not a finite number	Muutos antaa kohteelle {} arvon, joka ei ole äärellinen luku
 The change would change what {} stands for in another element	Muutos muuttaisi sitä, mitä {} tarkoittaa toisessa elementissä
 The channels of a module that has all of them on one symbol; a free channel keeps its row	Moduulin kanavat, kun ne kaikki ovat yhdellä symbolilla; vapaa kanava säilyttää rivinsä
+The character set {} does not have: {}	Merkistöstä {} puuttuu: {}
 The characters of a counter can only be letters and digits, each once	Laskurin merkkeinä voi olla vain kirjaimia ja numeroita, kutakin kerran
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Valittua tarkistuskaaviota ei ole enää missään projektin standardissa, eikä se ole voimassa: valitse toinen tai palauta sen tiedosto
 The check scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tarkistusmalli {} tulee standardista {}: muuttaaksesi projektin omaa mallia poista se standardista tai poista standardi luettelosta
@@ -4663,6 +4667,7 @@ yellow	keltainen
 {} keeps values in function definitions that its definition no longer allows ({} in all)	{} säilyttää toimintomäärityksissä arvoja, joita sen määritys ei enää salli (yhteensä {})
 {} keeps values on single objects that its definition no longer allows ({} in all)	{} säilyttää yksittäisissä objekteissa arvoja, joita sen määritys ei enää salli (yhteensä {})
 {} kinds of records or drawings on the schematic pages could not be read (missing drawings, unknown records)	{} tietue- tai piirustuslajia piirikaaviosivuilla ei voitu lukea (puuttuvia piirustuksia, tuntemattomia tietueita)
+{} labels written {} times each make too large a file	{} tarraa, kukin {} kertaa kirjoitettuna, tekee liian suuren tiedoston
 {} leaves too little room at {} mm in {}.	{} jättää liian vähän tilaa kohdassa {} mm kohteessa {}.
 {} library items were changed on both sides without a history: their dates are those of their files	{} kirjastokohdetta muuttui molemmilla puolilla ilman historiaa: niiden päivämäärät otetaan niiden tiedostoista
 {} library items were changed outside the history (by an older version, a merge or by hand); their next change links them again	{} kirjastokohdetta muuttui historian ulkopuolella (vanhemman version, yhdistämisen tai käsin muokkauksen vuoksi); seuraava muutos linkittää ne jälleen

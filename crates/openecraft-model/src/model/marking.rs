@@ -64,6 +64,114 @@ pub struct Scheme {
     /// Markers exported; empty = all.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub categories: Vec<Category>,
+    /// The labeling file it writes instead of the table of its columns.
+    #[serde(skip_serializing_if = "LabelFile::is_default")]
+    pub file: Box<LabelFile>,
+}
+
+/// A labeling file: labels written by a text with placeholders between a header and a footer. The placeholders of the
+/// label are the columns of the markers or of the report by their names (`{Text}`, `{Device tag}`), those of all three
+/// the ones of title blocks (`{project}`, `{date}`), `{labels}` (their number), `{file.page}` and `{file.pages}`.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LabelFile {
+    /// The report whose rows are the labels; empty: the markers.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub report: String,
+    /// Report scheme that filters and sorts its rows; empty: all as the report has them.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub report_scheme: String,
+    /// Text before the labels of every page of the file.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub header: String,
+    /// Text of one label; empty: the values of its columns with the separator of the scheme (in XML an element each).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub label: String,
+    /// Text after the labels of every page of the file.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub footer: String,
+    /// Labels side by side; 0 and 1: one below the other.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub across: u32,
+    /// Text between labels side by side; empty: a tab.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub between: String,
+    /// Rows of labels per page of the file, each page with header and footer; 0: one page.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub rows_per_page: u32,
+    /// Every label is written this often; 0 and 1: once.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub repeat: u32,
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub format: FileFormat,
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub encoding: Encoding,
+}
+
+impl LabelFile {
+    pub fn is_default(&self) -> bool {
+        *self == LabelFile::default()
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum FileFormat {
+    #[default]
+    Text,
+    /// The values are escaped for XML; without texts of its own the file is `labels` with a `label` each.
+    Xml,
+}
+
+/// The character set of a labeling file.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Encoding {
+    /// With a byte order mark when the scheme has one.
+    #[default]
+    Utf8,
+    /// Little endian with a byte order mark ("Unicode" of older programs).
+    Utf16,
+    /// Western European, one byte per character.
+    Windows1252,
+}
+
+impl FileFormat {
+    pub const ALL: [FileFormat; 2] = [FileFormat::Text, FileFormat::Xml];
+
+    pub fn code(self) -> &'static str {
+        match self {
+            FileFormat::Text => "text",
+            FileFormat::Xml => "xml",
+        }
+    }
+
+    pub fn title(self) -> &'static str {
+        match self {
+            FileFormat::Text => tr("Text"),
+            FileFormat::Xml => "XML",
+        }
+    }
+}
+
+impl Encoding {
+    pub const ALL: [Encoding; 3] = [Encoding::Utf8, Encoding::Utf16, Encoding::Windows1252];
+
+    pub fn code(self) -> &'static str {
+        match self {
+            Encoding::Utf8 => "utf8",
+            Encoding::Utf16 => "utf16",
+            Encoding::Windows1252 => "windows1252",
+        }
+    }
+
+    pub fn title(self) -> &'static str {
+        match self {
+            Encoding::Utf8 => "UTF-8",
+            Encoding::Utf16 => "UTF-16",
+            Encoding::Windows1252 => "Windows-1252",
+        }
+    }
 }
 
 impl Default for Scheme {
@@ -76,6 +184,7 @@ impl Default for Scheme {
             bom: true,
             one_row_per_label: false,
             categories: Vec::new(),
+            file: Box::default(),
         }
     }
 }

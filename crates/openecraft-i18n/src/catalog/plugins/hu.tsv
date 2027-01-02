@@ -606,6 +606,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	A megszakítási pontok hivatkozása: all (alapértelmezett), star, pairs vagy chain
 Invalid answer of the plugin: {}	Érvénytelen bővítményválasz: {}
 Invalid form: {}	Érvénytelen űrlap: {}
+Invalid labeling file: {}	Érvénytelen feliratfájl: {}
 Invalid page numbering: {}	Érvénytelen oldalszámozás: {}
 Invalid region type: {}	Érvénytelen tartománytípus: {}
 Invalid report definition: {}	Érvénytelen jelentésdefiníció: {}
@@ -663,6 +664,7 @@ Kind: machining, punching or busbar	Típus: machining, punching vagy busbar
 Known length of the cable in m (taken instead of the 3D route)	A kábel ismert hossza m-ben (a 3D nyomvonal helyett ezt használja)
 Label shown when the value is asked for	A felirat, amely az érték lekérdezésekor jelenik meg
 Label shown with the value	Az értékkel együtt megjelenő felirat
+Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)	Címkefájl (csak a megadott beállítások): report és report_scheme (sorai címkeként; üres: a jelölők), header, label és footer (szövegek helyőrzőkkel, pl. {Text}, {project}, {labels}, {file.page}), across (címkék egymás mellett), between, rows_per_page, repeat, format (text vagy xml), encoding (utf8, utf16 vagy windows1252)
 Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	Létra: hány létrafokot számoz a szöveg a helyétől lefelé (1–999), a szövegben {rung} a szám; a kereszthivatkozások a tőle jobbra lévő szimbólumokat a létrafokkal nevezik meg; 0: közönséges szöveg
 Landscape (true) or portrait (false)	Fekvő (true) vagy álló (false)
 Language of the project texts and reports (a project language, default the source language)	A projektszövegek és kimutatások nyelve (egy projektnyelv, alapértelmezés: a forrásnyelv)
@@ -1773,7 +1775,6 @@ Unknown potential kind: {}	Ismeretlen potenciálfajta: {}
 Unknown preset: {}	Ismeretlen előbeállítás: {}
 Unknown program format {}	Ismeretlen programformátum: {}
 Unknown prompt: {}	Ismeretlen prompt: {}
-Unknown report scheme: {}	Ismeretlen kimutatásséma: {}
 Unknown rule {}: none, smaller or bigger	Ismeretlen szabály: {}; none, smaller vagy bigger
 Unknown segment kind: {}	Ismeretlen szakasztípus: {}
 Unknown separator: {}	Ismeretlen elválasztó: {}

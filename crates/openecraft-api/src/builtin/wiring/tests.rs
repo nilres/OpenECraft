@@ -152,6 +152,14 @@ fn labeling_schemes_are_listed_added_selected_and_removed() {
     assert_eq!(shop["separator"], "tab");
     assert!(run(&mut s, "set_marking_scheme", json!({ "name": "Bad", "columns": "Colour" })).is_err());
     assert!(run(&mut s, "set_marking_scheme", json!({ "name": "Bad", "categories": "plug" })).is_err());
+    // The labeling file: only the given settings change.
+    run(&mut s, "set_marking_scheme", json!({ "name": "Shop", "file": { "label": "{Text}", "across": 2 } })).unwrap();
+    let out = run(&mut s, "set_marking_scheme", json!({ "name": "Shop", "file": { "format": "xml", "encoding": "utf16" } })).unwrap();
+    let shop = out["schemes"].as_array().unwrap().iter().find(|x| x["name"] == "Shop").unwrap().clone();
+    assert_eq!(shop["file"], json!({ "label": "{Text}", "across": 2, "format": "xml", "encoding": "utf16" }));
+    for (file, error) in [(json!({ "colour": 1 }), "colour"), (json!({ "format": "pdf" }), "Invalid labeling file"), (json!({ "report_scheme": "A" }), "needs a report")] {
+        assert!(run(&mut s, "set_marking_scheme", json!({ "name": "Shop", "file": file })).unwrap_err().contains(error));
+    }
     let out = run(&mut s, "set_marking_scheme", json!({ "name": "Shop", "remove": true })).unwrap();
     assert_eq!(out["selected"], "Standard");
     assert!(run(&mut s, "set_marking_scheme", json!({ "name": "Shop", "remove": true })).is_err());

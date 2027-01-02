@@ -34,6 +34,7 @@
 0 = not limited	0 = без обмеження
 0 = rated diversity factor of IEC 61439-1, table 101	0 = номінальний коефіцієнт одночасності за IEC 61439-1, таблиця 101
 0 = typical value of the rated power	0 = типове значення для номінальної потужності
+0: all labels on one page	0: усі етикетки на одній сторінці
 0: by the size of the room	0: за розміром приміщення
 0: no wrapping	0: без перенесення
 0: that of the use	0: значення призначення
@@ -1153,6 +1154,7 @@ Export symbol table (CSV)…	Експортувати таблицю симво�
 Export the messages as CSV	Експортувати повідомлення як CSV
 Export this workspace	Експортувати цей робочий простір
 Export workspaces…	Експорт робочих просторів…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	Експорт › Файл маркування записує етикетки за цими текстами; {…} означає стовпець або значення проєкту
 Exported {}	Експортовано {}
 Exporting {}	Експорт {}
 Export…	Експортувати…
@@ -1223,6 +1225,7 @@ Fluid and process	Гідро-, пневмотехніка та технолог�
 Follows its condition: use Apply conditions	Залежить від умови: скористайтеся командою «Застосувати умови»
 Font	Шрифт
 Foot	Початок
+Footer area	Область нижнього колонтитула
 For	Для
 For pages that choose none; before the plot frame's title block and the project default.	Для сторінок, які не вибирають власний; раніше напису рамки креслення й типового напису проєкту.
 For parts without Stock length; longer profiles have to be joined	Для виробів без Stock length; довші профілі потрібно стикувати
@@ -1350,6 +1353,7 @@ Harness {} cannot be told from another one by its tag: rename it	Джгут {} �
 Harness {} has blanks around its tag: remove them	Навколо позначення джгута {} є пробіли: видаліть їх
 Head (CPU / coupler)	Головний модуль (CPU / з’єднувач)
 Header	Заголовок
+Header area	Область заголовка
 Header row	Рядок заголовка
 Heading {}	Заголовок {}
 Headings	Заголовки
@@ -1412,6 +1416,7 @@ How far outside the outer walls	Наскільки зовні зовнішніх
 How far the blind is lowered from the upper edge of the window	Наскільки сонцезахист опущений від верхнього краю вікна
 How far the enclosure door opens in the 3D view of the panel layout	Наскільки відчиняються двері шафи у 3D-вигляді компонування шафи
 How fast the time of the simulation runs: slower to watch relays and timers	Швидкість плину часу симуляції: повільніше, щоб спостерігати за реле та реле часу
+How often every label is written	Скільки разів записується кожна етикетка
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Як відчиняється стулка: петлі біля лівого чи правого краю (вигляд зсередини приміщення), всередину чи назовні приміщення, або зсувається вздовж стіни
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Як провід оконцьовано на цьому кінці; за замовчуванням як вибрано для точки підключення або її пристрою, інакше за налаштуванням наконечників компонування
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Яка товщина зовнішніх стін приміщення: отвори його вікон мають таку глибину та закривають частину неба
@@ -1589,6 +1594,8 @@ KiCad netlist	Список з’єднань KiCad
 LM Studio (on this computer)	LM Studio (на цьому комп'ютері)
 Label (grey)	Мітка (сіра)
 Label field	Поле мітки
+Labeling file	Файл маркування
+Labels side by side	Етикетки в ряд
 Ladder rungs	Щаблі драбинної схеми
 Landscape	Альбомна
 Large dot	Велика крапка
@@ -2656,6 +2663,7 @@ Repair project folder	Виправити папку проєкту
 Repair {} findings	Виправити результати ({})
 Repairing the project folder	Виправлення папки проєкту
 Repeat	Повторити
+Repetitions	Повторення
 Replace	Замінити
 Replace all	Замінити все
 Replace part…	Замінити виріб…

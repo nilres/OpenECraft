@@ -608,6 +608,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Punkty przerwania odsyłają do: all (domyślnie), star, pairs lub chain
 Invalid answer of the plugin: {}	Nieprawidłowa odpowiedź wtyczki: {}
 Invalid form: {}	Nieprawidłowy formularz: {}
+Invalid labeling file: {}	Nieprawidłowy plik oznaczeń: {}
 Invalid page numbering: {}	Nieprawidłowa numeracja stron: {}
 Invalid region type: {}	Nieprawidłowy typ obszaru: {}
 Invalid report definition: {}	Nieprawidłowa definicja raportu: {}
@@ -665,6 +666,7 @@ Kind: machining, punching or busbar	Rodzaj: machining, punching lub busbar
 Known length of the cable in m (taken instead of the 3D route)	Znana długość kabla w m (używana zamiast trasy 3D)
 Label shown when the value is asked for	Etykieta wyświetlana przy pytaniu o wartość
 Label shown with the value	Etykieta wyświetlana z wartością
+Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)	Plik etykiet (tylko podane ustawienia): report i report_scheme (jego wiersze jako etykiety; puste: oznaczniki), header, label i footer (teksty z symbolami zastępczymi, np. {Text}, {project}, {labels}, {file.page}), across (etykiety obok siebie), between, rows_per_page, repeat, format (text lub xml), encoding (utf8, utf16 lub windows1252)
 Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	Drabinka: ile szczebli tekst numeruje od swojej pozycji w dół (od 1 do 999), {rung} w tekście to numer; odsyłacze nazywają symbole na prawo od niego szczeblem; 0: zwykły tekst
 Landscape (true) or portrait (false)	Poziomo (true) lub pionowo (false)
 Language of the project texts and reports (a project language, default the source language)	Język tekstów projektu i raportów (język projektu, domyślnie język źródłowy)
@@ -1777,7 +1779,6 @@ Unknown potential kind: {}	Nieznany rodzaj potencjału: {}
 Unknown preset: {}	Nieznane ustawienie wstępne: {}
 Unknown program format {}	Nieznany format programu {}
 Unknown prompt: {}	Nieznany prompt: {}
-Unknown report scheme: {}	Nieznany wzorzec raportu: {}
 Unknown rule {}: none, smaller or bigger	Nieznana reguła {}: none, smaller lub bigger
 Unknown segment kind: {}	Nieznany rodzaj odcinka: {}
 Unknown separator: {}	Nieznany separator: {}

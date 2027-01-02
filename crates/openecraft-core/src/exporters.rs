@@ -25,6 +25,7 @@ const HARNESS: Param = param("harness", Kind::Str, tr_const!("Harness tag, e.g. 
 const SYSTEM: Param = optional("system", Kind::Str, tr_const!("System whose IDs the file gets, e.g. erp (default: openecraft, the IDs of this project, to import the file again after it was edited elsewhere)"));
 pub const HARNESSES: Param = optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: all harnesses)"));
 const SCHEME: Param = optional("scheme", Kind::Str, tr_const!("Labeling scheme (default: the scheme selected in the project)"));
+const REPEAT: Param = optional("repeat", Kind::Int, tr_const!("Every label this often (default: as the scheme says)"));
 const PLUGS: Param = optional("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10 (default: all plugs)"));
 const HANDOVER_ROOM: Param = optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room"));
 pub const REVISION_STYLE: Param = optional("style", Kind::Str, tr_const!("Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)"));
@@ -192,6 +193,11 @@ pub fn builtin() -> Vec<Exporter> {
     .exporter_with("marking_xlsx", tr_const!("Marking (Excel)"), "xlsx", true, vec![SCHEME], |prj, an, a| {
         let scheme = marking_scheme(prj, a)?;
         Ok(Export::Binary(crate::marking::xlsx(&crate::marking::markers(prj, &an.index, &an.connections), &scheme)))
+    })
+    .exporter_with("labeling", tr_const!("Labeling file of a scheme (text or XML)"), "txt", true, vec![SCHEME, REPEAT], |prj, an, a| {
+        let scheme = marking_scheme(prj, a)?;
+        let repeat = a.value("repeat").and_then(serde_json::Value::as_i64).map(|n| u32::try_from(n).map_err(|_| tr_fmt!("Parameter {} has the wrong type", "repeat"))).transpose()?;
+        Ok(Export::Binary(crate::marking::encode(&crate::marking::label_file(prj, an, &scheme, repeat)?, &scheme)?))
     })
     .exporter_with("device_list", tr_const!("Device list (CSV): tag, ID, description, part"), "csv", false, vec![SYSTEM], text(|prj, _, a| Ok(crate::interchange::device_list_csv(prj, a.str("system").unwrap_or_default()))))
     .exporter_with("dictionary", tr_const!("Translation dictionary (CSV)"), "csv", false, vec![], text(|prj, _, _| Ok(crate::translation::to_csv(prj))))

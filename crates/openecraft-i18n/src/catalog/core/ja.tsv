@@ -57,6 +57,7 @@ A reflectance lies between 0 and 1	反射率は0～1です
 A region cannot belong to a model option	領域はモデル オプションに属することができません
 A region has at most {} corners	領域の角は最大 {} 個です
 A region needs at least 3 corners	領域には少なくとも 3 つの角が必要です
+A report scheme needs a report	レポートスキームにはレポートが必要です
 A room goes before or after another room	部屋は別の部屋の前か後ろにしか移動できません
 A room needs at least four walls	部屋には少なくとも4つの壁が必要です
 A round cutout has no turn and no corner radius	円形の切り欠きには回転と角の半径がありません
@@ -685,6 +686,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	避難経路 {}: 非常時、中央帯の最も暗い点で {} lx、求められる値は {} lx です
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	避難経路 {}: そのうち {} m はレベルの部屋の外か家具の中にあり、計算されません
 Estimated	推定
+Every label this often (default: as the scheme says)	各ラベルの回数 (既定: スキームに従う)
 Every page and all data of the project	プロジェクトのすべてのページとすべてのデータ
 Every page but the report pages; the report blocks stay to generate them again	レポートページ以外のすべてのページ。レポートブロックは再生成できるように残ります
 Excel workbook	Excel ブック
@@ -1051,6 +1053,7 @@ Kilowatt-hour	キロワット時
 Kitchen	キッチン
 L = {}	L = {}
 LED	LED
+Labeling file of a scheme (text or XML)	スキームのラベルファイル (テキストまたは XML)
 Labeling scheme (default: the scheme selected in the project)	ラベリングスキーム (既定: プロジェクトで選択されているスキーム)
 Labeling scheme {} comes from standard {}, further down the list than {}	ラベリングスキーム {} は規格 {} からのもので、リストで {} より下にあります
 Labeling schemes	ラベルスキーム
@@ -2282,6 +2285,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	アセンブリの製
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	部屋に設置した列盤：L 字形の平面図、内壁、扉とウィンドウ、所定の位置の列盤、壁のコンセント付きレール、壁付けの非常灯、天井下のケーブルラック。
 The cable of {} needs at least {} cores	{} のケーブルには少なくとも {} 本の心線が必要です
 The change would change what {} stands for in another element	この変更により、別の要素で {} が指すものが変わります
+The character set {} does not have: {}	文字セット {} にない文字: {}
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	選択されたチェックスキームはプロジェクトのどの規格にもなくなり、適用されません。別のものを選択するか、ファイルを復元してください
 The codes set class by class for this project; a project template passes them on	このプロジェクトでクラスごとに設定したコード。プロジェクトテンプレートが引き継ぎます
 The comment does not end	コメントが閉じられていません
@@ -2950,6 +2954,7 @@ yellow	黄
 {} is used before it is defined	{} は定義される前に使用されています
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} は構造を保持します: 主機能が異なる構造ボックスまたは領域にあります ({})
 {} keeps its structure: {} exists already	{} は構造を保持します: {} は既に存在します
+{} labels written {} times each make too large a file	{} 枚のラベルをそれぞれ {} 回書き込むと、ファイルが大きくなりすぎます
 {} lies on the common edge of the regions {} and {}, which give it different values	{} は領域 {} と {} の共通の辺上にあり、それらは異なる値を与えます
 {} lies outside page {}	{} はページ {} の外にあります
 {} lx with daylight, uniformity {}	昼光あり {} lx、均斉度 {}

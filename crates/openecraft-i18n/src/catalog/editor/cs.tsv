@@ -34,6 +34,7 @@
 0 = not limited	0 = neomezeno
 0 = rated diversity factor of IEC 61439-1, table 101	0 = jmenovitý součinitel soudobosti podle IEC 61439-1, tabulka 101
 0 = typical value of the rated power	0 = typická hodnota jmenovitého výkonu
+0: all labels on one page	0: všechny štítky na jedné stránce
 0: by the size of the room	0: podle velikosti místnosti
 0: no wrapping	0: bez zalomení
 0: that of the use	0: hodnota využití
@@ -1154,6 +1155,7 @@ Export symbol table (CSV)…	Exportovat tabulku symbolů (CSV)…
 Export the messages as CSV	Exportovat hlášení jako CSV
 Export this workspace	Exportovat tento pracovní prostor
 Export workspaces…	Exportovat pracovní prostory…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	Export › Soubor popisků zapíše štítky podle těchto textů; {…} zastupuje sloupec nebo hodnotu projektu
 Exported {}	Exportováno: {}
 Exporting {}	Export {}
 Export…	Exportovat…
@@ -1224,6 +1226,7 @@ Fluid and process	Tekutiny a procesní technika
 Follows its condition: use Apply conditions	Řídí se svou podmínkou: použijte Použít podmínky
 Font	Písmo
 Foot	Nástup
+Footer area	Oblast zápatí
 For	Pro
 For pages that choose none; before the plot frame's title block and the project default.	Pro stránky, které žádné nevybírají; před razítkem rámečku výkresu a výchozím razítkem projektu.
 For parts without Stock length; longer profiles have to be joined	Pro artikly bez Stock length; delší profily se musí nastavovat
@@ -1351,6 +1354,7 @@ Harness {} cannot be told from another one by its tag: rename it	Svazek {} nelze
 Harness {} has blanks around its tag: remove them	Svazek {} má kolem značky mezery: odstraňte je
 Head (CPU / coupler)	Hlavní modul (CPU / sběrnicový modul)
 Header	Záhlaví
+Header area	Oblast záhlaví
 Header row	Řádek záhlaví
 Heading {}	Nadpis {}
 Headings	Nadpisy
@@ -1413,6 +1417,7 @@ How far outside the outer walls	Jak daleko vně obvodových zdí
 How far the blind is lowered from the upper edge of the window	Jak daleko je stínění spuštěno od horní hrany okna
 How far the enclosure door opens in the 3D view of the panel layout	Jak daleko se otevírají dveře skříně ve 3D pohledu rozvržení rozvaděče
 How fast the time of the simulation runs: slower to watch relays and timers	Jak rychle běží čas simulace: pomaleji pro sledování relé a časových relé
+How often every label is written	Kolikrát se každý štítek zapíše
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Jak se otevírá křídlo: závěsy na levé nebo pravé hraně (při pohledu z místnosti), dovnitř nebo ven z místnosti, nebo posuvně podél stěny
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Jak je vodič na tomto konci zakončen; výchozí je volba pro připojovací bod nebo jeho zařízení, jinak podle nastavení dutinek v rozvržení
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Jak tlusté jsou vnější stěny místnosti: otvory jejích oken jsou stejně hluboké a zakrývají část oblohy
@@ -1590,6 +1595,8 @@ KiCad netlist	Seznam sítí KiCad
 LM Studio (on this computer)	LM Studio (na tomto počítači)
 Label (grey)	Popisek (šedý)
 Label field	Pole popisku
+Labeling file	Soubor popisků
+Labels side by side	Štítky vedle sebe
 Ladder rungs	Příčky žebříčku
 Landscape	Na šířku
 Large dot	Velká tečka
@@ -2657,6 +2664,7 @@ Repair project folder	Opravit složku projektu
 Repair {} findings	Opravit nálezy ({})
 Repairing the project folder	Oprava složky projektu
 Repeat	Opakovat
+Repetitions	Opakování
 Replace	Nahradit
 Replace all	Nahradit vše
 Replace part…	Nahradit artikl…

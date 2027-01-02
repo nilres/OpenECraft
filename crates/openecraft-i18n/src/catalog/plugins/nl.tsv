@@ -607,6 +607,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Onderbrekingspunten verwijzen naar: all (standaard), star, pairs of chain
 Invalid answer of the plugin: {}	Ongeldig antwoord van de plugin: {}
 Invalid form: {}	Ongeldig formulier: {}
+Invalid labeling file: {}	Ongeldig labelbestand: {}
 Invalid page numbering: {}	Ongeldige paginanummering: {}
 Invalid region type: {}	Ongeldig gebiedstype: {}
 Invalid report definition: {}	Ongeldige rapportdefinitie: {}
@@ -664,6 +665,7 @@ Kind: machining, punching or busbar	Type: machining, punching of busbar
 Known length of the cable in m (taken instead of the 3D route)	Bekende lengte van de kabel in m (gebruikt in plaats van de 3D-route)
 Label shown when the value is asked for	Label dat wordt getoond wanneer om de waarde wordt gevraagd
 Label shown with the value	Label dat bij de waarde wordt getoond
+Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)	Labelbestand (alleen de opgegeven instellingen): report en report_scheme (de rijen ervan als labels; leeg: de markeringen), header, label en footer (teksten met plaatsaanduidingen zoals {Text}, {project}, {labels}, {file.page}), across (labels naast elkaar), between, rows_per_page, repeat, format (text of xml), encoding (utf8, utf16 of windows1252)
 Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	Ladder: hoeveel rungen de tekst vanaf zijn positie naar beneden nummert (1 tot 999), {rung} in de tekst is het nummer; kruisverwijzingen noemen de symbolen rechts ervan naar de rung; 0: een gewone tekst
 Landscape (true) or portrait (false)	Liggend (true) of staand (false)
 Language of the project texts and reports (a project language, default the source language)	Taal van de projectteksten en rapporten (een projecttaal, standaard de brontaal)
@@ -1774,7 +1776,6 @@ Unknown potential kind: {}	Onbekend potentiaaltype: {}
 Unknown preset: {}	Onbekende voorinstelling: {}
 Unknown program format {}	Onbekende programma-indeling {}
 Unknown prompt: {}	Onbekende prompt: {}
-Unknown report scheme: {}	Onbekend rapportschema: {}
 Unknown rule {}: none, smaller or bigger	Onbekende regel {}: none, smaller of bigger
 Unknown segment kind: {}	Onbekende segmentsoort: {}
 Unknown separator: {}	Onbekend scheidingsteken: {}

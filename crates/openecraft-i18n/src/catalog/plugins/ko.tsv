@@ -601,6 +601,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	중단점의 참조 대상: all(기본값), star, pairs 또는 chain
 Invalid answer of the plugin: {}	플러그인의 응답이 잘못되었습니다: {}
 Invalid form: {}	잘못된 양식: {}
+Invalid labeling file: {}	잘못된 라벨 파일: {}
 Invalid page numbering: {}	잘못된 페이지 번호: {}
 Invalid region type: {}	잘못된 영역 유형: {}
 Invalid report definition: {}	잘못된 보고서 정의: {}
@@ -653,6 +654,7 @@ Kind: machining, punching or busbar	종류: machining, punching 또는 busbar
 Known length of the cable in m (taken instead of the 3D route)	케이블의 알려진 길이 m(3D 경로 대신 사용)
 Label shown when the value is asked for	값을 입력받을 때 표시되는 레이블
 Label shown with the value	값과 함께 표시되는 레이블
+Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)	레이블 파일(지정한 설정만): report 및 report_scheme(해당 행을 레이블로; 비어 있음: 마커), header, label 및 footer({Text}, {project}, {labels}, {file.page} 같은 자리 표시자가 있는 텍스트), across(나란히 놓는 레이블 수), between, rows_per_page, repeat, format(text 또는 xml), encoding(utf8, utf16 또는 windows1252)
 Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	래더: 텍스트가 그 위치에서 아래로 번호를 매기는 가로줄의 수(1 ~ 999), 텍스트의 {rung}이 번호입니다. 상호 참조는 오른쪽의 심볼을 가로줄로 나타냅니다. 0: 일반 텍스트
 Landscape (true) or portrait (false)	가로(true) 또는 세로(false)
 Language of the project texts and reports (a project language, default the source language)	프로젝트 텍스트 및 보고서의 언어(프로젝트 언어, 기본값은 원본 언어)
@@ -1748,7 +1750,6 @@ Unknown potential kind: {}	알 수 없는 전위 종류: {}
 Unknown preset: {}	알 수 없는 사전 설정: {}
 Unknown program format {}	알 수 없는 프로그램 형식 {}
 Unknown prompt: {}	알 수 없는 지시문: {}
-Unknown report scheme: {}	알 수 없는 보고서 스키마: {}
 Unknown rule {}: none, smaller or bigger	알 수 없는 규칙 {}: none, smaller 또는 bigger
 Unknown segment kind: {}	알 수 없는 구간 종류: {}
 Unknown separator: {}	알 수 없는 구분 기호: {}
