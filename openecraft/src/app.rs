@@ -397,7 +397,7 @@ pub struct App {
     singleline_ui: singleline_ui::SingleLineUi,
     languages_ui: languages_ui::LanguagesUi,
     machining_ui: machining_ui::MachiningUi,
-    tables_ui: tables_ui::TablesUi,
+    tables_ui: Box<tables_ui::TablesUi>,
     bill_ui: openecraft_panes::app::bill_ui::BillUi,
     monitored_ui: openecraft_panes::app::monitored_ui::MonitoredUi,
     config_ui: config_ui::ConfigUi,
