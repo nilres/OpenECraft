@@ -170,6 +170,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Skifter enheder med udfasede eller udgåede artikler til efterfølgerartiklerne (efterfølgerne skal være projektartikler)
 Changes name, description or structure of a page	Ændrer navn, beskrivelse eller struktur for en side
 Changes name, description, function, location or parent of a segment	Ændrer et segments navn, beskrivelse, funktion, placering eller overordnede segment
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	Ændringer af enkelte kopier: [{page, name, description, function, location, …, document}]; page er siden i kilden. Apparaterne på en side følger med dens struktur
 Changes position, face, fastening or anchors of a panel item	Ændrer position, flade, fastgørelse eller ankre for et layoutelement
 Changes project properties	Ændrer projektegenskaber
 Changes the device, connection and terminal tables	Ændrer tabellerne over enheder, forbindelser og klemmer
@@ -336,6 +337,7 @@ Device tag within the segment, e.g. -M1	Enhedsmærkning inden for segmentet, f.e
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Enhedsmærkning, f.eks. -K1; manglende strukturbetegnelser kommer fra siden eller en strukturboks i punktet (-K1 på en side med +MP er +MP-K1)
 Device tag: the accessories that can still be added to its parts	Enhedsbetegnelse: tilbehør, der stadig kan tilføjes dens artikler
 Device tags (text)	Enhedsmærkninger (tekst)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	Kopiernes apparatbetegnelser: {\"betegnelse i kilden\": \"kopiens betegnelse\"}, fuldstændige med deres struktur
 Device tags of the members in slot order, separated by commas or blanks	Medlemmernes enhedsmærkninger i pladsrækkefølge, adskilt af kommaer eller mellemrum
 Device {} already exists; with merge, {} joins it	Enheden {} findes allerede; med merge lægges {} sammen med den
 Device {} is not numbered: it is on a released page or not among the devices to number	Enheden {} nummereres ikke: den er på en frigivet side eller hører ikke til de enheder, der nummereres
@@ -367,6 +369,7 @@ Distance of two numbers (default 1)	Afstand mellem to numre (standard 1)
 Distribute vertically (default horizontally)	Fordel lodret (standard vandret)
 Distributes symbols, texts and graphics evenly between the first and the last one	Fordeler symboler, tekster og grafik jævnt mellem det første og det sidste
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Belastningernes samtidighedsfaktor (0: IEC 61439-1, tabel 101)
+Document kind (&) of all copies; empty: none; left out: it stays	Dokumenttype (&) for alle kopier; tom: ingen; udeladt: den bliver
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sidens dokumenttype (&), f.eks. EFS (koder: list_structure); tom: ingen
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Døre og vinduer: left_in (standard, hængsler til venstre set indefra, åbner ind i rummet), right_in, left_out, right_out, slide_left eller slide_right
 Draw a circuit	Tegn en kreds
@@ -1114,6 +1117,7 @@ Page template (list_page_templates) instead of kind	Sideskabelon (list_page_temp
 Page to move it to (default: its page)	Side, det skal flyttes til (standard: dets side)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Side {} kan ikke tage sidetypen {}: den bygger ikke på typen for sidens art ({})
 Page {} holds functions, which a graphic page type does not take: {}	Side {} indeholder funktioner, som en grafisk sidetype ikke tager: {}
+Page {} is not among the pages to copy	Side {} er ikke blandt de sider, der skal kopieres
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Sider, hvis nummer bruges i den nye struktur, får det næste ledige der; uden dette afvises flytningen (standard false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Sider med suffiks (3.a) forbliver undersider af den forrige side (standard true)
 Panel layout checks	Kontroller af tavlelayout
@@ -1386,7 +1390,7 @@ Sets how the terminals of a jumper are bridged	Angiver, hvordan klemmerne i en b
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Angiver hvordan ledningsender uden valgt afslutning afsluttes: med terminalrør eller afisolerede, og med dobbelte terminalrør hvor to ledere deler et tilslutningspunkt
 Sets or removes the position number of a part in the bill of materials and names the parts that have the same. As soon as one part has a number, the report shows no position for the parts without one	Sætter eller fjerner positionsnummeret for en artikel i styklisten og nævner de artikler, der har det samme. Så snart én artikel har et nummer, viser rapporten ingen position for artiklerne uden
 Sets property values of an object; an empty value removes it	Angiver egenskabsværdier for et objekt; en tom værdi fjerner den
-Sets the aspects the pages use	Angiver de aspekter, som siderne bruger
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	Angiver de aspekter, som siderne bruger, og hvilke af dem der kun beskriver en side. Afvises, hvis to sider derefter ville have samme fulde navn
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Angiver den kode, nye komponenter i en bogstavkodeklasse får (f.eks. relæ KF, kontaktor QA); skemaet bliver projektets eget, med udgangspunkt i koderne fra det tidligere valgte, og en projektskabelon giver det videre
 Sets the collision class of a panel item (empty: automatic)	Angiver kollisionsklassen for et layoutelement (tom: automatisk)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	Fastsætter grundens dagslys til belysningsberegningen: belysningsstyrken under åben, overskyet himmel, hvormed rummene beregnes med deres armaturer og dagslyset sammen, og den belysningsstyrke udenfor, som halvdelen af et års dagslystimer når på stedet. Med den anden kræver et rum, hvis anvendelse kræver dagslys, den dagslysfaktor, der giver 300 lx ved den; giver begge værdier og denne dagslysfaktor
@@ -1598,7 +1602,7 @@ The counters this computer kept for the project, by client number	Tællerne, som
 The counting step must be at least 1	Tællesteget skal være mindst 1
 The cross references (default: shown)	Krydsreferencerne (standard: vist)
 The cycle time has to be between 1 and 10000 ms	Cyklustiden skal være mellem 1 og 10000 ms
-The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definitionen som JSON med navn (snake_case) og titel: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced), filter, levels (by: structure, type, page_tree, section, panel_layout eller {\"format\": \"…\"}), leaf (et objekts titel som format), sorts (format, descending), columns (header, format, width) og inputs (name, label, of: de formater, der søges i)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definitionen som JSON med navn (snake_case) og titel: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout eller {\"format\": \"…\"}), leaf (et objekts titel som format), sorts (format, descending), columns (header, format, width) og inputs (name, label, of: de formater, der søges i)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definitionen som JSON med dens navn (snake_case) og titel: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load eller assembly), filter, each, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (et trin fra list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definitionen som JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load eller assembly), filter, each, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Enhederne passer ikke på skinnen {}
@@ -1622,6 +1626,7 @@ The library items of the project with their IDs and content hashes	Projektets bi
 The line of a crossing is vertical or horizontal, not {}	En krydsnings linje er vertical eller horizontal, ikke {}
 The linked file, relative to the project folder or absolute	Den tilknyttede fil, relativ til projektmappen eller absolut
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Armaturerne på rummets loft bliver og lyser sammen med feltet; uden: feltet træder i deres sted
+The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	Maskinen laver dets huller og udskæringer (false: de udelades af boremønsteret og programmerne)
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Makroen eller et makrobibliotek med den (JSON); nødvendig for en makro uden parametre, som projektet ikke beholder
 The message text, kept for the list of accepted messages	Meddelelsesteksten, der gemmes til listen over accepterede meddelelser
 The name must not be empty	Navnet må ikke være tomt
@@ -1633,6 +1638,7 @@ The number of cores must be from 1 to 60	Antallet af ledere skal være fra 1 til
 The number of the first rung of the ladder (default 1)	Nummeret på stigens første trin (standard 1)
 The numbers given begin again elsewhere: leave restart out, or number all parts anew	De tildelte numre begynder forfra et andet sted: udelad restart, eller nummerer alle artikler på ny
 The ordered standards of the project that library items are looked up in, first match down to General	Projektets ordnede standarder, som bibliotekselementer søges i, første match ned til General
+The pages do not use the aspect {}	Siderne bruger ikke aspektet {}
 The pages to move (names separated by commas)	Siderne, der skal flyttes (navne adskilt af kommaer)
 The plinth height must not be negative	Sokkelhøjden må ikke være negativ
 The plot frame {} is in use	Plotrammen {} er i brug
@@ -1706,6 +1712,7 @@ There is another machine {} already: replace it, or give the new one another id	
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Termisk simulering af monteringspladen: lufttemperaturer, varmepunkt, varmekilder og temperaturen ved hver enhed
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Ydervæggenes tykkelse i mm, 0 til 2000 (standard 300): vinduernes åbninger er lige så dybe
 This format needs an output file (path)	Dette format kræver en outputfil (path)
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	De af aspekterne, der kun beskriver en side, adskilt af kommaer: de bliver på siden, og dens enheder arver dem, men det fulde navn udelader dem (tom: alle aspekter navngiver siden)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Hældning af modulerne på et fladt tag eller af jordmonterede borde i grader
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Klokkeslæt for dette tidspunkt på stedets ure, timer fra midnat (13.5 er 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Klokkeslæt på stedets ure, timer fra midnat (13.5 er 13:30)
@@ -1973,6 +1980,7 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {} is the name of a built-in view	{} er navnet på en indbygget visning
 {} is the source language	{} er kildesproget
 {} must be 0 or one of {}	{} skal være 0 eller en af {}
+{} must be a list of objects	{} skal være en liste af objekter
 {} must be at least {}	{} skal være mindst {}
 {} must be between {} and {}	{} skal ligge mellem {} og {}
 {} names several reference drawings; give its id	{} angiver flere referencetegninger; angiv dens id

@@ -34,6 +34,7 @@ A column of a view has only a header, a format and a width	Una colonna di una vi
 A corner of the region is no finite number	Un vertice della regione non è un numero finito
 A corner of the region lies more than {} mm from the origin	Un vertice della regione si trova a più di {} mm dall'origine
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un fattore di luce diurna è compreso tra 0 e 100 %; 0 prende quello dell'uso
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Un apparecchio o accessorio è avvitato su una lamiera, ma il suo articolo non indica fori di fissaggio, oppure un apparecchio è nella porta e il suo articolo non indica un'apertura. Lo schema di foratura e i programmi delle macchine suppongono allora due fori in angoli opposti, o un'apertura secondo il suo contorno (Ø 22.5 mm per gli apparecchi di comando e segnalazione), che può non essere adatta. Correzione: inserire i fori di fissaggio o l'apertura dell'articolo dal disegno del costruttore, oppure disattivare Lavorazione per l'elemento e farli a mano.
 A device tag must not be empty	La sigla del dispositivo non deve essere vuota
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Un tessuto lascia passare da 0 a 1 della luce e le sue aperture sono al massimo pari a tale valore
 A harness goes with the source harness, an enclosure with the source panel	Un cablaggio va con la sorgente harness, un armadio con la sorgente panel
@@ -562,6 +563,7 @@ Device tag {} must not contain blanks or the separators ; | , :	La sigla {} non 
 Device tag {} must not contain the reserved character {}	La sigla {} non deve contenere il carattere riservato {}
 Device tag {} must start with -, =, + or #	La sigla {} deve iniziare con -, =, + o #
 Device {} does not exist	Il dispositivo {} non esiste
+Device {} is not on the pages to copy	Il dispositivo {} non è sulle pagine da copiare
 Devices and connection points	Dispositivi e punti di connessione
 Devices by structure	Dispositivi per struttura
 Devices by type	Dispositivi per tipo
@@ -625,6 +627,7 @@ Drawing number	Numero disegno
 Drill	Punta
 Drilling	Foratura
 Drilling and milling centre	Centro di foratura e fresatura
+Drilling data	Dati di foratura
 Drive type	Tipo di trasmissione
 Driven by	Azionato da
 Driven machine	Macchina azionata
@@ -1624,7 +1627,6 @@ Pack upwards	Accosta verso l'alto
 Page / column (3.4.1)	Pagina / colonna (3.4.1)
 Page designation	Designazione della pagina
 Page designation (=A1+CAB1&EFS)	Designazione della pagina (=A1+CAB1&EFS)
-Page name	Nome della pagina
 Page number	Numero pagina
 Page numbers used more than once	Numeri di pagina usati più volte
 Page order	Ordine delle pagine
@@ -1667,7 +1669,6 @@ Part description	Descrizione articolo
 Part differs	Articolo diverso
 Part note	Nota articolo
 Part numbers	Codici articolo
-Part numbers that differ only in case	Codici articolo che differiscono solo per maiuscole e minuscole
 Part {} contains itself: {}	L'articolo {} contiene se stesso: {}
 Part {} has no position number in the bill of materials	L'articolo {} non ha un numero di posizione nella distinta base
 Part {} is {} in the PLM system (used by {})	L'articolo {} è {} nel sistema PLM (utilizzato da {})
@@ -2717,6 +2718,7 @@ Two connection symbols on page {} lie on the same point	Due simboli di collegame
 Two devices of this run would get the tag {}	Due dispositivi di questa numerazione riceverebbero la sigla {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Due numeri affiancati non si distinguono: dia una larghezza a uno, come in {number:3}
 Two pages would get the same name	Due pagine avrebbero lo stesso nome
+Two pages would have the same full name: {}. Rename or renumber them first	Due pagine avrebbero lo stesso nome completo: {}. Prima rinominarle o rinumerarle
 Two points of an escape route lie on each other	Due punti di una via di fuga sono sovrapposti
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Due programmi avrebbero lo stesso nome: servono {enclosure} o {enclosure_number}, e {sheet} o {number}
 Two-way switch (installation)	Deviatore (installazione)
@@ -2746,6 +2748,7 @@ Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}
 Unknown mounting point: {}	Punto di montaggio sconosciuto: {}
 Unknown object: {}	Oggetto sconosciuto: {}
 Unknown order of the bookmarks: {}	Ordine dei segnalibri sconosciuto: {}
+Unknown page aspect: {}	Aspetto di pagina sconosciuto: {}
 Unknown placeholder {} in the file name	Segnaposto {} sconosciuto nel nome del file
 Unknown placeholder {} in the text of the bookmarks	Segnaposto {} sconosciuto nel testo dei segnalibri
 Unknown revision	Revisione sconosciuta
@@ -3014,6 +3017,7 @@ yellow	giallo
 {} (the files as they were: {})	{} (i file com'erano: {})
 {} (unused)	{} (inutilizzato)
 {} ({}) is not connected to the equipotential bonding	{} ({}) non è collegato al collegamento equipotenziale
+{} and {}	{} e {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} e {} sono entrambi una morsettiera, un connettore o una scheda PLC e non possono essere uniti
 {} and {} are not selective	{} e {} non sono selettivi
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} e {} hanno entrambi risultati nel rapporto di verifica; cancellare prima quelli di uno dei due
@@ -3262,6 +3266,7 @@ yellow	giallo
 {}: mounting planes {} and {} run into each other	{}: i piani di montaggio {} e {} si attraversano
 {}: mounting problem {}: {}	{}: problema di montaggio {}: {}
 {}: no consumption data for {}	{}: nessun dato di consumo per {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: nessun dato di foratura, fori o aperture su {} presunti: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nessun articolo ponticello per il ponticello {} (dati tecnici Jumper dell'articolo morsetto)
 {}: no light	{}: nessuna luce
 {}: no part assigned	{}: nessun articolo assegnato

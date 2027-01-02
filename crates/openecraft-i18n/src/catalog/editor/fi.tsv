@@ -520,6 +520,7 @@ Automatic ({})	Automaattinen ({})
 Automatic accessories	Automaattiset tarvikkeet
 Automatic configuration	Automaattinen kokoonpano
 Automatic mode pans with identified trackpad input, zooms with mouse-wheel input, and uses the wheel-source policy below for unknown sources.	Automaattitila panoroi tunnistetulla kosketuslevysyötteellä, zoomaa hiiren rullalla ja käyttää alla olevaa vierityslähteen sääntöä tuntemattomille lähteille.
+Automatic page names	Automaattiset sivunimet
 Automatic placement	Automaattinen sijoittelu
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automaattinen: piirustuksen mukaan; Ei koskaan: ei ristiviittauksia; Aina: myös ne, jotka saman laitteen viereinen toiminto näyttää
 Automatic: as the part says – its tech data \"Distribution board overview: Show\" or \"Hide\", else its functions (protective, residual current, surge protective and arc fault detection devices, switches on the mains of a board)	Automaattinen: osan mukaan – tekninen tieto \"Distribution board overview: Show\" tai \"Hide\", muuten sen toiminnot (suoja-, vikavirta-, ylijännite- ja valokaarisuojalaitteet sekä jakokeskuksen pääkytkimet)
@@ -1338,6 +1339,7 @@ Device numbering…	Laitteiden numerointi…
 Device of the system not in the file	Järjestelmän laite puuttuu tiedostosta
 Device properties	Laitteen ominaisuudet
 Device selection	Laitevalinta
+Device tags ({} of {} change)	Laitetunnukset ({}/{} muuttuu)
 Device tags, separated by commas	Laitetunnukset pilkuin erotettuina
 Device tags…	Laitetunnukset…
 Device {} exists: {} joins it with its functions, parts and places.	Laite {} on olemassa: {} yhdistetään siihen toimintoineen, osineen ja paikkoineen.
@@ -1572,6 +1574,7 @@ Edge length of the routing grid: smaller is finer and slower	Reititysruudukon si
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Reuna, johon ovi on saranoitu, edestä katsottuna: 3D-näkymä avaa oven siitä ja oven johdot kulkevat sen yli
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Reuna, jossa kääntökehyksen saranat ovat, edestä katsottuna: siinä sen johtimet siirtyvät kaappiin
 Edit date, author and description	Muokkaa päivämäärää, tekijää ja kuvausta
+Edit harness	Muokkaa johtosarjaa
 Edit in table	Muokkaa taulukossa
 Edit in table…	Muokkaa taulukossa…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Muokkaustila: vedä rakennukset paikoilleen asemapiirroksessa ja käännä niitä; huoneen napsautus ei enää avaa sitä
@@ -1746,6 +1749,7 @@ Filled	Täytetty
 Filled arrow	Täytetty nuoli
 Filter by kind, key or hash	Suodata lajin, avaimen tai tiivisteen mukaan
 Filter by kind, key or standard	Suodata lajin, avaimen tai standardin mukaan
+Filter fails	Suodatin epäonnistuu
 Filter…	Suodatin…
 Find	Etsi
 Find a command	Etsi komento
@@ -1789,6 +1793,7 @@ Fitting the terminal ({} mm)	Riviliittimeen sopiva ({} mm)
 Fix all {} of this kind	Korjaa kaikki {} tämän tyyppiset
 Fixed page output from another project	Kiinteä sivutuloste toisesta projektista
 Fixing {} added	Kiinnitys {} lisätty
+Fixings	Kiinnitykset
 Float	Irrota
 Floor	Pohja
 Floor above ground	Lattia maan yläpuolella
@@ -1990,6 +1995,7 @@ Handle	Tartuntapiste
 Handle: {} · {}: next handle	Tartuntapiste: {} · {}: seuraava piste
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Laitteistokokoonpano ja PLC-muuttujat TIA Portalia ja muita PLC-työkaluja varten
 Harness interface (JSON)…	Johtosarjaliittymä (JSON)…
+Harness navigator	Johtosarjaselain
 Harness {} cannot be told from another one by its tag: rename it	Johtosarjaa {} ei voi erottaa toisesta tunnuksen perusteella: nimeä se uudelleen
 Harness {} has blanks around its tag: remove them	Johtosarjan {} tunnuksen ympärillä on välilyöntejä: poista ne
 Hash	Tiiviste
@@ -2045,6 +2051,7 @@ Holding tabs	Pitokannakset
 Holds the program at its next step until you resume it	Pysäyttää ohjelman seuraavaan vaiheeseen, kunnes jatkat sitä
 Holds the time of the simulation; devices can still be operated	Pysäyttää simulaation ajan; laitteita voi edelleen käyttää
 Hole to sheet edge	Reiän etäisyys levyn reunasta
+Holes and cutouts by machine	Reiät ja aukot koneella
 Holes without a tool of their size	Reiät, joiden koolle ei ole työkalua
 Home	Aloitus
 Hook distance	Koukkujen väli
@@ -2179,6 +2186,7 @@ Input of the PLC	PLC:n tulo
 Inputs	Tulot
 Inputs ({})	Syötteet ({})
 Insert	Lisää
+Insert 1 page	Lisää 1 sivu
 Insert a group of items (anchored items go to their place, the others where you click)	Lisää kohderyhmä (ankkuroidut kohteet paikoilleen, muut napsautuskohtaan)
 Insert as report page	Lisää raporttisivuna
 Insert center	Lisäyskeskus
@@ -2189,6 +2197,8 @@ Insert page	Lisää sivu
 Insert placeholder…	Lisää paikkamerkki…
 Insert with	Lisää käyttäen
 Insert without	Lisää ilman
+Insert {} pages	Lisää {} sivua
+Inserted as	Lisätään nimellä
 Inserted {}	Liitetty {}
 Insertion point	Lisäyspiste
 Inserts a point in the middle of the segment	Lisää pisteen segmentin keskelle
@@ -2434,6 +2444,7 @@ List a warning per line instead of reconnecting moved devices	Listaa varoitus jo
 List for	Luettelo:
 List projects	Luettele projektit
 Listening on {}	Kuuntelee osoitteessa {}
+Lists and turns only the pages of a working section; the page open is always listed	Luettelee ja selaa vain työosion sivut; avoin sivu on aina luettelossa
 Lists the files that links of texts, properties and parts name by a path. Taken into the project, they are in its archives, backups and copies; the originals stay.	Listaa tiedostot, joihin tekstien, ominaisuuksien ja osien linkit viittaavat polulla. Projektiin otettuina ne sisältyvät sen arkistoihin, varmuuskopioihin ja kopioihin; alkuperäiset säilyvät.
 Lists the symbols, title blocks, plot frames, layers, schemes and other library items of the project that nothing in it refers to	Listaa projektin symbolit, nimiöt, piirustuskehykset, tasot, skeemat ja muut kirjastokohteet, joihin mikään projektissa ei viittaa
 Lists what Generate would do; nothing is changed	Listaa mitä Luo tekisi; mitään ei muuteta
@@ -2491,6 +2502,7 @@ Machined faces	Koneistettavat pinnat
 Machines and tools	Koneet ja työkalut
 Machining	Koneistus
 Machining strategy	Koneistusstrategia
+Machining switched off: {}	Koneistus pois päältä: {}
 Macro box	Makrolaatikko
 Macro boxes	Makrolaatikot
 Macro boxes ({})	Makrolaatikot ({})
@@ -3037,6 +3049,7 @@ Of the outer diameter, as laid fixed	Ulkohalkaisijasta, kiinteästi asennettuna
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Ulkohalkaisijasta; putket taivutetaan puolentoista halkaisijan käyrillä
 Off: a message stays accepted while its check finds it about the same objects, also after a rename	Pois: viesti pysyy hyväksyttynä niin kauan kuin tarkistus löytää sen samoista objekteista, myös uudelleennimeämisen jälkeen
 Off: identifying letters and a counter per structure (-K1, -K2).	Pois: tunnuskirjaimet ja laskuri rakennetta kohden (-K1, -K2).
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Pois: sen reiät ja aukot jätetään pois porauskuviosta ja koneiden ohjelmista, ne tehdään käsin tai ovat jo olemassa
 Off: no triangle with the revision index, also where the revision style puts one	Pois: ei revisioindeksin kolmiota silloinkaan, kun revisiotyyli asettaa sellaisen
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Pois: säävuoden aikana kaihtimet ovat asetetulla tavalla tunteina, jolloin aurinko paistaa työtasolle, ja nostettuina muina aikoina. Päällä: ne pysyvät asetettuina koko vuoden
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Pois: kellot käyvät aikavyöhykkeellä, jolla tontin pituusaste sijaitsee. Päällä: kirjoitetaan, kuinka paljon ne ovat UTC:n edellä, kesäaika mukaan lukien
@@ -3076,6 +3089,7 @@ Only a join has separators	Vain joinilla on erottimia
 Only a project folder (.oecproj) has a project ID	Vain projektikansiolla (.oecproj) on projektitunnus
 Only a project folder keeps a history of its changes	Vain projektikansio säilyttää muutoshistoriansa
 Only a project saved in a project folder on this computer can be reorganised	Vain tälle tietokoneelle projektikansioon tallennetun projektin voi järjestellä uudelleen
+Only describe the page	Vain kuvaavat sivua
 Only devices on the current page	Vain nykyisen sivun laitteet
 Only frames no page uses can be deleted	Vain kehykset, joita mikään sivu ei käytä, voi poistaa
 Only in the project	Vain projektissa
@@ -3273,6 +3287,7 @@ Page {} (deleted)	Sivu {} (poistettu)
 Page {} ({})	Sivu {} ({})
 Page {} added	Sivu {} lisätty
 Page {} belongs to option {}, which is switched off.	Sivu {} kuuluu vaihtoehtoon {}, joka on kytketty pois.
+Page {} cannot be replaced: working sections keep something on it	Sivua {} ei voi korvata: työosiot säilyttävät sillä jotakin
 Page {} cannot be told apart by its name, rename it first	Sivua {} ei voi erottaa nimestä, nimeä se ensin uudelleen
 Page {} is locked by {}: nothing can be copied onto it.	Sivu {} on käyttäjän {} lukitsema: sille ei voi kopioida mitään.
 Page {} is now page {}	Sivu {} on nyt sivu {}
@@ -3344,6 +3359,8 @@ Parts without a device ({})	Osat ilman laitetta ({})
 Parts: {}	Osat: {}
 Paste	Liitä
 Paste pages	Liitä sivut
+Paste pages adapted	Liitä sivut mukautettuina
+Paste pages adapted…	Liitä sivut mukautettuina…
 Paste rows	Liitä rivejä
 Patches of sunlight	Auringonvalolaikut
 Path	Polku
@@ -3601,6 +3618,7 @@ Property {} added	Ominaisuus {} lisätty
 Proposal	Ehdotus
 Proposed	Ehdotettu
 Protection {} added	Suojaus {} lisätty
+Protections	Suojaukset
 Protections and fixings ({})	Suojaukset ja kiinnitykset ({})
 Protective device up to	Suojalaite enintään
 Publish	Julkaise
@@ -3829,6 +3847,7 @@ Repeat	Toista
 Replace	Korvaa
 Replace all	Korvaa kaikki
 Replace all {} symbols of this type	Korvaa kaikki {} tämän tyypin symbolia
+Replace pages of the same name	Korvaa samannimiset sivut
 Replace part…	Korvaa osa…
 Replace symbol	Korvaa symboli
 Replace symbol…	Korvaa symboli…
@@ -3849,6 +3868,7 @@ Replaces the GEN.* parts in the database with the current example catalog (inclu
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	Korvaa yrityksen kirjaston projektin omilla nimiöillä, raporttimalleilla ja piirustuskehyksillä (osapalvelimen muokkaajat)
 Replaces the content of the macro boxes whose macro changed in the library	Korvaa niiden makrolaatikoiden sisällön, joiden makro on muuttunut kirjastossa
 Replaces the current version with yours as a change you can undo; the next save stores it	Korvaa nykyisen version omallasi muutoksena, jonka voi kumota; seuraava tallennus tallentaa sen
+Replaces the page	Korvaa sivun
 Replaces the pages of this block	Korvaa tämän lohkon sivut
 Replaces the symbol of many placements throughout the project in one undo step: choose a placed symbol, check its placements and choose the symbol to draw them with.	Korvaa monen sijoituksen symbolin koko projektissa yhdessä kumoamisvaiheessa: valitse sijoitettu symboli, valitse sen sijoitukset ja valitse symboli, jolla ne piirretään.
 Reply	Vastaa
@@ -4367,6 +4387,7 @@ Shows the rooms over the year of weather of the plot: at each point of their wor
 Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance	Näyttää tilat tontin säävuoden aikana: niiden työtasojen jokaisessa pisteessä prosentteina käyttötuntien osuus, jolloin pelkkä päivänvalo saavuttaa vaaditun valaistusvoimakkuuden
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	Näyttää tilat valaisimineen ja päivänvaloineen yhdessä: valaistusvoimakkuuden niiden työtasoilla tontin ulkoisella valaistusvoimakkuudella pilvisen taivaan alla
 Shows the set-up of the project folder's git repository in the Git pane: a repository where there is none, the merge driver, the hooks and a GitHub workflow (desktop only)	Näyttää projektikansion Git-tietovaraston määrityksen Git-paneelissa: tietovaraston luonti jos sitä ei ole, yhdistämisajuri, hookit ja GitHub-työnkulku (vain työpöytäversio)
+Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page	Näyttää kopioitujen sivujen rakenteen, nimet, kuvaukset ja laitetunnukset muutettaviksi, ennen kuin sivut lisätään nykyisen sivun jälkeen
 Shows the task area in the lighting view	Näyttää tehtäväalueen valaistusnäkymässä
 Shows the texts of the symbol to place, turn and format them (Shift+T); Esc ends	Näyttää symbolin tekstit niiden sijoittamista, kääntämistä ja muotoilua varten (Shift+T); Esc lopettaa
 Shows the texts of the title block to place, turn and format them (Shift+T); Esc ends	Näyttää nimiön tekstit niiden sijoittamista, kääntämistä ja muotoilua varten (Shift+T); Esc lopettaa
@@ -4541,8 +4562,10 @@ Structure identifiers nothing uses ({})	Käyttämättömät rakennetunnukset ({}
 Structure in the box	Rakenne laatikossa
 Structure in the region	Rakenne alueella
 Structure management	Rakennetunnusten hallinta
+Structure of the source	Lähteen rakenne
 Structure of the target page	Kohdesivun rakenne
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Rakenteinen teksti (IEC 61131-3): PLC:n tulot ja lähdöt nimellä tai osoitteella, ajastimet, laskurit ja reunat esitellään sanojen VAR ja END_VAR välissä.
+Structures, names, descriptions and tags as in the source again	Rakenteet, nimet, kuvaukset ja tunnukset taas kuten lähteessä
 Style	Tyyli
 Sub-segment	Alisegmentti
 Subdevice	Alilaite
@@ -4825,6 +4848,7 @@ The device or junction box of the circuit the cable of the next device comes fro
 The device tag, the designation, the function text, the connection point designations, the properties and the parts stay; the wires follow the connection points in their order.	Laitetunnus, nimike, toimintoteksti, liitäntäpisteiden tunnukset, ominaisuudet ja osat säilyvät; johtimet seuraavat liitäntäpisteitä niiden järjestyksessä.
 The device this function belongs to. Another tag moves the function to that device (Enter applies, Esc restores); Rename device below renames the whole device.	Laite, johon tämä toiminto kuuluu. Toinen laitetunnus siirtää toiminnon kyseiseen laitteeseen (Enter ottaa käyttöön, Esc palauttaa); alla oleva Nimeä laite uudelleen nimeää koko laitteen.
 The devices do not fit onto the rail	Laitteet eivät mahdu kiskolle
+The devices of a page move along with its structure. An empty name takes the free name shown.	Sivun laitteet siirtyvät sen rakenteen mukana. Tyhjä nimi saa näytetyn vapaan nimen.
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simulaation laitteet tiloineen, jännitteineen ja virtoineen sekä projektin skenaariot
 The dictionary is empty: collect the texts from the project.	Sanakirja on tyhjä: kerää tekstit projektista.
 The differences changed meanwhile	Erot ovat muuttuneet sillä välin
@@ -5250,6 +5274,7 @@ There is no project folder and no split project in it. The folder stays as it is
 There is nothing to apply	Ei ole mitään käyttöönotettavaa
 There is nothing to import	Ei ole mitään tuotavaa
 There is nothing to save	Ei ole mitään tallennettavaa
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Nämä aspektit säilyvät sivulla ja sen laitteet perivät ne, mutta sivun koko nimi, ristiviittaukset ja sivunumerot jättävät ne pois
 These files are not merged here. Resolve them with git (git add), then refresh the pane:	Näitä tiedostoja ei yhdistetä täällä. Ratkaise ne gitillä (git add) ja päivitä sitten ruutu:
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Nämä vaihtoehdot kopioitiin ilman konfiguraattorin ehtoa, jota kohteessa ei ole tai joka ei siellä täyty: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Nämä projektin osat nimeävät symbolin. Ilman sitä käytetään lajin sisäänrakennettua symbolia:
@@ -5725,6 +5750,7 @@ connection point (generated)	liitäntäpiste (luotu)
 current	ajan tasalla
 description	kuvaus
 device centre	laitteen keskikohta
+different	eri arvoja
 different symbols	eri symbolit
 different: taking over replaces it	erilainen: käyttöönotto korvaa sen
 e.g. 1.5 mm²	esim. 1,5 mm²
@@ -5999,7 +6025,6 @@ x {}, z {}	x {}, z {}
 {} entries in {}	{} merkintää kohteessa {}
 {} errors	Virheitä: {}
 {} errors, 1 warning	{} virhettä, 1 varoitus
-{} errors, {} warnings	{} virhettä, {} varoitusta
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} virhettä, {} varoitusta, {} huomautusta projektitiedoissa; suunnittelutarkistus: {} virhettä, {} varoitusta
 {} example catalog parts refreshed	{} esimerkkiluettelon osaa päivitetty
 {} exported wires were deleted or changed	{} vietyä johtoa on poistettu tai muutettu
@@ -6271,6 +6296,7 @@ x {}, z {}	x {}, z {}
 {}: external	{}: ulkoinen
 {}: holding tabs	{}: pitokannakset
 {}: made with a tool of another size: {}	{}: tehty erikokoisella työkalulla: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: ei poraustietoja, reiät tai aukot ovat oletettuja: {}
 {}: no field differs	{}: yksikään kenttä ei poikkea
 {}: no program: {}	{}: ei ohjelmaa: {}
 {}: none	{}: ei mitään

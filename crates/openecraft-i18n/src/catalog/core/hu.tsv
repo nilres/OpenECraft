@@ -34,6 +34,7 @@ A column of a view has only a header, a format and a width	Egy nézet oszlopána
 A corner of the region is no finite number	A tartomány egyik sarka nem véges szám
 A corner of the region lies more than {} mm from the origin	A tartomány egyik sarka több mint {} mm-re van az origótól
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	A nappali fénytényező 0 és 100 % között van; a 0 a használat értékét veszi
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Egy készülék vagy tartozék lemezre van csavarozva, de a cikke nem ad meg rögzítőfuratokat, vagy egy készülék az ajtóban van, és a cikke nem ad meg kivágást. A furatkép és a gépek programjai ekkor két furatot tételeznek fel az átellenes sarkokban, vagy a körvonala szerinti kivágást (Ø 22.5 mm a kezelő- és jelzőkészülékeknél), ami nem biztos, hogy illik. Javítás: adja meg a cikk rögzítőfuratait vagy kivágását a gyártó rajza alapján, vagy kapcsolja ki az elemnél a Megmunkálás beállítást, és készítse el kézzel.
 A device tag must not be empty	Az eszközazonosító nem lehet üres
 A fabric lets 0 to 1 of the light through, and its openings are at most that	A szövet a fény 0–1 részét engedi át, nyílásai legfeljebb ennyi
 A harness goes with the source harness, an enclosure with the source panel	A kábelköteg a harness forráshoz, a szekrény a panel forráshoz tartozik
@@ -559,6 +560,7 @@ Device tag {} must not contain blanks or the separators ; | , :	A(z) {} azonosí
 Device tag {} must not contain the reserved character {}	A(z) {} eszközjelölés nem tartalmazhatja a(z) {} foglalt karaktert
 Device tag {} must start with -, =, + or #	A(z) {} azonosítónak -, =, + vagy # jellel kell kezdődnie
 Device {} does not exist	A(z) {} készülék nem létezik
+Device {} is not on the pages to copy	A(z) {} készülék nincs a másolandó oldalakon
 Devices and connection points	Készülékek és csatlakozási pontok
 Devices by structure	Készülékek struktúra szerint
 Devices by type	Készülékek típus szerint
@@ -622,6 +624,7 @@ Drawing number	Rajzszám
 Drill	Fúró
 Drilling	Fúrás
 Drilling and milling centre	Fúró-maró megmunkálóközpont
+Drilling data	Fúrási adatok
 Drive type	Hajtás típusa
 Driven by	Meghajtja
 Driven machine	Hajtott gép
@@ -1618,7 +1621,6 @@ Pack upwards	Összetolás felfelé
 Page / column (3.4.1)	Oldal / oszlop (3.4.1)
 Page designation	Oldaljelölés
 Page designation (=A1+CAB1&EFS)	Oldaljelölés (=A1+CAB1&EFS)
-Page name	Oldalnév
 Page number	Oldalszám
 Page numbers used more than once	Többször használt oldalszámok
 Page order	Oldalsorrend
@@ -1661,7 +1663,6 @@ Part description	Alkatrészleírás
 Part differs	Eltérő alkatrész
 Part note	Alkatrész-megjegyzés
 Part numbers	Cikkszámok
-Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
 Part {} has no position number in the bill of materials	A(z) {} alkatrésznek nincs pozíciószáma az anyagjegyzékben
 Part {} is {} in the PLM system (used by {})	A(z) {} alkatrész állapota a PLM-rendszerben: {} (használja: {})
 Partial	Részleges
@@ -2706,6 +2707,7 @@ Two connection symbols on page {} lie on the same point	A(z) {}. lapon két kapc
 Two devices of this run would get the tag {}	A számozás két készüléke kapná a(z) {} azonosítót
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Két egymás melletti szám nem különböztethető meg: adjon az egyiknek szélességet, mint itt: {number:3}
 Two pages would get the same name	Két oldal ugyanazt a nevet kapná
+Two pages would have the same full name: {}. Rename or renumber them first	Két oldalnak azonos teljes neve lenne: {}. Előbb nevezze vagy számozza át őket
 Two points of an escape route lie on each other	A menekülési útvonal két pontja egymáson fekszik
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Két program ugyanazt a nevet kapná: szükséges {enclosure} vagy {enclosure_number}, valamint {sheet} vagy {number}
 Two-way switch (installation)	Váltókapcsoló (installációs)
@@ -2735,6 +2737,7 @@ Unknown letter-code class: {}	Ismeretlen betűkód-osztály: {}
 Unknown mounting point: {}	Ismeretlen szerelési pont: {}
 Unknown object: {}	Ismeretlen objektum: {}
 Unknown order of the bookmarks: {}	A könyvjelzők ismeretlen elrendezése: {}
+Unknown page aspect: {}	Ismeretlen oldalaspektus: {}
 Unknown placeholder {} in the file name	Ismeretlen helyőrző a fájlnévben: {}
 Unknown placeholder {} in the text of the bookmarks	Ismeretlen helyőrző a könyvjelzők szövegében: {}
 Unknown revision	Ismeretlen revízió
@@ -3002,6 +3005,7 @@ yellow	sárga
 {} (the files as they were: {})	{} (az eredeti fájlok: {})
 {} (unused)	{} (nem használt)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nincs bekötve a potenciálkiegyenlítésbe
+{} and {}	{} és {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} és {} egyaránt sorkapocsléc, csatlakozó vagy PLC-kártya, ezért nem vonhatók össze
 {} and {} are not selective	{} és {} nem szelektív
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} és {} egyaránt rendelkezik eredményekkel az ellenőrzési és vizsgálati jegyzőkönyvben; először törölje az egyik eredményeit
@@ -3247,6 +3251,7 @@ yellow	sárga
 {}: mounting planes {} and {} run into each other	{}: a(z) {} és a(z) {} szerelősík átmetszi egymást
 {}: mounting problem {}: {}	{}: {} szerelési probléma: {}
 {}: no consumption data for {}	{}: nincs fogyasztási adat ehhez: {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: nincs fúrási adat, a furatok vagy kivágások itt: {} feltételezettek: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nincs áthidaló-alkatrész a(z) {} áthidaláshoz (a sorkapocs-alkatrész Jumper műszaki adata)
 {}: no light	{}: nincs fény
 {}: no part assigned	{}: nincs hozzárendelt alkatrész

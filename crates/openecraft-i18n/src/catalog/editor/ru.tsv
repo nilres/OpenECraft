@@ -351,6 +351,7 @@ Automatic (from the potential definition)	Автоматически (из оп�
 Automatic ({})	Автоматически ({})
 Automatic accessories	Автоматические принадлежности
 Automatic configuration	Автоматическая конфигурация
+Automatic page names	Автоматические имена листов
 Automatic placement	Автоматическое размещение
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Автоматически: как решает чертёж; Никогда: без перекрёстных ссылок; Всегда: также те, что показывает соседняя функция того же устройства
 Automatic: {}	Автоматически: {}
@@ -888,6 +889,7 @@ Device numbering	Нумерация устройств
 Device numbering…	Нумерация устройств…
 Device properties	Свойства устройства
 Device selection	Выбор устройства
+Device tags ({} of {} change)	Обозначения устройств (изменяется {} из {})
 Device tags, separated by commas	Обозначения устройств через запятую
 Device {} exists: {} joins it with its functions, parts and places.	Устройство {} существует: {} объединяется с ним вместе с функциями, изделиями и местами.
 Device, terminal, wire and cable markers for marking software	Маркировка устройств, клемм, проводов и кабелей для программ маркировки
@@ -1062,6 +1064,7 @@ Eaves	Карниз
 Edge length of the routing grid: smaller is finer and slower	Длина ребра сетки прокладки: чем меньше, тем точнее и медленнее
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Край, на котором навешена дверь, вид спереди: 3D-вид открывает дверь там, и провода двери проходят через него
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Край, на котором навешена поворотная рама, вид спереди: там её провода переходят в шкаф
+Edit harness	Изменить жгут
 Edit in table	Изменить в таблице
 Edit in table…	Изменить в таблице…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Режим правки: перетаскивайте здания на их места на ситуационном плане и поворачивайте их; щелчок по помещению больше не открывает его
@@ -1190,6 +1193,7 @@ Fill:	Заливка:
 Filled	С заливкой
 Filled arrow	Залитая стрелка
 Filter by kind, key or standard	Фильтр по виду, ключу или стандарту
+Filter fails	Ошибка фильтра
 Filter…	Фильтр…
 Find	Найти
 Find a command	Найти команду
@@ -1219,6 +1223,7 @@ Fits {}	Подходит к {}
 Fitted	Установлена
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Вписывается в прямоугольник с сохранением пропорций (PNG, JPEG)
 Fixing {} added	Крепление {} добавлено
+Fixings	Крепления
 Float	Открепить
 Floor	Днище
 Floor above ground	Пол над землёй
@@ -1351,6 +1356,7 @@ Handed off as job {}	Передано как задание {}
 Handle	Точка захвата
 Handle: {} · {}: next handle	Точка захвата: {} · {}: следующая точка
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Аппаратная конфигурация и теги ПЛК для TIA Portal и других средств ПЛК
+Harness navigator	Навигатор жгутов
 Harness {} cannot be told from another one by its tag: rename it	Жгут {} нельзя отличить от другого по обозначению: переименуйте его
 Harness {} has blanks around its tag: remove them	Вокруг обозначения жгута {} есть пробелы: удалите их
 Head (CPU / coupler)	Головной модуль (CPU / соединитель)
@@ -1393,6 +1399,7 @@ Holders on the walls	Держатели на стенах
 Holding tabs	Удерживающие перемычки
 Holds the time of the simulation; devices can still be operated	Останавливает время симуляции; устройства по-прежнему можно приводить в действие
 Hole to sheet edge	Отверстие до края листа
+Holes and cutouts by machine	Отверстия и вырезы на станке
 Holes without a tool of their size	Отверстия без инструмента их размера
 Home	Главная
 Hook distance	Шаг крюков
@@ -1499,6 +1506,7 @@ Input bytes	Байты входов
 Input of the PLC	Вход ПЛК
 Inputs	Входы
 Insert	Вставка
+Insert 1 page	Вставить 1 лист
 Insert a group of items (anchored items go to their place, the others where you click)	Вставить группу элементов (привязанные – на своё место, остальные – в точку щелчка)
 Insert as report page	Вставить как лист отчёта
 Insert center	Центр вставки
@@ -1508,6 +1516,8 @@ Insert mounting layout page	Вставить лист монтажного пл�
 Insert page	Вставить лист
 Insert placeholder…	Вставить заполнитель…
 Insert with	Вставить с
+Insert {} pages	Вставить листы: {}
+Inserted as	Вставляется как
 Inserted {}	Вставлен {}
 Inserts a point in the middle of the segment	Вставляет точку в середину сегмента
 Inside temperature	Внутренняя температура
@@ -1681,6 +1691,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Список для
 List projects	Список проектов
 Listening on {}	Прослушивание {}
+Lists and turns only the pages of a working section; the page open is always listed	Показывает и листает только листы рабочего раздела; открытый лист всегда в списке
 Live	Под напряжением
 Load WASM plugin…	Загрузить плагин WASM…
 Load losses	Потери короткого замыкания
@@ -1726,6 +1737,7 @@ Machined faces	Обрабатываемые поверхности
 Machines and tools	Станки и инструменты
 Machining	Обработка
 Machining strategy	Стратегия обработки
+Machining switched off: {}	Обработка отключена: {}
 Macro boxes	Рамки макросов
 Macro boxes ({})	Рамки макросов ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Макрос сохранён только в проекте: он закреплён за General, а в библиотеке макросов есть другой с этим именем
@@ -2115,6 +2127,7 @@ Observer	Наблюдатель
 Of an identifier only the text of its own level is searched	В идентификаторе поиск идёт только по тексту его собственного уровня
 Of the outer diameter, as laid fixed	От наружного диаметра, при стационарной прокладке
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	От наружного диаметра; трубы гнутся отводами в полтора диаметра
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Выкл.: отверстия и вырезы не входят в схему сверления и программы станков, сделаны вручную или уже есть
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Выкл.: за год погоды жалюзи остаются заданными в часы, когда солнце светит на рабочую плоскость, и подняты в остальные. Вкл.: они остаются заданными весь год
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Выкл.: часы идут по часовому поясу, в котором лежит долгота участка. Вкл.: вводится их опережение UTC, с учётом летнего времени
 Offer it again	Предлагать снова
@@ -2141,6 +2154,7 @@ One row per label	Одна строка на каждый маркер
 One, two and three per edge from	Одна, две и три на кромку от
 Only a join has separators	Разделители есть только у join
 Only a project folder (.oecproj) has a project ID	ID проекта есть только у папки проекта (.oecproj)
+Only describe the page	Только описывают лист
 Only devices on the current page	Только устройства на текущем листе
 Only frames no page uses can be deleted	Удалять можно только рамки, которые не используются ни одним листом
 Only in the project	Только в проекте
@@ -2299,6 +2313,7 @@ Page tree	Дерево листов
 Page {} (deleted)	Лист {} (удалён)
 Page {} ({})	Лист {} ({})
 Page {} belongs to option {}, which is switched off.	Лист {} относится к опции {}, которая отключена.
+Page {} cannot be replaced: working sections keep something on it	Лист {} нельзя заменить: рабочие разделы сохраняют на нём часть содержимого
 Page {} cannot be told apart by its name, rename it first	Страницу {} нельзя отличить по имени, сначала переименуйте её
 Page {} is locked by {}: nothing can be copied onto it.	Лист {} заблокирован пользователем {}: на него ничего нельзя скопировать.
 Page {} is now page {}	Лист {} теперь лист {}
@@ -2348,6 +2363,8 @@ Parts with functions: the device gets the part, its first function is placed.	И
 Parts without a device ({})	Изделия без устройства ({})
 Parts: {}	Изделия: {}
 Paste	Вставить из буфера
+Paste pages adapted	Вставить листы с изменениями
+Paste pages adapted…	Вставить листы с изменениями…
 Paste rows	Вставить строки
 Patches of sunlight	Пятна солнечного света
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Путь для кабелей, трубок или проводов над панелью: щёлкайте углы, двойной щелчок или Enter – завершить
@@ -2527,6 +2544,7 @@ Property groups	Группы свойств
 Property placement	Размещение свойств
 Property removed with {} values	Свойство удалено, значений: {}
 Protection {} added	Защита {} добавлена
+Protections	Защита
 Publish	Опубликовать
 Punch of the size, else contour	Пуансон нужного размера, иначе контур
 Punching code	Код пробивки
@@ -2672,6 +2690,7 @@ Repairing the project folder	Исправление папки проекта
 Repeat	Повторить
 Replace	Заменить
 Replace all	Заменить все
+Replace pages of the same name	Заменять листы с тем же именем
 Replace part…	Заменить изделие…
 Replace text	Заменить текст
 Replace the machine	Заменить станок
@@ -2686,6 +2705,7 @@ Replaces the GEN.* parts in the database with the current example catalog (inclu
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	Заменяет библиотеку компании собственными основными надписями, схемами отчётов и рамками проекта (редакторы сервера изделий)
 Replaces the content of the macro boxes whose macro changed in the library	Заменяет содержимое рамок макросов, макрос которых изменился в библиотеке
 Replaces the current version with yours as a change you can undo; the next save stores it	Заменяет текущую версию вашей как изменение, которое можно отменить; следующее сохранение запишет её
+Replaces the page	Заменяет лист
 Replaces the pages of this block	Заменяет листы этого блока
 Replaces the symbol of many placements throughout the project in one undo step: choose a placed symbol, check its placements and choose the symbol to draw them with.	Заменяет символ многих размещений во всём проекте за один шаг отмены: выберите размещённый символ, отметьте его размещения и выберите символ, которым их рисовать.
 Reply	Ответить
@@ -3074,6 +3094,7 @@ Shows the rooms in emergency operation: the light on their floors straight from 
 Shows the rooms over the year of weather of the plot: at each point of their working planes the hours of the year in which the sun shines on it, the blinds raised	Показывает помещения за год погоды участка: в каждой точке их рабочих плоскостей часы года, в которые на неё светит солнце, жалюзи подняты
 Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance	Показывает помещения за год погоды участка: в каждой точке их рабочих плоскостей долю в процентах часов использования, в которые один дневной свет достигает требуемой освещённости
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	Показывает помещения вместе со светильниками и дневным светом: освещённость на их рабочих плоскостях при освещённости снаружи участка под пасмурным небом
+Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page	Показывает структуру, имена, описания и обозначения устройств скопированных листов, чтобы изменить их до вставки после текущего листа
 Shows the task area in the lighting view	Показывает рабочую зону на виде освещения
 Shows the window in use full screen; F11 again ends it	Показывает используемое окно во весь экран; повторное F11 выключает режим
 Side of the connection point designation that the automatic placement tries first; it turns with the symbol, and other texts or wires there still push the designation aside	Сторона обозначения точки подключения, которую автоматическое размещение пробует первой; она поворачивается вместе с символом, а другие тексты или соединения там по-прежнему сдвигают обозначение
@@ -3186,8 +3207,10 @@ Structure box: draw a rectangle around an area whose devices take other function
 Structure identifiers (IEC 81346), templates and work areas	Идентификаторы структуры (IEC 81346), шаблоны и рабочие области
 Structure in the box	Структура в рамке
 Structure management	Управление структурой
+Structure of the source	Структура источника
 Structure of the target page	Структура целевого листа
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Структурированный текст (IEC 61131-3): входы и выходы ПЛК по имени или адресу; таймеры, счётчики и детекторы фронтов объявляются между VAR и END_VAR.
+Structures, names, descriptions and tags as in the source again	Структуры, имена, описания и обозначения снова как в источнике
 Style	Стиль
 Sub-segment	Подсегмент
 Submit again	Отправить снова
@@ -3355,6 +3378,7 @@ The definition was changed meanwhile: Save replaces that version	Определ�
 The description and the values of the existing device stay; only missing ones are filled in.	Описание и значения существующего устройства сохраняются; дополняются только недостающие.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Устройство или распределительная коробка цепи, от которой идёт кабель следующего устройства: там цепь разветвляется
 The devices do not fit onto the rail	Устройства не помещаются на рейку
+The devices of a page move along with its structure. An empty name takes the free name shown.	Устройства листа переходят вместе с его структурой. Пустое имя получает показанное свободное имя.
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Устройства симуляции с их состоянием, напряжением и током, а также сценарии проекта
 The dictionary is empty: collect the texts from the project.	Словарь пуст: соберите тексты из проекта.
 The differences changed meanwhile	Различия тем временем изменились
@@ -3611,6 +3635,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Их места, 
 Theme	Тема
 There are several planned devices {} in the segment: change the tag of one of them	В сегменте несколько запланированных устройств {}: измените обозначение одного из них
 There are several segments {}: rename one of them	Есть несколько сегментов {}: переименуйте один из них
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Эти аспекты остаются у листа, и его устройства их наследуют, но полное имя листа, перекрёстные ссылки и номера листов их опускают
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Эти опции скопированы без условия конфигуратора, которого в цели нет или которое там не выполняется: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Эти изделия проекта указывают этот символ. Без него его заменит встроенный символ данного вида:
 These settings are edited in their panes:	Эти настройки изменяются в их панелях:
@@ -3956,6 +3981,7 @@ connection point (generated)	точка подключения (создана)
 current	актуален
 description	описание
 device centre	центр устройства
+different	разные
 different: taking over replaces it	различается: при переносе заменяется
 e.g. 1.5 mm²	например, 1,5 мм²
 e.g. 400 V AC	например, 400 V AC
@@ -4157,7 +4183,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} токоотводов с контрольными соединениями, {} м проводников
 {} entries in {}	Записей в {1}: {0}
 {} errors	Ошибок: {}
-{} errors, {} warnings	Ошибок: {}, предупреждений: {}
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	Данные проекта: ошибок: {}, предупреждений: {}, примечаний: {}; инженерная проверка: ошибок: {}, предупреждений: {}
 {} example catalog parts refreshed	Обновлено изделий примера каталога: {}
 {} exported wires were deleted or changed	Удалённые или изменённые экспортированные провода: {}
@@ -4348,6 +4373,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: перетащить для перемещения, R: повернуть на 90°
 {}: holding tabs	{}: удерживающие перемычки
 {}: made with a tool of another size: {}	{}: изготовлено инструментом другого размера: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: нет данных сверления, отверстия или вырезы предположены: {}
 {}: no program: {}	{}: нет программы: {}
 {}: nothing to change	{}: нечего изменять
 {}: pin {}	{}: контакт {}

@@ -13,6 +13,7 @@
 3D routing	3D-reititys
 3D view	3D-näkymä
 A connection class needs a name	Yhteysluokalla on oltava nimi
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	Kopio korvaa samannimisen sivun sen paikalla; sille sivulle piirretyt laitteet säilyttävät tunnuksensa
 A cutout needs a width and a height	Aukko tarvitsee leveyden ja korkeuden
 A device box that extends or shows a device needs the tag of that device	Laitelaatikko, joka laajentaa tai esittää laitetta, tarvitsee kyseisen laitteen tunnuksen
 A format that gives true for the objects of the working section, e.g. page.location = \"+CAB1\"; empty: all of them	Muotoilu, joka palauttaa tosi työosion objekteille, esim. page.location = \"+CAB1\"; tyhjä: kaikki
@@ -280,6 +281,7 @@ EMC clearance	EMC-etäisyys
 EPLAN macro	EPLAN-makro
 EPLAN symbol libraries	EPLAN-symbolikirjastot
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal ja muut nimet ovat omistajiensa tavaramerkkejä. OpenECraft on itsenäinen projekti.
+ERP and PDM numbers of several parts	Useiden osien ERP- ja PDM-numerot
 ERP number	ERP-numero
 Earth electrode resistance RA (Ω)	Maadoituselektrodin resistanssi RA (Ω)
 Edit	Muokkaa
@@ -762,6 +764,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Pakkauskoko
 Page	Sivu
 Page description	Sivun kuvaus
+Page name	Sivun nimi
 Page name as shown by list_pages	Sivun nimi list_pages-komennon näyttämässä muodossa
 Page name as shown by list_pages (a mounting layout takes the panel layout of the macro)	Sivun nimi kuten list_pages näyttää (asennuskuva ottaa makron kaappiasennuksen)
 Page name as shown by list_pages (default: all pages)	Sivun nimi sellaisena kuin list_pages sen näyttää (oletus: kaikki sivut)
@@ -790,6 +793,8 @@ Part data is maintained in the parts management	Osien tietoja ylläpidetään os
 Part number	Osanumero
 Part number already exists	Osanumero on jo olemassa
 Part number of the luminaire	Valaisimen osanumero
+Part numbers given twice	Kahdesti annetut osanumerot
+Part numbers that differ only in case	Osanumerot, jotka eroavat vain kirjainkoolta
 Part picture	Osan kuva
 Part {}	Osa {}
 Partition	Väliseinä
@@ -1117,6 +1122,7 @@ The change could not be made an undo step and was not made	Muutoksesta ei voitu 
 The change gives objects ids that repeat	Muutos antaa objekteille päällekkäisiä tunnisteita
 The changes are listed as files only: {}	Muutokset luetellaan vain tiedostoina: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Komennot järjestyksessään: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	Kopiot saavat rakenteensa tai osionsa suurinta numeroa seuraavan numeron
 The doors shown closed (otherwise they are left out and the inside shows)	Ovet näytetään suljettuina (muuten ne jätetään pois ja sisäpuoli näkyy)
 The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
@@ -1348,6 +1354,7 @@ yes	kyllä
 {} circuits	Virtapiirejä: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} ei seiso lattialla: valitse lattia-asennukseen merkitty osa
 {} drawings kept for undo could not be read from the folder the project was saved to before: keep that folder	{} kumoa-toimintoa varten säilytettyä piirustusta ei voitu lukea kansiosta, johon projekti oli aiemmin tallennettu: säilytä kyseinen kansio
+{} errors, {} warnings	{} virhettä, {} varoitusta
 {} exists already	{} on jo olemassa
 {} exists already: pass overwrite to replace it	{} on jo olemassa: korvaa antamalla overwrite
 {} is laid by hand: its control points say where it lies in the cable ducts	{} on reititetty käsin: sen ohjauspisteet määräävät, missä se kulkee johtokouruissa
