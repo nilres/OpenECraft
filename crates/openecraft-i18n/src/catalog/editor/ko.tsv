@@ -1050,8 +1050,8 @@ Drop {} onto {} to add it to the device	{0}을(를) {1}에 놓아 장치에 추�
 Duct fill	덕트 충전율
 Duct fill limit	덕트 충전율 한계
 Duplicate	복제
-Each click into the page places the next one; Esc ends it	페이지를 클릭할 때마다 다음 것을 배치합니다. Esc로 종료
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	예: 모터용 하나와 그 브레이크용 하나, 그렇지 않으면 장치 쌍마다 케이블 하나
+Each click into the page places the next one; Esc ends it	페이지를 클릭할 때마다 다음 것을 배치합니다. Esc로 종료
 Each device tag of the column links to its device on a report page	열의 각 장치 태그는 보고서 페이지에서 해당 장치로 연결됩니다
 Each example builds on the one before and shows more of the features.	각 예제는 이전 예제를 기반으로 더 많은 기능을 표시합니다.
 Each point-to-point connection can belong to a harness	각 점대점 연결은 하네스에 속할 수 있습니다

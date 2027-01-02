@@ -1050,8 +1050,8 @@ Drop {} onto {} to add it to the device	将 {0} 放到 {1} 上以添加到该设
 Duct fill	线槽填充
 Duct fill limit	线槽填充限值
 Duplicate	复制
-Each click into the page places the next one; Esc ends it	每次在页面中单击放置下一个；Esc 结束
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	例如电机一根、其制动器一根；否则每对设备一根电缆
+Each click into the page places the next one; Esc ends it	每次在页面中单击放置下一个；Esc 结束
 Each device tag of the column links to its device on a report page	该列的每个设备标识在报表页上链接到其设备
 Each example builds on the one before and shows more of the features.	每个示例都以前一个为起点，并展示更多功能。
 Each point-to-point connection can belong to a harness	每个点对点连接都可以属于一个线束
