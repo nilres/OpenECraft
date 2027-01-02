@@ -3,37 +3,79 @@
 
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Group, Level};
-use openecraft_core::{projects, structure, zip};
+use openecraft_core::{forms, frame, projects, properties, structure, zip};
+use openecraft_i18n::tr_fmt;
 use std::collections::{HashMap, HashSet};
 
-/// The files `content` makes of `pages` (indices) in a ZIP archive; `folders`: in a folder per
-/// structure identifier of the page tree.
-pub fn zip(prj: &Project, pages: &[usize], ext: &str, folders: bool, content: impl Fn(usize) -> Result<Vec<u8>, String>) -> Result<Vec<u8>, String> {
-    let mut archive = zip::ZipWriter::new(&prj.info.date);
-    for (name, &page) in names(prj, pages, ext, folders).iter().zip(pages) {
-        archive.add(name, &content(page)?);
-    }
-    Ok(archive.finish())
+/// How the files are named.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Naming<'a> {
+    /// In a folder per structure identifier of the page tree.
+    pub folders: bool,
+    /// A text with the placeholders of title blocks (`{page.name} {page.description}`), `/` between folders; empty: the
+    /// name of the page.
+    pub pattern: &'a str,
 }
 
-/// A file name per page from its full name (`=A1+CAB1/3` → `=A1+CAB1_3.dxf`), with `folders`
-/// below the groups of the page tree (`=A1/+CAB1/3.dxf`); none twice, also where the case of
-/// letters does not count.
-fn names(prj: &Project, pages: &[usize], ext: &str, folders: bool) -> Vec<String> {
+impl Naming<'_> {
+    /// Refuses a placeholder there is not: it would stand in every name.
+    fn check(&self, prj: &Project) -> Result<(), String> {
+        let known = |name: &str| match name.strip_prefix("prop:") {
+            Some(key) => properties::def(prj, key).is_some() || prj.info.properties.contains_key(key),
+            None => prj.pages.is_empty() || forms::placeholder(prj, 0, name).is_some(),
+        };
+        match forms::placeholder_names(self.pattern).into_iter().find(|name| !known(name)) {
+            Some(name) => Err(tr_fmt!("Unknown placeholder {} in the file name", format!("{{{name}}}"))),
+            None => Ok(()),
+        }
+    }
+
+    /// The folder and the name the pattern gives a page; a part without a value is left out.
+    fn fill(&self, prj: &Project, page: usize) -> (String, Option<String>) {
+        // Split before it is filled: a slash in a value makes no folder.
+        let mut parts: Vec<String> = self.pattern.split('/').map(|part| forms::fill(part, prj, page)).collect();
+        let is_name = |part: &String| !part.trim_matches(|c: char| c == '.' || c.is_whitespace()).is_empty();
+        let name = parts.pop().filter(is_name).map(|name| projects::file_stem(&name));
+        (parts.iter().filter(|part| is_name(part)).map(|part| format!("{}/", projects::file_stem(part))).collect(), name)
+    }
+}
+
+/// The files `content` makes of `pages` (indices) in a ZIP archive.
+pub fn zip(prj: &Project, pages: &[usize], ext: &str, naming: Naming, content: impl Fn(usize) -> Result<Vec<u8>, String>) -> Result<Vec<u8>, String> {
+    naming.check(prj)?;
+    // A pattern and every drawing name columns: counted once for all pages.
+    frame::with_column_offsets(prj, || {
+        let mut archive = zip::ZipWriter::new(&prj.info.date);
+        for (name, &page) in names(prj, pages, ext, naming).iter().zip(pages) {
+            archive.add(name, &content(page)?);
+        }
+        Ok(archive.finish())
+    })
+}
+
+/// A file name per page from its full name (`=A1+CAB1/3` → `=A1+CAB1_3.dxf`) or the pattern, with folders below the
+/// groups of the page tree (`=A1/+CAB1/3.dxf`); none twice, also where the case of letters does not count.
+fn names(prj: &Project, pages: &[usize], ext: &str, naming: Naming) -> Vec<String> {
     let mut placed = HashMap::new();
-    if folders {
+    if naming.folders {
         place(prj, &page_tree::levels(&prj.structures), &page_tree::tree(prj, pages), "", &mut placed);
     }
-    let mut used = HashSet::new();
+    let (mut used, mut next) = (HashSet::new(), HashMap::new());
     pages
         .iter()
         .map(|&page| {
-            let (folder, stem) = placed.get(&page).cloned().unwrap_or_else(|| (String::new(), structure::page_full_name(&prj.pages[page])));
+            let (mut folder, mut stem) = placed.get(&page).cloned().unwrap_or_else(|| (String::new(), structure::page_full_name(&prj.pages[page])));
+            if !naming.pattern.trim().is_empty() {
+                let (own, name) = naming.fill(prj, page);
+                folder.push_str(&own);
+                stem = name.unwrap_or(stem);
+            }
             let mut name = format!("{folder}{}", projects::file_name(&stem, ext));
-            let mut n = 2;
+            // The pages before with this name took the numbers up to here.
+            let n = next.entry(name.to_lowercase()).or_insert(2);
             while !used.insert(name.to_lowercase()) {
                 name = format!("{folder}{}", projects::file_name(&format!("{stem} ({n})"), ext));
-                n += 1;
+                *n += 1;
             }
             name
         })

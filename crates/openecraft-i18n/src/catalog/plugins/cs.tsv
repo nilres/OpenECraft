@@ -13,11 +13,11 @@ A new page type needs the built-in type it is based on: {}	Nový typ stránky po
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Schéma číslování potřebuje segmenty, každý s vlastním klíčem a krokem 1 nebo více
 A page type key is lower case letters, digits and _: {}	Klíč typu stránky tvoří malá písmena, číslice a _: {}
 A page type that connects automatically must be analysed	Typ stránky, který spojuje automaticky, musí být vyhodnocován
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Heslo v možnostech nesmí začínat ani končit mezerou, ani mít čárku na konci nebo dvě za sebou
 A pipe run keeps its corners: remove it and add it anew	Potrubní trasa si ponechává své rohy: odstraňte ji a přidejte znovu
 A report definition named {} exists already	Definice výkazu s názvem {} již existuje
 A round cutout, a hexagon and an octagon have one size: give a diameter	Kruhový výřez, šestiúhelník a osmiúhelník mají jeden rozměr: zadejte průměr
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Pravidlo vedení potřebuje kabelový kanál, trasu vedení nebo přechod dveří, kterým má vést nebo kterému se má vyhnout
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Druhý program ke každému, který nechává přídržné můstky: řeže jen tyto můstky, když jsou kusy vylomené
 A segment cannot be moved below itself	Segment nelze přesunout pod sebe sama
 A segment needs two different nodes	Úsek potřebuje dva různé uzly
 A standard cannot hold {} yet: only {}	Norma zatím nemůže obsahovat {}: pouze {}
@@ -136,6 +136,7 @@ Bus system {} exists already	Sběrnicový systém {} již existuje
 Busbar machine program (CSV)	Program stroje na zpracování přípojnic (CSV)
 CNC machine with its tools (JSON)	Stroj CNC s nástroji (JSON)
 CNC operations	Operace CNC
+CNC programs (ZIP)	Programy CNC (ZIP)
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programy CNC pro vrtací, frézovací a děrovací stroje, ohýbání měděných přípojnic, konfigurátor skříní, předání do výroby a zpětné hlášení z výroby
 Cable tag (default: the next free -W)	Označení kabelu (výchozí: další volné -W)
 Cable tag, e.g. -W1	Označení kabelu, např. -W1
@@ -237,7 +238,6 @@ Corner points on the mounting plate in mm	Rohové body na montážní desce v mm
 Corner radius of a rectangular cutout in mm	Poloměr rohu obdélníkového výřezu v mm
 Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Rohy volného výřezu v mm od libovolného bodu, x doprava a y dolů, např. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Rohy obrysu v mm, alespoň 3, např. 0,0 100,0 100,80
-Correction of the time estimate	Korekce odhadu času
 Cost of free air against ducts and routing paths	Cena volného vedení oproti kanálům a trasám vedení
 Counting step (default 1)	Krok čítání (výchozí 1)
 Covers fitted; false takes them off	Kryty nasazeny; false je sejme
@@ -277,7 +277,6 @@ Cut lengths of cables rounded up to this step in mm	Délky řezu kabelů zaokrou
 Cut lengths of tubes rounded up to this step in mm	Délky řezu trubek zaokrouhlené nahoru na tento krok v mm
 Cut lengths of wires rounded up to this step in mm	Délky řezu vodičů zaokrouhlené nahoru na tento krok v mm
 Cut lengths rounded up to this step in metres	Délky řezu zaokrouhlené nahoru na tento krok v metrech
-Cut threads on the machine	Řezat závity na stroji
 Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	Vyřízne otvor do plochy skříně: obdélník, kruh, podélný otvor, šestiúhelník nebo osmiúhelník
 Cutting allowance per tube end in mm	Přídavek na řez na každý konec trubky v mm
 Cycle time in ms (default: 10)	Doba cyklu v ms (výchozí: 10)
@@ -560,7 +559,6 @@ How far below the middle of the line the shield is drawn, in mm	Jak daleko pod s
 How far it hangs below the ceiling in mm (0: on the ceiling)	Jak hluboko visí pod stropem v mm (0: na stropě)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Jak daleko je spuštěno od horní hrany okna, 0 (nahoře) až 1 (zcela dole)
 How far right of the middle of the line the shield is drawn, in mm	Jak daleko vpravo od středu čáry se kreslí stínění, v mm
-How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Jak se programy jmenují, bez přípony, se zástupnými symboly {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} a {number}; {number:4} má čtyři číslice; prázdné: {enclosure}_{sheet}
 Hyperlink (URL)	Hypertextový odkaz (URL)
 ID of the routing path	ID trasy vedení
 IP address or bus address	Adresa IP nebo adresa na sběrnici
@@ -663,9 +661,6 @@ Ladder: how many rungs the text numbers from its position down (1 to 999), {rung
 Landscape (true) or portrait (false)	Na šířku (true) nebo na výšku (false)
 Language of the project texts and reports (a project language, default the source language)	Jazyk textů projektu a výkazů (jazyk projektu, výchozí je zdrojový jazyk)
 Language the project texts are written in, e.g. en	Jazyk, ve kterém jsou texty projektu napsány, např. en
-Larger round holes are milled, mm	Větší kruhové otvory se frézují, mm
-Largest difference between hole and tool, mm	Největší rozdíl mezi otvorem a nástrojem, mm
-Largest difference of the next tool from the hole, mm	Největší rozdíl nejbližšího nástroje od otvoru, mm
 Latitude in degrees, north positive; give it with the longitude	Zeměpisná šířka ve stupních, sever kladně; zadejte ji spolu se zeměpisnou délkou
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Zeměpisná šířka roku bez souboru ve stupních, sever kladně; bez zadání: hodnota pozemku (se zeměpisnou délkou)
 Layer name	Název vrstvy
@@ -690,9 +685,6 @@ Left side bayed (no side panel)	Levá strana spojená do řady (bez boční stě
 Length added at each cable end in metres	Přídavek délky na každém konci kabelu v metrech
 Length added to each cable end in mm	Délka přičtená ke každému konci kabelu v mm
 Length from the node to the device in metres	Délka od uzlu k přístroji v metrech
-Length from which an edge of a cutout gets one holding tab, mm	Délka, od které hrana výřezu dostane jeden přídržný můstek, mm
-Length from which an edge of a cutout gets three holding tabs, mm	Délka, od které hrana výřezu dostane tři přídržné můstky, mm
-Length from which an edge of a cutout gets two holding tabs, mm	Délka, od které hrana výřezu dostane dva přídržné můstky, mm
 Length in metres	Délka v metrech
 Length in metres (default from the node positions)	Délka v metrech (výchozí z poloh uzlů)
 Length in mm (action length)	Délka v mm (akce length)
@@ -811,8 +803,6 @@ Machine id (default: the machine of the sheets)	Id stroje (výchozí: stroj na p
 Machine id (snake_case)	ID stroje (snake_case)
 Machine id {} is not snake_case	ID stroje {} není snake_case
 Machine of that face (empty: the sheet machine)	Stroj této plochy (prázdné: stroj na plechy)
-Machine of the copper bars	Stroj pro měděné přípojnice
-Machine of the sheet metal faces	Stroj pro plechové plochy
 Machine {} is in use	Stroj {} se používá
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Makro knihovny (výchozí: její jediné makro) nebo projektu; makro, které mají pod tímto názvem normy projektu, má přednost
 Macro that generates its schematic	Makro, které generuje jeho schéma
@@ -834,7 +824,6 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Střed FV pole v půdorysu budovy (pozemní pole: v zařízení), z v mm
 Middle of the cutout from the left edge of the face in mm	Střed výřezu od levého okraje plochy v mm
 Middle of the cutout from the top edge of the face in mm	Střed výřezu od horního okraje plochy v mm
-Milling feed, mm/min	Posuv frézování, mm/min
 Mirror the symbol	Zrcadlit symbol
 Modification time of the linked file, seconds since 1970	Čas změny propojeného souboru, sekundy od roku 1970
 Month of the moment the daylight is shown at, 1 to 12; give it with the day	Měsíc okamžiku, pro který se denní světlo zobrazuje, 1 až 12; zadejte ho spolu se dnem
@@ -1071,7 +1060,6 @@ Only wires with this state: open, one_end, locked, wired, changed or problem	Jen
 Opaque background in the paper colour	Neprůhledné pozadí v barvě papíru
 Openings: auto (punch of the size, else contour) or contour	Otvory: auto (razník dané velikosti, jinak obrys) nebo contour
 Operating pressure in bar (0 = hose ratings are not checked)	Provozní tlak v bar (0 = tlakové třídy hadic se nekontrolují)
-Operations	Operace
 Option name	Název volby
 Option name, e.g. STARTER	Název volby, např. STARTER
 Option {} needs the form name=value	Volba {} vyžaduje tvar název=hodnota
@@ -1088,7 +1076,6 @@ Outer diameter in mm, 0 = estimated	Vnější průměr v mm, 0 = odhadnuto
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Vnější délky rovných úseků, mm, např. 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Obrysy na stránce, jejichž objekty přebírají označení struktury a hodnoty vlastností
 Over a year the blinds of the room stay as they are set; without: they are lowered so in the hours in which the sun shines on the working plane, and raised in the others	Během roku zůstává stínění místnosti podle nastavení; bez zadání: je tak spuštěno v hodinách, kdy slunce svítí na pracovní rovinu, a v ostatních zvednuto
-Overlap of nibbling hits (0 … 0.9)	Překrytí zdvihů při prostřihování (0 … 0.9)
 PCT loop {} already exists	Smyčka MaR {} již existuje
 PLC hardware: stations, cards, bus systems and port connections	Hardware PLC: stanice, karty, sběrnicové systémy a spojení portů
 PLC program of the simulation	Program PLC simulace
@@ -1240,7 +1227,6 @@ R/X ratio of the supply impedance	Poměr R/X impedance napájení
 Rack number	Číslo nosného rámu
 Rail id (action rail)	ID lišty (akce rail)
 Rail id; the nearest rail on the face of the device by default	ID lišty; výchozí je nejbližší lišta na ploše přístroje
-Rapid traverse, mm/min	Rychloposuv, mm/min
 Rated current of the supply in A (0: not limited)	Jmenovitý proud přívodu v A (0: neomezeno)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Jmenovitý výkon napájecího transformátoru v kVA (0: žádný, zkratové proudy jsou zadány)
 Rear left corner of the line-up in mm, to the right	Zadní levý roh řady skříní v mm, doprava
@@ -1409,7 +1395,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Zkratové proudy, vypínací schopnosti, doby odpojení, zkratová odolnost kabelů a selektivita ochranných přístrojů
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Zkratový výkon sítě před transformátorem v MVA (0: nekonečný)
 Short-circuit voltage of the transformer in %	Napětí nakrátko transformátoru v %
-Shortest path between the hits of a tool	Nejkratší dráha mezi zdvihy nástroje
 Shortest rail, duct or busbar	Nejkratší lišta, kanál nebo přípojnice
 Shortest straight length next to a bend	Nejkratší rovná délka vedle ohybu
 Show as \"Name: value\"	Zobrazit jako \"Název: hodnota\"
@@ -1676,14 +1661,11 @@ The wire that jumps: vertical or horizontal	Vodič, který přeskakuje: vertical
 The wrap width must not be negative	Šířka zalomení nesmí být záporná
 There is another machine {} already: replace it, or give the new one another id	Už existuje jiný stroj {}: nahraďte jej, nebo dejte novému jiné id
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Tepelná simulace montážní desky: teploty vzduchu, horké místo, zdroje tepla a teplota u každého přístroje
-Thickest sheet or bar, mm	Nejsilnější plech nebo přípojnice, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Tloušťka vnějších stěn v mm, 0 až 2000 (výchozí 300): otvory oken jsou stejně hluboké
 This format needs an output file (path)	Tento formát vyžaduje výstupní soubor (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Sklon modulů na ploché střeše nebo stolů pozemního pole ve stupních
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Čas toho okamžiku na hodinách místa, hodiny od půlnoci (13.5 je 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Čas na hodinách místa, hodiny od půlnoci (13.5 je 13:30)
-Time per drilling, punching or bending operation, s	Čas na jednu operaci vrtání, děrování nebo ohybu, s
-Time per tool change, s	Čas na jednu výměnu nástroje, s
 Title block (list_title_blocks); empty = the project default	Rohové razítko (list_title_blocks); prázdné = výchozí razítko projektu
 Title block of the pages with this frame that do not choose one; empty: the project default	Razítko stránek s tímto rámečkem, které žádné nevybírají; prázdné: výchozí razítko projektu
 Title block of the project (list_title_blocks)	Rohové razítko projektu (list_title_blocks)
@@ -1817,7 +1799,6 @@ Which line the position is on: top (first), middle or bottom (last)	Na kterém �
 Who accepted it	Kdo jej přijal
 Whole words only	Pouze celá slova
 Width in mm	Šířka v mm
-Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Šířka přídržných můstků, které drží kus frézovaného výřezu v plechu, mm; 0: žádné
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Šířka písmen vůči jejich obvyklé šířce, 0,1 … 10 (0,8: úzké písmo; výchozí 1)
 Width of the path in mm (default 50)	Šířka trasy v mm (výchozí 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Šířka cesty v mm, 500 až 2000 (výchozí 1000)
