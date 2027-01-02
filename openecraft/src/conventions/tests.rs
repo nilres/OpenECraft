@@ -698,7 +698,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("snap_lines", &["geom", "model", "symbols"]),
     ("spatial", &["geom", "graphics", "model", "render"]),
     // cable_selection: what the connections of a cable need of its part (F09.9)
-    ("cable_selection", &["cablegen", "model", "netlist", "ops", "parts", "production", "sizing", "units"]),
+    ("cable_selection", &["cablegen", "model", "netlist", "ops", "parts", "production", "units"]),
     // shield_symbol: the shields drawn at cable definition lines (F09.2)
     ("shield_symbol", &["cabledef", "issue", "model", "netlist", "shield_point"]),
     // cable_numbering: the devices the connections of a cable join (F09.8)
