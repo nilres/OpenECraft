@@ -94,6 +94,7 @@ An outline needs {} points at least	Для контура требуется н�
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Привязка вдоль оси: free, start:<mm>, center:<mm>, end:<mm> или stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Угол в градусах, против часовой стрелки
 Another machine id (snake_case) than the one of the file, to have both	Другой идентификатор станка (snake_case), чем в файле, чтобы иметь оба
+Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Запрашивает редактор свойств об объекте: предлагаемые значения, поля его диалога или значение указанных полей. Ничего не изменяет: значение записывает set_properties
 Aspects separated by commas, e.g. function,location	Аспекты через запятую, например function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Аспекты через запятую, например function,location,document (document: вид документа & в обозначении листа; без него его коды удаляются)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Аспекты через запятую, например function,location,document; пусто: один уровень на обозначение листа
@@ -342,6 +343,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Обозначения устройств участников в порядке мест через запятую или пробел
 Device {} already exists; with merge, {} joins it	Устройство {} уже существует; с merge {} объединяется с ним
 Device {} is not numbered: it is on a released page or not among the devices to number	Устройство {} не нумеруется: оно на выпущенном листе или не входит в число нумеруемых устройств
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Устройства, которые уже есть в проекте: new (по умолчанию; копии являются устройствами с собственными обозначениями) или keep (скопированные функции присоединяются к устройству с тем же обозначением)
 Devices with parts that are phased out or discontinued, and their change to the successors	Устройства с изделиями, снимаемыми или снятыми с производства, и их перевод на преемников
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Устройства, провода, потенциалы, кабели, клеммные колодки, ПЛК, шкаф, гидропневматика, электрические расчёты, структура и переводы
 Diameter in mm	Диаметр в мм
@@ -742,6 +744,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	Выводит список устройств с перекрёстными ссылками и назначенными изделиями
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Выводит устройства с их классом буквенного кода (заданным для устройства в device.letter_class, по их символу или по группе продуктов их изделия) и сообщает, соответствуют ли их буквы схеме проекта
 Lists the dimensions on the faces of an enclosure with what they measure	Перечисляет размеры на поверхностях шкафа с их значениями
+Lists the editors for the values of properties: the keys of their properties, and whether they have a dialog or offer values	Выводит редакторы значений свойств: ключи их свойств и есть ли у них диалог или они предлагают значения
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Выводит список корпусов с их системой, компонентами (сборкой), элементами на каждой поверхности и сборками
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Выводит список экспортов (встроенных и из плагинов): имя для export, заголовок, расширение файла и параметры
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Выводит список групп устройств гидропневматики (пневмоострова, блоки подготовки воздуха, распределительные плиты) с их устройствами в порядке мест
@@ -856,6 +859,7 @@ Mounting height above the floor in mm (default: that of the part)	Высота �
 Mounting plane: its name or its number in the cabinet (1 is the first)	Монтажная плоскость: её имя или номер в шкафу (1 — первая)
 Mounting plate size as width and height; empty object restores the centred plate	Размер монтажной панели как ширина и высота; пустой объект восстанавливает панель по центру
 Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	Точка монтажа: line (любое место, по умолчанию), start (левый или верхний конец), center или end рейки; от top_left до bottom_right поверхности или передней стороны элемента; hole1, hole2 … элемента
+Mounting sites the project uses	Места монтажа, используемые в проекте
 Mounting size must contain a positive width and height	Монтажный размер должен содержать положительные ширину и высоту
 Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	Монтирует элемент парой точек: его точка захвата ложится на точку монтажа рейки, поверхности или другого элемента (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Перемещает столбец схемы маркировки перед другим столбцом; экспорт маркировки следует этому порядку
@@ -900,6 +904,7 @@ Name of the block	Имя блока
 Name of the check	Имя проверки
 Name of the checkpoint	Имя контрольной точки
 Name of the customer rule set to remove	Имя удаляемого набора правил заказчика
+Name of the editor, see list_property_editors	Имя редактора, см. list_property_editors
 Name of the file with its extension (.ldt or .ies)	Имя файла с расширением (.ldt или .ies)
 Name of the files without extension (placeholders {project}, {enclosure}, {face})	Имя файлов без расширения (заполнители {project}, {enclosure}, {face})
 Name of the frame	Имя рамки
@@ -983,6 +988,7 @@ No plot frame named {}	Нет рамки листа с именем {}
 No plugin offers a numbering scheme {} for the kind {}	Ни один плагин не предлагает схему нумерации {} для вида {}
 No potential definition {}	Нет определения потенциала {}
 No project function definition {}	Нет определения функции проекта {}
+No property editor {}	Нет редактора свойств {}
 No reference drawing {}	Нет опорного чертежа {}
 No region with id {}	Нет области с id {}
 No report definition named {}	Нет определения отчёта с именем {}
@@ -1121,6 +1127,7 @@ Page name (default: all pages)	Имя страницы (по умолчанию:
 Page name (default: next number)	Имя листа (по умолчанию: следующий номер)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Страница цели: full (по умолчанию) или local (номер в разделе, если обе страницы в одном разделе)
 Page template (list_page_templates) instead of kind	Шаблон листа (list_page_templates) вместо kind
+Page the copies go to (default: the same page)	Лист, на который помещаются копии (по умолчанию: тот же лист)
 Page to move it to (default: its page)	Лист, на который переместить (по умолчанию: его лист)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Лист {} не может принять тип листа {}: он не основан на типе его вида ({})
 Page {} holds functions, which a graphic page type does not take: {}	Лист {} содержит функции, которые графический тип листа не принимает: {}
@@ -1623,6 +1630,7 @@ The devices on the pages get the new structure too (default true)	Устройс
 The drawing as DXF text	Чертёж как текст DXF
 The end: from or to	Конец: from или to
 The feedback (CSV with header or JSON)	Обратная связь (CSV со строкой заголовка или JSON)
+The fields of its dialog with their values	Поля его диалога со значениями
 The file the new revision was read from, to link instead (default: the linked file stays)	Файл, из которого прочитана новая ревизия, для связывания вместо прежнего (по умолчанию: связанный файл остаётся)
 The first page number must not be negative	Первый номер листа не может быть отрицательным
 The format xlsx needs a path	Для формата xlsx требуется путь
@@ -1674,6 +1682,7 @@ The project has no library item {} of the kind {}	В проекте нет эл�
 The project has no numbering scheme of the kind {}	В проекте нет схемы нумерации вида {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Проект базы слияния в виде JSON файла проекта (нет: ничего общего не было)
 The project of the other side, as the JSON of a project file	Проект другой стороны в виде JSON файла проекта
+The property editor {} is not for {} of {}	Редактор свойств {} не предназначен для {} объекта {}
 The reference drawing {} has no layer {}	У опорного чертежа {} нет слоя {}
 The reference point of the plot has no latitude and longitude: give both	У опорной точки участка нет широты и долготы: задайте обе
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Области, содержащие точку или символ, сначала самая внутренняя, и действующая там структура

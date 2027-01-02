@@ -1218,6 +1218,28 @@ fn a_part_is_saved_in_the_project() {
     assert!(run(&mut s, "save_project_part", json!({ "part": { "number": " " } })).is_err());
 }
 
+#[test]
+fn a_part_of_the_project_is_copied_with_its_variants() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    use openecraft_core::parts::Part;
+    let (p, mut prj) = setup();
+    let variant = |id: &str| Part { number: format!("T.A-{id}"), variant_of: "T.A".into(), variant: id.into(), ..Default::default() };
+    prj.parts.extend([Part { number: "T.A".into(), voltage: "24 V".into(), erp_number: "100".into(), ..Default::default() }, variant("V1"), variant("V2")]);
+    let numbers = |prj: &openecraft_core::model::Project| prj.parts.iter().filter(|p| p.number.starts_with("T.B") || p.number.ends_with("_COPY")).map(|p| (p.number.clone(), p.variant_of.clone())).collect::<Vec<_>>();
+    let pair = |n: &str, of: &str| (n.to_string(), of.to_string());
+    let alone = step(&p, &prj, "copy_project_part", json!({ "part": "T.A" }), true, &[]);
+    assert_eq!(numbers(&alone), [pair("T.A_COPY", "")]);
+    let one = step(&p, &prj, "copy_project_part", json!({ "part": "T.A", "to": "T.B", "variants": ["T.A-V2"] }), true, &[]);
+    assert_eq!(numbers(&one), [pair("T.B", ""), pair("T.B-V2", "T.B")]);
+    let copy = one.parts.iter().find(|p| p.number == "T.B").unwrap();
+    assert_eq!((copy.voltage.as_str(), copy.erp_number.as_str()), ("24 V", ""));
+    let all = step(&p, &prj, "copy_project_part", json!({ "part": "T.A", "to": "T.B", "all_variants": true }), true, &[]);
+    assert_eq!(numbers(&all).len(), 3);
+    for args in [json!({ "part": "T.NONE" }), json!({ "part": "T.A", "to": "T.A-V1" }), json!({ "part": "T.A", "variants": ["T.A"] })] {
+        refused(&p, &prj, "copy_project_part", args);
+    }
+}
+
 /// Saved under a new number a part keeps the error of a value a rescue copy lost.
 #[test]
 fn a_part_saved_under_a_new_number_keeps_what_is_unknown_of_it() {
@@ -1526,6 +1548,49 @@ fn a_project_part_without_a_device_is_listed_until_it_is_placed() {
     assert!(listed(&mut s, json!({ "part": "zz.lamp" })).is_empty());
     let bill = run(&mut s, "list_bill_of_materials", json!({ "part": "zz.lamp" })).unwrap();
     assert_eq!(bill[0]["parts"][0]["quantity"].as_f64(), Some(1.0));
+}
+
+#[test]
+fn areas_of_a_part_are_pasted_into_many_as_one_step() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    use openecraft_core::parts::Part;
+    let (p, mut prj) = setup();
+    prj.parts.extend([
+        Part { number: "T.A".into(), voltage: "400 V".into(), width: 45.0, price: 5.0, ..Default::default() },
+        Part { number: "T.B".into(), order_number: "2".into(), power: "4 kW".into(), ..Default::default() },
+        Part { number: "T.C".into(), variant_of: "T.B".into(), ..Default::default() },
+        Part { number: "T.L".into(), accessory_list: openecraft_core::parts::AccessoryList::Complete, ..Default::default() },
+    ]);
+    let args = |parts: Value, areas: Value| json!({ "from": "T.A", "parts": parts, "areas": areas });
+    let done = step(&p, &prj, "paste_part_data", args(json!(["T.B", "T.C"]), json!(["technical", "mounting"])), true, &[]);
+    for number in ["T.B", "T.C"] {
+        // T.C takes what it has from T.B.
+        let part = openecraft_core::parts::project_part(&done, number).unwrap();
+        assert_eq!((part.voltage.as_str(), part.power.as_str(), part.width, part.price, part.order_number.as_str()), ("400 V", "", 45.0, 0.0, "2"), "{number}");
+    }
+    assert!(refused(&p, &prj, "paste_part_data", args(json!(["T.B"]), json!(["wishes"]))).contains("purchasing"), "names the areas there are");
+    for (parts, areas) in [(json!(["T.B", "T.NONE"]), json!(["texts"])), (json!(["T.A"]), json!(["texts"])), (json!(["T.L"]), json!(["texts"])), (json!([]), json!(["texts"])), (json!(["T.B"]), json!([])), (json!([7]), json!(["texts"]))] {
+        refused(&p, &prj, "paste_part_data", args(parts, areas));
+    }
+}
+
+#[test]
+fn parts_are_compared_by_command() {
+    use openecraft_core::parts::Part;
+    let mut s = new_session();
+    s.project_mut().unwrap().parts.extend([
+        Part { number: "T.A".into(), tech_data: "Poles: 3\nCoil voltage: 24 V DC".into(), ..Default::default() },
+        Part { number: "T.B".into(), tech_data: "Poles: 3\nCoil voltage: 230 V AC".into(), ..Default::default() },
+    ]);
+    let all = run(&mut s, "compare_parts", json!({ "parts": ["T.A", "T.B"] })).unwrap();
+    let rows = |v: &Value| v["rows"].as_array().unwrap().clone();
+    assert!(rows(&all).iter().any(|r| r["key"] == "Poles" && r["differs"] == false));
+    let some = run(&mut s, "compare_parts", json!({ "parts": ["T.A", "T.B"], "differences": true })).unwrap();
+    assert!(rows(&some).iter().all(|r| r["differs"] == true));
+    assert!(rows(&some).contains(&json!({ "field": "tech_data", "area": "technical", "key": "Coil voltage", "values": ["24 V DC", "230 V AC"], "differs": true })));
+    for parts in [json!(["T.A"]), json!(["T.A", "T.A"]), json!(["T.A", "T.NONE"])] {
+        assert!(run(&mut s, "compare_parts", json!({ "parts": parts })).is_err());
+    }
 }
 
 #[test]

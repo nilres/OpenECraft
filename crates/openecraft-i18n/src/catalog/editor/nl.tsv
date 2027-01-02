@@ -206,6 +206,7 @@ Adds the mounting planes, the area of the mounting plate and the settings of ite
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Voegt de geplande apparaten van de macro toe aan het segment; een code die het segment al heeft wordt weggelaten
 Adds the project files and archives of a folder and its subfolders	Voegt de projectbestanden en archieven van een map en de submappen ervan toe
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Voegt de werkruimten toe van een bestand dat op deze of een andere computer is geëxporteerd; een bezette naam krijgt een nummer
+Adds to the selection everything of the same type in the smallest structure box, region or device box around it	Voegt alles van hetzelfde type in het kleinste structuurkader, gebied of apparaatbox eromheen aan de selectie toe
 Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Voegt alles van hetzelfde type op de pagina aan de selectie toe: dezelfde symbolen, draden, teksten, vormen …
 Adds up the prices per currency in the total row below the last row of the report	Telt de prijzen per valuta op in de totaalregel onder de laatste regel van het rapport
 Adds user defined properties, function definitions and schemes of a property library file	Voegt door de gebruiker gedefinieerde eigenschappen, functiedefinities en schema's van een eigenschappenbibliotheekbestand toe
@@ -540,7 +541,6 @@ Circuits of a generic manifold	Groepen van een generieke verdeler
 Circuits of the schematic	Stroomkringen van het schema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Klasse van de bliksembeveiliging: de afstand van de afleidingen, de maas van platte daken en de beschermingshoek
 Class {}	Klasse {}
-Classification	Classificatie
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor en andere agents kunnen het in de editor geopende project gebruiken via het Model Context Protocol. Alleen programma's op deze computer met het token bereiken het.
 Clear	Wissen
 Clear the search	Zoekopdracht wissen
@@ -2372,6 +2372,7 @@ Parts with functions: the device gets the part, its first function is placed.	Ar
 Parts without a device ({})	Artikelen zonder apparaat ({})
 Parts: {}	Artikelen: {}
 Paste	Plakken
+Paste and keep tags	Plakken en aanduidingen behouden
 Paste pages adapted	Pagina's aangepast plakken
 Paste pages adapted…	Pagina's aangepast plakken…
 Paste rows	Rijen plakken
@@ -2981,6 +2982,7 @@ Select none	Niets selecteren
 Select objects on the page first	Selecteer eerst objecten op de pagina
 Select on this page	Selecteren op deze pagina
 Select same type	Zelfde type selecteren
+Select same type in frame	Zelfde type in kader selecteren
 Select the devices to number on the page.	Selecteer op de pagina de apparaten die genummerd moeten worden.
 Select wire	Draad selecteren
 Select wires on this page	Draden op deze pagina selecteren
@@ -3506,6 +3508,7 @@ The part of the placed symbol could not be assigned.	Het artikel van het geplaat
 The part picture is no longer in the symbol	De artikelafbeelding staat niet meer in het symbool
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	De artikeldatabase wordt door alle projecten gedeeld. Artikelen worden naar een project gekopieerd wanneer ze aan een apparaat worden toegewezen.
 The parts take the project symbols their functions name along, for projects that lack them	De artikelen nemen de projectsymbolen die hun functies noemen mee, voor projecten die ze niet hebben
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	De geplakte functies behouden hun apparaataanduidingen: ze komen bij het apparaat met dezelfde aanduiding in plaats van een nieuw apparaat te worden
 The plane C0 of its light distribution turns with it	Het vlak C0 van zijn lichtverdeling draait mee
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	De kunststof afdekking van het veld; zonder ziet men het frame, de rails en de bedrading erachter
 The plastic covers of all panels of the field grid of this enclosure	De kunststof afdekkingen van alle velden van het veldraster van deze behuizing
