@@ -178,12 +178,14 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// The newest file format this version reads and writes. 2026.12.28 holds what came after 0.1.8, which writes
 /// 2026.12.27 (the format 2026.12.24 of its development builds named after the release): line types of symbol graphics
 /// by name ([`crate::symbols::Dash`]), which 0.1.8 cannot read, and the outlines of device boxes
-/// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports, which it
-/// would drop on a save, as it would the earth resistance of the supply ([`electrical::Supply::earth_resistance`]).
+/// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports and the wiring
+/// order of a net ([`ConnDef::order`]), which it would drop on a save, as it would the earth resistance of the supply ([`electrical::Supply::earth_resistance`]).
 /// A safety subsystem can be without a category and state an identical second channel ([`safety::Subsystem`]), both
 /// left out where they say nothing: 0.1.8 would read a missing category as category 3. The installation conditions
 /// can name the sizing tables and what those of the NFPA ask for ([`electrical::Conditions::nfpa`]), left out when not
-/// set, which 0.1.8 would drop on a save. 2026.12.22 names the device or cable of a
+/// set, which 0.1.8 would drop on a save, as it would the wire type, the part and the length of a definition
+/// point ([`ConnDef`]) and the wire type and the part of a potential, a connection class and the project default
+/// ([`potentials::WireDefaults`]). 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
 /// and cable definitions, the layout, harnesses, side tables). The builds before would read the ids
 /// as no tag, so they refuse the file; every project is written in it. They would also drop the
@@ -215,6 +217,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// roadmap F26.2), left out at their default, which 0.1.8 would drop on a save.
 /// The numbering schemes can hold the order of the tree ([`numbering_schemes::ItemScheme::order`], roadmap 3.7), left out
 /// when nothing was moved, which 0.1.8 would drop on a save.
+/// A terminal strip can be left out of reports ([`StripData::left_out`], roadmap F08.1), left out where it is in all of
+/// them, which 0.1.8 would drop on a save.
 /// A project option can be a choice of a group ([`options::ModelOption::group`], roadmap F12.6) and have sections
 /// ([`options::ModelOption::sections`]), left out when it is of none and has none, which 0.1.8 would drop on a save.
 /// A macro can have a version and a source ([`macros::MacroData`]), and a macro box holds them with the description of its
@@ -3505,6 +3509,40 @@ pub struct StripData {
     /// The lower side of the terminals is the external one in the reports instead of the upper side.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub external_below: bool,
+    /// The reports the strip is left out of.
+    #[serde(skip_serializing_if = "std::collections::BTreeSet::is_empty")]
+    pub left_out: std::collections::BTreeSet<StripReport>,
+}
+
+/// A report on terminal strips one can be left out of ([`StripData::left_out`], roadmap F08.1).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StripReport {
+    TerminalDiagram,
+    TerminalConnections,
+    TerminalStripOverview,
+    TerminalLineup,
+}
+
+impl StripReport {
+    pub const ALL: [StripReport; 4] = [StripReport::TerminalDiagram, StripReport::TerminalConnections, StripReport::TerminalStripOverview, StripReport::TerminalLineup];
+
+    /// The built-in report it is; its name is the one of the switch in files and commands.
+    pub fn report(self) -> ReportKind {
+        match self {
+            StripReport::TerminalDiagram => ReportKind::TerminalDiagram,
+            StripReport::TerminalConnections => ReportKind::TerminalConnections,
+            StripReport::TerminalStripOverview => ReportKind::TerminalStripOverview,
+            StripReport::TerminalLineup => ReportKind::TerminalLineup,
+        }
+    }
+}
+
+impl Project {
+    /// Whether the report `report` shows the terminal strip `strip`.
+    pub fn strip_listed(&self, strip: &str, report: StripReport) -> bool {
+        !self.strips.get(strip).is_some_and(|d| d.left_out.contains(&report))
+    }
 }
 
 /// Rank of designation `label` in the manual order `order` of a strip or a plug: a listed
@@ -4674,6 +4712,13 @@ pub struct ConnDef {
     /// The target end of that connection.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub to: Option<connection::PinKey>,
+    /// How the net it sits on is wired: its connection points in the order they are joined, instead of the order of the
+    /// drawing (roadmap F06.13). Those left out follow in the usual order; empty: this point says nothing.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub order: Vec<connection::PinKey>,
+    /// With `order`: every other connection point is joined to the first one, not one to the next.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub star: bool,
     /// The number is set by hand: automatic numbering keeps it.
     #[serde(skip_serializing_if = "is_zero")]
     pub fixed: bool,
@@ -4691,6 +4736,15 @@ pub struct ConnDef {
     /// Connection class the wires of the connection take.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub class: String,
+    /// Wire type (conductor construction) the wires of the connection take, e.g. `H07V-K`.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub wire_type: String,
+    /// Part number of the wire.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub part: String,
+    /// Length of the connection set by hand in metres (0: not set).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub length: f32,
     /// Cable and core of the wire it sits on.
     #[serde(skip_serializing_if = "String::is_empty", serialize_with = "device_ref::pair::first", deserialize_with = "device_ref::pair::read_first")]
     pub cable: String,

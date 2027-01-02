@@ -127,6 +127,8 @@ pero tienen tipos de potencial distintos (atributo `potential_type` de los punto
 
 **Dirección de PLC detrás de un borne o pin**: el plano de bornes y el plano de conectores tienen la columna *Dirección de PLC* con las direcciones de los puntos de PLC a los que lleva un borne o pin, también a través de otros bornes, puentes y conectores. La forma de tabla la muestra cuando el formulario de informe la nombra; las definiciones de informe sobre bornes y pines la tienen como `plc_address`. Los potenciales de alimentación no nombran ninguna dirección.
 
+**Informes de una regleta** (ventana de regletas, *Informes*; `set_strip left_out_of=…`): una regleta se puede dejar fuera del diagrama de bornes, del esquema de conexión de bornes, de la vista general de regletas o de la disposición de bornes, de cada uno por separado. En todo lo demás sigue siendo una regleta: en el carril, en la lista de materiales, en la lista de redes y en las comprobaciones. Los bloques de informe pierden las páginas de una regleta excluida con su próxima generación. Las definiciones de informe propias sobre bornes, regletas y elementos de regleta muestran todas las regletas; el nombre `listed` (`terminal.listed`, `terminal_strip.listed`, `strip_element.listed`) dice si el informe integrado la muestra, también como filtro.
+
 **Mismo número de hilo a ambos lados** (ventana de la regleta, `set_strip same_number=true`):
 los bornes de la regleta son bornes de paso para los números de hilo. Al numerar las
 conexiones, los hilos a ambos lados de un borne reciben un solo número, el del primero de

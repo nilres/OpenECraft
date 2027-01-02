@@ -678,7 +678,8 @@ fn connections_on(prj: &Project, nl: &Netlist, open: &Netlist, nets: &[usize], c
     let runs: BTreeSet<usize> = nets.iter().flat_map(|&ni| open.nets[ni].wires.iter().map(|w| w.0)).collect();
     let (tees, points) = (junctions::Tees::of_pages(prj, &runs), crate::model::connection::Index::new(prj, runs.iter().copied()));
     let place = |p: PinRef| places[&(p.page, p.sym)];
-    let cx = Ctx { prj, nl, open, assigned, tees: &tees, paths, points: &points, joints, place: &place, rows: &paths.rows };
+    let orders = runs.iter().any(|&pi| prj.pages[pi].conn_defs.iter().any(|c| !c.order.is_empty()));
+    let cx = Ctx { prj, nl, open, assigned, tees: &tees, paths, points: &points, joints, orders, place: &place, rows: &paths.rows };
     let mut out = Vec::new();
     for (at, &ni) in nets.iter().enumerate() {
         let mut conns = Vec::new();
@@ -795,8 +796,11 @@ impl NetQueries {
         if changes.is_none_or(ChangeSet::beyond_devices) {
             let mut rest = rest(prj);
             // The spare terminals and end brackets of a strip and the thickness of a cable take room in the panel only,
-            // and which side of a terminal is external is a matter of the reports.
-            rest.strips.values_mut().for_each(|d| (d.spares, d.manual_accessories, d.external_below) = (0, false, false));
+            // and which side of a terminal is external and which reports show the strip are matters of the reports.
+            rest.strips.values_mut().for_each(|d| {
+                (d.spares, d.manual_accessories, d.external_below) = (0, false, false);
+                d.left_out.clear();
+            });
             rest.cables.iter_mut().for_each(|c| c.diameter = 0.0);
             self.db.set_input("rest", &(), rest, Durability::High);
             let members: Vec<Harness> = prj.harnesses.iter().map(|h| Harness { tag: h.tag.clone(), lines: h.lines.clone(), wires: h.wires.clone(), ..Harness::default() }).collect();
