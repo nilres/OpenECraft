@@ -306,6 +306,22 @@ pub fn plan_pins(prj: &Project, nl: &Netlist, conns: &[Connection], plug: &str, 
     Ok(pins.into_iter().zip(new).filter_map(|((old, all), new)| new.map(|new| Change { symbols: all.iter().map(|p| (p.page, p.sym, p.id)).collect(), old, new })).collect())
 }
 
+/// Numbers the pasted terminals and pins `ids` by `rule`, each strip and plug by itself; what was there keeps its
+/// designation, and everything its place. N and PE are known by their symbols, as a paste is not wired yet.
+pub(crate) fn number_pasted(prj: &mut Project, ids: &[u64], rule: &Numbering) {
+    let mut tags: BTreeMap<(String, bool), Vec<u64>> = BTreeMap::new();
+    for s in prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| ids.contains(&s.id)) {
+        let terminal = prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == crate::symbols::Func::Terminal);
+        tags.entry((s.tag.clone(), terminal)).or_default().push(s.id);
+    }
+    for ((tag, terminal), ids) in tags {
+        let plan = if terminal { plan_terminals } else { plan_pins };
+        if let Ok(changes) = plan(prj, &Netlist::default(), &[], &tag, &ids, rule) {
+            relabel(prj, &changes);
+        }
+    }
+}
+
 /// The numbering schemes of the project and its standards by name.
 pub fn schemes(prj: &Project) -> Vec<&crate::model::member_numbering::MemberNumbering> {
     let mut all = prj.resolved_items(crate::model::member_numbering::KIND, |s| s.member_numbering);

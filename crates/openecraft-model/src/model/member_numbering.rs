@@ -43,6 +43,19 @@ pub fn remove(prj: &mut Project, name: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// The rule for what a paste brings, by the scheme the project names for it (`DeviceTags::member_scheme`): none without
+/// one, or with one that is gone or cannot serve.
+pub fn for_paste(prj: &Project) -> Option<Numbering> {
+    let name = &prj.device_tags.member_scheme;
+    let rule = &prj.library_member_numbering(name).filter(|_| !name.is_empty())?.rule;
+    serves_paste(rule).then(|| Numbering { open_only: false, sort: false, ..rule.clone() })
+}
+
+/// Whether a paste can be numbered by the rule.
+pub fn serves_paste(rule: &Numbering) -> bool {
+    rule.problem().is_none()
+}
+
 /// The sequence the numbers are given in.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

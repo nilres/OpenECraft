@@ -2022,3 +2022,69 @@ fn a_plc_point_adopts_the_card_of_its_box_or_in_the_search_direction() {
     let given = PlaceCtx { tag_given: true, ..ctx };
     assert_eq!(new_symbol(&mut prj, 0, &given, &input, p(100.0, 80.0), 0, false).tag, "-A1", "a card given wins");
 }
+
+/// A strip with the terminals 1, 2 and PE and a plug with two pins, and the clip of them.
+fn strip_and_plug() -> (Project, Clip) {
+    let mut prj = Project { next_id: 100, ..Default::default() };
+    for (id, label) in [(1, "1"), (2, "2"), (3, "PE")] {
+        place(&mut prj, id, "term", "-X1", label, None);
+    }
+    for (id, label) in [(11, "1"), (12, "2")] {
+        place(&mut prj, id, "plug_pair", "-X10", label, None);
+    }
+    let clip = copy_all(&prj);
+    (prj, clip)
+}
+
+/// Roadmap F08.13: terminals and pins follow the choice for the tags of a paste.
+#[test]
+fn pasted_terminals_keep_their_designations_or_are_numbered_later() {
+    let (mut prj, clip) = strip_and_plug();
+    paste_as(&mut prj, 0, &clip, p(20., 80.), PasteTags::Keep);
+    assert_eq!(labels_of(&prj, "-X1"), ["1", "2", "PE", "1", "2", "PE"]);
+    assert_eq!(labels_of(&prj, "-X10"), ["1", "2", "1", "2"]);
+    // So they do in a group the project does not number; the plug is numbered.
+    let (mut prj, clip) = strip_and_plug();
+    prj.device_tags.not_numbered = [openecraft_core::allocation::DeviceGroup::Terminals].into();
+    let rule = prj.device_tags.paste_rule();
+    paste_as(&mut prj, 0, &clip, p(20., 80.), rule);
+    assert_eq!(labels_of(&prj, "-X1"), ["1", "2", "PE", "1", "2", "PE"]);
+    assert_eq!(labels_of(&prj, "-X11"), ["1", "2"]);
+    // To be numbered later: a ? in place of the number. The plug is a device of its own, whose tag has the ?.
+    let (mut prj, clip) = strip_and_plug();
+    paste_as(&mut prj, 0, &clip, p(20., 80.), PasteTags::Later);
+    assert_eq!(labels_of(&prj, "-X1"), ["1", "2", "PE", "?", "?", "PE"]);
+    assert_eq!(labels_of(&prj, "-X1?"), ["1", "2"]);
+    let rule = openecraft_core::member_numbers::Numbering { open_only: true, letters: openecraft_core::member_numbers::Letters::Keep, ..Default::default() };
+    openecraft_core::member_numbers::number_terminals(&mut prj, &Default::default(), &[], "-X1", &[], &rule).unwrap();
+    assert_eq!(labels_of(&prj, "-X1"), ["1", "2", "PE", "3", "4", "PE"]);
+}
+
+/// Roadmap F08.13: the scheme the project names numbers what a paste brings, and nothing that is there.
+#[test]
+fn a_paste_is_numbered_by_the_scheme_of_the_project() {
+    use openecraft_core::member_numbers::Numbering;
+    use openecraft_core::model::member_numbering::{set, MemberNumbering};
+    let (mut prj, clip) = strip_and_plug();
+    set(&mut prj, MemberNumbering { name: "Tens".into(), rule: Numbering { start: 10, step: 10, open_only: true, ..Default::default() } }).unwrap();
+    prj.device_tags.member_scheme = "Tens".into();
+    for y in [80., 120.] {
+        paste(&mut prj, 0, &clip, p(20., y));
+    }
+    assert_eq!(labels_of(&prj, "-X1"), ["1", "2", "PE", "10", "20", "PE", "30", "40", "PE"]);
+    assert_eq!([labels_of(&prj, "-X10"), labels_of(&prj, "-X11"), labels_of(&prj, "-X12")], [["1", "2"], ["10", "20"], ["10", "20"]]);
+    // The choice to keep the tags goes before the scheme.
+    let (mut kept, _) = strip_and_plug();
+    (kept.member_numberings, kept.device_tags) = (prj.member_numberings.clone(), prj.device_tags.clone());
+    paste_as(&mut kept, 0, &clip, p(20., 80.), PasteTags::Keep);
+    assert_eq!(labels_of(&kept, "-X1"), ["1", "2", "PE", "1", "2", "PE"]);
+    // A scheme that is gone: the next free numbers.
+    let numbered = |rule: Option<Numbering>| {
+        let (mut prj, _) = strip_and_plug();
+        prj.device_tags.member_scheme = "Tens".into();
+        prj.member_numberings = rule.map(|rule| MemberNumbering { name: "Tens".into(), rule }).into_iter().collect();
+        paste(&mut prj, 0, &clip, p(20., 80.));
+        labels_of(&prj, "-X1")
+    };
+    assert_eq!(numbered(None), ["1", "2", "PE", "3", "4", "PE"]);
+}
