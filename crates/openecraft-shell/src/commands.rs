@@ -90,6 +90,7 @@ pub enum Cmd {
     CommandSearch,
     CommandLine,
     SelectAll,
+    SelectSameType,
     SelectTool,
     // Insert
     SpecialText,
@@ -263,6 +264,7 @@ pub enum Cmd {
     PropertiesPane,
     ReportsPane,
     TablesPane,
+    BillOfMaterials,
     FindPane,
     CableEditor,
     Potentials,
@@ -418,6 +420,7 @@ pub enum Cmd {
     LayoutViews,
     LayoutSection,
     LayoutNcData,
+    Machining,
     LayoutReports,
     LayoutMountingPage,
     LayoutDrillingPage,
@@ -839,6 +842,7 @@ pub static ALL: &[Def] = &[
     d(C::CommandSearch, "command_search", tr_const!("Find a command…"), I::Find).keys("Ctrl+Shift+P|F3").tip(tr_const!("Every command of the editor and of the plugins by name")),
     d(C::CommandLine, "command_line", tr_const!("Command line"), I::Keyboard).keys("Ctrl+Shift+K").tip(tr_const!("Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter")),
     d(C::SelectAll, "select_all", tr_const!("Select all"), I::SelectAll).keys("Ctrl+A").canvas(),
+    d(C::SelectSameType, "select_same_type", tr_const!("Select same type"), I::SelectAll).tip(tr_const!("Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …")),
     d(C::SelectTool, "select_tool", tr_const!("Select"), I::Select).tip(tr_const!("Select / move (Esc)")),
     // ---------------------------------------------------------------- insert
     d(C::SpecialText, "special_text", tr_const!("Special text"), I::SpecialText)
@@ -1105,6 +1109,9 @@ pub static ALL: &[Def] = &[
     d(C::TablesPane, "edit_in_table", tr_const!("Edit in table"), I::Table)
         .tool(ToolPane::Tables)
         .tip(tr_const!("Devices, connections and terminals: filter, fill, find and replace, CSV")),
+    d(C::BillOfMaterials, "bill_of_materials", tr_const!("Bill of materials"), I::Parts)
+        .tool(ToolPane::BillOfMaterials)
+        .tip(tr_const!("Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts")),
     d(C::FindPane, "find_results", tr_const!("Find results"), I::Find).tool(ToolPane::Find),
     d(C::CableEditor, "cables", tr_const!("Cables"), I::Cable).tool(ToolPane::Cables),
     d(C::Potentials, "potentials", tr_const!("Potentials"), I::Potential).tool(ToolPane::Potentials),
@@ -1436,6 +1443,9 @@ pub static ALL: &[Def] = &[
     d(C::LayoutSection, "layout_section", tr_const!("Section in 3D"), I::Cut).toggle().tip(tr_const!("Cut the 3D view open at a plane: what lies beyond it is left out")),
     d(C::LayoutViews, "layout_views", tr_const!("Saved views"), I::Eye).menu().tip(tr_const!("Views of the 3D view kept in the project: the direction, the place and what is shown")),
     d(C::LayoutNcData, "layout_nc_data", tr_const!("NC data"), I::Drill).menu().tip(tr_const!("Drilling pattern of the face shown as DXF, DWG or CSV")),
+    d(C::Machining, "machining", tr_const!("Machining"), I::Settings)
+        .tool(ToolPane::Machining)
+        .tip(tr_const!("The machine of every sheet of an enclosure with its operations and time, what is left out and why, the tools of the machines and the CNC programs to save")),
     d(C::LayoutReports, "layout_reports", tr_const!("Panel wiring report"), I::Report),
     d(C::LayoutMountingPage, "layout_mounting_page", tr_const!("New mounting layout page"), I::FileNew),
     d(C::LayoutDrillingPage, "layout_drilling_page", tr_const!("New drilling pattern page"), I::FileNew),
