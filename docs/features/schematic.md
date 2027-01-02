@@ -512,7 +512,15 @@ empty field changes nothing where the values differ, and Esc drops what was type
 a single object (designation, terminal number and level, PLC address and channel, core) is not
 listed. *Home › Find › Select same type*, also in the context menu of the selection, adds
 everything of the same type on the page: the same symbols, wires, texts, shapes of the same
-form; items on a hidden or locked layer are left out. Command: `set_properties` with `objects`.
+form; items on a hidden or locked layer are left out. *Select same type in frame*, in the same
+places, takes only those inside the smallest frame around the selection: a structure box, a
+region or a device box. A symbol or text is inside by its insertion point, anything else with
+all of it. Command: `set_properties` with `objects`.
+
+*Paste* makes the copied devices new ones with the next free tags. *Paste and keep tags*
+(`Shift+V`) leaves their tags as they are: the functions join the device of the same tag, a
+further main function of it as an auxiliary one; cables get tags of their own either way.
+Command: `copy_items` with `tags` and `to_page`.
 
 ## Texts
 
@@ -805,7 +813,7 @@ view. A click goes there. Command: `list_placements`.
 ## Navigators
 
 Pages (optionally grouped by structure with the descriptions of the
-structure management), devices (select on page, place further functions, rename),
+structure management), devices (select on page, place further functions, rename, select a part),
 connections (filter, show, select, add a connection definition), cables (cores in
 their order with their wires, *Move up* / *Move down*, cable definitions, draw a cable definition), layers and the check.
 The *Unplaced* tab lists what the project data has but the schematic does not: the
@@ -815,6 +823,14 @@ channels of PLC cards with a device description that have no input / output symb
 that no potential connection point carries yet; drag one into the page (or click it, then
 into the page) to place it with tag, address and designations. Command:
 `list_unplaced`.
+
+The *Devices* tab lists the devices without a symbol too, marked *(no symbol)*: those planned
+ahead and those whose symbols were deleted while their data stayed. *New device…* (the button
+of the tab and *Devices › Devices* of the ribbon) creates them with tag, part and description, one or a
+row whose last number is counted on (`-K08`, `-K09`, `-K10`). Their context menu places
+the device with the function kept with its data, else with the symbol of its part, selects a part
+or deletes the device with its data.
+Commands: `create_devices`, `list_unplaced_devices`, `delete_device`.
 
 *Take off the page* (context menu of a symbol) keeps a function of a device in the *Unplaced* tab,
 under *Kept with their data*: tag, function text, connection points, properties and ID stay, and a

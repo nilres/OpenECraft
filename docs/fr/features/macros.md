@@ -394,7 +394,8 @@ sont dessinés. Le tri modifie la vue, pas les données du projet.
 (repère, texte de fonction, description, article), liaisons (numéro de fil, couleur,
 section, câble, conducteur), bornes (bornier, numéro, texte de fonction) et le rapport de
 vérification (les résultats, une ligne par circuit ; ses données et l'examen visuel, une
-ligne par valeur) sous forme de lignes ; filtrer, modifier les cellules sur place,
+ligne par valeur) sous forme de lignes ; filtrer, modifier les cellules sur place
+(avec les éditeurs que des plugins ont pour la propriété d'une colonne, voir [Éditeurs de propriétés](../plugins.md#éditeurs-de-propriétés)),
 remplir une colonne ou rechercher et remplacer dans les lignes filtrées ; export / import
 CSV pour les modifications dans un tableur (lignes par clé, seules les cellules modifiées
 sont appliquées ;
