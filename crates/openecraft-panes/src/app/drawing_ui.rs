@@ -1984,14 +1984,7 @@ impl PropertiesState<'_> {
         let sorted = all.iter().any(keyed);
         // In a star of its own source the order is that of the references listed at the source.
         let decides = prj.xref.interruptions != InterruptionMode::All || idx.star_sources.contains_key(&key);
-        // A new order can write to every point of the name.
-        let kept = all.iter().find_map(|l| {
-            let page = &prj.pages[l.page];
-            if page.locked {
-                return Some(tr("Released page – read only").to_string());
-            }
-            super::remote_ui::page_holder(prj, self.limits.shared, l.page).map(|user| tr_fmt!("Locked by {} – read only", user)).or_else(|| super::remote_ui::kept(&self.limits.sections, |r| r.page(page.id)).map(Into::into))
-        });
+        let kept = order_kept(prj, &self.limits, &all);
         let can = self.plugins.command("sort_interruption_points").is_some() && kept.is_none();
         let kept = kept.unwrap_or_default();
         let (mut jump, mut order) = (None, None);
@@ -2232,6 +2225,17 @@ fn default_button(ui: &mut egui::Ui, plugins: &openecraft_api::Plugins, s: &Symb
         command_hint(button, can).clicked()
     })
     .inner
+}
+
+/// Why the order of the interruption points `all` of a name may not change: a new one can write to every one of them.
+pub fn order_kept(prj: &Project, limits: &super::remote_ui::PageLimits<'_>, all: &[Loc]) -> Option<String> {
+    all.iter().find_map(|l| {
+        let page = prj.pages.get(l.page)?;
+        if page.locked {
+            return Some(tr("Released page – read only").to_string());
+        }
+        super::remote_ui::page_holder(prj, limits.shared, l.page).map(|user| tr_fmt!("Locked by {} – read only", user)).or_else(|| super::remote_ui::kept(&limits.sections, |r| r.page(page.id)).map(Into::into))
+    })
 }
 
 /// A menu of the names of the interruption points, those without a counterpart first; the one

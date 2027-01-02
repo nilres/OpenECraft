@@ -108,12 +108,15 @@ Check settings	검사 설정
 Check {} failed: {}	검사 {} 실패: {}
 Checking the project	프로젝트 검사 중
 Checks	검사
+Choose class…	클래스 선택…
 Circuit	회로
 Circuit breaker	차단기
 Circuits	회로
 Class	클래스
+Class name	클래스 이름
 Classes	클래스
 Classification	분류
+Classification system	분류 체계
 Clear filters	필터 지우기
 Clearance bottom	아래쪽 이격 거리
 Clearance top	위쪽 이격 거리
@@ -122,6 +125,7 @@ Client	의뢰인
 Close	닫기
 Closed: nothing is routed along it	닫힘: 이 경로로는 아무것도 배선되지 않음
 Code	코드
+Code of the class	클래스의 코드
 Coding: {}	코딩: {}
 Coil voltage	코일 전압
 Collision class	충돌 클래스
@@ -134,7 +138,6 @@ Commercial data	상업 데이터
 Compacting the database…	데이터베이스를 압축하는 중…
 Company	회사
 Comparison schemes	비교 스키마
-Component	구성품
 Components (assembly)	구성 요소(어셈블리)
 Condition	조건
 Conductor	도체
@@ -372,6 +375,7 @@ Image	이미지
 Images (PNG, JPEG)	이미지(PNG, JPEG)
 Import	가져오기
 Import schemes	가져오기 구성표
+Import schemes of parts	부품 가져오기 스키마
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML(예: TIA Portal에서 내보냄)에서 PLC 하드웨어 구성을 가져옵니다: 스테이션, 모듈, 주소, 서브넷, 포트 연결 및 태그 주석
 Inch	인치
 Incomplete	미완료
@@ -447,6 +451,7 @@ Lifecycle	수명 주기
 Light	밝게
 Light distribution	배광
 Lighting	조명
+Limit	한계
 Limit (%)	한계(%)
 Limit of the glare rating	눈부심 등급 한계
 Limits	한계값
@@ -997,6 +1002,7 @@ Successor	후속 제품
 Summary	요약
 Supplementary field	추가 필드
 Supplier	공급업체
+Suppliers	공급업체
 Supply	공급
 Supply system	전원 계통
 Swing frame	회전 프레임
@@ -1015,6 +1021,7 @@ Tags to be numbered later (-K1?)	나중에 번호를 매길 태그 (-K1?)
 Target	대상
 Task area	작업 영역
 Technical data	기술 데이터
+Temperature	온도
 Temperature-rise verification (IEC 61439-1)	온도 상승 검증 (IEC 61439-1)
 Terminal	단자
 Terminal diagram	단자 다이어그램
@@ -1032,10 +1039,13 @@ Text height in mm	텍스트 높이(mm)
 Text to find	찾을 텍스트
 Texts	텍스트
 The PLC plugin is switched off	PLC 플러그인이 꺼져 있습니다
+The catalog cannot be read: {}	카탈로그를 읽을 수 없습니다: {}
 The change could not be made an undo step and was not made	이 변경을 실행 취소 단계로 만들 수 없어 적용하지 않았습니다
+The classes cannot be read: {}	클래스를 읽을 수 없습니다: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	순서대로 나열한 명령: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	사본은 해당 구조 또는 구역의 가장 큰 번호 다음 번호를 받습니다
 The doors shown closed (otherwise they are left out and the inside shows)	문을 닫힌 상태로 표시(그렇지 않으면 생략되어 내부가 보임)
+The export profile {} is no scheme of a table	내보내기 프로필 {}은(는) 표 구성표가 아닙니다
 The first {} of {} rows	처음 {}개 행 (전체 {}개)
 The freestanding PV array {} stands outside the plot boundary	지상형 태양광 어레이 {}이(가) 부지 경계 밖에 있습니다
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	눈부심은 가정한 좌석에서 평가됩니다: 그리드상에서 앉은 자세로 방의 두 축을 바라봅니다
@@ -1057,6 +1067,7 @@ The project changed: the simulation starts at rest again	프로젝트가 변경�
 The project has no circuits fed from the mains	프로젝트에 전원에서 공급되는 회로가 없습니다
 The project has no collected file {}	프로젝트에 수집된 파일 {}이(가) 없습니다
 The project has no numbering scheme {}	프로젝트에 번호 체계 {}이(가) 없습니다
+The project has no parts import scheme {}	프로젝트에 부품 가져오기 스키마 {}이(가) 없습니다
 The project name is empty	프로젝트 이름이 비어 있습니다
 The reference drawing {} has no linked file	참조 도면 {}에 연결된 파일이 없습니다
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	부지의 기준점에 위도와 경도가 없어 태양의 위치를 정할 수 없습니다
@@ -1067,6 +1078,7 @@ The short and long names of the manufacturers and suppliers	제조업체와 공�
 The sign-in was cancelled	로그인이 취소되었습니다
 The symbol is placed in the project	심볼이 프로젝트에 배치되어 있습니다
 The template has no parameter {}	템플릿에 매개 변수 {}이(가) 없습니다
+The text is no BMEcat catalog	텍스트가 BMEcat 카탈로그가 아닙니다
 There is a connection symbol at this point already	이 지점에는 이미 연결 기호가 있습니다
 There is no room for the items side by side	항목을 나란히 배치할 공간이 없습니다
 Thermal	열
@@ -1131,6 +1143,7 @@ Unknown segment: {}	알 수 없는 구간: {}
 Unknown setting: {}	알 수 없는 설정: {}
 Unknown symbol {}	알 수 없는 심볼 {}
 Unknown symbol: {}	알 수 없는 심볼: {}
+Unknown table: {}	알 수 없는 표: {}
 Unknown view: {}	알 수 없는 보기: {}
 Unplaced	배치되지 않음
 Update	업데이트
@@ -1222,6 +1235,7 @@ yes	예
 {} ({})	{}({})
 {} already has a mounting plane {}	{}에 이미 장착면 {}이(가) 있음
 {} cannot be operated by hand	{}은(는) 수동으로 조작할 수 없습니다
+{} cannot be read: {}	{}을(를) 읽을 수 없습니다: {}
 {} circuits	회로 {}개
 {} does not stand on the floor: choose a part marked for floor mounting	{}은(는) 바닥 설치형이 아닙니다: 바닥 설치로 표시된 부품을 선택하십시오
 {} errors, {} warnings	오류 {}개, 경고 {}개

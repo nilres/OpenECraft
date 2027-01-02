@@ -65,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = zatím není ve schématu
 A ? is the place of a number not given yet	Znak ? stojí na místě dosud nepřiděleného čísla
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Katalog BMEcat, který s sebou nese svůj klasifikační systém, nebo seznam CSV se sloupci code, name a parent nebo level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Výkres DXF nebo DWG jako grafika na otevřené stránce, ve zvoleném měřítku
 A DXF or DWG drawing becomes a macro	Z výkresu DXF nebo DWG se stane makro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Soubor DXF nebo DWG jiné profese pod výkresem: propojený se svým souborem, uložený jako vložená kopie, umístěný podle svého původu
@@ -78,6 +79,7 @@ A cable for each symbol of a device	Kabel pro každý symbol přístroje
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Kabelová vývodka pro každý kabel, který opouští skříň a nenajde volnou vývodku, která jej pojme
 A cable of the bus type for every connection without cable	Kabel typu sběrnice pro každé spojení bez kabelu
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel, který opouští skříň a nenajde volnou vývodku, dostane vývodku své velikosti: ve stropě pro přístroj v místnosti, ve dně pro pole nebo skříň zavěšenou na stěně
+A change of this column in the file is not applied	Změna tohoto sloupce v souboru se nepoužije
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Změněný kód udělá ze systému vlastní systém projektu; šablona projektu jej předává dál. Přístroje si ponechají označení, dokud se nepřejmenují.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Kontrolní bod uchovává celý projekt (stránky, přístroje, artikly, nastavení) bez uvolnění revize. Uvolnění revize ho uchovává také.
 A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	Schéma porovnání páruje objekty projektů bez společné historie podle názvů a vlastností. Nic pak nelze převzít.
@@ -96,6 +98,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A function drawn in {} shows its cross references to {}	Funkce nakreslená v {} zobrazuje své křížové odkazy na {}
 A further view of the model beside the others, at the same scale	Další pohled na model vedle ostatních, ve stejném měřítku
 A grid size the page keeps as its own; (your grid size): the page uses yours	Velikost mřížky, kterou si stránka ponechá jako vlastní; (vaše velikost mřížky): stránka používá vaši
+A heading cannot contain {}: {}	Nadpis nesmí obsahovat {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Velký text přes každou stránku, např. NÁVRH, když se připravuje revize; texty přijímají zástupné symboly, prázdné: žádné razítko.
 A level on top of the highest one	Podlaží nad nejvyšším
 A local file opens locally, a server project is opened on the project server again	Místní soubor se otevře místně, projekt ze serveru se znovu otevře na serveru projektů
@@ -342,6 +345,7 @@ Aspects of the pages	Aspekty stránek
 Aspects, identifiers and work areas as a file for other projects	Aspekty, identifikátory a pracovní oblasti jako soubor pro jiné projekty
 Assembly {}	Sestava {}
 Assembly: {}	Sestava: {}
+Assign	Přiřadit
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Přiřazení spojení: ve schématu vyberte vodiče mezi dvěma přístroji › Přiřadit ke svazku.
 Assign crossed wires	Přiřadit překřížené vodiče
 Assign numbers	Přidělit čísla
@@ -568,7 +572,10 @@ Circle	Kružnice
 Circuits of a generic manifold	Okruhy obecného rozdělovače
 Circuits of the schematic	Obvody schématu
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Třída ochrany před bleskem: vzdálenost svodů, oko plochých střech a ochranný úhel
+Class of the parts	Třída artiklů
 Class {}	Třída {}
+Class {} assigned to {} parts	Třída {} přiřazena artiklům: {}
+Classes (CSV, BMEcat)	Třídy (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor a další agenti mohou používat projekt otevřený v editoru přes Model Context Protocol. Přístup mají jen programy na tomto počítači, které mají token.
 Clear	Vymazat
 Clear the search	Vymazat hledání
@@ -700,6 +707,7 @@ Comparison scheme {}	Schéma porovnání {}
 Compartments: {}	Oddíly: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Úplné označení: {}\nChybějící aspekty se převezmou ze stránky (=funkce +umístění) nebo z rámečku struktury, ve kterém symbol leží.
 Completed planning data ({})	Dokončená plánovací data ({})
+Component	Jednotlivý díl
 Concrete base	Betonový podstavec
 Condition (OPTION=value & …)	Podmínka (OPTION=hodnota & …)
 Conductive frame	Vodivý rám
@@ -1402,6 +1410,7 @@ German zones (DIN 18015-3)	Německé zóny (DIN 18015-3)
 Getting started	Začínáme
 Give new ID	Přidělit nové ID
 Give these pages the next free numbers	Dát těmto stránkám další volná čísla
+Gives all imported parts a class and, by the import scheme, its product group	Dá všem importovaným artiklům třídu a podle schématu importu jejich skupinu produktů
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Přidělí přístrojům, jejichž písmena neodpovídají, kód jejich třídy (všem jejich funkcím); obsazené označení dostane další číslo
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Přidělí složce projektu nové ID projektu, např. ručně zkopírované složce, která má být samostatným projektem
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Přiřadí oknům vybrané místnosti běžné stínění, spustí nebo zvedne jejich stínění nebo je odebere; denní světlo v určitém okamžiku se počítá s nimi
@@ -1451,6 +1460,7 @@ Harness {} has blanks around its tag: remove them	Svazek {} má kolem značky me
 Head (CPU / coupler)	Hlavní modul (CPU / sběrnicový modul)
 Header	Záhlaví
 Header row	Řádek záhlaví
+Heading in the file	Nadpis v souboru
 Headings	Nadpisy
 Heat map	Tepelná mapa
 Heated to {} % of what trips it	Zahřátí na {} % hodnoty vybavení
@@ -1531,6 +1541,7 @@ Identifiers	Identifikátory
 Identifiers in use that are not defined are reported by the check.	Použité identifikátory bez definice hlásí kontrola.
 Identifiers of the structure management	Identifikátory správy struktury
 Identifying letters	Identifikační písmena
+Identifying letters separated by blanks, e.g. X M	Kódová písmena oddělená mezerami, např. X M
 Illuminance outside	Venkovní osvětlenost
 Image drawn when the part has no picture	Obrázek vykreslený, když artikl nemá obrázek
 Image…	Obrázek…
@@ -2318,6 +2329,7 @@ Only designations with ?	Jen označení se znakem ?
 Only devices on the current page	Pouze přístroje na aktuální stránce
 Only frames no page uses can be deleted	Odstranit lze jen rámečky, které nepoužívá žádná stránka
 Only in the project	Jen v projektu
+Only informs	Pouze informace
 Only messages of the current page	Pouze hlášení aktuální stránky
 Only of the same function category	Pouze ze stejné kategorie funkcí
 Only on pages of these types (none ticked: on all)	Jen na stránkách těchto typů (nic nezaškrtnuto: na všech)
@@ -2343,6 +2355,7 @@ Open arrow	Otevřená šipka
 Open as copy	Otevřít jako kopii
 Open as project	Otevřít jako projekt
 Open cable ducts	Otevřít kabelové kanály
+Open classes…	Otevřít třídy…
 Open demo project	Otevřít ukázkový projekt
 Open door	Otevřít dveře
 Open in a new page tab	Otevřít v nové kartě stránky
@@ -2762,7 +2775,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Lišty, kanály a př
 Raised	Zvednuto
 Rated current of the supply	Jmenovitý proud přívodu
 Read a file of the other system (CSV or JSON) and review the changes	Načíst soubor jiného systému (CSV nebo JSON) a zkontrolovat změny
+Read with the import scheme {}	Přečteno se schématem importu {}
 Readdress card	Přeadresovat kartu
+Reading the classes	Čtení tříd
 Reading the folder…	Čtení složky…
 Reading the parts file	Čtení souboru dílů
 Reading the project folder	Čtení složky projektu
@@ -3354,6 +3369,7 @@ Sort pages by designation	Seřadit stránky podle označení
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	Jednou seřadí identifikátory každé úrovně; potom je lze znovu přesouvat ručně
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Seřadí stránky v rámci jejich oddílů podle označení: úrovně stromu stránek a pořadí druhů dokumentů (správa struktury)
 Source and target	Zdroj a cíl
+Source and target of cables	Zdroj a cíl kabelů
 Source and target of connections	Zdroj a cíl spojení
 Source language	Zdrojový jazyk
 Source or target	Zdroj nebo cíl
@@ -3575,6 +3591,7 @@ The check warns about cable ducts filled above this level	Kontrola upozorní na 
 The checkpoints changed meanwhile	Kontrolní body se mezitím změnily
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontroly dodržují vzdálenosti mezi třídami a nechávají třídy překrývat podle nastavení v Kontrolách rozvržení
 The column holds device tags	Sloupec obsahuje označení přístrojů
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	Zobrazené a do souboru zapisované sloupce, jejich pořadí a jazyk souboru; soubor se načítá se schématem, se kterým byl zapsán
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Příkazy všech pluginů podle pluginu, s vyhledáváním; hvězdička připne příkaz na kartu Pluginy
 The comment or markup is no longer in the project	Komentář nebo značka už v projektu není
 The comparison scheme {} is not there any more	Schéma porovnání {} už neexistuje
@@ -3615,6 +3632,10 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Zobrazený rozvaděč nebo místnost (název) a pohled: strana, půdorys nebo 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Skříň stojí levou stranou u pravé strany zvolené skříně; vodiče mezi nimi vedou kabelovými průchodkami
 The enclosures bayed with this one beside it, as they stand in the line-up	Skříně přiřazené k této vedle ní, jak stojí v řadě
+The end at a terminal or plug	Konec u svorky nebo konektoru
+The end whose device has these letters	Konec, jehož přístroj má tato písmena
+The end whose device tag comes first	Konec, jehož označení přístroje je první
+The end whose structure identifiers come first	Konec, jehož strukturní označení jsou první
 The endpoint cannot start: {}	Koncový bod nelze spustit: {}
 The export profile {} belongs to another export: choose another name	Profil exportu {} patří k jinému exportu: zvolte jiný název
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Plocha rozváděče, se kterou je plech rovnoběžný: jeho poloha a vzdálenost se měří na této ploše a od ní
@@ -3622,6 +3643,7 @@ The file could not be imported as parts.	Soubor se nepodařilo importovat jako a
 The file has settings this version does not know, they are left out: {}	Soubor obsahuje nastavení, která tato verze nezná, budou vynechána: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Soubor nemá žádný z formátů, ze kterých se artikly načítají: CSV, JSON, BMEcat, EPLAN XML, EDZ nebo balíček ZIP konfigurátoru skříní.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	První hlavní funkce a box zařízení, ne seznam všech; pomocné kontakty hlavní funkce jsou vždy uvedeny
+The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	Rozhoduje první pravidlo, které oba konce rozliší; bez něj je zdrojem kabelu zdroj jeho prvního spojení. Sestavy kabelů uvádějí zdroj jako první.
 The folder holds no project folder (.oecproj file).	Složka neobsahuje žádnou složku projektu (soubor .oecproj).
 The folder holds several project folders: choose the folder of one of them.	Složka obsahuje několik složek projektů: vyberte složku jednoho z nich.
 The form comes from the standard {}: make a new scheme of it to change it	Formulář pochází z normy {}: pro změnu z něj vytvořte nové schéma
@@ -3707,6 +3729,7 @@ The operation journal of the project cannot be written, and the files of the pro
 The order of the terminals on the strip changes	Pořadí svorek na svorkovnici se mění
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Seřazené normy, ve kterých se hledají položky knihovny projektu, seznamy jednotlivých druhů a každá položka se svou normou a připnutím
 The other paste commands go before this setting.	Ostatní příkazy pro vložení mají před tímto nastavením přednost.
+The other way round than the rules for cables say; the reports of the cable follow	Opačně, než říkají pravidla pro kabely; sestavy kabelu se přizpůsobí
 The page belongs to a switched-off option – read only	Stránka patří k vypnuté volbě – pouze pro čtení
 The page has changed	Stránka se změnila
 The page keeps this grid size; the other pages use yours	Stránka si ponechá tuto velikost mřížky; ostatní stránky používají vaši
@@ -3755,6 +3778,7 @@ The point's coordinates in the coordinate reference system	Souřadnice bodu v so
 The post; its accessories are the table beams, rails and clamps	Sloupek; jeho příslušenstvím jsou nosníky stolu, lišty a svorky
 The pre-planning plugin is switched off	Plugin předběžného plánování je vypnutý
 The profile is not there any more	Profil už neexistuje
+The program brings no classes: open a file with those of your classification system.	Program žádné třídy neobsahuje: otevřete soubor s třídami svého klasifikačního systému.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Program, který má projekt otevřený, tento počítač ještě nepustil dovnitř: vaše změny jsou jen v tomto okně a nebyly odeslány. Nechte je otevřené, dokud tento počítač nebude připuštěn, nebo změny uložte na jiné místo pomocí Uložit jako.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Program, který PLC v simulaci vykonává (strukturovaný text), a jeho vstupy, výstupy a proměnné ke sledování a ručnímu nastavení
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projekt již nelze uchovávat v souborovém systému prohlížeče; od této chvíle se uchovává v databázi prohlížeče.
@@ -3808,6 +3832,7 @@ The rooms of the level side by side; click the level again for all of the plant	
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Místnosti s požadovanou a dosaženou osvětleností a rovnoměrností; kliknutí zobrazí místnost
 The same position number: {}	Stejné číslo pozice: {}
 The scheme has this rule already	Schéma už toto pravidlo má
+The scheme needs a column	Schéma potřebuje sloupec
 The second fault is checked at the line-to-earth voltage	Druhá porucha se kontroluje při napětí fáze proti zemi
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Vybraný přístroj se zvýrazní na všech stránkách: cívka se všemi svými kontakty, ostatní funkce přístroje
 The selected devices side by side on the selected rail, from its left end	Vybrané přístroje vedle sebe na vybrané liště, od jejího levého konce
@@ -4537,6 +4562,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, odebráno
 {} modules	{} modulů
 {} modules, {} kWp	{} modulů, {} kWp
+{} more: search for a code or a name	Dalších {}: hledejte kód nebo název
 {} moved	{} přesunuto
 {} names were taken there and were given new ones.	Názvy ({}) tam již byly použity a dostaly nové.
 {} new texts in the dictionary	Nové texty ve slovníku: {}

@@ -11,8 +11,10 @@ pub use openecraft_design::{
     adoption,
     beyond,
     bill,
+    cable_ends,
     cable_numbering,
     cable_selection,
+    cable_voltage,
     cabledef,
     cablegen,
     climate,
@@ -75,6 +77,7 @@ pub use openecraft_design::{
     terminal_gen,
     terminal_join,
     terminal_optimize,
+    terminal_sides,
     tracking,
     wirenum,
 };

@@ -40,6 +40,7 @@ A device or a cable has a tag with a question mark, or a device has no tag: it w
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Et apparat eller tilbehør er skruet på en plade, men dets artikel angiver ingen monteringshuller, eller et apparat sidder i døren, og dets artikel angiver ingen udskæring. Boremønsteret og maskinernes programmer antager så to huller i modsatte hjørner eller en udskæring efter dets omrids (Ø 22.5 mm for betjenings- og signalapparater), som måske ikke passer. Løsning: indtast artiklens monteringshuller eller udskæring fra producentens tegning, eller slå Bearbejdning fra for elementet, og lav dem i hånden.
 A device tag must not be empty	En komponentbetegnelse må ikke være tom
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Et stof lader 0 til 1 af lyset passere, og dets åbninger udgør højst så meget
+A feature cannot go to the property {}	Et kendetegn kan ikke gå til egenskaben {}
 A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	En funktion overtager sit mærke fra naboen i søgeretningen, men der ligger ingen, eller naboen har nu et andet mærke. Funktionen beholder det mærke, den havde. Løsning: flyt den hen ved siden af sin enhed, overtag mærket i dens egenskaber, eller indtast mærket, så det er dens eget.
 A harness goes with the source harness, an enclosure with the source panel	Et ledningsnet hører til kilden harness, en kapsling til kilden panel
 A harness or a cable accessory shows a tag other than the name of its device	Et ledningsnet eller et kabeltilbehør viser en anden betegnelse end navnet på sin enhed
@@ -400,6 +401,8 @@ Colour of selected objects	Farve på markerede objekter
 Column Segment is missing	Kolonnen Segment mangler
 Column of the main function	Kolonne for hovedfunktionen
 Column {} cannot be changed	Kolonnen {} kan ikke ændres
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Kolonner i rækkefølge, adskilt af ;, efter navn eller egenskabsnøgle, hver med egen overskrift efter = (standard: alle kolonner)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Kolonner kun til information, adskilt af ;: en ændring i filen anvendes ikke
 Commercial kitchen	Storkøkken
 Commissioning date	Idriftsættelsesdato
 Communication	Kommunikation
@@ -1440,6 +1443,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Nulledere skal være
 New own item of the visual inspection	Nyt eget punkt i den visuelle kontrol
 No blind is \"{}\": {}	Ingen solafskærmning er \"{}\": {}
 No client number is left for this working copy	Der er intet klientnummer tilbage til denne arbejdskopi
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Ingen kolonne i filen hører til tabellen: læs en fil skrevet med et skema med det skema
 No connection between {} and {}	Ingen forbindelse mellem {} og {}
 No devices to add to the single-line diagram	Ingen enheder at føje til enstregsdiagrammet
 No document embedded - choose a file in the page properties	Intet dokument integreret - vælg en fil i sideegenskaberne
@@ -2098,6 +2102,8 @@ Rule check {}	Regelkontrol {}
 Rule checks	Regelkontroller
 Rule set verification	Verifikation af regelsæt
 Rule sets	Regelsæt
+Rule {} of the features needs a feature and a property	Regel {} for kendetegn kræver et kendetegn og en egenskab
+Rule {} of the product groups needs a class and a product group	Regel {} for produktgrupper kræver en klasse og en produktgruppe
 Rule {}: no macro {}	Regel {}: ingen makro {}
 Rule {}: the macro {} does not hold a whole page	Regel {}: makroen {} indeholder ikke en hel side
 Rule {}: {}	Regel {}: {}
@@ -2356,7 +2362,6 @@ Supplementary field of the page's document kind (structure management)	Ekstra fe
 Supplementary field of the page's function (structure management)	Ekstra felt for sidens funktion (strukturstyring)
 Supplementary field of the page's location (structure management)	Ekstra felt for sidens placering (strukturstyring)
 Supplementary fields	Ekstra felter
-Suppliers	Leverandører
 Supply and metering	Forsyning og måling
 Supply network	Netsystem
 Supply voltage	Forsyningsspænding
@@ -2401,6 +2406,8 @@ Symbols {} and {} have the same item number {}	Symbolerne {} og {} har samme ele
 Syntax error in the formula at {}	Syntaksfejl i formlen ved {}
 T fitting	T-fitting
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stykket på side {} passer ikke til sine ledere: det kræver en leder i dets retning, to på tværs og intet tilslutningspunkt der
+Table to edit in a spreadsheet (CSV), columns by a scheme	Tabel til redigering i et regneark (CSV), kolonner efter et skema
+Table to edit in a spreadsheet (Excel), columns by a scheme	Tabel til redigering i et regneark (Excel), kolonner efter et skema
 Tabloid landscape	Tabloid liggende
 Tachometer	Omdrejningstæller
 Tags still to be numbered	Betegnelser, der endnu skal nummereres
@@ -2413,7 +2420,6 @@ Task area {}	Synsopgaveområde {}
 Task areas	Synsopgaveområder
 Task areas that do not reach their values: {}	Synsopgaveområder, der ikke når deres værdier: {}
 Technical characteristics	Tekniske karakteristika
-Temperature	Temperatur
 Temperature controller	Temperaturregulator
 Temperature range	Temperaturområde
 Temperature sensor	Temperatursensor
@@ -2607,7 +2613,9 @@ The part is {} terminals, the area has {}	Artiklen er {} klemmer, området har {
 The part numbers {} differ only in case	Artikelnumrene {} adskiller sig kun ved store og små bogstaver
 The part {} belongs in {}	Artiklen {} hører til i {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artiklerne giver betegnelsen {} mere end én gang, eller en, der ikke nummereres, har den allerede; markér de rækker, der skal nummereres
+The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Importskemaet for artikler {} kommer fra standarden {}: fjern det fra standarden, eller tag standarden ud af listen for at ændre projektets eget
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Adgangskoden til en PDF har op til 127 bogstaver, cifre og tegn fra det engelske tastatur
+The pattern has an unknown placeholder {}	Mønstret har en ukendt pladsholder {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Diagrammet tegner skærmen ved andre ender, end kablet angiver; forbindelseslisten følger diagrammet. Løsning: placer et kabelskærmsymbol ved hver ende, hvor skærmen er tilsluttet, eller ret enderne for kablets skærm.
 The plot boundary crosses itself	Grundgrænsen krydser sig selv
 The plot boundary encloses no area	Grundgrænsen omslutter intet areal
@@ -2669,6 +2677,8 @@ The row has no quantity	Rækken har intet antal
 The row is for the part {}, the project has {} there	Rækken gælder artiklen {}, projektet har {} der
 The rows of the part have different position numbers: {}	Artiklens rækker har forskellige positionsnumre: {}
 The scale must be greater than 0	Målestokken skal være større end 0
+The scheme has the column {} twice	Skemaet har kolonnen {} to gange
+The scheme has too many rules or a text that is too long	Skemaet har for mange regler eller en for lang tekst
 The scheme {} holds no settings of wires or devices, only a filter	Skemaet {} indeholder ingen indstillinger for ledninger eller enheder, kun et filter
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sektionen [mill_lift] skal løfte værktøjet på en linje før {x} og {y} og sænke det på en linje efter dem
 The section [{}] needs the placeholders {}	Sektionen [{}] skal have pladsholderne {}
@@ -2820,6 +2830,7 @@ Twin ferrule with (from)	Dobbelt terminalrør med (fra)
 Twin ferrule with (to)	Dobbelt terminalrør med (til)
 Twin ferrule {} mm² {}	Dobbelt terminalrør {} mm² {}
 Twin ferrules	Dobbelte terminalrør
+Two columns of the scheme have the heading {}	To kolonner i skemaet har overskriften {}
 Two connection points are named {}.	To tilslutningspunkter hedder {}.
 Two connection symbols on page {} lie on the same point	To forbindelsessymboler på side {} ligger i samme punkt
 Two devices of this run would get the tag {}	To enheder i denne nummerering ville få betegnelsen {}
@@ -3020,6 +3031,7 @@ coding key	kodenøgle
 contains	indeholder
 cooling unit {} W	køleaggregat {} W
 cut from {} to {} poles	afkortet fra {} til {} poler
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (standard), connections, terminals, cables, plugs, plc, pages, parts, inspection eller inspection_data
 direct (no ducts)	direkte (ingen kanaler)
 disturbing	generende
 does not contain	indeholder ikke
@@ -3361,6 +3373,7 @@ yellow	gul
 {}: category {} needs measures against common cause failure	{}: Kategori {} kræver foranstaltninger mod fejl af fælles årsag
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tegn i dette navn, der kan afslutte en kommentar eller en linje, skrives som _ i programmet
 {}: column {} holds a formula without a value: {}	{}: Kolonnen {} indeholder en formel uden værdi: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: kolonnen {} er en oversættelse: ret den i projektets ordbog
 {}: compression method not supported	{}: komprimeringsmetoden understøttes ikke
 {}: conductors of different cross-sections are entered as a list of cores	{}: ledere med forskellige tværsnit indtastes som en liste af ledere
 {}: connection point {} of terminal {} is drawn {} times	{}: tilslutningspunkt {} på klemme {} er tegnet {} gange

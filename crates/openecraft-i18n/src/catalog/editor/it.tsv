@@ -65,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = non ancora nello schema
 A ? is the place of a number not given yet	Un ? indica il posto di un numero non ancora assegnato
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Un catalogo BMEcat che porta il proprio sistema di classificazione, o un elenco CSV con le colonne code, name e parent o level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Un disegno DXF o DWG come grafica nella pagina aperta, nella scala scelta
 A DXF or DWG drawing becomes a macro	Un disegno DXF o DWG diventa una macro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Un DXF o DWG di un altro settore sotto il disegno: collegato al suo file, conservato come copia incorporata, posizionato dalla sua origine
@@ -78,6 +79,7 @@ A cable for each symbol of a device	Un cavo per ogni simbolo di un dispositivo
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Un pressacavo per ogni cavo che esce da un armadio e non trova un pressacavo libero che lo accolga
 A cable of the bus type for every connection without cable	Un cavo del tipo di bus per ogni collegamento senza cavo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Un cavo che esce da un armadio e non trova un pressacavo libero ne riceve uno della sua misura: sul tetto per un dispositivo nel locale, sul fondo per il campo o un armadio appeso alla parete
+A change of this column in the file is not applied	Una modifica di questa colonna nel file non viene applicata
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Un codice modificato rende lo schema quello proprio del progetto; un modello di progetto lo trasmette. I dispositivi mantengono la loro sigla finché non vengono rinominati.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Un punto di controllo conserva l'intero progetto (pagine, dispositivi, articoli, impostazioni) senza rilasciare una revisione. Anche il rilascio di una revisione lo conserva.
 A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	Uno schema di confronto abbina gli oggetti di progetti senza storia comune in base a nomi e proprietà. In tal caso non si può riprendere nulla.
@@ -96,6 +98,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A function drawn in {} shows its cross references to {}	Una funzione disegnata in {} mostra i suoi riferimenti incrociati a {}
 A further view of the model beside the others, at the same scale	Un'ulteriore vista del modello accanto alle altre, alla stessa scala
 A grid size the page keeps as its own; (your grid size): the page uses yours	Una dimensione della griglia che la pagina mantiene come propria; (la tua dimensione della griglia): la pagina usa la tua
+A heading cannot contain {}: {}	Un'intestazione non può contenere {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Un grande testo su ogni pagina, ad es. BOZZA mentre si prepara una revisione; i testi accettano segnaposto, vuoto: nessun timbro.
 A level on top of the highest one	Un piano sopra il più alto
 A local file opens locally, a server project is opened on the project server again	Un file locale si apre in locale, un progetto del server viene riaperto sul server dei progetti
@@ -343,6 +346,7 @@ Aspects of the pages	Aspetti delle pagine
 Aspects, identifiers and work areas as a file for other projects	Aspetti, identificatori e aree di lavoro come file per altri progetti
 Assembly {}	Assieme {}
 Assembly: {}	Assieme: {}
+Assign	Assegna
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Assegna collegamenti: seleziona nello schema i conduttori tra due dispositivi › Assegna a cablaggio.
 Assign crossed wires	Assegna conduttori attraversati
 Assign numbers	Assegna numeri
@@ -569,7 +573,10 @@ Circle	Cerchio
 Circuits of a generic manifold	Circuiti di un collettore generico
 Circuits of the schematic	Circuiti dello schema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Classe del sistema di protezione contro i fulmini: la distanza delle calate, la maglia dei tetti piani e l'angolo di protezione
+Class of the parts	Classe degli articoli
 Class {}	Classe {}
+Class {} assigned to {} parts	Classe {} assegnata a {} articoli
+Classes (CSV, BMEcat)	Classi (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor e altri agenti possono usare il progetto aperto nell'editor tramite il Model Context Protocol. Vi accedono solo i programmi di questo computer che hanno il token.
 Clear	Cancella
 Clear the search	Cancella la ricerca
@@ -701,6 +708,7 @@ Comparison scheme {}	Schema di confronto {}
 Compartments: {}	Scomparti: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Sigla completa: {}\nGli aspetti mancanti qui vengono presi dalla pagina (=funzione +luogo) o dal riquadro di struttura in cui si trova il simbolo.
 Completed planning data ({})	Dati di pianificazione completati ({})
+Component	Componente
 Concrete base	Base in calcestruzzo
 Condition (OPTION=value & …)	Condizione (OPTION=valore & …)
 Conductive frame	Telaio conduttivo
@@ -1403,6 +1411,7 @@ German zones (DIN 18015-3)	Zone tedesche (DIN 18015-3)
 Getting started	Primi passi
 Give new ID	Assegna nuovo ID
 Give these pages the next free numbers	Assegna a queste pagine i prossimi numeri liberi
+Gives all imported parts a class and, by the import scheme, its product group	Dà a tutti gli articoli importati una classe e, secondo lo schema di importazione, il loro gruppo prodotti
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Assegna ai dispositivi le cui lettere non sono conformi il codice della loro classe (tutte le loro funzioni); una sigla già occupata riceve il numero successivo
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Assegna alla cartella di progetto un nuovo ID progetto, ad es. a una cartella copiata a mano che deve diventare un progetto a sé
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Assegna alle finestre del locale scelto una schermatura solare comune, ne abbassa o alza le schermature oppure le rimuove; la luce diurna in un momento è calcolata con esse
@@ -1452,6 +1461,7 @@ Harness {} has blanks around its tag: remove them	Il cablaggio {} ha spazi intor
 Head (CPU / coupler)	Testa (CPU / accoppiatore)
 Header	Intestazione
 Header row	Riga di intestazione
+Heading in the file	Intestazione nel file
 Headings	Intestazioni
 Heat map	Mappa termica
 Heated to {} % of what trips it	Riscaldato al {} % della soglia di intervento
@@ -1532,6 +1542,7 @@ Identifiers	Identificatori
 Identifiers in use that are not defined are reported by the check.	Gli identificatori usati ma non definiti vengono segnalati dalla verifica.
 Identifiers of the structure management	Identificatori della gestione strutture
 Identifying letters	Lettere identificative
+Identifying letters separated by blanks, e.g. X M	Lettere identificative separate da spazi, ad es. X M
 Illuminance outside	Illuminamento esterno
 Image drawn when the part has no picture	Immagine disegnata quando l'articolo non ha un'immagine
 Image…	Immagine…
@@ -2319,6 +2330,7 @@ Only designations with ?	Solo designazioni con ?
 Only devices on the current page	Solo i dispositivi sulla pagina corrente
 Only frames no page uses can be deleted	Possono essere eliminate solo le cornici non utilizzate da alcuna pagina
 Only in the project	Solo nel progetto
+Only informs	Solo informativa
 Only messages of the current page	Solo i messaggi della pagina corrente
 Only of the same function category	Solo della stessa categoria di funzione
 Only on pages of these types (none ticked: on all)	Solo su pagine di questi tipi (nessuno selezionato: su tutte)
@@ -2344,6 +2356,7 @@ Open arrow	Freccia aperta
 Open as copy	Apri come copia
 Open as project	Apri come progetto
 Open cable ducts	Apri canaline
+Open classes…	Apri classi…
 Open demo project	Apri progetto demo
 Open door	Apri porta
 Open in a new page tab	Apri in una nuova scheda pagina
@@ -2763,7 +2776,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Guide, canaline e sba
 Raised	Alzata
 Rated current of the supply	Corrente nominale dell'alimentazione
 Read a file of the other system (CSV or JSON) and review the changes	Leggi un file dell'altro sistema (CSV o JSON) ed esamina le modifiche
+Read with the import scheme {}	Letto con lo schema di importazione {}
 Readdress card	Reindirizza scheda
+Reading the classes	Lettura delle classi
 Reading the folder…	Lettura della cartella…
 Reading the parts file	Lettura del file degli articoli
 Reading the project folder	Lettura della cartella del progetto
@@ -3355,6 +3370,7 @@ Sort pages by designation	Ordina pagine per designazione
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	Ordina una volta gli identificatori di ogni livello; poi si possono di nuovo spostare a mano
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Ordina le pagine all'interno delle loro sezioni per designazione: i livelli dell'albero delle pagine e l'ordine dei tipi di documento (gestione strutture)
 Source and target	Fonte e destinazione
+Source and target of cables	Fonte e destinazione dei cavi
 Source and target of connections	Fonte e destinazione delle connessioni
 Source language	Lingua di origine
 Source or target	Fonte o destinazione
@@ -3579,6 +3595,7 @@ The check warns about cable ducts filled above this level	La verifica avvisa per
 The checkpoints changed meanwhile	I punti di controllo sono cambiati nel frattempo
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Le verifiche mantengono le distanze tra le classi e consentono alle classi di sovrapporsi come impostato in Verifiche del layout
 The column holds device tags	La colonna contiene sigle dispositivo
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	Le colonne mostrate e scritte in un file, il loro ordine e la lingua del file; un file viene riletto con lo schema con cui è stato scritto
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	I comandi di tutti i plugin per plugin, con ricerca; la stella fissa un comando nella scheda Plugin
 The comment or markup is no longer in the project	Il commento o la marcatura non è più nel progetto
 The comparison scheme {} is not there any more	Lo schema di confronto {} non esiste più
@@ -3619,6 +3636,10 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	L'armadio o la stanza mostrati (il loro nome) e la loro vista: una faccia, la pianta o 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	L'armadio è posizionato con il lato sinistro contro il lato destro di quello scelto; i conduttori passano tra di essi attraverso passaggi cavi
 The enclosures bayed with this one beside it, as they stand in the line-up	Gli armadi accostati a questo al suo fianco, come stanno nella fila
+The end at a terminal or plug	L'estremità su un morsetto o un connettore
+The end whose device has these letters	L'estremità il cui dispositivo ha queste lettere
+The end whose device tag comes first	L'estremità la cui sigla dispositivo viene prima
+The end whose structure identifiers come first	L'estremità i cui identificatori di struttura vengono prima
 The endpoint cannot start: {}	L'endpoint non può avviarsi: {}
 The export profile {} belongs to another export: choose another name	Il profilo di esportazione {} appartiene a un'altra esportazione: scegliere un altro nome
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	La faccia dell'armadio a cui la lamiera è parallela: la sua posizione e la sua distanza si misurano su quella faccia e a partire da essa
@@ -3626,6 +3647,7 @@ The file could not be imported as parts.	Non è stato possibile importare il fil
 The file has settings this version does not know, they are left out: {}	Il file ha impostazioni che questa versione non conosce, vengono omesse: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Il file non è in nessuno dei formati da cui si leggono gli articoli: CSV, JSON, BMEcat, XML EPLAN, EDZ o il pacchetto ZIP di un configuratore di armadi.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	La prima funzione principale e il primo box dispositivo, non un elenco di tutti; i contatti ausiliari di una funzione principale sono sempre elencati
+The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	Decide la prima regola che distingue le due estremità; senza di essa vale la fonte del primo collegamento del cavo. I report dei cavi elencano prima la fonte.
 The folder holds no project folder (.oecproj file).	La cartella non contiene alcuna cartella di progetto (file .oecproj).
 The folder holds several project folders: choose the folder of one of them.	La cartella contiene più cartelle di progetto: scegliere la cartella di una di esse.
 The form comes from the standard {}: make a new scheme of it to change it	Il modulo viene dalla norma {}: creane un nuovo schema per modificarlo
@@ -3711,6 +3733,7 @@ The operation journal of the project cannot be written, and the files of the pro
 The order of the terminals on the strip changes	L'ordine dei morsetti sulla morsettiera cambia
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Le norme ordinate in cui si cercano gli elementi di libreria del progetto, gli elenchi dei singoli tipi e ogni elemento con la sua norma e il suo blocco
 The other paste commands go before this setting.	Gli altri comandi per incollare hanno la precedenza su questa impostazione.
+The other way round than the rules for cables say; the reports of the cable follow	Al contrario di quanto dicono le regole per i cavi; i report del cavo si adeguano
 The page belongs to a switched-off option – read only	La pagina appartiene a un'opzione disattivata – sola lettura
 The page has changed	La pagina è cambiata
 The page keeps this grid size; the other pages use yours	La pagina mantiene questa dimensione della griglia; le altre pagine usano la tua
@@ -3759,6 +3782,7 @@ The point's coordinates in the coordinate reference system	Le coordinate del pun
 The post; its accessories are the table beams, rails and clamps	Il palo; i suoi accessori sono le travi del tavolo, le guide e i morsetti
 The pre-planning plugin is switched off	Il plugin di preprogettazione è disattivato
 The profile is not there any more	Il profilo non esiste più
+The program brings no classes: open a file with those of your classification system.	Il programma non porta classi: aprire un file con quelle del proprio sistema di classificazione.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Il programma che ha aperto il progetto non ha ancora ammesso questo computer: le modifiche sono solo in questa finestra e non sono state inviate. Tenerla aperta finché questo computer non viene ammesso, oppure salvare le modifiche altrove con Salva come.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Il programma che il PLC esegue nella simulazione (testo strutturato) e i suoi ingressi, uscite e variabili da osservare e impostare a mano
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Il progetto non può più essere conservato nel file system del browser; d'ora in poi viene conservato nel database del browser.
@@ -3812,6 +3836,7 @@ The rooms of the level side by side; click the level again for all of the plant	
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	I locali con l'illuminamento e l'uniformità richiesti e raggiunti; un clic mostra il locale
 The same position number: {}	Stesso numero di posizione: {}
 The scheme has this rule already	Lo schema ha già questa regola
+The scheme needs a column	Lo schema richiede una colonna
 The second fault is checked at the line-to-earth voltage	Il secondo guasto viene verificato alla tensione fase-terra
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Il dispositivo selezionato è evidenziato in tutte le pagine: una bobina con tutti i suoi contatti, le altre funzioni del dispositivo
 The selected devices side by side on the selected rail, from its left end	I dispositivi selezionati affiancati sulla guida selezionata, a partire dalla sua estremità sinistra
@@ -4541,6 +4566,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, rimosso
 {} modules	{} moduli
 {} modules, {} kWp	{} moduli, {} kWp
+{} more: search for a code or a name	Altre {}: cercare un codice o un nome
 {} moved	{} spostato
 {} names were taken there and were given new ones.	{} nomi erano già in uso lì e ne hanno ricevuti di nuovi.
 {} new texts in the dictionary	{} nuovi testi nel dizionario

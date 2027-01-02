@@ -16,6 +16,7 @@ use openecraft_core::properties::Object;
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{Shield, ShieldExtent};
 use openecraft_core::netlist::{self, Connection};
+use openecraft_core::cable_voltage::{self, CableVoltage, Status};
 use openecraft_core::line::{self, AgainstPart};
 use openecraft_core::ops;
 use serde_json::{json, Value};
@@ -32,6 +33,8 @@ struct Drawn {
     named: std::collections::HashSet<(String, String)>,
     /// Its hoses with their ends, which the cores of hose and pipe lines carry ([`hose_labels`]).
     hoses: Vec<(ConnectionKey, String)>,
+    /// The rated voltage of the cables beside what they carry.
+    volts: std::collections::HashMap<String, CableVoltage>,
     /// The cores of the cables with a part beside those of the part ([`line::against_part`]).
     parts: std::collections::HashMap<String, Option<AgainstPart>>,
 }
@@ -160,6 +163,7 @@ impl CablesPane {
         if self.wires_of != state {
             (self.wires, self.wires_of) = (openecraft_core::render::cable_wires(prj, &session.analysis.connections), state);
             self.drawn.named = named_cores(prj);
+            self.drawn.volts = cable_voltage::cables(prj, &session.analysis.connections).into_iter().map(|v| (v.tag.clone(), v)).collect();
             self.drawn.parts = prj.cables.iter().filter(|c| !c.part.is_empty() && c.media.is_cable()).map(|c| (c.tag.clone(), line::against_part(prj, c))).collect();
             // A netlist older than the project can name what is gone: the hoses stay until it is current.
             if session.analysis_current() {
@@ -223,6 +227,9 @@ impl CablesPane {
                                 });
                                 menu.end(ui);
                             }
+                            if let Some((v, text)) = drawn.volts.get(&c.tag).and_then(|v| Some((v, voltage_text(v)?))) {
+                                ui.colored_label(if v.status() == Status::Fail { crate::style::error() } else { crate::style::neutral() }, text);
+                            }
                             if let Some((text, open)) = against.and_then(|a| part_text(a.as_ref())) {
                                 ui.colored_label(if open { crate::style::neutral() } else { crate::style::warning() }, text);
                             }
@@ -247,11 +254,7 @@ impl CablesPane {
                                 out.rename = Some(c.id);
                                 ui.close();
                             }
-                            let mut by_hand = c.manual_part;
-                            if ui.add_enabled(cores, egui::Checkbox::new(&mut by_hand, tr("Choose the part by hand only"))).on_hover_text(tr("Select cable parts leaves this cable alone")).on_disabled_hover_text(row.unwrap_or_default()).clicked() {
-                                out.command = Some(("set_cable", json!({ "cable": c.tag, "manual_part": by_hand })));
-                                ui.close();
-                            }
+                            ui.add_enabled_ui(cores, |ui| choice_boxes(ui, c, row, &mut out.command));
                             if c.generated && ui.add_enabled(cores, egui::Button::new(tr("Keep as manual cable"))).on_hover_text(tr("Later runs of Generate cables leave it alone")).on_disabled_hover_text(row.unwrap_or_default()).clicked() {
                                 out.command = Some(("keep_generated_cables", json!({ "cables": c.tag })));
                                 ui.close();
@@ -332,6 +335,33 @@ fn core_row(
             }
         }
     });
+}
+
+/// What is chosen by hand for `c`, for its context menu; `why` says why it is locked.
+fn choice_boxes(ui: &mut egui::Ui, c: &Cable, why: Option<&str>, command: &mut Option<(&'static str, Value)>) {
+    for (on, key, text, hint) in [
+        (c.manual_part, "manual_part", tr("Choose the part by hand only"), tr("Select cable parts leaves this cable alone")),
+        (c.exchange_ends, "exchange_ends", tr("Exchange source and target"), tr("The other way round than the rules for cables say; the reports of the cable follow")),
+    ] {
+        let mut set = on;
+        if ui.checkbox(&mut set, text).on_hover_text(hint).on_disabled_hover_text(why.unwrap_or_default()).clicked() {
+            *command = Some(("set_cable", json!({ "cable": c.tag, key: set })));
+            ui.close();
+        }
+    }
+}
+
+/// What the pane says about the rated voltage of a cable; nothing of a cable without a connection.
+pub fn voltage_text(v: &CableVoltage) -> Option<String> {
+    if v.carried.connections == 0 {
+        return None;
+    }
+    Some(match (v.status(), v.rated, v.carried.stated) {
+        (Status::Pass, _, Some(stated)) => tr_fmt!("Rated voltage {}: enough for {} V", v.text, stated),
+        (Status::Fail, _, Some(stated)) => tr_fmt!("Rated voltage {}: too low for {} V", v.text, stated),
+        (_, None, _) => tr("Rated voltage not verified: neither the cable nor its part states one").to_string(),
+        _ => tr_fmt!("Rated voltage {}: not verified, the voltage of some connections or between two phases is not known", v.text),
+    })
 }
 
 /// Which cores of `c` are twisted with each other, for its context menu.

@@ -65,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = まだ回路図にありません
 A ? is the place of a number not given yet	? はまだ付けていない番号の位置を表します
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	分類システムを含む BMEcat カタログ、または列 code、name と parent か level を持つ CSV リスト
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	開いているページに選択した縮尺でグラフィックとして配置する DXF または DWG 図面
 A DXF or DWG drawing becomes a macro	DXF または DWG 図面がマクロになります
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	図面の下に置く他の工種の DXF または DWG：ファイルにリンクし、埋め込みコピーとして保存し、原点で配置
@@ -77,6 +78,7 @@ A cable for each symbol of a device	機器のシンボルごとに 1 本のケ�
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	盤から出て、収まる空きグランドが見つからないケーブルごとにケーブルグランドを追加
 A cable of the bus type for every connection without cable	ケーブルのない接続ごとにバスタイプのケーブルを作成
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	盤から出て空いているグランドが見つからないケーブルは、そのサイズのグランドを得ます：室内の機器には天井面、フィールドまたは壁掛けの盤には底面
+A change of this column in the file is not applied	ファイルでのこの列の変更は適用されません
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	コードを変更すると、スキームはプロジェクト独自のものになります。プロジェクトテンプレートが引き継ぎます。機器は名前を変更するまでタグを保持します。
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	チェックポイントは、リビジョンをリリースせずにプロジェクト全体 (ページ、デバイス、部品、設定) を保存します。リビジョンをリリースしても保存されます。
 A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	比較スキームは、共通の履歴がないプロジェクトのオブジェクトを名前とプロパティで対応付けます。この場合、変更は取り込めません。
@@ -95,6 +97,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A function drawn in {} shows its cross references to {}	{}で描かれた機能は{}への相互参照を表示します
 A further view of the model beside the others, at the same scale	他のビューの横に同じ縮尺でモデルのビューをもう一つ追加
 A grid size the page keeps as its own; (your grid size): the page uses yours	ページが独自に保持するグリッドサイズ。（あなたのグリッドサイズ）：ページはあなたのグリッドサイズを使用します
+A heading cannot contain {}: {}	見出しに {} は使えません: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	各ページに大きく表示する文字（例: リビジョン準備中の「ドラフト」）。プレースホルダーを使えます。空 = なし。
 A level on top of the highest one	最上階の上の階
 A local file opens locally, a server project is opened on the project server again	ローカルファイルはローカルで開き、サーバープロジェクトはプロジェクトサーバーで再度開きます
@@ -334,6 +337,7 @@ Aspects of the pages	ページのアスペクト
 Aspects, identifiers and work areas as a file for other projects	他のプロジェクト用のファイルとしてのアスペクト、識別子、作業領域
 Assembly {}	アセンブリ {}
 Assembly: {}	アセンブリ: {}
+Assign	割り当て
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	接続の割り当て: 回路図で 2 つのデバイス間の電線を選択 › ハーネスに割り当て。
 Assign crossed wires	横切った電線を割り当て
 Assign numbers	番号を割り当てる
@@ -555,7 +559,10 @@ Circle	円
 Circuits of a generic manifold	汎用ヘッダーの回路数
 Circuits of the schematic	回路図の回路
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	雷保護システムのクラス：引下げ導線の間隔、陸屋根の網目、保護角
+Class of the parts	部品のクラス
 Class {}	クラス {}
+Class {} assigned to {} parts	クラス {} を {} 個の部品に割り当てました
+Classes (CSV, BMEcat)	クラス (CSV、BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code、Claude Desktop、VS Code、Cursor などのエージェントは、Model Context Protocol を通じてエディターで開いているプロジェクトを使用できます。アクセスできるのは、トークンを持つこのコンピューター上のプログラムだけです。
 Clear	クリア
 Clear the search	検索をクリア
@@ -684,6 +691,7 @@ Compares the size of the cabinets and the number, size, place and parts of their
 Comparison scheme {}	比較スキーム {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	完全なタグ: {}\nここで不足しているアスペクトは、ページ (=機能 +取付場所) またはシンボルがある構造ボックスから取得されます。
 Completed planning data ({})	完了した計画データ ({})
+Component	単品部品
 Concrete base	コンクリート台座
 Condition (OPTION=value & …)	条件 (OPTION=値 & …)
 Conductive frame	導電性フレーム
@@ -1369,6 +1377,7 @@ German zones (DIN 18015-3)	ドイツのゾーン (DIN 18015-3)
 Getting started	はじめに使う
 Give new ID	新しい ID を付ける
 Give these pages the next free numbers	これらのページに次の空き番号を付ける
+Gives all imported parts a class and, by the import scheme, its product group	インポートしたすべての部品にクラスを付け、インポートスキームに従って製品グループを付けます
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	英字が適合しないデバイスにそのクラスのコードを付けます (すべての機能)。使用済みのタグには次の番号を付けます
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	プロジェクトフォルダーに新しいプロジェクト ID を付けます。例: 手作業でコピーし、独立したプロジェクトにするフォルダー
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	選んだ部屋の窓に一般的なブラインドを付け、ブラインドを下げ上げし、または取り除きます。ある時刻の昼光はそれらを含めて計算されます
@@ -1418,6 +1427,7 @@ Harness {} has blanks around its tag: remove them	ハーネス {} のタグの�
 Head (CPU / coupler)	ヘッド (CPU / カプラー)
 Header	見出し
 Header row	ヘッダー行
+Heading in the file	ファイル内の見出し
 Headings	見出し
 Heat map	ヒートマップ
 Heated to {} % of what trips it	トリップレベルの {} % まで加熱
@@ -1498,6 +1508,7 @@ Identifiers	識別子
 Identifiers in use that are not defined are reported by the check.	定義されていない使用中の識別子はチェックで報告されます。
 Identifiers of the structure management	構造管理の識別子
 Identifying letters	識別文字
+Identifying letters separated by blanks, e.g. X M	空白で区切った識別文字、例: X M
 Illuminance outside	屋外照度
 Image drawn when the part has no picture	部品に画像がないときに描く画像
 Image…	画像…
@@ -2258,6 +2269,7 @@ Only designations with ?	? を含む名称のみ
 Only devices on the current page	現在のページのデバイスのみ
 Only frames no page uses can be deleted	削除できるのはどのページでも使用されていない図枠のみです
 Only in the project	プロジェクトのみ
+Only informs	情報のみ
 Only messages of the current page	現在のページのメッセージのみ
 Only on pages of these types (none ticked: on all)	これらの種類のページのみ（未選択 = すべて）
 Only one option of a group is active	グループで有効なオプションは 1 つだけです
@@ -2281,6 +2293,7 @@ Open arrow	開いた矢印
 Open as copy	コピーとして開く
 Open as project	プロジェクトとして開く
 Open cable ducts	配線ダクトを開く
+Open classes…	クラスを開く…
 Open demo project	デモプロジェクトを開く
 Open door	扉を開く
 Open in a new page tab	新しいページタブで開く
@@ -2689,7 +2702,9 @@ Rails, ducts and busbars shorter than this are hard to cut	これより短いレ
 Raised	上げた
 Rated current of the supply	電源供給の定格電流
 Read a file of the other system (CSV or JSON) and review the changes	相手システムのファイル (CSV または JSON) を読み込んで変更を確認します
+Read with the import scheme {}	インポートスキーム {} で読み込みました
 Readdress card	カードのアドレスを再設定
+Reading the classes	クラスを読み込んでいます
 Reading the folder…	フォルダーを読み込んでいます…
 Reading the reference drawing failed: {}	参照図面の読み込みに失敗しました：{}
 Reading the reference drawings	参照図面を読み込んでいます
@@ -3263,6 +3278,7 @@ Sort pages by designation	ページを識別子順に並べ替え
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	各レベルの識別子を一度並べ替えます。その後も手動で移動できます
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	セクション内でページを識別子順に並べ替えます: ページツリーのレベルと文書種別の順序 (構造管理)
 Source and target	ソースと接続先
+Source and target of cables	ケーブルのソースと接続先
 Source and target of connections	接続のソースと接続先
 Source language	ソース言語
 Source or target	ソースまたは接続先
@@ -3477,6 +3493,7 @@ The check warns about cable ducts filled above this level	この充填率を超�
 The checkpoints changed meanwhile	その間にチェックポイントが変更されました
 The checks keep the distances between classes and let classes overlap as set in Layout checks	チェックでは、レイアウトチェックの設定に従ってクラス間の距離を確保し、クラスの重なりを許可します
 The column holds device tags	この列にはデバイスタグが入ります
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	表示してファイルに書き出す列、その順序とファイルの言語。ファイルは書き出したときのスキームで読み込みます
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	すべてのプラグインのコマンドをプラグインごとに検索付きで表示します。星を付けるとコマンドがプラグインタブに固定されます
 The comment or markup is no longer in the project	コメントまたはマークアップはもうプロジェクトにありません
 The comparison scheme {} is not there any more	比較スキーム {} はもうありません
@@ -3516,6 +3533,10 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	表示中の盤または部屋（その名前）とビュー：面、平面図、または 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	エンクロージャーの左側を選択したエンクロージャーの右側に接して設置します。電線はケーブル貫通口を通って両者の間を通ります
 The enclosures bayed with this one beside it, as they stand in the line-up	この盤に連結された盤を、列に並んでいるとおりに横に表示
+The end at a terminal or plug	端子またはプラグ側の端
+The end whose device has these letters	機器がこれらの文字を持つ端
+The end whose device tag comes first	機器タグが先に来る端
+The end whose structure identifiers come first	構造識別子が先に来る端
 The endpoint cannot start: {}	エンドポイントを開始できません: {}
 The export profile {} belongs to another export: choose another name	エクスポートプロファイル {} は別のエクスポートのものです。別の名前を選んでください
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	板が平行になるエンクロージャーの面: 位置と距離はその面の上で、その面から測ります
@@ -3523,6 +3544,7 @@ The file could not be imported as parts.	ファイルを部品としてインポ
 The file has settings this version does not know, they are left out: {}	ファイルにこのバージョンが認識しない設定があるため、除外します: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	このファイルは、部品を読み込める形式（CSV、JSON、BMEcat、EPLAN XML、EDZ、エンクロージャーコンフィギュレーターの ZIP パッケージ）のいずれでもありません。
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	最初の主機能と機器ボックスだけで、すべての一覧ではない。主機能の補助接点は常に一覧表示
+The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	2 つの端を区別できる最初の規則で決まります。なければケーブルの最初の接続のソースがケーブルのソースになります。ケーブルのレポートではソースが先に記載されます。
 The form comes from the standard {}: make a new scheme of it to change it	フォームは規格 {} からのものです。変更するには、新しいスキームを作成してください
 The format changed while this dialog was open. Reopen it to edit the format.	このダイアログを開いている間に書式が変更されました。書式を編集するには開き直してください。
 The format is empty: add its first part.	書式は空です。最初の部分を追加してください。
@@ -3605,6 +3627,7 @@ The operation journal of the project cannot be written, and the files of the pro
 The order of the terminals on the strip changes	端子台の端子の順序が変わります
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	プロジェクトのライブラリ項目を探す順序付き規格、種類ごとのリスト、および各項目の規格と固定
 The other paste commands go before this setting.	他の貼り付けコマンドはこの設定より優先されます。
+The other way round than the rules for cables say; the reports of the cable follow	ケーブルの規則とは逆にします。ケーブルのレポートも従います
 The page belongs to a switched-off option – read only	このページは無効なオプションに属しています – 読み取り専用
 The page has changed	ページが変更されました
 The page keeps this grid size; the other pages use yours	このページはこのグリッドサイズを保持し、他のページはあなたのグリッドサイズを使用します
@@ -3652,6 +3675,7 @@ The point's coordinates in the coordinate reference system	座標参照系での
 The post; its accessories are the table beams, rails and clamps	杭。付属品は架台の梁、レール、クランプです
 The pre-planning plugin is switched off	事前計画のプラグインがオフになっています
 The profile is not there any more	プロファイルはもう存在しません
+The program brings no classes: open a file with those of your classification system.	プログラムにクラスは含まれていません。お使いの分類システムのクラスのファイルを開いてください。
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	プロジェクトを開いているプログラムは、まだこのコンピューターを許可していません: 変更はこのウィンドウにのみあり、送信されていません。このコンピューターが許可されるまで開いたままにするか、保存形式で変更を別の場所に保存してください。
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	シミュレーションで PLC が実行するプログラム (ストラクチャードテキスト) と、監視および手動設定できる入力、出力、変数
 The project changed since the search.	検索後にプロジェクトが変更されました。
@@ -3700,6 +3724,7 @@ The rooms of the level side by side; click the level again for all of the plant	
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	求められた照度と均斉度、および達成した値を持つ部屋。クリックすると部屋が表示されます
 The same position number: {}	同じ位置番号: {}
 The scheme has this rule already	この体系にはすでにこのルールがあります
+The scheme needs a column	スキームには列が必要です
 The second fault is checked at the line-to-earth voltage	二重地絡は対地電圧でチェックされます
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	選択したデバイスをすべてのページで強調表示します: コイルとそのすべての接点、デバイスのその他の機能
 The selected devices side by side on the selected rail, from its left end	選択したデバイスを、選択したレール上に左端から並べて配置します
@@ -4410,6 +4435,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm、削除
 {} modules	{} 枚のモジュール
 {} modules, {} kWp	{} 枚のモジュール、{} kWp
+{} more: search for a code or a name	他 {} 個: コードまたは名前で検索してください
 {} moved	{} を移動しました
 {} names were taken there and were given new ones.	{} 個の名前がコピー先で使われていたため、新しい名前になりました。
 {} new texts in the dictionary	辞書に {} 件の新しいテキスト

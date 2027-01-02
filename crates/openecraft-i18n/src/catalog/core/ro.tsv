@@ -40,6 +40,7 @@ A device or a cable has a tag with a question mark, or a device has no tag: it w
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Un aparat sau accesoriu este înșurubat pe o tablă, dar articolul lui nu indică găuri de fixare, sau un aparat este în ușă și articolul lui nu indică un decupaj. Șablonul de găurire și programele mașinilor presupun atunci două găuri în colțuri opuse sau un decupaj după contur (Ø 22.5 mm pentru aparatele de comandă și semnalizare), care poate să nu se potrivească. Remediu: introduceți găurile de fixare sau decupajul articolului din desenul producătorului sau dezactivați Prelucrare pentru element și faceți-le manual.
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
 A fabric lets 0 to 1 of the light through, and its openings are at most that	O țesătură lasă să treacă 0 până la 1 din lumină, iar deschiderile ei sunt cel mult atât
+A feature cannot go to the property {}	O caracteristică nu poate ajunge în proprietatea {}
 A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	O funcție preia eticheta de la vecinul din direcția de căutare, dar acolo nu se află niciunul sau vecinul are acum altă etichetă. Funcția păstrează eticheta pe care o avea. Remediu: mutați-o lângă dispozitivul ei, preluați eticheta în proprietățile ei sau introduceți eticheta, ca să fie a ei.
 A harness goes with the source harness, an enclosure with the source panel	Un cablaj merge cu sursa harness, o carcasă cu sursa panel
 A harness or a cable accessory shows a tag other than the name of its device	Un cablaj sau un accesoriu de cablu afișează un identificator diferit de numele dispozitivului său
@@ -398,6 +399,8 @@ Colour of selected objects	Culoarea obiectelor selectate
 Column Segment is missing	Lipsește coloana Segment
 Column of the main function	Coloana funcției principale
 Column {} cannot be changed	Coloana {} nu poate fi modificată
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Coloane în ordinea lor, separate prin ;, după nume sau cheia proprietății, fiecare cu titlu propriu după = (implicit: toate coloanele)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Coloane doar informative, separate prin ;: o modificare a lor în fișier nu se aplică
 Commercial kitchen	Bucătărie profesională
 Commissioning date	Data punerii în funcțiune
 Communication	Comunicație
@@ -1435,6 +1438,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Conductoarele neutre
 New own item of the visual inspection	Punct propriu nou al examinării vizuale
 No blind is \"{}\": {}	Nicio jaluzea nu este \"{}\": {}
 No client number is left for this working copy	Nu a mai rămas niciun număr de client pentru această copie de lucru
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Nicio coloană a fișierului nu aparține tabelului: citiți un fișier scris cu o schemă cu acea schemă
 No connection between {} and {}	Nicio conexiune între {} și {}
 No devices to add to the single-line diagram	Niciun dispozitiv de adăugat în schema monofilară
 No document embedded - choose a file in the page properties	Niciun document încorporat - alegeți un fișier în proprietățile paginii
@@ -2093,6 +2097,8 @@ Rule check {}	Verificarea regulii {}
 Rule checks	Verificări ale regulilor
 Rule set verification	Verificare conform seturilor de reguli
 Rule sets	Seturi de reguli
+Rule {} of the features needs a feature and a property	Regula {} a caracteristicilor are nevoie de o caracteristică și de o proprietate
+Rule {} of the product groups needs a class and a product group	Regula {} a grupelor de produse are nevoie de o clasă și de o grupă de produse
 Rule {}: no macro {}	Regula {}: niciun macro {}
 Rule {}: the macro {} does not hold a whole page	Regula {}: macro-ul {} nu conține o pagină întreagă
 Rule {}: {}	Regula {}: {}
@@ -2351,7 +2357,6 @@ Supplementary field of the page's document kind (structure management)	Câmpul s
 Supplementary field of the page's function (structure management)	Câmpul suplimentar al funcției paginii (gestionare structură)
 Supplementary field of the page's location (structure management)	Câmpul suplimentar al locului de montare al paginii (gestionare structură)
 Supplementary fields	Câmpuri suplimentare
-Suppliers	Furnizori
 Supply and metering	Alimentare și contorizare
 Supply network	Tip de rețea
 Supply voltage	Tensiune de alimentare
@@ -2396,6 +2401,8 @@ Symbols {} and {} have the same item number {}	Simbolurile {} și {} au același
 Syntax error in the formula at {}	Eroare de sintaxă în formulă la {}
 T fitting	Racord în T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Piesa T de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în direcția ei, două transversal și niciun punct de conexiune acolo
+Table to edit in a spreadsheet (CSV), columns by a scheme	Tabel de editat într-o foaie de calcul (CSV), coloane după o schemă
+Table to edit in a spreadsheet (Excel), columns by a scheme	Tabel de editat într-o foaie de calcul (Excel), coloane după o schemă
 Tabloid landscape	Tabloid vedere
 Tachometer	Tahometru
 Tags still to be numbered	Identificatori încă nenumerotați
@@ -2407,7 +2414,6 @@ Task area {}	Zonă de lucru {}
 Task areas	Zone de lucru
 Task areas that do not reach their values: {}	Zone de lucru care nu ating valorile lor: {}
 Technical characteristics	Caracteristici tehnice
-Temperature	Temperatură
 Temperature controller	Regulator de temperatură
 Temperature range	Domeniu de temperatură
 Temperature sensor	Senzor de temperatură
@@ -2601,7 +2607,9 @@ The part is {} terminals, the area has {}	Articolul reprezintă {} borne, zona a
 The part numbers {} differ only in case	Numerele de articol {} diferă doar prin majuscule/minuscule
 The part {} belongs in {}	Articolul {} trebuie să fie în {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Articolele dau denumirea {} de mai multe ori sau o are o bornă care nu se numerotează; marcați rândurile de numerotat
+The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schema de import a articolelor {} vine din standardul {}: pentru a o modifica pe cea a proiectului, eliminați-o din standard sau scoateți standardul din listă
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Parola unui PDF are cel mult 127 de litere, cifre și semne de pe tastatura engleză
+The pattern has an unknown placeholder {}	Modelul are un substituent necunoscut {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schema desenează ecranul la alte capete decât cele indicate de cablu; lista de conexiuni urmează schema. Remediu: plasați un simbol de ecran de cablu la fiecare capăt la care este conectat ecranul sau modificați capetele ecranului cablului.
 The plot boundary crosses itself	Limita terenului se intersectează cu ea însăși
 The plot boundary encloses no area	Limita terenului nu înconjoară nicio suprafață
@@ -2663,6 +2671,8 @@ The row has no quantity	Rândul nu are cantitate
 The row is for the part {}, the project has {} there	Rândul este pentru articolul {}, proiectul are acolo {}
 The rows of the part have different position numbers: {}	Rândurile articolului au numere de poziție diferite: {}
 The scale must be greater than 0	Scara trebuie să fie mai mare decât 0
+The scheme has the column {} twice	Schema are coloana {} de două ori
+The scheme has too many rules or a text that is too long	Schema are prea multe reguli sau un text prea lung
 The scheme {} holds no settings of wires or devices, only a filter	Schema {} nu conține setări de conductoare sau dispozitive, doar un filtru
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Secțiunea [mill_lift] trebuie să ridice scula într-o linie înainte de {x} și {y} și să o coboare într-o linie după ele
 The section [{}] needs the placeholders {}	Secțiunea [{}] are nevoie de substituenții {}
@@ -2815,6 +2825,7 @@ Twin ferrule with (from)	Manșon dublu cu (de la)
 Twin ferrule with (to)	Manșon dublu cu (spre)
 Twin ferrule {} mm² {}	Manșon dublu {} mm² {}
 Twin ferrules	Manșoane duble
+Two columns of the scheme have the heading {}	Două coloane ale schemei au titlul {}
 Two connection points are named {}.	Două puncte de conexiune se numesc {}.
 Two connection symbols on page {} lie on the same point	Două simboluri de conexiune de pe pagina {} se află în același punct
 Two devices of this run would get the tag {}	Două dispozitive din această numerotare ar primi identificatorul {}
@@ -3014,6 +3025,7 @@ coding key	cheie de codificare
 contains	conține
 cooling unit {} W	unitate de răcire {} W
 cut from {} to {} poles	scurtat de la {} la {} poli
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (implicit), connections, terminals, cables, plugs, plc, pages, parts, inspection sau inspection_data
 direct (no ducts)	direct (fără canale)
 disturbing	deranjantă
 does not contain	nu conține
@@ -3352,6 +3364,7 @@ yellow	galben
 {}: category {} needs measures against common cause failure	{}: categoria {} necesită măsuri împotriva defectelor de cauză comună
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: caracterele acestui nume care ar putea încheia un comentariu sau o linie sunt scrise ca _ în program
 {}: column {} holds a formula without a value: {}	{}: coloana {} conține o formulă fără valoare: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: coloana {} este o traducere: modificați-o în dicționarul proiectului
 {}: compression method not supported	{}: metoda de comprimare nu este acceptată
 {}: conductors of different cross-sections are entered as a list of cores	{}: conductoarele cu secțiuni diferite se introduc ca listă de fire
 {}: connection point {} of terminal {} is drawn {} times	{}: punctul de conexiune {} al bornei {} este desenat de {} ori

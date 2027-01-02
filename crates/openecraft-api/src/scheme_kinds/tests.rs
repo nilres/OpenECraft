@@ -8,6 +8,7 @@ fn sample(k: &SchemeKind) -> Value {
         "numbering_scheme" => json!({ "kind": "symbol", "segments": [{ "key": "plant", "name": "Plant", "step": 10 }, { "key": "symbol", "name": "", "step": 1 }] }),
         "revision_index_scheme" => json!({ "name": "Rev", "elements": [{ "kind": "separator", "text": "R" }, { "kind": "counter", "characters": "", "width": 2, "filler": "0" }] }),
         "macro_update_scheme" => json!({ "name": "Drives", "macros": ["Drive*"], "pages": ["10?"], "new_version": true }),
+        "parts_import_scheme" => json!({ "name": "Sample", "suppliers": ["Sample*"], "system": "TEST", "class": "12", "prefix": "SMP", "number": "{prefix}.{order}", "features": [{ "feature": "T001", "property": "part.width", "pattern": "" }], "groups": [{ "class": "12*", "group": "Signals", "subgroup": "" }] }),
         "import_scheme" => json!({ "name": "ERP", "system": "erp", "key": { "column": "Tag", "convert": "trim(value)" }, "id": { "column": "Id", "convert": "" }, "fields": [{ "field": "part", "column": "Part", "convert": "" }], "missing": "mark" }),
         "export_profile" => json!({ "name": "PLC", "exporter": "plc_variables", "language": "", "options": {}, "charset": { "extra": "_", "replacement": "_", "unicode": true, "max_len": 24, "no_leading_digit": true, "collapse": false } }),
         "workflow_bundle" => json!({ "name": "Supplier", "description": "Handover", "schemes": {} }),
@@ -21,7 +22,7 @@ fn sample(k: &SchemeKind) -> Value {
             });
             group.as_object_mut().unwrap().extend(filter.as_object().unwrap().clone());
             wires["groups"] = json!([group]);
-            let devices = json!({ "by_format": true, "format": "letter & page & n", "letters": { "Q": "letter & n" }, "start": 3, "step": 2, "reuse": "fill_gaps", "insertion": "later", "paste": "keep", "paste_prefix": true, "not_numbered": ["terminals", "plc"] });
+            let devices = json!({ "by_format": true, "format": "letter & page & n", "letters": { "Q": "letter & n" }, "start": 3, "step": 2, "reuse": "fill_gaps", "insertion": "later", "paste": "keep", "paste_ask": true, "paste_prefix": true, "not_numbered": ["terminals", "plc"] });
             json!({ "name": "Plant", "description": "Power", "wires": wires, "devices": devices, "filter": filter })
         }
         other => panic!("no sample of {other}"),

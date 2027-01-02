@@ -17,9 +17,11 @@ A page type key is lower case letters, digits and _: {}	Klíč typu stránky tvo
 A page type that connects automatically must be analysed	Typ stránky, který spojuje automaticky, musí být vyhodnocován
 A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Heslo v možnostech nesmí začínat ani končit mezerou, ani mít čárku na konci nebo dvě za sebou
 A pipe run keeps its corners: remove it and add it anew	Potrubní trasa si ponechává své rohy: odstraňte ji a přidejte znovu
+A property of the part such as part.width, or the name of a line of its technical data	Vlastnost artiklu jako part.width nebo název řádku jeho technických údajů
 A report definition named {} exists already	Definice výkazu s názvem {} již existuje
 A round cutout, a hexagon and an octagon have one size: give a diameter	Kruhový výřez, šestiúhelník a osmiúhelník mají jeden rozměr: zadejte průměr
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Pravidlo vedení potřebuje kabelový kanál, trasu vedení nebo přechod dveří, kterým má vést nebo kterému se má vyhnout
+A rule by letters needs letters	Pravidlo podle písmen potřebuje písmena
 A segment cannot be moved below itself	Segment nelze přesunout pod sebe sama
 A segment needs two different nodes	Úsek potřebuje dva různé uzly
 A standard cannot hold {} yet: only {}	Norma zatím nemůže obsahovat {}: pouze {}
@@ -66,6 +68,7 @@ Adds or changes a machine of the project (a built-in machine of the same id is r
 Adds or changes a numbering scheme of terminals and pins, a library item: the rule number_terminals and number_plug_pins take with scheme. What is not given stays as in the scheme, in a new one as in a numbering 1 to n; nothing is renumbered. With remove it removes the scheme	Přidá nebo změní schéma číslování svorek a pinů, položku knihovny: pravidlo, které number_terminals a number_plug_pins použijí se scheme. Co není zadáno, zůstane jako ve schématu, v novém jako při číslování 1 až n; nic se nepřečísluje. S remove schéma odebere
 Adds or changes a numbering scheme of wires and devices, a library item; what is not given stays. It holds the wire numbering, the tags of new devices, a filter for runs of renumber_wires, or several of them. The project numbers by a copy: use_designation_scheme takes it	Přidá nebo změní schéma číslování vodičů a přístrojů, položku knihovny; co není zadáno, zůstává. Obsahuje číslování vodičů, označení nových přístrojů, filtr pro běhy renumber_wires nebo více z nich. Projekt čísluje podle kopie: převezme ji use_designation_scheme
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Přidá nebo změní typ stránky projektu založený na vestavěném; typ s klíčem vestavěného zaujme jeho místo
+Adds or changes a parts import scheme, a library item; what is not given stays. The next catalog of a supplier it names is imported with it	Přidá nebo změní schéma importu artiklů, položku knihovny; co není zadáno, zůstane. Další katalog dodavatele, kterého jmenuje, se importuje s ním
 Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Přidá nebo změní schéma aktualizace maker, položku knihovny: makra a stránky, jejichž rámečky maker aktualizace bere; co není zadáno, zůstane. V názvech * zastupuje libovolné znaky a ? jeden znak
 Adds the devices of a template to a segment	Přidá přístroje šablony do segmentu
 Adds the numbering scheme of a file of export_designation_scheme or the pane Schemes to the project, in place of the one of its name	Přidá do projektu schéma číslování ze souboru export_designation_scheme nebo panelu Schemes místo schématu stejného názvu
@@ -207,13 +210,14 @@ Checks the project and explains its errors and warnings	Zkontroluje projekt a vy
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Volí zakončení konců vodičů: odizolované, s dutinkou nebo lisovaným okem; v připojovacím bodě, ve všech připojovacích bodech zařízení nebo jen pro jeden vodič
 Chosen value	Zvolená hodnota
 Circle of a tapped hole: both (tap drill as a hole, nominal diameter as a thread), core (only the tap drill) or nominal	Kružnice závitového otvoru: both (otvor pro závit jako otvor, jmenovitý průměr jako závit), core (jen otvor pro závit) nebo nominal
-Class name	Název třídy
 Class name, e.g. Control 24 V	Název třídy, např. Řízení 24 V
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Třída ochrany před bleskem, 1 … 4 (I … IV; výchozí III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	Odstupy, servisní prostor, výšky, třídy kolizí, tepelná simulace a vyrobitelnost rozvržení rozváděče
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	Klimatizace skříní (IEC/TR 60890): ztrátový výkon, vnitřní teplota, potřebný ventilátor nebo chladicí jednotka a topení; na přání změní nastavení jedné skříně
 Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Kód aspektu stránky: název klasifikace, např. IEC 61355-1 (DCC)
 Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Kód aspektu stránky: umístit před tento kód (pořadí kódů je pořadím stránek); výchozí: na konec
+Code of the class every product gets, one of the classes of the catalog or of classes (default: the class of each product)	Kód třídy, kterou dostane každý produkt, jedna z tříd katalogu nebo z classes (výchozí: třída každého produktu)
+Code of the class whose classes are listed (default: those at the top)	Kód třídy, jejíž třídy se vypíšou (výchozí: ty nejvyšší)
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Třída kolize: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, vlastní třída nebo * pro libovolnou
 Colour as #RRGGBB	Barva jako #RRGGBB
 Colour code	Kód barvy
@@ -427,6 +431,7 @@ Edge the door is hinged at, seen from the front: left or right	Hrana, na které 
 Electrical device tags separated by commas or blanks (empty = remove the links)	Označení elektrických přístrojů oddělená čárkami nebo mezerami (prázdné = odebrat propojení)
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Prvky (Line, Rect, Text, Image) v mm od levého horního rohu oblasti razítka v poli items
 Emergency lighting: escape routes, open areas and high-risk task areas	Nouzové osvětlení: únikové cesty, protipanické oblasti a pracoviště se zvýšeným rizikem
+Empty: the subgroup stays	Prázdné: podskupina zůstane
 Enclosure (location, e.g. +CAB1)	Skříň (umístění, např. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Skříň (umístění, např. +CAB1), jejíž nastavení se mění
 Enclosure (location, e.g. +CAB1; default: all)	Skříň (umístění, např. +CAB1; výchozí: všechny)
@@ -461,6 +466,8 @@ Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing
 Face with the points, the mounting plate by default	Plocha s body, výchozí je montážní deska
 Face: plate, door, left, right, rear, roof or bottom	Plocha: plate, door, left, right, rear, roof nebo bottom
 Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	Plocha: plate, door, left, right, rear, roof nebo bottom; door_left a door_right pro křídla dvoukřídlých dveří; plane1, plane2, ... pro plechy montážních rovin
+Feature	Znak
+Features of a product	Znaky produktu
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Plán pole: uzly, úseky, obrysy, trasy, pospojování a příslušenství
 Figure	Ukazatel
 File to write (xlsx)	Soubor k zápisu (xlsx)
@@ -575,6 +582,7 @@ Gives a page a type based on the built-in type of its kind; a graphic type is re
 Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	Přidělí šabloně stránky projektu typ stránky založený na vestavěném typu jejího druhu, pro stránky z ní vytvořené; grafický typ je pro šablonu s funkcemi odmítnut
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Přiřadí artiklu projektu rozložení svítivosti jeho výrobce z textu souboru EULUMDAT (.ldt) nebo IES (.ies), nebo ho odebere; výpočet osvětlení ho použije pro každé svítidlo s tímto artiklem
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Přiřadí oknu ve stěně nebo střešnímu oknu – nebo každému oknu místnosti – stínění pro denní světlo v určitém okamžiku, nebo změní stávající: tkaninu s podílem světla, který propouští, a podílem otvorů, nebo lamely s jejich šířkou, vzdáleností, sklonem a činitelem odrazu a s údajem, jak daleko je spuštěno. Nové stínění je zcela dole. Část okna, kterou stínění zakrývá, propouští slunce a oblohu jen tak, jak je propouští stínění, a zbytek toho, co stínění propustí, rozptyluje do místnosti; činitel denní osvětlenosti se počítá bez stínění
+Gives parts of the project a class of a classification system and, with a scheme, its product group; an empty class removes it	Dá artiklům projektu třídu klasifikačního systému a se schématem jejich skupinu produktů; prázdná třída ji odebere
 Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one	Dá oblasti, která začíná u svorky, artikl svorky, který se počítá jednou a jehož šablony funkcí obsazují svorky oblasti v pořadí svorkovnice, nikdy svorka další oblasti; ze svorky se stane hlavní svorka. get_strip vypíše oblasti s dosud volnými šablonami a svorky bez šablony
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	Dá číslům položek symbolů nebo definic funkcí projektu schéma číslování projektu, položku knihovny, místo dodaného; s remove platí opět dodané. Nemění žádné číslo: odpověď uvádí položky, jejichž číslo schématu neodpovídá
 Gives the parts of the bill of materials position numbers that stay when parts are added or removed; the report shows them as position. Without only_missing every part is numbered anew	Přidělí artiklům kusovníku čísla pozic, která zůstanou, když artikly přibudou nebo ubudou; výstup je ukazuje jako pozici. Bez only_missing se každý artikl očísluje znovu
@@ -802,6 +810,7 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Vypisuje příslušenství hodící se k dílu nebo dílům přístroje a díly, ke kterým se příslušenství hodí (díly projektu, vestavěné a dodané katalogy)
 Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it; places: the enclosures, their items and the cables that hold the part, each with the command that gives it another part	Vypíše kusovník po skupinách: každý artikl s množstvím, odkazy na artikl u přístrojů (označení s indexem pro set_device_part_quantity a id pro replace_device_part) a co dalšího jej potřebuje; places: skříně, jejich prvky a kabely, které artikl mají, každé s příkazem, který jim dá jiný artikl
 Lists the checks of the project check (built-in and of plugins) and whether they run	Vypíše kontroly kontroly projektu (vestavěné a z pluginů) a zda se spouštějí
+Lists the classes of a classification system: those at the top, those below one or those with a text in the code or name, at most 200. Nothing is stored	Vypíše třídy klasifikačního systému: ty nejvyšší, ty pod některou třídou nebo ty s textem v kódu či názvu, nejvýše 200. Nic se neukládá
 Lists the code steps of plugins a report definition can name (code): name and title	Vypíše kódové kroky pluginů, které může definice výkazu uvést (code): název a titulek
 Lists the connection classes with the number of wires that refer to each	Vypíše třídy spojení s počtem vodičů, které na ně odkazují
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Vypíše rozvinuté měděné přípojnice: délku, ohyby v pořadí, otvory, problémy a dělení ze skladových délek
@@ -850,6 +859,7 @@ Lists the report definitions stored in the project	Vypíše definice výkazů ul
 Lists the report schemes (named report forms) with their settings	Vypíše schémata výkazů (pojmenované formuláře výkazů) s jejich nastavením
 Lists the reports (built-in and of plugins): name for report and title	Vypíše výkazy (vestavěné a z pluginů): název pro report a titulek
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Vypíše vedené vodiče rozvržení rozváděče jako kontrolní seznam zapojení s úpravou konců, stavem a postupem
+Lists the schemes BMEcat catalogs are imported with: the suppliers each is for, the part numbers, where the features of a product go and the product groups of the classes	Vypíše schémata, s nimiž se importují katalogy BMEcat: dodavatele každého z nich, čísla artiklů, kam jdou znaky produktu a skupiny produktů tříd
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Vypíše segmenty ve stromovém pořadí se strukturou, plánovaným výkonem a plánovanými přístroji s jejich stavem ve schématu
 Lists the settings with their value and the level it comes from	Vypíše nastavení s jejich hodnotou a úrovní, ze které pochází
 Lists the shipped library items of a kind with their item numbers, in number order	Vypíše dodávané položky knihovny jednoho druhu s jejich čísly položek, v pořadí čísel
@@ -986,6 +996,8 @@ Name of the bar, e.g. L1 -Q1	Název přípojnice, např. L1 -Q1
 Name of the block	Název bloku
 Name of the check	Název kontroly
 Name of the checkpoint	Název kontrolního bodu
+Name of the class (default: that of the list)	Název třídy (výchozí: ten ze seznamu)
+Name of the classification system (default: that of the list)	Název klasifikačního systému (výchozí: ten ze seznamu)
 Name of the customer rule set to remove	Název zákaznické sady pravidel k odebrání
 Name of the editor, see list_property_editors	Název editoru, viz list_property_editors
 Name of the file with its extension (.ldt or .ies)	Název souboru s příponou (.ldt nebo .ies)
@@ -997,6 +1009,7 @@ Name of the motion	Název pohybu
 Name of the mounting plane	Název montážní roviny
 Name of the page	Název stránky
 Name of the page that takes the content	Název stránky, která obsah převezme
+Name of the parts import scheme	Název schématu importu artiklů
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Název zástupného symbolu, např. POWER_KW pro {POWER_KW}: písmena, číslice a _
 Name of the prompt	Název promptu
 Name of the region	Název oblasti
@@ -1158,6 +1171,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Jen pro tento druh položky knihovny (např. plot_frame): samotné general mu dá jen General, prázdné pořadí jej vrátí k seznamu projektu
 Only lines without a translation into this language	Jen řádky bez překladu do tohoto jazyka
 Only list the new tags, change nothing	Pouze vypsat nová označení, nic neměnit
+Only list what the import would bring (default: false)	Jen vypsat, co by import přinesl (výchozí: false)
 Only list what would be sent (default true); false sends it	Jen vypsat, co by se odeslalo (výchozí true); false to odešle
 Only list what would change	Jen vypsat, co by se změnilo
 Only lists the designations, nothing is changed	Pouze vypíše označení, nic se nezmění
@@ -1171,6 +1185,7 @@ Only shows what would change	Pouze zobrazí, co by se změnilo
 Only terminals of one designation are put together and none is taken apart (default); false: all that are connected are collected anew and numbered, by scheme if it is given	Slučují se jen svorky se stejným označením a žádná se nerozděluje (výchozí); false: všechny propojené se znovu sloučí a očíslují, podle scheme, pokud je zadáno
 Only the area around the items, in the middle	Jen oblast kolem prvků, uprostřed
 Only the blocks of this report, e.g. terminal_diagram	Jen bloky tohoto výkazu, např. terminal_diagram
+Only the classes with this text in the name or at the beginning of the code, of every level	Jen třídy s tímto textem v názvu nebo na začátku kódu, ze všech úrovní
 Only the connections of these trades get a number, separated by commas (electrical, fluid, process; empty: all)	Číslo dostanou jen spojení těchto profesí, oddělených čárkami (electrical, fluid, process; prázdné: vše)
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Pouze přístroje této struktury a toho, co leží pod ní, např. =A1, +L1 nebo =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Pouze přístroje vložené k pozdějšímu očíslování (-K1?); všechny ostatní si ponechají svá označení
@@ -1181,6 +1196,7 @@ Only the objects of this work area	Pouze objekty této pracovní oblasti
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Jen stránky tohoto uzlu struktury, např. =A1, +L1 nebo =A1+L1
 Only the pages of this work area (list_structure)	Jen stránky této pracovní oblasti (list_structure)
 Only the parts with this text in number, type, description or manufacturer	Jen artikly s tímto textem v čísle, typu, popisu nebo výrobci
+Only the products with these part numbers (default: all)	Jen produkty s těmito čísly artiklů (výchozí: všechny)
 Only the settings that come from this level: default, company, workstation, user or project	Jen nastavení z této úrovně: default, company, workstation, user nebo project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Jen symboly tohoto zařízení nebo definice kabelu tohoto kabelu (jeho označení)
 Only the texts of this symbol, wire or cable definition line	Pouze texty tohoto symbolu, vodiče nebo čáry definice kabelu
@@ -1346,6 +1362,8 @@ Prefix of references by the class of the target page: {schematic, overview, grap
 Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Nastaví připojovací bod umístěné funkce jako zdroj nebo cíl jeho spojení; má přednost před volbou projektu
 Product (-) the region gives; empty = inherited	Produkt (-), který oblast dává; prázdné = zděděno
 Product filter (-)	Filtr produktu (-)
+Product groups of classes and the classes below them: [{\"class\": code with * and ?, \"group\": product group, \"subgroup\": product subgroup}]	Skupiny produktů tříd a tříd pod nimi: [{\"class\": kód s * a ?, \"group\": skupina produktů, \"subgroup\": podskupina produktů}]
+Product groups of the classes	Skupiny produktů tříd
 Production status	Stav výroby
 Profile name, e.g. SAP	Název profilu, např. SAP
 Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Formát programu: iso, heidenhain, punch, csv nebo template (podle šablony stroje)
@@ -1386,6 +1404,7 @@ Rail id; the nearest rail on the face of the device by default	ID lišty; výcho
 Rated current of the supply in A (0: not limited)	Jmenovitý proud přívodu v A (0: neomezeno)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Jmenovitý výkon napájecího transformátoru v kVA (0: žádný, zkratové proudy jsou zadány)
 Reads the edited table of the export bill_quantities_csv back: lists the quantities and position numbers it changes and the rows it cannot take with the reason; with dry_run false it makes the changes as one undo step. import_into reads the file itself, also as an Excel workbook	Načte zpět upravenou tabulku exportu bill_quantities_csv: vypíše množství a čísla pozic, která mění, a řádky, které nelze převzít, s důvodem; s dry_run false provede změny v jednom kroku zpět. import_into čte přímo soubor, i jako sešit Excelu
+Reads the products of a BMEcat catalog into the parts of the project, with the import scheme given or else the one for its supplier. A part the project has takes the values of the catalog; with dry_run nothing changes	Přečte produkty katalogu BMEcat do artiklů projektu se zadaným schématem importu, jinak s tím pro jeho dodavatele. Artikl, který projekt má, převezme hodnoty katalogu; s dry_run se nic nezmění
 Rear left corner of the line-up in mm, to the right	Zadní levý roh řady skříní v mm, doprava
 Rear left corner of the line-up in mm, towards the front	Zadní levý roh řady skříní v mm, dopředu
 Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Zaznamená vodiče seznamu zpracování jako předané stroji na vodiče, aby další seznam se scope=new obsahoval jen nové a změněné
@@ -1408,6 +1427,7 @@ Remove the entry of upstream and downstream	Odebrat položku upstream a downstre
 Remove the parts assigned so far	Odebrat dosud přiřazené artikly
 Remove the profile	Odebrat profil
 Remove the scheme from the project	Odebrat schéma z projektu
+Remove the scheme instead	Místo toho schéma odebrat
 Remove the type: its pages take the built-in type of their kind	Odebrat typ: jeho stránky dostanou vestavěný typ svého druhu
 Remove unused definitions (default: false)	Odebrat nepoužívané definice (výchozí: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Odstraní třídu spojení; její vodiče a body definice spojení třídu ztratí a převezmou hodnoty opět z potenciálu nebo z výchozího nastavení projektu
@@ -1748,18 +1768,25 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Text; 
 The ID this computer has in the project, as its entry in the client table holds it	ID tohoto počítače v projektu, jak je uvádí jeho záznam v tabulce klientů
 The archive has no {}	Archiv neobsahuje {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Ramena rohu jsou jeden svislý a jeden vodorovný směr, např. down left, nikoli {}
+The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	Začátek názvu klasifikačního systému, z něhož se bere třída. Prázdné: ECLASS, jinak první, který produkt má
 The boxes of the macro of this name	Rámečky makra s tímto názvem
 The cabinet to take over from: its name, or its id from similar_enclosures	Rozváděč, ze kterého se přebírá: jeho název nebo jeho id ze similar_enclosures
 The cable definition line crosses no wire	Čára definice kabelu nekříží žádný vodič
 The cable definition line has no length	Čára definice kabelu nemá délku
 The cable has an overall shield	Kabel má celkové stínění
+The catalog has no part {}	Katalog nemá artikl {}
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Simulované obvody: tlačítka, relé, kontrolky a motory s jejich napětími a proudy, scénáře s očekáváními
 The classes may overlap (no collision)	Třídy se smějí překrývat (žádná kolize)
+The classes to choose from: the content of a BMEcat catalog that brings a classification system, or of a CSV list with the columns code, name and parent or level, and system if it has a name	Třídy na výběr: obsah katalogu BMEcat, který s sebou nese klasifikační systém, nebo seznamu CSV se sloupci code, name a parent nebo level, a system, pokud má název
 The clocks run in the time zone of the longitude of the plot again	Hodiny opět jdou v časovém pásmu zeměpisné délky pozemku
+The code of the class of the products without one	Kód třídy produktů, které žádnou nemají
+The code of the class, with * and ?; it holds for the classes below it too	Kód třídy s * a ?; platí i pro třídy pod ní
+The code or the description of the feature in the catalog	Kód nebo popis znaku v katalogu
 The configuration (JSON)	Konfigurace (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Připojovací body symbolu {} ({}) nejsou body žádné funkce artiklu {} ({})
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Spojení, která zahrnuje běh podle názvu schématu: skip_kinds (vynechané druhy potenciálů: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (klíče definic funkcí) a conductors (wire, cable, bundle), každé jako seznam, prázdné: vše. Bez něj filtr jeho číslování vodičů
 The connections at this device, whatever tag it has later. For a scheme from another project choose the device again	Spojení u tohoto přístroje, ať má později jakékoli označení. U schématu z jiného projektu zvolte přístroj znovu
+The content of the BMEcat catalog	Obsah katalogu BMEcat
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Obsah souboru CSV se sloupci id, part_number, quantity a, pro změnu i pozic, position
 The content of the file (JSON)	Obsah souboru (JSON)
 The copies would leave the page	Kopie by opustily stránku
@@ -1780,6 +1807,7 @@ The fields of its dialog with their values	Pole jeho dialogu s jejich hodnotami
 The file the new revision was read from, to link instead (default: the linked file stays)	Soubor, ze kterého byla načtena nová revize, který se má propojit místo původního (výchozí: propojený soubor zůstane)
 The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes	První skupina, která spojení bere, je očísluje, a žádná pozdější už ne. Nastavení výše číslují spojení, která nebere žádná skupina
 The first page number must not be negative	První číslo stránky nesmí být záporné
+The first part of the part numbers. Empty: made of the name of the manufacturer	První část čísel artiklů. Prázdné: vytvořená z názvu výrobce
 The first terminal of a block is on its top level instead of the bottom	První svorka bloku je na horním patře místo na spodním
 The format xlsx needs a path	Formát xlsx vyžaduje cestu
 The function text of all functions of the device; those on released pages keep theirs	Text všech funkcí přístroje; funkce na uvolněných stránkách si ponechají svůj
@@ -1817,6 +1845,7 @@ The ordered standards of the project that library items are looked up in, first 
 The pages do not use the aspect {}	Stránky nepoužívají aspekt {}
 The pages to move (names separated by commas)	Stránky k přesunutí (názvy oddělené čárkami)
 The part of item {} has no size	Díl prvku {} nemá velikost
+The pattern of the part numbers, with {prefix}, {type}, {order} and {class}. Empty: the prefix and the type number with a dot between	Vzor čísel artiklů s {prefix}, {type}, {order} a {class}. Prázdné: předpona a typové číslo s tečkou mezi nimi
 The pieces would lie on one another: give dx or dy	Části by ležely na sobě: zadejte dx nebo dy
 The plinth height must not be negative	Výška soklu nesmí být záporná
 The plot frame {} is in use	Rámeček výkresu {} se používá
@@ -1867,6 +1896,7 @@ The standard {} has no {} {}	Norma {} nemá {} {}
 The standard {} is not in the list of {}: {}	Norma {} není v seznamu {}: {}
 The standard; empty takes the pin back	Norma; prázdné zruší připnutí
 The straight line of a crossing: vertical or horizontal (default vertical)	Přímá čára křížení: vertical nebo horizontal (výchozí vertical)
+The suppliers whose catalogs are imported with the scheme by themselves, with * and ?. Empty: every catalog no other scheme names	Dodavatelé, jejichž katalogy se importují se schématem samy, s * a ?. Prázdné: každý katalog, který žádné jiné schéma nejmenuje
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbol {} používají stránky {}: po této změně by jej neměla žádná norma projektu
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symbol {} normy {} se dodává s programem: zkopírujte jej do projektu (copy_symbol_to_project), upravte kopii a zkopírujte ji do normy s as = {}
 The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	Označení symbolu umístěného bez zadaného označení: number (další v pořadí, výchozí), later (-K1?, k pozdějšímu očíslování) nebo empty (žádné; svorky, konektory, karty PLC, boxy zařízení a umístěné artikly se přesto očíslují)
@@ -1892,7 +1922,9 @@ The width factor must be from 0.1 to 10	Šířkový faktor musí být od 0,1 do 
 The wire has no length	Spoj nemá délku
 The wire that jumps: vertical or horizontal	Vodič, který přeskakuje: vertical nebo horizontal
 The wrap width must not be negative	Šířka zalomení nesmí být záporná
+There are no classes	Nejsou žádné třídy
 There is another machine {} already: replace it, or give the new one another id	Už existuje jiný stroj {}: nahraďte jej, nebo dejte novému jiné id
+There is no class {}	Třída {} neexistuje
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Tepelná simulace montážní desky: teploty vzduchu, horké místo, zdroje tepla a teplota u každého přístroje
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Tloušťka vnějších stěn v mm, 0 až 2000 (výchozí 300): otvory oken jsou stejně hluboké
 This format needs an output file (path)	Tento formát vyžaduje výstupní soubor (path)
@@ -1945,6 +1977,7 @@ Unknown door hinge: {}	Neznámá strana závěsů: {}
 Unknown door leaves: {}	Neznámá křídla dveří: {}
 Unknown earth electrode: {}	Neznámý zemnič: {}
 Unknown earthing system: {}	Neznámá soustava uzemnění: {}
+Unknown end of a cable: {} (source or target)	Neznámý konec kabelu: {} (source nebo target)
 Unknown extent {}: net, signal or potential	Neznámý rozsah {}: net, signal nebo potential
 Unknown fastening: {}	Neznámé upevnění: {}
 Unknown field object: {}	Neznámý objekt v poli: {}
@@ -1979,6 +2012,7 @@ Unknown preset: {}	Neznámá předvolba: {}
 Unknown program format {}	Neznámý formát programu {}
 Unknown prompt: {}	Neznámý prompt: {}
 Unknown report scheme: {}	Neznámé schéma výkazu: {}
+Unknown rule for the ends of a cable: {}	Neznámé pravidlo pro konce kabelu: {}
 Unknown rule {}: none, smaller or bigger	Neznámé pravidlo {}: none, smaller nebo bigger
 Unknown segment kind: {}	Neznámý druh úseku: {}
 Unknown separator: {}	Neznámý oddělovač: {}
@@ -1992,7 +2026,6 @@ Unknown source rule: {}	Neznámé pravidlo zdroje: {}
 Unknown state: {}	Neznámý stav: {}
 Unknown station kind: {}	Neznámý druh stanice: {}
 Unknown surface {}	Neznámý povrch {}
-Unknown table: {}	Neznámá tabulka: {}
 Unknown termination: {}	Neznámé zakončení: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Neznámé textové pole: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable nebo cable_definition)
 Unknown units: {} (mm, in or fraction)	Neznámé jednotky: {} (mm, in nebo fraction)
@@ -2022,6 +2055,7 @@ Vertical pitch of the pattern in mm	Svislá rozteč vzoru v mm
 View name as shown by list_views	Název pohledu, jak jej zobrazuje list_views
 Voltage, e.g. 400 V AC	Napětí, např. 400 V AC
 What is done there: a key of list_lighting_uses (office, workshop_fine, …); empty: as the room	Co se tam dělá: klíč z list_lighting_uses (office, workshop_fine, …); prázdné: jako místnost
+What is written, with {value}, {unit} and {feature}; empty: the value with its unit	Co se zapíše, s {value}, {unit} a {feature}; prázdné: hodnota se svou jednotkou
 What it is made of: fabric or slats	Z čeho je: fabric nebo slats
 What it is: motor, valve, sensor, …	Co to je: motor, ventil, senzor, …
 What the circuit is to do, e.g. a motor starter with overload relay	Co má obvod dělat, např. spouštěč motoru s nadproudovým relé
@@ -2030,10 +2064,12 @@ What the name of that second program ends with (default: _rework)	Čím končí 
 What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Podle čeho se artikly předem seřadí: part_number (výchozí), type_number, manufacturer nebo description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	O kolik hodin tyto hodiny předcházejí UTC, včetně letního času (-12 až 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Kde se kreslí zrcadla kontaktů: symbol (pod symbolem, výchozí) nebo bottom (dole na stránce)
+Where features go: [{\"feature\": code or description, \"property\": a property such as part.width or the name of a line of the technical data, \"pattern\": text with {value}, {unit} and {feature}}]	Kam jdou znaky: [{\"feature\": kód nebo popis, \"property\": vlastnost jako part.width nebo název řádku technických údajů, \"pattern\": text s {value}, {unit} a {feature}}]
 Where its middle goes in the floor plan of the room, mm along x (with z)	Kam se přesune její střed v půdorysu místnosti, mm podél x (se z)
 Where its middle goes in the floor plan of the room, mm along z (with x)	Kam se přesune její střed v půdorysu místnosti, mm podél z (se x)
 Where the drawing's origin lies: x in mm of the page (of the building under a level)	Kde leží původ výkresu: x v mm stránky (budovy pod hladinou)
 Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	Kde leží původ výkresu: y v mm stránky, dolů (z budovy pod hladinou)
+Where the features of a product go; those without a row are read as without a scheme	Kam jdou znaky produktu; ty bez řádku se čtou jako bez schématu
 Where the numbers begin again: never (default), manufacturer or product_group; with only_missing as they were given	Kde čísla začínají znovu: never (výchozí), manufacturer nebo product_group; s only_missing tak, jak byla přidělena
 Where the observer is in the floor plan of the room, mm along x (with z)	Kde je pozorovatel v půdorysu místnosti, mm podél x (se z)
 Where the observer is in the floor plan of the room, mm along z (with x)	Kde je pozorovatel v půdorysu místnosti, mm podél z (se x)

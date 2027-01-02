@@ -1,0 +1,1 @@
+- **Single wires in the bill of materials:** a wire whose connection definition point names a part is counted: by the metre with the length set on the point or routed in the panel layout (`?` where neither is known), other parts once per connection.

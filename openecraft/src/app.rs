@@ -39,6 +39,7 @@ mod released_ui;
 mod switched_off_ui;
 mod bug_report_ui;
 mod parts_import_ui;
+mod part_classes_ui;
 mod check_ui;
 mod command_search;
 mod commands_ui;
@@ -240,6 +241,9 @@ pub struct App {
     bug_report_about: Option<openecraft_edz::report::Issue>,
     /// The dialog of the last import of parts.
     parts_import: Option<parts_import_ui::PartsImport>,
+    /// The dialog that chooses the class of parts, and the classes of the last catalog or file opened.
+    part_classes: Option<Box<part_classes_ui::ClassDialog>>,
+    class_tree: Option<std::sync::Arc<openecraft_core::parts::classes::ClassTree>>,
     /// The folder of the EPLAN symbol library exports imports take missing definitions from (desktop), and its
     /// index, locked by an import for as long as it reads.
     master_data: Option<(std::path::PathBuf, std::sync::Arc<std::sync::Mutex<openecraft_edz::master_data::MasterData>>)>,
@@ -314,7 +318,7 @@ pub struct App {
     confirm_delete_page: Option<(u64, usize)>,
     /// A file read into a table, waiting for the answer whether the cells working sections keep are left out: the project
     /// and its table, the file and what is told.
-    import_kept: Option<((u32, openecraft_core::tables::TableKind), Vec<u8>, String)>,
+    import_kept: Option<tables_ui::KeptImport>,
     /// The window Project maintenance, when open.
     maintenance: Option<maintenance_ui::Maintenance>,
     /// Project folders that did not open and their repair, planned, asked about or made, one after the other.
@@ -397,9 +401,10 @@ pub struct App {
     singleline_ui: singleline_ui::SingleLineUi,
     languages_ui: languages_ui::LanguagesUi,
     machining_ui: machining_ui::MachiningUi,
-    tables_ui: tables_ui::TablesUi,
+    tables_ui: Box<tables_ui::TablesUi>,
     bill_ui: openecraft_panes::app::bill_ui::BillUi,
     monitored_ui: openecraft_panes::app::monitored_ui::MonitoredUi,
+    interruptions: openecraft_panes::app::interruptions_ui::InterruptionsPane,
     config_ui: config_ui::ConfigUi,
     templates_ui: templates_ui::TemplatesUi,
     wizard_ui: wizard_ui::WizardUi,
@@ -825,6 +830,8 @@ impl App {
             bug_report_wanted: false,
             bug_report_about: None,
             parts_import: None,
+            part_classes: None,
+            class_tree: None,
             master_data: master_data.filter(|_| openecraft_ui::io::has_file_system()).map(|d| (std::path::PathBuf::from(&d), std::sync::Arc::new(std::sync::Mutex::new(openecraft_edz::master_data::MasterData::new(d))))),
             work_area: String::new(),
             page_filter: page_filter_ui::PageFilter::new(shell.page_filter.clone()),
@@ -923,6 +930,7 @@ impl App {
             tables_ui: Default::default(),
             bill_ui: Default::default(),
             monitored_ui: Default::default(),
+            interruptions: Default::default(),
             config_ui: Default::default(),
             templates_ui: templates_ui::TemplatesUi { recent: recent_templates, ..templates_ui::TemplatesUi::new(stored_templates) },
             wizard_ui: Default::default(),
@@ -1774,6 +1782,8 @@ impl App {
         self.function_texts = None;
         self.eng.optimize.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.eng.generate.take_if(|o| o.project.is_none_or(|n| n == self.current));
+        self.part_classes.take_if(|d| d.of == Some(self.current));
+        self.numbering_ui.paste.take_if(|q| q.project.is_none_or(|n| n == self.current));
         self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
@@ -1792,6 +1802,7 @@ impl App {
         self.machining_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
+        self.interruptions = Default::default();
         self.find_ui.clear_results();
         self.editor.cancel();
     }
@@ -1822,6 +1833,8 @@ impl App {
         self.function_texts = None;
         self.eng.optimize.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.eng.generate.take_if(|o| o.project.is_none_or(|n| n == self.current));
+        self.part_classes.take_if(|d| d.of == Some(self.current));
+        self.numbering_ui.paste.take_if(|q| q.project.is_none_or(|n| n == self.current));
         self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.bulk_replace = Default::default();

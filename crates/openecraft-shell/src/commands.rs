@@ -289,6 +289,7 @@ pub enum Cmd {
     CableEditor,
     Potentials,
     ConnectionClasses,
+    InterruptionPoints,
     TerminalStrips,
     NewDevice,
     NewTerminalStrip,
@@ -1200,6 +1201,9 @@ pub static ALL: &[Def] = &[
     d(C::ConnectionClasses, "connection_classes", tr_const!("Connection classes"), I::Wire)
         .tool(ToolPane::ConnectionClasses)
         .tip(tr_const!("Colour, cross-section and wire type that wires take by class, without joining their nets")),
+    d(C::InterruptionPoints, "interruption_points", tr_const!("Interruption points"), I::Interruption)
+        .tool(ToolPane::InterruptionPoints)
+        .tip(tr_const!("The names of the interruption points with their points in order, those without a counterpart, and a name to place again")),
     d(C::TerminalStrips, "terminal_strips", tr_const!("Terminal strips"), I::Terminal).tool(ToolPane::TerminalStrips),
     d(C::NewDevice, "new_device", tr_const!("New device…"), I::Device).tip(tr_const!("Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later")),
     d(C::NewTerminalStrip, "new_terminal_strip", tr_const!("New terminal strip…"), I::Terminal).tip(tr_const!("A terminal strip without terminals: add spare terminals to it, or place terminals with its tag")),

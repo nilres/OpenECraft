@@ -981,10 +981,13 @@ impl App {
                         Cmd::PasteNumberLater => ops::PasteTags::Later.into(),
                         _ => self.session.prj.device_tags.paste_rule(),
                     };
-                    self.editor.selection = self.paste_items(page, &clip, at, tags);
-                    self.editor.set_tool(Tool::Select);
-                    let n = self.editor.selection.len();
-                    self.notify(ctx, super::counted(n, tr("1 object pasted"), tr_fmt!("{} objects pasted", n)));
+                    if cmd == Cmd::Paste && ops::asks_for_tags(&self.session.prj, &clip) {
+                        let what = super::numbering_ui::Asked::Clip { clip: Box::new(clip), at };
+                        let question = super::numbering_ui::PasteQuestion::new(&self.session.prj, page, what);
+                        self.ask_paste(question);
+                        return;
+                    }
+                    self.paste_clip(ctx, page, &clip, at, tags);
                 }
             }
             Cmd::Duplicate => self.hang_duplicate(),
@@ -1770,6 +1773,14 @@ impl App {
             }
         }
         self.editor.selection.clear();
+    }
+
+    /// Pastes `clip`, selects what came and says how much it was.
+    pub(super) fn paste_clip(&mut self, ctx: &egui::Context, page: usize, clip: &ops::Clip, at: openecraft_core::geom::P, tags: ops::PasteRule) {
+        self.editor.selection = self.paste_items(page, clip, at, tags);
+        self.editor.set_tool(Tool::Select);
+        let n = self.editor.selection.len();
+        self.notify(ctx, super::counted(n, tr("1 object pasted"), tr_fmt!("{} objects pasted", n)));
     }
 
     /// Pastes `clip` into page `page` as one undo step of typed ops; the ids of the new items.

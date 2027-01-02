@@ -95,6 +95,7 @@ Folder of the skill, made if it is missing, for example .claude/skills/openecraf
 Folder the copies go into	コピーの保存先フォルダー
 Folder with project files	プロジェクトファイルのあるフォルダー
 Folder with project files (instead of a database; default: the current folder)	プロジェクトファイルのあるフォルダー (データベースの代わり、既定: 現在のフォルダー)
+For a BMEcat catalog: name of the parts import scheme of the open project (default: the one for its supplier)	BMEcat カタログの場合: 開いているプロジェクトの部品のインポートスキームの名前 (既定: 仕入先用のスキーム)
 Further parameters of the export as name=value, separated by commas	エクスポートの追加パラメーター (名前=値、カンマ区切り)
 GSDML or ESI file	GSDML または ESI ファイル
 Generates a schematic page per planned device that has a macro and is not in the schematic yet	マクロを持ち、まだ回路図にない計画済みデバイスごとに回路図ページを生成します
@@ -299,8 +300,10 @@ The parts server has no form library yet	部品サーバーにはまだフォー
 The project has no file yet: pass a path	プロジェクトにはまだファイルがありません: パスを指定してください
 The project has no title blocks, report schemes or plot frames of its own	プロジェクトに独自の表題欄、レポートスキーム、図枠はありません
 The project server has no project {} for this user	プロジェクトサーバーにこのユーザーのプロジェクト {} はありません
+The scheme {} is of the table {}	スキーム {} は表 {} のものです
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	実行中のシミュレーションの状態: デバイス (電圧、電流、電力)、電位、これまでの状態変化
 The table a pane of a plugin shows of the open project (the panes: plugins)	プラグインのペインが開いているプロジェクトについて表示する表（ペイン: plugins）
+The table scheme (export profile) the file was written with	ファイルの書き出しに使った表スキーム（エクスポートプロファイル）
 The value; empty removes the value of the level	値。空にするとレベルの値を削除します
 This command needs a project: --project <file>	このコマンドにはプロジェクトが必要です: --project <ファイル>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	このプロジェクトは、テキストサイズが大文字の高さ (ISO 3098) になる前のものです。そのテキストは約 11 % 大きく印刷されます。upgrade_text_heights --mode scale は印刷される高さを保ち、scale_round はそれを 0.1 mm に丸め、keep は数値をそのままにします

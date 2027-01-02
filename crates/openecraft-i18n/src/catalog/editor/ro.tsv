@@ -65,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = încă nu este în schemă
 A ? is the place of a number not given yet	Un ? ține locul unui număr încă neatribuit
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Un catalog BMEcat care își aduce sistemul de clasificare sau o listă CSV cu coloanele code, name și parent sau level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Un desen DXF sau DWG ca grafică pe pagina deschisă, la scara aleasă
 A DXF or DWG drawing becomes a macro	Un desen DXF sau DWG devine un macro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Un DXF sau DWG al altei specialități sub desen: legat de fișierul său, păstrat ca o copie încorporată, plasat după originea sa
@@ -78,6 +79,7 @@ A cable for each symbol of a device	Un cablu pentru fiecare simbol al unui apara
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	O presetupă pentru fiecare cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă care să îl preia
 A cable of the bus type for every connection without cable	Un cablu de tipul magistralei pentru fiecare conexiune fără cablu
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Un cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă primește una de mărimea lui: în acoperiș pentru un aparat din încăpere, în fund pentru teren sau o carcasă agățată pe perete
+A change of this column in the file is not applied	O modificare a acestei coloane în fișier nu se aplică
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Un cod modificat face din schemă schema proprie a proiectului; un șablon de proiect o transmite mai departe. Dispozitivele își păstrează marcajele până când sunt redenumite.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Un punct de control păstrează întregul proiect (pagini, dispozitive, articole, setări) fără a aproba o revizie. Aprobarea unei revizii îl păstrează și ea.
 A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	O schemă de comparare asociază obiectele proiectelor fără istoric comun după nume și proprietăți. Atunci nu se poate prelua nimic.
@@ -96,6 +98,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A function drawn in {} shows its cross references to {}	O funcție desenată în {} își arată referințele încrucișate către {}
 A further view of the model beside the others, at the same scale	O altă vedere a modelului lângă celelalte, la aceeași scară
 A grid size the page keeps as its own; (your grid size): the page uses yours	O dimensiune a grilei pe care pagina o păstrează ca proprie; (dimensiunea grilei dumneavoastră): pagina o folosește pe a dumneavoastră
+A heading cannot contain {}: {}	Un titlu nu poate conține {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Un text mare peste fiecare pagină, de ex. CIORNĂ cât timp se pregătește o revizie; textele acceptă substituenți, gol: fără ștampilă.
 A level on top of the highest one	Un nivel deasupra celui mai înalt
 A local file opens locally, a server project is opened on the project server again	Un fișier local se deschide local, un proiect de pe server este redeschis pe serverul de proiecte
@@ -342,6 +345,7 @@ Aspects of the pages	Aspectele paginilor
 Aspects, identifiers and work areas as a file for other projects	Aspecte, identificatori și zone de lucru ca fișier pentru alte proiecte
 Assembly {}	Ansamblu {}
 Assembly: {}	Ansamblu: {}
+Assign	Atribuire
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Atribuire conexiuni: selectați în schemă conductoarele dintre două dispozitive › Atribuire la cablaj.
 Assign crossed wires	Atribuire conductoare intersectate
 Assign numbers	Atribuie numere
@@ -568,7 +572,10 @@ Circle	Cerc
 Circuits of a generic manifold	Circuitele unui distribuitor generic
 Circuits of the schematic	Circuitele schemei
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Clasa protecției contra trăsnetului: distanța dintre conductoarele de coborâre, ochiul acoperișurilor plate și unghiul de protecție
+Class of the parts	Clasa articolelor
 Class {}	Clasa {}
+Class {} assigned to {} parts	Clasa {} atribuită la {} articole
+Classes (CSV, BMEcat)	Clase (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor și alți agenți pot folosi proiectul deschis în editor prin Model Context Protocol. Doar programele de pe acest computer care au tokenul ajung la el.
 Clear	Golire
 Clear the search	Șterge căutarea
@@ -700,6 +707,7 @@ Comparison scheme {}	Schema de comparare {}
 Compartments: {}	Compartimente: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Identificator complet: {}\nAspectele care lipsesc aici se preiau de la pagină (=funcție +loc de montare) sau de la caseta de structură în care se află simbolul.
 Completed planning data ({})	Date de planificare finalizate ({})
+Component	Componentă individuală
 Concrete base	Bază din beton
 Condition (OPTION=value & …)	Condiție (OPTION=valoare & …)
 Conductive frame	Cadru conductor
@@ -1402,6 +1410,7 @@ German zones (DIN 18015-3)	Zone germane (DIN 18015-3)
 Getting started	Primii pași
 Give new ID	Dă ID nou
 Give these pages the next free numbers	Dă acestor pagini următoarele numere libere
+Gives all imported parts a class and, by the import scheme, its product group	Dă tuturor articolelor importate o clasă și, după schema de import, grupa lor de produse
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Atribuie dispozitivelor ale căror litere nu corespund codul clasei lor (tuturor funcțiilor lor); un identificator deja folosit primește următorul număr
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Dă dosarului de proiect un ID de proiect nou, de ex. unui dosar copiat manual care urmează să fie un proiect separat
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Atribuie ferestrelor încăperii alese o jaluzea uzuală, le coboară sau le ridică jaluzelele ori le elimină; lumina naturală la un moment dat se calculează cu ele
@@ -1451,6 +1460,7 @@ Harness {} has blanks around its tag: remove them	Cablajul {} are spații în ju
 Head (CPU / coupler)	Cap (CPU / cuplor)
 Header	Antet
 Header row	Rând de antet
+Heading in the file	Titlu în fișier
 Headings	Titluri
 Heat map	Hartă termică
 Heated to {} % of what trips it	Încălzit la {} % din pragul de declanșare
@@ -1531,6 +1541,7 @@ Identifiers	Identificatori
 Identifiers in use that are not defined are reported by the check.	Identificatorii utilizați care nu sunt definiți sunt raportați de verificare.
 Identifiers of the structure management	Identificatori ai gestionării structurii
 Identifying letters	Litere de identificare
+Identifying letters separated by blanks, e.g. X M	Litere de identificare separate prin spații, de ex. X M
 Illuminance outside	Iluminare exterioară
 Image drawn when the part has no picture	Imagine desenată când articolul nu are imagine
 Image…	Imagine…
@@ -2318,6 +2329,7 @@ Only designations with ?	Doar denumirile cu ?
 Only devices on the current page	Numai dispozitivele de pe pagina curentă
 Only frames no page uses can be deleted	Pot fi șterse doar chenarele pe care nu le folosește nicio pagină
 Only in the project	Numai în proiect
+Only informs	Doar informativ
 Only messages of the current page	Numai mesajele paginii curente
 Only of the same function category	Doar din aceeași categorie de funcții
 Only on pages of these types (none ticked: on all)	Doar pe paginile acestor tipuri (niciunul bifat: pe toate)
@@ -2343,6 +2355,7 @@ Open arrow	Săgeată deschisă
 Open as copy	Deschide ca o copie
 Open as project	Deschidere ca proiect
 Open cable ducts	Deschide canalele de cabluri
+Open classes…	Deschidere clase…
 Open demo project	Deschidere proiect demonstrativ
 Open door	Deschidere ușă
 Open in a new page tab	Deschidere într-o filă de pagină nouă
@@ -2762,7 +2775,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Șinele, canalele și
 Raised	Ridicată
 Rated current of the supply	Curentul nominal al alimentării
 Read a file of the other system (CSV or JSON) and review the changes	Citiți un fișier al celuilalt sistem (CSV sau JSON) și examinați modificările
+Read with the import scheme {}	Citit cu schema de import {}
 Readdress card	Readresare card
+Reading the classes	Se citesc clasele
 Reading the folder…	Se citește folderul…
 Reading the parts file	Se citește fișierul de piese
 Reading the project folder	Se citește dosarul proiectului
@@ -3354,6 +3369,7 @@ Sort pages by designation	Sortează paginile după denumire
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sortează o dată identificatorii fiecărui nivel; apoi pot fi mutați din nou manual
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sortează paginile în cadrul secțiunilor lor după denumire: nivelurile arborelui paginilor și ordinea tipurilor de document (gestionarea structurii)
 Source and target	Sursă și destinație
+Source and target of cables	Sursa și destinația cablurilor
 Source and target of connections	Sursa și destinația conexiunilor
 Source language	Limbă sursă
 Source or target	Sursă sau destinație
@@ -3575,6 +3591,7 @@ The check warns about cable ducts filled above this level	Verificarea avertizeaz
 The checkpoints changed meanwhile	Punctele de control s-au schimbat între timp
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Verificările respectă distanțele dintre clase și permit suprapunerea claselor conform setărilor din Verificări de amplasare
 The column holds device tags	Coloana conține identificatori de dispozitiv
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	Coloanele afișate și scrise într-un fișier, ordinea lor și limba fișierului; un fișier se recitește cu schema cu care a fost scris
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Comenzile tuturor pluginurilor, pe pluginuri, cu căutare; steaua fixează o comandă în fila Pluginuri
 The comment or markup is no longer in the project	Comentariul sau marcajul nu mai este în proiect
 The comparison scheme {} is not there any more	Schema de comparare {} nu mai există
@@ -3615,6 +3632,10 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Dulapul sau camera afișate (numele) și vederea: o față, planul sau 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Carcasa stă cu partea stângă lipită de partea dreaptă a celei alese; conductoarele trec între ele prin treceri de cabluri
 The enclosures bayed with this one beside it, as they stand in the line-up	Carcasele alăturate acesteia lângă ea, așa cum stau în rând
+The end at a terminal or plug	Capătul de la o bornă sau un conector
+The end whose device has these letters	Capătul al cărui aparat are aceste litere
+The end whose device tag comes first	Capătul al cărui identificator de aparat este primul
+The end whose structure identifiers come first	Capătul ai cărui identificatori de structură sunt primii
 The endpoint cannot start: {}	Punctul final nu poate porni: {}
 The export profile {} belongs to another export: choose another name	Profilul de export {} aparține altui export: alegeți alt nume
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Fața dulapului cu care tabla este paralelă: poziția și distanța ei se măsoară pe această față și de la ea
@@ -3622,6 +3643,7 @@ The file could not be imported as parts.	Fișierul nu a putut fi importat ca art
 The file has settings this version does not know, they are left out: {}	Fișierul are setări pe care această versiune nu le cunoaște; sunt omise: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Fișierul nu are niciunul dintre formatele din care se citesc articole: CSV, JSON, BMEcat, EPLAN XML, EDZ sau pachetul ZIP al unui configurator de carcase.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Prima funcție principală și casetă de dispozitiv, nu o listă a tuturor; contactele auxiliare ale unei funcții principale sunt listate mereu
+The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	Decide prima regulă care deosebește cele două capete; fără ea, sursa primei conexiuni a cablului este cea a cablului. Rapoartele de cabluri listează întâi sursa.
 The folder holds no project folder (.oecproj file).	Dosarul nu conține niciun dosar de proiect (fișier .oecproj).
 The folder holds several project folders: choose the folder of one of them.	Dosarul conține mai multe dosare de proiect: alegeți dosarul unuia dintre ele.
 The form comes from the standard {}: make a new scheme of it to change it	Formularul provine din standardul {}: creați din el o schemă nouă pentru a-l modifica
@@ -3707,6 +3729,7 @@ The operation journal of the project cannot be written, and the files of the pro
 The order of the terminals on the strip changes	Ordinea bornelor pe șir se schimbă
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Standardele ordonate în care sunt căutate elementele de bibliotecă ale proiectului, listele tipurilor individuale și fiecare element cu standardul și fixarea lui
 The other paste commands go before this setting.	Celelalte comenzi de lipire au prioritate față de această setare.
+The other way round than the rules for cables say; the reports of the cable follow	Invers față de ce spun regulile pentru cabluri; rapoartele cablului urmează
 The page belongs to a switched-off option – read only	Pagina aparține unei opțiuni dezactivate – doar citire
 The page has changed	Pagina s-a schimbat
 The page keeps this grid size; the other pages use yours	Pagina păstrează această dimensiune a grilei; celelalte pagini o folosesc pe a dumneavoastră
@@ -3754,6 +3777,7 @@ The point's coordinates in the coordinate reference system	Coordonatele punctulu
 The post; its accessories are the table beams, rails and clamps	Stâlpul; accesoriile lui sunt grinzile mesei, șinele și clemele
 The pre-planning plugin is switched off	Pluginul de preplanificare este dezactivat
 The profile is not there any more	Profilul nu mai există
+The program brings no classes: open a file with those of your classification system.	Programul nu aduce clase: deschideți un fișier cu cele ale sistemului dumneavoastră de clasificare.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Programul care are proiectul deschis nu a admis încă acest computer: modificările dvs. sunt doar în această fereastră și nu au fost trimise. Țineți-o deschisă până când acest computer este admis sau păstrați modificările în alt loc cu Salvare ca.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programul pe care PLC-ul îl rulează în simulare (Text structurat) și intrările, ieșirile și variabilele lui, de urmărit și de setat manual
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Proiectul nu mai poate fi păstrat în sistemul de fișiere al browserului; de acum este păstrat în baza de date a browserului.
@@ -3807,6 +3831,7 @@ The rooms of the level side by side; click the level again for all of the plant	
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Încăperile cu iluminarea și uniformitatea cerute și atinse; un clic afișează încăperea
 The same position number: {}	Același număr de poziție: {}
 The scheme has this rule already	Schema are deja această regulă
+The scheme needs a column	Schema are nevoie de o coloană
 The second fault is checked at the line-to-earth voltage	Al doilea defect este verificat la tensiunea fază-pământ
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Dispozitivul selectat este evidențiat pe toate paginile: o bobină cu toate contactele sale, celelalte funcții ale dispozitivului
 The selected devices side by side on the selected rail, from its left end	Dispozitivele selectate unul lângă altul pe șina selectată, de la capătul ei stâng
@@ -4536,6 +4561,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, eliminat
 {} modules	{} module
 {} modules, {} kWp	{} module, {} kWp
+{} more: search for a code or a name	Încă {}: căutați un cod sau un nume
 {} moved	{} mutat
 {} names were taken there and were given new ones.	{} nume erau deja folosite acolo și au primit altele noi.
 {} new texts in the dictionary	{} texte noi în dicționar

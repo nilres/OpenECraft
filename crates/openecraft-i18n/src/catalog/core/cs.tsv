@@ -40,6 +40,7 @@ A device or a cable has a tag with a question mark, or a device has no tag: it w
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Přístroj nebo příslušenství je přišroubováno na plech, ale jeho artikl neuvádí upevňovací otvory, nebo je přístroj ve dveřích a jeho artikl neuvádí výřez. Vrtací obrazec a programy strojů pak předpokládají dva otvory v protilehlých rozích nebo výřez podle jeho obrysu (Ø 22.5 mm u ovládacích a signalizačních přístrojů), což nemusí odpovídat. Oprava: zadejte upevňovací otvory nebo výřez artiklu podle výkresu výrobce, nebo u položky vypněte Obrábění a udělejte je ručně.
 A device tag must not be empty	Označení zařízení nesmí být prázdné
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Tkanina propouští 0 až 1 světla a její otvory jsou nanejvýš tak velké
+A feature cannot go to the property {}	Znak nemůže jít do vlastnosti {}
 A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Funkce přebírá své označení od souseda ve směru hledání, ale žádný tam neleží, nebo má soused nyní jiné označení. Funkce si ponechá dosavadní označení. Náprava: přesuňte ji vedle jejího přístroje, použijte v jejích vlastnostech převzetí označení, nebo označení zadejte, aby bylo její vlastní.
 A harness goes with the source harness, an enclosure with the source panel	Kabelový svazek patří ke zdroji harness, skříň ke zdroji panel
 A harness or a cable accessory shows a tag other than the name of its device	Kabelový svazek nebo příslušenství kabelu zobrazuje jiné označení než název svého přístroje
@@ -399,6 +400,8 @@ Colour of selected objects	Barva vybraných objektů
 Column Segment is missing	Chybí sloupec Segment
 Column of the main function	Sloupec hlavní funkce
 Column {} cannot be changed	Sloupec {} nelze změnit
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Sloupce v pořadí, oddělené ;, podle názvu nebo klíče vlastnosti, každý s vlastním nadpisem za = (výchozí: všechny sloupce)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Sloupce pouze pro informaci, oddělené ;: jejich změna v souboru se nepoužije
 Commercial kitchen	Profesionální kuchyně
 Commissioning date	Datum uvedení do provozu
 Communication	Komunikace
@@ -1437,6 +1440,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Střední vodiče mu
 New own item of the visual inspection	Nový vlastní bod prohlídky
 No blind is \"{}\": {}	Žádné stínění není \"{}\": {}
 No client number is left for this working copy	Pro tuto pracovní kopii nezbývá žádné číslo klienta
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Žádný sloupec souboru nepatří k tabulce: soubor zapsaný se schématem načtěte s tímto schématem
 No connection between {} and {}	Žádné spojení mezi {} a {}
 No devices to add to the single-line diagram	Žádné přístroje k přidání do jednopólového schématu
 No document embedded - choose a file in the page properties	Není vložen žádný dokument - vyberte soubor ve vlastnostech stránky
@@ -2095,6 +2099,8 @@ Rule check {}	Kontrola pravidla {}
 Rule checks	Kontroly pravidel
 Rule set verification	Ověření podle sad pravidel
 Rule sets	Sady pravidel
+Rule {} of the features needs a feature and a property	Pravidlo {} znaků potřebuje znak a vlastnost
+Rule {} of the product groups needs a class and a product group	Pravidlo {} skupin produktů potřebuje třídu a skupinu produktů
 Rule {}: no macro {}	Pravidlo {}: žádné makro {}
 Rule {}: the macro {} does not hold a whole page	Pravidlo {}: makro {} neobsahuje celou stránku
 Rule {}: {}	Pravidlo {}: {}
@@ -2353,7 +2359,6 @@ Supplementary field of the page's document kind (structure management)	Doplňkov
 Supplementary field of the page's function (structure management)	Doplňkové pole funkce stránky (správa struktury)
 Supplementary field of the page's location (structure management)	Doplňkové pole umístění stránky (správa struktury)
 Supplementary fields	Doplňková pole
-Suppliers	Dodavatelé
 Supply and metering	Napájení a měření
 Supply network	Typ sítě
 Supply voltage	Napájecí napětí
@@ -2398,6 +2403,8 @@ Symbols {} and {} have the same item number {}	Symboly {} a {} mají stejné č�
 Syntax error in the formula at {}	Chyba syntaxe ve vzorci na místě {}
 T fitting	Šroubení T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-kus na straně {} neodpovídá svým vodičům: potřebuje jeden vodič ve svém směru, dva napříč a žádný připojovací bod v místě
+Table to edit in a spreadsheet (CSV), columns by a scheme	Tabulka k úpravě v tabulkovém procesoru (CSV), sloupce podle schématu
+Table to edit in a spreadsheet (Excel), columns by a scheme	Tabulka k úpravě v tabulkovém procesoru (Excel), sloupce podle schématu
 Tabloid landscape	Tabloid na šířku
 Tachometer	Otáčkoměr
 Tags still to be numbered	Označení, která je ještě třeba očíslovat
@@ -2409,7 +2416,6 @@ Task area {}	Oblast zrakového úkolu {}
 Task areas	Oblasti zrakového úkolu
 Task areas that do not reach their values: {}	Oblasti zrakového úkolu, které nedosahují svých hodnot: {}
 Technical characteristics	Technické charakteristiky
-Temperature	Teplota
 Temperature controller	Regulátor teploty
 Temperature range	Teplotní rozsah
 Temperature sensor	Snímač teploty
@@ -2603,7 +2609,9 @@ The part is {} terminals, the area has {}	Artikl je na {} svorek, oblast jich m�
 The part numbers {} differ only in case	Čísla artiklů {} se liší jen velikostí písmen
 The part {} belongs in {}	Artikl {} patří do {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artikly dávají označení {} vícekrát, nebo ho už má svorka, která se nečísluje; označte řádky, které se mají číslovat
+The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma importu artiklů {} pochází ze standardu {}: chcete-li změnit vlastní schéma projektu, odeberte je ze standardu nebo vyjměte standard ze seznamu
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Heslo PDF má nejvýše 127 písmen, číslic a znaků anglické klávesnice
+The pattern has an unknown placeholder {}	Vzor má neznámý zástupný symbol {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schéma kreslí stínění na jiných koncích, než uvádí kabel; seznam spojení se řídí schématem. Náprava: umístěte symbol stínění kabelu na každý konec, kde je stínění připojeno, nebo změňte konce stínění kabelu.
 The plot boundary crosses itself	Hranice pozemku protíná sama sebe
 The plot boundary encloses no area	Hranice pozemku neohraničuje žádnou plochu
@@ -2665,6 +2673,8 @@ The row has no quantity	Řádek nemá množství
 The row is for the part {}, the project has {} there	Řádek je pro artikl {}, projekt tam má {}
 The rows of the part have different position numbers: {}	Řádky artiklu mají různá čísla pozic: {}
 The scale must be greater than 0	Měřítko musí být větší než 0
+The scheme has the column {} twice	Schéma má sloupec {} dvakrát
+The scheme has too many rules or a text that is too long	Schéma má příliš mnoho pravidel nebo příliš dlouhý text
 The scheme {} holds no settings of wires or devices, only a filter	Schéma {} neobsahuje nastavení vodičů ani přístrojů, jen filtr
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sekce [mill_lift] musí nástroj zvednout na řádku před {x} a {y} a spustit na řádku za nimi
 The section [{}] needs the placeholders {}	Sekce [{}] potřebuje zástupné symboly {}
@@ -2817,6 +2827,7 @@ Twin ferrule with (from)	Dvojitá dutinka s (od)
 Twin ferrule with (to)	Dvojitá dutinka s (do)
 Twin ferrule {} mm² {}	Dvojitá dutinka {} mm² {}
 Twin ferrules	Dvojité dutinky
+Two columns of the scheme have the heading {}	Dva sloupce schématu mají nadpis {}
 Two connection points are named {}.	Dva přípojné body se jmenují {}.
 Two connection symbols on page {} lie on the same point	Dva symboly spojení na straně {} leží v tomtéž bodě
 Two devices of this run would get the tag {}	Dva přístroje tohoto číslování by dostaly označení {}
@@ -3016,6 +3027,7 @@ coding key	kódovací klíč
 contains	obsahuje
 cooling unit {} W	chladicí jednotka {} W
 cut from {} to {} poles	zkráceno z {} na {} pólů
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (výchozí), connections, terminals, cables, plugs, plc, pages, parts, inspection nebo inspection_data
 direct (no ducts)	přímo (bez kanálů)
 disturbing	rušivé
 does not contain	neobsahuje
@@ -3356,6 +3368,7 @@ yellow	žlutá
 {}: category {} needs measures against common cause failure	{}: kategorie {} vyžaduje opatření proti poruchám se společnou příčinou
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: znaky tohoto názvu, které by mohly ukončit komentář nebo řádek, jsou v programu zapsány jako _
 {}: column {} holds a formula without a value: {}	{}: sloupec {} obsahuje vzorec bez hodnoty: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: sloupec {} je překlad: změňte jej ve slovníku projektu
 {}: compression method not supported	{}: metoda komprese není podporována
 {}: conductors of different cross-sections are entered as a list of cores	{}: vodiče různých průřezů se zadávají jako seznam žil
 {}: connection point {} of terminal {} is drawn {} times	{}: přípojný bod {} svorky {} je nakreslen {}krát
