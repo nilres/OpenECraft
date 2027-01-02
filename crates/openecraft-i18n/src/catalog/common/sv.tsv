@@ -519,6 +519,7 @@ No circuit {}	Ingen krets {}
 No circuits found	Inga kretsar hittades
 No connection point {}	Ingen anslutningspunkt {}
 No connection {}	Ingen förbindelse {}
+No copper bar {}	Ingen kopparskena {}
 No core {} on cable {}	Ingen ledare {} i kabeln {}
 No device {}	Ingen apparat {}
 No enclosure in the panel layout yet.	Det finns ännu ingen kapsling i skåplayouten.
@@ -1094,6 +1095,7 @@ Window	Fönster
 Wire	Ledning
 Wire colour code {} is used {} times (wires, potentials, wire default)	Ledarfärgskoden {} används {} gånger (ledare, potentialer, standard)
 Wire colours	Ledarfärger
+Wire list	Ledningslista
 Wire number	Ledningsnummer
 Wire numbering	Ledningsnumrering
 Wired	Inkopplad
@@ -1159,6 +1161,7 @@ yes	ja
 {} parts	{} artiklar
 {} projects	{} projekt
 {} users	{} användare
+{} wires have no length yet: they are not in the list of new wires	{} ledningar har ingen längd än: de är inte med i listan över nya ledningar
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, tillsammans med ledaren till {}
 {}: {}	{}: {}

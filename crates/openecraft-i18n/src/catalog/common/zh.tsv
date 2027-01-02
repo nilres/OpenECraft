@@ -510,6 +510,7 @@ No circuit {}	没有回路 {}
 No circuits found	未找到回路
 No connection point {}	没有连接点 {}
 No connection {}	没有连接 {}
+No copper bar {}	铜排 {} 不存在
 No core {} on cable {}	电缆 {1} 上不存在芯线 {0}
 No device {}	没有设备 {}
 No enclosure in the panel layout yet.	面板布局中还没有机柜。
@@ -1078,6 +1079,7 @@ Window	窗
 Wire	导线
 Wire colour code {} is used {} times (wires, potentials, wire default)	导线颜色代码 {} 被使用 {} 次（导线、电位、默认值）
 Wire colours	导线颜色
+Wire list	导线列表
 Wire number	线号
 Wire numbering	导线编号
 Wired	已接线
@@ -1138,6 +1140,7 @@ yes	是
 {} parts	{} 个部件
 {} projects	{} 个项目
 {} users	{} 个用户
+{} wires have no length yet: they are not in the list of new wires	{} 根导线还没有长度：不在新导线列表中
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}，与通往 {} 的导线共用
 {}: {}	{}：{}
