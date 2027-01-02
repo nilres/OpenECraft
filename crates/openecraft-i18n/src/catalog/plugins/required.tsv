@@ -1936,6 +1936,7 @@ Name of the view definition	Name der Ansichtsdefinition	Nom de la définition de
 Name of the work area	Name des Arbeitsbereichs	Nom de la zone de travail	Nombre del área de trabajo
 Name of the working section	Name des Arbeitsabschnitts	Nom de la section de travail	Nombre de la sección de trabajo
 Name of the zone to change or add, e.g. ZW-m	Name der zu ändernden oder neuen Zone, z. B. ZW-m	Nom de la zone à modifier ou à ajouter, p. ex. ZW-m	Nombre de la zona que cambiar o añadir, p. ej. ZW-m
+Name of their numbering scheme, for pastes with new tags; empty: the next free numbers	Name ihres Nummerierungsschemas, für das Einfügen mit neuen Kennzeichen; leer: die nächsten freien Nummern	Nom de leur schéma de numérotation, pour les collages avec de nouveaux repères ; vide : les prochains numéros libres	Nombre de su esquema de numeración, para pegar con identificadores nuevos; vacío: los siguientes números libres
 Name or ID of the bundle	Name oder ID des Pakets	Nom ou ID de l'ensemble	Nombre o ID del conjunto
 Name or ID of the check scheme	Name oder ID des Prüfschemas	Nom ou ID du schéma de vérification	Nombre o ID del esquema de comprobación
 Name or ID of the scheme	Name oder ID des Schemas	Nom ou ID du schéma	Nombre o ID del esquema
