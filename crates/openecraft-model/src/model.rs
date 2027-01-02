@@ -852,6 +852,8 @@ pub enum ReportKind {
     TerminalLineup,
     TerminalStripOverview,
     TerminalConnections,
+    /// The terminal diagram with a row for each pair of an external and an internal connection point.
+    TerminalPoints,
     PlugDiagram,
     PinConnections,
     ConnectionList,
@@ -919,6 +921,15 @@ pub enum ReportKind {
     AssemblyRatings,
     /// The KNX devices with their individual addresses, lines and bus current.
     KnxDevices,
+    /// Every part where it is used, not summed (the bill of materials sums them).
+    DevicePartsList,
+    PlugOverview,
+    PartCompanies,
+    SymbolOverview,
+    /// Title blocks, report forms and report definitions with the pages that use them.
+    FormsOverview,
+    FrameOverview,
+    OptionsOverview,
     ConnectionTracking,
     /// The assemblies the project uses with their components.
     AssemblyOverview,
@@ -931,17 +942,21 @@ pub enum ReportKind {
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 63] = [
+    pub const ALL: [ReportKind; 71] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
         ReportKind::BillOfMaterials,
+        ReportKind::DevicePartsList,
+        ReportKind::PartCompanies,
         ReportKind::TerminalDiagram,
         ReportKind::TerminalLineup,
         ReportKind::TerminalStripOverview,
         ReportKind::TerminalConnections,
+        ReportKind::TerminalPoints,
         ReportKind::PlugDiagram,
         ReportKind::PinConnections,
+        ReportKind::PlugOverview,
         ReportKind::ConnectionList,
         ReportKind::DeviceConnections,
         ReportKind::PlcAssignment,
@@ -990,6 +1005,10 @@ impl ReportKind {
         ReportKind::BoardOverview,
         ReportKind::AssemblyRatings,
         ReportKind::KnxDevices,
+        ReportKind::SymbolOverview,
+        ReportKind::FormsOverview,
+        ReportKind::FrameOverview,
+        ReportKind::OptionsOverview,
         ReportKind::ConnectionTracking,
         ReportKind::AssemblyOverview,
         ReportKind::PlcCardOverview,
@@ -1007,6 +1026,7 @@ impl ReportKind {
             ReportKind::TerminalLineup => tr_const!("Terminal line-up"),
             ReportKind::TerminalStripOverview => tr_const!("Terminal strip overview"),
             ReportKind::TerminalConnections => tr_const!("Terminal connection diagram"),
+            ReportKind::TerminalPoints => tr_const!("Terminal diagram by connection point"),
             ReportKind::PlugDiagram => tr_const!("Plug diagram"),
             ReportKind::PinConnections => tr_const!("Pin connection diagram"),
             ReportKind::DeviceConnections => tr_const!("Device connection diagram"),
@@ -1058,6 +1078,13 @@ impl ReportKind {
             ReportKind::CopperBars => tr_const!("Copper bars"),
             ReportKind::AssemblyRatings => tr_const!("Assembly ratings (IEC 61439)"),
             ReportKind::KnxDevices => tr_const!("KNX devices (individual addresses, bus current)"),
+            ReportKind::DevicePartsList => tr_const!("Parts list (per device)"),
+            ReportKind::PlugOverview => tr_const!("Plug overview"),
+            ReportKind::PartCompanies => tr_const!("Manufacturers and suppliers"),
+            ReportKind::SymbolOverview => tr_const!("Symbol overview"),
+            ReportKind::FormsOverview => tr_const!("Forms documentation"),
+            ReportKind::FrameOverview => tr_const!("Plot frame documentation"),
+            ReportKind::OptionsOverview => tr_const!("Project options overview"),
             ReportKind::ConnectionTracking => tr_const!("Connection tracking"),
             ReportKind::AssemblyOverview => tr_const!("Assembly overview"),
             ReportKind::PlcCardOverview => tr_const!("PLC card overview"),
@@ -1081,6 +1108,7 @@ impl ReportKind {
             ReportKind::TerminalLineup => "terminal_lineup",
             ReportKind::TerminalStripOverview => "terminal_strip_overview",
             ReportKind::TerminalConnections => "terminal_connections",
+            ReportKind::TerminalPoints => "terminal_points",
             ReportKind::PlugDiagram => "plug_diagram",
             ReportKind::PinConnections => "pin_connections",
             ReportKind::ConnectionList => "connection_list",
@@ -1132,6 +1160,13 @@ impl ReportKind {
             ReportKind::CopperBars => "copper_bars",
             ReportKind::AssemblyRatings => "assembly_ratings",
             ReportKind::KnxDevices => "knx_devices",
+            ReportKind::DevicePartsList => "device_parts_list",
+            ReportKind::PlugOverview => "plug_overview",
+            ReportKind::PartCompanies => "part_companies",
+            ReportKind::SymbolOverview => "symbol_overview",
+            ReportKind::FormsOverview => "forms_overview",
+            ReportKind::FrameOverview => "frame_overview",
+            ReportKind::OptionsOverview => "options_overview",
             ReportKind::ConnectionTracking => "connection_tracking",
             ReportKind::AssemblyOverview => "assembly_overview",
             ReportKind::PlcCardOverview => "plc_card_overview",
@@ -3436,6 +3471,10 @@ pub struct Cable {
     /// `shielded` and `shield_ends` of older files were (`Cable::migrate_shield`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub shields: Vec<line::Shield>,
+    /// Made by the automatic cable generation, whose next run may replace it; off for a cable
+    /// made or taken over by hand.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub generated: bool,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
@@ -4126,6 +4165,9 @@ pub struct WireSettings {
     /// sources) decides: the drawing overrides it (`netlist::ends`).
     #[serde(skip_serializing_if = "is_zero")]
     pub source_by: SourceBy,
+    /// The part whose cores the wires crossed by a definition line drawn by hand get (empty: numbered cores).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub standard_cable: String,
     /// How nets without drawn targets are wired when the software works out their order: the first rule for a net counts.
     #[serde(skip_serializing_if = "wiring_rules::WiringRules::is_empty")]
     pub wiring_rules: wiring_rules::WiringRules,
@@ -5160,6 +5202,9 @@ pub struct CableDef {
     /// type and cores with cross-section ([`CableDef::shown_keys`]).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub shown: Option<Vec<String>>,
+    /// Drawn by the automatic cable generation, whose next run may replace it.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub generated: bool,
 }
 
 device_ref::ref_pairs!(CableDef, |w| [device_ref::pair::cable(w.cable_ref, &w.cable), 0], |w, [id, _]| if id != 0 {
