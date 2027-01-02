@@ -23,7 +23,7 @@ pub fn row(prj: &Project, enc: usize, tags: &[String], at: P, face: Face, opt: P
     let (Some(e), Some(tag)) = (prj.layout.enclosures.get(enc), tags.first()) else { return Row { left: tags.to_vec(), ..Default::default() } };
     let mut first = device_preview(prj, e, tag, at, face);
     move_by(e, &prj.parts, &mut first, opt.offset);
-    if let Some(items) = Some(&first).filter(|_| opt.centred).and_then(|first| in_the_middle(prj, e, tags, first, opt)) {
+    if let Some(items) = opt.centred.then_some(&first).and_then(|first| in_the_middle(prj, e, tags, first, opt)) {
         return Row { items, left: Vec::new() };
     }
     let mut moving = tags.len();
