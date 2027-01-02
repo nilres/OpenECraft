@@ -408,7 +408,7 @@ impl App {
             }
             T::Tables => {
                 let sections = self.sections();
-                let out = super::tables_ui::tables_pane(&mut self.session, &mut self.tables_ui, &sections, ui);
+                let out = super::tables_ui::tables_pane(&mut self.session, &self.plugins, &mut self.tables_ui, &sections, ui);
                 let ctx = ui.ctx().clone();
                 if let Some((name, csv)) = out.csv {
                     self.export(&ctx, name, ("CSV", "csv"), csv);
@@ -438,6 +438,14 @@ impl App {
                     self.show_pane(pane);
                 }
             }
+            T::PagePreview => {
+                let stamp = self.page_stamp();
+                match openecraft_panes::app::page_preview_ui::page_preview_pane(&self.session, &mut self.page_preview, &mut self.page_marks, stamp, ui) {
+                    navigator::PageAction::Goto(i) => self.goto_page(i, 0),
+                    navigator::PageAction::Properties(i) => self.page_props = Some(i),
+                    _ => {}
+                }
+            }
             T::PageProperties => {
                 let (folder, editable) = (self.ref_folder(), self.page_editable());
                 let read_only = self.page_read_only(self.session.page);
@@ -458,9 +466,16 @@ impl App {
             }
             T::Potentials => {
                 let sections = self.sections();
-                if super::potentials_ui::potentials_pane(&mut self.session, &sections, ui) {
+                let asked = super::potentials_ui::potentials_pane(&mut self.session, &sections, ui);
+                if asked.overview {
                     self.report_kind = ReportKind::PotentialList.into();
                     self.show_reports = true;
+                }
+                if let Some((page, id)) = asked.jump {
+                    self.goto(page, id);
+                }
+                if let Some(wire) = asked.track {
+                    self.follow_wire(&ui.ctx().clone(), Some(wire), openecraft_core::potentials::Extent::Potential);
                 }
             }
             T::ConnectionClasses => {
@@ -474,6 +489,9 @@ impl App {
                 let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
                 let sections = self.sections();
                 let out = super::engineering::strips_pane(&mut self.session, &self.plugins, &mut self.eng, can_add, &sections, ui);
+                if let Some(optimize) = &mut self.eng.optimize {
+                    optimize.project.get_or_insert(self.current);
+                }
                 let ctx = ui.ctx().clone();
                 for e in out.errors {
                     self.notify_error(&ctx, e);
@@ -484,12 +502,15 @@ impl App {
                 if out.new_strip {
                     self.run(&ctx, Cmd::NewTerminalStrip);
                 }
+                if let Some((strip, id)) = out.area_part {
+                    self.parts_ui.select_for_area(&strip, id);
+                }
                 if let Some((page, id)) = out.jump {
                     self.goto(page, id);
                 }
             }
             T::MonitoredParts => {
-                let out = openecraft_panes::app::monitored_ui::monitored_pane(&mut self.session, &self.plugins, &mut self.monitored_ui, ui);
+                let out = openecraft_panes::app::monitored_ui::monitored_pane(&mut self.session, &self.plugins, &self.parts_db, &mut self.monitored_ui, ui);
                 let ctx = ui.ctx().clone();
                 if let Some(e) = out.error {
                     self.notify_error(&ctx, e);
@@ -511,7 +532,7 @@ impl App {
                     self.report_kind = ReportKind::PlugDiagram.into();
                     self.show_reports = true;
                 }
-                self.places_action(openecraft_panes::app::plc_pane::PlacesOut { jump: out.jump, place: out.place });
+                self.places_action(&ui.ctx().clone(), openecraft_panes::app::plc_pane::PlacesOut { jump: out.jump, place: out.place, place_all: Vec::new(), delete: None });
                 if let Some(e) = out.error {
                     self.notify_error(ui.ctx(), e);
                 }
@@ -578,6 +599,8 @@ impl App {
                 }
             }
             T::Machining => {
+                self.machining_ui.selection = (self.session.page, self.editor.selection.clone());
+                self.machining_ui.items = self.panel_ui.selection.clone();
                 let out = super::machining_ui::machining_pane(&mut self.session, &self.plugins, &mut self.machining_ui, self.panel_ui.enclosure, ui);
                 self.machining_asked(ui.ctx(), out);
             }
@@ -958,6 +981,7 @@ impl App {
                 }
             }
             T::Parts => {
+                self.parts_ui.follow_project(self.current);
                 self.parts_ui.kept = self.limits().find_map(|l| l.parts().map(String::from));
                 let (actions, refused) = super::windows::parts_pane(&mut self.session, &mut self.view_copy, &mut self.parts_ui, &mut self.parts_db, self.closed, ui);
                 if let Some(e) = refused {
@@ -1128,6 +1152,11 @@ impl App {
                 // The next one with the symbol of this one, without asking again.
                 let built_in = self.built_in_poles.as_ref() == Some(&part);
                 self.arm_part_as(&ctx, &part, None, built_in);
+            } else if self.insert_center.all_functions {
+                let tag = self.session.prj.pages.get(page).and_then(|p| p.symbols.iter().find(|s| s.id == id)).map(|s| s.tag.clone());
+                if let Some(tag) = tag.filter(|t| !t.is_empty()) {
+                    self.place_open_functions(&tag);
+                }
             }
         } else if let Some(id) = out.placed {
             let linked = link_placed_channel(&mut self.session, &self.parts_db, page, id);
@@ -1135,6 +1164,9 @@ impl App {
         }
         if let Some(req) = out.place_function {
             self.place_function(&ctx, req);
+        }
+        if let Some(req) = out.place_stored {
+            self.place_stored(&ctx, req);
         }
         if let Some(c) = out.place_copies {
             self.multiple_copy(&ctx, c.items, c.count, (c.by.x, c.by.y));
@@ -1292,7 +1324,7 @@ impl App {
                 ui.separator();
             }
             if self.selected_tag().is_some() {
-                for c in [Cmd::RenameDevice, Cmd::PartSelection].into_iter().filter(|c| shown(*c)) {
+                for c in [Cmd::RenameDevice, Cmd::ExchangeDeviceTags, Cmd::FunctionTexts, Cmd::PartSelection].into_iter().filter(|c| shown(*c)) {
                     self.cmd_button(ui, c);
                 }
                 // A device placed in a cabinet or room: there in the layout or in 3D.
@@ -1303,7 +1335,7 @@ impl App {
                 ui.menu_button(tr("Go to"), |ui| self.cmd_menu(ui, Cmd::GoTo));
             }
             // The definition of the placed symbol, in the symbol editor; another symbol for it.
-            let symbol: Vec<Cmd> = [Cmd::EditSymbol, Cmd::CopySymbolToProject, Cmd::ReplaceSymbol, Cmd::PlaceInAnotherRepresentation].into_iter().filter(|c| self.cmd_enabled(*c)).collect();
+            let symbol: Vec<Cmd> = [Cmd::EditSymbol, Cmd::CopySymbolToProject, Cmd::ReplaceSymbol, Cmd::PlaceInAnotherRepresentation, Cmd::UnplaceFunction].into_iter().filter(|c| self.cmd_enabled(*c)).collect();
             for c in &symbol {
                 self.cmd_button(ui, *c);
             }
@@ -1337,7 +1369,7 @@ impl App {
                 });
                 icons::before_text(ui, &menu.response, Icon::ToFront, false);
             }
-            for c in [Cmd::SelectSameType, Cmd::MoveBy, Cmd::MultipleCopy, Cmd::AutoConnectSelection, Cmd::SaveSelectionAsMacro].into_iter().filter(|c| shown(*c)) {
+            for c in [Cmd::SelectSameType, Cmd::SelectSameTypeInFrame, Cmd::MoveBy, Cmd::MultipleCopy, Cmd::AutoConnectSelection, Cmd::SaveSelectionAsMacro].into_iter().filter(|c| shown(*c)) {
                 self.cmd_button(ui, c);
             }
             ui.separator();

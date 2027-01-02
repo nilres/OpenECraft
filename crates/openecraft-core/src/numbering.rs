@@ -240,6 +240,16 @@ fn mark_problems(plan: &mut [PlannedDevice], keep: &HashSet<String>, own: &BTree
     }
 }
 
+/// The devices and cables whose tags are still to be numbered, in natural order, each with the page and the id of its
+/// first symbol.
+pub fn open_tags(prj: &Project) -> Vec<(String, Option<(usize, u64)>)> {
+    let places: BTreeMap<&str, (usize, u64)> = prj.pages.iter().enumerate().rev().flat_map(|(i, pg)| pg.symbols.iter().rev().map(move |s| (s.tag.as_str(), (i, s.id)))).collect();
+    let mut tags: Vec<String> = prj.all_tags().into_iter().chain(prj.unplaced_tags().map(String::from)).chain(prj.cables.iter().map(|c| c.tag.clone())).filter(|t| crate::structure::is_open_tag(t)).collect();
+    tags.sort_by(|a, b| crate::model::natural_cmp(a, b));
+    tags.dedup();
+    tags.into_iter().map(|tag| (tag.clone(), places.get(tag.as_str()).copied())).collect()
+}
+
 /// Renumbers the devices (see [`device_plan`]); returns the renamed ones. Every new tag is
 /// marked as given automatically, but for those given by hand. A plan with a problem renames none.
 pub fn renumber_devices(prj: &mut Project, opts: &DeviceNumbering) -> Vec<(String, String)> {
@@ -301,7 +311,7 @@ pub fn plan_pages(prj: &Project, opts: &PageNumbering) -> Vec<(usize, String)> {
         if !opts.pages.is_empty() && !opts.pages.contains(&i) {
             continue;
         }
-        let s = structure::page_designation(pg);
+        let s = prj.page_designation(pg);
         let section = sections::of_page(prj, i);
         if (opts.per_structure && structure_before.as_ref().is_some_and(|b| *b != s)) || section_before.is_some_and(|b| b != section) {
             n = None;

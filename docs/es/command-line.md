@@ -220,7 +220,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `project.new_object_color` (escritos `#rrggbb`) pintan lo seleccionado, lo resaltado y
   la vista previa de lo que se coloca en el editor de páginas, el diseño del armario y la
   vista 3D en lugar de los colores del tema; `project.hide_axis_triad` oculta el triedro
-  de ejes de la vista 3D. Son ajustes de este equipo, como `project.recent_projects`:
+  de ejes de la vista 3D y con `project.junctions_as_dots` las herramientas de los símbolos
+  de conexión empiezan con el punto. Son ajustes de este equipo, como `project.recent_projects`:
   `set_setting_level --level user --key handle_size --value 12` guarda uno, y *Ajustes ›
   Entorno 2D y 3D* del editor escribe el mismo archivo.
 - **Rutas, árbol de categorías y copia de seguridad del usuario**:
@@ -944,7 +945,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   un número de pedido o de tipo ausente, un prefijo de fabricante que no es el código
   conocido y un número de artículo que no es ese prefijo, un punto y el número de pedido
   son avisos, para que los artículos propios puedan quedar incompletos. `--check` muestra
-  solo los hallazgos de una comprobación. Una licencia, un número de pedido o un número
+  solo los hallazgos de una comprobación, `--without` omite las comprobaciones nombradas,
+  separadas por comas. `--library true` indica que la carpeta o el archivo es una biblioteca
+  de artículos completa: entonces también son avisos los accesorios, componentes, sustitutos
+  y artículos base de variantes nombrados pero ausentes (`reference`), los números ERP y PDM
+  que comparten varios artículos (`system_number`) y los artículos descatalogados sin un
+  sustituto que aún se fabrique (`lifecycle`). Una licencia, un número de pedido o un número
   de tipo ausente solo es un error con `--shared true`, para artículos destinados a los
   artículos compartidos de OpenECraft.
 - `new_project --path` no sustituye un archivo existente salvo que se indique `overwrite`.

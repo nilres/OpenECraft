@@ -210,6 +210,100 @@ fn a_rename_changes_exactly_one_row_of_the_stored_structures() {
 }
 
 #[test]
+fn an_identifier_keeps_what_it_was_called_before_the_first_rename() {
+    let mut prj = project();
+    let start = prj.clone();
+    let former = |prj: &Project, id: &str| row(prj, F, id).former().to_string();
+    assert!(rows_of(&prj).iter().all(|r| r.get("original").is_none()), "nothing is written before a rename");
+    rename(&mut prj, F, "A1", "B1").unwrap();
+    assert_eq!((former(&prj, "B1").as_str(), former(&prj, "B1.P2").as_str()), ("A1", ""), "the level below only follows");
+    rename(&mut prj, F, "B1", "C1").unwrap();
+    rename(&mut prj, F, "C1.P3", "C1.Q3").unwrap();
+    assert_eq!((former(&prj, "C1").as_str(), former(&prj, "C1.Q3").as_str(), former(&prj, "C1.Q3.M").as_str()), ("A1", "C1.P3", ""));
+    let back = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(back.structures, prj.structures);
+    // A template is for other projects: it does not say what the identifiers were called here.
+    assert!(!prj.structures.to_json().contains("original"));
+    // Called as at the start: as if it was never renamed.
+    rename(&mut prj, F, "C1.Q3", "C1.P3").unwrap();
+    rename(&mut prj, F, "C1", "A1").unwrap();
+    assert_eq!(prj.structures, start.structures);
+}
+
+#[test]
+fn a_rename_that_cannot_give_the_original_back_is_no_operation() {
+    use openecraft_core::model::structure_levels::RenameError;
+    let mut prj = project();
+    // A1.P3 gets another name and, by the renames of the level above, its first text again.
+    rename(&mut prj, F, "A1.P3", "A1.Q3").unwrap();
+    rename(&mut prj, F, "A1", "B1").unwrap();
+    rename(&mut prj, F, "B1.Q3", "B1.P3").unwrap();
+    rename(&mut prj, F, "B1", "A1").unwrap();
+    let r = row(&prj, F, "A1.P3");
+    assert_eq!((r.original.as_str(), r.former()), ("A1.P3", ""));
+    assert_eq!(prj.clone().rename_level(r.id, "A1.P3", "A1.X"), Err(RenameError::Invalid));
+    rename(&mut prj, F, "A1.P3", "A1.X").unwrap();
+    assert_eq!(row(&prj, F, "A1.X").former(), "A1.P3");
+    // Any other rename is undone exactly by the rename back.
+    let before = prj.clone();
+    for (old, new) in [("A1.X", "A1.Y"), ("A1.X", "A1.P3"), ("A1", "K1")] {
+        let id = row(&prj, F, old).id;
+        prj.rename_level(id, old, new).unwrap();
+        prj.rename_level(id, new, old).unwrap();
+        assert!(prj == before, "{old} -> {new}");
+    }
+}
+
+#[test]
+fn the_supplementary_field_goes_with_the_definition() {
+    let mut prj = project();
+    let without = prj.clone();
+    assert!(rows_of(&prj).iter().all(|r| r.get("supplement").is_none()));
+    assert!(prj.structures.set_supplement(F, "A1", "Hall 1") && !prj.structures.set_supplement(F, "A1.P2", "x"), "only a defined one has it");
+    assert!(!prj.structures.same_content(&without.structures));
+    assert_eq!(Project::from_json(&prj.to_json()).unwrap().structures, prj.structures);
+    // A template passes it on.
+    let mut other = Structures::default();
+    other.merge(&Structures::from_json(&prj.structures.to_json()).unwrap());
+    assert_eq!(other.entry(F, "A1").unwrap().supplement, "Hall 1");
+    prj.structures.define(F, "A1", "Belt");
+    assert_eq!(row(&prj, F, "A1").supplement, "Hall 1", "another description leaves it");
+    prj.structures.remove(F, "A1");
+    assert_eq!(row(&prj, F, "A1").supplement, "");
+}
+
+#[test]
+fn a_program_that_knows_the_texts_only_keeps_the_original_designation_and_the_supplementary_field() {
+    let mut prj = project();
+    prj.structures.set_supplement(F, "A1", "Hall 1");
+    rename(&mut prj, F, "A1", "B1").unwrap();
+    let mut sent = Structures::from_json(&prj.structures.to_json()).unwrap();
+    sent.segments.iter_mut().for_each(|s| s.supplement.clear());
+    sent.carry_ids(&prj.structures);
+    let b1 = sent.segment(F, "B1").unwrap();
+    assert_eq!((b1.original.as_str(), b1.supplement.as_str()), ("A1", "Hall 1"));
+}
+
+#[test]
+fn the_supplementary_field_of_a_code_is_stored_passed_on_and_kept() {
+    let mut prj = project();
+    prj.structures.define_code("document", "EFS", "Circuit diagrams", None);
+    assert!(!prj.structures.to_json().contains("supplement"), "left out when it is empty");
+    prj.structures.code_mut("document", "EFS").unwrap().supplement = "All circuits".into();
+    assert_eq!(Project::from_json(&prj.to_json()).unwrap().structures, prj.structures);
+    let supplement = |s: &Structures| s.code("document", "EFS").unwrap().supplement.clone();
+    let mut sent = Structures::from_json(&prj.structures.to_json()).unwrap();
+    let mut other = Structures::default();
+    other.merge(&sent);
+    assert_eq!(supplement(&other), "All circuits", "a template passes it on");
+    sent.code_mut("document", "EFS").unwrap().supplement.clear();
+    sent.carry_ids(&prj.structures);
+    assert_eq!(supplement(&sent), "All circuits", "a program that does not know it keeps it");
+    prj.structures.define_code("document", "EFS", "Schematics", None);
+    assert_eq!(supplement(&prj.structures), "All circuits", "another description leaves it");
+}
+
+#[test]
 fn the_definitions_stay_sorted_after_a_rename_and_later_edits_move_no_stored_row() {
     let mut prj = project();
     rename(&mut prj, F, "A1", "Z9").unwrap();
@@ -243,9 +337,9 @@ fn a_structure_section_taken_from_another_project_gets_no_id_another_object_has(
     let mut to = project();
     let mut from = Project::default();
     // The id of a page of `to`, one of a symbol, and one at the counter of `to` are rows of the other project.
-    from.structures.segments.push(StructureSegment { id: to.pages[0].id, aspect: F, identifier: "X1".into(), description: "x".into(), defined: true, sort_key: String::new() });
-    from.structures.segments.push(StructureSegment { id: 5_000_000, aspect: F, identifier: "X2".into(), description: String::new(), defined: true, sort_key: String::new() });
-    from.structures.segments.push(StructureSegment { id: to.next_id, aspect: F, identifier: "X3".into(), description: String::new(), defined: true, sort_key: String::new() });
+    from.structures.segments.push(StructureSegment { description: "x".into(), defined: true, ..StructureSegment::new(to.pages[0].id, F, "X1") });
+    from.structures.segments.push(StructureSegment { defined: true, ..StructureSegment::new(5_000_000, F, "X2") });
+    from.structures.segments.push(StructureSegment { defined: true, ..StructureSegment::new(to.next_id, F, "X3") });
     compare::take(&mut to, &from, &Item::Section(Section::Structures));
     assert!(["X1", "X2", "X3"].iter().all(|x| to.structures.entry(F, x).is_some()));
     // Later ids are new ones, whatever the other project had.
@@ -348,7 +442,7 @@ fn random_identifiers_are_written_and_read_back_equal() {
             let identifier = random_identifier(&mut rng, aspect);
             // Ids for some rows only: the others are written with the whole text.
             let id = if rng.next(3) == 0 { 0 } else { 1000 + (round * 10 + i) as u64 };
-            s.segments.push(StructureSegment { id, aspect, identifier, description: ["", "d"][rng.next(2)].into(), defined: rng.next(2) == 0, sort_key: String::new() });
+            s.segments.push(StructureSegment { description: ["", "d"][rng.next(2)].into(), defined: rng.next(2) == 0, ..StructureSegment::new(id, aspect, identifier) });
         }
         // The levels above get rows now and then: then the rows refer to each other.
         let extra: Vec<StructureSegment> = s
@@ -357,7 +451,7 @@ fn random_identifiers_are_written_and_read_back_equal() {
             .filter(|x| x.id != 0)
             .filter_map(|x| split_level(x.aspect, &x.identifier).map(|(up, _, _)| (x.aspect, up.to_string())))
             .enumerate()
-            .map(|(i, (aspect, identifier))| StructureSegment { id: 5000 + (round * 10 + i) as u64, aspect, identifier, description: String::new(), defined: false, sort_key: String::new() })
+            .map(|(i, (aspect, identifier))| StructureSegment::new(5000 + (round * 10 + i) as u64, aspect, identifier))
             .collect();
         s.segments.extend(extra);
         s.sort();
@@ -377,13 +471,13 @@ fn odd_identifiers_are_written_without_loss() {
     for (aspect, id) in [(F, "A1..B"), (F, "A1."), (F, ".A"), (F, ""), (F, "."), (F, "a-b"), (P, "U1--A"), (P, "-U1"), (P, "U1-.-A")] {
         for with_levels in [false, true] {
             let mut s = Structures::default();
-            s.segments.push(StructureSegment { id: 7, aspect, identifier: id.into(), description: String::new(), defined: true, sort_key: String::new() });
+            s.segments.push(StructureSegment { defined: true, ..StructureSegment::new(7, aspect, id) });
             if with_levels {
                 // Every level above it with an id: the identifier is rebuilt from the rows.
                 let mut up = id;
                 let mut n = 100;
                 while let Some((above, _, _)) = split_level(aspect, up) {
-                    s.segments.push(StructureSegment { id: n, aspect, identifier: above.into(), description: String::new(), defined: false, sort_key: String::new() });
+                    s.segments.push(StructureSegment::new(n, aspect, above));
                     up = above;
                     n += 1;
                 }

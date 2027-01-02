@@ -205,7 +205,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `project.highlight_color` and `project.new_object_color` (written `#rrggbb`) paint
   what is selected, what is highlighted and the preview of what is placed in the page
   editor, the panel layout and the 3D view in place of the colours of the theme;
-  `project.hide_axis_triad` hides the axis triad of the 3D view. They are settings of
+  `project.hide_axis_triad` hides the axis triad of the 3D view and
+  `project.junctions_as_dots` begins the connection symbol tools with the dot. They are settings of
   this computer, like `project.recent_projects`: `set_setting_level --level user --key
   handle_size --value 12` keeps one, and *Settings › 2D and 3D environment* of the editor
   writes the same file.
@@ -867,7 +868,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   missing order number or type number, a manufacturer prefix that is not the known code
   and a part number that is not that prefix, a dot and the order number are warnings, so
   parts of one's own can stay incomplete. `--check` shows the findings of
-  one check alone. A missing licence, order number or type number is an error only with
+  one check alone, `--without` leaves out the checks named, separated by commas.
+  `--library true` says that the folder or file is a whole parts library: then accessories,
+  components, replacements and bases of variants that are named but missing (`reference`),
+  ERP and PDM numbers several parts share (`system_number`) and discontinued parts without a
+  replacement that is still made (`lifecycle`) are warnings too. A missing licence, order number or type number is an error only with
   `--shared true`, for parts meant for the shared parts of OpenECraft.
 - `new_project --path` does not replace an existing file unless `overwrite` is given.
   `search_projects` searches the current folder unless a database or folder is given.

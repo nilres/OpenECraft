@@ -50,6 +50,7 @@ mod nav3d;
 mod new_enclosure;
 mod open_ways;
 mod pairs_ui;
+mod place_row;
 mod plan;
 mod planes_ui;
 mod routing_ui;
@@ -83,6 +84,8 @@ pub enum Tool {
     Busbar,
     Cutout,
     PlaceDevice(String),
+    /// Several devices in one go, each beside the one before it.
+    PlaceRow(Vec<String>),
     /// Accessory of this part.
     Accessory(String),
     /// 3D macro of this name.
@@ -823,6 +826,10 @@ pub struct PanelUi {
     /// View the 3D camera glides to, and the camera as this frame left it.
     cam_goal: Option<(Orbit, Orbit)>,
     device_filter: String,
+    /// How something new is placed.
+    place_options: panel::placing::PlaceOptions,
+    /// The drilling pattern chosen for what is placed, empty for the part's own.
+    place_pattern: Option<String>,
     new_enclosure: Option<new_enclosure::NewEnclosure>,
     /// The search of the last new enclosure dialog, kept for the next one.
     enclosure_filter: Option<parts::EnclosureFilter>,
@@ -1128,6 +1135,8 @@ impl Default for PanelUi {
             cam: None,
             cam_goal: None,
             device_filter: String::new(),
+            place_options: Default::default(),
+            place_pattern: None,
             new_enclosure: None,
             enclosure_filter: None,
             fetch_part: None,
@@ -1720,8 +1729,8 @@ impl PanelUi {
         if matches!(t, Tool::RouteByHand | Tool::FollowRoute | Tool::LayUnder) {
             return self.hand_allowed();
         }
-        // Mounting planes divide the inside of a cabinet.
-        if matches!(t, Tool::Plane(_)) {
+        // Mounting planes divide the inside of a cabinet; rows of devices are for cabinets too.
+        if matches!(t, Tool::Plane(_) | Tool::PlaceRow(_)) {
             return !self.in_room;
         }
         // Reservations are drawn over the mounting plate, routing paths on the inside of
@@ -2188,10 +2197,12 @@ impl PanelUi {
         ui.add(egui::TextEdit::singleline(&mut self.device_filter).hint_text(tr("Filter…")));
         let todo = panel::devices_to_place(prj);
         let f = self.device_filter.to_lowercase();
+        let listed: Vec<String> = todo.iter().filter(|d| f.is_empty() || d.tag.to_lowercase().contains(&f)).map(|d| d.tag.clone()).collect();
+        self.place_all_button(ui, &listed);
         egui::ScrollArea::vertical().id_salt("todo").max_height(ui.available_height() * 0.5).auto_shrink([false, true]).show(ui, |ui| {
             for d in todo.iter().filter(|d| f.is_empty() || d.tag.to_lowercase().contains(&f)) {
                 let menu = row_menu::begin(ui, ("to place", &d.tag));
-                let active = self.tool == Tool::PlaceDevice(d.tag.clone());
+                let active = self.placing(&d.tag);
                 let text = format!("{}   {:.0}×{:.0}×{:.0}", d.tag, d.w, d.h, d.d);
                 let clicked = ui
                     .horizontal(|ui| {
@@ -2207,7 +2218,8 @@ impl PanelUi {
                     })
                     .inner;
                 if clicked {
-                    self.set_tool(Tool::PlaceDevice(d.tag.clone()));
+                    let mods = ui.input(|i| i.modifiers);
+                    self.pick_to_place(&d.tag, &listed, mods);
                     // In the 3D view devices are placed in the cabinet shown.
                     if self.view == View::ThreeD && (self.in_room || self.whole_site()) {
                         self.view = View::Front;
@@ -2329,7 +2341,7 @@ impl PanelUi {
             let part = find(&it.part).map(|p| parts::variant::resolve(p, &find).into_owned());
             let (face_w, face_h) = e.face_size(it.face);
             let room_wall = e.is_room() && matches!(it.face, Face::Wall(_) | Face::Inner(..));
-            let room_height = e.height;
+            let (in_room, room_height) = (e.is_room(), e.height);
             // A door or window of a room: no part, class, anchors or turning.
             let opening = room_wall && it.kind == ItemKind::Cutout;
             // Doors and windows of a room are openings, not cutouts of a plate.
@@ -2578,6 +2590,19 @@ impl PanelUi {
                     })
                     .response
                     .on_hover_text(tr("The holes and cutouts the device is fitted with: its part's own or a further pattern of the part (rear connection, turned)"));
+                    ui.end_row();
+                }
+                if !in_room {
+                    ui.label(tr("Machining"));
+                    let mut on = prj.layout.manufacturing.strategy.machines(e, &it, it.face);
+                    ui.horizontal(|ui| {
+                        if ui.checkbox(&mut on, tr("Holes and cutouts by machine")).on_hover_text(tr("Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already")).changed() {
+                            it.not_machined = Some(!on);
+                        }
+                        if it.not_machined.is_some() && ui.small_button(tr("As its surface")).on_hover_text(tr("Takes the item's own setting off: made as the machining strategy says of its surface")).clicked() {
+                            it.not_machined = None;
+                        }
+                    });
                     ui.end_row();
                 }
                 if !opening {
@@ -2916,7 +2941,7 @@ impl PanelUi {
         ui.separator();
         ui.add(egui::Label::new(tr_fmt!("{} devices placed, {} wires routed ({} m)", devices, wires.len(), format!("{:.1}", total / 1000.0))).wrap());
         let problems = panel::problems_of(&findings).len();
-        let holes = openecraft_core::production::holes(e, &prj.parts).len();
+        let holes = openecraft_core::production::holes(e, prj).len();
         let cutouts = e.items.iter().filter(|i| i.kind == ItemKind::Cutout).count();
         ui.add(egui::Label::new(tr_fmt!("Mounting plate: {} holes, {} cutouts", holes, cutouts)).wrap());
         ui.horizontal_wrapped(|ui| {
@@ -2931,7 +2956,7 @@ impl PanelUi {
             }
         });
         let door_devices = e.items.iter().filter(|i| i.face == Face::Door && i.kind == ItemKind::Device).count();
-        ui.label(tr_fmt!("Door: {} devices, {} cutouts", door_devices, openecraft_core::production::openings(e, &prj.parts, Face::Door).len()));
+        ui.label(tr_fmt!("Door: {} devices, {} cutouts", door_devices, openecraft_core::production::openings(e, prj, Face::Door).len()));
         let leaves: Vec<panel::Sheet> = openecraft_core::production::sheets(e).into_iter().filter(|s| s.leaf.is_some()).collect();
         if leaves.is_empty() {
             ui.horizontal_wrapped(|ui| {
@@ -2948,7 +2973,7 @@ impl PanelUi {
         }
         // A door of several leaves: each leaf is a sheet of its own.
         for s in leaves {
-            let (n, m) = (openecraft_core::production::sheet_holes(e, &prj.parts, s).len(), openecraft_core::production::sheet_openings(e, &prj.parts, s).len());
+            let (n, m) = (openecraft_core::production::sheet_holes(e, prj, s).len(), openecraft_core::production::sheet_openings(e, prj, s).len());
             ui.label(tr_fmt!("{}: {} holes, {} cutouts", s.title(e), n, m));
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Download, tr("NC data (DXF)")).clicked() {
@@ -2966,8 +2991,8 @@ impl PanelUi {
             // The sheet of the face shown: a wall, or a mounting plane with what is on
             // both of its sides.
             let sheet = panel::Sheet::from(self.face);
-            let n = openecraft_core::production::sheet_holes(e, &prj.parts, sheet).len();
-            ui.label(tr_fmt!("{}: {} holes, {} cutouts", sheet.title(e), n, openecraft_core::production::sheet_openings(e, &prj.parts, sheet).len()));
+            let n = openecraft_core::production::sheet_holes(e, prj, sheet).len();
+            ui.label(tr_fmt!("{}: {} holes, {} cutouts", sheet.title(e), n, openecraft_core::production::sheet_openings(e, prj, sheet).len()));
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Download, tr("NC data of this face (DXF)")).clicked() {
                     self.export = Some((ei, sheet, NcFormat::Dxf));
@@ -3702,11 +3727,15 @@ impl PanelUi {
         let placing = if let Tool::PlaceDevice(tag) = &self.tool { Some(tag.clone()) } else { None };
         let profile = self.profile_here();
         // The 3D view gets the full height: its title is drawn over it.
-        let row = self.view != View::ThreeD || placing.is_some() || profile.is_some();
+        let in_row = matches!(self.tool, Tool::PlaceRow(_));
+        let row = self.view != View::ThreeD || placing.is_some() || in_row || profile.is_some();
         if row {
             ui.horizontal(|ui| {
                 if let Some(tag) = &placing {
                     ui.label(RichText::new(tr_fmt!("Placing {}", tag)).strong());
+                }
+                if in_row {
+                    self.row_options_ui(ui);
                 }
                 if let Some((kind, part)) = profile {
                     let choices = panel::profile_choices(kind, db.summaries().iter().chain(&prj.parts));
@@ -3714,6 +3743,7 @@ impl PanelUi {
                         self.choose_profile_part(kind, &picked);
                     }
                 }
+                self.place_options_button(ui, prj, ei);
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     ui.weak(&title).on_hover_text(tip);
                 });
@@ -5002,7 +5032,9 @@ impl PanelUi {
             if !self.tool_allowed(&self.tool) {
                 self.set_tool(Tool::Select);
             }
-            if r && !self.selection.is_empty() {
+            if r && matches!(self.tool, Tool::PlaceRow(_)) {
+                self.turn_row();
+            } else if r && !self.selection.is_empty() {
                 rotate(&mut prj.write().layout.enclosures[ei], &self.selection);
             }
             if f {
@@ -5046,8 +5078,9 @@ impl PanelUi {
                             if kind == ItemKind::Busbar {
                                 parts::ensure_in_project(prj, db, openecraft_core::production::BUSBAR_HOLDER);
                             }
-                            let item = PanelItem { face: self.face, ..panel::new_profile(prj, kind, &part, a, sn) };
-                            prj.layout.enclosures[ei].items.push(item);
+                            let item = PanelItem { face: self.face, ..panel::profile_between(kind, &part, panel::profile(prj, kind, &part), a, sn) };
+                            let items = panel::placing::placed(prj, &prj.layout.enclosures[ei], item, self.options_here());
+                            self.place_repeated(prj, ei, items);
                         }
                         Some(_) => {}
                     }
@@ -5116,6 +5149,11 @@ impl PanelUi {
                     self.place_device(prj, ei, &tag, at, self.face, hung.as_ref());
                 }
             }
+            Tool::PlaceRow(tags) => {
+                if let (true, Some(q)) = (resp.clicked_by(PointerButton::Primary), plate) {
+                    self.place_row(prj.write(), ei, &tags, q);
+                }
+            }
             Tool::RouteByHand if self.control_points_2d(ui, &resp, prj, ei, rect, an) => {}
             Tool::RouteByHand | Tool::FollowRoute | Tool::LayUnder => self.with_front(prj, ei, rect, |ui, prj, f| ui.hand_2d(&resp, prj, an, f)),
             Tool::Walls | Tool::InnerWalls => {}
@@ -5151,10 +5189,15 @@ impl PanelUi {
                     if db.get(&part).is_some() {
                         parts::ensure_in_project(prj, db, &part);
                     }
+                    // Once more, with the data of the part that is in the project now.
+                    let options = hung.as_ref().filter(|h| h.options.is_some()).and_then(|_| self.hang(prj, db, ei, self.face, q, self.zoom)?.options);
                     let probe = panel::new_accessory(prj, &part, self.face, p(0.0, 0.0));
                     let h = if self.in_room && self.face == Face::Bottom { probe.d } else { probe.h };
                     let at = hung.as_ref().map_or(p(q.x - probe.w / 2.0, q.y - h / 2.0), |h| h.at);
-                    if let Some(id) = panel::place_accessory(prj, ei, &part, self.face, at) {
+                    if let Some(items) = options {
+                        self.selection = self.place_repeated(prj, ei, items).into_iter().collect();
+                    } else if let Some(id) = panel::place_accessory(prj, ei, &part, self.face, at) {
+                        self.fit_placed(prj, ei, id);
                         if let Some(hung) = &hung {
                             self.mount_placed(prj, ei, id, hung);
                         }
@@ -5402,23 +5445,19 @@ impl PanelUi {
                 if let Some(a) = self.start {
                     let (kind, part) = self.profile_here().unwrap_or((ItemKind::Duct, panel::DUCT_PART.into()));
                     let pd = prj.parts.iter().find(|x| x.number == part).or_else(|| db.get(&part)).or_else(|| parts::catalog().iter().find(|x| x.number == part));
-                    let (pw, _) = panel::part_profile(kind, pd);
-                    let horizontal = (sn.x - a.x).abs() >= (sn.y - a.y).abs();
-                    let (r0, r1) = if horizontal {
-                        (p(a.x.min(sn.x), a.y - pw / 2.0), p(a.x.max(sn.x), a.y + pw / 2.0))
-                    } else {
-                        (p(a.x - pw / 2.0, a.y.min(sn.y)), p(a.x + pw / 2.0, a.y.max(sn.y)))
-                    };
-                    g.rect(r0 + m, r1 + m, 0.5, Ink::Ghost, false);
-                    let len = if horizontal { (sn.x - a.x).abs() } else { (sn.y - a.y).abs() };
-                    self.status = tr_fmt!("Length {}", units.length(len));
+                    let item = PanelItem { face: self.face, ..panel::profile_between(kind, &part, panel::part_profile(kind, pd), a, sn) };
+                    let ghosts = panel::placing::placed(prj, e, item, self.options_here());
+                    for r in ghosts.iter().map(PanelItem::rect) {
+                        g.rect(r.min + m, r.max + m, 0.5, Ink::Ghost, false);
+                    }
+                    self.status = tr_fmt!("Length {}", units.length(ghosts.first().map_or(0.0, PanelItem::length)));
                 }
                 let c = to_screen(sn);
                 painter.line_segment([c - vec2(8.0, 0.0), c + vec2(8.0, 0.0)], Stroke::new(1.0, pal.ghost));
                 painter.line_segment([c - vec2(0.0, 8.0), c + vec2(0.0, 8.0)], Stroke::new(1.0, pal.ghost));
             }
             (Tool::Accessory(_), ..) if hung.is_some() => {
-                if let Some(it) = hung.as_ref().map(|h| &h.item) {
+                for it in hung.iter().flat_map(|h| h.items()) {
                     g.rect(p(it.x, it.y) + m, p(it.x + it.w, it.y + it.h) + m, 0.6, Ink::Ghost, false);
                 }
             }
@@ -5430,9 +5469,16 @@ impl PanelUi {
             }
             (Tool::PlaceDevice(tag), _, Some(q)) => {
                 let (w, h) = panel::device_size(prj, tag).map(|s| (s.w, s.h)).unwrap_or((panel::DEFAULT_DEVICE.0, panel::DEFAULT_DEVICE.1));
-                let ghost = hung.as_ref().map_or_else(|| panel::device_preview(prj, e, tag, p(q.x - w / 2.0, q.y - h / 2.0), self.face), |h| h.item.clone());
+                let ghost = hung.as_ref().map_or_else(|| panel::device_preview(prj, e, tag, p(q.x - w / 2.0, q.y - h / 2.0), self.face), |h| h.items()[0].clone());
                 g.rect(p(ghost.x, ghost.y) + m, p(ghost.x + ghost.w, ghost.y + ghost.h) + m, 0.6, Ink::Ghost, false);
                 g.text(ghost.center() + m, tag, (w.min(h) * 0.22).clamp(3.0, 9.0), openecraft_core::symbols::Anchor::Center, render::VAnchor::Middle, Ink::Ghost);
+            }
+            (Tool::PlaceRow(tags), _, Some(q)) => {
+                for ghost in self.row_at(prj, ei, tags, q).items {
+                    let r = ghost.rect();
+                    g.rect(r.min + m, r.max + m, 0.6, Ink::Ghost, false);
+                    g.text(r.center() + m, &ghost.tag, (ghost.w.min(ghost.h) * 0.22).clamp(3.0, 9.0), openecraft_core::symbols::Anchor::Center, render::VAnchor::Middle, Ink::Ghost);
+                }
             }
             (Tool::Paste, _, Some(q)) => {
                 if let Some(clip) = &self.clip {

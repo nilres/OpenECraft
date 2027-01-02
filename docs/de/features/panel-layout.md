@@ -68,6 +68,28 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   platziert (Schütz + Hilfsschalterblock addieren sich in der Tiefe, Klemmenleisten
   sind so lang wie ihre Klemmen und Reserven) und rasten auf Schienen ein; drehen,
   löschen.
+- Mehrere Geräte auf einmal: Strg+Klick oder Umschalt+Klick wählt sie in der Liste, *…
+  Geräte in einer Reihe platzieren* nimmt alle, die sie zeigt (der Filter grenzt sie ein).
+  Ein Klick setzt das erste ab und jedes weitere neben das vorige: in der Richtung und mit
+  dem *Abstand*, die über der Ansicht eingestellt sind (`R` dreht die Richtung), an allem
+  vorbei, was im Weg steht. Eine Reihe läuft entlang der Schiene, auf der das erste liegt,
+  und endet mit ihr; neben einer Schiene endet sie mit der Fläche, und quer zu ihrer Schiene
+  hat sie nur ein Gerät. Was keinen Platz findet, bleibt für den nächsten Klick. In einem Raum
+  werden Geräte einzeln platziert. Befehl: `place_devices_in_row`.
+- Die *Platzierungsoptionen* über der Ansicht sagen, wie ein Gerät, eine Reihe, ein Zubehörteil, eine
+  Schiene, ein Kabelkanal oder ein Sammelschienensystem in einem Schrank platziert wird, und die
+  Vorschau zeigt, was der Klick bewirkt. *Anfasspunkt*: der Punkt, der am Mauszeiger hängt, bei einer
+  Reihe der des ersten Geräts. *Versatz*: wie weit vom angeklickten Punkt es hinkommt. *Zentriert*: in
+  der Mitte des freien Raums, zwischen den Nachbarn, sonst auf seiner Schiene oder Fläche: ein Gerät
+  entlang seiner Schiene, eine Reihe als Ganzes, eine Schiene oder ein Kanal entlang der eigenen Länge.
+  Was nicht dazwischen passt, wird wie ohne die Option platziert. *Anzahl* (Zubehör, Schienen, Kanäle,
+  Sammelschienen) wiederholt es in einer Richtung mit einem Abstand, so oft Platz ist. *Länge*
+  (Schienen, Kanäle, Sammelschienen) übernimmt die des freien Raums, die der ganzen Fläche oder
+  Montageplatte oder die der nächsten Schiene oder des nächsten Kanals gleicher Richtung: daneben mit
+  beiden Enden, in einer Linie mit der Länge. *Bohrbild* (Geräte und Zubehör, deren Artikel weitere
+  hat) montiert es mit einem davon, in einer Reihe jedes Gerät, dessen Artikel es hat. Die
+  Optionen bleiben bis *Zurücksetzen* eingestellt. Die Befehle `place_cabinet_device`,
+  `place_devices_in_row`, `place_accessory` und `place_profile` nehmen dieselben Optionen.
 - **Anfasspunkt und Montagepunkt.** Ein einzeln gezogenes oder platziertes Element wird an
   einem seiner Punkte gehalten, dem *Anfasspunkt* (rot): den Kanten und der Mitte der
   Schienenrastung eines Betriebsmittels, den Ecken, Kantenmitten und der Mitte seiner
@@ -386,8 +408,9 @@ eingebaut wird, nicht vor ihm auf der Platte.
 
 Ein Betriebsmittel, dessen Artikel weitere Bohrbilder hat (die Bohrbilder eines
 EPLAN-Artikels für Anschluss von hinten oder um 90° gedreht), wird unter *Bohrbild* in
-seinen Eigenschaften mit einem davon montiert (`pattern` von `set_panel_item`; das
-Element listet die `patterns` seines Artikels): seine Bohrungen und Ausschnitte ersetzen
+seinen Eigenschaften oder beim Platzieren mit einem davon montiert (`pattern` von
+`set_panel_item` und der Befehle, die Elemente platzieren; das Element listet die
+`patterns` seines Artikels). Erneut platziert behält es das Bohrbild: seine Bohrungen und Ausschnitte ersetzen
 die eigenen des Artikels in der Fläche, mit der Bohrungsgröße des Artikels, wo das
 Bohrbild keine hat; ein Betriebsmittel in der Tür behält seinen Türausschnitt, wenn das
 Bohrbild keine Ausschnitte hat. Ein Bohrbild, das sein Artikel nicht (mehr) hat, wird mit
@@ -457,6 +480,25 @@ Artikeldaten (`Mounting holes: M5: 9,12; 69,72`) oder zwei Standardbohrungen;
 **NC-Export** je Gehäuse und Fläche als DXF oder DWG (Kontur, ein Layer je
 Bohrungsdurchmesser, Ausschnitte, gedrehte oder gerundete als ihre Kontur) oder CSV
 (mit der Drehung und dem Eckenradius jedes Ausschnitts).
+
+Ein Artikel ohne Befestigungsbohrungen, oder ohne Ausschnitt für die Tür, wird nach
+Annahme gebohrt: zwei Bohrungen in gegenüberliegenden Ecken, ein Ausschnitt nach seinem
+Umriss (Ø 22,5 mm bei Befehls- und Meldegeräten). Die Prüfung *Bohrdaten* nennt diese
+Elemente, `machining_plan` und `cnc_program` listen sie auf (`assumed`). *Bearbeitung* in
+den Eigenschaften eines Elements, ausgeschaltet (`set_panel_item machining=false`), lässt
+seine Bohrungen und Ausschnitte im Bohrbild und in den Programmen weg, für das, was von
+Hand gemacht wird oder schon da ist (`left_out` nennt das Element). Seine Schrauben
+bleiben in der Stückliste, der Montageaufbau zeigt seine Bohrungen und Ausschnitte weiter,
+und die Prüfungen rechnen weiter mit ihren Abständen.
+
+Die Oberfläche gibt den Schalter vor: *Von der Maschine gemacht* unter *Bearbeitungsstrategie*
+im Fenster *Bearbeitung* (`machining_strategy by_hand=side_panel,bottom`) hat Montageplatte,
+Tür, Seitenwand, Rückwand, Dach, Boden, Trennwand, Schwenkrahmen und Abdeckung, zuerst alle
+von der Maschine gemacht. Der eigene Schalter des Elements geht vor, und *Wie die Oberfläche*
+(`machining_preset=true`) nimmt die Einstellung des Elements zurück. Die Bohrungen von
+Tragschienen und Kabelkanälen sind gleichmäßig zwischen beiden Enden verteilt. Von einer Seite
+des Projekts gezählt (`horizontal_from=left` oder `right`, `vertical_from=top` oder `bottom`),
+behalten sie von diesem Ende an den vollen Abstand.
 
 Eine Tragschiene wird immer geschraubt oder genietet (*Befestigung* in ihren
 Eigenschaften: Gewindebohrung, Durchgangsbohrung mit Mutter, Einnietmutter, Blindniet
@@ -541,6 +583,11 @@ speichert. Die Exporte sind `nc_dxf`, `nc_dwg` und `nc_csv` (`enclosure`, `face`
 eine ZIP-Datei schreibt. Abgerundete Ecken von Ausschnitten und die Enden von Langlöchern
 sind in DXF und DWG Bögen.
 
+`nc_zip` und die Programme (`cnc_programs`) nehmen auch eine Auswahl: `faces=door,left` für
+einige Bleche und `items=-K1,-K2` (Kennzeichen oder IDs) nur für die Bohrungen und Ausschnitte
+einiger Elemente, aus einem Schaltschrank oder dem ganzen Projekt. Die Kupferschienen gehören
+zu keiner Auswahl.
+
 Eine Bohrung ohne Bohrer oder Stempel ihrer Größe wird gefräst oder genibbelt oder bleibt
 Handarbeit. Die Strategie kann stattdessen das nächstkleinere oder nächstgrößere Werkzeug nehmen
 (`machining_strategy next_tool=bigger next_limit=0.3`), aber nicht für das Kernloch eines
@@ -607,7 +654,9 @@ Tabelle gewählt. *Bearbeitungsstrategie* hat die Einstellungen von `machining_s
 Werkzeuge* die Maschinen mit ihren Werkzeugen, Ausnahmen, ihrem Programmformat und ihren Namen; eine
 geänderte Maschine wird mit *Übernehmen* gespeichert, als ein Schritt zum Rückgängigmachen. Das Symbol
 einer Zeile speichert ihr Programm, *Programme speichern…* alle in einer ZIP-Datei (der Export
-`cnc_programs`), und *Als Auftrag übergeben* hält sie als Auftrag der Fertigung fest.
+`cnc_programs`), *Angehakte Flächen speichern…* die der angehakten Zeilen, *Ausgewählte Elemente
+speichern…* Programme nur mit den im Schaltschrankaufbau ausgewählten Elementen, und *Als Auftrag
+übergeben* hält alle als Auftrag der Fertigung fest.
 
 ## Virtuelle Verdrahtung und Füllgrade der Kabelkanäle
 

@@ -292,8 +292,9 @@ pub fn language_name(code: &str) -> String {
 }
 
 /// Where a translatable text of the project is: the kind of its object (`project`, `page`, `symbol`, `text`,
-/// `device`, `cable`, `plc_card`, `harness`, `potential`, `pct_loop`, `revision`), its page, its id or tag and the
-/// field (`description`, `function_text`, `text` or the key of a property with the Translate flag).
+/// `device`, `cable`, `plc_card`, `harness`, `potential`, `pct_loop`, `revision`, `identifier` of the structure management),
+/// its page, its id or tag and the field (`description`, `supplement`, `function_text`, `text` or the key of a property with
+/// the Translate flag).
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Place {
     pub kind: &'static str,
@@ -378,8 +379,18 @@ fn visit(prj: &mut Project, f: &mut dyn FnMut(&mut String, Place)) {
     prj.plc_cards.update(|tag, c| f(&mut c.description, place("plc_card", None, tag, "description")));
     prj.harnesses.iter_mut().for_each(|h| f(&mut h.description, place("harness", None, h.id, "description")));
     prj.potentials.iter_mut().for_each(|p| f(&mut p.description, place("potential", None, &p.name, "description")));
+    prj.wire_defaults.colors.iter_mut().for_each(|c| f(&mut c.name, place("color_code", None, &c.code, "name")));
     prj.pct_loops.iter_mut().for_each(|l| f(&mut l.description, place("pct_loop", None, &l.name, "description")));
     prj.revisions.iter_mut().for_each(|r| f(&mut r.description, place("revision", None, &r.name, "description")));
+    for s in prj.structures.segments.iter_mut().filter(|s| s.defined) {
+        let id = s.aspect.format(&s.identifier);
+        f(&mut s.description, place("identifier", None, &id, "description"));
+        f(&mut s.supplement, place("identifier", None, &id, "supplement"));
+    }
+    for c in prj.structures.page_aspects.iter_mut().flat_map(|p| &mut p.entries) {
+        f(&mut c.description, place("identifier", None, &c.id, "description"));
+        f(&mut c.supplement, place("identifier", None, &c.id, "supplement"));
+    }
 }
 
 /// The translated lines of a text: those with letters, trimmed.

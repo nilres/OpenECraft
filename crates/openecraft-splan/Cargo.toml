@@ -1,0 +1,15 @@
+[package]
+name = "openecraft-splan"
+version.workspace = true
+edition = "2021"
+description = "sPlan 8 import for openecraft-core: the sheets of an .spl8 file, whose devices, connection points and nets are read from the geometry of the drawing"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+base64 = { workspace = true }
+flate2 = "1"
+image = { workspace = true, features = ["bmp", "png"] }
+openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-import = { path = "../openecraft-import" }
+serde_json = { workspace = true }

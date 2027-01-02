@@ -60,6 +60,26 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   "devices to place" list with their real dimensions from the parts data (contactor +
   auxiliary block add up in depth, terminal strips are as long as their terminals and
   spares) and snapped onto rails; rotate, delete.
+- Several devices in one go: Ctrl+click or Shift+click chooses them in the list, *Place …
+  devices in a row* takes all it shows (the filter narrows it). One click puts the first one
+  down and each other one beside the one before it: in the direction and with the *Gap* set
+  above the view (`R` turns the direction), past what stands in the way. A row goes along the
+  rail the first one lies on and ends with it; beside a rail it ends with the face, and across
+  its rail it has only one device. Those that find no room stay to be placed with the next
+  click. In a room devices are placed one by one. Command: `place_devices_in_row`.
+- *Placement options* above the view say how a device, a row, an accessory, a rail, a cable duct or a
+  busbar system is placed in a cabinet, and the preview shows what the click does. *Handle*: the
+  point that hangs on the pointer, of a row that of its first device. *Offset*: how far from the
+  point clicked it goes. *Centred*: in the middle of the free space, between its neighbours, else on
+  its rail or face: a device along its rail, a row as a whole, a rail or duct along its length. What
+  does not fit in between goes as without the option. *Count* (accessories, rails, ducts, busbars)
+  repeats it in a direction with a gap, as often as there is room. *Length* (rails, ducts, busbars)
+  takes that of the free space, that of the whole face or mounting plate, or that of the nearest rail
+  or duct that runs the same way: both ends of one beside it, the length of one in line with it.
+  *Drilling pattern* (devices and accessories whose part has further ones) fits it with one of them,
+  in a row every device whose part has it. The options stay set until *Reset*. The
+  commands `place_cabinet_device`, `place_devices_in_row`, `place_accessory` and `place_profile` take
+  the same options.
 - **Handle and mounting point.** An item dragged alone or placed is held by one of its
   points, the *handle* (red): the edges and the middle of the rail clip of a device, the
   corners, edge middles and middle of its back, or the drill holes and handles of its part. `A` takes the next
@@ -336,7 +356,8 @@ in the door, not in front of it on the plate.
 
 A device whose part has further drilling patterns (an EPLAN part's patterns for rear
 connection or turned by 90°) is fitted with one of them under *Drilling pattern* in its
-properties (`pattern` of `set_panel_item`; the item lists the `patterns` of its part):
+properties or when it is placed (`pattern` of `set_panel_item` and of the commands that
+place items; the item lists the `patterns` of its part). Placed again it keeps the pattern:
 its holes and cutouts replace the part's own in the face, with the part's hole size
 where the pattern has none; a device in the door keeps its door cutout when the pattern
 has no cutouts. A pattern its part does not have (anymore) is drilled with the part's
@@ -397,6 +418,23 @@ onto the plate get holes from their part data (`Mounting holes: M5: 9,12; 69,72`
 default holes; **NC export** per enclosure and face as DXF or DWG (outline, one layer
 per hole diameter, cutouts, turned or rounded ones as their outline) or CSV (with the
 turn and corner radius of each cutout).
+
+A part without mounting holes, or without a cutout for the door, is drilled by assumption:
+two holes in opposite corners, a cutout of its outline (Ø 22.5 mm for command and signal
+devices). The check *Drilling data* names these items, and `machining_plan` and
+`cnc_program` list them (`assumed`). *Machining* in the properties of an item, switched
+off (`set_panel_item machining=false`), leaves its holes and cutouts out of the drilling
+pattern and the programs, for what is made by hand or is there already (`left_out` lists
+the item). Its screws stay in the bill of materials, the mounting layout still shows its
+holes and cutouts, and the checks still count their distances.
+
+The surface presets the switch: *Made by machine* under *Machining strategy* of the *Machining*
+pane (`machining_strategy by_hand=side_panel,bottom`) has the mounting plate, door, side panel,
+rear wall, roof, bottom, partition, swing frame and barrier, all made by machine at first. The
+item's own switch wins over it, and *As its surface* (`machining_preset=true`) takes the item's
+setting off. The holes of mounting rails and cable ducts are spaced evenly between both ends.
+Counted from one side of the project instead (`horizontal_from=left` or `right`,
+`vertical_from=top` or `bottom`), they keep the full spacing from that end.
 
 A mounting rail is always screwed or riveted (*Fastening* in its properties: tapped
 hole, through hole with nut, rivet nut, blind rivet or weld stud;
@@ -474,6 +512,10 @@ then on the layer of the threads (`thread_circle`). `file_name` takes `{project}
 `csv`), which writes every sheet with a hole or a cutout into one ZIP file. Rounded corners of
 cutouts and the ends of slots are arcs in the DXF and DWG.
 
+`nc_zip` and the programs (`cnc_programs`) also take a selection: `faces=door,left` for some
+sheets and `items=-K1,-K2` (tags or ids) for the holes and cutouts of some items only, from one
+enclosure or the whole project. The copper bars are no part of a selection.
+
 A hole without a drill or punch of its size is milled or nibbled, or left to the hand. The
 strategy can take the next smaller or the next bigger tool instead
 (`machining_strategy next_tool=bigger next_limit=0.3`), but not for the tap drill of a thread and
@@ -536,7 +578,9 @@ not made as drawn, with the reason. The machine of a face is chosen in the table
 has the settings of `machining_strategy`, and *Machines and tools* the machines with their tools,
 exceptions, program format and names; a changed machine is stored with *Apply*, as one undo step. The
 icon of a row saves its program, *Save programs…* all of them in one ZIP file (the export
-`cnc_programs`), and *Hand off as a job* records them as a job of the production.
+`cnc_programs`), *Save ticked faces…* those of the rows that are ticked, *Save selected items…*
+programs with only the items selected in the panel layout, and *Hand off as a job* records all of them
+as a job of the production.
 
 ## Virtual wiring and duct fill levels
 

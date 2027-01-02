@@ -20,6 +20,9 @@ use crate::subproject::tags_of;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Component, Path, PathBuf};
 
+pub mod adapt;
+pub use adapt::{preview, Adapt, PageAdapt, Preview};
+
 /// What a copy added to the target. The definitions are those the target lacked and
 /// that came from the source with the objects that use them.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -62,6 +65,8 @@ pub struct Copied {
     /// Device and cable tags of the copies that the target used, with the tags the
     /// copies got; also the PLC stations whose name the target used for another one.
     pub renamed: Vec<(String, String)>,
+    /// The device and cable tags of the copied pages with those of the copies.
+    pub tags: BTreeMap<String, String>,
     /// Files of reference drawings that lost their link: relative to a project folder
     /// that is not known.
     pub unlinked: Vec<String>,
@@ -287,10 +292,10 @@ fn rebased(path: &str, folders: Folders) -> Option<String> {
     Some(crate::ref_drawing::stored_path(&file, folders.to.and_then(absolute).as_deref()))
 }
 
-/// The source with the chosen pages only, the device and cable tags `to` uses renamed
-/// on all of them at once (one rename against the target's tags of before the copy, marked
+/// The source with the chosen pages only, changed as `plan` says, the device and cable tags `to`
+/// uses renamed on all of them at once (one rename against the target's tags of before the copy, marked
 /// there as given automatically), and the property rows of the pages and their objects as text values.
-fn staged(from: &Project, pages: &[usize], to: &mut Project, copied: &mut Copied) -> Project {
+fn staged(from: &Project, pages: &[usize], to: &mut Project, plan: &adapt::Plan, copied: &mut Copied) -> Result<Project, String> {
     let mut stage = from.without_pages();
     stage.pages = pages.iter().map(|&i| from.pages[i].clone()).collect();
     // Copied whole: what an option switches off is in effect until the target has its options.
@@ -303,30 +308,11 @@ fn staged(from: &Project, pages: &[usize], to: &mut Project, copied: &mut Copied
             stage.devices.insert(t.clone(), Default::default());
         }
     }
-    let used = |prj: &Project| -> BTreeSet<String> {
-        prj.all_tags().into_iter().chain(prj.unplaced_tags().map(String::from))
-            .chain(prj.cables.iter().map(|c| c.tag.clone())).chain(prj.harnesses.iter().map(|h| h.tag.clone())).collect()
-    };
-    let taken = used(to);
-    // The stage still holds the devices and cables of the source's other pages: a new
-    // tag must name none of them, or the copy would take their data.
-    let mut reserved: BTreeSet<String> = tags.iter().chain(&taken).cloned().chain(used(from)).collect();
-    let mut nested = std::collections::HashMap::new();
-    ops::renumber_nested(to, &tags, |t| taken.contains(t), &taken, &mut reserved, &mut nested);
-    for tag in tags.iter().filter(|t| taken.contains(*t) || nested.contains_key(*t)) {
-        let new = nested.get(tag).cloned().unwrap_or_else(|| {
-            let dt = crate::structure::Dt::parse(tag);
-            let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| "X".into());
-            to.allocate_tag_reserved(&dt.structure(), &letter, &reserved)
-        });
-        reserved.insert(new.clone());
-        ops::rename_device(&mut stage, tag, &new);
-        copied.renamed.push((tag.clone(), new));
-    }
+    plan.apply(from, &mut stage, to, copied)?;
     stage.pages = crate::properties::pages_with_rows(&stage).into_owned();
     stage.devices = crate::properties::devices_with_rows(&stage).into_owned();
     stage.cables = crate::properties::cables_with_rows(&stage).into_owned();
-    stage
+    Ok(stage)
 }
 
 /// The name the page `page` copied to position `at` of `to` gets: its number within its
@@ -432,8 +418,10 @@ impl Stations {
 /// [`Stations::take`] says.
 fn copy_device_data(stage: &Project, to: &mut Project, copied: &mut Copied) -> BTreeSet<String> {
     let tags = tags_of(&stage.pages);
-    let heads = Heads { copied: tags.iter().cloned().collect(), renamed: copied.renamed.iter().cloned().collect() };
-    let mut parts = BTreeSet::new();
+    // The stations of the stage name their head devices by the new tags already.
+    let heads = Heads { copied: tags.iter().cloned().collect(), renamed: BTreeMap::new() };
+    // The parts of the areas of terminal strips stand at their main terminals.
+    let mut parts: BTreeSet<String> = stage.pages.iter().flat_map(|p| &p.symbols).map(|s| s.area_part.clone()).filter(|n| !n.is_empty()).collect();
     let mut stations = Stations::default();
     for t in &tags {
         if let Some(d) = stage.devices.get(t) {
@@ -538,15 +526,26 @@ pub fn copy_pages_between(from: &Project, pages: &[u64], to: &mut Project, at: u
 /// their cross references stay among the copies. Pages are addressed by their place,
 /// so that projects whose pages share ids or names are copied too.
 pub fn duplicate_pages(prj: &mut Project, pages: &[usize], at: Option<usize>) -> Result<Copied, String> {
+    duplicate_pages_adapted(prj, pages, at, &Adapt::default())
+}
+
+/// [`duplicate_pages`] with the changes `adapt` on the way.
+pub fn duplicate_pages_adapted(prj: &mut Project, pages: &[usize], at: Option<usize>, adapt: &Adapt) -> Result<Copied, String> {
     let at = at.unwrap_or_else(|| pages.iter().max().map_or(prj.pages.len(), |i| i + 1));
     let from = prj.clone();
-    copy_pages_at(&from, pages, prj, at, None)
+    copy_pages_adapted(&from, pages, prj, at, None, adapt)
 }
 
 /// Copies the pages at the places `chosen` of `from` into `to`, as
 /// [`copy_pages_between`]; `folders: None` for a copy within the project, whose
 /// reference drawings keep their paths.
 pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usize, folders: Option<Folders>) -> Result<Copied, String> {
+    copy_pages_adapted(from, chosen, to, at, folders, &Adapt::default())
+}
+
+/// [`copy_pages_at`] with the changes `adapt` on the way (roadmap F02.4). After an error `to` can
+/// be changed in part: an edit runs it on a copy.
+pub fn copy_pages_adapted(from: &Project, chosen: &[usize], to: &mut Project, at: usize, folders: Option<Folders>, adapt: &Adapt) -> Result<Copied, String> {
     if chosen.is_empty() {
         return Err(tr("Choose the pages to copy").into());
     }
@@ -560,19 +559,20 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
     let ids: BTreeSet<u64> = chosen.iter().flat_map(|&i| whole(&from.pages[i])).collect();
     check_options(from, &ids, to)?;
     let mut copied = Copied::default();
-    let stage = staged(from, chosen, to, &mut copied);
+    let mut at = at.min(to.pages.len());
+    let plan = adapt::Plan::new(from, chosen, to, at, folders.is_none(), adapt)?;
+    let stage = staged(from, chosen, to, &plan, &mut copied)?;
     let first_cable = to.cables.len();
     let parts = copy_device_data(&stage, to, &mut copied);
     let tags = tags_of(&stage.pages);
-    // The shields of the copied cables by their ids in `from`.
-    let shields: BTreeMap<u64, u64> = stage.cables.iter().filter(|c| tags.contains(&c.tag)).zip(&to.cables[first_cable..]).flat_map(|(c, copy)| c.shields_in(copy)).collect();
+    // The shields of the copied cables by their ids in `from`; also of a cable of the target the copies join.
+    let shields: BTreeMap<u64, u64> = from.cables.iter().filter_map(|c| Some(c.shields_in(to.cable(copied.tags.get(&c.tag)?)?))).flatten().collect();
     // The keys of the fields of a page or a symbol are built in: no definition to copy.
     let values = stage.pages.iter().flat_map(|p| p.values.rest().keys().chain(p.symbols.iter().flat_map(|s| s.values.rest().keys())))
         .chain(tags.iter().filter_map(|t| stage.devices.get(t)).flat_map(|d| d.values.keys()))
         .chain(stage.cables.iter().filter(|c| tags.contains(&c.tag)).flat_map(|c| c.values.keys()));
     copy_properties(&stage, to, values, &mut copied);
     copy_library(&stage, to, &stage.pages, &parts, &mut copied);
-    let mut at = at.min(to.pages.len());
     // Those of switched-off wires too: they come back with their option.
     let held = to.switched_off().filter_map(|item| match item {
         crate::options::Item::ConnDef(c) => Some(&c.number),
@@ -583,7 +583,7 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
     let mut new = BTreeMap::new();
     // Those of all copied pages, for the placements of a function on another one.
     let mut pages_new: Vec<(u64, BTreeMap<u64, u64>)> = Vec::new();
-    for (pg, &i) in stage.pages.iter().zip(chosen) {
+    for (n, (pg, &i)) in stage.pages.iter().zip(chosen).enumerate() {
         copy_page_forms(&stage, to, pg, &mut copied);
         copy_page_type(&stage, to, pg, &mut copied);
         copy_layers(&stage, to, page_layers(pg), &mut copied);
@@ -600,8 +600,14 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
         renew(&mut page.id);
         crate::options::item_ids_mut(&mut page, renew);
         page.map_shields(|id| shields.get(&id).copied().unwrap_or(0));
-        let (name, given) = page_name(to, at, crate::sections::local_name(from, i), &page);
-        page.name = name;
+        // In the place of the page it replaces, under its id: what leads to that page leads to the copy.
+        let place = plan.take_place(n, to);
+        let end = at;
+        if let Some((place, old)) = &place {
+            (at, page.id) = (*place, old.id);
+            new.insert(pg.id, old.id);
+        }
+        let given = plan.name(n, crate::sections::local_name(from, i), to, at, place.as_ref().map(|(_, old)| old), &mut page)?;
         page.drop_provenance();
         // The boxes of window macros and the open line ends name the items by their ids.
         for b in &mut page.macro_boxes {
@@ -646,6 +652,11 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
         if given {
             to.page_number_given(at - 1);
         }
+        if let Some((_, old)) = &place {
+            to.pages[at - 1].section = old.section;
+            // The page taken out and the copy put in leave the place of the next one where it was.
+            at = end;
+        }
         copy_options(from, to, &new, &mut copied);
         pages_new.push((copied.pages[copied.pages.len() - 1], new.clone()));
     }
@@ -656,6 +667,10 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
             let lone: BTreeSet<u64> = page.conn_defs.iter().filter(|c| c.planned().is_some_and(|(a, b)| new(a.0).is_none() || new(b.0).is_none())).map(|c| c.id).collect();
             page.conn_defs.retain(|c| !lone.contains(&c.id));
             copied.objects.retain(|id| !lone.contains(id));
+            // A wiring order names the connection points that came along; one that did not is on no net of the copy.
+            for c in page.conn_defs.iter_mut() {
+                c.order.retain(|k| new(k.0).is_some());
+            }
             // A terminal on the block of one that was not copied stands on none: its old ID names
             // the original (or, in another project, any symbol).
             for s in page.symbols.iter_mut().filter(|s| s.block != 0 && new(s.block).is_none()) {

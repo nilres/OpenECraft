@@ -14,6 +14,11 @@ conexiones que faltan. El informe *Datos de mazos* enumera sus hilos con la long
 los extremos; la ventana de mazos muestra los conectores con su asignación de pines y el
 diámetro del haz.
 
+El *Navegador de mazos* (*Conexiones › Navegador de mazos*) enumera los mazos con sus conectores, hilos,
+protecciones, fijaciones y artículos. Un clic en una fila la selecciona en su página y en la disposición del armario;
+el hilo o el conector seleccionado en la página queda marcado en la lista. *Editar mazo* en el menú contextual de un
+mazo abre su ventana. Las filas son las de la vista `harness_items`, que puede copiarse al proyecto y modificarse.
+
 ## Geometría 3D del mazo
 
 Nodos y segmentos con curvas de eje derivadas de los recorridos 3D del diseño del armario
@@ -69,6 +74,45 @@ el orden de procesado con longitudes de corte, longitudes de pelado, terminales 
 juntas), también en los formatos de Komax (`wire_komax`, CSV), Schleuniger
 (`wire_schleuniger`, XML) y Rittal Wire Terminal (`wire_rittal`, CSV); el plugin *Mazos* edita la topología, las protecciones, las fijaciones, el
 tratamiento de los extremos y otros artículos desde la línea de comandos y MCP.
+
+Los hilos sueltos de un armario también llegan a estas cuatro listas: `source` elige
+`harness`, `panel` (los hilos enrutados en el diseño del armario que no pertenecen a ningún
+mazo ni son conductores de cable) o `all`, `enclosure` un armario. Sin ellos las listas
+contienen los mazos, y los hilos del armario en un proyecto sin mazos. Un hilo que continúa
+en otro armario está en la lista del armario en el que empieza, así que se corta una sola
+vez. Las longitudes son las del enrutado, las longitudes de pelado y las punteras las de los
+extremos; de una puntera doble la lista nombra el artículo una vez, en el primero de sus dos
+hilos que está en la lista. Las conexiones que el diseño no pudo enrutar no tienen longitud y
+no figuran: revise antes los hilos abiertos.
+
+**Solo lo nuevo:** el proyecto puede guardar qué hilos recibió la máquina. *Guardar hilos
+nuevos…* en *Espacio de montaje › Mecanizado* guarda los hilos nuevos o modificados desde la
+última lista y los registra (parámetro `scope=new` de las cuatro listas, después
+`mark_wires_exported`). Un hilo cuenta como modificado cuando difieren su número, color,
+sección, longitud de corte, longitudes de pelado, terminales o juntas, no cuando se cambia el
+nombre de un aparato. `wire_removals` lista los hilos exportados que ya no sirven: `deleted`
+(eliminado), `changed` (el estado fabricado antes) y `not_routed` (sigue conectado, pero ahora
+sin camino o sin longitud). Un hilo suelto que pasó a ser conductor de un cable, o un
+conductor que pasó a ser hilo suelto, también cuenta como modificado; la lista nombra el cable
+y el conductor de entonces. Un hilo sin longitud espera hasta tenerla, y una copia del
+proyecto empieza sin este registro. *Retirados* (`forget_exported_wires`) quita los eliminados
+y modificados, `wire_export_status` los cuenta todos. La lista de hilos de producción
+(`wire_list`) contiene siempre todos los hilos.
+
+**Solo los hilos seleccionados:** *Guardar hilos seleccionados…* en el mismo lugar guarda la
+lista de los hilos seleccionados en la página mostrada; el parámetro `wires` los nombra en
+las cuatro listas. No se registran como exportados. La lista general indica además el haz de
+cada hilo, la dirección en la que sale de sus extremos y las canaletas y las rutas de
+tendido por las que pasa, y admite otro separador y otro juego de caracteres (`separator`,
+`encoding`).
+
+**Textos en los hilos:** una máquina que imprime en los hilos recibe un texto para el principio, el final y el centro de
+cada hilo (`text_from`, `text_to`, `text_middle` de las listas para Komax, Schleuniger y Rittal). `{wire}`, `{from}`,
+`{to}`, `{harness}`, `{color}` y `{section}` representan los valores del hilo: `{wire} {to}` imprime su número y su destino.
+La lista tiene entonces las columnas `TextFrom`, `TextTo` y `TextMiddle`; un perfil de exportación guarda los textos de una máquina.
+Un hilo suelto de un armario no tiene `{harness}`. *Guardar hilos nuevos…* y *Guardar hilos seleccionados…* escriben
+la lista sin textos: expórtela en su lugar con `scope=new` o `wires` y los textos, tras `scope=new` después
+`mark_wires_exported`.
 
 ## Planos de clavos
 

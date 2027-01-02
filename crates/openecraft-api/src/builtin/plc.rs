@@ -161,6 +161,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("signal_range", Kind::Str, tr_const!("Signal range, e.g. 0-10 V or 4-20 mA")),
             optional("data_type", Kind::Str, tr_const!("Data type, which sets the data length: BOOL, BYTE, WORD, DWORD, INT, DINT, REAL")),
             optional("symbolic", Kind::Str, tr_const!("Symbolic address entered (empty: the one target tracking determines)")),
+            optional("udt_name", Kind::Str, tr_const!("Name of the user-defined data type the symbolic address is in, without a period (empty: none)")),
+            optional("udt_type", Kind::Str, tr_const!("User-defined data type of the PLC program, without a period")),
             optional("target_search", Kind::Bool, tr_const!("Determine the symbolic address by sensor / actuator search (false: without search)")),
             optional("active", Kind::Bool, tr_const!("The point is the active one of its safety channel pair")),
             optional("readdress", Kind::Bool, tr_const!("Rebuild channel addresses from the card configuration")),
@@ -183,6 +185,20 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("remove", Kind::Bool, tr_const!("Removes the point")),
         ],
         run: set_plc_card_point,
+    },
+    CtxSpec {
+        name: "set_plc_free_address",
+        help: tr_const!("Creates, changes or removes a free symbolic address of a PLC card: a state such as an operating state, a fault or an LED, without a channel or a connection point; the tag exports for memory addresses and the PLC symbol table import include it"),
+        params: &[
+            param("card", Kind::Str, tr_const!("Card tag, e.g. -A1")),
+            param("symbolic", Kind::Str, tr_const!("Symbolic address")),
+            optional("new_symbolic", Kind::Str, tr_const!("New symbolic address")),
+            optional("address", Kind::Str, tr_const!("PLC address, e.g. M10.0 or MW20; needed for a new one")),
+            optional("data_type", Kind::Str, tr_const!("Data type (empty: BOOL)")),
+            optional("comment", Kind::Str, tr_const!("Function text")),
+            optional("remove", Kind::Bool, tr_const!("Removes the free symbolic address")),
+        ],
+        run: set_plc_free_address,
     },
     CtxSpec {
         name: "set_drive",
@@ -344,6 +360,9 @@ fn structure_json(c: &openecraft_core::model::PlcCard, row: &mut Value) {
     if !c.subdevices.is_empty() {
         row["subdevices"] = serde_json::to_value(&c.subdevices).unwrap_or_default();
     }
+    if !c.free_addresses.is_empty() {
+        row["free_addresses"] = serde_json::to_value(&c.free_addresses).unwrap_or_default();
+    }
 }
 
 pub fn hardware_json(prj: &Project) -> Value {
@@ -415,14 +434,15 @@ fn get_plc_hardware(prj: &Project, _: &Args) -> Result<Value, String> {
 }
 
 fn get_plc_points(prj:&Project,a:&Args)->Result<Value,String> {
-    let nl=openecraft_core::netlist::Netlist::build(prj,true);
+    let closed=openecraft_core::netlist::Netlist::build(prj,true);
+    let nl=openecraft_core::netlist::as_drawn(prj,&closed);
     let points=if a.flag("representations") {openecraft_core::plc::representations(prj,&nl)} else {openecraft_core::plc::points(prj,&nl)};
     Ok(json!(points.iter().map(|p| {
         let channels=openecraft_core::plc::channels::definitions(prj,p.id);
         let pins=p.channel_index.and_then(|i|channels.get(i)).map(|c|c.pins.clone()).unwrap_or_default();
         json!({"symbol":p.id,"channel":p.channel_index,"card":p.card,"address":p.address,"input":p.direction,
                "kind":p.io_kind(),"designation":p.channel,"terminal":p.terminal,"pins":pins,"comment":p.function_text,
-               "symbolic":p.shown_symbolic(),"symbolic_entered":p.symbolic,"symbolic_determined":p.determined,"data_type":p.data_type,"signal_type":p.signal_type,"signal_range":p.signal_range,"fail_safe":p.fail_safe,"active":p.active,"placed":true,"group":p.group.code(),"subdevice":p.subdevice,"connected":p.connected,"page":prj.pages[p.page].name,
+               "symbolic":p.shown_symbolic(),"symbolic_entered":p.symbolic,"symbolic_determined":p.determined,"symbolic_full":p.full_symbolic(),"udt_name":p.udt_name,"udt_type":p.udt_type,"data_type":p.data_type,"signal_type":p.signal_type,"signal_range":p.signal_range,"fail_safe":p.fail_safe,"active":p.active,"placed":true,"group":p.group.code(),"subdevice":p.subdevice,"connected":p.connected,"page":prj.pages[p.page].name,
                "binding":p.channel_index.and_then(|index|prj.pages[p.page].symbols[p.sym].plc_bindings.get(&index)),
                "hardware_index":p.channel_index.and_then(|index|openecraft_core::model::plc_hw::bindings::index(prj,p.id,index))})
     }).chain(openecraft_core::plc::unplaced_points(prj).into_iter().map(|(card,p)| card_point_json(card,p))).collect::<Vec<_>>()))
@@ -486,6 +506,42 @@ fn set_plc_card_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let mut v = card_point_json(&card, &p);
         v["placed"] = placed.into();
         Ok(v)
+    })
+}
+
+fn set_plc_free_address(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let card = card_of(prj, a)?.to_string();
+        let symbolic = a.req("symbolic").trim().to_string();
+        let new_symbolic = a.str("new_symbolic").map_or(symbolic.as_str(), str::trim).to_string();
+        if symbolic.is_empty() || new_symbolic.is_empty() {
+            return Err(tr_fmt!("Missing parameter: {}", "symbolic"));
+        }
+        if let Some(t) = a.str("address").filter(|t| openecraft_core::plc::free_address_parts(t).is_none()) {
+            return Err(crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("Not a PLC address: {}", t)));
+        }
+        let list = &mut prj.plc_cards.entry(card.clone()).or_default().free_addresses;
+        let at = list.iter().position(|f| f.symbolic == symbolic);
+        if a.flag("remove") {
+            let at = at.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No free symbolic address {}", symbolic)))?;
+            list.remove(at);
+            return Ok(json!({"card": card, "symbolic": symbolic, "removed": true}));
+        }
+        if at.is_none() && a.str("address").is_none() {
+            return Err(tr_fmt!("Missing parameter: {}", "address"));
+        }
+        let at = at.unwrap_or_else(|| {
+            list.push(Default::default());
+            list.len() - 1
+        });
+        let f = &mut list[at];
+        f.symbolic = new_symbolic;
+        for (key, field) in [("address", &mut f.address), ("data_type", &mut f.data_type), ("comment", &mut f.comment)] {
+            if let Some(v) = a.str(key) {
+                *field = v.trim().to_string();
+            }
+        }
+        Ok(json!({"card": card, "symbolic": f.symbolic, "address": f.address, "data_type": f.data_type, "comment": f.comment}))
     })
 }
 
@@ -756,6 +812,9 @@ fn set_plc_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let card = s.tag.clone();
         let subdevice = int_in(a, "subdevice", 0, plc_hw::MAX_SUBDEVICES.into())?;
+        if let Some(v) = ["udt_name", "udt_type"].iter().filter_map(|p| a.str(p)).find(|v| v.contains('.')) {
+            return Err(crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("A user-defined data type has no period: {}", v)));
+        }
         if let Some(code) = a.str("group").map(str::trim) {
             let group = plc_hw::PointGroup::ALL.into_iter().find(|g| g.code() == code || code.is_empty() && *g == plc_hw::PointGroup::Io)
                 .ok_or_else(|| crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("Unknown function definition group: {}", code)))?;
@@ -770,7 +829,7 @@ fn set_plc_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(search) = a.value("target_search").and_then(Value::as_bool) {
             prj.put_function_value(id, "plc.no_target_search", if search { "" } else { "true" });
         }
-        for (param, key) in [("channel", "plc.channel_designation"), ("signal_range", "plc.signal_range"), ("data_type", "plc.data_type"), ("symbolic", "plc.symbolic")] {
+        for (param, key) in [("channel", "plc.channel_designation"), ("signal_range", "plc.signal_range"), ("data_type", "plc.data_type"), ("symbolic", "plc.symbolic"), ("udt_name", "plc.udt_name"), ("udt_type", "plc.udt_type")] {
             if let Some(v) = a.str(param) {
                 prj.put_function_value(id, key, v.trim());
             }

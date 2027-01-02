@@ -17,7 +17,7 @@ use openecraft_core::geom::{p, P};
 use openecraft_core::model::panel::MountPair;
 use openecraft_core::model::Project;
 use openecraft_core::panel::pairs::{self, Candidate};
-use openecraft_core::panel::part_points;
+use openecraft_core::panel::{part_points, placing};
 use openecraft_core::panel::types::{self, PointKind};
 use openecraft_core::panel::{self, Enclosure, EnclosureExt, Face, ItemKind, PanelItem, PlaneKind, SitePose};
 use openecraft_core::parts::vec3::{norm, sub, V3};
@@ -53,7 +53,16 @@ pub(super) struct Hung {
     pub at: P,
     /// The item as it would be placed.
     pub item: PanelItem,
+    /// What is placed instead with the placement options, if any is set.
+    pub options: Option<Vec<PanelItem>>,
     pub aim: Aim,
+}
+
+impl Hung {
+    /// What a click places.
+    pub fn items(&self) -> &[PanelItem] {
+        self.options.as_deref().unwrap_or(std::slice::from_ref(&self.item))
+    }
 }
 
 /// The item dragged in the 3D view, and how far from its face it was taken.
@@ -69,7 +78,7 @@ pub(super) struct PairAsk {
     on: Option<(u64, String)>,
 }
 
-fn keys(item: &PanelItem, parts: &[Part]) -> Vec<String> {
+pub(super) fn keys(item: &PanelItem, parts: &[Part]) -> Vec<String> {
     pairs::handles(item, false, parts).into_iter().map(|h| h.key.into_owned()).collect()
 }
 
@@ -80,7 +89,7 @@ fn next_key(item: &PanelItem, parts: &[Part], now: &str) -> String {
 }
 
 /// A handle in words.
-fn handle_title(key: &str) -> String {
+pub(super) fn handle_title(key: &str) -> String {
     match key {
         pairs::START => tr("Rail clip, left or top edge").into(),
         pairs::CENTER => tr("Rail clip, middle").into(),
@@ -328,7 +337,7 @@ fn handle_at(item: &PanelItem, parts: &[Part], key: &str) -> Option<V3> {
 impl PanelUi {
     /// The handle the item is moved or placed by: the one chosen last where it has that one,
     /// else the middle of its left edge. `None` for an item without handles (a cutout).
-    fn handle_of(&self, item: &PanelItem, parts: &[Part]) -> Option<String> {
+    pub(super) fn handle_of(&self, item: &PanelItem, parts: &[Part]) -> Option<String> {
         let keys = keys(item, parts);
         let default = if item.kind == ItemKind::Device { pairs::START } else { "left" };
         self.handle.iter().map(String::as_str).chain([default]).find(|k| keys.iter().any(|x| x == k)).map(str::to_string)
@@ -358,18 +367,18 @@ impl PanelUi {
 
     /// The device or accessory of the tool hanging on the pointer at `q` on a face. `None` with
     /// another tool, and in a room for what goes to a mounting height or on the floor.
-    fn hang(&self, prj: &Project, db: &PartsDb, ei: usize, face: Face, q: P, scale: f32) -> Option<Hung> {
+    pub(super) fn hang(&self, prj: &Project, db: &PartsDb, ei: usize, face: Face, q: P, scale: f32) -> Option<Hung> {
         let e = &prj.layout.enclosures[ei];
         let (room, zero) = (e.is_room(), p(0.0, 0.0));
         let item = match &self.tool {
-            Tool::PlaceDevice(tag) if !room || face != Face::Bottom => panel::device_preview(prj, e, tag, zero, face),
+            Tool::PlaceDevice(tag) if !room || face != Face::Bottom => self.with_pattern(prj, panel::device_preview(prj, e, tag, zero, face)),
             Tool::Accessory(part) if !room => {
                 let mut it = panel::accessory(prj, part, face, zero);
                 // One of the parts management comes into the project when it is placed.
                 if !prj.parts.iter().any(|x| x.number == *part) {
                     [it.w, it.h, it.d] = db.get(part).and_then(|x| x.size()).unwrap_or([it.w, it.h, it.d]);
                 }
-                it
+                self.with_pattern(prj, it)
             }
             _ => return None,
         };
@@ -381,7 +390,7 @@ impl PanelUi {
         let mut aim = aim(e, &prj.parts, &item, &handle, Some(q), scale, &[]);
         let grid = p(panel::snap(at.x), panel::snap(at.y));
         let snapped = match &self.tool {
-            Tool::PlaceDevice(tag) => panel::device_preview(prj, e, tag, at, face),
+            Tool::PlaceDevice(tag) => self.with_pattern(prj, panel::device_preview(prj, e, tag, at, face)),
             _ => PanelItem { x: grid.x, y: grid.y, ..item.clone() },
         };
         aim.caught = aim.caught.filter(|c| !flush_first(&snapped, at.x, grid.x, c));
@@ -389,7 +398,21 @@ impl PanelUi {
             Some(c) => PanelItem { x: c.place[0], y: c.place[1], z: c.place[2], ..item },
             None => snapped,
         };
-        Some(Hung { at, item, aim })
+        let options = self.options_here();
+        let changed = options.centred || options.offset != P::default() || (item.kind != ItemKind::Device && options.count > 1);
+        let options = changed.then(|| {
+            // On the point that caught it, the options go on from there.
+            let mut from = item.clone();
+            if let Some(s) = aim.caught.as_ref().and_then(|c| e.item(c.support)) {
+                if s.kind == ItemKind::Rail {
+                    from.seat_on(s);
+                } else {
+                    (from.mounted_on, from.mounting_explicit) = (s.id, true);
+                }
+            }
+            placing::placed(prj, e, from, options)
+        });
+        Some(Hung { at, item, options, aim })
     }
 
     /// [`Self::hang`], after the key for the next handle.
@@ -419,11 +442,20 @@ impl PanelUi {
     /// Places the device of the tool with its top left corner at `at` on a face, or on the
     /// point that caught it, and goes on with the next one.
     pub(super) fn place_device(&mut self, prj: &mut Project, ei: usize, tag: &str, at: P, face: Face, hung: Option<&Hung>) {
-        if let Some(id) = panel::place_device_on(prj, ei, tag, at, face) {
-            if let Some(hung) = hung {
-                self.mount_placed(prj, ei, id, hung);
+        let id = if let Some(items) = hung.and_then(|h| h.options.clone()) {
+            openecraft_core::part_macros::place_devices(prj, ei, items).0.first().copied()
+        } else {
+            let id = panel::place_device_on(prj, ei, tag, at, face);
+            if let Some(id) = id {
+                self.fit_placed(prj, ei, id);
+                if let Some(hung) = hung {
+                    self.mount_placed(prj, ei, id, hung);
+                }
+                openecraft_core::part_macros::place_panel_items(prj, ei, id);
             }
-            openecraft_core::part_macros::place_panel_items(prj, ei, id);
+            id
+        };
+        if let Some(id) = id {
             self.select_item(id);
             let e = &prj.layout.enclosures[ei];
             if e.item(id).is_some_and(|it| !panel::mount_ok(prj, e, it)) {
@@ -555,7 +587,9 @@ impl PanelUi {
             ui.ctx().request_repaint();
             return None;
         }
-        draw_ghost(painter, prj, ei, &hung.item, &seen.pose, seen.screen);
+        for it in hung.items() {
+            draw_ghost(painter, prj, ei, it, &seen.pose, seen.screen);
+        }
         draw(painter, &hung.aim, handle_at(&hung.item, &prj.parts, &hung.aim.handle)?, &|q| seen.view(e, face, q).map(|s| s.0));
         Some(format!("{tag} · {} · {}", e.face_title(face), self.aim_text(ui.ctx(), e, face, &hung.aim)))
     }

@@ -971,8 +971,50 @@ fn a_field_of_the_title_block_keeps_two_languages_in_the_place_of_its_line() {
 }
 
 #[test]
+fn the_descriptions_of_the_structure_are_in_the_display_languages() {
+    let mut prj = Project::default();
+    prj.pages[0].function = "A1".into();
+    prj.pages[0].designation.insert("document".into(), "EFS".into());
+    prj.structures.define(crate::structure::Aspect::Function, "A1", "Pump");
+    prj.structures.define_code("document", "EFS", "Diagram", None);
+    prj.structures.set_supplement(crate::structure::Aspect::Function, "A1", "Hall");
+    prj.structures.code_mut("document", "EFS").unwrap().supplement = "Diagram".into();
+    prj.languages.targets = vec!["de".into()];
+    prj.languages.set("Pump", "de", "Pumpe");
+    prj.languages.set("Diagram", "de", "Plan");
+    prj.languages.set("Hall", "de", "Halle");
+    let text = "{page.function.description}, {page.document.description}";
+    let supplements = "{page.function.supplement}, {page.document.supplement}, {page.location.supplement}";
+    assert_eq!(fill(text, &prj, 0), "Pump, Diagram");
+    assert_eq!(fill(supplements, &prj, 0), "Hall, Diagram, ");
+    prj.languages.display = vec!["de".into()];
+    assert_eq!(fill(text, &prj, 0), "Pumpe, Plan");
+    assert_eq!(fill(supplements, &prj, 0), "Halle, Plan, ");
+}
+
+#[test]
 fn placeholder_names_are_those_a_text_is_filled_with() {
     assert_eq!(placeholder_names("{project} {{no}} { page } a}b {rev.1.name}"), ["project", "page", "rev.1.name"]);
     assert_eq!(placeholder_names("{open"), Vec::<&str>::new());
     assert_eq!(placeholder_names("{{{sheet}}}"), ["sheet"]);
+}
+
+/// Roadmap F03.1: the placeholders and references of a page leave out an aspect that only describes it.
+#[test]
+fn page_placeholders_leave_out_describing_aspects() {
+    let mut prj = Project::new_default();
+    while prj.pages.len() < 3 {
+        let at = prj.pages.len();
+        crate::ops::add_page(&mut prj, PageKind::Schematic, at);
+    }
+    for (i, pg) in prj.pages.iter_mut().enumerate() {
+        (pg.function, pg.location, pg.name) = ("A1".into(), format!("CAB{i}"), (i + 1).to_string());
+    }
+    let read = |prj: &Project| ["page", "page.designation", "page.previous", "page.next", "page.location"].map(|name| placeholder(prj, 1, name).unwrap());
+    let reference = |prj: &Project| crate::properties::position_from(prj, 2, crate::geom::p(0.0, 0.0), 1);
+    assert_eq!(read(&prj), ["=A1+CAB1/2", "=A1+CAB1", "=A1+CAB0/1", "=A1+CAB2/3", "CAB1"]);
+    assert!(reference(&prj).starts_with("=A1+CAB2/3"), "{}", reference(&prj));
+    prj.structures.describing = vec!["location".into()];
+    assert_eq!(read(&prj), ["=A1/2", "=A1", "=A1/1", "=A1/3", "CAB1"]);
+    assert!(reference(&prj).starts_with("/3"), "the same designation: {}", reference(&prj));
 }

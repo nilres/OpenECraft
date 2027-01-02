@@ -653,6 +653,9 @@ pub enum ReportRoot {
     /// parts, potentials (keyed by [`crate::properties::Object::Place`]), what the Unplaced pane
     /// lists. Views only.
     Unplaced,
+    /// The harnesses with their connectors, wires, protections, fixings and parts, what the Harness navigator
+    /// lists. Views only.
+    HarnessItem,
     /// The name of a kind of a newer version, saved as it was read: refusing it would keep the whole
     /// project from being opened for one definition. New kinds therefore are plain names.
     #[serde(untagged)]
@@ -705,6 +708,7 @@ impl ReportRoot {
             ReportRoot::PlugContact => tr("Plug pins"),
             ReportRoot::PlugSide => tr("Plug sides"),
             ReportRoot::Unplaced => tr("Unplaced"),
+            ReportRoot::HarnessItem => tr("Harnesses"),
             ReportRoot::Unknown(name) => name,
         }
     }
@@ -742,6 +746,7 @@ impl ReportRoot {
             | ReportRoot::PlugContact
             | ReportRoot::PlugSide
             | ReportRoot::Unplaced
+            | ReportRoot::HarnessItem
             | ReportRoot::Unknown(_) => return None,
         })
     }
@@ -934,7 +939,7 @@ pub struct ViewInput {
 }
 
 /// Placeholders offered in the title block editor: (placeholder, meaning).
-pub const PLACEHOLDERS: [(&str, &str); 48] = [
+pub const PLACEHOLDERS: [(&str, &str); 51] = [
     ("{project}", tr_const!("Project name")),
     ("{project.description}", tr_const!("Project description")),
     ("{project.description.line}", tr_const!("Project description on one line")),
@@ -953,8 +958,11 @@ pub const PLACEHOLDERS: [(&str, &str); 48] = [
     ("{page.product}", tr_const!("Higher-level product of the page")),
     ("{page.function.description}", tr_const!("Description of the page's function (structure management)")),
     ("{page.location.description}", tr_const!("Description of the page's location (structure management)")),
+    ("{page.function.supplement}", tr_const!("Supplementary field of the page's function (structure management)")),
+    ("{page.location.supplement}", tr_const!("Supplementary field of the page's location (structure management)")),
     ("{page.document}", tr_const!("Document kind of the page (EFS)")),
     ("{page.document.description}", tr_const!("Description of the page's document kind (structure management)")),
+    ("{page.document.supplement}", tr_const!("Supplementary field of the page's document kind (structure management)")),
     ("{page.designation}", tr_const!("Page designation (=A1+CAB1&EFS)")),
     ("{page.type}", tr_const!("Page type")),
     ("{frame}", tr_const!("Plot frame of the page")),
