@@ -220,6 +220,10 @@ conducteur sans section ne répond pas à une liaison qui en demande une. Les li
 restent ; *Réaffecter tous les conducteurs* les reprend dans l'ordre du dessin. Ce à quoi rien ne
 convient reste où il est et est nommé. Les conducteurs de réserve restent libres.
 
+*Paire de conducteurs* dans les propriétés d'un point de définition de liaison (`pair` de ses commandes) nomme la paire à laquelle appartient sa liaison :
+Réaffecter les conducteurs ne la met que sur un conducteur de cette paire, et `cable_cores` signale un conducteur d'une autre paire. `2`, `2.1` et `2.2`
+sont une seule paire : la partie après le point compte ses conducteurs. Si le champ est vide, tout conducteur convient.
+
 **Conducteur à travers un transformateur de courant** : avec *Le conducteur passe à travers* dans les propriétés d'un transformateur de courant
 (`function.conductor_passes`), le conducteur de son primaire le traverse d'un seul tenant, comme dans un transformateur torique ou à barre. La liaison va
 alors de l'appareil placé avant à celui placé après, avec un numéro, une longueur et deux extrémités de fil ; P1 et P2 montrent seulement où elle passe.
@@ -232,7 +236,8 @@ repère et des articles. Chaque fil s'y termine et forme une liaison à lui, tan
 comment un réseau est câblé. *Liaisons continues* dans les propriétés d'une épissure (`function.continuous_points`, p. ex. `1:2`, ou `1:2 3:4` pour quatre
 raccordements) nomme les points de raccordement entre lesquels un conducteur passe sans être coupé, comme avec une dérivation serrée sur un fil : c'est une
 seule liaison avec un numéro et une longueur, les listes nomment l'épissure parmi celles qu'elle traverse (`feedthroughs`), et la dérivation se termine
-toujours à l'épissure.
+toujours à l'épissure. La vérification *Liaisons continues des épissures* (`continuous_connections`) signale une paire où aucun conducteur ne passe, par
+exemple avec un point de raccordement que l'épissure n'a pas.
 
 Une ligne tracée à la main sans article numérote les conducteurs de son nouveau câble. Avec un *Câble standard* dans
 *Liaisons › Croisements de fils…* (`standard_cable --part GEN.CBL-5G2.5`), les liaisons croisées reçoivent les conducteurs de ce câble
@@ -569,6 +574,8 @@ liaisons par numéro ; *Choisir la vue* dans son menu (`⋯`) les groupe par sou
 Un clic choisit une liaison et la montre, Ctrl en ajoute d'autres et Maj une plage ; numéro, couleur, section, classe et description au-dessus de la
 liste sont ceux des liaisons choisies et se modifient pour toutes à la fois, sur leurs points de définition ; une liaison sans point en
 reçoit un. Un champ vidé retire la valeur, de sorte que classe, potentiel et projet comptent. Commande : `update_connections`.
+Après la modification d'un numéro de fil à cet endroit, le volet propose de donner le nouveau aux autres liaisons qui ont encore l'ancien (commande
+`carry_over_wire_number`) ; les liaisons sur des pages validées et celles d'un type de potentiel que la numérotation des fils laisse de côté gardent le leur.
 Les **liaisons non placées** relient deux points de raccordement sans dessin : *Nouvelle liaison non placée* dans le volet, ou
 `add_unplaced_connection`. Le volet les montre en italique, et les listes et rapports les contiennent. La liaison dessinée plus tard entre les deux
 points reprend leurs valeurs, et la liaison non placée disparaît. *Supprimer le placement* dans le menu d'une liaison dessinée retire ses fils et

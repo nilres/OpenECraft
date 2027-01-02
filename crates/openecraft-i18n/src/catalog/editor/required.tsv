@@ -18,6 +18,7 @@
 (repairable)	(reparierbar)	(réparable)	(reparable)
 (set in the program)	(im Programm eingestellt)	(défini dans le programme)	(definido en el programa)
 (set, type to replace)	(gesetzt, zum Ersetzen eingeben)	(défini, saisir pour remplacer)	(definida, escriba para reemplazarla)
+(sides swapped)	(Seiten getauscht)	(côtés inversés)	(lados intercambiados)
 (standard columns)	(Standardspalten)	(colonnes standard)	(columnas estándar)
 (top level)	(oberste Ebene)	(niveau supérieur)	(nivel superior)
 (unchanged)	(unverändert)	(inchangé)	(sin cambios)
@@ -71,6 +72,7 @@
 1 object copied to {}, with 1 definition it lacked	1 Objekt nach {} kopiert, mit 1 dort fehlenden Definition	1 objet copié dans {}, avec 1 définition qui lui manquait	1 objeto copiado a {}, con 1 definición que le faltaba
 1 object copied to {}, with {} definitions it lacked	1 Objekt nach {} kopiert, mit {} dort fehlenden Definitionen	1 objet copié dans {}, avec {} définitions qui lui manquaient	1 objeto copiado a {}, con {} definiciones que le faltaban
 1 object pasted	1 Objekt eingefügt	1 objet collé	1 objeto pegado
+1 other connection still has the wire number {}	1 andere Verbindung hat noch die Leitungsnummer {}	1 autre liaison a encore le numéro de fil {}	1 conexión más tiene todavía el número de hilo {}
 1 page copied	1 Seite kopiert	1 page copiée	1 página copiada
 1 page copied to {}	1 Seite nach {} kopiert	1 page copiée dans {}	1 página copiada a {}
 1 page copied to {}, with 1 definition it lacked	1 Seite nach {} kopiert, mit 1 dort fehlenden Definition	1 page copiée dans {}, avec 1 définition qui lui manquait	1 página copiada a {}, con 1 definición que le faltaba
@@ -765,6 +767,7 @@ Change the address	Adresse ändern	Modifier l’adresse	Cambiar la dirección
 Change the identifiers	Kennzeichen ändern	Modifier les identificateurs	Cambiar los identificadores
 Change the project	Projekt ändern	Modifier le projet	Cambiar el proyecto
 Change them	Ändern	Les modifier	Cambiarlas
+Change to {}	Auf {} ändern	Changer en {}	Cambiar a {}
 Change user…	Benutzer wechseln…	Changer d'utilisateur…	Cambiar de usuario…
 Changed against the frozen routes:	Geändert gegenüber den eingefrorenen Verlegungen:	Modifié par rapport aux tracés figés :	Cambiado respecto a los recorridos congelados:
 Changed by another user before you got the lock	Von einem anderen Benutzer geändert, bevor Sie die Sperre erhielten	Modifié par un autre utilisateur avant que vous obteniez le verrou	Modificado por otro usuario antes de que obtuviera el bloqueo
@@ -1222,6 +1225,7 @@ Copying failed: {}	Kopieren fehlgeschlagen: {}	La copie a échoué : {}	La copia
 Copy…	Kopieren…	Copier…	Copiar…
 Core designations separated by blanks	Aderbezeichnungen, durch Leerzeichen getrennt	Désignations des âmes, séparées par des espaces	Designaciones de núcleos separadas por espacios
 Core labels placed by hand	Aderbeschriftung von Hand platziert	Repères d'âmes placés manuellement	Rótulos de conductores colocados a mano
+Core pair	Aderpaar	Paire de conducteurs	Par de conductores
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Adern 1, 2, 3 … für die gekreuzten Verbindungen, dazu GNYE	Conducteurs 1, 2, 3 … pour les fils croisés, plus GNYE	Conductores 1, 2, 3 … para los cables cruzados, más GNYE
 Cores against the part: not verified, the part is unknown or states none	Adern gegen den Artikel: nicht nachgewiesen, der Artikel ist unbekannt oder nennt keine	Conducteurs par rapport à l'article : non vérifié, l'article est inconnu ou n'en indique aucun	Conductores frente al artículo: no verificado, el artículo es desconocido o no indica ninguno
 Cores needed	Benötigte Adern	Conducteurs nécessaires	Conductores necesarios
@@ -3698,6 +3702,7 @@ Pages, panel layout and plans	Seiten, Schaltschrankaufbau und Pläne	Pages, impl
 Pages: {}	Seiten: {}	Pages : {}	Páginas: {}
 Pages: {} inserted, {} changed, {} deleted, {} left as they are	Seiten: {} eingefügt, {} geändert, {} gelöscht, {} unverändert gelassen	Pages : {} insérées, {} modifiées, {} supprimées, {} laissées telles quelles	Páginas: {} insertadas, {} cambiadas, {} eliminadas, {} dejadas como están
 Pair cross-reference	Paarverweis	Renvoi par paire	Referencia cruzada por pares
+Pair index of the cable cores the connection may be on: Reassign cores keeps to it, and the check reports a core of another pair	Paarindex der Kabeladern, auf denen die Verbindung liegen darf: Adern neu zuordnen hält sich daran, und die Prüfung meldet eine Ader eines anderen Paars	Indice de paire des conducteurs de câble sur lesquels la liaison peut être : Réaffecter les conducteurs s'y tient, et la vérification signale un conducteur d'une autre paire	Índice de par de los conductores de cable en los que puede estar la conexión: Reasignar conductores lo respeta, y la comprobación notifica un conductor de otro par
 Pair objects by	Objekte zuordnen nach	Associer les objets par	Emparejar objetos por
 Pair {}	Paar {}	Paire {}	Par {}
 Paired objects: {}	Zugeordnete Objekte: {}	Objets associés : {}	Objetos emparejados: {}
@@ -5081,6 +5086,8 @@ Sunrise {}, sunset {}	Sonnenaufgang {}, Sonnenuntergang {}	Lever du soleil {}, c
 Supply and conditions	Einspeisung und Bedingungen	Alimentation et conditions	Alimentación y condiciones
 Surge protection	Überspannungsschutz	Protection contre les surtensions	Protección contra sobretensiones
 Surroundings	Umgebungsbereich	Zone environnante	Área circundante
+Swap sides	Seiten tauschen	Inverser les côtés	Intercambiar los lados
+Swaps the external and internal side of the marked terminals	Tauscht die externe und die interne Seite der markierten Klemmen	Inverse le côté externe et le côté interne des bornes marquées	Intercambia el lado externo y el interno de los bornes marcados
 Swing frames out	Schwenkrahmen ausgeschwenkt	Cadres pivotants sortis	Bastidores pivotantes fuera
 Swing the enclosure door open or shut (door devices and their wires move with it)	Gehäusetür auf- oder zuschwenken (Türgeräte und ihre Drähte schwenken mit)	Ouvrir ou fermer la porte de l'armoire (les appareils de porte et leurs fils pivotent avec elle)	Abrir o cerrar la puerta del armario (los equipos de la puerta y sus cables giran con ella)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Die Schranktür auf- oder zuschwenken (Türgeräte und ihre Drähte bewegen sich mit); der Winkel steht im Menü eines Rechtsklicks	Ouvrir ou fermer la porte de l'armoire (les appareils de porte et leurs fils suivent) ; l'angle est dans le menu du clic droit	Abrir o cerrar la puerta del armario (los aparatos de la puerta y sus hilos se mueven con ella); el ángulo está en el menú del clic derecho
@@ -6860,6 +6867,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} on {}: {}	{} auf {}: {}	{} sur {} : {}	{} en {}: {}
 {} open templates	{} offene Vorlagen	{} modèles libres	{} plantillas libres
 {} options switched	{} Optionen geschaltet	{} options commutées	{} opciones conmutadas
+{} other connections still have the wire number {}	{} andere Verbindungen haben noch die Leitungsnummer {}	{} autres liaisons ont encore le numéro de fil {}	{} conexiones más tienen todavía el número de hilo {}
 {} pages copied	{} Seiten kopiert	{} pages copiées	{} páginas copiadas
 {} pages copied to {}	{} Seiten nach {} kopiert	{} pages copiées dans {}	{} páginas copiadas a {}
 {} pages copied to {}, with 1 definition it lacked	{} Seiten nach {} kopiert, mit 1 dort fehlenden Definition	{} pages copiées dans {}, avec 1 définition qui lui manquait	{} páginas copiadas a {}, con 1 definición que le faltaba
@@ -6991,6 +6999,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {}: holding tabs	{}: Haltestege	{} : attaches	{}: puentes de sujeción
 {}: made with a tool of another size: {}	{}: mit einem Werkzeug anderer Größe gefertigt: {}	{} : fait avec un outil d'une autre taille : {}	{}: hecho con una herramienta de otro tamaño: {}
 {}: new in the project	{}: neu im Projekt	{} : nouveau dans le projet	{}: nuevo en el proyecto
+{}: no core belongs to its pair	{}: keine Ader gehört zu ihrem Paar	{} : aucun conducteur n'appartient à sa paire	{}: ningún conductor pertenece a su par
 {}: no core has its colour	{}: keine Ader hat ihre Farbe	{} : aucun conducteur n'a sa couleur	{}: ningún conductor tiene su color
 {}: no core states a sufficient cross-section	{}: keine Ader gibt einen ausreichenden Querschnitt an	{} : aucun conducteur n'indique une section suffisante	{}: ningún conductor indica una sección suficiente
 {}: no drilling data, holes or cutouts are assumed: {}	{}: keine Bohrdaten, Bohrungen oder Ausschnitte sind angenommen: {}	{} : pas de données de perçage, trous ou découpes supposés : {}	{}: sin datos de taladrado, taladros o recortes supuestos: {}

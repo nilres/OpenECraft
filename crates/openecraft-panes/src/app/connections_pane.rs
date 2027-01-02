@@ -50,6 +50,9 @@ pub struct ConnectionsPane {
     /// What the view was last asked for, also when it could not be had: the error holds until
     /// something changes.
     asked: Option<Stamp>,
+    /// The number changed last by hand here, old and new, and for which analysis how many connections still have the old one.
+    renamed: Option<(String, String)>,
+    still: Option<(u64, usize)>,
     kept: Option<Vec<Line>>,
     error: Option<String>,
 }
@@ -116,6 +119,8 @@ pub struct ConnectionsOut {
     pub plan: Option<PlanStep>,
     /// New values for the connections of these wires.
     pub change: Option<(Vec<u64>, Change)>,
+    /// The connections that still have the first number take the second.
+    pub carry: Option<(String, String)>,
 }
 
 impl ConnectionsPane {
@@ -192,6 +197,7 @@ impl ConnectionsPane {
             });
         });
         self.values(ui, session, can_define, &mut out);
+        self.carry_over(ui, session, &mut out);
         let lines = self.kept.as_deref().unwrap_or(&[]);
         let mut clicked = None;
         let row_h = ui.spacing().interact_size.y.max(20.0);
@@ -246,6 +252,35 @@ impl ConnectionsPane {
             self.choose(wire, m);
         }
         out
+    }
+
+    /// After a number changed here: the offer to give it to the other connections that still have the old one.
+    fn carry_over(&mut self, ui: &mut egui::Ui, session: &Session, out: &mut ConnectionsOut) {
+        let Some((from, to)) = &self.renamed else { return };
+        // Not in the frame of the change: the project has it in the next one.
+        if out.change.is_some() {
+            return;
+        }
+        let n = self.still.filter(|s| s.0 == session.analysis.id).map_or_else(|| still_numbered(session, from, to), |s| s.1);
+        self.still = Some((session.analysis.id, n));
+        if n == 0 {
+            return;
+        }
+        let mut done = false;
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            ui.label(super::counted(n, &tr_fmt!("1 other connection still has the wire number {}", from), tr_fmt!("{} other connections still have the wire number {}", n, from)));
+            ui.horizontal(|ui| {
+                if ui.button(tr_fmt!("Change to {}", to)).clicked() {
+                    out.carry = Some((from.clone(), to.clone()));
+                    done = true;
+                }
+                done |= ui.button(tr("Keep")).clicked();
+            });
+        });
+        ui.add_space(6.0);
+        if done {
+            self.renamed = None;
+        }
     }
 
     /// A click on the connection of `wire`: it alone, with Ctrl added or taken away, with Shift
@@ -314,10 +349,24 @@ impl ConnectionsPane {
         if change.is_empty() {
             self.typed = Some((stamp, session.analysis.id, typed));
         } else {
+            if let Some(number) = &change.number {
+                self.renamed = (!was.number.is_empty() && !number.is_empty()).then(|| (was.number.clone(), number.clone()));
+                self.still = None;
+            }
             out.change = Some((wires, change));
         }
         ui.add_space(6.0);
     }
+}
+
+/// How many connections would take `to` for `from`; none while no connection has `to` (the change was refused or undone).
+fn still_numbered(session: &Session, from: &str, to: &str) -> usize {
+    let (prj, an) = (&session.prj, &session.analysis);
+    let points = openecraft_core::conndef::Index::all(prj);
+    if !openecraft_core::wirenum::units(prj, &an.open).iter().any(|u| openecraft_core::wirenum::number_in(prj, &points, u) == to) {
+        return 0;
+    }
+    openecraft_core::wirenum::carried(prj, &an.open, &an.netlist, from, to, None).0.len()
 }
 
 #[cfg(test)]
