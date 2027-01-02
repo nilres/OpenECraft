@@ -2084,3 +2084,5 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {}: part {} is discontinued	{}: {} parçasının üretimi durduruldu
 {}: part {} is discontinued, successor {}	{}: {} parçasının üretimi durduruldu, halefi {}
 {}: the program to run is missing	{}: çalıştırılacak program eksik
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Bir parçadan yeni bir kablo oluşturur ve tanım çizgisini tellerin üzerinden çizer: kesilen bağlantılar reassign_cores kurallarına göre uygun damarları alır, başka bir kablonun veya demetin bağlantıları olduğu gibi kalır. Kalan damarları place_cable_core ile yerleştirin
+Tag of the new cable; the next free one without it	Yeni kablonun etiketi; verilmezse sıradaki boş etiket

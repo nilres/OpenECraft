@@ -4413,3 +4413,6 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Cső- / tömlőanyag-lista
 🔎 Data portal	🔎 Adatportál
 🗄 Parts database	🗄 Alkatrész-adatbázis
+Cable {} made, connections on its cores: {}.	A(z) {} kábel létrehozva, kapcsolatok az erein: {}.
+Click the wires for the cores left: {}	Kattintson a vezetékekre a megmaradt erekhez: {}
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Húzza a(z) {} kábel definíciós vonalát a vezetékein keresztül; a megmaradt erek ezután egyenként helyezhetők el · Esc vagy jobb kattintás a befejezéshez

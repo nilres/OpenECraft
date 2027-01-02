@@ -1993,3 +1993,5 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {}: part {} is discontinued	{}: изделие {} снято с производства
 {}: part {} is discontinued, successor {}	{}: изделие {} снято с производства, преемник {}
 {}: the program to run is missing	{}: отсутствует запускаемая программа
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Создаёт новый кабель по изделию и проводит его линию определения через провода: пересечённые соединения получают подходящие жилы по правилам reassign_cores, соединения другого кабеля или жгута сохраняют то, что имеют. Оставшиеся жилы разместите с помощью place_cable_core
+Tag of the new cable; the next free one without it	Обозначение нового кабеля; без него — следующее свободное

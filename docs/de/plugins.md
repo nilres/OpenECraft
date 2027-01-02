@@ -1070,7 +1070,10 @@ Verbindungen gibt, ohne seinen Artikel und Typ.
 `generate_lines` erzeugt für jedes
 Gerätepaar, dessen Verbindungen kein Kabel haben,
 ein Kabel mit dem nächsten freien BMK und einer Ader je Verbindung (die angegebenen
-`connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. `place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) legt eine freie Ader, die erste oder die genannte, auf
+`connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`.
+`insert_cable_part` (`page`, `points`, `part`, `cable`) legt ein neues Kabel eines Artikels mit seiner Definitionslinie
+an: `cores` listet die Verbindungen mit ihrer Ader, `not_fitting` die ohne, `free` die übrigen Adern.
+`place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) legt eine freie Ader, die erste oder die genannte, auf
 die Verbindung der Leitung an einem Punkt und antwortet mit den noch freien Adern (`free`); `from` ist die Ader, die die
 Verbindung verlassen hat.
 `collect_cable_connections` (`cable`, `connections`, `dry_run`) legt die Verbindungen ohne Kabel, die zwischen denselben Geräten verlaufen wie die gezeichneten des Kabels, nach denselben Regeln auf seine freien Adern: `collected` mit der Ader jeder Verbindung, `not_fitting` wie oben. Die Prüfung

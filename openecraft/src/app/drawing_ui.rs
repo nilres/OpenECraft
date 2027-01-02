@@ -206,6 +206,26 @@ impl App {
         }
     }
 
+    /// Makes the cable of a part with the definition line drawn; the cores left are placed one by one then.
+    pub(super) fn insert_cable(&mut self, ctx: &egui::Context, page: usize, req: crate::editor::InsertCable) {
+        match insert_cable_step(&mut self.session, &self.parts_db, page, &req) {
+            Ok((id, tag, placed)) => {
+                self.editor.selection = [id].into();
+                let mut text = tr_fmt!("Cable {} made, connections on its cores: {}.", tag, placed);
+                let cores = free_cores_now(&self.session.prj, &tag);
+                if cores.is_empty() {
+                    self.editor.set_tool(Tool::Select);
+                } else {
+                    text = format!("{text}\n{}", tr_fmt!("Click the wires for the cores left: {}", cores.join(" ")));
+                    self.editor.set_tool(Tool::CableCores);
+                    (self.editor.cable_target, self.editor.cores) = (tag, cores);
+                }
+                self.notify(ctx, text);
+            }
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
     /// Puts a core on the wire clicked, as the canvas asks; after the last one the tool ends.
     pub(super) fn place_core(&mut self, ctx: &egui::Context, page: usize, req: crate::editor::PlaceCore) {
         let Some(page) = self.session.prj.pages.get(page).map(structure::page_full_name) else { return };
@@ -304,6 +324,37 @@ impl App {
             self.rename_device = Some((old, new));
         }
     }
+}
+
+/// The connections of `prj` as they are drawn now.
+fn connections_now(prj: &Project) -> Vec<openecraft_core::netlist::Connection> {
+    use openecraft_core::netlist::{connections, Netlist};
+    connections(prj, &Netlist::build(prj, true), &Netlist::build(prj, false))
+}
+
+/// The free cores of a cable just made, before the analysis knows it.
+fn free_cores_now(prj: &Project, tag: &str) -> Vec<String> {
+    openecraft_core::core_rules::free_cores(prj, &connections_now(prj), tag)
+}
+
+/// One undo step: the part comes into the project, a new cable takes it, and its definition line is drawn. Gives
+/// the id of the line, the tag of the cable and how many connections got a core.
+fn insert_cable_step(session: &mut crate::session::Session, db: &openecraft_core::parts::PartsDb, page: usize, req: &crate::editor::InsertCable) -> Result<(u64, String, usize), String> {
+    use openecraft_core::{cabledef, core_rules, parts};
+    let part = parts::lookup(&session.prj, Some(db), &req.part).cloned().ok_or_else(|| tr_fmt!("Unknown part: {}", req.part))?;
+    let [a, b] = req.points;
+    if a.same(b) {
+        return Err(tr("The cable definition line has no length").to_string());
+    }
+    if cabledef::crossed_wires(&session.prj.pages[page], a, b).is_empty() {
+        return Err(tr("The cable definition line crosses no wire").to_string());
+    }
+    super::edit_step(session, "insert_cable_part", |prj| {
+        parts::ensure_in_project(prj, db, &part.number);
+        let conns = connections_now(prj);
+        let made = core_rules::insert(prj, &conns, page, req.points, &part, "");
+        Ok((made.id, made.cable, made.places.iter().filter(|p| p.moves()).count()))
+    })
 }
 
 #[cfg(test)]

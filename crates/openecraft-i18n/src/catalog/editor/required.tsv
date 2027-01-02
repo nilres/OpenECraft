@@ -6629,3 +6629,6 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rohr- / Schlauchmaterialliste	📊 Liste des tubes / tuyauteries	📊 Lista de tubos / tuberías
 🔎 Data portal	🔎 Data Portal	🔎 Portail de données	🔎 Portal de datos
 🗄 Parts database	🗄 Artikeldatenbank	🗄 Base d'articles	🗄 Base de datos de artículos
+Cable {} made, connections on its cores: {}.	Kabel {} angelegt, Verbindungen auf seinen Adern: {}.	Câble {} créé, liaisons sur ses conducteurs : {}.	Cable {} creado, conexiones en sus conductores: {}.
+Click the wires for the cores left: {}	Die Leitungen für die übrigen Adern anklicken: {}	Cliquez les fils pour les conducteurs restants : {}	Haga clic en los hilos para los conductores restantes: {}
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Die Definitionslinie des Kabels {} über seine Leitungen ziehen; die übrigen Adern werden danach einzeln platziert · Esc oder Rechtsklick beendet	Tracez la ligne de définition du câble {} à travers ses fils ; les conducteurs restants sont placés un par un ensuite · Échap ou clic droit pour terminer	Trace la línea de definición del cable {} a través de sus hilos; los conductores restantes se colocan después uno a uno · Esc o clic derecho para terminar

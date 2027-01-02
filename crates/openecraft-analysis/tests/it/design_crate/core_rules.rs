@@ -1,5 +1,5 @@
 use openecraft_core::cabledef;
-use openecraft_core::core_rules::{alongside, apply, apply_new, draw, free_cores, one, plan, plan_new, put, Misfit, Place};
+use openecraft_core::core_rules::{alongside, apply, apply_new, draw, free_cores, insert, one, plan, plan_new, put, Misfit, Place};
 use openecraft_core::geom::p;
 use openecraft_core::model::*;
 use openecraft_core::netlist::{connections, Connection, Netlist};
@@ -222,6 +222,7 @@ fn connections_between_the_devices_of_a_cable_are_collected() {
     assert!(done.len() == 3 && done.iter().all(|p| p.moves() && p.misfit.is_none()), "{done:?}");
     assert_eq!(cores(&prj), pairs([("PE", "GNYE"), ("U1", "3"), ("V1", "1"), ("W1", "2")]));
     assert!(collect(&mut prj).is_empty(), "a second run finds none");
+    assert!(prj.pages[0].wires.iter().all(|w| w.cable == CABLE), "the wires name the cable, so that it is drawn at them");
 }
 
 /// What the cable has stays, even on a core that a new connection needs or that does not suit it.
@@ -313,4 +314,47 @@ fn a_connection_leaves_its_core_only_when_replaced() {
     let c = drawn(&prj).into_iter().find(|c| c.key == key).unwrap();
     assert_eq!((c.cable.as_str(), c.core.as_str()), (CABLE, "2"));
     assert!(prj.cables[1].core_row("7").unwrap().connection.is_none());
+}
+
+/// F09.3: a cable part starts with its definition line; what it crosses gets the cores that fit, the shield and
+/// the rest are left to place.
+#[test]
+fn a_cable_part_is_inserted_with_its_definition_line() {
+    let mut prj = motor("7", "1.5 mm²", ["", "", "", ""]);
+    loose(&mut prj, &["U1", "V1", "W1", "PE"]);
+    let mut part = openecraft_core::parts::catalog().iter().find(|p| p.group == "Cables" && p.tech_value("Cores").is_some_and(|c| c.split(' ').count() == 5)).unwrap().clone();
+    let list: Vec<String> = part.tech_value("Cores").unwrap().split(' ').map(String::from).collect();
+    let conns = drawn(&prj);
+    let made = insert(&mut prj, &conns, 0, [p(0.0, 100.0), p(200.0, 100.0)], &part, "");
+    assert_eq!((made.places.len(), made.places.iter().filter(|p| p.moves() && p.misfit.is_none()).count()), (4, 4), "{made:?}");
+    let cable = prj.cable(&made.cable).unwrap().clone();
+    assert_eq!((cable.part.as_str(), cable.core_list()), (part.number.as_str(), list));
+    let on = |prj: &Project, tag: &str| drawn(prj).iter().filter(|c| c.cable == tag && !c.core.is_empty()).count();
+    assert_eq!((on(&prj, &made.cable), free_cores(&prj, &drawn(&prj), &made.cable).len()), (4, 1));
+    let protective = drawn(&prj).iter().find(|c| c.core == "GNYE").map(|c| prj.pages[0].symbols[c.a.sym].pins[c.a.pin] == "PE" || prj.pages[0].symbols[c.b.sym].pins[c.b.pin] == "PE");
+    assert_eq!(protective, Some(true));
+    assert!(cabledef::problems(&prj).is_empty(), "{:?}", cabledef::problems(&prj));
+    // The connections have their cable now: a second line across them takes none; a shield core draws the shield.
+    part.set_tech_value("Cores", Some("1 SH"));
+    let conns = drawn(&prj);
+    let other = insert(&mut prj, &conns, 0, [p(0.0, 110.0), p(200.0, 110.0)], &part, "-W50");
+    assert!(other.places.is_empty() && other.cable == "-W50");
+    let shield = |id: u64| prj.pages[0].cable_defs.iter().find(|d| d.id == id).unwrap().shield;
+    assert!(shield(other.id));
+    assert_eq!(on(&prj, &made.cable), 4);
+}
+
+/// A core placed by hand under a definition line of its cable counts as assigned there.
+#[test]
+fn a_core_placed_under_a_definition_line_counts_for_the_line() {
+    let mut prj = motor("1 2 3 GNYE", "1.5 mm²", ["", "", "", ""]);
+    loose(&mut prj, &["U1", "V1", "W1", "PE"]);
+    let id = prj.new_id();
+    prj.pages[0].cable_defs.push(CableDef { id, a: p(0.0, 100.0), b: p(200.0, 100.0), cable: CABLE.into(), ..Default::default() });
+    for (core, point) in [("1", "U1"), ("2", "V1"), ("3", "W1")] {
+        place(&mut prj, core, point, false).unwrap();
+    }
+    assert_eq!(cabledef::problems(&prj).len(), 1, "one wire is open yet");
+    place(&mut prj, "GNYE", "PE", false).unwrap();
+    assert!(cabledef::problems(&prj).is_empty(), "{:?}", cabledef::problems(&prj));
 }

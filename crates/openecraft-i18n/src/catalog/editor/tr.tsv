@@ -4548,3 +4548,6 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Tüp / boru listesi
 🔎 Data portal	🔎 Veri portalı
 🗄 Parts database	🗄 Parça veritabanı
+Cable {} made, connections on its cores: {}.	{} kablosu oluşturuldu, damarlarındaki bağlantılar: {}.
+Click the wires for the cores left: {}	Kalan damarlar için tellere tıklayın: {}
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	{} kablosunun tanım çizgisini tellerinin üzerinden çizin; kalan damarlar ardından tek tek yerleştirilir · Bitirmek için Esc veya sağ tıklama

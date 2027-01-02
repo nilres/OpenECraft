@@ -4407,3 +4407,6 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Перелік труб / шлангів
 🔎 Data portal	🔎 Портал даних
 🗄 Parts database	🗄 База даних виробів
+Cable {} made, connections on its cores: {}.	Кабель {} створено, з'єднань на його жилах: {}.
+Click the wires for the cores left: {}	Клацніть проводи для решти жил: {}
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Проведіть лінію визначення кабелю {} через його проводи; решту жил потім розміщують по одній · Esc або права кнопка — завершити

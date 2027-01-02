@@ -1,0 +1,1 @@
+- **Insert a cable part:** a cable part chosen in the insert center starts with its definition line. Drawn across the wires it makes a new cable of that part, gives the crossed connections the cores that fit and goes on with the cores left, one by one. On the command line and over MCP: `insert_cable_part` (#2331).

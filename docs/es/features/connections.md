@@ -94,6 +94,11 @@ siguiente pasa al que viene después. Un conductor de protección solo va en una
 una pantalla. Un hilo que ya está en un conductor se queda en él; con Mayús el clic lo quita de ese conductor. Cada clic
 es un paso de deshacer, y la herramienta termina tras el último conductor.
 
+Un artículo de cable elegido en el centro de inserción empieza con su línea de definición: trácela a través de los
+hilos. Se crea un cable nuevo de ese artículo, las conexiones cruzadas reciben los conductores que sirven y los
+conductores restantes se colocan uno a uno como arriba. La línea muestra la pantalla si el cable la tiene. La línea con
+sus conductores es un solo paso de deshacer.
+
 **Recopilar conexiones** en el mismo menú encuentra los hilos junto a un cable: conexiones que no están en ningún
 cable ni mazo, que no son puentes y que unen los mismos dos aparatos que una conexión dibujada del cable. Cada
 una recibe un conductor libre que sirva según las reglas anteriores; las conexiones del cable siguen en sus

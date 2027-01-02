@@ -1068,7 +1068,10 @@ conexiones cruzadas, sin su artículo ni su tipo.
 `generate_lines` crea,
 para cada par de dispositivos cuyas conexiones no
 tienen cable, un cable con la siguiente identificación libre y un conductor por conexión (las
-`connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`. `place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) pone un conductor libre, el primero o el indicado, en la
+`connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`.
+`insert_cable_part` (`page`, `points`, `part`, `cable`) crea un cable nuevo de un artículo con su línea de definición:
+`cores` lista las conexiones con su conductor, `not_fitting` las que no tienen, `free` los conductores restantes.
+`place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) pone un conductor libre, el primero o el indicado, en la
 conexión del hilo en un punto y responde con los conductores que siguen libres (`free`); `from` es el conductor que dejó
 la conexión.
 `collect_cable_connections` (`cable`, `connections`, `dry_run`) pone las conexiones sin cable entre los mismos aparatos que las dibujadas del cable en sus conductores libres según las mismas reglas: `collected` con el conductor de cada una, `not_fitting` como arriba. La

@@ -1993,3 +1993,5 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued	{}: a(z) {} alkatrész megszűnt
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Új kábelt hoz létre egy cikkből, és definíciós vonalát a vezetékeken keresztül húzza meg: a keresztezett kapcsolatok a reassign_cores szabályai szerint megfelelő ereket kapnak, a más kábelhez vagy kábelköteghez tartozók megtartják a sajátjukat. A megmaradt ereket a place_cable_core paranccsal helyezze el
+Tag of the new cable; the next free one without it	Az új kábel jele; nélküle a következő szabad

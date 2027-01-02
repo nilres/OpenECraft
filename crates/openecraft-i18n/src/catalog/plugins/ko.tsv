@@ -1967,3 +1967,5 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {}: part {} is discontinued	{}: 부품 {}이(가) 단종되었습니다
 {}: part {} is discontinued, successor {}	{}: 부품 {}이(가) 단종되었습니다. 후속 제품 {}
 {}: the program to run is missing	{}: 실행할 프로그램이 없습니다
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	부품으로 새 케이블을 만들고 전선을 가로질러 정의선을 그립니다. 교차한 연결은 reassign_cores 규칙에 따라 맞는 심선을 받고, 다른 케이블이나 하네스의 연결은 그대로 유지됩니다. 남은 심선은 place_cable_core로 배치합니다
+Tag of the new cable; the next free one without it	새 케이블의 태그. 지정하지 않으면 다음 빈 태그

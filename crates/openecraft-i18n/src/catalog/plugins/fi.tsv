@@ -3691,3 +3691,5 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {}: part {} is discontinued, successor {}	{}: osa {} on poistunut valikoimasta, seuraaja {}
 {}: the program to run is missing	{}: suoritettava ohjelma puuttuu
 {}: {} is none of 60, 75 and 90 °C	{}: {} ei ole mikään arvoista 60, 75 tai 90 °C
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Luo osasta uuden kaapelin ja piirtää sen määritysviivan johtojen yli: ylitetyt liitännät saavat sopivat johtimet reassign_cores-sääntöjen mukaan, toisen kaapelin tai johtosarjan liitännät pitävät omansa. Sijoita jäljellä olevat johtimet komennolla place_cable_core
+Tag of the new cable; the next free one without it	Uuden kaapelin tunnus; ilman sitä seuraava vapaa

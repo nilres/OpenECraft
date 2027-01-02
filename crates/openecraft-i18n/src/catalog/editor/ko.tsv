@@ -4273,3 +4273,6 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 튜브 / 배관 목록
 🔎 Data portal	🔎 데이터 포털
 🗄 Parts database	🗄 부품 데이터베이스
+Cable {} made, connections on its cores: {}.	케이블 {} 생성됨, 심선의 연결: {}.
+Click the wires for the cores left: {}	남은 심선을 놓을 전선을 클릭하십시오: {}
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	케이블 {}의 정의선을 전선을 가로질러 그리십시오. 남은 심선은 그 후 하나하나 배치합니다 · Esc 또는 오른쪽 클릭으로 종료

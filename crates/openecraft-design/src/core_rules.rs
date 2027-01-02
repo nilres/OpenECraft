@@ -374,6 +374,15 @@ pub fn standard_cable(prj: &Project) -> Option<std::borrow::Cow<'_, Part>> {
     part.tech_value("Cores").is_some_and(|c| !c.trim().is_empty()).then_some(part)
 }
 
+/// Makes a cable with the tag `tag`, empty: the next free one of the page `page`; gives its tag.
+fn new_cable(prj: &mut Project, page: usize, tag: &str) -> String {
+    if tag.is_empty() {
+        return ops::add_cable(prj, &structure::Dt::of_page(&prj.pages[page]).structure());
+    }
+    ops::add_cable_as(prj, tag);
+    tag.to_string()
+}
+
 /// Draws the cable definition line from `a` to `b` by hand and gives its id. Without a standard cable, or for a
 /// cable the project has, as [`cabledef::add`]. With one, wires of a cable make the line one of the first cable it
 /// crosses, whose free cores the other connections get; else a new cable `tag` (empty: the next free one) gets
@@ -392,11 +401,7 @@ pub fn draw(prj: &mut Project, page: usize, [a, b]: [P; 2], tag: &str) -> u64 {
     let new = found.is_none();
     let cable = match found {
         Some(cable) => cable,
-        None if tag.is_empty() => ops::add_cable(prj, &structure::Dt::of_page(&prj.pages[page]).structure()),
-        None => {
-            ops::add_cable_as(prj, tag);
-            tag.to_string()
-        }
+        None => new_cable(prj, page, tag),
     };
     if let Some(c) = prj.cables.iter_mut().find(|c| new && c.tag == cable) {
         c.cores = part.tech_value("Cores").unwrap_or_default().to_string();
@@ -412,4 +417,33 @@ pub fn draw(prj: &mut Project, page: usize, [a, b]: [P; 2], tag: &str) -> u64 {
     let id = prj.new_id();
     prj.pages[page].cable_defs.push(CableDef { id, a, b, cable, shield, ..Default::default() });
     id
+}
+
+/// What [`insert`] made.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Inserted {
+    /// The definition line.
+    pub id: u64,
+    pub cable: String,
+    /// The connections it crosses and the cores they got; one that fits none has none.
+    pub places: Vec<Place>,
+}
+
+/// A new cable of the part `part` with its definition line from `a` to `b` on the page `page`: the connections the
+/// line crosses get the cores that fit ([`plan`]), those of another cable or a harness keep what they have. `tag`:
+/// its tag, checked by the caller ([`ops::new_cable_problem`]); empty: the next free one. A part with a shield core
+/// gets the line with a shield. `conns`: the connections of the project.
+pub fn insert(prj: &mut Project, conns: &[Connection], page: usize, [a, b]: [P; 2], part: &Part, tag: &str) -> Inserted {
+    let cable = new_cable(prj, page, tag);
+    let mut shield = false;
+    if let Some(c) = prj.cables.iter_mut().find(|c| c.tag == cable) {
+        ops::apply_cable_part(c, part);
+        shield = c.is_shielded() || c.core_list().iter().any(|n| core_kind(n) == Kind::Shield);
+    }
+    let keys = uncabled(prj, conns, page, &cabledef::crossed_wires(&prj.pages[page], a, b));
+    let places = plan_new(prj, conns, &cable, &keys);
+    apply_new(prj, conns, &cable, &places);
+    let id = prj.new_id();
+    prj.pages[page].cable_defs.push(CableDef { id, a, b, cable: cable.clone(), shield, ..Default::default() });
+    Inserted { id, cable, places }
 }

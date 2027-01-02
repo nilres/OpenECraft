@@ -96,6 +96,11 @@ Leitungen, die Sie anklicken. Am Zeiger steht die nächste Ader, die Taste für 
 Leitung, die schon auf einer Ader liegt, bleibt dort; mit gedrückter Umschalttaste nimmt der Klick sie von dieser
 Ader. Jeder Klick ist ein Schritt für Rückgängig, und das Werkzeug endet nach der letzten Ader.
 
+Ein Kabelartikel aus dem Einfügezentrum beginnt mit seiner Definitionslinie: Ziehen Sie sie über die Leitungen. Ein
+neues Kabel dieses Artikels entsteht, die gekreuzten Verbindungen erhalten die passenden Adern, und die übrigen Adern
+werden wie oben einzeln platziert. Die Linie zeigt den Schirm, wenn das Kabel einen hat. Die Linie mit ihren Adern ist
+ein Schritt für Rückgängig.
+
 **Verbindungen einsammeln** im selben Menü findet die Drähte neben einem Kabel: Verbindungen, die auf keinem
 Kabel, in keinem Kabelbaum und keine Brücke sind und zwischen denselben zwei Geräten verlaufen wie eine
 gezeichnete Verbindung des Kabels. Jede erhält nach den Regeln oben eine passende freie Ader; die Verbindungen

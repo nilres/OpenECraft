@@ -4417,3 +4417,6 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista rur / przewodów rurowych
 🔎 Data portal	🔎 Portal danych
 🗄 Parts database	🗄 Baza danych artykułów
+Cable {} made, connections on its cores: {}.	Utworzono kabel {}, połączenia na jego żyłach: {}.
+Click the wires for the cores left: {}	Kliknij przewody dla pozostałych żył: {}
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Poprowadź linię definicji kabla {} przez jego przewody; pozostałe żyły są potem umieszczane pojedynczo · Esc lub kliknięcie prawym przyciskiem kończy

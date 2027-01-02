@@ -1997,3 +1997,5 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued	{}: artykuł {} jest wycofany
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Tworzy nowy kabel artykułu i rysuje jego linię definicji przez przewody: przecięte połączenia otrzymują pasujące żyły według reguł reassign_cores, a połączenia innego kabla lub wiązki zachowują to, co mają. Pozostałe żyły umieść za pomocą place_cable_core
+Tag of the new cable; the next free one without it	Oznaczenie nowego kabla; bez niego następne wolne

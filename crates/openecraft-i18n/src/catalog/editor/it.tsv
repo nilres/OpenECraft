@@ -4412,3 +4412,6 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista tubi / tubazioni
 🔎 Data portal	🔎 Data Portal
 🗄 Parts database	🗄 Database articoli
+Cable {} made, connections on its cores: {}.	Cavo {} creato, collegamenti sui suoi conduttori: {}.
+Click the wires for the cores left: {}	Fare clic sui fili per i conduttori rimasti: {}
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Tracciare la linea di definizione del cavo {} attraverso i suoi fili; i conduttori rimasti vengono posizionati dopo uno per uno · Esc o clic destro per terminare

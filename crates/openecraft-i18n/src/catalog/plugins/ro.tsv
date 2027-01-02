@@ -1993,3 +1993,5 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {}: part {} is discontinued	{}: articolul {} este scos din fabricație
 {}: part {} is discontinued, successor {}	{}: articolul {} este scos din fabricație, succesor {}
 {}: the program to run is missing	{}: lipsește programul de executat
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Creează un cablu nou dintr-un articol și îi trasează linia de definire peste fire: conexiunile intersectate primesc conductoarele potrivite după regulile reassign_cores, cele ale altui cablu sau cablaj păstrează ce au. Plasați conductoarele rămase cu place_cable_core
+Tag of the new cable; the next free one without it	Eticheta noului cablu; fără ea, următoarea liberă

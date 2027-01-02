@@ -498,3 +498,27 @@ fn a_symbol_taken_off_the_page_is_placed_again_from_the_unplaced_pane() {
     assert_eq!(coil(&app).unwrap().1, was);
     assert_eq!(app.session.prj.unplaced_functions().count(), 0);
 }
+
+/// A cable part of the insert center: its definition line first, then the cores left one by one.
+#[test]
+fn a_cable_part_starts_with_its_definition_line() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    for x in [60.0, 80.0] {
+        let (a, b) = (k.sym("term", x, 60.0, "-X1", &x.to_string()), k.sym("term", x, 150.0, "-X2", &x.to_string()));
+        k.wire_at((a, 1), (b, 0));
+    }
+    let (ctx, mut app) = opened_demo();
+    app.replace_project(k.prj, None);
+    app.arm_part(&ctx, "GEN.CBL-5G2.5", None);
+    assert_eq!((&app.editor.tool, app.editor.cable_part.as_deref()), (&Tool::CableDef, Some("GEN.CBL-5G2.5")));
+    let p = openecraft_core::geom::p;
+    let line = |a, b| crate::editor::InsertCable { part: "GEN.CBL-5G2.5".into(), points: [a, b] };
+    app.insert_cable(&ctx, 0, line(p(200.0, 100.0), p(210.0, 100.0)));
+    assert!(app.session.prj.cables.is_empty(), "it crosses no wire");
+    app.insert_cable(&ctx, 0, line(p(50.0, 100.0), p(90.0, 100.0)));
+    let tag = app.session.prj.cables[0].tag.clone();
+    assert!(app.session.prj.parts.iter().any(|p| p.number == "GEN.CBL-5G2.5"));
+    assert_eq!((&app.editor.tool, &app.editor.cable_target, app.editor.cores.len()), (&Tool::CableCores, &tag, 3));
+    app.session.undo();
+    assert!(app.session.prj.cables.is_empty() && app.session.prj.pages[0].cable_defs.is_empty(), "one step");
+}

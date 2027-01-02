@@ -190,6 +190,13 @@ impl App {
             return;
         }
         let Some(p) = parts::lookup(&self.session.prj, Some(&self.parts_db), number).cloned() else { return };
+        // A cable starts with its definition line.
+        if key.is_none() && p.group == "Cables" && p.tech_value("Cores").is_some() {
+            self.set_tool(Tool::CableDef);
+            self.editor.cable_target.clear();
+            self.editor.cable_part = Some(number.into());
+            return;
+        }
         let window = match key {
             Some(_) => p.eplan_variants.iter().find(|v| v["symbol"]["key"].as_str() == key).and_then(|v| openecraft_core::macros::eplan_window_of(v.as_ref())),
             None => openecraft_core::macros::chosen_window(&p),

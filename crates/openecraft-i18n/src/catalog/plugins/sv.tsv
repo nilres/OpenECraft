@@ -1994,3 +1994,5 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {}: part {} is discontinued	{}: artikel {} har utgått
 {}: part {} is discontinued, successor {}	{}: artikel {} har utgått, efterföljare {}
 {}: the program to run is missing	{}: programmet som ska köras saknas
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Skapar en ny kabel av en artikel och drar dess definitionslinje över ledningar: de korsade förbindningarna får de ledare som passar enligt reglerna för reassign_cores, de i en annan kabel eller ett kablage behåller vad de har. Placera ledarna som är kvar med place_cable_core
+Tag of the new cable; the next free one without it	Beteckning på den nya kabeln; utan den nästa lediga

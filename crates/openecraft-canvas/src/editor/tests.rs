@@ -5807,3 +5807,28 @@ fn the_cores_tool_asks_for_the_core_at_the_cursor() {
     let out = clicked(&mut ed, p(80.0, 60.0), Modifiers::default());
     assert!(out.place_core.is_none() && out.message.is_some(), "no wire there");
 }
+
+/// The line drawn for a cable part is handed on: the application makes the cable.
+#[test]
+fn the_definition_line_of_a_cable_part_is_asked_for() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 100, a: p(40.0, 40.0), b: p(40.0, 100.0), ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::CableDef);
+    ed.cable_part = Some("GEN.CBL-5G2.5".into());
+    assert!(ed.hint().contains("GEN.CBL-5G2.5"), "{}", ed.hint());
+    let mut asked = None;
+    for q in [p(36.0, 60.0), p(52.0, 60.0)] {
+        let at = ed.w2s(SCREEN, q);
+        for ev in [Event::PointerMoved(at), button(at, true), button(at, false), Event::PointerMoved(at + vec2(300.0, 0.0))] {
+            asked = asked.or(frame_with(&mut ed, &ctx, &mut prj, 0, vec![ev], Modifiers::default()).insert_cable);
+        }
+    }
+    assert_eq!(asked, Some(InsertCable { part: "GEN.CBL-5G2.5".into(), points: [p(36.0, 60.0), p(52.0, 60.0)] }));
+    assert!(prj.cables.is_empty() && prj.pages[0].cable_defs.is_empty());
+    ed.set_tool(Tool::CableDef);
+    assert!(ed.cable_part.is_none(), "the tool chosen again draws an ordinary line");
+}

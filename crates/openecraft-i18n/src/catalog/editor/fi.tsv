@@ -6344,3 +6344,6 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Putki- / putkistoluettelo
 🔎 Data portal	🔎 Dataportaali
 🗄 Parts database	🗄 Osatietokanta
+Cable {} made, connections on its cores: {}.	Kaapeli {} luotu, liitäntöjä sen johtimissa: {}.
+Click the wires for the cores left: {}	Napsauta johtoja jäljellä oleville johtimille: {}
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Piirrä kaapelin {} määritysviiva sen johtojen yli; jäljellä olevat johtimet sijoitetaan sen jälkeen yksitellen · Esc tai hiiren oikea painike lopettaa

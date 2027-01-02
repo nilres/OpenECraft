@@ -4412,3 +4412,6 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rör- / slanglista
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabas
+Cable {} made, connections on its cores: {}.	Kabel {} skapad, förbindningar på dess ledare: {}.
+Click the wires for the cores left: {}	Klicka på ledningarna för de ledare som är kvar: {}
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Dra definitionslinjen för kabel {} över dess ledningar; ledarna som är kvar placeras sedan en i taget · Esc eller högerklick avslutar

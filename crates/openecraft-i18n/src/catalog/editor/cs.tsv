@@ -4408,3 +4408,6 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Seznam trubek / potrubí
 🔎 Data portal	🔎 Datový portál
 🗄 Parts database	🗄 Databáze artiklů
+Cable {} made, connections on its cores: {}.	Kabel {} vytvořen, spojení na jeho žilách: {}.
+Click the wires for the cores left: {}	Klikněte na vodiče pro zbylé žíly: {}
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Veďte definiční čáru kabelu {} přes jeho vodiče; zbylé žíly se poté umístí jednu po druhé · Esc nebo pravé tlačítko ukončí

@@ -4412,3 +4412,6 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Buis- / leidinglijst
 🔎 Data portal	🔎 Dataportaal
 🗄 Parts database	🗄 Artikeldatabase
+Cable {} made, connections on its cores: {}.	Kabel {} gemaakt, verbindingen op zijn aders: {}.
+Click the wires for the cores left: {}	Klik op de draden voor de overgebleven aders: {}
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Trek de definitielijn van kabel {} over zijn draden; de overgebleven aders worden daarna één voor één geplaatst · Esc of rechtsklik om te stoppen

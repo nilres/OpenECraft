@@ -1994,3 +1994,5 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {}: part {} is discontinued	{}: výroba artiklu {} je ukončena
 {}: part {} is discontinued, successor {}	{}: výroba artiklu {} je ukončena, nástupce {}
 {}: the program to run is missing	{}: chybí program ke spuštění
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Vytvoří nový kabel artiklu a nakreslí jeho definiční čáru přes vodiče: překřížená spojení dostanou vhodné žíly podle pravidel reassign_cores, spojení jiného kabelu nebo svazku si ponechají, co mají. Zbylé žíly umístěte pomocí place_cable_core
+Tag of the new cable; the next free one without it	Označení nového kabelu; bez něj další volné

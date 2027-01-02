@@ -1967,3 +1967,5 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {}: part {} is discontinued	{}: 部品 {} は生産終了です
 {}: part {} is discontinued, successor {}	{}: 部品 {} は生産終了です。後継品 {}
 {}: the program to run is missing	{}: 実行するプログラムがありません
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	部品から新しいケーブルを作成し、電線を横切る定義線を描画します。横切った接続には reassign_cores の規則に従って合う芯線が付き、他のケーブルやハーネスの接続はそのままです。残りの芯線は place_cable_core で配置します
+Tag of the new cable; the next free one without it	新しいケーブルの記号。指定しない場合は次の空き記号

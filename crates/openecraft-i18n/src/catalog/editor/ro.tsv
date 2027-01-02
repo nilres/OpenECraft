@@ -4407,3 +4407,6 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Listă de tuburi / conducte
 🔎 Data portal	🔎 Portal de date
 🗄 Parts database	🗄 Bază de date de articole
+Cable {} made, connections on its cores: {}.	Cablul {} a fost creat, conexiuni pe conductoarele sale: {}.
+Click the wires for the cores left: {}	Faceți clic pe fire pentru conductoarele rămase: {}
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Trasați linia de definire a cablului {} peste firele sale; conductoarele rămase se plasează apoi unul câte unul · Esc sau clic dreapta pentru a termina

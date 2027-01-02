@@ -4278,3 +4278,6 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 チューブ / 配管リスト
 🔎 Data portal	🔎 データポータル
 🗄 Parts database	🗄 部品データベース
+Cable {} made, connections on its cores: {}.	ケーブル {} を作成しました。芯線上の接続: {}。
+Click the wires for the cores left: {}	残りの芯線の電線をクリックしてください: {}
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	ケーブル {} の定義線を電線を横切るように描画します。残りの芯線はその後 1 本ずつ配置します · Esc または右クリックで終了

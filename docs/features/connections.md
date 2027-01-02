@@ -88,6 +88,10 @@ A protective core only goes on a protective conductor, a shield on a shield. A w
 left alone; with Shift held the click takes it off that core. Each click is one undo step, and the tool ends
 after the last core.
 
+A cable part chosen in the insert center starts with its definition line: draw it across the wires. A new cable of
+that part is made, the connections the line crosses get the cores that fit, and the cores left are placed one by one
+as above. The line shows the shield when the cable has one. The line with its cores is one undo step.
+
 **Collect connections** in the same menu finds the wires beside a cable: connections on no cable, in no
 harness and no jumper, that run between the same two devices as a drawn connection of the cable. Each gets
 a free core that fits by the rules above; the connections the cable has stay on their cores. A connection

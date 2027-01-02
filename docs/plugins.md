@@ -1022,7 +1022,10 @@ crosses, without its part and type.
 `generate_lines` makes a cable with the
 next free tag and one core per connection for each pair of devices whose connections have no
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
-`dry_run`. `place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) puts a free core, the first or the one named, on the
+`dry_run`.
+`insert_cable_part` (`page`, `points`, `part`, `cable`) makes a new cable of a part with its definition line: `cores`
+lists the connections with the core each got, `not_fitting` those without one, `free` the cores left.
+`place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) puts a free core, the first or the one named, on the
 connection of the wire at a point and answers with the cores still `free`; `from` is the core the connection left.
 `collect_cable_connections` (`cable`, `connections`, `dry_run`) puts the connections on no cable that run between the same devices as the drawn ones of the cable on its free cores by the same rules: `collected` with the core of each, `not_fitting` as above. The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
