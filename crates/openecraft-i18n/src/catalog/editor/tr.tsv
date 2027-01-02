@@ -3878,6 +3878,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	Üç parmak
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Burada üç tel birleşmeli: biri yönünde, ikisi enine. O zamana kadar bağlantı şema sırasında zincirlenir.
 Three-phase short-circuit current at the supply point	Besleme noktasındaki üç fazlı kısa devre akımı
+Tighten with {} Nm	{} Nm ile sıkın
 Tilt	Eğim
 Time for the way	Yol için süre
 Time span	Zaman aralığı
@@ -4614,6 +4615,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: soyma {} mm, {}
 {}: the daylight of every hour of the year	{}: yılın her saatinin gün ışığı
 {}: the year of {}	{}: {} yılı
+{}: tighten with {} Nm	{}: {} Nm ile sıkın
 {}: {} %, {} of {} items alike	{}: {} %, benzer öğeler: {} / {}
 {}: {} addresses changed	{}: {} adres değiştirildi
 {}: {} changes in the open project (not saved yet)	{}: açık projede {} değişiklik (henüz kaydedilmedi)

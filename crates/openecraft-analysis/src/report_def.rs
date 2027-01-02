@@ -203,7 +203,7 @@ pub fn run(prj: &Project, an: &Analysis, def: &ReportDef) -> Result<Table, Strin
 /// through the terminations chosen in the layout. Nothing else than the texts of the definition reads the rows.
 fn names_ends(def: &ReportDef) -> bool {
     let text = format!("{def:?}");
-    def.root == ReportRoot::Connection && ["_termination", "_strip", "_end_part"].iter().any(|n| text.contains(n))
+    def.root == ReportRoot::Connection && ["_termination", "_strip", "_end_part", "_torque"].iter().any(|n| text.contains(n))
 }
 
 /// [`run`] through a reader of the queries: the project as [`PROJECT`] has it and the areas of
@@ -723,7 +723,8 @@ impl DerivedRows {
 
     /// The connections in the order of the connection list, each leading to the symbol at its source end: its cells
     /// there, its key (parallel cores share one), the devices of its ends, where its target end is drawn, its harness,
-    /// whether its wires are drawn from end to end, its place among those of its net and with `ends` how its ends are made.
+    /// whether its wires are drawn from end to end, its place among those of its net and with `ends` how its ends are made and the
+    /// tightening torques of the clamps there.
     fn connections(prj: &Project, conns: &[Connection], ends: Option<&openecraft_core::production::Ends>) -> Self {
         let mut of_net: std::collections::HashMap<&str, usize> = std::collections::HashMap::new();
         let rows = conns
@@ -757,6 +758,11 @@ impl DerivedRows {
                 values.extend(made.map(|e| measured(e.map_or(0.0, |e| e.strip), UnitGroup::Length, "mm")));
                 // A twin ferrule is counted at one of its two wires.
                 values.extend(made.map(|e| text_value(&e.filter(|e| !e.shared).map_or(String::new(), |e| e.part()))));
+                let torque = |p| match ends.filter(|_| c.joint.is_empty()) {
+                    Some(ends) => ends.clamp(&openecraft_core::netlist::pin_designation(prj, p)).torque_text(),
+                    None => String::new(),
+                };
+                values.extend([c.a, c.b].map(|p| text_value(&torque(p))));
                 (values, crate::reports::connection_target(prj, c))
             })
             .collect();

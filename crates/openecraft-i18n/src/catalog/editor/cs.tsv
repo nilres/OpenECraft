@@ -3753,6 +3753,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	Tři prsty
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Zde se musí stýkat tři vodiče: jeden v jeho směru a dva napříč. Do té doby je spojení řetězeno v pořadí ve schématu.
 Three-phase short-circuit current at the supply point	Třífázový zkratový proud v místě přívodu
+Tighten with {} Nm	Utáhnout momentem {} Nm
 Tilt	Sklon
 Time for the way	Doba přejezdu dráhy
 Time span	Časový úsek
@@ -4474,6 +4475,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: odizolovat {} mm, {}
 {}: the daylight of every hour of the year	{}: denní světlo každé hodiny roku
 {}: the year of {}	{}: rok {}
+{}: tighten with {} Nm	{}: utáhnout momentem {} Nm
 {}: {} %, {} of {} items alike	{}: {} %, podobné prvky: {} z {}
 {}: {} addresses changed	{}: změněno adres: {}
 {}: {} changes in the open project (not saved yet)	{}: {} změn v otevřeném projektu (zatím neuloženo)

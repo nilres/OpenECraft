@@ -5410,6 +5410,7 @@ Three wires must meet here: one in its direction and two across. Until then the 
 Three-phase short-circuit current at the supply point	Kolmivaiheinen oikosulkuvirta syöttöpisteessä
 Through all levels; move it to its place in the building's floor plan	Kaikkien kerrosten läpi; siirrä se paikalleen rakennuksen pohjapiirroksessa
 Tick the rows to import	Valitse tuotavat rivit
+Tighten with {} Nm	Kiristä momentilla {} Nm
 Tilt	Kallistus
 Time for the way	Matkaan kuluva aika
 Time span	Aikaväli
@@ -6399,6 +6400,7 @@ x {}, z {}	x {}, z {}
 {}: the daylight of every hour of the year	{}: päivänvalo vuoden jokaiselta tunnilta
 {}: the fields of this item cannot be compared, its kind keeps it in a record of the project	{}: tämän kohteen kenttiä ei voida verrata, sen laji säilyttää sen projektin tietueessa
 {}: the year of {}	{}: vuosi {}
+{}: tighten with {} Nm	{}: kiristä momentilla {} Nm
 {}: {} %, {} of {} items alike	{}: {} %, samankaltaisia kohteita: {} / {}
 {}: {} addresses changed	{}: {} osoitetta muutettu
 {}: {} becomes {}	{}: {} muuttuu arvoon {}

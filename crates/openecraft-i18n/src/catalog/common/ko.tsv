@@ -1002,6 +1002,7 @@ Thickest sheet or bar, mm	최대 판금 또는 바 두께(mm)
 This page sets no cookies, uses no tracking and loads nothing from other servers.	이 페이지는 쿠키를 설정하지 않고, 추적을 사용하지 않으며, 다른 서버에서 아무것도 불러오지 않습니다.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	유체 부품 포트의 나사 또는 외경, 예: G1/4 또는 8 mm. 모든 연결점에 하나 또는 순서대로 각각 하나, 세미콜론으로 구분
 Thyristor, triac, transistor	사이리스터, 트라이액, 트랜지스터
+Tightening torque	조임 토크
 Time	시간
 Time per drilling, punching or bending operation, s	드릴링, 펀칭 또는 굽힘 작업당 시간(s)
 Time per tool change, s	공구 교환당 시간(s)

@@ -3757,6 +3757,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	Tre fingre
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Her skal tre ledere mødes: en i dets retning og to på tværs. Indtil da kædes forbindelsen i diagrammets rækkefølge.
 Three-phase short-circuit current at the supply point	Trefaset kortslutningsstrøm ved forsyningspunktet
+Tighten with {} Nm	Spænd med {} Nm
 Tilt	Hældning
 Time for the way	Tid for vejen
 Time span	Tidsrum
@@ -4478,6 +4479,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: afisoler {} mm, {}
 {}: the daylight of every hour of the year	{}: dagslyset for hver time af året
 {}: the year of {}	{}: året for {}
+{}: tighten with {} Nm	{}: spænd med {} Nm
 {}: {} %, {} of {} items alike	{}: {} %, {} af {} elementer ligner
 {}: {} addresses changed	{}: {} adresser ændret
 {}: {} changes in the open project (not saved yet)	{}: {} ændringer i det åbne projekt (endnu ikke gemt)

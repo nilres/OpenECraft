@@ -3757,6 +3757,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	Tre fingrar
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Här måste tre ledare mötas: en i dess riktning och två tvärs över. Till dess kedjas förbindelsen i schemats ordning.
 Three-phase short-circuit current at the supply point	Trefasig kortslutningsström vid matningspunkten
+Tighten with {} Nm	Dra åt med {} Nm
 Tilt	Lutning
 Time for the way	Tid för sträckan
 Time span	Tidsspann
@@ -4478,6 +4479,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: skala {} mm, {}
 {}: the daylight of every hour of the year	{}: dagsljuset för varje timme under året
 {}: the year of {}	{}: året för {}
+{}: tighten with {} Nm	{}: dra åt med {} Nm
 {}: {} %, {} of {} items alike	{}: {} %, {} av {} objekt liknar varandra
 {}: {} addresses changed	{}: {} adresser ändrade
 {}: {} changes in the open project (not saved yet)	{}: {} ändringar i det öppna projektet (inte sparade ännu)
