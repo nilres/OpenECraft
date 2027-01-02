@@ -31,6 +31,7 @@ A column of a view has only a header, a format and a width	视图的列只有标
 A corner of the region is no finite number	区域的一个角点不是有限数
 A corner of the region lies more than {} mm from the origin	区域的一个角点距原点超过 {} mm
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	采光系数介于 0 和 100 % 之间；0 采用用途的值
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	设备或附件用螺钉固定在板上，但其部件没有给出安装孔，或者设备在门上而其部件没有给出开孔。此时钻孔图和机器程序假定对角的两个孔，或按其外形的开孔（控制和信号设备为 Ø 22.5 mm），这可能不合适。解决方法：按制造商图纸输入部件的安装孔或开孔，或者关闭该项目的加工并手工制作。
 A device tag must not be empty	设备标识不能为空
 A fabric lets 0 to 1 of the light through, and its openings are at most that	织物透过 0 到 1 的光，其开孔至多为该值
 A harness goes with the source harness, an enclosure with the source panel	线束与来源 harness 一起使用，机柜与来源 panel 一起使用
@@ -147,6 +148,7 @@ Approvals	认证
 Approved by	批准人
 Areas filled with a colour of their own are filled in the colour of their line.	以自身颜色填充的区域将以其线条颜色填充。
 Arms {} and {}	分支{}和{}
+As drawn	按绘制长度
 Asset number	资产编号
 Assumed	假定
 Author of the last revision	最新修订的作者
@@ -295,6 +297,7 @@ Changeover switch, cam operated	转换开关，凸轮操作
 Changeover switch, cam profile operated	转换开关，曲线凸轮操作
 Changeover switch, manually operated	转换开关，手动操作
 Changeover switch, roller operated	转换开关，滚轮操作
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	列表的字符集：utf-8（默认）、utf-8-bom（带 BOM）或 windows-1252；其中没有的字符会报错
 Check schemes	检查方案
 Check valve	止回阀
 Checked	已检查
@@ -527,6 +530,7 @@ Device tag {} must not contain blanks or the separators ; | , :	设备标识 {} 
 Device tag {} must not contain the reserved character {}	设备标识 {} 不得包含保留字符 {}
 Device tag {} must start with -, =, + or #	设备标识 {} 必须以 -、=、+ 或 # 开头
 Device {} does not exist	设备 {} 不存在
+Device {} is not on the pages to copy	设备 {} 不在要复制的页上
 Devices and connection points	设备和连接点
 Devices by structure	按结构列出设备
 Devices by type	按类型列出设备
@@ -590,6 +594,7 @@ Drawing number	图号
 Drill	钻头
 Drilling	钻孔
 Drilling and milling centre	钻铣加工中心
+Drilling data	钻孔数据
 Drive type	传动方式
 Driven by	驱动设备
 Driven machine	被驱动机器
@@ -1329,6 +1334,7 @@ No luminaires	无灯具
 No option content is kept without a page under the id {}	id {} 下没有不带页而保留的选项内容
 No option {}	选项 {} 不存在
 No page or page item with id {}	不存在 ID 为 {} 的页或页元素
+No part of a device has this ID: it was removed since the export, or the file is of another project	没有设备的部件具有此 ID：它在导出后已被删除，或者文件属于另一个项目
 No pin {} on plug {}	插头 {1} 上不存在引脚 {0}
 No plugs	没有插头
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	文件中没有任何属性与项目的属性同名：请定义一个同名属性，或用 map 分配
@@ -1347,6 +1353,7 @@ No symbol {} in the project	项目中没有符号 {}
 No template of the user is named {}	没有名为 {} 的用户模板
 No terminal {}	没有端子 {}
 No window {}	没有窗 {}
+No wire {} in the list	列表中没有导线 {}
 No wires at the pins of {}	{} 的引脚上没有导线
 Nominal discharge current	标称放电电流
 Non-return valve	单向阀
@@ -1412,6 +1419,8 @@ OK, Not OK or Not applicable	OK、不合格或不适用
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	对象只能复制到原理图页、概览页或图形页；页 {} 不属于其中任何一种
 Observer {}	观察者 {}
 Octagon	8边形
+Of the free space	按空闲空间
+Of the nearest rail or duct	按最近的导轨或线槽
 Office	办公室
 Ohm	欧姆
 Ohmmeter	欧姆表
@@ -1432,6 +1441,7 @@ Only another enclosure can be bayed there	那里只能并接另一个机柜
 Only devices are mounted on a rail	只有设备可以安装在导轨上
 Only revisions that are not released can be submitted	只能提交尚未发布的修订
 Only symbols of the symbol library can be scaled	只能缩放符号库中的符号
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	仅这些导线，用分号分隔，每根按其两端 (-S1:13|-K1:A1)、编号或 ID 指定；两端相同时，后面的编号指定一根导线 (-S1:13|-K1:A1|12)，#2 指定第二根（默认：来源的所有导线）
 Only {}	仅 {}
 Only {} of {} items were sent: {} cannot be written ({})	仅发送了 {} 个条目，共 {} 个：无法写入 {} ({})
 Open area	开放区域
@@ -1540,7 +1550,7 @@ Page / column (3.4.1)	页 / 列 (3.4.1)
 Page by page	逐页
 Page designation	页标识
 Page designation (=A1+CAB1&EFS)	页标识 (=A1+CAB1&EFS)
-Page name	页名
+Page list	页面列表
 Page number	页码
 Page numbers used more than once	重复使用的页码
 Page order	页顺序
@@ -1582,7 +1592,6 @@ Part description	部件描述
 Part differs	部件不同
 Part note	部件备注
 Part numbers	部件编号
-Part numbers that differ only in case	仅大小写不同的部件编号
 Part {} has no position number in the bill of materials	部件 {} 在物料清单中没有位置编号
 Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}（被 {} 使用）
 Partial	部分
@@ -2010,6 +2019,7 @@ Sensor	传感器
 Sensor and measurement	传感与测量
 Sensor, measuring transducer	传感器、测量变送器
 Sensors	传感器
+Separator of the fields: semicolon (default), comma or tab	字段分隔符：semicolon（分号，默认）、comma（逗号）或 tab
 Sequential (1, 2, 3 …)	连续（1、2、3 …）
 Serial number	序列号
 Service unit	气源处理单元
@@ -2175,7 +2185,6 @@ Suitable for drag chains	适用于拖链
 Sum	总和
 Sun {} h a year, {} h where it shines longest	全年日照 {} h，最长处 {} h
 Supplementary bonding	辅助等电位联结
-Supplementary field	附加字段
 Supplementary fields	附加字段
 Suppliers	供应商
 Supply and metering	供电与计量
@@ -2279,6 +2288,7 @@ The archive was written by a newer version (archive version {})	该归档由更�
 The assembly manufacturer must be named (IEC 61439-1, 6.1)	必须指明成套设备制造商 (IEC 61439-1, 6.1)
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	并柜后的控制柜在其房间中：L 形平面图、内墙、门和窗、放置到位的并柜、墙上带插座的导轨、墙装应急灯以及顶部下方的电缆桥架。
 The cable of {} needs at least {} cores	{} 的电缆至少需要 {} 芯
+The cell holds a formula without a value: {}	单元格包含没有值的公式：{}
 The change would change what {} stands for in another element	此更改会改变 {} 在另一个元素中的含义
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	所选检查方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The codes set class by class for this project; a project template passes them on	为本项目逐类设定的代码；项目模板会将其传递下去
@@ -2304,6 +2314,7 @@ The exception for Ø{} needs a drill, on a punching machine a round punch: T{} i
 The export lacks the linked file {}: it is not collected in the project	导出中缺少链接的文件 {}：它未收集到项目中
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	导出配置 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	观察者的眼睛至少距地面 300 mm，且位于天花板下方 {} mm 处
+The file has this ID more than once; the first row counts	文件中多次出现此 ID；以第一行为准
 The file holds no symbols: export the symbol library itself in EPLAN	文件中没有符号：请在 EPLAN 中导出符号库本身
 The file is damaged or not a project of Elektroplanung	文件已损坏或不是 Elektroplanung 项目
 The file is empty	文件为空
@@ -2436,6 +2447,10 @@ The revision is not approved	该修订未获批准
 The revision is not in review	该修订不在审阅中
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	所选修订样式已不在项目的任何标准中，不再适用：请选择其他样式或恢复其文件
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	并柜排列所在的房间及其泵：泵电机经柜顶的电缆密封接头供电，泵和储罐落地放置，球阀和压力表装在墙上，水回路的 DN25 管道沿墙面管道走线进行 3D 布线。
+The row has no ID	该行没有 ID
+The row has no quantity	该行没有数量
+The row is for the part {}, the project has {} there	该行对应部件 {}，而项目中该处为 {}
+The rows of the part have different position numbers: {}	该部件的各行具有不同的位置编号：{}
 The scale must be greater than 0	比例必须大于 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	段 [mill_lift] 必须在 {x} 和 {y} 之前的一行抬起刀具，并在其后的一行放下刀具
 The section [{}] needs the placeholders {}	段 [{}] 需要占位符 {}
@@ -2492,6 +2507,7 @@ This is no file of a CNC machine	这不是 CNC 机器的文件
 This is subproject {} of {}	这是 {1} 的子项目 {0}
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	此程序切除连接点：仍在板材中的工件会脱落。请先取出或固定工件
 This project is not a subproject	此项目不是子项目
+This quantity is counted by the program: change what it counts	此数量由程序计算：请更改被计算的内容
 Threads	螺纹
 Through hole	通孔
 Through hole with nut	带螺母的通孔
@@ -2581,6 +2597,7 @@ Two connection symbols on page {} lie on the same point	第 {} 页上有两个�
 Two devices of this run would get the tag {}	此次编号中有两个设备会得到标识符 {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	两个相邻的编号无法区分：请为其中一个指定宽度，如 {number:3}
 Two pages would get the same name	两页将得到相同的名称
+Two pages would have the same full name: {}. Rename or renumber them first	两个页会有相同的全名：{}。请先重命名或重新编号
 Two points of an escape route lie on each other	疏散路线的两个点重合
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	两个程序会得到相同的名称：需要 {enclosure} 或 {enclosure_number}，以及 {sheet} 或 {number}
 Two-way switch (installation)	双控开关（建筑安装）
@@ -2599,20 +2616,22 @@ Unexpected {}	意外的 {}
 Unit of measurement	计量单位
 Unit price	单价
 Unknown cable {}	未知电缆 {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	未知字符集 {}，请使用 utf-8、utf-8-bom 或 windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	未知的复制范围 {}：请指定 full、without_reports、header 或 interactive
 Unknown function {}	未知功能 {}
 Unknown function {} in the formula	公式中有未知运算 {}
-Unknown handle: {}	未知的固定点：{}
 Unknown job {}	未知作业 {}
 Unknown kind of furniture: {}	未知的家具类型：{}
 Unknown letter-code class: {}	未知的字母代码类别：{}
 Unknown mounting point: {}	未知的安装点：{}
 Unknown object: {}	未知对象：{}
 Unknown order of the bookmarks: {}	未知的书签排列：{}
+Unknown page aspect: {}	未知的页方面：{}
 Unknown placeholder {} in the file name	文件名中有未知的占位符 {}
 Unknown placeholder {} in the text of the bookmarks	书签文本中有未知的占位符 {}
 Unknown revision	未知修订
 Unknown scope {}, use all or new	未知范围 {}，请使用 all 或 new
+Unknown separator {}, use semicolon, comma or tab	未知分隔符 {}，请使用 semicolon、comma 或 tab
 Unknown settings level: {}	未知的设置级别：{}
 Unknown source {}, use panel, harness or all	未知来源 {}，请使用 panel、harness 或 all
 Unknown symbol '{}'	未知符号“{}”
@@ -2696,6 +2715,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	最
 Whole drawing	整个图纸
 Width (mm)	宽度 (mm)
 Winding connection	绕组接法
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 没有字符 {} ({})：请以 UTF-8 保存列表或更改文本
 Wire assigned to unknown cable {}	导线分配给了未知电缆 {}
 Wire colour GNYE is reserved for protective conductors ({})	导线颜色 GNYE 专用于保护导体（{}）
 Wire colours and cross-sections	导线颜色和截面积
@@ -2873,6 +2893,7 @@ yellow	黄色
 {} (the files as they were: {})	{}(原来的文件:{})
 {} (unused)	{}（未使用）
 {} ({}) is not connected to the equipotential bonding	{} ({}) 未连接到等电位联结
+{} and {}	{} 和 {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} 和 {} 都是端子排、插头或 PLC 卡，不能合并
 {} and {} are not selective	{} 和 {} 不具有选择性
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} 和 {} 在检验和测试报告中都有结果；请先删除其中一个的结果
@@ -3107,6 +3128,7 @@ yellow	黄色
 {}: mounting planes {} and {} run into each other	{}：安装平面 {} 与 {} 相互穿过
 {}: mounting problem {}: {}	{}：安装问题 {}：{}
 {}: no consumption data for {}	{}：没有 {} 的消耗数据
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}：无钻孔数据，{} 上的孔或开孔为假定值：{}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}：跳线 {} 没有跳线部件（端子部件的技术数据 Jumper）
 {}: no light	{}：无光
 {}: no part assigned	{}：未分配部件

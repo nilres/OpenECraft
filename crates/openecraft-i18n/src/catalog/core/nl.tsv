@@ -34,6 +34,7 @@ A column of a view has only a header, a format and a width	Een kolom van een wee
 A corner of the region is no finite number	Een hoek van het gebied is geen eindig getal
 A corner of the region lies more than {} mm from the origin	Een hoek van het gebied ligt meer dan {} mm van de oorsprong
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Een daglichtfactor ligt tussen 0 en 100 %; 0 neemt die van het gebruik
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Een apparaat of accessoire is op een plaat geschroefd, maar het artikel vermeldt geen bevestigingsgaten, of een apparaat zit in de deur en het artikel vermeldt geen uitsparing. Het boorpatroon en de programma's van de machines gaan dan uit van twee gaten in tegenoverliggende hoeken, of van een uitsparing volgens de omtrek (Ø 22.5 mm voor bedienings- en signaleringsapparaten), wat mogelijk niet past. Oplossing: voer de bevestigingsgaten of de uitsparing van het artikel in volgens de tekening van de fabrikant, of schakel Bewerking uit voor het element en maak ze met de hand.
 A device tag must not be empty	Een apparaatcode mag niet leeg zijn
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Een doek laat 0 tot 1 van het licht door, en zijn openingen zijn hoogstens zo groot
 A harness goes with the source harness, an enclosure with the source panel	Een kabelboom hoort bij de bron harness, een behuizing bij de bron panel
@@ -162,6 +163,7 @@ Approvals	Keuringen
 Approved by	Goedgekeurd door
 Areas filled with a colour of their own are filled in the colour of their line.	Vlakken met een eigen vulkleur worden gevuld in de kleur van hun lijn.
 Arms {} and {}	Armen {} en {}
+As drawn	Zoals getekend
 Assemblies that contain themselves	Samenstellingen die zichzelf bevatten
 Asset number	Assetnummer
 Assumed	Aangenomen
@@ -323,6 +325,7 @@ Changeover switch, cam operated	Omschakelaar, nokbediend
 Changeover switch, cam profile operated	Omschakelaar, curvebediend
 Changeover switch, manually operated	Omschakelaar, handbediend
 Changeover switch, roller operated	Omschakelaar, rolbediend
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Tekenset van de lijst: utf-8 (standaard), utf-8-bom (met byte order mark) of windows-1252; een teken dat erin ontbreekt is een fout
 Check schemes	Controleschema's
 Check valve	Terugslagklep
 Checked	Gecontroleerd
@@ -564,6 +567,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Apparaatcode {} 
 Device tag {} must not contain the reserved character {}	Apparaataanduiding {} mag het gereserveerde teken {} niet bevatten
 Device tag {} must start with -, =, + or #	Apparaatcode {} moet beginnen met -, =, + of #
 Device {} does not exist	Apparaat {} bestaat niet
+Device {} is not on the pages to copy	Component {} staat niet op de te kopiëren pagina's
 Devices and connection points	Apparaten en aansluitpunten
 Devices by structure	Apparaten op structuur
 Devices by type	Apparaten op type
@@ -627,6 +631,7 @@ Drawing number	Tekeningnummer
 Drill	Boor
 Drilling	Boren
 Drilling and milling centre	Boor- en freescentrum
+Drilling data	Boorgegevens
 Drive type	Aandrijftype
 Driven by	Aangedreven door
 Driven machine	Aangedreven machine
@@ -1411,6 +1416,7 @@ No luminaires	Geen armaturen
 No option content is kept without a page under the id {}	Onder id {} is geen optie-inhoud zonder pagina bewaard
 No option {}	Geen optie {}
 No page or page item with id {}	Geen pagina of pagina-element met de ID {}
+No part of a device has this ID: it was removed since the export, or the file is of another project	Geen artikel van een apparaat heeft deze ID: het is sinds de export verwijderd of het bestand hoort bij een ander project
 No pin {} on plug {}	Geen pin {} op stekker {}
 No plugs	Geen connectoren
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	Geen eigenschap van het bestand heeft de naam van een eigenschap van het project: definieer er een met die naam of wijs ze toe met map
@@ -1429,6 +1435,7 @@ No symbol {} in the project	Geen symbool {} in het project
 No template of the user is named {}	Geen sjabloon van de gebruiker heet {}
 No terminal {}	Geen klem {}
 No window {}	Geen raam {}
+No wire {} in the list	Geen draad {} in de lijst
 No wires at the pins of {}	Geen draden aan de pinnen van {}
 Nominal discharge current	Nominale ontladingsstroom
 Non-return valve	Terugslagventiel
@@ -1504,6 +1511,8 @@ OK, Not OK or Not applicable	OK, Niet OK of Niet van toepassing
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objecten worden alleen op een schema-, overzichts- of grafiekpagina gekopieerd; pagina {} is geen van deze
 Observer {}	Waarnemer {}
 Octagon	Achthoek
+Of the free space	Van de vrije ruimte
+Of the nearest rail or duct	Van de dichtstbijzijnde rail of goot
 Office	Kantoor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
@@ -1524,6 +1533,7 @@ Only another enclosure can be bayed there	Daar kan alleen een andere behuizing a
 Only devices are mounted on a rail	Alleen apparaten worden op een rail gemonteerd
 Only revisions that are not released can be submitted	Alleen revisies die niet zijn vrijgegeven, kunnen worden ingediend
 Only symbols of the symbol library can be scaled	Alleen symbolen uit de symboolbibliotheek kunnen worden geschaald
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Alleen deze draden, gescheiden door puntkomma's, elk met zijn twee uiteinden (-S1:13|-K1:A1), zijn nummer of zijn ID; tussen dezelfde uiteinden geeft een nummer erachter één draad aan (-S1:13|-K1:A1|12), #2 de tweede (standaard: alle draden van de bron)
 Only {}	Alleen {}
 Only {} of {} items were sent: {} cannot be written ({})	Slechts {} van {} items zijn verzonden: kan {} niet schrijven ({})
 Open area	Open ruimte
@@ -1635,7 +1645,7 @@ Page / column (3.4.1)	Pagina / kolom (3.4.1)
 Page by page	Pagina voor pagina
 Page designation	Pagina-aanduiding
 Page designation (=A1+CAB1&EFS)	Pagina-aanduiding (=A1+CAB1&EFS)
-Page name	Paginanaam
+Page list	Paginalijst
 Page number	Paginanummer
 Page numbers used more than once	Meermaals gebruikte paginanummers
 Page order	Paginavolgorde
@@ -1678,7 +1688,6 @@ Part description	Artikelbeschrijving
 Part differs	Artikel wijkt af
 Part note	Artikelopmerking
 Part numbers	Artikelnummers
-Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
 Part {} contains itself: {}	Artikel {} bevat zichzelf: {}
 Part {} has no position number in the bill of materials	Artikel {} heeft geen positienummer in de stuklijst
 Part {} is {} in the PLM system (used by {})	Artikel {} is {} in het PLM-systeem (gebruikt door {})
@@ -2114,6 +2123,7 @@ Sensor	Sensor
 Sensor and measurement	Sensoren en meting
 Sensor, measuring transducer	Sensor, meetomvormer
 Sensors	Sensoren
+Separator of the fields: semicolon (default), comma or tab	Scheidingsteken van de velden: semicolon (puntkomma, standaard), comma (komma) of tab
 Sequential (1, 2, 3 …)	Doorlopend (1, 2, 3 …)
 Serial number	Serienummer
 Service unit	Verzorgingseenheid
@@ -2282,7 +2292,6 @@ Suitable for drag chains	Geschikt voor sleepkettingen
 Sum	Som
 Sun {} h a year, {} h where it shines longest	Zon {} uur per jaar, {} uur waar die het langst schijnt
 Supplementary bonding	Aanvullende potentiaalvereffening
-Supplementary field	Aanvullend veld
 Supplementary fields	Aanvullende velden
 Suppliers	Leveranciers
 Supply and metering	Voeding en meting
@@ -2396,6 +2405,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	De fabrikant van de v
 The board has no outline on the layer Edge.Cuts	De printplaat heeft geen contour op de laag Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	De kastenrij in haar ruimte: L-vormige plattegrond, binnenwand, deur en raam, de kastenrij op haar plaats, een montagerail met een wandcontactdoos, een op de wand gemonteerde noodverlichting en een kabelgoot onder het plafond.
 The cable of {} needs at least {} cores	De kabel van {} heeft minstens {} aders nodig
+The cell holds a formula without a value: {}	De cel bevat een formule zonder waarde: {}
 The change gives object {} on page {} a value that is not a finite number	De wijziging geeft object {} op pagina {} een waarde die geen eindig getal is
 The change gives page {} a value that is not a finite number	De wijziging geeft pagina {} een waarde die geen eindig getal is
 The change gives {} a value that is not a finite number	De wijziging geeft {} een waarde die geen eindig getal is
@@ -2430,6 +2440,7 @@ The exception for Ø{} needs a drill, on a punching machine a round punch: T{} i
 The export lacks the linked file {}: it is not collected in the project	In de export ontbreekt het gekoppelde bestand {}: het is niet in het project verzameld
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het exportprofiel {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	De ogen van een waarnemer zijn minstens 300 mm boven de vloer en onder het plafond op {} mm
+The file has this ID more than once; the first row counts	Het bestand bevat deze ID meer dan eens; de eerste rij telt
 The file holds no symbols: export the symbol library itself in EPLAN	Het bestand bevat geen symbolen: exporteer in EPLAN de symboolbibliotheek zelf
 The file is damaged or not a project of Elektroplanung	Het bestand is beschadigd of geen project van Elektroplanung
 The file is empty	Het bestand is leeg
@@ -2573,6 +2584,10 @@ The revision is not approved	De revisie is niet goedgekeurd
 The revision is not in review	De revisie is niet in review
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	De gekozen revisiestijl staat in geen enkele norm van het project meer en geldt niet: kies een andere of herstel het bestand
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	De ruimte van de koppeling met de pompen: pompmotoren gevoed via kabelwartels in de daken van de kasten, een pomp en een tank op de vloer, kogelkranen en een manometer aan de wand, en de DN25-leidingen van het watercircuit in 3D gelegd langs een leidingtracé aan de wand.
+The row has no ID	De rij heeft geen ID
+The row has no quantity	De rij heeft geen aantal
+The row is for the part {}, the project has {} there	De rij is voor het artikel {}, het project heeft daar {}
+The rows of the part have different position numbers: {}	De rijen van het artikel hebben verschillende positienummers: {}
 The scale must be greater than 0	De schaal moet groter zijn dan 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	De sectie [mill_lift] moet het gereedschap in een regel vóór {x} en {y} optillen en in een regel erna laten zakken
 The section [{}] needs the placeholders {}	De sectie [{}] heeft de plaatsaanduidingen {} nodig
@@ -2633,6 +2648,7 @@ This is no file of a CNC machine	Dit is geen bestand van een CNC-machine
 This is subproject {} of {}	Dit is deelproject {} van {}
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Dit programma snijdt de bevestigingsbruggen: een stuk dat nog in de plaat zit, komt los. Breek de stukken eerst uit of houd ze vast
 This project is not a subproject	Dit project is geen deelproject
+This quantity is counted by the program: change what it counts	Dit aantal telt het programma: wijzig wat het telt
 Thousand circular mils	Duizend circular mils
 Threads	Schroefdraden
 Through hole	Doorgaand gat
@@ -2724,6 +2740,7 @@ Two connection symbols on page {} lie on the same point	Twee verbindingssymbolen
 Two devices of this run would get the tag {}	Twee apparaten van deze nummering zouden de aanduiding {} krijgen
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Twee nummers naast elkaar zijn niet te onderscheiden: geef er één een breedte, zoals in {number:3}
 Two pages would get the same name	Twee pagina's zouden dezelfde naam krijgen
+Two pages would have the same full name: {}. Rename or renumber them first	Twee pagina's zouden dezelfde volledige naam hebben: {}. Hernoem of hernummer ze eerst
 Two points of an escape route lie on each other	Twee punten van een vluchtroute liggen op elkaar
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Twee programma's zouden dezelfde naam krijgen: nodig zijn {enclosure} of {enclosure_number}, en {sheet} of {number}
 Two-way switch (installation)	Wisselschakelaar (installatie)
@@ -2743,20 +2760,22 @@ Unit of length of imported 3D models that name none	Lengte-eenheid van geïmport
 Unit of measurement	Meeteenheid
 Unit price	Stukprijs
 Unknown cable {}	Onbekende kabel {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Onbekende tekenset {}, gebruik utf-8, utf-8-bom of windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Onbekend kopieerbereik {}: geef full, without_reports, header of interactive op
 Unknown function {}	Onbekende functie {}
 Unknown function {} in the formula	Onbekende functie {} in de formule
-Unknown handle: {}	Onbekend grijppunt: {}
 Unknown job {}	Onbekende opdracht {}
 Unknown kind of furniture: {}	Onbekend soort meubel: {}
 Unknown letter-code class: {}	Onbekende lettercodeklasse: {}
 Unknown mounting point: {}	Onbekend montagepunt: {}
 Unknown object: {}	Onbekend object: {}
 Unknown order of the bookmarks: {}	Onbekende volgorde van de bladwijzers: {}
+Unknown page aspect: {}	Onbekend pagina-aspect: {}
 Unknown placeholder {} in the file name	Onbekende plaatshouder {} in de bestandsnaam
 Unknown placeholder {} in the text of the bookmarks	Onbekende plaatshouder {} in de tekst van de bladwijzers
 Unknown revision	Onbekende revisie
 Unknown scope {}, use all or new	Onbekend bereik {}, gebruik all of new
+Unknown separator {}, use semicolon, comma or tab	Onbekend scheidingsteken {}, gebruik semicolon, comma of tab
 Unknown settings level: {}	Onbekend instellingenniveau: {}
 Unknown source {}, use panel, harness or all	Onbekende bron {}, gebruik panel, harness of all
 Unknown symbol '{}'	Onbekend symbool '{}'
@@ -2843,6 +2862,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	Wie
 Whole drawing	Hele tekening
 Width (mm)	Breedte (mm)
 Winding connection	Wikkelingschakeling
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 heeft het teken {} niet ({}): sla de lijst op in UTF-8 of wijzig de tekst
 Wire assigned to unknown cable {}	Draad toegewezen aan onbekende kabel {}
 Wire colour GNYE is reserved for protective conductors ({})	De draadkleur GNYE is voorbehouden aan beschermingsleidingen ({})
 Wire colours and cross-sections	Draadkleuren en doorsneden
@@ -3021,6 +3041,7 @@ yellow	geel
 {} (the files as they were: {})	{} (de bestanden zoals ze waren: {})
 {} (unused)	{} (ongebruikt)
 {} ({}) is not connected to the equipotential bonding	{} ({}) is niet aangesloten op de potentiaalvereffening
+{} and {}	{} en {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} en {} zijn beide een klemmenstrook, stekker of PLC-kaart en kunnen niet worden samengevoegd
 {} and {} are not selective	{} en {} zijn niet selectief
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} en {} hebben beide resultaten in het inspectie- en testrapport; wis eerst die van een van beide
@@ -3270,6 +3291,7 @@ yellow	geel
 {}: mounting planes {} and {} run into each other	{}: de montagevlakken {} en {} doorsnijden elkaar
 {}: mounting problem {}: {}	{}: montageprobleem {}: {}
 {}: no consumption data for {}	{}: geen verbruiksgegevens voor {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: geen boorgegevens, gaten of uitsparingen op {} zijn aangenomen: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: geen brugartikel voor brug {} (technische gegevens Jumper van het klemartikel)
 {}: no light	{}: geen licht
 {}: no part assigned	{}: geen artikel toegewezen

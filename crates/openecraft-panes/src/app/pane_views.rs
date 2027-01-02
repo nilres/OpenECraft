@@ -53,6 +53,22 @@ impl PaneViews {
         self.0.get(shipped).and_then(|name| find(name)).or_else(|| find(shipped)).unwrap_or_else(|| ViewDef { name: shipped.into(), root, ..Default::default() })
     }
 
+    /// Shows the pages as a list instead of a tree, or the other way round: the view of that kind shown last, else the
+    /// last list of the project, else a shipped view.
+    pub fn switch_page_list(&mut self, plugins: &Plugins, prj: &Project) {
+        let now = self.shown(plugins, prj, ReportRoot::Page);
+        let list = !is_page_list(&now);
+        let fits = |v: &ViewDef| v.root == ReportRoot::Page && is_page_list(v) == list;
+        let before = self.0.insert(PAGES_BEFORE.into(), now.name).and_then(|name| plugins.view_of(prj, &name)).filter(fits);
+        let to = before.or_else(|| {
+            let mut all = offered(plugins, prj, &ReportRoot::Page).into_iter().filter(|v| fits(v) && !v.working_section);
+            if list { all.next_back() } else { all.next() }
+        });
+        if let Some(to) = to {
+            self.choose(&ReportRoot::Page, &to.name);
+        }
+    }
+
     pub fn choose(&mut self, root: &ReportRoot, name: &str) {
         let shipped = Self::shipped(root);
         if name == shipped {
@@ -62,6 +78,14 @@ impl PaneViews {
         }
     }
 }
+
+/// Whether the Pages pane draws the view `def` as a table: it has columns and does not group the pages.
+pub fn is_page_list(def: &ViewDef) -> bool {
+    def.root == ReportRoot::Page && def.levels.is_empty() && !def.columns.is_empty()
+}
+
+/// Where [`PaneViews`] keeps the view of the pages shown before the one of the other kind, tree or list.
+const PAGES_BEFORE: &str = "pages_before";
 
 /// The views of `root` a pane offers: the shipped ones, those of plugins, those of the project.
 pub fn offered(plugins: &Plugins, prj: &Project, root: &ReportRoot) -> Vec<ViewDef> {

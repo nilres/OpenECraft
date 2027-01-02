@@ -234,13 +234,13 @@ pub fn symbol_json(prj: &Project, symbols: &Symbols, s: &SymbolInst) -> Value {
     v
 }
 
-pub fn page_json(pg: &Page) -> Value {
+pub fn page_json(prj: &Project, pg: &Page) -> Value {
     let mut v = json!({
         "name": pg.name,
         "description": pg.description,
         "kind": kind_name(pg.kind),
         "structure": structure::page_structure(pg),
-        "full_name": structure::page_full_name(pg),
+        "full_name": prj.page_full_name(pg),
         "function": pg.function,
         "installation": pg.installation,
         "location": pg.location,
