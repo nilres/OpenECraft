@@ -88,6 +88,12 @@ behind it, with one number, one length and two wire ends; P1 and P2 only show wh
 before. `list_connections` and report formats name the transformers a connection runs through (`feedthroughs`), for whoever wires by the list; where several
 connections share the wires of a net, none is named. Without the setting the wires end at P1 and P2.
 
+**Splices and line connectors** (symbols *Splice*, *Splice, four connections* and *Line connector* among the terminals) are devices with a tag and parts.
+Every wire ends at them and is a connection of its own, while the potential passes, unlike at a T-junction, which only says how a net is wired. *Continuous
+connections* in the properties of a splice (`function.continuous_points`, e.g. `1:2`, or `1:2 3:4` at four connections) names the connection points
+between which a conductor runs through uncut, as with a tap clamped onto a wire: that is one connection with one number and one length, the lists name the
+splice as one it runs through (`feedthroughs`), and the branch still ends at the splice.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.

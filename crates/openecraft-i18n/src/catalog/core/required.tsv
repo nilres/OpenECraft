@@ -1631,6 +1631,7 @@ Lighting report: a sheet per room with the map of its illuminance (SVG)	Beleucht
 Lighting {}	Beleuchtung {}	Éclairage {}	Iluminación {}
 Limit switch NC (NFPA)	Endschalter Öffner (NFPA)	Fin de course NF (NFPA)	Final de carrera NC (NFPA)
 Limit switch NO (NFPA)	Endschalter Schließer (NFPA)	Fin de course NO (NFPA)	Final de carrera NA (NFPA)
+Line connector	Leitungsverbinder	Raccord de fil	Conector de hilo
 Line ends of new dimensions	Linienenden neuer Bemaßungen	Extrémités de ligne des nouvelles cotations	Extremos de línea de las cotas nuevas
 Line left open at {} after its device moved	Linie offen bei {}, nachdem ihr Gerät verschoben wurde	Ligne laissée ouverte en {} après le déplacement de son appareil	Línea abierta en {} tras mover su aparato
 Line reactor	Netzdrossel	Inductance de ligne	Reactancia de red
@@ -3114,6 +3115,9 @@ Spare terminal	Reserveklemme	Borne de réserve	Borne de reserva
 Special colour series	Sonderfarbreihe	Série de couleurs spéciale	Serie de colores especial
 Speed	Drehzahl	Vitesse	Velocidad
 Spiral	Wendeltreppe	Hélicoïdal	De caracol
+Splice	Spleiß	Épissure	Empalme
+Splice or line connector	Spleiß oder Leitungsverbinder	Épissure ou raccord de fil	Empalme o conector de hilo
+Splice, four connections	Spleiß, vier Anschlüsse	Épissure, quatre raccordements	Empalme, cuatro conexiones
 Spotlight	Strahler	Projecteur	Foco
 Square centimetre	Quadratzentimeter	Centimètre carré	Centímetro cuadrado
 Square metre	Quadratmeter	Mètre carré	Metro cuadrado

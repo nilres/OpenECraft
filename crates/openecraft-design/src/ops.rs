@@ -360,7 +360,7 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
         s.size = Some(def.bounds.max - def.bounds.min);
     }
     match def.func {
-        Func::Main { .. } => s.set_tag(new_tag(prj)),
+        Func::Main { .. } | Func::Splice => s.set_tag(new_tag(prj)),
         Func::Overview | Func::Auxiliary => s.set_tag(last(ctx.last_main.get(def.letter)).unwrap_or_else(|| new_tag(prj))),
         Func::Aux(kind) => {
             s.set_tag(last(ctx.last_main.get(def.letter)).unwrap_or_else(|| new_tag(prj)));
@@ -1399,7 +1399,7 @@ fn paste_devices(prj:&mut Project,clip:&Clip,source:&crate::structure::Dt,target
         // A device that gets a new tag is a device of its own only with its main
         // function: a lone contact of it brings no parts.
         let full=target.complete(&source.relative(tag));
-        let main=|s:&SymbolInst| s.tag==*tag && clip.symbol(prj,&s.sym).is_some_and(|d|matches!(s.func(&d),Func::Main{..}|Func::Plug(_)));
+        let main=|s:&SymbolInst| s.tag==*tag && clip.symbol(prj,&s.sym).is_some_and(|d|matches!(s.func(&d),Func::Main{..}|Func::Plug(_)|Func::Splice));
         if rename.get(&full).is_some_and(|n|*n!=full) && !clip.symbols.iter().any(main) {device.parts.clear();}
         if let Some(owner)=device.values.get_mut("device.material_owner") {
             *owner=if clip.devices.contains_key(owner.as_str()) || clip.symbols.iter().any(|s|s.tag==*owner) {mapped(owner)} else {String::new()};
@@ -1735,7 +1735,7 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool)
     let own_device = |s: &&SymbolInst| s.box_role.is_device() && prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. }));
     let copied: BTreeSet<&str> = clip.symbols.iter().filter(own_device).map(|s| s.tag.as_str()).collect();
     let continuing: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.box_role.is_device() && !copied.contains(s.tag.as_str())).map(|s| target.complete(&source.relative(&s.tag))).collect();
-    let own_function = |s: &&SymbolInst| !s.is_shield_point() && prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection));
+    let own_function = |s: &&SymbolInst| !s.is_shield_point() && prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection | Func::Splice));
     let placed_tag = |s: &SymbolInst| target.complete(&source.relative(&s.tag));
     let numbered: BTreeSet<String> = clip.symbols.iter().filter(own_function).map(placed_tag).filter(|t| !moved && existing.contains(t) && !continuing.contains(t)).collect();
     let devices: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.tag.is_empty() && !s.is_shield_point()).map(placed_tag).filter(|t| !continuing.contains(t)).collect();
@@ -1786,7 +1786,7 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool)
         if s.is_shield_point() { paste_shield(prj, clip, &clip_tag, &mut s); }
         if let Some(def) = prj.symbol(&s.sym) {
             match s.func(&def) {
-                Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection if !moved && !s.is_shield_point() && existing.contains(&s.tag) && !continuing.contains(&s.tag) => {
+                Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection | Func::Splice if !moved && !s.is_shield_point() && existing.contains(&s.tag) && !continuing.contains(&s.tag) => {
                     if let Some(n) = rename.get(&s.tag) {
                         s.set_tag(n.clone());
                     } else {

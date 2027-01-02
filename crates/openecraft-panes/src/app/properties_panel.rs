@@ -950,6 +950,9 @@ impl PropertiesState<'_> {
                         }
                         ui.end_row();
                     }
+                    if let Some(step) = continuous_points(ui, &self.session.prj, &s, &def, can_assign) {
+                        out.steps.push(step);
+                    }
                     if def.show_pin_labels {
                         ui.label(tr("Connection points"));
                         // Fixed rows of four: a wrapping row in a grid cell would overlap the
@@ -1698,6 +1701,40 @@ fn shield_point_rows(ui: &mut egui::Ui, prj: &Project, s: &SymbolInst, out: &mut
         }
     });
     ui.end_row();
+}
+
+/// The choice which connection points of the splice `s` a conductor runs through uncut: none, one pair, or two of a splice of
+/// four connections.
+fn continuous_points(ui: &mut egui::Ui, prj: &Project, s: &SymbolInst, def: &openecraft_core::symbols::SymbolDef, can_assign: bool) -> Option<Step> {
+    if s.func(def) != Func::Splice {
+        return None;
+    }
+    let n = s.pins.len().min(def.pins.len());
+    let pairs: Vec<(usize, usize)> = (0..n).flat_map(|a| (a + 1..n).map(move |b| (a, b))).collect();
+    let name = |(a, b): (usize, usize)| format!("{}:{}", s.pins[a], s.pins[b]);
+    let apart = |x: (usize, usize), y: (usize, usize)| x < y && [x.0, x.1].iter().all(|p| ![y.0, y.1].contains(p));
+    let two = pairs.iter().flat_map(|x| pairs.iter().filter(|y| apart(*x, **y)).map(|y| vec![*x, *y]));
+    let choices: Vec<Vec<(usize, usize)>> = pairs.iter().map(|p| vec![*p]).chain(two).collect();
+    let text = |c: &[(usize, usize)]| c.iter().map(|p| name(*p)).collect::<Vec<_>>().join(" ");
+    let now = prj.function_of(s).passages(def);
+    let shown = if now.is_empty() { tr("None: every wire ends here").to_string() } else { text(&now) };
+    ui.label(tr("Continuous connections"));
+    let mut chosen = None;
+    ui.add_enabled_ui(can_assign, |ui| {
+        egui::ComboBox::from_id_salt("continuous_points").selected_text(shown).show_ui(ui, |ui| {
+            if ui.selectable_label(now.is_empty(), tr("None: every wire ends here")).clicked() {
+                chosen = Some(String::new());
+            }
+            for c in &choices {
+                if ui.selectable_label(now == *c, text(c)).clicked() {
+                    chosen = Some(text(c));
+                }
+            }
+        }).response.on_hover_text(tr("The conductor between these connection points runs through the splice uncut and is one connection"));
+    });
+    ui.end_row();
+    let values = serde_json::json!({ openecraft_core::functions::CONTINUOUS_POINTS: chosen? });
+    Some(Step::Command { name: "set_properties", args: serde_json::json!({ "object": format!("function:{}", s.id), "values": values }) })
 }
 
 #[cfg(test)]

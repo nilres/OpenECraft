@@ -17,7 +17,7 @@ interruptores-seccionadores, interruptores automáticos, diferenciales, guardamo
 relés de sobrecarga, motores y ventiladores CA / CC / EC, lámparas de señalización,
 luminarias (L, N, PE), balizas, sirenas, aparatos de medida indicadores, registradores e
 integradores, transformadores de corriente, transformadores monofásicos y trifásicos
-(grupos de conexión) y autotransformadores, rectificadores y convertidores, bornes,
+(grupos de conexión) y autotransformadores, rectificadores y convertidores, bornes, empalmes y conectores de hilo,
 entradas/salidas de PLC, potenciales, puntos de interrupción, y electrónica:
 resistencias, condensadores (también polarizados), diodos, diodos Zener y fotodiodos,
 LED, transistores NPN / PNP, MOSFET de canal N, tiristor, triac, termistor NTC,

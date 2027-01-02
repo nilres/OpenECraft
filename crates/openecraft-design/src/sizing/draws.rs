@@ -777,6 +777,7 @@ impl<'a> Search<'a> {
         }
         todo.extend(self.again(p));
         todo.extend(self.joined.next(p).iter().copied().filter(|q| !cut.contains(&(p, *q))));
+        todo.extend(self.joined.taps(p, |of| cut.contains(&of)));
         let s = self.symbol(p);
         if self.prj.symbol(&s.sym).is_some_and(|d| s.func(&d).is_feedthrough()) {
             todo.extend(others(s, p));
@@ -812,17 +813,18 @@ impl<'a> Search<'a> {
     fn walk(&self, from: Start<'a, '_>) -> (Found<'a>, bool) {
         self.last.borrow_mut().clear();
         self.outlets.borrow_mut().clear();
+        let first: Vec<PinRef> = [from.at].into_iter().chain(self.joined.tapped(from.at, from.other)).collect();
         for _ in 0..ROUNDS {
             self.fed.borrow_mut().clear();
             self.ring.set(false);
-            let found = self.walk_on(Start { cut: from.cut, ..from }, vec![from.at], HashSet::new());
+            let found = self.walk_on(Start { cut: from.cut, ..from }, first.clone(), HashSet::new());
             if !self.ring.get() || *self.fed.borrow() == *self.last.borrow() {
                 return found;
             }
             self.last.swap(&self.fed);
         }
         // Not settled: told as not judged, never as enough.
-        let (mut found, neutral) = self.walk_on(Start { cut: from.cut, ..from }, vec![from.at], HashSet::new());
+        let (mut found, neutral) = self.walk_on(Start { cut: from.cut, ..from }, first.clone(), HashSet::new());
         found.open.insert((Open::Behind, from.tag));
         (found, neutral)
     }
@@ -1017,7 +1019,7 @@ impl<'a> Search<'a> {
             let points = match self.prj.symbol(&s.sym).map(|d| s.func(&d)) {
                 Some(Func::Terminal | Func::Plug(_) | Func::Connection) => true,
                 Some(Func::Main { .. } | Func::Auxiliary | Func::Plc) => matches!(kind_of(self.prj, s), None | Some(FnKind::Generic | FnKind::PlcOutput | FnKind::PlcAnalogOutput)),
-                Some(Func::Aux(_) | Func::Junction | Func::Interruption | Func::Potential | Func::Graphic | Func::Overview) | None => false,
+                Some(Func::Aux(_) | Func::Splice | Func::Junction | Func::Interruption | Func::Potential | Func::Graphic | Func::Overview) | None => false,
             };
             let input = |pin: usize| self.prj.origin_symbol(&s.sym) == "plcbox_di8" && s.pins[pin].trim().parse::<u32>().is_ok();
             let returning = |pin: usize| neutral_pin(s, pin) || point_name(s, pin).eq_ignore_ascii_case("PE") || self.returns(PinRef { page, sym, pin });
@@ -1095,8 +1097,8 @@ impl<'a> Search<'a> {
     fn judge(&self, s: &'a SymbolInst, p: PinRef, by: &'a str, from: &Start<'a, '_>, before: &dyn Fn(PinRef) -> bool, next: &mut Vec<PinRef>) -> End<'a> {
         let prj = self.prj;
         match prj.symbol(&s.sym).map(|d| s.func(&d)) {
-            // Passed on by [`Search::joints`]; the netlist joins what a junction or an interruption point does.
-            Some(Func::Junction | Func::Interruption) => return End::Passed,
+            // Passed on by [`Search::joints`]; the netlist joins what a junction, an interruption point or a splice does.
+            Some(Func::Junction | Func::Interruption | Func::Splice) => return End::Passed,
             Some(func @ (Func::Terminal | Func::Plug(_) | Func::Connection)) => match self.inlet(s, func == Func::Connection) {
                 None => return End::Passed,
                 Some(kind) => {
