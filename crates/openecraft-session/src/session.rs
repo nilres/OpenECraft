@@ -2596,6 +2596,13 @@ impl Session {
         }
     }
 
+    /// Has a command that only reads the project take the weights of the analysis while the result lives, so that the
+    /// window does not wait for another routing; none while the analysis or its routes are not of the project as it is.
+    pub fn give_weights(&self) -> Option<openecraft_core::analysis::given::GivenWeights> {
+        let current = self.analysis_current() && !self.analysis.routes_pending && self.prj.open.is_empty() && self.analysis.id != 0;
+        current.then(|| openecraft_core::analysis::given::give_weights(self.analysis.weights.clone()))
+    }
+
     /// Runs a command of `plugins` as one transaction (see `Plugins::run_txn`): when it fails
     /// the project is as it was; the fixups of structure boxes and cable glands are part of
     /// its undo step. An edit still open or written but not committed is committed first, as a step of its own, so that
@@ -2607,7 +2614,10 @@ impl Session {
         self.history.set_known(self.prj.open.is_empty());
         self.prj.changed();
         let before = self.history.state();
+        // A command that changes the project changes its weights.
+        let given = if command.effect == openecraft_api::Effect::Read { self.give_weights() } else { None };
         let ran = plugins.run_txn(command, &mut self.history, &mut self.prj.project, origin, true, args);
+        drop(given);
         self.history.set_known(false);
         let (value, kept) = ran?;
         // A stored script is a batch of its commands.

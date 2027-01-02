@@ -2,6 +2,7 @@
 
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
+use openecraft_ui::table::{Column as TableColumn, Table as UiTable, wrapped_cell_height};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::editor::{EguiDraw, Palette};
 use crate::session::Session;
@@ -58,6 +59,32 @@ pub struct EngineeringUi {
     /// What working sections keep of the card shown, and of the macro boxes.
     pub card_kept: super::remote_ui::Answers,
     pub boxes_kept: super::remote_ui::Answers,
+    /// The text the list of the macro boxes is filtered by.
+    pub boxes_filter: String,
+    /// The state the list shows (none: every one), and whether its tree goes by page instead of by macro.
+    pub boxes_state: Option<macro_boxes::State>,
+    pub boxes_by_page: bool,
+    /// The macro box whose data are open in the list.
+    pub box_data: Option<BoxForm>,
+}
+
+/// The version, source and description of a macro box as typed so far.
+pub struct BoxForm {
+    pub id: u64,
+    /// What the box stated when the form was opened: one that states something else now (undo, another project) closes it.
+    was: (macros::MacroData, String),
+    data: macros::MacroData,
+    description: String,
+}
+
+impl BoxForm {
+    fn of(b: &macro_boxes::MacroBox) -> Self {
+        BoxForm { id: b.id, was: (b.data.clone(), b.description.clone()), data: b.data.clone(), description: b.description.clone() }
+    }
+
+    fn is_of(&self, b: &macro_boxes::MacroBox) -> bool {
+        self.id == b.id && self.was.0 == b.data && self.was.1 == b.description
+    }
 }
 
 pub enum MacroAction {
@@ -69,6 +96,10 @@ pub enum MacroAction {
     GotoBox(usize, u64),
     SaveBox(steps::BoxAt),
     RemoveBox(steps::BoxAt),
+    /// The selection of the open page goes into the box, or out of it (`true`).
+    BoxItems { id: u64, release: bool },
+    /// The box gets this version, source and description.
+    BoxData { id: u64, data: macros::MacroData, description: String },
 }
 
 /// What the window does after the Macros pane.
@@ -107,6 +138,86 @@ fn macro_row(ui: &mut egui::Ui, lib: &MacroLibrary, selected: Option<&str>, name
     }
 }
 
+/// The rows of a grid for the description, the version and the source of a macro.
+fn data_fields(ui: &mut egui::Ui, data: &mut macros::MacroData, description: &mut String) {
+    ui.label(tr("Description"));
+    ui.text_edit_multiline(description);
+    ui.end_row();
+    ui.label(tr("Version"));
+    ui.text_edit_singleline(&mut data.version).on_hover_text(tr("Version of the macro, e.g. 1.2"));
+    ui.end_row();
+    ui.label(tr("Source project"));
+    ui.text_edit_singleline(&mut data.source_project).on_hover_text(tr("Project the macro was made in"));
+    ui.end_row();
+    ui.label(tr("Source"));
+    ui.text_edit_singleline(&mut data.reference).on_hover_text(tr("Source of the macro, e.g. a drawing number"));
+    ui.end_row();
+}
+
+/// The form of the data of a macro box below its row, while it is open; gives what to do once it is applied.
+fn box_form(ui: &mut egui::Ui, form: &mut BoxForm) -> Option<MacroAction> {
+    egui::Grid::new(("boxdata", form.id)).num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| data_fields(ui, &mut form.data, &mut form.description));
+    ui.button(tr("Apply")).clicked().then(|| MacroAction::BoxData { id: form.id, data: form.data.clone(), description: form.description.clone() })
+}
+
+/// A placed macro in the list: the place of its page, its id, the name of its macro and its state.
+type Placed = (usize, u64, String, macro_boxes::State);
+
+/// A level of the tree of the macro boxes: a macro by its name, or a page by its id (0: a macro) with its full name.
+struct BoxLevel<'a> {
+    page: u64,
+    name: String,
+    boxes: Vec<&'a Placed>,
+}
+
+/// How the list of the macro boxes names a state.
+fn state_name(state: macro_boxes::State) -> &'static str {
+    match state {
+        macro_boxes::State::Current => tr("current"),
+        macro_boxes::State::Outdated => tr("changed in the library"),
+        macro_boxes::State::Missing => tr("not in the library"),
+    }
+}
+
+/// The levels of the tree of the macro boxes `boxes`, which are in the order of the pages, with those of the state `state`
+/// (none: every one) whose macro, page or state has the text `wanted` (lower case, empty: every one). Macros are sorted
+/// by name, pages stay in the order of the project.
+fn box_levels<'a>(prj: &Project, boxes: &'a [Placed], by_page: bool, state: Option<macro_boxes::State>, wanted: &str) -> Vec<BoxLevel<'a>> {
+    let has = |text: &str| text.to_lowercase().contains(wanted);
+    let mut levels: BTreeMap<(usize, &str), Vec<&Placed>> = BTreeMap::new();
+    for b in boxes {
+        let (page, _, name, now) = b;
+        if state.is_none_or(|s| s == *now) && (wanted.is_empty() || has(name) || has(state_name(*now)) || has(&prj.pages[*page].full_name())) {
+            levels.entry(if by_page { (*page, "") } else { (0, name.as_str()) }).or_default().push(b);
+        }
+    }
+    let level = |((page, name), boxes): ((usize, &str), _)| {
+        let pg = &prj.pages[page];
+        let (page, name) = if by_page { (pg.id, tr_fmt!("Page {}", pg.full_name())) } else { (0, name.to_string()) };
+        BoxLevel { page, name, boxes }
+    };
+    let mut levels: Vec<BoxLevel> = levels.into_iter().map(level).collect();
+    if !by_page {
+        levels.sort_by(|a, b| natural_cmp(&a.name, &b.name));
+    }
+    levels
+}
+
+/// The filter of the list of the macro boxes, and how its tree goes.
+fn box_filter(ui: &mut egui::Ui, st: &mut EngineeringUi) {
+    ui.horizontal(|ui| {
+        ui.add(egui::TextEdit::singleline(&mut st.boxes_filter).hint_text(tr("Filter…")).desired_width(200.0)).on_hover_text(tr("Macro, page or state"));
+        ui.selectable_value(&mut st.boxes_by_page, false, tr("By macro"));
+        ui.selectable_value(&mut st.boxes_by_page, true, tr("By page"));
+    });
+    ui.horizontal_wrapped(|ui| {
+        ui.selectable_value(&mut st.boxes_state, None, tr("All states"));
+        for state in [macro_boxes::State::Current, macro_boxes::State::Outdated, macro_boxes::State::Missing] {
+            ui.selectable_value(&mut st.boxes_state, Some(state), state_name(state));
+        }
+    });
+}
+
 /// The Macros pane: the library with the macro selected in it, changed in place. `selection`: something is selected
 /// on the page. `source`: where a further representation type comes from. `sections`: what working sections keep off the
 /// project; the boxes there stay as they are, which the update tells before.
@@ -139,7 +250,7 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                         out.action = Some(MacroAction::Import);
                     }
                 });
-                let boxes: Vec<(usize, u64, String, macro_boxes::State)> = macro_boxes::all(&session.prj)
+                let boxes: Vec<Placed> = macro_boxes::all(&session.prj)
                     .into_iter()
                     .map(|(pi, b)| (pi, b.id, b.name.clone(), macro_boxes::state(&session.prj, lib, b)))
                     .collect();
@@ -156,7 +267,9 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                         None => button,
                     }
                 };
-                ui.menu_button(tr_fmt!("Macro boxes ({})", boxes.len()), |ui| {
+                // A click into the filter leaves the list open.
+                let config = egui::containers::menu::MenuConfig::new().close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside);
+                egui::containers::menu::MenuButton::new(tr_fmt!("Macro boxes ({})", boxes.len())).config(config).ui(ui, |ui| {
                     // Also those that are current while the project has another macro of the name; looked up only while the list is open.
                     let offered: std::collections::BTreeSet<u64> =
                         macro_boxes::all(&session.prj).into_iter().filter(|(_, b)| macro_boxes::to_update(&session.prj, lib, b)).map(|(_, b)| b.id).collect();
@@ -169,43 +282,85 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                     if boxes.is_empty() {
                         ui.weak(tr("Macros inserted from now on are recorded as macro boxes."));
                     }
-                    egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
-                        for (pi, id, name, st) in &boxes {
-                            let page = &session.prj.pages[*pi].name;
-                            let (state, color) = match st {
-                                macro_boxes::State::Current => (tr("current"), ui.visuals().weak_text_color()),
-                                macro_boxes::State::Outdated => (tr("changed in the library"), crate::style::warning()),
-                                macro_boxes::State::Missing => (tr("not in the library"), crate::style::error()),
-                            };
-                            ui.horizontal(|ui| {
-                                if icons::button(ui, Icon::Next, tr("Show")).clicked() {
-                                    out.action = Some(MacroAction::GotoBox(*pi, *id));
-                                }
-                                ui.label(tr_fmt!("Page {}: {}", page, name));
-                                let label = ui.colored_label(color, state);
-                                // What the box was placed from, looked up only while the text is shown.
-                                let b = session.prj.pages[*pi].macro_boxes.iter().find(|b| b.id == *id).filter(|_| *st == macro_boxes::State::Outdated && label.hovered());
-                                let had = b.and_then(|b| macro_boxes::origin(&session.prj, b)).zip(macros::find(&session.prj, lib, name)).filter(|(had, m)| had != m);
-                                if let Some((had, m)) = had {
-                                    label.on_hover_ui(|ui| {
-                                        // A tooltip does not scroll.
-                                        let fields = library_sync::macro_diff(had, m);
-                                        super::library_sync_ui::diff_grid(ui, &fields[..fields.len().min(20)], [tr("Project"), tr("Source")]);
+                    // One box needs no filter, and a filter that does not show hides nothing.
+                    let (state, wanted) = if boxes.len() > 1 {
+                        box_filter(ui, st);
+                        (st.boxes_state, st.boxes_filter.trim().to_lowercase())
+                    } else {
+                        (None, String::new())
+                    };
+                    let levels = box_levels(&session.prj, &boxes, st.boxes_by_page, state, &wanted);
+                    if levels.is_empty() && !boxes.is_empty() {
+                        ui.weak(tr("No macro box fits the filter."));
+                    }
+                    let form = &mut st.box_data;
+                    // As high as an open form needs it: a menu would keep it at the height of the rows.
+                    egui::ScrollArea::vertical().max_height(320.0).min_scrolled_height(320.0).show(ui, |ui| {
+                        for level in &levels {
+                            // What is looked for is not left in a closed level.
+                            let open = (!wanted.is_empty()).then_some(true);
+                            let head = egui::CollapsingHeader::new(format!("{} ({})", level.name, level.boxes.len())).default_open(true).open(open);
+                            openecraft_ui::tree::node(ui, head, ("macro boxes", level.page, &level.name), |ui| {
+                                for (pi, id, name, st) in level.boxes.iter().copied() {
+                                    let page = &session.prj.pages[*pi].name;
+                                    let color = match st {
+                                        macro_boxes::State::Current => ui.visuals().weak_text_color(),
+                                        macro_boxes::State::Outdated => crate::style::warning(),
+                                        macro_boxes::State::Missing => crate::style::error(),
+                                    };
+                                    let Some(b) = session.prj.pages[*pi].macro_boxes.iter().find(|b| b.id == *id) else { continue };
+                                    ui.horizontal(|ui| {
+                                        if icons::button(ui, Icon::SchematicPage, tr("Show")).clicked() {
+                                            out.action = Some(MacroAction::GotoBox(*pi, *id));
+                                        }
+                                        ui.label(tr_fmt!("Page {}: {}", page, name));
+                                        if !b.data.version.is_empty() {
+                                            ui.weak(&b.data.version).on_hover_text(tr("Version"));
+                                        }
+                                        let label = ui.colored_label(color, state_name(*st));
+                                        // What the box was placed from, looked up only while the text is shown.
+                                        let had = (*st == macro_boxes::State::Outdated && label.hovered()).then_some(b);
+                                        let had = had.and_then(|b| macro_boxes::origin(&session.prj, b)).zip(macros::find(&session.prj, lib, name)).filter(|(had, m)| had != m);
+                                        if let Some((had, m)) = had {
+                                            label.on_hover_ui(|ui| {
+                                                // A tooltip does not scroll.
+                                                let fields = library_sync::macro_diff(had, m);
+                                                super::library_sync_ui::diff_grid(ui, &fields[..fields.len().min(20)], [tr("Project"), tr("Source")]);
+                                            });
+                                        }
+                                        let update = offered.contains(id).then(|| icons::button(ui, Icon::Download, tr("Update every placement of this macro")));
+                                        if update.is_some_and(|b| told(b, lib, Some(name)).clicked()) {
+                                            out.action = Some(MacroAction::UpdateBoxes(Some(name.clone())));
+                                        }
+                                        if icons::button(ui, Icon::Save, tr("Save the box content as the macro in the library")).clicked() {
+                                            out.action = Some(MacroAction::SaveBox(at(*pi, *id)));
+                                        }
+                                        if selection && *pi == session.page {
+                                            if ui.small_button(tr("Add selection")).on_hover_text(tr("Take the selection into the macro box; an update of the box replaces it")).clicked() {
+                                                out.action = Some(MacroAction::BoxItems { id: *id, release: false });
+                                            }
+                                            if ui.small_button(tr("Take selection out")).on_hover_text(tr("Take the selection out of the macro box; its items stay on the page")).clicked() {
+                                                out.action = Some(MacroAction::BoxItems { id: *id, release: true });
+                                            }
+                                        }
+                                        if icons::button(ui, Icon::Close, tr("Remove the macro box (its items stay)")).clicked() {
+                                            out.action = Some(MacroAction::RemoveBox(at(*pi, *id)));
+                                        }
+                                        let open = form.as_ref().is_some_and(|f| f.is_of(b));
+                                        if ui.selectable_label(open, tr("Data")).on_hover_text(tr("Version, source and description of the macro")).clicked() {
+                                            *form = (!open).then(|| BoxForm::of(b));
+                                        }
                                     });
-                                }
-                                let update = offered.contains(id).then(|| icons::button(ui, Icon::Download, tr("Update every placement of this macro")));
-                                if update.is_some_and(|b| told(b, lib, Some(name)).clicked()) {
-                                    out.action = Some(MacroAction::UpdateBoxes(Some(name.clone())));
-                                }
-                                if icons::button(ui, Icon::Save, tr("Save the box content as the macro in the library")).clicked() {
-                                    out.action = Some(MacroAction::SaveBox(at(*pi, *id)));
-                                }
-                                if icons::button(ui, Icon::Close, tr("Remove the macro box (its items stay)")).clicked() {
-                                    out.action = Some(MacroAction::RemoveBox(at(*pi, *id)));
+                                    if let Some(applied) = form.as_mut().filter(|f| f.is_of(b)).and_then(|f| box_form(ui, f)) {
+                                        out.action = Some(applied);
+                                    }
                                 }
                             });
                         }
                     });
+                    if out.action.is_some() {
+                        ui.close();
+                    }
                 });
             });
         });
@@ -270,9 +425,7 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                         let id = egui::Id::unique(("macro_number", &m.name));
                         number = super::symbol_inputs_ui::typed(ui, id, &m.number, ui.spacing().text_edit_width, &derived).map(|n| (m.name.clone(), n));
                         ui.end_row();
-                        ui.label(tr("Description"));
-                        ui.text_edit_multiline(&mut m.description);
-                        ui.end_row();
+                        data_fields(ui, &mut m.data, &mut m.description);
                         if m.kind == MacroKind::Page {
                             ui.label(tr("Page description"));
                             ui.text_edit_singleline(&mut m.page_description);
@@ -323,27 +476,69 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                     card(ui, |ui| {
                         card_header(ui, tr("Value sets"));
                         let mut remove = None;
-                        egui::ScrollArea::horizontal().id_salt("valuesets_h").auto_shrink([false, true]).show(ui, |ui| {
-                            egui::Grid::new("valuesets").striped(true).num_columns(labels.len() + 2).show(ui, |ui| {
-                                ui.label(RichText::new(tr("Name")).strong());
-                                for (_, label) in &labels {
-                                    ui.label(RichText::new(label).strong());
-                                }
-                                ui.label("");
-                                ui.end_row();
-                                for (vi, vs) in m.value_sets.iter_mut().enumerate() {
-                                    let menu = row_menu::begin(ui, ("value set", &m.name, row_menu::content(vs)));
-                                    ui.add_sized([110.0, ui.spacing().interact_size.y], egui::TextEdit::singleline(&mut vs.name));
-                                    for (ph, _) in &labels {
-                                        ui.add_sized([100.0, ui.spacing().interact_size.y], egui::TextEdit::singleline(vs.values.entry(ph.to_string()).or_default()));
-                                    }
-                                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
-                                        remove = Some(vi);
-                                    }
-                                    ui.end_row();
-                                    menu.end(ui);
+                        let mut cols = vec![TableColumn::new("name", tr("Name"))];
+                        for (ph, label) in &labels {
+                            cols.push(TableColumn::new(format!("ph:{ph}"), label.clone()));
+                        }
+                        cols.push(TableColumn::new("actions", "").fixed(32.0));
+                        let mut table = UiTable::new(ui, ("valuesets", &m.name), &cols).max_height(240.0);
+                        if table.fit_all_requested() {
+                            table.fit_all_content(ui, |col| -> Vec<&str> {
+                                if col == 0 {
+                                    m.value_sets.iter().take(500).map(|vs| vs.name.as_str()).collect()
+                                } else if let Some((ph, _)) = labels.get(col - 1) {
+                                    m.value_sets.iter().take(500).map(|vs| vs.values.get(*ph).map_or("", String::as_str)).collect()
+                                } else {
+                                    Vec::new()
                                 }
                             });
+                        } else if let Some(col) = table.auto_size_column() {
+                            if col == 0 {
+                                table.fit_content(ui, col, m.value_sets.iter().map(|vs| vs.name.as_str()));
+                            } else if let Some((ph, _)) = labels.get(col - 1) {
+                                table.fit_content(ui, col, m.value_sets.iter().map(|vs| vs.values.get(*ph).map_or("", String::as_str)));
+                            }
+                        }
+                        let mut order: Vec<usize> = (0..m.value_sets.len()).collect();
+                        if let Some(sort) = table.sort() {
+                            order.sort_by(|&a, &b| {
+                                let cell = |i: usize| {
+                                    if sort.column == 0 {
+                                        m.value_sets[i].name.as_str()
+                                    } else if let Some((ph, _)) = labels.get(sort.column - 1) {
+                                        m.value_sets[i].values.get(*ph).map_or("", String::as_str)
+                                    } else {
+                                        ""
+                                    }
+                                };
+                                sort.compare(cell(a), cell(b))
+                            });
+                        }
+                        table.hold_order(ui, &mut order);
+                        table.show(ui, order.len(), |_, _| {}, |row_ui, mut row| {
+                            let vi = order[row.index()];
+                            let vs = &mut m.value_sets[vi];
+                            let menu = row_menu::begin(row_ui, ("value set", &m.name, row_menu::content(vs)));
+                            row.col(|ui| {
+                                ui.push_id(vi, |ui| {
+                                    let w = ui.available_width().max(40.0);
+                                    ui.add(egui::TextEdit::singleline(&mut vs.name).desired_width(w));
+                                });
+                            });
+                            for (ph, _) in &labels {
+                                row.col(|ui| {
+                                    ui.push_id((vi, *ph), |ui| {
+                                        let w = ui.available_width().max(40.0);
+                                        ui.add(egui::TextEdit::singleline(vs.values.entry(ph.to_string()).or_default()).desired_width(w));
+                                    });
+                                });
+                            }
+                            row.col(|ui| {
+                                if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                                    remove = Some(vi);
+                                }
+                            });
+                            menu.end_at(row_ui, &[row.response().rect]);
                         });
                         if let Some(vi) = remove {
                             m.value_sets.remove(vi);
@@ -357,13 +552,9 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                     card(ui, |ui| {
                         ui.horizontal_wrapped(|ui| {
                             card_header(ui, tr("Insert with"));
-                            egui::ComboBox::from_id_salt("useset").selected_text(tr("value set…")).show_ui(ui, |ui| {
-                                for vs in &m.value_sets {
-                                    if ui.button(&vs.name).clicked() {
-                                        *values = vs.values.clone();
-                                    }
-                                }
-                            });
+                            if let Some(chosen) = super::macro_values_ui::set_menu(ui, egui::Id::unique("useset"), &checked.sets, values) {
+                                *values = chosen;
+                            }
                         });
                         egui::Grid::new("insertvalues").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                             for (ph, label) in &labels {
@@ -655,7 +846,8 @@ pub fn number_field(ui: &mut egui::Ui, slot: egui::Id, id: u64, current: &str, w
         if mine {
             ui.data_mut(|d| d.remove::<(u64, String)>(slot));
         }
-        return (field.lost_focus() && !escape && text != current).then_some(text);
+        // `mine`: the row was scrolled out of its table while the number was typed.
+        return ((field.lost_focus() || mine) && !escape && text != current).then_some(text);
     }
     if field.changed() {
         ui.data_mut(|d| d.insert_temp(slot, (id, text)));
@@ -753,6 +945,8 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
         out.errors.extend(steps::number_terminal(session, id, &text).err());
     }
     let rows = strips::rows(&session.prj, &strip, &session.analysis.netlist, &session.analysis.open);
+    let scope = openecraft_api::CheckRun { scope: openecraft_api::RunScope::Items(rows.iter().filter_map(|r| r.terminal.as_ref()).map(|t| (t.page, t.id)).collect()), ..Default::default() };
+    let mut check = false;
     let layout = strips::strip_layout(&session.prj, &strip);
     let jumpers = strips::strip_jumpers(&session.prj, &strip);
     let level_problems = strips::level_problems(&session.prj, &strip);
@@ -879,86 +1073,219 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     });
                 }
             });
-            for problem in &level_problems {
-                ui.colored_label(crate::style::lock(), problem);
+            // The findings of the last check that are about a terminal of the strip.
+            let covers = scope.covering(&session.prj);
+            let findings: Vec<_> = session.analysis.issues.iter().filter(|i| !i.accepted && covers(i)).collect();
+            let shown: Vec<String> = findings.iter().map(|i| i.message()).collect();
+            // The check leaves out the levels of a strip without data of its own.
+            let others: Vec<&String> = level_problems.iter().filter(|p| !shown.contains(p)).collect();
+            for problem in &others {
+                ui.colored_label(crate::style::lock(), *problem);
+            }
+            ui.horizontal(|ui| {
+                // Without a check of the project as it is, none found is no result.
+                if !session.issues_current() {
+                    ui.weak(tr("The findings are those of an earlier state of the project"));
+                    let why = tr("Only while the messages are of an earlier state and the project as it is now is analysed");
+                    check = ui.add_enabled(session.can_check_scoped(), egui::Button::new(tr("Check this strip"))).on_disabled_hover_text(why).clicked();
+                } else if findings.is_empty() && others.is_empty() {
+                    ui.weak(tr("The check found nothing about the terminals of this strip"));
+                } else if !findings.is_empty() {
+                    ui.label(tr_fmt!("Findings of the check: {}", findings.len()));
+                }
+            });
+            for (i, message) in findings.iter().zip(&shown) {
+                let text = RichText::new(message).color(if i.severity == openecraft_core::issue::Severity::Error { crate::style::error() } else { crate::style::lock() });
+                match i.target.filter(|t| t.1 != 0) {
+                    Some(target) => {
+                        if ui.add(egui::Label::new(text).sense(egui::Sense::click())).on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+                            out.jump = Some(target);
+                        }
+                    }
+                    None => {
+                        ui.label(text);
+                    }
+                }
             }
             ui.weak(tr("Terminals with the same jumper number are bridged (same potential). Spare terminals are counted in the bill of materials."));
         });
         ui.add_space(4.0);
-        egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
-            egui::Grid::new("strip_terminals").striped(true).num_columns(9).spacing([10.0, 4.0]).show(ui, |ui| {
-                for h in ["", tr("Terminal"), tr("Level"), tr("Jumper"), tr("External (top)"), tr("Internal (bottom)"), tr("Potential"), tr("Function text"), tr("Location")] {
-                    ui.label(RichText::new(h).strong());
+        let cols = [
+            TableColumn::new("move", "").fixed(52.0),
+            TableColumn::new("terminal", tr("Terminal")),
+            TableColumn::new("level", tr("Level")),
+            TableColumn::new("jumper", tr("Jumper")),
+            TableColumn::new("external", tr("External (top)")),
+            TableColumn::new("internal", tr("Internal (bottom)")),
+            TableColumn::new("potential", tr("Potential")),
+            TableColumn::new("function_text", tr("Function text")),
+            TableColumn::new("location", tr("Location")),
+            TableColumn::new("type", tr("Type")),
+        ];
+        let mut table = UiTable::new(ui, "strip_terminals", &cols);
+        let levels: Vec<String> = rows.iter().map(|r| if r.terminal.is_some() { r.level.to_string() } else { String::new() }).collect();
+        let jumpers: Vec<String> = rows.iter().map(|r| if r.terminal.is_some() { r.jumper.to_string() } else { String::new() }).collect();
+        let ext_texts: Vec<&str> = rows.iter().map(|r| if r.terminal.is_some() { r.external.as_str() } else { tr("spare") }).collect();
+        let fn_texts: Vec<&str> = rows.iter().map(|r| r.function_text.as_str()).collect();
+        let types: Vec<&str> = rows.iter().map(|r| r.terminal.as_ref().map_or("", |t| tr(strips::terminal_type(&session.prj, &session.prj.pages[t.page].symbols[t.sym])))).collect();
+        if table.fit_all_requested() {
+            table.fit_all_content(ui, |col| -> Vec<&str> {
+                match col {
+                    1 => rows.iter().take(500).map(|r| r.label.as_str()).collect(),
+                    2 => levels.iter().take(500).map(String::as_str).collect(),
+                    3 => jumpers.iter().take(500).map(String::as_str).collect(),
+                    4 => ext_texts.iter().take(500).copied().collect(),
+                    5 => rows.iter().take(500).map(|r| r.internal.as_str()).collect(),
+                    6 => rows.iter().take(500).map(|r| r.potential.as_str()).collect(),
+                    7 => fn_texts.iter().take(500).copied().collect(),
+                    8 => rows.iter().take(500).map(|r| r.location.as_str()).collect(),
+                    9 => types.iter().take(500).copied().collect(),
+                    _ => Vec::new(),
                 }
-                ui.end_row();
-                let placed = rows.iter().filter(|r| r.terminal.is_some()).count();
-                for (i, r) in rows.iter().enumerate() {
-                    let Some(t) = &r.terminal else {
-                        ui.label("");
-                        ui.weak(&r.label);
-                        ui.label("");
-                        ui.label("");
-                        ui.weak(tr("spare"));
-                        ui.end_row();
-                        continue;
-                    };
-                    let menu = row_menu::begin(ui, ("terminal", t.id));
-                    let mut moved = None;
-                    ui.horizontal(|ui| {
-                        if let Some(why) = shut.moves.get(i).and_then(Option::as_ref) {
-                            ui.label(RichText::new("🔒").color(crate::style::lock())).on_hover_text(why);
-                            return;
-                        }
-                        if ui.add_enabled_ui(commands && i > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.refused(&off).clicked() {
-                            moved = Some(true);
-                        }
-                        if ui.add_enabled_ui(commands && i + 1 < placed, |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.refused(&off).clicked() {
-                            moved = Some(false);
-                        }
-                    });
-                    // Moving through the command, so the step is typed; the designations as they are.
-                    if let Some((terminal, before)) = moved.and_then(|up| strips::step(&session.prj, &strip, i, up)) {
-                        out.steps.push(Step::Move { strip: strip.clone(), terminal, before });
+            });
+        } else if let Some(col) = table.auto_size_column() {
+            match col {
+                1 => table.fit_content(ui, col, rows.iter().map(|r| r.label.as_str())),
+                2 => table.fit_content(ui, col, levels.iter().map(String::as_str)),
+                3 => table.fit_content(ui, col, jumpers.iter().map(String::as_str)),
+                4 => table.fit_content(ui, col, ext_texts.iter().copied()),
+                5 => table.fit_content(ui, col, rows.iter().map(|r| r.internal.as_str())),
+                6 => table.fit_content(ui, col, rows.iter().map(|r| r.potential.as_str())),
+                7 => table.fit_content(ui, col, fn_texts.iter().copied()),
+                8 => table.fit_content(ui, col, rows.iter().map(|r| r.location.as_str())),
+                9 => table.fit_content(ui, col, types.iter().copied()),
+                _ => {}
+            }
+        }
+        let mut order: Vec<usize> = (0..rows.len()).collect();
+        let sorted = table.sort().is_some();
+        if let Some(sort) = table.sort() {
+            order.sort_by(|&a, &b| {
+                let cell = |i: usize| match sort.column {
+                    1 => rows[i].label.as_str(),
+                    2 => levels[i].as_str(),
+                    3 => jumpers[i].as_str(),
+                    4 => ext_texts[i],
+                    5 => rows[i].internal.as_str(),
+                    6 => rows[i].potential.as_str(),
+                    7 => fn_texts[i],
+                    8 => rows[i].location.as_str(),
+                    9 => types[i],
+                    _ => "",
+                };
+                sort.compare(cell(a), cell(b))
+            });
+        }
+        let placed = rows.iter().filter(|r| r.terminal.is_some()).count();
+        let wrap = table.wrap();
+        table.hold_order(ui, &mut order);
+        table.show_wrapped(ui, order.len(), |ui, widths, base_height| {
+            let font = egui::TextStyle::Body.resolve(ui.style());
+            order.iter().map(|&i| {
+                let r = &rows[i];
+                [(4, ext_texts[i]), (5, r.internal.as_str()), (6, r.potential.as_str()), (7, fn_texts[i]), (8, r.location.as_str()), (9, types[i])]
+                    .into_iter()
+                    .fold(base_height, |h, (c, txt)| {
+                        let Some(&w) = widths.get(c) else { return h };
+                        h.max(wrapped_cell_height(ui, txt, &font, w))
+                    })
+            }).collect()
+        }, |_, _| {}, |row_ui, mut row| {
+            let i = order[row.index()];
+            let r = &rows[i];
+            let Some(t) = &r.terminal else {
+                row.col(|_| {});
+                row.col(|ui| {
+                    ui.weak(&r.label);
+                });
+                row.col(|_| {});
+                row.col(|_| {});
+                row.col(|ui| {
+                    ui.weak(tr("spare"));
+                });
+                for _ in 0..5 {
+                    row.col(|_| {});
+                }
+                return;
+            };
+            let menu = row_menu::begin(row_ui, ("terminal", t.id));
+            let cell_label = |ui: &mut egui::Ui, txt: &str| {
+                let label = if wrap { egui::Label::new(txt).wrap() } else { egui::Label::new(txt).truncate() };
+                ui.add(label).on_hover_text(txt);
+            };
+            row.col(|ui| {
+                let mut moved = None;
+                ui.horizontal(|ui| {
+                    if let Some(why) = shut.moves.get(i).and_then(Option::as_ref) {
+                        ui.label(RichText::new("🔒").color(crate::style::lock())).on_hover_text(why);
+                        return;
                     }
-                    // A new designation as the window always gave it, at every key; a typed key with a
-                    // level (`3@2`) with Enter, through the checked step.
-                    let named = kept(sections, |l| l.terminal(&session.prj, t));
-                    let field = ui.add_enabled_ui(named.is_none(), |ui| number_field(ui, egui::Id::unique("strip_number"), t.id, &r.label, 50.0));
-                    if let Some(why) = named {
-                        field.response.on_disabled_hover_text(why);
+                    if ui.add_enabled_ui(!sorted && commands && i > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.refused(&off).clicked() {
+                        moved = Some(true);
                     }
-                    if let Some(label) = field.inner {
-                        if strips::parse_key(&label).1.is_some() {
-                            out.steps.push(Step::Key { strip: strip.clone(), id: t.id, key: label });
-                        } else {
-                            opens.push(Open::Relabel { strip: strip.clone(), page: t.page, sym: t.sym, id: t.id, label });
-                        }
+                    if ui.add_enabled_ui(!sorted && commands && i + 1 < placed, |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.refused(&off).clicked() {
+                        moved = Some(false);
                     }
-                    let levelled = kept(sections, |l| l.level(&session.prj, &shut.list, t));
-                    let (field, level) = ui.add_enabled_ui(levelled.is_none(), |ui| level_field(ui, ui.make_persistent_id(("strip_level", t.id)), r.level)).inner;
-                    field.on_disabled_hover_text(levelled.unwrap_or_default()).on_hover_text(tr("Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol"));
-                    if let Some(level) = level {
-                        out.steps.push(Step::Level { strip: strip.clone(), terminal: t.clone(), level });
+                });
+                // Moving through the command, so the step is typed; the designations as they are.
+                if let Some((terminal, before)) = moved.and_then(|up| strips::step(&session.prj, &strip, i, up)) {
+                    out.steps.push(Step::Move { strip: strip.clone(), terminal, before });
+                }
+            });
+            row.col(|ui| {
+                // A new designation as the window always gave it, at every key; a typed key with a
+                // level (`3@2`) with Enter, through the checked step.
+                let named = kept(sections, |l| l.terminal(&session.prj, t));
+                let w = ui.available_width().max(40.0);
+                let field = ui.add_enabled_ui(named.is_none(), |ui| number_field(ui, egui::Id::unique("strip_number"), t.id, &r.label, w));
+                if let Some(why) = named {
+                    field.response.on_disabled_hover_text(why);
+                }
+                if let Some(label) = field.inner {
+                    if strips::parse_key(&label).1.is_some() {
+                        out.steps.push(Step::Key { strip: strip.clone(), id: t.id, key: label });
+                    } else {
+                        opens.push(Open::Relabel { strip: strip.clone(), page: t.page, sym: t.sym, id: t.id, label });
                     }
+                }
+            });
+            row.col(|ui| {
+                let levelled = kept(sections, |l| l.level(&session.prj, &shut.list, t));
+                let (field, level) = ui.add_enabled_ui(levelled.is_none(), |ui| level_field(ui, ui.make_persistent_id(("strip_level", t.id)), r.level)).inner;
+                field.on_disabled_hover_text(levelled.unwrap_or_default()).on_hover_text(tr("Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol"));
+                if let Some(level) = level {
+                    out.steps.push(Step::Level { strip: strip.clone(), terminal: t.clone(), level });
+                }
+            });
+            row.col(|ui| {
+                ui.push_id(t.id, |ui| {
                     // Jumpers know the terminal by its key (`designation@level` on a level of its symbol).
                     let mut j = r.jumper;
                     let jumper = ui.add_enabled(shut.data.is_none(), egui::DragValue::new(&mut j).range(0..=99).clamp_existing_to_range(false));
                     if jumper.on_hover_text(tr("0 = no jumper")).on_disabled_hover_text(why(&shut.data)).changed() {
                         opens.push(Open::Jumper { strip: strip.clone(), key: t.key.clone(), jumper: j });
                     }
-                    ui.label(&r.external);
-                    ui.label(&r.internal);
-                    ui.label(&r.potential);
-                    ui.label(&r.function_text);
-                    if ui.link(&r.location).offered(tr("Show")).clicked() {
-                        out.jump = Some((t.page, t.id));
-                    }
-                    ui.end_row();
-                    menu.end(ui);
+                });
+            });
+            row.col(|ui| cell_label(ui, &r.external));
+            row.col(|ui| cell_label(ui, &r.internal));
+            row.col(|ui| cell_label(ui, &r.potential));
+            row.col(|ui| cell_label(ui, fn_texts[i]));
+            row.col(|ui| {
+                if wrap {
+                    ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
+                }
+                if ui.link(&r.location).offered(tr("Show")).clicked() {
+                    out.jump = Some((t.page, t.id));
                 }
             });
+            row.col(|ui| cell_label(ui, types[i]));
+            menu.end_at(row_ui, &[row.response().rect]);
         });
     });
+    if check {
+        session.check_scoped(plugins, &scope);
+    }
     if spares != data.spares {
         opens.insert(0, Open::Spares { strip: strip.clone(), spares });
     }

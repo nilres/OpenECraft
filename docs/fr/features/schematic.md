@@ -355,6 +355,10 @@ nom, les fils et le point de connexion. *Selon la flèche* retire le type. Comma
 Sous le type, les propriétés montrent à quoi les points d'interruption renvoient et le
 changent, pour tout le projet (commande : `set_cross_references --interruptions`). Le type ne
 décide des renvois que dans une chaîne ; avec un autre choix, les propriétés le signalent.
+*Source en étoile* fait d'un nom une étoile, quoi que règle le projet : tous les autres points
+du nom renvoient à la source et la source à eux, si bien qu'un projet peut avoir des étoiles à
+côté de ses chaînes. De plusieurs sources, chacune renvoie aux points qui n'en sont pas.
+Commande : `set_star_source`.
 Avec plusieurs points sélectionnés, les propriétés donnent un nom à tous ou à chacun le
 sien (Entrée : le suivant). Commande : `rename_interruption_points`.
 
@@ -827,6 +831,17 @@ fils, bornes et broches, câbles, numéros d'article, descriptions) avec les opt
 casse et de mots entiers, saute aux résultats et remplace du texte dans les textes
 libres, les textes de fonction et les descriptions (les pages validées restent telles
 quelles). Commandes : `find`, `replace_text`.
+
+Le texte est lu tel qu'il est écrit, avec des caractères génériques (`*` des caractères
+quelconques sauf l'espace, `?` un seul : `M1*` trouve `-M1` et `-M12`, pas `-KM1`) ou comme une
+expression régulière, dont le premier groupe est `$1` dans le remplacement. *Seulement la page
+actuelle* et *Dans la structure* (`=A1+L1` : appareils, bornes et câbles selon leur repère, le
+reste selon sa page) limitent la recherche et le remplacement. Les potentiels et les macros
+placées se trouvent par leur nom.
+
+*Aller à* (*Accueil › Rechercher*, aussi d'un clic droit sur un appareil) liste tous les endroits
+de l'appareil sélectionné : ses fonctions sur les pages et ses éléments dans l'implantation
+d'armoire, en vue 2D et en vue 3D. Un clic y mène. Commande : `list_placements`.
 
 ## Navigateurs
 

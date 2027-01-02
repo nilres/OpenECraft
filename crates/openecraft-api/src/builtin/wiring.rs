@@ -10,7 +10,7 @@ use openecraft_core::limits::COUNTER;
 use openecraft_core::model::potentials::PotentialKind;
 use openecraft_core::model::{ConnectionEnd, NumberPer, NumberScheme, Project};
 use openecraft_core::production::{self, EndTreatment, FerruleCode, Termination, Twin};
-use openecraft_core::wiring::{self, Mark, Order, Status};
+use openecraft_core::wiring::{self, Order, Side, State};
 use openecraft_core::marking;
 use openecraft_core::wirenum;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -37,7 +37,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             optional("enclosure", Kind::Str, tr_const!("Enclosure name (all if missing)")),
             optional_values("order", tr_const!("device (default), position, cross_section or number"), &Order::KEYS),
-            optional("status", Kind::Str, tr_const!("Only wires with this state: open, wired, changed or problem")),
+            optional("status", Kind::Str, tr_const!("Only wires with this state: open, one_end, locked, wired, changed or problem")),
         ],
         run: |c, a| wiring_list(c.project(), a),
     },
@@ -58,6 +58,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Lists the items of the panel layout in mounting order with place, size, part and mounting state"),
         params: &[optional("enclosure", Kind::Str, tr_const!("Enclosure name (all if missing)"))],
         run: |c, a| mounting_list(c.project(), a),
+    },
+    CtxSpec {
+        name: "find_by_code",
+        help: tr_const!("Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number"),
+        params: &[param("code", Kind::Str, tr_const!("The scanned or typed code"))],
+        run: |c, a| Ok(find_by_code(c.project(), a.req("code"))),
     },
     CtxSpec {
         name: "terminations",
@@ -88,11 +94,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "mark_wire",
-        help: tr_const!("Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends"),
+        help: tr_const!("Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends"),
         params: &[
             param("from", Kind::Str, tr_const!("One end, e.g. -K1:A1")),
             param("to", Kind::Str, tr_const!("Other end, e.g. -X1:3")),
-            param("state", Kind::Str, tr_const!("wired, problem or open")),
+            param("state", Kind::Str, tr_const!("wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open")),
             optional("note", Kind::Str, tr_const!("Note, e.g. what the problem is")),
         ],
         run: mark_wire,
@@ -420,12 +426,6 @@ fn mounting_list(prj: &Project, a: &Args) -> Result<Value, String> {
         Some(name) => Some(prj.layout.enclosures.iter().position(|e| e.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", name)))?),
         None => None,
     };
-    let code = |s: mounting::Status| match s {
-        mounting::Status::Open => "open",
-        mounting::Status::Done => "mounted",
-        mounting::Status::Changed => "changed",
-        mounting::Status::Problem => "problem",
-    };
     let steps: Vec<Value> = mounting::steps(prj, enclosure)
         .into_iter()
         .map(|s| {
@@ -433,7 +433,7 @@ fn mounting_list(prj: &Project, a: &Args) -> Result<Value, String> {
             let it = &e.items[s.item];
             json!({
                 "enclosure": e.name, "item": it.id, "title": mounting::item_title(it), "phase": s.phase.title(), "part": it.part,
-                "face": format!("{:?}", it.face).to_lowercase(), "x": it.x, "y": it.y, "width": it.w, "height": it.h, "state": code(s.status), "note": s.note
+                "face": format!("{:?}", it.face).to_lowercase(), "x": it.x, "y": it.y, "width": it.w, "height": it.h, "state": mounted_code(s.status), "note": s.note
             })
         })
         .collect();
@@ -461,10 +461,28 @@ fn remove_old_mounting_marks(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
     ctx.edit(|prj| Ok(json!({ "removed": openecraft_core::mounting::remove_stale(prj) })))
 }
 
-fn status_code(s: Status) -> &'static str {
+/// The wires and the panel items of a code, each with its state.
+fn find_by_code(prj: &Project, code: &str) -> Value {
+    use openecraft_core::mounting;
+    use openecraft_harness_formats::workshop_code;
+    let an = Analysis::build(prj);
+    let wires = workshop_code::wires(prj, &an, code).into_iter().map(|i| {
+        let w = &an.wiring[i];
+        json!({ "enclosure": w.enclosure_names(&prj.layout), "from": w.from, "to": w.to, "number": w.number, "status": wiring::status(prj, w).code() })
+    });
+    let items = workshop_code::items(prj, code).into_iter().filter_map(|(e, id)| {
+        let e = &prj.layout.enclosures[e];
+        let it = e.item(id)?;
+        Some(json!({ "enclosure": e.name, "item": id, "title": mounting::item_title(it), "part": it.part, "state": mounted_code(mounting::status(prj, it)) }))
+    });
+    json!({ "wires": wires.collect::<Vec<_>>(), "items": items.collect::<Vec<_>>() })
+}
+
+fn mounted_code(s: openecraft_core::mounting::Status) -> &'static str {
+    use openecraft_core::mounting::Status;
     match s {
         Status::Open => "open",
-        Status::Done => "wired",
+        Status::Done => "mounted",
         Status::Changed => "changed",
         Status::Problem => "problem",
     }
@@ -483,9 +501,10 @@ fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
     let filter = a.str("status").map(|s| s.trim().to_ascii_lowercase());
     let steps: Vec<Value> = wiring::steps(prj, &an.ends, &an.wiring, enclosure, order)
         .into_iter()
-        .filter(|st| filter.as_deref().is_none_or(|f| status_code(st.status) == f))
+        .filter(|st| filter.as_deref().is_none_or(|f| st.status.code() == f))
         .map(|st| {
             let w = &an.wiring[st.wire];
+            let behind = wiring::status_behind_lock(prj, w);
             let ends = [end_json(&w.from, st.ends[0], st.twins[0].as_ref()), end_json(&w.to, st.ends[1], st.twins[1].as_ref())];
             json!({
                 "enclosure": w.enclosure_names(&prj.layout),
@@ -499,7 +518,9 @@ fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
                 "strip_mm": st.ends[0].map(|e| e.strip),
                 "ferrule": st.ends[0].and_then(|e| e.ferrule).map(|f| f.part),
                 "ends": ends,
-                "status": status_code(st.status),
+                "status": st.status.code(),
+                "before_lock": (behind != st.status).then(|| behind.code()),
+                "connected": behind.one_end().map(|side| side.of(w)),
                 "note": st.note,
             })
         })
@@ -510,8 +531,10 @@ fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
         "progress": {
             "total": p.total,
             "wired": p.done - p.changed,
-            "changed": p.changed,
+            "changed": p.changed + p.one_end_changed,
             "problems": p.problems,
+            "one_end": p.one_end,
+            "locked": p.locked,
             "percent": (p.fraction() * 1000.0).round() / 10.0,
             "length_wired_m": (p.length_done / 10.0).round() / 100.0,
             "length_total_m": (p.length_total / 10.0).round() / 100.0,
@@ -522,10 +545,14 @@ fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
 
 fn mark_wire(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let mark = match a.req("state").trim().to_ascii_lowercase().as_str() {
-            "wired" | "done" => Some(Mark::Done),
-            "problem" => Some(Mark::Problem),
-            "open" => None,
+        let mut state = match a.req("state").trim().to_ascii_lowercase().as_str() {
+            "wired" | "done" => State::Wired,
+            "problem" => State::Problem,
+            "open" => State::Open,
+            "from" => State::End(Side::From),
+            "to" => State::End(Side::To),
+            "locked" => State::Locked,
+            "unlocked" => State::Unlocked,
             x => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown state: {}", x))),
         };
         let an = Analysis::build(prj);
@@ -535,9 +562,17 @@ fn mark_wire(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             .iter()
             .find(|w| ends_match(w, from, to))
             .ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No routed wire {} – {}", from, to)))?;
-        wiring::set_mark(prj, w, mark, a.str("note").unwrap_or_default());
+        // The ends as given, not as the wire is routed.
+        if let State::End(side) = &mut state {
+            let point = if *side == Side::From { from } else { to };
+            *side = if w.from.trim() == point { Side::From } else { Side::To };
+        }
+        // What was said at the first end or before the lock stays unless there is a new note.
+        let kept = wiring::mark_of(prj, w).filter(|_| matches!(state, State::End(_) | State::Unlocked)).map(|m| m.note.clone());
+        let note = a.str("note").map(str::to_string).or(kept).unwrap_or_default();
+        wiring::set_state(prj, w, state, &note)?;
         let p = wiring::progress(prj, &an.wiring, None);
-        Ok(json!({ "from": w.from, "to": w.to, "status": status_code(wiring::status(prj, w)), "wired": p.done - p.changed, "total": p.total }))
+        Ok(json!({ "from": w.from, "to": w.to, "status": wiring::status(prj, w).code(), "wired": p.done - p.changed, "total": p.total }))
     })
 }
 

@@ -9,6 +9,8 @@ use openecraft_core::model::Project;
 use openecraft_core::model::panel::PanelItem;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::mounting::{self, Mark, Phase, Status, Step};
+use openecraft_harness_formats::workshop_code;
+use crate::code_field::CodeField;
 use crate::panel_ui::PanelUi;
 use crate::session::Session;
 use crate::style::WORKBENCH_TARGET;
@@ -75,6 +77,7 @@ pub struct MountingUi {
     /// The checklist scrolls to the current item when it is drawn next.
     scroll: bool,
     note: String,
+    code: CodeField<(usize, u64)>,
     /// Export of the checklist as CSV requested.
     pub export: bool,
 }
@@ -147,6 +150,21 @@ impl MountingUi {
         panel.focus_item(prj, s.enclosure, s.id);
     }
 
+    /// Makes the item the current one that `code` stands for: of several the first that needs work, those of the enclosure
+    /// shown before the others, and the next one each time the code comes again.
+    pub fn find(&mut self, prj: &Project, panel: &mut PanelUi, code: &str) {
+        let hits = workshop_code::items(prj, code);
+        let steps: Vec<Step> = mounting::steps(prj, None).into_iter().filter(|s| hits.contains(&(s.enclosure, s.id))).collect();
+        let elsewhere = |s: &Step| self.enclosure.is_some_and(|e| e != s.enclosure);
+        let found: Vec<_> = steps.iter().map(|s| ((s.enclosure, s.id), (elsewhere(s), s.status == Status::Done))).collect();
+        let Some(s) = self.code.pick(code, &found).map(|i| &steps[i]) else { return };
+        if self.enclosure.is_some_and(|e| e != s.enclosure) {
+            self.enclosure = None;
+        }
+        self.select(prj, panel, s);
+        self.scroll = true;
+    }
+
     /// Goes on with the next item that needs work after the item `id`.
     fn advance(&mut self, prj: &Project, panel: &mut PanelUi, id: u64) {
         let steps = self.steps(prj);
@@ -173,6 +191,7 @@ impl MountingUi {
                 if advance {
                     self.advance(&session.prj, panel, id);
                 }
+                self.code.take_keyboard();
                 Ok(())
             }
             Action::RemoveStale => crate::app::plugins_ui::run_named(session, plugins, "remove_old_mounting_marks", serde_json::json!({})).map(|_| ()),
@@ -224,6 +243,9 @@ impl MountingUi {
                 ui.colored_label(crate::style::warning(), tr_fmt!("{} changed since mounted · {} problems", prog.changed, prog.problems));
             }
             openecraft_ui::ui_kit::hairline(ui);
+            if let Some(code) = self.code.ui(ui, tr("Selects the item with this device tag or part number")) {
+                self.find(prj, panel, &code);
+            }
             let all = tr("All enclosures");
             let name = |e: Option<usize>| e.and_then(|e| prj.layout.enclosures.get(e)).map(|e| e.name.clone()).unwrap_or_else(|| all.to_string());
             egui::ComboBox::from_id_salt("mounting_enc").width(ui.available_width()).selected_text(name(self.enclosure)).show_ui(ui, |ui| {
@@ -392,8 +414,9 @@ impl MountingUi {
     /// The 3D view of the current enclosure; it is drawn on a copy of the project, whose
     /// changes it gives as [`Action::View`].
     fn view(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut PanelUi) -> Option<Action> {
-        ui.horizontal(|ui| {
+        ui.horizontal_wrapped(|ui| {
             panel.door_button(ui);
+            crate::wiring_ui::view_options(ui, panel);
             if icons::text_button(ui, Icon::Fit, tr("Fit")).clicked() {
                 panel.reset_camera();
                 if let Some((e, id)) = self.current {

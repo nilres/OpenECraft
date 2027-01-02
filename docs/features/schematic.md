@@ -315,6 +315,9 @@ connection point. *From the arrow* takes the type away again. Command:
 Below the type the properties show what interruption points refer to and change it, for the
 whole project (command: `set_cross_references --interruptions`). The type decides the cross
 references only in a chain; with another choice the properties say so.
+*Star source* makes a name a star whatever the project sets: all other points of the name
+refer to the source and the source to them, so that one project can have stars beside its
+chains. Of several sources each refers to the points that are none. Command: `set_star_source`.
 With several points selected, the properties give all of them one name or each its own
 (Enter: the next one). Command: `rename_interruption_points`.
 
@@ -741,6 +744,16 @@ descriptions, device tags, function texts, free texts, wire numbers, terminals a
 pins, cables, part numbers, descriptions) with case and whole-word options, jumps
 to the hits and replaces text in free texts, function texts and descriptions
 (released pages stay). Commands: `find`, `replace_text`.
+
+The text is read as it is written, with wildcards (`*` any characters but blanks, `?` one of
+them: `M1*` finds `-M1` and `-M12`, not `-KM1`) or as a regular expression, whose first group
+is `$1` in the replacement. *Only the current page* and *In the structure* (`=A1+L1`: devices,
+terminals and cables by their tag, the rest by its page) limit the search and the replacement.
+Potentials and placed macros are found by name.
+
+*Go to* (*Home › Find*, also with a right click on a device) lists every place of the selected
+device: its functions on the pages and its items in the panel layout, there in the 2D and the 3D
+view. A click goes there. Command: `list_placements`.
 
 ## Navigators
 

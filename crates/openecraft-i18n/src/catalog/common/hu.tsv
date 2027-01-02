@@ -269,6 +269,7 @@ Face	Felület
 Failed	Sikertelen
 Fastening	Rögzítés
 Favorites	Kedvencek
+Ferrule	Érvéghüvely
 Field	Mező
 Field cables	Terepi kábelek
 Field wiring	Terepi huzalozás
@@ -290,6 +291,7 @@ Floor plan	Alaprajz
 Fluid device	Fluidkészülék
 Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
+Fluid power	Fluidtechnika
 Format	Formátum
 Forms and frames	Űrlapok és keretek
 Frame	Keret
@@ -324,6 +326,7 @@ Harness data	Kábelköteg-adatok
 Harness tag, e.g. -WH1	A kábelköteg azonosítója, pl. -WH1
 Harness {} has no wires	A(z) {} kábelkötegnek nincsenek vezetékei
 Harnesses	Kábelkötegek
+Harnesses in the bill of materials	Kábelkötegek az anyagjegyzékben
 Heating	Fűtés
 Height	Magasság
 Height above floor	Padló feletti magasság
@@ -380,6 +383,7 @@ Key	Kulcs
 Key of the setting, e.g. project.warn_moved or warn_moved	A beállítás kulcsa, pl. project.warn_moved vagy warn_moved
 Kind	Fajta
 Label	Felirat
+Labeling scheme	Feliratozási séma
 Language	Nyelv
 Languages	Nyelvek
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Legnagyobb megengedett káprázási érték (UGR), 10–40; 0: a használaté
@@ -439,7 +443,9 @@ Main	Fő
 Main earthing busbar (device) it is connected to; empty: none	Fő földelősín (eszköz), amelyhez csatlakozik; üres: nincs
 Main earthing terminal	Fő földelősín
 Main equipotential bonding (Ω)	Fő egyenpotenciálú összekötés (Ω)
+Main function	Főfunkció
 Maintenance factor	Karbantartási tényező
+Manual	Kézikönyv
 Manufacturer	Gyártó
 Manufacturers	Gyártók
 Manufacturing	Gyártás
@@ -586,6 +592,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
+Only {} connected	Csak {} van bekötve
 Open	Nyitott
 Open link	Hivatkozás megnyitása
 Open the dialogs again that were open at exit in the reopened project	Az újra megnyitott projektben a kilépéskor nyitva lévő párbeszédablakok újbóli megnyitása
@@ -716,6 +723,7 @@ Project management	Projektkezelés
 Project manager	Projektvezető
 Project name	Projektnév
 Project properties	Projekttulajdonságok
+Project the macro was made in	Projekt, amelyben a makró készült
 Properties	Tulajdonságok
 Property	Tulajdonság
 Prospective fault current at the origin (kA)	Várható zárlati áram a betáplálási ponton (kA)
@@ -791,6 +799,7 @@ Restore	Visszaállítás
 Result	Eredmény
 Reviewer	Véleményező
 Revision	Revízió
+Revision style	Revízióstílus
 Revision {}	{}. revízió
 Rework	Utómunka
 Right	Jobb
@@ -827,12 +836,12 @@ Search	Keresés
 Search parts	Alkatrészek keresése
 Searching…	Keresés…
 Section	Szakasz
+Section of the option	Az opció szakasza
 Segment	Szakasz
 Segment {} already exists	A(z) {} szegmens már létezik
 Select	Kijelölés
 Select a part in the tree or create a new one.	Válasszon egy alkatrészt a fában, vagy hozzon létre egy újat.
 Selection list	Választéklista
-Sensor	Érzékelő
 Sensors, switches, pushbuttons	Érzékelők, kapcsolók, nyomógombok
 Separator text	Elválasztó szöveg
 Series	Sorozat
@@ -841,6 +850,7 @@ Service space	Szervizterület
 Settings	Beállítások
 Shape	Alak
 Sheets	Rajzlapok
+Shield	Árnyékolás
 Short-circuit current	Rövidzárlati áram
 Short-circuit voltage	Rövidzárási feszültség
 Show history	Előzmények megjelenítése
@@ -875,11 +885,13 @@ Smallest illuminance	Legkisebb megvilágítás
 Solenoid not linked	A mágnestekercs nincs kapcsolva
 Sort by	Rendezés
 Source	Forrás
+Source of the macro, e.g. a drawing number	A makró forrása, pl. egy rajzszám
 Spare	Tartalék
 Stairs	Lépcsők
 Stand-offs	Távtartók
 Standard	Szabvány
 Standards	Szabványok
+Star source	Csillag forrása
 Start	Kezdés
 Started	Elkezdve
 State	Állapot
@@ -965,6 +977,7 @@ The sign-in was cancelled	A bejelentkezés megszakadt
 The symbol is placed in the project	A szimbólum használatban van a projektben
 The template has no parameter {}	A sablonnak nincs {} paramétere
 There is a connection symbol at this point already	Ezen a ponton már van kapcsolati szimbólum
+There is no room for the items side by side	Az elemek nem férnek el egymás mellett
 Thermal	Hőtechnika
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ez az oldal nem használ sütiket, nem alkalmaz nyomkövetést, és semmit sem tölt be más szerverekről.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Egy fluidtechnikai cikk csatlakozóinak menetei vagy külső átmérői, pl. G1/4 vagy 8 mm: egy az összes csatlakozási ponthoz, vagy mindegyikhez egy a sorrendjükben, pontosvesszővel elválasztva
@@ -1034,6 +1047,7 @@ Value	Érték
 Variant	Változat
 Variant of the macro (default: its first)	A makró változata (alapértelmezés: az első)
 Version	Verzió
+Version of the macro, e.g. 1.2	A makró verziója, pl. 1.2
 View	Nézet
 Viewer	Megtekintő
 Visual inspection	Szemrevételezés
@@ -1061,6 +1075,7 @@ Wired	Bekötve
 Wires	Vezetékek
 Wiring	Huzalozás
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Ott sötétben veszélyes munkát végeznek: a terület biztonsági üzemben megtartja megvilágításának egytizedét, legalább 15 lx-et
+Workflow bundles	Sémacsomagok
 Working plane	Munkasík
 X position in mm (not for a whole page)	X pozíció mm-ben (teljes oldalnál nem)
 Y position in mm, downwards (not for a whole page)	Y pozíció mm-ben, lefelé (teljes oldalnál nem)

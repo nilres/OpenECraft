@@ -266,6 +266,7 @@ Face	Грань
 Failed	Збій
 Fastening	Кріплення
 Favorites	Вибране
+Ferrule	Наконечник
 Field	Поле
 Field cables	Польові кабелі
 Field wiring	Польовий монтаж
@@ -287,6 +288,7 @@ Floor plan	План приміщення
 Fluid device	Гідропневматичний пристрій
 Fluid device groups	Групи гідропневматичних пристроїв
 Fluid netlist	Список гідропневматичних мереж
+Fluid power	Гідропневматика
 Format	Формат
 Forms and frames	Форми та рамки
 Frame	Рамка
@@ -321,6 +323,7 @@ Harness data	Дані джгута
 Harness tag, e.g. -WH1	Позначення джгута, напр. -WH1
 Harness {} has no wires	Джгут {} не має проводів
 Harnesses	Джгути
+Harnesses in the bill of materials	Джгути у специфікації
 Heating	Обігрів
 Height	Висота
 Height above floor	Висота над підлогою
@@ -377,6 +380,7 @@ Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ налаштування, наприклад project.warn_moved або warn_moved
 Kind	Вид
 Label	Мітка
+Labeling scheme	Схема маркування
 Language	Мова
 Languages	Мови
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Найбільша допустима оцінка засліплення (UGR), від 10 до 40; 0: значення призначення
@@ -436,7 +440,9 @@ Main	Головн.
 Main earthing busbar (device) it is connected to; empty: none	Головна заземлювальна шина (пристрій), до якої він під'єднаний; порожньо: немає
 Main earthing terminal	Головна заземлювальна шина
 Main equipotential bonding (Ω)	Основне зрівнювання потенціалів (Ом)
+Main function	Головна функція
 Maintenance factor	Коефіцієнт обслуговування
+Manual	Посібник
 Manufacturer	Виробник
 Manufacturers	Виробники
 Manufacturing	Виготовлення
@@ -583,6 +589,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Увімк.
 Only rows containing this text	Лише рядки з цим текстом
 Only web and e-mail addresses (http, https, mailto) are links	Посиланнями можуть бути лише веб- і поштові адреси (http, https, mailto)
+Only {} connected	Підключено лише {}
 Open	Відкрито
 Open link	Відкрити посилання
 Open the dialogs again that were open at exit in the reopened project	Знову відкривати в знову відкритому проєкті діалоги, відкриті під час виходу
@@ -713,6 +720,7 @@ Project management	Керування проєктами
 Project manager	Керівник проєкту
 Project name	Назва проєкту
 Project properties	Властивості проєкту
+Project the macro was made in	Проєкт, у якому створено макрос
 Properties	Властивості
 Property	Властивість
 Prospective fault current at the origin (kA)	Очікуваний струм КЗ на вводі (кА)
@@ -788,6 +796,7 @@ Restore	Відновити
 Result	Результат
 Reviewer	Рецензент
 Revision	Ревізія
+Revision style	Стиль ревізії
 Revision {}	Ревізія {}
 Rework	Доопрацювання
 Right	Праворуч
@@ -824,12 +833,12 @@ Search	Пошук
 Search parts	Пошук виробів
 Searching…	Пошук…
 Section	Розділ
+Section of the option	Розділ опції
 Segment	Ділянка
 Segment {} already exists	Сегмент {} уже існує
 Select	Вибрати
 Select a part in the tree or create a new one.	Виберіть виріб у дереві або створіть новий.
 Selection list	Список вибору
-Sensor	Датчик
 Sensors, switches, pushbuttons	Датчики, перемикачі, кнопки
 Separator text	Текст-роздільник
 Server	Сервер
@@ -837,6 +846,7 @@ Service space	Простір для обслуговування
 Settings	Параметри
 Shape	Форма
 Sheets	Аркуші
+Shield	Екран
 Short-circuit current	Струм короткого замикання
 Short-circuit voltage	Напруга короткого замикання
 Show history	Показати журнал
@@ -871,11 +881,13 @@ Smallest illuminance	Найменша освітленість
 Solenoid not linked	Котушку не пов’язано
 Sort by	Сортувати за
 Source	Джерело
+Source of the macro, e.g. a drawing number	Джерело макросу, напр. номер креслення
 Spare	Резерв
 Stairs	Сходи
 Stand-offs	Дистанційні стійки
 Standard	Стандарт
 Standards	Стандарти
+Star source	Джерело зірки
 Start	Пуск
 Started	Розпочато
 State	Стан
@@ -961,6 +973,7 @@ The sign-in was cancelled	Вхід скасовано
 The symbol is placed in the project	Символ використовується в проєкті
 The template has no parameter {}	Шаблон не має параметра {}
 There is a connection symbol at this point already	У цій точці вже є символ з'єднання
+There is no room for the items side by side	Немає місця, щоб розмістити елементи поруч
 Thermal	Тепловий режим
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ця сторінка не встановлює файли cookie, не використовує відстеження й нічого не завантажує з інших серверів.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Різьби або зовнішні діаметри портів гідравлічного чи пневматичного виробу, наприклад G1/4 або 8 mm: один для всіх точок підключення або по одному для кожної в їхньому порядку, через крапку з комою
@@ -1030,6 +1043,7 @@ Value	Значення
 Variant	Варіант
 Variant of the macro (default: its first)	Варіант макросу (за замовчуванням: перший)
 Version	Версія
+Version of the macro, e.g. 1.2	Версія макросу, напр. 1.2
 View	Вигляд
 Viewer	Переглядач
 Visual inspection	Візуальний огляд
@@ -1057,6 +1071,7 @@ Wired	Змонтовано
 Wires	Проводи
 Wiring	Монтаж проводів
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Там виконують роботу, небезпечну в темряві: зона зберігає в аварійному режимі десяту частину своєї освітленості, щонайменше 15 lx
+Workflow bundles	Набори схем
 Working plane	Робоча площина
 X position in mm (not for a whole page)	Положення X у мм (не для всієї сторінки)
 Y position in mm, downwards (not for a whole page)	Положення Y у мм, донизу (не для всієї сторінки)
