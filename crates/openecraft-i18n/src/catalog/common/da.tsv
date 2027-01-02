@@ -623,6 +623,7 @@ Object	Objekt
 Off	Fra
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Ældre versioner af OpenECraft, også kollegers, kan ikke åbne det konverterede projekt.
 On	Til
+Only cables with a question mark in their tag get a number	Kun kabler med et spørgsmålstegn i mærkningen får et nummer
 Only rows containing this text	Kun rækker, der indeholder denne tekst
 Only the boxes this update scheme takes	Kun de bokse, som dette opdateringsskema tager
 Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
@@ -1066,6 +1067,7 @@ Unknown command: {}	Ukendt kommando: {}
 Unknown connector: {}	Ukendt connector: {}
 Unknown device: {}	Ukendt enhed: {}
 Unknown enclosure system: {}	Ukendt kapslingssystem: {}
+Unknown face {}	Ukendt flade {}
 Unknown face: {}	Ukendt flade: {}
 Unknown field: {}	Ukendt felt: {}
 Unknown format: {}	Ukendt format: {}
@@ -1189,6 +1191,7 @@ yes	ja
 {} exists already: pass overwrite to replace it	{} findes allerede: angiv overwrite for at erstatte den
 {} is missing at this revision	{} mangler i denne revision
 {} is not a PNG or JPEG image	{} er ikke et PNG- eller JPEG-billede
+{} is not a language of the project	{} er ikke et sprog i projektet
 {} is not a number	{} er ikke et tal
 {} is not defined	{} er ikke defineret
 {} is used by: {}	{} bruges af: {}
@@ -1197,6 +1200,7 @@ yes	ja
 {} mm	{} mm
 {} must not be negative	{} må ikke være negativ
 {} on page {}	{} på side {}
+{} pages	{} sider
 {} parts	{} artikler
 {} projects	{} projekter
 {} users	{} brugere

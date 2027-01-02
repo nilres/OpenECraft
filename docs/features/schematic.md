@@ -175,11 +175,14 @@ pages the same full name is refused and names them.
 In the structure management, *Edit several identifiers* does the same: it shows what
 changes before, and joins identifiers only when *Join identifiers that get the same text*
 is on. A rename there has the option *With the levels below*.
+In the *Pages* pane grouped by structure, a right click on a group (`=F1`, `+L1`, `&EFS`) offers *Rename in the whole
+project*: the structure management opens with the name of the identifier ready to type.
 
-**Texts and order of the identifiers.** An identifier has a description and a *Supplementary field*, a second
+**Texts and order of the identifiers.** An identifier or a code of a page aspect has a description and a *Supplementary field*, a second
 text (`define_structure --supplement`). Both are translated as the other texts of the project: in a project with
 target languages, *Language* above the table shows and edits them in one of them (command `set_translation`),
-and the missing words list them. *Original designation* is what an identifier was called before its first rename;
+and the missing words list them. Title blocks show the supplementary field with `{page.function.supplement}`,
+`{page.location.supplement}` and `{page.document.supplement}`. *Original designation* is what an identifier was called before its first rename;
 the levels below it, which only follow, keep their own. *Sort* puts the identifiers of an aspect, level by level,
 or the codes of a page aspect in the order of their text or their description (command `sort_structure`). It sorts
 once: afterwards they can be moved by hand again.

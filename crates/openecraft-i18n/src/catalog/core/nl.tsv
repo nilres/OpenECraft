@@ -743,6 +743,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Vluchtroute {}: {} lx in het donkerste punt van zijn middenband in noodbedrijf, {} lx is gevraagd
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Vluchtroute {}: {} m ervan ligt buiten de ruimtes van zijn niveau of in meubilair en wordt niet berekend
 Estimated	Geschat
+Evenly spaced	Gelijkmatig verdeeld
 Every page and all data of the project	Alle pagina's en alle gegevens van het project
 Every page but the report pages; the report blocks stay to generate them again	Alle pagina's behalve de rapportpagina's; de rapportblokken blijven om ze opnieuw te genereren
 Every wire of the list was exported already and has not changed since	Elke draad van de lijst is al geëxporteerd en sindsdien niet gewijzigd
@@ -827,6 +828,8 @@ Foot switch NO	Voetschakelaar maakcontact
 Foot switch NO (NFPA)	Voetschakelaar maakcontact (NFPA)
 Force	Kracht
 Fork terminal	Vorkkabelschoen
+Form of the report {}: nothing fills in the placeholder {}	Formulier van het rapport {}: niets vult de plaatsaanduiding {}
+Form of the report {}: the report has no column {}	Formulier van het rapport {}: het rapport heeft geen kolom {}
 Form {}	Vorm {}
 Format (placeholders)	Indeling (tijdelijke aanduidingen)
 Forms documentation	Documentatie formulieren
@@ -1143,6 +1146,7 @@ Labeling scheme {} comes from standard {}, further down the list than {}	Markeri
 Labeling schemes	Labelschema's
 Lamp voltage	Lampspanning
 Languages and dictionary	Talen en woordenboek
+Languages of the project in the file, in this order, e.g. de, en: all pages once per language, each language with its bookmarks (default: the language of the export)	Talen van het project in het bestand, in deze volgorde, bijv. de, en: alle pagina's één keer per taal, elke taal met haar bladwijzers (standaard: de taal van de export)
 Larger than 20 MB	Groter dan 20 MB
 Last column of the page	Laatste kolom van de pagina
 Last edited by	Laatst bewerkt door
@@ -1221,6 +1225,7 @@ Machine number	Machinenummer
 Macro {} comes from standard {}, further down the list than {}	Macro {} komt uit norm {}, verder omlaag in de lijst dan {}
 Macro {} has no variant {}	Macro {} heeft geen variant {}
 Macro {} has version {} and version {} (page {})	Macro {} heeft versie {} en versie {} (pagina {})
+Macro {}: a macro of several pages cannot have parameters or components	Macro {}: een macro van meerdere pagina's kan geen parameters of componenten hebben
 Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: de macro is gewijzigd sinds dit kader is geplaatst. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Bijwerken van het kader tekent in plaats daarvan die van norm {}
@@ -1536,6 +1541,7 @@ Observer {}	Waarnemer {}
 Octagon	Achthoek
 Of the free space	Van de vrije ruimte
 Of the nearest rail or duct	Van de dichtstbijzijnde rail of goot
+Of the whole face	Van het hele vlak
 Office	Kantoor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
@@ -1755,6 +1761,7 @@ Pipe	Pijpleiding
 Piston diameter	Zuigerdiameter
 Piston rod diameter	Zuigerstangdiameter
 Placed macros	Geplaatste macro's
+Placeholders and columns of the forms	Plaatsaanduidingen en kolommen van de formulieren
 Planned	Gepland
 Plant	Installatie
 Plant number	Installatienummer
@@ -1766,6 +1773,7 @@ Plate {}	Plaat {}
 Plot frame documentation	Documentatie plotkaders
 Plot frame of the page	Plotkader van de pagina
 Plot frame {} comes from standard {}, further down the list than {}	Plotkader {} komt uit norm {}, verder omlaag in de lijst dan {}
+Plot frame {}: nothing fills in the placeholder {}	Tekenkader {}: niets vult de plaatsaanduiding {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Connectoren met hun artikelen: een sensor op M12 en een ventiel op M8, een ventilator en zijn thermostaat op GX16- en GX12-luchtvaartconnectoren, een zoemer op een D-sub 9 en een bedienpaneel op een lintkabel tussen twee IDC-connectoren; het connectorvenster toont de pinbezetting van elke connector op de steekzijden met de kleuren van draden en aders.
 Plug data of {} without pins	Stekkergegevens van {} zonder pinnen
 Plug female socket	Stekkerbus
@@ -1872,7 +1880,9 @@ Project property of the property database (by key)	Projecteigenschap van de eige
 Project revision	Projectrevisie
 Project symbols	Projectsymbolen
 Proof test interval	Interval proeftest
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Eigenschappen van een apparaat op zijn pagina in hun volgorde, gescheiden door ;, op naam of eigenschapssleutel, elk met een eigen naam na =, bijv. device.description=Doel (standaard: die bij het apparaat zijn ingesteld)
 Properties of an IFC file (.ifc)	Eigenschappen van een IFC-bestand (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Eigenschappen van elk artikel op de pagina van een apparaat (zoals device_properties), bijv. part.manufacturer; part.price (standaard: de technische gegevens, zonder prijzen en leveranciers)
 Prospective short-circuit current	Prospectieve kortsluitstroom
 Protection against electric shock: the measures and their components	Bescherming tegen elektrische schok: de maatregelen en hun onderdelen
 Protection class	Beschermingsklasse
@@ -2113,11 +2123,14 @@ Scenario	Scenario
 Scenario step	Stap van het scenario
 Schematic (multi-line)	Schema (meerlijnig)
 Schematic A4 portrait	Schema A4 staand
+Scheme {} of the report {}: nothing fills in the placeholder {}	Schema {} van het rapport {}: niets vult de plaatsaanduiding {}
+Scheme {} of the report {}: the report has no column {}	Schema {} van het rapport {}: het rapport heeft geen kolom {}
 Screen fabric, 5 % open	Screendoek, 5 % open
 Search direction of tag adoption	Zoekrichting voor het overnemen van de codering
 Second	Seconde
 Second end only	Alleen tweede uiteinde
 Secondary voltage	Secundaire spanning
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Secties van de pagina's van de apparaten in hun volgorde, gescheiden door komma's: properties, parts, placements (standaard: alle)
 Segment definitions	Segmentdefinities
 Segregation: {} run together with power conductors over {} mm	Scheiding: {} lopen over {} mm samen met vermogensgeleiders
 Selective up to (A)	Selectief tot (A)
@@ -2189,6 +2202,7 @@ Short circuit between {} and {}	Kortsluiting tussen {} en {}
 Short circuit between {} and {} through {}	Kortsluiting tussen {} en {} via {}
 Shut-off valve	Afsluiter
 Side of the connection point designations	Zijde van de aansluitbenamingen
+Side panel	Zijwand
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signaal
 Signal and operating devices	Meld- en bedieningsapparaten
@@ -2264,6 +2278,7 @@ Square metre	Vierkante meter
 Square millimetre	Vierkante millimeter
 Stainless steel	Roestvrij staal
 Stainless steel V4A	Roestvast staal V4A
+Stamp: nothing fills in the placeholder {}	Stempel: niets vult de plaatsaanduiding {}
 Star	Ster
 Star contactor	Stermagneetschakelaar
 Star time	Stertijd
@@ -2327,6 +2342,9 @@ Suitable for drag chains	Geschikt voor sleepkettingen
 Sum	Som
 Sun {} h a year, {} h where it shines longest	Zon {} uur per jaar, {} uur waar die het langst schijnt
 Supplementary bonding	Aanvullende potentiaalvereffening
+Supplementary field of the page's document kind (structure management)	Aanvullend veld van de documentsoort van de pagina (structuurbeheer)
+Supplementary field of the page's function (structure management)	Aanvullend veld van de functie van de pagina (structuurbeheer)
+Supplementary field of the page's location (structure management)	Aanvullend veld van de locatie van de pagina (structuurbeheer)
 Supplementary fields	Aanvullende velden
 Suppliers	Leveranciers
 Supply and metering	Voeding en meting
@@ -2469,6 +2487,7 @@ The corner radius is at most half the short side: {} mm	De hoekradius is hoogste
 The corners of the plot boundary must be numbers	De hoeken van de perceelgrens moeten getallen zijn
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Het daglicht van het perceel is op een moment ingesteld en zijn referentiepunt heeft geen breedtegraad en lengtegraad: de zon kan niet worden geplaatst
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Het demoproject: PLC-in- en uitgangen, opbouwtekening van de kast met rails, kabelgoten en deurapparaten, deurkabelboom en motorkabel.
+The device pages have the property {} twice	De pagina's van de apparaten hebben de eigenschap {} twee keer
 The drawing has more than one symbol (block OEC_SYMBOL)	De tekening heeft meer dan één symbool (blok OEC_SYMBOL)
 The drawing has more than {} MB	De tekening is groter dan {} MB
 The drawing has more than {} points	De tekening heeft meer dan {} punten
@@ -2533,6 +2552,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Het armatuur kan 0 tot {} mm
 The machine cannot be read: {}	De machine kan niet worden gelezen: {}
 The macro box has no items left	Het macrokader heeft geen elementen meer
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De macro {} komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
+The macro {} holds several pages: it can only be inserted as pages	De macro {} bevat meerdere pagina's: hij kan alleen als pagina's worden ingevoegd
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	De macro {} van het artikel heeft dezelfde naam als een andere in norm {}: bijwerken van de macrokaders zou de tekening ervan vervangen
 The maintenance factor is above 0 and at most 1	De onderhoudsfactor is boven 0 en hoogstens 1
 The matching key {} cannot be computed for {}: {}	De koppelsleutel {} kan niet worden berekend voor {}: {}
@@ -2640,6 +2660,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	De sectie [{}] heeft de plaatsaanduidingen {} nodig
 The section needs a name	De sectie heeft een naam nodig
 The segment {} has no length to split there	Het segment {} heeft daar geen lengte om te splitsen
+The selection has no hole or cutout to make	De selectie heeft geen gat of uitsparing om te maken
 The separator of join stays its first argument	Het scheidingsteken van join blijft zijn eerste argument
 The sides of the outline cross or touch each other	De zijden van de contour kruisen of raken elkaar
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	De simulatie is bij {} s gestopt in de stap {}: de schakeling en het PLC-programma hebben te veel te berekenen. Wacht korter of geef de PLC een langere cyclus
@@ -2699,6 +2720,7 @@ This project is not a subproject	Dit project is geen deelproject
 This quantity is counted by the program: change what it counts	Dit aantal telt het programma: wijzig wat het telt
 Thousand circular mils	Duizend circular mils
 Threads	Schroefdraden
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Drie koppelingen op elk symbool: links naar de volgende plaats van het apparaat, rechts naar de vorige, in het midden naar de hoofdfunctie, van daar naar de pagina van het apparaat (met device_pages)
 Through hole	Doorgaand gat
 Through hole with nut	Doorgaand gat met moer
 Through-beam receiver, 3-wire	Eenrichtingslichtsluis ontvanger, 3-draads
@@ -2726,6 +2748,7 @@ Timer coil, on-delay	Tijdrelaisspoel, opkomvertraagd
 Timer relay coil, off-delay	Spoel tijdrelais, afvalvertraagd
 Timer relay coil, on-delay	Spoel tijdrelais, opkomvertraagd
 Title block {} comes from standard {}, further down the list than {}	Titelblok {} komt uit norm {}, verder omlaag in de lijst dan {}
+Title block {}: nothing fills in the placeholder {}	Titelblok {}: niets vult de plaatsaanduiding {}
 Title blocks and report forms	Titelblokken en rapportformulieren
 Title page	Titelpagina
 To order	Te bestellen
@@ -2824,6 +2847,7 @@ Unknown placeholder {} in the text of a wire, use {}	Onbekende plaatshouder {} i
 Unknown placeholder {} in the text of the bookmarks	Onbekende plaatshouder {} in de tekst van de bladwijzers
 Unknown revision	Onbekende revisie
 Unknown scope {}, use all or new	Onbekend bereik {}, gebruik all of new
+Unknown section of the device pages: {}, use properties, parts or placements	Onbekende sectie van de pagina's van de apparaten: {}, gebruik properties, parts of placements
 Unknown separator {}, use semicolon, comma or tab	Onbekend scheidingsteken {}, gebruik semicolon, comma of tab
 Unknown settings level: {}	Onbekend instellingenniveau: {}
 Unknown source {}, use panel, harness or all	Onbekende bron {}, gebruik panel, harness of all
@@ -3356,6 +3380,7 @@ yellow	geel
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: geen brugartikel voor brug {} (technische gegevens Jumper van het klemartikel)
 {}: no light	{}: geen licht
 {}: no part assigned	{}: geen artikel toegewezen
+{}: no report has a scheme {}, so its pages take that of the report block	{}: geen rapport heeft een schema {}, dus de pagina's nemen dat van het rapportblok
 {}: no second program can cut the holding tabs, its program format names no path	{}: geen tweede programma kan de bevestigingsbruggen snijden, het programmaformaat noemt geen baan
 {}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: geen tweede programma kan de bevestigingsbruggen snijden, het sjabloon heeft geen sectie [rework] met een regel die de machine stopt
 {}: no service space of {} mm in front of {} (the door is too close)	{}: geen serviceruimte van {} mm voor {} (de deur is te dichtbij)
