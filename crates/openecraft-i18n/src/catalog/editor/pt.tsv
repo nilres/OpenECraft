@@ -420,6 +420,8 @@ Bus system	Sistema de barramento
 Bus systems	Sistemas de barramento
 Bus topology	Topologia de barramento
 Busbar systems in the duct and rail totals	Sistemas de barramentos nos totais de canaletas e trilhos
+By description	Por descrição
+By identifier	Por identificador
 By macro	Por macro
 By page	Por página
 By placement: the end placed first	Por posicionamento: a extremidade posicionada primeiro
@@ -2235,6 +2237,7 @@ Origin of the plant	Origem da instalação
 Origin x	Origem x
 Origin y	Origem y
 Origin z	Origem z
+Original designation	Designação original
 Other service (OpenAI compatible)	Outro serviço (compatível com OpenAI)
 Other values ({})	Outros valores ({})
 Otherwise from the plant layout, or next to the other line-ups	Caso contrário, a partir do layout da planta ou ao lado das outras fileiras
@@ -3107,6 +3110,7 @@ Sort by designation	Classificar por designação
 Sort by number	Ordenar por número
 Sort order	Ordem de classificação
 Sort pages by designation	Ordenar páginas por designação
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Ordena uma vez os identificadores de cada nível; depois eles podem ser movidos à mão de novo
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Ordena as páginas dentro de suas seções por sua designação: os níveis da árvore de páginas e a ordem dos tipos de documento (gerenciamento de estruturas)
 Source and target	Origem e destino
 Source and target of connections	Origem e destino das conexões
@@ -3799,6 +3803,7 @@ What it may do	O que ele pode fazer
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Para que servem os seus dispositivos (IEC 81346-2): dá-lhes as letras do esquema do projeto e permite que a verificação compare os seus identificadores
 What should be checked or changed?	O que deve ser verificado ou alterado?
 What the copy holds	O que a cópia contém
+What the identifier was called before it was renamed for the first time	Como o identificador se chamava antes de ser renomeado pela primeira vez
 What the program told since it was started: messages, warnings and errors with their time	O que o programa informou desde o início: mensagens, avisos e erros com a hora
 What waited for the files of the project was not done: another project or branch is shown there now	O que aguardava os arquivos do projeto não foi feito: outro projeto ou outra ramificação é exibido ali agora
 What waited for the files of the project was not done: the window closes	O que aguardava os arquivos do projeto não foi feito: a janela está sendo fechada

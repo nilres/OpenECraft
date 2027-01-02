@@ -420,6 +420,8 @@ Bus system	Шинна система
 Bus systems	Шинні системи
 Bus topology	Топологія шини
 Busbar systems in the duct and rail totals	Системи збірних шин у підсумках каналів і рейок
+By description	За описом
+By identifier	За позначенням
 By macro	За макросами
 By page	За сторінками
 By placement: the end placed first	За розміщенням: кінець, розміщений першим
@@ -2234,6 +2236,7 @@ Origin of the plant	Початок координат установки
 Origin x	Початкова точка x
 Origin y	Початкова точка y
 Origin z	Початкова точка z
+Original designation	Початкове позначення
 Other service (OpenAI compatible)	Інша служба (сумісна з OpenAI)
 Other values ({})	Інші значення ({})
 Otherwise from the plant layout, or next to the other line-ups	Інакше – за планом установки або поруч з іншими рядами
@@ -3106,6 +3109,7 @@ Sort by designation	Сортувати за позначенням
 Sort by number	Сортувати за номером
 Sort order	Порядок сортування
 Sort pages by designation	Сортувати сторінки за позначенням
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Один раз сортує позначення кожного рівня; потім їх знову можна переміщувати вручну
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Сортує сторінки в межах їхніх розділів за позначенням: рівні дерева сторінок і порядок видів документів (керування структурою)
 Source and target	Джерело і ціль
 Source and target of connections	Джерело і ціль з'єднань
@@ -3798,6 +3802,7 @@ What it may do	Що йому дозволено
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Для чого служать його пристрої (IEC 81346-2): дає їм літери схеми проєкту й дозволяє перевірці порівнювати їхні позначення
 What should be checked or changed?	Що слід перевірити або змінити?
 What the copy holds	Що містить копія
+What the identifier was called before it was renamed for the first time	Як називалося позначення до першого перейменування
 What the program told since it was started: messages, warnings and errors with their time	Що програма повідомила від запуску: повідомлення, попередження та помилки з їхнім часом
 What waited for the files of the project was not done: another project or branch is shown there now	Те, що очікувало на файли проєкту, не виконано: там тепер показано інший проєкт або іншу гілку
 What waited for the files of the project was not done: the window closes	Те, що очікувало на файли проєкту, не виконано: вікно закривається

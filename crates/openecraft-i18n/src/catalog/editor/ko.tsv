@@ -410,6 +410,8 @@ Bus system	버스 시스템
 Bus systems	버스 시스템
 Bus topology	버스 토폴로지
 Busbar systems in the duct and rail totals	덕트 및 레일 합계에 부스바 시스템 포함
+By description	설명순
+By identifier	식별자순
 By macro	매크로별
 By page	페이지별
 By placement: the end placed first	배치 기준: 먼저 배치된 끝
@@ -2171,6 +2173,7 @@ Origin of the plant	설비 원점
 Origin x	원점 x
 Origin y	원점 y
 Origin z	원점 z
+Original designation	원래 식별자
 Other service (OpenAI compatible)	기타 서비스(OpenAI 호환)
 Other values ({})	기타 값({})
 Otherwise from the plant layout, or next to the other line-ups	그렇지 않으면 플랜트 레이아웃에서 가져오거나 다른 열 배치 옆에 배치
@@ -3013,6 +3016,7 @@ Sort by designation	명칭순 정렬
 Sort by number	번호순으로 정렬
 Sort order	정렬 순서
 Sort pages by designation	식별자순으로 페이지 정렬
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	각 레벨의 식별자를 한 번 정렬합니다. 그 후에도 수동으로 이동할 수 있습니다
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	구역 내에서 페이지를 식별자순으로 정렬합니다: 페이지 트리의 레벨과 문서 종류의 순서(구조 관리)
 Source and target	원본과 대상
 Source and target of connections	연결의 원본과 대상
@@ -3684,6 +3688,7 @@ What it may do	허용되는 작업
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	장치의 용도(IEC 81346-2): 프로젝트 체계의 문자를 부여하고 검사에서 태그를 비교할 수 있게 합니다
 What should be checked or changed?	무엇을 검사하거나 변경해야 합니까?
 What the copy holds	사본에 포함되는 내용
+What the identifier was called before it was renamed for the first time	처음 이름을 바꾸기 전의 식별자
 What the program told since it was started: messages, warnings and errors with their time	시작한 후 프로그램이 알린 내용: 메시지, 경고, 오류와 그 시간
 What waited for the files of the project was not done: another project or branch is shown there now	프로젝트 파일을 기다리던 작업이 실행되지 않았습니다: 지금은 다른 프로젝트 또는 브랜치가 표시되어 있습니다
 What waited for the files of the project was not done: the window closes	프로젝트 파일을 기다리던 작업이 실행되지 않았습니다: 창이 닫힙니다

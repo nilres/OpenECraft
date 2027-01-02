@@ -420,6 +420,8 @@ Bus system	Шинная система
 Bus systems	Шинные системы
 Bus topology	Топология шины
 Busbar systems in the duct and rail totals	Системы сборных шин в итогах по каналам и рейкам
+By description	По описанию
+By identifier	По идентификатору
 By macro	По макросам
 By page	По листам
 By placement: the end placed first	По размещению: конец, размещённый первым
@@ -2234,6 +2236,7 @@ Origin of the plant	Начало координат установки
 Origin x	Начало координат x
 Origin y	Начало координат y
 Origin z	Начало координат z
+Original designation	Исходное обозначение
 Other service (OpenAI compatible)	Другая служба (совместимая с OpenAI)
 Other values ({})	Другие значения ({})
 Otherwise from the plant layout, or next to the other line-ups	Иначе по плану установки или рядом с другими рядами корпусов
@@ -3106,6 +3109,7 @@ Sort by designation	Сортировать по обозначению
 Sort by number	Сортировать по номеру
 Sort order	Порядок сортировки
 Sort pages by designation	Сортировать листы по обозначению
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Один раз сортирует идентификаторы каждого уровня; затем их снова можно перемещать вручную
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Сортирует листы внутри их разделов по обозначению: уровни дерева листов и порядок видов документов (управление структурой)
 Source and target	Источник и цель
 Source and target of connections	Источник и цель соединений
@@ -3798,6 +3802,7 @@ What it may do	Что ему разрешено
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Для чего служат его устройства (IEC 81346-2): даёт им буквы схемы проекта и позволяет проверке сравнивать их обозначения
 What should be checked or changed?	Что нужно проверить или изменить?
 What the copy holds	Что содержит копия
+What the identifier was called before it was renamed for the first time	Как назывался идентификатор до первого переименования
 What the program told since it was started: messages, warnings and errors with their time	Что программа сообщила с момента запуска: сообщения, предупреждения и ошибки с их временем
 What waited for the files of the project was not done: another project or branch is shown there now	То, что ожидало файлов проекта, не выполнено: там теперь показан другой проект или другая ветка
 What waited for the files of the project was not done: the window closes	То, что ожидало файлов проекта, не выполнено: окно закрывается

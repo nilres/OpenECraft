@@ -421,6 +421,8 @@ Bus system	Bussystem
 Bus systems	Bussystem
 Bus topology	Busstopologi
 Busbar systems in the duct and rail totals	Samlingsskenesystem i summorna för kanaler och skenor
+By description	Efter beskrivning
+By identifier	Efter beteckning
 By macro	Efter makro
 By page	Efter sida
 By placement: the end placed first	Efter placering: änden som placerades först
@@ -2236,6 +2238,7 @@ Origin of the plant	Anläggningens origo
 Origin x	Ursprung x
 Origin y	Ursprung y
 Origin z	Ursprung z
+Original designation	Ursprunglig beteckning
 Other service (OpenAI compatible)	Annan tjänst (OpenAI-kompatibel)
 Other values ({})	Övriga värden ({})
 Otherwise from the plant layout, or next to the other line-ups	Annars från anläggningslayouten, eller bredvid de andra skåpsraderna
@@ -3108,6 +3111,7 @@ Sort by designation	Sortera efter beteckning
 Sort by number	Sortera efter nummer
 Sort order	Sorteringsordning
 Sort pages by designation	Sortera sidor efter beteckning
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sorterar beteckningarna på varje nivå en gång; därefter kan de flyttas för hand igen
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorterar sidorna inom deras avsnitt efter beteckning: sidträdets nivåer och dokumentslagens ordning (strukturhantering)
 Source and target	Källa och mål
 Source and target of connections	Källa och mål för förbindelser
@@ -3803,6 +3807,7 @@ What it may do	Vad det får göra
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Vad dess apparater är till för (IEC 81346-2): ger dem bokstäverna i projektets schema och låter kontrollen jämföra deras beteckningar
 What should be checked or changed?	Vad ska kontrolleras eller ändras?
 What the copy holds	Vad kopian innehåller
+What the identifier was called before it was renamed for the first time	Vad beteckningen hette innan den bytte namn första gången
 What the program told since it was started: messages, warnings and errors with their time	Vad programmet har meddelat sedan starten: meddelanden, varningar och fel med sin tid
 What waited for the files of the project was not done: another project or branch is shown there now	Det som väntade på projektets filer utfördes inte: ett annat projekt eller en annan gren visas där nu
 What waited for the files of the project was not done: the window closes	Det som väntade på projektets filer utfördes inte: fönstret stängs

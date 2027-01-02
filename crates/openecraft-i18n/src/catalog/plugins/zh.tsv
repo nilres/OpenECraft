@@ -1035,6 +1035,7 @@ Only shows what would change	仅显示将要更改的内容
 Only the area around the items, in the middle	仅显示对象周围的区域，居中
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	仅限此结构及其下的设备，例如 =A1、+L1 或 =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	仅限粘贴后稍后编号的设备 (-K1?)；其他设备均保留其标识符
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	只有方面的标识符有附加字段，页方面的代码没有
 Only the items of this kind, e.g. part, symbol or title_block	仅此类型的条目，例如 part、symbol 或 title_block
 Only the items whose number starts with these segments, e.g. 1.10	仅限编号以这些分段开头的条目，例如 1.10
 Only the objects of this work area	仅此工作区的对象
@@ -1459,6 +1460,7 @@ Smallest inner radius as a multiple of the thickness	最小内半径为厚度的
 Smallest room kept, m² (default 1; kept with the floor plan)	保留的最小房间，m²（默认 1；随平面图保存）
 Smallest web at cutouts	开孔处最小筋宽
 Smallest web between holes	孔间最小筋宽
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	逐层级对方面的标识符排序，或对页方面的代码排序；之后仍可手动移动，不重新编号
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	在分节内按标识对页排序：按页树的层级（无层级时按所有方面）、按页方面代码的定义顺序，然后按页码
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	连接的来源：placement（先放置的一端）或 tag_order（设备标识在前的一端）
 Spare terminals at the end of the strip	端子排末端的备用端子
@@ -1489,6 +1491,7 @@ Structure of the target page: different (default), always or never	目标页的�
 Subprojects, model options and the project data check	子项目、模型选项和项目数据检查
 Suggest parts	建议部件
 Suggests parts for the devices that have none	为没有部件的设备建议部件
+Supplementary field: a second text beside the description; not for a code of a page aspect	附加字段：描述之外的第二个文本；不用于页方面的代码
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	电源进线（电压、接地系统、短路电流）和导体的敷设条件；更改指定的值
 Switch checks off, change message levels, accept messages as checked	关闭检查、更改消息级别、将消息接受为已检查
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	打开或关闭检查，在项目使用的检查方案中设置其消息级别或类别（名称如 list_checks 所示）
@@ -1858,6 +1861,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder（屋顶上的接闪杆支架）或 concrete_base（平屋顶上）
 horizontal, vertical or aligned (straight between the points, default)	horizontal、vertical 或 aligned（两点间直线，默认）
 hose, tube or pipe	hose、tube 或 pipe
+identifier (default) or description (those without one last)	identifier（标识符，默认）或 description（描述，没有描述的排在最后）
 identifiers, descriptions or both (default)	identifiers、descriptions 或 both（默认）
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204（机械，相线 BK）或 iec60445（相线 BN、BK、GY）
 json (default), csv or xlsx (Excel, needs path)	json（默认）、csv 或 xlsx（Excel，需要 path）

@@ -623,6 +623,8 @@ Bus system	Väyläjärjestelmä
 Bus systems	Väyläjärjestelmät
 Bus topology	Väylätopologia
 Busbar systems in the duct and rail totals	Kokoojakiskojärjestelmät kourujen ja kiskojen summiin
+By description	Kuvauksen mukaan
+By identifier	Tunnuksen mukaan
 By macro	Makron mukaan
 By page	Sivun mukaan
 By placement: the end placed first	Sijoituksen mukaan: ensin sijoitettu pää
@@ -3186,6 +3188,7 @@ Origin of the plant	Laitoksen origo
 Origin x	Origo x
 Origin y	Origo y
 Origin z	Origo z
+Original designation	Alkuperäinen tunnus
 Other data of the project changed: {}	Muut projektin tiedot muuttuivat: {}
 Other files: {} of {} ticked	Muut tiedostot: {} / {} valittu
 Other folder…	Muu kansio…
@@ -4433,6 +4436,7 @@ Sort by designation	Lajittele nimityksen mukaan
 Sort by number	Järjestä numeron mukaan
 Sort order	Lajittelujärjestys
 Sort pages by designation	Lajittele sivut tunnuksen mukaan
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Lajittelee kunkin tason tunnukset kerran; sen jälkeen niitä voi taas siirtää käsin
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Lajittelee sivut osioidensa sisällä tunnuksensa mukaan: sivupuun tasot ja dokumenttilajien järjestys (rakennetunnusten hallinta)
 Source (newer)	Lähde (uudempi)
 Source and target	Lähde ja kohde
@@ -5518,6 +5522,7 @@ What its devices are for (IEC 81346-2): gives them the letters of the project's 
 What should be checked or changed?	Mitä pitäisi tarkistaa tai muuttaa?
 What stays as it is	Mikä jää ennalleen
 What the copy holds	Mitä kopio sisältää
+What the identifier was called before it was renamed for the first time	Mikä tunnus oli ennen kuin se nimettiin uudelleen ensimmäisen kerran
 What the merge would find cannot be told. Nothing was changed yet	Ei voida sanoa, mitä yhdistäminen löytäisi. Mitään ei ole vielä muutettu
 What the program told since it was started: messages, warnings and errors with their time	Mitä ohjelma on ilmoittanut käynnistyksestä lähtien: viestit, varoitukset ja virheet aikoineen
 What waited for the files of the project was not done: another project or branch is shown there now	Projektin tiedostoja odottanutta toimintoa ei tehty: siinä näytetään nyt toista projektia tai haaraa

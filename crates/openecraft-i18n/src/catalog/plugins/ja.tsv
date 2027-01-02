@@ -1035,6 +1035,7 @@ Only shows what would change	変更内容の表示のみ
 Only the area around the items, in the middle	要素の周りの領域のみ、中央に
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	この構造とその下位のデバイスのみ、例: =A1、+L1、=A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	後で番号を付けるために貼り付けたデバイスのみ (-K1?)。他はすべてタグを維持します
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	補足フィールドがあるのはアスペクトの識別子だけで、ページアスペクトのコードにはありません
 Only the items of this kind, e.g. part, symbol or title_block	この種類の項目のみ（例: part、symbol、title_block）
 Only the items whose number starts with these segments, e.g. 1.10	番号がこれらのセグメントで始まる項目のみ。例: 1.10
 Only the objects of this work area	この作業領域のオブジェクトのみ
@@ -1459,6 +1460,7 @@ Smallest inner radius as a multiple of the thickness	板厚に対する最小内
 Smallest room kept, m² (default 1; kept with the floor plan)	残す最小の部屋、m²（既定 1。平面図と一緒に保存）
 Smallest web at cutouts	切り欠きの最小残し幅
 Smallest web between holes	穴間の最小残し幅
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	アスペクトの識別子をレベルごとに、またはページアスペクトのコードを並べ替えます。その後も手動で移動でき、番号は振り直しません
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	セクション内でページを識別子順に並べ替えます: ページツリーのレベル順 (レベルがなければすべてのアスペクト順)、ページアスペクトのコードの定義順、次にページ番号順
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	接続のソース：placement（先に配置された端）または tag_order（機器タグが先に来る端）
 Spare terminals at the end of the strip	端子台の末尾の予備端子
@@ -1489,6 +1491,7 @@ Structure of the target page: different (default), always or never	参照先ペ�
 Subprojects, model options and the project data check	サブプロジェクト、モデルオプション、プロジェクトデータのチェック
 Suggest parts	部品を推奨
 Suggests parts for the devices that have none	部品のないデバイスに部品を推奨します
+Supplementary field: a second text beside the description; not for a code of a page aspect	補足フィールド: 説明とは別の2つ目のテキスト。ページアスペクトのコードには使えません
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	電源供給 (電圧、系統接地方式、短絡電流) と導体の布設条件。指定された値を変更します
 Switch checks off, change message levels, accept messages as checked	チェックのオフ、メッセージレベルの変更、メッセージの確認済み承認
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	チェックをオンまたはオフにし、プロジェクトが使うチェックスキームでそのメッセージレベルまたはカテゴリを設定します (名前は list_checks の表示どおり)
@@ -1858,6 +1861,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (屋根の突針支持金具) または concrete_base (陸屋根)
 horizontal, vertical or aligned (straight between the points, default)	horizontal、vertical または aligned（点の間の直線、既定）
 hose, tube or pipe	hose、tube、または pipe
+identifier (default) or description (those without one last)	identifier (識別子、既定) または description (説明。説明のないものは最後)
 identifiers, descriptions or both (default)	identifiers、descriptions、both (既定)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (機械、相導体 BK) または iec60445 (相導体 BN、BK、GY)
 json (default), csv or xlsx (Excel, needs path)	json (既定)、csv または xlsx (Excel、path が必要)

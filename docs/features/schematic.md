@@ -176,6 +176,14 @@ In the structure management, *Edit several identifiers* does the same: it shows 
 changes before, and joins identifiers only when *Join identifiers that get the same text*
 is on. A rename there has the option *With the levels below*.
 
+**Texts and order of the identifiers.** An identifier has a description and a *Supplementary field*, a second
+text (`define_structure --supplement`). Both are translated as the other texts of the project: in a project with
+target languages, *Language* above the table shows and edits them in one of them (command `set_translation`),
+and the missing words list them. *Original designation* is what an identifier was called before its first rename;
+the levels below it, which only follow, keep their own. *Sort* puts the identifiers of an aspect, level by level,
+or the codes of a page aspect in the order of their text or their description (command `sort_structure`). It sorts
+once: afterwards they can be moved by hand again.
+
 **Letter codes.** *Structure management › Letter codes* chooses how the letters of
 the device tags are written: IEC 81346-2:2009 with one letter (`-K1` relay, `-Q1`
 contactor) or two letters (`-KF1`, `-QA1`), IEC 81346-2:2019 (`-SJ1` push button) or

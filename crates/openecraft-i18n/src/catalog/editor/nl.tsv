@@ -421,6 +421,8 @@ Bus system	Bussysteem
 Bus systems	Bussystemen
 Bus topology	Bustopologie
 Busbar systems in the duct and rail totals	Stroomrailsystemen in de totalen van goten en rails
+By description	Op beschrijving
+By identifier	Op aanduiding
 By macro	Per macro
 By page	Per pagina
 By placement: the end placed first	Op plaatsing: het eerst geplaatste uiteinde
@@ -2236,6 +2238,7 @@ Origin of the plant	Oorsprong van de installatie
 Origin x	Oorsprong x
 Origin y	Oorsprong y
 Origin z	Oorsprong z
+Original designation	Oorspronkelijke aanduiding
 Other service (OpenAI compatible)	Andere dienst (OpenAI-compatibel)
 Other values ({})	Overige waarden ({})
 Otherwise from the plant layout, or next to the other line-ups	Anders uit de installatielay-out, of naast de andere kastrijen
@@ -3108,6 +3111,7 @@ Sort by designation	Sorteren op benaming
 Sort by number	Op nummer sorteren
 Sort order	Sorteervolgorde
 Sort pages by designation	Pagina's sorteren op aanduiding
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sorteert de aanduidingen van elk niveau één keer; daarna kunnen ze weer met de hand worden verplaatst
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorteert de pagina's binnen hun secties op hun aanduiding: de niveaus van de paginaboom en de volgorde van de documentsoorten (structuurbeheer)
 Source and target	Bron en doel
 Source and target of connections	Bron en doel van verbindingen
@@ -3803,6 +3807,7 @@ What it may do	Wat hij mag doen
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Waarvoor zijn apparaten dienen (IEC 81346-2): geeft ze de letters van het schema van het project en laat de controle hun aanduidingen vergelijken
 What should be checked or changed?	Wat moet er worden gecontroleerd of gewijzigd?
 What the copy holds	Wat de kopie bevat
+What the identifier was called before it was renamed for the first time	Hoe de aanduiding heette voordat ze voor het eerst werd hernoemd
 What the program told since it was started: messages, warnings and errors with their time	Wat het programma sinds het starten heeft gemeld: meldingen, waarschuwingen en fouten met hun tijd
 What waited for the files of the project was not done: another project or branch is shown there now	Wat op de bestanden van het project wachtte, is niet uitgevoerd: daar wordt nu een ander project of een andere branch getoond
 What waited for the files of the project was not done: the window closes	Wat op de bestanden van het project wachtte, is niet uitgevoerd: het venster wordt gesloten

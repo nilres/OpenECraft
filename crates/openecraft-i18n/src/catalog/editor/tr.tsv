@@ -437,6 +437,8 @@ Bus system	Bus sistemi
 Bus systems	Bus sistemleri
 Bus topology	Bus topolojisi
 Busbar systems in the duct and rail totals	Kanal ve ray toplamlarında bara sistemleri
+By description	Açıklamaya göre
+By identifier	Tanımlayıcıya göre
 By macro	Makroya göre
 By page	Sayfaya göre
 By placement: the end placed first	Yerleşime göre: ilk yerleştirilen uç
@@ -2307,6 +2309,7 @@ Origin of the plant	Tesisin orijini
 Origin x	Köken x
 Origin y	Köken y
 Origin z	Köken z
+Original designation	Özgün tanım
 Other service (OpenAI compatible)	Diğer hizmet (OpenAI uyumlu)
 Other values ({})	Diğer değerler ({})
 Otherwise characters beyond ASCII are written as codes, which programs read from AutoCAD 2004 on	Aksi halde ASCII dışındaki karakterler kod olarak yazılır; programlar bunları AutoCAD 2004'ten itibaren okur
@@ -3203,6 +3206,7 @@ Sort by designation	Tanıma göre sırala
 Sort by number	Numaraya göre sırala
 Sort order	Sıralama
 Sort pages by designation	Sayfaları tanıma göre sırala
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Her seviyenin tanımlayıcılarını bir kez sıralar; ardından yine elle taşınabilirler
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sayfaları bölümleri içinde tanımlarına göre sıralar: sayfa ağacının seviyeleri ve belge türlerinin sırası (yapı yönetimi)
 Source and target	Kaynak ve hedef
 Source and target of connections	Bağlantıların kaynağı ve hedefi
@@ -3930,6 +3934,7 @@ What it may do	Neler yapabilir
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Cihazlarının ne işe yaradığı (IEC 81346-2): onlara projenin şemasındaki harfleri verir ve kontrolün etiketlerini karşılaştırmasını sağlar
 What should be checked or changed?	Ne kontrol edilmeli veya değiştirilmeli?
 What the copy holds	Kopyanın içeriği
+What the identifier was called before it was renamed for the first time	Tanımlayıcının ilk kez yeniden adlandırılmadan önceki adı
 What the program told since it was started: messages, warnings and errors with their time	Programın başlatıldığından beri bildirdikleri: zamanlarıyla iletiler, uyarılar ve hatalar
 What waited for the files of the project was not done: another project or branch is shown there now	Projenin dosyalarını bekleyen işlem yapılmadı: orada artık başka bir proje veya dal gösteriliyor
 What waited for the files of the project was not done: the window closes	Projenin dosyalarını bekleyen işlem yapılmadı: pencere kapanıyor

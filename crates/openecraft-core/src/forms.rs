@@ -392,7 +392,7 @@ pub fn height(form: &Form) -> f32 {
 }
 
 fn structure_description(prj: &Project, aspect: crate::structure::Aspect, id: &str) -> String {
-    prj.structures.entry(aspect, id).map(|e| e.description.clone()).unwrap_or_default()
+    prj.structures.entry(aspect, id).map(|e| prj.languages.shown(&e.description)).unwrap_or_default()
 }
 
 /// Value of one placeholder (without braces); `None` for unknown names.
@@ -455,7 +455,7 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
             Some(key) => prop_placeholder(prj, page, key),
             None => match name.strip_prefix("page.").map(|k| k.split_once('.').unwrap_or((k, ""))).and_then(|(k, rest)| Some((crate::structure::page_aspect(k).filter(|p| p.key == k)?, rest))) {
                 Some((kind, "")) => kind.of(page).to_string(),
-                Some((kind, "description")) => prj.structures.code_description(kind.key, kind.of(page)).to_string(),
+                Some((kind, "description")) => langs.shown(prj.structures.code_description(kind.key, kind.of(page))),
                 Some(_) => return None,
                 None => revision_placeholder(prj, name.strip_prefix("rev.")?)?,
             },

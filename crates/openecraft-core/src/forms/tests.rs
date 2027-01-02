@@ -966,6 +966,22 @@ fn a_field_of_the_title_block_keeps_two_languages_in_the_place_of_its_line() {
 }
 
 #[test]
+fn the_descriptions_of_the_structure_are_in_the_display_languages() {
+    let mut prj = Project::default();
+    prj.pages[0].function = "A1".into();
+    prj.pages[0].designation.insert("document".into(), "EFS".into());
+    prj.structures.define(crate::structure::Aspect::Function, "A1", "Pump");
+    prj.structures.define_code("document", "EFS", "Diagram", None);
+    prj.languages.targets = vec!["de".into()];
+    prj.languages.set("Pump", "de", "Pumpe");
+    prj.languages.set("Diagram", "de", "Plan");
+    let text = "{page.function.description}, {page.document.description}";
+    assert_eq!(fill(text, &prj, 0), "Pump, Diagram");
+    prj.languages.display = vec!["de".into()];
+    assert_eq!(fill(text, &prj, 0), "Pumpe, Plan");
+}
+
+#[test]
 fn placeholder_names_are_those_a_text_is_filled_with() {
     assert_eq!(placeholder_names("{project} {{no}} { page } a}b {rev.1.name}"), ["project", "page", "rev.1.name"]);
     assert_eq!(placeholder_names("{open"), Vec::<&str>::new());

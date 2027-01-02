@@ -410,6 +410,8 @@ Bus system	バスシステム
 Bus systems	バスシステム
 Bus topology	バストポロジー
 Busbar systems in the duct and rail totals	ダクトとレールの合計にブスバーシステムを含める
+By description	説明順
+By identifier	識別子順
 By macro	マクロ別
 By page	ページ別
 By placement: the end placed first	配置順：先に配置された端
@@ -2173,6 +2175,7 @@ Origin of the plant	設備の原点
 Origin x	原点 x
 Origin y	原点 y
 Origin z	原点 z
+Original designation	元の識別子
 Other service (OpenAI compatible)	その他のサービス (OpenAI 互換)
 Other values ({})	その他の値 ({})
 Otherwise from the plant layout, or next to the other line-ups	それ以外の場合はプラントレイアウトから、または他の列盤の隣に配置
@@ -3016,6 +3019,7 @@ Sort by designation	名称で並べ替え
 Sort by number	番号順に並べる
 Sort order	並べ替え順
 Sort pages by designation	ページを識別子順に並べ替え
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	各レベルの識別子を一度並べ替えます。その後も手動で移動できます
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	セクション内でページを識別子順に並べ替えます: ページツリーのレベルと文書種別の順序 (構造管理)
 Source and target	ソースと接続先
 Source and target of connections	接続のソースと接続先
@@ -3688,6 +3692,7 @@ What it may do	許可される操作
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	そのデバイスの目的（IEC 81346-2）：プロジェクトの方式の英字を割り当て、チェックでタグを比較できるようにします
 What should be checked or changed?	何をチェックまたは変更しますか?
 What the copy holds	コピーの内容
+What the identifier was called before it was renamed for the first time	最初に名前を変更する前の識別子
 What the program told since it was started: messages, warnings and errors with their time	起動以降にプログラムが通知した内容: メッセージ、警告、エラーとその時刻
 What waited for the files of the project was not done: another project or branch is shown there now	プロジェクトのファイルを待っていた操作は実行されませんでした: 現在は別のプロジェクトまたはブランチが表示されています
 What waited for the files of the project was not done: the window closes	プロジェクトのファイルを待っていた操作は実行されませんでした: ウィンドウを閉じます
