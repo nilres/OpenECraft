@@ -743,6 +743,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Vluchtroute {}: {} lx in het donkerste punt van zijn middenband in noodbedrijf, {} lx is gevraagd
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Vluchtroute {}: {} m ervan ligt buiten de ruimtes van zijn niveau of in meubilair en wordt niet berekend
 Estimated	Geschat
+Evenly spaced	Gelijkmatig verdeeld
 Every page and all data of the project	Alle pagina's en alle gegevens van het project
 Every page but the report pages; the report blocks stay to generate them again	Alle pagina's behalve de rapportpagina's; de rapportblokken blijven om ze opnieuw te genereren
 Every wire of the list was exported already and has not changed since	Elke draad van de lijst is al geëxporteerd en sindsdien niet gewijzigd
@@ -1224,6 +1225,7 @@ Machine number	Machinenummer
 Macro {} comes from standard {}, further down the list than {}	Macro {} komt uit norm {}, verder omlaag in de lijst dan {}
 Macro {} has no variant {}	Macro {} heeft geen variant {}
 Macro {} has version {} and version {} (page {})	Macro {} heeft versie {} en versie {} (pagina {})
+Macro {}: a macro of several pages cannot have parameters or components	Macro {}: een macro van meerdere pagina's kan geen parameters of componenten hebben
 Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: de macro is gewijzigd sinds dit kader is geplaatst. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Bijwerken van het kader tekent in plaats daarvan die van norm {}
@@ -2200,6 +2202,7 @@ Short circuit between {} and {}	Kortsluiting tussen {} en {}
 Short circuit between {} and {} through {}	Kortsluiting tussen {} en {} via {}
 Shut-off valve	Afsluiter
 Side of the connection point designations	Zijde van de aansluitbenamingen
+Side panel	Zijwand
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signaal
 Signal and operating devices	Meld- en bedieningsapparaten
@@ -2339,6 +2342,9 @@ Suitable for drag chains	Geschikt voor sleepkettingen
 Sum	Som
 Sun {} h a year, {} h where it shines longest	Zon {} uur per jaar, {} uur waar die het langst schijnt
 Supplementary bonding	Aanvullende potentiaalvereffening
+Supplementary field of the page's document kind (structure management)	Aanvullend veld van de documentsoort van de pagina (structuurbeheer)
+Supplementary field of the page's function (structure management)	Aanvullend veld van de functie van de pagina (structuurbeheer)
+Supplementary field of the page's location (structure management)	Aanvullend veld van de locatie van de pagina (structuurbeheer)
 Supplementary fields	Aanvullende velden
 Suppliers	Leveranciers
 Supply and metering	Voeding en meting
@@ -2546,6 +2552,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Het armatuur kan 0 tot {} mm
 The machine cannot be read: {}	De machine kan niet worden gelezen: {}
 The macro box has no items left	Het macrokader heeft geen elementen meer
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De macro {} komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
+The macro {} holds several pages: it can only be inserted as pages	De macro {} bevat meerdere pagina's: hij kan alleen als pagina's worden ingevoegd
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	De macro {} van het artikel heeft dezelfde naam als een andere in norm {}: bijwerken van de macrokaders zou de tekening ervan vervangen
 The maintenance factor is above 0 and at most 1	De onderhoudsfactor is boven 0 en hoogstens 1
 The matching key {} cannot be computed for {}: {}	De koppelsleutel {} kan niet worden berekend voor {}: {}
@@ -2653,6 +2660,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	De sectie [{}] heeft de plaatsaanduidingen {} nodig
 The section needs a name	De sectie heeft een naam nodig
 The segment {} has no length to split there	Het segment {} heeft daar geen lengte om te splitsen
+The selection has no hole or cutout to make	De selectie heeft geen gat of uitsparing om te maken
 The separator of join stays its first argument	Het scheidingsteken van join blijft zijn eerste argument
 The sides of the outline cross or touch each other	De zijden van de contour kruisen of raken elkaar
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	De simulatie is bij {} s gestopt in de stap {}: de schakeling en het PLC-programma hebben te veel te berekenen. Wacht korter of geef de PLC een langere cyclus

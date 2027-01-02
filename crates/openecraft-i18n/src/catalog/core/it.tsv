@@ -743,6 +743,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Via di fuga {}: {} lx nel punto più buio della sua fascia centrale in funzionamento di emergenza, sono richiesti {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Via di fuga {}: {} m di essa si trovano fuori dai locali del suo livello o negli arredi e non vengono calcolati
 Estimated	Stimata
+Evenly spaced	Distribuiti uniformemente
 Every page and all data of the project	Tutte le pagine e tutti i dati del progetto
 Every page but the report pages; the report blocks stay to generate them again	Tutte le pagine tranne le pagine di report; i blocchi di report restano per generarle di nuovo
 Every wire of the list was exported already and has not changed since	Ogni filo dell'elenco è già stato esportato e da allora non è cambiato
@@ -1224,6 +1225,7 @@ Machine number	Numero macchina
 Macro {} comes from standard {}, further down the list than {}	La macro {} viene dalla norma {}, più in basso nell'elenco di {}
 Macro {} has no variant {}	La macro {} non ha la variante {}
 Macro {} has version {} and version {} (page {})	La macro {} ha la versione {} e la versione {} (pagina {})
+Macro {}: a macro of several pages cannot have parameters or components	Macro {}: una macro di più pagine non può avere parametri o componenti
 Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: la macro è cambiata da quando questo riquadro è stato posizionato. Aggiornare prima il riquadro
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: il progetto non ha più la macro da cui è stato inserito questo riquadro. Aggiorna prima il riquadro
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: il progetto non ha più la macro da cui è stato inserito questo riquadro. L'aggiornamento del riquadro disegna al suo posto quella della norma {}
@@ -2199,6 +2201,7 @@ Short circuit between {} and {}	Cortocircuito tra {} e {}
 Short circuit between {} and {} through {}	Cortocircuito tra {} e {} tramite {}
 Shut-off valve	Valvola di intercettazione
 Side of the connection point designations	Lato delle designazioni dei punti di connessione
+Side panel	Pannello laterale
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Segnale
 Signal and operating devices	Dispositivi di segnalazione e comando
@@ -2338,6 +2341,9 @@ Suitable for drag chains	Adatto per catene portacavi
 Sum	Somma
 Sun {} h a year, {} h where it shines longest	Sole {} h all'anno, {} h dove splende più a lungo
 Supplementary bonding	Collegamento equipotenziale supplementare
+Supplementary field of the page's document kind (structure management)	Campo aggiuntivo del tipo di documento della pagina (gestione strutture)
+Supplementary field of the page's function (structure management)	Campo aggiuntivo della funzione della pagina (gestione strutture)
+Supplementary field of the page's location (structure management)	Campo aggiuntivo del luogo della pagina (gestione strutture)
 Supplementary fields	Campi aggiuntivi
 Suppliers	Fornitori
 Supply and metering	Alimentazione e misura
@@ -2545,6 +2551,7 @@ The luminaire can hang 0 to {} mm below the ceiling	L'apparecchio di illuminazio
 The machine cannot be read: {}	Impossibile leggere la macchina: {}
 The macro box has no items left	Il riquadro macro non ha più elementi
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La macro {} viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
+The macro {} holds several pages: it can only be inserted as pages	La macro {} contiene più pagine: può essere inserita solo come pagine
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	La macro {} dell'articolo ha il nome di un'altra nella norma {}: l'aggiornamento dei riquadri macro ne sostituirebbe il disegno
 The maintenance factor is above 0 and at most 1	Il fattore di manutenzione è superiore a 0 e al massimo 1
 The matching key {} cannot be computed for {}: {}	La chiave di abbinamento {} non può essere calcolata per {}: {}
@@ -2652,6 +2659,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	La sezione [{}] richiede i segnaposto {}
 The section needs a name	La sezione ha bisogno di un nome
 The segment {} has no length to split there	Il segmento {} non ha lunghezza da dividere in quel punto
+The selection has no hole or cutout to make	La selezione non ha fori o aperture da realizzare
 The separator of join stays its first argument	Il separatore di join resta il suo primo argomento
 The sides of the outline cross or touch each other	I lati del contorno si incrociano o si toccano
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	La simulazione si è fermata a {} s nel passo {}: il circuito e il programma del PLC hanno troppo da calcolare. Attendere meno tempo o dare al PLC un ciclo più lungo

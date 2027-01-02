@@ -497,6 +497,15 @@ o ya existe (`left_out` enumera el elemento). Sus tornillos siguen en la lista d
 materiales, la distribución de montaje sigue mostrando sus taladros y recortes, y las
 comprobaciones siguen contando sus distancias.
 
+La superficie da el valor inicial: *Hecho a máquina* en *Estrategia de mecanizado* del panel
+*Mecanizado* (`machining_strategy by_hand=side_panel,bottom`) tiene la placa de montaje, la
+puerta, el panel lateral, la pared trasera, el techo, el fondo, la pared de separación, el bastidor
+pivotante y la barrera, al principio todos hechos a máquina. El ajuste propio del elemento
+tiene prioridad, y *Como su superficie* (`machining_preset=true`) lo quita. Los taladros de
+carriles y canaletas se reparten por igual entre ambos extremos. Contados desde un lado del
+proyecto (`horizontal_from=left` o `right`, `vertical_from=top` o `bottom`), mantienen la
+distancia completa desde ese extremo.
+
 Un carril de montaje siempre se atornilla o se remacha (*Fijación* en sus propiedades:
 agujero roscado, agujero pasante con tuerca, tuerca remachable, remache ciego o
 espárrago soldado; `set_panel_item fastening=rivet`): sus puntos de fijación están en los
@@ -580,6 +589,11 @@ editor también nombra así los archivos que guarda. Las exportaciones son `nc_d
 con un taladro o un recorte en un archivo ZIP. Las esquinas redondeadas de los recortes y los
 extremos de los agujeros rasgados son arcos en DXF y DWG.
 
+`nc_zip` y los programas (`cnc_programs`) también aceptan una selección: `faces=door,left` para
+algunas chapas e `items=-K1,-K2` (identificadores o ID) solo para los taladros y recortes de
+algunos elementos, de un armario o de todo el proyecto. Las barras de cobre no forman parte de
+ninguna selección.
+
 Un taladro sin broca o punzón de su tamaño se fresa o se mordisquea, o se deja al trabajo
 manual. La estrategia puede tomar en su lugar la herramienta menor o mayor siguiente
 (`machining_strategy next_tool=bigger next_limit=0.3`), pero no para el taladro previo de una
@@ -644,7 +658,9 @@ la tabla lo que no se hace como está dibujado, con el motivo. La máquina de un
 tabla. *Estrategia de mecanizado* tiene los ajustes de `machining_strategy`, y *Máquinas y herramientas*
 las máquinas con sus herramientas, excepciones, formato de programa y nombres; una máquina cambiada se
 guarda con *Aplicar*, en un solo paso de deshacer. El icono de una fila guarda su programa, *Guardar
-programas…* todos en un archivo ZIP (la exportación `cnc_programs`), y *Entregar como orden* los
+programas…* todos en un archivo ZIP (la exportación `cnc_programs`), *Guardar las caras marcadas…* los
+de las filas marcadas, *Guardar los elementos seleccionados…* programas solo con los elementos
+seleccionados en la disposición del armario, y *Entregar como orden* los
 registra como orden de fabricación.
 
 ## Cableado virtual y grados de llenado de las canaletas

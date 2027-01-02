@@ -111,6 +111,7 @@ pub enum Cmd {
     CrossingTool,
     BridgeTool,
     BreakPointTool,
+    DiagonalTool,
     InterruptionPoint,
     PotentialPoint,
     DeviceBoxTool,
@@ -275,6 +276,7 @@ pub enum Cmd {
     PropertiesPane,
     ReportsPane,
     MonitoredParts,
+    PagePreview,
     TablesPane,
     BillOfMaterials,
     FindPane,
@@ -592,6 +594,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::CrossingTool
             | Cmd::BridgeTool
             | Cmd::BreakPointTool
+            | Cmd::DiagonalTool
             | Cmd::InterruptionPoint
             | Cmd::PotentialPoint
             | Cmd::DeviceBoxTool
@@ -898,6 +901,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first")),
     d(C::BreakPointTool, "break_point", tr_const!("Break point"), I::BreakPoint)
         .tip(tr_const!("Break point: automatic connections do not run across it; a connection drawn there is removed")),
+    d(C::DiagonalTool, "diagonal_connection", tr_const!("Diagonal connection"), I::Diagonal)
+        .tip(tr_const!("A connection straight between two points, also at an angle, e.g. where two phases change places")),
     d(C::InterruptionPoint, "interruption_point", tr_const!("Interruption point"), I::Interruption),
     d(C::PotentialPoint, "potential_point", tr_const!("Potential"), I::Potential),
     d(C::DeviceBoxTool, "device_box", tr_const!("Device box"), I::DeviceBox)
@@ -1148,6 +1153,9 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::MonitoredParts)
         .tip(tr_const!("The parts the project is meant to use, with how many of each are allowed, used and left")),
     d(C::ReportsPane, "reports", tr_const!("Reports"), I::Report).tool(ToolPane::Reports),
+    d(C::PagePreview, "page_preview", tr_const!("Page preview"), I::Eye)
+        .tool(ToolPane::PagePreview)
+        .tip(tr_const!("Small pictures of the pages selected in the Pages pane; a double click opens one")),
     d(C::TablesPane, "edit_in_table", tr_const!("Edit in table"), I::Table)
         .tool(ToolPane::Tables)
         .tip(tr_const!("Devices, connections and terminals: filter, fill, find and replace, CSV")),

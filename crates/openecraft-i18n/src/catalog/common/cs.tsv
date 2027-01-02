@@ -1068,6 +1068,7 @@ Unknown command: {}	Neznámý příkaz: {}
 Unknown connector: {}	Neznámý konektor: {}
 Unknown device: {}	Neznámý přístroj: {}
 Unknown enclosure system: {}	Neznámý systém skříní: {}
+Unknown face {}	Neznámá plocha {}
 Unknown face: {}	Neznámá plocha: {}
 Unknown field: {}	Neznámé pole: {}
 Unknown format: {}	Neznámý formát: {}
@@ -1200,6 +1201,7 @@ yes	ano
 {} mm	{} mm
 {} must not be negative	{} nesmí být záporné
 {} on page {}	{} na stránce {}
+{} pages	Stránek: {}
 {} parts	Artikly: {}
 {} projects	Projekty: {}
 {} users	Uživatelé: {}

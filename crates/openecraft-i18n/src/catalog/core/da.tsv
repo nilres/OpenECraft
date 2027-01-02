@@ -743,6 +743,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Flugtvej {}: {} lx i det mørkeste punkt på dens midterbånd i nøddrift, {} lx er krævet
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Flugtvej {}: {} m af den ligger uden for rummene på dens niveau eller i møbler og beregnes ikke
 Estimated	Estimeret
+Evenly spaced	Jævnt fordelt
 Every page and all data of the project	Alle sider og alle data i projektet
 Every page but the report pages; the report blocks stay to generate them again	Alle sider undtagen rapportsiderne; rapportblokkene bliver, så de kan genereres igen
 Every wire of the list was exported already and has not changed since	Hver ledning på listen er allerede eksporteret og er ikke ændret siden
@@ -1224,6 +1225,7 @@ Machine number	Maskinnummer
 Macro {} comes from standard {}, further down the list than {}	Makroen {} kommer fra standarden {}, længere nede i listen end {}
 Macro {} has no variant {}	Makroen {} har ingen variant {}
 Macro {} has version {} and version {} (page {})	Makroen {} har version {} og version {} (side {})
+Macro {}: a macro of several pages cannot have parameters or components	Makro {}: en makro med flere sider kan ikke have parametre eller komponenter
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makroen er ændret, siden denne boks blev placeret. Opdater boksen først
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. Opdater boksen først
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. En opdatering af boksen tegner i stedet den fra standarden {}
@@ -2198,6 +2200,7 @@ Short circuit between {} and {}	Kortslutning mellem {} og {}
 Short circuit between {} and {} through {}	Kortslutning mellem {} og {} via {}
 Shut-off valve	Afspærringsventil
 Side of the connection point designations	Side for tilslutningsbetegnelserne
+Side panel	Sidevæg
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signal
 Signal and operating devices	Signal- og betjeningsenheder
@@ -2337,6 +2340,9 @@ Suitable for drag chains	Egnet til slæbekæder
 Sum	Sum
 Sun {} h a year, {} h where it shines longest	Sol {} h om året, {} h, hvor den skinner længst
 Supplementary bonding	Supplerende udligning
+Supplementary field of the page's document kind (structure management)	Ekstra felt for sidens dokumenttype (strukturstyring)
+Supplementary field of the page's function (structure management)	Ekstra felt for sidens funktion (strukturstyring)
+Supplementary field of the page's location (structure management)	Ekstra felt for sidens placering (strukturstyring)
 Supplementary fields	Ekstra felter
 Suppliers	Leverandører
 Supply and metering	Forsyning og måling
@@ -2541,6 +2547,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Armaturen kan hænge 0 til {
 The machine cannot be read: {}	Maskinen kan ikke læses: {}
 The macro box has no items left	Makroboksen har ikke flere elementer
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makroen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
+The macro {} holds several pages: it can only be inserted as pages	Makroen {} indeholder flere sider: den kan kun indsættes som sider
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Artiklens makro {} har samme navn som en anden i standarden {}: en opdatering af makroboksene ville erstatte dens tegning
 The maintenance factor is above 0 and at most 1	Vedligeholdelsesfaktoren er over 0 og højst 1
 The matching key {} cannot be computed for {}: {}	Tilordningsnøglen {} kan ikke beregnes for {}: {}
@@ -2648,6 +2655,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	Sektionen [{}] skal have pladsholderne {}
 The section needs a name	Afsnittet skal have et navn
 The segment {} has no length to split there	Segmentet {} har ingen længde at dele der
+The selection has no hole or cutout to make	Valget har intet hul og ingen udskæring at lave
 The separator of join stays its first argument	Separatoren for join forbliver dens første argument
 The sides of the outline cross or touch each other	Omridsets sider krydser eller rører hinanden
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stoppede ved {} s i trinnet {}: kredsløbet og PLC-programmet har for meget at beregne. Vent kortere tid, eller giv PLC'en en længere cyklus

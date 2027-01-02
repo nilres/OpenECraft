@@ -96,6 +96,7 @@ Also the terminal parts that do not fit, with the reason	Uymayan klemens parçal
 Also what inactive project options switch off; these hits name their option	Etkin olmayan proje seçeneklerinin kapattığı içerik de; bu sonuçlar seçeneklerini belirtir
 Altitude of the site in m	m cinsinden kurulum yeri rakımı
 Ambient temperature of the conductors in °C	°C cinsinden iletkenlerin ortam sıcaklığı
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	Ekleme tutamacının hem handle_x hem handle_y değeri vardır ve bir sayfanın öğelerinden oluşan makro içindir
 An object without a value of its own takes the value of the innermost region that contains it and has one	Kendi değeri olmayan bir nesne, onu içeren ve bir değeri olan en içteki bölgenin değerini alır
 An outline is the shape and the size of the cutout	Dış hat, kesimin şekli ve ölçüsüdür
 An outline needs {} points at least	Bir dış hat için en az {} nokta gerekli
@@ -540,6 +541,7 @@ Functional assignment filter (==)	Fonksiyonel atama filtresi (==)
 Functions with an adopted tag keep it instead of adopting that of their new neighbour	Alınmış etiketi olan fonksiyonlar, yeni komşularınınkini almak yerine onu korur
 Furniture: its id as list_lighting shows it	Mobilya: list_lighting'in gösterdiği şekliyle kimliği
 Further device tags of the loop, separated by commas or blanks	Döngünün diğer cihaz etiketleri, virgül veya boşlukla ayrılmış
+Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	Birden çok sayfalı bir makro için, page sonrasına eklenme sırasıyla diğer sayfalar: virgülle ayrılmış sayfa adları (ids ile birlikte değil)
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Dışa aktarımın ek parametreleri ad=değer biçiminde, virgülle ayrılmış (bkz. list_exports), ör. harness=-WH1
 Fuse overview	Sigorta özeti
 Gap between devices side by side	Yan yana cihazlar arası mesafe
@@ -558,6 +560,7 @@ Give a tag or untagged, not both	tag veya untagged verin, ikisini birden değil
 Give connections, pages or devices, not several of them	Bağlantıları, sayfaları veya cihazları verin, birkaçını birden değil
 Give either a page or a building and a level	Ya bir sayfa ya da bir bina ve bir seviye verin
 Give either before or steps	before ya da steps verin
+Give either ids or pages: a macro of several pages holds them whole	ids veya pages verin: birden çok sayfalı bir makro sayfaların tamamını içerir
 Give either view or definition	view veya definition parametrelerinden yalnızca birini verin
 Give items to add or to release	Eklenecek veya çıkarılacak öğeleri verin
 Give only one of {}	{} içinden yalnızca birini verin
@@ -674,6 +677,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	mm cinsinden iç yükseklik (0 = sınırsız)
 Inner radius as a multiple of the thickness	Kalınlığın katı olarak iç yarıçap
 Inner width in mm (0 = no limit)	mm cinsinden iç genişlik (0 = sınırsız)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Ekleme tutamacı, makro eklendiğinde x ve y konumuna gelen sayfa noktası: mm cinsinden x (varsayılan: öğelerin sol üst köşesi)
+Insertion handle: y in mm, downwards	Ekleme tutamacı: mm cinsinden y, aşağı doğru
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Bir 3D makroyu montaj grubu olarak ekler: ankrajlı öğeler yerlerine, diğerleri yüzeydeki x / y konumuna göre
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Yerel bir makroyu sembol tanımlarıyla birlikte ekler: bir sayfaya makro kutusu olarak veya sayfanın tamamını içeriyorsa ondan sonra yeni bir sayfa olarak
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Tesisat planı: gösterilen cihaz etiketi yönleri, virgülle ayrılmış (assignment, function, installation, location, other, product veya ==, =, ++, +, #, -); all: etiketin tamamı
@@ -1186,7 +1191,7 @@ Only the area around the items, in the middle	Yalnızca öğelerin çevresindeki
 Only the blocks of this report, e.g. terminal_diagram	Yalnızca bu raporun blokları, örn. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Yalnızca bu yapının ve altındakilerin cihazları, örn. =A1, +L1 veya =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Yalnızca sonra numaralandırmak için yapıştırılan cihazlar (-K1?); diğerlerinin tümü etiketlerini korur
-Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Yalnızca bir yönün tanımlayıcılarının ek alanı vardır, bir sayfa yönünün kodlarının yoktur
+Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	Yalnızca bu öğelerin delikleri ve kesimleri, virgülle ayrılmış: cihaz etiketleri veya öğe kimlikleri (varsayılan: tümü)
 Only the items of this kind, e.g. part, symbol or title_block	Yalnızca bu türdeki öğeler, ör. part, symbol veya title_block
 Only the items whose number starts with these segments, e.g. 1.10	Yalnızca numarası bu segmentlerle başlayan öğeler, ör. 1.10
 Only the nets of this potential, e.g. L1	Yalnızca bu potansiyelin ağları, örn. L1
@@ -1199,6 +1204,7 @@ Only the settings that come from this level: default, company, workstation, user
 Only the symbols of this device or the cable definitions of this cable (its tag)	Yalnızca bu cihazın sembolleri veya bu kablonun kablo tanımları (etiketi)
 Only the texts of this symbol, wire or cable definition line	Yalnızca bu sembolün, telin veya kablo tanımı çizgisinin metinleri
 Only these devices (tags separated by commas)	Yalnızca bu cihazlar (virgülle ayrılmış etiketler)
+Only these faces, separated by commas: plate, door, left, right, rear, roof or bottom; door_left, door_right, plane1, plane2, ... for single sheets (default: all)	Yalnızca bu yüzeyler, virgülle ayrılmış: plate, door, left, right, rear, roof, bottom; tek saclar için door_left, door_right, plane1, plane2, ... (varsayılan: tümü)
 Only these identifying letters (separated by commas, e.g. K,Q)	Yalnızca bu tanıtıcı harfler (virgülle ayrılmış, ör. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Yalnızca bu öğeler, virgülle ayrılmış <kind>:<key> olarak (yanıtın listelediği adlar). uncertain olarak işaretlenen bir öğe yalnızca burada belirtilirse gönderilir: geçmiş, durumunun ana kitaplıktakinden yapıldığını göstermiyor ve gönderim onu herkes için değiştirir
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Yalnızca bu türler, virgülle ayrılmış: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
@@ -1618,6 +1624,8 @@ Shows the settings of the project check: checks switched off, changed message le
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Projenin standartlarını sırasıyla, tek türlerin listelerini, sabitlenmiş öğeleri ve her standardın kaç öğe içerdiğini gösterir
 Shows which standard a key of a library item resolves from and which standards have it	Bir kütüphane öğesinin anahtarının hangi standarttan çözüldüğünü ve hangi standartlarda olduğunu gösterir
 Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Tel makinelerinin hangi telleri aldığını gösterir: o zamandan beri kaçının yeni veya değişmiş olduğunu ve silinen veya değiştirilen dışa aktarılmış telleri
+Side from which the holes of the horizontal mounting rails and cable ducts are counted: left, right or even (evenly spaced between both ends)	Yatay montaj raylarının ve kablo kanallarının deliklerinin sayıldığı taraf: left (sol), right (sağ) veya even (iki uç arasında eşit aralıklı)
+Side from which the holes of the vertical mounting rails and cable ducts are counted: top, bottom or even (evenly spaced between both ends)	Dikey montaj raylarının ve kablo kanallarının deliklerinin sayıldığı taraf: top (üst), bottom (alt) veya even (iki uç arasında eşit aralıklı)
 Side of the plug the cable leaves: socket or pin (default: socket)	Kablonun çıktığı konnektör tarafı: socket veya pin (varsayılan: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Parçanın monte edildiği rack tarafı: front (varsayılan) veya rear (arka profillere)
 Side the connection comes from: left, right, up or down (default up)	Bağlantının geldiği taraf: left, right, up veya down (varsayılan up)
@@ -1685,8 +1693,9 @@ Structure of the target page: different (default), always or never	Hedef sayfan�
 Subprojects, model options and the project data check	Alt projeler, model seçenekleri ve proje verisi kontrolü
 Suggest parts	Parça öner
 Suggests parts for the devices that have none	Parçası olmayan cihazlar için parça önerir
-Supplementary field: a second text beside the description; not for a code of a page aspect	Ek alan: açıklamanın yanında ikinci bir metin; bir sayfa yönünün kodu için değil
+Supplementary field: a second text beside the description	Ek alan: açıklamanın yanında ikinci bir metin
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Besleme (gerilim, topraklama sistemi, kısa devre akımları) ve iletkenlerin kurulum koşulları; verilen değerleri değiştirir
+Surfaces whose holes and cutouts are made by hand, unless an item says otherwise, separated by commas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; empty: none	Bir öğe aksini söylemedikçe delikleri ve kesimleri elle yapılan yüzeyler, virgülle ayrılmış: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; boş: hiçbiri
 Switch checks off, change message levels, accept messages as checked	Kontrolleri kapatın, mesaj seviyelerini değiştirin, mesajları kontrol edildi olarak kabul edin
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Bir kontrolü açar veya kapatır, projenin kullandığı kontrol şemasında mesajlarının seviyesini veya kategorisini ayarlar (adlar list_checks tarafından gösterildiği gibi)
 Switches the project options with a condition by the configurator options	Koşullu proje seçeneklerini yapılandırıcı seçeneklerine göre değiştirir
@@ -1724,6 +1733,7 @@ Takes over feedback of the production (CSV or JSON): job, program, operation, it
 Takes pages or page items out of their project option (hidden content is shown again)	Sayfaları veya sayfa öğelerini proje seçeneklerinden çıkarır (gizli içerik yeniden gösterilir)
 Takes the clearances given by hand away: those of the part apply again	Elle verilen mesafeleri kaldırır: yeniden parçanınkiler geçerli olur
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Atölye onları çıkardıktan sonra silinen ve değişen telleri çıkarma listesinden alır
+Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	Öğenin kendi işleme ayarını kaldırır: yüzeyi gibi makineyle veya elle yapılır (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	Sabitlemeyi geri alır: eşitleme öğenin daha yeni kopyalarını yeniden sunar
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Metin boyutları büyük harf yükseklikleri olmadan önce oluşturulmuş bir projenin metin boyutlarını devralır (ISO 3098): scale basılı yüksekliği korur, scale_round onu 0,1 mm'ye yuvarlar, keep sayıları bırakır (metinler yaklaşık %11 daha büyük basılır)
 Target language code	Hedef dil kodu
@@ -1955,7 +1965,6 @@ Unknown door leaves: {}	Bilinmeyen kapı kanatları: {}
 Unknown earth electrode: {}	Bilinmeyen topraklama elektrodu: {}
 Unknown earthing system: {}	Bilinmeyen topraklama sistemi: {}
 Unknown extent {}: net, signal or potential	Bilinmeyen kapsam {}: net, signal veya potential
-Unknown face {}	Bilinmeyen yüzey {}
 Unknown fastening: {}	Bilinmeyen sabitleme: {}
 Unknown field object: {}	Bilinmeyen saha nesnesi: {}
 Unknown group kind: {}	Bilinmeyen grup türü: {}
@@ -1995,11 +2004,13 @@ Unknown separator: {}	Bilinmeyen ayırıcı: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Bilinmeyen şekil {}: rect, round, slot, hexagon veya octagon
 Unknown shield ends: {}	Bilinmeyen ekran uçları: {}
 Unknown side of a rack: {} (front or rear)	Bilinmeyen rack tarafı: {} (front veya rear)
+Unknown side {}	Bilinmeyen taraf {}
 Unknown side {} (socket or pin)	Bilinmeyen taraf {} (socket veya pin)
 Unknown side: {}	Bilinmeyen taraf: {}
 Unknown source rule: {}	Bilinmeyen kaynak kuralı: {}
 Unknown state: {}	Bilinmeyen durum: {}
 Unknown station kind: {}	Bilinmeyen istasyon türü: {}
+Unknown surface {}	Bilinmeyen yüzey türü {}
 Unknown table: {}	Bilinmeyen tablo: {}
 Unknown termination: {}	Bilinmeyen sonlandırma: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Bilinmeyen metin alanı: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable veya cable_definition)
