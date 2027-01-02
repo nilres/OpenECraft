@@ -442,7 +442,6 @@ First byte of the inputs (and outputs)	入力 (および出力) の先頭バイ�
 First byte of the outputs if it differs; -1 removes it	出力の先頭バイト (異なる場合)。-1 で削除
 First counter value (default 1)	カウンターの開始値 (既定 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	先に、文字がプロジェクトの英字コードに合わない機器にそのクラスのコードを付けます (-K3 から -QA3、すべての機能とともに)
-First number (default 1)	最初の番号（既定値 1）
 First number (default 1)	最初の番号 (既定 1)
 First page number (default 1)	最初のページ番号 (既定 1)
 First row with the column names	最初の行に列名を含める

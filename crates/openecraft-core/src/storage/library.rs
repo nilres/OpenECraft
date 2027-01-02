@@ -72,7 +72,7 @@ pub const VERSION: u32 = 1;
 
 /// The version of the library files the index of a project folder names (its field `library`): 1
 /// from folder layout 11, whose labeling schemes are files; 2 from layout 13, whose report
-/// definitions are files; none before. Layouts 15 to 33 kept 2: no version wrote its view definitions,
+/// definitions are files; none before. Layouts 15 to 34 kept 2: no version wrote its view definitions,
 /// its revision styles, its import schemes, its export profiles, its numbering schemes of the revision index, its
 /// segment definitions, its stored scripts, its numbering schemes, its comparison schemes, its macros with parameters, its workflow bundles or its numbering schemes of terminals and pins into a record of a folder. Reading takes a record item
 /// that differs from the file of its key for a conflict only beside an index of the version the kind is
@@ -136,7 +136,7 @@ const PROPERTY_DB: &str = "data/property_db.json";
 const ONE: &str = "project";
 
 /// The kinds, with the names of `Project::library_keys`.
-const KINDS: [Kind; 32] = [
+const KINDS: [Kind; 33] = [
     Kind { name: "part", source: Source::List { folder: "parts", key: "number", nested: true }, read: None, traced: false },
     Kind { name: "symbol", source: Source::List { folder: "symbols", key: "key", nested: false }, read: None, traced: false },
     Kind { name: "title_block", source: Source::Whole { file: FORMS, field: "title_blocks", key: "name" }, read: Some(read::<crate::model::forms::Form> as Read), traced: false },

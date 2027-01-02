@@ -215,7 +215,7 @@ fn numbering_scheme() -> crate::model::numbering_schemes::ItemScheme {
     ItemScheme { kind: "symbol".into(), segments: vec![Segment { key: "plant".into(), name: "Plant".into(), step: 10 }, Segment { key: "symbol".into(), ..Segment::default() }], ..Default::default() }
 }
 
-/// The kind of folder layout 33 (roadmap F08.13).
+/// The kind of folder layout 34 (roadmap F08.13).
 fn member_numbering() -> crate::model::member_numbering::MemberNumbering {
     use crate::model::member_numbering::{Letters, MemberNumbering, Numbering};
     MemberNumbering { name: "Motor terminals".into(), rule: Numbering { start: 10, letters: Letters::Keep, ..Default::default() } }
