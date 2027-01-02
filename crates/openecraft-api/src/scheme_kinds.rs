@@ -34,6 +34,8 @@ pub enum Edit {
     List(&'static [Field]),
     /// A scheme of this library kind by its `id` and `name`, or nothing.
     Scheme(&'static str),
+    /// A device by its `id` and the ID of its `project`, or nothing.
+    Device,
 }
 
 /// A field of a scheme.
@@ -107,6 +109,16 @@ const SEGMENTS: &[Field] = &[
     field("name", tr_const!("Name"), tr_const!("Empty: that of the shipped segment of the key"), Edit::Text),
     field("step", tr_const!("Step"), tr_const!("The step of new numbers"), Edit::Count(1)),
 ];
+const FEATURE_RULES: &[Field] = &[
+    field("feature", tr_const!("Feature"), tr_const!("The code or the description of the feature in the catalog"), Edit::Text),
+    field("property", tr_const!("Property"), tr_const!("A property of the part such as part.width, or the name of a line of its technical data"), Edit::Text),
+    field("pattern", tr_const!("Text"), tr_const!("What is written, with {value}, {unit} and {feature}; empty: the value with its unit"), Edit::Text),
+];
+const CLASS_GROUPS: &[Field] = &[
+    field("class", tr_const!("Class"), tr_const!("The code of the class, with * and ?; it holds for the classes below it too"), Edit::Text),
+    field("group", tr_const!("Product group"), "", Edit::Text),
+    field("subgroup", tr_const!("Product subgroup"), tr_const!("Empty: the subgroup stays"), Edit::Text),
+];
 const NUMBERED: &[Choice] = &[("symbol", tr_const!("Symbols")), ("function_definition", tr_const!("Function definitions"))];
 const ELEMENTS: &[Field] = &[
     field("kind", tr_const!("Kind"), "", Edit::Choice(&[("separator", tr_const!("Separator text")), ("counter", tr_const!("Counter"))])),
@@ -142,32 +154,78 @@ const ONLY_TRADES: Field = field("trades", tr_const!("Only trades"), tr_const!("
 const ONLY_FUNCTIONS: Field = field("functions", tr_const!("Only at function definitions"), tr_const!("The keys of the function definitions, one per line; empty: all"), Edit::Texts);
 const ONLY_CONDUCTORS: Field = field("conductors", tr_const!("Only conductors"), tr_const!("None chosen: all; hoses and pipes stay"), Edit::Choices(CONDUCTORS));
 const FILTER: &[Field] = &[SKIPPED, ONLY_TRADES, ONLY_FUNCTIONS, ONLY_CONDUCTORS];
-const WIRES: &[Field] = &[
-    field("per", tr_const!("Numbers"), "", Edit::Choice(&[("Connection", tr_const!("One number per connection (shared by its wires)")), ("Wire", tr_const!("One number per wire (between two connection points)"))])),
+const DESIGNATION: Field = field(
+    "scheme",
+    tr_const!("Designation"),
+    "",
+    Edit::Choice(&[
+        ("Sequential", tr_const!("Sequential (1, 2, 3 …)")),
+        ("PageColumn", tr_const!("Page / column (3.4.1)")),
+        ("Potential", tr_const!("Potential name (L1, +24V, otherwise counted)")),
+        ("Format", tr_const!("Format (placeholders)")),
+    ]),
+);
+const FORMAT: Field = field("format", tr_const!("Format"), tr_const!("Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}"), Edit::Text);
+const PREFIX: Field = field("prefix", tr_const!("Prefix"), "", Edit::Text);
+const START: Field = field("start", tr_const!("Start at"), "", Edit::Count(1));
+const STEP: Field = field("step", tr_const!("Step"), "", Edit::Count(1));
+const DIGITS: Field = field("digits", tr_const!("Digits"), tr_const!("Minimum digits of the counter (leading zeros)"), Edit::Count(0));
+/// A subcounter of a group (`designation_schemes::SubCounter`).
+const SUB: &[Field] = &[
+    field("scope", tr_const!("Starts again for"), "", Edit::Choice(&[("potential", tr_const!("Every potential")), ("page", tr_const!("Every page")), ("project", tr_const!("Whole project"))])),
+    field("separator", tr_const!("Separator text"), tr_const!("Between the designation and the subcounter; empty: a full stop"), Edit::Text),
+];
+/// A group of the wire numbering (`designation_schemes::NumberGroup`).
+const GROUPS: &[Field] = &[
+    NAME,
     field(
-        "scheme",
-        tr_const!("Designation"),
+        "by",
+        tr_const!("Takes"),
         "",
         Edit::Choice(&[
-            ("Sequential", tr_const!("Sequential (1, 2, 3 …)")),
-            ("PageColumn", tr_const!("Page / column (3.4.1)")),
-            ("Potential", tr_const!("Potential name (L1, +24V, otherwise counted)")),
-            ("Format", tr_const!("Format (placeholders)")),
+            ("general", tr_const!("All connections of the filter")),
+            ("plc", tr_const!("PLC connection points")),
+            ("device", tr_const!("Device")),
+            ("property", tr_const!("Grouping")),
         ]),
     ),
-    field("format", tr_const!("Format"), tr_const!("Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}"), Edit::Text),
-    field("prefix", tr_const!("Prefix"), "", Edit::Text),
-    field("start", tr_const!("Start at"), "", Edit::Count(1)),
-    field("step", tr_const!("Step"), "", Edit::Count(1)),
-    field("digits", tr_const!("Digits"), tr_const!("Minimum digits of the counter (leading zeros)"), Edit::Count(0)),
-    field("hidden", tr_const!("Do not show the numbers on the pages"), tr_const!("Labels placed on a wire still show them"), Edit::Flag),
+    field("device", tr_const!("Device"), tr_const!("The connections at this device, whatever tag it has later. For a scheme from another project choose the device again"), Edit::Device),
+    field("group", tr_const!("Grouping"), tr_const!("The value the connections have at their connection definition point"), Edit::Text),
+    field(
+        "extent",
+        tr_const!("One number for"),
+        "",
+        Edit::Choice(&[("connection", tr_const!("Connection")), ("wire", tr_const!("Every wire")), ("potential", tr_const!("Potential"))]),
+    ),
+    DESIGNATION,
+    FORMAT,
+    PREFIX,
+    START,
+    STEP,
+    DIGITS,
+    field("sub", tr_const!("Subcounter"), tr_const!("Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2"), Edit::Optional(SUB)),
     SKIPPED,
     ONLY_TRADES,
     ONLY_FUNCTIONS,
     ONLY_CONDUCTORS,
 ];
+const WIRES: &[Field] = &[
+    field("per", tr_const!("Numbers"), "", Edit::Choice(&[("Connection", tr_const!("One number per connection (shared by its wires)")), ("Wire", tr_const!("One number per wire (between two connection points)"))])),
+    DESIGNATION,
+    FORMAT,
+    PREFIX,
+    START,
+    STEP,
+    DIGITS,
+    field("hidden", tr_const!("Do not show the numbers on the pages"), tr_const!("Labels placed on a wire still show them"), Edit::Flag),
+    SKIPPED,
+    ONLY_TRADES,
+    ONLY_FUNCTIONS,
+    ONLY_CONDUCTORS,
+    field("groups", tr_const!("Groups"), tr_const!("The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes"), Edit::List(GROUPS)),
+];
 /// The groups of devices (`allocation::DeviceGroup`).
-const GROUPS: &[Choice] = &[
+const DEVICE_GROUPS: &[Choice] = &[
     ("general", tr_const!("General devices")),
     ("fluid", tr_const!("Fluid devices")),
     ("boxes", tr_const!("Device boxes")),
@@ -195,7 +253,7 @@ const DEVICES: &[Field] = &[
         Edit::Choice(&[("new", tr_const!("New tags")), ("keep", tr_const!("Keep the tags")), ("later", tr_const!("Tags to be numbered later (-K1?)"))]),
     ),
     field("paste_prefix", tr_const!("Count the number in front of the letters (-2K5 becomes -3K5)"), tr_const!("For copies with new tags. Tags without such a number are numbered as before."), Edit::Flag),
-    field("not_numbered", tr_const!("No numbers for"), "", Edit::Choices(GROUPS)),
+    field("not_numbered", tr_const!("No numbers for"), "", Edit::Choices(DEVICE_GROUPS)),
 ];
 
 /// The schemes a workflow bundle can name (`workflow_bundle::SCHEMES`).
@@ -290,6 +348,23 @@ pub const KINDS: &[SchemeKind] = &[
         uses: None,
     },
     SchemeKind {
+        kind: "parts_import_scheme",
+        title: tr_const!("Import schemes of parts"),
+        name: NAME,
+        fields: &[
+            field("suppliers", tr_const!("Suppliers"), tr_const!("The suppliers whose catalogs are imported with the scheme by themselves, with * and ?. Empty: every catalog no other scheme names"), Edit::Texts),
+            field("system", tr_const!("Classification system"), tr_const!("The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has"), Edit::Text),
+            field("class", tr_const!("Class"), tr_const!("The code of the class of the products without one"), Edit::Text),
+            field("prefix", tr_const!("Prefix"), tr_const!("The first part of the part numbers. Empty: made of the name of the manufacturer"), Edit::Text),
+            field("number", tr_const!("Part number"), tr_const!("The pattern of the part numbers, with {prefix}, {type}, {order} and {class}. Empty: the prefix and the type number with a dot between"), Edit::Text),
+            field("features", tr_const!("Features of a product"), tr_const!("Where the features of a product go; those without a row are read as without a scheme"), Edit::List(FEATURE_RULES)),
+            field("groups", tr_const!("Product groups of the classes"), "", Edit::List(CLASS_GROUPS)),
+        ],
+        command: Command::Fields("set_parts_import_scheme"),
+        shipped: Vec::new,
+        uses: None,
+    },
+    SchemeKind {
         kind: workflow_bundle::KIND,
         title: tr_const!("Workflow bundles"),
         name: NAME,
@@ -327,7 +402,7 @@ pub fn initial(edit: Edit) -> Value {
         Edit::Choices(_) | Edit::Texts | Edit::List(_) => json!([]),
         Edit::Map => json!({}),
         Edit::Group(fields) => object(fields),
-        Edit::Optional(_) | Edit::Scheme(_) => Value::Null,
+        Edit::Optional(_) | Edit::Scheme(_) | Edit::Device => Value::Null,
     }
 }
 
@@ -362,6 +437,7 @@ fn fits(fields: &[Field], v: &Value) -> bool {
             Edit::Group(inner) => fits(inner, v),
             Edit::Optional(inner) => v.is_null() || fits(inner, v),
             Edit::Scheme(_) => v.is_null() || (v["id"].is_string() && v["name"].is_string()),
+            Edit::Device => v.is_null() || (v["id"].is_u64() && v["project"].is_string()),
             Edit::List(inner) => v.as_array().is_some_and(|rows| rows.iter().all(|row| fits(inner, row))),
         }
     })
@@ -450,7 +526,23 @@ impl SchemeKind {
 
     /// The file a scheme is exported to.
     pub fn to_file(&self, scheme: &Value) -> String {
+        let mut scheme = scheme.clone();
+        drop_loose_devices(self.fields, &mut scheme);
         serde_json::to_string_pretty(&json!({ "scheme_kind": self.kind, "scheme": scheme })).unwrap_or_default()
+    }
+}
+
+/// Takes the ID off the devices of a project without a project ID: in another one of those it would name whatever device has
+/// that ID there. What is left is a device the project does not have, to be chosen again.
+fn drop_loose_devices(fields: &[Field], v: &mut Value) {
+    for f in fields {
+        let Some(v) = v.get_mut(f.key) else { continue };
+        match f.edit {
+            Edit::Device if v.get("project").and_then(Value::as_str) == Some("") => *v = json!({ "id": 0, "project": "" }),
+            Edit::Group(inner) | Edit::Optional(inner) => drop_loose_devices(inner, v),
+            Edit::List(inner) => v.as_array_mut().into_iter().flatten().for_each(|row| drop_loose_devices(inner, row)),
+            _ => {}
+        }
     }
 }
 

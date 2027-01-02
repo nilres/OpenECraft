@@ -10,6 +10,7 @@
 (included)	(inkluderet)
 (no cable highlighted)	(intet kabel fremhævet)
 (no category)	(ingen kategori)
+(not in this project)	(ikke i dette projekt)
 (project default)	(projektstandard)
 (repairable)	(kan repareres)
 (set, type to replace)	(angivet, skriv for at erstatte)
@@ -64,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = endnu ikke i diagrammet
 A ? is the place of a number not given yet	Et ? holder pladsen for et nummer, der endnu ikke er tildelt
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Et BMEcat-katalog, der medbringer sit klassifikationssystem, eller en CSV-liste med kolonnerne code, name og parent eller level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	En DXF- eller DWG-tegning som grafik på den åbne side, i den valgte skala
 A DXF or DWG drawing becomes a macro	En DXF- eller DWG-tegning bliver til en makro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	En DXF eller DWG fra et andet fag under tegningen: knyttet til sin fil, gemt som en indlejret kopi, placeret efter sin oprindelse
@@ -342,6 +344,7 @@ Aspects of the pages	Sidernes aspekter
 Aspects, identifiers and work areas as a file for other projects	Aspekter, betegnelser og arbejdsområder som fil til andre projekter
 Assembly {}	Samling {}
 Assembly: {}	Samling: {}
+Assign	Tildel
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Tildel forbindelser: Vælg ledningerne mellem to enheder i diagrammet › Tildel til ledningsnet.
 Assign crossed wires	Tildel krydsede ledninger
 Assign numbers	Tildel numre
@@ -568,7 +571,10 @@ Circle	Cirkel
 Circuits of a generic manifold	Kredse i en generisk fordeler
 Circuits of the schematic	Kredse i diagrammet
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Lynbeskyttelsens klasse: afstanden mellem nedlederne, masken på flade tage og beskyttelsesvinklen
+Class of the parts	Artiklernes klasse
 Class {}	Klasse {}
+Class {} assigned to {} parts	Klassen {} tildelt {} artikler
+Classes (CSV, BMEcat)	Klasser (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor og andre agenter kan bruge projektet, der er åbent i editoren, via Model Context Protocol. Kun programmer på denne computer med tokenet når det.
 Clear	Ryd
 Clear the search	Ryd søgningen
@@ -1114,6 +1120,7 @@ Each click into the page places the next one; Esc ends it	Hvert klik på siden p
 Each device tag of the column links to its device on a report page	Hver enhedsbetegnelse i kolonnen linker til sin enhed på en rapportside
 Each example builds on the one before and shows more of the features.	Hvert eksempel bygger på det forrige og viser flere af funktionerne.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Hver fri leder får en ny reserveklemme på begge kablets klemrækker, som placeres senere
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Hver gruppe nummererer de forbindelser, den tager, på sin egen måde, indstillingerne her nummererer resten. Gem et skema, rediger det og brug det igen for at ændre grupperne
 Each point-to-point connection can belong to a harness	Hver punkt-til-punkt-forbindelse kan høre til et ledningsnet
 Each request can still be taken back with one undo or Restore	Hver anmodning kan stadig tages tilbage med én fortrydelse eller Gendan
 Earlier in the order of the pages	Tidligere i sidernes rækkefølge
@@ -1404,6 +1411,7 @@ German zones (DIN 18015-3)	Tyske zoner (DIN 18015-3)
 Getting started	Kom i gang
 Give new ID	Giv nyt ID
 Give these pages the next free numbers	Giv disse sider de næste ledige numre
+Gives all imported parts a class and, by the import scheme, its product group	Giver alle importerede artikler en klasse og efter importskemaet deres produktgruppe
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Giver de enheder, hvis bogstaver ikke passer, koden for deres klasse (alle deres funktioner); en mærkning, der er optaget, får det næste nummer
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Giver projektmappen et nyt projekt-ID, f.eks. en mappe kopieret i hånden, der skal være et selvstændigt projekt
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Giver vinduerne i det valgte rum en almindelig solafskærmning, sænker eller hæver deres solafskærmning eller fjerner den; dagslyset på et tidspunkt beregnes med dem
@@ -1434,7 +1442,9 @@ Group as assembly	Gruppér som samling
 Group column	Grupperingskolonne
 Group in the symbol list, e.g. your company	Gruppe i symbollisten, f.eks. dit firma
 Group the devices by their type (%, the type number of their part)	Gruppér enhederne efter deres type (%, typenummeret på deres artikel)
+Groups by a device that is not in this project, which number nothing: {}	Grupper efter en enhed, der ikke er i dette projekt, og som intet nummererer: {}
 Groups shown	Viste grupper
+Groups, in this order: {}	Grupper, i denne rækkefølge: {}
 Guides (not imported)	Hjælpelinjer (importeres ikke)
 HEATER=yes	VARMER=ja
 Half down	Halvt nede
@@ -2128,6 +2138,7 @@ No changes since revision {}.	Ingen ændringer siden revision {}.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Ingen forbindelse uden kabel her. Forbindelser mellem placeringer kræver en placering (+) i begge enheders mærkning.
 No data of other systems imported yet.	Der er endnu ikke importeret data fra andre systemer.
 No designation changes.	Ingen betegnelser ændres.
+No device	Ingen enhed
 No device has its main function in the box.	Ingen enhed har sin hovedfunktion i boksen.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Ingen enhed har monteringsdata endnu: tildel enhederne artikler med mål (Egenskaber › Artikler).
 No differences to {}.	Ingen forskelle i forhold til {}.
@@ -2342,6 +2353,7 @@ Open arrow	Åben pil
 Open as copy	Åbn som kopi
 Open as project	Åbn som projekt
 Open cable ducts	Åbn kabelkanaler
+Open classes…	Åbn klasser…
 Open demo project	Åbn demoprojekt
 Open door	Åbn dør
 Open in a new page tab	Åbn i en ny sidefane
@@ -2761,7 +2773,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Skinner, kanaler og s
 Raised	Hævet
 Rated current of the supply	Forsyningens mærkestrøm
 Read a file of the other system (CSV or JSON) and review the changes	Læs en fil fra det andet system (CSV eller JSON), og gennemgå ændringerne
+Read with the import scheme {}	Læst med importskemaet {}
 Readdress card	Genadressér kort
+Reading the classes	Læser klasserne
 Reading the folder…	Læser mappen…
 Reading the parts file	Læser varefilen
 Reading the project folder	Læser projektmappen
@@ -3759,6 +3773,7 @@ The point's coordinates in the coordinate reference system	Punktets koordinater 
 The post; its accessories are the table beams, rails and clamps	Stolpen; dens tilbehør er bordbjælker, skinner og klemmer
 The pre-planning plugin is switched off	Forprojekterings-pluginet er slået fra
 The profile is not there any more	Profilen findes ikke længere
+The program brings no classes: open a file with those of your classification system.	Programmet har ingen klasser med: åbn en fil med dem fra dit klassifikationssystem.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Programmet, der har projektet åbent, har endnu ikke lukket denne computer ind: dine ændringer findes kun i dette vindue og er ikke sendt. Hold det åbent, indtil denne computer lukkes ind, eller gem ændringerne et andet sted med Gem som.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programmet, som PLC'en kører i simuleringen (struktureret tekst), og dens indgange, udgange og variabler til at iagttage og sætte manuelt
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projektet kan ikke længere gemmes i browserens filsystem; fra nu af gemmes det i browserens database.
@@ -3904,6 +3919,7 @@ This editor has the project open: close it, then try again	Denne editor har proj
 This end is connected; with the other end the wire is wired	Denne ende er tilsluttet; med den anden ende er ledningen trukket
 This format is saved when the property is saved in the property database.	Dette format gemmes, når egenskaben gemmes i egenskabsdatabasen.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Denne grafikdriver tegner et vindue uden systemets titellinje forskudt i forhold til musemarkøren: OpenECraft beholder den
+This group numbers nothing: choose its device in this project	Denne gruppe nummererer intet: vælg dens enhed i dette projekt
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Denne installation opdateres af dens pakkehåndtering eller manuelt: OpenECraft giver kun besked om en ny version.
 This page	Denne side
 This page contains schematic content which is not evaluated on non-schematic pages.	Denne side indeholder diagramindhold, som ikke evalueres på sider, der ikke er diagramsider.
@@ -4137,7 +4153,6 @@ Whole building	Hele bygningen
 Whole line-up	Hele rækken
 Whole page	Hel side
 Whole page: {}	Hel side: {}
-Whole project	Hele projektet
 Whole words	Hele ord
 Width / going	Bredde / grund
 Width / height (mm)	Bredde / højde (mm)
@@ -4541,6 +4556,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, fjernet
 {} modules	{} moduler
 {} modules, {} kWp	{} moduler, {} kWp
+{} more: search for a code or a name	{} flere: søg efter en kode eller et navn
 {} moved	{} flyttet
 {} names were taken there and were given new ones.	{} navne var allerede brugt der og fik nye.
 {} new texts in the dictionary	{} nye tekster i ordbogen

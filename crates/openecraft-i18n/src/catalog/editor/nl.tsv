@@ -10,6 +10,7 @@
 (included)	(inbegrepen)
 (no cable highlighted)	(geen kabel gemarkeerd)
 (no category)	(geen categorie)
+(not in this project)	(niet in dit project)
 (project default)	(projectstandaard)
 (repairable)	(herstelbaar)
 (set, type to replace)	(ingesteld, typ om te vervangen)
@@ -64,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = nog niet in het schema
 A ? is the place of a number not given yet	Een ? staat op de plaats van een nog niet toegekend nummer
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Een BMEcat-catalogus die zijn classificatiesysteem meebrengt, of een CSV-lijst met de kolommen code, name en parent of level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Een DXF- of DWG-tekening als grafiek op de geopende pagina, op de gekozen schaal
 A DXF or DWG drawing becomes a macro	Een DXF- of DWG-tekening wordt een macro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Een DXF of DWG van een ander vakgebied onder de tekening: gekoppeld aan het bestand, bewaard als ingesloten kopie, geplaatst op basis van de oorsprong
@@ -342,6 +344,7 @@ Aspects of the pages	Aspecten van de pagina's
 Aspects, identifiers and work areas as a file for other projects	Aspecten, aanduidingen en werkgebieden als bestand voor andere projecten
 Assembly {}	Samenstel {}
 Assembly: {}	Samenstel: {}
+Assign	Toewijzen
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Verbindingen toewijzen: selecteer in het schema de draden tussen twee apparaten › Aan kabelboom toewijzen.
 Assign crossed wires	Gekruiste draden toewijzen
 Assign numbers	Nummers toekennen
@@ -568,7 +571,10 @@ Circle	Cirkel
 Circuits of a generic manifold	Groepen van een generieke verdeler
 Circuits of the schematic	Stroomkringen van het schema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Klasse van de bliksembeveiliging: de afstand van de afleidingen, de maas van platte daken en de beschermingshoek
+Class of the parts	Klasse van de artikelen
 Class {}	Klasse {}
+Class {} assigned to {} parts	Klasse {} toegewezen aan {} artikelen
+Classes (CSV, BMEcat)	Klassen (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor en andere agents kunnen het in de editor geopende project gebruiken via het Model Context Protocol. Alleen programma's op deze computer met het token bereiken het.
 Clear	Wissen
 Clear the search	Zoekopdracht wissen
@@ -1114,6 +1120,7 @@ Each click into the page places the next one; Esc ends it	Elke klik in de pagina
 Each device tag of the column links to its device on a report page	Elke apparaatcode van de kolom verwijst op een rapportpagina naar zijn apparaat
 Each example builds on the one before and shows more of the features.	Elk voorbeeld bouwt voort op het vorige en toont meer van de functies.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Elke vrije ader krijgt op beide klemmenstroken van de kabel een nieuwe reserveklem, later te plaatsen
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Elke groep nummert de verbindingen die hij neemt op zijn eigen manier, de instellingen hier nummeren de rest. Sla een schema op, bewerk het en gebruik het opnieuw om de groepen te wijzigen
 Each point-to-point connection can belong to a harness	Elke punt-tot-puntverbinding kan bij een kabelboom horen
 Each request can still be taken back with one undo or Restore	Elke aanvraag kan nog steeds met één keer ongedaan maken of Herstellen worden teruggedraaid
 Earlier in the order of the pages	Eerder in de volgorde van de pagina's
@@ -1404,6 +1411,7 @@ German zones (DIN 18015-3)	Duitse zones (DIN 18015-3)
 Getting started	Aan de slag
 Give new ID	Nieuwe ID geven
 Give these pages the next free numbers	Deze pagina's de volgende vrije nummers geven
+Gives all imported parts a class and, by the import scheme, its product group	Geeft alle geïmporteerde artikelen een klasse en volgens het importschema hun productgroep
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Geeft de apparaten waarvan de letters niet passen de code van hun klasse (al hun functies); een aanduiding die al bezet is, krijgt het volgende nummer
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Geeft de projectmap een nieuwe project-ID, bijv. een met de hand gekopieerde map die een eigen project moet worden
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Geeft de ramen van de gekozen ruimte een gangbare zonwering, laat hun zonwering neer of op, of neemt die weg; het daglicht op een moment wordt ermee berekend
@@ -1434,7 +1442,9 @@ Group as assembly	Groeperen als samenstel
 Group column	Groeperingskolom
 Group in the symbol list, e.g. your company	Groep in de symboollijst, bijvoorbeeld je bedrijf
 Group the devices by their type (%, the type number of their part)	De apparaten groeperen op type (%, het typenummer van hun artikel)
+Groups by a device that is not in this project, which number nothing: {}	Groepen op een apparaat dat niet in dit project is, die niets nummeren: {}
 Groups shown	Getoonde groepen
+Groups, in this order: {}	Groepen, in deze volgorde: {}
 Guides (not imported)	Hulplijnen (niet geïmporteerd)
 HEATER=yes	VERWARMING=ja
 Half down	Half omlaag
@@ -2128,6 +2138,7 @@ No changes since revision {}.	Geen wijzigingen sinds revisie {}.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Hier is geen verbinding zonder kabel. Verbindingen tussen locaties hebben een locatie (+) nodig in de aanduiding van beide apparaten.
 No data of other systems imported yet.	Nog geen gegevens van andere systemen geïmporteerd.
 No designation changes.	Geen benaming verandert.
+No device	Geen apparaat
 No device has its main function in the box.	Geen apparaat heeft zijn hoofdfunctie in het kader.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Nog geen apparaat heeft montagegegevens: wijs de apparaten artikelen met afmetingen toe (Eigenschappen › Artikelen).
 No differences to {}.	Geen verschillen met {}.
@@ -2342,6 +2353,7 @@ Open arrow	Open pijl
 Open as copy	Openen als kopie
 Open as project	Openen als project
 Open cable ducts	Kabelgoten openen
+Open classes…	Klassen openen…
 Open demo project	Demoproject openen
 Open door	Deur openen
 Open in a new page tab	In een nieuw paginatabblad openen
@@ -2761,7 +2773,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Rails, goten en stroo
 Raised	Omhoog
 Rated current of the supply	Nominale stroom van de voeding
 Read a file of the other system (CSV or JSON) and review the changes	Een bestand van het andere systeem (CSV of JSON) lezen en de wijzigingen beoordelen
+Read with the import scheme {}	Gelezen met het importschema {}
 Readdress card	Kaart opnieuw adresseren
+Reading the classes	Klassen worden gelezen
 Reading the folder…	Map lezen…
 Reading the parts file	Onderdelenbestand lezen
 Reading the project folder	Projectmap wordt gelezen
@@ -3759,6 +3773,7 @@ The point's coordinates in the coordinate reference system	De coördinaten van h
 The post; its accessories are the table beams, rails and clamps	De paal; de toebehoren zijn de tafelliggers, rails en klemmen
 The pre-planning plugin is switched off	De voorplanningsplugin is uitgeschakeld
 The profile is not there any more	Het profiel bestaat niet meer
+The program brings no classes: open a file with those of your classification system.	Het programma brengt geen klassen mee: open een bestand met die van uw classificatiesysteem.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Het programma dat het project geopend heeft, heeft deze computer nog niet toegelaten: uw wijzigingen staan alleen in dit venster en zijn niet verzonden. Houd het open tot deze computer is toegelaten, of bewaar de wijzigingen op een andere plaats met Opslaan als.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Het programma dat de PLC in de simulatie uitvoert (gestructureerde tekst) en de ingangen, uitgangen en variabelen ervan om te volgen en handmatig in te stellen
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Het project kan niet meer in het bestandssysteem van de browser worden bewaard; het wordt vanaf nu in de database van de browser bewaard.
@@ -3904,6 +3919,7 @@ This editor has the project open: close it, then try again	Deze editor heeft het
 This end is connected; with the other end the wire is wired	Dit uiteinde is aangesloten; met het andere uiteinde is de draad bedraad
 This format is saved when the property is saved in the property database.	Deze indeling wordt opgeslagen wanneer de eigenschap in de eigenschappendatabase wordt opgeslagen.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Dit grafische stuurprogramma tekent een venster zonder de titelbalk van het systeem verschoven ten opzichte van de muisaanwijzer: OpenECraft houdt die
+This group numbers nothing: choose its device in this project	Deze groep nummert niets: kies het apparaat in dit project
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Deze installatie wordt bijgewerkt door haar pakketbeheerder of met de hand: OpenECraft meldt alleen een nieuwe versie.
 This page	Deze pagina
 This page contains schematic content which is not evaluated on non-schematic pages.	Deze pagina bevat schema-inhoud die op andere dan schemapagina's niet wordt geëvalueerd.
@@ -4137,7 +4153,6 @@ Whole building	Heel gebouw
 Whole line-up	Hele rij
 Whole page	Hele pagina
 Whole page: {}	Hele pagina: {}
-Whole project	Hele project
 Whole words	Hele woorden
 Width / going	Breedte / aantrede
 Width / height (mm)	Breedte / hoogte (mm)
@@ -4541,6 +4556,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, verwijderd
 {} modules	{} modules
 {} modules, {} kWp	{} modules, {} kWp
+{} more: search for a code or a name	Nog {}: zoek op een code of een naam
 {} moved	{} verplaatst
 {} names were taken there and were given new ones.	{} namen waren daar al in gebruik en kregen nieuwe.
 {} new texts in the dictionary	{} nieuwe teksten in het woordenboek

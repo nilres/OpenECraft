@@ -45,6 +45,7 @@ Add to favorites	Zu Favoriten hinzufügen	Ajouter aux favoris	Añadir a favorito
 Address	Adresse	Adresse	Dirección
 Administrator	Administrator	Administrateur	Administrador
 Advanced	Erweitert	Avancé	Avanzado
+All connections of the filter	Alle Verbindungen des Filters	Toutes les liaisons du filtre	Todas las conexiones del filtro
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Alle Wörter müssen vorkommen; AND, OR und NOT in Großbuchstaben, Texte in Anführungszeichen, * und ? als Platzhalter	Tous les mots doivent être trouvés ; AND, OR et NOT en majuscules, textes entre guillemets, * et ? comme jokers	Deben encontrarse todas las palabras; AND, OR y NOT en mayúsculas, textos entre comillas, * y ? como comodines
 Aluminium	Aluminium	Aluminium	Aluminio
 Ambient temperature	Umgebungstemperatur	Température ambiante	Temperatura ambiente
@@ -145,12 +146,15 @@ Check settings	Prüfeinstellungen	Réglages de vérification	Ajustes de comproba
 Check {} failed: {}	Prüfung {} fehlgeschlagen: {}	La vérification {} a échoué : {}	La comprobación {} ha fallado: {}
 Checking the project	Projekt wird geprüft	Vérification du projet	Comprobando el proyecto
 Checks	Prüfungen	Vérifications	Comprobaciones
+Choose class…	Klasse wählen…	Choisir la classe…	Elegir clase…
 Circuit	Stromkreis	Circuit	Circuito
 Circuit breaker	Sicherungsautomat	Disjoncteur	Interruptor automático
 Circuits	Stromkreise	Circuits	Circuitos
 Class	Klasse	Classe	Clase
+Class name	Klassenname	Nom de la classe	Nombre de la clase
 Classes	Klassen	Classes	Clases
 Classification	Klassifikation	Classification	Clasificación
+Classification system	Klassifikationssystem	Système de classification	Sistema de clasificación
 Clear filters	Filter zurücksetzen	Effacer les filtres	Borrar filtros
 Clearance bottom	Abstand unten	Dégagement en bas	Distancia inferior
 Clearance top	Abstand oben	Dégagement en haut	Distancia superior
@@ -160,6 +164,7 @@ Close	Schließen	Fermer	Cerrar
 Closed: nothing is routed along it	Gesperrt: Nichts wird darin verlegt	Bloqué : rien n'y est routé	Bloqueada: no se tiende nada por ella
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access verlangt eine Anmeldung: Mit Cloudflare Access anmelden verwenden	Cloudflare Access demande une connexion : utilisez Se connecter avec Cloudflare Access	Cloudflare Access pide un inicio de sesión: use Iniciar sesión con Cloudflare Access
 Code	Kurzzeichen	Code	Código
+Code of the class	Code der Klasse	Code de la classe	Código de la clase
 Coding: {}	Kodierung: {}	Codage : {}	Codificación: {}
 Coil voltage	Spulenspannung	Tension de bobine	Tensión de bobina
 Collision class	Kollisionsklasse	Classe de collision	Clase de colisión
@@ -183,6 +188,7 @@ Connect	Verbinden	Connecter	Conectar
 Connected devices	Angeschlossene Betriebsmittel	Appareils raccordés	Dispositivos conectados
 Connected to	Verbunden mit	Relié à	Conectado a
 Connecting…	Verbinde …	Connexion…	Conectando…
+Connection	Verbindung	Liaison	Conexión
 Connection class	Verbindungsklasse	Classe de liaison	Clase de conexión
 Connection class {} already exists	Verbindungsklasse {} existiert bereits	La classe de liaison {} existe déjà	La clase de conexión {} ya existe
 Connection definition point	Verbindungsdefinitionspunkt	Point de définition de liaison	Punto de definición de conexión
@@ -334,6 +340,9 @@ Equipotential bonding	Potentialausgleich	Liaison équipotentielle	Conexión equi
 Error	Fehler	Erreur	Error
 Errors	Fehler	Erreurs	Errores
 Escape route	Rettungsweg	Chemin d'évacuation	Ruta de evacuación
+Every page	Jede Seite	Chaque page	Cada página
+Every potential	Jedes Potenzial	Chaque potentiel	Cada potencial
+Every wire	Jede Leitung	Chaque fil	Cada hilo
 Exclude from bill of materials	Von der Stückliste ausschließen	Exclure de la nomenclature	Excluir de la lista de materiales
 Export	Export	Export	Exportación
 Export as CSV…	Als CSV exportieren…	Exporter en CSV…	Exportar como CSV…
@@ -419,6 +428,8 @@ Grid operator	Netzbetreiber	Gestionnaire de réseau	Distribuidora
 Group	Gruppe	Groupe	Grupo
 Group by	Gruppieren nach	Grouper par	Agrupar por
 Group the pages by structure	Seiten nach Struktur gruppieren	Grouper les pages par structure	Agrupar las páginas por estructura
+Grouping	Gruppierung	Groupement	Agrupación
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Gruppierung der Verbindung (leer = keine): Eine Gruppe der Leitungsnummerierung kann alle Verbindungen mit einem Wert nehmen	Groupement de la liaison (vide = aucun) : un groupe de la numérotation des fils peut prendre toutes les liaisons d'une même valeur	Agrupación de la conexión (vacío = ninguna): un grupo de la numeración de hilos puede tomar todas las conexiones con un valor
 Groups	Gruppen	Groupes	Grupos
 Harness	Kabelbaum	Faisceau	Mazo
 Harness data	Kabelbaumdaten	Données de faisceau	Datos de mazos
@@ -450,6 +461,7 @@ Images (PNG, JPEG)	Bilder (PNG, JPEG)	Images (PNG, JPEG)	Imágenes (PNG, JPEG)
 Import	Import	Import	Importación
 Import scheme	Importschema	Schéma d'importation	Esquema de importación
 Import schemes	Importschemata	Schémas d'importation	Esquemas de importación
+Import schemes of parts	Importschemata für Artikel	Schémas d'importation d'articles	Esquemas de importación de artículos
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importiert eine SPS-Hardwarekonfiguration aus AutomationML (z. B. aus dem TIA Portal exportiert): Stationen, Baugruppen, Adressen, Subnetze, Portverbindungen und Variablenkommentare	Importe une configuration matérielle automate depuis AutomationML (p. ex. exportée de TIA Portal) : stations, modules, adresses, sous-réseaux, liaisons de ports et commentaires de variables	Importa una configuración de hardware PLC desde AutomationML (p. ej. exportada de TIA Portal): estaciones, módulos, direcciones, subredes, conexiones de puertos y comentarios de variables
 Inch	Zoll	Pouce	Pulgada
 Incomplete	Unvollständig	Incomplet	Incompleto
@@ -755,6 +767,7 @@ Not a title block file: {}	Keine Schriftfelddatei: {}	Ce n'est pas un fichier de
 Not a valid design specification: {}	Keine gültige Entwurfsspezifikation: {}	Spécification de conception non valide : {}	No es una especificación de diseño válida: {}
 Not a valid part: {}	Kein gültiger Artikel: {}	Article non valide : {}	No es un artículo válido: {}
 Not a valid rule set file: {}	Keine gültige Regelwerksdatei: {}	Fichier de règles non valide : {}	Archivo de reglas no válido: {}
+Not a voltage in V: {}	Keine Spannung in V: {}	Pas une tension en V : {}	No es una tensión en V: {}
 Not applicable	Entfällt	Sans objet	No aplicable
 Not imported	Nicht importiert	Non importé	No importado
 Not in the file	Nicht in der Datei	Absent du fichier	No está en el archivo
@@ -836,6 +849,7 @@ PLC address {} used {} times on card {}	SPS-Adresse {} {}-mal an Karte {} verwen
 PLC card	SPS-Karte	Carte API	Tarjeta PLC
 PLC cards	SPS-Karten	Cartes API	Tarjetas PLC
 PLC channels	SPS-Kanäle	Canaux API	Canales PLC
+PLC connection points	SPS-Anschlüsse	Points de raccordement d'automate	Puntos de conexión de PLC
 PV array	PV-Anlage	Champ photovoltaïque	Campo fotovoltaico
 PVC (70 °C)	PVC (70 °C)	PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Verpackungseinheit	Quantité par conditionnement	Cantidad por embalaje
@@ -991,6 +1005,7 @@ Rated current	Bemessungsstrom	Courant assigné	Corriente nominal
 Rated diversity factor	Bemessungsbelastungsfaktor	Facteur de diversité assigné	Factor de simultaneidad nominal
 Rated power	Bemessungsleistung	Puissance assignée	Potencia nominal
 Rated voltage	Bemessungsspannung	Tension assignée	Tensión nominal
+Rated voltage of the cable where it is not that of its part, e.g. 300/500 V; empty: that of the part	Bemessungsspannung des Kabels, wo sie nicht die seines Artikels ist, z. B. 300/500 V; leer: die des Artikels	Tension assignée du câble si elle n'est pas celle de son article, p. ex. 300/500 V ; vide : celle de l'article	Tensión nominal del cable si no es la de su artículo, p. ej. 300/500 V; vacío: la del artículo
 Read only	Nur lesen	Lecture seule	Solo lectura
 Rear	Hinten	Arrière	Atrás
 Rear wall	Rückwand	Paroi arrière	Pared trasera
@@ -1185,6 +1200,7 @@ Successor	Nachfolger	Successeur	Sucesor
 Summary	Zusammenfassung	Résumé	Resumen
 Supplementary field	Zusatzfeld	Champ supplémentaire	Campo adicional
 Supplier	Lieferant	Fournisseur	Proveedor
+Suppliers	Lieferanten	Fournisseurs	Proveedores
 Supply	Versorgung	Approvisionnement	Suministro
 Supply system	Netz	Réseau d'alimentation	Red de alimentación
 Surge arrester	Überspannungsableiter	Parafoudre	Descargador de sobretensiones
@@ -1226,9 +1242,11 @@ The PE terminals contact the mounting rail: connected with each other and with t
 The PLC plugin is switched off	Das SPS-Plugin ist ausgeschaltet	Le plugin API est désactivé	El plugin de PLC está desactivado
 The branch has no commit yet: commit first, then push	Der Zweig hat noch keinen Commit: Committen Sie zuerst, dann machen Sie den Push	La branche n'a pas encore de commit : faites d'abord un commit, puis le push	La rama aún no tiene commits: haga primero un commit y después el push
 The branch has no upstream branch yet: push it first	Der Zweig hat noch keinen Upstream-Branch: Machen Sie zuerst einen Push	La branche n'a pas encore de branche amont : faites d'abord un push	La rama aún no tiene rama upstream: haga primero un push
+The catalog cannot be read: {}	Der Katalog kann nicht gelesen werden: {}	Le catalogue ne peut pas être lu : {}	No se puede leer el catálogo: {}
 The change could not be made an undo step and was not made	Die Änderung konnte nicht als Schritt zum Rückgängigmachen aufgezeichnet werden und wurde nicht ausgeführt	La modification n'a pas pu devenir une étape d'annulation et n'a pas été faite	El cambio no pudo convertirse en un paso para deshacer y no se hizo
 The change gives objects ids that repeat	Die Änderung gibt Objekten Kennungen, die sich wiederholen	La modification donne aux objets des identifiants qui se répètent	El cambio da a los objetos identificadores que se repiten
 The changes are listed as files only: {}	Die Änderungen sind nur als Dateien aufgelistet: {}	Les modifications ne sont listées que comme fichiers : {}	Los cambios se listan solo como archivos: {}
+The classes cannot be read: {}	Die Klassen können nicht gelesen werden: {}	Les classes ne peuvent pas être lues : {}	No se pueden leer las clases: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Die Befehle in ihrer Reihenfolge: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Les commandes dans leur ordre : [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Los comandos en su orden: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The conductor passes through	Der Leiter läuft durch	Le conducteur passe à travers	El conductor pasa a través
 The copies get the next number after the highest one of their structure or section	Die Kopien erhalten die nächste Nummer nach der höchsten ihrer Struktur oder ihres Abschnitts	Les copies reçoivent le numéro suivant le plus élevé de leur structure ou de leur section	Las copias reciben el número siguiente al más alto de su estructura o sección
@@ -1266,6 +1284,7 @@ The project has no circuits fed from the mains	Das Projekt hat keine aus dem Net
 The project has no collected file {}	Das Projekt hat keine gesammelte Datei {}	Le projet n'a pas de fichier collecté {}	El proyecto no tiene ningún archivo recopilado {}
 The project has no finding {} now: check it again	Das Projekt hat jetzt keine Meldung {}: Prüfen Sie es erneut	Le projet n'a pas de message {} maintenant : vérifiez-le de nouveau	El proyecto no tiene ahora ningún mensaje {}: compruébelo de nuevo
 The project has no numbering scheme {}	Das Projekt hat kein Nummerierungsschema {}	Le projet n'a pas de schéma de numérotation {}	El proyecto no tiene ningún esquema de numeración {}
+The project has no parts import scheme {}	Das Projekt hat kein Importschema für Artikel {}	Le projet n'a pas de schéma d'importation d'articles {}	El proyecto no tiene ningún esquema de importación de artículos {}
 The project holds no number that keeps it from being saved or opened	Das Projekt enthält keine Zahl, die das Speichern oder Öffnen verhindert	Le projet ne contient aucun nombre qui empêche de l'enregistrer ou de l'ouvrir	El proyecto no contiene ningún número que impida guardarlo o abrirlo
 The project is in no commit yet	Das Projekt ist noch in keinem Commit	Le projet n'est encore dans aucun commit	El proyecto aún no está en ningún commit
 The project is not a project folder or split project	Das Projekt ist weder ein Projektordner noch ein geteiltes Projekt	Le projet n'est ni un dossier de projet ni un projet fractionné	El proyecto no es una carpeta de proyecto ni un proyecto dividido
@@ -1286,6 +1305,7 @@ The source language changed meanwhile	Die Quellsprache wurde inzwischen geänder
 The symbol is placed in the project	Das Symbol wird im Projekt verwendet	Le symbole est utilisé dans le projet	El símbolo se usa en el proyecto
 The targets of the net are drawn: its connection symbols say how it is wired	Die Ziele des Netzes sind gezeichnet: Seine Verbindungssymbole sagen, wie es verdrahtet ist	Les cibles du réseau sont dessinées : ses symboles de liaison disent comment il est câblé	Los destinos de la red están dibujados: sus símbolos de conexión dicen cómo se cablea
 The template has no parameter {}	Die Vorlage hat keinen Parameter {}	Le modèle n'a pas de paramètre {}	La plantilla no tiene ningún parámetro {}
+The text is no BMEcat catalog	Der Text ist kein BMEcat-Katalog	Le texte n'est pas un catalogue BMEcat	El texto no es un catálogo BMEcat
 The two sides have no common commit in this repository: fetch the whole history if it is shallow (git fetch --unshallow)	Die beiden Seiten haben in diesem Repository keinen gemeinsamen Commit: Holen Sie den ganzen Verlauf, falls es flach ist (git fetch --unshallow)	Les deux côtés n'ont aucun commit commun dans ce dépôt : récupérez tout l'historique s'il est superficiel (git fetch --unshallow)	Los dos lados no tienen ningún commit común en este repositorio: obtenga todo el historial si es superficial (git fetch --unshallow)
 The upstream branch {} is gone	Der Upstream-Branch {} ist nicht mehr da	La branche amont {} n'existe plus	La rama upstream {} ya no existe
 The values of the operation journal could not be taken: {}	Die Werte des Operationsjournals konnten nicht übernommen werden: {}	Les valeurs du journal des transactions n'ont pas pu être reprises : {}	No se pudieron tomar los valores del diario de operaciones: {}
@@ -1411,6 +1431,7 @@ When a symbol is placed	Beim Platzieren eines Symbols	Au placement d'un symbole	
 When devices the project has already are pasted	Wenn Betriebsmittel, die das Projekt schon hat, eingefügt werden	Quand des appareils que le projet a déjà sont collés	Cuando se pegan dispositivos que el proyecto ya tiene
 When the variant is the one to take: an expression of the format language read at the device (e.g. device.location = \"A1\"); empty: only when it is chosen itself	Wann die Variante zu nehmen ist: ein Ausdruck der Formatsprache, am Gerät gelesen (z. B. device.location = \"A1\"); leer: nur wenn sie selbst gewählt wird	Quand la variante est celle à prendre : une expression du langage de format lue sur l'appareil (p. ex. device.location = \"A1\") ; vide : seulement si elle est choisie elle-même	Cuándo se toma la variante: una expresión del lenguaje de formato leída en el dispositivo (p. ej. device.location = \"A1\"); vacía: solo cuando se elige ella misma
 White	Weiß	Blanc	Blanco
+Whole project	Ganzes Projekt	Projet entier	Todo el proyecto
 Why the message is accepted	Warum die Meldung akzeptiert ist	Pourquoi le message est accepté	Por qué se acepta el mensaje
 Width	Breite	Largeur	Ancho
 Width and height must be greater than 0	Breite und Höhe müssen größer als 0 sein	La largeur et la hauteur doivent être supérieures à 0	El ancho y la altura deben ser mayores que 0
@@ -1485,6 +1506,7 @@ yes	ja	oui	sí
 {} and {} more	{} und {} weitere	{} et {} autres	{} y {} más
 {} cannot be changed for a function definition	{} kann nicht für eine Funktionsdefinition geändert werden	{} ne peut pas être modifié pour une définition de fonction	{} no se puede cambiar para una definición de función
 {} cannot be operated by hand	{} lässt sich nicht von Hand betätigen	{} ne peut pas être actionné à la main	{} no se puede accionar a mano
+{} cannot be read: {}	{} kann nicht gelesen werden: {}	{} ne peut pas être lu : {}	No se puede leer {}: {}
 {} changes of the operation journal were not in the files yet: they were replayed	{} Änderungen des Operationsjournals waren noch nicht in den Dateien: sie wurden erneut angewendet	{} modifications du journal des transactions n'étaient pas encore dans les fichiers : elles ont été rejouées	{} cambios del diario de operaciones aún no estaban en los archivos: se volvieron a aplicar
 {} circuits	{} Stromkreise	{} circuits	{} circuitos
 {} does not stand on the floor: choose a part marked for floor mounting	{} steht nicht auf dem Boden: einen für Bodenmontage gekennzeichneten Artikel wählen	{} ne se pose pas au sol : choisissez un article marqué pour le montage au sol	{} no se apoya en el suelo: elija un artículo marcado para montaje en suelo

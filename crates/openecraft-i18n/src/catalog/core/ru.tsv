@@ -40,6 +40,7 @@ A device or a cable has a tag with a question mark, or a device has no tag: it w
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Устройство или принадлежность прикручены к листу, но в изделии не указаны крепежные отверстия, или устройство стоит в двери, а в изделии не указан вырез. Тогда схема сверления и программы станков предполагают два отверстия в противоположных углах или вырез по контуру (Ø 22.5 мм для устройств управления и сигнализации), что может не подойти. Исправление: введите крепежные отверстия или вырез изделия по чертежу производителя либо выключите для элемента параметр Обработка и сделайте их вручную.
 A device tag must not be empty	Обозначение устройства не может быть пустым
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Ткань пропускает от 0 до 1 света, а её отверстия составляют не больше этой доли
+A feature cannot go to the property {}	Признак нельзя записать в свойство {}
 A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Функция перенимает обозначение у соседа в направлении поиска, но там никого нет, или у соседа теперь другое обозначение. Функция сохраняет прежнее обозначение. Решение: переместите её к её устройству, переймите обозначение в её свойствах или введите обозначение, чтобы оно стало собственным.
 A harness goes with the source harness, an enclosure with the source panel	Жгут указывается с источником harness, корпус с источником panel
 A harness or a cable accessory shows a tag other than the name of its device	Жгут или принадлежность кабеля показывает обозначение, отличное от имени своего устройства
@@ -937,6 +938,7 @@ Greenline	Зелёная правка
 Grid and system protection relay (voltage and frequency)	Реле защиты сети и установки (напряжение и частота)
 Ground floor	Первый этаж
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Заземлённые проводники должны быть белыми или серыми (NFPA 79, 13.2.3)
+Group {}	Группа {}
 HMI	HMI
 HTML document for printing	Документ HTML для печати
 Half landing (two flights)	С промежуточной площадкой (два марша)
@@ -2091,6 +2093,8 @@ Rule check {}	Проверка правила {}
 Rule checks	Проверки правил
 Rule set verification	Проверка по наборам правил
 Rule sets	Наборы правил
+Rule {} of the features needs a feature and a property	Правилу {} признаков нужны признак и свойство
+Rule {} of the product groups needs a class and a product group	Правилу {} групп продуктов нужны класс и группа продуктов
 Rule {}: no macro {}	Правило {}: нет макроса {}
 Rule {}: the macro {} does not hold a whole page	Правило {}: макрос {} не содержит весь лист
 Rule {}: {}	Правило {}: {}
@@ -2349,7 +2353,6 @@ Supplementary field of the page's document kind (structure management)	Допо�
 Supplementary field of the page's function (structure management)	Дополнительное поле функционального назначения листа (управление структурой)
 Supplementary field of the page's location (structure management)	Дополнительное поле места установки листа (управление структурой)
 Supplementary fields	Дополнительные поля
-Suppliers	Поставщики
 Supply and metering	Электроснабжение и учёт
 Supply network	Тип сети
 Supply voltage	Напряжение питания
@@ -2599,7 +2602,9 @@ The part is {} terminals, the area has {}	Число клемм в издели�
 The part numbers {} differ only in case	Номера изделий {} различаются только регистром
 The part {} belongs in {}	Изделие {} должно быть в {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Изделия дают обозначение {} более одного раза, или его уже имеет клемма, которая не нумеруется; отметьте строки, которые нужно нумеровать
+The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема импорта изделий {} взята из стандарта {}: чтобы изменить собственную схему проекта, удалите её из стандарта или уберите стандарт из списка
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Пароль PDF содержит до 127 букв, цифр и знаков английской клавиатуры
+The pattern has an unknown placeholder {}	В шаблоне неизвестный заполнитель {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	На схеме экран показан на других концах, чем указано для кабеля; список соединений следует схеме. Решение: разместите символ экрана кабеля на каждом конце, где экран подключён, или измените концы экрана кабеля.
 The plot boundary crosses itself	Граница участка пересекает сама себя
 The plot boundary encloses no area	Граница участка не охватывает площади
@@ -2623,6 +2628,7 @@ The project has no copper bars	В проекте нет медных шин
 The project has no device of this tag	В проекте нет устройства с этим обозначением
 The project has no linked files collected in it	В проекте нет собранных связанных файлов
 The project has no panel layout	В проекте нет компоновки шкафа
+The project has no project ID yet, which a group by device needs: save it as a new project first	У проекта ещё нет идентификатора, который нужен группе по устройству: сначала сохраните его как новый проект
 The project has no report blocks	В проекте нет блоков отчётов
 The project has several copper bars: name one	В проекте несколько медных шин: укажите одну
 The project has several enclosures: name one	В проекте несколько корпусов: укажите один
@@ -2660,6 +2666,7 @@ The row has no quantity	В строке нет количества
 The row is for the part {}, the project has {} there	Строка относится к изделию {}, а в проекте там {}
 The rows of the part have different position numbers: {}	В строках изделия указаны разные номера позиций: {}
 The scale must be greater than 0	Масштаб должен быть больше 0
+The scheme has too many rules or a text that is too long	В схеме слишком много правил или слишком длинный текст
 The scheme {} holds no settings of wires or devices, only a filter	Схема {} не содержит настроек проводов или устройств, только фильтр
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Раздел [mill_lift] должен поднять инструмент в строке перед {x} и {y} и опустить его в строке после них
 The section [{}] needs the placeholders {}	Разделу [{}] нужны подстановки {}
@@ -3323,6 +3330,8 @@ yellow	жёлтый
 {}: \"{}\" is not one of {}	{}: «{}» не входит в {}
 {}: a TT system needs a residual current device	{}: для системы TT требуется устройство защитного отключения
 {}: a cable has 1 to {} cores	{}: в кабеле от 1 до {} жил
+{}: a group by device needs a device	{}: группе по устройству нужно устройство
+{}: a group by grouping needs its value	{}: группе по группировке нужно её значение
 {}: a layer name has at most {} characters	{}: имя слоя содержит не более {} знаков
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: имя слоя содержит только буквы от A до Z, цифры и знаки _ - $ .
 {}: a new row cannot make a page of the type {}	{}: новая строка не может создать страницу типа {}

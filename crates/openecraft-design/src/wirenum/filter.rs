@@ -54,7 +54,7 @@ impl<'a> Chosen<'a> {
         &self.prj.pages[p.page].symbols[p.sym]
     }
 
-    fn symbols<'n>(&'n self, unit: &'n Net) -> impl Iterator<Item = &'a SymbolInst> + 'n {
+    pub(super) fn symbols<'n>(&'n self, unit: &'n Net) -> impl Iterator<Item = &'a SymbolInst> + 'n {
         unit.pins.iter().map(move |p| self.symbol(p))
     }
 

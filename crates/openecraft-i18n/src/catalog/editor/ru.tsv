@@ -10,6 +10,7 @@
 (included)	(входит в состав)
 (no cable highlighted)	(кабель не выделен)
 (no category)	(без категории)
+(not in this project)	(нет в этом проекте)
 (project default)	(по умолчанию для проекта)
 (repairable)	(исправимо)
 (set, type to replace)	(задан, введите для замены)
@@ -64,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = пока нет на схеме
 A ? is the place of a number not given yet	Знак ? стоит на месте ещё не присвоенного номера
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Каталог BMEcat, который содержит свою систему классификации, или список CSV со столбцами code, name и parent или level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Чертёж DXF или DWG как графика на открытой странице, в выбранном масштабе
 A DXF or DWG drawing becomes a macro	Чертёж DXF или DWG становится макросом
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Файл DXF или DWG другой специальности под чертежом: связан со своим файлом, хранится как встроенная копия, размещается по своему началу координат
@@ -341,6 +343,7 @@ Aspects of the pages	Аспекты листов
 Aspects, identifiers and work areas as a file for other projects	Аспекты, идентификаторы и рабочие области в виде файла для других проектов
 Assembly {}	Сборка {}
 Assembly: {}	Сборка: {}
+Assign	Назначить
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Назначение соединений: выберите на схеме провода между двумя устройствами › Назначить жгуту.
 Assign crossed wires	Назначить пересекаемые провода
 Assign numbers	Присвоить номера
@@ -567,7 +570,10 @@ Circle	Окружность
 Circuits of a generic manifold	Контуры типового распределителя
 Circuits of the schematic	Цепи схемы
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Класс молниезащиты: расстояние между токоотводами, ячейка плоских крыш и защитный угол
+Class of the parts	Класс изделий
 Class {}	Класс {}
+Class {} assigned to {} parts	Класс {} назначен изделиям: {}
+Classes (CSV, BMEcat)	Классы (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor и другие агенты могут работать с проектом, открытым в редакторе, через Model Context Protocol. Доступ есть только у программ на этом компьютере, у которых есть маркер.
 Clear	Очистить
 Clear the search	Очистить поиск
@@ -1112,6 +1118,7 @@ Each click into the page places the next one; Esc ends it	Каждый щелч�
 Each device tag of the column links to its device on a report page	Каждое обозначение устройства в столбце ведёт к его устройству на странице отчёта
 Each example builds on the one before and shows more of the features.	Каждый пример основан на предыдущем и показывает больше функций.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Каждая свободная жила получает новую резервную клемму на обеих колодках кабеля, размещаемую позже
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Каждая группа нумерует свои соединения по-своему, настройки здесь нумеруют остальные. Чтобы изменить группы, сохраните схему, отредактируйте её и примените снова
 Each point-to-point connection can belong to a harness	Каждое соединение «точка – точка» может входить в жгут
 Each request can still be taken back with one undo or Restore	Каждый запрос по-прежнему можно отменить одной отменой или кнопкой «Восстановить»
 Earlier in the order of the pages	Раньше в порядке листов
@@ -1402,6 +1409,7 @@ German zones (DIN 18015-3)	Немецкие зоны (DIN 18015-3)
 Getting started	Начало работы
 Give new ID	Присвоить новый ID
 Give these pages the next free numbers	Дать этим страницам следующие свободные номера
+Gives all imported parts a class and, by the import scheme, its product group	Даёт всем импортированным изделиям класс и по схеме импорта их группу продуктов
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Присваивает устройствам, буквы которых не соответствуют, код их класса (всем их функциям); занятое обозначение получает следующий номер
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Присваивает папке проекта новый ID проекта, например папке, скопированной вручную, которая должна стать отдельным проектом
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Задаёт окнам выбранного помещения типовые жалюзи, опускает или поднимает их жалюзи или убирает их; дневной свет в момент времени рассчитывается с ними
@@ -1432,7 +1440,9 @@ Group as assembly	Сгруппировать как сборку
 Group column	Столбец группировки
 Group in the symbol list, e.g. your company	Группа в списке символов, например ваша организация
 Group the devices by their type (%, the type number of their part)	Группировать устройства по типу (%, номер типа их изделия)
+Groups by a device that is not in this project, which number nothing: {}	Группы по устройству, которого нет в этом проекте, ничего не нумеруют: {}
 Groups shown	Показанные группы
+Groups, in this order: {}	Группы в этом порядке: {}
 Guides (not imported)	Направляющие (не импортируются)
 HEATER=yes	НАГРЕВАТЕЛЬ=да
 Half down	Наполовину вниз
@@ -2126,6 +2136,7 @@ No changes since revision {}.	Нет изменений с ревизии {}.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Здесь нет соединений без кабеля. Для соединений между местами установки нужно место (+) в обозначениях обоих устройств.
 No data of other systems imported yet.	Данные других систем ещё не импортированы.
 No designation changes.	Ни одно обозначение не меняется.
+No device	Нет устройства
 No device has its main function in the box.	Ни у одного устройства главная функция не находится в рамке.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Ни у одного устройства пока нет монтажных данных: назначьте устройствам изделия с размерами (Свойства › Изделия).
 No differences to {}.	Нет различий с {}.
@@ -2340,6 +2351,7 @@ Open arrow	Открытая стрелка
 Open as copy	Открыть как копию
 Open as project	Открыть как проект
 Open cable ducts	Открыть кабельные каналы
+Open classes…	Открыть классы…
 Open demo project	Открыть демонстрационный проект
 Open door	Открыть дверь
 Open in a new page tab	Открыть в новой вкладке листа
@@ -2759,7 +2771,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Рейки, кана�
 Raised	Подняты
 Rated current of the supply	Номинальный ток питания
 Read a file of the other system (CSV or JSON) and review the changes	Прочитать файл другой системы (CSV или JSON) и проверить изменения
+Read with the import scheme {}	Прочитано со схемой импорта {}
 Readdress card	Переадресовать плату
+Reading the classes	Чтение классов
 Reading the folder…	Чтение папки…
 Reading the parts file	Чтение файла изделий
 Reading the project folder	Чтение папки проекта
@@ -3754,6 +3768,7 @@ The point's coordinates in the coordinate reference system	Координаты 
 The post; its accessories are the table beams, rails and clamps	Стойка; её принадлежности — балки стола, рейки и зажимы
 The pre-planning plugin is switched off	Плагин предварительного планирования отключён
 The profile is not there any more	Профиля больше нет
+The program brings no classes: open a file with those of your classification system.	В программе нет классов: откройте файл с классами вашей системы классификации.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Программа, в которой открыт проект, ещё не допустила этот компьютер: ваши изменения есть только в этом окне и не отправлены. Не закрывайте его, пока этот компьютер не будет допущен, или сохраните изменения в другом месте командой Сохранить как.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Программа, которую ПЛК выполняет в симуляции (структурированный текст), и его входы, выходы и переменные для наблюдения и задания вручную
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Проект больше не может храниться в файловой системе браузера; теперь он хранится в базе данных браузера.
@@ -3899,6 +3914,7 @@ This editor has the project open: close it, then try again	Проект откр
 This end is connected; with the other end the wire is wired	Этот конец подключён; вместе с другим концом провод смонтирован
 This format is saved when the property is saved in the property database.	Этот формат сохраняется, когда свойство сохраняется в базе данных свойств.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Этот графический драйвер рисует окно без системного заголовка со смещением относительно указателя мыши: OpenECraft оставляет заголовок
+This group numbers nothing: choose its device in this project	Эта группа ничего не нумерует: выберите её устройство в этом проекте
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Эта установка обновляется менеджером пакетов или вручную: OpenECraft только сообщает о новой версии.
 This page	Этот лист
 This page contains schematic content which is not evaluated on non-schematic pages.	Этот лист содержит элементы схемы, которые не обрабатываются на листах, не являющихся схемами.
@@ -4132,7 +4148,6 @@ Whole building	Всё здание
 Whole line-up	Весь ряд
 Whole page	Весь лист
 Whole page: {}	Весь лист: {}
-Whole project	Весь проект
 Whole words	Слова целиком
 Width / going	Ширина / проступь
 Width / height (mm)	Ширина / высота (мм)
@@ -4536,6 +4551,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} мм, удалено
 {} modules	{} модулей
 {} modules, {} kWp	{} модулей, {} кВт пик
+{} more: search for a code or a name	Ещё {}: ищите по коду или имени
 {} moved	{} перемещено
 {} names were taken there and were given new ones.	Имена ({}) там уже были заняты и получили новые.
 {} new texts in the dictionary	Новых текстов в словаре: {}

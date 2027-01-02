@@ -40,6 +40,7 @@ A device or a cable has a tag with a question mark, or a device has no tag: it w
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Et apparat eller tilbehør er skruet på en plade, men dets artikel angiver ingen monteringshuller, eller et apparat sidder i døren, og dets artikel angiver ingen udskæring. Boremønsteret og maskinernes programmer antager så to huller i modsatte hjørner eller en udskæring efter dets omrids (Ø 22.5 mm for betjenings- og signalapparater), som måske ikke passer. Løsning: indtast artiklens monteringshuller eller udskæring fra producentens tegning, eller slå Bearbejdning fra for elementet, og lav dem i hånden.
 A device tag must not be empty	En komponentbetegnelse må ikke være tom
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Et stof lader 0 til 1 af lyset passere, og dets åbninger udgør højst så meget
+A feature cannot go to the property {}	Et kendetegn kan ikke gå til egenskaben {}
 A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	En funktion overtager sit mærke fra naboen i søgeretningen, men der ligger ingen, eller naboen har nu et andet mærke. Funktionen beholder det mærke, den havde. Løsning: flyt den hen ved siden af sin enhed, overtag mærket i dens egenskaber, eller indtast mærket, så det er dens eget.
 A harness goes with the source harness, an enclosure with the source panel	Et ledningsnet hører til kilden harness, en kapsling til kilden panel
 A harness or a cable accessory shows a tag other than the name of its device	Et ledningsnet eller et kabeltilbehør viser en anden betegnelse end navnet på sin enhed
@@ -940,6 +941,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Net- og anlægsbeskyttelsesrelæ (spænding og frekvens)
 Ground floor	Stueetage
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Jordede ledere skal være hvide eller grå (NFPA 79, 13.2.3)
+Group {}	Gruppe {}
 HMI	HMI
 HTML document for printing	HTML-dokument til udskrivning
 Half landing (two flights)	Med halvrepos (to løb)
@@ -2097,6 +2099,8 @@ Rule check {}	Regelkontrol {}
 Rule checks	Regelkontroller
 Rule set verification	Verifikation af regelsæt
 Rule sets	Regelsæt
+Rule {} of the features needs a feature and a property	Regel {} for kendetegn kræver et kendetegn og en egenskab
+Rule {} of the product groups needs a class and a product group	Regel {} for produktgrupper kræver en klasse og en produktgruppe
 Rule {}: no macro {}	Regel {}: ingen makro {}
 Rule {}: the macro {} does not hold a whole page	Regel {}: makroen {} indeholder ikke en hel side
 Rule {}: {}	Regel {}: {}
@@ -2355,7 +2359,6 @@ Supplementary field of the page's document kind (structure management)	Ekstra fe
 Supplementary field of the page's function (structure management)	Ekstra felt for sidens funktion (strukturstyring)
 Supplementary field of the page's location (structure management)	Ekstra felt for sidens placering (strukturstyring)
 Supplementary fields	Ekstra felter
-Suppliers	Leverandører
 Supply and metering	Forsyning og måling
 Supply network	Netsystem
 Supply voltage	Forsyningsspænding
@@ -2606,7 +2609,9 @@ The part is {} terminals, the area has {}	Artiklen er {} klemmer, området har {
 The part numbers {} differ only in case	Artikelnumrene {} adskiller sig kun ved store og små bogstaver
 The part {} belongs in {}	Artiklen {} hører til i {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artiklerne giver betegnelsen {} mere end én gang, eller en, der ikke nummereres, har den allerede; markér de rækker, der skal nummereres
+The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Importskemaet for artikler {} kommer fra standarden {}: fjern det fra standarden, eller tag standarden ud af listen for at ændre projektets eget
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Adgangskoden til en PDF har op til 127 bogstaver, cifre og tegn fra det engelske tastatur
+The pattern has an unknown placeholder {}	Mønstret har en ukendt pladsholder {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Diagrammet tegner skærmen ved andre ender, end kablet angiver; forbindelseslisten følger diagrammet. Løsning: placer et kabelskærmsymbol ved hver ende, hvor skærmen er tilsluttet, eller ret enderne for kablets skærm.
 The plot boundary crosses itself	Grundgrænsen krydser sig selv
 The plot boundary encloses no area	Grundgrænsen omslutter intet areal
@@ -2630,6 +2635,7 @@ The project has no copper bars	Projektet har ingen kobberskinner
 The project has no device of this tag	Projektet har ingen enhed med denne betegnelse
 The project has no linked files collected in it	Projektet har ingen indsamlede linkede filer
 The project has no panel layout	Projektet har intet tavlelayout
+The project has no project ID yet, which a group by device needs: save it as a new project first	Projektet har endnu intet projekt-ID, som en gruppe efter enhed behøver: gem det først som et nyt projekt
 The project has no report blocks	Projektet har ingen rapportblokke
 The project has several copper bars: name one	Projektet har flere kobberskinner: angiv en
 The project has several enclosures: name one	Projektet har flere kapslinger: angiv en
@@ -2667,6 +2673,7 @@ The row has no quantity	Rækken har intet antal
 The row is for the part {}, the project has {} there	Rækken gælder artiklen {}, projektet har {} der
 The rows of the part have different position numbers: {}	Artiklens rækker har forskellige positionsnumre: {}
 The scale must be greater than 0	Målestokken skal være større end 0
+The scheme has too many rules or a text that is too long	Skemaet har for mange regler eller en for lang tekst
 The scheme {} holds no settings of wires or devices, only a filter	Skemaet {} indeholder ingen indstillinger for ledninger eller enheder, kun et filter
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sektionen [mill_lift] skal løfte værktøjet på en linje før {x} og {y} og sænke det på en linje efter dem
 The section [{}] needs the placeholders {}	Sektionen [{}] skal have pladsholderne {}
@@ -3333,6 +3340,8 @@ yellow	gul
 {}: \"{}\" is not one of {}	{}: \"{}\" er ikke en af {}
 {}: a TT system needs a residual current device	{}: Et TT-system kræver en fejlstrømsafbryder
 {}: a cable has 1 to {} cores	{}: et kabel har 1 til {} ledere
+{}: a group by device needs a device	{}: en gruppe efter enhed behøver en enhed
+{}: a group by grouping needs its value	{}: en gruppe efter gruppering behøver dens værdi
 {}: a layer name has at most {} characters	{}: et lagnavn har højst {} tegn
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: et lagnavn har kun bogstaverne A til Z, cifre og tegnene _ - $ .
 {}: a new row cannot make a page of the type {}	{}: en ny række kan ikke oprette en side af typen {}
