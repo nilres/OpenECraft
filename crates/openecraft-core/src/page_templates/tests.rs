@@ -116,3 +116,29 @@ fn a_template_keeps_the_parts_of_its_devices() {
     assert_ne!(tag, "-K1");
     assert_eq!(prj.devices.get(tag).map(|d| PartRef::materials(&d.parts)), Some(PartRef::materials(&parts)));
 }
+
+#[test]
+fn a_template_keeps_the_page_type_of_the_project() {
+    use crate::model::page_types::PageType;
+    let mut prj = Project::default();
+    prj.page_types.push(PageType { key: "draft".into(), name: "Draft".into(), base: "schematic".into(), ..Default::default() });
+    prj.page_types.push(PageType { key: "sketch".into(), name: "Sketch".into(), base: "schematic".into(), graphic: true, ..Default::default() });
+    let plain = PageTemplate { name: "Plain".into(), ..Default::default() };
+    assert!(!serde_json::to_string(&plain).unwrap().contains("type_key"), "written only when set");
+    prj.pages[0].type_key = "draft".into();
+    let t = from_page(&prj, 0, "Draft page");
+    save(&mut prj, t.clone()).unwrap();
+    let at = insert(&mut prj, &t, 1);
+    assert_eq!(prj.page_type_key(&prj.pages[at]), "draft");
+    // Chosen on the template.
+    set_type(&mut prj, "Draft page", "schematic").unwrap();
+    assert_eq!(prj.page_templates[0].type_key, "");
+    assert!(set_type(&mut prj, "Draft page", "overview").unwrap_err().contains("not based"));
+    assert!(set_type(&mut prj, "Nothing", "draft").is_err());
+    prj.page_templates[0].content.symbols.push(SymbolInst { id: 1, tag: "-K1".into(), ..Default::default() });
+    assert!(set_type(&mut prj, "Draft page", "sketch").unwrap_err().contains("functions"));
+    // A project without the type: the built-in one.
+    let mut other = Project::default();
+    let at = insert(&mut other, &t, 1);
+    assert_eq!(other.pages[at].type_key, "");
+}

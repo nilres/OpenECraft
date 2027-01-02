@@ -101,9 +101,9 @@ Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<
 Angle in degrees, counter-clockwise	Кут у градусах, проти годинникової стрілки
 Another machine id (snake_case) than the one of the file, to have both	Інший ідентифікатор верстата (snake_case), ніж у файлі, щоб мати обидва
 Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Запитує редактор властивостей про об'єкт: запропоновані значення, поля його діалогу або значення вказаних полів. Нічого не змінює: значення записує set_properties
+Aspects and page_type separated by commas, e.g. page_type,function,location,document; empty: one level per page designation	Аспекти та page_type через кому, напр. page_type,function,location,document; порожньо: один рівень на позначення сторінки
 Aspects separated by commas, e.g. function,location	Аспекти через кому, напр. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Аспекти через кому, напр. function,location,document (document: вид документа & у позначенні сторінки; без нього його коди видаляються)
-Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Аспекти через кому, напр. function,location,document; порожньо: один рівень на позначення сторінки
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Призначає визначення функції розміщеному символу (позначення та схема переносяться)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Призначає виріб пристрою (із проєкту, вбудованого каталогу або сервера виробів)
 Asynchronous motors add to the short-circuit current	Асинхронні двигуни збільшують струм короткого замикання
@@ -243,7 +243,6 @@ Connects two connection points with wires routed around symbols and other wires	
 Constraints of the panel layout	Залежності компонування шафи
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Копіює елемент бібліотеки до стандарту, відмінного від General, як його зараз знаходить проєкт, або з іншого стандарту
 Copies function texts between the single-line diagram and the schematic where one side is empty	Копіює тексти функцій між однолінійною схемою та схемою там, де одна сторона порожня
-Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Копіює елементи кілька разів із фіксованою відстанню разом із даними їхніх пристроїв (вироби, кабелі, клемники, плати ПЛК); пристрої отримують нові позначення, клеми – нові номери
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Копіює елементи разом із встановленими на них елементами в x / y на грані, також іншого корпусу; пристрої пропускаються (пристрій розміщується лише один раз)
 Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	Копіює переклади із системного словника до словника проєкту для рядків, яких бракує в цільовій мові
 Copper bar cutting list	Карта розкрою мідних шин
@@ -357,7 +356,8 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Позначення пристроїв членів у порядку місць, розділені комами або пробілами
 Device {} already exists; with merge, {} joins it	Пристрій {} уже існує; з merge {} об'єднується з ним
 Device {} is not numbered: it is on a released page or not among the devices to number	Пристрій {} не нумерується: він на затвердженій сторінці або не входить до пристроїв, що нумеруються
-Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Пристрої, які вже є в проєкті: new (типово; копії є пристроями з власними позначеннями), keep (скопійовані функції приєднуються до пристрою з тим самим позначенням) або later (окремі пристрої з позначенням на зразок -K1? для renumber_devices з only_open)
+Devices the project has already when they are pasted or copied: new (tags of their own, default), keep (the functions join the device of the same tag) or later (devices of their own with -K1?, to be numbered later)	Пристрої, які вже є в проєкті, під час вставлення або копіювання: new (власні позначення, типово), keep (функції приєднуються до пристрою з тим самим позначенням) або later (окремі пристрої з -K1? для пізнішої нумерації)
+Devices the project has already, by default as device_tags has it in paste: new (the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Пристрої, які вже є в проєкті, типово відповідно до paste у device_tags: new (копії є пристроями з власними позначеннями), keep (скопійовані функції приєднуються до пристрою з тим самим позначенням) або later (окремі пристрої з позначенням на зразок -K1? для renumber_devices з only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Пристрої з виробами, що знімаються або зняті з виробництва, і їх переведення на наступників
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Пристрої, проводи, потенціали, кабелі, клемні колодки, ПЛК, шафа, гідропневматика, електричні розрахунки, структура та переклади
 Diameter in mm	Діаметр у мм
@@ -485,7 +485,7 @@ Flat roofs and freestanding: direction the modules face in degrees, counter-cloc
 Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Простежує з’єднання проводу на всіх сторінках: його мережу до наступних точок підключення, його сигнал через клеми й захисні пристрої або його потенціал також через комутаційні пристрої
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Для символу: ключ символу з комплекту, замість якого він малюється, напр. coil; обидва повинні мати однакові точки підключення
 Forgets the whole record instead: every wire is new again	Натомість забуває весь запис: кожен провід знову новий
-Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схеми клем і кабелів як креслення), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], headings [columns], subtotals, carry, align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схеми клем і кабелів як креслення), totals [columns], hide_sums, shade_rows, new_page [columns], headings [columns], subtotals, carry, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Формат імені пристрою, вираз мови форматів: letter, n (лічильник, окремо або як pad(n, width)), page, column і row, з'єднані знаком &; за замовчуванням формат позначень проєкту (device_tags), інакше letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Формат імені пристрою, вираз мови форматів: letter, n (лічильник, окремо або як pad(n, width)), page, column і row, з'єднані знаком &; наприклад, letter & pad_digits(page, 2) & \".\" & column & row дає -Q09.2B
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Формат для схеми format: {n} (лічильник), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
@@ -493,9 +493,13 @@ Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, rou
 Foundation earth electrode: how far inside the outer walls (default 100), ring: how far outside them (default 1000), mm	Фундаментний заземлювач: наскільки всередині зовнішніх стін (типово 100), кільцевий: наскільки зовні (типово 1000), мм
 Foundation earth electrode: its largest mesh, mm (default 20000)	Фундаментний заземлювач: його найбільша комірка, мм (типово 20000)
 Frame to start from when the frame is new (default: A3 landscape)	Вихідна рамка для нової рамки (за замовчуванням: A3 landscape)
+Free space above it in mm, before that of its part	Вільне місце зверху в мм, замість значення виробу
+Free space below it in mm, before that of its part	Вільне місце знизу в мм, замість значення виробу
 Free space between two devices in mm (0 by default)	Вільне місце між двома пристроями в мм (типово 0)
 Free space between two of them in mm (0 by default)	Вільне місце між двома з них в мм (типово 0)
 Free space in front of every device on the plate	Вільний простір перед кожним пристроєм на панелі
+Free space to its left in mm, before that of its part	Вільне місце ліворуч у мм, замість значення виробу
+Free space to its right in mm, before that of its part	Вільне місце праворуч у мм, замість значення виробу
 Freestanding PV arrays stand on posts (mounting ground)	Наземні фотоелектричні поля стоять на стійках (монтаж ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	Наземне поле: висота нижнього краю модулів над землею в мм (типово 800)
 Freestanding: modules on top of each other on a table (default 2)	Наземне поле: модулі один над одним на столі (типово 2)
@@ -556,7 +560,9 @@ Give x and z together	Вкажіть x і z разом
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Вкажіть x і z з номером однієї точки: точки, яку переміщують, або точки, після якої додають нову
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Дає будівлі блискавкозахист або змінює його: клас, кількість струмовідводів і виріб провідників; блискавкоприймальні провідники на гребенях і ребрах (сітка на плоских дахах), струмовідводи з контрольними з'єднаннями до заземлювачів; або видаляє його
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	Дає шафі монтажні площини, площу монтажної панелі та налаштування елементів (кріплення, схема свердління, клас колізій, закриті й пріоритетні короби), які має інша шафа і яких бракує їй; елементи не додаються, а те, що залишається зробити вручну, вказано в open
+Gives a device or accessory the width, height and depth of its part again	Повертає пристрою або приладдю ширину, висоту й глибину його виробу
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Надає сторінці тип на основі вбудованого типу її виду; графічний тип для сторінки з функціями відхиляється
+Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	Надає шаблону сторінки проєкту тип сторінки на основі вбудованого типу його виду, для сторінок, створених із нього; графічний тип для шаблону з функціями відхиляється
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Задає виробу проєкту світлорозподіл його виробника з тексту файлу EULUMDAT (.ldt) або IES (.ies) або забирає його; розрахунок освітлення використовує його для кожного світильника з цим виробом
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Задає вікну в стіні або вікну в даху – або кожному вікну приміщення – сонцезахист для денного світла в момент часу або змінює наявний: тканину з часткою світла, яку вона пропускає, і часткою, що є отворами, або ламелі з їхньою шириною, відстанню, нахилом і коефіцієнтом відбиття, і наскільки він опущений. Новий сонцезахист повністю опущений. Частина вікна, яку закриває його сонцезахист, пропускає сонце та небо лише так, як це робить сонцезахист, і розсіює в приміщення решту того, що пропускає сонцезахист; коефіцієнт денного світла розраховується без сонцезахисту
 Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one	Надає області, що починається з клеми, виріб-клему, який враховується один раз і шаблони функцій якого займають клеми області в порядку колодки, але ніколи клема наступної області; клема стає головною. get_strip виводить області з ще вільними шаблонами та клеми без шаблону
@@ -888,6 +894,7 @@ Macro of the library (default: its only macro) or of the project; one the standa
 Macro that generates its schematic	Макрос, що генерує його схему
 Main terminals (default); false: ordinary ones	Головні клеми (типово); false: звичайні
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Коефіцієнт обслуговування: частка світла, що залишається зі старішими лампами та забрудненими поверхнями, понад 0 до 1 (типово 0,8)
+Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	Створює пристрій із виробу без символу на схемі й ставить його в шафу: він має визначення функції групи виробів, а без заданого позначення — наступне вільне позначення своїх літер
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Робить функцію головною функцією її пристрою: інші його символи головної функції стають допоміжними
 Makes pages or page items content of a project option	Робить сторінки або елементи сторінок вмістом опції проєкту
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	Робить клеми колодки головними або знову звичайними. Головна клема починає область, яка сягає наступної головної клеми: апарат на рейці, що може мати власний виріб (set_area_part); звичайна клема відмовляється від виробу своєї області. У блоці головною може бути лише перша клема
@@ -1121,6 +1128,7 @@ One name per line; * stands for any characters, ? for one. Empty: all	Одна �
 One row per printed label instead of a count	Один рядок на кожну надруковану мітку замість кількості
 Only a cable duct can be closed or preferred	Закрити або зробити пріоритетним можна лише кабельний канал
 Only a cutout has a shape, a diameter, a turn and a corner radius	Форму, діаметр, поворот і радіус кута має лише виріз
+Only a device or accessory has clearances	Відстані має лише пристрій або приладдя
 Only a round cutout, a hexagon and an octagon have a diameter	Діаметр мають лише круглий виріз, шестикутник і восьмикутник
 Only a symbol can be copied under another key, that of a shipped symbol: {}	Під іншим ключем, ключем символу з комплекту, можна скопіювати лише символ: {}
 Only devices on these pages (names separated by commas)	Лише пристрої на цих сторінках (назви через кому)
@@ -1204,8 +1212,6 @@ Page of the target: full (default) or local (number within the section if both p
 Page template (list_page_templates) instead of kind	Шаблон сторінки (list_page_templates) замість kind
 Page the copies go to (default: the same page)	Сторінка, на яку потрапляють копії (типово: та сама сторінка)
 Page to move it to (default: its page)	Сторінка, на яку перемістити (за замовчуванням: його сторінка)
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Сторінка {} не може прийняти тип сторінки {}: він не ґрунтується на типі її виду ({})
-Page {} holds functions, which a graphic page type does not take: {}	Сторінка {} містить функції, яких графічний тип сторінки не приймає: {}
 Page {} is not among the pages to copy	Сторінки {} немає серед сторінок для копіювання
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Сторінки, номер яких зайнятий у новій структурі, отримують там наступний вільний; без цього переміщення відхиляється (типово false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Сторінки із суфіксом (3.a) залишаються підсторінками попередньої сторінки (за замовчуванням true)
@@ -1674,6 +1680,7 @@ Takes items of the page into a macro box, out of another one they are in unless 
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Переносить корпус, налаштований у конфігураторі виробника корпусів (JSON): система, розмір, компоненти, аксесуари й вирізи
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Переносить зворотний зв’язок виробництва (CSV або JSON): завдання, програма, операція, елемент, стан, відхилення, час, повідомлення
 Takes pages or page items out of their project option (hidden content is shown again)	Вилучає сторінки або елементи сторінок з їхньої опції проєкту (прихований вміст знову показується)
+Takes the clearances given by hand away: those of the part apply again	Прибирає відстані, задані вручну: знову діють відстані виробу
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Прибирає видалені та змінені проводи зі списку на видалення, коли майстерня їх вийняла
 Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	Знімає власне налаштування обробки елемента: на верстаті або вручну, як його поверхня (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	Знімає закріплення: синхронізація знову пропонує новіші копії елемента
@@ -1777,6 +1784,7 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	Упорядковані стандарти проєкту, в яких шукаються елементи бібліотеки, від першого збігу до General
 The pages do not use the aspect {}	Сторінки не використовують аспект {}
 The pages to move (names separated by commas)	Сторінки для переміщення (імена через кому)
+The part of item {} has no size	Виріб елемента {} не має розміру
 The pieces would lie on one another: give dx or dy	Частини лежали б одна на одній: вкажіть dx або dy
 The plinth height must not be negative	Висота цоколя не може бути від'ємною
 The plot frame {} is in use	Рамка аркуша {} використовується
@@ -1955,6 +1963,7 @@ Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference,
 Unknown units: {} (mm, in or fraction)	Невідомі одиниці: {} (mm, in або fraction)
 Unknown usage {}: use used, unused or deprecated	Невідоме використання {}: вкажіть used, unused або deprecated
 Unknown value for insertion: {} (number, later or empty)	Невідоме значення insertion: {} (number, later або empty)
+Unknown value for paste: {} (new, keep or later)	Невідоме значення paste: {} (new, keep або later)
 Unknown value for per: {} (connection or wire)	Невідоме значення per: {} (connection або wire)
 Unknown vertical anchor: {}	Невідома вертикальна прив’язка: {}
 Unknown way of opening: {}	Невідомий спосіб відчинення: {}

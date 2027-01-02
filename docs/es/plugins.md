@@ -262,7 +262,7 @@ Un nivel agrupa por la estructura (`LevelKey::Structure`, como JSON
 objeto como formato, `sorts` dan el orden, y cada una de las `inputs` es un texto que
 conserva los objetos en los que uno de sus formatos (`of`) lo contiene. El plugin integrado
 `project_views` aporta `devices_by_structure` y `devices_by_type`, para las páginas
-`pages` y `pages_by_structure` (niveles `section`, `page_tree` y `panel_layout`), la tabla `page_list`, y `connections` y `cables`. La raíz
+`pages` y `pages_by_structure` (niveles `section`, `page_tree` y `panel_layout`), la tabla `page_list`, y `connections` y `cables` (los cables también por `structure`: `cables_by_structure`). La raíz
 `wire_unit` lista las unidades de numeración de las conexiones, a partir del análisis; una unidad es
 el objeto `wire:<id>` de su primer hilo y sus formatos leen `wire.number`, `wire.points`,
 `wire.name`, `wire.source`, `wire.target` (los dispositivos de su primera conexión), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` y `wire.page`. Las vistas `messages` (raíz `issue`: los mensajes de la comprobación por la categoría de su
@@ -1097,7 +1097,11 @@ toca. Los cables que se muestran en páginas liberadas se quedan (`released`), y
 ellas solo se cuentan (`connections_on_released_pages`).
 `number_cables` da a los cables nuevas identificaciones en el orden del dibujo, por estructura y letras
 identificativas (`start`, `step`, `keep_existing`: solo las que tienen un signo de interrogación, `keep_letters`: activado salvo `false`,
-`manual_first`, `by_ends`, `cables`, `dry_run`); los cables de páginas liberadas conservan la suya (`released`). La comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
+`manual_first`, `by_ends`, `cables`, `dry_run`); los cables de páginas liberadas conservan la suya (`released`). `cable_selection` muestra y fija la lista de preselección del proyecto (`list` de objetos con
+`part` y `max_voltage`, `spares`, `spares_from`), que `select_line` también toma; `select_cable_parts` elige de ella los
+artículos de los cables generados (`cables`, `manual`: también los creados a mano, `dry_run`) e indica en
+`not_verified` lo que no se comparó por falta de datos. Un cable con `manual_part` (`set_cable`) no se toca.
+`generate_lines` numera y elige en el mismo paso con `number` y `select`. La comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
 que nombra su artículo.
 Una línea agrupa un medio (`media` de `add_cable` y `set_cable`: `cable`, `conduit`, `pipe`, `hose` o
 `busbar`). Los conductores de una tubería o línea de mangueras llevan mangueras, por la `key` de `list_hoses`,
@@ -2126,7 +2130,7 @@ El panel Propiedades, los valores de la base de datos de propiedades y las propi
 
 ### Tipos de página
 
-Cada página tiene un tipo de página, un elemento de biblioteca (tipo `page_type`) que decide cómo se comporta la página: `list_page_types` lista los tipos integrados (uno por clase de página: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) y los del proyecto con `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` y `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) añade o cambia un tipo del proyecto basado en uno integrado (un tipo nuevo empieza con los indicadores de su base; un tipo con la clave de uno integrado ocupa su lugar; se rechaza un cambio que las páginas del tipo no podrían tomar); `set_page_type` (`page`, `type`) da a una página un tipo basado en el tipo integrado de su clase y rechaza un tipo gráfico para una página con funciones. La lista de redes, el índice de dispositivos, las referencias cruzadas y la numeración solo toman las páginas de un tipo `analysed`; en las demás páginas de esquema y de vista general, solo los símbolos unifilares y de vista general pertenecen a sus dispositivos. Las ampliaciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+Cada página tiene un tipo de página, un elemento de biblioteca (tipo `page_type`) que decide cómo se comporta la página: `list_page_types` lista los tipos integrados (uno por clase de página: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) y los del proyecto con `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` y `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) añade o cambia un tipo del proyecto basado en uno integrado (un tipo nuevo empieza con los indicadores de su base; un tipo con la clave de uno integrado ocupa su lugar; se rechaza un cambio que las páginas del tipo no podrían tomar); `set_page_type` (`page`, `type`) da a una página un tipo basado en el tipo integrado de su clase y rechaza un tipo gráfico para una página con funciones. `set_page_template_type` (`name`, `type`) hace lo mismo con una plantilla de página del proyecto, cuyas páginas reciben entonces el tipo; `list_page_templates` y `list_pages` dan el `type`, `list_pages` también `analysed` (si la página se analiza). `set_page_tree` acepta `page_type` como nivel. La lista de redes, el índice de dispositivos, las referencias cruzadas y la numeración solo toman las páginas de un tipo `analysed`; en las demás páginas de esquema y de vista general, solo los símbolos unifilares y de vista general pertenecen a sus dispositivos. Las ampliaciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
 ### Conexiones y redes en las solicitudes
 

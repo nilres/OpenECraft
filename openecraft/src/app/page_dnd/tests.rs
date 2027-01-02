@@ -42,6 +42,9 @@ fn a_group_of_the_page_tree_stands_for_the_identifier_of_its_level() {
     assert_eq!(of(&prj, "=F1"), function);
     assert_eq!(of(&prj, "=F1&EFS"), Some((Level::Page(page_aspect("document").unwrap()), "EFS".to_string())));
     assert_eq!(of(&prj, ""), None, "the pages without structure");
+    prj.structures.page_tree = vec!["page_type".into(), "function".into()];
+    assert_eq!(of(&prj, "[schematic]"), None, "a page type is no identifier");
+    assert_eq!(of(&prj, "[schematic]=F1"), function);
 }
 
 #[test]
