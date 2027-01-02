@@ -24,6 +24,7 @@ Above {} V: no SELV or PELV	Över {} V: varken SELV eller PELV
 Access token	Åtkomsttoken
 Accessories	Tillbehör
 Accessory	Tillbehör
+Active	Aktiv
 Actuated	Påverkad
 Add	Lägg till
 Add a PDF of all pages	Lägg till en PDF med alla sidor
@@ -33,6 +34,7 @@ Add link	Lägg till länk
 Add to favorites	Lägg till i favoriter
 Address	Adress
 Administrator	Administratör
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Alla ord måste hittas; AND, OR och NOT med versaler, texter inom citattecken, * och ? som jokertecken
 Aluminium	Aluminium
 Ambient temperature	Omgivningstemperatur
 Angle	Vinkel
@@ -65,6 +67,7 @@ Breaking capacity of {} below the fault current at the origin	Brytförmåga för
 Bridge	Brygga
 Building	Byggnad
 Buildings	Byggnader
+Built-in	Inbyggd
 Built-in scheme: copy it to change it.	Inbyggt schema: kopiera det för att ändra det.
 Bundles	Knippen
 Bus coupler	Busskopplare
@@ -126,6 +129,8 @@ Coil voltage	Spolspänning
 Collision class	Kollisionsklass
 Colour	Färg
 Column	Kolumn
+Column numbering	Kolumnnumrering
+Columns	Kolumner
 Comment	Kommentar
 Commercial data	Kommersiella data
 Compacting the database…	Komprimerar databasen…
@@ -204,6 +209,7 @@ Depth	Djup
 Descending	Fallande
 Description	Beskrivning
 Description (for a whole page: default the page description)	Beskrivning (för en hel sida: standard är sidbeskrivningen)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Beskrivning av de genererade sidorna; {report}, {group}, {from}, {to}, {page}, {pages} och kolumnnamn inom klamrar ersätts; tomt: rapportens titel med gruppen
 Designation	Beteckning
 Device	Apparat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhet (solcellsgenerator) som modulerna tillhör; dess artiklar räknar dem då i materiallistan
@@ -419,6 +425,7 @@ Length from which an edge of a cutout gets two holding tabs, mm	Längd från vil
 Letter-code class	Bokstavskodsklass
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Bokstäverna A till Z, fler godtagna koder efter | (QA|FC); tomt: symbolernas bokstäver
 Level	Nivå
+Library	Bibliotek
 Library items	Biblioteksobjekt
 Lifecycle	Livscykel
 Light	Ljust
@@ -606,6 +613,7 @@ Note	Obs!
 Notes	Anteckningar
 Number	Nummer
 Number of cables	Antal kablar
+Number of devices	Antal apparater
 Number of down conductors (0: as many as the class needs for the walls)	Antal nedledare (0: så många som klassen kräver för väggarna)
 Number the sections 1, 2, 3 … on every level first	Numrera först avsnitten 1, 2, 3 … på varje nivå
 Numbering schemes of the revision index	Numreringsscheman för revisionsindex
@@ -615,6 +623,7 @@ Object	Objekt
 Off	Av
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Äldre versioner av OpenECraft, även kollegors, kan inte öppna det konverterade projektet.
 On	På
+Only cables with a question mark in their tag get a number	Endast kablar med ett frågetecken i beteckningen får ett nummer
 Only rows containing this text	Endast rader som innehåller den här texten
 Only the boxes this update scheme takes	Endast de rutor som detta uppdateringsschema tar
 Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e-postadresser (http, https, mailto) är länkar
@@ -627,6 +636,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Öppning
 Operating pressure	Drifttryck
 Operations	Operationer
+Option	Alternativ
 Option {}: {} is not one of its choices	Alternativ {}: {} är inte ett av dess val
 Order number	Beställningsnummer
 Orientation	Orientering
@@ -851,6 +861,7 @@ Route	Dra runt
 Routing	Dragning
 Routing rules	Dragningsregler
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Rad för rad (från vänster till höger, sedan nedåt) i stället för kolumn för kolumn (uppifrån och ned, sedan åt höger)
+Rows	Rader
 Rows of modules (east-west: rows of pairs)	Modulrader (öst-väst: rader av par)
 Rule	Regel
 Rule set	Regelverk
@@ -997,6 +1008,7 @@ The macro needs a name	Makrot behöver ett namn
 The month is 1 to 12 and the day one of that month	Månaden är 1 till 12 och dagen en av den månadens dagar
 The numbering scheme needs a name	Numreringsschemat behöver ett namn
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Total bredd och höjd måttsatta (djupet i en vy uppifrån; inte i en isometrisk vy)
+The pages of a group take the function and location of its device tag instead of those of the block	Sidorna i en grupp får funktion och plats från gruppens beteckning i stället för blockets
 The part number must not be empty	Artikelnumret får inte vara tomt
 The plugin Project management is switched off	Tillägget Projekthantering är avstängt
 The plugin Sheets is switched off	Tillägget Blad är avstängt
@@ -1030,6 +1042,7 @@ Tightening torque	Åtdragningsmoment
 Time	Tid
 Time per drilling, punching or bending operation, s	Tid per borrning, stansning eller bockning, s
 Time per tool change, s	Tid per verktygsbyte, s
+Title	Rubrik
 Title block	Namnruta
 Title blocks	Namnrutor
 To	Till
@@ -1178,6 +1191,7 @@ yes	ja
 {} exists already: pass overwrite to replace it	{} finns redan: ange overwrite för att ersätta den
 {} is missing at this revision	{} saknas i denna revision
 {} is not a PNG or JPEG image	{} är inte en PNG- eller JPEG-bild
+{} is not a language of the project	{} är inte ett språk i projektet
 {} is not a number	{} är inget tal
 {} is not defined	{} är inte definierad
 {} is used by: {}	{} används av: {}
