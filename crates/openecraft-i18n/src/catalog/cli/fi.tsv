@@ -203,6 +203,7 @@ KiCad netlist (.net) or symbol library (.kicad_sym)	KiCad-netlista (.net) tai sy
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Palvelimen laji: OpenECraft (osapalvelin) tai Eplan (EPLAN Data Portal: vain haku ja lukeminen, tokeni on EPLAN-tilin henkilökohtainen käyttöoikeustokeni)
 LDT or IES file	LDT- tai IES-tiedosto
 Language of the export (a project language)	Viennin kieli (projektin kieli)
+Leaves out the structure aspects the pages of this project do not use	Jättää pois rakenteen aspektit, joita tämän projektin sivut eivät käytä
 Lets in the computer whose request to join shows the code (share_requests). An AI agent asks its user first, each time; it is refused unless the setting OPENECRAFT_AGENTS_APPROVE_JOINS=true lets agents approve: the user then approves in a terminal, with this command and --project	Päästää sisään sen tietokoneen, jonka liittymispyyntö näyttää koodin (share_requests). Tekoälyagentti kysyy ensin käyttäjältään joka kerta; pyyntö hylätään, ellei asetus OPENECRAFT_AGENTS_APPROVE_JOINS=true salli agenttien hyväksyä: käyttäjä hyväksyy tällöin päätteessä tällä komennolla ja valinnalla --project
 Library file	Kirjastotiedosto
 Library folder of the shipped symbols; the file goes to <folder>/<standard>/symbol/	Toimitettujen symbolien kirjastokansio; tiedosto tallentuu polkuun <folder>/<standard>/symbol/
@@ -296,7 +297,6 @@ Nothing was written: {} already has other files with the names of the skill, or 
 Number of hits to skip	Ohitettavien osumien määrä
 Only list the files (default: true)	Luettele vain tiedostot (oletus: true)
 Only list the new values, change nothing	Luettele vain uudet arvot, älä muuta mitään
-Only list what the import would change (default: true)	Luettele vain, mitä tuonti muuttaisi (oletus: true)
 Only list what would go (default true); false removes it	Luettele vain poistettavat (oletus true); false poistaa ne
 Only lists the conflicts, changes nothing	Luettelee vain ristiriidat, ei muuta mitään
 Only show the changes, write nothing	Näytä vain muutokset, älä kirjoita mitään

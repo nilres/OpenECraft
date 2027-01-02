@@ -34,6 +34,7 @@ A column of a view has only a header, a format and a width	O coloană a unei viz
 A corner of the region is no finite number	Un colț al regiunii nu este un număr finit
 A corner of the region lies more than {} mm from the origin	Un colț al regiunii se află la mai mult de {} mm de origine
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un factor de lumină naturală se află între 0 și 100 %; 0 preia pe cel al utilizării
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Un aparat sau accesoriu este înșurubat pe o tablă, dar articolul lui nu indică găuri de fixare, sau un aparat este în ușă și articolul lui nu indică un decupaj. Șablonul de găurire și programele mașinilor presupun atunci două găuri în colțuri opuse sau un decupaj după contur (Ø 22.5 mm pentru aparatele de comandă și semnalizare), care poate să nu se potrivească. Remediu: introduceți găurile de fixare sau decupajul articolului din desenul producătorului sau dezactivați Prelucrare pentru element și faceți-le manual.
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
 A fabric lets 0 to 1 of the light through, and its openings are at most that	O țesătură lasă să treacă 0 până la 1 din lumină, iar deschiderile ei sunt cel mult atât
 A harness goes with the source harness, an enclosure with the source panel	Un cablaj merge cu sursa harness, o carcasă cu sursa panel
@@ -159,6 +160,7 @@ Approvals	Omologări
 Approved by	Aprobat de
 Areas filled with a colour of their own are filled in the colour of their line.	Zonele umplute cu o culoare proprie sunt umplute cu culoarea liniei lor.
 Arms {} and {}	Brațe {} și {}
+As drawn	Ca în desen
 Assemblies that contain themselves	Ansambluri care se conțin pe ele însele
 Asset number	Număr de inventar
 Assumed	Presupus
@@ -319,6 +321,7 @@ Changeover switch, cam operated	Comutator inversor, acționat cu camă
 Changeover switch, cam profile operated	Comutator inversor, acționat cu profil de camă
 Changeover switch, manually operated	Comutator inversor, acționat manual
 Changeover switch, roller operated	Comutator inversor, acționat cu rolă
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Setul de caractere al listei: utf-8 (implicit), utf-8-bom (cu marcaj BOM) sau windows-1252; un caracter care îi lipsește este o eroare
 Check schemes	Scheme de verificare
 Check valve	Supapă de reținere
 Checked	Verificat
@@ -560,6 +563,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Marcajul {} nu p
 Device tag {} must not contain the reserved character {}	Marcajul echipamentului {} nu trebuie să conțină caracterul rezervat {}
 Device tag {} must start with -, =, + or #	Marcajul {} trebuie să înceapă cu -, =, + sau #
 Device {} does not exist	Dispozitivul {} nu există
+Device {} is not on the pages to copy	Aparatul {} nu este pe paginile de copiat
 Devices and connection points	Dispozitive și puncte de conexiune
 Devices by structure	Dispozitive după structură
 Devices by type	Dispozitive după tip
@@ -623,6 +627,7 @@ Drawing number	Număr desen
 Drill	Burghiu
 Drilling	Găurire
 Drilling and milling centre	Centru de găurire și frezare
+Drilling data	Date de găurire
 Drive type	Tip de transmisie
 Driven by	Antrenat de
 Driven machine	Mașină antrenată
@@ -1400,6 +1405,7 @@ No luminaires	Fără corpuri de iluminat
 No option content is kept without a page under the id {}	Niciun conținut de opțiuni nu este păstrat fără pagină sub id-ul {}
 No option {}	Nu există opțiunea {}
 No page or page item with id {}	Nu există nicio pagină sau element de pagină cu ID-ul {}
+No part of a device has this ID: it was removed since the export, or the file is of another project	Niciun articol al unui dispozitiv nu are acest ID: a fost eliminat după export sau fișierul este al altui proiect
 No pin {} on plug {}	Niciun pin {} pe conectorul {}
 No plugs	Niciun conector
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	Nicio proprietate a fișierului nu are numele unei proprietăți a proiectului: definiți una cu acest nume sau atribuiți-le cu map
@@ -1418,6 +1424,7 @@ No symbol {} in the project	Niciun simbol {} în proiect
 No template of the user is named {}	Niciun șablon al utilizatorului nu se numește {}
 No terminal {}	Nicio bornă {}
 No window {}	Nicio fereastră {}
+No wire {} in the list	Niciun conductor {} în listă
 No wires at the pins of {}	Niciun fir la pinii lui {}
 Nominal discharge current	Curent nominal de descărcare
 Non-return valve	Supapă de reținere
@@ -1489,6 +1496,8 @@ OK, Not OK or Not applicable	OK, Neconform sau Nu se aplică
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Obiectele se copiază doar pe o pagină de schemă, de prezentare generală sau grafică; pagina {} nu este niciuna dintre acestea
 Observer {}	Observator {}
 Octagon	Octogon
+Of the free space	A spațiului liber
+Of the nearest rail or duct	A celei mai apropiate șine sau canal
 Office	Birou
 Ohm	Ohm
 Ohmmeter	Ohmmetru
@@ -1507,6 +1516,7 @@ Only another enclosure can be bayed there	Acolo se poate alătura doar o altă c
 Only devices are mounted on a rail	Numai aparatele se montează pe o șină
 Only revisions that are not released can be submitted	Pot fi trimise doar reviziile care nu sunt aprobate
 Only symbols of the symbol library can be scaled	Doar simbolurile din biblioteca de simboluri pot fi scalate
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Numai aceste conductoare, separate prin punct și virgulă, fiecare prin cele două capete (-S1:13|-K1:A1), numărul sau ID-ul său; între aceleași capete, un număr după ele indică un conductor (-S1:13|-K1:A1|12), #2 pe al doilea (implicit: toate conductoarele sursei)
 Only {}	Doar {}
 Only {} of {} items were sent: {} cannot be written ({})	S-au trimis doar {} din {} elemente: {} nu poate fi scris ({})
 Open area	Zonă anti-panică
@@ -1617,7 +1627,7 @@ Pack upwards	Alipire în sus
 Page / column (3.4.1)	Pagină / coloană (3.4.1)
 Page designation	Denumirea paginii
 Page designation (=A1+CAB1&EFS)	Denumirea paginii (=A1+CAB1&EFS)
-Page name	Nume pagină
+Page list	Listă de pagini
 Page number	Număr pagină
 Page numbers used more than once	Numere de pagină folosite de mai multe ori
 Page order	Ordinea paginilor
@@ -1660,7 +1670,6 @@ Part description	Descriere articol
 Part differs	Articol diferit
 Part note	Notă articol
 Part numbers	Numere de articol
-Part numbers that differ only in case	Numere de articol care diferă doar prin majuscule/minuscule
 Part {} contains itself: {}	Articolul {} se conține pe el însuși: {}
 Part {} has no position number in the bill of materials	Articolul {} nu are număr de poziție în lista de materiale
 Part {} is {} in the PLM system (used by {})	Articolul {} este {} în sistemul PLM (folosit de {})
@@ -2095,6 +2104,7 @@ Sensor	Senzor
 Sensor and measurement	Senzori și măsurare
 Sensor, measuring transducer	Senzor, traductor de măsură
 Sensors	Senzori
+Separator of the fields: semicolon (default), comma or tab	Separatorul câmpurilor: semicolon (punct și virgulă, implicit), comma (virgulă) sau tab
 Sequential (1, 2, 3 …)	Secvențial (1, 2, 3 …)
 Serial number	Număr de serie
 Service unit	Unitate de preparare a aerului
@@ -2263,7 +2273,6 @@ Suitable for drag chains	Adecvat pentru lanțuri portcablu
 Sum	Sumă
 Sun {} h a year, {} h where it shines longest	Soare {} h pe an, {} h acolo unde strălucește cel mai mult
 Supplementary bonding	Legătură echipotențială suplimentară
-Supplementary field	Câmp suplimentar
 Supplementary fields	Câmpuri suplimentare
 Suppliers	Furnizori
 Supply and metering	Alimentare și contorizare
@@ -2376,6 +2385,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Producătorul ansambl
 The board has no outline on the layer Edge.Cuts	Placa nu are contur pe stratul Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Șirul de dulapuri în camera sa: plan în formă de L, perete interior, ușă și fereastră, șirul de dulapuri la locul său, o șină cu o priză pe un perete, un corp de iluminat de siguranță montat pe perete și un jgheab de cabluri sub tavan.
 The cable of {} needs at least {} cores	Cablul lui {} are nevoie de cel puțin {} fire
+The cell holds a formula without a value: {}	Celula conține o formulă fără valoare: {}
 The change would change what {} stands for in another element	Modificarea ar schimba ce reprezintă {} în alt element
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Schema de verificare aleasă nu mai există în niciun standard al proiectului și nu se aplică: alegeți alta sau restaurați fișierul ei
 The codes set class by class for this project; a project template passes them on	Codurile stabilite clasă cu clasă pentru acest proiect; un șablon de proiect le transmite mai departe
@@ -2407,6 +2417,7 @@ The exception for Ø{} needs a drill, on a punching machine a round punch: T{} i
 The export lacks the linked file {}: it is not collected in the project	Din export lipsește fișierul legat {}: nu este colectat în proiect
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Profilul de export {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Ochii unui observator se află la cel puțin 300 mm deasupra podelei și sub tavan, la {} mm
+The file has this ID more than once; the first row counts	Fișierul conține acest ID de mai multe ori; contează primul rând
 The file holds no symbols: export the symbol library itself in EPLAN	Fișierul nu conține simboluri: exportați în EPLAN chiar biblioteca de simboluri
 The file is damaged or not a project of Elektroplanung	Fișierul este deteriorat sau nu este un proiect Elektroplanung
 The file is empty	Fișierul este gol
@@ -2549,6 +2560,10 @@ The revision is not approved	Revizia nu este avizată
 The revision is not in review	Revizia nu este în examinare
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Stilul de revizie ales nu mai există în niciun standard al proiectului și nu se aplică: alegeți altul sau restaurați fișierul lui
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Încăperea rândului de carcase cu pompele sale: motoare de pompă alimentate prin presetupe în acoperișurile dulapurilor, o pompă și un rezervor pe pardoseală, robinete cu bilă și un manometru pe perete și conductele DN25 ale circuitului de apă pozate 3D de-a lungul unui traseu de conducte pe perete.
+The row has no ID	Rândul nu are ID
+The row has no quantity	Rândul nu are cantitate
+The row is for the part {}, the project has {} there	Rândul este pentru articolul {}, proiectul are acolo {}
+The rows of the part have different position numbers: {}	Rândurile articolului au numere de poziție diferite: {}
 The scale must be greater than 0	Scara trebuie să fie mai mare decât 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Secțiunea [mill_lift] trebuie să ridice scula într-o linie înainte de {x} și {y} și să o coboare într-o linie după ele
 The section [{}] needs the placeholders {}	Secțiunea [{}] are nevoie de substituenții {}
@@ -2608,6 +2623,7 @@ This is no file of a CNC machine	Acesta nu este fișierul unei mașini CNC
 This is subproject {} of {}	Acesta este subproiectul {} al {}
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Acest program taie punțile de fixare: o piesă care este încă în tablă se desprinde. Scoateți sau fixați mai întâi piesele
 This project is not a subproject	Acest proiect nu este un subproiect
+This quantity is counted by the program: change what it counts	Această cantitate este numărată de program: modificați ceea ce numără
 Thousand circular mils	O mie de circular mil
 Threads	Filete
 Through hole	Gaură de trecere
@@ -2699,6 +2715,7 @@ Two connection symbols on page {} lie on the same point	Două simboluri de conex
 Two devices of this run would get the tag {}	Două dispozitive din această numerotare ar primi identificatorul {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Două numere alăturate nu se pot deosebi: dați unuia o lățime, ca în {number:3}
 Two pages would get the same name	Două pagini ar primi același nume
+Two pages would have the same full name: {}. Rename or renumber them first	Două pagini ar avea același nume complet: {}. Redenumiți-le sau renumerotați-le mai întâi
 Two points of an escape route lie on each other	Două puncte ale unei căi de evacuare se suprapun
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Două programe ar avea același nume: este nevoie de {enclosure} sau {enclosure_number} și de {sheet} sau {number}
 Two-way switch (installation)	Comutator cap-scară (instalații)
@@ -2718,20 +2735,22 @@ Unit of length of imported 3D models that name none	Unitatea de lungime a modele
 Unit of measurement	Unitate de măsură
 Unit price	Preț unitar
 Unknown cable {}	Cablu necunoscut {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Set de caractere necunoscut {}, folosiți utf-8, utf-8-bom sau windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Domeniu de copiere necunoscut {}: indicați full, without_reports, header sau interactive
 Unknown function {}	Funcție necunoscută {}
 Unknown function {} in the formula	Funcție necunoscută {} în formulă
-Unknown handle: {}	Punct de prindere necunoscut: {}
 Unknown job {}	Comandă de lucru necunoscută {}
 Unknown kind of furniture: {}	Tip de mobilier necunoscut: {}
 Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
 Unknown mounting point: {}	Punct de montaj necunoscut: {}
 Unknown object: {}	Obiect necunoscut: {}
 Unknown order of the bookmarks: {}	Ordine necunoscută a marcajelor: {}
+Unknown page aspect: {}	Aspect de pagină necunoscut: {}
 Unknown placeholder {} in the file name	Substituent necunoscut {} în numele fișierului
 Unknown placeholder {} in the text of the bookmarks	Substituent necunoscut {} în textul marcajelor
 Unknown revision	Revizie necunoscută
 Unknown scope {}, use all or new	Domeniu necunoscut {}, folosiți all sau new
+Unknown separator {}, use semicolon, comma or tab	Separator necunoscut {}, folosiți semicolon, comma sau tab
 Unknown settings level: {}	Nivel de setări necunoscut: {}
 Unknown source {}, use panel, harness or all	Sursă necunoscută {}, folosiți panel, harness sau all
 Unknown symbol '{}'	Simbol necunoscut '{}'
@@ -2817,6 +2836,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	Cin
 Whole drawing	Desenul întreg
 Width (mm)	Lățime (mm)
 Winding connection	Conexiunea înfășurării
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 nu are caracterul {} ({}): salvați lista în UTF-8 sau modificați textul
 Wire assigned to unknown cable {}	Conductor atribuit unui cablu necunoscut {}
 Wire colour GNYE is reserved for protective conductors ({})	Culoarea de conductor GNYE este rezervată conductoarelor de protecție ({})
 Wire colours and cross-sections	Culori de conductor și secțiuni
@@ -2995,6 +3015,7 @@ yellow	galben
 {} (the files as they were: {})	{} (fișierele așa cum erau: {})
 {} (unused)	{} (neutilizat)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nu este conectat la legătura echipotențială
+{} and {}	{} și {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} și {} sunt ambele un șir de cleme, un conector sau o placă PLC și nu pot fi unite
 {} and {} are not selective	{} și {} nu sunt selective
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} și {} au ambele rezultate în raportul de verificare; ștergeți mai întâi rezultatele unuia dintre ele
@@ -3240,6 +3261,7 @@ yellow	galben
 {}: mounting planes {} and {} run into each other	{}: planurile de montaj {} și {} se intersectează
 {}: mounting problem {}: {}	{}: problemă de montaj {}: {}
 {}: no consumption data for {}	{}: nu există date de consum pentru {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: fără date de găurire, găurile sau decupajele pe {} sunt presupuse: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: niciun articol de punte pentru puntea {} (date tehnice Jumper ale articolului de bornă)
 {}: no light	{}: fără lumină
 {}: no part assigned	{}: niciun articol atribuit

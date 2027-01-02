@@ -288,3 +288,31 @@ fn a_twin_ferrule_is_named_once_and_never_lost() {
     let shared: usize = std::iter::once(demo_project()).chain(examples).map(shared_ends).sum();
     assert!(shared > 0);
 }
+
+#[test]
+fn the_new_columns_stand_behind_the_old_ones() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    assert_eq!(PROCESSING_COLUMNS[17], "marking");
+    assert_eq!(PROCESSING_COLUMNS[18..], ["bundle", "direction_from", "direction_to", "track"]);
+    let rows = rows_of(&prj, &an, Source::All).unwrap();
+    assert!(rows.iter().all(|r| r.len() == PROCESSING_COLUMNS.len()), "the sequence is no field, the ID no column");
+    // The ID is in no list.
+    assert!(rows.iter().all(|r| r[ID].is_empty()));
+    let mut prj = prj;
+    prj.info.id = "0190a8b4-7c1e-7d2a-9f00-123456789abc".into();
+    let rows = rows_of(&prj, &an, Source::All).unwrap();
+    let text = processing_text(&rows);
+    assert!(rows.iter().all(|r| !r[ID].is_empty() && !text.contains(&r[ID])));
+}
+
+#[test]
+fn a_field_with_the_separator_is_quoted() {
+    let mut row = vec![String::new(); PROCESSING_COLUMNS.len()];
+    (row[1], row[4]) = ("a,b".into(), "c;d".into());
+    row[16] = "e\"f".into();
+    let line = |separator: char| processing_text_by(std::slice::from_ref(&row), separator).lines().nth(1).unwrap().to_string();
+    assert_eq!(line(';'), "1;;a,b;;;\"c;d\";;;;;;;;;;;;\"e\"\"f\";;;;");
+    assert_eq!(line(','), "1,,\"a,b\",,,c;d,,,,,,,,,,,,\"e\"\"f\",,,,");
+    assert_eq!(processing_text_by(&[], '\t'), PROCESSING_COLUMNS.join("\t") + "\n");
+}
