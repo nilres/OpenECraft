@@ -298,30 +298,78 @@ fn adoption_group(f: Func) -> Option<u8> {
     }
 }
 
+/// The key of a function's own way to look for the tag it adopts ([`SearchMode`]).
+pub const FUNCTION_SEARCH_DIRECTION: &str = "function.tag_search_direction";
+
+/// Where a function looks for the tag it adopts.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SearchMode {
+    /// In the search direction of its page.
+    #[default]
+    Page,
+    /// Across it: up where the page looks to the left, down where it looks to the right, and the reverse.
+    Across,
+    /// Only the device box it lies in gives it a tag.
+    BoxesOnly,
+}
+
+impl SearchMode {
+    /// The values of [`FUNCTION_SEARCH_DIRECTION`]; without one [`SearchMode::Page`].
+    pub const KEYS: [&'static str; 2] = ["Across", "Boxes only"];
+
+    pub fn of(prj: &Project, s: &SymbolInst) -> SearchMode {
+        match s.own(prj, FUNCTION_SEARCH_DIRECTION).as_deref().map(str::trim) {
+            Some(v) if v.eq_ignore_ascii_case(Self::KEYS[0]) => SearchMode::Across,
+            Some(v) if v.eq_ignore_ascii_case(Self::KEYS[1]) => SearchMode::BoxesOnly,
+            _ => SearchMode::Page,
+        }
+    }
+
+    /// The direction on `page` as a step (y down); `None` where the function looks in none.
+    pub fn direction(self, prj: &Project, page: usize) -> Option<P> {
+        let dir = search_direction(prj, page)?;
+        match self {
+            SearchMode::Page => Some(dir),
+            SearchMode::Across => Some(crate::geom::p(dir.y, dir.x)),
+            SearchMode::BoxesOnly => None,
+        }
+    }
+}
+
 /// The tag a function of `def` placed at `pos` adopts: that of the nearest function of its
 /// group and letter on the page whose outline the search direction from `pos` meets (a PLC point:
-/// of any PLC symbol, whatever its letter). `None` without a search direction; `Some(None)` when
-/// none lies that way (a new strip or device).
-pub fn adopted_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P) -> Option<Option<String>> {
+/// of any PLC symbol, whatever its letter). In a device box only the functions in the same box count, then
+/// the tag of the box. `None` for a function that does not look; `Some(None)` when none lies that way (a new strip or device).
+pub fn adopted_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P, mode: SearchMode) -> Option<Option<String>> {
     // A shield point has a cable, no device. A main function and a PLC module, which is the card itself, keep tags of their own.
     let group = adoption_group(def.func).filter(|_| def.key != crate::symbols::CABLE_SHIELD && !matches!(def.func, Func::Main { .. }) && def.plc_channels.is_empty())?;
-    let dir = search_direction(prj, page)?;
+    let dir = mode.direction(prj, page);
+    if dir.is_none() && mode != SearchMode::BoxesOnly {
+        return None;
+    }
+    let pg = &prj.pages[page];
+    let around = crate::device_boxes::box_at(prj, pg, pos);
     let letter = crate::letter_codes::letter(prj, def);
-    let found = prj.pages[page].symbols.iter().filter(|s| !s.tag.is_empty()).filter_map(|s| {
-        let d = prj.symbol(&s.sym)?;
-        let b = s.bounds(&d);
-        let distance = (s.pos.x - pos.x) * dir.x + (s.pos.y - pos.y) * dir.y;
-        let across = if dir.x != 0.0 { (b.min.y..=b.max.y).contains(&pos.y) } else { (b.min.x..=b.max.x).contains(&pos.x) };
-        (across && distance > 1e-3 && adoption_group(d.func) == Some(group) && (group == 3 || crate::letter_codes::letter(prj, &d) == letter)).then_some((distance, &s.tag))
+    let found = dir.and_then(|dir| {
+        let near = pg.symbols.iter().filter(|s| !s.tag.is_empty()).filter_map(|s| {
+            let d = prj.symbol(&s.sym)?;
+            let b = s.bounds(&d);
+            let distance = (s.pos.x - pos.x) * dir.x + (s.pos.y - pos.y) * dir.y;
+            let across = if dir.x != 0.0 { (b.min.y..=b.max.y).contains(&pos.y) } else { (b.min.x..=b.max.x).contains(&pos.x) };
+            let fits = across && distance > 1e-3 && adoption_group(d.func) == Some(group) && (group == 3 || crate::letter_codes::letter(prj, &d) == letter);
+            let inside = |b: &SymbolInst| !crate::device_boxes::is_box(s) && crate::device_boxes::box_at(prj, pg, s.pos).is_some_and(|o| o.id == b.id);
+            (fits && around.is_none_or(inside)).then_some((distance, &s.tag))
+        });
+        near.min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, tag)| tag.clone())
     });
-    Some(found.min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, tag)| tag.clone()))
+    Some(found.or_else(|| around.map(|b| b.tag.clone()).filter(|t| !t.is_empty())))
 }
 
 /// The tag a function shows while it hangs on the cursor: the one it adopts in the search
 /// direction, or `-X?` (its letter) where it starts a new strip or device. `None` without a
 /// search direction or for a function that adopts nothing.
 pub fn preview_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P) -> Option<String> {
-    let adopted = adopted_tag(prj, page, def, pos)?;
+    let adopted = adopted_tag(prj, page, def, pos, SearchMode::of(prj, &symbol_preview(prj, def)))?;
     // A connection point or PLC point in a device box takes the device of the box, as `new_symbol` gives it.
     if let Some(tag) = crate::device_boxes::tag_at(prj, page, pos).filter(|_| matches!(def.func, Func::Connection | Func::Plc)) {
         return Some(tag);
@@ -362,7 +410,7 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
     let letter = letter.as_str();
     let new_tag = |prj: &mut Project| prj.allocate_device_tag(Some((page, pos)), &structure, letter);
     // With a search direction the strip or device found that way, not the one placed last.
-    let adopted = if ctx.tag_given { None } else { adopted_tag(prj, page, def, pos) };
+    let adopted = if ctx.tag_given { None } else { adopted_tag(prj, page, def, pos, SearchMode::of(prj, &symbol_preview(prj, def))) };
     let last = |placed: Option<&String>| adopted.clone().unwrap_or_else(|| placed.cloned());
     let mut s = SymbolInst {
         id: prj.new_id(),
@@ -1649,6 +1697,7 @@ fn paste_strip(prj: &mut Project, tag: &str, data: &StripData, ids: impl Fn(u64)
         strip.spares = data.spares;
         strip.manual_accessories = data.manual_accessories;
         strip.external_below = data.external_below;
+        strip.no_main_terminals = data.no_main_terminals;
         strip.left_out.clone_from(&data.left_out);
     }
     // A jumper begun on one terminal is shown by its place in the strip, not the number of the clip.
@@ -2038,6 +2087,8 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
         // Bound to its pasted line, or else to the wire it lands on.
         x.line = new_ids.iter().find(|(o, _)| *o == x.line).map_or(0, |(_, n)| *n);
         x.bind(&prj.pages[page_i].wires);
+        // The wiring order names the copies of its connection points.
+        x.order = x.order.iter().filter_map(|k| new_ids.iter().find(|(o, _)| *o == k.0).map(|(_, n)| crate::model::connection::PinKey(*n, k.1))).collect();
         new_ids.push((old, x.id));
         prj.pages[page_i].conn_defs.push(x);
     }

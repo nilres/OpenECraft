@@ -1,0 +1,1 @@
+- **Shortest wiring order:** a net is wired in the chain with the shortest wires through the panel layout, from the properties of a wire or for the whole project (`order_wiring`).
