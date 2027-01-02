@@ -1109,3 +1109,22 @@ fn esc_closes_a_menu_before_the_dialog_under_it() {
     frame(&mut app, true, false);
     assert!(!app.settings.open, "without a menu it closes the dialog");
 }
+
+#[test]
+fn select_same_type_adds_the_same_symbols_of_the_page_and_changes_nothing() {
+    use openecraft_core::model::{Page, PageKind, Project, SymbolInst};
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut page = Page::new(1, "1", "", PageKind::Schematic);
+    page.symbols = [(11, "no"), (12, "nc"), (13, "no")].map(|(id, sym)| SymbolInst { id, sym: sym.into(), ..Default::default() }).to_vec();
+    app.replace_project(Project { pages: vec![page].into(), ..Default::default() }, None);
+    app.closed = false;
+    app.editor.selection.clear();
+    assert!(!app.cmd_enabled(Cmd::SelectSameType), "nothing selected");
+    app.editor.selection = [11].into();
+    assert!(app.cmd_enabled(Cmd::SelectSameType));
+    let rev = app.session.history.rev;
+    app.run(&ctx, Cmd::SelectSameType);
+    assert_eq!(app.editor.selection, [11, 13].into());
+    assert_eq!(app.session.history.rev, rev);
+}

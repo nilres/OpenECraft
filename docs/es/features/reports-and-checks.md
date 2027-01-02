@@ -185,6 +185,11 @@ llega el primer grupo y cuando desaparece el último; solo su descripción se es
 
 ## Formularios
 
+**Página nueva cuando cambia un valor**: cada columna elegida en *Nueva página* empieza una página nueva del informe donde su
+valor difiere del de la fila anterior. Ordene las filas por la columna para que las páginas
+de un valor queden juntas. En `set_report_scheme` y
+`set_report_form` (formulario estándar): `new_page`.
+
 Los cajetines son listas de líneas, rectángulos, textos con marcadores de posición
 (`{project}`, `{page}`, `{sheet}`, `{page.previous}` / `{page.next}`, `{rev.date}`,
 tablas de revisiones con `{rev.1.name}`, `{rev.2.name}` …, propiedades de usuario
