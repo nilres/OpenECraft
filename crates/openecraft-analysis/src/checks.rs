@@ -98,6 +98,7 @@ pub fn builtin() -> Vec<Check> {
         reading("core_count_mismatch", tr_const!("Cores against the cable part"), &[Area::Rest], |prj, _| check_core_count(prj)).explained(tr_const!("The cable has another number of cores than its part names: a core was added or removed by hand, or the part was changed in the parts database. Fix: select the part again (select_line or apply_cable_part), or correct the cores of the cable.")),
         reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| check_orphan_points(prj)).explained(tr_const!("A connection definition point gives a wire its data (cross-section, colour, number) only where it sits on the wire. This one sits on no wire, so its data is not used. Fix: move it onto its wire, or delete it.")),
         reading("connection_symbols", tr_const!("Connection symbols"), &[Area::Pages, Area::Rest, Area::Open], |prj, rd| openecraft_core::netlist::junctions::problems(prj, rd.open())).explained(tr_const!("A T-junction, corner, crossing or bridge does not fit the wires at it, lies on another one, or leads the connection in a loop. Its direction is then not used. Fix: turn or move the symbol so that each of its arms meets a wire, or delete it.")),
+        reading("continuous_connections", tr_const!("Continuous connections of splices"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::netlist::junctions::idle_passages(prj)).explained(tr_const!("A pair of the continuous connections of a splice has no effect, so its wires end at the splice instead of running through it: the splice has no connection point of that designation, a point is in two pairs, or the device is no splice. Fix: write each pair with the designations of two connection points of the splice, such as 1:2, or delete it.")),
         reading("cable_definitions", tr_const!("Cable definitions"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::cabledef::problems(prj)).explained(tr_const!("A cable definition line has no cable, names an unknown one, crosses no wire, or crosses more wires than the cable has free cores. Fix: select the cable of the line, draw the line across the wires, or choose a cable with more cores.")),
         reading("cable_sizing", tr_const!("Cable sizing"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open, Area::Connections], |prj, rd| openecraft_core::sizing::problems(prj, rd.netlist(), rd.open(), rd.connections(), &rated_bars(prj, rd.netlist()))).explained(tr_const!("A wire or cable carries less than its protective device lets through, or its voltage drop is above the limit. Fix: choose a larger cross-section or a smaller protective device, shorten the cable, or correct its length and installation conditions.")),
         reading("short_circuit", tr_const!("Short circuit and disconnection"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Connections], |prj, rd| openecraft_core::shortcircuit::problems(prj, rd.netlist(), rd.connections())).explained(tr_const!("The protection against short circuit and electric shock does not hold: a device breaks or makes less than the short-circuit current at its place, a fault does not disconnect in time, a cable does not withstand the energy let through, or data is missing. Fix: choose a protective device with a higher breaking capacity, a lower rating or a faster characteristic, a larger cross-section, or a residual current device; enter the missing data of the part.")),
@@ -142,7 +143,7 @@ pub fn builtin() -> Vec<Check> {
             v.extend(openecraft_core::structure_boxes::problems(prj));
             v
         }).explained(tr_const!("A structure identifier is not defined or contains a sign with a meaning of its own, a structure box or region is not valid, or a device inside one has another structure than it. Fix: define the identifier in the structure management or correct it, correct the box or region, or move the device or give it the structure of the box.")),
-        reading("open_tags", tr_const!("Tags still to be numbered"), &[Area::Pages, Area::Rest], |prj, _| check_open_tags(prj)).explained(tr_const!("A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.")),
+        reading("open_tags", tr_const!("Tags still to be numbered"), &[Area::Pages, Area::Rest], |prj, _| check_open_tags(prj)).explained(tr_const!("A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.")),
         Check::declared(
             "irregular_tags",
             tr_const!("Irregular tags of devices, cables and harnesses"),
@@ -285,15 +286,15 @@ fn check_page_numbers(prj: &Project) -> Vec<Issue> {
 /// name has no point that comes in (goes out) there, so that it refers to points of its own direction
 /// ([`openecraft_core::index::chain_targets`]).
 fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
-    use openecraft_core::index::chain_targets;
+    use openecraft_core::index::{chain_pages, chain_targets};
     if prj.xref.interruptions != InterruptionMode::Chain {
         return Vec::new();
     }
     let mut v = Vec::new();
-    for (_, locs) in idx.interruptions.iter().filter(|(name, _)| !idx.star_sources.contains_key(*name)) {
-        let mut all = locs.clone();
-        all.sort_by_key(|l| l.order(prj));
-        let (first, last) = (all[0].page, all[all.len() - 1].page);
+    for name in idx.interruptions.keys().filter(|name| !idx.star_sources.contains_key(*name)) {
+        let all = idx.interruption_points(prj, name);
+        let pages = chain_pages(&all);
+        let (first, last) = (pages[0], pages[pages.len() - 1]);
         if first == last {
             continue;
         }
@@ -319,7 +320,7 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
             let (there, other_way) = chain_targets(prj, &all, at);
             if let Some(t) = there.first().filter(|_| !other_way) {
                 let page = &prj.pages[t.page].name;
-                let found = if t.page > l.page {
+                let found = if pages.iter().position(|p| *p == t.page) > pages.iter().position(|p| *p == l.page) {
                     openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' goes on at page {}, where no point of its name comes in", s.label, page)
                 } else {
                     openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' comes from page {}, where no point of its name goes out", s.label, page)
@@ -843,7 +844,8 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
             // A point that goes on from the last page, or comes in on the first; one set to that is a finding of `interruption_directions`.
             let set = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).is_some_and(|s| openecraft_core::references::chain_direction(prj, s).is_some());
             // The points between always have a page before and after them: a potential runs over every page.
-            let (first, last) = locs.iter().fold((usize::MAX, 0), |(a, b), l| (a.min(l.page), b.max(l.page)));
+            let pages = openecraft_core::index::chain_pages(&idx.interruption_points(prj, name));
+            let (first, last) = (pages[0], pages[pages.len() - 1]);
             for l in locs.iter().filter(|l| (l.page == first || l.page == last) && !set(l) && idx.interruption_targets(prj, name, l.sym_id).is_empty()) {
                 v.push(openecraft_core::issue!(Severity::Warning, Some((l.page, l.sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
             }
@@ -900,7 +902,9 @@ fn check_bill_numbers(prj: &Project, idx: &Index, an: &dyn openecraft_core::harn
 }
 
 fn check_open_tags(prj: &Project) -> Vec<Issue> {
-    openecraft_core::numbering::open_tags(prj).into_iter().map(|(tag, at)| openecraft_core::issue!(Severity::Warning, at, "{} is still to be numbered", tag)).collect()
+    let name = |id: u64| openecraft_core::properties::find_symbol(prj, id).and_then(|(_, s)| prj.symbol(&s.sym)).map(|d| tr(d.name)).unwrap_or_default();
+    let untagged = openecraft_core::numbering::untagged(prj).into_iter().map(|at| openecraft_core::issue!(Severity::Warning, Some(at), "{} has no device tag", name(at.1)));
+    openecraft_core::numbering::open_tags(prj).into_iter().map(|(tag, at)| openecraft_core::issue!(Severity::Warning, at, "{} is still to be numbered", tag)).chain(untagged).collect()
 }
 
 /// Accessories (auxiliary and signal contacts, …) only work attached to a part they
@@ -1144,8 +1148,13 @@ fn poles_of_one_device(prj: &Project, tag: &str, mains: &[openecraft_core::index
 fn check_layout(prj: &Project) -> Vec<Issue> {
     let mut v = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
-        // A mounting layout page can show further enclosures in its views.
-        let views = pg.mounting_views.iter().filter(|_| matches!(pg.kind, PageKind::Mounting(_))).filter_map(|x| x.enclosure);
+        // A mounting layout or model view page can show further enclosures in its views.
+        let views = pg
+            .mounting_views
+            .iter()
+            .filter(|_| matches!(pg.kind, PageKind::Mounting(_)))
+            .filter_map(|x| x.enclosure)
+            .chain(pg.model.placed.iter().filter(|_| matches!(pg.kind, PageKind::Model(_))).filter_map(|x| x.enclosure));
         let shown: BTreeSet<u64> = pg.kind.enclosure().into_iter().chain(views).collect();
         for id in shown {
             if !prj.layout.enclosures.iter().any(|e| e.id == id) {
@@ -1349,8 +1358,8 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[o
 
 /// The core rows and shields of the cables: a row of a core the cable lacks, a core that carries a connection
 /// not drawn, a connection carried by two cores, a core of a hose or pipe line on an electrical connection or of
-/// another line on a hose, a group shield over a core the cable lacks, a drawn shield that does not fit its cable, and what
-/// does not fit of the shield points.
+/// another line on a hose, a group shield over a core the cable lacks, a drawn shield that does not fit its cable, a connection
+/// on a core of another pair than its definition point names, and what does not fit of the shield points.
 fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
     let drawn: BTreeSet<connection::ConnectionKey> = connections.iter().map(|c| c.key).collect();
     // The hoses only where a line is one: they cost a walk of every fluid net.
@@ -1374,7 +1383,7 @@ fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_co
         }
         let mut pairs: BTreeMap<&str, Vec<&String>> = BTreeMap::new();
         for core in &names {
-            pairs.entry(c.pair_of(core)).or_default().push(core);
+            pairs.entry(line::pair_number(c.pair_of(core))).or_default().push(core);
         }
         for (pair, cores) in pairs.iter().filter(|(pair, cores)| !pair.is_empty() && cores.len() == 1) {
             v.push(openecraft_core::issue!(Severity::Warning, None, "{}: pair {} has only the core {}", c.tag, pair, cores[0]).about([c.id]).discriminated(pair.to_string()));
@@ -1382,6 +1391,15 @@ fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_co
         for s in c.shields.iter().filter(|s| s.extent == line::ShieldExtent::Group) {
             if s.cores.iter().any(|id| !c.core_rows.iter().any(|r| r.id == *id && names.contains(&r.name))) {
                 v.push(openecraft_core::issue!(Severity::Warning, None, "{}: shield {} covers a core the cable does not have", c.tag, s.id).about([c.id, s.id]).discriminated(s.id.to_string()));
+            }
+        }
+    }
+    if prj.pages.iter().any(|pg| pg.conn_defs.iter().any(|c| !c.pair.is_empty())) {
+        let pairs = openecraft_core::core_rules::PairsAsked::new(prj);
+        for c in connections.iter().filter(|c| !c.core.is_empty() && c.joint.is_empty()) {
+            let asked = pairs.of(c);
+            if prj.cable(&c.cable).is_some_and(|cable| !asked.is_empty() && line::pair_number(cable.pair_of(&c.core)) != line::pair_number(asked)) {
+                v.push(openecraft_core::issue!(Severity::Warning, c.wires.first().copied(), "{}: core {} is not of pair {}, which a definition point of its connection names", c.cable, c.core, asked).discriminated(c.key.to_string()));
             }
         }
     }

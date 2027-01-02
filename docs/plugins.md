@@ -274,7 +274,7 @@ levels the view is a list. `leaf` is the title of an object as a format, `sorts`
 order, and each of the `inputs` is a text that keeps the objects where one of its formats
 (`of`) contains it. The built-in plugin `project_views` brings `devices_by_structure` and
 `devices_by_type`, for the pages `pages` and `pages_by_structure` (levels `section`,
-`page_tree` and `panel_layout`) and the table `page_list`, and `connections` and `cables`. The root `wire_unit` lists the numbering units of the
+`page_tree` and `panel_layout`) and the table `page_list`, and `connections` and `cables` (the cables also by `structure`: `cables_by_structure`). The root `wire_unit` lists the numbering units of the
 connections, made from the analysis; a unit is the object `wire:<id>` of its first wire and its
 formats read `wire.number`, `wire.points`, `wire.name`, `wire.source`, `wire.target` (the devices of its first connection), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` and `wire.page`. The views `messages` (root `issue`: the messages of the check by the category of their
 check, each the object `issue:<key>` of its finding; names `issue.severity`, `issue.check`, `issue.message`,
@@ -1030,7 +1030,8 @@ their `cable` and `core` until the cores are read instead.
 reads where its wires set none (empty: the colour its designation names and the cross-section of
 the cable). `set_core_pairs` says which cores are twisted with each other: `pairs` gives the pair index of each core in
 their order (`1 1 2 2`, `-` for none), `size` groups them (2 for pairs, 4 for star quads; protective conductors and cores left
-over are in none). `list_cable_cores` and `list_connections` give it as `pair`, and `cable_cores` reports a pair of one core.
+over are in none). `list_cable_cores` and `list_connections` give it as `pair`, and `cable_cores` reports a pair of one core. A connection definition point asks for a pair with `pair` (`ConnDef.pair`): `reassign_cores` gives `pair` as
+the `reason` where no core of it is there, and `list_connections` gives what is asked for as `pair_asked`.
 `unused_cores` lists the cores of a cable that carry no connection. `select_line` picks
 the part of a cable from a preselection list (`parts`, in order; without it the cable parts
 with at least the cross-section of the cable, the nearest one and then the fewest cores first): the first with enough cores for the cores in use and `spares`; a
@@ -1049,7 +1050,11 @@ made (`generated` in `list_cables`) and keeps its tag, part and length; `delete_
 and connections that end on one are only counted (`connections_on_released_pages`).
 `number_cables` gives the cables new tags in the order of the drawing, per structure and identifying letters
 (`start`, `step`, `keep_existing`: only tags with a question mark, `keep_letters`: on unless `false`, `manual_first`, `by_ends`,
-`cables`, `dry_run`); cables of released pages keep theirs (`released`). The check `core_count_mismatch` reports a cable whose number of cores differs from
+`cables`, `dry_run`); cables of released pages keep theirs (`released`). `cable_selection` shows and sets the preselection list of the project (`list` of objects with
+`part` and `max_voltage`, `spares`, `spares_from`), which `select_line` takes too; `select_cable_parts` chooses the
+parts of the generated cables from it (`cables`, `manual`: those made by hand too, `dry_run`) and names in
+`not_verified` what missing data left uncompared. A cable with `manual_part` (`set_cable`) is left alone.
+`generate_lines` numbers and selects in the same step with `number` and `select`. The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
 A line bundles one medium (`media` of `add_cable` and `set_cable`: `cable`, `conduit`, `pipe`, `hose` or
 `busbar`). The cores of a pipe or hose line carry hoses, by the `key` of `list_hoses`, and refuse an electrical
@@ -1579,6 +1584,10 @@ main functions are left to the checks. Two terminal strips, plugs, PLC cards or 
 stations are not merged, nor two devices that both have results in the inspection and test
 report. Without `merge` a tag that exists is refused.
 
+`list_merge_conflicts` (`tag`, `into`) says beforehand what does not go together: `problem` (why it cannot be merged) and
+`conflicts` of the kinds `value`, `main_part`, `main_functions` and `connection_points`. `take` of `rename_device` names
+the properties whose value comes from the device that joins.
+
 `exchange_device_tags` exchanges the tags of two devices (`tag`, `other`) in one step: each keeps its id,
 functions, parts, data, places and connections. Cables and harnesses, and devices with functions on released
 pages, are refused.
@@ -1785,6 +1794,8 @@ Quantities of the bill of materials (roadmap F13.13): the exports `bill_quantiti
 
 Texts that are not translated (roadmap F22.1): the commands `add_do_not_translate` and `remove_do_not_translate` of `languages` (`text`: a line, or several) put a line of the project texts on the project's list of texts that stay as they are and take it off again, one undo step each (`added`, `removed`); `list_do_not_translate` gives the list. An entry may have placeholders (`OEC-%0`). A listed text is left unchanged in output of every language, also when the dictionary has an entry for it; `missing_words`, the check `translations`, `collect_texts`, `suggest_translations`, the dictionary CSV and the lines a translator gets leave it out, and `fill_translations` counts it as `skipped`. Its entry in the dictionary stays and counts again once the text is off the list. The project file keeps the list as `keep` in `data/languages.json`, left out when it is empty. The additions are backwards compatible; `API_VERSION` is unchanged.
 
+What is translated (roadmap F22.4): `translation_extent` of `languages` lists the kinds of texts (`text_kinds`: the `kind` and `field` of the places `missing_words` gives, such as `symbol.function_text`, `text.text` or `device.` with the key of a property that has the Translate flag) and the types of pages (`page_types`), each with `key`, `title` and `translated`. `set_translation_extent` (`text_kinds`, `page_types`: keys separated by commas or blanks; `translate`) switches them on or off in one undo step. A text switched off is left unchanged in output of every language and in the display languages of the pages, and `missing_words`, `collect_texts`, the check `translations` and the lines a translator gets leave it out. Its entry in the dictionary stays and still translates the same words elsewhere. The project file keeps what is off as `skip_texts` and `skip_pages` in `data/languages.json`, left out when everything is translated. The additions are backwards compatible; `API_VERSION` is unchanged.
+
 Suggestions while typing (roadmap 4.13): the command `suggest_translations` of `languages` (`text`, optional `limit`, 10 when not given) lists the lines of the project and system dictionaries that contain the text, case ignored, and have a translation into a target language: those that begin with it first. Each has `text`, `translations` (language code to translation, the project's winning over the system's) and `system` (true for a line only the system dictionary has). The function text, the page description and the free texts of the editor offer them in a popup under the field while it is typed; choosing one sets the text and copies the translations the project dictionary does not have into it, as one undo step. Only the dictionaries are read: nothing leaves the computer while typing. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 Placed property texts: the command `remove_placed_property` (`id`, `key`) of the built-in plugin `properties` removes the text of the key, every copy of it, and answers `removed` and `placed`; a key not placed at the symbol and a key another text of the symbol is docked to are refused. `get_page` lists the `placed_properties` of each symbol: `key`, `dx`, `dy`, `size`, `hidden` and `dock_to`. `place_property` and `remove_placed_property` ignore blanks around `key`. The additions are backwards compatible; `API_VERSION` is unchanged.
@@ -1987,7 +1998,7 @@ The Properties pane, the values in the property database and the shared properti
 
 ### Page types
 
-Every page has a page type, a library item (kind `page_type`) that decides how the page behaves: `list_page_types` lists the built-in types (one per page kind: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) and those of the project with `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` and `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) adds or changes a type of the project based on a built-in one (a new type starts with the flags of its base; a type with the key of a built-in one takes its place; a change that the pages of the type could not take is refused); `set_page_type` (`page`, `type`) gives a page a type based on the built-in type of its kind and refuses a graphic type for a page with functions. The netlist, the device index, the cross references and the numbering take only the pages of an `analysed` type; on other schematic and overview pages only the single-line and overview symbols belong to their devices. The additions are backwards compatible; `API_VERSION` is unchanged.
+Every page has a page type, a library item (kind `page_type`) that decides how the page behaves: `list_page_types` lists the built-in types (one per page kind: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) and those of the project with `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` and `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) adds or changes a type of the project based on a built-in one (a new type starts with the flags of its base; a type with the key of a built-in one takes its place; a change that the pages of the type could not take is refused); `set_page_type` (`page`, `type`) gives a page a type based on the built-in type of its kind and refuses a graphic type for a page with functions. `set_page_template_type` (`name`, `type`) does the same for a page template of the project, whose pages then get the type; `list_page_templates` and `list_pages` give the `type`, `list_pages` also `analysed` (whether the page is analysed). `set_page_tree` takes `page_type` as a level. The netlist, the device index, the cross references and the numbering take only the pages of an `analysed` type; on other schematic and overview pages only the single-line and overview symbols belong to their devices. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 ### Connections and nets in requests
 

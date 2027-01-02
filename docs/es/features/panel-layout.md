@@ -42,6 +42,13 @@ los muestran.
   uno por fila (datos de artículo `Device rows`, si no uno por fila de sus
   `Module spaces`, separados `Row spacing`; cualquier otro campo con `Device rows: n`): los dispositivos se colocan en ellos y
   se mueven con el campo.
+- **Un dispositivo sin esquema:** un artículo arrastrado desde la gestión de artículos a una cara
+  de un armario se convierte allí en un dispositivo nuevo, salvo que sea accesorio del armario o
+  de un dispositivo que contiene. Tiene la definición de función del grupo de productos de su
+  artículo (un variador de frecuencia, un interruptor automático con los polos de su artículo), la
+  siguiente designación libre de sus letras y la estructura de los dispositivos del armario, y
+  trae los accesorios que exige su artículo. Un artículo cuyo grupo de productos no es un
+  dispositivo, como una etiqueta, no se acepta. Comando: `place_part_device`.
 - Un campo de la cuadrícula se dibuja tal como está construido: un bastidor de dos
   perfiles laterales, que lleva los carriles de un campo de distribución, sobre escuadras
   atornilladas a los soportes del armario que hay detrás, y delante su cubierta de
@@ -84,8 +91,14 @@ los muestran.
   como quepa. *Longitud* (carriles, canales, barras) toma la del espacio libre, la de toda la cara o
   placa de montaje, o la del carril o canal más cercano de la misma dirección: los dos extremos del que
   está al lado, la longitud del que está en línea. *Patrón de taladrado* (aparatos y accesorios cuyo
-  artículo tiene otros) lo monta con uno de ellos, en una fila cada aparato cuyo artículo lo tiene. Las opciones se mantienen hasta *Restablecer*. Los comandos `place_cabinet_device`,
+  artículo tiene otros) lo monta con uno de ellos, en una fila cada aparato cuyo artículo lo tiene. *Distancias* (aparatos y
+  accesorios) le da a mano espacio libre en cada lado. Las opciones se mantienen hasta
+  *Restablecer*. Los comandos `place_cabinet_device`, `place_part_device`,
   `place_devices_in_row`, `place_accessory` y `place_profile` tienen las mismas opciones.
+- **Vista previa de conexiones.** Con Espacio de montaje › Mostrar › *Vista previa de conexiones*,
+  un dispositivo que se mueve o coloca tiene líneas finas a los dispositivos del armario con los
+  que está conectado, para poder ponerlo cerca de ellos. La vista frontal muestra los de la misma
+  cara, la vista 3D los de todas las caras. Una vista guardada conserva el ajuste.
 - **Punto de agarre y punto de montaje.** Un elemento arrastrado solo o colocado se sujeta por
   uno de sus puntos, el *punto de agarre* (rojo): los bordes y el centro del clip de carril de
   un dispositivo, las esquinas, los centros de los bordes y el centro de su parte trasera, o
@@ -292,12 +305,22 @@ los muestran.
   *Fila completa* las envolventes acopladas a ella, dibujada en 3D como polígonos de
   sombreado plano, para que el PDF, el SVG y el DXF muestren el armario construido. Una
   página lleva varias vistas una junto a otra a una misma escala (la de la página o la
-  mayor que cabe): frente, atrás, lado izquierdo o derecho, superior, inferior o isométrica, cada
-  una con las puertas cerradas u omitidas (*Puertas cerradas*), el ancho y el alto
-  totales acotados (*Dimensiones totales*) y, si se quiere, colocada en un punto de la
-  página (*Colocado*). La primera vista puede seccionarse, explosionarse y llevar cotas
-  manuales. Comandos: `add_page --kind model_view`, `set_page --view --lineup --scale`,
-  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
+  mayor que cabe), o dispuestas libremente arrastrando un marco preliminar desde el asa
+  de movimiento o con las teclas de flecha (con Mayús una sola vista, con Alt sin ajuste,
+  Esc cancela): frente, interior de puerta (*Puerta (interior)*, también en planos de
+  montaje), atrás, lado izquierdo o derecho, superior, inferior o isométrica, cada una
+  con su propia envolvente, escala, puertas (*Puertas cerradas* con etiquetas exteriores
+  y placas de leyenda enmarcadas), fila (*Fila completa* con contornos de armarios),
+  plano de corte, vista explosionada, recorte (*Recortar vista*) o vista de detalle
+  (*Añadir vista de detalle*), dimensiones totales y cotas 2D propias (*Añadir cota*),
+  títulos y descripciones, y etiquetas 3D proyectadas de dispositivos (fondo transparente
+  o relleno) con leyenda arrastrable.
+  La pestaña contextual *Vista de modelo* y el panel Propiedades ofrecen todos los ajustes
+  de vista, cota y página; *Ajustes › Vista de modelo* fija lo que reciben las páginas
+  nuevas. Textos, gráficos, imágenes y cotas de dibujo se pueden dibujar sobre las vistas.
+  Comandos: `add_page --kind model_view`,
+  `set_page --view --lineup --scale --enclosure_info --show_scale --tag_legend_at`,
+  `set_model_view`, `set_model_dimension`, `set_model_defaults`.
   *Frente, arriba y abajo* crea estas tres vistas: el frente a la izquierda y, al lado, la
   superior sobre la inferior.
 - Salto entre un dispositivo en el esquema y su posición en el diseño del armario.
@@ -370,6 +393,14 @@ necesita por encima y por debajo según sus datos de artículo (`Clearance: 25 m
 un dispositivo tiene un modelo 3D, se comprueba la penetración de los **modelos**, no
 solo de sus cajas. Las pletinas de cobre colocadas también se comprueban frente a los
 elementos y entre sí, un extremo unido no frente a aquello a lo que está unido.
+
+El tamaño de un aparato o accesorio viene de su artículo y se puede cambiar a mano en sus
+propiedades; *Tamaño del artículo* vuelve a tomar el del artículo. Las *Distancias* de allí
+(arriba, abajo, izquierda, derecha) valen antes que las del artículo, para las comprobaciones y
+para lo que se coloca en fila o repetido: dos de ellos quedan separados lo que dice la separación,
+o la mayor de sus distancias si es más. *Distancias del artículo* las quita. Comando:
+`set_panel_item` con `part_size`, `clearance_above`, `clearance_below`, `clearance_left`,
+`clearance_right` y `part_clearances`.
 
 ## Puerta del armario
 
