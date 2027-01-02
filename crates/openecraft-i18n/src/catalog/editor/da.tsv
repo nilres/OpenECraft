@@ -1153,6 +1153,10 @@ Export library…	Eksportér bibliotek…
 Export macros (JSON)…	Eksportér makroer (JSON)…
 Export marking (CSV)…	Eksportér mærkater (CSV)…
 Export marking (Excel)…	Eksportér mærkater (Excel)…
+Export profile	Eksportprofil
+Export profile {} deleted	Eksportprofilen {} er slettet
+Export profile {} saved	Eksportprofilen {} er gemt
+Export profile {} saved, without the password	Eksportprofilen {} er gemt, uden adgangskoden
 Export settings…	Eksportér indstillinger…
 Export symbol table (CSV)…	Eksportér symboltabel (CSV)…
 Export the messages as CSV	Eksportér meddelelserne som CSV
@@ -1570,6 +1574,7 @@ Keep the values	Behold værdierne
 Keep this route when recalculating, as long as it is still possible	Bevar denne føring ved genberegning, så længe den stadig er mulig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Holder siden fast: krydsreferencer og spring fra navigatorerne åbner deres mål på en anden side
 Keeps the rows that do not match the filter	Beholder de rækker, der ikke passer til filteret
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Gemmer indstillingerne under dette navn i stedet for dem, profilen med dette navn har; en adgangskode gemmes aldrig
 Kept changes	Gemte ændringer
 Kept in the settings file of the user and used by every project.	Gemmes i brugerens indstillingsfil og bruges af hvert projekt.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Gemmes i brugerens indstillingsfil. Et projekt kan angive sit eget antal fortryd-trin; navnet og de seneste projekter er indstillinger for denne computer.
@@ -3367,6 +3372,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin venstre side mod den valgtes højre side; ledninger føres mellem dem gennem kabelgennemføringer
 The enclosures bayed with this one beside it, as they stand in the line-up	Skabene, der er sammenbygget med dette, ved siden af det, som de står i rækken
 The endpoint cannot start: {}	Slutpunktet kan ikke starte: {}
+The export profile {} belongs to another export: choose another name	Eksportprofilen {} hører til en anden eksport: vælg et andet navn
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Den flade på skabet, som pladen er parallel med: dens plads og afstand måles på og fra den flade
 The file could not be imported as parts.	Filen kunne ikke importeres som artikler.
 The file has settings this version does not know, they are left out: {}	Filen har indstillinger, som denne version ikke kender; de udelades: {}
@@ -3555,6 +3561,7 @@ The service answered with an error: {}	Tjenesten svarede med en fejl: {}
 The service cannot be reached: {}	Tjenesten kan ikke nås: {}
 The service is busy or the limit of the account is reached ({}): {}	Tjenesten er optaget, eller kontoens grænse er nået ({}): {}
 The service refused the key ({}): {}	Tjenesten afviste nøglen ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Indstillingerne i dette vindue, gemt i projektet under et navn; Filer › Eksport og kommandolinjen udfører eksporten med dem
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Den andel af dagslyset, som snavs efterlader på vinduernes glas: 0.9 for vinduer, der rengøres, 1 for rent glas
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Den andel af stoffet, der er åbninger: der går lyset lige igennem, og solen med det
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Den andel af brugstimerne, hvor dagslyset alene når den krævede belysningsstyrke, i middel over arbejdsplanet

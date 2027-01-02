@@ -1153,6 +1153,10 @@ Export library…	Bibliotheek exporteren…
 Export macros (JSON)…	Macro's exporteren (JSON)…
 Export marking (CSV)…	Markering exporteren (CSV)…
 Export marking (Excel)…	Markering exporteren (Excel)…
+Export profile	Exportprofiel
+Export profile {} deleted	Exportprofiel {} verwijderd
+Export profile {} saved	Exportprofiel {} opgeslagen
+Export profile {} saved, without the password	Exportprofiel {} opgeslagen, zonder het wachtwoord
 Export settings…	Instellingen exporteren…
 Export symbol table (CSV)…	Symbooltabel exporteren (CSV)…
 Export the messages as CSV	De meldingen exporteren als CSV
@@ -1570,6 +1574,7 @@ Keep the values	De waarden behouden
 Keep this route when recalculating, as long as it is still possible	Deze route behouden bij het herberekenen, zolang dat nog mogelijk is
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Houdt de pagina waar ze is: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
 Keeps the rows that do not match the filter	Behoudt de rijen die niet aan het filter voldoen
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Bewaart de instellingen onder deze naam, in plaats van die van het profiel met deze naam; een wachtwoord wordt nooit bewaard
 Kept changes	Bewaarde wijzigingen
 Kept in the settings file of the user and used by every project.	Bewaard in het instellingenbestand van de gebruiker en gebruikt door elk project.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Bewaard in het instellingenbestand van de gebruiker. Een project kan een eigen aantal stappen ongedaan maken instellen; de naam en de recente projecten zijn instellingen van deze computer.
@@ -3367,6 +3372,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	De behuizing staat met haar linkerzijde tegen de rechterzijde van de gekozen behuizing; draden lopen ertussen door kabeldoorvoeren
 The enclosures bayed with this one beside it, as they stand in the line-up	De kasten die naast deze zijn aangebouwd, zoals ze in de rij staan
 The endpoint cannot start: {}	Het eindpunt kan niet starten: {}
+The export profile {} belongs to another export: choose another name	Het exportprofiel {} hoort bij een andere export: kies een andere naam
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Het vlak van de kast waaraan de plaat evenwijdig is: plaats en afstand worden op en vanaf dat vlak gemeten
 The file could not be imported as parts.	Het bestand kon niet als artikelen worden geïmporteerd.
 The file has settings this version does not know, they are left out: {}	Het bestand heeft instellingen die deze versie niet kent; ze worden weggelaten: {}
@@ -3555,6 +3561,7 @@ The service answered with an error: {}	De dienst antwoordde met een fout: {}
 The service cannot be reached: {}	De dienst is niet bereikbaar: {}
 The service is busy or the limit of the account is reached ({}): {}	De dienst is bezet of de limiet van het account is bereikt ({}): {}
 The service refused the key ({}): {}	De dienst heeft de sleutel geweigerd ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	De instellingen van dit venster, onder een naam in het project bewaard; Bestand › Exporteren en de opdrachtregel voeren de export ermee uit
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Het aandeel van het daglicht dat vuil op het glas van de ramen overlaat: 0,9 voor ramen die worden schoongemaakt, 1 voor schoon glas
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Het aandeel van het doek dat openingen zijn: daar gaat het licht rechtdoor, en de zon ermee
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Het aandeel van de gebruiksuren waarin het daglicht alleen de vereiste verlichtingssterkte haalt, gemiddeld over het werkvlak
