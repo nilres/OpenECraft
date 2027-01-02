@@ -1,0 +1,1 @@
+- **Part of an area of a terminal strip:** *Choose a part…* in the strip window opens the part selection with the terminal parts that fit the terminals of the area (command `list_area_parts`), also those of the own parts database, and gives the terminals the connection point designations of the function templates if wanted (`designations` of `set_area_part`).

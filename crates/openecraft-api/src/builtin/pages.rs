@@ -13,6 +13,8 @@ use openecraft_core::{frame, ops, potentials, sections};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
+pub mod adapt;
+
 pub struct Pages;
 
 impl Plugin for Pages {
@@ -34,7 +36,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "list_pages",
         help: tr_const!("Lists the pages of the project"),
-        params: &[optional("work_area", Kind::Str, tr_const!("Only the pages of this work area (list_structure)"))],
+        params: &[optional("work_area", Kind::Str, tr_const!("Only the pages of this work area (list_structure)")), openecraft_core::exporters::WORKING_SECTION],
         run: |c, a| list_pages(c.project(), a),
     },
     CtxSpec {
@@ -50,7 +52,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("id", Kind::Int, tr_const!("Symbol ID")),
             optional("page", Kind::Str, tr_const!("Page")),
         ],
-        run: |c, a| list_cross_references(c.project(), a),
+        run: |c, a| openecraft_core::frame::with_column_offsets(c.project(), || list_cross_references(c.project(), a)),
     },
     CtxSpec {
         name: "list_sections",
@@ -291,6 +293,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             param("pages", Kind::Str, tr_const!("The pages to copy (names separated by commas)")),
             optional("after", Kind::Str, tr_const!("Inserts the copies after this page (default: after the last of the pages copied)")),
+            adapt::ASSIGNMENT, adapt::FUNCTION, adapt::INSTALLATION, adapt::LOCATION, adapt::OTHER, adapt::PRODUCT, adapt::DOCUMENT,
+            adapt::ADAPT, adapt::TAGS, adapt::AUTOMATIC_NAMES,
         ],
         run: duplicate_pages,
     },
@@ -386,7 +390,7 @@ fn section_json(prj: &Project, id: u64) -> Value {
 fn sort_pages(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
     let changed = ctx.edit(|p| Ok(openecraft_core::page_tree::sort_pages(p)))?;
     let prj = ctx.project();
-    Ok(json!({ "changed": changed, "pages": prj.pages.iter().map(structure::page_full_name).collect::<Vec<_>>() }))
+    Ok(json!({ "changed": changed, "pages": prj.pages.iter().map(|pg| prj.page_full_name(pg)).collect::<Vec<_>>() }))
 }
 
 fn list_sections(prj: &Project, _: &Args) -> Result<Value, String> {
@@ -478,8 +482,16 @@ fn list_pages(prj: &Project, a: &Args) -> Result<Value, String> {
         Some(name) => Some(prj.structures.work_area(name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No work area named {}", name)))?),
         None => None,
     };
-    let pages = prj.pages.iter().enumerate().filter(|(_, pg)| area.is_none_or(|w| w.shows_page(pg))).map(|(i, pg)| {
-        let mut v = page_json(pg);
+    let section = match a.str("working_section").map(str::trim).filter(|s| !s.is_empty()) {
+        Some(name) => {
+            let def = openecraft_core::working_sections::find(prj, name).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
+            Some(openecraft_core::working_sections::members(prj, def)?.pages(prj))
+        }
+        None => None,
+    };
+    let shown = |i: usize, pg: &Page| area.is_none_or(|w| w.shows_page(pg)) && section.as_ref().is_none_or(|s| s.binary_search(&i).is_ok());
+    let pages = prj.pages.iter().enumerate().filter(|(i, pg)| shown(*i, pg)).map(|(i, pg)| {
+        let mut v = page_json(prj, pg);
         v["section"] = sections::full_number(prj, sections::of_page(prj, i)).into();
         v["symbols"] = pg.symbols.len().into();
         v["wires"] = pg.wires.len().into();
@@ -494,7 +506,7 @@ fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
     let pg = &prj.pages[pi];
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
     let numbers = openecraft_core::wirenum::wire_numbers(prj, &open, Some(pi));
-    let mut v = page_json(pg);
+    let mut v = page_json(prj, pg);
     let symbols = prj.symbol_table();
     v["symbols"] = pg
         .symbols
@@ -1025,7 +1037,7 @@ fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let id = ctx.project().pages[i].id;
     if let Some(name) = a.str("name") {
         let prj = ctx.project();
-        let name = structure::page_name::check(prj, Some(i), name, &structure::page_designation(&prj.pages[i]))?;
+        let name = structure::page_name::check(prj, Some(i), name, &prj.page_designation(&prj.pages[i]))?;
         ctx.set(id, PropRef::PageName, Prop::Text(name))?;
     }
     if let Some(d) = a.str("description") {
@@ -1145,7 +1157,7 @@ fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         (None, None) => {}
     }
     let prj = ctx.project();
-    let mut v = page_json(&prj.pages[i]);
+    let mut v = page_json(prj, &prj.pages[i]);
     v["section"] = sections::full_number(prj, sections::of_page(prj, i)).into();
     Ok(v)
 }
@@ -1260,14 +1272,18 @@ fn list_cross_references(prj: &Project, a: &Args) -> Result<Value, String> {
     let selected_page = a.str("page").map(|name| page_index(prj, name)).transpose()?;
     let selected_id = a.int("id").map(|id| u64::try_from(id).map_err(|_| tr_fmt!("Not a symbol id: {}", id))).transpose()?;
     let idx = openecraft_core::index::Index::build(prj);
+    let row = |id: u64, page: &str, tag: &str, refs: &[openecraft_core::references::Reference]| json!({"id":id,"page":page,"tag":tag,
+        "text":openecraft_core::references::text(refs),
+        "references":refs.iter().map(|r|json!({"text":r.text,"page":r.page.map(|p|prj.pages[p].name.as_str()),"id":(r.sym_id != 0).then_some(r.sym_id)})).collect::<Vec<_>>() });
     let mut rows = Vec::new();
     for (pi, page) in prj.pages.iter().enumerate().filter(|(pi, _)| selected_page.is_none_or(|p| p == *pi)) {
         for symbol in page.symbols.iter().filter(|s| selected_id.is_none_or(|id| id == s.id)) {
             let Some(def) = prj.symbol(&symbol.sym) else { continue };
             let refs = openecraft_core::references::shown(prj, &idx, pi, &def, symbol);
-            rows.push(json!({"id":symbol.id,"page":page.name,"tag":symbol.tag,
-                "text":openecraft_core::references::text(&refs),
-                "references":refs.iter().map(|r|json!({"text":r.text,"page":r.page.map(|p|prj.pages[p].name.as_str()),"id":(r.sym_id != 0).then_some(r.sym_id)})).collect::<Vec<_>>() }));
+            rows.push(row(symbol.id, &page.name, &symbol.tag, &refs));
+        }
+        for line in page.cable_defs.iter().filter(|c| selected_id.is_none_or(|id| id == c.id)) {
+            rows.push(row(line.id, &page.name, &line.cable, &openecraft_core::references::cable_lines(prj, &idx, pi, line)));
         }
     }
     Ok(rows.into())
@@ -1281,7 +1297,7 @@ fn renumber_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         return Err(openecraft_core::model::released::Refusal::of(prj, [id]).refuse());
     }
     let name = openecraft_core::sections::next_name_like(prj, i);
-    let name = structure::page_name::check(prj, Some(i), &name, &structure::page_designation(&prj.pages[i]))?;
+    let name = structure::page_name::check(prj, Some(i), &name, &prj.page_designation(&prj.pages[i]))?;
     let before = prj.pages[i].name.clone();
     ctx.set(id, PropRef::PageName, Prop::Text(name.clone()))?;
     Ok(json!({ "id": id, "before": before, "page": name }))
@@ -1338,7 +1354,7 @@ fn move_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let m = ops::PageMove { pages, to, devices: a.value("devices").and_then(Value::as_bool).unwrap_or(true), renumber: a.flag("renumber") };
     let moved = ctx.edit(|p| ops::move_pages(p, &m))?;
     let prj = ctx.project();
-    let names: Vec<String> = m.pages.iter().map(|&i| structure::page_full_name(&prj.pages[i])).collect();
+    let names: Vec<String> = m.pages.iter().map(|&i| prj.page_full_name(&prj.pages[i])).collect();
     let renumbered: Vec<Value> = moved.renumbered.iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();
     Ok(json!({ "pages": names, "renumbered": renumbered, "devices_kept": moved.kept }))
 }
@@ -1350,9 +1366,10 @@ fn duplicate_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let mut seen = std::collections::BTreeSet::new();
     pages.retain(|i| seen.insert(*i));
     let at = a.str("after").map(str::trim).filter(|s| !s.is_empty()).map(|after| page_index(prj, after).map(|i| i + 1)).transpose()?;
-    let r = ctx.edit(|p| openecraft_core::transfer::duplicate_pages(p, &pages, at))?;
+    let adapt = adapt::adapt_of(prj, &pages, a, Default::default())?;
+    let r = ctx.edit(|p| openecraft_core::transfer::duplicate_pages_adapted(p, &pages, at, &adapt))?;
     let prj = ctx.project();
-    let names: Vec<String> = r.pages.iter().filter_map(|id| prj.pages.iter().find(|pg| pg.id == *id)).map(structure::page_full_name).collect();
+    let names: Vec<String> = r.pages.iter().filter_map(|id| prj.pages.iter().find(|pg| pg.id == *id)).map(|pg| prj.page_full_name(pg)).collect();
     let renamed: Vec<Value> = r.renamed.iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();
     Ok(json!({ "pages": names, "renamed": renamed }))
 }

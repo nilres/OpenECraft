@@ -1,0 +1,1 @@
+- **Wiring order at release:** a released revision keeps the wiring order of every net, so that a device moved in the panel layout later does not rewire released pages; a check names a net whose connection points changed since.

@@ -195,7 +195,7 @@ fn stale() -> String {
 pub fn replace_step(session: &mut Session, plugins: &Plugins, picker: &Picker, key: &str) -> Result<usize, String> {
     let command = plugins.command("update_symbol").ok_or_else(|| tr("The plugin of this command is switched off").to_string())?;
     let pg = session.prj.pages.iter().find(|pg| pg.id == picker.page).filter(|pg| picker.ids.iter().all(|id| pg.symbols.iter().any(|s| s.id == *id))).ok_or_else(stale)?;
-    let page = openecraft_core::structure::page_full_name(pg);
+    let page = session.prj.page_full_name(pg);
     let batch: openecraft_api::Batch = picker
         .ids
         .iter()
@@ -396,11 +396,11 @@ pub fn choices(prj: &Project, replacements: Vec<ops::Replacement>, category: Opt
 }
 
 /// Whether every word of `query` is found in the name (also translated), key, letter or category of `c` (`*` and `?`
-/// as placeholders).
+/// as placeholders; `AND`, `OR`, `NOT` and quotes as in the Insert center).
 pub fn matches(query: &str, c: &Choice) -> bool {
     let texts = [c.name, tr(c.name), c.key.as_str(), c.letter.as_str(), c.category.title()].join(" ");
     let all = format!("{texts} {}", openecraft_core::keywords::keywords(&texts));
-    query.split_whitespace().all(|w| crate::commands::wildcard_match(w, &all))
+    openecraft_parts::search::Query::parse(query).matches(|t| crate::insert_center::text_has(t, &all))
 }
 
 /// A tile of the picker: the preview of the symbol and its name, highlighted when it is `chosen`.

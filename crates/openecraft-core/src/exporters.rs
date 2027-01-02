@@ -190,7 +190,7 @@ pub fn builtin() -> Vec<Exporter> {
         if let Some(p) = plugs.first().filter(|p| !crate::plugs::plug_tags(prj).contains(p)) {
             return Err(tr_fmt!("No plug {}", p));
         }
-        Ok(crate::pinout::svg(prj, &an.netlist, &an.open, &plugs))
+        Ok(crate::pinout::svg(prj, an.drawn(prj), &an.open, &plugs))
     }))
     .exporter_with("lighting_report", tr_const!("Lighting report: a sheet per room with the map of its illuminance (SVG)"), "svg", false, vec![ROOM], text(|prj, _, a| {
         let sheets = lighting_report::sheets_of(prj, a.str("room"))?;

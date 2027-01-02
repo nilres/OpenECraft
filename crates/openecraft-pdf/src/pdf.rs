@@ -944,7 +944,7 @@ fn outline_nodes(prj: &Project, sel: &[usize]) -> Vec<Outline> {
 fn page_title(prj: &Project, i: usize, pattern: &str) -> String {
     let own = openecraft_core::forms::fill(pattern, prj, i).split_whitespace().collect::<Vec<_>>().join(" ");
     if own.is_empty() {
-        return format!("{} {}", openecraft_core::structure::page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string();
+        return format!("{} {}", prj.page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string();
     }
     own
 }
