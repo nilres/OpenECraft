@@ -130,6 +130,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - Where a function looks for the tag it adopts (built-in property 568, `function.tag_search_direction`, F04.4); 0.1.8 keeps the value and does not read it.
 - A retired symbol (`UserSymbol::retired`, F05.4).
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
+- Whether a conductor runs through a current transformer in one piece (built-in property 569, `function.conductor_passes`, F06.10); 0.1.8 draws two connections.
 
 **Parts**
 
@@ -153,6 +154,8 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The definition of a plug and the plug pins a part of a device is on (`PlugData::definition`, `PartRef::pins`, F08.15).
 - The reports a terminal strip is left out of (`StripData::left_out`, F08.1).
 - The side of those pins (`PartRef::side`, F08.17).
+- The terminal types *Switching* and *Diode* (`terminal.type`, F08.2); 0.1.8 keeps the value and does not offer it.
+- The PLC address and the type of a terminal in a report definition (`plc_address`, F08.14; `type`, F08.2) and as columns a report form names; 0.1.8 keeps the names, shows an error in such a column of a definition and leaves those of a form out.
 - The terminals drawn open (`SymbolInst::opened`, F08.8).
 - A further placement that is a piece of a distributed terminal (`SymbolInst::piece`, F08.9); 0.1.8 would also take the wires at a piece for open.
 - The numbering schemes of terminals and pins (`Project::member_numberings`, F08.13), a library kind of their own (folder layout 34, archive version 25).
@@ -181,8 +184,11 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The name of a drawn shield (`CableDef::shield_name`, F09.2).
 - The shield a cable shield symbol connects (`SymbolInst::shield`, [#2749](https://github.com/nilres/OpenECraft/issues/2749)).
 - The function text of a cable and its cores with cross-section (built-in properties 551 and 552, `cable.function_text`, `cable.size`, [#2762](https://github.com/nilres/OpenECraft/issues/2762)).
-- Which cores of a cable are twisted with each other (built-in property 569, `cable.core_pairs`, `Cable::core_pairs`, F06.6).
+- Which cores of a cable are twisted with each other (built-in property 572, `cable.core_pairs`, `Cable::core_pairs`, F06.6).
+- The standard cable whose cores a definition line drawn by hand gives (`WireSettings::standard_cable`, F09.10).
 - How the routes laid by hand lie (`RouteRule::way`).
+- Which cables the cable generation made (`Cable::generated`, F09.7).
+- Which cable definition lines it made (`CableDef::generated`, F09.7).
 - The extra length a device gives the field cables that end at it (built-in property 565, `device.field_cable_extra_length`, F09.13).
 
 **PLC**
@@ -208,26 +214,36 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 **Reports and schemes**
 
 - The workflow bundles and the comparison and import scheme a project uses (`Project::scheme_bundles`, roadmap 2.53).
+- The description and the structure of the pages of a report block and how they are numbered (`ReportBlock::description`, `own_structure`, `numbering`, F14.3, F14.4).
 - The condition of the project that says whether a report block applies (`ReportBlock::condition`, F14.6).
 - A filter of a report form can be negated or switched off (`RowFilter::negated`, `inactive`, F14.4); 0.1.8 would apply such a filter the plain way round and drop them on a save.
 - The columns of a report form that start a new page when their value changes (`ReportForm::new_page`, F14.4).
 - What an import of a project left out (the record `import_report` of `Project::import_sources`, roadmap 4.1); 0.1.8 keeps the record and does not show it.
 - A page can show the report *Cutout legend* (`ReportKind::CutoutLegend`, F26.7); 0.1.8 cannot read it.
+- A page can show the report *Terminal diagram by connection point* (`ReportKind::TerminalPoints`, F08.14); 0.1.8 cannot read it.
 - A page can show the reports *Assembly overview* and *PLC card overview* (`ReportKind::AssemblyOverview`, `PlcCardOverview`, F14.1); 0.1.8 cannot read it.
 - A page can show the report *Title page* (`ReportKind::TitlePage`, F14.1); 0.1.8 cannot read it.
 - A page can show the report *Placed macros* (`ReportKind::PlacedMacros`, F14.1); 0.1.8 cannot read it.
 - A page can show the report *Connection tracking* (`ReportKind::ConnectionTracking`, F14.2); 0.1.8 cannot read it.
+- The report scheme a device or a cable names for itself (built-in properties 570 and 571, `device.report_scheme`, `cable.report_scheme`, F14.4); 0.1.8 keeps the value and does not read it.
+- A page can show the reports *Parts list (per device)*, *Plug overview*, *Manufacturers and suppliers*, *Symbol overview*, *Forms documentation*, *Plot frame documentation* and *Project options overview* (`ReportKind::DevicePartsList`, `PlugOverview`, `PartCompanies`, `SymbolOverview`, `FormsOverview`, `FrameOverview`, `OptionsOverview`, F14.1); 0.1.8 cannot read them.
 - The position numbers of the bill of materials (`Project::bill_numbers`, F13.13).
+- A labeling scheme can have the columns for the part of what is marked (`Column::PartNumber`, `TypeNumber`, `OrderNumber`, `Manufacturer`, `Description`, F14.12); 0.1.8 cannot read it.
 
 **Exports**
 
-- An export profile can name exports and parameters that came after 0.1.8 (`ExportProfile::exporter`, `options`); 0.1.8 keeps them on a save, but refuses to run such a profile, as it does not know them: the export `pdf_zip`, the parameter `file_name` of the exports with a file per page, and `folders` where it is new (F21.7).
+- An export profile can name exports and parameters that came after 0.1.8 (`ExportProfile::exporter`, `options`); 0.1.8 keeps them on a save, but refuses to run such a profile, as it does not know them: the export `pdf_zip`, the parameter `file_name` of the exports with a file per page, the parameters `text_from`, `text_to` and `text_middle` of the lists for wire machines (F14.12), and `folders` where it is new (F21.7).
 - The parameter `read_only` of the PDF exports in an export profile (F21.7); 0.1.8 treats it in the same way.
 - The options `page`, `since` and `style` of an export profile can be empty (F21.7); 0.1.8 keeps them until the profile is changed there.
 - The parameter `fast_web_view` of the PDF export in an export profile (F21.7); 0.1.8 treats it in the same way.
 - The parameters `zoom` and `bookmarks` of the PDF export in an export profile (F21.7); 0.1.8 treats them in the same way.
 - The parameter `bookmark_text` of the PDF export in an export profile (F21.7); 0.1.8 treats it in the same way.
 - The export `pdf_documents` with its parameter `skip_missing` in an export profile (F21.7); 0.1.8 treats them in the same way.
+- The parameter `languages` of the PDF exports in an export profile (F21.8); 0.1.8 treats it in the same way.
+- The parameter `device_pages` of the PDF exports in an export profile (F21.8); 0.1.8 treats it in the same way.
+- The parameter `device_filter` of the PDF exports in an export profile (F21.8); 0.1.8 treats it in the same way.
+- The parameter `jump_chain` of the PDF exports in an export profile (F21.8); 0.1.8 treats it in the same way.
+- The parameters `device_areas`, `device_properties` and `part_properties` of the PDF exports in an export profile (F21.8); 0.1.8 treats them in the same way.
 
 **Checks, safety and sizing**
 

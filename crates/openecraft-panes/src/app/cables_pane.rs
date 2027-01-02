@@ -16,6 +16,7 @@ use openecraft_core::properties::Object;
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{Shield, ShieldExtent};
 use openecraft_core::netlist::{self, Connection};
+use openecraft_core::line::{self, AgainstPart};
 use openecraft_core::ops;
 use serde_json::{json, Value};
 use openecraft_view::ViewParams;
@@ -31,6 +32,8 @@ struct Drawn {
     named: std::collections::HashSet<(String, String)>,
     /// Its hoses with their ends, which the cores of hose and pipe lines carry ([`hose_labels`]).
     hoses: Vec<(ConnectionKey, String)>,
+    /// The cores of the cables with a part beside those of the part ([`line::against_part`]).
+    parts: std::collections::HashMap<String, Option<AgainstPart>>,
 }
 
 /// The Cables pane: the cables of the view.
@@ -152,6 +155,7 @@ impl CablesPane {
         if self.wires_of != state {
             (self.wires, self.wires_of) = (openecraft_core::render::cable_wires(prj, &session.analysis.connections), state);
             self.drawn.named = named_cores(prj);
+            self.drawn.parts = prj.cables.iter().filter(|c| !c.part.is_empty() && c.media.is_cable()).map(|c| (c.tag.clone(), line::against_part(prj, c))).collect();
             // A netlist older than the project can name what is gone: the hoses stay until it is current.
             if session.analysis_current() {
                 self.drawn.hoses = hose_labels(prj, &session.analysis.open);
@@ -187,6 +191,7 @@ impl CablesPane {
                             // The cores in their order, which the next wires take; each with its wires.
                             let list = c.core_list();
                             let rows = core_wires(&list, &used);
+                            let against = drawn.parts.get(&c.tag);
                             for (i, core) in list.iter().enumerate() {
                                 let menu = row_menu::begin(ui, ("core", &c.tag, row_menu::content(core)));
                                 ui.horizontal_wrapped(|ui| {
@@ -203,12 +208,18 @@ impl CablesPane {
                                         ui.weak(core.as_str());
                                     }
                                     rows[i].iter().for_each(|w| link(ui, w));
+                                    if against.and_then(Option::as_ref).is_some_and(|a| a.in_part.get(i) == Some(&false)) {
+                                        ui.colored_label(crate::style::warning(), tr("not in the part")).on_hover_text(tr_fmt!("Part {} has no core of this designation", c.part));
+                                    }
                                     // A repeated designation shares the row of its first core.
                                     if !list[..i].contains(core) {
                                         ui.add_enabled_ui(cores, |ui| core_row(ui, session, drawn, c, core, choices, &mut out.command));
                                     }
                                 });
                                 menu.end(ui);
+                            }
+                            if let Some((text, open)) = against.and_then(|a| part_text(a.as_ref())) {
+                                ui.colored_label(if open { crate::style::neutral() } else { crate::style::warning() }, text);
                             }
                             ui.add_enabled_ui(cores, |ui| shield_rows(ui, c, &mut out.command));
                             // Wires with a core the cable does not have come after them.
@@ -229,6 +240,10 @@ impl CablesPane {
                         header.context_menu(|ui| {
                             if ui.add_enabled(can.rename && name.is_none(), egui::Button::new(tr("Rename cable…"))).on_disabled_hover_text(name.unwrap_or_default()).clicked() {
                                 out.rename = Some(c.id);
+                                ui.close();
+                            }
+                            if c.generated && ui.add_enabled(cores, egui::Button::new(tr("Keep as manual cable"))).on_hover_text(tr("Later runs of Generate cables leave it alone")).on_disabled_hover_text(row.unwrap_or_default()).clicked() {
+                                out.command = Some(("keep_generated_cables", json!({ "cables": c.tag })));
                                 ui.close();
                             }
                             for (all, text, hint) in [
@@ -316,6 +331,16 @@ fn pairs_menu(ui: &mut egui::Ui, c: &Cable, command: &mut Option<(&'static str, 
             }
         }
     });
+}
+
+/// What the pane says below the cores about the part of the cable, and whether it only says that nothing could be
+/// compared. Nothing when the cable has every core of the part.
+pub fn part_text(against: Option<&AgainstPart>) -> Option<(String, bool)> {
+    match against {
+        None => Some((tr("Cores against the part: not verified, the part is unknown or states none").to_string(), true)),
+        Some(a) if a.missing.is_empty() => None,
+        Some(a) => Some((tr_fmt!("Cores of the part the cable does not have: {}", a.missing.join(" ")), false)),
+    }
 }
 
 /// The shield rows of `c`, each to remove, and the shields to add.
