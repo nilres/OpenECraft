@@ -63,9 +63,10 @@ fn item_kind(shown: i64, stored: i64) -> ItemKind {
         (201, _) => ItemKind::Cabinet,
         (202, _) => ItemKind::Door,
         (204, _) => ItemKind::Plate,
-        (206, _) => ItemKind::Duct,
+        // 207 has no name of its own; it is of the same category as the ducts, with a cross section and a filling.
+        (206 | 207, _) => ItemKind::Duct,
         (208, _) => ItemKind::Rail,
-        (207 | 210, _) => ItemKind::Accessory,
+        (210, _) => ItemKind::Accessory,
         (221, _) => ItemKind::Way,
         (_, 161 | 170) => ItemKind::Duct,
         (_, 162) => ItemKind::Plate,

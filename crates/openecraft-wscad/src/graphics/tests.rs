@@ -26,6 +26,15 @@ fn an_arc_runs_clockwise_from_its_start() {
 }
 
 #[test]
+fn the_bits_of_an_alignment_name_side_and_height() {
+    use {Height::*, Side::*};
+    let cases = [(0, Left, Top), (2, Right, Top), (8, Left, Height::Bottom), (16, Left, Height::Middle), (18, Right, Height::Middle), (26, Right, Baseline), (30, Side::Middle, Baseline)];
+    for (bits, side, height) in cases {
+        assert_eq!(anchor(bits), (side, height), "{bits}");
+    }
+}
+
+#[test]
 fn a_half_circle_is_the_half_its_number_names() {
     for (qd, side) in [("3", (1.0, -1.0)), ("6", (-2.0, 2.0)), ("9", (4.0, 2.0)), ("12", (1.0, 5.0))] {
         let e = parse(&format!(r#"<SL><kreis cx="1" cy="2" r="3" type="KreisH" qd="{qd}"/></SL>"#)).unwrap();

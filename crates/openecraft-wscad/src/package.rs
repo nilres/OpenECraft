@@ -7,7 +7,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use crate::graphics::{self, Counts, Role, Shape, Style};
 use openecraft_import::jet::{self, Row};
 use crate::project::{pin_names, shown};
-use crate::source::{arc, at, field, graphic, r2, MEASURED_CAPITALS};
+use crate::source::{arc, at, field, graphic, r2, USUAL_CAPITALS};
 use crate::container;
 use openecraft_base::xml::{self, Element};
 use openecraft_base::zip;
@@ -305,7 +305,7 @@ impl Package {
         }
         for g in &mut graphics {
             if let Graphic::Text { size, .. } | Graphic::Field { size, .. } = g {
-                *size = r2(*size * MEASURED_CAPITALS).max(0.1);
+                *size = r2(*size * USUAL_CAPITALS).max(0.1);
             }
         }
         for (what, count) in left_out {

@@ -15,8 +15,8 @@ mod routes;
 
 const SCOPE: &str = "function.connection_scope";
 const SHOW_REFERENCES: &str = "function.xref_display";
-/// Height of the capitals to the size of a text, measured on printed pages: where the font is not said.
-pub(crate) const MEASURED_CAPITALS: f64 = 0.659;
+/// Height of the capitals to the size of a text where the font is not said: that of Roboto Mono.
+pub(crate) const USUAL_CAPITALS: f64 = 0.933 * 1456.0 / 2048.0;
 /// An interruption without a graphic: a point the source shows at several symbols.
 const SAME_POINT: &str = "wscad_same_point";
 
@@ -58,13 +58,13 @@ pub(crate) fn arc(center: Point, radius: f64, from: f64, to: f64) -> Vec<Point> 
     }).collect()
 }
 
-/// The point on the baseline of a text.
+/// The point on the baseline of a text, by what the exported PDF shows; the lower edge is that of letters like `g`.
 fn baseline(t: &graphics::Text) -> Point {
     let below = match t.height {
-        Height::Top => 0.8,
-        Height::Middle => 0.35,
-        Height::Bottom if t.framed => -0.25,
-        Height::Bottom | Height::Baseline => 0.0,
+        Height::Top => 1.06,
+        Height::Middle => 0.43,
+        Height::Bottom => -0.25,
+        Height::Baseline => 0.0,
     } * t.size;
     let (sin, cos) = t.angle.to_radians().sin_cos();
     (t.at.0 + below * sin, t.at.1 + below * cos)
@@ -235,7 +235,7 @@ impl Writer {
 
     /// The size of a text is the height of its capitals.
     fn text_heights(&mut self) {
-        let scale = self.p.capitals.unwrap_or(MEASURED_CAPITALS);
+        let scale = self.p.capitals.unwrap_or(USUAL_CAPITALS);
         let sizes = self.out.definitions.values_mut().flat_map(|d| &mut d.graphics).filter_map(|g| match g {
             Graphic::Text { size, .. } | Graphic::Field { size, .. } => Some(size),
             _ => None,

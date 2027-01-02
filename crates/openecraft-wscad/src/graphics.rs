@@ -52,8 +52,6 @@ pub struct Text {
     pub side: Side,
     pub height: Height,
     pub role: Role,
-    /// A text of the sheet frame: its bottom is the lower edge of the text box, not the baseline.
-    pub framed: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -120,9 +118,15 @@ impl<'a> Style<'a> {
     }
 }
 
+/// The bits of `align`: 2 right, 4 middle; 8 the lower edge of the letters, 16 their middle, both the baseline.
 fn anchor(bits: i64) -> (Side, Height) {
     let side = if bits & 4 != 0 { Side::Middle } else if bits & 2 != 0 { Side::Right } else { Side::Left };
-    let height = if bits & 8 != 0 { Height::Bottom } else if bits & 16 != 0 { Height::Middle } else { Height::Top };
+    let height = match bits & 24 {
+        24 => Height::Baseline,
+        16 => Height::Middle,
+        8 => Height::Bottom,
+        _ => Height::Top,
+    };
     (side, height)
 }
 
@@ -373,7 +377,7 @@ fn texts(t: &str, (mut x, mut y): Point, style: &Style, role: &Role, frame: Opti
     let above = if height == Height::Middle { (t.split('\n').count() - 1) as f64 / 2.0 } else { 0.0 };
     t.split('\n').enumerate().map(|(k, line)| {
         let d = (k as f64 - above) * size;
-        Shape::Text(Text { at: (x + d * sin, y + d * cos), text: line.into(), size, angle, side, height, role: role.clone(), framed: false })
+        Shape::Text(Text { at: (x + d * sin, y + d * cos), text: line.into(), size, angle, side, height, role: role.clone() })
     }).collect()
 }
 
@@ -576,11 +580,6 @@ pub fn template(e: Option<&Element>, own: &str, counts: &mut Counts) -> (Vec<Sha
             }
             let data = BASE64_STANDARD.decode(im.text.split_whitespace().collect::<String>()).unwrap_or_default();
             out.extend(image(&im, (0.0, 0.0), &data, counts));
-        }
-    }
-    for s in &mut out {
-        if let Shape::Text(t) = s {
-            t.framed = true;
         }
     }
     (out, fields)

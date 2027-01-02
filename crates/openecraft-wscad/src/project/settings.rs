@@ -8,7 +8,7 @@ use std::collections::BTreeMap;
 /// The size of the letters (their em) to the size of a text.
 const EM: f64 = 0.933;
 /// Height of the capitals to the em of the fonts.
-const CAPITALS: [(&str, f64); 2] = [("roboto mono", 1456.0 / 2048.0), ("arial", 1467.0 / 2048.0)];
+const CAPITALS: [(&str, f64); 2] = [("roboto mono", 1456.0 / 2048.0), ("arial", 1466.0 / 2048.0)];
 
 /// How the lines of a potential look, as the source writes it.
 #[derive(Clone, Debug, PartialEq, Serialize)]
