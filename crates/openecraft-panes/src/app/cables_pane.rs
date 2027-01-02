@@ -267,15 +267,7 @@ impl CablesPane {
                                     ui.close();
                                 }
                             }
-                            if !c.media.is_fluid() && ui.add_enabled(can.cores, egui::Button::new(tr("Place cores one by one"))).on_hover_text(tr("Click the wires one after the other: each takes the next free core of the cable")).clicked() {
-                                out.place_cores = Some(c.tag.clone());
-                                ui.close();
-                            }
-                            let hint = tr("Wires on no cable between the same devices as this cable get its free cores, each one that fits");
-                            if !c.media.is_fluid() && ui.add_enabled(can.cores, egui::Button::new(tr("Collect connections"))).on_hover_text(hint).clicked() {
-                                out.command = Some(("collect_cable_connections", json!({ "cable": c.tag })));
-                                ui.close();
-                            }
+                            cores_menu(ui, can, c, &mut out);
                             let mut known = c.length_known(prj);
                             if ui.add_enabled(can.cores, egui::Checkbox::new(&mut known, tr("Length known"))).on_hover_text(tr("The length entered stays: planning the routes does not write over it")).clicked() {
                                 out.command = Some(("set_cable", json!({ "cable": c.tag, "fixed_length": known })));
@@ -343,6 +335,23 @@ fn core_row(
             }
         }
     });
+}
+
+/// What puts connections on the free cores of `c`, for its context menu.
+fn cores_menu(ui: &mut egui::Ui, can: &CablesCan, c: &Cable, out: &mut CablesOut) {
+    if c.media.is_fluid() {
+        return;
+    }
+    let hint = tr("Click the wires one after the other: each takes the next free core of the cable");
+    if ui.add_enabled(can.cores, egui::Button::new(tr("Place cores one by one"))).on_hover_text(hint).clicked() {
+        out.place_cores = Some(c.tag.clone());
+        ui.close();
+    }
+    let hint = tr("Wires on no cable between the same devices as this cable get its free cores, each one that fits");
+    if ui.add_enabled(can.cores, egui::Button::new(tr("Collect connections"))).on_hover_text(hint).clicked() {
+        out.command = Some(("collect_cable_connections", json!({ "cable": c.tag })));
+        ui.close();
+    }
 }
 
 /// Which cores of `c` are twisted with each other, for its context menu.
@@ -417,6 +426,7 @@ fn with_misfits(mut text: String, prj: &Project, connections: &[Connection], ans
         let ends = connection_label(prj, connections, key).unwrap_or_else(|| key.to_string());
         Some(match n["reason"].as_str()? {
             "kind" => tr_fmt!("{}: the cable has no core for its kind of conductor", ends),
+            "pair" => tr_fmt!("{}: no core belongs to its pair", ends),
             "color" => tr_fmt!("{}: no core has its colour", ends),
             "cross_section" => tr_fmt!("{}: no core states a sufficient cross-section", ends),
             _ => tr_fmt!("{}: the cores that fit are in use", ends),

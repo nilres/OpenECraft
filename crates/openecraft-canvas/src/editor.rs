@@ -861,6 +861,8 @@ pub struct Editor {
     pub macro_handle: Option<P>,
     /// The items and the number of copies while `insert` shows Multiple copy: the click gives the distance.
     pub insert_copies: Option<(BTreeSet<u64>, usize)>,
+    /// Duplicate: after a click the next copy of `insert` hangs at the pointer.
+    pub insert_again: bool,
     /// Macro boxes are drawn.
     pub show_macro_boxes: bool,
     pub show_revision_marks: bool,
@@ -1212,6 +1214,7 @@ impl Default for Editor {
             insert_macro: None,
             macro_handle: None,
             insert_copies: None,
+            insert_again: false,
             show_macro_boxes: true,
             review_selected: None,
             wire_start: None,
@@ -1481,6 +1484,7 @@ impl Editor {
         self.place_stored = None;
         self.place_part = None;
         self.insert_copies = None;
+        self.insert_again = false;
         self.pts.clear();
         self.coords.picking_base = false;
         self.dynamic.typing = None;
@@ -1583,6 +1587,7 @@ impl Editor {
             Tool::StructureBox => tr("Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish").to_string(),
             Tool::Region => tr_fmt!("Click the corners of the region · double click, {} or right click ends the outline, then set its identifiers in the properties · Esc to finish", self.key(finish)),
             Tool::Insert if self.insert_copies.is_some() => tr("Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel").to_string(),
+            Tool::Insert if self.insert_again => tr("Click to place a copy, as often as needed · Esc or right click to finish").to_string(),
             Tool::Insert => tr("Click to insert · Esc cancel").to_string(),
             Tool::MacroHandle => tr("Click the point the macro is to hang on the cursor by · Esc or right click to cancel").to_string(),
             Tool::Comment => tr("Click to place a comment").to_string(),
@@ -1642,7 +1647,7 @@ impl Editor {
         if !self.is_copied(text) {
             (self.clip, self.clip_text, self.clip_page) = (Some(clip.clone()), text.to_string(), None);
         }
-        let tags = prj.device_tags.paste;
+        let tags = prj.device_tags.paste_rule();
         ops::paste_as(prj, page_i, clip, at, tags).items
     }
 
@@ -1916,6 +1921,7 @@ impl Editor {
         to.place_ctx = std::mem::take(&mut self.place_ctx);
         to.insert = self.insert.take();
         to.insert_macro = self.insert_macro.take();
+        to.insert_again = std::mem::take(&mut self.insert_again);
         to.text_proto = self.text_proto.take();
         to.place_once = self.place_once.take();
         to.place_queue = std::mem::take(&mut self.place_queue);
@@ -4167,6 +4173,13 @@ impl Editor {
                     out.place_copies = self.insert_copies.take().map(|(items, count)| PlaceCopies { items, count, by });
                     self.insert = None;
                     self.set_tool(Tool::Select);
+                }
+            }
+            Tool::Insert if self.insert_again => {
+                // The second click of a double click would put a copy onto the one just placed.
+                let once = !resp.double_clicked_by(PointerButton::Primary) && !resp.triple_clicked_by(PointerButton::Primary);
+                if let (Some(sn), Some(clip)) = (click.filter(|_| once), &self.insert) {
+                    ops::paste(prj.write(), page_i, clip, sn);
                 }
             }
             Tool::Insert => {
