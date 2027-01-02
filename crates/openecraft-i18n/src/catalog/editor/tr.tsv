@@ -1606,8 +1606,8 @@ Its pages and subsections go to the section above	Sayfaları ve alt bölümleri 
 Its pages replace the pages taken out	Sayfaları dışarı alınan sayfaların yerini alır
 Its wires take their values from the potential or the project default again	Telleri değerlerini yeniden potansiyelden veya proje varsayılanından alır
 Join collinear wires	Doğrusal telleri birleştir
-Join the segments here	Bölümleri burada birleştir
 Join identifiers that get the same text	Aynı metni alan tanımlayıcıları birleştir
+Join the segments here	Bölümleri burada birleştir
 Joins	Bağlar
 Joins the identifier that exists	Var olan tanımlayıcıyla birleşir
 Joins wire pieces in a line where nothing else connects (current page)	Başka hiçbir şeyin bağlanmadığı yerlerde bir hat üzerindeki tel parçalarını birleştirir (geçerli sayfa)

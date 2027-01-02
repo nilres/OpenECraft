@@ -1510,8 +1510,8 @@ Its pages and subsections go to the section above	そのページとサブセク
 Its pages replace the pages taken out	そのページで切り出されたページが置き換えられます
 Its wires take their values from the potential or the project default again	その電線は再び電位またはプロジェクトの既定値から値を引き継ぎます
 Join collinear wires	一直線上の電線を結合
-Join the segments here	ここでセグメントを結合
 Join identifiers that get the same text	同じテキストになる識別子を 1 つにまとめる
+Join the segments here	ここでセグメントを結合
 Joins the identifier that exists	既存の識別子と 1 つになります
 Joins wire pieces in a line where nothing else connects (current page)	他に何も接続されていない一直線上の電線部分を結合します (現在のページ)
 Jumper {}	ジャンパー {}

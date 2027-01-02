@@ -1550,8 +1550,8 @@ Its pages and subsections go to the section above	Oldalai és alszakaszai a föl
 Its pages replace the pages taken out	Oldalai felváltják a kiemelt oldalakat
 Its wires take their values from the potential or the project default again	Vezetékei értékeiket ismét a potenciáltól vagy a projekt alapértékétől veszik át
 Join collinear wires	Egy vonalba eső vezetékek egyesítése
-Join the segments here	Szakaszok összekapcsolása itt
 Join identifiers that get the same text	Az azonos szöveget kapó azonosítók összevonása
+Join the segments here	Szakaszok összekapcsolása itt
 Joins	Összeköt
 Joins the identifier that exists	Összeolvad a meglévő azonosítóval
 Joins wire pieces in a line where nothing else connects (current page)	Egyesíti az egy vonalba eső vezetékdarabokat ott, ahol semmi más nem csatlakozik (aktuális oldal)

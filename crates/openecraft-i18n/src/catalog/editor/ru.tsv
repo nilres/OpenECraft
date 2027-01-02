@@ -1547,8 +1547,8 @@ Its pages and subsections go to the section above	Его листы и подр�
 Its pages replace the pages taken out	Его листы заменяют вынесенные
 Its wires take their values from the potential or the project default again	Его провода снова получают значения от потенциала или значения проекта по умолчанию
 Join collinear wires	Объединить коллинеарные провода
-Join the segments here	Соединить сегменты здесь
 Join identifiers that get the same text	Объединить идентификаторы с одинаковым новым текстом
+Join the segments here	Соединить сегменты здесь
 Joins	Соединяет
 Joins the identifier that exists	Объединяется с существующим идентификатором
 Joins wire pieces in a line where nothing else connects (current page)	Объединяет отрезки проводов на одной линии, к которым больше ничего не подключено (текущий лист)
