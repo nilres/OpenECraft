@@ -1143,6 +1143,7 @@ Labeling scheme {} comes from standard {}, further down the list than {}	Lo sche
 Labeling schemes	Schemi di siglatura
 Lamp voltage	Tensione della lampada
 Languages and dictionary	Lingue e dizionario
+Languages of the project in the file, in this order, e.g. de, en: all pages once per language, each language with its bookmarks (default: the language of the export)	Lingue del progetto nel file, in quest'ordine, ad es. de, en: tutte le pagine una volta per lingua, ogni lingua con i suoi segnalibri (predefinito: la lingua dell'esportazione)
 Larger than 20 MB	Più di 20 MB
 Last column of the page	Ultima colonna della pagina
 Last edited by	Ultima modifica di
@@ -1871,7 +1872,9 @@ Project property of the property database (by key)	Proprietà di progetto del da
 Project revision	Revisione progetto
 Project symbols	Simboli del progetto
 Proof test interval	Intervallo di prova
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Proprietà di un dispositivo sulla sua pagina nel loro ordine, separate da ;, per nome o chiave della proprietà, ognuna con un proprio nome dopo =, ad es. device.description=Uso (predefinito: quelle impostate sul dispositivo)
 Properties of an IFC file (.ifc)	Proprietà di un file IFC (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Proprietà di ogni articolo sulla pagina di un dispositivo (come device_properties), ad es. part.manufacturer; part.price (predefinito: i dati tecnici, senza prezzi e fornitori)
 Prospective short-circuit current	Corrente di cortocircuito presunta
 Protection against electric shock: the measures and their components	Protezione contro i contatti elettrici: le misure e i loro componenti
 Protection class	Classe di protezione
@@ -2117,6 +2120,7 @@ Search direction of tag adoption	Direzione di ricerca per la ripresa della sigla
 Second	Secondo
 Second end only	Solo seconda estremità
 Secondary voltage	Tensione secondaria
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Sezioni delle pagine dei dispositivi nel loro ordine, separate da virgole: properties, parts, placements (predefinito: tutte)
 Segment definitions	Definizioni di segmento
 Segregation: {} run together with power conductors over {} mm	Separazione: {} corrono insieme a conduttori di potenza per {} mm
 Selective up to (A)	Selettivo fino a (A)
@@ -2468,6 +2472,7 @@ The corner radius is at most half the short side: {} mm	Il raggio dell'angolo è
 The corners of the plot boundary must be numbers	I vertici del confine del lotto devono essere numeri
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	La luce diurna del lotto è impostata su un momento e il suo punto di riferimento non ha latitudine e longitudine: il sole non può essere collocato
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Il progetto dimostrativo: ingressi e uscite del PLC, layout del quadro con guide, canaline e apparecchi sulla porta, cablaggio della porta e cavo motore.
+The device pages have the property {} twice	Le pagine dei dispositivi hanno due volte la proprietà {}
 The drawing has more than one symbol (block OEC_SYMBOL)	Il disegno ha più di un simbolo (blocco OEC_SYMBOL)
 The drawing has more than {} MB	Il disegno supera {} MB
 The drawing has more than {} points	Il disegno ha più di {} punti
@@ -2698,6 +2703,7 @@ This project is not a subproject	Questo progetto non è un sottoprogetto
 This quantity is counted by the program: change what it counts	Questa quantità è contata dal programma: modificare ciò che conta
 Thousand circular mils	Mille circular mil
 Threads	Filettature
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Tre collegamenti su ogni simbolo: a sinistra al punto successivo del suo dispositivo, a destra al precedente, al centro alla funzione principale, da lì alla pagina del dispositivo (con device_pages)
 Through hole	Foro passante
 Through hole with nut	Foro passante con dado
 Through-beam receiver, 3-wire	Ricevitore barriera a sbarramento, 3 fili
@@ -2823,6 +2829,7 @@ Unknown placeholder {} in the text of a wire, use {}	Segnaposto sconosciuto {} n
 Unknown placeholder {} in the text of the bookmarks	Segnaposto {} sconosciuto nel testo dei segnalibri
 Unknown revision	Revisione sconosciuta
 Unknown scope {}, use all or new	Ambito sconosciuto {}, usare all o new
+Unknown section of the device pages: {}, use properties, parts or placements	Sezione sconosciuta delle pagine dei dispositivi: {}, usare properties, parts o placements
 Unknown separator {}, use semicolon, comma or tab	Separatore sconosciuto {}, usare semicolon, comma o tab
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
 Unknown source {}, use panel, harness or all	Sorgente sconosciuta {}, usare panel, harness o all

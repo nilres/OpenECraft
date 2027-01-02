@@ -233,6 +233,11 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The parameters `zoom` and `bookmarks` of the PDF export in an export profile (F21.7); 0.1.8 treats them in the same way.
 - The parameter `bookmark_text` of the PDF export in an export profile (F21.7); 0.1.8 treats it in the same way.
 - The export `pdf_documents` with its parameter `skip_missing` in an export profile (F21.7); 0.1.8 treats them in the same way.
+- The parameter `languages` of the PDF exports in an export profile (F21.8); 0.1.8 treats it in the same way.
+- The parameter `device_pages` of the PDF exports in an export profile (F21.8); 0.1.8 treats it in the same way.
+- The parameter `device_filter` of the PDF exports in an export profile (F21.8); 0.1.8 treats it in the same way.
+- The parameter `jump_chain` of the PDF exports in an export profile (F21.8); 0.1.8 treats it in the same way.
+- The parameters `device_areas`, `device_properties` and `part_properties` of the PDF exports in an export profile (F21.8); 0.1.8 treats them in the same way.
 
 **Checks, safety and sizing**
 
