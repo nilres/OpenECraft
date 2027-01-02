@@ -71,7 +71,7 @@ pub(super) fn points(prj:&Project,nl:&Netlist,pi:usize,si:usize,def:&SymbolDef,s
             function_text:value(s,"comment",index).replace('\n'," "),connected:connected(prj,nl,pi,si,&pins,cache),
             location:crate::frame::reference(prj,pi,position),channel_index:Some(index),symbolic:value(s,"symbol",index),
             // Without a signal pin the first one, as in the simulation: the others can be the supply.
-            determined:pins.first().filter(|_|tracking).map(|&pin|determine(prj,nl,symbols,pi,si,pin)).unwrap_or_default(),direction:c.input,
+            determined:pins.first().filter(|_|tracking).map(|&pin|determine(prj,nl,symbols,pi,si,pin,c.input)).unwrap_or_default(),direction:c.input,
             group:Default::default(),subdevice:0,fail_safe,active:false}
     }).collect()
 }
