@@ -1,9 +1,10 @@
 //! Placing several devices in one go (roadmap F16.2): chosen in the list of the devices to place,
-//! put down in a row with one click.
+//! put down in a row with one click. The options something new is placed by.
 
 use super::*;
 use openecraft_core::panel::placement::End;
-use openecraft_core::panel::row::{row, Row, RowOptions};
+use openecraft_core::panel::placing::{self, Length, PlaceOptions};
+use openecraft_core::panel::row::{row, Row};
 
 impl PanelUi {
     /// Whether the device `tag` is placed with the next click.
@@ -71,18 +72,133 @@ impl PanelUi {
     pub(super) fn row_options_ui(&mut self, ui: &mut egui::Ui) {
         let Tool::PlaceRow(tags) = &self.tool else { return };
         ui.label(RichText::new(tr_fmt!("Placing {} devices in a row", tags.len())).strong());
-        egui::ComboBox::from_id_salt("row_direction").selected_text(self.row_options.to.row_title()).show_ui(ui, |ui| {
+        egui::ComboBox::from_id_salt("row_direction").selected_text(self.place_options.to.row_title()).show_ui(ui, |ui| {
             for to in End::ALL {
-                ui.selectable_value(&mut self.row_options.to, to, to.row_title());
+                ui.selectable_value(&mut self.place_options.to, to, to.row_title());
             }
         });
         ui.label(tr("Gap"));
-        ui.add(egui::DragValue::new(&mut self.row_options.gap).speed(0.5).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" mm"));
+        self.gap_value(ui);
+    }
+
+    fn gap_value(&mut self, ui: &mut egui::Ui) {
+        ui.add(egui::DragValue::new(&mut self.place_options.gap).speed(0.5).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" mm"));
+    }
+
+    /// What the tool places by, as it is seen: the inside of the door is seen from behind. In a room things are placed
+    /// without options.
+    pub(super) fn options_here(&self) -> PlaceOptions {
+        if self.in_room {
+            return PlaceOptions::default();
+        }
+        let mut options = self.place_options;
+        if self.view == View::Front && self.face == Face::Door && self.door_inside {
+            options.offset.x = -options.offset.x;
+            options.to = match options.to {
+                End::Left => End::Right,
+                End::Right => End::Left,
+                to => to,
+            };
+        }
+        options
+    }
+
+    /// The item of the tool whose handles are offered: the device, the first one of a row, the accessory.
+    fn held_item(&self, prj: &Project, ei: usize) -> Option<PanelItem> {
+        let zero = p(0.0, 0.0);
+        match &self.tool {
+            Tool::PlaceDevice(tag) => Some(panel::device_preview(prj, &prj.layout.enclosures[ei], tag, zero, self.face)),
+            Tool::PlaceRow(tags) => Some(panel::device_preview(prj, &prj.layout.enclosures[ei], tags.first()?, zero, self.face)),
+            Tool::Accessory(part) => Some(panel::accessory(prj, part, self.face, zero)),
+            _ => None,
+        }
+    }
+
+    /// The handle a row is held by, one of its first device: the one chosen last, else its middle.
+    fn row_handle(&self, first: &PanelItem, parts: &[openecraft_core::parts::Part]) -> String {
+        let keys = pairs_ui::keys(first, parts);
+        self.handle.clone().filter(|h| keys.contains(h)).unwrap_or_else(|| "middle".into())
+    }
+
+    /// The options of the tool that places something, in a menu above the view.
+    pub(super) fn place_options_button(&mut self, ui: &mut egui::Ui, prj: &Project, ei: usize) {
+        let held = self.held_item(prj, ei);
+        let (several, lengths) = (matches!(self.tool, Tool::Accessory(_)), self.tool.profile().is_some());
+        if self.in_room || (held.is_none() && !lengths) {
+            return;
+        }
+        let plain = PlaceOptions::default();
+        let o = &self.place_options;
+        let repeated = (several || lengths) && o.count > 1;
+        let set = o.offset != plain.offset || o.centred || repeated || (lengths && o.length != plain.length);
+        let button = ui.add(egui::Button::new(tr("Placement options")).selected(set)).on_hover_text(tr("Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does."));
+        egui::Popup::menu(&button).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
+            egui::Grid::new("place_options").num_columns(2).show(ui, |ui| {
+                if let Some(item) = &held {
+                    self.handle_row(ui, item, &prj.parts);
+                }
+                ui.label(tr("Offset")).on_hover_text(tr("From the point clicked to where it goes, to the right and down"));
+                ui.horizontal(|ui| {
+                    for (v, axis) in [(&mut self.place_options.offset.x, "X "), (&mut self.place_options.offset.y, "Y ")] {
+                        ui.add(egui::DragValue::new(v).speed(0.5).range(-10000.0..=10000.0).clamp_existing_to_range(false).prefix(axis).suffix(" mm"));
+                    }
+                });
+                ui.end_row();
+                ui.checkbox(&mut self.place_options.centred, tr("Centred")).on_hover_text(tr("In the middle of the free space: between its neighbours, else on its rail or face"));
+                ui.end_row();
+                if lengths {
+                    ui.label(tr("Length"));
+                    ui.vertical(|ui| Length::ALL.into_iter().for_each(|l| _ = ui.radio_value(&mut self.place_options.length, l, l.title())));
+                    ui.end_row();
+                }
+                if several || lengths {
+                    ui.label(tr("Count"));
+                    ui.add(egui::DragValue::new(&mut self.place_options.count).speed(0.1).range(1..=placing::MAX_COUNT).clamp_existing_to_range(false));
+                    ui.end_row();
+                    if self.place_options.count > 1 {
+                        ui.label(tr("Direction"));
+                        ui.vertical(|ui| End::ALL.into_iter().for_each(|to| _ = ui.radio_value(&mut self.place_options.to, to, to.row_title())));
+                        ui.end_row();
+                        ui.label(tr("Gap"));
+                        self.gap_value(ui);
+                        ui.end_row();
+                    }
+                }
+            });
+            if ui.button(tr("Reset")).clicked() {
+                self.place_options = plain;
+                self.handle = None;
+            }
+        });
+    }
+
+    fn handle_row(&mut self, ui: &mut egui::Ui, item: &PanelItem, parts: &[openecraft_core::parts::Part]) {
+        let now = if matches!(self.tool, Tool::PlaceRow(_)) { self.row_handle(item, parts) } else { self.handle_of(item, parts).unwrap_or_default() };
+        ui.label(tr("Handle"));
+        // A list of its own would close the menu of the options.
+        ui.menu_button(pairs_ui::handle_title(&now), |ui| {
+            for key in pairs_ui::keys(item, parts) {
+                if ui.radio(key == now, pairs_ui::handle_title(&key)).clicked() {
+                    self.handle = Some(key);
+                }
+            }
+        });
+        ui.end_row();
+    }
+
+    /// Places an accessory or a rail, duct or busbar as often as there is room for it. Gives the ids.
+    pub(super) fn place_repeated(&mut self, prj: &mut Project, ei: usize, items: Vec<PanelItem>) -> Vec<u64> {
+        let (ids, _) = openecraft_core::part_macros::place_items(prj, ei, items);
+        let count = self.options_here().count;
+        if ids.len() < count {
+            self.status = tr_fmt!("Placed {} of {}: no room for more", ids.len(), count);
+        }
+        ids
     }
 
     /// The next direction of the row, clockwise.
     pub(super) fn turn_row(&mut self) {
-        self.row_options.to = match self.row_options.to {
+        self.place_options.to = match self.place_options.to {
             End::Right => End::Bottom,
             End::Bottom => End::Left,
             End::Left => End::Top,
@@ -90,17 +206,11 @@ impl PanelUi {
         };
     }
 
-    /// Where the row goes with the pointer at `q`, in the middle of the first device.
+    /// Where the row goes with the pointer at `q`, on the handle of the first device.
     pub(super) fn row_at(&self, prj: &Project, ei: usize, tags: &[String], q: P) -> Row {
-        let (w, h) = tags.first().and_then(|t| panel::device_size(prj, t)).map_or((panel::DEFAULT_DEVICE.0, panel::DEFAULT_DEVICE.1), |s| (s.w, s.h));
-        let RowOptions { to, gap } = self.row_options;
-        // The inside of the door is seen from behind.
-        let to = match to {
-            End::Left if self.face == Face::Door && self.door_inside => End::Right,
-            End::Right if self.face == Face::Door && self.door_inside => End::Left,
-            to => to,
-        };
-        row(prj, ei, tags, p(q.x - w / 2.0, q.y - h / 2.0), self.face, RowOptions { to, gap })
+        let first = tags.first().map(|t| panel::device_preview(prj, &prj.layout.enclosures[ei], t, p(0.0, 0.0), self.face));
+        let at = first.and_then(|it| placing::corner_at(&it, &prj.parts, &self.row_handle(&it, &prj.parts), q)).unwrap_or(q);
+        row(prj, ei, tags, at, self.face, self.options_here())
     }
 
     /// Places the row; the devices that find no room stay to be placed with the next click.

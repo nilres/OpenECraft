@@ -64,13 +64,18 @@ fn harnesses(n: u64) -> (Project, Conns) {
         color: "BK".into(),
         cross_section: "1.5".into(),
         wire_type: String::new(),
+        feedthroughs: Vec::new(),
         number: (i + 1).to_string(),
         cable: String::new(),
         core: String::new(),
         harness: format!("-WH{h}"),
         joint: "",
         wires: Arc::new([]),
+        part: String::new(),
+        length: 0.0,
+        description: String::new(),
         route_traced: false,
+        planned: false,
     });
     let an = Conns(conns.collect(), Netlist::default(), Routing::default());
     (prj, an)
