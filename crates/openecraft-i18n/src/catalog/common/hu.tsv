@@ -168,6 +168,7 @@ Controller	Vezérlő
 Cooling	Hűtés
 Copper	Réz
 Copper bars	Rézsínek
+Copy	Másolás
 Core	Ér
 Cores	Erek
 Corner	Sarok
@@ -321,6 +322,7 @@ Function definitions	Funkciódefiníciók
 Function template	Funkciósablon
 Function test	Működéspróba
 Function text	Funkciószöveg
+Function texts	Funkciószövegek
 Functional safety	Funkcionális biztonság
 Functions	Funkciók
 Fuse	Biztosító
@@ -700,11 +702,13 @@ Part numbers	Cikkszámok
 Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
 Part picture	Alkatrész képe
 Part {}	Alkatrész {}
+Part {} exists already	A(z) {} alkatrész már létezik
 Partition	Válaszfal
 Parts	Alkatrészek
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Alkatrészek (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Megfelelt
 Password	Jelszó
+Paste	Beillesztés
 Phase sequence	Fázissorrend
 Phases	Fázisok
 Phone	Telefon

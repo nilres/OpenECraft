@@ -648,3 +648,12 @@ Kennzeichen wieder in Einklang mit ihren Plätzen. Einmal vergebene Nummern werd
 wieder vergeben, außer *Lücken gelöschter Betriebsmittel füllen* ist gewählt; jedes
 automatisch vergebene Kennzeichen wird im Verlauf markiert. Befehle: `device_tags`,
 `next_device_tag`.
+
+*Beim Platzieren eines Symbols* wählt zwischen einer Nummer, einem später zu nummerierenden Kennzeichen
+(`-K1?`, es wird keine Nummer verbraucht) und keinem Kennzeichen. Ohne Kennzeichen bleiben ein
+Betriebsmittel und seine Kontakte unbenannt; Klemmen, Spleiße, Stecker, SPS-Karten, Gerätekästen und platzierte
+Artikel erhalten immer eines, ebenso ein Symbol, dessen Kennzeichen eingegeben wurde. *Betriebsmittel
+nummerieren…* mit *Auch Betriebsmittel ohne Kennzeichen* nummeriert die Hauptfunktionen ohne Kennzeichen
+auf den Schaltplanseiten; Kontakte ohne Kennzeichen behalten keines, da ihr Betriebsmittel nicht bekannt
+ist. Bis dahin nennt die Prüfung `open_tags` diese Betriebsmittel. Befehle: `device_tags` mit `insertion`,
+`renumber_devices` mit `untagged`.

@@ -162,6 +162,7 @@ Controller	컨트롤러
 Cooling	냉각
 Copper	구리
 Copper bars	동바
+Copy	복사
 Core	심선
 Cores	심선
 Corner	모서리
@@ -312,6 +313,7 @@ Function definitions	기능 정의
 Function template	기능 템플릿
 Function test	기능 시험
 Function text	기능 텍스트
+Function texts	기능 텍스트
 Functional safety	기능 안전
 Functions	기능
 Fuse	퓨즈
@@ -689,11 +691,13 @@ Part numbers	부품 번호
 Part numbers that differ only in case	대소문자만 다른 부품 번호
 Part picture	부품 이미지
 Part {}	부품 {}
+Part {} exists already	부품 {}이(가) 이미 있습니다
 Partition	격벽
 Parts	부품
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	부품(CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	합격
 Password	암호
+Paste	붙여넣기
 Phase sequence	상순
 Phases	상
 Phone	전화

@@ -8,6 +8,7 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Ett va
 A connection needs two different connection points	En förbindelse behöver två olika anslutningspunkter
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Ett villkor säger hur två objekt i ett skåp ligger i förhållande till varandra. Objekt kan flyttas bort: inget följer med av sig självt. Åtgärd: flytta tillbaka objekten, ändra villkorets värde eller ta bort det.
 A copper bar needs at least one segment	En kopparskena behöver minst ett avsnitt
+A device cannot join itself	En apparat kan inte slås ihop med sig själv
 A mounting plane cannot be parallel to {}	Ett monteringsplan kan inte vara parallellt med {}
 A new formula {} needs its formula	En ny formel {} behöver sin formel
 A new page type needs the built-in type it is based on: {}	En ny sidtyp behöver den inbyggda typ den bygger på: {}
@@ -80,6 +81,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Til
 Allowed values separated by commas (empty: any value)	Tillåtna värden åtskilda med kommatecken (tomt: valfritt värde)
 Also create a bus cable for every connection without cable	Skapa även en busskabel för varje anslutning utan kabel
 Also give the daylight autonomy and the hours of sun at every point of the grid	Ge även dagsljusautonomin och soltimmarna i varje punkt i rutnätet
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Ge även apparaterna utan beteckning en beteckning (deras huvudfunktioner på schemasidor), även med only_open
 Also give the illuminance at every point of the grid	Ge även belysningsstyrkan i varje punkt i rutnätet
 Also properties without a value	Även egenskaper utan värde
 Also remove entries the project no longer uses	Ta även bort poster som projektet inte längre använder
@@ -847,6 +849,7 @@ Lists the translation dictionary of the project texts (source line and translati
 Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Listar uppdateringsscheman för makron: vilka makrorutor update_macro och update_macro_boxes tar med ett schema, hur många rutor dess namn passar på, de namn som inget i projektet har och den standard det kommer från (general: projektets eget)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Listar de användningar ett rum kan ha för belysningsberäkningen, med den belysningsstyrka (lx), jämnhet och det gränsvärde för bländningsvärderingen (UGR) som var och en kräver
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Listar vyerna (navigatorer och listor över objekt, inbyggda, från plugin och i projektet): namn för run_view, titel och inmatningar
+Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing	Listar vad som inte går ihop när en apparat ansluts till en annan (rename_device med merge): olika värden för en egenskap, två huvudartiklar eller huvudfunktioner, anslutningspunktsbeteckningar som båda har. Ändrar ingenting
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Listar vad kretsen flyttar i simuleringen: projektets rörelser och de som skapats för fluidschemats cylindrar, med apparaterna som flyttar dem och deras lägesbrytare
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Listar vad belysningsberäkningen vet om rummen: användning, krävd belysningsstyrka (lx), jämnhet, arbetsplan, reflektanser och armaturerna med sin plats i rummets planritning (x, z i mm), höjd över golvet, ljusflöde (lm), effekt (W) och varifrån deras ljusfördelning kommer (file, flux: bara ljusflödet är känt, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Visar var en enhet förekommer: dess symboler på sidor och dess objekt i skåpslayouten, vart och ett med sin representationstyp (multi_line, single_line, overview, panel_2d, layout_3d …)
@@ -1650,6 +1653,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	T-förbindelser: dot, large_dot eller none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stycke: stammens riktning; brygga: sidan förbindelsen kommer från (left, right, up eller down)
 Tag new devices by the format (default off: letter & n)	Beteckna nya enheter enligt formatet (standard av: letter & n)
+Tag of the device it joins	Beteckning för apparaten den ansluts till
+Tag of the device that joins	Beteckning för apparaten som ansluts
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Den första apparatens beteckning; dess sista nummer räknas vidare (standard: nästa lediga beteckning med artikelns bokstäver)
 Tag of the other device	Den andra apparatens beteckning
 Tag of the terminal strip, e.g. -X1	Plintradens beteckning, t.ex. -X1
@@ -1823,6 +1828,7 @@ The standard; empty takes the pin back	Standarden; tomt tar bort fästningen
 The straight line of a crossing: vertical or horizontal (default vertical)	En korsnings raka linje: vertical eller horizontal (standard vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbolen {} används av sidorna {}: efter denna ändring skulle ingen standard i projektet ha den
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symbolen {} i standarden {} följer med programmet: kopiera den till projektet (copy_symbol_to_project), ändra kopian och kopiera den till standarden med as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	Beteckningen för en symbol som placeras utan angiven beteckning: number (nästa, standard), later (-K1?, numreras senare) eller empty (ingen; plintar, kontaktdon, PLC-kort, apparatboxar och placerade artiklar numreras ändå)
 The text has no ladder rungs: give rungs	Texten har inga stegpinnar: ange rungs
 The text height must be at least 0.5 mm	Texthöjden måste vara minst 0,5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Texten som skrivits i varje inmatning i vyn, efter dess namn, t.ex. {\"text\": \"K1\"}
@@ -1949,6 +1955,7 @@ Unknown termination: {}	Okänd avslutning: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Okänt textfält: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable eller cable_definition)
 Unknown units: {} (mm, in or fraction)	Okända enheter: {} (mm, in eller fraction)
 Unknown usage {}: use used, unused or deprecated	Okänd användning {}: ange used, unused eller deprecated
+Unknown value for insertion: {} (number, later or empty)	Okänt värde för insertion: {} (number, later eller empty)
 Unknown value for per: {} (connection or wire)	Okänt värde för per: {} (connection eller wire)
 Unknown vertical anchor: {}	Okänd lodrät förankring: {}
 Unknown way of opening: {}	Okänt sätt att öppna: {}
@@ -2010,6 +2017,7 @@ Wires crossing without connection: none, arc, bridge or gap	Ledningar som korsar
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Ledningar som är för klena för sitt skyddsdon och kablarnas spänningsfall (IEC 60204-1)
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Med line 0: anslutningspunkten som förbindelsen leder till, <symbol-id>:<stiftindex>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Med line 0: anslutningspunkten som förbindelsen utgår från, <symbol-id>:<stiftindex>
+With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one	Med merge: nycklarna för de egenskaper (list_merge_conflicts) vars värden tas från apparaten som ansluts i stället för från den befintliga
 With pages for every group: one page without rows while no group has any (default false)	Med sidor för varje grupp: en sida utan rader så länge ingen grupp har några (standard false)
 With sort_connected also the PE terminals (default: they stay where they are)	Med sort_connected även PE-plintarna (standard: de stannar där de är)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Med structure different bara målsidans avvikande aspekter: +CAB2/3.4 (standard false)
@@ -2088,6 +2096,8 @@ scale, scale_round or keep	scale, scale_round eller keep
 sequential, page_column, potential or format	sequential, page_column, potential eller format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium eller plastic
 source, target or none	source (källa), target (mål) eller none (ingen)
+take is a list of property keys	take är en lista med egenskapsnycklar
+take needs merge	take kräver merge
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link eller quantity (standard text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt eller it
 too long	för lång
