@@ -669,6 +669,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN sembol kütüphanesi (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP malzeme ana verileri ve malzeme listesi (CSV)
 ETIM class	ETIM sınıfı
+Each one in the project counts once	Projedeki her biri bir kez sayılır
 Earth electrode	Topraklama elektrodu
 Earth rod	Topraklama kazığı
 East-west on a flat roof	Düz çatıda doğu-batı
@@ -826,6 +827,9 @@ Fluid power and process	Akışkan gücü ve proses
 Fluid power settings	Akışkan gücü ayarları
 Flush-mounted in the floor	Zeminde sıva altı
 Flush-mounted in the wall	Duvarda sıva altı
+Follows from the length of the cable	Kablonun uzunluğundan gelir
+Follows from the length of the rail, duct or busbar in the panel layout	Pano yerleşimindeki rayın, kanalın veya baranın uzunluğundan gelir
+Follows from the system, the size and the build of the enclosure	Panonun sisteminden, boyutundan ve yapısından gelir
 Foot switch NC	Ayak şalteri NK
 Foot switch NO	Ayak şalteri NA
 Foot switch NO (NFPA)	Ayak şalteri NA (NFPA)

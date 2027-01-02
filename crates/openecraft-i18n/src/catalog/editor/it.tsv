@@ -3137,6 +3137,7 @@ Settings scheme (JSON)	Schema delle impostazioni (JSON)
 Settings taken over: {}	Impostazioni applicate: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Impostazioni, poi una sezione di righe per ogni passo di un programma. I nomi tra parentesi graffe vengono sostituiti; in maiuscolo lo è anche il testo.
 Settings…	Impostazioni…
+Several are called {}: give each a name of its own first	Più elementi si chiamano {}: dare prima a ciascuno un nome proprio
 Several pages marked in the page list become one macro	Più pagine contrassegnate nell'elenco delle pagine diventano una sola macro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Sotto il puntatore si trovano più finestre: fai clic su quella in cui rilasciare gli oggetti e trascinali di nuovo.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Sotto il puntatore si trovano più finestre: fai clic su quella in cui rilasciare la pagina e trascina di nuovo la pagina.
@@ -3404,7 +3405,6 @@ Symbols using it keep their placed properties	I simboli che lo utilizzano manten
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Simboli, macro, dispositivi e funzioni non posizionate: ricerca, preferiti, usati di recente
 Synchronize	Sincronizza
 Synchronize function texts	Sincronizza testi di funzione
-Synchronize project parts from database	Sincronizza articoli del progetto dal database
 T-connections	Giunzioni a T
 Tab	Tabulazione
 Table import failed: {}	Importazione della tabella non riuscita: {}
@@ -3486,6 +3486,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	L'assistente usa il servizio IA che colleghi, con la tua chiave. Le chiavi sono conservate nell'archivio credenziali del sistema (Windows, macOS) o solo per questa sessione; mai nelle impostazioni o nel progetto.
 The assistant wants to change the project: {}	L'assistente vuole modificare il progetto: {}
 The band of 500 mm around the task area, as far as it lies in the room	La fascia di 500 mm attorno all'area del compito visivo, per quanto si trovi nel locale
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	Il corpo di {} deriva dal sistema e dalle dimensioni: scegliere l'articolo di un produttore o modificarli nel layout del quadro
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	Il browser non può più salvare il progetto e non riprova: le modifiche sono solo nella memoria di questa pagina. Lasciarla aperta e usare Salva, che scarica il progetto come file.
 The browser keeps no settings file: the environment keeps the program default.	Il browser non ha un file delle impostazioni: l'ambiente mantiene il valore predefinito del programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Il browser non conserva alcun file di impostazioni: il nome e i progetti recenti mantengono il valore predefinito del programma; il numero di passi di annullamento viene dal progetto o dal valore predefinito del programma.
@@ -3814,6 +3815,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Questa pagina
 This page contains schematic content which is not evaluated on non-schematic pages.	Questa pagina contiene contenuti di schema che non vengono valutati nelle pagine non di schema.
 This page in the simulated state (SVG)	Questa pagina nello stato simulato (SVG)
+This place is no longer in the project	Questo punto non è più nel progetto
 This plugin is not started before you allow it. What it says about itself is not proven.	Questo plugin non viene avviato prima che tu lo consenta. Ciò che dice di sé non è dimostrato.
 This project folder looks like a copy of {}. Give it a new project ID?	Questa cartella di progetto sembra una copia di {}. Assegnarle un nuovo ID progetto?
 This project has changed since the check	Questo progetto è cambiato dopo il controllo
@@ -3914,7 +3916,6 @@ Update scheme	Schema di aggiornamento
 Update {} changed macros	Aggiorna {} macro modificate
 Updates	Aggiornamenti
 Updates are looked for at every start of this installation ({})	Gli aggiornamenti vengono cercati a ogni avvio di questa installazione ({})
-Updates the project parts with the current database data	Aggiorna gli articoli del progetto con i dati attuali del database
 Updating the 3D routing	Aggiornamento dell'instradamento 3D
 Upgrade	Converti
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Convertire {} dal formato di file {} al {}? Il salvataggio sovrascrive l'originale: non viene conservata alcuna copia di sicurezza.

@@ -3223,6 +3223,7 @@ Settings scheme (JSON)	Ayar şeması (JSON)
 Settings taken over: {}	Devralınan ayarlar: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Ayarlar, ardından programın her adımı için satırlardan oluşan bir bölüm. Süslü parantez içindeki adlar değiştirilir; büyük harfle yazılırsa metin de büyük harf olur.
 Settings…	Ayarlar…
+Several are called {}: give each a name of its own first	Birden fazlasının adı {}: önce her birine kendi adını verin
 Several pages marked in the page list become one macro	Sayfa listesinde işaretlenen birden çok sayfa tek bir makro olur
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	İşaretçinin altında birden çok pencere var: nesnelerin bırakılacağı pencereye tıklayın ve onları yeniden sürükleyin.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	İşaretçinin altında birden çok pencere var: sayfanın bırakılacağı pencereye tıklayın ve sayfayı yeniden sürükleyin.
@@ -3497,7 +3498,6 @@ Symbols using it keep their placed properties	Bunu kullanan semboller yerleştir
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Semboller, makrolar, cihazlar ve yerleştirilmemiş fonksiyonlar: arama, favoriler, son kullanılanlar
 Synchronize	Eşitle
 Synchronize function texts	Fonksiyon metinlerini eşitle
-Synchronize project parts from database	Proje parçalarını veritabanından eşitle
 T-connections	T bağlantıları
 Tab	Sekme
 Table import failed: {}	Tablo içe aktarma başarısız oldu: {}
@@ -3590,6 +3590,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	Asistan, bağladığınız yapay zeka hizmetini kendi anahtarınızla kullanır. Anahtarlar sistemin kimlik bilgisi deposunda (Windows, macOS) veya yalnızca bu oturum için tutulur; asla ayarlarda veya projede tutulmaz.
 The assistant wants to change the project: {}	Asistan projeyi değiştirmek istiyor: {}
 The band of 500 mm around the task area, as far as it lies in the room	Görev alanının etrafındaki 500 mm'lik şerit, odanın içinde kaldığı kadarıyla
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	{} gövdesi sisteminden ve boyutundan gelir: bir üreticinin parçasını seçin veya bunları pano yerleşiminde değiştirin
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	Tarayıcı projeyi artık kaydedemiyor ve yeniden denenmiyor: değişiklikler yalnızca bu sayfanın belleğinde. Sayfayı açık tutun ve projeyi dosya olarak indiren Kaydet komutunu kullanın.
 The browser keeps no settings file: the environment keeps the program default.	Tarayıcı ayar dosyası tutmaz: ortam programın varsayılanını korur.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Tarayıcı ayar dosyası tutmaz: ad ve son projeler programın varsayılanını korur; geri alma adımı sayısı projeden veya programın varsayılanından gelir.
@@ -3935,6 +3936,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Bu sayfa
 This page contains schematic content which is not evaluated on non-schematic pages.	Bu sayfa, şema dışı sayfalarda değerlendirilmeyen şema içeriği barındırıyor.
 This page in the simulated state (SVG)	Simüle edilen durumdaki bu sayfa (SVG)
+This place is no longer in the project	Bu yer artık projede yok
 This plugin is not started before you allow it. What it says about itself is not proven.	Bu eklenti siz izin vermeden başlatılmaz. Kendisi hakkında söyledikleri kanıtlanmış değildir.
 This project folder looks like a copy of {}. Give it a new project ID?	Bu proje klasörü {} klasörünün bir kopyası gibi görünüyor. Yeni bir proje kimliği verilsin mi?
 This project has changed since the check	Bu proje denetimden sonra değişti
@@ -4035,7 +4037,6 @@ Update scheme	Güncelleme şeması
 Update {} changed macros	Değişen {} makroyu güncelle
 Updates	Güncellemeler
 Updates are looked for at every start of this installation ({})	Güncellemeler bu kurulumun her başlangıcında aranır ({})
-Updates the project parts with the current database data	Proje parçalarını geçerli veritabanı verileriyle günceller
 Updating the 3D routing	3D yönlendirme güncelleniyor
 Upgrade	Dönüştür
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} dosya biçimi {} sürümünden {} sürümüne dönüştürülsün mü? Kaydetmek orijinalin üzerine yazar: yedek saklanmaz.

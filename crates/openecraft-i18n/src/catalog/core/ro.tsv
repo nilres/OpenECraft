@@ -665,6 +665,7 @@ EPLAN symbol library (.esl, .epj)	Bibliotecă de simboluri EPLAN (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	Date de bază ale articolelor ERP și listă de materiale (CSV)
 ETIM class	Clasă ETIM
+Each one in the project counts once	Fiecare din proiect se numără o dată
 Earth electrode	Electrod de pământare
 Earth rod	Electrod vertical de pământ
 East-west on a flat roof	Est-vest pe acoperiș plat
@@ -822,6 +823,9 @@ Fluid power and process	Tehnică fluidică și de proces
 Fluid power settings	Setări acționări hidraulice și pneumatice
 Flush-mounted in the floor	Îngropat în pardoseală
 Flush-mounted in the wall	Îngropat în perete
+Follows from the length of the cable	Rezultă din lungimea cablului
+Follows from the length of the rail, duct or busbar in the panel layout	Rezultă din lungimea șinei, a canalului sau a barei în amplasarea din tablou
+Follows from the system, the size and the build of the enclosure	Rezultă din sistemul, mărimea și construcția carcasei
 Foot switch NC	Comutator de picior NÎ
 Foot switch NO	Comutator de picior ND
 Foot switch NO (NFPA)	Comutator de picior ND (NFPA)

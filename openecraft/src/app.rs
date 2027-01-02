@@ -563,6 +563,7 @@ impl App {
                 Deferred::Cmd(cmd) => self.run(ctx, cmd),
                 Deferred::Focus(tag, three_d) => self.focus_device(&tag, three_d),
                 Deferred::FocusItem(enclosure, id, three_d) => self.show_layout_item(enclosure, id, three_d),
+                Deferred::FocusEnclosure(enclosure) => self.show_layout_enclosure(enclosure),
                 Deferred::Goto(page, id) => self.goto(page, id),
                 Deferred::GotoPage(page, id, opened) => self.show_page(page, id, opened),
                 Deferred::SecondPage(place, page) => {
@@ -1815,6 +1816,7 @@ impl App {
         *self.page_preview = Default::default();
         self.adapt_pages.take_if(|(project, _)| *project == self.current);
         self.copy_between.take_if(|c| c.uses(self.current));
+        self.parts_ui.forget_comparison();
         self.structure_ui.remove(&self.current);
         self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();
@@ -2290,6 +2292,16 @@ impl App {
         if self.in_dock {
             self.deferred.push(Deferred::FocusItem(enclosure, id, three_d));
         } else if self.panel_ui.show_item(&self.session.prj, enclosure, id, three_d) {
+            self.bring_layout_view();
+        }
+    }
+
+    /// Shows an enclosure in the panel layout.
+    pub(super) fn show_layout_enclosure(&mut self, enclosure: usize) {
+        if self.in_dock {
+            self.deferred.push(Deferred::FocusEnclosure(enclosure));
+        } else {
+            self.panel_ui.show_enclosure(&self.session.prj, enclosure);
             self.bring_layout_view();
         }
     }

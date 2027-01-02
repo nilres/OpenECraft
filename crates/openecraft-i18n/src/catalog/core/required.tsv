@@ -1028,6 +1028,7 @@ ERP item master and bill of materials (CSV)	ERP-Artikelstamm und Stückliste (CS
 ETIM class	ETIM-Klasse	Classe ETIM	Clase ETIM
 Each connection point of a device by its designation, with everything it is wired to	Jeder Anschlusspunkt eines Betriebsmittels nach seiner Bezeichnung, mit allem, womit er verdrahtet ist	Chaque point de connexion d'un appareil par sa désignation, avec tout ce à quoi il est câblé	Cada punto de conexión de un aparato por su designación, con todo a lo que está cableado
 Each function of a device, such as the contacts of a relay, with its connection points and linked location	Jede Funktion eines Betriebsmittels, etwa die Kontakte eines Relais, mit ihren Anschlusspunkten und verlinktem Ort	Chaque fonction d'un appareil, par exemple les contacts d'un relais, avec ses points de connexion et son emplacement lié	Cada función de un aparato, por ejemplo los contactos de un relé, con sus puntos de conexión y su ubicación enlazada
+Each one in the project counts once	Jedes im Projekt zählt einmal	Chacun compte une fois dans le projet	Cada uno cuenta una vez en el proyecto
 Each start button holds its contactor, the stop button lets it go	Jeder Starttaster hält sein Schütz, der Stopptaster lässt es abfallen	Chaque bouton marche maintient son contacteur, le bouton arrêt le relâche	Cada pulsador de marcha mantiene su contactor y el de paro lo suelta
 Earth electrode	Erder	Prise de terre	Electrodo de tierra
 Earth rod	Tiefenerder	Piquet de terre	Pica de tierra
@@ -1218,6 +1219,9 @@ Fluid power settings	Fluidtechnik-Einstellungen	Paramètres de fluidique	Ajustes
 FluidSIM circuit (.circ)	FluidSIM-Schaltkreis (.circ)	Circuit FluidSIM (.circ)	Circuito de FluidSIM (.circ)
 Flush-mounted in the floor	Unterputz im Fußboden	Encastré dans le sol	Empotrado en el suelo
 Flush-mounted in the wall	Unterputz in der Wand	Encastré dans le mur	Empotrado en la pared
+Follows from the length of the cable	Folgt aus der Länge des Kabels	Découle de la longueur du câble	Se deriva de la longitud del cable
+Follows from the length of the rail, duct or busbar in the panel layout	Folgt aus der Länge der Schiene, des Kanals oder der Sammelschiene im Schaltschrankaufbau	Découle de la longueur du rail, de la goulotte ou du jeu de barres dans l'implantation	Se deriva de la longitud del carril, la canaleta o el embarrado en el montaje
+Follows from the system, the size and the build of the enclosure	Folgt aus System, Größe und Aufbau des Gehäuses	Découle du système, de la taille et de la construction de l'enveloppe	Se deriva del sistema, el tamaño y la construcción de la envolvente
 Foot switch NC	Fußschalter Öffner	Interrupteur à pédale NF	Interruptor de pedal NC
 Foot switch NC (NFPA)	Fußschalter Öffner (NFPA)	Interrupteur à pied NF (NFPA)	Interruptor de pie NC (NFPA)
 Foot switch NO	Fußschalter Schließer	Interrupteur à pédale NO	Interruptor de pedal NA

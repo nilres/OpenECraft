@@ -667,6 +667,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN-symbolbibliotek (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP-artikelregister och stycklista (CSV)
 ETIM class	ETIM-klass
+Each one in the project counts once	Var och en i projektet räknas en gång
 Earth electrode	Jordelektrod
 Earth rod	Jordspett
 East-west on a flat roof	Öst-väst på platt tak
@@ -824,6 +825,9 @@ Fluid power and process	Fluidteknik och process
 Fluid power settings	Inställningar för fluidteknik
 Flush-mounted in the floor	Infälld i golvet
 Flush-mounted in the wall	Infälld i väggen
+Follows from the length of the cable	Följer av kabelns längd
+Follows from the length of the rail, duct or busbar in the panel layout	Följer av längden på skenan, kanalen eller samlingsskenan i skåplayouten
+Follows from the system, the size and the build of the enclosure	Följer av kapslingens system, storlek och utförande
 Foot switch NC	Fotbrytare, brytande
 Foot switch NO	Fotbrytare, slutande
 Foot switch NO (NFPA)	Fotbrytare, slutande (NFPA)
