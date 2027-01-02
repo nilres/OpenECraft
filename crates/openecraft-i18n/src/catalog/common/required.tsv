@@ -140,6 +140,7 @@ Circuit breaker	Sicherungsautomat	Disjoncteur	Interruptor automático
 Circuits	Stromkreise	Circuits	Circuitos
 Class	Klasse	Classe	Clase
 Classes	Klassen	Classes	Clases
+Classification	Klassifikation	Classification	Clasificación
 Clear filters	Filter zurücksetzen	Effacer les filtres	Borrar filtros
 Clearance bottom	Abstand unten	Dégagement en bas	Distancia inferior
 Clearance top	Abstand oben	Dégagement en haut	Distancia superior
@@ -731,6 +732,7 @@ On the head station	Auf der Kopfstation	Sur la station de tête	En la estación 
 Only list what the import would change (default: true)	Nur auflisten, was der Import ändern würde (Standard: true)	Lister seulement ce que l'import modifierait (par défaut : true)	Solo listar lo que cambiaría la importación (por defecto: true)
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
 Only the boxes this update scheme takes	Nur die Kästen, die dieses Aktualisierungsschema nimmt	Seulement les boîtes que prend ce schéma de mise à jour	Solo las cajas que toma este esquema de actualización
+Only the values that differ	Nur die Werte, die sich unterscheiden	Seulement les valeurs qui diffèrent	Solo los valores que difieren
 Only web and e-mail addresses (http, https, mailto) are links	Nur Web- und E-Mail-Adressen (http, https, mailto) sind Links	Seules les adresses web et e-mail (http, https, mailto) sont des liens	Solo las direcciones web y de correo (http, https, mailto) son enlaces
 Only {} connected	Nur {} angeschlossen	Seulement {} raccordé	Solo {} conectado
 Open	Offen	Ouvert	Pendiente
@@ -800,6 +802,7 @@ Part data is maintained in the parts management	Artikeldaten werden in der Artik
 Part number	Artikelnummer	Numéro d'article	Número de artículo
 Part number already exists	Artikelnummer existiert bereits	Le numéro d'article existe déjà	El número de artículo ya existe
 Part number of the luminaire	Artikelnummer der Leuchte	Numéro d'article du luminaire	Número de artículo de la luminaria
+Part numbers	Artikelnummern	Références d'article	Números de artículo
 Part numbers given twice	Doppelt vergebene Artikelnummern	Numéros d'article attribués deux fois	Números de artículo asignados dos veces
 Part numbers that differ only in case	Artikelnummern, die sich nur in der Groß-/Kleinschreibung unterscheiden	Numéros d'article qui ne diffèrent que par la casse	Números de artículo que solo difieren en mayúsculas y minúsculas
 Part picture	Artikelbild	Image de l'article	Imagen del artículo
@@ -953,6 +956,7 @@ Reports	Berichte	Rapports	Informes
 Representation types	Darstellungsarten	Types de représentation	Tipos de representación
 Represented by	Vertreten durch	Représenté par	Representado por
 Required	Gefordert	Requis	Requerido
+Required accessories	Erforderliches Zubehör	Accessoires obligatoires	Accesorios obligatorios
 Required illuminance	Geforderte Beleuchtungsstärke	Éclairement requis	Iluminancia requerida
 Required uniformity	Geforderte Gleichmäßigkeit	Uniformité requise	Uniformidad requerida
 Reserve	Reserve	Réserve	Reserva

@@ -109,6 +109,7 @@ Circuit breaker	Jistič
 Circuits	Obvody
 Class	Třída
 Classes	Třídy
+Classification	Klasifikace
 Clear filters	Vymazat filtry
 Clearance bottom	Odstup dole
 Clearance top	Odstup nahoře
@@ -676,6 +677,7 @@ Part data is maintained in the parts management	Data artiklů se spravují ve sp
 Part number	Číslo artiklu
 Part number already exists	Číslo artiklu již existuje
 Part number of the luminaire	Číslo artiklu svítidla
+Part numbers	Čísla artiklů
 Part numbers that differ only in case	Čísla artiklů lišící se jen velikostí písmen
 Part picture	Obrázek artiklu
 Part {}	Artikl {}

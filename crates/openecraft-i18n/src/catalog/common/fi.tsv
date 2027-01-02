@@ -140,6 +140,7 @@ Circuit breaker	Johdonsuojakatkaisija
 Circuits	Virtapiirit
 Class	Luokka
 Classes	Luokat
+Classification	Luokitus
 Clear filters	Tyhjennä suodattimet
 Clearance bottom	Etäisyys alhaalla
 Clearance top	Etäisyys ylhäällä
@@ -797,6 +798,7 @@ Part data is maintained in the parts management	Osien tietoja ylläpidetään os
 Part number	Osanumero
 Part number already exists	Osanumero on jo olemassa
 Part number of the luminaire	Valaisimen osanumero
+Part numbers	Osanumerot
 Part numbers given twice	Kahdesti annetut osanumerot
 Part numbers that differ only in case	Osanumerot, jotka eroavat vain kirjainkoolta
 Part picture	Osan kuva
@@ -950,6 +952,7 @@ Reports	Raportit
 Representation types	Esitystyypit
 Represented by	Edustaja
 Required	Vaadittu
+Required accessories	Vaaditut tarvikkeet
 Required illuminance	Vaadittu valaistusvoimakkuus
 Required uniformity	Vaadittu tasaisuus
 Reserve	Varaus
