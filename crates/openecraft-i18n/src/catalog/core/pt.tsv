@@ -215,6 +215,7 @@ Bonding conductor {} refers to the unknown bonding point {}	O condutor de equipo
 Bonding conductor {} – {} has no cross-section	O condutor de equipotencialização {} – {} não tem seção transversal
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	O condutor de equipotencialização {} – {} tem {} mm², são necessários pelo menos {} mm²
 Bonding {}	Equipotencialização {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Marcadores segundo a árvore de páginas (structure, predefinição) ou num grupo por tipo de página (page_type)
 Both ends	Ambas as extremidades
 Bounce time	Tempo de repique
 Brake (electromagnetic)	Freio (eletromagnético)
@@ -743,6 +744,7 @@ Fail-safe	À prova de falhas
 Fan 1-phase	Ventilador monofásico
 Fan 3-phase	Ventilador trifásico
 Fan 3-phase, 6 terminals	Ventilador trifásico, 6 terminais
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Visualização rápida na web: um leitor mostra as páginas de um PDF em um servidor web sem carregar antes o arquivo inteiro
 Feeder 1	Alimentador 1
 Feeder 2	Alimentador 2
 Ferrule from	Ponteira de
@@ -2745,6 +2747,7 @@ Unknown kind of furniture: {}	Tipo de mobília desconhecido: {}
 Unknown letter-code class: {}	Classe do código de letras desconhecida: {}
 Unknown mounting point: {}	Ponto de montagem desconhecido: {}
 Unknown object: {}	Objeto desconhecido: {}
+Unknown order of the bookmarks: {}	Ordem dos marcadores desconhecida: {}
 Unknown placeholder {} in the file name	Marcador {} desconhecido no nome do arquivo
 Unknown revision	Revisão desconhecida
 Unknown settings level: {}	Nível de configuração desconhecido: {}
@@ -2753,6 +2756,7 @@ Unknown tool {}	Ferramenta desconhecida {}
 Unknown type {}	Tipo desconhecido {}
 Unknown use of a room: {}	Uso desconhecido de uma sala: {}
 Unknown variable {}	Variável desconhecida {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Zoom desconhecido {}: keep, page ou 10 a 1600 por cento
 Unused connection points	Pontos de conexão não utilizados
 Upper limit of the setting range	Limite superior da faixa de ajuste
 Upstream	A montante
@@ -2818,6 +2822,7 @@ Wearing part	Peça de desgaste
 Weld stud	Pino soldado
 Weld studs	Pinos soldados
 Wetted material	Material em contato com o meio
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	O que mostra uma ligação a um ponto de uma página: keep (o zoom do visualizador, predefinição), page (a página inteira) ou uma percentagem do tamanho do desenho, p. ex. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	O que a sujeira deixa da luz do dia no vidro é maior que 0 e no máximo 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	O que as folhas de planta baixa desenham ao lado das suas salas, como legendas e notas
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Onde continuam {} fios que terminam em uma referência: nenhuma referência da outra folha aponta de volta
