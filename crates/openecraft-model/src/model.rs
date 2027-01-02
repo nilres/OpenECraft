@@ -3482,9 +3482,17 @@ pub struct Cable {
 }
 
 impl Cable {
+    /// Property of a cable whose length is known (measured, given or bought ready-made): no planning writes over it.
+    pub const FIXED_LENGTH: &str = "cable.fixed_length";
+
     /// The own text of a property of the cable ([`crate::properties::own`]).
     pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
         crate::properties::own(prj, self.id, &self.values, key)
+    }
+
+    /// Whether its length is marked as known ([`Cable::FIXED_LENGTH`]).
+    pub fn length_known(&self, prj: &Project) -> bool {
+        self.own(prj, Cable::FIXED_LENGTH).is_some_and(|v| v == "true")
     }
 
     pub fn core_list(&self) -> Vec<String> {
@@ -3834,6 +3842,9 @@ pub struct PlcCard {
     /// Points of the card kept without a placed symbol (F10.2), by designation.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub points: Vec<plc_hw::CardPoint>,
+    /// The free symbolic addresses of the card (F10.6, E-10-040).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub free_addresses: Vec<plc_hw::FreeAddress>,
 }
 
 impl PlcCard {

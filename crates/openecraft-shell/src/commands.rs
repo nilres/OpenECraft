@@ -56,6 +56,7 @@ pub enum Cmd {
     Copy,
     Paste,
     PasteKeepTags,
+    PasteNumberLater,
     MultipleCopy,
     CopyToProject,
     NewSchematicPage,
@@ -73,6 +74,7 @@ pub enum Cmd {
     CopyPages,
     PastePages,
     PastePagesAdapted,
+    CopyPagesBetween,
     SavePageAsTemplate,
     Undo,
     Redo,
@@ -167,6 +169,7 @@ pub enum Cmd {
     ActiveLayer,
     Properties,
     RenameDevice,
+    FunctionTexts,
     ExchangeDeviceTags,
     RenameCable,
     GenerateCables,
@@ -561,6 +564,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::CutSection
             | Cmd::Paste
             | Cmd::PasteKeepTags
+            | Cmd::PasteNumberLater
             | Cmd::ReplaceSymbol
             | Cmd::CopySymbolToProject
             | Cmd::Delete
@@ -819,6 +823,8 @@ pub static ALL: &[Def] = &[
     d(C::PasteKeepTags, "paste_keep_tags", tr_const!("Paste and keep tags"), I::Paste)
         .keys("Shift+V")
         .tip(tr_const!("The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one")),
+    d(C::PasteNumberLater, "paste_number_later", tr_const!("Paste to number later"), I::Paste)
+        .tip(tr_const!("The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers")),
     d(C::MultipleCopy, "multiple_copy", tr_const!("Multiple copy…"), I::MultiCopy),
     d(C::CopyToProject, "copy_to_project", tr_const!("Copy to project"), I::Copy).menu()
         .tip(tr_const!("Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)")),
@@ -843,6 +849,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Inserts the copied pages after the current page (Ctrl+V in the page list): the copies get free page names and their devices new tags")),
     d(C::PastePagesAdapted, "paste_pages_adapted", tr_const!("Paste pages adapted…"), I::Paste)
         .tip(tr_const!("Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page")),
+    d(C::CopyPagesBetween, "copy_pages_between", tr_const!("Copy pages between projects…"), I::Copy)
+        .tip(tr_const!("Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them")),
     d(C::SavePageAsTemplate, "save_page_as_template", tr_const!("Save page as template…"), I::Template),
     d(C::Undo, "undo", tr_const!("Undo"), I::Undo).keys("Ctrl+Z"),
     d(C::Redo, "redo", tr_const!("Redo"), I::Redo).keys("Ctrl+Y|Ctrl+Shift+Z"),
@@ -980,6 +988,7 @@ pub static ALL: &[Def] = &[
     d(C::ActiveLayer, "active_layer", tr_const!("Layer"), I::Layer).menu(),
     d(C::Properties, "properties", tr_const!("Properties…"), I::Properties).keys("F2").tip(tr_const!("The properties of the selection in a window beside the page")),
     d(C::RenameDevice, "rename_device", tr_const!("Rename device…"), I::Device),
+    d(C::FunctionTexts, "function_texts", tr_const!("Function texts of the device…"), I::PathText).tip(tr_const!("Lists the function texts of all functions of the selected device on the pages, and carries one over to the others")),
     d(C::GenerateCables, "generate_cables", tr_const!("Generate cables…"), I::Cable),
     d(C::ExchangeDeviceTags, "exchange_device_tags", tr_const!("Exchange device tags"), I::Device).tip(tr_const!("Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections")),
     d(C::NumberCables, "number_cables", tr_const!("Number cables…"), I::Numbering),

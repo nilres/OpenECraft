@@ -1369,7 +1369,8 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
             Some(_) => r.external.clone(),
             None => tr("spare").to_string(),
         };
-        let ext_texts: Vec<String> = rows.iter().map(external).collect();
+        let external: Vec<String> = rows.iter().map(external).collect();
+        let ext_texts: Vec<&str> = external.iter().map(String::as_str).collect();
         let fn_texts: Vec<&str> = rows.iter().map(|r| r.function_text.as_str()).collect();
         let type_of = |t: &strips::Terminal| {
             let symbol = &session.prj.pages[t.page].symbols[t.sym];
@@ -1383,7 +1384,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     1 => rows.iter().take(500).map(|r| r.label.as_str()).collect(),
                     2 => levels.iter().take(500).map(String::as_str).collect(),
                     3 => jumpers.iter().take(500).map(String::as_str).collect(),
-                    4 => ext_texts.iter().take(500).map(String::as_str).collect(),
+                    4 => ext_texts.iter().take(500).copied().collect(),
                     5 => rows.iter().take(500).map(|r| r.internal.as_str()).collect(),
                     6 => rows.iter().take(500).map(|r| r.potential.as_str()).collect(),
                     7 => fn_texts.iter().take(500).copied().collect(),
@@ -1523,7 +1524,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     }
                 });
             });
-            row.col(|ui| cell_label(ui, &ext_texts[i]));
+            row.col(|ui| cell_label(ui, ext_texts[i]));
             row.col(|ui| cell_label(ui, &r.internal));
             row.col(|ui| cell_label(ui, &r.potential));
             row.col(|ui| cell_label(ui, fn_texts[i]));

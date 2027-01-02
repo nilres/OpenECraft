@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	Sloupec pohledu má j
 A corner of the region is no finite number	Roh oblasti není konečné číslo
 A corner of the region lies more than {} mm from the origin	Roh oblasti leží dál než {} mm od počátku
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Činitel denní osvětlenosti leží mezi 0 a 100 %; 0 převezme hodnotu využití
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Přístroj nebo kabel má označení s otazníkem: byl vložen k pozdějšímu očíslování. Náprava: spusťte číslování přístrojů nebo číslování kabelů pro označení s otazníkem, nebo označení zadejte ručně.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Přístroj nebo příslušenství je přišroubováno na plech, ale jeho artikl neuvádí upevňovací otvory, nebo je přístroj ve dveřích a jeho artikl neuvádí výřez. Vrtací obrazec a programy strojů pak předpokládají dva otvory v protilehlých rozích nebo výřez podle jeho obrysu (Ø 22.5 mm u ovládacích a signalizačních přístrojů), což nemusí odpovídat. Oprava: zadejte upevňovací otvory nebo výřez artiklu podle výkresu výrobce, nebo u položky vypněte Obrábění a udělejte je ručně.
 A device tag must not be empty	Označení zařízení nesmí být prázdné
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Tkanina propouští 0 až 1 světla a její otvory jsou nanejvýš tak velké
@@ -303,6 +304,8 @@ Cable {} has several shields: give the id of one	Kabel {} má více stínění: 
 Cable {} is a {} cable on a {} connection	Kabel {} je kabel typu {} na spojení typu {}
 Cable {} is used for {} bus connections	Kabel {} je použit pro {} sběrnicových spojení
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} potřebuje poloměr ohybu {} mm, energetický řetěz {} má {} mm
+Cable {}: its length is marked as known, but none is entered	Kabel {}: délka je označena jako známá, ale žádná není zadána
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: známá délka {} m je kratší než {} m jeho plánované trasy
 Cables and wire numbers	Kabely a čísla vodičů
 Calculated with these opened terminals closed: {}	Počítáno s těmito otevřenými svorkami jako sepnutými: {}
 Cam profile switch NC	Křivkový spínač, rozpínací
@@ -665,6 +668,7 @@ EPLAN symbol library (.esl, .epj)	Knihovna symbolů EPLAN (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	Kmenová data položek ERP a kusovník (CSV)
 ETIM class	Třída ETIM
+Each one in the project counts once	Každý v projektu se počítá jednou
 Earth electrode	Zemnič
 Earth rod	Tyčový zemnič
 East-west on a flat roof	Východ-západ na ploché střeše
@@ -822,6 +826,9 @@ Fluid power and process	Tekutinová a procesní technika
 Fluid power settings	Nastavení tekutinových mechanismů
 Flush-mounted in the floor	Pod omítkou v podlaze
 Flush-mounted in the wall	Pod omítkou ve stěně
+Follows from the length of the cable	Vyplývá z délky kabelu
+Follows from the length of the rail, duct or busbar in the panel layout	Vyplývá z délky lišty, kanálu nebo přípojnice v rozvržení rozváděče
+Follows from the system, the size and the build of the enclosure	Vyplývá ze systému, velikosti a provedení skříně
 Foot switch NC	Nožní spínač, rozpínací
 Foot switch NO	Nožní spínač, spínací
 Foot switch NO (NFPA)	Nožní spínač, spínací (NFPA)
@@ -2388,6 +2395,7 @@ T fitting	Šroubení T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-kus na straně {} neodpovídá svým vodičům: potřebuje jeden vodič ve svém směru, dva napříč a žádný připojovací bod v místě
 Tabloid landscape	Tabloid na šířku
 Tachometer	Otáčkoměr
+Tags still to be numbered	Označení, která je ještě třeba očíslovat
 Tank	Nádrž
 Tanks	Nádrže
 Tap	Závitník
@@ -3070,6 +3078,7 @@ rerouted (frozen route no longer possible)	nově vedeno (zmrazená trasa již ne
 resolved	vyřešeno
 return	zpětný
 routed	vedeno
+routed, known length of {} m stays	položen, známá délka {} m zůstává
 section {}	oddíl {}
 shield clamp ({} mm away)	svorka stínění ({} mm daleko)
 silver	stříbrná
@@ -3181,6 +3190,7 @@ yellow	žlutá
 {} is no ID: an ID is a whole number of a client and a counter	{} není ID: ID je celé číslo z klienta a čítače
 {} is no assignment of the form Set.Name=property	{} není přiřazení ve tvaru Sada.Název=vlastnost
 {} is no cabinet: only cabinets have mounting planes	{} není rozváděč: montážní roviny mají jen rozváděče
+{} is no function of {}	{} není funkcí přístroje {}
 {} is no input of the symbol	{} není vstup symbolu
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} už neexistuje, jiný program jej přejmenoval, přesunul nebo odstranil: nic nebylo zapsáno
 {} is no luminaire for the ceiling	{} není stropní svítidlo
@@ -3209,6 +3219,7 @@ yellow	žlutá
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} je selektivní vůči {} jen do {} A (zkratový proud {} A)
 {} is short-circuited	{}: zkrat
 {} is short-circuited through {}	{}: zkrat přes {}
+{} is still to be numbered	{} je ještě třeba očíslovat
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} je archiv složky projektu a pouze se čte: chcete-li projekt změnit, importujte jej jako složku projektu
 {} is used already	{} je již použito
 {} is used before it is defined	{} se používá dříve, než je definováno
