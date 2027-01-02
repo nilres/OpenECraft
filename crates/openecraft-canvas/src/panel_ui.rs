@@ -50,6 +50,7 @@ mod nav3d;
 mod new_enclosure;
 mod open_ways;
 mod pairs_ui;
+mod place_row;
 mod plan;
 mod planes_ui;
 mod routing_ui;
@@ -83,6 +84,8 @@ pub enum Tool {
     Busbar,
     Cutout,
     PlaceDevice(String),
+    /// Several devices in one go, each beside the one before it.
+    PlaceRow(Vec<String>),
     /// Accessory of this part.
     Accessory(String),
     /// 3D macro of this name.
@@ -823,6 +826,8 @@ pub struct PanelUi {
     /// View the 3D camera glides to, and the camera as this frame left it.
     cam_goal: Option<(Orbit, Orbit)>,
     device_filter: String,
+    /// How several devices are placed in one go.
+    row_options: panel::row::RowOptions,
     new_enclosure: Option<new_enclosure::NewEnclosure>,
     /// The search of the last new enclosure dialog, kept for the next one.
     enclosure_filter: Option<parts::EnclosureFilter>,
@@ -1128,6 +1133,7 @@ impl Default for PanelUi {
             cam: None,
             cam_goal: None,
             device_filter: String::new(),
+            row_options: Default::default(),
             new_enclosure: None,
             enclosure_filter: None,
             fetch_part: None,
@@ -1720,8 +1726,8 @@ impl PanelUi {
         if matches!(t, Tool::RouteByHand | Tool::FollowRoute | Tool::LayUnder) {
             return self.hand_allowed();
         }
-        // Mounting planes divide the inside of a cabinet.
-        if matches!(t, Tool::Plane(_)) {
+        // Mounting planes divide the inside of a cabinet; rows of devices are for cabinets too.
+        if matches!(t, Tool::Plane(_) | Tool::PlaceRow(_)) {
             return !self.in_room;
         }
         // Reservations are drawn over the mounting plate, routing paths on the inside of
@@ -2188,10 +2194,12 @@ impl PanelUi {
         ui.add(egui::TextEdit::singleline(&mut self.device_filter).hint_text(tr("Filter…")));
         let todo = panel::devices_to_place(prj);
         let f = self.device_filter.to_lowercase();
+        let listed: Vec<String> = todo.iter().filter(|d| f.is_empty() || d.tag.to_lowercase().contains(&f)).map(|d| d.tag.clone()).collect();
+        self.place_all_button(ui, &listed);
         egui::ScrollArea::vertical().id_salt("todo").max_height(ui.available_height() * 0.5).auto_shrink([false, true]).show(ui, |ui| {
             for d in todo.iter().filter(|d| f.is_empty() || d.tag.to_lowercase().contains(&f)) {
                 let menu = row_menu::begin(ui, ("to place", &d.tag));
-                let active = self.tool == Tool::PlaceDevice(d.tag.clone());
+                let active = self.placing(&d.tag);
                 let text = format!("{}   {:.0}×{:.0}×{:.0}", d.tag, d.w, d.h, d.d);
                 let clicked = ui
                     .horizontal(|ui| {
@@ -2207,7 +2215,8 @@ impl PanelUi {
                     })
                     .inner;
                 if clicked {
-                    self.set_tool(Tool::PlaceDevice(d.tag.clone()));
+                    let mods = ui.input(|i| i.modifiers);
+                    self.pick_to_place(&d.tag, &listed, mods);
                     // In the 3D view devices are placed in the cabinet shown.
                     if self.view == View::ThreeD && (self.in_room || self.whole_site()) {
                         self.view = View::Front;
@@ -3702,11 +3711,15 @@ impl PanelUi {
         let placing = if let Tool::PlaceDevice(tag) = &self.tool { Some(tag.clone()) } else { None };
         let profile = self.profile_here();
         // The 3D view gets the full height: its title is drawn over it.
-        let row = self.view != View::ThreeD || placing.is_some() || profile.is_some();
+        let in_row = matches!(self.tool, Tool::PlaceRow(_));
+        let row = self.view != View::ThreeD || placing.is_some() || in_row || profile.is_some();
         if row {
             ui.horizontal(|ui| {
                 if let Some(tag) = &placing {
                     ui.label(RichText::new(tr_fmt!("Placing {}", tag)).strong());
+                }
+                if in_row {
+                    self.row_options_ui(ui);
                 }
                 if let Some((kind, part)) = profile {
                     let choices = panel::profile_choices(kind, db.summaries().iter().chain(&prj.parts));
@@ -5002,7 +5015,9 @@ impl PanelUi {
             if !self.tool_allowed(&self.tool) {
                 self.set_tool(Tool::Select);
             }
-            if r && !self.selection.is_empty() {
+            if r && matches!(self.tool, Tool::PlaceRow(_)) {
+                self.turn_row();
+            } else if r && !self.selection.is_empty() {
                 rotate(&mut prj.write().layout.enclosures[ei], &self.selection);
             }
             if f {
@@ -5114,6 +5129,11 @@ impl PanelUi {
                     let (w, h) = size.map(|s| (s.w, if on_floor { s.d } else { s.h })).unwrap_or((panel::DEFAULT_DEVICE.0, panel::DEFAULT_DEVICE.1));
                     let at = hung.as_ref().map_or(p(q.x - w / 2.0, q.y - h / 2.0), |h| h.at);
                     self.place_device(prj, ei, &tag, at, self.face, hung.as_ref());
+                }
+            }
+            Tool::PlaceRow(tags) => {
+                if let (true, Some(q)) = (resp.clicked_by(PointerButton::Primary), plate) {
+                    self.place_row(prj.write(), ei, &tags, q);
                 }
             }
             Tool::RouteByHand if self.control_points_2d(ui, &resp, prj, ei, rect, an) => {}
@@ -5433,6 +5453,13 @@ impl PanelUi {
                 let ghost = hung.as_ref().map_or_else(|| panel::device_preview(prj, e, tag, p(q.x - w / 2.0, q.y - h / 2.0), self.face), |h| h.item.clone());
                 g.rect(p(ghost.x, ghost.y) + m, p(ghost.x + ghost.w, ghost.y + ghost.h) + m, 0.6, Ink::Ghost, false);
                 g.text(ghost.center() + m, tag, (w.min(h) * 0.22).clamp(3.0, 9.0), openecraft_core::symbols::Anchor::Center, render::VAnchor::Middle, Ink::Ghost);
+            }
+            (Tool::PlaceRow(tags), _, Some(q)) => {
+                for ghost in self.row_at(prj, ei, tags, q).items {
+                    let r = ghost.rect();
+                    g.rect(r.min + m, r.max + m, 0.6, Ink::Ghost, false);
+                    g.text(r.center() + m, &ghost.tag, (ghost.w.min(ghost.h) * 0.22).clamp(3.0, 9.0), openecraft_core::symbols::Anchor::Center, render::VAnchor::Middle, Ink::Ghost);
+                }
             }
             (Tool::Paste, _, Some(q)) => {
                 if let Some(clip) = &self.clip {
