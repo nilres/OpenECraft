@@ -13,7 +13,15 @@ el turco, el griego o el cirílico, se escriben con un subconjunto incrustado de
 Ubuntu, de modo que se pueden buscar y copiar, si se desea escalado a un formato de papel con margen (opciones de exportación
 `paper` y `margin`, p. ej. un proyecto A3 en A4; los comentarios se leen de vuelta en su lugar), con enlaces que se
 abren con el zoom elegido (`zoom`: `page` o un porcentaje) y marcadores según el árbol de páginas o por tipo de página
-(`bookmarks`) con un texto a su elección (`bookmark_text`, p. ej. `{sheet} {page.description}`), si se desea de solo lectura
+(`bookmarks`) con un texto a su elección (`bookmark_text`, p. ej. `{sheet} {page.description}`),
+en varios idiomas del proyecto en un archivo (`languages`, p. ej. `de, en`: todas las páginas una vez por
+idioma, cada idioma con sus propios marcadores), si se desea con una página por dispositivo tras los dibujos
+(`device_pages`: sus propiedades, sus artículos y un enlace a cada lugar donde está dibujado; su función principal en el
+dibujo lleva allí; `device_filter` toma solo los dispositivos cuyo identificador coincide, p. ej. `*-K*, =A1*`;
+`device_areas` elige sus secciones y su orden, `device_properties` y `part_properties` las propiedades en ellas, cada una con
+un nombre propio si se desea, p. ej. `device.description=Uso; device.width`),
+si se desea con enlaces por todos los lugares de un dispositivo (`jump_chain`: un clic en el tercio izquierdo de un símbolo
+lleva al lugar siguiente, en el derecho al anterior, en el centro a la función principal), si se desea de solo lectura
 (`read_only`: los lectores rechazan cambios y comentarios, una regla y no un cerrojo) o con una contraseña para abrirlo
 (`password`: cifrado con AES-256; un perfil de exportación guardado nunca la conserva) o para la
 vista rápida en la web (`fast_web_view`: un lector muestra las páginas de un archivo en un servidor web antes de cargarlo
