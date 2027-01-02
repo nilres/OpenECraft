@@ -1112,6 +1112,7 @@ Macro {} has version {} and version {} (page {})	宏 {} 有版本 {} 和版本 {
 Macro {}: the macro changed since this box was placed. Update the box first	宏 {}：放置此边框后宏已更改。请先更新边框
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	宏 {}：项目中已没有放置此宏框时所用的宏。请先更新该宏框
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	宏 {}：项目中已没有放置此宏框时所用的宏。更新该宏框会改为绘制标准 {} 中的宏
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	宏 {}：更新方案只选取它的部分边框，而项目对每个名称只保留一个宏。请更新它的所有边框
 Macros {} and {} have the same item number {}	宏 {} 和 {} 的条目编号相同：{}
 Magnetic sensor	磁性传感器
 Magnetic trip current	电磁脱扣电流
@@ -1297,7 +1298,6 @@ No connection between {} and {}	{} 和 {} 之间没有连接
 No devices to add to the single-line diagram	没有要添加到单线图的设备
 No document embedded - choose a file in the page properties	未嵌入文档 - 请在页属性中选择文件
 No enclosure has a hole or a cutout	没有机柜有孔或开孔
-No enclosure in the panel layout yet.	面板布局中还没有机柜。
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	电缆可穿出的面上没有空位安装电缆密封接头：请留出空间或添加电缆入口法兰
 No furniture and no task area {}	没有家具和任务区 {}
 No identifying letter for the device tag.	设备标识符没有标识字母。
@@ -1353,6 +1353,7 @@ Not actuated	未动作
 Not an Excel workbook (.xlsx)	不是 Excel 工作簿 (.xlsx)
 Not connected	未连接
 Not found	未找到
+Not grouped	不分组
 Not in the single-line diagram	不在单线图中
 Not of the form the reader takes: {}	不是读取器接受的形式：{}
 Not reached	未达到
@@ -1559,6 +1560,7 @@ Part differs	部件不同
 Part note	部件备注
 Part numbers	部件编号
 Part numbers that differ only in case	仅大小写不同的部件编号
+Part {} has no position number in the bill of materials	部件 {} 在物料清单中没有位置编号
 Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}（被 {} 使用）
 Partial	部分
 Partition {}	隔板 {}
@@ -1569,6 +1571,8 @@ Passing NO contact, on actuation	瞬时常开触点，动作时
 Passing NO contact, on release	瞬时常开触点，释放时
 Passive components	无源元件
 Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	打开 PDF 前阅读器要求输入的密码，由英文键盘上的字母、数字和符号组成；文件使用 AES-256 加密（不能与 pdfa 同时使用）
+Per manufacturer	按制造商
+Per product group	按产品组
 Performance level (PL)	性能等级 (PL)
 Permitted (s)	允许时间 (s)
 Phase (L)	相线 (L)
@@ -1623,8 +1627,9 @@ Pollution degree	污染等级
 Port size	接口尺寸
 Port {} has more than {} cables	端口 {} 有超过 {} 根电缆
 Port {} is connected more than once	端口 {} 被多次连接
-Pos	位
 Position (mm)	位置 (mm)
+Position number {} of the bill of materials is given to several parts: {}	物料清单的位置编号 {} 分配给了多个部件: {}
+Position numbers of the bill of materials	物料清单的位置编号
 Position of the main function	主功能的位置
 Position switch NC	位置开关 常闭触点
 Position switch NC LS (JIS)	位置开关，常闭 LS (JIS)
@@ -1897,6 +1902,8 @@ Row without a key not taken: {}	未导入没有键的行: {}
 Row {} not found	未找到行 {}
 Row {}: no job	第 {} 行：无作业
 Row {}: unknown status {}	第 {} 行：未知状态 {}
+Row {}: {}	第 {} 行：{}
+Rows {} and {} have the same identifier {}	第 {} 行和第 {} 行的标识符相同：{}
 Rule check {}	规则检查 {}
 Rule checks	规则检查
 Rule set verification	规则集验证
@@ -1988,6 +1995,7 @@ Setting range	设定范围
 Setting range of the motor protection switch	电机保护开关的设定范围
 Setting {} takes a single value, not a list or an object: its value is left out	设置 {} 只接受单个值，不接受列表或对象：其值不被读取
 Setting {} takes a whole number from {} to {}: {} is read as {}	设置 {} 接受 {} 到 {} 的整数：{} 读作 {}
+Several pages would have the same full name: {}. Rename or renumber them first	多个页的完整名称将相同：{}。请先重命名这些页或重新编号
 Sheath colour	护套颜色
 Sheath material	护套材料
 Shed roof	单坡屋顶
@@ -2354,6 +2362,7 @@ The plot boundary encloses no area	场地边界未围成面积
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	场地边界不是多边形：它自相交或少于三个角点
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	图框 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	打印样式表来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The position numbers would go beyond {}: choose a smaller start or step	位置编号将超过 {}: 请选择较小的开始值或步长
 The program name is longer than {} characters	程序名称超过 {} 个字符
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	程序名称 {} 不像第一个程序的名称那样是数字：请将其结尾设置为数字 (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	程序名称 {} 已被占用、被保留或太长：程序名为 {}
@@ -2368,6 +2377,7 @@ The project has no report blocks	项目中没有报表块
 The project has several enclosures: name one	项目有多个机柜：请指定一个
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	该项目的文件格式为 {}，由较新版本的 OpenECraft 写入；此版本（{}）最多可打开文件格式 {}。请更新 OpenECraft 以打开它。
 The project is in the older file format {}: upgrade it first	该项目为较旧的文件格式 {}：请先升级
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	项目为物料清单保存位置编号，但有部件没有编号，或多个部件的编号相同，因此按位置指明部件的清单不明确。解决: 在物料清单窗格中为没有编号的部件编号，或在那里更改其中一个编号。
 The project name must not contain these characters: {}	项目名称不得包含以下字符：{}
 The project name must not end in a dot or a space	项目名称不得以点或空格结尾
 The project name must not start with a dot	项目名称不得以点开头
@@ -2409,10 +2419,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	模板没有任何段
 The template is longer than {} characters	模板超过 {} 个字符
 The template of {} has no section [{}]	{} 的模板没有段 [{}]
+The text to find must not be empty	要查找的文本不能为空
 The time of day is 0 to 24 hours	一天中的时间为 0 到 24 小时
 The time zone is -12 to 14 hours from UTC	时区为相对 UTC -12 到 14 小时
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	标题栏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The turn or the corner radius is not a number	旋转或圆角半径不是数字
+The update scheme needs a name	更新方案需要名称
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	更新方案 {} 来自标准 {}：要更改项目自身的方案，请将其从标准中删除，或将该标准从列表中移除
 The view {} has no input named {}	视图 {} 没有名为 {} 的输入
 The wall zone and the distance of the points cannot be negative	墙区和点距不能为负
 The weather file has {} of the 8760 hours of a year	气象文件有一年 8760 小时中的 {} 小时
