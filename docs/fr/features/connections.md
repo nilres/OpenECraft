@@ -225,6 +225,11 @@ qui leur conviennent, avec sa section ; le nouveau câble n'a que ces conducteur
 Une liaison à laquelle aucun conducteur ne convient n'en reçoit pas, et la vérification de la ligne de définition la
 nomme. Tracée sur des fils d'un câble, la ligne appartient à ce câble et donne ses conducteurs libres aux autres liaisons.
 
+*Longueur connue* dans le menu contextuel d'un câble du navigateur de câbles (`set_cable --cable -W1 --length 12 --fixed_length true`)
+garde la longueur saisie, p. ex. celle d'un câble préconfectionné : *Reprendre les longueurs de coupe* du *Câblage de terrain*
+(`field_plan --apply true`) et *Écrire les longueurs de câble* de l'installation du bâtiment n'y touchent pas. Le contrôle *Câblage de terrain* signale une
+longueur connue inférieure au cheminement planifié avec ses descentes et ses réserves, et un câble ainsi marqué sans longueur.
+
 ## Définitions de liaison et de câble
 
 Les textes des conducteurs de câble se tiennent automatiquement à l'écart de la ligne de

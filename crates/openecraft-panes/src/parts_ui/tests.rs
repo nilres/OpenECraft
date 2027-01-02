@@ -427,3 +427,28 @@ fn the_json_export_takes_the_symbols_along_unless_it_is_switched_off() {
     assert_eq!(prj.parts.last().unwrap().symbols, taken);
     assert_eq!(ui.symbol_copies(&mut prj, "ACME.1"), None, "asked once");
 }
+
+#[test]
+fn the_comparison_takes_only_what_is_listed_and_ticked() {
+    let part = |description: &str, current: &str| Part { number: "A.1".into(), description: description.into(), current: current.into(), ..Default::default() };
+    let mut prj = Project { parts: vec![part("Mine", "10 A")], ..Default::default() };
+    let mut compare = compare::Compare::new(&prj, &PartsDb::new(vec![part("Theirs", "12 A")]));
+    compare.kept.insert(("A.1".into(), "description".into()));
+    // The database changed after the list was made: the note was never shown.
+    let later = PartsDb::new(vec![Part { note: "late".into(), ..part("Theirs", "16 A") }]);
+    assert_eq!(compare.apply(&mut prj, &later), ["A.1"]);
+    let a = &prj.parts[0];
+    assert_eq!((a.description.as_str(), a.current.as_str(), a.note.as_str()), ("Mine", "16 A", ""));
+}
+
+#[test]
+fn the_comparison_closes_with_its_project() {
+    let prj = Project::default();
+    let mut parts = PartsUi::default();
+    parts.follow_project(1);
+    parts.compare = Some(compare::Compare::new(&prj, &PartsDb::new(Vec::new())));
+    parts.follow_project(1);
+    assert!(parts.compare.is_some(), "the same project stays");
+    parts.follow_project(2);
+    assert!(parts.compare.is_none(), "another one came to the front");
+}
