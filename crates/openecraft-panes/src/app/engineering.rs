@@ -187,13 +187,13 @@ fn box_levels<'a>(prj: &Project, boxes: &'a [Placed], by_page: bool, state: Opti
     let mut levels: BTreeMap<(usize, &str), Vec<&Placed>> = BTreeMap::new();
     for b in boxes {
         let (page, _, name, now) = b;
-        if state.is_none_or(|s| s == *now) && (wanted.is_empty() || has(name) || has(state_name(*now)) || has(&prj.pages[*page].full_name())) {
+        if state.is_none_or(|s| s == *now) && (wanted.is_empty() || has(name) || has(state_name(*now)) || has(&prj.page_full_name(&prj.pages[*page]))) {
             levels.entry(if by_page { (*page, "") } else { (0, name.as_str()) }).or_default().push(b);
         }
     }
     let level = |((page, name), boxes): ((usize, &str), _)| {
         let pg = &prj.pages[page];
-        let (page, name) = if by_page { (pg.id, tr_fmt!("Page {}", pg.full_name())) } else { (0, name.to_string()) };
+        let (page, name) = if by_page { (pg.id, tr_fmt!("Page {}", prj.page_full_name(pg))) } else { (0, name.to_string()) };
         BoxLevel { page, name, boxes }
     };
     let mut levels: Vec<BoxLevel> = levels.into_iter().map(level).collect();

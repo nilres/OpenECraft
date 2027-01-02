@@ -383,7 +383,9 @@ pub struct App {
     /// The pages marked in the page list with the current one.
     page_marks: navigator::PageMarks,
     /// The pages copied in the page list (Ctrl+C there).
-    page_clip: Option<transfer_ui::PageClip>,
+    page_clip: Option<Box<transfer_ui::PageClip>>,
+    /// The dialog that adapts the copied pages while they are pasted, and the project it is asked in.
+    adapt_pages: Option<(u32, openecraft_panes::app::adapt_ui::AdaptPages)>,
     /// Section whose properties are shown.
     section_props: Option<u64>,
     message: Option<(Message, f64)>,
@@ -887,6 +889,7 @@ impl App {
             page_props: None,
             page_marks: Default::default(),
             page_clip: None,
+            adapt_pages: None,
             section_props: None,
             message: None,
             messages: Vec::new(),
@@ -1769,6 +1772,7 @@ impl App {
         self.assistant.programs.forget_project(self.current);
         self.working_sections_ui.forget_project(self.current);
         self.page_filter.forget();
+        self.adapt_pages.take_if(|(project, _)| *project == self.current);
         self.review_ui.forget_project();
         self.languages_ui.forget_project();
         self.close_format(self.current);

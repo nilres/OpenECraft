@@ -168,6 +168,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Переводить пристрої з виробами, що знімаються або зняті з виробництва, на вироби-наступники (наступники мають бути виробами проєкту)
 Changes name, description or structure of a page	Змінює назву, опис або структуру сторінки
 Changes name, description, function, location or parent of a segment	Змінює назву, опис, функцію, місце або батьківський сегмент сегмента
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	Зміни окремих копій: [{page, name, description, function, location, …, document}]; page — сторінка в джерелі. Пристрої сторінки переходять разом з її структурою
 Changes position, face, fastening or anchors of a panel item	Змінює положення, грань, кріплення або прив’язки елемента компонування
 Changes project properties	Змінює властивості проєкту
 Changes the device, connection and terminal tables	Змінює таблиці пристроїв, з’єднань і клем
@@ -333,6 +334,7 @@ Device tag within the segment, e.g. -M1	Позначення пристрою в
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Позначення пристрою, напр. -K1; відсутні структурні позначення беруться зі сторінки або з рамки структури в цій точці (-K1 на сторінці з +MP стає +MP-K1)
 Device tag: the accessories that can still be added to its parts	Позначення пристрою: приладдя, яке ще можна додати до його виробів
 Device tags (text)	Позначення пристроїв (текст)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	Позначення пристроїв копій: {\"позначення в джерелі\": \"позначення копії\"}, повні, зі структурою
 Device tags of the members in slot order, separated by commas or blanks	Позначення пристроїв членів у порядку місць, розділені комами або пробілами
 Device {} already exists; with merge, {} joins it	Пристрій {} уже існує; з merge {} об'єднується з ним
 Device {} is not numbered: it is on a released page or not among the devices to number	Пристрій {} не нумерується: він на затвердженій сторінці або не входить до пристроїв, що нумеруються
@@ -363,6 +365,7 @@ Distance of the points of the calculation in mm; 0: by the size of the room	Ві
 Distribute vertically (default horizontally)	Розподілити по вертикалі (за замовчуванням по горизонталі)
 Distributes symbols, texts and graphics evenly between the first and the last one	Рівномірно розподіляє символи, тексти й графіку між першим і останнім
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Коефіцієнт одночасності навантажень (0: IEC 61439-1, таблиця 101)
+Document kind (&) of all copies; empty: none; left out: it stays	Вид документа (&) усіх копій; порожньо: немає; не вказано: лишається
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Вид документа (&) сторінки, напр. EFS (коди: list_structure); порожньо: немає
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Двері та вікна: left_in (типово, петлі зліва при погляді зсередини, відчиняється всередину приміщення), right_in, left_out, right_out, slide_left або slide_right
 Draw a circuit	Намалювати коло
@@ -1104,6 +1107,7 @@ Page template (list_page_templates) instead of kind	Шаблон сторінк�
 Page to move it to (default: its page)	Сторінка, на яку перемістити (за замовчуванням: його сторінка)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Сторінка {} не може прийняти тип сторінки {}: він не ґрунтується на типі її виду ({})
 Page {} holds functions, which a graphic page type does not take: {}	Сторінка {} містить функції, яких графічний тип сторінки не приймає: {}
+Page {} is not among the pages to copy	Сторінки {} немає серед сторінок для копіювання
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Сторінки, номер яких зайнятий у новій структурі, отримують там наступний вільний; без цього переміщення відхиляється (типово false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Сторінки із суфіксом (3.a) залишаються підсторінками попередньої сторінки (за замовчуванням true)
 Panel layout checks	Перевірки компонування шафи
@@ -1368,7 +1372,7 @@ Sets how cross references are shown (only the given settings) and shows the sett
 Sets how the terminals of a jumper are bridged	Задає спосіб з’єднання клем перемички
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Задає оконцювання кінців проводів без вибраного оконцювання: з наконечниками або без них, і з подвійними наконечниками там, де два проводи підключені до однієї точки
 Sets property values of an object; an empty value removes it	Задає значення властивостей об’єкта; порожнє значення вилучає його
-Sets the aspects the pages use	Задає аспекти, які використовують сторінки
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	Задає аспекти, які використовують сторінки, і ті з них, що лише описують сторінку. Відхиляється, якщо після цього дві сторінки мали б однакову повну назву
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Задає код, який отримують нові пристрої класу літерного коду (напр. реле KF, контактор QA); система стає власною системою проєкту, починаючи з кодів обраної раніше, і шаблон проєкту передає її далі
 Sets the collision class of a panel item (empty: automatic)	Задає клас колізій елемента компонування (порожньо: автоматично)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	Задає денне світло ділянки для розрахунку освітлення: освітленість під відкритим похмурим небом, за якої приміщення розраховуються зі своїми світильниками та денним світлом разом, і зовнішню освітленість, яку досягає половина світлових годин року в цьому місці. З другою приміщення, призначення якого вимагає денного світла, вимагає коефіцієнта денного світла, що дає при ній 300 lx; виводить обидва значення та цей коефіцієнт денного світла
@@ -1610,6 +1614,7 @@ The number of copies must be between 1 and 100	Кількість копій м�
 The number of cores must be from 1 to 60	Кількість жил має бути від 1 до 60
 The number of the first rung of the ladder (default 1)	Номер першого щабля драбини (за замовчуванням 1)
 The ordered standards of the project that library items are looked up in, first match down to General	Упорядковані стандарти проєкту, в яких шукаються елементи бібліотеки, від першого збігу до General
+The pages do not use the aspect {}	Сторінки не використовують аспект {}
 The pages to move (names separated by commas)	Сторінки для переміщення (імена через кому)
 The plinth height must not be negative	Висота цоколя не може бути від'ємною
 The plot frame {} is in use	Рамка аркуша {} використовується
@@ -1679,6 +1684,7 @@ Thermal simulation of the mounting plate: air temperatures, hot spot, heat sourc
 Thickest sheet or bar, mm	Найбільша товщина листа або шини, мм
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Товщина зовнішніх стін у mm, від 0 до 2000 (типово 300): отвори вікон мають таку глибину
 This format needs an output file (path)	Цей формат потребує вихідного файлу (path)
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	Ті з аспектів, що лише описують сторінку, через кому: вони залишаються на сторінці, і її пристрої їх успадковують, але повна назва їх пропускає (порожньо: сторінку називають усі аспекти)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Нахил модулів на плоскому даху або столів наземного поля в градусах
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Час цього моменту за годинниками місця, години від опівночі (13.5 — це 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Час за годинниками місця, години від опівночі (13.5 — це 13:30)
@@ -1942,6 +1948,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {} is the name of a built-in view	{} — назва вбудованого подання
 {} is the source language	{} – мова оригіналу
 {} must be 0 or one of {}	{} має бути 0 або одним зі значень {}
+{} must be a list of objects	{} має бути списком об'єктів
 {} must be at least {}	{} має бути щонайменше {}
 {} must be between {} and {}	{} має бути від {} до {}
 {} names several reference drawings; give its id	{} позначає кілька опорних креслень; вкажіть id

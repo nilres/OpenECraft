@@ -168,6 +168,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Převede přístroje s dobíhajícími artikly nebo artikly s ukončenou výrobou na nástupnické artikly (nástupci musí být artikly projektu)
 Changes name, description or structure of a page	Změní název, popis nebo strukturu stránky
 Changes name, description, function, location or parent of a segment	Změní název, popis, funkci, umístění nebo nadřazený segment segmentu
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	Změny jednotlivých kopií: [{page, name, description, function, location, …, document}]; page je stránka ve zdroji. Přístroje stránky se přesunou s její strukturou
 Changes position, face, fastening or anchors of a panel item	Změní polohu, plochu, upevnění nebo ukotvení prvku rozváděče
 Changes project properties	Změní vlastnosti projektu
 Changes the device, connection and terminal tables	Mění tabulky přístrojů, spojení a svorek
@@ -334,6 +335,7 @@ Device tag within the segment, e.g. -M1	Označení přístroje v segmentu, např
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Označení přístroje, např. -K1; chybějící identifikátory struktury doplní stránka nebo rámeček struktury v daném bodě (-K1 na stránce s +MP je +MP-K1)
 Device tag: the accessories that can still be added to its parts	Označení přístroje: příslušenství, které lze ještě přidat k jeho dílům
 Device tags (text)	Označení přístrojů (text)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	Označení přístrojů kopií: {\"označení ve zdroji\": \"označení kopie\"}, úplná i se strukturou
 Device tags of the members in slot order, separated by commas or blanks	Označení přístrojů členů v pořadí míst, oddělená čárkami nebo mezerami
 Device {} already exists; with merge, {} joins it	Přístroj {} již existuje; s merge se s ním {} sloučí
 Device {} is not numbered: it is on a released page or not among the devices to number	Přístroj {} se nečísluje: je na uvolněné stránce nebo nepatří mezi číslované přístroje
@@ -364,6 +366,7 @@ Distance of the points of the calculation in mm; 0: by the size of the room	Vzd�
 Distribute vertically (default horizontally)	Rozmístit svisle (výchozí vodorovně)
 Distributes symbols, texts and graphics evenly between the first and the last one	Rovnoměrně rozmístí symboly, texty a grafiku mezi prvním a posledním
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Součinitel soudobosti spotřebičů (0: IEC 61439-1, tabulka 101)
+Document kind (&) of all copies; empty: none; left out: it stays	Druh dokumentu (&) všech kopií; prázdné: žádný; vynecháno: zůstane
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Druh dokumentu (&) stránky, např. EFS (kódy: list_structure); prázdné: žádný
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Dveře a okna: left_in (výchozí, závěsy vlevo při pohledu zevnitř, otevírá se do místnosti), right_in, left_out, right_out, slide_left nebo slide_right
 Draw a circuit	Nakreslit obvod
@@ -1105,6 +1108,7 @@ Page template (list_page_templates) instead of kind	Šablona stránky (list_page
 Page to move it to (default: its page)	Stránka, na kterou se má přesunout (výchozí: jeho stránka)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Stránka {} nemůže převzít typ stránky {}: není založen na typu jejího druhu ({})
 Page {} holds functions, which a graphic page type does not take: {}	Stránka {} obsahuje funkce, které grafický typ stránky nepřijímá: {}
+Page {} is not among the pages to copy	Stránka {} není mezi kopírovanými stránkami
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Stránky, jejichž číslo se v nové struktuře používá, tam dostanou další volné; bez toho se přesun odmítne (výchozí false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Stránky s příponou (3.a) zůstanou podstránkami předchozí stránky (výchozí true)
 Panel layout checks	Kontroly rozvržení rozváděče
@@ -1369,7 +1373,7 @@ Sets how cross references are shown (only the given settings) and shows the sett
 Sets how the terminals of a jumper are bridged	Nastaví, jak se propojí svorky propojky
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Nastaví zakončení konců vodičů bez zvoleného zakončení: s dutinkami nebo holé, a s dvojitými dutinkami tam, kde dva vodiče sdílejí přípojný bod
 Sets property values of an object; an empty value removes it	Nastaví hodnoty vlastností objektu; prázdná hodnota ji odebere
-Sets the aspects the pages use	Nastaví aspekty, které stránky používají
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	Nastaví aspekty, které stránky používají, a které z nich stránku jen popisují. Odmítnuto, pokud by pak dvě stránky měly stejný úplný název
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Nastaví kód, který dostanou nové přístroje třídy písmenného kódu (např. relé KF, stykač QA); systém se stane vlastním systémem projektu, počínaje kódy dříve zvoleného, a šablona projektu jej předává dál
 Sets the collision class of a panel item (empty: automatic)	Nastaví třídu kolize prvku rozváděče (prázdné: automaticky)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	Nastaví denní světlo pozemku pro výpočet osvětlení: osvětlenost pod otevřenou zataženou oblohou, při které se místnosti počítají se svítidly a denním světlem dohromady, a venkovní osvětlenost, kterou dosáhne polovina denních hodin roku na daném místě. S druhou hodnotou místnost, jejíž využití požaduje denní světlo, požaduje činitel denní osvětlenosti, který při ní dává 300 lx; vrátí obě hodnoty a tento činitel denní osvětlenosti
@@ -1611,6 +1615,7 @@ The number of copies must be between 1 and 100	Počet kopií musí být mezi 1 a
 The number of cores must be from 1 to 60	Počet žil musí být od 1 do 60
 The number of the first rung of the ladder (default 1)	Číslo první příčky žebříčku (výchozí 1)
 The ordered standards of the project that library items are looked up in, first match down to General	Seřazené normy projektu, ve kterých se hledají položky knihovny, první shoda až po General
+The pages do not use the aspect {}	Stránky nepoužívají aspekt {}
 The pages to move (names separated by commas)	Stránky k přesunutí (názvy oddělené čárkami)
 The plinth height must not be negative	Výška soklu nesmí být záporná
 The plot frame {} is in use	Rámeček výkresu {} se používá
@@ -1680,6 +1685,7 @@ Thermal simulation of the mounting plate: air temperatures, hot spot, heat sourc
 Thickest sheet or bar, mm	Nejsilnější plech nebo přípojnice, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Tloušťka vnějších stěn v mm, 0 až 2000 (výchozí 300): otvory oken jsou stejně hluboké
 This format needs an output file (path)	Tento formát vyžaduje výstupní soubor (path)
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	Ty z aspektů, které stránku jen popisují, oddělené čárkami: zůstávají na stránce a její zařízení je dědí, ale její úplný název je vynechává (prázdné: stránku pojmenovávají všechny aspekty)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Sklon modulů na ploché střeše nebo stolů pozemního pole ve stupních
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Čas toho okamžiku na hodinách místa, hodiny od půlnoci (13.5 je 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Čas na hodinách místa, hodiny od půlnoci (13.5 je 13:30)
@@ -1943,6 +1949,7 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {} is the name of a built-in view	{} je název vestavěného pohledu
 {} is the source language	{} je zdrojový jazyk
 {} must be 0 or one of {}	{} musí být 0 nebo jedna z hodnot {}
+{} must be a list of objects	{} musí být seznam objektů
 {} must be at least {}	{} musí být alespoň {}
 {} must be between {} and {}	{} musí být mezi {} a {}
 {} names several reference drawings; give its id	{} označuje několik referenčních výkresů; zadejte jeho id

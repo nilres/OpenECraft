@@ -36,7 +36,7 @@ pub fn entries(prj: &Project, tag: &str) -> Vec<(String, Target)> {
     let found = placements(prj, tag).into_iter().map(|p| match p.container {
         Container::Page(page) => {
             let pg = &prj.pages[page];
-            let place = format!("{}   {}", openecraft_core::structure::page_full_name(pg), openecraft_core::frame::reference(prj, page, openecraft_core::geom::p(p.x, p.y)));
+            let place = format!("{}   {}", prj.page_full_name(pg), openecraft_core::frame::reference(prj, page, openecraft_core::geom::p(p.x, p.y)));
             let what = pg.symbols.iter().find(|s| s.id == p.id).map(|s| {
                 let name = prj.symbol(&s.sym).map(|d| tr(d.name).to_string()).unwrap_or_default();
                 if s.label.is_empty() { name } else { format!("{name} {}", s.label) }

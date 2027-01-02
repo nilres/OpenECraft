@@ -558,6 +558,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Betegnelsen {} m
 Device tag {} must not contain the reserved character {}	Udstyrsbetegnelsen {} må ikke indeholde det reserverede tegn {}
 Device tag {} must start with -, =, + or #	Betegnelsen {} skal begynde med -, =, + eller #
 Device {} does not exist	Enheden {} findes ikke
+Device {} is not on the pages to copy	Apparatet {} er ikke på de sider, der skal kopieres
 Devices and connection points	Enheder og tilslutningspunkter
 Devices by structure	Enheder efter struktur
 Devices by type	Enheder efter type
@@ -1607,7 +1608,6 @@ Pack upwards	Skub sammen opad
 Page / column (3.4.1)	Side / kolonne (3.4.1)
 Page designation	Sidebetegnelse
 Page designation (=A1+CAB1&EFS)	Sidebetegnelse (=A1+CAB1&EFS)
-Page name	Sidenavn
 Page number	Sidenummer
 Page numbers used more than once	Sidenumre brugt mere end én gang
 Page order	Siderækkefølge
@@ -2664,6 +2664,7 @@ Two connection symbols on page {} lie on the same point	To forbindelsessymboler 
 Two devices of this run would get the tag {}	To enheder i denne nummerering ville få betegnelsen {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	To numre ved siden af hinanden kan ikke skelnes: giv det ene en bredde, som i {number:3}
 Two pages would get the same name	To sider ville få samme navn
+Two pages would have the same full name: {}. Rename or renumber them first	To sider ville have samme fulde navn: {}. Omdøb eller omnummerér dem først
 Two points of an escape route lie on each other	To punkter på en flugtvej ligger oven på hinanden
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	To programmer ville få samme navn: der skal være {enclosure} eller {enclosure_number}, og {sheet} eller {number}
 Two-way switch (installation)	Korrespondanceafbryder (installation)
@@ -2692,6 +2693,7 @@ Unknown kind of furniture: {}	Ukendt type møbel: {}
 Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
 Unknown mounting point: {}	Ukendt monteringspunkt: {}
 Unknown object: {}	Ukendt objekt: {}
+Unknown page aspect: {}	Ukendt sideaspekt: {}
 Unknown placeholder {} in the file name	Ukendt pladsholder {} i filnavnet
 Unknown revision	Ukendt revision
 Unknown settings level: {}	Ukendt indstillingsniveau: {}
@@ -2951,6 +2953,7 @@ yellow	gul
 {} (the files as they were: {})	{} (filerne, som de var: {})
 {} (unused)	{} (ubrugt)
 {} ({}) is not connected to the equipotential bonding	{} ({}) er ikke tilsluttet potentialudligningen
+{} and {}	{} og {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} og {} er begge en klemrække, et stik eller et PLC-kort og kan ikke lægges sammen
 {} and {} are not selective	{} og {} er ikke selektive
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} og {} har begge resultater i eftersyns- og afprøvningsrapporten; slet først resultaterne for den ene

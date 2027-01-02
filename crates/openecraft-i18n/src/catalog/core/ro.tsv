@@ -557,6 +557,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Marcajul {} nu p
 Device tag {} must not contain the reserved character {}	Marcajul echipamentului {} nu trebuie să conțină caracterul rezervat {}
 Device tag {} must start with -, =, + or #	Marcajul {} trebuie să înceapă cu -, =, + sau #
 Device {} does not exist	Dispozitivul {} nu există
+Device {} is not on the pages to copy	Aparatul {} nu este pe paginile de copiat
 Devices and connection points	Dispozitive și puncte de conexiune
 Devices by structure	Dispozitive după structură
 Devices by type	Dispozitive după tip
@@ -1605,7 +1606,6 @@ Pack upwards	Alipire în sus
 Page / column (3.4.1)	Pagină / coloană (3.4.1)
 Page designation	Denumirea paginii
 Page designation (=A1+CAB1&EFS)	Denumirea paginii (=A1+CAB1&EFS)
-Page name	Nume pagină
 Page number	Număr pagină
 Page numbers used more than once	Numere de pagină folosite de mai multe ori
 Page order	Ordinea paginilor
@@ -2663,6 +2663,7 @@ Two connection symbols on page {} lie on the same point	Două simboluri de conex
 Two devices of this run would get the tag {}	Două dispozitive din această numerotare ar primi identificatorul {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Două numere alăturate nu se pot deosebi: dați unuia o lățime, ca în {number:3}
 Two pages would get the same name	Două pagini ar primi același nume
+Two pages would have the same full name: {}. Rename or renumber them first	Două pagini ar avea același nume complet: {}. Redenumiți-le sau renumerotați-le mai întâi
 Two points of an escape route lie on each other	Două puncte ale unei căi de evacuare se suprapun
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Două programe ar avea același nume: este nevoie de {enclosure} sau {enclosure_number} și de {sheet} sau {number}
 Two-way switch (installation)	Comutator cap-scară (instalații)
@@ -2691,6 +2692,7 @@ Unknown kind of furniture: {}	Tip de mobilier necunoscut: {}
 Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
 Unknown mounting point: {}	Punct de montaj necunoscut: {}
 Unknown object: {}	Obiect necunoscut: {}
+Unknown page aspect: {}	Aspect de pagină necunoscut: {}
 Unknown placeholder {} in the file name	Substituent necunoscut {} în numele fișierului
 Unknown revision	Revizie necunoscută
 Unknown settings level: {}	Nivel de setări necunoscut: {}
@@ -2950,6 +2952,7 @@ yellow	galben
 {} (the files as they were: {})	{} (fișierele așa cum erau: {})
 {} (unused)	{} (neutilizat)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nu este conectat la legătura echipotențială
+{} and {}	{} și {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} și {} sunt ambele un șir de cleme, un conector sau o placă PLC și nu pot fi unite
 {} and {} are not selective	{} și {} nu sunt selective
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} și {} au ambele rezultate în raportul de verificare; ștergeți mai întâi rezultatele unuia dintre ele

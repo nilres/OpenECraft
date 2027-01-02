@@ -102,7 +102,7 @@ impl App {
             Cmd::MovePageDown => page + 1 < pages && openecraft_core::sections::of_page(&self.session.prj, page + 1) == openecraft_core::sections::of_page(&self.session.prj, page),
             Cmd::DeletePage => self.session.may_delete_page(page, self.page_kept(page)),
             Cmd::DuplicatePage | Cmd::CopyPages => !self.chosen_pages().is_empty(),
-            Cmd::PastePages => self.page_clip.is_some(),
+            Cmd::PastePages | Cmd::PastePagesAdapted => self.page_clip.is_some(),
             Cmd::CheckInVault => self.vault.origin.is_some() && self.vault.signed_in && !self.vault.busy() && self.session_of(crate::projects::MAIN).is_some_and(|s| s.branch_name().is_none()),
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
@@ -504,7 +504,7 @@ impl App {
     /// Draws a function once more as the canvas asks (Place in another representation), through the command
     /// `place_function`, so that its refusals and its plugin apply as on the command line.
     pub(super) fn place_function(&mut self, ctx: &egui::Context, req: crate::editor::PlaceFunction) {
-        let Some(page) = self.session.prj.pages.get(req.page).map(openecraft_core::structure::page_full_name) else { return };
+        let Some(page) = self.session.prj.pages.get(req.page).map(|pg| self.session.prj.page_full_name(pg)) else { return };
         if let Some(user) = self.function_held_by(&req) {
             return self.notify_error(ctx, tr_fmt!("Locked by {} on the project server – read only", user));
         }
@@ -842,6 +842,7 @@ impl App {
             Cmd::DuplicatePage => self.duplicate_pages(ctx),
             Cmd::CopyPages => self.copy_pages(ctx),
             Cmd::PastePages => self.paste_pages(ctx),
+            Cmd::PastePagesAdapted => self.open_adapt_pages(ctx),
             Cmd::SortPages => {
                 let id = self.session.prj.pages[page].id;
                 // A step on the pages by their place, as the command `sort_pages` does it: also for pages whose names or

@@ -1037,7 +1037,7 @@ fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Optio
         sizes: frames.iter().map(|f| (f.width(), f.height())).collect(),
         ids: page_ids(prj, sel),
         paper,
-        titles: sel.iter().map(|&i| format!("{} {}", openecraft_core::structure::page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string()).collect(),
+        titles: sel.iter().map(|&i| format!("{} {}", prj.page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string()).collect(),
         nodes: outline_nodes(prj, sel),
         place: &|target| sel.iter().position(|x| *x == target),
         // The document through `with_graphics`: an export of the whole project. Only document

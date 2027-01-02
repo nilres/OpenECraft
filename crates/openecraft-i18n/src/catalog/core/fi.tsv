@@ -874,6 +874,7 @@ Device tag {} must start with -, =, + or #	Tunnuksen {} on alettava merkillä -,
 Device tags the project has already: {}. The symbols join these devices, which keep the data they have	Projektissa jo olevat laitetunnukset: {}. Symbolit liittyvät näihin laitteisiin, jotka säilyttävät nykyiset tietonsa
 Device {} does not exist	Laitetta {} ei ole olemassa
 Device {} is not connected to bus {}	Laite {} ei ole kytketty väylään {}
+Device {} is not on the pages to copy	Laite {} ei ole kopioitavilla sivuilla
 Device {} is protected: its parts cannot be changed and its functions cannot be deleted	Laite {} on suojattu: sen osia ei voi muuttaa eikä sen toimintoja voi poistaa
 Devices and connection points	Laitteet ja liitäntäpisteet
 Devices by structure	Laitteet rakenteen mukaan
@@ -2268,7 +2269,6 @@ Pack upwards	Siirrä yhteen ylös
 Page / column (3.4.1)	Sivu / sarake (3.4.1)
 Page designation	Sivun tunnus
 Page designation (=A1+CAB1&EFS)	Sivun tunnus (=A1+CAB1&EFS)
-Page name	Sivun nimi
 Page name {}: a subpage is missing after a period	Sivunimi {}: pisteen jälkeen puuttuu alasivu
 Page name {}: no /, comma or semicolon, and no structure sign at its start	Sivunimi {}: ei /-merkkiä, pilkkua eikä puolipistettä, eikä rakennemerkkiä alussa
 Page name {}: the page number is missing before the subpage	Sivunimi {}: alasivua edeltävä sivunumero puuttuu
@@ -3985,6 +3985,7 @@ Two numbers side by side cannot be told apart: give one a width, as in {number:3
 Two objects of the PLC hardware have the same name, address or slot, which the controller cannot tell apart. Fix: give one of them a free one.	Kahdella PLC-laitteiston objektilla on sama nimi, osoite tai korttipaikka, eikä ohjain pysty erottamaan niitä toisistaan. Korjaus: anna toiselle vapaa arvo.
 Two pages have the same name, so a cross reference or an interruption point that names a page cannot tell them apart. Fix: rename or renumber one of the pages.	Kahdella sivulla on sama nimi, joten sivun nimeävä ristiviittaus tai katkospiste ei pysty erottamaan niitä toisistaan. Korjaus: nimeä tai numeroi toinen sivuista uudelleen.
 Two pages would get the same name	Kaksi sivua saisi saman nimen
+Two pages would have the same full name: {}. Rename or renumber them first	Kahdella sivulla olisi sama koko nimi: {}. Nimeä tai numeroi ne ensin uudelleen
 Two part numbers differ only in upper and lower case. Most parts databases and ERP systems take them for one part, the project for two. Fix: write the part number the same way everywhere.	Kaksi osanumeroa eroaa vain kirjainkooltaan. Useimmat osatietokannat ja ERP-järjestelmät pitävät niitä samana osana, mutta projekti pitää niitä kahtena eri osana. Korjaus: kirjoita osanumero samalla tavalla kaikkialle.
 Two parts of the project have the same part number, so a device that names it finds only the first. Fix: delete one of the parts or give it a number of its own.	Kahdella projektin osalla on sama osanumero, joten sen mainitseva laite löytää vain ensimmäisen. Korjaus: poista toinen osista tai anna sille oma numero.
 Two points of an escape route lie on each other	Kaksi poistumisreitin pistettä on päällekkäin
@@ -4032,6 +4033,7 @@ Unknown mounting point: {}	Tuntematon asennuspiste: {}
 Unknown object: {}	Tuntematon objekti: {}
 Unknown output mode {}, use colour, grey or bw	Tuntematon tulostustila {}, käytä arvoa colour, grey tai bw
 Unknown override level: {}	Tuntematon ohitustaso: {}
+Unknown page aspect: {}	Tuntematon sivun aspekti: {}
 Unknown paper format {}	Tuntematon paperikoko {}
 Unknown picture type {}, use {}	Tuntematon kuvatyyppi {}, käytä: {}
 Unknown placeholder {} in the file name	Tuntematon paikkamerkki {} tiedoston nimessä
@@ -4428,6 +4430,7 @@ yellow	keltainen
 {} Visio geometry rows of an unknown kind were left out	{} tuntemattoman tyyppistä Visio-geometriariviä jätettiin pois
 {} already has a value that wins over its format	Kohteella {} on jo arvo, joka ohittaa sen muotoilun
 {} already has values	Kohteella {} on jo arvoja
+{} and {}	{} ja {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} ja {} ovat molemmat riviliitinryhmä, pistoke tai PLC-kortti eikä niitä voi yhdistää
 {} and {} are not selective	{} ja {} eivät ole selektiivisiä
 {} and {} both have results in the inspection and test report; clear those of one of them first	Sekä {} että {} sisältävät tuloksia tarkastus- ja testauspöytäkirjassa; tyhjennä ensin toisen tulokset

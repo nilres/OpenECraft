@@ -524,6 +524,7 @@ Device tag {} must not contain blanks or the separators ; | , :	장치 태그 {}
 Device tag {} must not contain the reserved character {}	장치 태그 {}에는 예약 문자 {}를 사용할 수 없습니다
 Device tag {} must start with -, =, + or #	장치 태그 {}은(는) -, =, + 또는 #(으)로 시작해야 합니다
 Device {} does not exist	장치 {}이(가) 없습니다
+Device {} is not on the pages to copy	장치 {}은(는) 복사할 페이지에 없습니다
 Devices and connection points	장치 및 연결점
 Devices by structure	구조별 장치
 Devices by type	유형별 장치
@@ -1524,7 +1525,6 @@ Pack upwards	위로 붙이기
 Page / column (3.4.1)	페이지 / 열(3.4.1)
 Page designation	페이지 식별자
 Page designation (=A1+CAB1&EFS)	페이지 식별자(=A1+CAB1&EFS)
-Page name	페이지 이름
 Page number	페이지 번호
 Page numbers used more than once	두 번 이상 사용된 페이지 번호
 Page order	페이지 순서
@@ -2539,6 +2539,7 @@ Two connection symbols on page {} lie on the same point	페이지 {}의 두 연�
 Two devices of this run would get the tag {}	이 번호 지정에서 두 장치가 태그 {}을(를) 받게 됩니다
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	나란히 있는 두 번호는 구분할 수 없습니다. {number:3}처럼 하나에 너비를 지정하십시오
 Two pages would get the same name	두 페이지가 같은 이름을 갖게 됩니다
+Two pages would have the same full name: {}. Rename or renumber them first	두 페이지의 전체 이름이 같아집니다: {}. 먼저 이름이나 번호를 변경하세요
 Two points of an escape route lie on each other	피난 경로의 두 점이 겹칩니다
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	두 프로그램이 같은 이름을 갖게 됩니다. {enclosure} 또는 {enclosure_number}, 그리고 {sheet} 또는 {number}이(가) 필요합니다
 Two-way switch (installation)	3로 스위치(옥내 배선)
@@ -2566,6 +2567,7 @@ Unknown kind of furniture: {}	알 수 없는 가구 종류: {}
 Unknown letter-code class: {}	알 수 없는 문자 코드 클래스: {}
 Unknown mounting point: {}	알 수 없는 장착점: {}
 Unknown object: {}	알 수 없는 개체: {}
+Unknown page aspect: {}	알 수 없는 페이지 측면: {}
 Unknown placeholder {} in the file name	파일 이름에 알 수 없는 자리 표시자 {}이(가) 있습니다
 Unknown revision	알 수 없는 개정
 Unknown settings level: {}	알 수 없는 설정 수준: {}
@@ -2824,6 +2826,7 @@ yellow	노랑
 {} (the files as they were: {})	{} (원래 파일: {})
 {} (unused)	{}(사용 안 함)
 {} ({}) is not connected to the equipotential bonding	{}({})이(가) 등전위 본딩에 연결되어 있지 않습니다
+{} and {}	{} 및 {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} 및 {}은(는) 모두 단자대, 플러그 또는 PLC 카드이므로 결합할 수 없습니다
 {} and {} are not selective	{}와(과) {}이(가) 선택 차단되지 않습니다
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} 및 {}은(는) 모두 검사 및 시험 보고서에 결과가 있습니다. 먼저 하나의 결과를 삭제하십시오

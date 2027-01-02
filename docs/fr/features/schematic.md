@@ -249,6 +249,12 @@ et `&EMA/1` existent tous deux, et *Trier les pages par désignation* range les 
 selon elle. Commandes : `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+**Aspects qui ne font que décrire une page.** *Décrivent seulement la page* dans la gestion de la structure marque
+les aspects qui restent sur la page et dont ses appareils héritent, mais que son nom complet omet : avec
+l'emplacement marqué, la page 3 de `=F1+MC` est `=F1/3` dans les renvois, les rapports et les numéros de page.
+Tant que deux pages auraient alors un même nom complet, le changement est refusé et les nomme, dix au plus.
+Commande : `set_structure_aspects --describing`.
+
 ## Renvois en direct
 
 Les contacts montrent où se trouve leur bobine (`/3.4`), les bobines montrent une

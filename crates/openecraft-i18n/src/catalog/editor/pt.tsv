@@ -334,6 +334,7 @@ Automatic (from the potential definition)	Automático (a partir da definição d
 Automatic ({})	Automático ({})
 Automatic accessories	Acessórios automáticos
 Automatic configuration	Configuração automática
+Automatic page names	Nomes de página automáticos
 Automatic placement	Posicionamento automático
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automático: conforme o desenho; Nunca: sem referências cruzadas; Sempre: também as que a função ao lado do mesmo dispositivo mostra
 Automatic: {}	Automático: {}
@@ -860,6 +861,7 @@ Device numbering	Numeração de dispositivos
 Device numbering…	Numeração de dispositivos…
 Device properties	Propriedades do dispositivo
 Device selection	Seleção de dispositivo
+Device tags ({} of {} change)	Identificações dos dispositivos ({} de {} mudam)
 Device tags, separated by commas	Identificadores de dispositivo, separados por vírgulas
 Device {} exists: {} joins it with its functions, parts and places.	O dispositivo {} existe: {} é unido a ele com suas funções, peças e posições.
 Device, terminal, wire and cable markers for marking software	Marcadores de dispositivo, borne, fio e cabo para software de marcação
@@ -1452,6 +1454,7 @@ Input bytes	Bytes de entrada
 Input of the PLC	Entrada do CLP
 Inputs	Entradas
 Insert	Inserir
+Insert 1 page	Inserir 1 página
 Insert a group of items (anchored items go to their place, the others where you click)	Inserir um grupo de itens (os itens ancorados vão para seu lugar, os demais para onde você clicar)
 Insert as report page	Inserir como página de relatório
 Insert center	Central de inserção
@@ -1461,6 +1464,8 @@ Insert mounting layout page	Inserir página de layout de montagem
 Insert page	Inserir página
 Insert placeholder…	Inserir espaço reservado…
 Insert with	Inserir com
+Insert {} pages	Inserir {} páginas
+Inserted as	Inserida como
 Inserted {}	Inserido {}
 Inserts a point in the middle of the segment	Insere um ponto no meio do segmento
 Inside temperature	Temperatura interna
@@ -2065,6 +2070,7 @@ One level up	Um nível acima
 One row per label	Uma linha por etiqueta
 Only a join has separators	Só um join tem separadores
 Only a project folder (.oecproj) has a project ID	Só uma pasta de projeto (.oecproj) tem um ID de projeto
+Only describe the page	Apenas descrevem a página
 Only devices on the current page	Somente dispositivos na página atual
 Only frames no page uses can be deleted	Somente molduras que nenhuma página usa podem ser excluídas
 Only in the project	Somente no projeto
@@ -2218,6 +2224,7 @@ Page tree	Árvore de páginas
 Page {} (deleted)	Página {} (excluída)
 Page {} ({})	Página {} ({})
 Page {} belongs to option {}, which is switched off.	A página {} pertence à opção {}, que está desativada.
+Page {} cannot be replaced: working sections keep something on it	A página {} não pode ser substituída: seções de trabalho mantêm algo nela
 Page {} cannot be told apart by its name, rename it first	A página {} não pode ser distinguida pelo nome, renomeie-a primeiro
 Page {} is locked by {}: nothing can be copied onto it.	A página {} está bloqueada por {}: nada pode ser copiado para ela.
 Page {} is now page {}	A página {} agora é a página {}
@@ -2265,6 +2272,8 @@ Parts store	Cadastro de peças
 Parts with functions: the device gets the part, its first function is placed.	Peças com funções: o dispositivo recebe a peça e sua primeira função é posicionada.
 Parts: {}	Peças: {}
 Paste	Colar
+Paste pages adapted	Colar páginas adaptadas
+Paste pages adapted…	Colar páginas adaptadas…
 Patches of sunlight	Manchas de sol
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Caminho para cabos, tubos ou fios sobre a placa: clique nos cantos, clique duplo ou Enter para concluir
 Path function text	Texto de função do caminho
@@ -2571,6 +2580,7 @@ Repairing the project folder	Reparando a pasta do projeto
 Repeat	Repetir
 Replace	Substituir
 Replace all	Substituir tudo
+Replace pages of the same name	Substituir páginas com o mesmo nome
 Replace part…	Substituir peça…
 Replace text	Substituir texto
 Replace with	Substituir por
@@ -2584,6 +2594,7 @@ Replaces the GEN.* parts in the database with the current example catalog (inclu
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	Substitui a biblioteca da empresa pelos selos, esquemas de relatório e molduras do próprio projeto (editores do servidor de peças)
 Replaces the content of the macro boxes whose macro changed in the library	Substitui o conteúdo das caixas de macro cuja macro foi alterada na biblioteca
 Replaces the current version with yours as a change you can undo; the next save stores it	Substitui a versão atual pela sua como uma alteração que pode ser desfeita; o próximo salvamento a armazena
+Replaces the page	Substitui a página
 Replaces the pages of this block	Substitui as páginas deste bloco
 Replaces the symbol of many placements throughout the project in one undo step: choose a placed symbol, check its placements and choose the symbol to draw them with.	Substitui o símbolo de muitas colocações em todo o projeto em uma única etapa de desfazer: escolha um símbolo colocado, marque suas colocações e escolha o símbolo com que serão desenhadas.
 Reply	Responder
@@ -2956,6 +2967,7 @@ Shows the rooms in emergency operation: the light on their floors straight from 
 Shows the rooms over the year of weather of the plot: at each point of their working planes the hours of the year in which the sun shines on it, the blinds raised	Mostra as salas ao longo do ano de clima do terreno: em cada ponto de seus planos de trabalho, as horas do ano em que o sol brilha sobre ele, com as persianas levantadas
 Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance	Mostra as salas ao longo do ano de clima do terreno: em cada ponto de seus planos de trabalho, a parcela em porcentagem das horas de uso em que apenas a luz do dia atinge a iluminância exigida
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	Mostra as salas com suas luminárias e a luz do dia juntas: a iluminância em seus planos de trabalho na iluminância externa do terreno sob um céu nublado
+Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page	Mostra a estrutura, os nomes, as descrições e as identificações dos dispositivos das páginas copiadas para alterá-los antes de serem inseridas após a página atual
 Shows the task area in the lighting view	Mostra a área de tarefa na vista de iluminação
 Shows the window in use full screen; F11 again ends it	Mostra a janela em uso em ecrã inteiro; F11 novamente termina
 Side of the connection point designation that the automatic placement tries first; it turns with the symbol, and other texts or wires there still push the designation aside	Lado da designação do ponto de conexão que o posicionamento automático tenta primeiro; ele gira com o símbolo, e outros textos ou conexões ali ainda afastam a designação
@@ -3067,8 +3079,10 @@ Structure box: draw a rectangle around an area whose devices take other function
 Structure identifiers (IEC 81346), templates and work areas	Identificadores de estrutura (IEC 81346), modelos e áreas de trabalho
 Structure in the box	Estrutura na caixa
 Structure management	Gerenciamento de estruturas
+Structure of the source	Estrutura da origem
 Structure of the target page	Estrutura da página de destino
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Texto estruturado (IEC 61131-3): as entradas e saídas do CLP pelo nome ou endereço; temporizadores, contadores e bordas declarados entre VAR e END_VAR.
+Structures, names, descriptions and tags as in the source again	Estruturas, nomes, descrições e identificações novamente como na origem
 Style	Estilo
 Sub-segment	Subsegmento
 Submit again	Enviar novamente
@@ -3235,6 +3249,7 @@ The definition was changed meanwhile: Save replaces that version	A definição m
 The description and the values of the existing device stay; only missing ones are filled in.	A descrição e os valores do dispositivo existente permanecem; só os que faltam são preenchidos.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	O equipamento ou a caixa de derivação do circuito de onde vem o cabo do próximo equipamento: o circuito se ramifica ali
 The devices do not fit onto the rail	Os dispositivos não cabem no trilho
+The devices of a page move along with its structure. An empty name takes the free name shown.	Os dispositivos de uma página acompanham a sua estrutura. Um nome vazio recebe o nome livre mostrado.
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Os dispositivos da simulação com seu estado, tensão e corrente, e os cenários do projeto
 The dictionary is empty: collect the texts from the project.	O dicionário está vazio: colete os textos do projeto.
 The differences changed meanwhile	As diferenças mudaram entretanto
@@ -3480,6 +3495,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Os seus lugares, 
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Há vários dispositivos planejados {} no segmento: altere a identificação de um deles
 There are several segments {}: rename one of them	Há vários segmentos {}: renomeie um deles
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Esses aspectos permanecem na página e seus dispositivos os herdam, mas o nome completo da página, as referências cruzadas e os números de página os omitem
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Estas opções vieram sem a condição do configurador, que o destino não tem ou não cumpre: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Estas peças do projeto indicam o símbolo. Sem ele, o símbolo integrado do tipo o substitui:
 These settings are edited in their panes:	Essas configurações são editadas em seus painéis:
@@ -3818,6 +3834,7 @@ connection point (generated)	ponto de conexão (gerado)
 current	atual
 description	descrição
 device centre	centro do dispositivo
+different	diferente
 different: taking over replaces it	diferente: aplicar o substitui
 e.g. 1.5 mm²	ex.: 1,5 mm²
 e.g. 400 V AC	ex.: 400 V CA

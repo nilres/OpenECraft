@@ -1135,3 +1135,57 @@ fn esc_closes_a_menu_before_the_dialog_under_it() {
     frame(&mut app, true, false);
     assert!(!app.settings.open, "without a menu it closes the dialog");
 }
+
+/// A frame with the dialog that adapts pasted pages.
+fn adapt_frame(app: &mut App, ctx: &egui::Context) {
+    ctx.run_ui(egui::RawInput::default(), |ui| app.adapt_pages_window(ui.ctx())).textures_delta.clear();
+}
+
+/// F02.4: the copied pages are pasted with another structure through the dialog, as one step.
+#[test]
+fn pages_are_pasted_with_the_structure_given_in_the_dialog() {
+    let (prj, page) = demo_with(|prj| prj.pages.iter_mut().for_each(|pg| pg.function = "PLANT".into()));
+    let (mut app, ctx) = app_with(prj);
+    app.session.page = page;
+    app.exec(&ctx, Cmd::CopyPages);
+    let count = app.session.prj.pages.len();
+    no_step(&mut app, "the dialog", |app| {
+        app.exec(&ctx, Cmd::PastePagesAdapted);
+        adapt_frame(app, &ctx);
+    });
+    let dialog = &mut app.adapt_pages.as_mut().expect("the dialog is open").1;
+    dialog.rows[0].structure.function = "PASTED".into();
+    dialog.rows[0].description = "Adapted".into();
+    // Not before these changes were shown, and not when the project changed since.
+    let (_, dialog) = app.adapt_pages.take().unwrap();
+    changes_nothing(&mut app, "changes that were not shown", |app| assert!(!app.insert_adapted(&ctx, &dialog)));
+    app.adapt_pages = Some((app.current, dialog));
+    adapt_frame(&mut app, &ctx);
+    let (_, mut dialog) = app.adapt_pages.take().unwrap();
+    app.session.edit(openecraft_core::engine::Origin::Editor, "set_page", |prj| prj.pages[page].description = "Since".into());
+    changes_nothing(&mut app, "a project that changed since", |app| assert!(!app.insert_adapted(&ctx, &dialog)));
+    dialog.plan(app.adapt_target(), || None);
+    one_named_step(&mut app, "paste_pages", |app| assert!(app.insert_adapted(&ctx, &dialog)));
+    let made = &app.session.prj.pages[page + 1];
+    assert_eq!((app.session.prj.pages.len(), made.function.as_str(), made.description.as_str()), (count + 1, "PASTED", "Adapted"));
+}
+
+/// F02.4: pages of another project whose structure aspects this one does not use open the dialog by themselves; it
+/// belongs to the window it was opened in.
+#[test]
+fn foreign_pages_with_other_structure_aspects_open_the_dialog() {
+    let (prj, page) = demo_with(|prj| prj.pages.iter_mut().for_each(|pg| pg.function = "PLANT".into()));
+    let (mut app, ctx) = app_with(prj);
+    app.session.page = page;
+    app.exec(&ctx, Cmd::CopyPages);
+    let mut other = openecraft_core::sample::demo_project();
+    other.structures.aspects = vec![openecraft_core::structure::Aspect::Location];
+    other.pages.truncate(1);
+    app.replace_project(other, Some("elsewhere/other.oec".into()));
+    no_step(&mut app, "pasting", |app| app.exec(&ctx, Cmd::PastePages));
+    let (project, dialog) = app.adapt_pages.as_mut().expect("the dialog is open");
+    assert_eq!((dialog.rows[0].structure.function.as_str(), dialog.adapt().is_plain()), ("", false));
+    *project += 1;
+    adapt_frame(&mut app, &ctx);
+    assert!(app.adapt_pages.as_ref().is_some_and(|(_, dialog)| dialog.preview().pages.is_empty()), "it waits for its window");
+}

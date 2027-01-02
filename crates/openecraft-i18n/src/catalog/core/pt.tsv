@@ -558,6 +558,7 @@ Device tag {} must not contain blanks or the separators ; | , :	A identificaçã
 Device tag {} must not contain the reserved character {}	A identificação {} não pode conter o caractere reservado {}
 Device tag {} must start with -, =, + or #	A identificação {} deve começar com -, =, + ou #
 Device {} does not exist	O dispositivo {} não existe
+Device {} is not on the pages to copy	O dispositivo {} não está nas páginas a copiar
 Devices and connection points	Dispositivos e pontos de conexão
 Devices by structure	Dispositivos por estrutura
 Devices by type	Dispositivos por tipo
@@ -1608,7 +1609,6 @@ Pack upwards	Juntar para cima
 Page / column (3.4.1)	Página / coluna (3.4.1)
 Page designation	Designação da página
 Page designation (=A1+CAB1&EFS)	Designação da página (=A1+CAB1&EFS)
-Page name	Nome da página
 Page number	Número da página
 Page numbers used more than once	Números de página usados mais de uma vez
 Page order	Ordem das páginas
@@ -2669,6 +2669,7 @@ Two connection symbols on page {} lie on the same point	Dois símbolos de conex�
 Two devices of this run would get the tag {}	Dois dispositivos desta numeração receberiam o identificador {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Dois números lado a lado não se distinguem: dê uma largura a um deles, como em {number:3}
 Two pages would get the same name	Duas páginas teriam o mesmo nome
+Two pages would have the same full name: {}. Rename or renumber them first	Duas páginas teriam o mesmo nome completo: {}. Renomeie-as ou renumere-as primeiro
 Two points of an escape route lie on each other	Dois pontos de uma rota de fuga estão um sobre o outro
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Dois programas teriam o mesmo nome: é preciso {enclosure} ou {enclosure_number}, e {sheet} ou {number}
 Two-way switch (installation)	Interruptor paralelo (instalação)
@@ -2697,6 +2698,7 @@ Unknown kind of furniture: {}	Tipo de mobília desconhecido: {}
 Unknown letter-code class: {}	Classe do código de letras desconhecida: {}
 Unknown mounting point: {}	Ponto de montagem desconhecido: {}
 Unknown object: {}	Objeto desconhecido: {}
+Unknown page aspect: {}	Aspecto de página desconhecido: {}
 Unknown placeholder {} in the file name	Marcador {} desconhecido no nome do arquivo
 Unknown revision	Revisão desconhecida
 Unknown settings level: {}	Nível de configuração desconhecido: {}
@@ -2956,6 +2958,7 @@ yellow	amarelo
 {} (the files as they were: {})	{} (os arquivos como estavam: {})
 {} (unused)	{} (não usado)
 {} ({}) is not connected to the equipotential bonding	{} ({}) não está conectado à equipotencialização
+{} and {}	{} e {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} e {} são ambos uma régua de bornes, um conector ou um cartão de CLP e não podem ser unidos
 {} and {} are not selective	{} e {} não são seletivos
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} e {} têm ambos resultados no relatório de inspeção e ensaio; apague primeiro os de um deles

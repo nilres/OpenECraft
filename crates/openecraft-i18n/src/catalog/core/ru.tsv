@@ -556,6 +556,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Обозначе
 Device tag {} must not contain the reserved character {}	Обозначение устройства {} не должно содержать зарезервированный знак {}
 Device tag {} must start with -, =, + or #	Обозначение {} должно начинаться с -, =, + или #
 Device {} does not exist	Устройство {} не существует
+Device {} is not on the pages to copy	Устройства {} нет на копируемых листах
 Devices and connection points	Устройства и точки подключения
 Devices by structure	Устройства по структуре
 Devices by type	Устройства по типу
@@ -1605,7 +1606,6 @@ Pack upwards	Сдвинуть вверх
 Page / column (3.4.1)	Лист / столбец (3.4.1)
 Page designation	Обозначение листа
 Page designation (=A1+CAB1&EFS)	Обозначение листа (=A1+CAB1&EFS)
-Page name	Имя листа
 Page number	Номер листа
 Page numbers used more than once	Номера страниц, использованные несколько раз
 Page order	Порядок листов
@@ -2662,6 +2662,7 @@ Two connection symbols on page {} lie on the same point	Два символа с
 Two devices of this run would get the tag {}	Два устройства этой нумерации получили бы обозначение {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Два номера рядом нельзя различить: задайте одному ширину, как в {number:3}
 Two pages would get the same name	Два листа получили бы одно и то же имя
+Two pages would have the same full name: {}. Rename or renumber them first	У двух листов было бы одно полное имя: {}. Сначала переименуйте или перенумеруйте их
 Two points of an escape route lie on each other	Две точки эвакуационного пути лежат друг на друге
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Две программы получили бы одно имя: нужно {enclosure} или {enclosure_number}, а также {sheet} или {number}
 Two-way switch (installation)	Проходной выключатель (электроустановочный)
@@ -2690,6 +2691,7 @@ Unknown kind of furniture: {}	Неизвестный вид мебели: {}
 Unknown letter-code class: {}	Неизвестный класс буквенного кода: {}
 Unknown mounting point: {}	Неизвестная точка монтажа: {}
 Unknown object: {}	Неизвестный объект: {}
+Unknown page aspect: {}	Неизвестный аспект листа: {}
 Unknown placeholder {} in the file name	Неизвестный заполнитель {} в имени файла
 Unknown revision	Неизвестная ревизия
 Unknown settings level: {}	Неизвестный уровень настроек: {}
@@ -2949,6 +2951,7 @@ yellow	жёлтый
 {} (the files as they were: {})	{} (файлы в прежнем виде: {})
 {} (unused)	{} (не используется)
 {} ({}) is not connected to the equipotential bonding	{} ({}) не подключён к системе уравнивания потенциалов
+{} and {}	{} и {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} и {} — клеммники, разъёмы или карты ПЛК, их нельзя объединить
 {} and {} are not selective	{} и {} не селективны
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} и {} имеют результаты в протоколе осмотра и испытаний; сначала удалите результаты одного из них

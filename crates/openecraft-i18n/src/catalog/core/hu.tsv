@@ -556,6 +556,7 @@ Device tag {} must not contain blanks or the separators ; | , :	A(z) {} azonosí
 Device tag {} must not contain the reserved character {}	A(z) {} eszközjelölés nem tartalmazhatja a(z) {} foglalt karaktert
 Device tag {} must start with -, =, + or #	A(z) {} azonosítónak -, =, + vagy # jellel kell kezdődnie
 Device {} does not exist	A(z) {} készülék nem létezik
+Device {} is not on the pages to copy	A(z) {} készülék nincs a másolandó oldalakon
 Devices and connection points	Készülékek és csatlakozási pontok
 Devices by structure	Készülékek struktúra szerint
 Devices by type	Készülékek típus szerint
@@ -1604,7 +1605,6 @@ Pack upwards	Összetolás felfelé
 Page / column (3.4.1)	Oldal / oszlop (3.4.1)
 Page designation	Oldaljelölés
 Page designation (=A1+CAB1&EFS)	Oldaljelölés (=A1+CAB1&EFS)
-Page name	Oldalnév
 Page number	Oldalszám
 Page numbers used more than once	Többször használt oldalszámok
 Page order	Oldalsorrend
@@ -2661,6 +2661,7 @@ Two connection symbols on page {} lie on the same point	A(z) {}. lapon két kapc
 Two devices of this run would get the tag {}	A számozás két készüléke kapná a(z) {} azonosítót
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Két egymás melletti szám nem különböztethető meg: adjon az egyiknek szélességet, mint itt: {number:3}
 Two pages would get the same name	Két oldal ugyanazt a nevet kapná
+Two pages would have the same full name: {}. Rename or renumber them first	Két oldalnak azonos teljes neve lenne: {}. Előbb nevezze vagy számozza át őket
 Two points of an escape route lie on each other	A menekülési útvonal két pontja egymáson fekszik
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Két program ugyanazt a nevet kapná: szükséges {enclosure} vagy {enclosure_number}, valamint {sheet} vagy {number}
 Two-way switch (installation)	Váltókapcsoló (installációs)
@@ -2689,6 +2690,7 @@ Unknown kind of furniture: {}	A bútor ismeretlen fajtája: {}
 Unknown letter-code class: {}	Ismeretlen betűkód-osztály: {}
 Unknown mounting point: {}	Ismeretlen szerelési pont: {}
 Unknown object: {}	Ismeretlen objektum: {}
+Unknown page aspect: {}	Ismeretlen oldalaspektus: {}
 Unknown placeholder {} in the file name	Ismeretlen helyőrző a fájlnévben: {}
 Unknown revision	Ismeretlen revízió
 Unknown settings level: {}	Ismeretlen beállítási szint: {}
@@ -2948,6 +2950,7 @@ yellow	sárga
 {} (the files as they were: {})	{} (az eredeti fájlok: {})
 {} (unused)	{} (nem használt)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nincs bekötve a potenciálkiegyenlítésbe
+{} and {}	{} és {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} és {} egyaránt sorkapocsléc, csatlakozó vagy PLC-kártya, ezért nem vonhatók össze
 {} and {} are not selective	{} és {} nem szelektív
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} és {} egyaránt rendelkezik eredményekkel az ellenőrzési és vizsgálati jegyzőkönyvben; először törölje az egyik eredményeit

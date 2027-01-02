@@ -561,6 +561,7 @@ Device tag {} must not contain blanks or the separators ; | , :	{} etiketi boşl
 Device tag {} must not contain the reserved character {}	Cihaz etiketi {} ayrılmış {} karakterini içeremez
 Device tag {} must start with -, =, + or #	{} etiketi -, =, + veya # ile başlamalıdır
 Device {} does not exist	Cihaz {} mevcut değil
+Device {} is not on the pages to copy	Cihaz {} kopyalanacak sayfalarda değil
 Devices and connection points	Cihazlar ve bağlantı noktaları
 Devices by structure	Yapıya göre cihazlar
 Devices by type	Türe göre cihazlar
@@ -1612,7 +1613,6 @@ Pack upwards	Yukarı doğru yanaştır
 Page / column (3.4.1)	Sayfa / sütun (3.4.1)
 Page designation	Sayfa tanımı
 Page designation (=A1+CAB1&EFS)	Sayfa tanımı (=A1+CAB1&EFS)
-Page name	Sayfa adı
 Page number	Sayfa numarası
 Page numbers used more than once	Birden fazla kullanılan sayfa numaraları
 Page order	Sayfa sırası
@@ -2674,6 +2674,7 @@ Two connection symbols on page {} lie on the same point	Sayfa {} üzerinde iki b
 Two devices of this run would get the tag {}	Bu numaralandırmanın iki cihazı {} etiketini alırdı
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Yan yana iki numara ayırt edilemez: birine genişlik verin, örneğin {number:3}
 Two pages would get the same name	İki sayfa aynı adı alırdı
+Two pages would have the same full name: {}. Rename or renumber them first	İki sayfanın tam adı aynı olurdu: {}. Önce adlarını veya numaralarını değiştirin
 Two points of an escape route lie on each other	Bir kaçış yolunun iki noktası üst üste
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	İki program aynı adı alırdı: {enclosure} veya {enclosure_number} ile {sheet} veya {number} gerekir
 Two-way switch (installation)	Vaviyen anahtar (tesisat)
@@ -2702,6 +2703,7 @@ Unknown kind of furniture: {}	Bilinmeyen mobilya türü: {}
 Unknown letter-code class: {}	Bilinmeyen harf kodu sınıfı: {}
 Unknown mounting point: {}	Bilinmeyen montaj noktası: {}
 Unknown object: {}	Bilinmeyen nesne: {}
+Unknown page aspect: {}	Bilinmeyen sayfa yönü: {}
 Unknown placeholder {} in the file name	Dosya adında bilinmeyen yer tutucu {}
 Unknown revision	Bilinmeyen revizyon
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
@@ -2962,6 +2964,7 @@ yellow	sarı
 {} (the files as they were: {})	{} (dosyaların önceki hâli: {})
 {} (unused)	{} (kullanılmıyor)
 {} ({}) is not connected to the equipotential bonding	{} ({}) eş potansiyel kuşaklamaya bağlı değil
+{} and {}	{} ve {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} ve {} klemens dizisi, fiş veya PLC kartıdır ve birleştirilemez
 {} and {} are not selective	{} ve {} seçici değil
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} ve {} için muayene ve test raporunda sonuçlar var; önce birinin sonuçlarını silin

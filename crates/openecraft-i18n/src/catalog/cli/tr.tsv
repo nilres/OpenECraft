@@ -135,6 +135,7 @@ Keep the pictures in the drawing with a box in place of each instead of writing 
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Sunucu türü: OpenECraft (parça sunucusu) veya Eplan (EPLAN Data Portal: yalnızca arama ve okuma, belirteç EPLAN hesabının kişisel erişim belirtecidir)
 LDT or IES file	LDT veya IES dosyası
 Language of the export (a project language)	Dışa aktarımın dili (bir proje dili)
+Leaves out the structure aspects the pages of this project do not use	Bu projenin sayfalarının kullanmadığı yapı yönlerini dışarıda bırakır
 Library file	Kütüphane dosyası
 Lifecycle: Active, PhaseOut or Discontinued	Yaşam döngüsü: Active, PhaseOut veya Discontinued
 Lists the built-in structure templates	Yerleşik yapı şablonlarını listeler

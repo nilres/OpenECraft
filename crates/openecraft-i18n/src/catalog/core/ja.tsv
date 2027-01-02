@@ -527,6 +527,7 @@ Device tag {} must not contain blanks or the separators ; | , :	機器タグ {} 
 Device tag {} must not contain the reserved character {}	機器タグ {} に予約文字 {} を含めることはできません
 Device tag {} must start with -, =, + or #	機器タグ {} は -、=、+ または # で始まる必要があります
 Device {} does not exist	デバイス {} が存在しません
+Device {} is not on the pages to copy	機器 {} はコピーするページにありません
 Devices and connection points	デバイスと接続ポイント
 Devices by structure	構造別のデバイス
 Devices by type	タイプ別のデバイス
@@ -1538,7 +1539,6 @@ Pack upwards	上に寄せる
 Page / column (3.4.1)	ページ / 列 (3.4.1)
 Page designation	ページ識別子
 Page designation (=A1+CAB1&EFS)	ページ識別子 (=A1+CAB1&EFS)
-Page name	ページ名
 Page number	ページ番号
 Page numbers used more than once	複数回使用されているページ番号
 Page order	ページ順序
@@ -2558,6 +2558,7 @@ Two connection symbols on page {} lie on the same point	ページ {} の2つの�
 Two devices of this run would get the tag {}	この番号付けでは 2 つのデバイスがタグ {} になります
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	隣り合う 2 つの番号は区別できません。{number:3} のように一方に幅を指定してください
 Two pages would get the same name	2 つのページが同じ名前になります
+Two pages would have the same full name: {}. Rename or renumber them first	2 つのページの完全名が同じになります: {}。先に名前または番号を変更してください
 Two points of an escape route lie on each other	避難経路の2点が重なっています
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	2 つのプログラムが同じ名前になります。{enclosure} または {enclosure_number} と、{sheet} または {number} が必要です
 Two-way switch (installation)	3 路スイッチ (屋内配線)
@@ -2585,6 +2586,7 @@ Unknown kind of furniture: {}	不明な家具の種類: {}
 Unknown letter-code class: {}	不明な英字コードのクラス: {}
 Unknown mounting point: {}	不明な取付点: {}
 Unknown object: {}	不明なオブジェクト: {}
+Unknown page aspect: {}	不明なページの側面: {}
 Unknown placeholder {} in the file name	ファイル名に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
 Unknown settings level: {}	不明な設定レベル: {}
@@ -2843,6 +2845,7 @@ yellow	黄
 {} (the files as they were: {})	{} (元のファイル: {})
 {} (unused)	{} (未使用)
 {} ({}) is not connected to the equipotential bonding	{} ({}) は等電位ボンディングに接続されていません
+{} and {}	{} と {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} と {} はどちらも端子台、プラグまたは PLC カードのため、結合できません
 {} and {} are not selective	{} と {} は選択遮断されません
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} と {} はどちらも点検・試験報告書に結果があります。先に一方の結果を削除してください
