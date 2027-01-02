@@ -31,6 +31,9 @@ et le PE dans d'autres couleurs, les valeurs manuelles qui diffèrent de la déf
 les potentiels sans définition. *Affichage › Couleurs des fils* (enregistré avec le
 projet) dessine les fils dans leur couleur sur le schéma et dans l'export PDF / SVG ; les
 fils bicolores tels que GNYE sont dessinés en pointillé dans leur seconde couleur.
+Les conducteurs des câbles sont dessinés dans la couleur du conducteur. *Couleur des conducteurs des câbles* dans *Liaisons ›
+Croisements de fils…* (`set_wire_colors --cores potential`) les dessine dans la couleur de leur potentiel ; une couleur
+définie sur le fil lui-même l'emporte, et les rapports gardent la couleur du conducteur.
 Les *codes de couleur du projet* (dans la même fenêtre, ou `set_wire_color_code`)
 complètent ceux de l'IEC 60757, chacun avec son nom et la couleur dans laquelle il est
 dessiné, par exemple `LBU` bleu clair pour le neutre et `DBU` bleu foncé pour les circuits

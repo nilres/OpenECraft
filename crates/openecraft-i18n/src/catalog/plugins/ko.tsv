@@ -481,7 +481,7 @@ Flat roofs and freestanding: direction the modules face in degrees, counter-cloc
 Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	전선의 연결을 모든 페이지에서 추적합니다: 다음 연결점까지의 네트, 단자와 보호 장치를 거친 신호, 또는 개폐 장치도 거친 전위
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	심볼의 경우: 대신 그려질 기본 제공 심볼의 키(예: coil). 둘 다 같은 연결점이 필요합니다
 Forgets the whole record instead: every wire is new again	대신 전체 기록을 지웁니다: 모든 전선이 다시 새 전선이 됩니다
-Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	양식: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic(단자 및 케이블 다이어그램을 도면으로), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], headings [columns], subtotals, carry, align {column: Left, Center or Right}	양식: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic(단자 및 케이블 다이어그램을 도면으로), totals [columns], hide_sums, shade_rows, new_page [columns], headings [columns], subtotals, carry, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	장치 이름의 형식, 형식 언어의 식: letter, n(카운터, 단독 또는 pad(n, width)), page, column 및 row를 &로 연결; 기본값은 프로젝트의 태그 형식(device_tags), 없으면 letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	장치 이름의 형식, 형식 언어의 식: letter, n(카운터, 단독 또는 pad(n, width)), page, column 및 row를 &로 연결; 예: letter & pad_digits(page, 2) & \".\" & column & row는 -Q09.2B
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	format 체계의 형식: {n}(카운터), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
@@ -489,9 +489,13 @@ Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, rou
 Foundation earth electrode: how far inside the outer walls (default 100), ring: how far outside them (default 1000), mm	기초 접지극: 외벽 안쪽 거리 (기본값 100), 환상: 바깥쪽 거리 (기본값 1000), mm
 Foundation earth electrode: its largest mesh, mm (default 20000)	기초 접지극: 최대 메시, mm (기본값 20000)
 Frame to start from when the frame is new (default: A3 landscape)	프레임이 새것일 때 시작할 프레임(기본값: A3 landscape)
+Free space above it in mm, before that of its part	위쪽 여유 공간(mm), 부품의 값보다 우선
+Free space below it in mm, before that of its part	아래쪽 여유 공간(mm), 부품의 값보다 우선
 Free space between two devices in mm (0 by default)	두 장치 사이의 빈 공간(mm, 기본값 0)
 Free space between two of them in mm (0 by default)	둘 사이의 빈 공간(mm, 기본값 0)
 Free space in front of every device on the plate	플레이트의 각 장치 앞 여유 공간
+Free space to its left in mm, before that of its part	왼쪽 여유 공간(mm), 부품의 값보다 우선
+Free space to its right in mm, before that of its part	오른쪽 여유 공간(mm), 부품의 값보다 우선
 Freestanding PV arrays stand on posts (mounting ground)	지상형 태양광 어레이는 말뚝 위에 섭니다 (설치 ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	지상형: 지면에서 모듈 아래쪽 가장자리까지의 높이 (mm) (기본값 800)
 Freestanding: modules on top of each other on a table (default 2)	지상형: 가대 하나에 위아래로 놓이는 모듈 (기본값 2)
@@ -551,6 +555,7 @@ Give x and z together	x와 z를 함께 지정하세요
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	x, z와 함께 점 번호를 지정하세요: 이동할 점 또는 새 점을 뒤에 추가할 점
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	건물에 피뢰 시스템을 설정하거나 변경합니다: 등급, 인하 도선 수 및 도체 부품; 용마루와 추녀마루의 수뢰 도체(평지붕에서는 메시), 시험 단자가 있는 인하 도선이 접지극까지; 또는 삭제합니다
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	다른 외함에 있고 이 외함에 없는 장착면, 장착 플레이트 영역, 항목 설정(고정 방식, 드릴 패턴, 충돌 클래스, 닫힘 및 우선 덕트)을 추가합니다. 항목은 추가되지 않으며 직접 해야 할 일은 open에 나열됩니다
+Gives a device or accessory the width, height and depth of its part again	장치나 부속품에 부품의 너비, 높이, 깊이를 다시 적용합니다
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	페이지에 그 종류의 기본 제공 유형을 기반으로 한 유형을 지정합니다. 기능이 있는 페이지에는 그래픽 유형을 지정할 수 없습니다
 Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	프로젝트의 페이지 템플릿에 그 종류의 기본 제공 유형을 기반으로 한 페이지 유형을 지정하여 그 템플릿으로 만드는 페이지에 적용합니다. 기능이 있는 템플릿에는 그래픽 유형을 지정할 수 없습니다
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	프로젝트의 부품에 EULUMDAT(.ldt) 또는 IES(.ies) 파일 텍스트의 제조사 배광을 지정하거나 제거합니다. 조명 계산은 이 부품을 사용하는 모든 조명기구에 이를 사용합니다
@@ -878,6 +883,7 @@ Macro of the library (default: its only macro) or of the project; one the standa
 Macro that generates its schematic	회로도를 생성하는 매크로
 Main terminals (default); false: ordinary ones	주 단자(기본값). false: 일반 단자
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	보수율: 노후한 램프와 더러워진 표면에서 남는 빛의 비율, 0 초과 1 이하 (기본값 0.8)
+Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	회로도에 심볼이 없는 부품으로 장치를 만들어 외함에 배치합니다. 부품의 제품 그룹에 맞는 기능 정의를 가지며, 태그를 지정하지 않으면 해당 문자의 다음 빈 태그를 받습니다
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	기능을 해당 장치의 주 기능으로 만듭니다. 장치의 다른 주 기능 심볼은 보조 기능이 됩니다
 Makes pages or page items content of a project option	페이지 또는 페이지 항목을 프로젝트 옵션의 내용으로 지정합니다
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	단자대의 단자를 주 단자로 지정하거나 다시 일반 단자로 지정합니다. 주 단자는 다음 주 단자까지 이어지는 영역의 시작이며, 자체 부품을 가질 수 있는 레일 위의 장치입니다(set_area_part). 일반 단자는 해당 영역의 부품을 내놓습니다. 블록에서는 첫 번째 단자만 주 단자가 될 수 있습니다
@@ -1107,6 +1113,7 @@ One name per line; * stands for any characters, ? for one. Empty: all	한 줄에
 One row per printed label instead of a count	개수 대신 인쇄된 라벨당 한 행
 Only a cable duct can be closed or preferred	케이블 덕트만 닫거나 우선으로 지정할 수 있습니다
 Only a cutout has a shape, a diameter, a turn and a corner radius	컷아웃에만 모양, 직경, 회전, 모서리 반경이 있습니다
+Only a device or accessory has clearances	장치나 부속품에만 이격 거리가 있습니다
 Only a round cutout, a hexagon and an octagon have a diameter	원형 컷아웃, 6각형, 8각형에만 직경이 있습니다
 Only a symbol can be copied under another key, that of a shipped symbol: {}	다른 키(기본 제공 심볼의 키)로 복사할 수 있는 것은 심볼뿐입니다: {}
 Only devices on these pages (names separated by commas)	이 페이지의 장치만(이름은 쉼표로 구분)
@@ -1654,6 +1661,7 @@ Takes items of the page into a macro box, out of another one they are in unless 
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	외함 제조업체 컨피규레이터에서 구성한 외함(JSON)을 적용합니다: 시스템, 크기, 구성 요소, 부속품 및 컷아웃
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	생산 피드백(CSV 또는 JSON)을 적용합니다: 작업, 프로그램, 공정, 항목, 상태, 편차, 시간, 메시지
 Takes pages or page items out of their project option (hidden content is shown again)	페이지 또는 페이지 항목을 프로젝트 옵션에서 제외합니다(숨겨진 내용이 다시 표시됨)
+Takes the clearances given by hand away: those of the part apply again	직접 입력한 이격 거리를 제거합니다. 부품의 값이 다시 적용됩니다
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	작업장에서 제거한 후 삭제되거나 변경된 전선을 제거 목록에서 삭제합니다
 Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	항목 자체의 가공 설정을 해제: 표면과 같이 기계 또는 수작업으로 제작 (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	고정을 해제합니다: 동기화가 항목의 더 새로운 사본을 다시 제공합니다
@@ -1754,6 +1762,7 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	라이브러리 항목을 찾는 프로젝트의 순서 있는 표준. 첫 일치부터 General까지
 The pages do not use the aspect {}	페이지에서 측면 {}을(를) 사용하지 않습니다
 The pages to move (names separated by commas)	이동할 페이지(이름을 쉼표로 구분)
+The part of item {} has no size	항목 {}의 부품에 크기가 없습니다
 The pieces would lie on one another: give dx or dy	조각이 서로 겹칩니다: dx 또는 dy를 지정하십시오
 The plinth height must not be negative	받침대 높이는 음수일 수 없습니다
 The plot frame {} is in use	플롯 프레임 {}이(가) 사용 중입니다

@@ -172,6 +172,7 @@ Add filter	Dodaj filtr
 Add folder…	Dodaj folder…
 Add furniture	Dodaj meble
 Add group	Dodaj grupę
+Add heading	Dodaj nagłówek
 Add missing parts of the example catalog	Dodaj brakujące artykuły katalogu przykładowego
 Add observer	Dodaj obserwatora
 Add pane	Dodaj panel
@@ -479,6 +480,7 @@ Cancel / select tool / clear selection	Anuluj / wybierz narzędzie / wyczyść z
 Cannot be recovered	Nie można odzyskać
 Cards without station: {}	Karty bez stacji: {}
 Carries this function text over to all other functions of the device	Przenosi ten tekst funkcji na wszystkie inne funkcje urządzenia
+Carry the sums over to the next page	Przenoś sumy na następną stronę
 Cell temperatures of the strings	Temperatury ogniw łańcuchów
 Centre	Środek
 Centre on horizontal axis	Wyśrodkuj na osi poziomej
@@ -570,6 +572,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Wyczyść
 Clear the search	Wyczyść wyszukiwanie
 Clearance	Odstęp
+Clearances of the part	Odstępy artykułu
 Click	Kliknięcie
 Click a text or a cross reference: follow its link	Kliknięcie tekstu lub odsyłacza: przejście do jego łącza
 Click an element in the drawing to edit it.	Kliknij element na rysunku, aby go edytować.
@@ -708,6 +711,7 @@ Connection definition point: defines number, colour, cross-section and cable cor
 Connection point designations	Oznaczenia punktów połączeń
 Connection points 1 and 2 are connected inside	Punkty połączeń 1 i 2 są połączone wewnętrznie
 Connection points both have: {}	Punkty przyłączeniowe występujące w obu: {}
+Connection preview	Podgląd połączeń
 Connection:	Połączenie:
 Connections ({})	Połączenia ({})
 Connections / harness	Połączenia / wiązka
@@ -942,6 +946,7 @@ Device selection	Wybór urządzenia
 Device tags ({} of {} change)	Oznaczenia urządzeń (zmienia się {} z {})
 Device tags, separated by commas	Oznaczenia urządzeń oddzielone przecinkami
 Device {} exists: {} joins it with its functions, parts and places.	Urządzenie {} istnieje: {} zostanie z nim połączone wraz z funkcjami, artykułami i miejscami.
+Device {} with part {} placed in {}	Urządzenie {} z artykułem {} umieszczono w {}
 Device, terminal, wire and cable markers for marking software	Oznaczniki urządzeń, zacisków, przewodów i kabli dla oprogramowania do opisywania
 Devices ({})	Urządzenia ({})
 Devices are not copied: a device is placed once.	Urządzenia nie są kopiowane: urządzenie jest umieszczane jeden raz.
@@ -1093,6 +1098,7 @@ Drop between two buildings to move it there	Upuść między dwa budynki, aby go 
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Upuść między dwa wiersze, aby przenieść tam obudowę; obudowa w szeregu przesuwa się w obrębie szeregu lub razem z nim
 Drop between two rows to move the room there, onto a level to put it on that level	Upuść między dwa wiersze, aby przenieść tam pomieszczenie, na kondygnację, aby umieścić je na tej kondygnacji
 Drop {} here	Upuść {} tutaj
+Drop {} here as a new device	Upuść {} tutaj jako nowe urządzenie
 Drop {} onto one of the highlighted places	Upuść {} na jedno z wyróżnionych miejsc
 Drop {} onto {} to add it to the device	Upuść {} na {}, aby dodać go do urządzenia
 Duct fill	Wypełnienie kanału
@@ -1176,6 +1182,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Każdy otwór i każde wycięcie jest wykonywane zgodnie z rysunkiem.
 Every item of the scope that meets the conditions must meet the requirement.	Każdy element zakresu, który spełnia warunki, musi spełniać wymaganie.
 Every library item that can be judged is used.	Każdy element biblioteki, który można ocenić, jest używany.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Każda nowa wartość kolumny stoi w nagłówku nad swoimi wierszami, pierwsza kolumna najbardziej zewnętrzna; wiersze są według nich sortowane
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Każdy artykuł projektu z ilością i urządzeniami, według producenta, grupy produktów lub struktury: zmiana ilości, zastępowanie artykułów
 Every project without a value of its own takes this one	Każdy projekt bez własnej wartości przyjmuje tę
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Każde uruchomienie zaczyna się bez projektu: ostatnie projekty, projekty demonstracyjne i przykładowe oraz samouczek
@@ -1321,6 +1328,7 @@ Frame of all pages that do not choose one	Ramka wszystkich stron, które nie wyb
 Free air	Swobodnie w powietrzu
 Free air factor	Współczynnik swobodnego prowadzenia
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Wolna przestrzeń przed każdym urządzeniem na płycie aż do drzwi; artykuły dodają własną (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Wolna przestrzeń wokół elementu, zachowywana przez kontrole i to, co umieszcza się obok: według artykułu lub podana ręcznie
 Freestanding	Naziemne
 Freestanding PV array {}	Naziemne pole PV {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Naziemne pole PV {} umieszczone; kliknij dla następnego · Esc: zakończ
@@ -1425,7 +1433,7 @@ Half down	Do połowy opuszczona
 Hand off as a job	Przekaż jako zlecenie
 Handed off as job {}	Przekazano jako zlecenie {}
 Handle	Punkt chwytu
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Punkt chwytu, przesunięcie, wyśrodkowanie, powtarzanie i długość umieszczanego elementu. Podgląd pokazuje, co zrobi kliknięcie.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Punkt chwytu, przesunięcie, odstępy, wyśrodkowanie, powtarzanie i długość umieszczanego elementu. Podgląd pokazuje, co zrobi kliknięcie.
 Handle: {} · {}: next handle	Punkt chwytu: {} · {}: następny punkt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfiguracja sprzętowa i zmienne PLC dla TIA Portal i innych narzędzi PLC
 Harness navigator	Nawigator wiązek
@@ -1434,6 +1442,7 @@ Harness {} has blanks around its tag: remove them	Wiązka {} ma spacje wokół o
 Head (CPU / coupler)	Głowica (CPU / sprzęgło)
 Header	Nagłówek
 Header row	Wiersz nagłówka
+Headings	Nagłówki
 Heat map	Mapa cieplna
 Heated to {} % of what trips it	Nagrzanie: {} % progu wyzwolenia
 Heating elements, heating circuit manifolds and control boxes	Elementy grzejne, rozdzielacze ogrzewania i skrzynki regulacyjne
@@ -3305,6 +3314,7 @@ Simulation: click a push button or a switch to operate it, with Shift a push but
 Single step	Pojedynczy krok
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Symbole jednokreskowe dla urządzeń mocy schematu elektrycznego, które jeszcze ich nie mają, na nowej stronie przeglądowej
 Site plan, building {}	Plan sytuacyjny, budynek {}
+Size of the part	Rozmiar artykułu
 Size {} × {} mm	Rozmiar {} × {} mm
 Sizes at the scale of the page, {}	Rozmiary w skali strony, {}
 Skip	Pomiń
@@ -3417,6 +3427,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Zapisano podpr
 Subproject {} inserted: {} pages replaced by {}	Wstawiono podprojekt {}: {} stron zastąpiono przez {}
 Subprojects	Podprojekty
 Subsystem {}	Podsystem {}
+Subtotals	Sumy częściowe
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Na przykład =A1+CAB1 lub =A*, wraz z niższymi poziomami. Części, tłumaczenia, układy właściwości i kody stron nie mają miejsca w strukturze i wtedy pozostają.
 Suffix	Sufiks
 Suggested texts	Proponowane teksty
@@ -3822,6 +3833,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Stany urządzeń i wartości w punktach pomiarowych w czasie symulacji
 The status bar counts the coordinates in steps of the grid instead of mm	Pasek stanu liczy współrzędne w krokach siatki zamiast w mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Krok klawiszy strzałek przesuwających zaznaczenie lub kursor klawiatury: rozmiar siatki lub własny krok
+The sums of the total row below the rows of every heading	Sumy wiersza podsumowania pod wierszami każdego nagłówka
+The sums so far below the last row of a page that continues and above the first row of the next one	Dotychczasowe sumy pod ostatnim wierszem strony, która ma ciąg dalszy, i nad pierwszym wierszem następnej
 The sun does not rise or set on this day	Słońce tego dnia nie wschodzi ani nie zachodzi
 The sun is below the horizon	Słońce jest pod horyzontem
 The sun is seen from a seat	Słońce jest widoczne z miejsca siedzącego
@@ -4104,6 +4117,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Where {} is used	Gdzie używana jest {}
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Czy kolumny zaczynają się od nowa na każdej stronie, czy są kontynuowane na stronach projektu lub tej samej struktury
 Which representation types refer to each other	Które rodzaje przedstawienia odsyłają do siebie nawzajem
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	Podczas przesuwania lub umieszczania urządzenia cienkie linie do urządzeń w szafie, z którymi jest połączone
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Gdy narzędzie czeka na punkt: wpisz go w mm jako x y od punktu bazowego, @dx dy lub @długość<kąt od ostatniego punktu albo !x y na stronie; działa jak kliknięcie
 Who created the project on the project server and when; not the drawing author below	Kto i kiedy utworzył projekt na serwerze projektów; nie jest to autor rysunku poniżej
 Who deleted an object is shown once the changes are saved	Kto usunął obiekt, widać po zapisaniu zmian
@@ -4124,6 +4138,7 @@ Width × depth	Szerokość × głębokość
 Width × height	Szerokość × wysokość
 Width × height (mm)	Szerokość × wysokość (mm)
 Width × height × depth	Szerokość × wysokość × głębokość
+Width, height and depth of its part again	Ponownie szerokość, wysokość i głębokość artykułu
 Window {}	Okno {}
 Windows	Okna
 Windows of the room	Okna pomieszczenia
