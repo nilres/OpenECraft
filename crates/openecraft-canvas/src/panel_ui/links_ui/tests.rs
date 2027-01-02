@@ -46,7 +46,8 @@ fn lines_are_drawn_only_when_they_are_switched_on() {
             ui.draw_links_2d(&painter, &prj, &an, 0, Vec::new(), &|q| egui::pos2(q.x, q.y));
         });
         let lines = out.shapes.iter().filter(|s| matches!(s.shape, egui::Shape::LineSegment { .. })).count();
-        (lines > 0, ui.links.borrow().is_some())
+        let kept = ui.links.borrow().is_some();
+        (lines > 0, kept)
     };
     assert_eq!(drawn(true), (true, true));
     // Nothing is searched either.
