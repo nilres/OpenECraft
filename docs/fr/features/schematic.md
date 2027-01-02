@@ -383,6 +383,8 @@ triés. *Noms* à côté du nom propose les noms utilisés, ceux sans contrepart
 Le volet *Points d'interruption* (*Liaisons › Navigateurs*) liste tous les noms avec leurs points dans l'ordre : ce à quoi chacun renvoie, les
 points sans contrepartie (aussi ces noms seuls), et les mêmes déplacements vers le haut et le bas. Le bouton à côté d'un nom en place un point
 de plus au prochain clic sur la page.
+Avec des points d'interruption sélectionnés sur la page, le bouton fléché à côté d'un nom leur donne ce nom, et le bouton de copie à côté d'un point leur
+donne son nom, son texte de fonction et ses propriétés, mais pas la façon dont il est dessiné ou trié. Commandes : `rename_interruption_points`, `take_over_interruption_point`.
 
 Le texte du renvoi est un modèle avec des espaces réservés, *Texte du renvoi* dans la
 même boîte de dialogue : `{ref}` le renvoi comme ci-dessus (par défaut), `{page}`,

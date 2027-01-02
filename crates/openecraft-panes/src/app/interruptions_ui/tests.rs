@@ -40,16 +40,16 @@ fn a_click_shows_sorts_and_places() {
     let ctx = egui::Context::default();
     let none = egui::Modifiers::NONE;
     let reference = names_of(&session)[0].points[1].reference.clone();
-    click(&ctx, "A (2)", none, &mut |ui| pane.ui(&session, true, &FREE, ui));
+    click(&ctx, "A (2)", none, &mut |ui| pane.ui(&session, true, &FREE, &BTreeSet::new(), ui));
     // The first text with the reference is what the point before refers to.
-    let asked = click_nth(&ctx, &reference, 1, egui::PointerButton::Primary, none, &mut |ui| pane.ui(&session, true, &FREE, ui));
+    let asked = click_nth(&ctx, &reference, 1, egui::PointerButton::Primary, none, &mut |ui| pane.ui(&session, true, &FREE, &BTreeSet::new(), ui));
     assert_eq!((asked.jump, asked.place, asked.steps.len()), (Some((0, ids[1])), None, 0));
     pane.only_alone = true;
-    let (_, texts) = crate::app::testkit::frame(&ctx, Vec::new(), &mut |ui| pane.ui(&session, true, &FREE, ui));
+    let (_, texts) = crate::app::testkit::frame(&ctx, Vec::new(), &mut |ui| pane.ui(&session, true, &FREE, &BTreeSet::new(), ui));
     let shown = |t: &str| texts.iter().any(|x| x.0 == t);
     assert!(shown("B (1)") && !shown("A (2)"));
     pane.filter = "a".into();
-    let (_, texts) = crate::app::testkit::frame(&ctx, Vec::new(), &mut |ui| pane.ui(&session, true, &FREE, ui));
+    let (_, texts) = crate::app::testkit::frame(&ctx, Vec::new(), &mut |ui| pane.ui(&session, true, &FREE, &BTreeSet::new(), ui));
     assert!(texts.iter().all(|x| x.0 != "B (1)"));
 }
 
@@ -64,4 +64,21 @@ fn the_order_of_points_on_a_released_page_stays() {
         assert_eq!(all.iter().map(|l| l.sym_id).collect::<Vec<_>>(), ids[..2]);
         assert_eq!(order_kept(&prj, &FREE, &all).is_some(), locked);
     }
+}
+
+/// The points selected on the page take the name of another, or all its data. The buttons are there only for a selection.
+#[test]
+fn the_selected_points_take_a_name_or_the_data_of_a_point() {
+    use crate::app::drawing_ui::steps::drawing_step;
+    let (mut session, ids) = session(InterruptionMode::All);
+    let plugins = Plugins::new(Vec::<String>::new());
+    drawing_step(&mut session, &plugins, Step::InterruptionName(0, vec![(2, ids[2])], "A".into())).unwrap();
+    session.refresh(&plugins, false);
+    let names = names_of(&session);
+    assert_eq!((names.len(), names[0].points.len()), (1, 3));
+    drawing_step(&mut session, &plugins, Step::InterruptionName(0, vec![(2, ids[2])], "B".into())).unwrap();
+    drawing_step(&mut session, &plugins, Step::InterruptionData(vec![ids[0]], ids[2])).unwrap();
+    session.refresh(&plugins, false);
+    let found: Vec<(String, usize)> = names_of(&session).into_iter().map(|n| (n.name, n.points.len())).collect();
+    assert_eq!(found, [("A".to_string(), 1), ("B".to_string(), 2)]);
 }

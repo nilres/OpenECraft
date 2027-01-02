@@ -73,6 +73,8 @@ pub enum Step {
     InterruptionMode(InterruptionMode),
     /// Interruption points given one name (page row, symbol rows and ids).
     InterruptionName(usize, Vec<(usize, u64)>, String),
+    /// The interruption points take the name and the data of the point with the id.
+    InterruptionData(Vec<u64>, u64),
     /// The interruption points of a name in the order given, or with `true` in schematic order again.
     InterruptionOrder(Vec<u64>, bool),
     /// A command and its arguments: how a net is wired ([`super::wiring_order`]), its points joined in one.
@@ -402,6 +404,10 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
         Step::InterruptionName(page, rows, name) => {
             let ids = symbol_ids(&session.prj, page, &rows)?;
             run_named(session, plugins, "rename_interruption_points", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "name": name }))?;
+            Ok(Done::Nothing)
+        }
+        Step::InterruptionData(ids, like) => {
+            run_named(session, plugins, "take_over_interruption_point", json!({ "ids": ids, "like": like }))?;
             Ok(Done::Nothing)
         }
         Step::InterruptionOrder(ids, schematic) => {

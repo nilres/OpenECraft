@@ -1,0 +1,1 @@
+- **Name interruption points on the page:** the Interruption points pane gives the points selected on the page a name in use, or the name and data of another point; command `take_over_interruption_point`.

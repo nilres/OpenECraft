@@ -1065,6 +1065,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| sort_interruption_points(p, a)),
     },
     CtxSpec {
+        name: "take_over_interruption_point",
+        help: tr_const!("Gives interruption points on the pages the name and the data of another point (its function text and properties, not how it is drawn or sorted)"),
+        params: &[
+            param("ids", Kind::Ids, tr_const!("Ids of interruption points")),
+            param("like", Kind::Int, tr_const!("Id of the interruption point whose name and data they take")),
+        ],
+        run: |c, a| c.edit(|p| take_over_interruption_point(p, a)),
+    },
+    CtxSpec {
         name: "place_interruption_texts",
         help: tr_const!("Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point"),
         params: &[
@@ -4167,6 +4176,20 @@ fn sort_interruption_points(prj: &mut Project, a: &Args) -> Result<Value, String
         openecraft_core::references::set_order(prj, &ids)?;
     }
     Ok(json!({ "name": name, "order": points(prj).iter().map(|l| l.sym_id).collect::<Vec<_>>() }))
+}
+
+fn take_over_interruption_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let ids: Vec<u64> = a.ids("ids").into_iter().collect();
+    if ids.is_empty() {
+        return Err(tr("Give the interruption points that take the data over").to_string());
+    }
+    let locked: Vec<u64> = prj.pages.iter().filter(|p| p.locked && p.symbols.iter().any(|s| ids.contains(&s.id))).map(|p| p.id).collect();
+    if !locked.is_empty() {
+        return Err(openecraft_core::model::released::Refusal::of(prj, locked).refuse());
+    }
+    let like = a.int("like").and_then(|id| u64::try_from(id).ok()).unwrap_or_default();
+    let name = openecraft_core::references::take_over_point(prj, &ids, like)?;
+    Ok(json!({ "name": name, "points": ids }))
 }
 
 fn place_interruption_texts(prj: &mut Project, a: &Args) -> Result<Value, String> {

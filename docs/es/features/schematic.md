@@ -382,6 +382,8 @@ ordenados. *Nombres* junto al nombre ofrece los nombres en uso, primero los que 
 El panel *Puntos de interrupción* (*Conexiones › Navegadores*) lista todos los nombres con sus puntos en orden: a qué remite cada uno, los
 puntos sin contraparte (también solo esos nombres), y los mismos movimientos hacia arriba y hacia abajo. El botón junto a un nombre coloca un
 punto más con él con el próximo clic en la página.
+Con puntos de interrupción seleccionados en la página, el botón de flecha junto a un nombre les da ese nombre, y el botón de copiar junto a un punto les da su
+nombre, texto de función y propiedades, pero no cómo se dibuja u ordena. Comandos: `rename_interruption_points`, `take_over_interruption_point`.
 
 El texto de la referencia cruzada es un patrón con marcadores, *Texto de la referencia
 cruzada* en el mismo diálogo: `{ref}` la referencia como arriba (por defecto), `{page}`,

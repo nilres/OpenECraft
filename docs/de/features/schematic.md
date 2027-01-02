@@ -382,6 +382,8 @@ gesetzter Punkt kommt nach den sortierten. *Namen* neben dem Namen bietet die ve
 Der Bereich *Unterbrechungspunkte* (*Verbindungen › Navigatoren*) listet alle Namen mit ihren Punkten in der Reihenfolge: worauf jeder verweist,
 die Punkte ohne Gegenstück (auch nur diese Namen), und dasselbe Verschieben nach oben und unten. Der Knopf neben einem Namen platziert mit
 dem nächsten Klick auf die Seite einen weiteren Punkt mit ihm.
+Sind auf der Seite Unterbrechungspunkte ausgewählt, gibt ihnen der Pfeilknopf neben einem Namen diesen Namen, und der Kopierknopf neben einem Punkt
+dessen Namen, Funktionstext und Eigenschaften, nicht aber wie er gezeichnet oder sortiert ist. Befehle: `rename_interruption_points`, `take_over_interruption_point`.
 
 Der Text des Querverweises ist ein Muster mit Platzhaltern, *Querverweistext* im
 selben Dialog: `{ref}` der Querverweis wie oben (Standard), `{page}`, `{column}` und `{row}` des
