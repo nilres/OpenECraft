@@ -1637,6 +1637,7 @@ fn check_wiring_marks(prj: &Project, wiring: &[RoutedWire]) -> Vec<Issue> {
     for w in wiring {
         match openecraft_core::wiring::status(prj, w) {
             openecraft_core::wiring::Status::Changed => v.push(openecraft_core::issue!(Severity::Warning, None, "Wire {} – {} changed after it was wired", w.from, w.to)),
+            openecraft_core::wiring::Status::OneEndChanged(_) => v.push(openecraft_core::issue!(Severity::Warning, None, "Wire {} – {} changed after one end of it was connected", w.from, w.to)),
             openecraft_core::wiring::Status::Problem => {
                 let note = openecraft_core::wiring::mark_of(prj, w).map(|m| m.note.clone()).unwrap_or_default();
                 v.push(openecraft_core::issue!(Severity::Warning, None, "Wiring problem {} – {}: {}", w.from, w.to, note));
