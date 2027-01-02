@@ -160,6 +160,13 @@ pub static TOOLS: &[Tool] = &[
         run: import_preplanning,
     },
     Tool {
+        name: "import_monitored_parts",
+        help: tr_const!("Imports the list of monitored parts from CSV or Excel (columns Part, Allowed, Section, Description); its entries are added to the list"),
+        params: &[param("path", Kind::Str, tr_const!("CSV or Excel file")), optional("replace", Kind::Bool, tr_const!("The entries take the place of the list instead"))],
+        needs_project: true,
+        run: import_monitored_parts,
+    },
+    Tool {
         name: "generate_preplanning_pages",
         help: tr_const!("Generates a schematic page per planned device that has a macro and is not in the schematic yet"),
         params: &[
@@ -384,6 +391,20 @@ fn import_preplanning(s: &mut Session, a: &Args) -> Result<Value, String> {
     };
     let (segments, added, updated) = edit_copy(s, "import_preplanning", |prj| preplanning::import_rows(prj, &rows))?;
     Ok(json!({ "segments_created": segments, "devices_added": added, "devices_updated": updated }))
+}
+
+fn import_monitored_parts(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let path = a.req("path");
+    let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
+    let entries = openecraft_analysis::monitored::read(&bytes)?;
+    let (read, replace) = (entries.len(), a.flag("replace"));
+    edit_copy(s, "import_monitored_parts", |prj| {
+        if replace {
+            prj.monitored_parts.clear();
+        }
+        prj.monitored_parts.extend(entries);
+        Ok(json!({ "read": read, "entries": prj.monitored_parts.len() }))
+    })
 }
 
 fn generate_preplanning_pages(s: &mut Session, a: &Args) -> Result<Value, String> {
