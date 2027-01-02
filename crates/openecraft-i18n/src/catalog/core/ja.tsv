@@ -33,7 +33,7 @@ A column of a view has only a header, a format and a width	ビューの列には
 A corner of the region is no finite number	領域の角が有限の数ではありません
 A corner of the region lies more than {} mm from the origin	領域の角が原点から {} mm より離れています
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	昼光率は0～100 %です。0は用途の値になります
-A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	デバイスまたはケーブルのタグに「?」が付いています。後で番号を付けるために貼り付けられたものです。対処: 「?」の付いたタグに対してデバイスまたはケーブルの番号付けを実行するか、手動でタグを付けてください。
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	デバイスまたはケーブルのタグに「?」が付いているか、デバイスにタグがありません。後で番号を付けるために配置または貼り付けられたもので、タグのないデバイスはどのレポートにも表示されません。対処: デバイスまたはケーブルの番号付けを実行するか、手動でタグを付けてください。
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	機器または付属品が板にねじ止めされているのに部品に取付穴の指定がないか、機器が扉にあるのに部品に切り欠きの指定がありません。その場合、穴あけパターンと機械のプログラムは対角の 2 つの穴、または外形に合わせた切り欠き (操作機器と表示機器は Ø 22.5 mm) を仮定しますが、合わないことがあります。対処: メーカーの図面から部品の取付穴または切り欠きを入力するか、その項目の加工をオフにして手作業で加工します。
 A device tag must not be empty	機器タグは空にできません
 A fabric lets 0 to 1 of the light through, and its openings are at most that	生地は光の0～1を通し、開口部はそれ以下です
@@ -49,6 +49,7 @@ A list of devices outside the pages shows a tag other than the name of its devic
 A luminaire turns in steps of 90°	照明器具は90°単位で回転します
 A name expected at the end of the program	プログラムの末尾に名前が必要です
 A name expected instead of {}	{} ではなく名前が必要です
+A new row needs a value in the column {}	新しい行には列 {} の値が必要です
 A number for every level	段ごとに 1 つの番号
 A page named {} already exists	{} という名前のページは既に存在します
 A page needs a name	ページには名前が必要です
@@ -1615,6 +1616,7 @@ Page order	ページ順序
 Page property of the property database (by key)	プロパティデータベースのページプロパティ (キーで指定)
 Page structure (=A1+CAB1)	ページ構造 (=A1+CAB1)
 Page types	ページタイプ
+Page {} already exists	ページ {} は既に存在します
 Page {} has no single-line symbols	ページ {} には単線シンボルがありません
 Page {} is locked	ページ {} はロックされています
 Page {} is no schematic, overview or graphics page: it takes no objects	ページ {} は回路図、概要、グラフィックのいずれのページでもないため、オブジェクトを配置できません
@@ -3013,6 +3015,7 @@ yellow	黄
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} と {} はどちらも端子台、プラグまたは PLC カードのため、結合できません
 {} and {} are not selective	{} と {} は選択遮断されません
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} と {} はどちらも点検・試験報告書に結果があります。先に一方の結果を削除してください
+{} and {} have no different values of {}	{} と {} には {} の異なる値がありません
 {} and {} join more than one connection	{} と {} は複数の接続を結んでいます
 {} cannot be changed	{} は変更できません
 {} cannot be removed	{} は削除できません
@@ -3045,10 +3048,12 @@ yellow	黄
 {} has neither a light distribution nor a luminous flux	{} には配光も光束もありません
 {} has no MTTFd, B10d, PL or PFHd	{} には MTTFd、B10d、PL、PFHd のいずれもありません
 {} has no copper bars	{} には銅バーがありません
+{} has no device tag	{} にデバイスタグがありません
 {} has no door or window {}	{0} にドアまたは窓 {1} はありません
 {} has no input or output {}	{} に入力または出力 {} がありません
 {} has no input {}	{} に入力 {} がありません
 {} has no number at its end to count on	{} の末尾に連番にできる番号がありません
+{} has no symbol for a function text	{} には機能テキスト用のシンボルがありません
 {} has nothing to manufacture	{} には製造するものがありません
 {} has three phases: it needs a three-phase protective device	{} は三相です：三相の保護機器が必要です
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} にはマージの競合の両方の版が含まれています。git で競合を解決してから、プロジェクトを開き直してください
@@ -3185,6 +3190,7 @@ yellow	黄
 {}: a cable has 1 to {} cores	{}: ケーブルの心線は 1～{} 本です
 {}: a layer name has at most {} characters	{}: レイヤー名は最大 {} 文字です
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: レイヤー名に使えるのは A から Z の文字、数字、記号 _ - $ . だけです
+{}: a new row cannot make a page of the type {}	{}: 新しい行ではタイプ {} のページを作成できません
 {}: a shield is drawn, but the cable is set to have none	{}: シールドが描かれていますが、ケーブルはシールドなしに設定されています
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: 段付きの端子番号は set_terminal、端子の表、またはエディターのプロパティで設定します
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}：{} mm² の電線は太すぎます（接続ポイントは最大 {} mm²）

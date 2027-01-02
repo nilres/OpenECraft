@@ -619,6 +619,10 @@ alineación y el factor de anchura de los textos. Los textos de un símbolo tamb
 un factor de anchura, que se ajusta en las propiedades del editor de símbolos. Línea de comandos /
 MCP: `add_text`, `update_text`.
 
+*Renombrar dispositivo…* hacia un identificador ya usado ofrece combinar los dos dispositivos y muestra lo que no encaja: los
+valores distintos, con la elección del que se mantiene, dos artículos principales o funciones principales y los puntos de
+conexión que ambos tienen. Línea de comandos / MCP: `list_merge_conflicts`, `rename_device` con `merge` y `take`.
+
 *Textos de función del dispositivo…* (*Dispositivos*, o el menú de un símbolo seleccionado) muestra todas las funciones de un
 dispositivo en las páginas con sus textos de función. *Usar para todas* traslada un texto a las demás, traducciones
 incluidas; *Aplicar* introduce lo editado en un paso. Una función de una página liberada conserva su texto. Línea de
@@ -1007,6 +1011,12 @@ Los nombres de productos, las referencias y similares que quedan tal cual van a 
 y *No traducir*); `OEC-%0` representa cada número de una serie. Un texto de la lista queda sin
 cambios en todos los idiomas, aunque el diccionario tenga una traducción, no se señala como
 pendiente y no se envía a una traducción automática.
+
+*Qué se traduce*, en la misma ventana, activa y desactiva clases enteras de textos, como los
+textos de función, los textos libres o una propiedad que se traduce, y los textos en páginas de
+un tipo, como las páginas de gráficos. Lo que no está marcado queda en el idioma de origen en las
+páginas y en la salida de todos los idiomas, y no se señala como pendiente. Sus traducciones se
+conservan en el diccionario.
 
 Una parte del proyecto se traduce por sus páginas (o una sección de trabajo) en la misma ventana:
 *Vista previa de la traducción* busca los textos pendientes en el diccionario del sistema, pide el

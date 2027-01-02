@@ -15,6 +15,7 @@ use crate::parts::{Model2d, Prim2d};
 use crate::parts::{self, FnKind};
 use crate::analysis::Analysis;
 use crate::props::parts::{self as text_parts, Shown};
+use crate::translation::extent;
 use crate::{graphics, references, structure, text, wirenum};
 use crate::symbols::{Anchor, BlockRow, ContactKind, Dash, FieldKind, Func, PictureSource, Prim, SymbolDef, SymbolRef};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
@@ -389,7 +390,7 @@ fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): 
 pub fn text_shown(prj: &Project, page_i: usize, t: &TextItem) -> String {
     let langs = &prj.languages;
     langs.compose(&t.languages, &|lang| {
-        let text = langs.translate(&t.text, lang);
+        let text = extent::translate(prj, extent::FREE_TEXT, prj.pages.get(page_i), &t.text, lang);
         if text.contains('{') { crate::forms::fill(&text, prj, page_i) } else { text }
     })
 }
@@ -914,7 +915,7 @@ fn cable_def_text_area((text, q, size, anchor): &(String, P, f32, Anchor)) -> R 
 fn with_function_texts(prj: &Project, s: &SymbolInst, tag: String) -> SymbolInst {
     let f = prj.function_of(s);
     let opened = if s.is_piece() { f.opened } else { s.opened };
-    SymbolInst { tag, label: f.label.clone(), function_text: prj.languages.shown(&f.function_text), opened, ..s.clone() }
+    SymbolInst { tag, label: f.label.clone(), function_text: extent::function_text(prj, s), opened, ..s.clone() }
 }
 
 /// A symbol of a page with its fields, references (`xrefs`) and annotations.
@@ -939,7 +940,7 @@ fn draw_page_symbol(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize,
         references::io_reference_of(prj, io_points.get_or_init(|| references::io_points(prj, idx, s)), page_i, s, key)
     };
     let property = |key: &str| if key == references::PROPERTY { references::text(&reference_lines).into() }
-        else if let Some(r) = io_reference(key) { crate::props::in_languages(prj, key, r.text).into() }
+        else if let Some(r) = io_reference(key) { crate::props::in_languages(prj, &crate::properties::Object::Function(s.id), key, r.text).into() }
         else { crate::props::symbol_property_shown(prj, page_i, s, key) };
     let refs = |key: &str| if key == references::PROPERTY { Some(reference_lines.clone()) } else { io_reference(key).filter(|r| xrefs && r.page.is_some()).map(|r| vec![r]) };
     let picture = |source| part_picture::of(prj, s, source);
@@ -2010,7 +2011,7 @@ fn tag_block_layout(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
 
 /// [`tag_block_layout`] before the scale of the page.
 fn tag_block_lines(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> (Vec<TagLine>, TagSide) {
-    let mut lines: Vec<TagLine> = if def.has_function_text_field() { Vec::new() } else { prj.languages.shown(&prj.function_of(s).function_text).lines().map(|l| TagLine::text(l.to_string(), 2.0, "FUNCTION_TEXT")).collect() };
+    let mut lines: Vec<TagLine> = if def.has_function_text_field() { Vec::new() } else { extent::function_text(prj, s).lines().map(|l| TagLine::text(l.to_string(), 2.0, "FUNCTION_TEXT")).collect() };
     lines.extend(references::in_tag_block(prj, idx, page_i, def, s).into_iter().map(|r| TagLine { text: r.text, size: 2.0, reference: true, target: r.page.map(|page| (page, r.sym_id)), field: None }));
     let tag = (!s.tag.is_empty() && !hides_tag(prj, page_i, def, s) && !def.has_tag_field()).then(|| TagLine::text(prj.structures.notation.show(&structure::relative_at(&prj.pages[page_i], s.pos, &s.tag)), TAG_SIZE, "TAG"));
     let usual = TagSide::order(s)[0];
@@ -2731,7 +2732,7 @@ fn draw_cover(d: &mut dyn Draw, prj: &Project, frame: &crate::frame::PlotFrame, 
         return;
     }
     d.text(p(cx, at(80.0)), &info.name, 10.0, Anchor::Center, VAnchor::Middle, Ink::Text);
-    for (i, l) in prj.languages.shown(&info.description).lines().enumerate() {
+    for (i, l) in extent::shown(prj, extent::PROJECT_DESCRIPTION, None, &info.description).lines().enumerate() {
         d.text(p(cx, at(100.0) + i as f32 * 8.0), l, 5.0, Anchor::Center, VAnchor::Middle, Ink::Text);
     }
     let rows = crate::cover::rows(prj);
