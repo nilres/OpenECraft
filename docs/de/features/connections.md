@@ -141,6 +141,11 @@ platziert sie wieder automatisch. Berichte Kabelübersicht und
 Kabelplan, Kabel in der Stückliste nach Länge, Prüfungen auf unbekannte Kabel, Adern, die
 doppelt verwendet werden oder nicht im Kabel sind.
 
+Bei einem Kabel mit Artikel vergleicht der Kabelnavigator die Adern mit denen, die der Artikel nennt: Eine Ader mit dem
+Vermerk *nicht im Artikel* hat der Artikel nicht, und eine Zeile unter den Adern nennt die des Artikels, die dem Kabel
+fehlen. Ist der Artikel unbekannt oder nennt er keine Adern, sagt die Zeile, dass nichts geprüft wurde. `list_cable_cores`
+antwortet dasselbe mit `in_part` an jeder Ader und `missing`.
+
 Eine Kabeldefinitionslinie kann einen *Schirm* zeichnen. Mit einem Namen in ihren Eigenschaften ist er der Schirm dieses
 Namens am Kabel (`show_shield --page 1 --id 42 --name S1`): Ein neuer umfasst die Adern, die die Linie kreuzt, und eine
 weitere Linie mit demselben Namen, auch auf einer anderen Seite, zeigt denselben Schirm und fügt die Adern hinzu, die sie
@@ -166,11 +171,6 @@ auf eine Ader, die das auch angibt. Eine Ader ohne Querschnitt ist keine Antwort
 die einen verlangt. Passende Verbindungen bleiben; *Alle Adern neu zuordnen* nimmt sie neu in der
 Reihenfolge der Zeichnung. Wozu keine Ader passt, bleibt, wo es ist, und wird genannt. Reserveadern
 bleiben frei.
-
-Bei einem Kabel mit Artikel vergleicht der Kabelnavigator die Adern mit denen, die der Artikel nennt: Eine Ader mit dem
-Vermerk *nicht im Artikel* hat der Artikel nicht, und eine Zeile unter den Adern nennt die des Artikels, die dem Kabel
-fehlen. Ist der Artikel unbekannt oder nennt er keine Adern, sagt die Zeile, dass nichts geprüft wurde. `list_cable_cores`
-antwortet dasselbe mit `in_part` an jeder Ader und `missing`.
 
 ## Verbindungs- und Kabeldefinitionen
 
