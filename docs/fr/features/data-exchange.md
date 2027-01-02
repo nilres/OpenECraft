@@ -390,6 +390,13 @@ n'arrête pas l'import), les placements dont il ne peut pas dessiner le symbole,
 connexion, espaces réservés et reports et les enregistrements qu'il n'a pas compris. Les
 potentiels ne sont pas encore importés.
 
+Le rapport *Rapport d'importation* (*Rapports*, `report --kind import_report` en ligne de commande)
+énumère le tout un par un et reste dans le projet : chaque page omise, chaque symbole, appareil, câble et
+point de connexion ou de potentiel avec sa page et son ID dans le fichier, chaque propriété que l'import
+ne lit pas (par son numéro, avec sa fréquence et sa première valeur, si bien qu'un texte de fonction
+perdu se remarque) et les enregistrements hors des pages par leur nom. Une ligne mène à son objet ou à
+sa page. Les attributs des enregistrements eux-mêmes ne sont pas listés.
+
 Les nombres devant le numéro de page d'un identifiant de page (`1 2:5`) ne sont pas des textes de
 structure, et l'export ne les relie pas aux textes ; la structure des pages n'est donc pas
 importée : les pages gardent leurs numéros et les appareils leurs repères simples. Seul un appareil

@@ -634,6 +634,11 @@ fn report_blocks_and_schemes_are_set_and_generated_in_typed_steps_that_undo() {
     assert!(none.report_blocks[0].empty_page && !block.report_blocks[0].empty_page);
     let empty = step(&p, &none, "generate_report_blocks", json!({ "name": "Cables" }), true, &[]);
     assert_eq!(pages_of(&empty, "Cables").len(), 1);
+    // Only the blocks of one report, and of them those whose condition is met.
+    let conditional = step(&p, &both, "set_report_block", json!({ "name": "Parts", "kind": "device_list", "per_group": false, "condition": "project.name = \"Nobody\"" }), true, &[]);
+    let lists = step(&p, &conditional, "generate_report_blocks", json!({ "kind": "device_list" }), true, &[]);
+    assert_eq!((pages_of(&lists, "Cables").len(), pages_of(&lists, "Parts").len()), (0, 0));
+    assert!(!pages_of(&lists, "Devices").is_empty());
     // Another report: its schemes are not those of the one before.
     let changed = step(&p, &block, "set_report_block", json!({ "name": "Cables", "kind": "device_list" }), true, &[]);
     assert_eq!(changed.report_blocks[0].scheme, "");
@@ -655,6 +660,7 @@ fn a_scheme_names_its_unknown_columns_and_refused_report_block_commands_change_n
         ("set_report_block", json!({ "name": "A", "kind": "nope" }), "Unknown report: nope"),
         ("set_report_block", json!({ "name": "A", "kind": "device_list", "scheme": "Nope" }), "Unknown report scheme: Nope"),
         ("set_report_block", json!({ "name": "A", "kind": "device_list", "section": "Q" }), "Q"),
+        ("set_report_block", json!({ "name": "A", "kind": "device_list", "condition": "nothing_known = 1" }), "nothing_known"),
         ("generate_report_blocks", json!({ "name": "Nope" }), "No report block named Nope"),
     ] {
         let e = refused(&p, &prj, name, args);

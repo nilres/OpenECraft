@@ -425,6 +425,7 @@ Bottom right	Sağ alt
 Bottom right corner	Sağ alt köşe
 Boundary	Sınır
 Boxes	Kutular
+Break point: automatic connections do not run across it; a connection drawn there is removed	Kesme noktası: otomatik bağlantılar üzerinden geçmez; orada çizilmiş bağlantı kaldırılır
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Şebekenin her koruma cihazında kısa devre akımına karşı kesme kapasitesi, devresinin sonundaki en düşük arıza akımında açma, kabloların kısa devre dayanımı ve üst kademedeki cihazla seçicilik.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Köprü: dört tel; bağlantı bir taraftan gelir ve diğer üçüne gider, önce karşı tarafa
 Bring forward	Bir öne getir
@@ -572,6 +573,7 @@ Clearance	Açıklık mesafesi
 Click	Tıklama
 Click a text or a cross reference: follow its link	Bir metne veya çapraz referansa tıklama: bağlantısını izle
 Click an element in the drawing to edit it.	Düzenlemek için çizimdeki bir öğeye tıklayın.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	İki bağlantı noktasının arasına tıklayın: kesme noktasının üzerinden otomatik bağlantı geçmez, orada çizilmiş olan kaldırılır · Bitirmek için Esc veya sağ tıklama
 Click both ends of the diameter, then the side of the semicircle	Çapın iki ucuna, ardından yarım dairenin tarafına tıklayın
 Click centre, then a point on the circle	Merkeze, ardından dairenin üzerindeki bir noktaya tıklayın
 Click in a room to place {}	{} yerleştirmek için bir odaya tıklayın
@@ -701,7 +703,6 @@ Connect an AI service…	Yapay zeka hizmeti bağla…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Seçtiğiniz yapay zeka hizmetini bağlayın: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, bu bilgisayardaki bir model (Ollama, LM Studio) veya OpenAI arayüzüne sahip herhangi bir hizmet.
 Connected to:	Şuna bağlı:
 Connection classes	Bağlantı sınıfları
-Connection definition point	Bağlantı tanım noktası
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Bağlantı tanım noktası: bir bağlantının numarasını, rengini, kesitini ve kablo damarını belirler
 Connection point designations	Bağlantı noktası tanımları
 Connection points 1 and 2 are connected inside	Bağlantı noktaları 1 ve 2 içeriden bağlı
@@ -1004,6 +1005,7 @@ Do the gesture…	Hareketi yapın…
 Dock	Yerleştir
 Dock pane	Paneli yerleştir
 Document {} embedded ({})	{} belgesi gömüldü ({})
+Does not apply to this project	Bu proje için geçerli değil
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	OpenECraft'ı bu sefer kapattığınızda indirilen güncellemeyi yüklemez; bir sonraki başlatmada yeniden önerilir
 Does not offer this release of OpenECraft again; a newer one is offered as before	OpenECraft'ın bu sürümünü bir daha önermez; daha yeni bir sürüm eskisi gibi önerilir
 Done ones too	Tamamlananlar da
@@ -1157,6 +1159,7 @@ Enclosures, devices to place and placed devices	Kabinler, yerleştirilecek ve ye
 End	Bitiş
 End angle	Bitiş açısı
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Klemens parçalarının teknik verilerinden klemens stoperleri ve uç kapakları (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Taşımanın sonu: alınan cihaz etiketleri olduğu gibi kalır
 End of the arc	Yayın sonu
 End point	Bitiş noktası
 Enter a user name: other users see it on your locks.	Bir kullanıcı adı girin: diğer kullanıcılar bunu kilitlerinizde görür.
@@ -1584,7 +1587,6 @@ Index	Dizin
 Indices	İndeksler
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	İlk doğrulama (IEC 60364-6, DIN VDE 0100-600): şemadan doldurulur, sonuçlar buraya girilir
 Inner walls	İç duvarlar
-Input bytes	Giriş baytları
 Input of the PLC	PLC girişi
 Inputs	Girişler
 Insert	Ekle
@@ -1625,6 +1627,7 @@ Invert the direction of panning by scrolling	Kaydırmayla görünüm kaydırma y
 Invert vertically	Dikey olarak ters çevir
 Inverter or charge controller (devices with PV input data)	İnvertör veya şarj kontrol cihazı (PV giriş verisi olan cihazlar)
 Isolines	İzoçizgiler
+It lies on a wire: the connection is not interrupted.	Bir telin üzerinde: bağlantı kesilmemiş.
 It stands through the working plane: the points in it are no part of the plane	Çalışma düzleminden geçer: içindeki noktalar düzlemin parçası değildir
 It takes the place of the bundled template of this name.	Bu adlı birlikte gelen şablonun yerini alır.
 Items copied: {}	Kopyalanan öğeler: {}
@@ -2123,6 +2126,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Filtreye uyan makro kutusu yok.
 No macros yet. Select items in a schematic and save them as a macro.	Henüz makro yok. Bir şemada öğeleri seçin ve makro olarak kaydedin.
 No modules: plug in PLC cards of the schematic.	Modül yok: şemadaki PLC kartlarını takın.
+No neighbour to adopt the tag from; it keeps the one it had	Etiketin alınabileceği komşu yok; önceki etiket korunur
 No numbers for	Numara verilmeyecekler
 No option fits the filter.	Filtreye uyan seçenek yok.
 No other cabinet in the project	Projede başka pano yok
@@ -2381,7 +2385,6 @@ Outer walls	Dış duvarlar
 Outlets	Prizler
 Outlets, switches, heating	Prizler, anahtarlar, ısıtma
 Outlines	Dış hatlar
-Output bytes	Çıkış baytları
 Output failed: {}	Çıktı başarısız oldu: {}
 Output of the PLC	PLC çıkışı
 Output to another project	Başka bir projeye çıktı
@@ -3530,6 +3533,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Yorum veya işaret artık projede yok
 The comparison scheme {} is not there any more	{} karşılaştırma şeması artık yok
 The connection runs from {} to {} now	Bağlantı artık {} noktasından {} noktasına gidiyor
+The connection was removed at the break point	Kesme noktasındaki bağlantı kaldırıldı
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Bağlantılar katmanın çizgi tipi ve çizgi kalınlığıyla, tel rengi göstermedikleri yerlerde de katmanın rengiyle çizilir; katmanı gizlemek onları gizlemez
 The coordinates start from the page origin again	Koordinatlar yeniden sayfanın başlangıç noktasından başlar
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopya, proje sunucusunda kayıtlı durumdan oluşturulur. Diğer kullanıcıların henüz kaydetmediği değişiklikler kopyaya dahil değildir. Oturumlar, kilitler ve erişim hakları kopyalanmaz; aslı olduğu gibi kalır.
@@ -3977,9 +3981,7 @@ User / group	Kullanıcı / grup
 User defined property	Kullanıcı tanımlı özellik
 User names, separated by commas	Virgülle ayrılmış kullanıcı adları
 User setting: the page of the target in projects created with New project	Kullanıcı ayarı: Yeni proje ile oluşturulan projelerde hedefin sayfası
-Value set	Değer kümesi
 Value sets	Değer kümeleri
-Values	Değerler
 Values (KEY=value; …)	Değerler (KEY=değer; …)
 Values separated by commas	Virgülle ayrılmış değerler
 Values without a property definition (free project properties, removed definitions)	Özellik tanımı olmayan değerler (serbest proje özellikleri, kaldırılmış tanımlar)

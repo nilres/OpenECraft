@@ -59,6 +59,7 @@ Bold	Pogrubienie
 Bottom	Dno
 Bottom with removable gland plate	Dno ze zdejmowaną płytą dławicową
 Brake	Hamulec
+Break point	Punkt rozdzielenia
 Breaking capacity	Zdolność wyłączania
 Breaking capacity of {} below the fault current at the origin	Zdolność wyłączalna {} poniżej prądu zwarciowego w złączu
 Bridge	Mostek
@@ -142,6 +143,7 @@ Connected to	Połączono z
 Connecting…	Łączenie…
 Connection class	Klasa połączenia
 Connection class {} already exists	Klasa połączenia {} już istnieje
+Connection definition point	Punkt definicji połączenia
 Connection point	Punkt połączenia
 Connection point {}	Punkt połączenia {}
 Connection points	Punkty połączeń
@@ -300,6 +302,7 @@ Fluid device groups	Grupy urządzeń płynowych
 Fluid netlist	Lista sieci płynowych
 Fluid power	Technika płynowa
 Format	Format
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Format projektu mówiący, czy blok obowiązuje, np. project.name = \"Line 1\"; blok, który nie obowiązuje, nie ma stron; puste: obowiązuje
 Forms and frames	Formularze i ramki
 Frame	Ramka
 Frequency	Częstotliwość
@@ -358,6 +361,7 @@ Inch	Cal
 Incomplete	Niekompletne
 Info	Informacja
 Input	Wejście
+Input bytes	Bajty wejściowe
 Insert after this page (default: at the end)	Wstaw po tej stronie (domyślnie: na końcu)
 Inspection and test report	Protokół z badań odbiorczych
 Inspector	Sprawdzający
@@ -594,6 +598,7 @@ Not a title block file: {}	To nie jest plik tabliczek rysunkowych: {}
 Not a valid part: {}	To nie jest prawidłowy artykuł: {}
 Not a valid rule set file: {}	To nie jest prawidłowy plik zestawu reguł: {}
 Not applicable	Nie dotyczy
+Not imported	Nie zaimportowano
 Not in the schematic	Nie na schemacie
 Not passed	Negatywny
 Not placed	Nie umieszczono
@@ -635,6 +640,7 @@ Other aspect	Inny aspekt
 Outer diameter	Średnica zewnętrzna
 Outline	Obrys
 Output	Wyjście
+Output bytes	Bajty wyjściowe
 Output file; without it the content is returned	Plik wyjściowy; bez niego zwracana jest zawartość
 Output voltage (V)	Napięcie wyjściowe (V)
 Overlap of nibbling hits (0 … 0.9)	Nakładanie się uderzeń przy nadkrawaniu (0 … 0.9)
@@ -915,6 +921,7 @@ Site	Działka
 Site plan	Plan sytuacyjny
 Size	Rozmiar
 Slot	Szczelina
+Slot number	Numer gniazda
 Smallest illuminance	Najmniejsze natężenie oświetlenia
 Solenoid not linked	Cewka niepowiązana
 Sort by	Sortuj według
@@ -1034,6 +1041,7 @@ To check	Do sprawdzenia
 Tools	Narzędzia
 Top	Góra
 Total	Razem
+Total quantity	Ilość całkowita
 Total weight	Masa całkowita
 Transformer	Transformator
 Tutorial	Samouczek
@@ -1090,6 +1098,8 @@ User name	Nazwa użytkownika
 Users	Użytkownicy
 VAT ID	NIP UE
 Value	Wartość
+Value set	Zestaw wartości
+Values	Wartości
 Variant	Wariant
 Variant of the macro (default: its first)	Wariant makra (domyślnie: pierwszy)
 Version	Wersja

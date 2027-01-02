@@ -63,6 +63,16 @@ pub fn cable_cores_input(ui: &mut egui::Ui, cable: &Cable, width: f32) -> Option
     })
 }
 
+/// The name of the shield drawn at the line `def`, given when it was typed; `on`: its command is there.
+pub fn shield_name_input(ui: &mut egui::Ui, def: &CableDef, on: bool) -> Option<String> {
+    let key = ui.make_persistent_id(("shield_name", def.id));
+    typed(ui, key, &def.shield_name, |ui, text| {
+        ui.add_enabled(on, egui::TextEdit::singleline(text).id(key).hint_text(tr("Name of the shield")))
+            .on_hover_text(tr("Lines of the cable with the same name show the same shield, on other pages too. It covers the cores these lines cross."))
+            .on_disabled_hover_text(tr("The plugin of this command is switched off"))
+    })
+}
+
 /// What the pane asks of the app after drawing.
 #[derive(Default)]
 pub struct CablesOut {
