@@ -155,7 +155,9 @@ Active: a filter that is not active stays in the form and keeps every row	Aktiv:
 Actuators on the door	Betjeningselementer på døren
 Add I/O point texts	Tilføj tekster for et I/O-punkt
 Add a command	Tilføj en kommando
+Add a fixing here	Tilføj en fastgørelse her
 Add a level	Tilføj niveau
+Add a protection	Tilføj en beskyttelse
 Add a spare terminal	Tilføj en reserveklemme
 Add a standard	Tilføj en standard
 Add a target language to translate the project texts.	Tilføj et målsprog for at oversætte projektteksterne.
@@ -856,6 +858,7 @@ Delete template	Slet skabelon
 Delete the group	Slet gruppen
 Delete the layer; its items move to the default layer	Slet laget; dets elementer flyttes til standardlaget
 Delete the property and all its values	Slet egenskaben og alle dens værdier
+Delete the segment	Slet segmentet
 Delete the symbol {}?	Slet symbolet {}?
 Delete this view	Slet denne visning
 Delete this workspace	Slet dette arbejdsområde
@@ -1228,6 +1231,7 @@ Fit page	Tilpas side
 Fits {}	Passer til {}
 Fitted	Monteret
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Tilpasses rektanglet med bevaret billedformat (PNG, JPEG)
+Fixing {} added	Fastgørelse {} tilføjet
 Float	Frigør
 Floor	Bund
 Floor above ground	Gulv over terræn
@@ -1383,6 +1387,7 @@ Heights above floor (IEC 60204-1)	Højder over gulv (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Holdes nede ved klik, flytning eller rulning. Ctrl er Cmd på macOS.
 Help	Hjælp
 Hide PV modules	Skjul solcellemoduler
+Hide harnesses	Skjul ledningsnet
 Hide pane to edge	Skjul panel ved kanten
 Hide the Discord button (shown again in Settings › Appearance)	Skjul Discord-knappen (vises igen under Indstillinger › Udseende)
 Hide the details, the buttons and the note	Skjul detaljerne, knapperne og noten
@@ -1561,6 +1566,7 @@ Join collinear wires	Sammenføj kollineære ledninger
 Join identifiers that get the same text	Saml betegnelser, der får samme tekst
 Join the marked rows in groups of {}	Saml de markerede rækker i grupper på {}
 Join the marked rows into one terminal	Saml de markerede rækker til én klemme
+Join the segments here	Forbind segmenterne her
 Joins	Forbinder
 Joins the identifier that exists	Samles med den eksisterende betegnelse
 Joins wire pieces in a line where nothing else connects (current page)	Sammenføjer ledningsstykker på en linje, hvor intet andet er tilsluttet (aktuel side)
@@ -1569,6 +1575,7 @@ Jumps over the other:	Springer over den anden:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Samledåser, tilslutningsdåser til fast tilsluttede apparater og røgalarmer
 K, Q, MM …	K, Q, MM …
 Keep	Behold
+Keep a wire out of it	Hold en ledning uden for det
 Keep connections	Bevar forbindelser
 Keep its content	Behold indholdet
 Keep on this page	Behold på denne side
@@ -1627,7 +1634,9 @@ Layout checks	Layoutkontroller
 Layout properties	Layoutegenskaber
 Layout space	Monteringsrum
 Layout spaces	Monteringsrum
+Lead a wire through it	Før en ledning gennem det
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Før føringen gennem et punkt her: træk det for at føre ledningen, kablet eller røret igen med dets bøjningsradius og fri af alt
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Udelad bundterne i de konstruerede ledningsnet i 3D-visningen: deres segmenter, beskyttelser og fastgørelser
 Leave out the ceilings of the rooms and the roofs in the 3D view	Udelad rummenes lofter og tagene i 3D-visningen
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Udelad lågene på alle kabelkanaler i 3D-visningen: lederne i dem bliver synlige
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Udelad modulerne i solcelleanlæggene i 3D-visningen: skinner, tagkroge, stativer, jording og kabler ses
@@ -1951,6 +1960,7 @@ New scenario	Nyt scenarie
 New schematic page	Ny diagramside
 New scheme	Nyt skema
 New section	Nyt afsnit
+New segment to	Nyt segment til
 New shaft	Nyt skakt
 New stair	Ny trappe
 New standard, e.g. acme	Ny standard, f.eks. acme
@@ -2060,6 +2070,7 @@ No terminal strips: place terminals in a schematic first.	Ingen klemrækker: Pla
 No user symbols yet. Create one or copy a built-in symbol.	Endnu ingen brugersymboler. Opret et, eller kopiér et indbygget symbol.
 No voltage: no source reaches this wire	Ingen spænding: ingen kilde når denne ledning
 Node	Knude
+Node {} and segment {} added	Knude {} og segment {} tilføjet
 None – draw it with the redline / greenline tools of the toolbar.	Ingen – tegn dem med redline- / greenline-værktøjerne på værktøjslinjen.
 None – editing a page or the project data locks it.	Ingen – når du redigerer en side eller projektdataene, låses de.
 None: it stays dark	Ingen: den forbliver mørk
@@ -2539,6 +2550,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Egenskabsgrupper
 Property placement	Placering af egenskaber
 Property removed with {} values	Egenskab fjernet med {} værdier
+Protection {} added	Beskyttelse {} tilføjet
 Protective conductor (PE)	Beskyttelsesleder (PE)
 Publish	Udgiv
 Punch of the size, else contour	Stempel i størrelsen, ellers kontur
@@ -2800,6 +2812,7 @@ Routing around symbols	Føring uden om symboler
 Routing path	Føringsvej
 Routing path {} – double-click or Enter to finish	Føringsvej {} – dobbeltklik eller tryk på Enter for at afslutte
 Routing paths	Føringsveje
+Routing rule set for the wire {}	Føringsregel sat for ledningen {}
 Routing the cables and wires again… the routes shown are from before the last change	Kabler og ledninger føres igen… de viste føringer er fra før den seneste ændring
 Row	Række
 Row distance	Rækkeafstand
@@ -2928,8 +2941,11 @@ See-through PV modules	Gennemsigtige solcellemoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Set mod stiksiderne; farverne er ledernes og kabellederes ved benene.
 Segment table	Segmenttabel
 Segment {}	Segment {}
+Segment {} added	Segment {} tilføjet
+Segment {} deleted	Segment {} slettet
 Segment {} shares its id with another segment and cannot be changed here	Segment {} har samme id som et andet segment og kan ikke ændres her
 Segments	Afsnit
+Segments joined to {}	Segmenterne er forbundet til {}
 Segregation	Adskillelse
 Segregation factor	Adskillelsesfaktor
 Select / move (Esc)	Markér / flyt (Esc)
@@ -3149,6 +3165,7 @@ Split down	Del nedad
 Split into single terminals	Opdel i enkelte klemmer
 Split project	Opdelt projekt
 Split right	Del til højre
+Split the segment here	Del segmentet her
 Stamp	Stempel
 Standard form of the report	Rapportens standardformular
 Standard size	Standardstørrelse

@@ -155,7 +155,9 @@ Active: a filter that is not active stays in the form and keeps every row	Ativo:
 Actuators on the door	Atuadores na porta
 Add I/O point texts	Adicionar textos de um ponto de E/S
 Add a command	Adicionar um comando
+Add a fixing here	Adicionar uma fixação aqui
 Add a level	Adicionar nível
+Add a protection	Adicionar uma proteção
 Add a spare terminal	Adicionar um borne de reserva
 Add a standard	Adicionar uma norma
 Add a target language to translate the project texts.	Adicione um idioma de destino para traduzir os textos do projeto.
@@ -855,6 +857,7 @@ Delete template	Excluir modelo
 Delete the group	Excluir o grupo
 Delete the layer; its items move to the default layer	Excluir a camada; seus itens passam para a camada padrão
 Delete the property and all its values	Excluir a propriedade e todos os seus valores
+Delete the segment	Excluir o segmento
 Delete the symbol {}?	Excluir o símbolo {}?
 Delete this view	Excluir esta vista
 Delete this workspace	Excluir este espaço de trabalho
@@ -1227,6 +1230,7 @@ Fit page	Ajustar página
 Fits {}	Compatível com {}
 Fitted	Montada
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Ajustada ao retângulo mantendo a proporção (PNG, JPEG)
+Fixing {} added	Fixação {} adicionada
 Float	Desacoplar
 Floor	Piso
 Floor above ground	Piso acima do terreno
@@ -1382,6 +1386,7 @@ Heights above floor (IEC 60204-1)	Alturas acima do piso (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Mantida ao clicar, mover ou rolar. Ctrl é Cmd no macOS.
 Help	Ajuda
 Hide PV modules	Ocultar módulos FV
+Hide harnesses	Ocultar chicotes
 Hide pane to edge	Ocultar painel na borda
 Hide the Discord button (shown again in Settings › Appearance)	Ocultar o botão do Discord (exibido novamente em Configurações › Aparência)
 Hide the details, the buttons and the note	Ocultar os detalhes, os botões e a nota
@@ -1560,6 +1565,7 @@ Join collinear wires	Unir fios colineares
 Join identifiers that get the same text	Unir os identificadores que recebem o mesmo texto
 Join the marked rows in groups of {}	Unir as linhas marcadas em grupos de {}
 Join the marked rows into one terminal	Unir as linhas marcadas num só borne
+Join the segments here	Unir os segmentos aqui
 Joins	Liga
 Joins the identifier that exists	Une-se ao identificador existente
 Joins wire pieces in a line where nothing else connects (current page)	Une trechos de fio em linha onde nada mais se conecta (página atual)
@@ -1568,6 +1574,7 @@ Jumps over the other:	Salta sobre o outro:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Caixas de derivação, caixas de ligação para aparelhos fixos e detectores de fumaça
 K, Q, MM …	K, Q, MM …
 Keep	Manter
+Keep a wire out of it	Manter um condutor fora dele
 Keep connections	Manter conexões
 Keep its content	Manter seu conteúdo
 Keep on this page	Manter nesta página
@@ -1626,7 +1633,9 @@ Layout checks	Verificações de layout
 Layout properties	Propriedades do layout
 Layout space	Espaço de montagem
 Layout spaces	Espaços de montagem
+Lead a wire through it	Passar um condutor por ele
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Levar a rota por um ponto aqui: arraste-o para rotear o fio, cabo ou tubo novamente, mantendo o seu raio de curvatura e livre de tudo
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Omitir os feixes dos chicotes projetados na vista 3D: seus segmentos, proteções e fixações
 Leave out the ceilings of the rooms and the roofs in the 3D view	Omitir os tetos das salas e os telhados na vista 3D
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Na vista 3D, omitir as tampas de todas as canaletas: os fios nelas ficam visíveis
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omitir os módulos dos arranjos FV na vista 3D: veem-se os trilhos, ganchos de telhado, suportes, o aterramento e o cabeamento
@@ -1950,6 +1959,7 @@ New scenario	Novo cenário
 New schematic page	Nova página de esquema elétrico
 New scheme	Novo esquema
 New section	Nova seção
+New segment to	Novo segmento até
 New shaft	Novo shaft
 New stair	Nova escada
 New standard, e.g. acme	Nova norma, p. ex. acme
@@ -2059,6 +2069,7 @@ No terminal strips: place terminals in a schematic first.	Nenhuma régua de born
 No user symbols yet. Create one or copy a built-in symbol.	Ainda não há símbolos do usuário. Crie um ou copie um símbolo integrado.
 No voltage: no source reaches this wire	Sem tensão: nenhuma fonte chega a este fio
 Node	Nó
+Node {} and segment {} added	Nó {} e segmento {} adicionados
 None – draw it with the redline / greenline tools of the toolbar.	Nenhuma – desenhe-as com as ferramentas redline / greenline da barra de ferramentas.
 None – editing a page or the project data locks it.	Nenhum – editar uma página ou os dados do projeto os bloqueia.
 None: it stays dark	Nenhuma: permanece apagada
@@ -2538,6 +2549,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Grupos de propriedades
 Property placement	Posicionamento de propriedades
 Property removed with {} values	Propriedade removida com {} valores
+Protection {} added	Proteção {} adicionada
 Protective conductor (PE)	Condutor de proteção (PE)
 Publish	Publicar
 Punch of the size, else contour	Punção do tamanho, senão contorno
@@ -2799,6 +2811,7 @@ Routing around symbols	Roteamento em torno dos símbolos
 Routing path	Caminho de roteamento
 Routing path {} – double-click or Enter to finish	Caminho de roteamento {} – clique duplo ou Enter para concluir
 Routing paths	Caminhos de roteamento
+Routing rule set for the wire {}	Regra de roteamento definida para o condutor {}
 Routing the cables and wires again… the routes shown are from before the last change	Roteando cabos e fios novamente… as rotas exibidas são de antes da última alteração
 Row	Linha
 Row distance	Distância entre fileiras
@@ -2927,8 +2940,11 @@ See-through PV modules	Módulos FV transparentes
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Vista das faces de acoplamento; as cores são as dos fios e condutores de cabo nos pinos.
 Segment table	Tabela de segmentos
 Segment {}	Segmento {}
+Segment {} added	Segmento {} adicionado
+Segment {} deleted	Segmento {} excluído
 Segment {} shares its id with another segment and cannot be changed here	O segmento {} tem o mesmo ID de outro segmento e não pode ser alterado aqui
 Segments	Trechos
+Segments joined to {}	Segmentos unidos em {}
 Segregation	Segregação
 Segregation factor	Fator de segregação
 Select / move (Esc)	Selecionar / mover (Esc)
@@ -3148,6 +3164,7 @@ Split down	Dividir para baixo
 Split into single terminals	Separar em bornes simples
 Split project	Projeto dividido
 Split right	Dividir à direita
+Split the segment here	Dividir o segmento aqui
 Stamp	Carimbo
 Standard form of the report	Formulário padrão do relatório
 Standard size	Tamanho padrão
