@@ -945,6 +945,8 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
         out.errors.extend(steps::number_terminal(session, id, &text).err());
     }
     let rows = strips::rows(&session.prj, &strip, &session.analysis.netlist, &session.analysis.open);
+    let scope = openecraft_api::CheckRun { scope: openecraft_api::RunScope::Items(rows.iter().filter_map(|r| r.terminal.as_ref()).map(|t| (t.page, t.id)).collect()), ..Default::default() };
+    let mut check = false;
     let layout = strips::strip_layout(&session.prj, &strip);
     let jumpers = strips::strip_jumpers(&session.prj, &strip);
     let level_problems = strips::level_problems(&session.prj, &strip);
@@ -1071,8 +1073,39 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     });
                 }
             });
-            for problem in &level_problems {
-                ui.colored_label(crate::style::lock(), problem);
+            // The findings of the last check that are about a terminal of the strip.
+            let covers = scope.covering(&session.prj);
+            let findings: Vec<_> = session.analysis.issues.iter().filter(|i| !i.accepted && covers(i)).collect();
+            let shown: Vec<String> = findings.iter().map(|i| i.message()).collect();
+            // The check leaves out the levels of a strip without data of its own.
+            let others: Vec<&String> = level_problems.iter().filter(|p| !shown.contains(p)).collect();
+            for problem in &others {
+                ui.colored_label(crate::style::lock(), *problem);
+            }
+            ui.horizontal(|ui| {
+                // Without a check of the project as it is, none found is no result.
+                if !session.issues_current() {
+                    ui.weak(tr("The findings are those of an earlier state of the project"));
+                    let why = tr("Only while the messages are of an earlier state and the project as it is now is analysed");
+                    check = ui.add_enabled(session.can_check_scoped(), egui::Button::new(tr("Check this strip"))).on_disabled_hover_text(why).clicked();
+                } else if findings.is_empty() && others.is_empty() {
+                    ui.weak(tr("The check found nothing about the terminals of this strip"));
+                } else if !findings.is_empty() {
+                    ui.label(tr_fmt!("Findings of the check: {}", findings.len()));
+                }
+            });
+            for (i, message) in findings.iter().zip(&shown) {
+                let text = RichText::new(message).color(if i.severity == openecraft_core::issue::Severity::Error { crate::style::error() } else { crate::style::lock() });
+                match i.target.filter(|t| t.1 != 0) {
+                    Some(target) => {
+                        if ui.add(egui::Label::new(text).sense(egui::Sense::click())).on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+                            out.jump = Some(target);
+                        }
+                    }
+                    None => {
+                        ui.label(text);
+                    }
+                }
             }
             ui.weak(tr("Terminals with the same jumper number are bridged (same potential). Spare terminals are counted in the bill of materials."));
         });
@@ -1087,12 +1120,14 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
             TableColumn::new("potential", tr("Potential")),
             TableColumn::new("function_text", tr("Function text")),
             TableColumn::new("location", tr("Location")),
+            TableColumn::new("type", tr("Type")),
         ];
         let mut table = UiTable::new(ui, "strip_terminals", &cols);
         let levels: Vec<String> = rows.iter().map(|r| if r.terminal.is_some() { r.level.to_string() } else { String::new() }).collect();
         let jumpers: Vec<String> = rows.iter().map(|r| if r.terminal.is_some() { r.jumper.to_string() } else { String::new() }).collect();
         let ext_texts: Vec<&str> = rows.iter().map(|r| if r.terminal.is_some() { r.external.as_str() } else { tr("spare") }).collect();
         let fn_texts: Vec<&str> = rows.iter().map(|r| r.function_text.as_str()).collect();
+        let types: Vec<&str> = rows.iter().map(|r| r.terminal.as_ref().map_or("", |t| tr(strips::terminal_type(&session.prj, &session.prj.pages[t.page].symbols[t.sym])))).collect();
         if table.fit_all_requested() {
             table.fit_all_content(ui, |col| -> Vec<&str> {
                 match col {
@@ -1104,6 +1139,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     6 => rows.iter().take(500).map(|r| r.potential.as_str()).collect(),
                     7 => fn_texts.iter().take(500).copied().collect(),
                     8 => rows.iter().take(500).map(|r| r.location.as_str()).collect(),
+                    9 => types.iter().take(500).copied().collect(),
                     _ => Vec::new(),
                 }
             });
@@ -1117,6 +1153,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 6 => table.fit_content(ui, col, rows.iter().map(|r| r.potential.as_str())),
                 7 => table.fit_content(ui, col, fn_texts.iter().copied()),
                 8 => table.fit_content(ui, col, rows.iter().map(|r| r.location.as_str())),
+                9 => table.fit_content(ui, col, types.iter().copied()),
                 _ => {}
             }
         }
@@ -1133,6 +1170,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     6 => rows[i].potential.as_str(),
                     7 => fn_texts[i],
                     8 => rows[i].location.as_str(),
+                    9 => types[i],
                     _ => "",
                 };
                 sort.compare(cell(a), cell(b))
@@ -1145,7 +1183,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
             let font = egui::TextStyle::Body.resolve(ui.style());
             order.iter().map(|&i| {
                 let r = &rows[i];
-                [(4, ext_texts[i]), (5, r.internal.as_str()), (6, r.potential.as_str()), (7, fn_texts[i]), (8, r.location.as_str())]
+                [(4, ext_texts[i]), (5, r.internal.as_str()), (6, r.potential.as_str()), (7, fn_texts[i]), (8, r.location.as_str()), (9, types[i])]
                     .into_iter()
                     .fold(base_height, |h, (c, txt)| {
                         let Some(&w) = widths.get(c) else { return h };
@@ -1165,7 +1203,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 row.col(|ui| {
                     ui.weak(tr("spare"));
                 });
-                for _ in 0..4 {
+                for _ in 0..5 {
                     row.col(|_| {});
                 }
                 return;
@@ -1241,9 +1279,13 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     out.jump = Some((t.page, t.id));
                 }
             });
+            row.col(|ui| cell_label(ui, types[i]));
             menu.end_at(row_ui, &[row.response().rect]);
         });
     });
+    if check {
+        session.check_scoped(plugins, &scope);
+    }
     if spares != data.spares {
         opens.insert(0, Open::Spares { strip: strip.clone(), spares });
     }
