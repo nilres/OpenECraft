@@ -61,10 +61,10 @@ frame documentation* (`frame_overview`) and *Project options overview*
 (`options_overview`) list what the project is drawn with and the pages that use it.
 
 **Connection tracking**: *Connection tracking* (`connection_tracking`) lists the connections in the order they are
-followed from device to device, through terminals, coupled plugs, poles and contacts (open or closed): path, step, both
-connection points, potential, wire number, cable, core and page. Every connection is on one path. Where a path
-branches, the first branch goes on and each further one is a path of its own; a loop ends where it closes. A filter of
-the report form on *Connection path* or *Potential* shows one of them.
+followed from device to device, through terminals, splices, busbars, coupled plugs, poles and contacts (open or closed):
+path, step, both connection points, potential, wire number, cable, core and page. Every connection is on one path. Where
+a path branches, the first branch goes on and each further one is a path of its own; a loop ends where it closes. A
+filter of the report form on *Connection path* or *Potential* shows one of them.
 
 **Assembly and PLC card overview**: *Assembly overview* (`assembly_overview`) lists the assemblies used with their
 components at any depth: how many one assembly has, how many the project needs. *PLC card overview*

@@ -65,11 +65,12 @@ viennent en dernier avec un nom vide. La *Vue d'ensemble des symboles*
 *Documentation des cadres* (`frame_overview`) et la *Vue d'ensemble des options du projet*
 (`options_overview`) listent ce avec quoi le projet est dessiné et les pages concernées.
 
-**Suivi des connexions** : *Suivi des connexions* (`connection_tracking`) liste les connexions dans l'ordre où on les suit
-d'appareil en appareil, à travers les bornes, les connecteurs accouplés, les pôles et les contacts (ouverts ou fermés) :
-chemin, étape, les deux points de raccordement, potentiel, numéro de fil, câble, conducteur et page. Chaque connexion est
-sur un seul chemin. Là où un chemin se divise, la première branche continue et chacune des autres est un chemin à part ;
-une boucle s'arrête là où elle se ferme. Un filtre du formulaire de rapport sur *Chemin de connexion* ou *Potentiel* en montre un.
+**Suivi des connexions** : *Suivi des connexions* (`connection_tracking`) liste les connexions dans l'ordre où on les
+suit d'appareil en appareil, à travers les bornes, les épissures, les jeux de barres, les connecteurs accouplés, les
+pôles et les contacts (ouverts ou fermés) : chemin, étape, les deux points de raccordement, potentiel, numéro de fil,
+câble, conducteur et page. Chaque connexion est sur un seul chemin. Là où un chemin se divise, la première branche
+continue et chacune des autres est un chemin à part ; une boucle s'arrête là où elle se ferme. Un filtre du formulaire
+de rapport sur *Chemin de connexion* ou *Potentiel* en montre un.
 
 **Vues d'ensemble des ensembles et des cartes API** : la *Vue d'ensemble des ensembles* (`assembly_overview`) liste les
 ensembles utilisés avec leurs composants à toute profondeur : combien en a un ensemble et combien il en faut au projet.

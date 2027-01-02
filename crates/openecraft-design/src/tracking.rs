@@ -1,5 +1,5 @@
 //! Connection tracking: the connections of a project in the order a hand follows them, from device to device through
-//! terminals, coupled plugs, poles and contacts, whether they are open or closed.
+//! terminals, splices, busbars, coupled plugs, poles and contacts, whether they are open or closed.
 
 use crate::functions;
 use crate::model::{plugs, Project, SymbolInst};
@@ -59,6 +59,17 @@ fn feedthrough(prj: &Project, mates: &[(String, String)], pin: PinRef) -> Option
     }
 }
 
+/// The splice, line connector or busbar `pin` is a point of; the netlist tells which of its points are joined.
+fn joint(prj: &Project, pin: PinRef) -> Option<(String, String)> {
+    let s = &prj.pages[pin.page].symbols[pin.sym];
+    match prj.symbol(&s.sym)?.func {
+        Func::Splice => Some((s.tag.clone(), format!("\0{}", s.id))),
+        // Drawn in several places, one conductor.
+        Func::Busbar if !s.tag.is_empty() => Some((s.tag.clone(), "\0bar".into())),
+        _ => None,
+    }
+}
+
 /// The connection points the way goes on at behind `pin` of the function `s`: the pole that passes the potential on,
 /// else the other side of a contact, open or closed (relays, buttons, switches and sensors of two wires).
 fn through(prj: &Project, s: &SymbolInst, pin: usize) -> Vec<usize> {
@@ -86,7 +97,7 @@ pub fn tracks(prj: &Project, nl: &Netlist, connections: &[Connection]) -> Vec<Ve
     for pin in connections.iter().flat_map(|c| [c.a, c.b]) {
         places.at(pin);
         let s = &prj.pages[pin.page].symbols[pin.sym];
-        if let Some((tag, name)) = feedthrough(prj, &mates, pin) {
+        if let Some((tag, name)) = feedthrough(prj, &mates, pin).or_else(|| joint(prj, pin)) {
             // Only what the netlist joins: two terminals of one designation are none otherwise.
             let first = *same.entry((tag, name, nl.pin_net.get(&(s.id, pin.pin)).copied())).or_insert(pin);
             places.join(first, pin);

@@ -66,11 +66,12 @@ vacío. La *Vista general de símbolos* (`symbol_overview`), la *Documentación 
 opciones del proyecto* (`options_overview`) muestran con qué está dibujado el proyecto y en
 qué páginas.
 
-**Seguimiento de conexiones**: *Seguimiento de conexiones* (`connection_tracking`) lista las conexiones en el orden en que
-se siguen de aparato en aparato, a través de bornes, conectores acoplados, polos y contactos (abiertos o cerrados): camino,
-paso, los dos puntos de conexión, potencial, número de hilo, cable, conductor y página. Cada conexión está en un solo
-camino. Donde un camino se divide, la primera rama continúa y cada una de las demás es un camino propio; un bucle termina
-donde se cierra. Un filtro del formulario de informe en *Camino de conexión* o *Potencial* muestra uno de ellos.
+**Seguimiento de conexiones**: *Seguimiento de conexiones* (`connection_tracking`) lista las conexiones en el orden en
+que se siguen de aparato en aparato, a través de bornes, empalmes, embarrados, conectores acoplados, polos y contactos
+(abiertos o cerrados): camino, paso, los dos puntos de conexión, potencial, número de hilo, cable, conductor y página.
+Cada conexión está en un solo camino. Donde un camino se divide, la primera rama continúa y cada una de las demás es un
+camino propio; un bucle termina donde se cierra. Un filtro del formulario de informe en *Camino de conexión* o
+*Potencial* muestra uno de ellos.
 
 **Resumen de conjuntos y de tarjetas PLC**: el *Resumen de conjuntos* (`assembly_overview`) lista los conjuntos usados
 con sus componentes a cualquier profundidad: cuántos tiene un conjunto y cuántos necesita el proyecto. El *Resumen de

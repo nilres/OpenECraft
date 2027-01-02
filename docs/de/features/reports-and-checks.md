@@ -67,11 +67,11 @@ ihren Artikelnummern; Artikel ohne Firma stehen zuletzt mit leerem Namen.
 (`options_overview`) listen, womit das Projekt gezeichnet ist und auf welchen Seiten.
 
 **Verbindungsverfolgung**: *Verbindungsverfolgung* (`connection_tracking`) listet die Verbindungen in der Reihenfolge,
-in der man sie von Betriebsmittel zu Betriebsmittel verfolgt, durch Klemmen, gekoppelte Stecker, Pole und Kontakte
-(offen oder geschlossen): Weg, Schritt, beide Anschlusspunkte, Potential, Drahtnummer, Kabel, Ader und Seite. Jede
-Verbindung liegt auf genau einem Weg. Wo ein Weg sich verzweigt, geht der erste Zweig weiter, jeder weitere ist ein
-eigener Weg; eine Schleife endet, wo sie sich schließt. Ein Filter des Berichtsformulars auf *Verbindungsweg* oder *Potential* zeigt
-einen davon.
+in der man sie von Betriebsmittel zu Betriebsmittel verfolgt, durch Klemmen, Spleiße, Sammelschienen,
+gekoppelte Stecker, Pole und Kontakte (offen oder geschlossen): Weg, Schritt, beide Anschlusspunkte, Potential,
+Drahtnummer, Kabel, Ader und Seite. Jede Verbindung liegt auf genau einem Weg. Wo ein Weg sich verzweigt, geht der erste
+Zweig weiter, jeder weitere ist ein eigener Weg; eine Schleife endet, wo sie sich schließt. Ein Filter des
+Berichtsformulars auf *Verbindungsweg* oder *Potential* zeigt einen davon.
 
 **Baugruppen- und SPS-Kartenübersicht**: Die *Baugruppenübersicht* (`assembly_overview`) listet die verwendeten
 Baugruppen mit ihren Bestandteilen in jeder Tiefe: wie viele eine Baugruppe hat und wie viele das Projekt braucht. Die
