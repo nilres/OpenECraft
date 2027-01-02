@@ -569,6 +569,8 @@ impl DerivedRows {
                     text_value(&def.cross_section),
                     text_value(&pins),
                     text_value(&pages),
+                    measured(def.frequency, UnitGroup::Frequency, "Hz"),
+                    list_value(&def.counters),
                 ];
                 (values, crate::reports::net_place(prj, net))
             })
@@ -738,6 +740,10 @@ impl DerivedRows {
                     text_value(&c.description),
                     text_value(&c.net),
                     Value::Num(*index as f64),
+                    text_value(c.kind()),
+                    text_value(c.administration()),
+                    text_value(&c.part),
+                    measured(c.length, UnitGroup::Length, "m"),
                 ]);
                 let made = ends.filter(|_| c.joint.is_empty()).map_or([None, None], |ends| {
                     let [a, b] = [c.a, c.b].map(|p| openecraft_core::netlist::pin_designation(prj, p));

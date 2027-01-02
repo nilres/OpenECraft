@@ -600,6 +600,22 @@ fn connections_are_grouped_by_what_they_are() {
     assert_eq!(unit.potential, c.potential);
 }
 
+/// F06.8: a connection planned and not drawn is listed under its devices.
+#[test]
+fn unplaced_connections_are_listed_too() {
+    let mut prj = sample::demo_project();
+    let drawn = wire_units(&prj, &Analysis::build(&prj)).len();
+    let pins = |tag: &str| prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag == tag).map(|s| s.id).unwrap();
+    let tags: Vec<String> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.sym == "lamp").map(|s| s.tag.clone()).collect();
+    let (a, b) = (pins(&tags[0]), pins(&tags[1]));
+    use openecraft_core::model::connection::PinKey;
+    prj.pages[0].conn_defs.push(ConnDef { id: 999_999, from: Some(PinKey(a, 0)), to: Some(PinKey(b, 1)), number: "U1".into(), ..Default::default() });
+    let units = wire_units(&prj, &Analysis::build(&prj));
+    assert_eq!(units.len(), drawn + 1);
+    let u = units.iter().find(|u| u.plan != 0).unwrap();
+    assert_eq!((u.id(), u.number.as_str(), u.source.as_str(), u.target.as_str()), (999_999, "U1", tags[0].as_str(), tags[1].as_str()));
+}
+
 /// Pages of two structures with the same name are two groups.
 #[test]
 fn connections_of_pages_named_alike_stand_apart() {
