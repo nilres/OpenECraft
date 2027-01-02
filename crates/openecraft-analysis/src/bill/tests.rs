@@ -15,7 +15,7 @@ fn totals(groups: &[Group]) -> BTreeMap<String, f32> {
 }
 
 fn line<'a>(groups: &'a [Group], title: &str, part: &str) -> Option<&'a Line> {
-    groups.iter().find(|g| g.title == title)?.lines.iter().find(|l| l.part == part)
+    groups.iter().find(|g| g.title() == title)?.lines.iter().find(|l| l.part == part)
 }
 
 /// A device without a symbol: its part counts for the whole device.
@@ -34,7 +34,7 @@ fn every_grouping_gives_the_quantities_of_the_report() {
         let printed = cross_select::bom(&prj, &an);
         assert!(main.keys().all(|p| printed.iter().any(|l| l.part == *p)));
         for by in GroupBy::ALL {
-            let now = totals(&groups(&prj, &an, by));
+            let now = totals(&groups(&prj, &an, by.clone()));
             assert_eq!(now.keys().collect::<Vec<_>>(), main.keys().collect::<Vec<_>>(), "{by:?}");
             assert!(main.iter().all(|(p, q)| (now[p] - q).abs() < 1e-2), "{by:?}");
         }
@@ -71,7 +71,7 @@ fn a_part_is_split_by_the_location_of_its_devices() {
     assert_eq!((of("+L1"), of("+L2")), (Some((4.0, 2)), Some((2.0, 1))));
     let by = groups(&prj, &an, GroupBy::Structure);
     assert!(line(&by, "=A2+L2", "ZZ-1").is_some());
-    assert!(by.iter().position(|g| g.title.is_empty()).is_none_or(|i| i == by.len() - 1), "without a structure last");
+    assert!(by.iter().position(|g| g.title().is_empty()).is_none_or(|i| i == by.len() - 1), "without a structure last");
 }
 
 /// The structure box around a device gives its location, as on the sheet.
@@ -156,4 +156,89 @@ fn a_part_something_names_is_none_without_a_device() {
     prj.preplanning.segments.push(Segment { devices, ..Default::default() });
     let spare = |prj: &Project| without_device(prj, &groups(prj, &builtin_analysis(prj), GroupBy::None)).into_iter().map(|l| l.part).collect::<Vec<_>>();
     assert_eq!(spare(&prj), ["SPARE 9", "SPARE 10"]);
+}
+
+fn property(key: &str) -> GroupBy {
+    GroupBy::Property(key.into())
+}
+
+/// The quantity of `part` in the group at `path`.
+fn quantity(groups: &[Group], path: &[&str], part: &str) -> Option<f32> {
+    groups.iter().find(|g| g.path == path)?.lines.iter().find(|l| l.part == part).map(|l| l.quantity)
+}
+
+/// The demo with the parts `ZZ-1` and `ZZ-2` of two manufacturers at two locations, and a cable of `ZZ-1`.
+fn two_places() -> Project {
+    let mut prj = sample::demo_project();
+    for (number, manufacturer, supplier) in [("ZZ-1", "Zeta", "Trade\nEast"), ("ZZ-2", "Alpha", "")] {
+        prj.parts.push(Part { number: number.into(), manufacturer: manufacturer.into(), supplier: supplier.into(), ..Default::default() });
+    }
+    for (tag, part, count) in [("=A1+L1-Z1", "ZZ-1", 2), ("=A2+L2-Z1", "ZZ-1", 3), ("=A1+L1-Z2", "ZZ-2", 4)] {
+        device(&mut prj, tag, part, count);
+    }
+    prj.cables.push(Cable { tag: "-WZ".into(), part: "ZZ-1".into(), length: 7.0, ..Default::default() });
+    prj
+}
+
+#[test]
+fn two_levels_split_a_part_and_lose_nothing() {
+    let prj = two_places();
+    let an = builtin_analysis(&prj);
+    let all = nested(&prj, &an, &[GroupBy::Location, GroupBy::Manufacturer]);
+    assert_eq!(quantity(&all, &["+L1", "Zeta"], "ZZ-1"), Some(2.0));
+    assert_eq!(quantity(&all, &["+L2", "Zeta"], "ZZ-1"), Some(3.0));
+    assert_eq!(quantity(&all, &["+L1", "Alpha"], "ZZ-2"), Some(4.0));
+    assert_eq!(quantity(&all, &["", "Zeta"], "ZZ-1"), Some(7.0), "no device needs the cable, its manufacturer is known");
+    // The groups of a level follow each other, the one without a value last.
+    let first: Vec<&str> = all.iter().map(|g| g.path[0].as_str()).collect();
+    let outer: Vec<&str> = first.chunk_by(|a, b| a == b).map(|c| c[0]).collect();
+    assert_eq!(outer.iter().collect::<std::collections::BTreeSet<_>>().len(), outer.len(), "{outer:?}");
+    assert_eq!(outer.last(), Some(&""));
+    // The other way round the cable stays with its manufacturer.
+    let turned = nested(&prj, &an, &[GroupBy::Manufacturer, GroupBy::Location]);
+    assert_eq!(quantity(&turned, &["Zeta", ""], "ZZ-1"), Some(7.0));
+}
+
+/// Wiring and marking material, enclosures and cables by length are counted without a device.
+#[test]
+fn every_level_gives_the_quantities_of_the_report() {
+    let prj = two_places();
+    let an = builtin_analysis(&prj);
+    let main = totals(&groups(&prj, &an, GroupBy::None));
+    assert_eq!(main["ZZ-1"], 12.0);
+    for by in [vec![property("device.location"), property("part.supplier")], vec![property("device.tag"), GroupBy::Structure, GroupBy::ProductGroup], vec![GroupBy::None]] {
+        let now = totals(&nested(&prj, &an, &by));
+        assert_eq!(now.keys().collect::<Vec<_>>(), main.keys().collect::<Vec<_>>(), "{by:?}");
+        assert!(main.iter().all(|(p, q)| (now[p] - q).abs() < 1e-2), "{by:?}");
+    }
+}
+
+#[test]
+fn a_property_of_the_user_and_one_of_the_part_group_the_lines() {
+    let mut prj = two_places();
+    let def = properties::PropDef { key: "location".into(), name: "Lot".into(), class: ObjectClass::Device, ..Default::default() };
+    properties::define(&mut prj, def).unwrap();
+    properties::set(&mut prj, &Object::Device("=A1+L1-Z1".into()), "location", "Lot 7").unwrap();
+    // It has the name of a usual grouping, which goes first.
+    assert_eq!(GroupBy::from_key(&prj, "location"), Some(GroupBy::Location));
+    let lot = property("location");
+    assert_eq!((GroupBy::from_key(&prj, &lot.key()), lot.title(&prj)), (Some(lot.clone()), "Lot".to_string()));
+    let an = builtin_analysis(&prj);
+    let by = groups(&prj, &an, lot);
+    assert_eq!((quantity(&by, &["Lot 7"], "ZZ-1"), quantity(&by, &[""], "ZZ-1")), (Some(2.0), Some(10.0)), "without a value: the other device and the cable");
+    let by = groups(&prj, &an, property("part.supplier"));
+    assert_eq!(quantity(&by, &["Trade East"], "ZZ-1"), Some(12.0), "on one line");
+    assert_eq!(quantity(&by, &[""], "ZZ-2"), Some(4.0));
+}
+
+#[test]
+fn the_levels_are_read_from_their_names() {
+    let prj = Project::default();
+    for by in GroupBy::ALL.into_iter().chain([property("part.supplier"), property("device.tag")]) {
+        assert_eq!(GroupBy::from_key(&prj, &by.key()), Some(by));
+    }
+    assert_eq!(levels(&prj, "location, part.supplier,location").unwrap(), [GroupBy::Location, property("part.supplier")]);
+    assert_eq!((levels(&prj, "none").unwrap(), levels(&prj, "").unwrap()), (vec![], vec![]));
+    assert!(levels(&prj, "location,colour").unwrap_err().contains("colour"));
+    assert!(levels(&prj, "project.name").is_err(), "neither of a part nor of a device");
 }
