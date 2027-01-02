@@ -156,7 +156,7 @@ fn plain_holes_are_listed_as_through_holes() {
     let e = &mut prj.layout.enclosures[0];
     e.items.push(PanelItem { part: "X.PLAIN".into(), tag: "-X91".into(), ..item(9101, ItemKind::Device, 400.0, 600.0, 60.0, 100.0) });
     e.items.push(PanelItem { part: "X.TAPPED".into(), tag: "-X92".into(), ..item(9102, ItemKind::Device, 500.0, 600.0, 60.0, 100.0) });
-    let faces = drilling(e, &prj);
+    let faces = drilling(&prj.layout.enclosures[0], &prj);
     let plate = faces.iter().find(|f| f.face == Face::Plate).unwrap();
     let kind_of = |id: u64| &plate.kinds[plate.features.iter().find(|x| x.item == id).unwrap().kind];
     let plain = kind_of(9101);
@@ -388,18 +388,19 @@ fn devices_on_the_plate_get_their_front_cutouts_in_the_door() {
     meter.mounting_data.door_cutouts = vec![PlacedCutout { shape: Cutout::Rect { w: 92.0, h: 92.0 }, ..cutout }];
     prj.parts.push(Part { number: "X.METER2".into(), mounting_data: Default::default(), ..meter.clone() });
     prj.parts.push(meter);
-    let e = &mut prj.layout.enclosures[0];
-    let before = openings(e, &prj, Face::Door).len();
+    let mut e = prj.layout.enclosures[0].clone();
+    let before = openings(&e, &prj, Face::Door).len();
     e.items.push(PanelItem { part: "X.METER".into(), tag: "-P9".into(), ..item(9002, ItemKind::Device, 300.0, 200.0, 96.0, 96.0) });
     e.items.push(PanelItem { part: "X.METER2".into(), tag: "-P8".into(), ..item(9003, ItemKind::Device, 300.0, 400.0, 96.0, 96.0) });
-    assert_eq!(openings(e, &prj, Face::Door).len(), before, "no door cutouts for door devices on the plate");
+    assert_eq!(openings(&e, &prj, Face::Door).len(), before, "no door cutouts for door devices on the plate");
     e.items.push(PanelItem { part: "X.MCCB".into(), tag: "-Q9".into(), ..item(9001, ItemKind::Device, 100.0, 200.0, 105.0, 161.0) });
-    let door = openings(e, &prj, Face::Door);
+    let door = openings(&e, &prj, Face::Door);
     assert_eq!(door.len(), before + 1);
     let o = door.iter().find(|o| o.item == 9001).unwrap();
     let plate = e.face_offset(Face::Plate);
     assert_eq!((o.center, o.w, o.h, o.round), (p(152.5 + plate.x, 270.5 + plate.y), 95.0, 77.0, false));
-    assert!(!openings(e, &prj, Face::Plate).iter().any(|o| o.item == 9001));
+    assert!(!openings(&e, &prj, Face::Plate).iter().any(|o| o.item == 9001));
+    prj.layout.enclosures[0] = e;
     // Within the front of the breaker: no warning that it reaches beyond it.
     let findings = openecraft_core::panel::validate(&prj, &prj.layout.enclosures[0]);
     assert!(!findings.iter().any(|f| f.items.contains(&9001) && f.message.contains("beyond its front")), "{:?}", findings.iter().map(|f| &f.message).collect::<Vec<_>>());
