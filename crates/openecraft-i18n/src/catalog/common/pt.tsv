@@ -672,6 +672,7 @@ Part data is maintained in the parts management	Os dados de peças são mantidos
 Part number	Número da peça
 Part number already exists	O número da peça já existe
 Part number of the luminaire	Número de peça da luminária
+Part numbers that differ only in case	Números de peça que diferem apenas em maiúsculas e minúsculas
 Part picture	Imagem da peça
 Part {}	Peça {}
 Partition	Divisória
@@ -1146,6 +1147,7 @@ yes	sim
 {} changes of the operation journal were not in the files yet: they were replayed	{} alterações do diário de operações ainda não estavam nos ficheiros: foram aplicadas de novo
 {} circuits	{} circuitos
 {} does not stand on the floor: choose a part marked for floor mounting	{} não fica no piso: escolha uma peça marcada para montagem no piso
+{} errors, {} warnings	{} erros, {} avisos
 {} exists already	{} já existe
 {} exists already: pass overwrite to replace it	{} já existe: passe overwrite para substituí-lo
 {} is missing at this revision	{} falta nesta revisão

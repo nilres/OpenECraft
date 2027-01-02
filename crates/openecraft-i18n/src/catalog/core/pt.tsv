@@ -1662,7 +1662,6 @@ Part description	Descrição da peça
 Part differs	Peça diferente
 Part note	Observação da peça
 Part numbers	Números de peça
-Part numbers that differ only in case	Números de peça que diferem apenas em maiúsculas e minúsculas
 Part {} contains itself: {}	A peça {} contém a si mesma: {}
 Part {} has no position number in the bill of materials	A peça {} não tem número de posição na lista de materiais
 Part {} is {} in the PLM system (used by {})	A peça {} está {} no sistema PLM (usada por {})

@@ -4179,7 +4179,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} levezető mérési csatlakozókkal, {} m vezető
 {} entries in {}	{} bejegyzés itt: {}
 {} errors	Hibák: {}
-{} errors, {} warnings	{} hiba, {} figyelmeztetés
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} hiba, {} figyelmeztetés, {} megjegyzés a projektadatokban; mérnöki ellenőrzés: {} hiba, {} figyelmeztetés
 {} example catalog parts refreshed	{} példakatalógus-alkatrész frissítve
 {} exported wires were deleted or changed	{} exportált vezeték törölve vagy módosítva

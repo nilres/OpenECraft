@@ -4174,7 +4174,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} токоотводов с контрольными соединениями, {} м проводников
 {} entries in {}	Записей в {1}: {0}
 {} errors	Ошибок: {}
-{} errors, {} warnings	Ошибок: {}, предупреждений: {}
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	Данные проекта: ошибок: {}, предупреждений: {}, примечаний: {}; инженерная проверка: ошибок: {}, предупреждений: {}
 {} example catalog parts refreshed	Обновлено изделий примера каталога: {}
 {} exported wires were deleted or changed	Удалённые или изменённые экспортированные провода: {}

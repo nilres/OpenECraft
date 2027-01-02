@@ -676,6 +676,7 @@ Part data is maintained in the parts management	Dane artykułów są utrzymywane
 Part number	Numer artykułu
 Part number already exists	Numer artykułu już istnieje
 Part number of the luminaire	Numer artykułu oprawy
+Part numbers that differ only in case	Numery artykułów różniące się tylko wielkością liter
 Part picture	Obraz artykułu
 Part {}	Artykuł {}
 Partition	Przegroda
@@ -1150,6 +1151,7 @@ yes	tak
 {} changes of the operation journal were not in the files yet: they were replayed	Zmiany dziennika operacji, których nie było jeszcze w plikach, zostały zastosowane ponownie: {}
 {} circuits	Obwody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nie stoi na podłodze: wybierz artykuł oznaczony do montażu na podłodze
+{} errors, {} warnings	Błędy: {}, ostrzeżenia: {}
 {} exists already	{} już istnieje
 {} exists already: pass overwrite to replace it	{} już istnieje: podaj overwrite, aby go zastąpić
 {} is missing at this revision	Brak {} w tej rewizji

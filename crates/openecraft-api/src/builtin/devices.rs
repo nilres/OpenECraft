@@ -139,7 +139,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "list_monitored_parts",
-        help: tr_const!("Lists the monitored parts of the project with the number allowed, used and left, and the parts used that are not on the list"),
+        help: tr_const!("Lists the monitored parts of the project with the number allowed, used and left, the parts used that are not on the list, and under groups the entries by product group"),
         params: &[],
         run: |c, _| list_monitored_parts(c.project()),
     },
@@ -529,7 +529,13 @@ fn list_monitored_parts(prj: &Project) -> Result<Value, String> {
         json!({ "index": i + 1, "part": e.part, "allowed": e.allowed, "section": e.section, "description": e.description, "total_allowed": sum.map(|b| b.allowed), "used": sum.map(|b| b.used), "spare": sum.map(|b| b.spare()) })
     };
     let unlisted: Vec<Value> = found.unlisted.iter().map(|(part, used)| json!({ "part": part, "used": used })).collect();
-    Ok(json!({ "entries": prj.monitored_parts.iter().enumerate().map(entry).collect::<Vec<_>>(), "unlisted": unlisted }))
+    let numbers: Vec<&str> = prj.monitored_parts.iter().map(|e| e.part.as_str()).collect();
+    let group = |g: monitored::PartGroup| {
+        let (top, name) = g.group.unzip();
+        json!({ "top_group": top.map(|t| t.title()), "product_group": name, "entries": g.places.iter().map(|i| i + 1).collect::<Vec<_>>() })
+    };
+    let groups: Vec<Value> = monitored::part_groups(prj, None, &numbers).into_iter().map(group).collect();
+    Ok(json!({ "entries": prj.monitored_parts.iter().enumerate().map(entry).collect::<Vec<_>>(), "unlisted": unlisted, "groups": groups }))
 }
 
 /// The place in the list the parameter `index` names, from 1.

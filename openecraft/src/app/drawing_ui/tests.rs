@@ -511,3 +511,33 @@ fn a_symbol_taken_off_the_page_is_placed_again_from_the_unplaced_pane() {
     assert_eq!(coil(&app).unwrap().1, was);
     assert_eq!(app.session.prj.unplaced_functions().count(), 0);
 }
+
+/// F04.7: a selection leaves the page in one step; what cannot be kept unplaced stays selected and is named.
+#[test]
+fn the_functions_of_a_selection_leave_the_page_in_one_step() {
+    let (ctx, mut app) = opened_demo();
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (a, b) = (k.sym("coil", 60.0, 60.0, "-K1", ""), k.sym("coil", 100.0, 60.0, "-K2", ""));
+    let t = k.sym("term", 140.0, 60.0, "-X1", "1");
+    app.replace_project(k.prj, None);
+    let cmd = crate::commands::Cmd::UnplaceFunction;
+    app.editor.selection = [t].into();
+    assert!(!app.cmd_enabled(cmd), "a terminal stays with its strip");
+    app.editor.selection = [a, b, t].into();
+    assert!(app.cmd_enabled(cmd));
+    let (before, rev) = (Project::clone(&app.session.prj), app.session.history.rev);
+    app.run(&ctx, cmd);
+    assert_eq!(app.session.prj.unplaced_functions().map(|s| s.id).collect::<std::collections::BTreeSet<_>>(), [a, b].into());
+    assert_eq!((app.editor.selection.clone(), app.session.history.rev), ([t].into(), rev + 1));
+    assert!(app.messages.last().unwrap().detail.contains("-X1"), "the reason the terminal stays");
+    app.session.undo();
+    assert_eq!(&*app.session.prj, &before);
+    // On a released page nothing leaves.
+    openecraft_core::revision::create(&mut app.session.prj.test_edit(), "A", "2026-10-01", "T. Tester", "First release", true);
+    app.session.commit(true);
+    app.editor.selection = [a, b].into();
+    let (before, rev) = (Project::clone(&app.session.prj), app.session.history.rev);
+    app.run(&ctx, cmd);
+    assert_eq!((&*app.session.prj, app.session.history.rev), (&before, rev));
+    assert!(before.pages.iter().any(|p| !p.is_editable()), "the page is released");
+}

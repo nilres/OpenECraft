@@ -6016,7 +6016,6 @@ x {}, z {}	x {}, z {}
 {} entries in {}	{} merkintää kohteessa {}
 {} errors	Virheitä: {}
 {} errors, 1 warning	{} virhettä, 1 varoitus
-{} errors, {} warnings	{} virhettä, {} varoitusta
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} virhettä, {} varoitusta, {} huomautusta projektitiedoissa; suunnittelutarkistus: {} virhettä, {} varoitusta
 {} example catalog parts refreshed	{} esimerkkiluettelon osaa päivitetty
 {} exported wires were deleted or changed	{} vietyä johtoa on poistettu tai muutettu

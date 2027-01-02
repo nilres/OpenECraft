@@ -4179,7 +4179,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} calate con giunti di misura, {} m di conduttori
 {} entries in {}	{} voci in {}
 {} errors	{} errori
-{} errors, {} warnings	{} errori, {} avvisi
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} errori, {} avvisi, {} note nei dati del progetto; verifica di progettazione: {} errori, {} avvisi
 {} example catalog parts refreshed	{} articoli del catalogo di esempio aggiornati
 {} exported wires were deleted or changed	{} fili esportati sono stati eliminati o modificati
