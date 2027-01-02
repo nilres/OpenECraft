@@ -226,8 +226,8 @@ Designation	Позначення
 Device	Пристрій
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Пристрій (фотоелектричний генератор), до якого належать модулі; його вироби тоді враховують їх у специфікації
 Device box	Блок пристрою
-Device by device	Пристрій за пристроєм
 Device boxes	Блоки пристроїв
+Device by device	Пристрій за пристроєм
 Device connection point	Точка підключення пристрою
 Device description	Опис пристрою
 Device tag	Позначення пристрою

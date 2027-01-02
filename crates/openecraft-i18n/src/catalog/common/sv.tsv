@@ -226,8 +226,8 @@ Designation	Beteckning
 Device	Apparat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhet (solcellsgenerator) som modulerna tillhör; dess artiklar räknar dem då i materiallistan
 Device box	Apparatbox
-Device by device	Enhet för enhet
 Device boxes	Apparatboxar
+Device by device	Enhet för enhet
 Device connection point	Apparatanslutningspunkt
 Device description	Enhetsbeskrivning
 Device tag	Apparatbeteckning

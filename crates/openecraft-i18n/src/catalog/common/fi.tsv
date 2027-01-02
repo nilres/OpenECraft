@@ -262,8 +262,8 @@ Designation	Nimitys
 Device	Laite
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Laite (aurinkosähkögeneraattori), johon moduulit kuuluvat; sen osat laskevat ne silloin osaluetteloon
 Device box	Laitelaatikko
-Device by device	Laite laitteelta
 Device boxes	Laitelaatikot
+Device by device	Laite laitteelta
 Device connection point	Laitteen liitäntäpiste
 Device description	Laitekuvaus
 Device name only	Vain laitenimi
