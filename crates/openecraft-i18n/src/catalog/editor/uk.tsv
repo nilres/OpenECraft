@@ -3139,6 +3139,7 @@ Settings scheme (JSON)	Схема параметрів (JSON)
 Settings taken over: {}	Параметри перенесено: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Налаштування, потім розділ рядків для кожного кроку програми. Імена у фігурних дужках замінюються; великими літерами записується і текст.
 Settings…	Параметри…
+Several are called {}: give each a name of its own first	Кілька мають назву {}: спочатку дайте кожному власну назву
 Several pages marked in the page list become one macro	Кілька сторінок, позначених у списку сторінок, стають одним макросом
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Під вказівником кілька вікон: клацніть те, у яке потрібно перенести об'єкти, і перетягніть їх знову.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Під вказівником кілька вікон: клацніть те, у яке потрібно перенести сторінку, і перетягніть сторінку знову.
@@ -3403,7 +3404,6 @@ Symbols using it keep their placed properties	Символи, що її вико
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Символи, макроси, пристрої та нерозміщені функції: пошук, вибране, нещодавні
 Synchronize	Синхронізувати
 Synchronize function texts	Синхронізувати тексти функцій
-Synchronize project parts from database	Синхронізувати вироби проєкту з бази даних
 T-connections	T-з'єднання
 Tab	Табуляція
 Table import failed: {}	Помилка імпорту таблиці: {}
@@ -3485,6 +3485,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	Помічник використовує підключену вами ШІ-службу з вашим власним ключем. Ключі зберігаються у сховищі облікових даних системи (Windows, macOS) або лише протягом цього сеансу; ніколи в параметрах чи в проєкті.
 The assistant wants to change the project: {}	Помічник хоче змінити проєкт: {}
 The band of 500 mm around the task area, as far as it lies in the room	Смуга 500 mm навколо зони зорової задачі, наскільки вона лежить у приміщенні
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	Основа {} випливає із системи та розміру: виберіть виріб виробника або змініть їх у компонуванні шафи
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	Браузер більше не може зберегти проєкт, і спроби не повторюються: зміни є лише в пам'яті цієї сторінки. Не закривайте її та скористайтеся командою «Зберегти», яка завантажує проєкт як файл.
 The browser keeps no settings file: the environment keeps the program default.	Браузер не зберігає файл налаштувань: середовище зберігає типові значення програми.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Браузер не зберігає файл налаштувань: ім’я та нещодавні проєкти зберігають значення програми за замовчуванням; кількість кроків скасування береться з проєкту або зі значення програми за замовчуванням.
@@ -3815,6 +3816,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Ця сторінка
 This page contains schematic content which is not evaluated on non-schematic pages.	Ця сторінка містить вміст схеми, який не обробляється на сторінках, що не є схемами.
 This page in the simulated state (SVG)	Ця сторінка зі станом симуляції (SVG)
+This place is no longer in the project	Цього місця більше немає в проєкті
 This plugin is not started before you allow it. What it says about itself is not proven.	Цей плагін не запускається, доки ви не дозволите. Те, що він повідомляє про себе, не підтверджено.
 This project folder looks like a copy of {}. Give it a new project ID?	Ця папка проєкту схожа на копію {}. Призначити їй новий ID проєкту?
 This project has changed since the check	Цей проєкт змінився після перевірки
@@ -3915,7 +3917,6 @@ Update scheme	Схема оновлення
 Update {} changed macros	Оновити змінені макроси ({})
 Updates	Оновлення
 Updates are looked for at every start of this installation ({})	Оновлення перевіряються під час кожного запуску цієї інсталяції ({})
-Updates the project parts with the current database data	Оновлює вироби проєкту поточними даними бази даних
 Updating the 3D routing	Оновлення 3D-прокладання
 Upgrade	Перетворити
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Перетворити {} з формату файлу {} на {}? Збереження перезапише оригінал: резервна копія не створюється.

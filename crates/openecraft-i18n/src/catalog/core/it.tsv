@@ -669,6 +669,7 @@ EPLAN symbol library (.esl, .epj)	Libreria di simboli EPLAN (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	Anagrafica articoli ERP e distinta base (CSV)
 ETIM class	Classe ETIM
+Each one in the project counts once	Ognuno nel progetto conta una volta
 Earth electrode	Dispersore di terra
 Earth rod	Dispersore a picchetto
 East-west on a flat roof	Est-ovest su tetto piano
@@ -826,6 +827,9 @@ Fluid power and process	Fluidica e processo
 Fluid power settings	Impostazioni oleodinamica e pneumatica
 Flush-mounted in the floor	Sottotraccia nel pavimento
 Flush-mounted in the wall	Sottotraccia nella parete
+Follows from the length of the cable	Deriva dalla lunghezza del cavo
+Follows from the length of the rail, duct or busbar in the panel layout	Deriva dalla lunghezza della guida, della canalina o della sbarra nel layout del quadro
+Follows from the system, the size and the build of the enclosure	Deriva dal sistema, dalle dimensioni e dalla costruzione dell'armadio
 Foot switch NC	Interruttore a pedale NC
 Foot switch NO	Interruttore a pedale NA
 Foot switch NO (NFPA)	Interruttore a pedale NA (NFPA)

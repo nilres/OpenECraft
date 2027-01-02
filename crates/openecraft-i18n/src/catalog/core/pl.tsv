@@ -676,6 +676,7 @@ EPLAN symbol library (.esl, .epj)	Biblioteka symboli EPLAN (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	Kartoteka artykułów ERP i zestawienie materiałów (CSV)
 ETIM class	Klasa ETIM
+Each one in the project counts once	Każdy w projekcie liczy się raz
 Earth electrode	Uziom
 Earth rod	Uziom pionowy
 East-west on a flat roof	Wschód-zachód na dachu płaskim
@@ -833,6 +834,9 @@ Fluid power and process	Technika płynowa i procesowa
 Fluid power settings	Ustawienia napędów płynowych
 Flush-mounted in the floor	Podtynkowo w podłodze
 Flush-mounted in the wall	Podtynkowo w ścianie
+Follows from the length of the cable	Wynika z długości kabla
+Follows from the length of the rail, duct or busbar in the panel layout	Wynika z długości szyny, kanału lub szyny zbiorczej w zabudowie szafy
+Follows from the system, the size and the build of the enclosure	Wynika z systemu, rozmiaru i budowy obudowy
 Foot switch NC	Łącznik nożny, rozwierny
 Foot switch NO	Łącznik nożny, zwierny
 Foot switch NO (NFPA)	Łącznik nożny, zwierny (NFPA)

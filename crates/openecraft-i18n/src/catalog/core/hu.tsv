@@ -666,6 +666,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN szimbólumkönyvtár (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP-cikktörzs és anyagjegyzék (CSV)
 ETIM class	ETIM-osztály
+Each one in the project counts once	A projektben mindegyik egyszer számít
 Earth electrode	Földelő
 Earth rod	Rúdföldelő
 East-west on a flat roof	Kelet-nyugat lapostetőn
@@ -823,6 +824,9 @@ Fluid power and process	Fluidtechnika és folyamattechnika
 Fluid power settings	Fluidtechnikai beállítások
 Flush-mounted in the floor	Padlóba süllyesztett
 Flush-mounted in the wall	Falba süllyesztett
+Follows from the length of the cable	A kábel hosszából adódik
+Follows from the length of the rail, duct or busbar in the panel layout	A sín, a csatorna vagy a gyűjtősín hosszából adódik a szekrényelrendezésben
+Follows from the system, the size and the build of the enclosure	A szekrény rendszeréből, méretéből és felépítéséből adódik
 Foot switch NC	Lábkapcsoló, nyitóérintkező
 Foot switch NO	Lábkapcsoló, záróérintkező
 Foot switch NO (NFPA)	Lábkapcsoló, záróérintkező (NFPA)
