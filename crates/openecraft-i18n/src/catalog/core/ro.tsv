@@ -2494,8 +2494,8 @@ The project does not open: {}	Proiectul nu se deschide: {}
 The project file {} is missing	Fișierul de proiect {} lipsește
 The project folder holds a backup of {}: {}	Folderul proiectului conține o copie de rezervă din {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Folderul proiectului este prea mare pentru copia de rezervă zilnică (peste {} MB)
-The project has no linked files collected in it	Proiectul nu are fișiere legate colectate
 The project has no device of this tag	Proiectul nu are niciun aparat cu acest reper
+The project has no linked files collected in it	Proiectul nu are fișiere legate colectate
 The project has no panel layout	Proiectul nu are amplasare în tablou
 The project has no report blocks	Proiectul nu are blocuri de raport
 The project has several enclosures: name one	Proiectul are mai multe carcase: indicați una

@@ -2234,8 +2234,8 @@ Keep working on a local copy	Jatka työtä paikallisella kopiolla
 Keeps a copy of the folder beside it, writes every file again in the current layout, removes files of pages and records the project no longer has and checks the data. The project itself and the undo steps stay as they are.	Säilyttää kansion kopion sen rinnalla, kirjoittaa jokaisen tiedoston uudelleen nykyisessä rakenteessa, poistaa projektista poistuneiden sivujen ja tietueiden tiedostot sekä tarkistaa tiedot. Itse projekti ja kumoamisaskeleet pysyvät ennallaan.
 Keeps the files' values	Säilyttää tiedostojen arvot
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pitää sivun paikallaan: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
-Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Tallentaa asetukset tällä nimellä samannimisen profiilin asetusten tilalle; salasanaa ei koskaan tallenneta
 Keeps the rows that do not match the filter	Säilyttää rivit, jotka eivät vastaa suodatinta
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Tallentaa asetukset tällä nimellä samannimisen profiilin asetusten tilalle; salasanaa ei koskaan tallenneta
 Kept as	Säilytetty muodossa
 Kept changes	Säilytetyt muutokset
 Kept in the file and written back, but this version cannot show them	Säilytetään tiedostossa ja kirjoitetaan takaisin, mutta tämä versio ei voi näyttää niitä
