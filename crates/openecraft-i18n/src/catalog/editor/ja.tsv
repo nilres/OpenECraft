@@ -86,6 +86,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	1 つのプロジェクトファイルの代わりに、ページ、機器、部品ごとに小さなファイルを持つフォルダー。git などのバージョン管理用
 A format that gives true for the objects listed; empty: all of them	一覧に載せるオブジェクトに対して真となる書式。空: すべて
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	扉の後ろでヒンジを軸に開くフレーム: 3D ビューでキャビネット（または表示中の面）をクリックして取り付け、グリップをドラッグして移動します
+A function drawn in {} shows its cross references to {}	{}で描かれた機能は{}への相互参照を表示します
 A further view of the model beside the others, at the same scale	他のビューの横に同じ縮尺でモデルのビューをもう一つ追加
 A grid size the page keeps as its own; (your grid size): the page uses yours	ページが独自に保持するグリッドサイズ。（あなたのグリッドサイズ）：ページはあなたのグリッドサイズを使用します
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	各ページに大きく表示する文字（例: リビジョン準備中の「ドラフト」）。プレースホルダーを使えます。空 = なし。
@@ -876,6 +877,8 @@ Devices go back to the devices to place	デバイスは配置するデバイス�
 Devices in the box: {}	ボックス内のデバイス: {}
 Devices of a channel	チャンネルのデバイス
 Devices placed on the page get its structure; their tags are shown without it.	ページに配置されたデバイスはページの構造を引き継ぎます。タグは構造なしで表示されます。
+Devices placed: {}	配置した機器: {}
+Devices placed: {}, no room here for {}	配置した機器: {}、ここに {} 台分の場所がありません
 Devices to place	配置するデバイス
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	主機能がボックス内にあるデバイスは、ここで設定した識別子を取ります。空のアスペクトはページまたは外側のボックスから継承されます。
 Devices, connections and terminals: filter, fill, find and replace, CSV	デバイス、接続、端子: フィルター、入力、検索と置換、CSV
@@ -1034,6 +1037,7 @@ Eaves	軒
 Edge length of the routing grid: smaller is finer and slower	配線グリッドの辺の長さ: 小さいほど精細になり、処理は遅くなります
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	正面から見た扉のヒンジ側の端: 3D ビューはそこで扉を開き、扉の配線はそこを通ります
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	スイングフレームのヒンジがある端、正面から見て: 電線はそこでエンクロージャーへ渡ります
+Edit harness	ハーネスを編集
 Edit in table	表で編集
 Edit in table…	表で編集…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	編集モード：配置図で建物をその位置へドラッグして回転します。部屋をクリックしても開かなくなります
@@ -1186,6 +1190,7 @@ Fits {}	{} に適合
 Fitted	取付済み
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	縦横比を保って四角形に収めます（PNG、JPEG）
 Fixing {} added	固定具{}を追加しました
+Fixings	固定具
 Float	フロート
 Floor	底板
 Floor plan with {} walls	壁 {} 面の平面図
@@ -1316,6 +1321,7 @@ Handed off as job {}	ジョブ {} として引き渡しました
 Handle	基準点
 Handle: {} · {}: next handle	基準点: {} · {}: 次の基準点
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal やその他の PLC ツール用のハードウェア構成と PLC タグ
+Harness navigator	ハーネスナビゲータ
 Harness {} cannot be told from another one by its tag: rename it	ハーネス {} はタグでほかのハーネスと区別できません。名前を変更してください
 Harness {} has blanks around its tag: remove them	ハーネス {} のタグの前後に空白があります。削除してください
 Head (CPU / coupler)	ヘッド (CPU / カプラー)
@@ -1442,6 +1448,7 @@ In emergency operation	非常時
 In every section counting starts again after the section number (2.3.1).	各セクションでは、セクション番号の後から番号付けが再開されます (2.3.1)。
 In half of the hours	時間の半分で
 In one file with placeholders	プレースホルダー付きの 1 つのファイルに
+In parentheses	括弧付き
 In review	レビュー中
 In strip order; PE and other non-numeric terminals keep their designation	端子台の順序で番号付けします。PE などの数字以外の端子は名称を保持します
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	ブラウザーでは、Web ページからのリクエストを許可するサービスだけが動作します (Anthropic は許可、Ollama には OLLAMA_ORIGINS を設定)。
@@ -2092,6 +2099,7 @@ Only plain holes: a thread keeps its tap drill, a cutout its size	通常の穴�
 Only rows that pass all filters are shown	すべてのフィルターを満たす行のみが表示されます
 Only tags with a question mark (pasted to number later)	「?」の付いたタグのみ (後で番号を付けるために貼り付けたもの)
 Only the devices of a structure	構造のデバイスのみ
+Only the differing aspects of another page	他のページの異なるアスペクトのみ
 Only the selected devices ({})	選択したデバイスのみ ({})
 Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	すべてのハーネスとエンクロージャーのうち、前回の一覧以降に新しいか変更された電線のみ。保存すると出力済みとして記録されます
 Only when filled	入力時のみ
@@ -2204,6 +2212,7 @@ Own groups	独自のグループ
 Own picture	独自の画像
 Own place	独自の位置
 Own template	独自のテンプレート
+P&I diagram	P&I図
 PCT loops (pre-planning)	計装ループ (事前計画)
 PDF with comments	コメント付き PDF
 PDF {}	PDF {}
@@ -2244,6 +2253,7 @@ Pages of the panel layout and of buildings stay in their project	盤レイアウ
 Pages of the selected block	選択したブロックのページ
 Pages sorted by designation	識別子順に並べ替えたページ
 Pages, panel layout and plans	ページ、盤レイアウト、図面
+Pair cross-reference	ペア相互参照
 Pair objects by	オブジェクトの対応付け
 Paired objects: {}	対応付けたオブジェクト: {}
 Pairs in schematic order (1-2, 3-4 …)	回路図の順序でペア (1-2、3-4 …)
@@ -2326,6 +2336,7 @@ Place the georeferenced point everything is measured from	すべての測定の�
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	設備のジオリファレンス点を配置図に配置します。座標は建物ペインで入力し、すべての点はそこから測定されます
 Place the imported symbol	インポートしたシンボルを配置
 Place with the mouse	マウスで配置
+Place {} devices in a row	{} 台の機器を一列に配置
 Placed by hand	手動で配置
 Placed by hand; choosing a side places them anew.	手動で配置済み。側を選ぶと配置し直します。
 Placed here: {}	ここに配置: {}
@@ -2340,8 +2351,10 @@ Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {ro
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	プレースホルダー: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	配置スキーム
 Places	位置数
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	一覧のすべての機器を一度に、それぞれ前の機器の隣に配置します。一覧で Ctrl+クリックまたは Shift+クリックすると一部を選択します。
 Placing symbols	シンボルの配置
 Placing {}	{} を配置中
+Placing {} devices in a row	{} 台の機器を一列に配置中
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	単線結線図でデバイスを計画し、回路図を生成して両方を同期します
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	値を引き継いだデバイスに詳細化された計画デバイスと、他に何も含まないコンテナーとセグメント。デバイスは残りますが、計画した電力と電圧も削除されます。
 Plant layout	プラントレイアウト
@@ -2394,6 +2407,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	部品でカ�
 Power: {} W	電力: {} W
 Pre-planning (CSV, Excel)	事前計画 (CSV、Excel)
 Prefix	プレフィックス
+Prefix by the kind of the target page	対象ページの種類別の接頭辞
 Press a key…	キーを押してください…
 Pressure: {} bar	圧力: {} bar
 Preview	プレビュー
@@ -2449,6 +2463,7 @@ Property groups	プロパティグループ
 Property placement	プロパティの配置
 Property removed with {} values	プロパティを削除しました (値 {} 件)
 Protection {} added	保護{}を追加しました
+Protections	保護
 Publish	公開
 Punch of the size, else contour	サイズに合うパンチ、なければ輪郭
 Punching code	パンチングコード
@@ -2700,6 +2715,7 @@ Routing paths	配線経路
 Routing rule set for the wire {}	電線{}の配線ルールを設定しました
 Routing the cables and wires again… the routes shown are from before the last change	ケーブルと電線を再ルーティング中…表示中の経路は最後の変更前のものです
 Row	行
+Row before the column	列の前に行
 Row distance	列間隔
 Row drawing	行図形
 Row labels	行ラベル
@@ -3715,6 +3731,7 @@ Where the roof was clicked in the 3D view	3D ビューで屋根をクリック�
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	デバイスの構造の由来: シンボル周囲の構造と等しいアスペクトは継承され、構造ボックスへの出し入れに追従します。その他のアスペクトはデバイス固有のもので、変わりません。
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	電線の始点と終点: 部品データの接続ポイント、機能テンプレートから生成された接続ポイント、または一致する接続ポイントがない場合はデバイスの中心
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	列をページごとに最初から数えるか、プロジェクトまたは同じ構造のページにわたって続けるか
+Which representation types refer to each other	どの表現タイプが互いに参照するか
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	ツールが点を待っている間：mm で基点からの x y、前の点からの @dx dy または @長さ<角度、ページ上の !x y を入力；クリックと同じ働き
 Who created the project on the project server and when; not the drawing author below	プロジェクトサーバーでプロジェクトを作成したユーザーと日時。下の図面作成者ではありません
 Who deleted an object is shown once the changes are saved	オブジェクトを削除した人は、変更を保存すると表示されます
@@ -3778,6 +3795,7 @@ Without bus system	バスシステムなし
 Without it, a report with no rows has no page. A block without groups always has one.	これがないと、行のないレポートにはページがありません。グループなしのブロックには常に 1 ページあります。
 Without picture	画像がない場合
 Without power loss data: {}	損失電力データなし: {}
+Without the page on the same page	同じページではページなし
 Work area	作業領域
 Work area {}	作業領域 {}
 Work areas	作業領域
@@ -4024,7 +4042,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	試験用接続端子付き引下げ導線 {} 本、導体 {} m
 {} entries in {}	{1} 内のエントリ {0} 件
 {} errors	{} 件のエラー
-{} errors, {} warnings	エラー {} 件、警告 {} 件
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	プロジェクトデータ: エラー {} 件、警告 {} 件、注記 {} 件。エンジニアリングチェック: エラー {} 件、警告 {} 件
 {} example catalog parts refreshed	{} 個のサンプルカタログ部品を更新しました
 {} exported wires were deleted or changed	出力済みの電線 {} 本が削除または変更されました

@@ -127,6 +127,7 @@ Align top	Üste hizala
 All aspects (with product)	Tüm yönler (ürünle birlikte)
 All devices of page {} are in the schematic already	{} sayfasının tüm cihazları zaten şemada
 All symbols of the library instead of those the project uses	Projenin kullandıkları yerine kütüphanenin tüm sembolleri
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Bağlantılı dosyalar projede toplanmamış olsa da: dışarıda bırakılırlar (varsayılan: dışa aktarma reddedilir)
 American wire gauge	Amerikan tel ölçüsü (AWG)
 Ammeter	Ampermetre
 Ammeter, reactive current	Ampermetre, reaktif akım
@@ -621,6 +622,7 @@ Door leaf {} (front view)	Kapı kanadı {} (ön görünüm)
 Double socket outlet with PE	Topraklı çift priz
 Downstream	Alt kademe
 Downward shift of the connection point designations	Bağlantı noktası tanımlarının aşağı kaydırılması
+Downwards	Aşağıya
 Drag chain	Enerji zinciri
 Drawing number	Çizim numarası
 Drill	Matkap
@@ -1157,6 +1159,7 @@ Limit switch NO (NFPA)	Limit şalteri NA (NFPA)
 Line reactor	Şebeke reaktörü
 Linear motor 3-phase	Lineer motor 3 fazlı
 Lines of the type {} are drawn dashed.	{} türündeki çizgiler kesikli çizilir.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Projede toplanmamış bağlantılı dosyalar: {}. Önce bunları toplayın veya bunlar olmadan dışa aktarın (skip_missing)
 List of values	Değer listesi
 Lists of devices outside the pages bound to the device of their tag	Sayfaların dışındaki cihaz listeleri etiketlerinin cihazına bağlandı
 Literal braces	Süslü parantezler (değişmez)
@@ -1579,6 +1582,7 @@ PCT loop {}: devices not in the schematic yet: {}	PCT döngüsü {}: henüz şem
 PCT loops	PCT döngüleri
 PDF document	PDF belgesi
 PDF document (bookmarks, linked cross references)	PDF belgesi (yer işaretleri, bağlantılı çapraz referanslar)
+PDF document with its linked documents (ZIP)	Bağlantılı belgeleriyle PDF belgesi (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM belgeleri ve meta verileri (JSON)
 PE	PE
@@ -2410,6 +2414,7 @@ The drawing refers to the block {}, which it does not define	Çizim, tanımlamad
 The embedded copy of the reference drawing is damaged	Referans çiziminin gömülü kopyası hasarlı
 The embedded document {} is damaged	Gömülü belge {} hasarlı
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Ø{} istisnası bir matkap, zımbalama makinesinde yuvarlak bir zımba gerektirir: T{} böyle bir takım değil
+The export lacks the linked file {}: it is not collected in the project	Dışa aktarmada bağlantılı {} dosyası eksik: projede toplanmamış
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Dışa aktarma profili {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Bir gözlemcinin gözleri tabandan en az 300 mm yukarıda ve tavanın {} mm altındadır
 The file holds no symbols: export the symbol library itself in EPLAN	Dosyada sembol yok: EPLAN'da sembol kütüphanesinin kendisini dışa aktarın
@@ -2521,6 +2526,7 @@ The project folder is too large for the daily backup (more than {} MB)	Proje kla
 The project has no ID yet, by which its wires are recognised: save it first	Projenin tellerinin tanınacağı bir kimliği henüz yok: önce kaydedin
 The project has no copper bars	Projede bakır bara yok
 The project has no device of this tag	Projede bu etikete sahip cihaz yok
+The project has no linked files collected in it	Projede toplanmış bağlantılı dosya yok
 The project has no panel layout	Projede pano yerleşimi yok
 The project has no report blocks	Projede rapor bloğu yok
 The project has several copper bars: name one	Projede birden fazla bakır bara var: birini belirtin
@@ -2647,6 +2653,8 @@ Timer relay coil, on-delay	Zaman rölesi bobini, çekmede gecikmeli
 Title block {} comes from standard {}, further down the list than {}	Antet {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Title blocks and report forms	Antetler ve rapor formları
 To order	Sipariş edilecek
+To the left	Sola
+To the right	Sağa
 Tonne	Ton
 Tool number {} is used twice	{} takım numarası iki kez kullanılıyor
 Tool {} has no usable size	{} takımının kullanılabilir bir boyutu yok
@@ -2748,6 +2756,7 @@ Unknown zoom {}: keep, page or 10 to 1600 percent	Bilinmeyen yakınlaştırma {}
 Unused connection points	Kullanılmayan bağlantı noktaları
 Upper limit of the setting range	Ayar aralığının üst sınırı
 Upstream	Üst kademe
+Upwards	Yukarıya
 User defined	Kullanıcı tanımlı
 User symbols	Kullanıcı sembolleri
 Utilisation (%)	Kullanım oranı (%)

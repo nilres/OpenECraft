@@ -305,6 +305,17 @@ proyecto). *Nunca* omite también la imagen de contactos de una función princip
 referencia cruzada de un punto de interrupción. Comandos: `set_cross_references --first_only`,
 `set_properties`.
 
+Otras opciones escriben las referencias *Entre paréntesis* (`(/3.4)`), con la *Fila antes de la columna* (`/3.B.4`),
+*Sin la página en la misma página* (`.4`) o con *Solo los aspectos distintos de otra página*: en una página de
+`=A1+CAB1`, un destino en `=A1+CAB2` es entonces `+CAB2/3.4`. *Prefijo según el tipo de la página de destino* da a
+las referencias a vistas generales, informes o al diseño del armario una marca propia. Comandos:
+`set_cross_references --parentheses --row_first --omit_same_page --differing_aspects --prefixes`.
+
+*Qué tipos de representación se refieren entre sí* es una tabla de las formas de dibujar una función: una casilla
+vacía desactiva las referencias cruzadas de las funciones dibujadas como su fila (unifilar, por ejemplo) a las
+dibujadas como su columna (multifilar), solo en ese sentido. Comando:
+`set_cross_references --no_references single_line>multi_line`.
+
 Las bobinas y los relés térmicos dibujan su imagen de contactos debajo del símbolo, a la
 derecha de sus puntos de conexión, de modo que deja libres los conductores de todos los
 polos. *Imagen de contactos de bobinas y relés térmicos* la desactiva; *También para
@@ -884,7 +895,8 @@ identificador, dirección y designaciones. Comando:
 *Quitar de la página* (menú contextual de un símbolo) conserva una función de un dispositivo en la
 pestaña *No colocados*, en *Conservadas con sus datos*: identificador, texto de función, puntos de
 conexión, propiedades e id quedan, y un clic o un arrastre vuelve a colocar la misma función. Los
-bornes, los pines de conector y los puntos de PLC quedan con su regletero, conector o tarjeta. Las propiedades de una función conservada se editan una vez colocada. Eliminar
+bornes, los pines de conector y los puntos de PLC quedan con su regletero, conector o tarjeta. Con varios símbolos seleccionados, todas sus funciones dejan la página en un paso; lo que no se puede
+conservar queda en ella, aún seleccionado; al apuntar al mensaje se ve por qué. Las propiedades de una función conservada se editan una vez colocada. Eliminar
 un símbolo sigue eliminando su función. Comandos: `unplace_function`, `place_unplaced_function`,
 `create_unplaced_function`, `delete_unplaced_function`.
 

@@ -127,6 +127,7 @@ Align top	Alinhar acima
 All aspects (with product)	Todos os aspectos (com produto)
 All devices of page {} are in the schematic already	Todos os dispositivos da página {} já estão no esquema elétrico
 All symbols of the library instead of those the project uses	Todos os símbolos da biblioteca em vez dos que o projeto usa
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Também quando arquivos vinculados não estão coletados no projeto: eles são omitidos (padrão: a exportação é recusada)
 American wire gauge	Bitola americana de fios (AWG)
 Ammeter	Amperímetro
 Ammeter, reactive current	Amperímetro, corrente reativa
@@ -618,6 +619,7 @@ Door leaf {} (front view)	Folha da porta {} (vista frontal)
 Double socket outlet with PE	Tomada dupla com PE
 Downstream	A jusante
 Downward shift of the connection point designations	Deslocamento das designações dos pontos de conexão para baixo
+Downwards	Para baixo
 Drag chain	Esteira porta-cabos
 Drawing number	Número do desenho
 Drill	Broca
@@ -1155,6 +1157,7 @@ Limit switch NO (NFPA)	Chave fim de curso NA (NFPA)
 Line reactor	Reator de linha
 Linear motor 3-phase	Motor linear trifásico
 Lines of the type {} are drawn dashed.	Linhas do tipo {} são desenhadas tracejadas.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Arquivos vinculados que não estão coletados no projeto: {}. Colete-os primeiro ou exporte sem eles (skip_missing)
 List of values	Lista de valores
 Lists of devices outside the pages bound to the device of their tag	Listas de dispositivos fora das páginas vinculadas ao dispositivo de sua identificação
 Literal braces	Chaves literais
@@ -1576,6 +1579,7 @@ PCT loop {}: devices not in the schematic yet: {}	Malha de instrumentação {}: 
 PCT loops	Malhas de instrumentação
 PDF document	Documento PDF
 PDF document (bookmarks, linked cross references)	Documento PDF (marcadores, referências cruzadas vinculadas)
+PDF document with its linked documents (ZIP)	Documento PDF com seus documentos vinculados (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	Documentos e metadados do PDM (JSON)
 PE	PE
@@ -1661,7 +1665,6 @@ Part description	Descrição da peça
 Part differs	Peça diferente
 Part note	Observação da peça
 Part numbers	Números de peça
-Part numbers that differ only in case	Números de peça que diferem apenas em maiúsculas e minúsculas
 Part {} contains itself: {}	A peça {} contém a si mesma: {}
 Part {} has no position number in the bill of materials	A peça {} não tem número de posição na lista de materiais
 Part {} is {} in the PLM system (used by {})	A peça {} está {} no sistema PLM (usada por {})
@@ -2408,6 +2411,7 @@ The drawing refers to the block {}, which it does not define	O desenho se refere
 The embedded copy of the reference drawing is damaged	A cópia incorporada do desenho de referência está danificada
 The embedded document {} is damaged	O documento incorporado {} está danificado
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	A exceção para Ø{} precisa de uma broca, em uma puncionadeira de um punção redondo: T{} não é
+The export lacks the linked file {}: it is not collected in the project	Falta na exportação o arquivo vinculado {}: ele não está coletado no projeto
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O perfil de exportação {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Os olhos de um observador ficam pelo menos 300 mm acima do piso e abaixo do teto, a {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	O arquivo não contém símbolos: exporte no EPLAN a própria biblioteca de símbolos
@@ -2518,6 +2522,7 @@ The project folder is too large for the daily backup (more than {} MB)	A pasta d
 The project has no ID yet, by which its wires are recognised: save it first	O projeto ainda não tem um ID pelo qual seus fios são reconhecidos: salve-o primeiro
 The project has no copper bars	O projeto não tem barras de cobre
 The project has no device of this tag	O projeto não tem nenhum dispositivo com esta identificação
+The project has no linked files collected in it	O projeto não tem arquivos vinculados coletados
 The project has no panel layout	O projeto não tem layout do painel
 The project has no report blocks	O projeto não tem blocos de relatório
 The project has several copper bars: name one	O projeto tem várias barras de cobre: indique uma
@@ -2642,6 +2647,8 @@ Timer relay coil, on-delay	Bobina de relé temporizador, retardo na energizaçã
 Title block {} comes from standard {}, further down the list than {}	O selo {} vem da norma {}, mais abaixo na lista que {}
 Title blocks and report forms	Selos e formulários de relatório
 To order	A pedir
+To the left	Para a esquerda
+To the right	Para a direita
 Tonne	Tonelada
 Tool number {} is used twice	O número de ferramenta {} é usado duas vezes
 Tool {} has no usable size	A ferramenta {} não tem um tamanho utilizável
@@ -2743,6 +2750,7 @@ Unknown zoom {}: keep, page or 10 to 1600 percent	Zoom desconhecido {}: keep, pa
 Unused connection points	Pontos de conexão não utilizados
 Upper limit of the setting range	Limite superior da faixa de ajuste
 Upstream	A montante
+Upwards	Para cima
 User defined	Definido pelo usuário
 User symbols	Símbolos do usuário
 Utilisation (%)	Utilização (%)

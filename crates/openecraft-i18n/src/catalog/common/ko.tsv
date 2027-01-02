@@ -662,6 +662,7 @@ Part data is maintained in the parts management	부품 데이터는 부품 관�
 Part number	부품 번호
 Part number already exists	부품 번호가 이미 있습니다
 Part number of the luminaire	조명기구의 부품 번호
+Part numbers that differ only in case	대소문자만 다른 부품 번호
 Part picture	부품 이미지
 Part {}	부품 {}
 Partition	격벽
@@ -1125,6 +1126,7 @@ yes	예
 {} cannot be operated by hand	{}은(는) 수동으로 조작할 수 없습니다
 {} circuits	회로 {}개
 {} does not stand on the floor: choose a part marked for floor mounting	{}은(는) 바닥 설치형이 아닙니다: 바닥 설치로 표시된 부품을 선택하십시오
+{} errors, {} warnings	오류 {}개, 경고 {}개
 {} exists already	{}이(가) 이미 있습니다
 {} exists already: pass overwrite to replace it	{}이(가) 이미 있습니다. 바꾸려면 overwrite를 지정하세요
 {} is not a PNG or JPEG image	{}은(는) PNG 또는 JPEG 이미지가 아닙니다

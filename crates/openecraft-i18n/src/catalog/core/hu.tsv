@@ -127,6 +127,7 @@ Align top	Igazítás felülre
 All aspects (with product)	Minden aspektus (termékkel)
 All devices of page {} are in the schematic already	A(z) {} oldal összes készüléke már szerepel a kapcsolási rajzon
 All symbols of the library instead of those the project uses	A könyvtár összes szimbóluma a projekt által használtak helyett
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Akkor is, ha a hivatkozott fájlok nincsenek összegyűjtve a projektben: ezek kimaradnak (alapértelmezés: az exportálás elutasítva)
 American wire gauge	Amerikai huzalméret (AWG)
 Ammeter	Árammérő
 Ammeter, reactive current	Árammérő, meddő áram
@@ -616,6 +617,7 @@ Door leaf {} (front view)	Ajtószárny {} (elölnézet)
 Double socket outlet with PE	Kettős dugaszolóaljzat védőérintkezővel
 Downstream	Utána kapcsolt
 Downward shift of the connection point designations	A csatlakozásmegnevezések eltolása lefelé
+Downwards	Lefelé
 Drag chain	Energialánc
 Drawing number	Rajzszám
 Drill	Fúró
@@ -1152,6 +1154,7 @@ Limit switch NO (NFPA)	Végálláskapcsoló, záróérintkező (NFPA)
 Line reactor	Hálózati fojtó
 Linear motor 3-phase	Lineáris motor, háromfázisú
 Lines of the type {} are drawn dashed.	A(z) {} típusú vonalak szaggatottan jelennek meg.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	A projektben nem összegyűjtött hivatkozott fájlok: {}. Előbb gyűjtse össze őket, vagy exportáljon nélkülük (skip_missing)
 List of values	Értékek listája
 Lists of devices outside the pages bound to the device of their tag	Az oldalakon kívüli készüléklisták az azonosítójuk készülékéhez kötve
 Literal braces	Kapcsos zárójelek (szó szerint)
@@ -1572,6 +1575,7 @@ PCT loop {}: devices not in the schematic yet: {}	{} PCT-kör: még nem a kapcso
 PCT loops	PCT-körök
 PDF document	PDF-dokumentum
 PDF document (bookmarks, linked cross references)	PDF-dokumentum (könyvjelzők, csatolt kereszthivatkozások)
+PDF document with its linked documents (ZIP)	PDF-dokumentum a hivatkozott dokumentumokkal (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM-dokumentumok és metaadatok (JSON)
 PE	PE
@@ -2400,6 +2404,7 @@ The drawing refers to the block {}, which it does not define	A rajz a(z) {} blok
 The embedded copy of the reference drawing is damaged	A referenciarajz beágyazott másolata sérült
 The embedded document {} is damaged	A(z) {} beágyazott dokumentum sérült
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	A(z) Ø{} kivételéhez fúró kell, lyukasztógépen kerek lyukasztó: a T{} nem az
+The export lacks the linked file {}: it is not collected in the project	Az exportból hiányzik a hivatkozott {} fájl: nincs összegyűjtve a projektben
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} exportálási profil a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	A megfigyelő szeme legalább 300 mm-rel van a padló felett és a mennyezet alatt {} mm-nél
 The file holds no symbols: export the symbol library itself in EPLAN	A fájl nem tartalmaz szimbólumot: magát a szimbólumkönyvtárat exportáld az EPLAN-ban
@@ -2510,6 +2515,7 @@ The project folder is too large for the daily backup (more than {} MB)	A projekt
 The project has no ID yet, by which its wires are recognised: save it first	A projektnek még nincs azonosítója, amely alapján a vezetékei felismerhetők: először mentse
 The project has no copper bars	A projektben nincsenek rézsínek
 The project has no device of this tag	A projektben nincs ilyen jelölésű eszköz
+The project has no linked files collected in it	A projektben nincsenek összegyűjtött hivatkozott fájlok
 The project has no panel layout	A projektnek nincs szekrényelrendezése
 The project has no report blocks	A projektnek nincsenek kimutatásblokkjai
 The project has several copper bars: name one	A projektben több rézsín van: nevezzen meg egyet
@@ -2634,6 +2640,8 @@ Timer relay coil, on-delay	Időrelé tekercse, meghúzáskésleltetett
 Title block {} comes from standard {}, further down the list than {}	A(z) {} szövegmező a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Title blocks and report forms	Szövegmezők és kimutatás-űrlapok
 To order	Rendelendő
+To the left	Balra
+To the right	Jobbra
 Tonne	Tonna
 Tool number {} is used twice	A(z) {} szerszámszám kétszer szerepel
 Tool {} has no usable size	A(z) {} szerszámnak nincs használható mérete
@@ -2735,6 +2743,7 @@ Unknown zoom {}: keep, page or 10 to 1600 percent	Ismeretlen nagyítás {}: keep
 Unused connection points	Nem használt csatlakozási pontok
 Upper limit of the setting range	A beállítási tartomány felső határa
 Upstream	Előtte kapcsolt
+Upwards	Felfelé
 User defined	Felhasználó által definiált
 User symbols	Felhasználói szimbólumok
 Utilisation (%)	Kihasználtság (%)

@@ -128,6 +128,7 @@ Align top	Justera överkant
 All aspects (with product)	Alla aspekter (med produkt)
 All devices of page {} are in the schematic already	Alla apparater på sidan {} finns redan i kretsschemat
 All symbols of the library instead of those the project uses	Alla symboler i biblioteket i stället för dem som projektet använder
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Även när länkade filer inte är insamlade i projektet: de utelämnas (standard: exporten nekas)
 American wire gauge	Amerikanskt trådmått (AWG)
 Ammeter	Amperemeter
 Ammeter, reactive current	Amperemeter, reaktiv ström
@@ -619,6 +620,7 @@ Door leaf {} (front view)	Dörrblad {} (frontvy)
 Double socket outlet with PE	Dubbelt vägguttag med skyddsjord
 Downstream	Efter
 Downward shift of the connection point designations	Förskjutning av anslutningspunktsbeteckningarna nedåt
+Downwards	Nedåt
 Drag chain	Släpkedja
 Drawing number	Ritningsnummer
 Drill	Borr
@@ -1156,6 +1158,7 @@ Limit switch NO (NFPA)	Gränslägesbrytare slutande (NFPA)
 Line reactor	Nätreaktor
 Linear motor 3-phase	Linjärmotor 3-fas
 Lines of the type {} are drawn dashed.	Linjer av typen {} ritas streckade.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Länkade filer som inte är insamlade i projektet: {}. Samla in dem först eller exportera utan dem (skip_missing)
 List of values	Lista med värden
 Lists of devices outside the pages bound to the device of their tag	Listor över apparater utanför sidorna bundna till apparaten för sin beteckning
 Literal braces	Klammerparenteser (bokstavliga)
@@ -1365,6 +1368,7 @@ NO contact, on-delay TLR (JIS)	Slutande kontakt, tillslagsfördröjd TLR (JIS)
 NO contact, timed closing (NFPA)	Slutande kontakt, tidsfördröjd slutning (NFPA)
 Nailboard {}	Spikbräde {}
 Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Namn på varje fil med ritningshuvudenas platshållare, / mellan mappar, t.ex. {page.function}/{page.name} {page.description}; {prop:…} för valfri egenskap hos sidan eller projektet (standard: sidans fullständiga namn)
+Name of the user-defined data type	Namn på den användardefinierade datatypen
 Name written as creator and editor	Namn som skrivs som skapare och redigerare
 Names building level {}, which the files do not have	Nämner våningen {}, som filerna inte har
 Names enclosure {}, which the files do not have	Nämner kapslingen {}, som filerna inte har
@@ -1576,6 +1580,7 @@ PCT loop {}: devices not in the schematic yet: {}	Instrumentslinga {}: apparater
 PCT loops	Instrumentslingor
 PDF document	PDF-dokument
 PDF document (bookmarks, linked cross references)	PDF-dokument (bokmärken, länkade korsreferenser)
+PDF document with its linked documents (ZIP)	PDF-dokument med sina länkade dokument (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM-dokument och metadata (JSON)
 PE	PE
@@ -1661,7 +1666,6 @@ Part description	Artikelbeskrivning
 Part differs	Artikeln skiljer sig
 Part note	Artikelanmärkning
 Part numbers	Artikelnummer
-Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part {} contains itself: {}	Artikeln {} innehåller sig själv: {}
 Part {} has no position number in the bill of materials	Artikel {} har inget positionsnummer i stycklistan
 Part {} is {} in the PLM system (used by {})	Artikel {} är {} i PLM-systemet (används av {})
@@ -2406,6 +2410,7 @@ The drawing refers to the block {}, which it does not define	Ritningen hänvisar
 The embedded copy of the reference drawing is damaged	Referensritningens inbäddade kopia är skadad
 The embedded document {} is damaged	Det inbäddade dokumentet {} är skadat
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Undantaget för Ø{} behöver ett borr, i en stansmaskin en rund stans: T{} är inget sådant
+The export lacks the linked file {}: it is not collected in the project	Exporten saknar den länkade filen {}: den är inte insamlad i projektet
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Exportprofilen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	En observatörs ögon är minst 300 mm över golvet och under taket på {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	Filen innehåller inga symboler: exportera själva symbolbiblioteket i EPLAN
@@ -2516,6 +2521,7 @@ The project folder is too large for the daily backup (more than {} MB)	Projektma
 The project has no ID yet, by which its wires are recognised: save it first	Projektet har ännu inget ID som dess ledningar känns igen på: spara det först
 The project has no copper bars	Projektet har inga kopparskenor
 The project has no device of this tag	Projektet har ingen apparat med denna beteckning
+The project has no linked files collected in it	Projektet har inga insamlade länkade filer
 The project has no panel layout	Projektet har ingen skåplayout
 The project has no report blocks	Projektet har inga rapportblock
 The project has several copper bars: name one	Projektet har flera kopparskenor: ange en
@@ -2640,6 +2646,8 @@ Timer relay coil, on-delay	Tidreläspole, tillslagsfördröjd
 Title block {} comes from standard {}, further down the list than {}	Namnrutan {} kommer från standarden {}, längre ner i listan än {}
 Title blocks and report forms	Namnrutor och rapportformulär
 To order	Att beställa
+To the left	Åt vänster
+To the right	Åt höger
 Tonne	Ton
 Tool number {} is used twice	Verktygsnummer {} används två gånger
 Tool {} has no usable size	Verktyg {} har ingen användbar storlek
@@ -2741,8 +2749,10 @@ Unknown zoom {}: keep, page or 10 to 1600 percent	Okänd zoom {}: keep, page ell
 Unused connection points	Oanvända anslutningspunkter
 Upper limit of the setting range	Inställningsområdets övre gräns
 Upstream	Före
+Upwards	Uppåt
 User defined	Användardefinierad
 User symbols	Användarsymboler
+User-defined data type	Användardefinierad datatyp
 Utilisation (%)	Utnyttjande (%)
 Utilization category	Brukskategori
 Vacuum	Vakuum

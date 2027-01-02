@@ -128,6 +128,7 @@ Align top	Boven uitlijnen
 All aspects (with product)	Alle aspecten (met product)
 All devices of page {} are in the schematic already	Alle apparaten van pagina {} staan al in het schema
 All symbols of the library instead of those the project uses	Alle symbolen van de bibliotheek in plaats van de symbolen die het project gebruikt
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Ook als gekoppelde bestanden niet in het project zijn verzameld: ze worden weggelaten (standaard: de export wordt geweigerd)
 American wire gauge	Amerikaanse draadmaat (AWG)
 Ammeter	Ampèremeter
 Ammeter, reactive current	Stroommeter, blindstroom
@@ -619,6 +620,7 @@ Door leaf {} (front view)	Deurvleugel {} (vooraanzicht)
 Double socket outlet with PE	Dubbele wandcontactdoos met randaarde
 Downstream	Nageschakeld
 Downward shift of the connection point designations	Verschuiving van de aansluitbenamingen naar beneden
+Downwards	Naar beneden
 Drag chain	Sleepketting
 Drawing number	Tekeningnummer
 Drill	Boor
@@ -1156,6 +1158,7 @@ Limit switch NO (NFPA)	Eindschakelaar maakcontact (NFPA)
 Line reactor	Netsmoorspoel
 Linear motor 3-phase	Lineaire motor 3-fasig
 Lines of the type {} are drawn dashed.	Lijnen van het type {} worden gestreept getekend.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Gekoppelde bestanden die niet in het project zijn verzameld: {}. Verzamel ze eerst of exporteer zonder ze (skip_missing)
 List of values	Lijst met waarden
 Lists of devices outside the pages bound to the device of their tag	Lijsten met apparaten buiten de pagina's gekoppeld aan het apparaat van hun code
 Literal braces	Accolades (letterlijk)
@@ -1364,6 +1367,7 @@ NO contact, on-delay TLR (JIS)	Maakcontact, opkomvertraagd TLR (JIS)
 NO contact, timed closing (NFPA)	Maakcontact, vertraagd sluitend (NFPA)
 Nailboard {}	Spijkerbord {}
 Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Naam van elk bestand met de plaatshouders van titelblokken, / tussen mappen, bijv. {page.function}/{page.name} {page.description}; {prop:…} voor elke eigenschap van de pagina of het project (standaard: de volledige paginanaam)
+Name of the user-defined data type	Naam van het door de gebruiker gedefinieerde gegevenstype
 Name written as creator and editor	Naam die als maker en bewerker wordt geschreven
 Names building level {}, which the files do not have	Noemt verdieping {}, die de bestanden niet hebben
 Names enclosure {}, which the files do not have	Noemt behuizing {}, die de bestanden niet hebben
@@ -1578,6 +1582,7 @@ PCT loop {}: devices not in the schematic yet: {}	PCT-lus {}: apparaten nog niet
 PCT loops	PCT-lussen
 PDF document	PDF-document
 PDF document (bookmarks, linked cross references)	PDF-document (bladwijzers, gekoppelde kruisverwijzingen)
+PDF document with its linked documents (ZIP)	PDF-document met de gekoppelde documenten (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM-documenten en metagegevens (JSON)
 PE	PE
@@ -1663,7 +1668,6 @@ Part description	Artikelbeschrijving
 Part differs	Artikel wijkt af
 Part note	Artikelopmerking
 Part numbers	Artikelnummers
-Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
 Part {} contains itself: {}	Artikel {} bevat zichzelf: {}
 Part {} has no position number in the bill of materials	Artikel {} heeft geen positienummer in de stuklijst
 Part {} is {} in the PLM system (used by {})	Artikel {} is {} in het PLM-systeem (gebruikt door {})
@@ -2411,6 +2415,7 @@ The drawing refers to the block {}, which it does not define	De tekening verwijs
 The embedded copy of the reference drawing is damaged	De ingesloten kopie van de referentietekening is beschadigd
 The embedded document {} is damaged	Het ingesloten document {} is beschadigd
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	De uitzondering voor Ø{} heeft een boor nodig, op een ponsmachine een ronde stempel: T{} is dat niet
+The export lacks the linked file {}: it is not collected in the project	In de export ontbreekt het gekoppelde bestand {}: het is niet in het project verzameld
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het exportprofiel {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	De ogen van een waarnemer zijn minstens 300 mm boven de vloer en onder het plafond op {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	Het bestand bevat geen symbolen: exporteer in EPLAN de symboolbibliotheek zelf
@@ -2521,6 +2526,7 @@ The project folder is too large for the daily backup (more than {} MB)	De projec
 The project has no ID yet, by which its wires are recognised: save it first	Het project heeft nog geen ID waaraan zijn draden worden herkend: sla het eerst op
 The project has no copper bars	Het project heeft geen koperrails
 The project has no device of this tag	Het project heeft geen apparaat met deze code
+The project has no linked files collected in it	In het project zijn geen gekoppelde bestanden verzameld
 The project has no panel layout	Het project heeft geen kastlay-out
 The project has no report blocks	Het project heeft geen rapportblokken
 The project has several copper bars: name one	Het project heeft meerdere koperrails: noem er een
@@ -2645,6 +2651,8 @@ Timer relay coil, on-delay	Spoel tijdrelais, opkomvertraagd
 Title block {} comes from standard {}, further down the list than {}	Titelblok {} komt uit norm {}, verder omlaag in de lijst dan {}
 Title blocks and report forms	Titelblokken en rapportformulieren
 To order	Te bestellen
+To the left	Naar links
+To the right	Naar rechts
 Tonne	Ton
 Tool number {} is used twice	Gereedschapsnummer {} is twee keer gebruikt
 Tool {} has no usable size	Gereedschap {} heeft geen bruikbare maat
@@ -2746,8 +2754,10 @@ Unknown zoom {}: keep, page or 10 to 1600 percent	Onbekende zoom {}: keep, page 
 Unused connection points	Ongebruikte aansluitpunten
 Upper limit of the setting range	Bovengrens van het instelbereik
 Upstream	Voorgeschakeld
+Upwards	Naar boven
 User defined	Door de gebruiker gedefinieerd
 User symbols	Gebruikerssymbolen
+User-defined data type	Door de gebruiker gedefinieerd gegevenstype
 Utilisation (%)	Benutting (%)
 Utilization category	Gebruikscategorie
 Vacuum	Vacuüm

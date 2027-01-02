@@ -671,6 +671,7 @@ Part data is maintained in the parts management	Дані виробів веду
 Part number	Номер виробу
 Part number already exists	Номер виробу вже існує
 Part number of the luminaire	Номер виробу світильника
+Part numbers that differ only in case	Номери виробів, що відрізняються лише регістром
 Part picture	Зображення виробу
 Part {}	Виріб {}
 Partition	Розділювальна пластина
@@ -1145,6 +1146,7 @@ yes	так
 {} changes of the operation journal were not in the files yet: they were replayed	Зміни журналу операцій, яких ще не було у файлах, застосовано повторно: {}
 {} circuits	Кіл: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не встановлюється на підлогу: виберіть виріб із позначкою монтажу на підлогу
+{} errors, {} warnings	Помилок: {}, попереджень: {}
 {} exists already	{} вже існує
 {} exists already: pass overwrite to replace it	{} вже існує: вкажіть overwrite, щоб замінити
 {} is missing at this revision	{} відсутній у цій ревізії

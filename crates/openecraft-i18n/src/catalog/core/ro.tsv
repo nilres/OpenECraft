@@ -127,6 +127,7 @@ Align top	Aliniere sus
 All aspects (with product)	Toate aspectele (cu produs)
 All devices of page {} are in the schematic already	Toate dispozitivele paginii {} sunt deja în schemă
 All symbols of the library instead of those the project uses	Toate simbolurile bibliotecii în locul celor folosite de proiect
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Și când fișierele legate nu sunt colectate în proiect: sunt omise (implicit: exportul este refuzat)
 American wire gauge	Calibrul american al firelor (AWG)
 Ammeter	Ampermetru
 Ammeter, reactive current	Ampermetru, curent reactiv
@@ -617,6 +618,7 @@ Door leaf {} (front view)	Canatul {} (vedere frontală)
 Double socket outlet with PE	Priză dublă cu PE
 Downstream	Aval
 Downward shift of the connection point designations	Deplasarea denumirilor punctelor de conexiune în jos
+Downwards	În jos
 Drag chain	Lanț portcablu
 Drawing number	Număr desen
 Drill	Burghiu
@@ -1153,6 +1155,7 @@ Limit switch NO (NFPA)	Limitator de cursă ND (NFPA)
 Line reactor	Bobină de rețea
 Linear motor 3-phase	Motor liniar trifazat
 Lines of the type {} are drawn dashed.	Liniile de tipul {} sunt desenate întrerupt.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Fișiere legate care nu sunt colectate în proiect: {}. Colectați-le mai întâi sau exportați fără ele (skip_missing)
 List of values	Listă de valori
 Lists of devices outside the pages bound to the device of their tag	Liste de dispozitive din afara paginilor legate de dispozitivul identificatorului lor
 Literal braces	Acolade literale
@@ -1573,6 +1576,7 @@ PCT loop {}: devices not in the schematic yet: {}	Bucla AMC {}: dispozitive care
 PCT loops	Bucle AMC
 PDF document	Document PDF
 PDF document (bookmarks, linked cross references)	Document PDF (marcaje, referințe încrucișate legate)
+PDF document with its linked documents (ZIP)	Document PDF cu documentele sale legate (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	Documente și metadate PDM (JSON)
 PE	PE
@@ -1658,7 +1662,6 @@ Part description	Descriere articol
 Part differs	Articol diferit
 Part note	Notă articol
 Part numbers	Numere de articol
-Part numbers that differ only in case	Numere de articol care diferă doar prin majuscule/minuscule
 Part {} contains itself: {}	Articolul {} se conține pe el însuși: {}
 Part {} has no position number in the bill of materials	Articolul {} nu are număr de poziție în lista de materiale
 Part {} is {} in the PLM system (used by {})	Articolul {} este {} în sistemul PLM (folosit de {})
@@ -2402,6 +2405,7 @@ The drawing refers to the block {}, which it does not define	Desenul face referi
 The embedded copy of the reference drawing is damaged	Copia încorporată a desenului de referință este deteriorată
 The embedded document {} is damaged	Documentul încorporat {} este deteriorat
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Excepția pentru Ø{} are nevoie de un burghiu, pe o mașină de poansonat de un poanson rotund: T{} nu este
+The export lacks the linked file {}: it is not collected in the project	Din export lipsește fișierul legat {}: nu este colectat în proiect
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Profilul de export {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Ochii unui observator se află la cel puțin 300 mm deasupra podelei și sub tavan, la {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	Fișierul nu conține simboluri: exportați în EPLAN chiar biblioteca de simboluri
@@ -2512,6 +2516,7 @@ The project folder is too large for the daily backup (more than {} MB)	Folderul 
 The project has no ID yet, by which its wires are recognised: save it first	Proiectul nu are încă un ID după care i se recunosc conductoarele: salvați-l mai întâi
 The project has no copper bars	Proiectul nu are bare de cupru
 The project has no device of this tag	Proiectul nu are niciun aparat cu acest reper
+The project has no linked files collected in it	Proiectul nu are fișiere legate colectate
 The project has no panel layout	Proiectul nu are amplasare în tablou
 The project has no report blocks	Proiectul nu are blocuri de raport
 The project has several copper bars: name one	Proiectul are mai multe bare de cupru: indicați una
@@ -2636,6 +2641,8 @@ Timer relay coil, on-delay	Bobină releu de timp, temporizare la anclanșare
 Title block {} comes from standard {}, further down the list than {}	Cartușul {} provine din standardul {}, mai jos în listă decât {}
 Title blocks and report forms	Cartușe și formulare de raport
 To order	De comandat
+To the left	Spre stânga
+To the right	Spre dreapta
 Tonne	Tonă
 Tool number {} is used twice	Numărul de sculă {} este folosit de două ori
 Tool {} has no usable size	Scula {} nu are o dimensiune utilizabilă
@@ -2737,6 +2744,7 @@ Unknown zoom {}: keep, page or 10 to 1600 percent	Zoom necunoscut {}: keep, page
 Unused connection points	Puncte de conexiune neutilizate
 Upper limit of the setting range	Limita superioară a domeniului de reglaj
 Upstream	Amonte
+Upwards	În sus
 User defined	Definit de utilizator
 User symbols	Simboluri ale utilizatorului
 Utilisation (%)	Grad de utilizare (%)

@@ -7,7 +7,7 @@ use openecraft_core::panel::fastening::FasteningExt;
 use openecraft_core::panel::placement::{AnchorExt, End};
 use openecraft_core::panel::macros::PanelMacroExt;
 use crate::builtin::common::{enclosure_index, int_in, num_in, NO_MAX};
-use crate::params::{optional, param, Args, Kind, Param};
+use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::geom::{p, P, R};
@@ -129,6 +129,20 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("y",Kind::Num,tr_const!("Top edge on the face in mm")),
         ],
         run:place_cabinet_device,
+    },
+    CtxSpec {
+        name: "place_devices_in_row",
+        help: tr_const!("Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("tags", Kind::List, tr_const!("Device tags")),
+            optional("face", Kind::Str, FACE),
+            optional("x", Kind::Num, tr_const!("Left edge on the face in mm")),
+            optional("y", Kind::Num, tr_const!("Top edge on the face in mm")),
+            optional_values("direction", tr_const!("The way the row goes: right (default), left, top or bottom"), &["right", "left", "top", "bottom"]),
+            optional("gap", Kind::Num, tr_const!("Free space between two devices in mm (0 by default)")),
+        ],
+        run: place_devices_in_row,
     },
     CtxSpec {
         name: "set_auto_glands",
@@ -1493,39 +1507,57 @@ fn with_macro_items(mut item: Value, ids: &[u64]) -> Value {
     item
 }
 
+/// Refuses a tag no device of the project has.
+fn known_device(prj: &Project, tag: &str) -> Result<(), String> {
+    let known = !tag.is_empty() && (prj.devices.contains_key(tag) || prj.pages.iter().any(|pg| pg.symbols.iter().any(|s| s.tag == tag)));
+    if known { Ok(()) } else { Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown device or part: {}", tag))) }
+}
+
+fn place_devices_in_row(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use panel::row::{row, RowOptions};
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let e = &prj.layout.enclosures[ei];
+        if e.is_room() {
+            return Err(tr_fmt!("{} is a room: use mount_on_wall", e.name));
+        }
+        let face = face_arg(e, a, "face")?.unwrap_or_default();
+        if !e.faces().contains(&face) {
+            return Err(tr("Open assemblies support only the mounting face").into());
+        }
+        let mut tags: Vec<String> = Vec::new();
+        for tag in a.value("tags").and_then(Value::as_array).into_iter().flatten() {
+            let tag = tag.as_str().unwrap_or_default().trim();
+            known_device(prj, tag)?;
+            if !tags.iter().any(|t| t == tag) {
+                tags.push(tag.to_string());
+            }
+        }
+        let to = End::ALL.into_iter().find(|end| a.str("direction") == Some(end.key())).unwrap_or(End::Right);
+        let gap = num_in(a, "gap", 0.0, 1000.0)?.unwrap_or(0.0);
+        let placed = row(prj, ei, &tags, p(a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0)), face, RowOptions { to, gap });
+        let (ids, around) = openecraft_core::part_macros::place_devices(prj, ei, placed.items);
+        let e = &prj.layout.enclosures[ei];
+        let items: Vec<Value> = ids.iter().filter_map(|id| e.item(*id)).map(|it| item_json(prj, it)).collect();
+        Ok(with_macro_items(json!({ "items": items, "left": placed.left }), &around))
+    })
+}
+
 fn place_cabinet_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let ei=enclosure_index(prj,a.req("enclosure"))?;
         if prj.layout.enclosures[ei].is_room() {return Err(tr_fmt!("{} is a room: use mount_on_wall",prj.layout.enclosures[ei].name));}
         let tag=a.req("tag").trim().to_string();
-        let known=prj.devices.contains_key(&tag)||prj.pages.iter().any(|pg|pg.symbols.iter().any(|s|s.tag==tag));
-        if !known {return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown device or part: {}",tag)));}
+        known_device(prj,&tag)?;
         let face=face_arg(&prj.layout.enclosures[ei],a,"face")?.unwrap_or_default();
         if !prj.layout.enclosures[ei].faces().contains(&face) {return Err(tr("Open assemblies support only the mounting face").into());}
         let old=prj.layout.find_device(&tag).map(|(e,it)|(e,it.clone()));
         let at=openecraft_core::geom::p(a.num("x").unwrap_or(0.),a.num("y").unwrap_or(0.));
         let id=panel::place_device_on(prj,ei,&tag,at,face).ok_or_else(||crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure {}",a.req("enclosure"))))?;
-        let moved=old.is_some();
-        if let Some((oe,was))=old {
-            let was_id=was.id;
-            if oe!=ei {panel::dimensions::release(&mut prj.layout.enclosures[oe],&prj.parts,&[was_id]);}
-            prj.layout.enclosures[oe].items.retain(|i|i.id!=was.id);
-            if oe==ei {
-                let e=&mut prj.layout.enclosures[ei];
-                panel::constraints::replace_item(e,was.id,id);
-                // On the same face what is mounted on it goes along, as when it is dragged.
-                for it in &mut e.items {
-                    if it.id==id {it.group=was.group;}
-                    if it.mounted_on==was.id && was.face==face {it.mounted_on=id;}
-                }
-                let mut before=e.items.clone();
-                if let Some(it)=before.iter_mut().find(|it|it.id==id) {*it=PanelItem {id,..was};}
-                panel::carry_mounts(e,&before,&[id]);
-            }
-            // What stays behind is on nothing now.
-            panel::remove_items(&mut prj.layout.enclosures[oe],&[was_id]);
-        }
-        let around=if !moved {openecraft_core::part_macros::place_panel_items(prj,ei,id)} else {Vec::new()};
+        let around=match old {
+            Some((oe,was))=>{panel::row::take_place(prj,ei,id,oe,was);Vec::new()}
+            None=>openecraft_core::part_macros::place_panel_items(prj,ei,id),
+        };
         let it=prj.layout.enclosures[ei].item(id).ok_or_else(||crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure {}",a.req("enclosure"))))?;
         Ok(with_macro_items(item_json(prj,it),&around))
     })
