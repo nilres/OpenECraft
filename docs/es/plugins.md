@@ -1057,7 +1057,8 @@ Los conductores de un cable llevan conexiones por su clave (hoja de ruta 2.29): 
 queda libre) rechaza una conexión que lleva otro conductor, `set_core_spare` marca un
 conductor de reserva, `add_shield` (`extent` `all`, `group` con los `cores` que cubre,
 `external` o `none` para un cable sin pantalla) y `remove_shield` editan las pantallas, y
-`list_cable_cores` lista conductores y pantallas con sus ID y extremos, y las líneas de definición del cable (`lines`). `show_shield` (`page`, `id` de una
+`list_cable_cores` lista conductores y pantallas con sus ID y extremos, y las líneas de definición del cable (`lines`). `in_part` de cada conductor y `missing` comparan los conductores con los del artículo (`null`: el artículo no indica ninguno).
+`show_shield` (`page`, `id` de una
 línea de definición, `name`) dibuja la pantalla de ese nombre en la línea, `shown` false la quita. La pantalla sobre todos
 los conductores, o una de extensión `none`, indica si el cable está apantallado y dónde se
 conecta su pantalla (`set_cable_shield` la escribe); sin ella lo indican el tipo y el bus del
@@ -1073,7 +1074,9 @@ ella los artículos de cable con al menos la sección del cable, primero la más
 menos conductores): el primero con suficientes
 conductores para los conductores en uso y `spares`; un conductor cuya designación no tiene el
 artículo toma una libre. `reassign_cores` pone las conexiones de un cable en conductores de su tipo, color y
-sección (`all`, `dry_run`) e indica en `not_fitting` aquellas para las que no sirve ninguno. `generate_lines` crea,
+sección (`all`, `dry_run`) e indica en `not_fitting` aquellas para las que no sirve ninguno. `standard_cable` (`part`; vacío: ninguno) muestra y define el cable cuyos conductores da `add_cable_definition` a las
+conexiones cruzadas, sin su artículo ni su tipo.
+`generate_lines` crea,
 para cada par de dispositivos cuyas conexiones no
 tienen cable, un cable con la siguiente identificación libre y un conductor por conexión (las
 `connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`. La

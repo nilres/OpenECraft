@@ -214,12 +214,12 @@ Column and row strips	Kolom- en rijstroken
 Column mapping {field code: column name}	Kolomtoewijzing {veldcode: kolomnaam}
 Column name, e.g. Description	Kolomnaam, bijv. Description
 Column to move (its header)	Te verplaatsen kolom (de kop ervan)
-Column to move: Material, Category, Text, Count, Enclosure, Group, No	Te verplaatsen kolom: Material, Category, Text, Count, Enclosure, Group, No
+Column to move: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Te verplaatsen kolom: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Column to put it before; without it: at the end	Kolom waarvóór hij komt; zonder: aan het einde
 Column {} is listed twice	Kolom {} staat er twee keer in
 Columns of the pattern	Kolommen van het patroon
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Kolommen per pagina (page), doorlopend over het project (project) of over de pagina's van dezelfde structuur (de sleutel van een aspect: function, location …)
-Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Kolommen, gescheiden door komma's: Material, Category, Text, Count, Enclosure, Group, No
+Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Kolommen, gescheiden door komma's: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Comparison scheme	Vergelijkingsschema
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Voltooide planningsgegevens: geplande apparaten die zijn verfijnd tot een apparaat met hun waarden, en de containers en segmenten waar verder niets in zit; ook hun geplande vermogen en spanning verdwijnen (standaard: false)
 Conductive frame that needs equipotential bonding	Geleidend frame dat in de potentiaalvereffening moet worden opgenomen
@@ -1215,6 +1215,7 @@ Part of the key or name	Deel van de sleutel of naam
 Part of the rod (empty: the one of its material and diameter)	Artikel van de staaf (leeg: dat van zijn materiaal en diameter)
 Part {} has no function with a symbol	Artikel {} heeft geen functie met symbool
 Part {} has no symbol variant {} that can be used	Artikel {} heeft geen bruikbare symboolvariant {}
+Part {} states no cores	Artikel {} noemt geen aders
 Parts phased out or discontinued	Uitlopende of niet meer leverbare artikelen
 Pass ids or pages	Geef ID's of pagina's op
 Path function text: function text of the functions in its column that have none	Padfunctietekst: functietekst van de functies in de kolom ervan die er geen hebben
@@ -1973,6 +1974,7 @@ With line 0: the connection point the connection starts from, <symbol id>:<pin i
 With pages for every group: one page without rows while no group has any (default false)	Met pagina's voor elke groep: één pagina zonder rijen zolang geen groep er heeft (standaard false)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Met structure different alleen de afwijkende aspecten van de doelpagina: +CAB2/3.4 (standaard false)
 With the daylight factor of every point of the grid	Met de daglichtfactor van elk punt van het raster
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Woorden in de sleutel of naam, allemaal; ook met AND, OR en NOT ertussen en teksten tussen aanhalingstekens
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Woorden om te zoeken in de titels, namen en zoektermen (normen zoals VDE 0100-600) van de rapporten
 Working area in x, mm	Werkbereik in x, mm
 Working area in y, mm	Werkbereik in y, mm

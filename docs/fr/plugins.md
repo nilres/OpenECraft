@@ -1062,7 +1062,8 @@ le conducteur est libéré) refuse une liaison qu'un autre conducteur porte, `se
 marque un conducteur de réserve, `add_shield` (`extent` `all`, `group` avec les `cores` qu'il
 couvre, `external` ou `none` pour un câble sans blindage) et `remove_shield` modifient les
 blindages, et `list_cable_cores` liste conducteurs et blindages avec leurs ID et extrémités,
-et les lignes de définition du câble (`lines`). `show_shield` (`page`, `id` d'une ligne de définition, `name`) dessine le
+et les lignes de définition du câble (`lines`). `in_part` de chaque conducteur et `missing` comparent les conducteurs à ceux de l'article (`null` : l'article n'en indique aucun).
+`show_shield` (`page`, `id` d'une ligne de définition, `name`) dessine le
 blindage de ce nom sur la ligne, `shown` false l'en retire. Le
 blindage sur tous les conducteurs, ou un d'étendue `none`, dit si le câble est blindé et où son
 blindage est raccordé (`set_cable_shield` l'écrit) ; sans lui, le type et le bus du câble le
@@ -1079,6 +1080,8 @@ de conducteurs d'abord) : le premier ayant assez
 de conducteurs pour les conducteurs utilisés et `spares` ; un conducteur dont l'article n'a pas
 la désignation en prend une libre. `reassign_cores` place les liaisons d'un câble sur des conducteurs de leur type,
 couleur et section (`all`, `dry_run`) et nomme dans `not_fitting` celles auxquelles aucun ne convient.
+`standard_cable` (`part` ; vide : aucun) affiche et définit le câble dont `add_cable_definition` donne les conducteurs aux
+liaisons croisées, sans son article ni son type.
 `generate_lines` crée, pour chaque paire d'appareils dont les
 liaisons n'ont pas de câble, un câble avec le prochain repère libre et un conducteur par liaison
 (les `connections` données, sinon celles entre appareils d'emplacements différents qui ne sont dans aucun faisceau), avec

@@ -642,6 +642,7 @@ Downward shift of the connection point designations	Сдвиг обозначе�
 Downwards	Вниз
 Drag chain	Кабельная цепь
 Drawing number	Номер чертежа
+Drawn	Чертёж
 Drill	Сверло
 Drilling	Сверление
 Drilling and milling centre	Сверлильно-фрезерный центр
@@ -827,6 +828,7 @@ Force	Усилие
 Fork terminal	Вилочный наконечник
 Form {}	Форма {}
 Format (placeholders)	Формат (заполнители)
+Forms documentation	Документация форм
 Foundation earth electrode	Фундаментный заземлитель
 Frame size	Типоразмер
 Free	Свободно
@@ -1257,6 +1259,7 @@ Manual switch NC, latching	Ручной выключатель, размыкаю
 Manual switch NO	Ручной выключатель, замыкающий контакт
 Manual switch NO, latching	Ручной выключатель, замыкающий контакт, с фиксацией
 Manufacturer's table	Таблица производителя
+Manufacturers and suppliers	Производители и поставщики
 Manufacturing line (stations as levels)	Производственная линия (станции как уровни)
 Mark at least two terminals to join	Отметьте не менее двух клемм для объединения
 Mark at least {} terminals for {} levels	Отметьте клемм не менее {} для ярусов: {}
@@ -1710,6 +1713,7 @@ Part {} is {} in the PLM system (used by {})	Изделие {} в системе
 Partial	Частично
 Partition {}	Перегородка {}
 Partly cloudy sky	Переменно облачное небо
+Parts list (per device)	Перечень изделий (по устройствам)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Изделиям нужны данные о потерях мощности для проверки превышения температуры (IEC 61439-1, 10.10)
 Pascal	Паскаль
 Passing NO contact, both directions	Кратковременно замыкающий контакт, в обоих направлениях
@@ -1741,6 +1745,7 @@ Pin side	Сторона штырей
 Pin side (male)	Сторона штырей (вилка)
 Pin terminal	Штыревой наконечник
 Pin {} of plug {} has only the other side	У контакта {} разъёма {} есть только другая сторона
+Pins	Контакты
 Pipe	Труба
 Piston diameter	Диаметр поршня
 Piston rod diameter	Диаметр штока
@@ -1753,12 +1758,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Пластик
 Plastic enclosure	Пластиковый корпус
 Plate {}	Панель {}
+Plot frame documentation	Документация рамок листа
 Plot frame of the page	Рамка листа страницы
 Plot frame {} comes from standard {}, further down the list than {}	Рамка листа {} взята из стандарта {}, ниже по списку, чем {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Разъёмы с их изделиями: датчик на M12 и клапан на M8, вентилятор и его термостат на авиационных разъёмах GX16 и GX12, зуммер на D-sub 9 и пульт оператора на плоском шлейфе между двумя разъёмами IDC; окно разъёмов показывает распиновку каждого разъёма на его сторонах сочленения с цветами проводов и жил.
 Plug data of {} without pins	Данные штекера {} без контактов
 Plug female socket	Гнездо штекера
 Plug male pin	Штырь штекера
+Plug overview	Обзор штекеров
 Plug pin and socket	Контакт штекера: штырь и гнездо
 Plug pin {}	Контакт штекера {}
 Plug pins	Контакты штекеров
@@ -1854,6 +1861,7 @@ Program default	Значение программы по умолчанию
 Project description	Описание проекта
 Project description on one line	Описание проекта в одну строку
 Project number	Номер проекта
+Project options overview	Обзор параметров проекта
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Свойства проекта, настройки, формы, символы и изделия; один пустой лист, без устройств и кабелей
 Project property of the property database (by key)	Свойство проекта из базы данных свойств (по ключу)
 Project revision	Ревизия проекта
@@ -1974,11 +1982,13 @@ Replacement part number	Номер заменяющего изделия
 Replacement table {} comes from standard {}, further down the list than {}	Таблица замен {} взята из стандарта {}, ниже по списку, чем {}
 Replacement tables	Таблицы замен
 Report block {} stays out of date: {}	Блок отчёта {} остаётся устаревшим: {}
+Report definition	Определение отчёта
 Report definition {} comes from standard {}, further down the list than {}	Определение отчёта {} взято из стандарта {}, ниже по списку, чем {}
 Report definitions	Определения отчётов
 Report form	Форма отчёта
 Report kind	Вид отчёта
 Report pages	Листы отчётов
+Report scheme	Схема отчёта
 Report scheme {} comes from standard {}, further down the list than {}	Схема отчёта {} взята из стандарта {}, ниже по списку, чем {}
 Report schemes	Схемы отчётов
 Report {} is not available: the plugin that provides it is not loaded	Отчёт {} недоступен: плагин, который его предоставляет, не загружен
@@ -2347,6 +2357,7 @@ Switches, pushbuttons	Выключатели, кнопки
 Switchgear assembly {}	НКУ {}
 Switching frequency	Частота коммутаций
 Switching output	Коммутационный выход
+Symbol overview	Обзор символов
 Symbol {} belongs to no device: it is no placement of a function	Символ {} не принадлежит ни одному устройству: он не является размещением функции
 Symbol {} is no cable shield	Символ {} не является экраном кабеля
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	У символа {} стандарта {} другая функция, чем у поставляемого, который он заменяет: цепи его страниц могут отличаться
@@ -2402,6 +2413,9 @@ Tessellation quality of imported 3D models	Качество тесселяции
 Text file	Текстовый файл
 Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Текст закладки каждой страницы с заполнителями основных надписей, напр. {sheet} {page.description}; {prop:…} для любого свойства страницы или проекта (по умолчанию: полное имя страницы и описание)
 Text sizes are heights of the capitals (ISO 3098)	Размеры текстов являются высотами прописных букв (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	Текст, который станок печатает в конце каждого провода (как text_from)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Текст, который станок печатает в начале каждого провода, напр. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} и {section} обозначают значения провода
+Text the machine prints between the ends of every wire (as text_from)	Текст, который станок печатает между концами каждого провода (как text_from)
 Texts of further placements dropped, as their functions have others: {}	Тексты дополнительных размещений удалены, так как у их функций другие: {}
 Texts of symbols that show a parameter of the placed symbol	Тексты символов, показывающие параметр размещённого символа
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} взят из стандарта {}: чтобы изменить макрос проекта, удалите его из стандарта или уберите стандарт из списка
@@ -2798,6 +2812,7 @@ Unknown object: {}	Неизвестный объект: {}
 Unknown order of the bookmarks: {}	Неизвестный порядок закладок: {}
 Unknown page aspect: {}	Неизвестный аспект листа: {}
 Unknown placeholder {} in the file name	Неизвестный заполнитель {} в имени файла
+Unknown placeholder {} in the text of a wire, use {}	Неизвестный заполнитель {} в тексте провода, используйте {}
 Unknown placeholder {} in the text of the bookmarks	Неизвестный заполнитель {} в тексте закладок
 Unknown revision	Неизвестная ревизия
 Unknown scope {}, use all or new	Неизвестный объём {}, используйте all или new

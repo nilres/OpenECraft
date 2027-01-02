@@ -24,6 +24,7 @@ Above {} V: no SELV or PELV	Acima de {} V: nem SELV nem PELV
 Access token	Token de acesso
 Accessories	Acessórios
 Accessory	Acessório
+Active	Ativa
 Actuated	Acionado
 Add	Adicionar
 Add a PDF of all pages	Adicionar um PDF de todas as páginas
@@ -33,6 +34,7 @@ Add link	Adicionar link
 Add to favorites	Adicionar aos favoritos
 Address	Endereço
 Administrator	Administrador
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Todas as palavras devem ser encontradas; AND, OR e NOT em maiúsculas, textos entre aspas, * e ? como curingas
 Aluminium	Alumínio
 Ambient temperature	Temperatura ambiente
 Angle	Ângulo
@@ -65,6 +67,7 @@ Breaking capacity of {} below the fault current at the origin	Capacidade de inte
 Bridge	Ponte
 Building	Edifício
 Buildings	Edifícios
+Built-in	Integrada
 Built-in scheme: copy it to change it.	Esquema integrado: copie-o para alterá-lo.
 Bundles	Feixes
 Bus coupler	Acoplador de barramento
@@ -126,6 +129,8 @@ Coil voltage	Tensão da bobina
 Collision class	Classe de colisão
 Colour	Cor
 Column	Coluna
+Column numbering	Numeração das colunas
+Columns	Colunas
 Comment	Comentário
 Commercial data	Dados comerciais
 Compacting the database…	Compactando o banco de dados…
@@ -420,6 +425,7 @@ Length from which an edge of a cutout gets two holding tabs, mm	Comprimento a pa
 Letter-code class	Classe do código de letras
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Letras de A a Z, outros códigos aceitos após | (QA|FC); vazio: as letras dos símbolos
 Level	Nível
+Library	Biblioteca
 Library items	Itens de biblioteca
 Lifecycle	Ciclo de vida
 Light	Claro
@@ -629,6 +635,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Abertura
 Operating pressure	Pressão de operação
 Operations	Operações
+Option	Opção
 Option {}: {} is not one of its choices	Opção {}: {} não é uma de suas opções
 Order number	Número de pedido
 Orientation	Orientação
@@ -853,6 +860,7 @@ Route	Rotear
 Routing	Roteamento
 Routing rules	Regras de roteamento
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Linha por linha (da esquerda para a direita, depois para baixo) em vez de coluna por coluna (de cima para baixo, depois para a direita)
+Rows	Fileiras
 Rows of modules (east-west: rows of pairs)	Fileiras de módulos (leste-oeste: fileiras de pares)
 Rule	Regra
 Rule set	Conjunto de regras
@@ -1033,6 +1041,7 @@ Tightening torque	Torque de aperto
 Time	Tempo
 Time per drilling, punching or bending operation, s	Tempo por operação de furação, puncionamento ou dobra, s
 Time per tool change, s	Tempo por troca de ferramenta, s
+Title	Título
 Title block	Selo
 Title blocks	Selos
 To	Para

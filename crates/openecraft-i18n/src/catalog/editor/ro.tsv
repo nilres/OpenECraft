@@ -70,6 +70,7 @@ A board designed in KiCad as a device box with a connection point for every pin 
 A box that shades the light and reflects it	Un paralelipiped care umbrește lumina și o reflectă
 A bug report takes along what the import knows about the file; the file itself is not sent.	Un raport de eroare include ceea ce importul știe despre fișier; fișierul în sine nu este trimis.
 A built-in machine is as it was again	O mașină încorporată este din nou cum era
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	O linie de definire a cablului desenată manual dă conexiunilor pe care le traversează conductoarele potrivite ale acestui cablu. Cablul nou nu preia nici articolul, nici tipul lui. Peste firele unui cablu, linia continuă acel cablu.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	O presetupă pentru fiecare cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă care să îl preia
 A cable of the bus type for every connection without cable	Un cablu de tipul magistralei pentru fiecare conexiune fără cablu
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Un cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă primește una de mărimea lui: în acoperiș pentru un aparat din încăpere, în fund pentru teren sau o carcasă agățată pe perete
@@ -151,7 +152,6 @@ Accept as checked	Acceptare ca verificat
 Accepted messages ({})	Mesaje acceptate ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Mesajele acceptate care nu mai sunt găsite dispar; celelalte mesaje rămân cum sunt
 Across flats	Deschidere cheie
-Active	Activă
 Active: a filter that is not active stays in the form and keeps every row	Activ: un filtru care nu este activ rămâne în formular și păstrează toate rândurile
 Actuators on the door	Elemente de acționare pe ușă
 Add I/O point texts	Adaugă textele unui punct I/O
@@ -532,6 +532,7 @@ Choices	Opțiuni de alegere
 Choices (separated by commas)	Opțiuni de alegere (separate prin virgule)
 Choose	Alegeți
 Choose a cabinet first: mounting planes divide its inside.	Alegeți mai întâi un dulap: planurile de montaj îi împart interiorul.
+Choose a cable part…	Alege un articol de cablu…
 Choose a fill first: a shape without a fill needs its outline	Alegeți mai întâi o umplere: o formă fără umplere are nevoie de contur
 Choose a model of the service	Alegeți un model al serviciului
 Choose a part…	Alegeți un articol…
@@ -654,9 +655,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Culori
 Column / row strips	Benzi de coloane / rânduri
 Column labels	Etichete de coloane
-Column numbering	Numerotarea coloanelor
 Column {}  Row {}	Coloana {}  Rândul {}
-Columns	Coloane
 Columns / rows	Coloane / rânduri
 Columns × rows	Coloane × rânduri
 Columns, filter, sort order and rows of the report pages	Coloanele, filtrul, ordinea de sortare și rândurile paginilor de raport
@@ -746,6 +745,8 @@ Copy…	Copiere…
 Core designations separated by blanks	Denumirile firelor, separate prin spații
 Core labels placed by hand	Etichetele firelor plasate manual
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Fire 1, 2, 3 … pentru conductoarele intersectate, plus GNYE
+Cores against the part: not verified, the part is unknown or states none	Conductoare față de articol: neverificat, articolul este necunoscut sau nu indică niciunul
+Cores of the part the cable does not have: {}	Conductoarele articolului pe care cablul nu le are: {}
 Corner {}	Colțul {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Colț: două fire în unghi drept; cu conectarea automată activă, punctele de conexiune aflate în fața brațelor sale sunt cablate la el
 Correct the element in its field, or switch to the Text tab to drop it.	Corectați elementul în câmpul său sau treceți la fila Text pentru a-l abandona.
@@ -1710,7 +1711,6 @@ Level {} added to building {}; new rooms go onto it	Nivelul {} adăugat la clăd
 Level {} of building {}	Nivelul {} al clădirii {}
 Levels	Niveluri
 Levels of a block	Nivelurile unui bloc
-Library	Bibliotecă
 Library files changed by another program were applied ({}): {}	Au fost aplicate fișiere de bibliotecă modificate de alt program ({}): {}
 Light grey	Gri deschis
 Light grid	Grilă deschisă
@@ -2105,6 +2105,7 @@ No segments yet: draw them in the plant layout.	Încă nu există segmente: dese
 No shortcut	Nicio comandă rapidă
 No signature	Fără semnătură
 No single-line symbols and no power devices in the schematic.	Nu există simboluri monofilare și nici dispozitive de putere în schemă.
+No standard cable	Niciun cablu standard
 No stations: add one or use the automatic configuration.	Nu există stații: adăugați una sau folosiți configurarea automată.
 No string yet: the modules are not connected.	Încă niciun șir: modulele nu sunt conectate.
 No subprojects were taken out of this project.	Din acest proiect nu a fost extras niciun subproiect.
@@ -2120,6 +2121,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Niciuna – 
 None – editing a page or the project data locks it.	Niciuna – editarea unei pagini sau a datelor proiectului le blochează.
 None: it stays dark	Niciuna: rămâne stins
 None: no daylight comes into the room	Niciuna: în încăpere nu intră lumină naturală
+None: the cores are numbered	Niciunul: conductoarele se numerotează
 None: the room is calculated empty	Niciunul: încăperea este calculată goală
 Normal	Normală
 Not a page template file: {}	Nu este un fișier de șabloane de pagină: {}
@@ -2138,6 +2140,7 @@ Not imported, as a standard of the project has them: {}	Neimportate, deoarece un
 Not imported, as the project has newer revisions of them: {}	Neimportate, deoarece proiectul are revizii mai noi ale lor: {}
 Not imported: {}	Neimportat: {}
 Not imported: {} objects	Neimportate: {} obiecte
+Not in the project	Nu este în proiect
 Not in the project parts – synchronize in parts management	Nu se află în articolele proiectului – sincronizați în gestionarea articolelor
 Not known until the project is checked again	Necunoscut până când proiectul este verificat din nou
 Not led through its control points: see the messages	Nu trece prin punctele sale de trecere: vedeți mesajele
@@ -2307,7 +2310,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Deschidere…
 Operate	Acționare
 Operations / year	Manevre / an
-Option	Opțiune
 Option {}	Opțiune {}
 Optional	Opțională
 Options	Opțiuni
@@ -2419,6 +2421,7 @@ Part prices	Prețurile articolelor
 Part selection from the parts database	Selecție articol din baza de date de articole
 Part selection – {}	Selecție articol – {}
 Part selection…	Selecție articol…
+Part {} has no core of this designation	Articolul {} nu are un conductor cu această denumire
 Partly saved	Salvat parțial
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Salvat parțial (revizia {}). Nesalvat, blocat sau modificat de alt utilizator: {}. Versiunea dvs. este păstrată în panoul Server de proiecte.
 Partly saved to the project server (revision {})	Salvat parțial pe serverul de proiecte (revizia {})
@@ -2892,7 +2895,6 @@ Row before the column	Rândul înaintea coloanei
 Row distance	Distanța dintre rânduri
 Row drawing	Desen de rând
 Row labels	Etichete de rânduri
-Rows	Rânduri
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Rânduri copiate dintr-o foaie de calcul: identificatorul în prima coloană, descrierea lui în a doua
 Rows of tables behind each other	Rânduri de mese una în spatele alteia
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Rânduri de mese înclinate pe stâlpi în fața a ceea ce se află în instalație, orientate în față; mutați-l la locul lui
@@ -3247,6 +3249,7 @@ Split project	Proiect divizat
 Split right	Împarte la dreapta
 Split the segment here	Împarte segmentul aici
 Stamp	Ștampilă
+Standard cable	Cablu standard
 Standard form of the report	Formularul standard al raportului
 Standard size	Dimensiune standard
 Standard symbols	Simboluri standard
@@ -3778,7 +3781,6 @@ Time zone	Fus orar
 Time: {} s	Timp: {} s
 Timing diagram	Diagramă de timp
 Timing diagram (SVG)	Diagramă de timp (SVG)
-Title	Titlu
 Title block by page type	Cartuș după tipul paginii
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Cartușul paginilor cu acest chenar care nu aleg unul, de ex. unul mai îngust pentru A4 portret
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Indicatoare și scheme de rapoarte (JSON, DXF, DWG, SVG)
@@ -4154,6 +4156,7 @@ none (pinned to {})	niciunul (fixat la {})
 not defined	nedefinit
 not in the P&ID	nu este în P&ID
 not in the library	nu este în bibliotecă
+not in the part	nu este în articol
 not in the schematic	nu este în schemă
 not numbered	nenumerotat
 not on it any more	nu mai este pe el

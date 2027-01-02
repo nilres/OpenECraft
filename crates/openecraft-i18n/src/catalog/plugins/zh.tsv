@@ -210,12 +210,12 @@ Column and row strips	列和行条
 Column mapping {field code: column name}	列映射 {字段代码: 列名}
 Column name, e.g. Description	列名，例如 Description
 Column to move (its header)	要移动的列（其标题）
-Column to move: Material, Category, Text, Count, Enclosure, Group, No	要移动的列：Material, Category, Text, Count, Enclosure, Group, No
+Column to move: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	要移动的列：Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Column to put it before; without it: at the end	要放在其前面的列；省略：放在末尾
 Column {} is listed twice	列 {} 列出了两次
 Columns of the pattern	阵列的列数
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	每页的列（page）、在整个项目中连续（project）或在同一结构的页面上连续（某个方面的键：function、location …）
-Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	列，以逗号分隔：Material, Category, Text, Count, Enclosure, Group, No
+Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	列，以逗号分隔：Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Comparison scheme	比较方案
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	已完成的规划数据：已细化为具有其值的设备的规划设备，以及不含其他内容的容器和区段；其规划的功率和电压也会删除（默认：false）
 Conductive frame that needs equipotential bonding	需要等电位联结的导电框架
@@ -1198,6 +1198,7 @@ Part of the key or name	键或名称的一部分
 Part of the rod (empty: the one of its material and diameter)	接闪杆的部件（空：按其材料和直径选择）
 Part {} has no function with a symbol	部件 {} 没有带符号的功能
 Part {} has no symbol variant {} that can be used	部件 {} 没有可用的符号变体 {}
+Part {} states no cores	部件 {} 未给出线芯
 Parts phased out or discontinued	即将停产或已停产的部件
 Pass ids or pages	请指定 ID 或页
 Path function text: function text of the functions in its column that have none	路径功能文本：其所在列中没有功能文本的功能所使用的功能文本
@@ -1947,6 +1948,7 @@ With line 0: the connection point the connection starts from, <symbol id>:<pin i
 With pages for every group: one page without rows while no group has any (default false)	每个组使用新页时：所有组都没有行时保留一个空页（默认 false）
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	structure 为 different 时，仅显示目标页的不同方面：+CAB2/3.4（默认 false）
 With the daylight factor of every point of the grid	含网格每个点的采光系数
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	键或名称中的词，须全部找到；词之间也可用 AND、OR 和 NOT，文本可放在引号中
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	在报表的标题、名称和搜索词（如 VDE 0100-600 等标准）中查找的词
 Working area in x, mm	x 方向加工区域，mm
 Working area in y, mm	y 方向加工区域，mm

@@ -70,6 +70,7 @@ A board designed in KiCad as a device box with a connection point for every pin 
 A box that shades the light and reflects it	Prostopadłościan, który rzuca cień i odbija światło
 A bug report takes along what the import knows about the file; the file itself is not sent.	Zgłoszenie błędu zawiera to, co import wie o pliku; sam plik nie jest wysyłany.
 A built-in machine is as it was again	Wbudowana maszyna jest znów taka jak wcześniej
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Ręcznie narysowana linia definicji kabla daje przecinanym połączeniom pasujące żyły tego kabla. Nowy kabel nie przejmuje ani jego artykułu, ani typu. Na przewodach istniejącego kabla linia kontynuuje ten kabel.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Dławnica dla każdego kabla, który wychodzi z obudowy i nie znajduje wolnej dławnicy, która go przyjmie
 A cable of the bus type for every connection without cable	Kabel typu magistrali dla każdego połączenia bez kabla
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel wychodzący z obudowy, który nie znajduje wolnej dławnicy, dostaje dławnicę swojego rozmiaru: w dachu dla urządzenia w pomieszczeniu, w dnie dla pola lub obudowy wiszącej na ścianie
@@ -151,7 +152,6 @@ Accept as checked	Zaakceptuj jako sprawdzone
 Accepted messages ({})	Zaakceptowane komunikaty ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Zaakceptowane komunikaty, których już nie znaleziono, znikają; pozostałe komunikaty zostają bez zmian
 Across flats	Rozmiar klucza
-Active	Aktywna
 Active: a filter that is not active stays in the form and keeps every row	Aktywny: filtr, który nie jest aktywny, pozostaje w formularzu i zachowuje wszystkie wiersze
 Actuators on the door	Elementy sterownicze na drzwiach
 Add I/O point texts	Dodaj teksty punktu we/wy
@@ -533,6 +533,7 @@ Choices	Wartości do wyboru
 Choices (separated by commas)	Wartości do wyboru (oddzielone przecinkami)
 Choose	Wybierz
 Choose a cabinet first: mounting planes divide its inside.	Najpierw wybierz szafę: płaszczyzny montażowe dzielą jej wnętrze.
+Choose a cable part…	Wybierz artykuł kabla…
 Choose a fill first: a shape without a fill needs its outline	Najpierw wybierz wypełnienie: kształt bez wypełnienia potrzebuje konturu
 Choose a model of the service	Wybierz model usługi
 Choose a part…	Wybierz artykuł…
@@ -655,9 +656,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Kolory
 Column / row strips	Paski kolumn / wierszy
 Column labels	Etykiety kolumn
-Column numbering	Numeracja kolumn
 Column {}  Row {}	Kolumna {}  Wiersz {}
-Columns	Kolumny
 Columns / rows	Kolumny / wiersze
 Columns × rows	Kolumny × wiersze
 Columns, filter, sort order and rows of the report pages	Kolumny, filtr, kolejność sortowania i wiersze stron raportów
@@ -747,6 +746,8 @@ Copy…	Kopiuj…
 Core designations separated by blanks	Oznaczenia żył oddzielone spacjami
 Core labels placed by hand	Opisy żył umieszczone ręcznie
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Żyły 1, 2, 3 … dla przeciętych przewodów oraz GNYE
+Cores against the part: not verified, the part is unknown or states none	Żyły względem artykułu: nie sprawdzono, artykuł jest nieznany lub nie podaje żył
+Cores of the part the cable does not have: {}	Żyły artykułu, których kabel nie ma: {}
 Corner {}	Narożnik {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Narożnik: dwa przewody pod kątem prostym; przy włączonym automatycznym łączeniu punkty przyłączenia naprzeciw jego ramion są z nim łączone
 Correct the element in its field, or switch to the Text tab to drop it.	Popraw element w jego polu lub przejdź na kartę Tekst, aby go odrzucić.
@@ -1712,7 +1713,6 @@ Level {} added to building {}; new rooms go onto it	Dodano kondygnację {} do bu
 Level {} of building {}	Kondygnacja {} budynku {}
 Levels	Kondygnacje
 Levels of a block	Piętra bloku
-Library	Biblioteka
 Library files changed by another program were applied ({}): {}	Zastosowano pliki biblioteki zmienione przez inny program ({}): {}
 Light grey	Jasnoszary
 Light grid	Jasna siatka
@@ -2107,6 +2107,7 @@ No segments yet: draw them in the plant layout.	Brak odcinków: narysuj je na pl
 No shortcut	Brak skrótu
 No signature	Brak podpisu
 No single-line symbols and no power devices in the schematic.	Brak symboli jednokreskowych i urządzeń mocy na schemacie elektrycznym.
+No standard cable	Brak kabla standardowego
 No stations: add one or use the automatic configuration.	Brak stacji: dodaj stację lub użyj konfiguracji automatycznej.
 No string yet: the modules are not connected.	Brak stringu: moduły nie są połączone.
 No subprojects were taken out of this project.	Z tego projektu nie wydzielono żadnych podprojektów.
@@ -2122,6 +2123,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Brak – nar
 None – editing a page or the project data locks it.	Brak – edycja strony lub danych projektu blokuje je.
 None: it stays dark	Brak: pozostaje ciemna
 None: no daylight comes into the room	Brak: do pomieszczenia nie dociera światło dzienne
+None: the cores are numbered	Brak: żyły są numerowane
 None: the room is calculated empty	Brak: pomieszczenie jest obliczane jako puste
 Normal	Normalna
 Not a page template file: {}	To nie jest plik szablonów stron: {}
@@ -2140,6 +2142,7 @@ Not imported, as a standard of the project has them: {}	Nie zaimportowano, ponie
 Not imported, as the project has newer revisions of them: {}	Nie zaimportowano, ponieważ projekt ma ich nowsze rewizje: {}
 Not imported: {}	Nie zaimportowano: {}
 Not imported: {} objects	Nie zaimportowano: {} obiektów
+Not in the project	Nie ma w projekcie
 Not in the project parts – synchronize in parts management	Brak wśród artykułów projektu – zsynchronizuj w zarządzaniu artykułami
 Not known until the project is checked again	Nieznane, dopóki projekt nie zostanie ponownie sprawdzony
 Not led through its control points: see the messages	Nie przechodzi przez swoje punkty pośrednie: zobacz komunikaty
@@ -2309,7 +2312,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Otwórz…
 Operate	Przełącz
 Operations / year	Cykle łączeniowe / rok
-Option	Opcja
 Option {}	Opcja {}
 Optional	Opcjonalna
 Options	Opcje
@@ -2421,6 +2423,7 @@ Part prices	Ceny artykułów
 Part selection from the parts database	Wybór artykułu z bazy danych artykułów
 Part selection – {}	Wybór artykułu – {}
 Part selection…	Wybór artykułu…
+Part {} has no core of this designation	Artykuł {} nie ma żyły o tym oznaczeniu
 Partly saved	Zapisano częściowo
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Częściowo zapisano (rewizja {}). Nie zapisano, zablokowane lub zmienione przez innego użytkownika: {}. Twoja wersja jest przechowywana w panelu Serwer projektów.
 Partly saved to the project server (revision {})	Częściowo zapisano na serwerze projektów (rewizja {})
@@ -2894,7 +2897,6 @@ Row before the column	Wiersz przed kolumną
 Row distance	Odstęp rzędów
 Row drawing	Rysunek wiersza
 Row labels	Etykiety wierszy
-Rows	Rzędy
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Wiersze skopiowane z arkusza: identyfikator w pierwszej kolumnie, jego opis w drugiej
 Rows of tables behind each other	Rzędy stołów jeden za drugim
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Rzędy pochylonych stołów na słupach przed tym, co stoi w instalacji, zwrócone do przodu; przesuń je na miejsce
@@ -3249,6 +3251,7 @@ Split project	Projekt podzielony
 Split right	Podziel w prawo
 Split the segment here	Podziel odcinek tutaj
 Stamp	Stempel
+Standard cable	Kabel standardowy
 Standard form of the report	Formularz standardowy raportu
 Standard size	Rozmiar standardowy
 Standard symbols	Symbole standardowe
@@ -3784,7 +3787,6 @@ Time zone	Strefa czasowa
 Time: {} s	Czas: {} s
 Timing diagram	Wykres czasowy
 Timing diagram (SVG)	Wykres czasowy (SVG)
-Title	Tytuł
 Title block by page type	Tabliczka według typu strony
 Title block height (mm)	Wysokość tabliczki (mm)
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Tabliczka stron z tą ramką, które żadnej nie wybierają, np. węższa dla A4 pionowo
@@ -4161,6 +4163,7 @@ none (pinned to {})	brak (przypięty do {})
 not defined	niezdefiniowany
 not in the P&ID	nie na schemacie P&ID
 not in the library	brak w bibliotece
+not in the part	nie ma w artykule
 not in the schematic	nie na schemacie
 not numbered	nienumerowany
 not on it any more	już na nim nie leży

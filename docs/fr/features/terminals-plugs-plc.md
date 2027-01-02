@@ -132,7 +132,8 @@ feuille et les variables d'un export API ne changent pas. La fenêtre des potent
 l'installation. Leurs rapports nomment les bornes ouvertes dans une ligne à part, et le contrôle du projet liste chacune d'elles.
 
 **Type d'une borne** (propriété *Type de borne* : traversée, sectionnement, fusible, commutation, diode, PE, N …) : la fenêtre des borniers l'a dans
-la colonne *Type* et `get_strip` comme `type`. Si aucun n'est saisi, il vient du symbole (bornes PE, N, de sectionnement et à fusible), sinon des données techniques
+la colonne *Type*, le plan de bornes dans *Type de borne* quand le formulaire de rapport la nomme, les définitions de rapport sur les bornes comme `type` et
+`get_strip` comme `type`. Si aucun n'est saisi, il vient du symbole (bornes PE, N, de sectionnement et à fusible), sinon des données techniques
 `Terminal type` de l'article, sinon c'est une borne de traversée. Le contrôle du bornier nomme aussi une borne dont les points sont reliés à l'intérieur
 mais ont des types de potentiel différents (attribut `potential_type` des points).
 
@@ -348,4 +349,5 @@ PRO, Brady, Murrplastik et Partex (points de départ – à copier et à adapter
 du programme), les schémas personnels sont enregistrés dans le projet ; celui d'une norme du projet passe avant et se copie pour être modifié (commandes
 `marking_schemes`,
 `set_marking_scheme`, `move_marking_column`, exporteurs `marking` / `marking_xlsx` avec
-`scheme`).
+`scheme`). Un schéma peut aussi montrer l'article de ce qui est repéré – l'article principal de l'appareil, l'article
+de la borne ou du câble : `PartNumber`, `TypeNumber`, `OrderNumber`, `Manufacturer`, `Description`.

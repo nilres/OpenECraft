@@ -1059,7 +1059,8 @@ Die Adern eines Kabels führen Verbindungen über deren Schlüssel (Roadmap 2.29
 freigegeben) lehnt eine Verbindung ab, die eine andere Ader führt, `set_core_spare` markiert
 eine Reserveader, `add_shield` (`extent` `all`, `group` mit den `cores`, die er umfasst,
 `external` oder `none` für ein Kabel ohne Schirm) und `remove_shield` bearbeiten die Schirme, und
-`list_cable_cores` listet Adern und Schirme mit ihren IDs und Enden und die Definitionslinien des Kabels (`lines`). `show_shield` (`page`, `id` einer
+`list_cable_cores` listet Adern und Schirme mit ihren IDs und Enden und die Definitionslinien des Kabels (`lines`). `in_part` jeder Ader und `missing` vergleichen die Adern mit denen des Artikels (`null`: der Artikel nennt keine).
+`show_shield` (`page`, `id` einer
 Definitionslinie, `name`) zeichnet den Schirm dieses Namens an der Linie, `shown` false nimmt ihn ab. Der Schirm über alle Adern
 oder einer mit dem Umfang `none` sagt, ob das Kabel geschirmt ist und wo sein Schirm aufgelegt
 ist (`set_cable_shield` schreibt ihn); ohne ihn sagen es Typ und Bus des Kabels. `add_shield` mit dem Gegenteil dieses Schirms stellt ihn um, statt einen weiteren anzulegen. `set_shield_point` (`id`, `cable`, optional `shield`) bindet ein platziertes Symbol `cable_shield` an einen Schirm, dessen Anschluss es dann zeichnet. `shielded` und
@@ -1075,7 +1076,9 @@ Reihenfolge; ohne sie die Kabelartikel mit mindestens dem Querschnitt des Kabels
 und dann die wenigsten Adern zuerst): den ersten mit genug Adern
 für die benutzten Adern und `spares`; eine Ader, deren Bezeichnung der Artikel nicht hat, nimmt
 eine freie. `reassign_cores` legt die Verbindungen eines Kabels auf Adern ihrer Art, Farbe und ihres Querschnitts
-(`all`, `dry_run`) und nennt in `not_fitting` die, zu denen keine Ader passt. `generate_lines` erzeugt für jedes
+(`all`, `dry_run`) und nennt in `not_fitting` die, zu denen keine Ader passt. `standard_cable` (`part`; leer: keines) zeigt und setzt das Kabel, dessen Adern `add_cable_definition` den gekreuzten
+Verbindungen gibt, ohne seinen Artikel und Typ.
+`generate_lines` erzeugt für jedes
 Gerätepaar, dessen Verbindungen kein Kabel haben,
 ein Kabel mit dem nächsten freien BMK und einer Ader je Verbindung (die angegebenen
 `connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. Die Prüfung

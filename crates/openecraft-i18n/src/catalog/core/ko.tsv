@@ -610,6 +610,7 @@ Downward shift of the connection point designations	연결 지점 명칭을 아�
 Downwards	아래로
 Drag chain	케이블 체인
 Drawing number	도면 번호
+Drawn	그림
 Drill	드릴
 Drilling	드릴링
 Drilling and milling centre	드릴링 및 밀링 센터
@@ -792,6 +793,7 @@ Foot switch NO (NFPA)	풋 스위치 a접점(NFPA)
 Force	힘
 Fork terminal	Y형 단자
 Format (placeholders)	형식(자리 표시자)
+Forms documentation	양식 문서
 Foundation earth electrode	기초 접지극
 Frame size	프레임 크기
 Free	자유
@@ -1191,6 +1193,7 @@ Manual switch NC, latching	수동 스위치 b접점, 래칭
 Manual switch NO	수동 스위치 a접점
 Manual switch NO, latching	수동 스위치 a접점, 래칭
 Manufacturer's table	제조업체 표
+Manufacturers and suppliers	제조업체 및 공급업체
 Manufacturing line (stations as levels)	제조 라인(스테이션을 레벨로)
 Mark at least two terminals to join	결합할 단자를 두 개 이상 표시하세요
 Mark at least {} terminals for {} levels	단자를 {}개 이상 표시하세요({}단의 경우)
@@ -1628,6 +1631,7 @@ Part {} is {} in the PLM system (used by {})	부품 {}은(는) PLM 시스템에�
 Partial	부분
 Partition {}	격벽 {}
 Partly cloudy sky	부분적으로 흐린 하늘
+Parts list (per device)	부품 목록(기기별)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	온도 상승 검증을 위해 부품에 전력 손실 데이터가 필요합니다(IEC 61439-1, 10.10)
 Passing NO contact, both directions	순간 a접점, 양방향
 Passing NO contact, on actuation	순간 a접점, 작동 시
@@ -1658,6 +1662,7 @@ Pin side	핀 측
 Pin side (male)	핀 측 (수)
 Pin terminal	핀 단자
 Pin {} of plug {} has only the other side	플러그 {1}의 핀 {0}에는 반대쪽만 있습니다
+Pins	핀
 Pipe	배관
 Piston diameter	피스톤 직경
 Piston rod diameter	피스톤 로드 직경
@@ -1670,12 +1675,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	플라스틱
 Plastic enclosure	플라스틱 외함
 Plate {}	판 {}
+Plot frame documentation	플롯 프레임 문서
 Plot frame of the page	페이지의 플롯 프레임
 Plot frame {} comes from standard {}, further down the list than {}	플롯 프레임 {}은(는) 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	부품이 지정된 커넥터: M12의 센서와 M8의 밸브, GX16 및 GX12 항공 커넥터의 팬과 온도 스위치, D-sub 9의 부저, 두 IDC 소켓 사이 리본 케이블의 조작 패널; 플러그 창은 각 플러그의 핀 배치를 결합면에 전선과 심선 색상으로 표시합니다.
 Plug data of {} without pins	핀이 없는 {}의 플러그 데이터
 Plug female socket	플러그 암 소켓
 Plug male pin	플러그 수 핀
+Plug overview	플러그 개요
 Plug pin and socket	플러그 핀 및 소켓
 Plug pin {}	플러그 핀 {}
 Plug pins	플러그 핀
@@ -1769,6 +1776,7 @@ Program default	프로그램 기본값
 Project description	프로젝트 설명
 Project description on one line	한 줄 프로젝트 설명
 Project number	프로젝트 번호
+Project options overview	프로젝트 옵션 개요
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	프로젝트 속성, 설정, 양식, 심볼 및 부품. 빈 페이지 하나, 장치나 케이블 없음
 Project property of the property database (by key)	속성 데이터베이스의 프로젝트 속성(키 기준)
 Project revision	프로젝트 개정
@@ -1889,11 +1897,13 @@ Replacement part number	대체 부품 번호
 Replacement table {} comes from standard {}, further down the list than {}	대체 표 {}은(는) 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 Replacement tables	대체 표
 Report block {} stays out of date: {}	보고서 블록 {}이(가) 오래된 상태로 유지됨: {}
+Report definition	보고서 정의
 Report definition {} comes from standard {}, further down the list than {}	보고서 정의 {}은(는) 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 Report definitions	보고서 정의
 Report form	보고서 양식
 Report kind	보고서 종류
 Report pages	보고서 페이지
+Report scheme	보고서 구성표
 Report scheme {} comes from standard {}, further down the list than {}	보고서 스키마 {}은(는) 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 Report schemes	보고서 구성표
 Report {} is not available: the plugin that provides it is not loaded	보고서 {}을(를) 사용할 수 없습니다: 이를 제공하는 플러그인이 로드되지 않았습니다
@@ -2254,6 +2264,7 @@ Switches, pushbuttons	스위치, 푸시버튼
 Switchgear assembly {}	배전반 {}
 Switching frequency	개폐 빈도
 Switching output	스위칭 출력
+Symbol overview	심볼 개요
 Symbol {} belongs to no device: it is no placement of a function	심볼 {}은(는) 어떤 장치에도 속하지 않습니다: 기능의 배치가 아닙니다
 Symbol {} is no cable shield	심볼 {}은(는) 케이블 실드가 아닙니다
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	심벌 {}(표준 {})의 기능이 대체하는 기본 제공 심벌과 다릅니다. 배치된 페이지의 네트가 달라질 수 있습니다
@@ -2307,6 +2318,9 @@ Termination (to)	마감(끝)
 Text file	텍스트 파일
 Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	각 페이지 책갈피의 텍스트. 표제란의 자리 표시자 사용, 예: {sheet} {page.description}; {prop:…}는 페이지 또는 프로젝트의 모든 속성 (기본값: 전체 페이지 이름과 설명)
 Text sizes are heights of the capitals (ISO 3098)	텍스트 크기는 대문자 높이입니다 (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	기계가 각 전선의 끝에 인쇄하는 텍스트(text_from과 동일)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	기계가 각 전선의 시작에 인쇄하는 텍스트, 예: {wire} {to}; {wire}, {from}, {to}, {harness}, {color} 및 {section}은 전선의 값을 나타냅니다
+Text the machine prints between the ends of every wire (as text_from)	기계가 각 전선의 양 끝 사이에 인쇄하는 텍스트(text_from과 동일)
 Texts of further placements dropped, as their functions have others: {}	기능에 다른 텍스트가 있어 추가 배치의 텍스트를 삭제했습니다: {}
 Texts of symbols that show a parameter of the placed symbol	배치된 심볼의 매개 변수를 표시하는 심볼 텍스트
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D 매크로 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
@@ -2675,6 +2689,7 @@ Unknown object: {}	알 수 없는 개체: {}
 Unknown order of the bookmarks: {}	알 수 없는 책갈피 배열: {}
 Unknown page aspect: {}	알 수 없는 페이지 측면: {}
 Unknown placeholder {} in the file name	파일 이름에 알 수 없는 자리 표시자 {}이(가) 있습니다
+Unknown placeholder {} in the text of a wire, use {}	전선 텍스트에 알 수 없는 자리 표시자 {}, 사용 가능: {}
 Unknown placeholder {} in the text of the bookmarks	책갈피 텍스트에 알 수 없는 자리 표시자 {}이(가) 있습니다
 Unknown revision	알 수 없는 개정
 Unknown scope {}, use all or new	알 수 없는 scope: {}, all 또는 new를 사용하세요
