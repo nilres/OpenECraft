@@ -55,6 +55,10 @@ net. Command: `set_wiring_order`.
 cable ducts. `order_wiring` does it for every net (`dry_run`: only lists what it would save); a net with a wiring order is left alone unless
 one of its wires is named, and one with drawn targets, jumpers, cables or devices not placed always.
 
+**Several points on one connection** are joined with *Merge the points of the connection* in the properties of one of them, or for the whole project with
+`merge_definition_points` (`dry_run`: only lists them): the point that counts first takes the values only the others give and their descriptions, and the others
+go. The connection keeps its values. A point with a cable core of its own wire stays, and so do points on released pages.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are

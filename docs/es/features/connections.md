@@ -58,6 +58,10 @@ contradictorios notifica el que nombra un punto de conexión que ya no está en 
 llevados por las canaletas. `order_wiring` lo hace para cada red (`dry_run`: solo lista lo que ahorraría); una red con un orden de cableado se deja
 como está salvo que se nombre uno de sus hilos, y una con destinos dibujados, puentes, cables o aparatos sin colocar siempre.
 
+**Varios puntos en una conexión** se unen con *Unir los puntos de la conexión* en las propiedades de uno de ellos, o en todo el proyecto con
+`merge_definition_points` (`dry_run`: solo los lista): el punto que cuenta primero toma los valores que solo dan los demás y sus descripciones, y los demás
+desaparecen. La conexión conserva sus valores. Un punto con un conductor de cable de su propio hilo se queda, igual que los puntos de páginas liberadas.
+
 ## Clases de conexión
 
 Las **clases de conexión** (*Conexiones › Clases de conexión*) dan a los cables que

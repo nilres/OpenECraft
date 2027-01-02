@@ -1199,6 +1199,17 @@ fn wire_data(ui: &egui::Ui, session: &Session, wire: u64) -> potentials::WireDat
     found
 }
 
+/// Whether the connection of the wire `wire` has definition points to merge ([`conndef::merged`]), looked for once per analysis.
+fn points_to_merge(ui: &egui::Ui, session: &Session, wire: u64) -> bool {
+    let (id, now) = (egui::Id::unique("points_to_merge"), (session.analysis.id, wire));
+    if let Some((_, known)) = ui.data(|d| d.get_temp::<((u64, u64), bool)>(id)).filter(|k| k.0 == now) {
+        return known;
+    }
+    let found = !conndef::merged(&session.prj, &session.analysis.open, Some(&[wire])).is_empty();
+    ui.data_mut(|d| d.insert_temp(id, (now, found)));
+    found
+}
+
 /// How the net of the wire `wire` is wired, for a net of three or more connection points: their order to change, one after
 /// the other or all from the first. Gives the arguments of `set_wiring_order`.
 pub fn wiring_order(ui: &mut egui::Ui, session: &Session, wire: u64) -> Option<serde_json::Value> {
@@ -1682,12 +1693,15 @@ impl PropertiesState<'_> {
         });
         let taken = on_wire.and_then(|w| Some((existing_connection(ui, self.session, w)?, w)));
         let order = on_wire.and_then(|w| wiring_order(ui, self.session, w));
+        let several = on_wire.filter(|w| points_to_merge(ui, self.session, *w));
+        let merge = several.filter(|_| ui.button(tr("Merge the points of the connection")).on_hover_text(tr("The point that counts first takes the values of the others, which are deleted; the connection keeps its values")).clicked());
         let reapply = ui.button(tr("Apply to the connection")).on_hover_text(tr("The wires of the connection take these values again")).clicked();
         let mut steps = Vec::new();
         if let Some((connection, line)) = taken {
             steps.push(Step::UseConnection { connection, page: pi, line, t: before.t });
         }
-        steps.extend(order.map(Step::WiringOrder));
+        steps.extend(order.map(|args| Step::Run("set_wiring_order", args)));
+        steps.extend(merge.map(|w| Step::Run("merge_definition_points", serde_json::json!({ "wires": [w] }))));
         if !same(&cd, &before) {
             steps.push(Step::OpenConnDef { page: pi, before: Box::new(before), after: Box::new(cd) });
         }
