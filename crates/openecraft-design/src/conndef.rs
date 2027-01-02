@@ -683,7 +683,9 @@ pub fn place(prj: &mut Project, open: &Netlist, id: u64, page: usize, line: u64,
             cd.set_cable(given.cable.clone());
             cd.core.clone_from(&given.core);
         }
-        cd.length = given.length;
+        if given.length > 0.0 {
+            cd.length = given.length;
+        }
         cd.fixed = !cd.number.is_empty();
     }
     let new = match at {
