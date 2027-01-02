@@ -100,7 +100,8 @@ repère et des articles. Chaque fil s'y termine et forme une liaison à lui, tan
 comment un réseau est câblé. *Liaisons continues* dans les propriétés d'une épissure (`function.continuous_points`, p. ex. `1:2`, ou `1:2 3:4` pour quatre
 raccordements) nomme les points de raccordement entre lesquels un conducteur passe sans être coupé, comme avec une dérivation serrée sur un fil : c'est une
 seule liaison avec un numéro et une longueur, les listes nomment l'épissure parmi celles qu'elle traverse (`feedthroughs`), et la dérivation se termine
-toujours à l'épissure.
+toujours à l'épissure. La vérification *Liaisons continues des épissures* (`continuous_connections`) signale une paire où aucun conducteur ne passe, par
+exemple avec un point de raccordement que l'épissure n'a pas.
 
 ## Définitions de liaison et de câble
 
