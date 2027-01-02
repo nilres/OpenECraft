@@ -1073,7 +1073,10 @@ conductores, y datos o una pantalla de grupo en un conductor que el cable no tie
 conservan `cable` y `core` hasta que se lean los conductores en su lugar.
 `set_core_values` da a un conductor su propio `color` y `cross_section`, que lee la conexión que
 lleva donde sus hilos no fijan ninguno (vacío: el color que nombra su designación y la sección del
-cable). `unused_cores` lista los conductores de un cable que no llevan ninguna conexión.
+cable). `set_core_pairs` dice qué conductores están trenzados entre sí: `pairs` da el índice de par de cada conductor en su
+orden (`1 1 2 2`, `-` para ninguno), `size` los agrupa (2 para pares, 4 para cuadretes en estrella; los conductores de
+protección y los sobrantes no están en ninguno). `list_cable_cores` y `list_connections` lo dan como `pair`, y `cable_cores`
+notifica un par de un solo conductor. `unused_cores` lista los conductores de un cable que no llevan ninguna conexión.
 `select_line` elige el artículo de un cable de una lista de preselección (`parts`, en orden; sin
 ella los artículos de cable con al menos la sección del cable, primero la más cercana y luego
 menos conductores): el primero con suficientes
