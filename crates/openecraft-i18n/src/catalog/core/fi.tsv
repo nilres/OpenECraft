@@ -1910,7 +1910,6 @@ No device connection point with this id on the page	Sivulla ei ole laitteen liit
 No devices to add to the single-line diagram	Ei laitteita lisättäväksi yksinapaiseen kaavioon
 No document embedded - choose a file in the page properties	Dokumenttia ei ole upotettu - valitse tiedosto sivun ominaisuuksissa
 No enclosure has a hole or a cutout	Missään kotelossa ei ole reikää eikä aukkoa
-No enclosure in the panel layout yet.	Keskuksen asettelussa ei ole vielä koteloa.
 No enclosure: an open assembly	Ei koteloa: avoin kojeisto
 No ferrule for {} at {} (wire to {})	Ei pääteholkkia kohteelle {} kohdassa {} (johdin kohteeseen {})
 No ferrule of the colour code set for the project takes the cross-section of a wire, so the ferrule is missing in the bill of materials. Fix: choose a colour code with that size, another termination of the wire end, or another cross-section.	Mikään projektille asetetun värikoodin pääteholkki ei sovi johdon poikkipinta-alalle, joten pääteholkki puuttuu osaluettelosta. Korjaus: valitse värikoodi, jossa kyseinen koko on, toinen johdonpään päätetapa tai toinen poikkipinta-ala.
