@@ -811,6 +811,25 @@ fn a_translation_run_stays_with_its_project() {
     assert!(app.languages_ui.run.is_none(), "another project took its place");
 }
 
+/// The machine being edited in the Machining pane is not stored in the project of another window.
+#[test]
+fn a_machine_being_edited_stays_with_its_project() {
+    let (mut app, _ctx) = app();
+    let n = second(&mut app, "Second");
+    app.activate(MAIN);
+    let machine = openecraft_core::manufacturing::machines::get(&app.session.prj, "drill_mill_iso").unwrap();
+    let draft = crate::app::machining_ui::Draft { machine, from: None };
+    app.machining_ui.draft = Some(draft.clone());
+    app.machining_ui.open = true;
+    app.activate(n);
+    assert!(app.machining_ui.draft.is_none(), "not shown over the other project");
+    assert!(app.machining_ui.open, "the pane asked for still opens");
+    app.activate(MAIN);
+    assert_eq!(app.machining_ui.draft, Some(draft));
+    app.replace_project(Project::new_default(), None);
+    assert!(app.machining_ui.draft.is_none(), "another project took its place");
+}
+
 #[test]
 fn a_project_opened_beside_draws_with_the_graphics_card_from_its_first_frame() {
     let (mut app, _ctx) = app();
