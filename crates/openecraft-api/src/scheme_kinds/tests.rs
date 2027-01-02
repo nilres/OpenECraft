@@ -11,6 +11,13 @@ fn sample(k: &SchemeKind) -> Value {
         "import_scheme" => json!({ "name": "ERP", "system": "erp", "key": { "column": "Tag", "convert": "trim(value)" }, "id": { "column": "Id", "convert": "" }, "fields": [{ "field": "part", "column": "Part", "convert": "" }], "missing": "mark" }),
         "export_profile" => json!({ "name": "PLC", "exporter": "plc_variables", "language": "", "options": {}, "charset": { "extra": "_", "replacement": "_", "unicode": true, "max_len": 24, "no_leading_digit": true, "collapse": false } }),
         "workflow_bundle" => json!({ "name": "Supplier", "description": "Handover", "schemes": {} }),
+        "designation_scheme" => {
+            let filter = json!({ "skip_kinds": ["Pe", "DcPlus"], "trades": ["electrical", "process"], "functions": ["fn.no"], "conductors": ["wire", "bundle"] });
+            let mut wires = json!({ "per": "Wire", "scheme": "Format", "format": "{page}.{n}", "prefix": "W", "start": 5, "step": 2, "digits": 3, "hidden": true });
+            wires.as_object_mut().unwrap().extend(filter.as_object().unwrap().clone());
+            let devices = json!({ "by_format": true, "format": "letter & page & n", "letters": { "Q": "letter & n" }, "start": 3, "step": 2, "reuse": "fill_gaps", "insertion": "later", "paste": "keep", "paste_ask": true, "paste_prefix": true, "not_numbered": ["terminals", "plc"] });
+            json!({ "name": "Plant", "description": "Power", "wires": wires, "devices": devices, "filter": filter })
+        }
         other => panic!("no sample of {other}"),
     }
 }
@@ -82,5 +89,29 @@ fn the_fields_cover_what_a_scheme_holds() {
         let mut item = s.project().unwrap().general_shelf().item(k.kind, k.name_of(&sample(k))).unwrap().unwrap();
         item.as_object_mut().unwrap().remove(k.name.key);
         check(k.kind, k.fields, &item);
+    }
+}
+
+/// Every value a field offers is one the kind knows.
+#[test]
+fn every_choice_of_a_numbering_scheme_is_taken() {
+    let k = kind("designation_scheme").unwrap();
+    for top in k.fields {
+        let Edit::Optional(fields) = top.edit else { continue };
+        for f in fields {
+            let values: Vec<Value> = match f.edit {
+                Edit::Choice(all) => all.iter().map(|(v, _)| json!(v)).collect(),
+                Edit::Choices(all) => vec![all.iter().map(|(v, _)| *v).collect()],
+                _ => continue,
+            };
+            for v in values {
+                let mut scheme = k.complete(sample(k));
+                scheme[top.key][f.key] = v.clone();
+                let mut s = new_session();
+                let (command, args) = k.set(&scheme);
+                run(&mut s, command, args).unwrap_or_else(|e| panic!("{} {v}: {e}", f.key));
+                assert_eq!(k.schemes(s.project().unwrap())[0].0, scheme);
+            }
+        }
     }
 }

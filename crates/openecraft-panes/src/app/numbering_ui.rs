@@ -42,6 +42,10 @@ pub struct NumberingUi {
     pub tags: Option<TagsDraft>,
     /// The paste waiting for the answer which tags its devices get.
     pub paste: Option<PasteQuestion>,
+    /// The name the settings of wires or devices are kept by as a scheme, as typed.
+    pub scheme: String,
+    /// The scheme whose filter limits the numbering of the wires; empty: all.
+    pub run_filter: String,
 }
 
 /// What waits for the answer to the question.
