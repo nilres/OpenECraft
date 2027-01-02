@@ -12,6 +12,7 @@ fn project() -> Project {
     prj.languages.set("Motor", "de", "Antrieb");
     let text = |id| TextItem { id, text: "Pump".into(), ..Default::default() };
     prj.pages[0].symbols = vec![SymbolInst { id: 11, sym: "motor3".into(), tag: "-M1".into(), function_text: "Motor".into(), ..Default::default() }];
+    prj.pages[0].description.clear();
     prj.pages[0].texts = vec![text(20)];
     let mut graphic = prj.pages[0].clone();
     graphic.id = 900;

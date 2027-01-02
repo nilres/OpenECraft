@@ -853,6 +853,14 @@ Description of the last revision	Beschreibung der letzten Revision	Description d
 Description of the page's document kind (structure management)	Beschreibung der Dokumentart der Seite (Strukturkennzeichenverwaltung)	Description du type de document de la page (gestion des identificateurs de structure)	Descripción del tipo de documento de la página (gestión de identificadores de estructura)
 Description of the page's function (structure management)	Beschreibung der Funktion der Seite (Strukturkennzeichenverwaltung)	Description de la fonction de la page (gestion de structure)	Descripción de la función de la página (gestión de estructura)
 Description of the page's location (structure management)	Beschreibung des Orts der Seite (Strukturkennzeichenverwaltung)	Description de l'emplacement de la page (gestion de structure)	Descripción de la ubicación de la página (gestión de estructura)
+Descriptions of PLC cards	Beschreibungen der SPS-Karten	Descriptions des cartes API	Descripciones de tarjetas PLC
+Descriptions of cables	Beschreibungen der Kabel	Descriptions des câbles	Descripciones de cables
+Descriptions of control loops	Beschreibungen der PLT-Stellen	Descriptions des boucles de régulation	Descripciones de lazos de control
+Descriptions of devices	Beschreibungen der Betriebsmittel	Descriptions des appareils	Descripciones de dispositivos
+Descriptions of harnesses	Beschreibungen der Kabelbäume	Descriptions des faisceaux	Descripciones de mazos de cables
+Descriptions of potentials	Beschreibungen der Potentiale	Descriptions des potentiels	Descripciones de potenciales
+Descriptions of revisions	Beschreibungen der Revisionen	Descriptions des révisions	Descripciones de revisiones
+Descriptions of structure identifiers	Beschreibungen der Strukturkennzeichen	Descriptions des identifiants de structure	Descripciones de identificadores de estructura
 Designer	Konstrukteur	Concepteur	Proyectista
 Desk	Schreibtisch	Bureau	Escritorio
 Determine symbolic addresses of PLC points by target tracking	Symbolische Adressen von SPS-Anschlusspunkten durch Zielverfolgung ermitteln	Déterminer les adresses symboliques des points de connexion API par suivi de cible	Determinar las direcciones simbólicas de los puntos de conexión PLC por seguimiento de destino
@@ -1185,6 +1193,7 @@ Free	Frei	Libre	Libre
 Free air (mm)	Freie Verlegung (mm)	Air libre (mm)	Aire libre (mm)
 Free outline	Freie Kontur	Contour libre	Contorno libre
 Free run	Freie Verlegung	Pose libre	Tendido libre
+Free texts	Freie Texte	Textes libres	Textos libres
 FreeCAD panel layout (macro, .FCStd)	FreeCAD-Schaltschrankaufbau (Makro, .FCStd)	Implantation d'armoire FreeCAD (macro, .FCStd)	Diseño de armario para FreeCAD (macro, .FCStd)
 Freestanding on posts	Freiflächenanlage auf Pfosten	Au sol sur pieux	Sobre suelo en postes
 Frequency (Hz)	Frequenz (Hz)	Fréquence (Hz)	Frecuencia (Hz)
@@ -2311,6 +2320,7 @@ Pack to the left	Nach links zusammenschieben	Serrer vers la gauche	Juntar a la i
 Pack to the right	Nach rechts zusammenschieben	Serrer vers la droite	Juntar a la derecha
 Pack upwards	Nach oben zusammenschieben	Serrer vers le haut	Juntar hacia arriba
 Page / column (3.4.1)	Seite / Spalte (3.4.1)	Page / colonne (3.4.1)	Página / columna (3.4.1)
+Page descriptions	Seitenbeschreibungen	Descriptions des pages	Descripciones de páginas
 Page designation	Seitenkennzeichnung	Désignation de page	Designación de página
 Page designation (=A1+CAB1&EFS)	Seitenkennzeichnung (=A1+CAB1&EFS)	Désignation de page (=A1+CAB1&EFS)	Designación de página (=A1+CAB1&EFS)
 Page list	Seitenliste	Liste des pages	Lista de páginas
@@ -3193,6 +3203,7 @@ Sum	Summe	Somme	Suma
 Sun {} h a year, {} h where it shines longest	Sonne {} h im Jahr, {} h, wo sie am längsten scheint	Soleil {} h par an, {} h là où il brille le plus longtemps	Sol {} h al año, {} h donde da más tiempo
 Supplementary bonding	Zusätzlicher Schutzpotentialausgleich	Liaison équipotentielle supplémentaire	Conexión equipotencial suplementaria
 Supplementary fields	Zusatzfelder	Champs supplémentaires	Campos adicionales
+Supplementary texts of structure identifiers	Zusatztexte der Strukturkennzeichen	Textes complémentaires des identifiants de structure	Textos complementarios de identificadores de estructura
 Suppliers	Lieferanten	Fournisseurs	Proveedores
 Supply and metering	Einspeisung und Messung	Alimentation et comptage	Alimentación y medida
 Supply network	Netzform	Schéma de liaison à la terre	Esquema de conexión a tierra
@@ -5407,25 +5418,3 @@ yellow	gelb	jaune	amarillo
 Δt0.5 (K)	Δt0,5 (K)	Δt0,5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
-Page descriptions	Seitenbeschreibungen	Descriptions des pages	Descripciones de páginas
-Free texts	Freie Texte	Textes libres	Textos libres
-Descriptions of devices	Beschreibungen der Betriebsmittel	Descriptions des appareils	Descripciones de dispositivos
-Descriptions of cables	Beschreibungen der Kabel	Descriptions des câbles	Descripciones de cables
-Descriptions of PLC cards	Beschreibungen der SPS-Karten	Descriptions des cartes API	Descripciones de tarjetas PLC
-Descriptions of harnesses	Beschreibungen der Kabelbäume	Descriptions des faisceaux	Descripciones de mazos de cables
-Descriptions of potentials	Beschreibungen der Potentiale	Descriptions des potentiels	Descripciones de potenciales
-Descriptions of control loops	Beschreibungen der PLT-Stellen	Descriptions des boucles de régulation	Descripciones de lazos de control
-Descriptions of revisions	Beschreibungen der Revisionen	Descriptions des révisions	Descripciones de revisiones
-Descriptions of structure identifiers	Beschreibungen der Strukturkennzeichen	Descriptions des identifiants de structure	Descripciones de identificadores de estructura
-Supplementary texts of structure identifiers	Zusatztexte der Strukturkennzeichen	Textes complémentaires des identifiants de structure	Textos complementarios de identificadores de estructura
-What is translated	Was übersetzt wird	Ce qui est traduit	Qué se traduce
-What is translated ({} switched off)	Was übersetzt wird ({} ausgeschaltet)	Ce qui est traduit ({} désactivés)	Qué se traduce ({} desactivados)
-What is not checked stays in the source language everywhere and is not listed as missing. Its translations stay in the dictionary.	Was nicht angehakt ist, bleibt überall in der Quellsprache und wird nicht als fehlend aufgeführt. Seine Übersetzungen bleiben im Wörterbuch.	Ce qui n’est pas coché reste partout dans la langue source et n’est pas signalé comme manquant. Ses traductions restent dans le dictionnaire.	Lo que no está marcado queda en todas partes en el idioma de origen y no aparece como pendiente. Sus traducciones se conservan en el diccionario.
-Texts on pages of the type	Texte auf Seiten des Typs	Textes sur les pages du type	Textos en páginas del tipo
-Name a kind of text or a page type	Eine Textart oder einen Seitentyp angeben	Indiquez un genre de texte ou un type de page	Indique una clase de texto o un tipo de página
-Unknown kind of text: {}	Unbekannte Textart: {}	Genre de texte inconnu : {}	Clase de texto desconocida: {}
-Lists the kinds of texts and the types of pages of the project and whether they are translated	Listet die Textarten und die Seitentypen des Projekts auf und ob sie übersetzt werden	Liste les genres de textes et les types de pages du projet et indique s’ils sont traduits	Lista las clases de textos y los tipos de páginas del proyecto y si se traducen
-Switches the translation of kinds of texts or of the texts on pages of a type on or off (translation_extent lists them): a text switched off stays as it is in every language, is no missing word and is not sent to a translator	Schaltet die Übersetzung von Textarten oder der Texte auf Seiten eines Typs ein oder aus (translation_extent listet sie auf): Ein ausgeschalteter Text bleibt in jeder Sprache, wie er ist, ist kein fehlendes Wort und geht an keinen Übersetzer	Active ou désactive la traduction de genres de textes ou des textes sur les pages d’un type (translation_extent les liste) : un texte désactivé reste tel quel dans chaque langue, n’est pas un mot manquant et n’est pas envoyé à un traducteur	Activa o desactiva la traducción de clases de textos o de los textos en páginas de un tipo (translation_extent las lista): un texto desactivado queda igual en todos los idiomas, no es una palabra pendiente y no se envía a un traductor
-Kinds of texts separated by commas or blanks, e.g. symbol.function_text, text.text	Textarten, durch Kommas oder Leerzeichen getrennt, z. B. symbol.function_text, text.text	Genres de textes séparés par des virgules ou des espaces, p. ex. symbol.function_text, text.text	Clases de textos separadas por comas o espacios, p. ej. symbol.function_text, text.text
-Keys of page types separated by commas or blanks, e.g. graphic, cover	Schlüssel von Seitentypen, durch Kommas oder Leerzeichen getrennt, z. B. graphic, cover	Clés de types de page séparées par des virgules ou des espaces, p. ex. graphic, cover	Claves de tipos de página separadas por comas o espacios, p. ej. graphic, cover
-Whether they are translated	Ob sie übersetzt werden	S’ils sont traduits	Si se traducen
