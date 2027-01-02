@@ -242,6 +242,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Seznam dělení měděných přípojnic
 Core designation	Označení žíly
 Core designation to put it before; without it: at the end	Označení žíly, před kterou ji umístit; bez něj: na konec
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Označení žil oddělená mezerami, např. BN BK GY GNYE, nebo počet žil s jejich průřezem: 4x1.5, 4G1.5 (jedna z nich je ochranný vodič GNYE), 2x2x0.5 (páry)
 Corner points in metres	Rohové body v metrech
 Corner points on the mounting plate in mm	Rohové body na montážní desce v mm
 Corner radius of a rectangular cutout in mm	Poloměr rohu obdélníkového výřezu v mm
@@ -375,6 +376,8 @@ Distance of the border from the paper edge in mm	Vzdálenost rámečku od okraje
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	Vzdálenost čáry od prvního bodu v mm: kladná nad vodorovnou, vpravo od svislé kóty
 Distance of the points of the calculation in mm; 0: by the size of the room	Vzdálenost bodů výpočtu v mm; 0: podle velikosti místnosti
 Distance of two numbers (default 1)	Rozestup dvou čísel (výchozí 1)
+Distance to the next piece downwards in mm (default 0)	Vzdálenost k další části směrem dolů v mm (výchozí 0)
+Distance to the next piece to the right in mm (default 20)	Vzdálenost k další části doprava v mm (výchozí 20)
 Distribute vertically (default horizontally)	Rozmístit svisle (výchozí vodorovně)
 Distributes symbols, texts and graphics evenly between the first and the last one	Rovnoměrně rozmístí symboly, texty a grafiku mezi prvním a posledním
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Součinitel soudobosti spotřebičů (0: IEC 61439-1, tabulka 101)
@@ -392,6 +395,7 @@ Draws a circuit from a description on a new page	Nakreslí obvod podle popisu na
 Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Nakreslí funkci přístroje ještě jednou, např. jednopólově nebo na stránce přehledu: nový symbol zobrazuje její data. Funkce nakreslená jen jednopólově tak získá svůj vícepólový symbol. Svorka nakreslená ještě jednou na stránce schématu je její částí: tam zapojenou, spojenou se svorkou a na svorkovnici tvoří jednu svorku. Typ zobrazení vyplývá ze stránky a symbolu. S enclosure místo page a symbol umístí přístroj hlavní funkce do rozvržení rozváděče
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Nakreslí stránku jako SVG tak, jak ji ukazuje náhled; volby: černobíle, vystředěnou na prvky, s prvky vrstev, které se netisknou, bez křížových odkazů (každá ve výchozím stavu vypnutá)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Nakreslí oblast s obrysem libovolného tvaru: přístroje, jejichž hlavní funkce v ní leží, převezmou její označení struktury místo označení stránky
+Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)	Nakreslí svorku po částech v řadě na stránku schématu, každou s dalšími přípojnými body jejího artiklu: tolik, kolik je třeba, aby byly nakresleny všechny, nebo count. Každá část je zapojena tam, kde stojí, a spojena se svorkou (viz place_function)
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Nakreslí vodič mezi dvěma přípojnými body, např. -K1:A1 do -S1:14 (#id:pin u nejednoznačných, název u potenciálů, 1, 2… u bodů bez označení)
 Draws a wire through two or more points	Nakreslí vodič přes dva nebo více bodů
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Kreslí vodiče na stránkách schématu a v exportu PDF / SVG v jejich barvě, nebo černě
@@ -468,6 +472,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	Rozvin měděné přípojnice (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Rozviny všech měděných přípojnic (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Ploché střechy a pozemní pole: směr, kterým moduly hledí, ve stupních, proti směru hodinových ručiček při pohledu shora (0: směrem k +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Sleduje spojení vodiče přes všechny stránky: jeho síť až k dalším přípojným bodům, jeho signál dále přes svorky a ochranné přístroje, nebo jeho potenciál i přes spínací přístroje
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	U symbolu: klíč dodávaného symbolu, místo kterého se kreslí, např. coil; oba potřebují stejné připojovací body
 Forgets the whole record instead: every wire is new again	Místo toho zapomene celý záznam: každý vodič je znovu nový
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formulář: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schémata svorek a kabelů jako výkresy), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -657,6 +662,7 @@ Item id of the function it shows; 0: a function of its own	Id položky funkce, k
 Item id of the symbol (list_placements)	ID prvku symbolu (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	ID prvku symbolu funkce nebo jednoho z jejích umístění (list_placements)
 Item id of the symbol or the panel item (list_placements)	ID prvku symbolu nebo prvku rozvržení rozváděče (list_placements)
+Item id of the terminal or of one of its pieces (get_strip)	ID prvku svorky nebo jedné z jejích částí (get_strip)
 Item ids	ID prvků
 Item ids to release from the box	Id prvků, které se z rámečku uvolní
 Item ids to take into the box	Id prvků, které se do rámečku zahrnou
@@ -1058,6 +1064,7 @@ Number of cores of the cable (default: 3, three-phase 5)	Počet žil kabelu (vý
 Number of equal bars	Počet stejných přípojnic
 Number of indexed values (0 = a single value)	Počet indexovaných hodnot (0 = jedna hodnota)
 Number of objects of the group to skip (default 0)	Počet přeskočených objektů skupiny (výchozí 0)
+Number of pieces (default: until all connection points of the part are drawn)	Počet částí (výchozí: dokud nejsou nakresleny všechny přípojné body artiklu)
 Number of rows	Počet řádků
 Number of the control point along the route, from 1	Číslo průchozího bodu podél trasy, od 1
 Number of the control point along the route, from 1 (all if missing)	Číslo průchozího bodu podél trasy, od 1 (všechny, pokud chybí)
@@ -1130,7 +1137,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Jen wire, cable nebo tube
 Only wires with this state: open, one_end, locked, wired, changed or problem	Jen vodiče s tímto stavem: open, one_end, locked, wired, changed nebo problem
 Opaque background in the paper colour	Neprůhledné pozadí v barvě papíru
+Open; false: closed again	Otevřené; false: opět sepnuté
 Openings: auto (punch of the size, else contour) or contour	Otvory: auto (razník dané velikosti, jinak obrys) nebo contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Otevře nebo sepne odpojovací, spínací a pojistkové svorky svorkovnice: strany otevřené svorky jsou ve výkresu, seznamech a přehledech svorek samostatné sítě; jištění, dimenzování kabelů, zatížení a zkrat se počítají se sepnutou svorkou
 Operating pressure in bar (0 = hose ratings are not checked)	Provozní tlak v bar (0 = tlakové třídy hadic se nekontrolují)
 Option name	Název volby
 Option name, e.g. STARTER	Název volby, např. STARTER
@@ -1711,6 +1720,7 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	Seřazené normy projektu, ve kterých se hledají položky knihovny, první shoda až po General
 The pages do not use the aspect {}	Stránky nepoužívají aspekt {}
 The pages to move (names separated by commas)	Stránky k přesunutí (názvy oddělené čárkami)
+The pieces would lie on one another: give dx or dy	Části by ležely na sobě: zadejte dx nebo dy
 The plinth height must not be negative	Výška soklu nesmí být záporná
 The plot frame {} is in use	Rámeček výkresu {} se používá
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Rámeček výkresu {} používají stránky {}: po této změně by jej neměla žádná norma projektu
@@ -1834,6 +1844,7 @@ Unknown door hinge: {}	Neznámá strana závěsů: {}
 Unknown door leaves: {}	Neznámá křídla dveří: {}
 Unknown earth electrode: {}	Neznámý zemnič: {}
 Unknown earthing system: {}	Neznámá soustava uzemnění: {}
+Unknown extent {}: net, signal or potential	Neznámý rozsah {}: net, signal nebo potential
 Unknown face {}	Neznámá plocha {}
 Unknown fastening: {}	Neznámé upevnění: {}
 Unknown field object: {}	Neznámý objekt v poli: {}
@@ -1955,8 +1966,10 @@ Write the table to this file: an Excel workbook when its name ends in .xlsx, els
 Writes the text of a prompt of list_prompts for the project	Zapíše text promptu z list_prompts pro projekt
 X of the point in mm from the left of the enclosure	X bodu v mm od levé strany skříně
 X position in mm	Poloha X v mm
+X position of the first piece in mm	Poloha X první části v mm
 Y of the point in mm from the top of the enclosure	Y bodu v mm od horní strany skříně
 Y position in mm (downwards)	Poloha Y v mm (směrem dolů)
+Y position of the first piece in mm (downwards)	Poloha Y první části v mm (směrem dolů)
 \"{}\" is no corner: two numbers with a comma, e.g. 60,40	„{}“ není roh: dvě čísla s čárkou, např. 60,40
 along needs the side auto	along vyžaduje stranu auto
 any, wires, cables or tubes	any, wires, cables nebo tubes
@@ -1996,6 +2009,7 @@ limit must be at least 1 and offset at least 0	limit musí být alespoň 1 a off
 main (default), supplementary or functional	main (výchozí), supplementary nebo functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (desetinné palce) nebo fraction (palce se zlomky do 1/16)
 mounted, problem or open	mounted, problem nebo open
+net, signal or potential (default)	net, signal nebo potential (výchozí)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond nebo accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (výchozí), manufacturer, product_group, structure nebo location přístrojů, nebo klíč vlastnosti artiklu či přístroje (part.supplier); více úrovní oddělených čárkami, vnější jako první (location,manufacturer)
 numbers or letters	numbers nebo letters

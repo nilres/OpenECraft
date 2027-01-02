@@ -2,6 +2,7 @@
 (any)	(vilkårlig)
 (missing main function)	(hovedfunktion mangler)
 (no part)	(ingen artikel)
+(open)	(åben)
 - - closes a loop, not to scale	- - lukker en sløjfe, ikke i mål
 // branch not to scale	// gren ikke i målestok
 1 · First circuit: push buttons and lamps	1 · Første kreds: trykknapper og lamper
@@ -167,6 +168,7 @@ Arms {} and {}	Arme {} og {}
 Assemblies that contain themselves	Samlinger, der indeholder sig selv
 Asset number	Aktivnummer
 Assumed	Antaget
+At most {} pieces can be drawn at once	Højst {} dele kan tegnes på én gang
 Author of the last revision	Forfatter til den seneste revision
 Autotransformer 1-phase	Autotransformer 1-faset
 Autotransformer 1-phase, adjustable	Autotransformer 1-faset, justerbar
@@ -294,6 +296,7 @@ Cable {} is a {} cable on a {} connection	Kablet {} er et {}-kabel på en {}-for
 Cable {} is used for {} bus connections	Kablet {} bruges til {} busforbindelser
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} kræver en bøjningsradius på {} mm, slæbekæde {} har {} mm
 Cables and wire numbers	Kabler og ledningsnumre
+Calculated with these opened terminals closed: {}	Beregnet med disse åbnede klemmer sluttet: {}
 Cam profile switch NC	Kurveafbryder, bryde
 Cam profile switch NO	Kurveafbryder, slutte
 Cam switch NC	Kamafbryder, bryde
@@ -2379,6 +2382,7 @@ Terminal strip {}	Klemrække {}
 Terminal strips and PLC addresses	Klemrækker og PLC-adresser
 Terminal {}	Klemme {}
 Terminal {} is drawn with {} connection points, its template has {}	Klemme {} er tegnet med {} tilslutningspunkter, dens funktionsskabelon har {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Klemme {} er åben: dens sider er adskilte net; beskyttelse, kabeldimensionering, belastninger og kortslutning beregnes med den sluttet
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klemme {} på klemrækken {} har artiklen {} fra sit område: skift områdets artikel ved dets hovedklemme
 Terminal, square (CH)	Klemme, kvadratisk (CH)
 Termination (from)	Afslutning (fra)
@@ -2667,7 +2671,6 @@ Through-beam sensor, 3-wire	Gennemstrålingssensor, 3-leder
 Through-beam sensor, 4-wire	Gennemstrålingssensor, 4-leder
 Through-beam transmitter	Gennemstrålingssender
 Thyristor	Thyristor
-Tightening torque	Tilspændingsmoment
 Tilted on a flat roof	Skråt på fladt tag
 Time a key point stays marked after the pointer left it	Tid, et nøglepunkt forbliver markeret, efter markøren har forladt det
 Time function	Tidsfunktion
@@ -3128,6 +3131,7 @@ yellow	gul
 {} is no luminaire for the ceiling	{} er ikke en loftarmatur
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} er ikke et navn på en indgang: små bogstaver, cifre og _, ikke et ord i formatsproget
 {} is no structure: enter it as =A1+CAB1	{} er ikke en struktur: angiv den som =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} er ikke en klemme: kun en klemme kan tegnes i dele
 {} is no valid library item of the kind {}: it was not applied	{} er ikke et gyldigt bibliotekselement af typen {}: det blev ikke anvendt
 {} is no valid name: letters, digits and _, not starting with a digit	{} er ikke et gyldigt navn: bogstaver, cifre og _, må ikke begynde med et ciffer
 {} is not a busbar machine	{} er ikke en skinnebearbejdningsmaskine
@@ -3230,6 +3234,7 @@ yellow	gul
 {}: PV arrays {} and {} lie over each other	{}: solcelleanlæg {} og {} ligger over hinanden
 {}: \"{}\" is not one of {}	{}: \"{}\" er ikke en af {}
 {}: a TT system needs a residual current device	{}: Et TT-system kræver en fejlstrømsafbryder
+{}: a cable has 1 to {} cores	{}: et kabel har 1 til {} ledere
 {}: a layer name has at most {} characters	{}: et lagnavn har højst {} tegn
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: et lagnavn har kun bogstaverne A til Z, cifre og tegnene _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: en skærm er tegnet, men kablet er indstillet til ingen skærm
@@ -3252,6 +3257,7 @@ yellow	gul
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tegn i dette navn, der kan afslutte en kommentar eller en linje, skrives som _ i programmet
 {}: column {} holds a formula without a value: {}	{}: Kolonnen {} indeholder en formel uden værdi: {}
 {}: compression method not supported	{}: komprimeringsmetoden understøttes ikke
+{}: conductors of different cross-sections are entered as a list of cores	{}: ledere med forskellige tværsnit indtastes som en liste af ledere
 {}: connection point {} of terminal {} is drawn {} times	{}: tilslutningspunkt {} på klemme {} er tegnet {} gange
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolets tilslutningspunkter {} er forbundet; kun en tegning uden ledninger kan være en parkrydsreference
 {}: connection points {} used by {} functions (pages {})	{}: tilslutningspunkter {} bruges af {} funktioner (sider {})
@@ -3300,6 +3306,7 @@ yellow	gul
 {}: mounting planes {} and {} run into each other	{}: monteringsplanerne {} og {} går ind i hinanden
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: ingen forbrugsdata for {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: intet tværsnit, f.eks. 4x1.5 eller 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: ingen boredata, huller eller udskæringer på {} er antaget: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen broartikel til broen {} (tekniske data Jumper for klemmeartiklen)
 {}: no light	{}: intet lys
@@ -3351,6 +3358,7 @@ yellow	gul
 {}: symbol {} has not as many connection points as the terminal	{}: symbolet {} har ikke lige så mange tilslutningspunkter som klemmen
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbol {} har {} tilslutningspunkter, det tegnede symbol har {}
 {}: symbol {} is no function of this device	{}: symbol {} er ikke en funktion af denne enhed
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: klemme {} kan ikke åbnes, dens type er {}; skille-, afbryder- og sikringsklemmer kan
 {}: terminal {} does not stand next to its block {}	{}: klemme {} står ikke ved siden af sin blok {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klemme {} findes allerede; et andet symbol på den etage ville være den samme klemme
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klemme {} har i projektfilen en etage, der ikke er 1 til 9; den regnes som ingen etage
@@ -3392,6 +3400,7 @@ yellow	gul
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: lynbeskyttelsen har ingen vægge at løbe langs: bygningen har ingen rum eller tage
 {}: the module {} of PV array {} has no electrical data	{}: modulet {} i solcelleanlæg {} har ingen elektriske data
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: parrene, som strømmen løber igennem, passer ikke til tilslutningspunkterne i dens funktionsdefinition, beregningerne stopper der
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: artiklen for klemme {} angiver intet tilslutningspunkt, der ikke allerede er tegnet; angiv antallet af dele
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: projektet gik tilbage til sin tilstand ({}), eller historikken viser ikke, at kildens er lavet ud fra den. Den erstattes kun, når du vælger elementet
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: Mærkestrømmen \"{}\" angivet for apparatet er ikke et tal over 0, beregningerne bruger artiklens
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: Mærkeeffekten \"{}\" angivet for apparatet er ikke et tal over 0, beregningerne bruger artiklens

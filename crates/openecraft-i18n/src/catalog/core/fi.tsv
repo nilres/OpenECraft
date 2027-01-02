@@ -2,6 +2,7 @@
 (any)	(mikä tahansa)
 (missing main function)	(päätoiminto puuttuu)
 (no part)	(ei osaa)
+(open)	(auki)
 - - closes a loop, not to scale	- - sulkee silmukan, ei mittakaavassa
 // branch not to scale	// haara ei mittakaavassa
 1 · First circuit: push buttons and lamps	1 · Ensimmäinen piiri: painikkeet ja merkkivalot
@@ -338,6 +339,7 @@ Asset number	Omaisuusnumero
 Assigned part position	Määritetyn osan positio
 Assigned part position {} does not exist on this device	Määritetyn osan positiota {} ei ole tässä laitteessa
 Assumed	Oletettu
+At most {} pieces can be drawn at once	Kerralla voidaan piirtää enintään {} palaa
 Attribute mapping needs NAME=target, got {}	Attribuuttikuvaus vaatii muodon NIMI=kohde, saatiin {}
 Author of the last revision	Viimeisimmän revision tekijä
 Automatic function text	Automaattinen toimintoteksti
@@ -514,6 +516,7 @@ Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kaapeli {} tarvit
 Cable {}: its cores to {} are not laid, the devices are not in the enclosure its sheath ends in	Kaapeli {}: sen johtimia kohteeseen {} ei ole reititetty, laitteet eivät ole kotelossa, johon sen vaippa päättyy
 Cables and wire numbers	Kaapelit ja johtonumerot
 Cables, harnesses and enclosures	Kaapelit, johtosarjat ja kotelot
+Calculated with these opened terminals closed: {}	Laskettu niin, että nämä avatut riviliittimet ovat kiinni: {}
 Calculation, IEC/TR 60890 (10.10.4.3)	Laskenta, IEC/TR 60890 (10.10.4.3)
 Cam profile switch NC	Käyränokkakytkin, avautuva
 Cam profile switch NO	Käyränokkakytkin, sulkeutuva
@@ -3281,6 +3284,7 @@ Terminal with four connection points	4-liitäntäinen riviliitin
 Terminal with four connection points, square (CH)	4-liitäntäinen riviliitin, neliö (CH)
 Terminal {}	Riviliitin {}
 Terminal {} is drawn with {} connection points, its template has {}	Riviliitin {} on piirretty {} liitäntäpisteellä, sen toimintomallissa niitä on {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Riviliitin {} on auki: sen puolet ovat erillisiä verkkoja; suojaus, kaapelimitoitus, kuormat ja oikosulku lasketaan liitin kiinni
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Riviliittimellä {} riviliitinrimassa {} on alueensa osa {}: vaihda alueen osa sen pääriviliittimessä
 Terminal, square (CH)	Riviliitin, neliö (CH)
 Termination (from)	Pääte (mistä)
@@ -3967,7 +3971,6 @@ Through-beam sensor, 3-wire	Läpisäteilyvalokenno, 3-johtiminen
 Through-beam sensor, 4-wire	Läpisäteilyvalokenno, 4-johtiminen
 Through-beam transmitter	Läpisäteilyvalokennon lähetin
 Thyristor	Tyristori
-Tightening torque	Kiristysmomentti
 Tilted on a flat roof	Kallistettuna tasakatolla
 Time a key point stays marked after the pointer left it	Aika, jonka avainpiste pysyy merkittynä osoittimen poistuttua
 Time function	Aikatoiminto
@@ -4683,6 +4686,7 @@ yellow	keltainen
 {} is no structure identifier: {}	{} ei ole rakennetunnus: {}
 {} is no structure: enter it as =A1+CAB1	{} ei ole rakenne: anna se muodossa =A1+CAB1
 {} is no target of a link: an object or a web address	{} ei ole linkin kohde: objekti tai verkko-osoite
+{} is no terminal: only a terminal can be drawn in pieces	{} ei ole riviliitin: vain riviliittimen voi piirtää paloina
 {} is no valid library item of the kind {}: it was not applied	{} ei ole kelvollinen tyypin {} kirjastokohde: sitä ei otettu käyttöön
 {} is no valid name: letters, digits and _, not starting with a digit	{} ei ole kelvollinen nimi: kirjaimet, numerot ja _, ei saa alkaa numerolla
 {} is not a PNG, JPEG or SVG image	{} ei ole PNG-, JPEG- tai SVG-kuva
@@ -4900,6 +4904,7 @@ yellow	keltainen
 {}: \"{}\" is not one of {}	{}: \"{}\" ei ole mikään arvoista {}
 {}: a TT system needs a residual current device	{}: TT-järjestelmä tarvitsee vikavirtasuojan
 {}: a busbar system has no part, the size of its bars is not known	{}: virtakiskojärjestelmällä ei ole osaa, sen kiskojen kokoa ei tiedetä
+{}: a cable has 1 to {} cores	{}: kaapelissa on 1–{} johdinta
 {}: a further placement has the connection points of its function; these values would change them	{}: toisella sijoituksella on toimintonsa liitäntäpisteet; nämä arvot muuttaisivat niitä
 {}: a jumper joins no terminals of the strip	{}: silta ei yhdistä yhtään riviliitinriman riviliitintä
 {}: a jumper of terminal {} ends at a terminal that is not on the strip	{}: riviliittimen {} silta päättyy riviliittimeen, joka ei ole riviliitinrimalla
@@ -4940,6 +4945,7 @@ yellow	keltainen
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tämän nimen merkit, jotka voisivat päättää kommentin tai rivin, kirjoitetaan ohjelmaan merkkinä _
 {}: column {} holds a formula without a value: {}	{}: sarakkeessa {} on kaava ilman arvoa: {}
 {}: compression method not supported	{}: pakkausmenetelmää ei tueta
+{}: conductors of different cross-sections are entered as a list of cores	{}: eri poikkipintaiset johtimet annetaan johdinluettelona
 {}: connection point {} of terminal {} is drawn {} times	{0}: riviliittimen {2} liitäntäpiste {1} on piirretty {3} kertaa
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolin liitäntäpisteet {} on johdotettu; vain piirros ilman johtimia voi olla pariristiviittaus
 {}: connection points {} used by {} functions (pages {})	{}: liitäntäpisteitä {} käyttää {} toimintoa (sivut {})
@@ -5019,6 +5025,7 @@ yellow	keltainen
 {}: mounting problem {}: {}	{}: asennusongelma {}: {}
 {}: neither a rated short-time withstand current (Icw) nor a rated conditional short-circuit current (Icc) is declared	{}: lyhytaikaista mitoituskestovirtaa (Icw) eikä ehdollista mitoitusoikosulkuvirtaa (Icc) ole ilmoitettu
 {}: no consumption data for {}	{}: ei kulutustietoja kohteelle {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: poikkipinta puuttuu, esim. 4x1.5 tai 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: ei poraustietoja, reiät tai aukot pinnalla {} ovat oletettuja: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: sillalle {} ei ole siltaosaa (riviliitinosan tekninen tieto Jumper)
 {}: no light	{}: ei valoa
@@ -5182,6 +5189,7 @@ yellow	keltainen
 {}: symbol {} has not as many connection points as the terminal	{}: symbolilla {} ei ole yhtä monta liitäntäpistettä kuin riviliittimellä
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbolissa {} on {} liitäntäpistettä, piirretyssä symbolissa {}
 {}: symbol {} is no function of this device	{}: symboli {} ei ole tämän laitteen toiminto
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: riviliitintä {} ei voi avata, sen tyyppi on {}; erotus-, kytkin- ja sulakeliittimet voi
 {}: terminal {} does not stand next to its block {}	{}: riviliitin {} ei ole lohkonsa {} vieressä
 {}: terminal {} does not take jumpers of kind {}	{}: riviliitin {} ei hyväksy tyypin {} siltoja
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: riviliitin {} on jo olemassa; toinen symboli tässä kerroksessa olisi sama riviliitin
@@ -5243,6 +5251,7 @@ yellow	keltainen
 {}: the module {} of PV array {} has no electrical data	{0}: aurinkopaneelikentän {2} moduulilla {1} ei ole sähkötietoja
 {}: the other side deleted it, our side changed it	{}: toinen puoli poisti sen, oma puolemme muutti sitä
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: parit, joiden läpi virta kulkee, eivät sovi sen funktiomäärittelyn liitäntäpisteisiin, laskelmat päättyvät siihen
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: riviliittimen {} osa ei nimeä yhtään liitäntäpistettä, jota ei ole vielä piirretty; anna palojen määrä
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: projekti palasi tilaansa ({}), tai historia ei osoita, että lähteen tila on tehty siitä. Se korvataan vain, kun valitset kohteen
 {}: the rated conditional short-circuit current holds with a short-circuit protective device, but none is at or upstream of the incoming terminals	{}: ehdollinen mitoitusoikosulkuvirta pätee oikosulkusuojalaitteen kanssa, mutta syöttöliittimissä tai niitä ennen ei ole sellaista
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: laitteelle asetettu nimellisvirta \"{}\" ei ole lukua 0 suurempi luku, laskelmat käyttävät sen osan arvoa

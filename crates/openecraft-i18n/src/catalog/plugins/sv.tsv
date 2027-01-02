@@ -242,6 +242,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Kaplista för kopparskenor
 Core designation	Ledarens beteckning
 Core designation to put it before; without it: at the end	Beteckning på ledaren den ska placeras före; utan: sist
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Ledarbeteckningar åtskilda med blanksteg, t.ex. BN BK GY GNYE, eller antalet ledare med deras area: 4x1.5, 4G1.5 (en av dem skyddsledaren GNYE), 2x2x0.5 (par)
 Corner points in metres	Hörnpunkter i meter
 Corner points on the mounting plate in mm	Hörnpunkter på monteringsplåten i mm
 Corner radius of a rectangular cutout in mm	Hörnradie för ett rektangulärt urtag i mm
@@ -375,6 +376,8 @@ Distance of the border from the paper edge in mm	Ramens avstånd från papperska
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	Linjens avstånd från första punkten i mm: positivt ovanför en horisontell, till höger om en vertikal måttsättning
 Distance of the points of the calculation in mm; 0: by the size of the room	Avstånd mellan beräkningspunkterna i mm; 0: efter rummets storlek
 Distance of two numbers (default 1)	Avstånd mellan två nummer (standard 1)
+Distance to the next piece downwards in mm (default 0)	Avstånd till nästa del nedåt i mm (standard 0)
+Distance to the next piece to the right in mm (default 20)	Avstånd till nästa del åt höger i mm (standard 20)
 Distribute vertically (default horizontally)	Fördela lodrätt (standard vågrätt)
 Distributes symbols, texts and graphics evenly between the first and the last one	Fördelar symboler, texter och grafik jämnt mellan det första och det sista
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Lasternas sammanlagringsfaktor (0: IEC 61439-1, tabell 101)
@@ -392,6 +395,7 @@ Draws a circuit from a description on a new page	Ritar en krets utifrån en besk
 Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Ritar en funktion hos en apparat en gång till, t.ex. i enlinje eller på en översiktssida: den nya symbolen visar funktionens data. En funktion som bara är ritad i enlinje får sin flerlinjesymbol på detta sätt. En plint som ritas en gång till på en schemasida är en del av den: ansluten där, förbunden med plinten och en enda plint i plintraden. Representationstypen följer av sidan och symbolen. Med enclosure i stället för page och symbol placerar det apparaten för en huvudfunktion i skåplayouten
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Ritar en sida som SVG så som förhandsvisningen visar den; alternativ: i svartvitt, centrerad på objekt, med objekten på lager som inte skrivs ut, utan korsreferenser (vart och ett av som standard)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Ritar ett område med en kontur av valfri form: apparaterna vars huvudfunktion ligger i det får dess strukturbeteckningar i stället för sidans
+Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)	Ritar en plint i delar i en rad på en schemasida, där varje del visar de nästa anslutningspunkterna i plintens artikel: så många som behövs tills alla är ritade, eller count. Varje del ansluts där den står och är förbunden med plinten (se place_function)
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Ritar en ledning mellan två anslutningspunkter, t.ex. -K1:A1 till -S1:14 (#id:pin för tvetydiga, namnet för potentialer, 1, 2… för punkter utan beteckning)
 Draws a wire through two or more points	Ritar en ledning genom två eller fler punkter
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Ritar ledningarna i deras färg på schemasidorna och i PDF- / SVG-exporten, eller i svart
@@ -468,6 +472,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	Utbredning av en kopparskena (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Utbredningar av alla kopparskenor (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Platta tak och markmonterat: riktning som modulerna vetter mot i grader, moturs sett ovanifrån (0: mot +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Följer en lednings förbindelse över alla sidor: dess nät fram till nästa anslutningspunkter, dess signal vidare genom plintar och skyddsanordningar eller dess potential även genom kopplingsapparater
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	För en symbol: nyckeln till den medföljande symbol som den ritas i stället för, t.ex. coil; båda behöver samma anslutningspunkter
 Forgets the whole record instead: every wire is new again	Glömmer i stället hela registreringen: varje ledning är ny igen
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formulär: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (plint- och kabelscheman som ritningar), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -657,6 +662,7 @@ Item id of the function it shows; 0: a function of its own	Objekt-id för funkti
 Item id of the symbol (list_placements)	Objekt-ID för symbolen (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Objekt-ID för symbolen för funktionen eller för en av dess placeringar (list_placements)
 Item id of the symbol or the panel item (list_placements)	Objekt-ID för symbolen eller objektet i skåplayouten (list_placements)
+Item id of the terminal or of one of its pieces (get_strip)	Element-ID för plinten eller en av dess delar (get_strip)
 Item ids	Objekt-ID:n
 Item ids to release from the box	Id för objekt som släpps från rutan
 Item ids to take into the box	Id för objekt som tas in i rutan
@@ -1058,6 +1064,7 @@ Number of cores of the cable (default: 3, three-phase 5)	Antal ledare i kabeln (
 Number of equal bars	Antal likadana skenor
 Number of indexed values (0 = a single value)	Antal indexerade värden (0 = ett enda värde)
 Number of objects of the group to skip (default 0)	Antal objekt i gruppen att hoppa över (standard 0)
+Number of pieces (default: until all connection points of the part are drawn)	Antal delar (standard: tills alla anslutningspunkter i artikeln är ritade)
 Number of rows	Antal rader
 Number of the control point along the route, from 1	Stödpunktens nummer längs dragningen, från 1
 Number of the control point along the route, from 1 (all if missing)	Stödpunktens nummer längs dragningen, från 1 (alla om det saknas)
@@ -1130,7 +1137,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Endast wire, cable eller tube
 Only wires with this state: open, one_end, locked, wired, changed or problem	Endast ledningar med den här statusen: open, one_end, locked, wired, changed eller problem
 Opaque background in the paper colour	Täckande bakgrund i pappersfärgen
+Open; false: closed again	Öppen; false: sluten igen
 Openings: auto (punch of the size, else contour) or contour	Öppningar: auto (stans i den storleken, annars kontur) eller contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Öppnar eller sluter frånskiljnings-, brytar- och säkringsplintar i en plintrad: sidorna på en öppen är separata nät i ritningen, listorna och plintrapporterna; skydd, kabeldimensionering, laster och kortslutning beräknas med den sluten
 Operating pressure in bar (0 = hose ratings are not checked)	Drifttryck i bar (0 = slangarnas tryckklassning kontrolleras inte)
 Option name	Alternativnamn
 Option name, e.g. STARTER	Alternativnamn, t.ex. STARTER
@@ -1711,6 +1720,7 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	Projektets ordnade standarder som biblioteksobjekt söks i, första träffen ner till General
 The pages do not use the aspect {}	Sidorna använder inte aspekten {}
 The pages to move (names separated by commas)	Sidorna som ska flyttas (namn åtskilda med kommatecken)
+The pieces would lie on one another: give dx or dy	Delarna skulle ligga på varandra: ange dx eller dy
 The plinth height must not be negative	Sockelhöjden får inte vara negativ
 The plot frame {} is in use	Ritningsramen {} används
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Ritningsramen {} används av sidorna {}: efter denna ändring skulle ingen standard i projektet ha den
@@ -1834,6 +1844,7 @@ Unknown door hinge: {}	Okänd gångjärnssida: {}
 Unknown door leaves: {}	Okända dörrblad: {}
 Unknown earth electrode: {}	Okänt jordtag: {}
 Unknown earthing system: {}	Okänt jordningssystem: {}
+Unknown extent {}: net, signal or potential	Okänd omfattning {}: net, signal eller potential
 Unknown face {}	Okänd yta {}
 Unknown fastening: {}	Okänd fastsättning: {}
 Unknown field object: {}	Okänt fältobjekt: {}
@@ -1955,8 +1966,10 @@ Write the table to this file: an Excel workbook when its name ends in .xlsx, els
 Writes the text of a prompt of list_prompts for the project	Skriver texten för en prompt från list_prompts för projektet
 X of the point in mm from the left of the enclosure	Punktens X i mm från kapslingens vänstra sida
 X position in mm	X-position i mm
+X position of the first piece in mm	X-position för den första delen i mm
 Y of the point in mm from the top of the enclosure	Punktens Y i mm från kapslingens överkant
 Y position in mm (downwards)	Y-position i mm (nedåt)
+Y position of the first piece in mm (downwards)	Y-position för den första delen i mm (nedåt)
 \"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\" är inget hörn: två tal med kommatecken, t.ex. 60,40
 along needs the side auto	along kräver sidan auto
 any, wires, cables or tubes	any, wires, cables eller tubes
@@ -1996,6 +2009,7 @@ limit must be at least 1 and offset at least 0	limit måste vara minst 1 och off
 main (default), supplementary or functional	main (standard), supplementary eller functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (decimala tum) eller fraction (tum med bråk ned till 1/16)
 mounted, problem or open	mounted, problem eller open
+net, signal or potential (default)	net, signal eller potential (standard)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond eller accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (standard), manufacturer, product_group, structure eller location för apparaterna, eller nyckeln till en egenskap hos artikeln eller apparaten (part.supplier); flera nivåer åtskilda med kommatecken, den yttersta först (location,manufacturer)
 numbers or letters	numbers eller letters

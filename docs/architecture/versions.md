@@ -150,11 +150,12 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The definition of a plug and the plug pins a part of a device is on (`PlugData::definition`, `PartRef::pins`, F08.15).
 - The reports a terminal strip is left out of (`StripData::left_out`, F08.1).
 - The side of those pins (`PartRef::side`, F08.17).
+- The terminals drawn open (`SymbolInst::opened`, F08.8).
 - A further placement that is a piece of a distributed terminal (`SymbolInst::piece`, F08.9); 0.1.8 would also take the wires at a piece for open.
-
 - The numbering schemes of terminals and pins (`Project::member_numberings`, F08.13), a library kind of their own (folder layout 34, archive version 25).
 - The main terminals of a strip with the parts of their areas (`SymbolInst::area_start`, `area_part`, `StripData::no_main_terminals`, F08.5).
 - The designation a function template of a part gives the terminal that fills it (`FunctionTemplate::designation`, F08.13).
+- The stripping length and the tightening torque of a connection point (`ConnectionPoint::strip`, `min_torque`, `max_torque`, F06.15).
 
 **Connections and potentials**
 
@@ -171,6 +172,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 - The place of the texts of a cable definition line and the properties it shows (`CableDef::text_offset`, `shown`, [#2762](https://github.com/nilres/OpenECraft/issues/2762)).
 - The place of its shield (`CableDef::shield_offset`, [#2749](https://github.com/nilres/OpenECraft/issues/2749)).
+- The name of a drawn shield (`CableDef::shield_name`, F09.2).
 - The shield a cable shield symbol connects (`SymbolInst::shield`, [#2749](https://github.com/nilres/OpenECraft/issues/2749)).
 - The function text of a cable and its cores with cross-section (built-in properties 551 and 552, `cable.function_text`, `cable.size`, [#2762](https://github.com/nilres/OpenECraft/issues/2762)).
 - How the routes laid by hand lie (`RouteRule::way`).
@@ -201,6 +203,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The workflow bundles and the comparison and import scheme a project uses (`Project::scheme_bundles`, roadmap 2.53).
 - A filter of a report form can be negated or switched off (`RowFilter::negated`, `inactive`, F14.4); 0.1.8 would apply such a filter the plain way round and drop them on a save.
 - The columns of a report form that start a new page when their value changes (`ReportForm::new_page`, F14.4).
+- What an import of a project left out (the record `import_report` of `Project::import_sources`, roadmap 4.1); 0.1.8 keeps the record and does not show it.
 - A page can show the report *Cutout legend* (`ReportKind::CutoutLegend`, F26.7); 0.1.8 cannot read it.
 - A page can show the report *Terminal diagram by connection point* (`ReportKind::TerminalPoints`, F08.14); 0.1.8 cannot read it.
 - A page can show the report *Connection tracking* (`ReportKind::ConnectionTracking`, F14.2); 0.1.8 cannot read it.

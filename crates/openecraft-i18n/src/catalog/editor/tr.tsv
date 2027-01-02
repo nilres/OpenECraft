@@ -601,6 +601,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Eğrinin geçtiği noktalara tıklayın · çift tıklama, {} veya sağ tıklama spline'ı bitirir · Esc ile çıkın
 Click to add a node of the route network	Güzergâh ağına düğüm eklemek için tıklayın
 Click to add to the selected text.	Seçili metne eklemek için tıklayın.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Sonraki bölümü çizmek için tıklayın · henüz çizilmemiş bağlantı noktaları: {} · Esc bitirir
 Click to insert · Esc cancel	Eklemek için tıklayın · Esc iptal
 Click to place a comment	Yorum yerleştirmek için tıklayın
 Click to place the markup text	Düzeltme metnini yerleştirmek için tıklayın
@@ -639,6 +640,7 @@ Close door	Kapıyı kapat
 Close page tab	Sayfa sekmesini kapat
 Close project	Projeyi kapat
 Close shared project	Paylaşılan projeyi kapat
+Close terminals	Klemensleri kapat
 Closed arrow	Kapalı ok
 Closed curve	Kapalı eğri
 Closed segment	Kapalı segment
@@ -699,7 +701,6 @@ Connect an AI service…	Yapay zeka hizmeti bağla…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Seçtiğiniz yapay zeka hizmetini bağlayın: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, bu bilgisayardaki bir model (Ollama, LM Studio) veya OpenAI arayüzüne sahip herhangi bir hizmet.
 Connected to:	Şuna bağlı:
 Connection classes	Bağlantı sınıfları
-Connection definition point	Bağlantı tanım noktası
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Bağlantı tanım noktası: bir bağlantının numarasını, rengini, kesitini ve kablo damarını belirler
 Connection point designations	Bağlantı noktası tanımları
 Connection points 1 and 2 are connected inside	Bağlantı noktaları 1 ve 2 içeriden bağlı
@@ -1465,6 +1466,9 @@ Highest phase unbalance	En yüksek faz dengesizliği
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	En yüksek gerilim (en düşük sıcaklıkta açık devre), ortalama ve en düşük gerilim (ortalama ve en yüksek sıcaklıkta maksimum güçte), maksimum güçteki akım, tepe gücü
 Highest: the lowest voltage	En yüksek: en düşük gerilim
 Highlight device	Cihazı vurgula
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Seçili telin ağını her sayfada, cihazların ve klemenslerin sonraki bağlantı noktalarına kadar vurgular; yeniden seçilince kapanır
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Seçili telin potansiyelini her sayfada, onu ileten her cihazın içinden geçerek vurgular; yeniden seçilince kapanır
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Seçili telin sinyalini her sayfada, klemenslerin ve koruma cihazlarının içinden geçerek anahtarlama kontaklarına ve yüklere kadar vurgular; yeniden seçilince kapanır
 Hinge	Menteşe
 Hold the view	Görünümü tut
 Holder distance	Tutucu aralığı
@@ -2299,6 +2303,7 @@ Open project	Proje aç
 Open project in new window…	Projeyi yeni pencerede aç…
 Open project server	Proje sunucusunu aç
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Autodesk Vault'tan proje ve dosya açın, projeyi, dışa aktarımları ve 3D modelleri kasaya koyun
+Open terminals	Klemensleri aç
 Open the disk image	Disk görüntüsünü aç
 Open the project	Projeyi aç
 Open the selection: its properties, in the floor plan its face	Seçimi aç: özellikleri, kat planında yüzü
@@ -2354,6 +2359,7 @@ Option	Seçenek
 Option {}	Seçenek {}
 Optional	İsteğe bağlı
 Options	Seçenekler
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Ya da damarlar ve kesit: 4x1.5, 4G1.5 (koruma iletkenli), 2x2x0.5 (çiftler)
 Orbit direction	Döndürme yönü
 Orbit the 3D view	3B görünümü döndür
 Order	Sıra
@@ -3775,6 +3781,7 @@ The share of the light the slats reflect	Lamellerin yansıttığı ışık payı
 The share of the opening its frame and bars take	Çerçevesinin ve kayıtlarının açıklıktan aldığı pay
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Yalnızca gün ışığının kullanım saatlerinin en az yarısında yettiği çalışma düzlemi payı
 The side of {} is open	{} tarafı açık
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Açık bir klemensin iki tarafı çizimde ve listelerde ayrı ağlardır; koruma, kablo boyutlandırma, yükler ve kısa devre klemens kapalıyken hesaplanır
 The standard {} has a macro of this name: that one is inserted.	{} standardında bu adda bir makro var: eklenen odur.
 The standard {} has a template of this name: choose another name	{} standardında bu adda bir şablon var: başka bir ad seçin
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Kaydın durumu durum çubuğunda ve Proje sunucusu bölmesinde gösterilir: kaydedildi, henüz kaydedilmedi, kaydediliyor, sunucu bekleniyor, başarısız veya kısmen kaydedildi. Yerel kurtarma kopyası ayrıca tutulur; proje sunucusuna yapılmış bir kayıt değildir.
@@ -3853,6 +3860,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	Üç parmak
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Burada üç tel birleşmeli: biri yönünde, ikisi enine. O zamana kadar bağlantı şema sırasında zincirlenir.
 Three-phase short-circuit current at the supply point	Besleme noktasındaki üç fazlı kısa devre akımı
+Tighten with {} Nm	{} Nm ile sıkın
 Tilt	Eğim
 Time for the way	Yol için süre
 Time span	Zaman aralığı
@@ -3882,6 +3890,10 @@ Top right corner	Sağ üst köşe
 Total row	Toplam satırı
 Total selectivity	Tam seçicilik
 Touch screen	Dokunmatik ekran
+Track net	Ağı izle
+Track potential	Potansiyeli izle
+Track signal	Sinyali izle
+Tracked over {} wires on pages {}	{} tel üzerinden izlendi, sayfalar: {}
 Transfer project parts to database	Proje parçalarını veritabanına aktar
 Translate the project texts; documentation per language	Proje metinlerini çevir; dil başına dokümantasyon
 Translate the values	Değerleri çevir
@@ -4303,6 +4315,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (eksik)
 {} (no such device)	{} (böyle bir cihaz yok)
 {} (not placed in the layout)	{} (yerleşime konmamış)
+{} (open)	{} (açık)
 {} (own list)	{} (kendi listesi)
 {} (pinned to {}, which does not have it)	{} ({} standardına sabitlendi, orada yok)
 {} (pinned)	{} (sabitlendi)
@@ -4587,6 +4600,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: soyma {} mm, {}
 {}: the daylight of every hour of the year	{}: yılın her saatinin gün ışığı
 {}: the year of {}	{}: {} yılı
+{}: tighten with {} Nm	{}: {} Nm ile sıkın
 {}: {} %, {} of {} items alike	{}: {} %, benzer öğeler: {} / {}
 {}: {} addresses changed	{}: {} adres değiştirildi
 {}: {} changes in the open project (not saved yet)	{}: açık projede {} değişiklik (henüz kaydedilmedi)

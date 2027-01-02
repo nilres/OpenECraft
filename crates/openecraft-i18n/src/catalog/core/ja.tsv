@@ -2,6 +2,7 @@
 (any)	(任意)
 (missing main function)	(主機能なし)
 (no part)	(部品なし)
+(open)	(開放)
 - - closes a loop, not to scale	- - ループを閉じる、縮尺外
 // branch not to scale	// 分岐は縮尺どおりではありません
 1 · First circuit: push buttons and lamps	1 · 最初の回路：押しボタンと表示灯
@@ -152,6 +153,7 @@ Areas filled with a colour of their own are filled in the colour of their line.	
 Arms {} and {}	側{}と{}
 Asset number	資産番号
 Assumed	推定
+At most {} pieces can be drawn at once	一度に描画できる部分は最大 {} 個です
 Author of the last revision	最終リビジョンの作成者
 Autotransformer 1-phase	単相単巻変圧器
 Autotransformer 1-phase, adjustable	単相単巻変圧器 (可変)
@@ -271,6 +273,7 @@ Cable {} is a {} cable on a {} connection	ケーブル {} は {} ケーブルで
 Cable {} is used for {} bus connections	ケーブル {} が {} 件のバス接続に使用されています
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	ケーブル {} には曲げ半径 {} mm が必要ですが、ケーブルキャリア {} は {} mm です
 Cables and wire numbers	ケーブルと電線番号
+Calculated with these opened terminals closed: {}	次の開放端子を閉じているとして計算: {}
 Cam profile switch NC	カムプロファイルスイッチ b接点
 Cam profile switch NO	カムプロファイルスイッチ a接点
 Cam switch NC	カムスイッチ b接点
@@ -2298,6 +2301,7 @@ Terminal strip {}	端子台 {}
 Terminal strips and PLC addresses	端子台と PLC アドレス
 Terminal {}	端子 {}
 Terminal {} is drawn with {} connection points, its template has {}	端子 {} は接続ポイント {} 個で描かれていますが、機能テンプレートでは {} 個です
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	端子 {} は開放されています。両側は別々のネットです。保護、ケーブルサイジング、負荷、短絡は端子を閉じた状態で計算します
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	端子台 {1} の端子 {0} はその領域の部品 {2} を使用します: 領域の部品は主端子で変更してください
 Terminal, square (CH)	角形端子 (CH)
 Termination (from)	端末処理（始点）
@@ -2558,7 +2562,6 @@ Through-beam sensor, 3-wire	透過形光電センサー (3 線式)
 Through-beam sensor, 4-wire	透過形光電センサー (4 線式)
 Through-beam transmitter	透過形投光器
 Thyristor	サイリスター
-Tightening torque	締付トルク
 Tilted on a flat roof	陸屋根に傾斜設置
 Time a key point stays marked after the pointer left it	ポインターが離れた後もキーポイントがマークされたままの時間
 Time function	時間機能
@@ -3006,6 +3009,7 @@ yellow	黄
 {} is no cabinet: only cabinets have mounting planes	{} はエンクロージャーではありません: 取付面があるのはエンクロージャーだけです
 {} is no luminaire for the ceiling	{} は天井用の照明器具ではありません
 {} is no structure: enter it as =A1+CAB1	{} は構造ではありません。=A1+CAB1 のように入力してください
+{} is no terminal: only a terminal can be drawn in pieces	{} は端子ではありません: 複数の部分に分けて描画できるのは端子だけです
 {} is no valid name: letters, digits and _, not starting with a digit	{} は有効な名前ではありません: 英字、数字、_ のみ使用でき、数字で始めることはできません
 {} is not a busbar machine	{} はブスバー加工機ではありません
 {} is not a column of the report	{} はレポートの列ではありません
@@ -3104,6 +3108,7 @@ yellow	黄
 {}: PV arrays {} and {} lie over each other	{}：PVアレイ {} と {} が重なっています
 {}: \"{}\" is not one of {}	{}: 「{}」は {} のいずれでもありません
 {}: a TT system needs a residual current device	{}: TT 系統には漏電遮断器が必要です
+{}: a cable has 1 to {} cores	{}: ケーブルの心線は 1～{} 本です
 {}: a layer name has at most {} characters	{}: レイヤー名は最大 {} 文字です
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: レイヤー名に使えるのは A から Z の文字、数字、記号 _ - $ . だけです
 {}: a shield is drawn, but the cable is set to have none	{}: シールドが描かれていますが、ケーブルはシールドなしに設定されています
@@ -3126,6 +3131,7 @@ yellow	黄
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: この名前のうちコメントや行を終わらせる可能性のある文字は、プログラムでは _ と書かれます
 {}: column {} holds a formula without a value: {}	{}: 列 {} に値のない数式があります: {}
 {}: compression method not supported	{}: 圧縮方式はサポートされていません
+{}: conductors of different cross-sections are entered as a list of cores	{}: 断面積の異なる導体は心線の一覧で入力します
 {}: connection point {} of terminal {} is drawn {} times	{0}: 端子 {2} の接続ポイント {1} が {3} 回描画されています
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: シンボルの接続ポイント {} は配線されています。配線のない図だけがペア相互参照になれます
 {}: connection points {} used by {} functions (pages {})	{}: 接続ポイント {} が {} 個の機能で使用されています (ページ {})
@@ -3174,6 +3180,7 @@ yellow	黄
 {}: mounting planes {} and {} run into each other	{}: 取付面 {} と {} が互いに交差しています
 {}: mounting problem {}: {}	{}: 取付の問題 {}: {}
 {}: no consumption data for {}	{}: {} の消費データがありません
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: 断面積がありません (例: 4x1.5、4G1.5)
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: 穴あけデータがなく、{} の穴または切り欠きは仮定です: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ジャンパー {} のジャンパー部品がありません (端子部品の技術データ Jumper)
 {}: no light	{}: 光なし
@@ -3223,6 +3230,7 @@ yellow	黄
 {}: symbol {} has not as many connection points as the terminal	{}: シンボル {} の接続ポイントの数が端子より少なくなっています
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: シンボル {} の接続ポイントは {} 個ですが、描画されているシンボルは {} 個です
 {}: symbol {} is no function of this device	{}: シンボル {} はこのデバイスの機能ではありません
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: 端子 {} は開放できません。種類は {} です。開放できるのは断路端子、開閉端子、ヒューズ端子です
 {}: terminal {} does not stand next to its block {}	{}: 端子 {} はブロック {} の隣にありません
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: 端子 {} はすでにあります。その段の2つ目の記号は同じ端子になります
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 端子 {} のプロジェクトファイルの段は 1 から 9 ではありません。段なしになります
@@ -3261,6 +3269,7 @@ yellow	黄
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：雷保護には沿うべき壁がありません。建物に部屋も屋根もありません
 {}: the module {} of PV array {} has no electrical data	{0}：PVアレイ {2} のモジュール {1} には電気データがありません
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: 電流が通過するペアが機能定義の接続ポイントに合わないため、計算はそこで止まります
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: 端子 {} の部品には、まだ描画されていない接続ポイントの指定がありません。部分の数を指定してください
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: プロジェクトがその状態 ({}) に戻ったか、ソースの状態がそこから作成されたことを履歴が示していません。項目を選択した場合のみ置き換えられます
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: 機器に設定された定格電流 \"{}\" は 0 より大きい数値ではありません。計算では部品の値を使用します
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: 機器に設定された定格電力 \"{}\" は 0 より大きい数値ではありません。計算では部品の値を使用します

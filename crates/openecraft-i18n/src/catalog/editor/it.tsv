@@ -585,6 +585,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Fare clic sui punti per cui passa la curva · doppio clic, {} o clic destro completa la spline · Esc per terminare
 Click to add a node of the route network	Fai clic per aggiungere un nodo della rete dei percorsi cavi
 Click to add to the selected text.	Fai clic per aggiungere al testo selezionato.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Fare clic per disegnare la parte successiva · punti di connessione non ancora disegnati: {} · Esc per terminare
 Click to insert · Esc cancel	Fai clic per inserire · Esc per annullare
 Click to place a comment	Fai clic per inserire un commento
 Click to place the markup text	Fai clic per posizionare il testo dell'annotazione
@@ -623,6 +624,7 @@ Close door	Chiudi porta
 Close page tab	Chiudi scheda pagina
 Close project	Chiudi progetto
 Close shared project	Chiudi progetto condiviso
+Close terminals	Chiudi morsetti
 Closed arrow	Freccia chiusa
 Closed curve	Curva chiusa
 Closed segment	Tratto bloccato
@@ -682,7 +684,6 @@ Connect an AI service…	Collega un servizio IA…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Collega il servizio IA che preferisci: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un modello su questo computer (Ollama, LM Studio) o qualsiasi servizio con l'interfaccia OpenAI.
 Connected to:	Collegato a:
 Connection classes	Classi di collegamento
-Connection definition point	Punto di definizione collegamento
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Punto di definizione collegamento: definisce numero, colore, sezione e anima del cavo di un collegamento
 Connection point designations	Designazioni dei punti di connessione
 Connection points 1 and 2 are connected inside	I punti di connessione 1 e 2 sono collegati internamente
@@ -1411,6 +1412,9 @@ Highest phase unbalance	Squilibrio delle fasi massimo
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensione più alta (a vuoto alla temperatura più bassa), tensione media e più bassa (alla potenza massima alla temperatura media e più alta), corrente alla potenza massima, potenza di picco
 Highest: the lowest voltage	Più alta: la tensione più bassa
 Highlight device	Evidenzia dispositivo
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Evidenzia la rete del conduttore selezionato su ogni pagina, fino ai successivi punti di connessione di dispositivi e morsetti; di nuovo per disattivare
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Evidenzia il potenziale del conduttore selezionato su ogni pagina, attraverso ogni dispositivo che lo trasmette; di nuovo per disattivare
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Evidenzia il segnale del conduttore selezionato su ogni pagina, attraverso morsetti e dispositivi di protezione fino ai contatti di commutazione e ai carichi; di nuovo per disattivare
 Hinge	Cerniera
 Hold the view	Mantieni la vista
 Holder distance	Distanza dei supporti
@@ -2228,6 +2232,7 @@ Open project	Apri progetto
 Open project in new window…	Apri progetto in una nuova finestra…
 Open project server	Apri il server dei progetti
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Apri progetti e file da Autodesk Vault, inserisci il progetto, le esportazioni e i modelli 3D nel vault
+Open terminals	Apri morsetti
 Open the disk image	Apri l'immagine disco
 Open the project	Apri il progetto
 Open the selection: its properties, in the floor plan its face	Aprire la selezione: le sue proprietà, nella pianta la sua faccia
@@ -2283,6 +2288,7 @@ Option	Opzione
 Option {}	Opzione {}
 Optional	Facoltativa
 Options	Opzioni
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Oppure anime e sezione: 4x1.5, 4G1.5 (con conduttore di protezione), 2x2x0.5 (coppie)
 Orbit direction	Direzione di rotazione
 Orbit the 3D view	Ruotare la vista 3D
 Order	Ordine
@@ -3657,6 +3663,7 @@ The share of the light the slats reflect	La quota di luce che le lamelle riflett
 The share of the opening its frame and bars take	La quota dell'apertura occupata dal suo telaio e dai suoi montanti
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	La quota del piano di lavoro in cui la sola luce diurna è sufficiente in almeno metà delle ore di utilizzo
 The side of {} is open	Il lato di {} è aperto
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	I lati di un morsetto aperto sono reti separate nel disegno e nelle liste; protezione, dimensionamento dei cavi, carichi e cortocircuito sono calcolati con il morsetto chiuso
 The standard {} has a macro of this name: that one is inserted.	La norma {} ha una macro con questo nome: viene inserita quella.
 The standard {} has a template of this name: choose another name	La norma {} ha un modello con questo nome: scegli un altro nome
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Lo stato del salvataggio è indicato nella barra di stato e nel riquadro Server di progetto: salvato, non ancora salvato, salvataggio in corso, in attesa del server, non riuscito o salvato in parte. La copia di ripristino locale viene tenuta in più; non è un salvataggio sul server di progetto.
@@ -3732,6 +3739,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	Tre dita
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Qui devono incontrarsi tre conduttori: uno nella sua direzione e due trasversali. Fino ad allora il collegamento è concatenato nell'ordine dello schema.
 Three-phase short-circuit current at the supply point	Corrente di cortocircuito trifase nel punto di alimentazione
+Tighten with {} Nm	Serrare a {} Nm
 Tilt	Inclinazione
 Time for the way	Tempo della corsa
 Time span	Intervallo di tempo
@@ -3761,6 +3769,10 @@ Top right corner	Angolo superiore destro
 Total row	Riga di totale
 Total selectivity	Selettività totale
 Touch screen	Touch screen
+Track net	Segui rete
+Track potential	Segui potenziale
+Track signal	Segui segnale
+Tracked over {} wires on pages {}	Seguito su {} conduttori nelle pagine {}
 Transfer project parts to database	Trasferisci articoli del progetto nel database
 Translate the project texts; documentation per language	Traduci i testi del progetto; documentazione per lingua
 Translate the values	Traduci i valori
@@ -4169,6 +4181,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (mancante)
 {} (no such device)	{} (apparecchio inesistente)
 {} (not placed in the layout)	{} (non posizionato nel layout)
+{} (open)	{} (aperto)
 {} (own list)	{} (elenco proprio)
 {} (pinned to {}, which does not have it)	{} (fissato a {}, che non lo ha)
 {} (pinned)	{} (fissato)
@@ -4451,6 +4464,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: spelare {} mm, {}
 {}: the daylight of every hour of the year	{}: la luce diurna di ogni ora dell'anno
 {}: the year of {}	{}: l'anno di {}
+{}: tighten with {} Nm	{}: serrare a {} Nm
 {}: {} %, {} of {} items alike	{}: {} %, {} elementi su {} simili
 {}: {} addresses changed	{}: {} indirizzi modificati
 {}: {} changes in the open project (not saved yet)	{}: {} modifiche nel progetto aperto (non ancora salvate)

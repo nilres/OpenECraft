@@ -585,6 +585,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kattintson a pontokra, amelyeken a görbe áthalad · dupla kattintás, {} vagy jobb kattintás lezárja a spline-t · Esc a befejezéshez
 Click to add a node of the route network	Kattintson a nyomvonalhálózat egy csomópontjának hozzáadásához
 Click to add to the selected text.	Kattintson a kijelölt szöveghez való hozzáadáshoz.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Kattintson a következő rész megrajzolásához · még meg nem rajzolt csatlakozási pontok: {} · Esc: befejezés
 Click to insert · Esc cancel	Kattintás: beszúrás · Esc: mégse
 Click to place a comment	Kattintson egy megjegyzés elhelyezéséhez
 Click to place the markup text	Kattintson a korrektúraszöveg elhelyezéséhez
@@ -623,6 +624,7 @@ Close door	Ajtó bezárása
 Close page tab	Oldallap bezárása
 Close project	Projekt bezárása
 Close shared project	Megosztott projekt bezárása
+Close terminals	Sorkapcsok zárása
 Closed arrow	Zárt nyíl
 Closed curve	Zárt görbe
 Closed segment	Lezárt szakasz
@@ -682,7 +684,6 @@ Connect an AI service…	MI-szolgáltatás csatlakoztatása…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Csatlakoztassa a választott MI-szolgáltatást: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, egy modell ezen a számítógépen (Ollama, LM Studio) vagy bármely szolgáltatás OpenAI-felülettel.
 Connected to:	Csatlakoztatva ehhez:
 Connection classes	Összeköttetési osztályok
-Connection definition point	Összeköttetés-definíciós pont
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Összeköttetés-definíciós pont: meghatározza egy összeköttetés számát, színét, keresztmetszetét és kábelerét
 Connection point designations	Csatlakozásmegnevezések
 Connection points 1 and 2 are connected inside	Az 1. és 2. csatlakozási pont belül össze van kötve
@@ -1412,6 +1413,9 @@ Highest phase unbalance	Legnagyobb fázisaszimmetria
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Legnagyobb feszültség (üresjárás a legalacsonyabb hőmérsékleten), átlagos és legkisebb feszültség (maximális teljesítménynél az átlagos és a legmagasabb hőmérsékleten), áram maximális teljesítménynél, csúcsteljesítmény
 Highest: the lowest voltage	Legmagasabb: a legkisebb feszültség
 Highlight device	Készülék kiemelése
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Kiemeli a kijelölt vezeték hálózatát minden oldalon a készülékek és sorkapcsok következő csatlakozási pontjaiig; újra kiadva kikapcsolja
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Kiemeli a kijelölt vezeték potenciálját minden oldalon, minden továbbadó készüléken keresztül; újra kiadva kikapcsolja
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Kiemeli a kijelölt vezeték jelét minden oldalon, sorkapcsokon és védőkészülékeken keresztül a kapcsoló érintkezőkig és fogyasztókig; újra kiadva kikapcsolja
 Hinge	Zsanér
 Hold the view	Nézet megtartása
 Holder distance	Tartótávolság
@@ -2231,6 +2235,7 @@ Open project	Projekt megnyitása
 Open project in new window…	Projekt megnyitása új ablakban…
 Open project server	Projektkiszolgáló megnyitása
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Projektek és fájlok megnyitása az Autodesk Vaultból, a projekt, exportok és 3D-modellek elhelyezése a vaultban
+Open terminals	Sorkapcsok nyitása
 Open the disk image	Lemezkép megnyitása
 Open the project	A projekt megnyitása
 Open the selection: its properties, in the floor plan its face	A kijelölés megnyitása: tulajdonságai, az alaprajzon a nézete
@@ -2286,6 +2291,7 @@ Option	Opció
 Option {}	Opció {}
 Optional	Választható
 Options	Opciók
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Vagy erek és keresztmetszet: 4x1.5, 4G1.5 (védővezetővel), 2x2x0.5 (érpárok)
 Orbit direction	Forgatási irány
 Orbit the 3D view	A 3D nézet forgatása
 Order	Sorrend
@@ -3657,6 +3663,7 @@ The share of the light the slats reflect	A fény hányada, amelyet a lamellák v
 The share of the opening its frame and bars take	A nyílás hányada, amelyet a kerete és a bordái elfoglalnak
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	A munkasík hányada, ahol a nappali fény egyedül a használati órák legalább felében elég
 The side of {} is open	{} oldala nyitott
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	A nyitott sorkapocs oldalai a rajzban és a listákban külön hálózatok; a védelem, a kábelméretezés, a terhelések és a rövidzárlat zárt sorkapoccsal számolódnak
 The standard {} has a macro of this name: that one is inserted.	A(z) {} szabványnak van ilyen nevű makrója: az kerül beszúrásra.
 The standard {} has a template of this name: choose another name	A(z) {} szabványban van ilyen nevű sablon: válasszon másik nevet
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	A mentés állapota az állapotsorban és a Projektszerver panelen látható: mentve, még nincs mentve, mentés folyamatban, várakozás a szerverre, sikertelen vagy részben mentve. A helyi helyreállítási másolat emellett készül; az nem mentés a projektszerverre.
@@ -3732,6 +3739,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	Három ujj
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Itt három vezetéknek kell találkoznia: egynek az irányában és kettőnek keresztben. Addig a kapcsolat a kapcsolási rajz sorrendjében fűződik.
 Three-phase short-circuit current at the supply point	Háromfázisú zárlati áram a betáplálási pontnál
+Tighten with {} Nm	Húzza meg {} Nm nyomatékkal
 Tilt	Dőlésszög
 Time for the way	Az út ideje
 Time span	Időtartam
@@ -3761,6 +3769,10 @@ Top right corner	Jobb felső sarok
 Total row	Összegsor
 Total selectivity	Teljes szelektivitás
 Touch screen	Érintőképernyő
+Track net	Hálózat követése
+Track potential	Potenciál követése
+Track signal	Jel követése
+Tracked over {} wires on pages {}	Követve {} vezetéken, oldalak: {}
 Transfer project parts to database	Projektalkatrészek átvitele az adatbázisba
 Translate the project texts; documentation per language	A projektszövegek fordítása; dokumentáció nyelvenként
 Translate the values	Értékek fordítása
@@ -4169,6 +4181,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (hiányzik)
 {} (no such device)	{} (nincs ilyen eszköz)
 {} (not placed in the layout)	{} (nincs elhelyezve az elrendezésben)
+{} (open)	{} (nyitott)
 {} (own list)	{} (saját lista)
 {} (pinned to {}, which does not have it)	{} (rögzítve ehhez: {}, amelyben nincs meg)
 {} (pinned)	{} (rögzítve)
@@ -4452,6 +4465,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: csupaszítás {} mm, {}
 {}: the daylight of every hour of the year	{}: a nappali fény az év minden órájára
 {}: the year of {}	{}: {} éve
+{}: tighten with {} Nm	{}: húzza meg {} Nm nyomatékkal
 {}: {} %, {} of {} items alike	{}: {} %, hasonló elemek: {} / {}
 {}: {} addresses changed	{}: {} cím módosítva
 {}: {} changes in the open project (not saved yet)	{}: {} módosítás a megnyitott projektben (még nincs mentve)

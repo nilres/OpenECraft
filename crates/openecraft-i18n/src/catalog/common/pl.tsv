@@ -142,6 +142,7 @@ Connected to	Połączono z
 Connecting…	Łączenie…
 Connection class	Klasa połączenia
 Connection class {} already exists	Klasa połączenia {} już istnieje
+Connection definition point	Punkt definicji połączenia
 Connection point	Punkt połączenia
 Connection point {}	Punkt połączenia {}
 Connection points	Punkty połączeń
@@ -594,6 +595,7 @@ Not a title block file: {}	To nie jest plik tabliczek rysunkowych: {}
 Not a valid part: {}	To nie jest prawidłowy artykuł: {}
 Not a valid rule set file: {}	To nie jest prawidłowy plik zestawu reguł: {}
 Not applicable	Nie dotyczy
+Not imported	Nie zaimportowano
 Not in the schematic	Nie na schemacie
 Not passed	Negatywny
 Not placed	Nie umieszczono
@@ -1023,6 +1025,7 @@ Thickest sheet or bar, mm	Najgrubsza blacha lub szyna, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ta strona nie zapisuje plików cookie, nie stosuje śledzenia i nie ładuje niczego z innych serwerów.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gwinty lub średnice zewnętrzne przyłączy elementu płynowego, np. G1/4 lub 8 mm: jeden dla wszystkich punktów przyłączenia albo po jednym dla każdego w ich kolejności, oddzielone średnikami
 Thyristor, triac, transistor	Tyrystor, triak, tranzystor
+Tightening torque	Moment dokręcania
 Time	Czas
 Time per drilling, punching or bending operation, s	Czas na operację wiercenia, wykrawania lub gięcia, s
 Time per tool change, s	Czas na wymianę narzędzia, s

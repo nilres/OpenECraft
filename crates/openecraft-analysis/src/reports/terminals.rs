@@ -5,7 +5,7 @@ use super::kept::State;
 use super::{address_at, addresses_by_net, Addresses, Table};
 use openecraft_core::frame;
 use openecraft_core::model::{natural_cmp, Project, StripReport, SymbolInst};
-use openecraft_core::netlist::{pin_designation, Connection, Netlist, PinRef};
+use openecraft_core::netlist::{as_drawn, opened_terminals, pin_designation, Connection, Netlist, PinRef};
 use openecraft_core::report_queries::Reader;
 use openecraft_core::strips::{self, ElementKind};
 use openecraft_core::symbols::Func;
@@ -50,6 +50,7 @@ pub(super) fn terminal_diagram_kept(rd: &Reader) -> Table {
 }
 
 pub(super) fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) -> Table {
+    let nl = &*as_drawn(prj, nl);
     let (by_pin, phases, addresses) = (ByPin::new(conns), Phases::new(prj, nl), addresses_by_net(prj, nl));
     table(&strip_rows(prj, (nl, open), &Wired { conns, by_pin: &by_pin }, (&phases, &addresses), strips::strip_tags(prj)))
 }
@@ -57,9 +58,11 @@ pub(super) fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conn
 impl Diagram {
     fn new(state: State) -> Diagram {
         let State { prj, netlist, open, connections, .. } = &state;
-        let (by_pin, phases, addresses) = (ByPin::new(connections), Phases::new(prj, netlist), addresses_by_net(prj, netlist));
-        let made = || strip_rows(prj, (netlist, open), &Wired { conns: connections, by_pin: &by_pin }, (&phases, &addresses), strips::strip_tags(prj));
+        let nl = as_drawn(prj, netlist);
+        let (by_pin, phases, addresses) = (ByPin::new(connections), Phases::new(prj, netlist), addresses_by_net(prj, &nl));
+        let made = || strip_rows(prj, (&nl, open), &Wired { conns: connections, by_pin: &by_pin }, (&phases, &addresses), strips::strip_tags(prj));
         let strips = frame::with_column_offsets(prj, made);
+        drop(nl);
         Diagram { state, by_pin, phases, addresses, strips }
     }
 
@@ -70,6 +73,10 @@ impl Diagram {
             return true;
         }
         let State { prj, netlist, open, connections, .. } = &self.state;
+        // The nets of the state have every terminal closed.
+        if opened_terminals(prj).next().is_some() {
+            return false;
+        }
         // A piece of a terminal brings the nets of another place, which the rows know nothing of.
         if prj.pages.iter().any(|p| p.symbols.iter().any(SymbolInst::is_piece)) {
             return false;
@@ -122,6 +129,12 @@ fn table(strips: &[StripRows]) -> Table {
     t
 }
 
+/// The function text of a terminal, with a mark where it is drawn open.
+fn marked_text(text: &str, opened: bool) -> String {
+    let mark = if opened { tr("(open)") } else { "" };
+    [text, mark].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join(" ")
+}
+
 /// A connection point of a terminal, wherever it is drawn.
 struct Clamp {
     bottom: bool,
@@ -162,6 +175,7 @@ fn clamps(prj: &Project, terminal: (usize, usize), pieces: &[(usize, usize)]) ->
 /// that a terminal with more than two has several. A point is named by its designation, else by its place in the
 /// symbol; one without a connection has no target. Jumpers are no targets: the first row of a terminal has their number.
 pub(super) fn terminal_points(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) -> Table {
+    let nl = &*as_drawn(prj, nl);
     let mut t = Table::with_widths(&[
         (tr_const!("Strip"), 0.8),
         (tr_const!("Terminal"), 0.7),
@@ -205,6 +219,7 @@ pub(super) fn terminal_points(prj: &Project, nl: &Netlist, open: &Netlist, conns
             let s = &prj.pages[term.page].symbols[term.sym];
             row[1].clone_from(&term.key);
             row[11] = address_at(&addresses, nl, term.id);
+            row[12] = marked_text(&row[12], s.opened);
             let clamps = clamps(prj, (term.page, term.sym), pieces.get(&s.id).map_or(&[], Vec::as_slice));
             let drawn = |end: &PinRef| clamps.iter().any(|c| c.ends.iter().any(|e| (e.page, e.sym) == (end.page, end.sym)));
             // Designation, targets and cables with their cores of a connection point.
@@ -266,7 +281,8 @@ fn strip_rows(prj: &Project, (nl, open): (&Netlist, &Netlist), wired: &Wired, (p
                         let phase = r.terminal.as_ref().and_then(|t| nl.pin_net.get(&(t.id, 0))).and_then(|n| phases.by_net.get(n)).map(String::as_str);
                         let [kind, conductor, ext_wired, int_wired] = terminal_extras(prj, wired, strip, &r, &strip_jumpers, phase);
                         let address = r.terminal.as_ref().map(|t| address_at(addresses, nl, t.id)).unwrap_or_default();
-                        push(vec![strip.clone(), name, level, jumper, r.external, r.internal, r.potential, r.location, r.function_text, kind, conductor, ext_wired, int_wired, address], target);
+                        let function_text = marked_text(&r.function_text, r.terminal.as_ref().is_some_and(|t| prj.pages[t.page].symbols[t.sym].opened));
+                        push(vec![strip.clone(), name, level, jumper, r.external, r.internal, r.potential, r.location, function_text, kind, conductor, ext_wired, int_wired, address], target);
                     }
                 }
                 ElementKind::EndBracket => push(accessory(tr("End bracket")), None),

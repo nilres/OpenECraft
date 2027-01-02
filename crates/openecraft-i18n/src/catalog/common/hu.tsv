@@ -143,6 +143,7 @@ Connected to	Csatlakoztatva ehhez
 Connecting…	Csatlakozás…
 Connection class	Összeköttetési osztály
 Connection class {} already exists	A(z) {} összeköttetési osztály már létezik
+Connection definition point	Összeköttetés-definíciós pont
 Connection point	Csatlakozási pont
 Connection point {}	{} csatlakozási pont
 Connection points	Csatlakozási pontok
@@ -593,6 +594,7 @@ Not a title block file: {}	Nem szövegmezőfájl: {}
 Not a valid part: {}	Nem érvényes alkatrész: {}
 Not a valid rule set file: {}	Nem érvényes szabálykészletfájl: {}
 Not applicable	Nem alkalmazható
+Not imported	Nem importálva
 Not in the schematic	Nincs a kapcsolási rajzon
 Not passed	Nem felelt meg
 Not placed	Nincs elhelyezve
@@ -1023,6 +1025,7 @@ Thickest sheet or bar, mm	Legvastagabb lemez vagy sín, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ez az oldal nem használ sütiket, nem alkalmaz nyomkövetést, és semmit sem tölt be más szerverekről.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Egy fluidtechnikai cikk csatlakozóinak menetei vagy külső átmérői, pl. G1/4 vagy 8 mm: egy az összes csatlakozási ponthoz, vagy mindegyikhez egy a sorrendjükben, pontosvesszővel elválasztva
 Thyristor, triac, transistor	Tirisztor, triac, tranzisztor
+Tightening torque	Meghúzási nyomaték
 Time	Idő
 Time per drilling, punching or bending operation, s	Idő fúrási, lyukasztási vagy hajlítási műveletenként, s
 Time per tool change, s	Idő szerszámcserénként, s

@@ -99,6 +99,10 @@ fn the_points_of_a_terminal_include_those_of_its_pieces() {
     assert_eq!(points([["", ""], ["", ""]]), [text(["1", "", "1", "2", "-H1:X1, -H2:X1"])]);
     assert_eq!(points([["a", "b"], ["a", "b"]]), [text(["1", "", "a", "b", "-H1:X1, -H2:X1"])]);
     assert_eq!(points([["a", "b"], ["c", "d"]]), [text(["1", "", "a", "b", "-H1:X1"]), text(["1", "", "c", "d", "-H2:X1"])]);
+    // A terminal drawn open is marked, as in the terminal diagram.
+    k.prj.pages[0].symbols.iter_mut().find(|s| s.id == x).unwrap().opened = true;
+    let t = crate::checked_analysis(&k.prj).report(&k.prj, ReportKind::TerminalPoints).unwrap();
+    assert!(t.rows.iter().all(|r| r[12] == "(open)"), "{:?}", t.rows);
 }
 
 /// Cables stand at their point; a jumper is a number and no target.

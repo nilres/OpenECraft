@@ -584,6 +584,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klikněte na body, kterými křivka prochází · dvojklik, {} nebo pravé tlačítko dokončí spline · Esc ukončí
 Click to add a node of the route network	Kliknutím přidáte uzel sítě tras
 Click to add to the selected text.	Kliknutím přidáte k vybranému textu.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Kliknutím nakreslíte další část · dosud nenakreslené přípojné body: {} · Esc ukončí
 Click to insert · Esc cancel	Kliknutím vložíte · Esc zruší
 Click to place a comment	Kliknutím umístíte komentář
 Click to place the markup text	Kliknutím umístíte text značky
@@ -622,6 +623,7 @@ Close door	Zavřít dveře
 Close page tab	Zavřít kartu stránky
 Close project	Zavřít projekt
 Close shared project	Zavřít sdílený projekt
+Close terminals	Sepnout svorky
 Closed arrow	Uzavřená šipka
 Closed curve	Uzavřená křivka
 Closed segment	Uzavřený úsek
@@ -681,7 +683,6 @@ Connect an AI service…	Připojit službu AI…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Připojte službu AI podle svého výběru: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, model na tomto počítači (Ollama, LM Studio) nebo libovolnou službu s rozhraním OpenAI.
 Connected to:	Připojeno k:
 Connection classes	Třídy spojení
-Connection definition point	Bod definice spojení
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Bod definice spojení: určuje číslo, barvu, průřez a žílu kabelu spojení
 Connection point designations	Označení přípojných bodů
 Connection points 1 and 2 are connected inside	Přípojné body 1 a 2 jsou vnitřně propojeny
@@ -1410,6 +1411,9 @@ Highest phase unbalance	Nejvyšší nesymetrie fází
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Nejvyšší napětí (naprázdno při nejnižší teplotě), střední a nejnižší napětí (při maximálním výkonu při střední a nejvyšší teplotě), proud při maximálním výkonu, špičkový výkon
 Highest: the lowest voltage	Nejvyšší: nejnižší napětí
 Highlight device	Zvýraznit přístroj
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Zvýrazní síť vybraného vodiče na každé stránce až k dalším přípojným bodům přístrojů a svorek; opakováním se vypne
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Zvýrazní potenciál vybraného vodiče na každé stránce, dále přes každý přístroj, který jej předává; opakováním se vypne
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Zvýrazní signál vybraného vodiče na každé stránce, dále přes svorky a ochranné přístroje až ke spínacím kontaktům a spotřebičům; opakováním se vypne
 Hinge	Závěs
 Hold the view	Podržet pohled
 Holder distance	Vzdálenost podpěr
@@ -2227,6 +2231,7 @@ Open project	Otevřít projekt
 Open project in new window…	Otevřít projekt v novém okně…
 Open project server	Otevřít server projektů
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Otevírat projekty a soubory z Autodesk Vault, ukládat projekt, exporty a 3D modely do trezoru Vault
+Open terminals	Otevřít svorky
 Open the disk image	Otevřít obraz disku
 Open the project	Otevřít projekt
 Open the selection: its properties, in the floor plan its face	Otevřít výběr: jeho vlastnosti, v půdorysu jeho stranu
@@ -2282,6 +2287,7 @@ Option	Volba
 Option {}	Volba {}
 Optional	Volitelný
 Options	Volby
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Nebo žíly a průřez: 4x1.5, 4G1.5 (s ochranným vodičem), 2x2x0.5 (páry)
 Orbit direction	Směr otáčení
 Orbit the 3D view	Otáčet 3D pohled
 Order	Pořadí
@@ -3653,6 +3659,7 @@ The share of the light the slats reflect	Podíl světla, který lamely odrážej
 The share of the opening its frame and bars take	Podíl otvoru, který zabírá jeho rám a příčky
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Podíl pracovní roviny, kde samotné denní světlo stačí alespoň v polovině hodin využití
 The side of {} is open	Strana {} je otevřená
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Strany otevřené svorky jsou ve výkresu a v seznamech samostatné sítě; jištění, dimenzování kabelů, zatížení a zkrat se počítají se sepnutou svorkou
 The standard {} has a macro of this name: that one is inserted.	Norma {} má makro tohoto názvu: vloží se to z normy.
 The standard {} has a template of this name: choose another name	Norma {} má šablonu tohoto názvu: zvolte jiný název
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Stav uložení je vidět ve stavovém řádku a v panelu Projektový server: uloženo, ještě neuloženo, ukládání, čekání na server, nezdařilo se nebo uloženo částečně. Místní obnovovací kopie se vede navíc; není uložením na projektovém serveru.
@@ -3728,6 +3735,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	Tři prsty
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Zde se musí stýkat tři vodiče: jeden v jeho směru a dva napříč. Do té doby je spojení řetězeno v pořadí ve schématu.
 Three-phase short-circuit current at the supply point	Třífázový zkratový proud v místě přívodu
+Tighten with {} Nm	Utáhnout momentem {} Nm
 Tilt	Sklon
 Time for the way	Doba přejezdu dráhy
 Time span	Časový úsek
@@ -3757,6 +3765,10 @@ Top right corner	Pravý horní roh
 Total row	Řádek součtu
 Total selectivity	Úplná selektivita
 Touch screen	Dotyková obrazovka
+Track net	Sledovat síť
+Track potential	Sledovat potenciál
+Track signal	Sledovat signál
+Tracked over {} wires on pages {}	Sledováno přes {} vodičů na stránkách {}
 Transfer project parts to database	Převzít artikly projektu do databáze
 Translate the project texts; documentation per language	Překlad textů projektu; dokumentace pro každý jazyk
 Translate the values	Překládat hodnoty
@@ -4165,6 +4177,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (chybí)
 {} (no such device)	{} (zařízení neexistuje)
 {} (not placed in the layout)	{} (není umístěno v rozvržení)
+{} (open)	{} (otevřená)
 {} (own list)	{} (vlastní seznam)
 {} (pinned to {}, which does not have it)	{} (připnuto k {}, která ji nemá)
 {} (pinned)	{} (připnuto)
@@ -4447,6 +4460,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: odizolovat {} mm, {}
 {}: the daylight of every hour of the year	{}: denní světlo každé hodiny roku
 {}: the year of {}	{}: rok {}
+{}: tighten with {} Nm	{}: utáhnout momentem {} Nm
 {}: {} %, {} of {} items alike	{}: {} %, podobné prvky: {} z {}
 {}: {} addresses changed	{}: změněno adres: {}
 {}: {} changes in the open project (not saved yet)	{}: {} změn v otevřeném projektu (zatím neuloženo)

@@ -569,6 +569,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	곡선이 지나는 점을 클릭 · 더블 클릭, {} 또는 오른쪽 클릭으로 스플라인 완료 · Esc로 종료
 Click to add a node of the route network	클릭하여 경로 네트워크의 노드 추가
 Click to add to the selected text.	선택한 텍스트에 추가하려면 클릭하세요.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	클릭하여 다음 조각 그리기 · 아직 그려지지 않은 연결 지점: {} · Esc로 종료
 Click to insert · Esc cancel	클릭하여 삽입 · Esc 취소
 Click to place a comment	클릭하여 주석 배치
 Click to place the markup text	클릭하여 마크업 텍스트 배치
@@ -607,6 +608,7 @@ Close door	도어 닫기
 Close page tab	페이지 탭 닫기
 Close project	프로젝트 닫기
 Close shared project	공유 프로젝트 닫기
+Close terminals	단자 닫기
 Closed arrow	닫힌 화살표
 Closed curve	닫힌 곡선
 Closed segment	닫힌 구간
@@ -663,7 +665,6 @@ Connect an AI service…	AI 서비스 연결…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	원하는 AI 서비스를 연결하십시오: Anthropic(Claude), OpenAI, Google Gemini, Mistral, OpenRouter, 이 컴퓨터의 모델(Ollama, LM Studio) 또는 OpenAI 인터페이스를 갖춘 모든 서비스.
 Connected to:	연결 대상:
 Connection classes	연결 클래스 목록
-Connection definition point	연결 정의점
 Connection definition point: defines number, colour, cross-section and cable core of a connection	연결 정의점: 연결의 번호, 색상, 단면적 및 케이블 심선을 정의합니다
 Connection point designations	연결 지점 명칭
 Connection points 1 and 2 are connected inside	연결 지점 1과 2는 내부에서 연결되어 있습니다
@@ -1375,6 +1376,9 @@ Highest phase unbalance	최대 상 불평형
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	최고 전압 (최저 온도에서의 개방 전압), 평균 및 최저 전압 (평균 및 최고 온도에서 최대 출력 시), 최대 출력 시 전류, 피크 출력
 Highest: the lowest voltage	최고: 최저 전압
 Highlight device	장치 강조 표시
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	선택한 전선의 네트를 모든 페이지에서 장치와 단자의 다음 연결점까지 강조 표시합니다. 다시 실행하면 꺼집니다
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	선택한 전선의 전위를 모든 페이지에서 전위를 전달하는 모든 장치를 거쳐 강조 표시합니다. 다시 실행하면 꺼집니다
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	선택한 전선의 신호를 모든 페이지에서 단자와 보호 장치를 거쳐 개폐 접점과 부하까지 강조 표시합니다. 다시 실행하면 꺼집니다
 Hinge	힌지
 Hold the view	보기 유지
 Holder distance	지지대 간격
@@ -2163,6 +2167,7 @@ Open project	프로젝트 열기
 Open project in new window…	새 창에서 프로젝트 열기…
 Open project server	프로젝트 서버 열기
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Autodesk Vault에서 프로젝트와 파일을 열고, 프로젝트, 내보내기 및 3D 모델을 Vault에 넣습니다
+Open terminals	단자 열기
 Open the disk image	디스크 이미지 열기
 Open the project	프로젝트 열기
 Open the selection: its properties, in the floor plan its face	선택 항목 열기: 속성, 평면도에서는 해당 면
@@ -2218,6 +2223,7 @@ Option	옵션
 Option {}	옵션 {}
 Optional	선택 사항
 Options	옵션
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	또는 심선 수와 단면적: 4x1.5, 4G1.5 (보호 도체 포함), 2x2x0.5 (쌍)
 Orbit direction	회전 방향
 Orbit the 3D view	3D 보기 회전
 Order	순서
@@ -3541,6 +3547,7 @@ The share of the light the slats reflect	슬랫이 반사하는 빛의 비율
 The share of the opening its frame and bars take	프레임과 창살이 차지하는 개구부의 비율
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	사용 시간의 절반 이상에서 주광만으로 충분한 작업면의 비율
 The side of {} is open	{}의 측면이 개방되어 있습니다
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	열린 단자의 양쪽은 도면과 목록에서 별도의 네트입니다. 보호, 케이블 사이징, 부하, 단락은 단자를 닫은 상태로 계산합니다
 The standard {} has a macro of this name: that one is inserted.	표준 {}에 이 이름의 매크로가 있습니다. 그 매크로가 삽입됩니다.
 The standard {} has a template of this name: choose another name	표준 {}에 이 이름의 템플릿이 있습니다. 다른 이름을 선택하십시오
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	저장 상태는 상태 표시줄과 프로젝트 서버 창에 표시됩니다: 저장됨, 아직 저장되지 않음, 저장 중, 서버 대기 중, 실패 또는 일부 저장됨. 로컬 복구 사본은 별도로 보관되며 프로젝트 서버에 저장한 것이 아닙니다.
@@ -3615,6 +3622,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	세 손가락
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	여기에서 세 연결선이 만나야 합니다: 하나는 그 방향으로, 둘은 가로로. 그때까지 연결은 회로도 순서로 연결됩니다.
 Three-phase short-circuit current at the supply point	전원 공급점의 3상 단락 전류
+Tighten with {} Nm	{} Nm로 조이기
 Tilt	기울기
 Time for the way	이동 시간
 Time span	시간 범위
@@ -3644,6 +3652,10 @@ Top right corner	오른쪽 위 모서리
 Total row	합계 행
 Total selectivity	완전 선택 차단
 Touch screen	터치스크린
+Track net	네트 추적
+Track potential	전위 추적
+Track signal	신호 추적
+Tracked over {} wires on pages {}	전선 {}개를 추적함, 페이지 {}
 Transfer project parts to database	프로젝트 부품을 데이터베이스로 전송
 Translate the project texts; documentation per language	프로젝트 텍스트 번역, 언어별 문서
 Translate the values	값 번역
@@ -4041,6 +4053,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (없음)
 {} (no such device)	{} (장치가 없음)
 {} (not placed in the layout)	{} (레이아웃에 배치되지 않음)
+{} (open)	{}(열림)
 {} (own list)	{} (자체 목록)
 {} (pinned to {}, which does not have it)	{} ({}에 고정됨, 거기에 없음)
 {} (pinned)	{} (고정됨)
@@ -4312,6 +4325,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: 피복 제거 {} mm, {}
 {}: the daylight of every hour of the year	{}: 연간 모든 시간의 주광
 {}: the year of {}	{}: {}의 한 해
+{}: tighten with {} Nm	{}: {} Nm로 조이기
 {}: {} %, {} of {} items alike	{}: {} %, 유사한 항목 {} / {}
 {}: {} addresses changed	{}: 주소 {}개 변경됨
 {}: {} changes in the open project (not saved yet)	{}: 열린 프로젝트에서 {}개 변경됨(아직 저장 안 됨)
