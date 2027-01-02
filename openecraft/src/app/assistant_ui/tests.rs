@@ -530,7 +530,7 @@ fn editor_host_runs_code_mode_as_one_undo_step_with_dry_run_and_file_block() {
 
     let (described, _, _) = mcp_call(&mut session, &plugins, "describe_tool", json!({ "name": "set_wire_numbering" }));
     let sig = described["structuredContent"]["tsSignature"].as_str().expect("tsSignature present");
-    assert!(sig.contains(r#"scheme?: "sequential" | "page_column" | "potential" | "format";"#), "{sig}");
+    assert!(sig.contains(r#"scheme?: "sequential" | "page_column" | "potential" | "format" | "expression";"#), "{sig}");
     assert!(sig.contains(r#"per?: "connection" | "wire";"#), "{sig}");
     assert!(sig.contains("range: 0..9"), "{sig}");
 
