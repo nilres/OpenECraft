@@ -352,6 +352,7 @@ Automatic (from the potential definition)	Automatisk (från potentialdefinitione
 Automatic ({})	Automatisk ({})
 Automatic accessories	Automatiska tillbehör
 Automatic configuration	Automatisk konfiguration
+Automatic page names	Automatiska sidnamn
 Automatic placement	Automatisk placering
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automatisk: som ritningen avgör; Aldrig: inga korsreferenser; Alltid: även de som funktionen bredvid av samma enhet visar
 Automatic: {}	Automatiskt: {}
@@ -422,6 +423,8 @@ Bus system	Bussystem
 Bus systems	Bussystem
 Bus topology	Busstopologi
 Busbar systems in the duct and rail totals	Samlingsskenesystem i summorna för kanaler och skenor
+By description	Efter beskrivning
+By identifier	Efter beteckning
 By macro	Efter makro
 By page	Efter sida
 By placement: the end placed first	Efter placering: änden som placerades först
@@ -891,6 +894,7 @@ Device numbering	Apparatnumrering
 Device numbering…	Apparatnumrering…
 Device properties	Apparategenskaper
 Device selection	Apparatval
+Device tags ({} of {} change)	Apparatbeteckningar ({} av {} ändras)
 Device tags, separated by commas	Apparatbeteckningar, åtskilda med kommatecken
 Device {} exists: {} joins it with its functions, parts and places.	Apparaten {} finns: {} slås ihop med den med funktioner, artiklar och platser.
 Device, terminal, wire and cable markers for marking software	Apparat-, plint-, lednings- och kabelmärkningar för märkningsprogram
@@ -975,6 +979,7 @@ Dot	Punkt
 Double door	Pardörr
 Double-click	Dubbelklick
 Double-click on a device, a cable or a wire	Dubbelklick på en apparat, en kabel eller en ledning
+Double-click to change the value	Dubbelklicka för att ändra värdet
 Down conductors	Nedledare
 Download into database	Ladda ned till databasen
 Download project	Ladda ned projekt
@@ -1194,6 +1199,7 @@ Fill:	Fyllning:
 Filled	Fylld
 Filled arrow	Fylld pil
 Filter by kind, key or standard	Filtrera på slag, nyckel eller standard
+Filter fails	Filtret misslyckas
 Filter…	Filtrera…
 Find	Sök
 Find a command	Sök ett kommando
@@ -1277,6 +1283,7 @@ From the function definition	Från funktionsdefinitionen
 From the left end	Från vänster ände
 From the light the surfaces of the room reflect to the eyes	Utifrån det ljus som rummets ytor reflekterar till ögonen
 From the part data	Från artikeldata
+From the point clicked to where it goes, to the right and down	Från den klickade punkten till platsen där det hamnar, åt höger och nedåt
 From the standard {}: copy it to change it	Från standarden {}: kopiera den för att ändra den
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Från start till utgång, i byggnadens planritning; i belysningsvyn dras de, ett dubbelklick på vägen lägger till en
 From the top left corner of the drawing area	Från ritytans övre vänstra hörn
@@ -1354,6 +1361,7 @@ Half down	Halvt nere
 Hand off as a job	Lämna över som order
 Handed off as job {}	Överlämnat som order {}
 Handle	Greppunkt
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Greppunkt, förskjutning, centrering, upprepning och längd för det som placeras. Förhandsvisningen visar vad klicket gör.
 Handle: {} · {}: next handle	Greppunkt: {} · {}: nästa greppunkt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hårdvarukonfiguration och PLC-variabler för TIA Portal och andra PLC-verktyg
 Harness navigator	Kabelstamsnavigator
@@ -1399,6 +1407,7 @@ Holders on the walls	Hållare på väggarna
 Holding tabs	Hållflikar
 Holds the time of the simulation; devices can still be operated	Stoppar simuleringens tid; apparater kan fortfarande manövreras
 Hole to sheet edge	Hål till plåtkant
+Holes and cutouts by machine	Hål och urtag med maskin
 Holes without a tool of their size	Hål utan verktyg i sin storlek
 Home	Start
 Hook distance	Krokavstånd
@@ -1491,6 +1500,7 @@ In strip order; PE and other non-numeric terminals keep their designation	I plin
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	I webbläsaren fungerar bara tjänster som tillåter förfrågningar från webbsidor (Anthropic gör det; för Ollama ange OLLAMA_ORIGINS).
 In the filtered rows	I de filtrerade raderna
 In the middle of the first wire	I mitten av den första ledningen
+In the middle of the free space: between its neighbours, else on its rail or face	Mitt i det fria utrymmet: mellan grannarna, annars på sin skena eller yta
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Mitt på det främre eller högra takfallet, på platt tak lutat framåt; flytta det till sin plats
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	I sidredigeraren, symbolredigeraren, planritningen och fältvyn; skrivs aldrig ut eller exporteras
 In the project	I projektet
@@ -1505,6 +1515,7 @@ Input bytes	Ingångsbyte
 Input of the PLC	PLC:ns ingång
 Inputs	Ingångar
 Insert	Infoga
+Insert 1 page	Infoga 1 sida
 Insert a group of items (anchored items go to their place, the others where you click)	Infoga en grupp av objekt (förankrade objekt hamnar på sin plats, de övriga där du klickar)
 Insert as report page	Infoga som rapportsida
 Insert center	Infogningscenter
@@ -1514,6 +1525,8 @@ Insert mounting layout page	Infoga monteringslayoutsida
 Insert page	Infoga sida
 Insert placeholder…	Infoga platshållare…
 Insert with	Infoga med
+Insert {} pages	Infoga {} sidor
+Inserted as	Infogas som
 Inserted {}	Infogat {}
 Inserts a point in the middle of the segment	Infogar en punkt mitt på segmentet
 Inside temperature	Innertemperatur
@@ -1687,6 +1700,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lista för
 List projects	Lista projekt
 Listening on {}	Lyssnar på {}
+Lists and turns only the pages of a working section; the page open is always listed	Listar och bläddrar bara bland sidorna i ett arbetsavsnitt; den öppna sidan finns alltid i listan
 Live	Spänningsförande
 Load WASM plugin…	Läs in WASM-plugin…
 Load losses	Belastningsförluster
@@ -1732,6 +1746,7 @@ Machined faces	Bearbetade ytor
 Machines and tools	Maskiner och verktyg
 Machining	Bearbetning
 Machining strategy	Bearbetningsstrategi
+Machining switched off: {}	Bearbetning avstängd: {}
 Macro boxes	Makrorutor
 Macro boxes ({})	Makrorutor ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makrot sparat endast i projektet: det är fäst vid General, och makrobiblioteket har ett annat med detta namn
@@ -2122,6 +2137,7 @@ Observer	Observatör
 Of an identifier only the text of its own level is searched	I en beteckning söks bara texten på dess egen nivå
 Of the outer diameter, as laid fixed	Av ytterdiametern, fast förlagd
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Av ytterdiametern; rör böjs med böjar på en och en halv diameter
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Av: dess hål och urtag utelämnas ur borrmönstret och maskinernas program, görs för hand eller finns redan
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Av: över ett väderår är solskydden som inställda under de timmar då solen lyser på arbetsplanet, och uppdragna under de övriga. På: de förblir som inställda hela året
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Av: klockorna går i den tidszon där tomtens longitud ligger. På: hur mycket de går före UTC anges, sommartid inräknad
 Offer it again	Erbjud igen
@@ -2148,6 +2164,7 @@ One row per label	En rad per etikett
 One, two and three per edge from	En, två och tre per kant från
 Only a join has separators	Bara en join har avgränsare
 Only a project folder (.oecproj) has a project ID	Bara en projektmapp (.oecproj) har ett projekt-ID
+Only describe the page	Beskriver bara sidan
 Only devices on the current page	Endast apparater på den aktuella sidan
 Only frames no page uses can be deleted	Endast ramar som ingen sida använder kan tas bort
 Only in the project	Endast i projektet
@@ -2247,6 +2264,7 @@ Origin of the plant	Anläggningens origo
 Origin x	Ursprung x
 Origin y	Ursprung y
 Origin z	Ursprung z
+Original designation	Ursprunglig beteckning
 Other service (OpenAI compatible)	Annan tjänst (OpenAI-kompatibel)
 Other values ({})	Övriga värden ({})
 Otherwise from the plant layout, or next to the other line-ups	Annars från anläggningslayouten, eller bredvid de andra skåpsraderna
@@ -2306,6 +2324,7 @@ Page tree	Sidträd
 Page {} (deleted)	Sida {} (borttagen)
 Page {} ({})	Sida {} ({})
 Page {} belongs to option {}, which is switched off.	Sidan {} hör till alternativet {}, som är avstängt.
+Page {} cannot be replaced: working sections keep something on it	Sidan {} kan inte ersättas: arbetsavsnitt behåller något på den
 Page {} cannot be told apart by its name, rename it first	Sida {} går inte att skilja åt på namnet, byt namn först
 Page {} is locked by {}: nothing can be copied onto it.	Sida {} är låst av {}: inget kan kopieras till den.
 Page {} is now page {}	Sida {} är nu sida {}
@@ -2355,6 +2374,8 @@ Parts with functions: the device gets the part, its first function is placed.	Ar
 Parts without a device ({})	Artiklar utan apparat ({})
 Parts: {}	Artiklar: {}
 Paste	Klistra in
+Paste pages adapted	Klistra in sidor anpassade
+Paste pages adapted…	Klistra in sidor anpassade…
 Paste rows	Klistra in rader
 Patches of sunlight	Solfläckar
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Väg för kablar, slangar eller ledningar över plåten: klicka på hörnen, dubbelklicka eller tryck på Enter för att avsluta
@@ -2406,6 +2427,7 @@ Place {} devices in a row	Placera {} apparater i rad
 Placed by hand	Placerad manuellt
 Placed by hand; choosing a side places them anew.	Placerade manuellt; att välja en sida placerar dem på nytt.
 Placed here: {}	Placerat här: {}
+Placed {} of {}: no room for more	{} av {} placerade: ingen plats för fler
 Placed {}× in the project	Placerad {}× i projektet
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Placerad, inte i schemat: inget skyddsdon valt (markera den och använd Lägg i schemat)
 Placed, not in the schematic: {}	Placerad, inte i schemat: {}
@@ -2415,6 +2437,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Platshållare fyl
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Platshållare som {MOTOR} i beteckningar, texter och funktionstexter fylls i vid infogning.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Platshållare: {n} räknare (räknas per värde av resten), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Utan {n} delar förbindelser med samma text på numret.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Platshållare: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Placeringsalternativ
 Placement schemes	Placeringsscheman
 Placements: {} of {} checked	Placeringar: {} av {} markerade
 Places	Platser
@@ -2456,7 +2479,6 @@ Port B	Port B
 Portrait	Stående
 Position X {} mm, Y {} mm	Position X {} mm, Y {} mm
 Position in the parts list	Position i artikellistan
-Position number	Positionsnummer
 Position numbers	Positionsnummer
 Position of the cursor	Markörens position
 Position of the cursor from the base point	Markörens position från baspunkten
@@ -2575,6 +2597,7 @@ Reading the reference drawing failed: {}	Det gick inte att läsa referensritning
 Reading the reference drawings	Läser referensritningarna
 Reading {}	Läser {}
 Reads a new revision from another file and links that file	Läser en ny revision från en annan fil och länkar den filen
+Reads the edited table and shows what it would change	Läser den redigerade tabellen och visar vad den skulle ändra
 Reads the linked file again: placement and the layers switched stay	Läser den länkade filen igen: placeringen och de växlade lagren finns kvar
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Läser referensritningarnas länkade filer igen; placeringen och de växlade lagren finns kvar
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Läser en plats väderår från en väderfil (EPW): solen och himlen för var och en av dess 8760 timmar
@@ -2680,6 +2703,7 @@ Repairing the project folder	Reparerar projektmappen
 Repeat	Upprepa
 Replace	Ersätt
 Replace all	Ersätt alla
+Replace pages of the same name	Ersätt sidor med samma namn
 Replace part…	Ersätt artikel…
 Replace text	Ersätt text
 Replace the machine	Ersätt maskinen
@@ -2694,6 +2718,7 @@ Replaces the GEN.* parts in the database with the current example catalog (inclu
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	Ersätter företagsbiblioteket med projektets egna namnrutor, rapportscheman och ritningsramar (redaktörer för artikelservern)
 Replaces the content of the macro boxes whose macro changed in the library	Ersätter innehållet i de makrorutor vars makro har ändrats i biblioteket
 Replaces the current version with yours as a change you can undo; the next save stores it	Ersätter den aktuella versionen med din som en ändring som kan ångras; nästa sparande lagrar den
+Replaces the page	Ersätter sidan
 Replaces the pages of this block	Ersätter sidorna i det här blocket
 Replaces the symbol of many placements throughout the project in one undo step: choose a placed symbol, check its placements and choose the symbol to draw them with.	Ersätter symbolen för många placeringar i hela projektet i ett ångra-steg: välj en placerad symbol, markera dess placeringar och välj symbolen de ska ritas med.
 Reply	Svara
@@ -2854,6 +2879,7 @@ Save page as template	Spara sida som mall
 Save page as template…	Spara sida som mall…
 Save programs…	Spara program…
 Save removal list…	Spara borttagningslista…
+Save selected wires…	Spara valda ledningar…
 Save selection as macro…	Spara markering som makro…
 Save shared projects to the project server automatically	Spara delade projekt automatiskt på projektservern
 Save the box content as the macro in the library	Spara rutans innehåll som makrot i biblioteket
@@ -3082,6 +3108,7 @@ Shows the rooms in emergency operation: the light on their floors straight from 
 Shows the rooms over the year of weather of the plot: at each point of their working planes the hours of the year in which the sun shines on it, the blinds raised	Visar rummen över tomtens väderår: i varje punkt på deras arbetsplan de timmar under året då solen lyser på den, solskydden uppdragna
 Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance	Visar rummen över tomtens väderår: i varje punkt på deras arbetsplan den andel i procent av användningstimmarna där enbart dagsljuset når den krävda belysningsstyrkan
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	Visar rummen med sina armaturer och dagsljuset tillsammans: belysningsstyrkan på deras arbetsplan vid tomtens belysningsstyrka utomhus under mulen himmel
+Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page	Visar struktur, namn, beskrivningar och apparatbeteckningar för de kopierade sidorna så att de kan ändras innan de infogas efter den aktuella sidan
 Shows the task area in the lighting view	Visar synuppgiftsområdet i belysningsvyn
 Shows the window in use full screen; F11 again ends it	Visar fönstret som används i helskärm; F11 igen avslutar det
 Side of the connection point designation that the automatic placement tries first; it turns with the symbol, and other texts or wires there still push the designation aside	Sida för anslutningspunktens beteckning som den automatiska placeringen provar först; den vrids med symbolen, och andra texter eller förbindelser där skjuter fortfarande beteckningen åt sidan
@@ -3129,6 +3156,7 @@ Sort by designation	Sortera efter beteckning
 Sort by number	Sortera efter nummer
 Sort order	Sorteringsordning
 Sort pages by designation	Sortera sidor efter beteckning
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sorterar beteckningarna på varje nivå en gång; därefter kan de flyttas för hand igen
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorterar sidorna inom deras avsnitt efter beteckning: sidträdets nivåer och dokumentslagens ordning (strukturhantering)
 Source and target	Källa och mål
 Source and target of connections	Källa och mål för förbindelser
@@ -3196,8 +3224,10 @@ Structure box: draw a rectangle around an area whose devices take other function
 Structure identifiers (IEC 81346), templates and work areas	Strukturbeteckningar (IEC 81346), mallar och arbetsområden
 Structure in the box	Struktur i rutan
 Structure management	Strukturhantering
+Structure of the source	Källans struktur
 Structure of the target page	Målsidans struktur
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Strukturerad text (IEC 61131-3): PLC:ns ingångar och utgångar med namn eller adress; timrar, räknare och flanker deklareras mellan VAR och END_VAR.
+Structures, names, descriptions and tags as in the source again	Strukturer, namn, beskrivningar och beteckningar åter som i källan
 Style	Stil
 Sub-segment	Undersegment
 Submit again	Skicka igen
@@ -3367,6 +3397,7 @@ The description and the values of the existing device stay; only missing ones ar
 The device has {} main functions afterwards	Apparaten har därefter {} huvudfunktioner
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Apparaten eller kopplingsdosan i gruppen som nästa apparats kabel kommer från: gruppen förgrenas där
 The devices do not fit onto the rail	Apparaterna får inte plats på skenan
+The devices of a page move along with its structure. An empty name takes the free name shown.	Apparaterna på en sida följer med dess struktur. Ett tomt namn får det lediga namn som visas.
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simuleringens apparater med tillstånd, spänning och ström samt projektets scenarier
 The dictionary is empty: collect the texts from the project.	Ordlistan är tom: samla in texterna från projektet.
 The differences changed meanwhile	Skillnaderna har ändrats under tiden
@@ -3426,6 +3457,7 @@ The list changed since it was shown	Listan har ändrats sedan den visades
 The list changed since it was shown. Try again.	Listan har ändrats sedan den visades. Försök igen.
 The list changed since it was shown; nothing was changed.	Listan har ändrats sedan den visades; ingenting ändrades.
 The list is not complete.	Listan är inte fullständig.
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Listan över ledningarna som är valda på den visade sidan, exporterade eller inte; de registreras inte som exporterade
 The local recovery copy is of {}: your latest changes are not in it yet	Den lokala återställningskopian är från {}: dina senaste ändringar finns inte i den ännu
 The lock was refused	Låset nekades
 The logo is fitted into this area keeping its aspect ratio	Logotypen anpassas till detta område med bibehållet bildförhållande
@@ -3538,6 +3570,7 @@ The project's own title blocks and report schemes	Projektets egna namnrutor och 
 The properties of the open project; changing them locks the project data	Egenskaperna för det öppna projektet; att ändra dem låser projektdata
 The properties of the selection in a window beside the page	Markeringens egenskaper i ett fönster bredvid sidan
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Egenskaperna har under tiden ändrats på projektservern. Läs in igen visar dem; dina inmatningar ersätts.
+The quantity of every device as a table to edit in a spreadsheet and import again	Antalet för varje apparat som en tabell att redigera i ett kalkylprogram och importera igen
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Skenan eller monteringsfoten; dess tillbehör är krokar, klämmor och ballast
 The recalculation keeps frozen routes as long as they are still possible	Omberäkningen behåller frysta dragningar så länge de fortfarande är möjliga
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Återställningskopian från den senaste sessionen kunde inte öppnas; den behålls tills det öppna projektet ändras.
@@ -3623,6 +3656,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Deras platser, m�
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Det finns flera planerade apparater {} i segmentet: ändra beteckningen på en av dem
 There are several segments {}: rename one of them	Det finns flera segment {}: byt namn på ett av dem
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Dessa aspekter stannar på sidan och dess apparater ärver dem, men sidans fullständiga namn, korsreferenser och sidnummer utelämnar dem
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Dessa alternativ kom med utan sitt konfiguratorvillkor, som målet inte har eller inte uppfyller: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Dessa artiklar i projektet anger symbolen. Utan den träder den inbyggda symbolen för slaget in:
 These settings are edited in their panes:	Dessa inställningar redigeras i sina paneler:
@@ -3828,6 +3862,7 @@ What it may do	Vad det får göra
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Vad dess apparater är till för (IEC 81346-2): ger dem bokstäverna i projektets schema och låter kontrollen jämföra deras beteckningar
 What should be checked or changed?	Vad ska kontrolleras eller ändras?
 What the copy holds	Vad kopian innehåller
+What the identifier was called before it was renamed for the first time	Vad beteckningen hette innan den bytte namn första gången
 What the program told since it was started: messages, warnings and errors with their time	Vad programmet har meddelat sedan starten: meddelanden, varningar och fel med sin tid
 What waited for the files of the project was not done: another project or branch is shown there now	Det som väntade på projektets filer utfördes inte: ett annat projekt eller en annan gren visas där nu
 What waited for the files of the project was not done: the window closes	Det som väntade på projektets filer utfördes inte: fönstret stängs
@@ -3969,6 +4004,7 @@ connection point (generated)	anslutningspunkt (genererad)
 current	aktuellt
 description	beskrivning
 device centre	apparatens mitt
+different	olika
 different: taking over replaces it	olika: överföring ersätter det
 e.g. 1.5 mm²	t.ex. 1.5 mm²
 e.g. 400 V AC	t.ex. 400 V AC
@@ -4360,6 +4396,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: dra för att flytta, R: vrid 90°
 {}: holding tabs	{}: hållflikar
 {}: made with a tool of another size: {}	{}: gjort med ett verktyg av annan storlek: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: inga borrdata, hål eller urtag är antagna: {}
 {}: no program: {}	{}: inget program: {}
 {}: nothing to change	{}: inget att ändra
 {}: pin {}	{}: stift {}

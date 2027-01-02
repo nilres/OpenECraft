@@ -1294,7 +1294,7 @@ fn a_project_file_still_opens_as_a_project() {
     for name in ["plant.oec", "plant.oecz", "Plant.oecproj", "plant.epj", "plant.epr", "notes.txt"] {
         assert!(!app.imports_into(name), "{name}");
     }
-    assert!(app.imports_into("devices.CSV") && app.imports_into("panel.FCStd"));
+    assert!(app.imports_into("devices.CSV") && app.imports_into("panel.FCStd") && app.imports_into("words.xlsx"));
     // A project dropped with a device list opens; the device list is not shown.
     let project = dir.join("dropped.oec");
     let mut prj = Project::new_default();
@@ -1351,6 +1351,17 @@ fn a_filled_list_of_missing_words_opens_the_preview_with_its_own_import() {
     app.io.open_path(file.to_str().unwrap(), Purpose::MissingWords).unwrap();
     app.poll_loaded(&ctx);
     assert_eq!(app.import_preview.merger_name(), Some("missing_words"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn an_edited_bill_of_materials_opens_the_preview_with_its_own_import() {
+    let (dir, file) = device_list_file("bill");
+    let (mut app, ctx) = app();
+    std::fs::write(&file, "id;part_number;quantity\n").unwrap();
+    app.io.open_path(file.to_str().unwrap(), Purpose::BillQuantities).unwrap();
+    app.poll_loaded(&ctx);
+    assert_eq!(app.import_preview.merger_name(), Some("bill_quantities"));
     let _ = std::fs::remove_dir_all(&dir);
 }
 

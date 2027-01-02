@@ -2496,7 +2496,7 @@ fn remove_macro_boxes(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn macro_update_schemes(prj: &Project) -> Value {
     let schemes = macro_boxes::schemes::schemes(prj).into_iter().map(|s| {
         // Whether the versions differ is known only with the library of the update.
-        let boxes = macro_boxes::all(prj).into_iter().filter(|(page, b)| macro_boxes::schemes::names_fit(s, &prj.pages[*page], b)).count();
+        let boxes = macro_boxes::all(prj).into_iter().filter(|(page, b)| macro_boxes::schemes::names_fit(s, prj, &prj.pages[*page], b)).count();
         let standard = prj.resolve(UPDATE_SCHEME, &s.name).map(|r| r.standard);
         json!({ "name": s.name, "macros": s.macros, "pages": s.pages, "new_version": s.new_version, "boxes": boxes, "unmatched": macro_boxes::schemes::unmatched(prj, s), "standard": standard })
     });

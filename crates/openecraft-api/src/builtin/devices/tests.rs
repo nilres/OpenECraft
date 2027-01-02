@@ -1564,3 +1564,34 @@ fn parts_are_monitored_changed_and_taken_off_the_list() {
     run(&mut s, "remove_monitored_part", json!({ "index": 1 })).unwrap();
     assert_eq!(list(&mut s)["entries"].as_array().unwrap().len(), 1);
 }
+
+/// The table of the export bill_quantities_csv with another quantity of one device that shares its part with a second.
+#[test]
+fn an_edited_quantity_of_the_exported_bill_comes_back_as_one_step() {
+    use crate::builtin::step_testing::{setup, step};
+    use openecraft_core::model::DeviceData;
+    use openecraft_core::parts::{Part, PartRef};
+    let (p, mut prj) = setup();
+    prj.parts.push(Part { number: "ZZ-1".into(), ..Default::default() });
+    for (tag, count) in [("-Z81", 2), ("-Z82", 3)] {
+        prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number: "ZZ-1".into(), count, total: true, ..Default::default() }], ..Default::default() });
+    }
+    prj.sync_device_ids();
+    let export = p.exporter("bill_quantities_csv").unwrap();
+    let Export::Text(csv) = (export.run)(&prj, &openecraft_analysis::builtin_analysis(&prj), &Args(&Default::default())).unwrap().content else { panic!("a text") };
+    let row = csv.lines().find(|l| l.contains("-Z82")).unwrap();
+    assert!(row.ends_with(";3;3;yes"), "{row}");
+    let edited = csv.replace(row, &row.replace(";3;3;yes", ";8;3;yes"));
+    let after = step(&p, &prj, "import_bill_quantities", json!({ "text": edited, "dry_run": false }), true, &[]);
+    assert_eq!((after.devices["-Z81"].parts[0].count, after.devices["-Z82"].parts[0].count), (2, 8));
+
+    let mut s = with_project(prj);
+    let before = s.project().unwrap().clone();
+    let dry = run(&mut s, "import_bill_quantities", json!({ "text": edited })).unwrap();
+    assert_eq!((&dry["applied"], &dry["changed"], &dry["ambiguous"]), (&json!(false), &json!(1), &json!(0)));
+    let change = dry["rows"].as_array().unwrap().iter().find(|r| r["key"] == "-Z82 ZZ-1").unwrap();
+    assert_eq!((&change["changes"][0]["old"], &change["changes"][0]["new"]), (&json!("3"), &json!("8")));
+    let same = run(&mut s, "import_bill_quantities", json!({ "text": csv, "dry_run": false })).unwrap();
+    assert_eq!((&same["applied"], &same["changed"]), (&json!(false), &json!(0)));
+    assert!(*s.project().unwrap() == before);
+}
