@@ -281,6 +281,7 @@ Floor plan	평면도
 Fluid device	유체 장치
 Fluid device groups	유체 장치 그룹
 Fluid netlist	유체 네트 목록
+Fluid power	유체 동력
 Format	형식
 Forms and frames	양식 및 프레임
 Frame	프레임
@@ -315,6 +316,7 @@ Harness data	하네스 데이터
 Harness tag, e.g. -WH1	하네스 태그(예: -WH1)
 Harness {} has no wires	하네스 {}에 전선이 없습니다
 Harnesses	하네스
+Harnesses in the bill of materials	자재 명세서의 하네스
 Heating	히터
 Height	높이
 Height above floor	바닥으로부터의 높이
@@ -579,6 +581,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	켜기
 Only rows containing this text	이 텍스트가 포함된 행만
 Only web and e-mail addresses (http, https, mailto) are links	웹 주소와 이메일 주소(http, https, mailto)만 링크가 될 수 있습니다
+Only {} connected	{}만 연결됨
 Open	미완료
 Open link	링크 열기
 Open the dialogs again that were open at exit in the reopened project	다시 연 프로젝트에서 종료 시 열려 있던 대화 상자 다시 열기
@@ -709,6 +712,7 @@ Project management	프로젝트 관리
 Project manager	프로젝트 관리자
 Project name	프로젝트 이름
 Project properties	프로젝트 속성
+Project the macro was made in	매크로를 만든 프로젝트
 Properties	속성
 Property	속성
 Prospective fault current at the origin (kA)	인입점의 예상 고장 전류 (kA)
@@ -819,12 +823,12 @@ Search	검색
 Search parts	부품 검색
 Searching…	검색 중…
 Section	구역
+Section of the option	옵션의 구역
 Segment	구간
 Segment {} already exists	세그먼트 {}이(가) 이미 있습니다
 Select	선택
 Select a part in the tree or create a new one.	트리에서 부품을 선택하거나 새 부품을 만드세요.
 Selection list	선택 목록
-Sensor	센서
 Sensors, switches, pushbuttons	센서, 스위치, 푸시버튼
 Separator text	구분 텍스트
 Server	서버
@@ -832,6 +836,7 @@ Service space	서비스 공간
 Settings	설정
 Shape	모양
 Sheets	시트
+Shield	차폐
 Short-circuit current	단락 전류
 Short-circuit voltage	단락 전압
 Show history	기록 표시
@@ -866,6 +871,7 @@ Smallest illuminance	최소 조도
 Solenoid not linked	솔레노이드 연결되지 않음
 Sort by	정렬 기준
 Source	원본
+Source of the macro, e.g. a drawing number	매크로 원본(예: 도면 번호)
 Spare	예비
 Stairs	계단
 Stand-offs	스페이서
@@ -1024,6 +1030,7 @@ Value	값
 Variant	변형
 Variant of the macro (default: its first)	매크로의 변형(기본값: 첫 번째)
 Version	버전
+Version of the macro, e.g. 1.2	매크로 버전(예: 1.2)
 View	보기
 Viewer	뷰어
 Visual inspection	외관 검사
