@@ -4598,6 +4598,7 @@ dependencies = [
  "image",
  "openecraft-aml",
  "openecraft-analysis",
+ "openecraft-base",
  "openecraft-core",
  "openecraft-dwg",
  "openecraft-epj",
