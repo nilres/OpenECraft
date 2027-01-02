@@ -2443,6 +2443,7 @@ Report blocks and report schemes	Raporttilohkot ja raporttimallit
 Report name as shown by list_reports	Raportin nimi sellaisena kuin list_reports sen näyttää
 Report scheme: its filter, sort order and columns	Raporttimalli: sen suodatin, lajittelujärjestys ja sarakkeet
 Report scheme; empty: the form of the report	Raporttimalli; tyhjä: raportin lomake
+Report the form belongs to	Raportti, johon lomake kuuluu
 Report the scheme belongs to	Raportti, johon malli kuuluu
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Raportti, esim. terminal_diagram, terminal_lineup, cable_connections (pakollinen uudelle lohkolle)
 Reports how the revision index is numbered: the numbering scheme the project uses (empty: the built-in counting, A, B, ... Z, AA), its schemes, the index of the next revision and a preview of the scheme. Chooses the scheme by its name, and checks a typed index: an index that breaks the sequence gets the index expected instead; a revision created with it anyway continues the count from it	Ilmoittaa, miten revisioindeksi numeroidaan: projektin käyttämä numerointikaava (tyhjä: sisäänrakennettu laskenta, A, B, ... Z, AA), sen kaavat, seuraavan revision indeksi ja kaavan esikatselu. Valitsee kaavan nimen perusteella ja tarkistaa syötetyn indeksin: sarjan rikkova indeksi saa tilalleen odotetun indeksin; sillä silti luotu revisio jatkaa laskentaa siitä
@@ -2581,6 +2582,7 @@ Sets the side the automatic placement tries first for the designation of a user 
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Asettaa projektin tekstien lähdekielen ja kohdekielet (ISO 639-1 -koodit)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Asettaa riman varariviliittimet ja sen, lisätäänkö sen tarvikkeet automaattisesti
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	Asettaa kaikkien sivujen poikki piirrettävän leiman revisioprosessin tilan mukaan (esim. LUONNOS); ilman parametreja näyttää leiman
+Sets the standard form of a report, which its pages and blocks without a scheme use	Asettaa raportin vakiolomakkeen, jota sen kaaviottomat sivut ja lohkot käyttävät
 Sets the standards of the project in their order; General always comes last and may only be named there	Asettaa projektin standardit järjestykseensä; General on aina viimeisenä ja sen saa mainita vain siellä
 Sets the start and the end angle of an arc or a sector (only the given ones); the centre, the radius and the direction stay	Asettaa kaaren tai sektorin alku- ja loppukulman (vain annetut); keskipiste, säde ja suunta säilyvät
 Sets the symbol a function of a part of the project is placed with and marks the function the part is placed with (only the given values), and shows the functions	Asettaa symbolin, jolla projektin osan toiminto sijoitetaan, merkitsee toiminnon jolla osa sijoitetaan (vain annetut arvot) ja näyttää toiminnot
@@ -3121,6 +3123,7 @@ The values are texts in the source language: the dictionary translates them and 
 The values to set by the name of the field; null removes a value, the others stay	Asetettavat arvot kentän nimen mukaan; null poistaa arvon, muut säilyvät
 The view {} has no group {}	Näkymässä {} ei ole ryhmää {}
 The walls of a room have doors and windows, no cutouts	Huoneen seinissä on ovia ja ikkunoita, ei aukkoja
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Koko lomake muodossa, jonka set_report_scheme ottaa, piirretylle layout; ilman sitä raportti saa taas sisäisen lomakkeensa
 The width factor must be from 0.1 to 10	Leveyskertoimen on oltava 0,1–10
 The wire has no length	Yhteydellä ei ole pituutta
 The wire that jumps: vertical or horizontal	Hyppäävä johdin: vertical tai horizontal

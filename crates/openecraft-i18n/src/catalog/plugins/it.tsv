@@ -1309,6 +1309,7 @@ Report blocks and report schemes	Blocchi di report e schemi di report
 Report name as shown by list_reports	Nome del report come mostrato da list_reports
 Report scheme: its filter, sort order and columns	Schema di report: filtro, ordinamento e colonne
 Report scheme; empty: the form of the report	Schema di report; vuoto: il modulo del report
+Report the form belongs to	Report a cui appartiene il modulo
 Report the scheme belongs to	Report a cui appartiene lo schema
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Report, ad es. terminal_diagram, terminal_lineup, cable_connections (obbligatorio per un nuovo blocco)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Illuminamento richiesto sull'area del compito visivo in lx; 0: quello del suo uso o del locale
@@ -1388,6 +1389,7 @@ Sets the side the automatic placement tries first for the designation of a user 
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Imposta la lingua di origine dei testi del progetto e le lingue di destinazione (codici ISO 639-1)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Imposta i morsetti di riserva di una morsettiera e se i suoi accessori vengono aggiunti automaticamente
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	Imposta il timbro disegnato su tutte le pagine in base allo stato del flusso di revisione (ad es. BOZZA); senza parametri mostra il timbro
+Sets the standard form of a report, which its pages and blocks without a scheme use	Imposta il modulo standard di un report, usato dalle sue pagine e dai blocchi senza schema
 Sets the standards of the project in their order; General always comes last and may only be named there	Imposta le norme del progetto nel loro ordine; General viene sempre per ultima e può essere indicata solo lì
 Sets the title block of all pages that do not choose one, or of the pages of one type	Imposta il cartiglio di tutte le pagine che non ne scelgono uno, o delle pagine di un tipo
 Sets the translation of a line of the project texts (empty removes it)	Imposta la traduzione di una riga dei testi del progetto (vuoto la rimuove)
@@ -1670,6 +1672,7 @@ The value; empty removes the project's value	Il valore; vuoto rimuove il valore 
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	I valori sono testi nella lingua di origine: il dizionario li traduce e missing_words li elenca (solo proprietà di testo; se omesso, una ridefinizione mantiene il contrassegno)
 The view {} has no group {}	La vista {} non ha nessun gruppo {}
 The walls of a room have doors and windows, no cutouts	Le pareti di un locale hanno porte e finestre, non aperture
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	L'intero modulo come lo accetta set_report_scheme, con layout per uno disegnato; senza, il report riprende il modulo integrato
 The width factor must be from 0.1 to 10	Il fattore di larghezza deve essere da 0,1 a 10
 The wire has no length	Il collegamento non ha lunghezza
 The wire that jumps: vertical or horizontal	Il filo che salta: vertical o horizontal

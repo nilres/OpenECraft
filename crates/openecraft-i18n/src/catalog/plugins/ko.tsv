@@ -1290,6 +1290,7 @@ Report blocks and report schemes	보고서 블록 및 보고서 스키마
 Report name as shown by list_reports	list_reports에 표시되는 보고서 이름
 Report scheme: its filter, sort order and columns	보고서 스키마: 필터, 정렬 순서 및 열
 Report scheme; empty: the form of the report	보고서 스키마. 비우면 보고서의 양식
+Report the form belongs to	양식이 속한 보고서
 Report the scheme belongs to	스키마가 속한 보고서
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	보고서(예: terminal_diagram, terminal_lineup, cable_connections, 새 블록에 필요)
 Required illuminance on the task area in lx; 0: that of its use or of the room	작업 영역의 필요 조도(lx); 0: 용도 또는 방의 값
@@ -1368,6 +1369,7 @@ Sets the side the automatic placement tries first for the designation of a user 
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	프로젝트 텍스트의 원본 언어와 대상 언어(ISO 639-1 코드)를 설정합니다
 Sets the spare terminals of a strip and whether its accessories are added automatically	단자대의 예비 단자와 부속품의 자동 추가 여부를 설정합니다
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	개정 흐름 상태에 따라 모든 페이지에 그리는 도장를 설정합니다(예: 초안). 매개변수가 없으면 도장를 표시합니다
+Sets the standard form of a report, which its pages and blocks without a scheme use	보고서의 표준 양식을 설정합니다. 구성표가 없는 페이지와 블록이 사용합니다
 Sets the standards of the project in their order; General always comes last and may only be named there	프로젝트의 표준을 순서대로 설정합니다. General은 항상 마지막이며 그 자리에만 쓸 수 있습니다
 Sets the title block of all pages that do not choose one, or of the pages of one type	표제란을 선택하지 않은 모든 페이지 또는 한 유형의 페이지 표제란을 설정합니다
 Sets the translation of a line of the project texts (empty removes it)	프로젝트 텍스트 줄의 번역을 설정합니다(비우면 제거)
@@ -1644,6 +1646,7 @@ The value; empty removes the project's value	값. 비워 두면 프로젝트의 
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	값은 원본 언어의 텍스트입니다: 사전이 번역하고 missing_words가 나열합니다(텍스트 속성만; 생략하면 재정의 시 표시가 유지됨)
 The view {} has no group {}	보기 {}에 그룹 {}이(가) 없습니다
 The walls of a room have doors and windows, no cutouts	방의 벽에는 문과 창문이 있고 컷아웃은 없습니다
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	set_report_scheme가 받는 형식의 전체 양식, 그린 양식에는 layout 포함. 없으면 보고서가 기본 제공 양식으로 돌아갑니다
 The width factor must be from 0.1 to 10	폭 계수는 0.1에서 10 사이여야 합니다
 The wire has no length	연결의 길이가 없습니다
 The wire that jumps: vertical or horizontal	점프하는 전선: vertical 또는 horizontal

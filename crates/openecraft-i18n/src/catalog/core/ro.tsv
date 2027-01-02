@@ -3349,6 +3349,3 @@ yellow	galben
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
 Ø{} has two exceptions	Ø{} are două excepții
-Sets the standard form of a report, which its pages and blocks without a scheme use	Stabilește formularul standard al unui raport, folosit de paginile și blocurile fără schemă
-Report the form belongs to	Raportul căruia îi aparține formularul
-The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Formularul întreg, așa cum îl ia set_report_scheme, cu layout pentru unul desenat; fără el raportul revine la formularul integrat

@@ -1309,6 +1309,7 @@ Report blocks and report schemes	Rapportblock och rapportscheman
 Report name as shown by list_reports	Rapportnamn som det visas av list_reports
 Report scheme: its filter, sort order and columns	Rapportschema: dess filter, sorteringsordning och kolumner
 Report scheme; empty: the form of the report	Rapportschema; tomt: rapportens formulär
+Report the form belongs to	Rapport som formuläret hör till
 Report the scheme belongs to	Rapport som schemat hör till
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapport, t.ex. terminal_diagram, terminal_lineup, cable_connections (krävs för ett nytt block)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Krävd belysningsstyrka på synuppgiftsområdet i lx; 0: den för dess användning eller rummet
@@ -1388,6 +1389,7 @@ Sets the side the automatic placement tries first for the designation of a user 
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Anger källspråket för projekttexterna och målspråken (ISO 639-1-koder)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Anger reservplintarna för en plintrad och om dess tillbehör läggs till automatiskt
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	Anger stämpeln som ritas över alla sidor efter revisionsflödets status (t.ex. UTKAST); utan parametrar visas stämpeln
+Sets the standard form of a report, which its pages and blocks without a scheme use	Anger rapportens standardformulär, som dess sidor och block utan schema använder
 Sets the standards of the project in their order; General always comes last and may only be named there	Anger projektets standarder i deras ordning; General kommer alltid sist och får bara nämnas där
 Sets the title block of all pages that do not choose one, or of the pages of one type	Anger namnrutan för alla sidor som inte väljer någon, eller för sidorna av en typ
 Sets the translation of a line of the project texts (empty removes it)	Anger översättningen av en rad i projekttexterna (tom tar bort den)
@@ -1670,6 +1672,7 @@ The value; empty removes the project's value	Värdet; tomt tar bort projektets v
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Värdena är texter på källspråket: ordlistan översätter dem och missing_words listar dem (endast textegenskaper; utelämnat behåller en omdefinition markeringen)
 The view {} has no group {}	Vyn {} har ingen grupp {}
 The walls of a room have doors and windows, no cutouts	Väggarna i ett rum har dörrar och fönster, inga urtag
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Hela formuläret som set_report_scheme tar det, med layout för ett ritat; utan det får rapporten sitt inbyggda formulär igen
 The width factor must be from 0.1 to 10	Breddfaktorn måste vara från 0,1 till 10
 The wire has no length	Förbindningen har ingen längd
 The wire that jumps: vertical or horizontal	Ledningen som hoppar: vertical eller horizontal

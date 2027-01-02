@@ -1308,6 +1308,7 @@ Report blocks and report schemes	Kimutatásblokkok és kimutatássémák
 Report name as shown by list_reports	A kimutatás neve, ahogy a list_reports megjeleníti
 Report scheme: its filter, sort order and columns	Kimutatásséma: annak szűrője, rendezése és oszlopai
 Report scheme; empty: the form of the report	Kimutatásséma; üres: a kimutatás űrlapja
+Report the form belongs to	A kimutatás, amelyhez az űrlap tartozik
 Report the scheme belongs to	A kimutatás, amelyhez a séma tartozik
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Kimutatás, pl. terminal_diagram, terminal_lineup, cable_connections (új blokkhoz kötelező)
 Required illuminance on the task area in lx; 0: that of its use or of the room	A látási feladat területén előírt megvilágítás lx-ben; 0: a használatáé vagy a helyiségé
@@ -1387,6 +1388,7 @@ Sets the side the automatic placement tries first for the designation of a user 
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Beállítja a projektszövegek forrásnyelvét és a célnyelveket (ISO 639-1 kódok)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Beállítja egy léc tartalék sorkapcsait, és hogy a tartozékai automatikusan hozzáadódjanak-e
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	Beállítja a revíziós folyamat állapota szerint minden oldalon keresztben rajzolt bélyegzőt (pl. TERVEZET); paraméter nélkül megmutatja
+Sets the standard form of a report, which its pages and blocks without a scheme use	Beállítja a kimutatás szabványos űrlapját, amelyet séma nélküli oldalai és blokkjai használnak
 Sets the standards of the project in their order; General always comes last and may only be named there	Beállítja a projekt szabványait sorrendjükben; a General mindig az utolsó, és csak ott nevezhető meg
 Sets the title block of all pages that do not choose one, or of the pages of one type	Beállítja a szövegmezőt minden olyan oldalon, amely nem választ, vagy egy típus oldalain
 Sets the translation of a line of the project texts (empty removes it)	Beállítja a projektszövegek egy sorának fordítását (üres érték eltávolítja)
@@ -1669,6 +1671,7 @@ The value; empty removes the project's value	Az érték; üresen a projekt ért�
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Az értékek forrásnyelvű szövegek: a szótár lefordítja őket, a missing_words felsorolja őket (csak szöveges tulajdonságok; elhagyva az újradefiniálás megtartja a jelölést)
 The view {} has no group {}	A(z) {} nézetnek nincs {} csoportja
 The walls of a room have doors and windows, no cutouts	A helyiség falain ajtók és ablakok vannak, nem kivágások
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	A teljes űrlap, ahogy a set_report_scheme veszi, rajzolthoz layout megadásával; nélküle a kimutatás visszakapja a beépített űrlapját
 The width factor must be from 0.1 to 10	A szélességi tényező 0,1 és 10 között legyen
 The wire has no length	A kapcsolatnak nincs hossza
 The wire that jumps: vertical or horizontal	Az átugró vezeték: vertical vagy horizontal

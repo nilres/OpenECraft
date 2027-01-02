@@ -3352,6 +3352,3 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 Ø{} has two exceptions	Ø{} má dvě výjimky
-Sets the standard form of a report, which its pages and blocks without a scheme use	Nastaví standardní formulář výkazu, který používají jeho stránky a bloky bez schématu
-Report the form belongs to	Výkaz, ke kterému formulář patří
-The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Celý formulář, jak jej bere set_report_scheme, s layout pro kreslený; bez něj výkaz dostane zpět vestavěný formulář
