@@ -228,7 +228,8 @@ pub struct App {
     master_data: Option<(std::path::PathBuf, std::sync::Arc<std::sync::Mutex<openecraft_edz::master_data::MasterData>>)>,
     /// Active work area (name); empty = the whole project.
     work_area: String,
-    structure_ui: structure_ui::StructureUi,
+    /// The Structure pane of each project window.
+    structure_ui: HashMap<u32, structure_ui::StructureUi>,
     properties_ui: properties_ui::PropertiesUi,
     projects_ui: projects_ui::ProjectsUi,
     pages_ui: pages_ui::PagesUi,
@@ -374,6 +375,7 @@ pub struct App {
     languages_ui: languages_ui::LanguagesUi,
     machining_ui: machining_ui::MachiningUi,
     tables_ui: tables_ui::TablesUi,
+    bill_ui: openecraft_panes::app::bill_ui::BillUi,
     config_ui: config_ui::ConfigUi,
     templates_ui: templates_ui::TemplatesUi,
     wizard_ui: wizard_ui::WizardUi,
@@ -880,6 +882,7 @@ impl App {
             languages_ui: Default::default(),
             machining_ui: Default::default(),
             tables_ui: Default::default(),
+            bill_ui: Default::default(),
             config_ui: Default::default(),
             templates_ui: templates_ui::TemplatesUi { recent: recent_templates, ..templates_ui::TemplatesUi::new(stored_templates) },
             wizard_ui: Default::default(),
@@ -1729,8 +1732,11 @@ impl App {
         self.config_ui.configurations = Default::default();
         self.assistant.programs.forget_project(self.current);
         self.working_sections_ui.forget_project(self.current);
+        self.structure_ui.remove(&self.current);
+        self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();
         self.languages_ui.forget_project();
+        self.properties_ui.shared = Default::default();
         self.machining_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
@@ -1767,8 +1773,11 @@ impl App {
         self.config_ui.configurations = Default::default();
         self.assistant.programs.forget_project(self.current);
         self.working_sections_ui.forget_project(self.current);
+        self.structure_ui.remove(&self.current);
+        self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();
         self.languages_ui.forget_project();
+        self.properties_ui.shared = Default::default();
         self.machining_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
@@ -1803,6 +1812,7 @@ impl App {
         let same = file_name.is_some() && self.session.file_name == file_name && self.session.prj.info.id == prj.info.id;
         if !same {
             self.projects.replaced(self.current);
+            self.eng.update_scheme.clear();
         }
         self.take_project(fs, read_only, prj, file_name);
         self.compare_ui.project_replaced(same);
@@ -2437,7 +2447,6 @@ impl App {
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
             (&mut self.session_log.open, Pane::Tool(T::SessionLog)),
             (&mut self.branches_ui.open, Pane::Tool(T::Branches)),
-            (&mut self.structure_ui.open, Pane::Tool(T::Structure)),
             (&mut self.properties_ui.open, Pane::Tool(T::PropertyDatabase)),
             (&mut self.projects_ui.open, Pane::Tool(T::Projects)),
             (&mut self.parts_ui.open, Pane::Tool(T::Parts)),
