@@ -667,3 +667,20 @@ fn a_length_on_a_shared_wire_is_left_out() {
     assert_eq!(all.len(), 2);
     assert!(all.iter().all(|c| c.length == 0.0 && c.part == "LAPP.4520"), "{all:?}");
 }
+
+/// A plan without a cable, taken over by its drawing, leaves the wire the core of its cable.
+#[test]
+fn a_plan_taken_over_keeps_the_cable_of_the_wire() {
+    let mut prj = Project::default();
+    let top = sym(&mut prj, "no", p(40.0, 20.0));
+    let lamp = sym(&mut prj, "lamp", p(40.0, 100.0));
+    let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+    wire(&mut prj, a, b);
+    prj.pages[0].wires[0].set_cable("-W1".to_string());
+    prj.pages[0].wires[0].core = "1".into();
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(conndef::PinKey(top, 1)), to: Some(conndef::PinKey(lamp, 0)), color: "RD".into(), ..Default::default() });
+    assert_eq!(conndef::adopt_plans(&mut prj, None), 1);
+    let w = &prj.pages[0].wires[0];
+    assert_eq!((w.cable.as_str(), w.color.as_str()), ("-W1", "RD"));
+}
