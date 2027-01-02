@@ -15,11 +15,11 @@ A new view needs its face (face)	Yeni görünüş için yüz gerekir (face)
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Bir numaralandırma şeması, her biri kendi anahtarına ve 1 veya daha büyük bir adıma sahip segmentler gerektirir
 A page type key is lower case letters, digits and _: {}	Bir sayfa tipi anahtarı küçük harf, rakam ve _ içerir: {}
 A page type that connects automatically must be analysed	Otomatik bağlayan bir sayfa tipi analiz edilmelidir
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Seçeneklerdeki bir parola boşlukla başlayamaz veya bitemez, sonunda virgül ya da art arda iki virgül içeremez
 A pipe run keeps its corners: remove it and add it anew	Bir boru güzergâhı köşelerini korur: kaldırıp yeniden ekleyin
 A report definition named {} exists already	{} adlı bir rapor tanımı zaten var
 A round cutout, a hexagon and an octagon have one size: give a diameter	Yuvarlak kesimin, altıgenin ve sekizgenin tek ölçüsü vardır: bir çap verin
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Bir yönlendirme kuralı, içinden geçilecek veya kaçınılacak bir kablo kanalı, yönlendirme yolu veya kapı geçişi gerektirir
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Tutma köprüsü bırakan her program için ikinci bir program: parçalar kırılıp çıkarıldıktan sonra yalnızca bu köprüleri keser
 A segment cannot be moved below itself	Bir segment kendi altına taşınamaz
 A segment needs two different nodes	Bir segment için iki farklı düğüm gerekli
 A standard cannot hold {} yet: only {}	Bir standart henüz {} içeremez: yalnızca {}
@@ -144,6 +144,7 @@ Bus system {} exists already	{} bus sistemi zaten var
 Busbar machine program (CSV)	Bara işleme makinesi programı (CSV)
 CNC machine with its tools (JSON)	CNC makinesi, takımlarıyla (JSON)
 CNC operations	CNC işlemleri
+CNC programs (ZIP)	CNC programları (ZIP)
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Delme, frezeleme ve zımbalama makineleri için CNC programları, bakır bara bükme, pano yapılandırıcısı, üretime teslim ve üretim geri bildirimi
 Cable tag (default: the next free -W)	Kablo kodu (varsayılan: bir sonraki boş -W)
 Cable tag, e.g. -W1	Kablo etiketi, ör. -W1
@@ -251,7 +252,6 @@ Corner points on the mounting plate in mm	mm cinsinden montaj plakası üzerinde
 Corner radius of a rectangular cutout in mm	Dikdörtgen kesimin mm cinsinden köşe yarıçapı
 Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Serbest kesimin herhangi bir noktadan mm cinsinden köşeleri, x sağa ve y aşağı, ör. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Dış hattın köşeleri mm cinsinden, en az 3, ör. 0,0 100,0 100,80
-Correction of the time estimate	Süre tahmini düzeltmesi
 Cost of free air against ducts and routing paths	Kanallara ve yönlendirme yollarına göre serbest havanın maliyeti
 Counting step (default 1)	Sayma adımı (varsayılan 1)
 Covers fitted; false takes them off	Kapaklar takılı; false onları çıkarır
@@ -292,7 +292,6 @@ Cut lengths of cables rounded up to this step in mm	Kabloların kesim uzunluklar
 Cut lengths of tubes rounded up to this step in mm	Tüplerin kesim uzunlukları mm cinsinden bu adıma yuvarlanır
 Cut lengths of wires rounded up to this step in mm	Tellerin kesim uzunlukları mm cinsinden bu adıma yuvarlanır
 Cut lengths rounded up to this step in metres	Kesim uzunlukları metre cinsinden bu adıma yukarı yuvarlanır
-Cut threads on the machine	Dişleri makinede aç
 Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	Panonun bir yüzeyine açıklık keser: dikdörtgen, yuvarlak, oval delik, altıgen veya sekizgen
 Cutting allowance per tube end in mm	mm cinsinden tüp ucu başına kesme payı
 Cycle time in ms (default: 10)	ms cinsinden çevrim süresi (varsayılan: 10)
@@ -586,7 +585,6 @@ How far below the middle of the line the shield is drawn, in mm	Ekranın çizgin
 How far it hangs below the ceiling in mm (0: on the ceiling)	Tavanın mm cinsinden ne kadar altında asılı olduğu (0: tavanda)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Pencerenin üst kenarından ne kadar indirildiği, 0 (yukarıda) ila 1 (tamamen aşağıda)
 How far right of the middle of the line the shield is drawn, in mm	Ekranın çizginin ortasından ne kadar sağda çizileceği, mm
-How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Programların uzantısız adı, şu yer tutucularla: {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} ve {number}; {number:4} dört basamaklıdır; boş: {enclosure}_{sheet}
 Hyperlink (URL)	Köprü (URL)
 ID of the routing path	Yönlendirme yolunun kimliği
 IP address or bus address	IP adresi veya bus adresi
@@ -689,9 +687,6 @@ Ladder: how many rungs the text numbers from its position down (1 to 999), {rung
 Landscape (true) or portrait (false)	Yatay (true) veya dikey (false)
 Language of the project texts and reports (a project language, default the source language)	Proje metinlerinin ve raporların dili (bir proje dili, varsayılan kaynak dil)
 Language the project texts are written in, e.g. en	Proje metinlerinin yazıldığı dil, ör. en
-Larger round holes are milled, mm	Daha büyük yuvarlak delikler frezelenir, mm
-Largest difference between hole and tool, mm	Delik ile takım arasındaki en büyük fark, mm
-Largest difference of the next tool from the hole, mm	Sonraki takım ile delik arasındaki en büyük fark, mm
 Latitude in degrees, north positive; give it with the longitude	Derece cinsinden enlem, kuzey pozitif; boylamla birlikte verin
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Dosyasız yılın derece cinsinden enlemi, kuzey pozitif; verilmezse: arsanınki (boylamla birlikte)
 Layer name	Katman adı
@@ -716,9 +711,6 @@ Left side bayed (no side panel)	Sol taraf yan yana bağlı (yan panel yok)
 Length added at each cable end in metres	Metre cinsinden her kablo ucuna eklenen uzunluk
 Length added to each cable end in mm	mm cinsinden her kablo ucuna eklenen uzunluk
 Length from the node to the device in metres	Metre cinsinden düğümden cihaza uzunluk
-Length from which an edge of a cutout gets one holding tab, mm	Bir kesim kenarının bir tutma köprüsü aldığı en küçük uzunluk, mm
-Length from which an edge of a cutout gets three holding tabs, mm	Bir kesim kenarının üç tutma köprüsü aldığı en küçük uzunluk, mm
-Length from which an edge of a cutout gets two holding tabs, mm	Bir kesim kenarının iki tutma köprüsü aldığı en küçük uzunluk, mm
 Length in metres	Metre cinsinden uzunluk
 Length in metres (default from the node positions)	Metre cinsinden uzunluk (varsayılan: düğüm konumlarından)
 Length in mm	mm cinsinden uzunluk
@@ -841,8 +833,6 @@ Machine id (default: the machine of the sheets)	Makine kimliği (varsayılan: sa
 Machine id (snake_case)	Makine kimliği (snake_case)
 Machine id {} is not snake_case	{} makine kimliği snake_case değil
 Machine of that face (empty: the sheet machine)	Bu yüzeyin makinesi (boş: sac makinesi)
-Machine of the copper bars	Bakır baraların makinesi
-Machine of the sheet metal faces	Sac yüzeylerin makinesi
 Machine {} is in use	{} makinesi kullanımda
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Kütüphanenin (varsayılan: tek makrosu) veya projenin makrosu; projenin standartlarında bu adda bir makro varsa önce o gelir
 Macro that generates its schematic	Şemasını oluşturan makro
@@ -865,7 +855,6 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	PV dizisinin bina planındaki ortası (arazi tipi: tesisteki), z, mm
 Middle of the cutout from the left edge of the face in mm	Kesimin ortası, yüzeyin sol kenarından mm cinsinden
 Middle of the cutout from the top edge of the face in mm	Kesimin ortası, yüzeyin üst kenarından mm cinsinden
-Milling feed, mm/min	Frezeleme ilerlemesi, mm/dk
 Mirror the symbol	Sembolü yansıt
 Modification time of the linked file, seconds since 1970	İlişkilendirilmiş dosyanın değiştirilme zamanı, 1970'ten beri saniye
 Month of the moment the daylight is shown at, 1 to 12; give it with the day	Gün ışığının gösterildiği anın ayı, 1 ila 12; günle birlikte verin
@@ -1127,7 +1116,6 @@ Only wires with this state: open, one_end, locked, wired, changed or problem	Yal
 Opaque background in the paper colour	Kağıt renginde opak arka plan
 Openings: auto (punch of the size, else contour) or contour	Açıklıklar: auto (boyuta uygun zımba, yoksa kontur) veya contour
 Operating pressure in bar (0 = hose ratings are not checked)	bar cinsinden çalışma basıncı (0 = hortum basınç sınıfları kontrol edilmez)
-Operations	İşlemler
 Option name	Seçenek adı
 Option name, e.g. STARTER	Seçenek adı, ör. STARTER
 Option {} needs the form name=value	{} seçeneği ad=değer biçiminde olmalı
@@ -1144,7 +1132,6 @@ Outer diameter in mm, 0 = estimated	mm cinsinden dış çap, 0 = tahmin edilir
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Düz segmentlerin dış uzunlukları, mm, ör. 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Nesneleri yapı tanımlayıcılarını ve özellik değerlerini alan sayfa üzerindeki dış hatlar
 Over a year the blinds of the room stay as they are set; without: they are lowered so in the hours in which the sun shines on the working plane, and raised in the others	Bir yıl boyunca odanın güneşlikleri ayarlandıkları gibi kalır; verilmezse: güneşin çalışma düzlemine vurduğu saatlerde öyle indirilir, diğerlerinde kaldırılır
-Overlap of nibbling hits (0 … 0.9)	Nibbling vuruşlarının bindirmesi (0 … 0.9)
 PCT loop {} already exists	PCT döngüsü {} zaten var
 PLC hardware: stations, cards, bus systems and port connections	PLC donanımı: istasyonlar, kartlar, bus sistemleri ve port bağlantıları
 PLC program of the simulation	Simülasyonun PLC programı
@@ -1301,7 +1288,6 @@ R/X ratio of the supply impedance	Besleme empedansının R/X oranı
 Rack number	Raf numarası
 Rail id (action rail)	Ray kimliği (rail eylemi)
 Rail id; the nearest rail on the face of the device by default	Ray kimliği; varsayılan olarak cihazın yüzeyindeki en yakın ray
-Rapid traverse, mm/min	Hızlı hareket, mm/dk
 Rated current of the supply in A (0: not limited)	A cinsinden beslemenin anma akımı (0: sınırsız)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Beslemeyi sağlayan transformatörün kVA cinsinden anma gücü (0: yok, kısa devre akımları verilmiştir)
 Rear left corner of the line-up in mm, to the right	Pano dizisinin mm cinsinden arka sol köşesi, sağa doğru
@@ -1478,7 +1464,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Kısa devre akımları, kesme kapasiteleri, açma süreleri, kabloların kısa devre dayanımı ve koruma cihazlarının seçiciliği
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Transformatörün üst tarafındaki şebekenin MVA cinsinden kısa devre gücü (0: sonsuz)
 Short-circuit voltage of the transformer in %	Transformatörün % cinsinden kısa devre gerilimi
-Shortest path between the hits of a tool	Bir takımın vuruşları arasındaki en kısa yol
 Shortest rail, duct or busbar	En kısa ray, kanal veya bara
 Shortest straight length next to a bend	Bir bükümün yanındaki en kısa düz uzunluk
 Show as \"Name: value\"	\"Ad: değer\" olarak göster
@@ -1757,14 +1742,11 @@ The wire that jumps: vertical or horizontal	Atlayan tel: vertical veya horizonta
 The wrap width must not be negative	Kaydırma genişliği negatif olamaz
 There is another machine {} already: replace it, or give the new one another id	Zaten başka bir {} makinesi var: onu değiştirin veya yenisine başka bir kimlik verin
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Montaj plakasının termik simülasyonu: hava sıcaklıkları, sıcak nokta, ısı kaynakları ve her cihazdaki sıcaklık
-Thickest sheet or bar, mm	En kalın sac veya bara, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Dış duvarların mm cinsinden kalınlığı, 0 ila 2000 (varsayılan 300): pencerelerin açıklıkları o kadar derindir
 This format needs an output file (path)	Bu biçim bir çıktı dosyası (path) gerektirir
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Düz çatıdaki modüllerin veya arazi tipi masaların eğimi, derece
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	O anın yerin saatlerindeki zamanı, geceyarısından itibaren saat (13.5, 13:30'dur)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Yerin saatlerindeki zaman, geceyarısından itibaren saat (13.5, 13:30'dur)
-Time per drilling, punching or bending operation, s	Delme, zımbalama veya bükme işlemi başına süre, sn
-Time per tool change, s	Takım değişimi başına süre, sn
 Title block (list_title_blocks); empty = the project default	Antet (list_title_blocks); boş = projenin varsayılanı
 Title block of the pages with this frame that do not choose one; empty: the project default	Bu çerçeveye sahip ve antet seçmeyen sayfaların antedi; boş: projenin varsayılanı
 Title block of the project (list_title_blocks)	Projenin antedi (list_title_blocks)
@@ -1903,7 +1885,6 @@ Which line the position is on: top (first), middle or bottom (last)	Konumun hang
 Who accepted it	Kabul eden kişi
 Whole words only	Yalnızca tam sözcükler
 Width in mm	mm cinsinden genişlik
-Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Frezelenen bir kesimin parçasını sacda tutan köprülerin genişliği, mm; 0: yok
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Harflerin olağan genişliklerine göre genişliği, 0,1 … 10 (0,8: dar yazı; varsayılan 1)
 Width of the path in mm (default 50)	mm cinsinden yolun genişliği (varsayılan 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Yolun mm cinsinden genişliği, 500 ila 2000 (varsayılan 1000)
