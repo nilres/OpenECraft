@@ -14,7 +14,7 @@ fn with_structure() -> Project {
 }
 
 /// The commands of this file that never set the pages, device rows or parts whole.
-const TYPED_HERE: [&str; 8] = ["define_structure", "remove_structure", "move_structure", "tidy_structure", "set_structure_aspects", "set_page_tree", "set_work_area", "delete_work_area"];
+const TYPED_HERE: [&str; 9] = ["define_structure", "remove_structure", "move_structure", "sort_structure", "tidy_structure", "set_structure_aspects", "set_page_tree", "set_work_area", "delete_work_area"];
 
 #[test]
 fn the_typed_structure_commands_are_listed_and_have_a_context_body() {
@@ -444,6 +444,50 @@ fn move_structure_is_a_typed_field_step() {
     assert!(changes(&p, &prj, "move_structure", args).contains(Input::Area("structures")));
     let after = step(&p, &after, "move_structure", json!({ "aspect": "function", "id": "M3" }), true, &[]);
     assert_eq!(functions(&after), ["M1", "M2", "M3"], "no before: at the end");
+}
+
+#[test]
+fn sort_structure_sorts_identifiers_and_codes_in_one_step() {
+    let (p, _) = setup();
+    let mut prj = with_levels();
+    for (id, text) in [("M1", "Zone"), ("M3", "feed")] {
+        prj.structures.define(Aspect::Function, id, text);
+    }
+    prj.structures.define_code("document", "EAA", "Cover", None);
+    let by = |aspect: &str, by: &str| json!({ "aspect": aspect, "by": by });
+    let sorted = step(&p, &prj, "sort_structure", by("function", "description"), true, &[]);
+    assert_eq!(functions(&sorted), ["M3", "M1", "M2"], "without regard to case, those without a description last");
+    let moved = step(&p, &sorted, "move_structure", json!({ "aspect": "function", "id": "M2", "before": "M3" }), true, &[]);
+    assert_eq!(functions(&moved), ["M2", "M3", "M1"]);
+    let back = step(&p, &moved, "sort_structure", json!({ "aspect": "function" }), true, &[]);
+    assert_eq!(functions(&back), ["M1", "M2", "M3"]);
+    let codes = |prj: &Project| prj.structures.page_aspect("document").unwrap().entries.iter().map(|c| c.id.clone()).collect::<Vec<_>>();
+    assert_eq!(codes(&step(&p, &prj, "sort_structure", by("document", "identifier"), true, &[])), ["EAA", "EFS", "EMA"]);
+    assert!(p.run(p.command("sort_structure").unwrap(), &mut prj, by("function", "pages").as_object().unwrap()).is_err());
+}
+
+#[test]
+fn the_list_has_the_supplementary_field_the_translations_and_the_original_designation() {
+    let (p, _) = setup();
+    let mut prj = with_levels();
+    let row = |prj: &Project, id: &str| {
+        let list = p.run(p.command("list_structure").unwrap(), &mut prj.clone(), json!({}).as_object().unwrap()).unwrap();
+        list["identifiers"].as_array().unwrap().iter().find(|r| r["aspect"] == "function" && r["id"] == id).unwrap().clone()
+    };
+    assert!(row(&prj, "M1").get("translations").is_none(), "a project in one language");
+    prj.languages.targets = vec!["de".into(), "fr".into()];
+    prj = step(&p, &prj, "define_structure", json!({ "aspect": "function", "id": "M1", "description": "Pump", "supplement": "Hall 1" }), true, &[]);
+    prj = step(&p, &prj, "set_translation", json!({ "text": "Pump", "language": "de", "translation": "Pumpe" }), true, &[]);
+    // A new description alone leaves the supplementary field.
+    prj = step(&p, &prj, "define_structure", json!({ "aspect": "function", "id": "M1", "description": "Pump " }), true, &[]);
+    prj = step(&p, &prj, "rename_structure", json!({ "aspect": "function", "id": "M1", "new_id": "M9" }), true, &[]);
+    let m9 = row(&prj, "M9");
+    assert_eq!((&m9["supplement"], &m9["original"]), (&json!("Hall 1"), &json!("=M1")));
+    assert_eq!(m9["translations"], json!({ "de": { "description": "Pumpe" } }));
+    prj = step(&p, &prj, "define_structure", json!({ "aspect": "function", "id": "M9", "supplement": "" }), true, &[]);
+    assert_eq!(row(&prj, "M9")["supplement"], "");
+    let args = json!({ "aspect": "document", "id": "EFS", "supplement": "x" });
+    assert!(p.run(p.command("define_structure").unwrap(), &mut prj, args.as_object().unwrap()).is_err(), "a code has none");
 }
 
 #[test]

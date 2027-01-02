@@ -297,7 +297,6 @@ Nothing was written: {} already has other files with the names of the skill, or 
 Number of hits to skip	Ohitettavien osumien määrä
 Only list the files (default: true)	Luettele vain tiedostot (oletus: true)
 Only list the new values, change nothing	Luettele vain uudet arvot, älä muuta mitään
-Only list what the import would change (default: true)	Luettele vain, mitä tuonti muuttaisi (oletus: true)
 Only list what would go (default true); false removes it	Luettele vain poistettavat (oletus true); false poistaa ne
 Only lists the conflicts, changes nothing	Luettelee vain ristiriidat, ei muuta mitään
 Only show the changes, write nothing	Näytä vain muutokset, älä kirjoita mitään

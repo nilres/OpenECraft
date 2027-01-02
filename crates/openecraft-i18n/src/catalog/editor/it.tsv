@@ -423,6 +423,8 @@ Bus system	Sistema bus
 Bus systems	Sistemi bus
 Bus topology	Topologia bus
 Busbar systems in the duct and rail totals	Sistemi di sbarre nei totali di canaline e guide
+By description	Per descrizione
+By identifier	Per identificatore
 By macro	Per macro
 By page	Per pagina
 By placement: the end placed first	Per posizionamento: l'estremità posizionata per prima
@@ -976,6 +978,7 @@ Dot	Punto
 Double door	Porta a due ante
 Double-click	Doppio clic
 Double-click on a device, a cable or a wire	Doppio clic su un dispositivo, un cavo o un conduttore
+Double-click to change the value	Doppio clic per modificare il valore
 Down conductors	Calate
 Download into database	Scarica nel database
 Download project	Scarica progetto
@@ -1279,6 +1282,7 @@ From the function definition	Dalla definizione di funzione
 From the left end	Dall'estremità sinistra
 From the light the surfaces of the room reflect to the eyes	In base alla luce che le superfici del locale riflettono verso gli occhi
 From the part data	Dai dati articolo
+From the point clicked to where it goes, to the right and down	Dal punto cliccato alla posizione finale, verso destra e verso il basso
 From the standard {}: copy it to change it	Dalla norma {}: copiala per modificarla
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Dalla partenza all'uscita, nella pianta dell'edificio; nella vista illuminazione si trascinano, un doppio clic sul percorso ne aggiunge uno
 From the top left corner of the drawing area	Dall'angolo superiore sinistro dell'area di disegno
@@ -1356,6 +1360,7 @@ Half down	A metà abbassata
 Hand off as a job	Consegna come commessa
 Handed off as job {}	Consegnato come commessa {}
 Handle	Punto di presa
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Punto di presa, spostamento, centratura, ripetizione e lunghezza di ciò che viene posizionato. L'anteprima mostra l'effetto del clic.
 Handle: {} · {}: next handle	Punto di presa: {} · {}: punto successivo
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurazione hardware e variabili PLC per TIA Portal e altri strumenti PLC
 Harness navigator	Navigatore cablaggi
@@ -1494,6 +1499,7 @@ In strip order; PE and other non-numeric terminals keep their designation	Nell'o
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	Nel browser funzionano solo i servizi che accettano richieste da pagine web (Anthropic sì; per Ollama imposta OLLAMA_ORIGINS).
 In the filtered rows	Nelle righe filtrate
 In the middle of the first wire	Al centro del primo conduttore
+In the middle of the free space: between its neighbours, else on its rail or face	Al centro dello spazio libero: tra i vicini, altrimenti sulla sua guida o faccia
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Al centro della falda anteriore o destra, su un tetto piano inclinato verso il davanti; spostalo al suo posto
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	Nell'editor delle pagine, nell'editor simboli, nella pianta e nella vista del campo; mai stampata né esportata
 In the project	Nel progetto
@@ -2256,6 +2262,7 @@ Origin of the plant	Origine dell'impianto
 Origin x	Origine x
 Origin y	Origine y
 Origin z	Origine z
+Original designation	Designazione originale
 Other service (OpenAI compatible)	Altro servizio (compatibile con OpenAI)
 Other values ({})	Altri valori ({})
 Otherwise from the plant layout, or next to the other line-ups	Altrimenti dal layout dell'impianto o accanto alle altre file di armadi
@@ -2418,6 +2425,7 @@ Place {} devices in a row	Posiziona {} apparecchi in fila
 Placed by hand	Posizionato a mano
 Placed by hand; choosing a side places them anew.	Posizionati manualmente; scegliere un lato li posiziona di nuovo.
 Placed here: {}	Posizionato qui: {}
+Placed {} of {}: no room for more	Posizionati {} di {}: non c'è posto per altri
 Placed {}× in the project	Posizionato {}× nel progetto
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Posizionato, non nello schema: nessun dispositivo di protezione scelto (selezionarlo e usare Metti nello schema)
 Placed, not in the schematic: {}	Posizionato, non nello schema: {}
@@ -2427,6 +2435,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	I segnaposto veng
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	I segnaposto come {MOTOR} in sigle, testi e testi funzione vengono compilati durante l'inserimento.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Segnaposto: {n} contatore (conteggiato per ogni valore del resto), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Senza {n} i collegamenti con lo stesso testo condividono il numero.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Segnaposto: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Opzioni di posizionamento
 Placement schemes	Schemi di posizionamento
 Placements: {} of {} checked	Posizionamenti: {} di {} selezionati
 Places	Posti
@@ -2468,7 +2477,6 @@ Port B	Porta B
 Portrait	Verticale
 Position X {} mm, Y {} mm	Posizione X {} mm, Y {} mm
 Position in the parts list	Posizione nell'elenco componenti
-Position number	Numero di posizione
 Position numbers	Numeri di posizione
 Position of the cursor	Posizione del cursore
 Position of the cursor from the base point	Posizione del cursore dal punto base
@@ -2587,6 +2595,7 @@ Reading the reference drawing failed: {}	Lettura del disegno di riferimento non 
 Reading the reference drawings	Lettura dei disegni di riferimento
 Reading {}	Lettura di {}
 Reads a new revision from another file and links that file	Legge una nuova revisione da un altro file e collega quel file
+Reads the edited table and shows what it would change	Legge la tabella modificata e mostra che cosa cambierebbe
 Reads the linked file again: placement and the layers switched stay	Rilegge il file collegato: posizionamento e livelli commutati restano
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Rilegge i file collegati dei disegni di riferimento; posizionamento e livelli commutati restano
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Legge l'anno meteorologico di un luogo da un file meteo (EPW): il sole e il cielo di ciascuna delle sue 8760 ore
@@ -2868,6 +2877,7 @@ Save page as template	Salva pagina come modello
 Save page as template…	Salva pagina come modello…
 Save programs…	Salva programmi…
 Save removal list…	Salva elenco di rimozione…
+Save selected wires…	Salva fili selezionati…
 Save selection as macro…	Salva selezione come macro…
 Save shared projects to the project server automatically	Salva automaticamente i progetti condivisi sul server di progetto
 Save the box content as the macro in the library	Salva il contenuto del riquadro come macro nella libreria
@@ -3144,6 +3154,7 @@ Sort by designation	Ordina per designazione
 Sort by number	Ordina per numero
 Sort order	Ordinamento
 Sort pages by designation	Ordina pagine per designazione
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Ordina una volta gli identificatori di ogni livello; poi si possono di nuovo spostare a mano
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Ordina le pagine all'interno delle loro sezioni per designazione: i livelli dell'albero delle pagine e l'ordine dei tipi di documento (gestione strutture)
 Source and target	Fonte e destinazione
 Source and target of connections	Fonte e destinazione delle connessioni
@@ -3443,6 +3454,7 @@ The list changed since it was shown	L'elenco è cambiato da quando è stato most
 The list changed since it was shown. Try again.	L'elenco è cambiato da quando è stato mostrato. Riprova.
 The list changed since it was shown; nothing was changed.	L'elenco è cambiato dopo la visualizzazione; non è stato modificato nulla.
 The list is not complete.	L'elenco non è completo.
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	La lista dei fili selezionati nella pagina mostrata, esportati o no; non vengono registrati come esportati
 The local recovery copy is of {}: your latest changes are not in it yet	La copia di ripristino locale è del {}: le ultime modifiche non vi sono ancora comprese
 The lock was refused	Il blocco è stato rifiutato
 The logo is fitted into this area keeping its aspect ratio	Il logo viene adattato a quest'area mantenendo le proporzioni
@@ -3555,6 +3567,7 @@ The project's own title blocks and report schemes	I cartigli e gli schemi di rep
 The properties of the open project; changing them locks the project data	Le proprietà del progetto aperto; modificarle blocca i dati del progetto
 The properties of the selection in a window beside the page	Le proprietà della selezione in una finestra accanto alla pagina
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Nel frattempo le proprietà sono state modificate sul server di progetto. Ricarica le mostra; i tuoi inserimenti vengono sostituiti.
+The quantity of every device as a table to edit in a spreadsheet and import again	La quantità di ogni dispositivo come tabella da modificare in un foglio di calcolo e importare di nuovo
 The rail or mounting base; its accessories are the hooks, clamps and ballast	La guida o la base di montaggio; i suoi accessori sono ganci, morsetti e zavorra
 The recalculation keeps frozen routes as long as they are still possible	Il ricalcolo mantiene i percorsi congelati finché sono ancora possibili
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Impossibile aprire la copia di ripristino dell'ultima sessione; viene conservata finché il progetto aperto non cambia.
@@ -3846,6 +3859,7 @@ What it may do	Che cosa può fare
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	A cosa servono i suoi dispositivi (IEC 81346-2): assegna loro le lettere dello schema del progetto e consente alla verifica di confrontarne le sigle
 What should be checked or changed?	Cosa deve essere verificato o modificato?
 What the copy holds	Cosa contiene la copia
+What the identifier was called before it was renamed for the first time	Come si chiamava l'identificatore prima di essere rinominato per la prima volta
 What the program told since it was started: messages, warnings and errors with their time	Ciò che il programma ha segnalato dall'avvio: messaggi, avvisi ed errori con la loro ora
 What waited for the files of the project was not done: another project or branch is shown there now	Ciò che attendeva i file del progetto non è stato eseguito: ora lì è mostrato un altro progetto o un altro ramo
 What waited for the files of the project was not done: the window closes	Ciò che attendeva i file del progetto non è stato eseguito: la finestra si chiude

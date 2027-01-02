@@ -712,6 +712,7 @@ Poles	Bieguny
 Ports	Porty
 Pos	Poz.
 Position	Pozycja
+Position number	Numer pozycji
 Position switch, proximity sensor	Łącznik pozycyjny, czujnik zbliżeniowy
 Position switches	Łączniki pozycyjne
 Potential	Potencjał
@@ -935,6 +936,7 @@ Subproject name	Nazwa podprojektu
 Subsystem	Podsystem
 Successor	Następca
 Summary	Podsumowanie
+Supplementary field	Pole dodatkowe
 Supplier	Dostawca
 Supply	Zasilanie mediami
 Supply system	Sieć zasilająca
@@ -1042,6 +1044,7 @@ Unknown face: {}	Nieznana ściana: {}
 Unknown field: {}	Nieznane pole: {}
 Unknown format: {}	Nieznany format: {}
 Unknown function definition: {}	Nieznana definicja funkcji: {}
+Unknown handle: {}	Nieznany punkt chwytu: {}
 Unknown kind of library item: {}	Nieznany rodzaj elementu biblioteki: {}
 Unknown kind of library item: {} (kinds: {})	Nieznany rodzaj elementu biblioteki: {} (rodzaje: {})
 Unknown language: {}	Nieznany język: {}

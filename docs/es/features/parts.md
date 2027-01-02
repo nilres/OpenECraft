@@ -411,6 +411,15 @@ tiene posición allí, y la comprobación `bill_numbers` lo nombra, igual que un
 varios artículos. Comandos: `number_bill_of_materials`, `set_bill_position`,
 `remove_bill_positions`.
 
+*Exportar CSV…* y *Exportar a Excel…* en ese panel escriben las cantidades como tabla para editar:
+una fila por cada artículo de cada dispositivo, con un ID que lo vuelve a encontrar. *Importar CSV /
+Excel…* lee la tabla editada y muestra primero lo que cambiaría; las filas que no se pueden tomar se
+listan con el motivo. Lo que se aplica es un solo paso de deshacer. Se vuelven a leer las columnas
+`quantity` y `position`, y el número de posición vale para el artículo en todas sus filas. Se pueden
+mover o añadir columnas; una fila que falta y una posición vacía no cambian nada. Las filas con `no`
+en `editable` las cuenta el programa, como cables, armarios y cableado. Exportaciones:
+`bill_quantities_csv`, `bill_quantities_xlsx`; comando: `import_bill_quantities`.
+
 *Artículos sin dispositivo* en ese panel muestra, en lugar de la lista de materiales, los
 artículos del proyecto que no usa ningún dispositivo, cable, mazo ni dispositivo planificado ni
 nada en la disposición del armario. Arrastrado por su número a una página de esquema, un artículo

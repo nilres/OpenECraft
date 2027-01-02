@@ -294,7 +294,7 @@ niveau par niveau : selon la structure (`structure`), un appareil figurant aussi
 le type (`type`) ou selon la valeur d'un format comme `{"format": "device.location"}`. Sans niveaux, la vue est une
 liste. `leaf` donne le titre d'un objet, `sorts` l'ordre et `columns` d'autres textes, tous sous forme de formats ;
 chacune des `inputs` est un texte qui garde les objets qui le contiennent. Quatorze vues sont intégrées,
-`devices_by_structure`, `devices_by_type`, `pages`, `pages_by_structure`, `connections` (les unités de numérotation des liaisons, racine
+`devices_by_structure`, `devices_by_type`, `pages`, `pages_by_structure`, `page_list`, `connections` (les unités de numérotation des liaisons, racine
 `wire_unit`, issues de l'analyse), `cables`, `messages` (les messages de la vérification, racine `issue`),
 `comments` (les commentaires de la revue, racine `comment`), `plc` (les canaux des cartes API, placés et libres,
 racine `plc_point`), `terminal_strips` (bornes et bornes de réserve, racine `strip_terminal`), `plugs` (broches et
@@ -307,6 +307,12 @@ groupe ; `inputs` et `work_area` restreignent la vue. Le volet Pages dessine
 les vues intégrées `pages` et `pages_by_structure`, qui regroupent les pages par `section`, `page_tree` et
 `panel_layout` ; les volets Liaisons et Câbles dessinent les vues `connections` et `cables`, le volet Messages et la
 liste du volet Révision les vues `messages` et `comments`.
+*Afficher en liste* au-dessus des pages les dessine en tableau (la vue `page_list` et toute vue de pages avec des
+colonnes et sans niveaux). *Colonnes* ordonne et retire ses colonnes, *Ajouter une propriété* ajoute n'importe quelle
+propriété d'une page, et un clic sur un en-tête trie. D'autres colonnes sont conservées dans une copie de la vue dans le
+projet. Un double clic sur une cellule modifie la valeur sur place, une étape que l'annulation reprend ; pour les valeurs
+non modifiables et les pages validées ou verrouillées, il ouvre les propriétés de la page. `run_view` donne la même liste
+en ligne de commande.
 Chaque volet de navigation peut afficher une autre vue de ses objets : *Choisir la vue* dans le menu du panneau (`⋯`)
 propose les vues intégrées, celles des plugins et celles du projet, et *Copier dans le projet* y copie dans le projet
 celle qui est affichée, en une étape d'annulation, pour la modifier avec `define_view`. Le choix est gardé pour

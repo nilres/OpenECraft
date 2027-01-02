@@ -708,6 +708,7 @@ Poles	Poler
 Ports	Portar
 Pos	Pos
 Position	Position
+Position number	Positionsnummer
 Position switch, proximity sensor	Lägesbrytare, närhetsgivare
 Position switches	Lägesbrytare
 Potential	Potential
@@ -931,6 +932,7 @@ Subproject name	Delprojektets namn
 Subsystem	Delsystem
 Successor	Efterföljare
 Summary	Sammanfattning
+Supplementary field	Tilläggsfält
 Supplier	Leverantör
 Supply	Försörjning
 Supply system	Matningsnät
@@ -1038,6 +1040,7 @@ Unknown face: {}	Okänd yta: {}
 Unknown field: {}	Okänt fält: {}
 Unknown format: {}	Okänt format: {}
 Unknown function definition: {}	Okänd funktionsdefinition: {}
+Unknown handle: {}	Okänd greppunkt: {}
 Unknown kind of library item: {}	Okänd typ av biblioteksobjekt: {}
 Unknown kind of library item: {} (kinds: {})	Okänd typ av biblioteksobjekt: {} (typer: {})
 Unknown language: {}	Okänt språk: {}

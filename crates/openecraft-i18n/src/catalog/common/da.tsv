@@ -708,6 +708,7 @@ Poles	Poler
 Ports	Porte
 Pos	Pos
 Position	Position
+Position number	Positionsnummer
 Position switch, proximity sensor	Positionsafbryder, nærhedsføler
 Position switches	Positionsafbrydere
 Potential	Potentiale
@@ -931,6 +932,7 @@ Subproject name	Delprojektets navn
 Subsystem	Delsystem
 Successor	Efterfølger
 Summary	Resumé
+Supplementary field	Ekstra felt
 Supplier	Leverandør
 Supply	Forsyning
 Supply system	Forsyningsnet
@@ -1037,6 +1039,7 @@ Unknown face: {}	Ukendt flade: {}
 Unknown field: {}	Ukendt felt: {}
 Unknown format: {}	Ukendt format: {}
 Unknown function definition: {}	Ukendt funktionsdefinition: {}
+Unknown handle: {}	Ukendt grebspunkt: {}
 Unknown kind of library item: {}	Ukendt type bibliotekselement: {}
 Unknown kind of library item: {} (kinds: {})	Ukendt type bibliotekselement: {} (typer: {})
 Unknown language: {}	Ukendt sprog: {}

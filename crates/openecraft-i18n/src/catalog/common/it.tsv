@@ -708,6 +708,7 @@ Poles	Poli
 Ports	Porte
 Pos	Pos.
 Position	Posizione
+Position number	Numero di posizione
 Position switch, proximity sensor	Interruttore di posizione, sensore di prossimità
 Position switches	Interruttori di posizione
 Potential	Potenziale
@@ -931,6 +932,7 @@ Subproject name	Nome del sottoprogetto
 Subsystem	Sottosistema
 Successor	Successore
 Summary	Riepilogo
+Supplementary field	Campo aggiuntivo
 Supplier	Fornitore
 Supply	Approvvigionamento
 Supply system	Sistema di alimentazione
@@ -1038,6 +1040,7 @@ Unknown face: {}	Faccia sconosciuta: {}
 Unknown field: {}	Campo sconosciuto: {}
 Unknown format: {}	Formato sconosciuto: {}
 Unknown function definition: {}	Definizione di funzione sconosciuta: {}
+Unknown handle: {}	Punto di presa sconosciuto: {}
 Unknown kind of library item: {}	Tipo di elemento di libreria sconosciuto: {}
 Unknown kind of library item: {} (kinds: {})	Tipo di elemento di libreria sconosciuto: {} (tipi: {})
 Unknown language: {}	Lingua sconosciuta: {}

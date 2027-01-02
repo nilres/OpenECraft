@@ -708,6 +708,7 @@ Poles	Poli
 Ports	Porturi
 Pos	Poz.
 Position	Poziție
+Position number	Număr de poziție
 Position switch, proximity sensor	Limitator de cursă, senzor de proximitate
 Position switches	Limitatoare de cursă
 Potential	Potențial
@@ -931,6 +932,7 @@ Subproject name	Nume subproiect
 Subsystem	Subsistem
 Successor	Succesor
 Summary	Rezumat
+Supplementary field	Câmp suplimentar
 Supplier	Furnizor
 Supply	Alimentare
 Supply system	Rețea de alimentare
@@ -1038,6 +1040,7 @@ Unknown face: {}	Față necunoscută: {}
 Unknown field: {}	Câmp necunoscut: {}
 Unknown format: {}	Format necunoscut: {}
 Unknown function definition: {}	Definiție de funcție necunoscută: {}
+Unknown handle: {}	Punct de prindere necunoscut: {}
 Unknown kind of library item: {}	Tip de element de bibliotecă necunoscut: {}
 Unknown kind of library item: {} (kinds: {})	Tip de element de bibliotecă necunoscut: {} (tipuri: {})
 Unknown language: {}	Limbă necunoscută: {}
