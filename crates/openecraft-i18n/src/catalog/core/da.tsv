@@ -3255,6 +3255,7 @@ yellow	gul
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tegn i dette navn, der kan afslutte en kommentar eller en linje, skrives som _ i programmet
 {}: column {} holds a formula without a value: {}	{}: Kolonnen {} indeholder en formel uden værdi: {}
 {}: compression method not supported	{}: komprimeringsmetoden understøttes ikke
+{}: connection point {} of terminal {} is drawn {} times	{}: tilslutningspunkt {} på klemme {} er tegnet {} gange
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolets tilslutningspunkter {} er forbundet; kun en tegning uden ledninger kan være en parkrydsreference
 {}: connection points {} used by {} functions (pages {})	{}: tilslutningspunkter {} bruges af {} funktioner (sider {})
 {}: core {} is not a core of the cable ({})	{}: Lederen {} er ikke en leder i kablet ({})
@@ -3357,6 +3358,7 @@ yellow	gul
 {}: terminal {} does not stand next to its block {}	{}: klemme {} står ikke ved siden af sin blok {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klemme {} findes allerede; et andet symbol på den etage ville være den samme klemme
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klemme {} har i projektfilen en etage, der ikke er 1 til 9; den regnes som ingen etage
+{}: terminal {} shows connection points {}, which part {} does not have	{}: klemme {} viser tilslutningspunkterne {}, som artiklen {} ikke har
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: klemme {} står på samme blok som klemme {} foran den, kun den første klemme i en blok kan være hovedklemme
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: klemme {} står på blokken af en klemme, der ikke er i klemrækken
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: klemme {} står på blokken for klemme {}, men i et andet område
