@@ -1299,7 +1299,11 @@ impl Plugin for External {
                     None | Some(Value::Null) => Vec::new(),
                     Some(v) => serde_json::from_value(v.clone()).map_err(|_| tr_fmt!("Invalid answer of the plugin: {}", "changed"))?,
                 };
-                Ok(Exported { content, changed })
+                let left_out = match answer.get("left_out") {
+                    None | Some(Value::Null) => Vec::new(),
+                    Some(v) => serde_json::from_value(v.clone()).map_err(|_| tr_fmt!("Invalid answer of the plugin: {}", "left_out"))?,
+                };
+                Ok(Exported { content, changed, left_out })
             });
             if let Some(charset) = e.accepts {
                 reg.accepts(charset);
