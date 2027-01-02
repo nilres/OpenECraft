@@ -465,7 +465,7 @@ impl Project {
         list("simulation", &mut sim.motions.iter_mut().flat_map(|m| m.forward.iter_mut().chain(&mut m.back).chain(m.switches.iter_mut().map(|crate::model::simulation::Cam { device, .. }| device))).chain(sim.scenarios.iter_mut().flat_map(|s| &mut s.steps).filter_map(crate::model::simulation::Step::device_mut)));
         if walks("model_options") {
             let held = &mut self.model_options;
-            held.switched_off_pages.iter_mut().chain(&mut held.lost).for_each(|p| item_refs(&mut p.item, names, &cables, &mut sym, &mut cable));
+            held.off_pages_mut().for_each(|p| item_refs(&mut p.item, names, &cables, &mut sym, &mut cable));
         }
     }
 

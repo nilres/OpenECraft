@@ -896,9 +896,16 @@ Die Registerkarte *Betriebsmittel* listet auch die Betriebsmittel ohne Symbol, g
 *(kein Symbol)*: die vorab geplanten und die, deren Symbole gelöscht wurden, während ihre Daten
 blieben. *Neues Betriebsmittel…* (die Schaltfläche der Registerkarte und *Betriebsmittel › Betriebsmittel* im Menüband) legt sie
 mit Kennzeichen, Artikel und Beschreibung an, eines oder eine Reihe, deren letzte Nummer weitergezählt wird (`-K08`, `-K09`,
-`-K10`). Ihr Kontextmenü platziert das Betriebsmittel mit dem Symbol seines Artikels, wählt einen
+`-K10`). Ihr Kontextmenü platziert das Betriebsmittel mit der Funktion, die mit ihren Daten aufbewahrt ist, sonst mit dem Symbol seines Artikels, wählt einen
 Artikel oder löscht das Betriebsmittel mit seinen Daten.
 Befehle: `create_devices`, `list_unplaced_devices`, `delete_device`.
+
+*Von der Seite nehmen* (Kontextmenü eines Symbols) bewahrt eine Funktion eines Betriebsmittels in der
+Registerkarte *Nicht platziert* unter *Mit ihren Daten aufbewahrt* auf: Kennzeichen, Funktionstext,
+Anschlusspunkte, Eigenschaften und Id bleiben, und ein Klick oder Ziehen platziert dieselbe Funktion
+wieder. Klemmen, Steckerstifte und SPS-Punkte bleiben bei ihrer Leiste, ihrem Stecker oder ihrer
+Karte. Die Eigenschaften einer aufbewahrten Funktion werden bearbeitet, sobald sie platziert ist. Das Löschen eines Symbols löscht weiterhin seine Funktion. Befehle: `unplace_function`,
+`place_unplaced_function`, `create_unplaced_function`, `delete_unplaced_function`.
 
 Wo ein Betriebsmittel erscheint, listet der Befehl `list_placements`: seine Symbole auf den
 Seiten und seine Elemente im Schaltschrankaufbau, jeweils mit ihrer Darstellungsart

@@ -154,7 +154,9 @@ Active: a filter that is not active stays in the form and keeps every row	Aktív
 Actuators on the door	Kezelőelemek az ajtón
 Add I/O point texts	I/O pont szövegeinek hozzáadása
 Add a command	Parancs hozzáadása
+Add a fixing here	Rögzítés hozzáadása itt
 Add a level	Szint hozzáadása
+Add a protection	Védelem hozzáadása
 Add a spare terminal	Tartalék sorkapocs hozzáadása
 Add a standard	Szabvány hozzáadása
 Add a target language to translate the project texts.	A projektszövegek fordításához adjon hozzá egy célnyelvet.
@@ -850,6 +852,7 @@ Delete template	Sablon törlése
 Delete the group	A csoport törlése
 Delete the layer; its items move to the default layer	A réteg törlése; elemei az alapértelmezett rétegre kerülnek
 Delete the property and all its values	Tulajdonság törlése az összes értékével együtt
+Delete the segment	Szakasz törlése
 Delete the symbol {}?	Törli a(z) {} szimbólumot?
 Delete this view	A nézet törlése
 Delete this workspace	A munkaterület törlése
@@ -1220,6 +1223,7 @@ Fit page	Oldal méretre igazítása
 Fits {}	Illeszkedik ehhez: {}
 Fitted	Felszerelve
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	A téglalapba illesztve, a méretarány megtartásával (PNG, JPEG)
+Fixing {} added	{} rögzítés hozzáadva
 Float	Leválasztás
 Floor	Fenéklemez
 Floor above ground	Padló a terep felett
@@ -1375,6 +1379,7 @@ Heights above floor (IEC 60204-1)	Padló feletti magasságok (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Kattintás, mozgatás vagy görgetés közben nyomva tartva. macOS-en a Ctrl a Cmd.
 Help	Súgó
 Hide PV modules	PV modulok elrejtése
+Hide harnesses	Kábelkötegek elrejtése
 Hide pane to edge	Panel elrejtése a szélre
 Hide the Discord button (shown again in Settings › Appearance)	Discord gomb elrejtése (újra megjelenítés: Beállítások › Megjelenés)
 Hide the details, the buttons and the note	A részletek, a gombok és a megjegyzés elrejtése
@@ -1551,6 +1556,7 @@ Its pages replace the pages taken out	Oldalai felváltják a kiemelt oldalakat
 Its wires take their values from the potential or the project default again	Vezetékei értékeiket ismét a potenciáltól vagy a projekt alapértékétől veszik át
 Join collinear wires	Egy vonalba eső vezetékek egyesítése
 Join identifiers that get the same text	Az azonos szöveget kapó azonosítók összevonása
+Join the segments here	Szakaszok összekapcsolása itt
 Joins	Összeköt
 Joins the identifier that exists	Összeolvad a meglévő azonosítóval
 Joins wire pieces in a line where nothing else connects (current page)	Egyesíti az egy vonalba eső vezetékdarabokat ott, ahol semmi más nem csatlakozik (aktuális oldal)
@@ -1559,6 +1565,7 @@ Jumps over the other:	Átugorja a másikat:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Kötődobozok, csatlakozódobozok fixen bekötött készülékekhez és füstérzékelők
 K, Q, MM …	K, Q, MM …
 Keep	Megtartás
+Keep a wire out of it	Vezeték távoltartása tőle
 Keep connections	Kapcsolatok megtartása
 Keep its content	A tartalmát megtartja
 Keep on this page	Megtartás ezen az oldalon
@@ -1617,7 +1624,9 @@ Layout checks	Elrendezési ellenőrzések
 Layout properties	Elrendezés tulajdonságai
 Layout space	Szerelési tér
 Layout spaces	Szerelési terek
+Lead a wire through it	Vezeték átvezetése rajta
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	A nyomvonal átvezetése egy itteni ponton: húzza el a vezeték, kábel vagy cső újrafektetéséhez a hajlítási sugarával és mindentől távol
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	A tervezett kábelkötegek elhagyása a 3D nézetben: szakaszaik, védelmeik és rögzítéseik
 Leave out the ceilings of the rooms and the roofs in the 3D view	A helyiségek mennyezetének és a tetőknek az elhagyása a 3D nézetben
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	A 3D nézetben elhagyja az összes kábelcsatorna fedelét: a bennük lévő vezetékek láthatók
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	A PV mezők moduljainak elhagyása a 3D nézetben: láthatók a sínek, tetőkampók, tartók, a földelés és a kábelezés
@@ -1935,6 +1944,7 @@ New scenario	Új forgatókönyv
 New schematic page	Új kapcsolásirajz-oldal
 New scheme	Új séma
 New section	Új szakasz
+New segment to	Új szakasz ide:
 New shaft	Új akna
 New stair	Új lépcső
 New standard, e.g. acme	Új szabvány, pl. acme
@@ -2043,6 +2053,7 @@ No terminal strips: place terminals in a schematic first.	Nincsenek sorkapocslé
 No user symbols yet. Create one or copy a built-in symbol.	Még nincsenek felhasználói szimbólumok. Hozzon létre egyet, vagy másoljon egy beépített szimbólumot.
 No voltage: no source reaches this wire	Nincs feszültség: egyetlen forrás sem éri el ezt a vezetéket
 Node	Csomópont
+Node {} and segment {} added	{} csomópont és {} szakasz hozzáadva
 None – draw it with the redline / greenline tools of the toolbar.	Nincs – rajzolja meg az eszköztár redline / greenline eszközeivel.
 None – editing a page or the project data locks it.	Nincs – egy oldal vagy a projektadatok szerkesztése zárolja azokat.
 None: it stays dark	Nincs: sötét marad
@@ -2516,6 +2527,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Tulajdonságcsoportok
 Property placement	Tulajdonságok elhelyezése
 Property removed with {} values	Tulajdonság eltávolítva {} értékkel
+Protection {} added	{} védelem hozzáadva
 Publish	Közzététel
 Punch of the size, else contour	Méretnek megfelelő lyukasztó, különben kontúr
 Punching code	Lyukasztókód
@@ -2776,6 +2788,7 @@ Routing around symbols	Szimbólumok kikerülése
 Routing path	Fektetési út
 Routing path {} – double-click or Enter to finish	Fektetési út {} – a befejezéshez kattintson duplán, vagy nyomja meg az Enter billentyűt
 Routing paths	Fektetési utak
+Routing rule set for the wire {}	Nyomvonalszabály beállítva a(z) {} vezetékhez
 Routing the cables and wires again… the routes shown are from before the last change	A kábelek és vezetékek újravezetése folyamatban… a látható nyomvonalak az utolsó módosítás előttiek
 Row	Sor
 Row distance	Sortávolság
@@ -2904,8 +2917,11 @@ See-through PV modules	Átlátszó PV modulok
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	A csatlakozó felületek felől nézve; a színek a lábakon lévő vezetékek és kábelerek színei.
 Segment table	Szakasztáblázat
 Segment {}	{} szegmens
+Segment {} added	{} szakasz hozzáadva
+Segment {} deleted	{} szakasz törölve
 Segment {} shares its id with another segment and cannot be changed here	A(z) {} szegmens azonosítója megegyezik egy másik szegmensével, ezért itt nem módosítható
 Segments	Szakaszok
+Segments joined to {}	Szakaszok összekapcsolva: {}
 Segregation	Elkülönítés
 Segregation factor	Elkülönítési tényező
 Select / move (Esc)	Kijelölés / mozgatás (Esc)
@@ -3123,6 +3139,7 @@ Spline	Spline
 Split down	Felosztás lefelé
 Split project	Felosztott projekt
 Split right	Felosztás jobbra
+Split the segment here	Szakasz felosztása itt
 Stamp	Bélyegző
 Standard form of the report	A kimutatás szabványos űrlapja
 Standard size	Szabványos méret

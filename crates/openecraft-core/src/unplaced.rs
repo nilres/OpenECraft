@@ -23,6 +23,8 @@ pub struct Unplaced {
     pub pins: Vec<String>,
     /// What it is, e.g. `I0.3` or `NO 13-14`.
     pub title: String,
+    /// The hidden id of a function the project keeps unplaced with its data ([`stored`]); 0: made when it is placed.
+    pub id: u64,
 }
 
 /// The first built-in symbol that stands for a function kind.
@@ -156,7 +158,7 @@ pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
             let label = c.address_for(prj, card);
             let pin = c.signal_terminal().or_else(|| symbol.pins.first().map(|pin| pin.label.as_str())).unwrap_or("");
             let title = if label == c.designation { format!("{label}  ({pin})") } else { format!("{}  {}  ({pin})", c.designation, label) };
-            out.push(Unplaced { tag: card.clone(), symbol: def.key, label, pins: symbol.pins.iter().map(|p| p.label.clone()).collect(), title });
+            out.push(Unplaced { tag: card.clone(), symbol: def.key, label, pins: symbol.pins.iter().map(|p| p.label.clone()).collect(), title, id: 0 });
         }
         let Some(desc) = crate::plc_hw::description_of(prj, card) else { continue };
         let mut placed: HashSet<crate::plc::AddressKey> =
@@ -191,7 +193,7 @@ pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
                     continue;
                 }
                 if !templated {
-                    out.push(Unplaced { tag: card.clone(), symbol, label: addr.clone(), pins: Vec::new(), title: addr });
+                    out.push(Unplaced { tag: card.clone(), symbol, label: addr.clone(), pins: Vec::new(), title: addr, id: 0 });
                     continue;
                 }
                 let Some(t) = offered.next() else { break };
@@ -200,7 +202,7 @@ pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
                 let title = [addr.as_str(), &designation, &t.channel, &t.signal_type, &t.signal_range, &t.description]
                     .into_iter().map(str::trim).filter(|t| !t.is_empty()).collect::<Vec<_>>().join("  ");
                 let symbol = match t.kind { FnKind::PlcOutput => "plc_out", FnKind::PlcAnalogInput => "plc_ai", FnKind::PlcAnalogOutput => "plc_ao", _ => "plc_in" };
-                out.push(Unplaced { tag: card.clone(), symbol, label: addr, pins, title });
+                out.push(Unplaced { tag: card.clone(), symbol, label: addr, pins, title, id: 0 });
             }
         }
     }
@@ -218,7 +220,7 @@ fn kept_point(card: &str, p: &crate::model::plc_hw::CardPoint) -> Unplaced {
     };
     let title = [p.designation.as_str(), &p.channel, &p.signal_type, &p.signal_range, &p.address, &p.comment]
         .into_iter().map(str::trim).filter(|t| !t.is_empty()).collect::<Vec<_>>().join("  ");
-    Unplaced { tag: card.to_string(), symbol, label: p.address.trim().to_string(), pins: vec![p.designation.trim().to_string()], title }
+    Unplaced { tag: card.to_string(), symbol, label: p.address.trim().to_string(), pins: vec![p.designation.trim().to_string()], title, id: 0 }
 }
 
 /// Functions of the assigned parts that no placed symbol of the device uses (the
@@ -226,8 +228,13 @@ fn kept_point(card: &str, p: &crate::model::plc_hw::CardPoint) -> Unplaced {
 /// once for all devices.
 pub fn device_functions(prj: &Project, db: Option<&PartsDb>) -> Vec<Unplaced> {
     let mut out = Vec::new();
+    let mut kept = kept_pins(prj);
     for (tag, open) in parts::all_reserve_functions(prj, db) {
-        out.extend(open.into_iter().filter(|f| !has_own_numbering(f.kind)).filter_map(|f| of_template(prj, tag, &f)));
+        for f in open.into_iter().filter(|f| !has_own_numbering(f.kind)) {
+            if !is_kept(&mut kept, tag, &f) {
+                out.extend(of_template(prj, tag, &f));
+            }
+        }
     }
     out
 }
@@ -241,7 +248,35 @@ fn has_own_numbering(k: FnKind) -> bool {
 fn of_template(prj: &Project, tag: &str, f: &parts::FunctionTemplate) -> Option<Unplaced> {
     let (symbol, pins) = template_symbol(prj, f)?;
     let title = [f.kind.title(), &pins.join("-"), f.description.trim()].into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join(" ");
-    Some(Unplaced { tag: tag.to_string(), symbol, label: String::new(), pins, title })
+    Some(Unplaced { tag: tag.to_string(), symbol, label: String::new(), pins, title, id: 0 })
+}
+
+/// The functions the project keeps unplaced with their data ([`Project::unplaced_functions`]).
+pub fn stored(prj: &Project) -> Vec<Unplaced> {
+    let one = |s: &crate::model::SymbolInst| {
+        let def = prj.symbol(&s.sym)?;
+        let title = [openecraft_i18n::tr(def.name), &s.pins.join("-"), prj.function_of(s).function_text.trim()].into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join(" ");
+        Some(Unplaced { tag: s.tag.clone(), symbol: def.key, label: s.label.clone(), pins: s.pins.clone(), title, id: s.id })
+    };
+    prj.unplaced_functions().filter_map(one).collect()
+}
+
+/// Kind and connection points of the functions kept unplaced, by device: they stand for a template of its parts.
+fn kept_pins(prj: &Project) -> HashMap<&str, Vec<(FnKind, Vec<String>)>> {
+    let mut out: HashMap<&str, Vec<_>> = HashMap::new();
+    for s in prj.unplaced_functions() {
+        if let Some(kind) = parts::kind_of_symbol(&s.sym) {
+            out.entry(s.tag.as_str()).or_default().push((kind, s.pins.clone()));
+        }
+    }
+    out
+}
+
+/// Whether a function kept unplaced stands for the template `f` of the device `tag`; each stands for one.
+fn is_kept(kept: &mut HashMap<&str, Vec<(FnKind, Vec<String>)>>, tag: &str, f: &parts::FunctionTemplate) -> bool {
+    let Some(list) = kept.get_mut(tag) else { return false };
+    let pins = f.pin_list();
+    list.iter().position(|(kind, own)| *kind == f.kind && *own == pins).map(|i| list.swap_remove(i)).is_some()
 }
 
 /// The pins of the definitions of the plugs that no symbol shows, each with the symbol of its side.
@@ -251,7 +286,7 @@ pub fn plug_pins(prj: &Project) -> Vec<Unplaced> {
         for (label, kind) in crate::plugs::open_pins(prj, tag) {
             let symbol = crate::plugs::pin_symbol(kind);
             let title = format!("{} {label}", prj.symbol(symbol).map(|d| openecraft_i18n::tr(d.name)).unwrap_or_default());
-            out.push(Unplaced { tag: tag.clone(), symbol, label, pins: Vec::new(), title });
+            out.push(Unplaced { tag: tag.clone(), symbol, label, pins: Vec::new(), title, id: 0 });
         }
     }
     out
@@ -277,24 +312,29 @@ pub fn potentials(prj: &Project) -> Vec<Unplaced> {
                 .map(|d| d.key)
                 .unwrap_or("pot");
             let title = if p.description.is_empty() { p.name.clone() } else { format!("{}  {}", p.name, p.description) };
-            Unplaced { tag: String::new(), symbol, label: p.name.clone(), pins: Vec::new(), title }
+            Unplaced { tag: String::new(), symbol, label: p.name.clone(), pins: Vec::new(), title, id: 0 }
         })
         .collect()
 }
 
-/// The devices of the device table no symbol stands for (`idx`: the index of `prj`), in the order of
-/// their tags: planned ones and those whose symbols were deleted. A device an inactive option holds
-/// has its symbols there; a cable or a harness is no device to place.
+/// The devices of the project no symbol stands for (`idx`: the index of `prj`), in the order of
+/// their tags: planned ones and those whose symbols were deleted or taken off their pages
+/// ([`Project::unplaced_functions`]). A device an inactive option holds has its symbols there; a cable
+/// or a harness is no device to place.
 pub fn devices<'a>(prj: &'a Project, idx: &Index) -> Vec<&'a String> {
-    let mut out: Vec<&String> = prj.devices.keys().filter(|t| !t.trim().is_empty() && !idx.devices.contains_key(*t)).collect();
+    let known = prj.devices.keys().chain(prj.unplaced_functions().map(|s| &s.tag));
+    let mut out: Vec<&String> = known.filter(|t| !t.trim().is_empty() && !idx.devices.contains_key(*t)).collect();
     if out.is_empty() {
         return out;
     }
     // The index leaves out the symbols of pages that are not analysed.
     let on_pages = prj.pages.iter().flat_map(|p| &p.symbols);
-    let drawn: HashSet<&str> = on_pages.chain(prj.switched_off().flat_map(|i| i.symbols())).map(|s| s.tag.as_str()).collect();
+    let kept: HashSet<u64> = prj.unplaced_functions().map(|s| s.id).collect();
+    let switched_off = prj.switched_off().flat_map(|i| i.symbols()).filter(|s| !kept.contains(&s.id));
+    let drawn: HashSet<&str> = on_pages.chain(switched_off).map(|s| s.tag.as_str()).collect();
     out.retain(|t| !drawn.contains(t.as_str()) && prj.cable(t).is_none() && !prj.harnesses.iter().any(|h| h.tag == **t));
     out.sort_by(|a, b| natural_cmp(a, b).then_with(|| a.cmp(b)));
+    out.dedup();
     out
 }
 
@@ -309,10 +349,11 @@ pub fn all_devices<'a>(prj: &'a Project, idx: &'a Index) -> Vec<&'a String> {
     tags
 }
 
-/// What to place first for the device `tag` without a symbol: the first open function of its parts,
-/// else nothing (a device without a part, or whose functions belong to a strip, a plug or a card).
+/// What to place first for the device `tag` without a symbol: a function kept with its data, then the first
+/// open function of its parts, else nothing (a device without a part, or whose functions belong to a strip, a plug or a card).
 pub fn first_function(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Option<Unplaced> {
-    parts::open_templates(prj, db, tag).into_iter().filter(|(_, t)| !has_own_numbering(t.kind)).find_map(|(_, t)| of_template(prj, tag, &t))
+    let kept = stored(prj).into_iter().find(|u| u.tag == tag);
+    kept.or_else(|| parts::open_templates(prj, db, tag).into_iter().filter(|(_, t)| !has_own_numbering(t.kind)).find_map(|(_, t)| of_template(prj, tag, &t)))
 }
 
 /// Most devices one call of [`create_devices`] makes.

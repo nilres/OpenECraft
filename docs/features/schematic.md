@@ -796,8 +796,15 @@ The *Devices* tab lists the devices without a symbol too, marked *(no symbol)*: 
 ahead and those whose symbols were deleted while their data stayed. *New device…* (the button
 of the tab and *Devices › Devices* of the ribbon) creates them with tag, part and description, one or a
 row whose last number is counted on (`-K08`, `-K09`, `-K10`). Their context menu places
-the device with the symbol of its part, selects a part or deletes the device with its data.
+the device with the function kept with its data, else with the symbol of its part, selects a part
+or deletes the device with its data.
 Commands: `create_devices`, `list_unplaced_devices`, `delete_device`.
+
+*Take off the page* (context menu of a symbol) keeps a function of a device in the *Unplaced* tab,
+under *Kept with their data*: tag, function text, connection points, properties and ID stay, and a
+click or a drag places the same function again. Terminals, plug pins and PLC points stay with their
+strip, plug or card. The properties of a kept function are edited once it is placed. Deleting a symbol still deletes its function. Commands: `unplace_function`,
+`place_unplaced_function`, `create_unplaced_function`, `delete_unplaced_function`.
 
 Where a device appears, the command `list_placements` lists: its symbols on the pages and
 its items in the panel layout, each with its representation type (`multi_line`,
