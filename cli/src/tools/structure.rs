@@ -125,7 +125,12 @@ fn apply_template(s: &mut Session, a: &Args) -> Result<Value, String> {
         (None, Some(path)) => {
             let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
             let file = Structures::from_json(&text)?;
-            edit_copy(s, "apply_structure_template", |prj| Ok(prj.structures.merge(&file)))?
+            edit_copy(s, "apply_structure_template", |prj| {
+                let alike = prj.pages_named_alike();
+                let added = prj.structures.merge(&file);
+                prj.refuse_named_alike(&alike)?;
+                Ok(added)
+            })?
         }
         _ => return Err(tr("Give either template or path").into()),
     };
