@@ -658,7 +658,15 @@ impl Project {
     /// The identifying letters `letters` the device of the name `name` is counted with when it gets a new number: behind the
     /// prefix of the name where the project keeps it (`DeviceTags::keep_prefix`).
     pub fn letters_kept(&self, name: &str, letters: &str) -> String {
-        format!("{}{letters}", if self.device_tags.keep_prefix { prefix_of(name) } else { "" })
+        let keeps = self.device_tags.keep_prefix && letters_of(name).is_some();
+        format!("{}{letters}", if keeps { prefix_of(name) } else { "" })
+    }
+
+    /// The tag whose number `tag` has: without the letters behind it where the project keeps those (`-K1` of `-K1a`,
+    /// `DeviceTags::keep_letters`). One to be numbered later has no number and stays as it is.
+    pub fn numbered_tag<'t>(&self, tag: &'t str) -> &'t str {
+        let letters = tag.rfind('-').filter(|_| self.device_tags.keep_letters).map_or("", |at| counter_letters_of(&tag[at..]));
+        tag.strip_suffix(letters).unwrap_or(tag)
     }
 
     /// A tag as the pages show it: in the notation of the project, with the sign of its device group before the name

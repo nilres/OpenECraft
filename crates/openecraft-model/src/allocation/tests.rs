@@ -519,3 +519,47 @@ fn a_device_group_is_shown_with_its_sign_and_stored_with_the_usual_one() {
         assert!(s.check().is_err(), "{letter} {sign}");
     }
 }
+
+#[test]
+fn a_name_without_letters_has_no_prefix_to_keep() {
+    let mut prj = project("9");
+    prj.device_tags.keep_prefix = true;
+    assert_eq!(["-12", "-2.12", "-1K3", "-K3", ""].map(|name| prj.letters_kept(name, "K")), ["K", "K", "1K", "K", "K"]);
+    prj.device_tags.keep_prefix = false;
+    assert_eq!(prj.letters_kept("-1K3", "K"), "K");
+}
+
+#[test]
+fn a_number_with_letters_behind_it_is_taken_where_the_project_keeps_them() {
+    let mut prj = project("9");
+    for tag in ["-K1a", "-K1b", "-K4a?"] {
+        place(&mut prj, tag);
+    }
+    assert_eq!(prj.next_tag("", "K"), "-K1");
+    prj.device_tags.keep_letters = true;
+    for reuse in [Reuse::Never, Reuse::FillGaps] {
+        prj.device_tags.reuse = reuse;
+        assert_eq!(prj.next_tag("", "K"), "-K2", "{reuse:?}");
+    }
+    assert_eq!(["=A1-K1a", "-K1", "-K1a?", "-K3.A", "=A1b"].map(|t| prj.numbered_tag(t)), ["=A1-K1", "-K1", "-K1a?", "-K3.A", "=A1b"]);
+    // A format that writes letters behind the number itself reads them as its own.
+    prj.device_tags = DeviceTags { by_format: true, format: "letter & n & row".into(), keep_letters: true, ..DeviceTags::default() };
+    place(&mut prj, "-Q1A");
+    assert_eq!(prj.allocate_device_tag(Some((0, cell(&prj, 1, 1))), "", "Q"), "-Q2A");
+}
+
+#[test]
+fn a_counter_in_letters_gives_no_tag_twice_however_far_it_counts() {
+    for start in [18278, u32::MAX] {
+        let mut prj = project("3");
+        prj.device_tags = DeviceTags { by_format: true, format: "letter & page & \".\" & alpha(n)".into(), start, step: u32::MAX, reuse: Reuse::FillGaps, ..DeviceTags::default() };
+        let at = Some((0, cell(&prj, 1, 1)));
+        let tags: Vec<String> = (0..4).map(|_| {
+            let tag = prj.allocate_device_tag(at, "", "K");
+            place(&mut prj, &tag);
+            prj.numbering.given.clear();
+            tag
+        }).collect();
+        assert_eq!(tags.iter().collect::<BTreeSet<_>>().len(), 4, "{start}: {tags:?}");
+    }
+}

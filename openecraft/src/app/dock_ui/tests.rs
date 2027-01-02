@@ -1051,3 +1051,25 @@ fn side_panel_toggle_commands_and_non_canvas_right_panel_auto_hide() {
     app.reset_layout();
     assert!(app.shell.panel_auto_hide.hides(tables, crate::dock::Edge::Left));
 }
+
+/// The signs of the device groups (F25.7) change no page, only what the pages show.
+#[test]
+fn another_sign_of_a_device_group_draws_the_page_again() {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    app.editor.gpu_pages = true;
+    let recorded = |app: &mut App| {
+        frame(app, &ctx, vec![]);
+        app.editor.scene_stats.expect("drawn from the scene").recorded
+    };
+    recorded(&mut app);
+    recorded(&mut app);
+    assert!(!recorded(&mut app), "nothing changed");
+    let mut tags = app.session.prj.device_tags.clone();
+    tags.signs.insert("K".into(), "*".into());
+    openecraft_panes::app::numbering_ui::open_device_tags(&mut app.session, tags).unwrap();
+    app.session.commit(true);
+    assert!(recorded(&mut app), "the sign is another");
+    assert!(!recorded(&mut app));
+    app.session.undo();
+    assert!(recorded(&mut app), "undone");
+}

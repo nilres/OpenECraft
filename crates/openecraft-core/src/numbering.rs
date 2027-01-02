@@ -226,11 +226,7 @@ pub fn device_plan(prj: &Project, opts: &DeviceNumbering) -> Vec<PlannedDevice> 
     // The numbers given when the letters behind them stay, by counter and tag before without them: `-K1a` and `-K1b` stay together.
     let mut together: HashMap<(String, String), u64> = HashMap::new();
     // A number a device keeps is not given to one with other letters behind it, as if they belonged together.
-    let without = |tag: &str| {
-        let (dt, tag) = (Dt::parse(tag), tag.trim_end_matches('?'));
-        tag.strip_suffix(structure::counter_letters_of(&dt.name)).unwrap_or(tag).to_string()
-    };
-    let lettered: HashSet<String> = if prj.device_tags.keep_letters { keep.iter().map(|t| without(t)).collect() } else { HashSet::new() };
+    let lettered: HashSet<&str> = if prj.device_tags.keep_letters { keep.iter().map(|t| prj.numbered_tag(t)).collect() } else { HashSet::new() };
     let mut used = keep.clone();
     let mut out: Vec<PlannedDevice> = Vec::new();
     for (_, tag, loc) in todo {
@@ -268,11 +264,12 @@ pub fn device_plan(prj: &Project, opts: &DeviceNumbering) -> Vec<PlannedDevice> 
             let like = (counter.clone(), before[..before.len() - letters.len()].to_string());
             let shared = together.get(&like).map(|n| tag_of(*n)).filter(|t| !used.contains(t));
             let c = counters.entry(counter).or_insert(count.first(opts.start.into()));
+            let kept = |t: &str| keep.contains(t) || keeps && lettered.contains(t);
             shared.unwrap_or_else(|| loop {
                 let n = *c;
                 let t = tag_of(n);
                 *c += step;
-                if !used.contains(&t) && !(keeps && lettered.contains(&bare_of(n))) && !beside.iter().any(|l| numbered(l, n).is_some_and(|t| keep.contains(&t))) {
+                if !used.contains(&t) && !kept(&bare_of(n)) && !beside.iter().any(|l| numbered(l, n).is_some_and(|t| kept(&t))) {
                     if keeps && loc.untagged.is_none() {
                         together.entry(like).or_insert(n);
                     }

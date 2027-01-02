@@ -64,7 +64,9 @@ impl Project {
         match plan {
             TagPlan::Fixed(tag, _) if !names().any(|t| t == tag) && !self.numbering.given.iter().any(|g| g.value == tag) => (tag, None),
             TagPlan::Fixed(_, c) | TagPlan::Counted(c) => {
-                let n = self.numbering.preview(&c, names());
+                // `-K1a` has the number 1 too, for a counter that ends the tag with digits.
+                let lettered = names().filter(|_| c.suffix.is_empty() && !c.count.alpha).map(|t| self.numbered_tag(t));
+                let n = self.numbering.preview(&c, names().chain(lettered));
                 (c.value(n), Some((c, n)))
             }
         }

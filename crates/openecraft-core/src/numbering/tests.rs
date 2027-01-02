@@ -463,3 +463,13 @@ fn a_run_counts_in_letters() {
     let alpha = DeviceNumbering { format: "letter & page & \".\" & alpha(n)".into(), start: 0, ..Default::default() };
     assert_eq!(plan_devices(&prj, &alpha), pairs(&[("-K7", "-K1.A"), ("-K8", "-K1.B"), ("-Q3", "-Q1.A")]));
 }
+
+#[test]
+fn a_kept_number_with_letters_behind_it_is_taken_for_its_whole_group() {
+    let mut prj = row(&["-Q1a", "-K7"]);
+    let one = DeviceNumbering { devices: BTreeSet::from(["-K7".to_string()]), group: true, ..Default::default() };
+    assert_eq!(plan_devices(&prj, &one), pairs(&[("-K7", "-K1")]));
+    prj.device_tags.keep_letters = true;
+    assert_eq!(plan_devices(&prj, &one), pairs(&[("-K7", "-K2")]));
+    assert_eq!(plan_devices(&prj, &DeviceNumbering { group: false, ..one }), pairs(&[("-K7", "-K1")]));
+}

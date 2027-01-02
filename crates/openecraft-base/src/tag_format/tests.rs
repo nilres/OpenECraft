@@ -85,12 +85,13 @@ fn a_counter_has_digits_with_a_filler_or_letters() {
     assert_eq!([1, 2, 26, 27, 52, 53, 702, 703].map(alpha), ["K3.A", "K3.B", "K3.Z", "K3.AA", "K3.AZ", "K3.BA", "K3.ZZ", "K3.AAA"]);
     // What is written is read again.
     for count in [Count::default(), Count::wide(3), Count { fill: '_', ..Count::wide(3) }, Count { alpha: true, ..Count::default() }] {
-        for n in [1, 9, 26, 27, 702, 703, 18278] {
+        for n in [1, 9, 26, 27, 702, 703, 18278, 18279, u64::from(u32::MAX), u64::from(u32::MAX) + 1, u64::MAX] {
             assert_eq!(count.number(&count.text(n)), Some(n), "{count:?}");
         }
         assert_eq!(count.number(""), None);
         assert_eq!(count.number("x"), None);
     }
+    assert_eq!(Count { alpha: true, ..Count::default() }.number(&"Z".repeat(20)), None, "too large to count");
     assert_eq!((Count::default().number("A"), Count { alpha: true, ..Count::default() }.number("1")), (None, None));
 }
 

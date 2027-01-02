@@ -70,18 +70,23 @@ impl Count {
 
     pub fn text(self, n: u64) -> String {
         if self.alpha {
-            return crate::xlsx::column_name(usize::try_from(n.saturating_sub(1)).unwrap_or(usize::MAX));
+            let (mut n, mut letters) = (n.max(1), Vec::new());
+            while n > 0 {
+                n -= 1;
+                letters.push(char::from(b'A' + (n % 26) as u8));
+                n /= 26;
+            }
+            return letters.into_iter().rev().collect();
         }
         let n = n.to_string();
         std::iter::repeat_n(self.fill, self.digits.saturating_sub(n.len())).chain(n.chars()).collect()
     }
 
-    /// The value `text` writes.
+    /// The value `text` writes: every one it can write is read, so that no number is given twice.
     pub fn number(self, text: &str) -> Option<u64> {
         if self.alpha {
-            // shortcut: four letters and more are a word (`-K.MAIN`), to change when one scope counts beyond ZZZ (18278).
-            let letters = (1..=3).contains(&text.len()) && text.bytes().all(|b| b.is_ascii_uppercase());
-            return letters.then(|| text.bytes().fold(0, |n, b| n * 26 + u64::from(b - b'A') + 1));
+            let n = text.bytes().try_fold(0u64, |n, b| if b.is_ascii_uppercase() { n.checked_mul(26)?.checked_add(u64::from(b - b'A') + 1) } else { None });
+            return n.filter(|n| *n > 0);
         }
         let digits = if self.fill == '0' { text } else { text.trim_start_matches(self.fill) };
         (!digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit())).then(|| digits.parse().ok()).flatten()
