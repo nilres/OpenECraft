@@ -2,6 +2,7 @@
 . (default), empty for none or another character such as -	. (alapértelmezett), üres, ha semmi, vagy más karakter, például -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: a bal / felső ágból egyenesen a másik ágba, majd a szárba · 2: ugyanez a jobb / alsó ágból · 3: a szárból a bal / felső ágba, majd a másikba · 4: a szárból először a jobb / alsó ágba (alapértelmezés 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: a vonal felső / bal vége keresztben a jobb / alsó ágba megy · 2: a bal / felső ágba (alapértelmezés 2)
+A break point has nothing to change	A törésponton nincs mit módosítani
 A cable definition needs a start and an end point	A kábeldefinícióhoz kezdő- és végpont szükséges
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Gyakori árnyékoló: screen, roller_blind, blackout, venetian_25 vagy louvres_80
 A connection needs two different connection points	Egy összeköttetéshez két különböző csatlakozási pont kell
@@ -471,6 +472,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	Egy rézsín kiterítése (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Minden rézsín kiterítése (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Lapostetők és szabadföldi mezők: az irány, amerre a modulok néznek, fokban, felülről nézve az óramutató járásával ellentétesen (0: +z felé)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Követi egy vezeték összeköttetését az összes oldalon: a hálózatát a következő csatlakozási pontokig, a jelét sorkapcsokon és védőkészülékeken keresztül, vagy a potenciálját kapcsolókészülékeken keresztül is
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Szimbólumnál: annak a programmal szállított szimbólumnak a kulcsa, amely helyett rajzolódik, pl. coil; mindkettőnek azonos csatlakozási pontok kellenek
 Forgets the whole record instead: every wire is new again	Ehelyett a teljes nyilvántartást elfelejti: minden vezeték újra új
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Űrlap: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (sorkapocs- és kábeltervek rajzként), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -501,6 +503,7 @@ Functional assignment (==) the box sets; empty = inherited	A keret által beáll
 Functional assignment (==) the region gives; empty = inherited	A tartomány által adott funkcionális hozzárendelés (==); üres = öröklött
 Functional assignment aspect (==) of the page; the devices on the page move along	Az oldal funkcionális hozzárendelési aspektusa (==); az oldalon lévő készülékek vele mozognak
 Functional assignment filter (==)	Funkcionálishozzárendelés-szűrő (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Az átvett jelölésű funkciók megtartják azt, és nem veszik át az új szomszédjukét
 Furniture: its id as list_lighting shows it	Bútor: azonosítója, ahogy a list_lighting mutatja
 Further device tags of the loop, separated by commas or blanks	A kör további készülékazonosítói vesszővel vagy szóközzel elválasztva
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Az export további paraméterei név=érték formában, vesszővel elválasztva (lásd list_exports), pl. harness=-WH1
@@ -715,6 +718,7 @@ Layer of the outline of the sheet (placeholder {face})	A lemez körvonalának r�
 Layer of the threads (placeholders {face}, {diameter}, {thread})	A menetek rétege (helyőrzők: {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	A hegesztőcsapok rétege (helyőrzők: {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Az a réteg, amely elé kerül; nélküle: a végére
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Réteg, amelynek színével, vonaltípusával és vonalvastagságával az összeköttetések rajzolódnak (üres = nincs)
 Layers not to print, separated by commas (* for all)	Nem nyomtatandó rétegek, vesszővel elválasztva (* az összeshez)
 Layers to hide, separated by commas (* for all)	Elrejtendő rétegek, vesszővel elválasztva (* az összeshez)
 Layers to print, separated by commas (* for all)	Nyomtatandó rétegek, vesszővel elválasztva (* az összeshez)
@@ -828,6 +832,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Felsorolja, mit tud a világításszámítás a helyiségekről: használat, előírt megvilágítás (lx), egyenletesség, munkasík, reflexiós tényezők, és a lámpatestek a helyiség alaprajzán lévő helyükkel (x, z mm-ben), a padló feletti magassággal, fényárammal (lm), teljesítménnyel (W) és a fényeloszlásuk eredetével (file, flux: csak a fényáram ismert, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Felsorolja, hol jelenik meg egy készülék: szimbólumai az oldalakon és elemei a szekrényelrendezésben, mindegyik az ábrázolástípusával (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Felsorolja, hová illik egy tartozék a szekrényben: a mérő- vagy elosztószekrény szabad mezői (Fields és Rows alkatrészadat), oldalfalainak szabad nyílásai a szekrényeket összekötő kerethez (Opening és Side openings alkatrészadat), annak a szekrénynek az oldalai, amelynek tartozéka, az eszközök, amelyek alkatrészéhez illik
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Felsorolja, hol van az egyes potenciál a rajzon: a potenciálszimbólumait és megszakítási pontjait a kereszthivatkozásaikkal, az oldalait és a vezetékeit
 Load losses of the transformer in W (0: typical)	A transzformátor rövidzárási veszteségei W-ban (0: tipikus)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	A hálózat fogyasztói, az egyes védőkészülékek terhelése, igény az egyidejűségi tényezővel, fázisszimmetria és a tápegységek terhelési mérlege
 Loads the potential definitions of a standard (replaces those of the same name)	Betölti egy szabvány potenciáldefinícióit (lecseréli az azonos nevűeket)
@@ -1108,6 +1113,7 @@ Only schematic, overview and graphics pages keep a grid size	Csak a kapcsolási 
 Only shows the package, no job is recorded	Csak a csomagot jeleníti meg, megbízás nem kerül rögzítésre
 Only shows what would change	Csak megjeleníti, mi változna
 Only the area around the items, in the middle	Csak az elemek körüli terület, középen
+Only the blocks of this report, e.g. terminal_diagram	Csak e kimutatás blokkjai, pl. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Csak ennek a struktúrának és az alatta lévőknek a készülékei, pl. =A1, +L1 vagy =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Csak a későbbi számozásra beillesztett készülékek (-K1?); az összes többi megtartja az azonosítóját
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Csak egy aspektus azonosítóinak van kiegészítő mezője, egy oldalaspektus kódjainak nincs
@@ -1216,6 +1222,7 @@ Place of the second end on the face in mm, without other	A(z) második vég hely
 Placed by hand: X offset of its first contact from the insertion point in mm	Kézzel elhelyezve: az első érintkező X eltolása a beszúrási ponttól mm-ben
 Placed by hand: Y offset of its first contact from the insertion point in mm	Kézzel elhelyezve: az első érintkező Y eltolása a beszúrási ponttól mm-ben
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Helyőrzőértékek KEY=érték; KEY2=érték ({OPTION} használható)
+Places a break point: automatic connections do not run across it, and a connection drawn through it is removed up to the next connection point or branch on both sides	Töréspontot helyez el: az automatikus összeköttetések nem haladnak át rajta, és a rajta át rajzolt összeköttetés mindkét oldalon törlődik a következő csatlakozási pontig vagy elágazásig
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Hidat helyez el, ahol négy vezeték találkozik: a kapcsolat egy oldalon érkezik, és a három másikhoz megy, először a szemköztihez, majd a balhoz / felsőhöz, majd a jobbhoz / alsóhoz
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Összeköttetés-definíciós pontot helyez el egy vezetéken annak azonosítója és a kezdetétől mért hosszaránya alapján; az összeköttetés átveszi a számát, színét, keresztmetszetét és összeköttetési osztályát
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Összeköttetés-definíciós pontot helyez el egy vezetéken; az összeköttetés átveszi a számát, színét, keresztmetszetét és összeköttetési osztályát
@@ -1271,6 +1278,7 @@ Position {} / {} mm lies outside the page ({} x {} mm)	A(z) {} / {} mm pozíció
 Potential definitions, wire defaults and wire colours	Potenciáldefiníciók, vezeték-alapértékek és vezetékszínek
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Potenciáltípusok, amelyek összeköttetései nem kapnak számot, vesszővel elválasztva (l, n, pe, dc_plus, dc_minus, signal)
 Potential name, e.g. L1 or +24V	Potenciálnév, pl. L1 vagy +24V
+Potential name; left out: all	A potenciál neve; elhagyva: mind
 Potential {} already exists	A(z) {} potenciál már létezik
 Pre-planning (CSV)	Előtervezés (CSV)
 Pre-planning (Excel)	Előtervezés (Excel)
@@ -1547,7 +1555,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lamellák: a vissza
 Slats: their distance in mm	Lamellák: távolságuk mm-ben
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lamellák: dőlésszögük fokban, 0 lapos, 90 zárt, a külső él lent (negatív: a külső él fent)
 Slats: their width in mm	Lamellák: szélességük mm-ben
-Slot number	Slot száma
 Smallest bend radius in mm	Legkisebb hajlítási sugár mm-ben
 Smallest distance in mm	Legkisebb távolság mm-ben
 Smallest distance of holes from the sheet edge	Furatok legkisebb távolsága a lemezszéltől
@@ -1842,6 +1849,7 @@ Unknown door hinge: {}	Ismeretlen zsanéroldal: {}
 Unknown door leaves: {}	Ismeretlen ajtószárnyak: {}
 Unknown earth electrode: {}	Ismeretlen földelő: {}
 Unknown earthing system: {}	Ismeretlen földelési rendszer: {}
+Unknown extent {}: net, signal or potential	Ismeretlen kiterjedés: {}: net, signal vagy potential
 Unknown face {}	Ismeretlen felület: {}
 Unknown fastening: {}	Ismeretlen rögzítés: {}
 Unknown field object: {}	Ismeretlen terepi objektum: {}
@@ -2006,6 +2014,7 @@ limit must be at least 1 and offset at least 0	A limit legalább 1, az offset le
 main (default), supplementary or functional	main (alapértelmezett), supplementary vagy functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (tizedes hüvelyk) vagy fraction (hüvelyk törtekkel 1/16-ig)
 mounted, problem or open	mounted, problem vagy open
+net, signal or potential (default)	net, signal vagy potential (alapértelmezett)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond vagy accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (alapértelmezett), manufacturer, product_group, a készülékek structure vagy location értéke, vagy az alkatrész vagy a készülék egy tulajdonságának kulcsa (part.supplier); több szint vesszővel elválasztva, a legkülső elöl (location,manufacturer)
 numbers or letters	numbers vagy letters

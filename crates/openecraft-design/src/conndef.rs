@@ -142,6 +142,7 @@ pub struct Change {
     pub part: Option<String>,
     /// In metres; 0 takes it off.
     pub length: Option<f32>,
+    pub layer: Option<String>,
     pub pair: Option<String>,
     pub description: Option<String>,
     /// Whether the points give the number of their connections only ([`ConnDef::number_only`]).
@@ -162,6 +163,7 @@ impl Change {
             (&mut cd.class, &self.class),
             (&mut cd.wire_type, &self.wire_type),
             (&mut cd.part, &self.part),
+            (&mut cd.layer, &self.layer),
             (&mut cd.pair, &self.pair),
             (&mut cd.description, &self.description),
         ] {
@@ -202,7 +204,7 @@ pub fn set_values(prj: &mut Project, open: &Netlist, line: u64, change: &Change)
             let points = pages.iter().flat_map(|&pi| prj.pages[pi].conn_defs.iter().filter(|c| ids.contains(&c.id)).map(move |c| (pi, c.id))).collect();
             (points, placed(&unit.wires))
         };
-        let gives = [&change.color, &change.cross_section, &change.class, &change.wire_type, &change.part].into_iter().flatten().any(|v| !v.is_empty());
+        let gives = [&change.color, &change.cross_section, &change.class, &change.wire_type, &change.part, &change.layer].into_iter().flatten().any(|v| !v.is_empty());
         let says = [&change.pair, &change.description].into_iter().flatten().any(|v| !v.is_empty()) || change.length.is_some_and(|l| l > 0.0);
         if points.is_empty() && gives || own.is_empty() && says {
             let first = unit.wires.iter().map(|w| w.0).min().unwrap_or_default();
@@ -344,7 +346,7 @@ pub fn label(cd: &ConnDef) -> String {
 }
 
 /// Connections whose points placed by hand give different numbers, colours,
-/// cross-sections, connection classes, wire types, parts, pairs or, on one wire, lengths and cable cores (check
+/// cross-sections, connection classes, wire types, parts, layers, pairs or, on one wire, lengths and cable cores (check
 /// `conflicting_definition_points`): the point nearer the source wins
 /// ([`crate::wirenum::points_in`]), the number per part that carries one
 /// ([`crate::wirenum::units_of`]); one issue per connection, on the first point that loses.
@@ -376,6 +378,7 @@ pub fn conflicts(prj: &Project, open: &Netlist) -> Vec<Issue> {
                 || differs(&c.part, &win.part.text)
                 || differs(&c.pair, &win.pair.text)
                 || c.length > 0.0 && points.iter().any(|o| o.line == c.line && o.length > 0.0 && o.length != c.length)
+                || differs(&c.layer, &win.layer.text)
                 || differs(&c.cable, &line.cable.text)
                 || differs(&c.core, &line.core.text)
         };
@@ -409,7 +412,7 @@ pub fn merged(prj: &Project, open: &Netlist, wires: Option<&[u64]>) -> Vec<Merge
     let index = Index::new(prj, pages.iter().copied());
     let texts = |points: &[&ConnDef]| {
         let v = values_of(points);
-        [v.number, v.color, v.cross_section, v.class, v.wire_type, v.part, v.pair].map(|v| v.text)
+        [v.number, v.color, v.cross_section, v.class, v.wire_type, v.part, v.layer, v.pair].map(|v| v.text)
     };
     let mut out = Vec::new();
     for net in nets {
@@ -441,7 +444,7 @@ pub fn merged(prj: &Project, open: &Netlist, wires: Option<&[u64]>) -> Vec<Merge
                 }
                 for (to, from) in [
                     (&mut point.number, &c.number), (&mut point.color, &c.color), (&mut point.cross_section, &c.cross_section), (&mut point.class, &c.class),
-                    (&mut point.wire_type, &c.wire_type), (&mut point.part, &c.part),
+                    (&mut point.wire_type, &c.wire_type), (&mut point.part, &c.part), (&mut point.layer, &c.layer),
                     (&mut point.pair, &c.pair),
                 ] {
                     if to.is_empty() {
@@ -717,6 +720,7 @@ fn set_on(prj: &Project, net: &Net) -> ConnDef {
         class: own(&given.class, |w| &w.class),
         wire_type: own(&given.wire_type, |w| &w.wire_type),
         part: given.part.text.clone(),
+        layer: given.layer.text.clone(),
         pair: given.pair.text.clone(),
         description: points.iter().map(|p| &p.description).find(|d| !d.is_empty()).cloned().unwrap_or_default(),
         ..Default::default()
@@ -749,6 +753,7 @@ pub fn place(prj: &mut Project, open: &Netlist, id: u64, page: usize, line: u64,
         (&mut cd.class, &given.class),
         (&mut cd.wire_type, &given.wire_type),
         (&mut cd.part, &given.part),
+        (&mut cd.layer, &given.layer),
         (&mut cd.pair, &given.pair),
         (&mut cd.description, &given.description),
     ] {

@@ -204,6 +204,17 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
                             ui.label(tr("Location"));
                             ui.add(openecraft_ui::ui_kit::text_field(ui, &mut b.location, 120.0).prefix("+"));
                             ui.end_row();
+                            ui.label(tr("Condition"));
+                            ui.vertical(|ui| {
+                                ui.add(egui::TextEdit::singleline(&mut b.condition).hint_text("project.name = \"…\"").desired_width(240.0))
+                                    .on_hover_text(tr("Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies"));
+                                match report_blocks::applies(prj, b) {
+                                    Ok(true) => {}
+                                    Ok(false) => drop(ui.weak(tr("Does not apply to this project"))),
+                                    Err(e) => drop(ui.colored_label(ui.visuals().warn_fg_color, e)),
+                                }
+                            });
+                            ui.end_row();
                             if !prj.sections.is_empty() {
                                 ui.label(tr("Section"));
                                 let first = tr("Section of its first page");

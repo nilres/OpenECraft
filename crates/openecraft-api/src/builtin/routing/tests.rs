@@ -242,6 +242,9 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     let page = c.prj.pages[1].name.clone();
     let point = c.prepare("place_symbol", json!({ "page": page, "symbol": "cable_shield", "x": 20, "y": 20 }))["id"].clone();
     c.step("set_shield_point", json!({ "id": point, "cable": "-W1" }));
+    let across = across_cable(&c.prj);
+    let line = c.prepare("add_cable_definition", across.clone())["id"].clone();
+    c.step("show_shield", json!({ "page": across["page"], "id": line, "name": "S1" }));
     c.step("set_core_values", json!({ "cable": "-W1", "core": "BN", "color": "VT" }));
     c.step("set_core_pairs", json!({ "cable": "-W1", "size": 2 }));
     c.step("select_line", json!({ "cable": "-W5", "parts": "GEN.CBL-5G2.5" }));
@@ -323,6 +326,43 @@ fn cable_cores_carry_connections_and_shields_through_a_reload() {
     assert!(s.project().unwrap().cable("-W1").unwrap().core_row(c0).unwrap().connection.is_none());
     run(&mut s, "remove_shield", json!({ "cable": "-W1", "shield": shield["shield"] })).unwrap();
     assert!(s.project().unwrap().cable("-W1").unwrap().shields.is_empty());
+}
+
+/// The arguments of a definition line of the cable -W1 across its first wire.
+fn across_cable(prj: &Project) -> Value {
+    let (pg, w) = prj.pages.iter().find_map(|p| p.wires.iter().find(|w| w.cable == "-W1").map(|w| (p, w))).unwrap();
+    let (x, y) = ((w.a.x + w.b.x) / 2.0, (w.a.y + w.b.y) / 2.0);
+    let (dx, dy) = if (w.a.x - w.b.x).abs() < (w.a.y - w.b.y).abs() { (2.0, 0.0) } else { (0.0, 2.0) };
+    json!({ "page": pg.name, "points": [[x - dx, y - dy], [x + dx, y + dy]], "cable": "-W1" })
+}
+
+/// F09.2: a shield drawn at a definition line by its name, taken off the line, and removed with its drawing.
+#[test]
+fn a_shield_is_drawn_at_a_definition_line_by_its_name() {
+    let mut s = demo();
+    let across = across_cable(s.project().unwrap());
+    run(&mut s, "add_cable_definition", across).unwrap();
+    let line = run(&mut s, "list_cable_cores", json!({ "cable": "-W1" })).unwrap()["lines"][0].clone();
+    let at = |name: &str| json!({ "page": line["page"], "id": line["id"], "name": name });
+    let shown = run(&mut s, "show_shield", at("S1")).unwrap();
+    assert_eq!((shown["cable"].as_str(), shown["name"].as_str(), shown["extent"].as_str()), (Some("-W1"), Some("S1"), Some("group")));
+    assert!(!shown["cores"].as_array().unwrap().is_empty(), "{shown}");
+    let listed = run(&mut s, "list_cable_cores", json!({ "cable": "-W1" })).unwrap();
+    assert_eq!((listed["shields"][0]["id"].clone(), listed["shields"][0]["cores"].clone()), (shown["shield"].clone(), shown["cores"].clone()));
+    assert_eq!(listed["lines"][0]["shield_name"], "S1");
+    let back = Project::from_json(&s.project().unwrap().to_json()).unwrap();
+    let lines = |p: &Project| p.pages.iter().flat_map(|p| p.cable_defs.clone()).collect::<Vec<_>>();
+    assert_eq!(lines(&back), lines(s.project().unwrap()));
+    // Off the line, the cable keeps it.
+    run(&mut s, "show_shield", json!({ "page": line["page"], "id": line["id"], "shown": false })).unwrap();
+    let listed = run(&mut s, "list_cable_cores", json!({ "cable": "-W1" })).unwrap();
+    assert_eq!((listed["lines"][0]["shield"].as_bool(), listed["shields"].as_array().unwrap().len()), (Some(false), 1));
+    // Removed from the cable, no line shows it.
+    run(&mut s, "show_shield", at("S1")).unwrap();
+    run(&mut s, "remove_shield", json!({ "cable": "-W1", "shield": shown["shield"] })).unwrap();
+    let listed = run(&mut s, "list_cable_cores", json!({ "cable": "-W1" })).unwrap();
+    assert_eq!((listed["lines"][0]["shield"].as_bool(), listed["lines"][0]["shield_name"].as_str()), (Some(false), Some("")));
+    assert!(run(&mut s, "show_shield", json!({ "page": line["page"], "id": 99999999, "name": "S1" })).unwrap_err().contains("No cable definition"));
 }
 
 /// Plan 2.29, PR 3c: the shield `set_cable_shield` sets is the cable's shield row over all cores,
@@ -1620,6 +1660,18 @@ fn a_shield_point_is_placed_and_bound() {
     run(&mut s, "set_cable_shield", json!({ "cable": "-W1", "shielded": false })).unwrap();
     run(&mut s, "add_shield", json!({ "cable": "-W1", "name": "Braid" })).unwrap();
     assert!(s.project().unwrap().pages[1].symbols.iter().filter(|s| s.is_shield_point()).all(|s| s.pins == ["Braid"]));
+}
+
+/// F09.10: the commands take the cores as a notation; a cross-section given with it wins.
+#[test]
+fn cable_commands_take_cores_as_a_notation() {
+    let mut s = demo();
+    let made = run(&mut s, "add_cable", json!({ "tag": "-W77", "cores": "4x1.5" })).unwrap();
+    assert_eq!((made["cores"].as_str(), made["cross_section"].as_str()), (Some("1 2 3 4"), Some("1.5 mm²")));
+    let set = run(&mut s, "set_cable", json!({ "cable": "-W77", "cores": "3G6", "cross_section": "10 mm²" })).unwrap();
+    assert_eq!((set["cores"].as_str(), set["cross_section"].as_str()), (Some("1 2 GNYE"), Some("10 mm²")));
+    assert!(run(&mut s, "set_cable", json!({ "cable": "-W77", "cores": "3x120+70" })).unwrap_err().contains("3x120+70"));
+    assert_eq!(s.project().unwrap().cable("-W77").unwrap().cores, "1 2 GNYE");
 }
 
 /// Four coils on one net, a wire of it, and on a mounting plate the coils in the order 1, 3, 2, 4.
