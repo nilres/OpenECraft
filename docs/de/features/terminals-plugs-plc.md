@@ -120,6 +120,8 @@ oder eine Zwillingsaderendhülse). Das Symbol *Klemme mit vier Anschlusspunkten*
 Klemmstellen auf jeder Seite: an jeder ein Leiter, der Klemmenplan nennt beide Leiter
 einer Seite.
 
+**Befunde einer Leiste**: Das Leistenfenster führt auf, was die Projektprüfung über die Klemmen der Leiste gefunden hat, darunter Brücken und Etagen, die nicht passen; ein Klick führt zur Klemme. Solange die Befunde von einem früheren Stand sind, sagt das Fenster es, und *Diese Leiste prüfen* bringt die dieser Leiste auf den neuesten Stand. In der Befehlszeile und über MCP: `check` mit `device` und dem Kennzeichen der Leiste.
+
 **Offene und geschlossene Klemmen** (Leistenfenster, *Klemmen öffnen* / *Klemmen schließen* für die markierten Zeilen; `set_terminals_open`): Eine Trenn-,
 Schalt- oder Sicherungsklemme kann offen sein. Ihre beiden Seiten sind dann getrennte Netze: beim Hervorheben eines Drahts,
 in den Fenstern der Leisten, Stecker und SPS, den Tabellen, den Steckerbelegungen und den Berichten und
