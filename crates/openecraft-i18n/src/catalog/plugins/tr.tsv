@@ -547,8 +547,8 @@ Give a macro box, the name of a macro or all	Bir makro kutusu, bir makronun adı
 Give a macro or the name of one the project has	Bir makro ya da projedeki bir makronun adını verin
 Give a tag or untagged, not both	tag veya untagged verin, ikisini birden değil
 Give either a page or a building and a level	Ya bir sayfa ya da bir bina ve bir seviye verin
-Give either text or texts	text veya texts verin
 Give either before or steps	before ya da steps verin
+Give either text or texts	text veya texts verin
 Give either view or definition	view veya definition parametrelerinden yalnızca birini verin
 Give items to add or to release	Eklenecek veya çıkarılacak öğeleri verin
 Give only one of {}	{} içinden yalnızca birini verin
