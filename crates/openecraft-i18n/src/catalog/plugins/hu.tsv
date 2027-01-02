@@ -1969,3 +1969,8 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued	{}: a(z) {} alkatrész megszűnt
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Az első kapocs jelölései vesszővel elválasztva, az alsó szint elöl (1, 1a, 1b, 1PE): az első számuk minden további kapocsnál növekszik; a PE-t tartalmazó védőföldelő kapocs. A végén álló tartomány a count helyett megadja, hány (1,1a,1b,1PE,2-4PE vagy 1-6)
+Every designation is a terminal of its own instead of a level of one terminal	Minden jelölés önálló kapocs egy kapocs szintje helyett
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Kapcsokat hoz létre számozási minta szerint elhelyezés nélkül, új sorkapcson, ha ilyen jelű nincs; mindegyik később a place_unplaced_function paranccsal vagy a sorkapcsok és csatlakozók navigátorából helyezhető el, és ugyanaz a kapocs marad
+How many terminals with these designations (1 without it)	Hány kapocs ezekkel a jelölésekkel (megadás nélkül 1)
+Only lists the designations, nothing is changed	Csak felsorolja a jelöléseket, semmi sem változik

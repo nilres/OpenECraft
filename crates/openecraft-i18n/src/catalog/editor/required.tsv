@@ -6558,3 +6558,14 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rohr- / Schlauchmaterialliste	📊 Liste des tubes / tuyauteries	📊 Lista de tubos / tuberías
 🔎 Data portal	🔎 Data Portal	🔎 Portail de données	🔎 Portal de datos
 🗄 Parts database	🗄 Artikeldatenbank	🗄 Base d'articles	🗄 Base de datos de artículos
+Delete terminal	Klemme löschen	Supprimer la borne	Eliminar borne
+Designations	Bezeichnungen	Désignations	Designaciones
+Every designation is a terminal of its own	Jede Bezeichnung ist eine eigene Klemme	Chaque désignation est une borne à part	Cada designación es un borne propio
+Generate terminals	Klemmen erzeugen	Générer des bornes	Generar bornes
+Generate terminals…	Klemmen erzeugen…	Générer des bornes…	Generar bornes…
+New terminals of {}, to be placed from the navigator later	Neue Klemmen von {}, die später aus dem Navigator platziert werden	Nouvelles bornes de {}, à placer plus tard depuis le navigateur	Bornes nuevos de {}, para colocar más tarde desde el navegador
+Number of terminals	Anzahl der Klemmen	Nombre de bornes	Número de bornes
+Otherwise the designations are the levels of one terminal	Sonst sind die Bezeichnungen die Etagen einer Klemme	Sinon les désignations sont les étages d’une borne	Si no, las designaciones son los niveles de un borne
+Terminals by a numbering pattern, to be placed later	Klemmen nach einem Nummernmuster, die später platziert werden	Des bornes selon un modèle de numérotation, à placer plus tard	Bornes según un patrón de numeración, para colocar más tarde
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Die der ersten Klemme, durch Kommas getrennt, die unterste Etage zuerst: 1, 1a, 1b, 1PE. Ihre erste Zahl zählt hoch. Ein Bereich am Ende sagt, wie viele: 1, 1a, 1b, 1PE, 2-4PE oder 1-6.	Celles de la première borne, séparées par des virgules, l’étage du bas en premier : 1, 1a, 1b, 1PE. Leur premier nombre est incrémenté. Une plage à la fin dit combien : 1, 1a, 1b, 1PE, 2-4PE ou 1-6.	Las del primer borne, separadas por comas, el nivel inferior primero: 1, 1a, 1b, 1PE. Su primer número se incrementa. Un rango al final indica cuántos: 1, 1a, 1b, 1PE, 2-4PE o 1-6.
+{} designations:	{} Bezeichnungen:	{} désignations :	{} designaciones:

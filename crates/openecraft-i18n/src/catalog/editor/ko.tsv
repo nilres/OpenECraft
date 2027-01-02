@@ -4217,3 +4217,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 튜브 / 배관 목록
 🔎 Data portal	🔎 데이터 포털
 🗄 Parts database	🗄 부품 데이터베이스
+Delete terminal	단자 삭제
+Designations	명칭
+Every designation is a terminal of its own	명칭마다 별도의 단자
+Generate terminals	단자 생성
+Generate terminals…	단자 생성…
+New terminals of {}, to be placed from the navigator later	{}의 새 단자, 나중에 탐색기에서 배치
+Number of terminals	단자 수
+Otherwise the designations are the levels of one terminal	그렇지 않으면 명칭은 한 단자의 각 단입니다
+Terminals by a numbering pattern, to be placed later	번호 패턴에 따른 단자, 나중에 배치
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	첫 단자의 명칭을 쉼표로 구분하여 아래 단부터: 1, 1a, 1b, 1PE. 첫 번호가 증가합니다. 끝의 범위는 개수를 나타냅니다: 1, 1a, 1b, 1PE, 2-4PE 또는 1-6.
+{} designations:	명칭 {}개:

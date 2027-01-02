@@ -3219,3 +3219,12 @@ yellow	黄色
 {}{} is {} mm off its position (tolerance {} mm)	{}{} 偏离其位置 {} mm（公差 {} mm）
 ~ length assumed: no wire of the connector has a length	~ 假定长度：该连接器的导线均无长度
 Ø{} has two exceptions	Ø{} 有两个例外
+A terminal has at most {} levels	一个端子最多有 {} 层
+Between 1 and {} terminals can be generated at once	一次可生成 1 到 {} 个端子
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	请至少输入一个名称，例如 1 或 1, 1a, 1b, 1PE
+The number of {} is too large to count up	{} 中的编号过大，无法递增
+{} (not placed)	{}（未放置）
+{} has no number to count up	{} 中没有可递增的编号
+{}: terminal {} would be there twice	{}：端子 {} 会出现两次
+{}: the level comes from the place in the pattern, not from the designation	{}：层由在模式中的位置决定，而不是由名称决定
+Give either a range or the number of terminals	请输入范围或端子数量，二者只能选一

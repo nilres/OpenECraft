@@ -3375,3 +3375,12 @@ yellow	sárga
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
 Ø{} has two exceptions	A(z) Ø{} átmérőnek két kivétele van
+A terminal has at most {} levels	Egy kapocsnak legfeljebb {} szintje van
+Between 1 and {} terminals can be generated at once	Egyszerre 1 és {} közötti számú kapocs hozható létre
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Adjon meg legalább egy jelölést, pl. 1 vagy 1, 1a, 1b, 1PE
+The number of {} is too large to count up	A(z) {} száma túl nagy a növeléshez
+{} (not placed)	{} (nincs elhelyezve)
+{} has no number to count up	A(z) {} nem tartalmaz növelhető számot
+{}: terminal {} would be there twice	{}: a(z) {} kapocs kétszer szerepelne
+{}: the level comes from the place in the pattern, not from the designation	{}: a szintet a mintában elfoglalt hely adja, nem a jelölés
+Give either a range or the number of terminals	Tartományt vagy a kapcsok számát adja meg, ne mindkettőt

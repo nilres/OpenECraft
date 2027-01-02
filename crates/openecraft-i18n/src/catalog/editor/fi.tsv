@@ -6289,3 +6289,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Putki- / putkistoluettelo
 🔎 Data portal	🔎 Dataportaali
 🗄 Parts database	🗄 Osatietokanta
+Delete terminal	Poista liitin
+Designations	Tunnukset
+Every designation is a terminal of its own	Jokainen tunnus on oma liittimensä
+Generate terminals	Luo liittimiä
+Generate terminals…	Luo liittimiä…
+New terminals of {}, to be placed from the navigator later	Uudet liittimet kohteeseen {}, sijoitetaan myöhemmin navigaattorista
+Number of terminals	Liittimien määrä
+Otherwise the designations are the levels of one terminal	Muuten tunnukset ovat yhden liittimen kerrokset
+Terminals by a numbering pattern, to be placed later	Liittimiä numerointimallin mukaan, sijoitetaan myöhemmin
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Ensimmäisen liittimen tunnukset pilkuilla erotettuina, alin kerros ensin: 1, 1a, 1b, 1PE. Niiden ensimmäinen numero kasvaa. Lopussa oleva alue kertoo montako: 1, 1a, 1b, 1PE, 2-4PE tai 1-6.
+{} designations:	{} tunnusta:

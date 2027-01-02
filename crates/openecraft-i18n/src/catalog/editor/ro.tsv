@@ -4351,3 +4351,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Listă de tuburi / conducte
 🔎 Data portal	🔎 Portal de date
 🗄 Parts database	🗄 Bază de date de articole
+Delete terminal	Șterge clema
+Designations	Denumiri
+Every designation is a terminal of its own	Fiecare denumire este o clemă separată
+Generate terminals	Generează cleme
+Generate terminals…	Generează cleme…
+New terminals of {}, to be placed from the navigator later	Cleme noi pentru {}, de plasat mai târziu din navigator
+Number of terminals	Număr de cleme
+Otherwise the designations are the levels of one terminal	Altfel denumirile sunt nivelurile unei singure cleme
+Terminals by a numbering pattern, to be placed later	Cleme după un model de numerotare, de plasat mai târziu
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Cele ale primei cleme, separate prin virgule, nivelul de jos primul: 1, 1a, 1b, 1PE. Primul lor număr este incrementat. Un interval la sfârșit spune câte: 1, 1a, 1b, 1PE, 2-4PE sau 1-6.
+{} designations:	{} denumiri:

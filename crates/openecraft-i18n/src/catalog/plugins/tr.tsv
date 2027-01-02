@@ -2060,3 +2060,8 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {}: part {} is discontinued	{}: {} parçasının üretimi durduruldu
 {}: part {} is discontinued, successor {}	{}: {} parçasının üretimi durduruldu, halefi {}
 {}: the program to run is missing	{}: çalıştırılacak program eksik
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	İlk klemensin tanımları, virgülle ayrılmış, önce alt kat (1, 1a, 1b, 1PE): ilk numaraları her sonraki klemenste artar; PE içeren bir tanım koruyucu topraklama klemensidir. Sondaki bir aralık count yerine kaç tane olduğunu belirtir (1,1a,1b,1PE,2-4PE veya 1-6)
+Every designation is a terminal of its own instead of a level of one terminal	Her tanım, bir klemensin katı yerine ayrı bir klemenstir
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Numaralandırma desenine göre klemensleri yerleştirmeden oluşturur, bu etikette klemens dizisi yoksa yeni bir dizide; her biri daha sonra place_unplaced_function ile veya diziler / fişler gezgininden yerleştirilir ve aynı klemens olarak kalır
+How many terminals with these designations (1 without it)	Bu tanımlarla kaç klemens (belirtilmezse 1)
+Only lists the designations, nothing is changed	Yalnızca tanımları listeler, hiçbir şey değiştirilmez

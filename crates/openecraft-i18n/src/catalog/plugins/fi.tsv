@@ -3666,3 +3666,8 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {}: part {} is discontinued, successor {}	{}: osa {} on poistunut valikoimasta, seuraaja {}
 {}: the program to run is missing	{}: suoritettava ohjelma puuttuu
 {}: {} is none of 60, 75 and 90 °C	{}: {} ei ole mikään arvoista 60, 75 tai 90 °C
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Ensimmäisen liittimen tunnukset pilkuilla erotettuina, alin kerros ensin (1, 1a, 1b, 1PE): niiden ensimmäinen numero kasvaa jokaisella seuraavalla liittimellä; PE-tunnus on suojamaaliitin. Lopussa oleva alue kertoo montako arvon count sijasta (1,1a,1b,1PE,2-4PE tai 1-6)
+Every designation is a terminal of its own instead of a level of one terminal	Jokainen tunnus on oma liittimensä eikä yhden liittimen kerros
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Luo liittimiä numerointimallin mukaan sijoittamatta niitä, uuteen riviliittimeen, jos tällä tunnuksella ei ole yhtään; jokainen sijoitetaan myöhemmin komennolla place_unplaced_function tai riviliittimien ja pistokkeiden navigaattorista ja pysyy samana liittimenä
+How many terminals with these designations (1 without it)	Montako liitintä näillä tunnuksilla (ilman arvoa 1)
+Only lists the designations, nothing is changed	Luettelee vain tunnukset, mitään ei muuteta

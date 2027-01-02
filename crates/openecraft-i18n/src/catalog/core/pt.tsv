@@ -3386,3 +3386,12 @@ yellow	amarelo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} está deslocado {} mm de sua posição (tolerância {} mm)
 ~ length assumed: no wire of the connector has a length	~ comprimento presumido: nenhum fio do conector tem comprimento
 Ø{} has two exceptions	Ø{} tem duas exceções
+A terminal has at most {} levels	Um borne tem no máximo {} níveis
+Between 1 and {} terminals can be generated at once	É possível gerar entre 1 e {} bornes de uma vez
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Informe pelo menos uma designação, p. ex. 1 ou 1, 1a, 1b, 1PE
+The number of {} is too large to count up	O número de {} é grande demais para ser incrementado
+{} (not placed)	{} (não posicionado)
+{} has no number to count up	{} não tem um número para incrementar
+{}: terminal {} would be there twice	{}: o borne {} existiria duas vezes
+{}: the level comes from the place in the pattern, not from the designation	{}: o nível resulta da posição no padrão, não da designação
+Give either a range or the number of terminals	Informe um intervalo ou o número de bornes, não ambos

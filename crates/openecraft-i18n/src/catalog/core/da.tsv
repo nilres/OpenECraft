@@ -3383,3 +3383,12 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
 Ø{} has two exceptions	Ø{} har to undtagelser
+A terminal has at most {} levels	En klemme har højst {} etager
+Between 1 and {} terminals can be generated at once	Der kan oprettes mellem 1 og {} klemmer ad gangen
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Angiv mindst én betegnelse, f.eks. 1 eller 1, 1a, 1b, 1PE
+The number of {} is too large to count up	Nummeret i {} er for stort til at tælle op
+{} (not placed)	{} (ikke placeret)
+{} has no number to count up	{} har intet nummer at tælle op
+{}: terminal {} would be there twice	{}: klemme {} ville være der to gange
+{}: the level comes from the place in the pattern, not from the designation	{}: etagen følger af pladsen i mønstret, ikke af betegnelsen
+Give either a range or the number of terminals	Angiv enten et interval eller antallet af klemmer

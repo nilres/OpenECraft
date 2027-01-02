@@ -5341,3 +5341,12 @@ yellow	gelb	jaune	amarillo
 Δt0.5 (K)	Δt0,5 (K)	Δt0,5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
+A terminal has at most {} levels	Eine Klemme hat höchstens {} Etagen	Une borne a au plus {} étages	Un borne tiene como máximo {} niveles
+Between 1 and {} terminals can be generated at once	Es können 1 bis {} Klemmen auf einmal erzeugt werden	On peut générer entre 1 et {} bornes à la fois	Se pueden generar entre 1 y {} bornes a la vez
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Mindestens eine Bezeichnung angeben, z. B. 1 oder 1, 1a, 1b, 1PE	Indiquer au moins une désignation, p. ex. 1 ou 1, 1a, 1b, 1PE	Indique al menos una designación, p. ej. 1 o 1, 1a, 1b, 1PE
+The number of {} is too large to count up	Die Zahl von {} ist zu groß zum Hochzählen	Le nombre de {} est trop grand pour être incrémenté	El número de {} es demasiado grande para incrementarlo
+{} (not placed)	{} (nicht platziert)	{} (non placée)	{} (sin colocar)
+{} has no number to count up	{} hat keine Zahl zum Hochzählen	{} n’a pas de nombre à incrémenter	{} no tiene un número que incrementar
+{}: terminal {} would be there twice	{}: Klemme {} wäre zweimal da	{} : la borne {} serait présente deux fois	{}: el borne {} estaría dos veces
+{}: the level comes from the place in the pattern, not from the designation	{}: Die Etage ergibt sich aus der Stelle im Muster, nicht aus der Bezeichnung	{} : l’étage vient de la place dans le modèle, pas de la désignation	{}: el nivel resulta del lugar en el patrón, no de la designación
+Give either a range or the number of terminals	Entweder einen Bereich oder die Anzahl der Klemmen angeben	Indiquer soit une plage, soit le nombre de bornes	Indique un rango o el número de bornes

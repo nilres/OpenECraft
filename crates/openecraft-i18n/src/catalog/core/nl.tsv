@@ -3389,3 +3389,12 @@ yellow	geel
 {}{} is {} mm off its position (tolerance {} mm)	{}{} wijkt {} mm af van zijn positie (tolerantie {} mm)
 ~ length assumed: no wire of the connector has a length	~ lengte aangenomen: geen draad van de connector heeft een lengte
 Ø{} has two exceptions	Ø{} heeft twee uitzonderingen
+A terminal has at most {} levels	Een klem heeft hoogstens {} niveaus
+Between 1 and {} terminals can be generated at once	Er kunnen 1 tot {} klemmen tegelijk worden gegenereerd
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Geef minstens één aanduiding op, bijv. 1 of 1, 1a, 1b, 1PE
+The number of {} is too large to count up	Het nummer van {} is te groot om op te tellen
+{} (not placed)	{} (niet geplaatst)
+{} has no number to count up	{} heeft geen nummer om op te tellen
+{}: terminal {} would be there twice	{}: klem {} zou er twee keer zijn
+{}: the level comes from the place in the pattern, not from the designation	{}: het niveau volgt uit de plaats in het patroon, niet uit de aanduiding
+Give either a range or the number of terminals	Geef een bereik of het aantal klemmen op, niet beide

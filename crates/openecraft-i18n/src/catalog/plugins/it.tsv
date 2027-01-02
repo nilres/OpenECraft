@@ -1970,3 +1970,8 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {}: part {} is discontinued	{}: l'articolo {} è fuori produzione
 {}: part {} is discontinued, successor {}	{}: l'articolo {} è fuori produzione, successore {}
 {}: the program to run is missing	{}: manca il programma da eseguire
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Designazioni del primo morsetto, separate da virgole, prima il livello inferiore (1, 1a, 1b, 1PE): il loro primo numero viene incrementato a ogni morsetto successivo; una con PE è un morsetto di terra. Un intervallo alla fine indica quanti al posto di count (1,1a,1b,1PE,2-4PE o 1-6)
+Every designation is a terminal of its own instead of a level of one terminal	Ogni designazione è un morsetto a sé invece di un livello di un morsetto
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Genera morsetti secondo uno schema di numerazione senza posizionarli, su una nuova morsettiera se non ne esiste una con questa sigla; ognuno viene posizionato in seguito con place_unplaced_function o dal navigatore Morsettiere / connettori e resta lo stesso morsetto
+How many terminals with these designations (1 without it)	Quanti morsetti con queste designazioni (1 se non indicato)
+Only lists the designations, nothing is changed	Elenca solo le designazioni, non viene modificato nulla

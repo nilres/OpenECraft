@@ -4222,3 +4222,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 チューブ / 配管リスト
 🔎 Data portal	🔎 データポータル
 🗄 Parts database	🗄 部品データベース
+Delete terminal	端子を削除
+Designations	名称
+Every designation is a terminal of its own	名称ごとに別の端子にする
+Generate terminals	端子を生成
+Generate terminals…	端子を生成…
+New terminals of {}, to be placed from the navigator later	{} の新しい端子 (後でナビゲーターから配置)
+Number of terminals	端子の数
+Otherwise the designations are the levels of one terminal	それ以外の場合、名称は 1 つの端子の各段になります
+Terminals by a numbering pattern, to be placed later	番号パターンによる端子 (後で配置)
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	最初の端子の名称をコンマ区切りで、下の段から: 1, 1a, 1b, 1PE。最初の番号が増えます。末尾の範囲で個数を指定できます: 1, 1a, 1b, 1PE, 2-4PE または 1-6。
+{} designations:	名称 {} 個:

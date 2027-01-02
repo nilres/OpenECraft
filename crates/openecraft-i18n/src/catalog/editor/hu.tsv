@@ -4357,3 +4357,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Cső- / tömlőanyag-lista
 🔎 Data portal	🔎 Adatportál
 🗄 Parts database	🗄 Alkatrész-adatbázis
+Delete terminal	Kapocs törlése
+Designations	Jelölések
+Every designation is a terminal of its own	Minden jelölés önálló kapocs
+Generate terminals	Kapcsok létrehozása
+Generate terminals…	Kapcsok létrehozása…
+New terminals of {}, to be placed from the navigator later	{} új kapcsai, később a navigátorból helyezhetők el
+Number of terminals	Kapcsok száma
+Otherwise the designations are the levels of one terminal	Egyébként a jelölések egyetlen kapocs szintjei
+Terminals by a numbering pattern, to be placed later	Kapcsok számozási minta szerint, későbbi elhelyezésre
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Az első kapocs jelölései vesszővel elválasztva, az alsó szint elöl: 1, 1a, 1b, 1PE. Az első számuk növekszik. A végén álló tartomány megadja, hány: 1, 1a, 1b, 1PE, 2-4PE vagy 1-6.
+{} designations:	{} jelölés:

@@ -4351,3 +4351,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Список труб / трубок
 🔎 Data portal	🔎 Портал данных
 🗄 Parts database	🗄 База данных изделий
+Delete terminal	Удалить клемму
+Designations	Обозначения
+Every designation is a terminal of its own	Каждое обозначение — отдельная клемма
+Generate terminals	Создать клеммы
+Generate terminals…	Создать клеммы…
+New terminals of {}, to be placed from the navigator later	Новые клеммы {}, размещаются позже из навигатора
+Number of terminals	Количество клемм
+Otherwise the designations are the levels of one terminal	Иначе обозначения — это уровни одной клеммы
+Terminals by a numbering pattern, to be placed later	Клеммы по шаблону нумерации, размещаются позже
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Обозначения первой клеммы через запятую, сначала нижний уровень: 1, 1a, 1b, 1PE. Их первый номер увеличивается. Диапазон в конце задаёт их количество: 1, 1a, 1b, 1PE, 2-4PE или 1-6.
+{} designations:	Обозначения ({}):

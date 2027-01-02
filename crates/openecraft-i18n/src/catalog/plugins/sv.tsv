@@ -1970,3 +1970,8 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {}: part {} is discontinued	{}: artikel {} har utgått
 {}: part {} is discontinued, successor {}	{}: artikel {} har utgått, efterföljare {}
 {}: the program to run is missing	{}: programmet som ska köras saknas
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Den första plintens beteckningar, åtskilda med kommatecken, nedersta våningen först (1, 1a, 1b, 1PE): deras första nummer räknas upp för varje ny plint; en med PE är en skyddsjordsplint. Ett intervall i slutet säger hur många i stället för count (1,1a,1b,1PE,2-4PE eller 1-6)
+Every designation is a terminal of its own instead of a level of one terminal	Varje beteckning är en egen plint i stället för en våning i en plint
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Skapar plintar enligt ett numreringsmönster utan att placera dem, på en ny plintrad om ingen med denna beteckning finns; var och en placeras senare med place_unplaced_function eller från navigatorn för plintrader och kontakter och förblir samma plint
+How many terminals with these designations (1 without it)	Hur många plintar med dessa beteckningar (1 om inget anges)
+Only lists the designations, nothing is changed	Listar bara beteckningarna, inget ändras

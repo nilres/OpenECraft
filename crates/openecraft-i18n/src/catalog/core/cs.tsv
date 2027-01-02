@@ -3380,3 +3380,12 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 Ø{} has two exceptions	Ø{} má dvě výjimky
+A terminal has at most {} levels	Svorka má nejvýše {} pater
+Between 1 and {} terminals can be generated at once	Najednou lze vytvořit 1 až {} svorek
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Zadejte alespoň jedno označení, např. 1 nebo 1, 1a, 1b, 1PE
+The number of {} is too large to count up	Číslo v {} je příliš velké na zvyšování
+{} (not placed)	{} (neumístěna)
+{} has no number to count up	{} nemá číslo ke zvyšování
+{}: terminal {} would be there twice	{}: svorka {} by tam byla dvakrát
+{}: the level comes from the place in the pattern, not from the designation	{}: patro plyne z místa ve vzoru, ne z označení
+Give either a range or the number of terminals	Zadejte buď rozsah, nebo počet svorek

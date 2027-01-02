@@ -4352,3 +4352,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Seznam trubek / potrubí
 🔎 Data portal	🔎 Datový portál
 🗄 Parts database	🗄 Databáze artiklů
+Delete terminal	Odstranit svorku
+Designations	Označení
+Every designation is a terminal of its own	Každé označení je samostatná svorka
+Generate terminals	Vytvořit svorky
+Generate terminals…	Vytvořit svorky…
+New terminals of {}, to be placed from the navigator later	Nové svorky {}, k pozdějšímu umístění z navigátoru
+Number of terminals	Počet svorek
+Otherwise the designations are the levels of one terminal	Jinak jsou označení patry jedné svorky
+Terminals by a numbering pattern, to be placed later	Svorky podle vzoru číslování, k pozdějšímu umístění
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Označení první svorky, oddělená čárkami, nejprve spodní patro: 1, 1a, 1b, 1PE. Jejich první číslo se zvyšuje. Rozsah na konci říká, kolik jich je: 1, 1a, 1b, 1PE, 2-4PE nebo 1-6.
+{} designations:	Označení ({}):

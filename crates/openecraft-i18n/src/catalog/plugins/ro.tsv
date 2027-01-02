@@ -1969,3 +1969,8 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {}: part {} is discontinued	{}: articolul {} este scos din fabricație
 {}: part {} is discontinued, successor {}	{}: articolul {} este scos din fabricație, succesor {}
 {}: the program to run is missing	{}: lipsește programul de executat
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Denumirile primei cleme, separate prin virgule, nivelul de jos primul (1, 1a, 1b, 1PE): primul lor număr este incrementat la fiecare clemă următoare; una cu PE este o clemă de protecție. Un interval la sfârșit spune câte în loc de count (1,1a,1b,1PE,2-4PE sau 1-6)
+Every designation is a terminal of its own instead of a level of one terminal	Fiecare denumire este o clemă separată în loc de un nivel al unei cleme
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Generează cleme după un model de numerotare fără a le plasa, pe un șir nou dacă nu există unul cu această etichetă; fiecare este plasată mai târziu cu place_unplaced_function sau din navigatorul de șiruri și conectori și rămâne aceeași clemă
+How many terminals with these designations (1 without it)	Câte cleme cu aceste denumiri (1 dacă nu se indică)
+Only lists the designations, nothing is changed	Doar listează denumirile, nu se modifică nimic

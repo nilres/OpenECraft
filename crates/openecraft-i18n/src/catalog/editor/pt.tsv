@@ -4352,3 +4352,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista de tubos / tubulações
 🔎 Data portal	🔎 Portal de dados
 🗄 Parts database	🗄 Banco de dados de peças
+Delete terminal	Excluir borne
+Designations	Designações
+Every designation is a terminal of its own	Cada designação é um borne próprio
+Generate terminals	Gerar bornes
+Generate terminals…	Gerar bornes…
+New terminals of {}, to be placed from the navigator later	Novos bornes de {}, a posicionar mais tarde pelo navegador
+Number of terminals	Número de bornes
+Otherwise the designations are the levels of one terminal	Caso contrário, as designações são os níveis de um borne
+Terminals by a numbering pattern, to be placed later	Bornes segundo um padrão de numeração, a posicionar mais tarde
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	As do primeiro borne, separadas por vírgulas, o nível inferior primeiro: 1, 1a, 1b, 1PE. O primeiro número delas é incrementado. Um intervalo no fim indica quantos: 1, 1a, 1b, 1PE, 2-4PE ou 1-6.
+{} designations:	{} designações:

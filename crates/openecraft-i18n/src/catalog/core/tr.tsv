@@ -3396,3 +3396,12 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 Ø{} has two exceptions	Ø{} için iki istisna var
+A terminal has at most {} levels	Bir klemensin en fazla {} katı vardır
+Between 1 and {} terminals can be generated at once	Bir seferde 1 ile {} arasında klemens oluşturulabilir
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	En az bir tanım girin, örn. 1 veya 1, 1a, 1b, 1PE
+The number of {} is too large to count up	{} içindeki numara artırılamayacak kadar büyük
+{} (not placed)	{} (yerleştirilmedi)
+{} has no number to count up	{} içinde artırılacak numara yok
+{}: terminal {} would be there twice	{}: {} klemensi iki kez olurdu
+{}: the level comes from the place in the pattern, not from the designation	{}: kat, tanımdan değil desendeki yerden gelir
+Give either a range or the number of terminals	Ya bir aralık ya da klemens sayısını girin

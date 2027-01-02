@@ -4356,3 +4356,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rör- / slanglista
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabas
+Delete terminal	Ta bort plint
+Designations	Beteckningar
+Every designation is a terminal of its own	Varje beteckning är en egen plint
+Generate terminals	Skapa plintar
+Generate terminals…	Skapa plintar…
+New terminals of {}, to be placed from the navigator later	Nya plintar för {}, placeras senare från navigatorn
+Number of terminals	Antal plintar
+Otherwise the designations are the levels of one terminal	Annars är beteckningarna våningarna i en plint
+Terminals by a numbering pattern, to be placed later	Plintar enligt ett numreringsmönster, placeras senare
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Den första plintens beteckningar, åtskilda med kommatecken, den nedersta våningen först: 1, 1a, 1b, 1PE. Deras första nummer räknas upp. Ett intervall i slutet säger hur många: 1, 1a, 1b, 1PE, 2-4PE eller 1-6.
+{} designations:	{} beteckningar:

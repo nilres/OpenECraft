@@ -4215,3 +4215,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 管材 / 管道列表
 🔎 Data portal	🔎 数据门户
 🗄 Parts database	🗄 部件数据库
+Delete terminal	删除端子
+Designations	名称
+Every designation is a terminal of its own	每个名称都是一个单独的端子
+Generate terminals	生成端子
+Generate terminals…	生成端子…
+New terminals of {}, to be placed from the navigator later	{} 的新端子，稍后从导航器放置
+Number of terminals	端子数量
+Otherwise the designations are the levels of one terminal	否则这些名称是一个端子的各层
+Terminals by a numbering pattern, to be placed later	按编号模式生成端子，稍后放置
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	第一个端子的名称，用逗号分隔，底层在前：1, 1a, 1b, 1PE。其第一个编号会递增。末尾的范围表示数量：1, 1a, 1b, 1PE, 2-4PE 或 1-6。
+{} designations:	{} 个名称：

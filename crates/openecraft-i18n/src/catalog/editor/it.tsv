@@ -4356,3 +4356,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista tubi / tubazioni
 🔎 Data portal	🔎 Data Portal
 🗄 Parts database	🗄 Database articoli
+Delete terminal	Elimina morsetto
+Designations	Designazioni
+Every designation is a terminal of its own	Ogni designazione è un morsetto a sé
+Generate terminals	Genera morsetti
+Generate terminals…	Genera morsetti…
+New terminals of {}, to be placed from the navigator later	Nuovi morsetti di {}, da posizionare in seguito dal navigatore
+Number of terminals	Numero di morsetti
+Otherwise the designations are the levels of one terminal	Altrimenti le designazioni sono i livelli di un morsetto
+Terminals by a numbering pattern, to be placed later	Morsetti secondo uno schema di numerazione, da posizionare in seguito
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Quelle del primo morsetto, separate da virgole, prima il livello inferiore: 1, 1a, 1b, 1PE. Il loro primo numero viene incrementato. Un intervallo alla fine indica quanti: 1, 1a, 1b, 1PE, 2-4PE o 1-6.
+{} designations:	{} designazioni:

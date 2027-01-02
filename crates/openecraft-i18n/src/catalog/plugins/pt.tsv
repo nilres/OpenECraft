@@ -1970,3 +1970,8 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {}: part {} is discontinued	{}: a peça {} foi descontinuada
 {}: part {} is discontinued, successor {}	{}: a peça {} foi descontinuada, sucessora {}
 {}: the program to run is missing	{}: o programa a executar está ausente
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Designações do primeiro borne, separadas por vírgulas, nível inferior primeiro (1, 1a, 1b, 1PE): o primeiro número delas é incrementado a cada borne seguinte; uma com PE é um borne de terra de proteção. Um intervalo no fim indica quantos em vez de count (1,1a,1b,1PE,2-4PE ou 1-6)
+Every designation is a terminal of its own instead of a level of one terminal	Cada designação é um borne próprio em vez de um nível de um borne
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Gera bornes segundo um padrão de numeração sem posicioná-los, em uma nova régua quando não há nenhuma com esta identificação; cada um é posicionado mais tarde com place_unplaced_function ou pelo navegador Réguas / conectores e continua sendo o mesmo borne
+How many terminals with these designations (1 without it)	Quantos bornes com estas designações (1 se não informado)
+Only lists the designations, nothing is changed	Apenas lista as designações, nada é alterado

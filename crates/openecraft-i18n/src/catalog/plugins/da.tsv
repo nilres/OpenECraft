@@ -1970,3 +1970,8 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {}: part {} is discontinued	{}: artikel {} er udgået
 {}: part {} is discontinued, successor {}	{}: artikel {} er udgået, efterfølger {}
 {}: the program to run is missing	{}: programmet, der skal køres, mangler
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Den første klemmes betegnelser, adskilt med kommaer, nederste etage først (1, 1a, 1b, 1PE): deres første nummer tælles op for hver ny klemme; en med PE er en jordklemme. Et interval til sidst siger hvor mange i stedet for count (1,1a,1b,1PE,2-4PE eller 1-6)
+Every designation is a terminal of its own instead of a level of one terminal	Hver betegnelse er en klemme for sig i stedet for en etage i én klemme
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Opretter klemmer efter et nummereringsmønster uden at placere dem, på en ny klemrække, hvis der ingen er med denne betegnelse; hver placeres senere med place_unplaced_function eller fra navigatoren for klemrækker og stik og forbliver den samme klemme
+How many terminals with these designations (1 without it)	Hvor mange klemmer med disse betegnelser (1 uden angivelse)
+Only lists the designations, nothing is changed	Viser kun betegnelserne, intet ændres

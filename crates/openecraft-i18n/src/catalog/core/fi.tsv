@@ -5293,3 +5293,12 @@ yellow	keltainen
 Δt0.5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille
+A terminal has at most {} levels	Liittimessä on enintään {} kerrosta
+Between 1 and {} terminals can be generated at once	Kerralla voidaan luoda 1–{} liitintä
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Anna vähintään yksi tunnus, esim. 1 tai 1, 1a, 1b, 1PE
+The number of {} is too large to count up	Kohteen {} numero on liian suuri kasvatettavaksi
+{} (not placed)	{} (ei sijoitettu)
+{} has no number to count up	Kohteessa {} ei ole kasvatettavaa numeroa
+{}: terminal {} would be there twice	{}: liitin {} olisi siellä kahdesti
+{}: the level comes from the place in the pattern, not from the designation	{}: kerros tulee paikasta mallissa, ei tunnuksesta
+Give either a range or the number of terminals	Anna joko alue tai liittimien määrä

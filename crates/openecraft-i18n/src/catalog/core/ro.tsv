@@ -3377,3 +3377,12 @@ yellow	galben
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
 Ø{} has two exceptions	Ø{} are două excepții
+A terminal has at most {} levels	O clemă are cel mult {} niveluri
+Between 1 and {} terminals can be generated at once	Se pot genera între 1 și {} cleme odată
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Indicați cel puțin o denumire, de ex. 1 sau 1, 1a, 1b, 1PE
+The number of {} is too large to count up	Numărul din {} este prea mare pentru a fi incrementat
+{} (not placed)	{} (neplasată)
+{} has no number to count up	{} nu are un număr de incrementat
+{}: terminal {} would be there twice	{}: clema {} ar exista de două ori
+{}: the level comes from the place in the pattern, not from the designation	{}: nivelul rezultă din locul în model, nu din denumire
+Give either a range or the number of terminals	Indicați fie un interval, fie numărul de cleme

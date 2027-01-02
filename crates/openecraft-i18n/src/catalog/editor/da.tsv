@@ -4356,3 +4356,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rør- / slangeliste
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabase
+Delete terminal	Slet klemme
+Designations	Betegnelser
+Every designation is a terminal of its own	Hver betegnelse er en klemme for sig
+Generate terminals	Opret klemmer
+Generate terminals…	Opret klemmer…
+New terminals of {}, to be placed from the navigator later	Nye klemmer til {}, placeres senere fra navigatoren
+Number of terminals	Antal klemmer
+Otherwise the designations are the levels of one terminal	Ellers er betegnelserne etagerne i én klemme
+Terminals by a numbering pattern, to be placed later	Klemmer efter et nummereringsmønster, placeres senere
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Den første klemmes betegnelser, adskilt med kommaer, den nederste etage først: 1, 1a, 1b, 1PE. Deres første nummer tælles op. Et interval til sidst siger hvor mange: 1, 1a, 1b, 1PE, 2-4PE eller 1-6.
+{} designations:	{} betegnelser:

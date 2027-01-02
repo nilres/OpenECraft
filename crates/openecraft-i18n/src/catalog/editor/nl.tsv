@@ -4356,3 +4356,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Buis- / leidinglijst
 🔎 Data portal	🔎 Dataportaal
 🗄 Parts database	🗄 Artikeldatabase
+Delete terminal	Klem verwijderen
+Designations	Aanduidingen
+Every designation is a terminal of its own	Elke aanduiding is een eigen klem
+Generate terminals	Klemmen genereren
+Generate terminals…	Klemmen genereren…
+New terminals of {}, to be placed from the navigator later	Nieuwe klemmen van {}, later te plaatsen vanuit de navigator
+Number of terminals	Aantal klemmen
+Otherwise the designations are the levels of one terminal	Anders zijn de aanduidingen de niveaus van één klem
+Terminals by a numbering pattern, to be placed later	Klemmen volgens een nummerpatroon, later te plaatsen
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Die van de eerste klem, gescheiden door komma's, het onderste niveau eerst: 1, 1a, 1b, 1PE. Hun eerste nummer telt op. Een bereik aan het eind zegt hoeveel: 1, 1a, 1b, 1PE, 2-4PE of 1-6.
+{} designations:	{} aanduidingen:

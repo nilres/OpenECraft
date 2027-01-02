@@ -4361,3 +4361,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista rur / przewodów rurowych
 🔎 Data portal	🔎 Portal danych
 🗄 Parts database	🗄 Baza danych artykułów
+Delete terminal	Usuń zacisk
+Designations	Oznaczenia
+Every designation is a terminal of its own	Każde oznaczenie jest osobnym zaciskiem
+Generate terminals	Generuj zaciski
+Generate terminals…	Generuj zaciski…
+New terminals of {}, to be placed from the navigator later	Nowe zaciski {}, do późniejszego umieszczenia z nawigatora
+Number of terminals	Liczba zacisków
+Otherwise the designations are the levels of one terminal	W przeciwnym razie oznaczenia są poziomami jednego zacisku
+Terminals by a numbering pattern, to be placed later	Zaciski według wzorca numeracji, do późniejszego umieszczenia
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Oznaczenia pierwszego zacisku, rozdzielone przecinkami, najpierw dolny poziom: 1, 1a, 1b, 1PE. Ich pierwszy numer rośnie. Zakres na końcu mówi, ile ich jest: 1, 1a, 1b, 1PE, 2-4PE lub 1-6.
+{} designations:	Oznaczenia ({}):

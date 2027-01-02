@@ -1973,3 +1973,8 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued	{}: artykuł {} jest wycofany
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Oznaczenia pierwszego zacisku, rozdzielone przecinkami, najpierw dolny poziom (1, 1a, 1b, 1PE): ich pierwszy numer rośnie z każdym kolejnym zaciskiem; oznaczenie z PE to zacisk ochronny. Zakres na końcu mówi zamiast count, ile ich jest (1,1a,1b,1PE,2-4PE lub 1-6)
+Every designation is a terminal of its own instead of a level of one terminal	Każde oznaczenie jest osobnym zaciskiem zamiast poziomem jednego zacisku
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Generuje zaciski według wzorca numeracji bez umieszczania ich, na nowej listwie, gdy nie ma listwy o tym oznaczeniu; każdy umieszcza się później poleceniem place_unplaced_function lub z nawigatora Listwy / wtyczki i pozostaje tym samym zaciskiem
+How many terminals with these designations (1 without it)	Ile zacisków z tymi oznaczeniami (bez podania 1)
+Only lists the designations, nothing is changed	Tylko wyświetla oznaczenia, nic nie jest zmieniane

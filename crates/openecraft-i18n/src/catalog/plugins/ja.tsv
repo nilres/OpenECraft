@@ -1943,3 +1943,8 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {}: part {} is discontinued	{}: 部品 {} は生産終了です
 {}: part {} is discontinued, successor {}	{}: 部品 {} は生産終了です。後継品 {}
 {}: the program to run is missing	{}: 実行するプログラムがありません
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	最初の端子の名称をコンマ区切りで、下の段から (1, 1a, 1b, 1PE): 端子ごとに最初の番号が増えます。PE を含むものは保護接地端子です。末尾の範囲で count の代わりに個数を指定できます (1,1a,1b,1PE,2-4PE または 1-6)
+Every designation is a terminal of its own instead of a level of one terminal	名称ごとに、1 つの端子の段ではなく別の端子にする
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	番号パターンから端子を配置せずに生成します。このタグの端子台がなければ新しく作成します。各端子は後で place_unplaced_function または端子台 / プラグのナビゲーターから配置し、同じ端子のままです
+How many terminals with these designations (1 without it)	これらの名称の端子の数 (指定なしは 1)
+Only lists the designations, nothing is changed	名称を一覧表示するだけで、何も変更しません

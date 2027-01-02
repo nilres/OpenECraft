@@ -3388,3 +3388,12 @@ yellow	giallo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
 Ø{} has two exceptions	Ø{} ha due eccezioni
+A terminal has at most {} levels	Un morsetto ha al massimo {} livelli
+Between 1 and {} terminals can be generated at once	Si possono generare da 1 a {} morsetti alla volta
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Indicare almeno una designazione, ad es. 1 oppure 1, 1a, 1b, 1PE
+The number of {} is too large to count up	Il numero di {} è troppo grande per essere incrementato
+{} (not placed)	{} (non posizionato)
+{} has no number to count up	{} non ha un numero da incrementare
+{}: terminal {} would be there twice	{}: il morsetto {} sarebbe presente due volte
+{}: the level comes from the place in the pattern, not from the designation	{}: il livello deriva dal posto nello schema, non dalla designazione
+Give either a range or the number of terminals	Indicare un intervallo oppure il numero di morsetti

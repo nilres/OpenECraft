@@ -22,12 +22,13 @@ fn unblocked(s: &SymbolInst) -> bool {
 }
 
 /// The terminal whose block terminal `s` stands on: a symbol of the same strip with the ID
-/// of its [`SymbolInst::block`].
+/// of its [`SymbolInst::block`], also one that is on no page yet.
 pub fn base<'a>(prj: &'a Project, s: &SymbolInst) -> Option<&'a SymbolInst> {
     if s.block == 0 || s.block == s.id {
         return None;
     }
-    crate::properties::find_symbol(prj, s.block).map(|(_, b)| b).filter(|b| b.tag == s.tag)
+    let unplaced = || prj.unplaced_functions().find(|b| b.id == s.block);
+    crate::properties::find_symbol(prj, s.block).map(|(_, b)| b).or_else(unplaced).filter(|b| b.tag == s.tag)
 }
 
 /// The key of terminal `s` ([`Project::terminal_key`]) when the terminal its block names has

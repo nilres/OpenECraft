@@ -1970,3 +1970,8 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {}: part {} is discontinued	{}: výroba artiklu {} je ukončena
 {}: part {} is discontinued, successor {}	{}: výroba artiklu {} je ukončena, nástupce {}
 {}: the program to run is missing	{}: chybí program ke spuštění
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Označení první svorky, oddělená čárkami, nejprve spodní patro (1, 1a, 1b, 1PE): jejich první číslo se zvyšuje s každou další svorkou; označení s PE je ochranná svorka. Rozsah na konci říká místo count, kolik jich je (1,1a,1b,1PE,2-4PE nebo 1-6)
+Every designation is a terminal of its own instead of a level of one terminal	Každé označení je samostatná svorka místo patra jedné svorky
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Vytvoří svorky podle vzoru číslování bez umístění, na nové svorkovnici, pokud žádná s tímto označením není; každá se umístí později pomocí place_unplaced_function nebo z navigátoru Svorkovnice / konektory a zůstává stejnou svorkou
+How many terminals with these designations (1 without it)	Kolik svorek s těmito označeními (bez zadání 1)
+Only lists the designations, nothing is changed	Pouze vypíše označení, nic se nezmění

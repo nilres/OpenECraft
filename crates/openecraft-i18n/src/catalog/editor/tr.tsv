@@ -4492,3 +4492,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Tüp / boru listesi
 🔎 Data portal	🔎 Veri portalı
 🗄 Parts database	🗄 Parça veritabanı
+Delete terminal	Klemensi sil
+Designations	Tanımlar
+Every designation is a terminal of its own	Her tanım ayrı bir klemenstir
+Generate terminals	Klemens oluştur
+Generate terminals…	Klemens oluştur…
+New terminals of {}, to be placed from the navigator later	{} için yeni klemensler, daha sonra gezginden yerleştirilir
+Number of terminals	Klemens sayısı
+Otherwise the designations are the levels of one terminal	Aksi halde tanımlar tek bir klemensin katlarıdır
+Terminals by a numbering pattern, to be placed later	Numaralandırma desenine göre klemensler, daha sonra yerleştirilir
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	İlk klemensin tanımları, virgülle ayrılmış, önce alt kat: 1, 1a, 1b, 1PE. İlk numaraları artar. Sondaki bir aralık kaç tane olduğunu belirtir: 1, 1a, 1b, 1PE, 2-4PE veya 1-6.
+{} designations:	{} tanım:

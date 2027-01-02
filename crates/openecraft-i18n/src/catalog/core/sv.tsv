@@ -3384,3 +3384,12 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} avviker {} mm från sin position (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ längd antagen: ingen ledning i kontaktdonet har en längd
 Ø{} has two exceptions	Ø{} har två undantag
+A terminal has at most {} levels	En plint har högst {} våningar
+Between 1 and {} terminals can be generated at once	Mellan 1 och {} plintar kan skapas på en gång
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Ange minst en beteckning, t.ex. 1 eller 1, 1a, 1b, 1PE
+The number of {} is too large to count up	Numret i {} är för stort för att räknas upp
+{} (not placed)	{} (inte placerad)
+{} has no number to count up	{} har inget nummer att räkna upp
+{}: terminal {} would be there twice	{}: plint {} skulle finnas två gånger
+{}: the level comes from the place in the pattern, not from the designation	{}: våningen följer av platsen i mönstret, inte av beteckningen
+Give either a range or the number of terminals	Ange antingen ett intervall eller antalet plintar

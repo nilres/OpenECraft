@@ -3375,3 +3375,12 @@ yellow	жовтий
 {}{} is {} mm off its position (tolerance {} mm)	{}{} відхиляється від своєї позиції на {} мм (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ довжину прийнято: жоден провід роз’єму не має довжини
 Ø{} has two exceptions	Для Ø{} задано два винятки
+A terminal has at most {} levels	Клема має щонайбільше {} рівнів
+Between 1 and {} terminals can be generated at once	За один раз можна створити від 1 до {} клем
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Вкажіть принаймні одне позначення, наприклад 1 або 1, 1a, 1b, 1PE
+The number of {} is too large to count up	Номер у {} завеликий для збільшення
+{} (not placed)	{} (не розміщено)
+{} has no number to count up	У {} немає номера для збільшення
+{}: terminal {} would be there twice	{}: клема {} була б там двічі
+{}: the level comes from the place in the pattern, not from the designation	{}: рівень визначається місцем у шаблоні, а не позначенням
+Give either a range or the number of terminals	Вкажіть або діапазон, або кількість клем

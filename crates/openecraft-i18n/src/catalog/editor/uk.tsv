@@ -4351,3 +4351,14 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Перелік труб / шлангів
 🔎 Data portal	🔎 Портал даних
 🗄 Parts database	🗄 База даних виробів
+Delete terminal	Видалити клему
+Designations	Позначення
+Every designation is a terminal of its own	Кожне позначення — окрема клема
+Generate terminals	Створити клеми
+Generate terminals…	Створити клеми…
+New terminals of {}, to be placed from the navigator later	Нові клеми {}, розміщуються пізніше з навігатора
+Number of terminals	Кількість клем
+Otherwise the designations are the levels of one terminal	Інакше позначення — це рівні однієї клеми
+Terminals by a numbering pattern, to be placed later	Клеми за шаблоном нумерації, розміщуються пізніше
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	Позначення першої клеми через кому, спочатку нижній рівень: 1, 1a, 1b, 1PE. Їхній перший номер збільшується. Діапазон у кінці задає їхню кількість: 1, 1a, 1b, 1PE, 2-4PE або 1-6.
+{} designations:	Позначення ({}):

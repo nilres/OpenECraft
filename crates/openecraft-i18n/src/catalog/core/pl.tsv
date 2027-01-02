@@ -3408,3 +3408,12 @@ yellow	żółty
 {}{} is {} mm off its position (tolerance {} mm)	{}{} odbiega o {} mm od swojej pozycji (tolerancja {} mm)
 ~ length assumed: no wire of the connector has a length	~ długość przyjęta: żaden przewód złącza nie ma długości
 Ø{} has two exceptions	Ø{} ma dwa wyjątki
+A terminal has at most {} levels	Zacisk ma najwyżej {} poziomów
+Between 1 and {} terminals can be generated at once	Naraz można wygenerować od 1 do {} zacisków
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Podaj co najmniej jedno oznaczenie, np. 1 lub 1, 1a, 1b, 1PE
+The number of {} is too large to count up	Numer w {} jest za duży, aby go zwiększać
+{} (not placed)	{} (nieumieszczony)
+{} has no number to count up	{} nie ma numeru do zwiększania
+{}: terminal {} would be there twice	{}: zacisk {} byłby podwójny
+{}: the level comes from the place in the pattern, not from the designation	{}: poziom wynika z miejsca we wzorcu, a nie z oznaczenia
+Give either a range or the number of terminals	Podaj zakres albo liczbę zacisków

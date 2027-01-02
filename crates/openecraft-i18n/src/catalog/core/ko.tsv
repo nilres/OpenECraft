@@ -3230,3 +3230,12 @@ yellow	노랑
 {}{} is {} mm off its position (tolerance {} mm)	{}{}이(가) 위치에서 {} mm 벗어났습니다(허용 오차 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 길이 가정됨: 커넥터의 어떤 전선에도 길이가 없습니다
 Ø{} has two exceptions	Ø{}에 예외가 두 개 있습니다
+A terminal has at most {} levels	단자는 최대 {}단입니다
+Between 1 and {} terminals can be generated at once	한 번에 1~{}개의 단자를 생성할 수 있습니다
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	명칭을 하나 이상 입력하십시오. 예: 1 또는 1, 1a, 1b, 1PE
+The number of {} is too large to count up	{}의 번호가 너무 커서 증가시킬 수 없습니다
+{} (not placed)	{}(배치되지 않음)
+{} has no number to count up	{}에는 증가시킬 번호가 없습니다
+{}: terminal {} would be there twice	{}: 단자 {}이(가) 중복됩니다
+{}: the level comes from the place in the pattern, not from the designation	{}: 단은 명칭이 아니라 패턴의 위치로 결정됩니다
+Give either a range or the number of terminals	범위 또는 단자 수 중 하나만 입력하십시오
