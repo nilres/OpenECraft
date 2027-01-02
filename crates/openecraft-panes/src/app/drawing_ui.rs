@@ -1799,7 +1799,7 @@ impl PropertiesState<'_> {
             ui.horizontal(|ui| {
                 let r = ui.add(egui::TextEdit::singleline(&mut cd.number).hint_text(tr("not numbered")).desired_width(90.0));
                 super::properties_panel::next_number_button(ui, &self.session.prj, &self.session.analysis.open, &mut cd.number);
-                super::carry_over::follow(ui, id, &before.number, &cd.number, &r);
+                super::carry_over::follow(&mut self.grids.carry, (self.project, id), &before.number, &cd.number, &r);
             });
             ui.end_row();
             ui.label("");
@@ -1858,7 +1858,7 @@ impl PropertiesState<'_> {
             ui.text_edit_singleline(&mut cd.group).on_hover_text(tr("Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value"));
             ui.end_row();
         });
-        let carry = super::carry_over::offer(ui, self.session, id, &before.number);
+        let carry = super::carry_over::offer(ui, self.session, &|page| self.limits.read_only(page).is_some(), &mut self.grids.carry, (self.project, id), &before.number);
         let taken = on_wire.and_then(|w| Some((existing_connection(ui, self.session, w)?, w)));
         let order = on_wire.and_then(|w| wiring_order(ui, self.session, w));
         let several = on_wire.filter(|w| points_to_merge(ui, self.session, *w));

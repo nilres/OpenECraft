@@ -178,8 +178,7 @@ impl App {
         if let Some((wires, change)) = out.change {
             self.drawing_steps(ctx, vec![Step::Connections(wires, change)]);
         }
-        if let Some((from, to)) = out.carry {
-            let (name, args) = openecraft_panes::app::carry_over::command(&from, &to);
+        if let Some((name, args)) = out.carry {
             self.drawing_steps(ctx, vec![Step::Run(name, args)]);
         }
         if let Some((pg, wid)) = out.define {

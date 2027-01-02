@@ -594,3 +594,15 @@ fn the_functions_of_a_selection_leave_the_page_in_one_step() {
     assert_eq!((&*app.session.prj, app.session.history.rev), (&before, rev));
     assert!(before.pages.iter().any(|p| !p.is_editable()), "the page is released");
 }
+
+/// F06.7: the offer to carry a changed wire number over goes with its project.
+#[test]
+fn the_offer_of_a_wire_number_closes_with_its_project() {
+    let (mut app, _ctx) = super::super::tests::demo_app();
+    app.connections_pane.renumbered(app.current + 1, "12", "15");
+    app.replace_project(Project::new_default(), None);
+    assert!(app.connections_pane.offers(app.current + 1), "that of another open project stays");
+    app.connections_pane.renumbered(app.current, "12", "15");
+    app.replace_project(Project::new_default(), None);
+    assert!(!app.connections_pane.offers(app.current));
+}

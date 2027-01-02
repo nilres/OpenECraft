@@ -63,8 +63,10 @@ impl App {
                 self.review_asked(ui.ctx(), out);
             }
             LeftTab::Connections => {
-                let can = self.plugins.command("add_connection_definition").is_some();
-                let out = self.connections_pane.ui(ui, &self.session, can);
+                let limits = openecraft_panes::app::remote_ui::PageLimits { shared: self.remote.shared.as_ref().filter(|_| self.current == crate::projects::MAIN), sections };
+                let can_define = self.plugins.command("add_connection_definition").is_some();
+                let at = openecraft_panes::app::connections_pane::ConnectionsIn { project: self.current, can_define, limits: &limits };
+                let out = self.connections_pane.ui(ui, &self.session, &at);
                 self.connections_asked(ui.ctx(), out);
             }
             LeftTab::Cables => {

@@ -85,6 +85,8 @@ pub struct PropertiesUi {
     pub values_grid: GridState,
     /// The properties several selected symbols have in common.
     pub shared: super::properties_panel::shared::SharedGrids,
+    /// The wire number typed last in the properties of a wire or a definition point.
+    pub carry: super::carry_over::Typing,
     pub gallery_filter: String,
     /// The entry of the gallery selected, with the object it is shown at and what it gives there.
     pub gallery: Option<(String, Option<(String, String)>)>,
