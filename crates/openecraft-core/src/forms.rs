@@ -9,6 +9,7 @@ use crate::geom::{p, P};
 use crate::model::standards::scheme_key;
 use crate::model::{PageKind, Project, ReportId};
 use crate::params::Text;
+use crate::properties::{self, Object};
 use crate::render::{Draw, Ink, VAnchor};
 use crate::table::{header_matches, Table};
 use crate::symbols::Anchor;
@@ -155,6 +156,29 @@ fn scheme_refs(prj: &mut Project, kind: ReportId) -> impl Iterator<Item = &mut S
     prj.report_blocks.iter_mut().filter(move |b| b.kind == kind).map(|b| &mut b.scheme).chain(pages)
 }
 
+/// The report scheme a device or cable has of its own (`device.report_scheme`, `cable.report_scheme`); empty: none.
+pub fn own_scheme(prj: &Project, tag: &str) -> String {
+    match prj.cables.iter().any(|c| c.tag == tag) {
+        true => properties::get(prj, &Object::Cable(tag.into()), "cable.report_scheme"),
+        false => properties::get(prj, &Object::Device(tag.into()), "device.report_scheme"),
+    }
+}
+
+/// The devices and cables that name the scheme `old` take `new`, unless another report still has a scheme of that
+/// name: one name can stand for the schemes of several reports.
+fn follow_own_schemes(prj: &mut Project, old: &str, new: &str) {
+    if schemes(prj).iter().any(|s| s.name == old) {
+        return;
+    }
+    let device = |tag: &&str| properties::own_device_keys(prj, tag).iter().any(|k| k == "device.report_scheme") && own_scheme(prj, tag) == old;
+    let devices = prj.names.keys().map(|t| -> &str { t }).filter(device).map(|tag| (Object::Device(tag.to_string()), "device.report_scheme"));
+    let cables = prj.cables.iter().filter(|c| c.own(prj, "cable.report_scheme").is_some_and(|v| v == old)).map(|c| (Object::Cable(c.tag.clone()), "cable.report_scheme"));
+    let named: Vec<_> = devices.chain(cables).collect();
+    for (object, key) in named {
+        properties::put(prj, &object, key, new);
+    }
+}
+
 /// Renames a scheme of the project together with the report blocks and pages that use it and its pin to General.
 /// Refuses, saying why, empty names, names the report already has and a scheme a standard shadows
 /// ([`Project::refuse_shadowed`]).
@@ -172,6 +196,7 @@ pub fn rename_scheme(prj: &mut Project, kind: impl Into<ReportId>, old: &str, ne
     s.name = new.to_string();
     prj.move_pin("report_scheme", &scheme_key(kind, old), &scheme_key(kind, new));
     scheme_refs(prj, kind).filter(|r| *r == old).for_each(|r| *r = new.to_string());
+    follow_own_schemes(prj, old, new);
     Ok(())
 }
 
@@ -190,6 +215,7 @@ pub fn delete_scheme(prj: &mut Project, kind: impl Into<ReportId>, name: &str) -
     prj.drop_general_pin("report_scheme", &key);
     if prj.shadowed("report_scheme", &key).is_none() {
         scheme_refs(prj, kind).filter(|r| *r == name).for_each(String::clear);
+        follow_own_schemes(prj, name, "");
     }
     Ok(())
 }
@@ -395,6 +421,10 @@ fn structure_description(prj: &Project, aspect: crate::structure::Aspect, id: &s
     prj.structures.entry(aspect, id).map(|e| prj.languages.shown(&e.description)).unwrap_or_default()
 }
 
+fn structure_supplement(prj: &Project, aspect: crate::structure::Aspect, id: &str) -> String {
+    prj.structures.entry(aspect, id).map(|e| prj.languages.shown(&e.supplement)).unwrap_or_default()
+}
+
 /// Value of one placeholder (without braces); `None` for unknown names.
 pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
     let info = &prj.info;
@@ -420,6 +450,8 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
         "page.product" => page.product.clone(),
         "page.function.description" => structure_description(prj, crate::structure::Aspect::Function, &page.function),
         "page.location.description" => structure_description(prj, crate::structure::Aspect::Location, &page.location),
+        "page.function.supplement" => structure_supplement(prj, crate::structure::Aspect::Function, &page.function),
+        "page.location.supplement" => structure_supplement(prj, crate::structure::Aspect::Location, &page.location),
         "page.designation" => prj.page_designation(page),
         "page.type" => match page.kind {
             PageKind::Schematic => tr("Schematic"),
@@ -456,6 +488,7 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
             None => match name.strip_prefix("page.").map(|k| k.split_once('.').unwrap_or((k, ""))).and_then(|(k, rest)| Some((crate::structure::page_aspect(k).filter(|p| p.key == k)?, rest))) {
                 Some((kind, "")) => kind.of(page).to_string(),
                 Some((kind, "description")) => langs.shown(prj.structures.code_description(kind.key, kind.of(page))),
+                Some((kind, "supplement")) => prj.structures.code(kind.key, kind.of(page)).map(|c| langs.shown(&c.supplement)).unwrap_or_default(),
                 Some(_) => return None,
                 None => revision_placeholder(prj, name.strip_prefix("rev.")?)?,
             },

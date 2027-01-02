@@ -29,6 +29,21 @@ fn template(prj: &Project, t: &Terminal) -> Option<(String, Vec<String>)> {
     own(&part, place.unwrap_or_default())
 }
 
+/// The connection points of the part of terminal `t`, as [`free_points`] gives them out; empty where the part names none.
+pub(crate) fn part_points(prj: &Project, t: &Terminal) -> Vec<String> {
+    template(prj, t).map(|(_, points)| points).unwrap_or_default()
+}
+
+/// The connection points one terminal of the part `number` has; empty where the part names none or is several terminals.
+pub fn points_of(prj: &Project, db: &crate::parts::PartsDb, number: &str) -> Vec<String> {
+    let part = crate::parts::find_part(prj, Some(db), number);
+    let functions: Vec<_> = part.iter().flat_map(|p| &p.functions).collect();
+    match functions.as_slice() {
+        [one] if one.kind == FnKind::Terminal && part.as_ref().is_some_and(|p| part_levels(p) == 1) => one.pin_list(),
+        _ => Vec::new(),
+    }
+}
+
 /// The symbols of terminal `t`: its own, then those of its pieces.
 pub(super) fn drawings<'a>(prj: &'a Project, t: &Terminal, of: &std::collections::HashMap<u64, Vec<(usize, usize)>>) -> Vec<&'a SymbolInst> {
     let further = of.get(&t.id).into_iter().flatten().map(|&(page, sym)| &prj.pages[page].symbols[sym]);
