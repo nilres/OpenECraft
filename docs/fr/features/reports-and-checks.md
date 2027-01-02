@@ -44,11 +44,12 @@ formulaires de rapport les filtrent selon n'importe quelle colonne, p. ex. un as
 (`report --kind structure_overview`, `cable_totals`, `ducts_rails_totals` sur la ligne
 de commande).
 
-**Suivi des connexions** : *Suivi des connexions* (`connection_tracking`) liste les connexions dans l'ordre où on les suit
-d'appareil en appareil, à travers les bornes, les connecteurs accouplés, les pôles et les contacts (ouverts ou fermés) :
-chemin, étape, les deux points de raccordement, potentiel, numéro de fil, câble, conducteur et page. Chaque connexion est
-sur un seul chemin. Là où un chemin se divise, la première branche continue et chacune des autres est un chemin à part ;
-une boucle s'arrête là où elle se ferme. Un filtre du formulaire de rapport sur *Chemin de connexion* ou *Potentiel* en montre un.
+**Suivi des connexions** : *Suivi des connexions* (`connection_tracking`) liste les connexions dans l'ordre où on les
+suit d'appareil en appareil, à travers les bornes, les épissures, les jeux de barres, les connecteurs accouplés, les
+pôles et les contacts (ouverts ou fermés) : chemin, étape, les deux points de raccordement, potentiel, numéro de fil,
+câble, conducteur et page. Chaque connexion est sur un seul chemin. Là où un chemin se divise, la première branche
+continue et chacune des autres est un chemin à part ; une boucle s'arrête là où elle se ferme. Un filtre du formulaire
+de rapport sur *Chemin de connexion* ou *Potentiel* en montre un.
 
 **Barres de cuivre** : le rapport *Barres de cuivre* (`copper_bars`) liste les barres de
 cuivre pliées et percées de l'implantation (`add_copper_bar`) avec leur profil, leur

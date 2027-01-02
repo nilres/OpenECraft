@@ -1,0 +1,1 @@
+- **Connection tracking through splices and busbars:** the report (`connection_tracking`) goes on through splices and line connectors and from one connection point of a busbar to the others, as it does through a terminal.
