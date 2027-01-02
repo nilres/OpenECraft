@@ -839,6 +839,12 @@ pub struct Connection {
     pub color: String,
     pub cross_section: String,
     pub wire_type: String,
+    /// Part number of the wire, set on a definition point.
+    pub part: String,
+    /// Length set by hand on a definition point, in metres; 0: none.
+    pub length: f32,
+    /// Remark on it, set on a definition point.
+    pub description: String,
     pub number: String,
     /// Cable tag and core, if the wires are a cable core.
     pub cable: String,
@@ -852,6 +858,39 @@ pub struct Connection {
     /// Shared by the connections of a net without traced routes.
     pub wires: Arc<[(usize,u64)]>,
     pub route_traced: bool,
+    /// Not drawn: a definition point plans it.
+    pub planned: bool,
+}
+
+impl Connection {
+    /// What joins its ends, as a code: `wire`, `cable` (a core), `jumper` (plug-in), `saddle_jumper`,
+    /// `wire_jumper`, `busbar` or `rail`.
+    pub fn kind(&self) -> &'static str {
+        use crate::model::JumperKind as K;
+        match self.joint {
+            j if j == K::PlugIn.code() => "jumper",
+            j if j == K::Saddle.code() => "saddle_jumper",
+            j if j == K::Wire.code() => "wire_jumper",
+            j if j == K::Busbar.code() => "busbar",
+            K::RAIL => "rail",
+            _ if !self.cable.is_empty() => "cable",
+            _ => "wire",
+        }
+    }
+
+    /// How the project holds it, as a code: `unplaced` (planned, not drawn), `jumper` (between two
+    /// terminals), `placed` (drawn with wires) or `direct` (its connection points touch).
+    pub fn administration(&self) -> &'static str {
+        if self.planned {
+            "unplaced"
+        } else if !self.joint.is_empty() {
+            "jumper"
+        } else if self.wires.is_empty() {
+            "direct"
+        } else {
+            "placed"
+        }
+    }
 }
 
 /// Point-to-point connections: the device connection points of each connection of
@@ -1197,8 +1236,8 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
     let net_core = net_wires.iter().copied().find(|w| !w.cable.is_empty());
     let net_list: Arc<[(usize, u64)]> = net.wires.as_slice().into();
     let net_props = std::cell::OnceCell::new();
-    let net_type = std::cell::OnceCell::new();
-    let net_number = std::cell::OnceCell::new();
+    let net_said = std::cell::OnceCell::new();
+    let net_material = std::cell::OnceCell::new();
     let ways = if traced.is_none() && sourced.is_none() && net_core.is_some() { clear_ways(prj, net, &net_wires, &pairs) } else { None };
     let own = match sourced {
         Some((_, own)) => Some(own),
@@ -1255,17 +1294,40 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
             Some((cable, core)) => crate::potentials::core_props(prj, cable, core, from, props),
             None => props,
         };
+        let named = if props.potential.is_empty() { potential.clone() } else { props.potential.clone() };
         let shown = if props.passed { props.potential } else { potential.clone() };
         let (color,cross_section) = if joint.is_empty() { (props.color,props.cross_section) } else { Default::default() };
         let part = parts.as_ref().and_then(|v| v.iter().find(|u| u.pins.contains(&pair[0]) && u.pins.contains(&pair[1])));
         let unit = part.unwrap_or(physical);
         let held = numbered.as_ref().zip(scoped.as_ref()).and_then(|(units, s)| units.iter().find(|u| u.wires.contains(&s.wires[0])));
-        let number_of = || {
+        let said = || {
             let number = crate::wirenum::wire_number(prj, unit);
-            let given = crate::model::connection::values_of(&crate::wirenum::points_in(prj, points, held.map_or(unit, |u| &**u)));
-            crate::model::connection::effective(&given.number, number).text
+            let points = crate::wirenum::points_in(prj, points, held.map_or(unit, |u| &**u));
+            let description = points.iter().map(|c| &c.description).find(|d| !d.is_empty()).cloned().unwrap_or_default();
+            (crate::model::connection::effective(&crate::model::connection::values_of(&points).number, number).text, description)
         };
-        let number = if std::ptr::eq(unit, net) && held.is_none() { net_number.get_or_init(number_of).clone() } else { number_of() };
+        let (number, description) = if std::ptr::eq(unit, net) && held.is_none() { net_said.get_or_init(said).clone() } else { said() };
+        // A length is that of one connection: on a wire several share, or on a net whose wires are not traced
+        // to its several connections, it says nothing about each of them.
+        let alone = |line: u64| match &traced {
+            Some(t) if scoped.is_some() => t.wire_routes.iter().filter(|r| r.iter().any(|w| w.1 == line)).count() == 1,
+            _ => pairs.len() == 1,
+        };
+        let material = || {
+            let given = if joint.is_empty() { crate::wirenum::points_in(prj, points, physical) } else { Vec::new() };
+            let length = given.iter().find(|c| c.length > 0.0 && alone(c.line)).map_or(0.0, |c| c.length);
+            (crate::potentials::WireData::of(prj, wires, &given), length)
+        };
+        let (mut data, length) = if scoped.is_some() || !joint.is_empty() { material() } else { net_material.get_or_init(material).clone() };
+        if let Some(own) = core_wire.filter(|w| !w.wire_type.is_empty()) {
+            data.wire_type.clone_from(&own.wire_type);
+        }
+        // A single wire takes the defaults of its class, potential and project; a core and a jumper are material of their own.
+        if cored || !joint.is_empty() {
+            data.part = if data.part_source == crate::potentials::Source::Manual { data.part } else { String::new() };
+        } else {
+            data = data.or_defaults(prj, &named);
+        }
         let [a, b] = ends::orient(prj, *pair, stated);
         // Without a way of its own it has the wires at its point, not those of the cores of the net.
         let at_shield = shield.filter(|_| route.is_none() && ways.is_none() && net_core.is_some()).and_then(|p| Some((p.page, p.world(prj)?)));
@@ -1278,7 +1340,10 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
             b,
             color: color.clone(),
             cross_section: [pair[0], pair[1]].into_iter().filter(|_| joint.is_empty()).filter_map(at_pin).min_by(|a, b| crate::harness::outer_diameter(a).total_cmp(&crate::harness::outer_diameter(b))).unwrap_or_else(|| cross_section.clone()),
-            wire_type: core_wire.filter(|w|!w.wire_type.is_empty()).map(|w|w.wire_type.as_str()).unwrap_or_else(||if scoped.is_some() {crate::potentials::wire_type_of(prj,wires)} else {net_type.get_or_init(||crate::potentials::wire_type_of(prj,wires))}).to_string(),
+            wire_type: data.wire_type,
+            part: data.part,
+            length,
+            description,
             number,
             cable,
             core,
@@ -1286,13 +1351,13 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
             joint,
             wires: route.or(at_shield.as_ref()).or_else(|| ways.as_ref().map(|w| &w[i])).map_or_else(|| net_list.clone(), |r| r.as_slice().into()),
             route_traced: traced.is_some(),
+            planned: false,
         });
     }
 }
 
 /// The connections not drawn yet that pre-planned definition points name (F06.8): no
 /// wires, the values of the point. The first point of a connection names it.
-// shortcut: a drawn connection does not take the values of a point planned for it; read them through the point once 2.20 is followed up.
 fn planned(prj: &Project, nl: &Netlist, joints: &crate::strips::Joints, assigned: &HashMap<ConnectionKey, String>, drawn: &[Connection]) -> Vec<Connection> {
     if !prj.pages.iter().flat_map(|pg| &pg.conn_defs).any(|cd| cd.planned().is_some()) {
         return Vec::new();
@@ -1316,7 +1381,10 @@ fn planned(prj: &Project, nl: &Netlist, joints: &crate::strips::Joints, assigned
             b,
             color: cd.color.clone(),
             cross_section: cd.cross_section.clone(),
-            wire_type: String::new(),
+            wire_type: cd.wire_type.clone(),
+            part: cd.part.clone(),
+            length: cd.length,
+            description: cd.description.clone(),
             number: cd.number.clone(),
             cable: cd.cable.clone(),
             core: cd.core.clone(),
@@ -1324,6 +1392,7 @@ fn planned(prj: &Project, nl: &Netlist, joints: &crate::strips::Joints, assigned
             joint: joints.between(prj, a, b).unwrap_or_default(),
             wires: Arc::new([]),
             route_traced: false,
+            planned: true,
         });
     }
     out

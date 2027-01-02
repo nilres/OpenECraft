@@ -1,0 +1,1 @@
+- **Wire ends in report formats:** a connection gives the termination, the stripping length and the part of both ends, its net and its place in it.

@@ -1,27 +1,10 @@
 //! Placing several devices in one go, each beside the one before it (roadmap F16.2).
 
-use super::placement::{carriers, meets, room, span, supports, End};
-use super::{busbar_of, carry_mounts, constraints, device_preview, dimensions, remove_items, snap_to_rail, support, Enclosure, Face, ItemKind, PanelItem};
-use crate::geom::P;
+use super::placement::{meets, room, span, supports};
+use super::placing::{carried, carrier_of, centred, move_by, obstacles, own, PlaceOptions, TOLERANCE};
+use super::{carry_mounts, constraints, device_preview, dimensions, remove_items, snap_to_rail, Enclosure, Face, ItemKind, PanelItem};
+use crate::geom::{p, P};
 use crate::model::Project;
-
-/// How far a device may be off its place, mm.
-const TOLERANCE: f32 = 0.05;
-
-/// How a row of devices is placed.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub struct RowOptions {
-    /// The side of the device before it each one goes to.
-    pub to: End,
-    /// Free space between two devices, mm.
-    pub gap: f32,
-}
-
-impl Default for RowOptions {
-    fn default() -> Self {
-        RowOptions { to: End::Right, gap: 0.0 }
-    }
-}
 
 /// What becomes of a row.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -35,12 +18,17 @@ pub struct Row {
 /// The places of the devices `tags` (each one named once): the first one with its top left corner at `at` (snapped onto a
 /// rail there), each other one beside the one before. What stands in the way is passed over. A row stays on what carries
 /// the first one: along a rail or busbar system it ends with it, across one it has only this device, else it ends with the
-/// face.
-pub fn row(prj: &Project, enc: usize, tags: &[String], at: P, face: Face, opt: RowOptions) -> Row {
-    let Some(e) = prj.layout.enclosures.get(enc) else { return Row { left: tags.to_vec(), ..Default::default() } };
+/// face. Centred it stands in the middle of the free space the first one goes to, if all of it fits in there.
+pub fn row(prj: &Project, enc: usize, tags: &[String], at: P, face: Face, opt: PlaceOptions) -> Row {
+    let (Some(e), Some(tag)) = (prj.layout.enclosures.get(enc), tags.first()) else { return Row { left: tags.to_vec(), ..Default::default() } };
+    let mut first = device_preview(prj, e, tag, at, face);
+    move_by(e, &prj.parts, &mut first, opt.offset);
+    if let Some(items) = opt.centred.then_some(&first).and_then(|first| in_the_middle(prj, e, tags, first, opt)) {
+        return Row { items, left: Vec::new() };
+    }
     let mut moving = tags.len();
     loop {
-        let items = laid(prj, e, tags, moving, at, face, opt);
+        let items = laid(prj, e, tags, &tags[..moving], &first, opt);
         if items.len() >= moving {
             return Row { left: tags[items.len()..].to_vec(), items };
         }
@@ -49,17 +37,33 @@ pub fn row(prj: &Project, enc: usize, tags: &[String], at: P, face: Face, opt: R
     }
 }
 
-/// The devices of `tags` that find room, the first `moving` of them no obstacles where they stand now.
-fn laid(prj: &Project, e: &Enclosure, tags: &[String], moving: usize, at: P, face: Face, opt: RowOptions) -> Vec<PanelItem> {
-    let RowOptions { to, gap } = opt;
+/// The whole row in the middle of the free space `first` goes to; `None` where it does not fit in.
+fn in_the_middle(prj: &Project, e: &Enclosure, tags: &[String], first: &PanelItem, opt: PlaceOptions) -> Option<Vec<PanelItem>> {
+    let PlaceOptions { to, gap, .. } = opt;
+    // Put down on another device or over the end of its rail it goes on from there.
+    let mut first = laid(prj, e, &tags[..1], tags, first, opt).pop()?;
+    let sizes = tags.iter().map(|t| span(&device_preview(prj, e, t, p(first.x, first.y), first.face), to.horizontal()));
+    let length = sizes.map(|(a, b)| b - a + gap).sum::<f32>() - gap;
     let mut on = supports(e);
-    let own: Vec<u64> = tags[..moving].iter().filter_map(|t| prj.layout.find_device(t)).map(|(_, i)| i.id).collect();
-    let goes = |id: u64| own.contains(&id) || carriers(&on, id).iter().any(|c| own.contains(c));
-    let others: Vec<&PanelItem> = e.items.iter().filter(|o| o.kind != ItemKind::MountingPlate && !goes(o.id)).collect();
+    carried(e, &mut on, &first);
+    let start = centred(e, &on, &first, &obstacles(e, &on, &own(prj, tags)), to, length)?;
+    to.begin(&mut first, start);
+    let items = laid(prj, e, tags, tags, &first, opt);
+    // One of them can be higher than the first one and meet something more.
+    let whole = (to.past(items.last()?, 0.0) - start).abs() <= length + TOLERANCE;
+    (items.len() == tags.len() && whole).then_some(items)
+}
+
+/// The devices of `tags` that find room from the place of the `first` one on, those of `moving` no obstacles where they
+/// stand now.
+fn laid(prj: &Project, e: &Enclosure, tags: &[String], moving: &[String], first: &PanelItem, opt: PlaceOptions) -> Vec<PanelItem> {
+    let PlaceOptions { to, gap, .. } = opt;
+    let mut on = supports(e);
+    let others = obstacles(e, &on, &own(prj, moving));
     let mut out: Vec<PanelItem> = Vec::new();
     let mut base = None;
     for tag in tags {
-        let mut it = device_preview(prj, e, tag, at, face);
+        let mut it = if out.is_empty() { first.clone() } else { device_preview(prj, e, tag, p(first.x, first.y), first.face) };
         let carrier = *base.get_or_insert_with(|| carrier_of(e, &it));
         let along = carrier.and_then(|id| e.item(id)).filter(|c| c.kind.is_profile() && c.horizontal() == to.horizontal());
         if let (Some(first), Some(last)) = (out.first(), out.last()) {
@@ -74,10 +78,7 @@ fn laid(prj: &Project, e: &Enclosure, tags: &[String], moving: usize, at: P, fac
             let ((from, end), (a, b)) = (span(c, to.horizontal()), span(&it, to.horizontal()));
             to.begin(&mut it, if to.far() { a.max(from) } else { b.min(end) });
         }
-        match support(e, &it) {
-            Some(s) => on.insert(it.id, s.id),
-            None => on.remove(&it.id),
-        };
+        carried(e, &mut on, &it);
         while let Some(o) = others.iter().find(|o| meets(&on, &it, o)) {
             to.begin(&mut it, to.past(o, gap));
         }
@@ -103,11 +104,6 @@ fn laid(prj: &Project, e: &Enclosure, tags: &[String], moving: usize, at: P, fac
         out.push(it);
     }
     out
-}
-
-/// The rail or busbar system a device is on.
-fn carrier_of(e: &Enclosure, it: &PanelItem) -> Option<u64> {
-    support(e, it).map(|s| s.id).or_else(|| busbar_of(e, it))
 }
 
 /// The device `id` just placed in the enclosure `ei` replaces `was`, its item until now in the enclosure `oe`: in the same

@@ -67,3 +67,35 @@ fn a_file_is_read_by_its_columns_and_refused_for_a_row_that_cannot_be() {
     }
     assert!(read(&[0xff, 0xfe, 0x00]).is_err());
 }
+
+/// Plan 3.7, slice 3: a list of parts by product group, each entry once.
+#[test]
+fn parts_are_grouped_by_product_group_in_the_order_of_their_numbers() {
+    let part = |number: &str, top_group: TopGroup, group: &str, subgroup: &str| Part { number: number.into(), top_group, group: group.into(), subgroup: subgroup.into(), ..Default::default() };
+    let (relays, safety) = ("Relays, contactors", "Safety devices");
+    let parts = vec![
+        part("F.10", TopGroup::Electrical, safety, "Fuse"),
+        part("F.9", TopGroup::Electrical, safety, "Fuse"),
+        part("K.1", TopGroup::Electrical, relays, "Relay"),
+        part("V.1", TopGroup::Fluid, "Valves of ours", ""),
+        part("N.1", TopGroup::Electrical, "", ""),
+        part("O.1", TopGroup::Electrical, "Our own group", ""),
+        Part { variant_of: "K.1".into(), ..part("K.1-24", TopGroup::Electrical, "", "") },
+    ];
+    let prj = Project { parts, ..Default::default() };
+    // The project comes before the database, which knows one part more.
+    let db = PartsDb::new(vec![part("K.1", TopGroup::Fluid, "Other", ""), part("K.2", TopGroup::Electrical, relays, "Relay")]);
+    let list = ["?", "F.10", "K.2", "V.1", "N.1", "F.9", "O.1", "K.1", "F.9", "K.1-24"];
+    let shown = |db: Option<&PartsDb>| -> Vec<(String, Vec<&str>)> {
+        part_groups(&prj, db, &list).into_iter().map(|g| (g.group.map_or("unknown".into(), |(top, name)| format!("{top:?} {name}")), g.places.iter().map(|&i| list[i]).collect())).collect()
+    };
+    let number = |group: &str| openecraft_parts::productgroups::group_id(group).unwrap();
+    let mut known = [(number(relays), relays, vec!["K.1", "K.1-24", "K.2"]), (number(safety), safety, vec!["F.9", "F.9", "F.10"])];
+    known.sort_by_key(|k| k.0);
+    let mut expected: Vec<(String, Vec<&str>)> = known.into_iter().map(|(_, name, parts)| (format!("Electrical {name}"), parts)).collect();
+    expected.extend([("Electrical Our own group", vec!["O.1"]), ("Electrical ", vec!["N.1"]), ("Fluid Valves of ours", vec!["V.1"]), ("unknown", vec!["?"])].map(|(t, l)| (t.to_string(), l)));
+    assert_eq!(shown(Some(&db)), expected);
+    let without = shown(None);
+    assert_eq!(without.last().unwrap().1, ["?", "K.2"]);
+    assert!(part_groups(&prj, None, &[]).is_empty());
+}
