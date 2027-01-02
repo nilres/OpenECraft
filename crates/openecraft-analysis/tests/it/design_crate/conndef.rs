@@ -763,3 +763,16 @@ fn a_line_through_a_joint_places_one_point() {
     assert_eq!(found.len(), 1, "{found:?}");
     assert_eq!(found[0].1, p(100.0, 40.0));
 }
+
+/// A planned connection for the number only, placed on a point that gives more: that point takes the number and keeps the rest.
+#[test]
+fn a_planned_number_leaves_the_values_of_the_point_it_is_placed_on() {
+    let mut prj = three_wires();
+    let full = ConnDef { id: 50, line: 1, pos: p(60.0, 40.0), t: 0.5, color: "BU".into(), length: 2.0, ..Default::default() };
+    let plan = ConnDef { id: 51, from: Some(conndef::PinKey(70, 0)), to: Some(conndef::PinKey(71, 0)), number: "7".into(), number_only: true, ..Default::default() };
+    prj.pages[0].conn_defs.extend([full, plan]);
+    let open = Netlist::build(&prj, false);
+    assert_eq!(conndef::place(&mut prj, &open, 51, 0, 1, p(60.0, 40.0)), Ok(50));
+    let left: Vec<_> = prj.pages[0].conn_defs.iter().filter(|c| !c.hidden).map(|c| (c.id, c.number.as_str(), c.color.as_str(), c.length, c.number_only)).collect();
+    assert_eq!(left, [(50, "7", "BU", 2.0, false)]);
+}

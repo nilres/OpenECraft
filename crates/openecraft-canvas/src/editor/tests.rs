@@ -1144,7 +1144,7 @@ fn a_drag_across_wires_places_a_definition_point_on_each() {
     assert_eq!(prj.pages[0].conn_defs.len(), 3);
 }
 
-/// F06.8: connections chosen in their pane go onto the wires clicked, one after the other.
+/// F06.8: connections chosen in their pane go onto the wires clicked, one after the other, or crossed by a drag.
 #[test]
 fn chosen_connections_are_placed_on_the_wires_clicked() {
     let mut prj = Project::default();
@@ -1159,16 +1159,12 @@ fn chosen_connections_are_placed_on_the_wires_clicked() {
     ed.place_connections(vec![1]);
     click(&mut ed, &ctx, &mut prj, 0, p(80.0, 140.0));
     assert!(prj.pages[0].conn_defs.is_empty() && ed.tool == Tool::ConnDef, "beside a wire it waits");
-    drag(&mut ed, &ctx, &mut prj, 0, p(60.0, 30.0), p(60.0, 130.0));
-    assert!(prj.pages[0].conn_defs.is_empty() && ed.tool == Tool::ConnDef, "a drag across wires places no points meanwhile");
     click(&mut ed, &ctx, &mut prj, 0, p(80.0, 100.0));
     assert_eq!((prj.pages[0].wires[3].color.as_str(), ed.tool.clone()), ("RD", Tool::Select));
     ed.place_connections(vec![2, 3]);
-    click(&mut ed, &ctx, &mut prj, 0, p(100.0, 100.0));
-    assert_eq!(ed.tool, Tool::ConnDef, "one more to place");
-    click(&mut ed, &ctx, &mut prj, 0, p(100.0, 120.0));
+    drag(&mut ed, &ctx, &mut prj, 0, p(100.0, 90.0), p(100.0, 130.0));
     assert_eq!([3, 4].map(|i: usize| prj.pages[0].wires[i].color.clone()), ["RD", "BK"], "the point placed first counts on");
-    assert_eq!((prj.pages[0].conn_defs.len(), ed.selection.len(), ed.tool.clone()), (3, 1, Tool::Select));
+    assert_eq!((prj.pages[0].conn_defs.len(), ed.selection.len(), ed.tool.clone()), (3, 2, Tool::Select));
 }
 
 #[test]

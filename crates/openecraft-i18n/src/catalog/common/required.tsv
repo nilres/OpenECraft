@@ -355,6 +355,7 @@ Forms and frames	Formulare und Rahmen	Formulaires et cadres	Formularios y marcos
 Frame	Rahmen	Cadre	Marco
 Frequency	Frequenz	Fréquence	Frecuencia
 Frequency converter	Frequenzumrichter	Variateur de fréquence	Variador de frecuencia
+Frequency in Hz (0: not set)	Frequenz in Hz (0: nicht gesetzt)	Fréquence en Hz (0 : non définie)	Frecuencia en Hz (0: sin definir)
 From	Von	De	De
 Front	Vorne	Avant	Frente
 Full page name	Vollständiger Seitenname	Nom de page complet	Nombre completo de la página
@@ -1317,6 +1318,7 @@ Wire type	Leitertyp	Type de conducteur	Tipo de conductor
 Wired	Verdrahtet	Câblé	Cableado
 Wires	Leitungen	Fils	Hilos
 Wiring	Verdrahtung	Câblage	Cableado
+Wiring order of nets	Verdrahtungsreihenfolge von Netzen	Ordre de câblage des réseaux	Orden de cableado de las redes
 Without a branch there is nothing to pull into or push: switch to a branch with git first	Ohne Zweig ist weder Pull noch Push möglich: Wechseln Sie zuerst mit git auf einen Zweig	Sans branche, ni pull ni push n'est possible : passez d'abord sur une branche avec git	Sin una rama no se puede hacer pull ni push: cambie primero a una rama con git
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Dort wird Arbeit getan, die im Dunkeln gefährlich ist: der Bereich behält im Notbetrieb ein Zehntel seiner Beleuchtungsstärke, mindestens 15 lx	On y fait un travail dangereux dans l'obscurité : la zone garde un dixième de son éclairement, au moins 15 lx, en fonctionnement de secours	Allí se hace un trabajo peligroso a oscuras: el área conserva una décima parte de su iluminancia, al menos 15 lx, en funcionamiento de emergencia
 Workflow bundles	Ablaufpakete	Ensembles de schémas	Conjuntos de esquemas
