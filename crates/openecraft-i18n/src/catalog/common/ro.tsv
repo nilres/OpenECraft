@@ -41,6 +41,7 @@ Approve	Avizare
 Approvers	Avizatori
 Archive	Arhivă
 Area	Zonă
+As drawn	Ca în desen
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Ca la orice site web, serverul care livrează această pagină primește adresa IP a dispozitivului dvs. pentru a putea răspunde.
 Aspect	Aspect
 At rest	În repaus
@@ -109,6 +110,7 @@ Circuit breaker	Întrerupător automat
 Circuits	Circuite
 Class	Clasă
 Classes	Clase
+Classification	Clasificare
 Clear filters	Ștergere filtre
 Clearance bottom	Distanță jos
 Clearance top	Distanță sus
@@ -675,6 +677,7 @@ Part data is maintained in the parts management	Datele articolelor sunt gestiona
 Part number	Număr de articol
 Part number already exists	Numărul de articol există deja
 Part number of the luminaire	Numărul articolului corpului de iluminat
+Part numbers	Numere de articol
 Part numbers that differ only in case	Numere de articol care diferă doar prin majuscule/minuscule
 Part picture	Imaginea articolului
 Part {}	Articolul {}

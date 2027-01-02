@@ -1656,3 +1656,25 @@ fn an_edit_of_a_terminal_reaches_the_jumper_on_it() {
     assert!(step(&mut prj, &mut q, "deleted", &|prj| _ = prj.pages[t.page].symbols.remove(t.sym)) > 0);
     assert!(step(&mut prj, &mut q, "its page removed", &|prj| _ = prj.pages.remove(t.page)) > 0);
 }
+
+/// F06.13: the wiring order of a net set and taken off gives the connections of a full computation each time.
+#[test]
+fn a_wiring_order_reaches_the_connections_of_its_net() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let open = Netlist::build(&prj, false);
+    let net = open.nets.iter().find(|n| !n.fluid && !n.wires.is_empty() && openecraft_core::netlist::order::joined(&prj, n).len() > 2).unwrap();
+    let (page, wire) = net.wires[0];
+    let mut order: Vec<_> = openecraft_core::netlist::order::joined(&prj, net).iter().map(|p| openecraft_core::model::connection::PinKey(prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+    order.reverse();
+    let hub = order[0].0;
+    openecraft_core::conndef::set_order(&mut prj, &open, page, wire, order, true).unwrap();
+    assert_same(&prj, &mut q, "ordered");
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let all = openecraft_core::netlist::connections(&prj, &nl, &open);
+    let own = all.iter().filter(|c| c.wires.contains(&(page, wire)));
+    assert!(own.clone().count() > 1 && own.clone().all(|c| [c.a, c.b].iter().any(|p| prj.pages[p.page].symbols[p.sym].id == hub)), "all from the first");
+    openecraft_core::conndef::set_order(&mut prj, &open, page, wire, Vec::new(), false).unwrap();
+    assert_same(&prj, &mut q, "as drawn");
+}

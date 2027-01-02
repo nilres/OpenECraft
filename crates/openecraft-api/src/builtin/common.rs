@@ -210,6 +210,9 @@ pub fn symbol_json(prj: &Project, symbols: &Symbols, s: &SymbolInst) -> Value {
         "scale": openecraft_core::symlib::scale_of(&s.sym).1,
         "pins": pins,
     });
+    if s.adopted {
+        v["tag_adopted"] = true.into();
+    }
     if s.is_placement() {
         v["placement_of"] = s.function.into();
     }

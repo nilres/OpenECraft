@@ -42,6 +42,7 @@ Approve	Jóváhagyás
 Approvers	Jóváhagyók
 Archive	Archívum
 Area	Terület
+As drawn	Ahogy rajzolva
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Mint minden webhelynél, az oldalt kiszolgáló szerver megkapja az Ön eszközének IP-címét, hogy válaszolni tudjon.
 Aspect	Aspektus
 At rest	Nyugalomban
@@ -110,6 +111,7 @@ Circuit breaker	Kismegszakító
 Circuits	Áramkörök
 Class	Osztály
 Classes	Osztályok
+Classification	Osztályozás
 Clear filters	Szűrők törlése
 Clearance bottom	Szabad tér alul
 Clearance top	Szabad tér felül
@@ -678,6 +680,7 @@ Part data is maintained in the parts management	Az alkatrészadatok karbantartá
 Part number	Cikkszám
 Part number already exists	A cikkszám már létezik
 Part number of the luminaire	A lámpatest cikkszáma
+Part numbers	Cikkszámok
 Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
 Part picture	Alkatrész képe
 Part {}	Alkatrész {}

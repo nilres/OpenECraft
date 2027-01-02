@@ -206,6 +206,7 @@ Adds the mounting planes, the area of the mounting plate and the settings of ite
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Добавляет запланированные устройства макроса в сегмент; обозначение, которое уже есть в сегменте, пропускается
 Adds the project files and archives of a folder and its subfolders	Добавляет файлы проектов и архивы папки и её вложенных папок
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Добавляет рабочие пространства из файла, экспортированного на этом или другом компьютере; занятое имя получает номер
+Adds to the selection everything of the same type in the smallest structure box, region or device box around it	Добавляет к выделению всё того же типа в наименьшей рамке структуры, области или блоке устройства вокруг него
 Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Добавляет к выделению всё того же типа на странице: те же символы, провода, тексты, фигуры …
 Adds up the prices per currency in the total row below the last row of the report	Суммирует цены по валютам в итоговой строке под последней строкой отчёта
 Adds user defined properties, function definitions and schemes of a property library file	Добавляет пользовательские свойства, определения функций и схемы из файла библиотеки свойств
@@ -539,7 +540,6 @@ Circuits of a generic manifold	Контуры типового распреде�
 Circuits of the schematic	Цепи схемы
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Класс молниезащиты: расстояние между токоотводами, ячейка плоских крыш и защитный угол
 Class {}	Класс {}
-Classification	Классификация
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor и другие агенты могут работать с проектом, открытым в редакторе, через Model Context Protocol. Доступ есть только у программ на этом компьютере, у которых есть маркер.
 Clear	Очистить
 Clear the search	Очистить поиск
@@ -2368,6 +2368,7 @@ Parts with functions: the device gets the part, its first function is placed.	И
 Parts without a device ({})	Изделия без устройства ({})
 Parts: {}	Изделия: {}
 Paste	Вставить из буфера
+Paste and keep tags	Вставить и сохранить обозначения
 Paste pages adapted	Вставить листы с изменениями
 Paste pages adapted…	Вставить листы с изменениями…
 Paste rows	Вставить строки
@@ -2977,6 +2978,7 @@ Select none	Снять выделение
 Select objects on the page first	Сначала выделите объекты на листе
 Select on this page	Выделить на этом листе
 Select same type	Выделить тот же тип
+Select same type in frame	Выделить тот же тип в рамке
 Select the devices to number on the page.	Выберите на листе устройства для нумерации.
 Select wire	Выбрать провод
 Select wires on this page	Выделить провода на этом листе
@@ -3499,6 +3501,7 @@ The part of the placed symbol could not be assigned.	Не удалось наз�
 The part picture is no longer in the symbol	Изображения изделия больше нет в символе
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	База данных изделий общая для всех проектов. Изделия копируются в проект, когда их назначают устройству.
 The parts take the project symbols their functions name along, for projects that lack them	Изделия берут с собой символы проекта, указанные в их функциях, для проектов, где их нет
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Вставленные функции сохраняют обозначения устройств: они присоединяются к устройству с тем же обозначением, а не образуют новое
 The plane C0 of its light distribution turns with it	Плоскость C0 его светораспределения поворачивается вместе с ним
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластиковая крышка панели; без неё видны рама, рейки и проводка за ней
 The plastic covers of all panels of the field grid of this enclosure	Пластиковые крышки всех полей сетки полей этого шкафа
@@ -3644,6 +3647,7 @@ The year of the room is calculated sky patch by sky patch	Год помещен�
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Год погоды участка: прочитан из файла погоды (EPW), составлен из типовых дней его места или снова убран
 Their places, sizes and busbars are set in the Buildings pane.	Их места, размеры и шины задаются на панели «Здания».
 Theme	Тема
+Then by…	Затем по…
 There are several planned devices {} in the segment: change the tag of one of them	В сегменте несколько запланированных устройств {}: измените обозначение одного из них
 There are several segments {}: rename one of them	Есть несколько сегментов {}: переименуйте один из них
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Эти аспекты остаются у листа, и его устройства их наследуют, но полное имя листа, перекрёстные ссылки и номера листов их опускают

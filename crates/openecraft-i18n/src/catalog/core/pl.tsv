@@ -163,7 +163,6 @@ Approvals	Dopuszczenia
 Approved by	Zatwierdził
 Areas filled with a colour of their own are filled in the colour of their line.	Obszary wypełnione własnym kolorem są wypełniane kolorem swojej linii.
 Arms {} and {}	Ramiona {} i {}
-As drawn	Jak narysowano
 Assemblies that contain themselves	Zespoły zawierające same siebie
 Assembly overview	Przegląd zespołów
 Assembly part	Artykuł zespołu
@@ -1691,7 +1690,6 @@ Part accessories	Akcesoria części
 Part description	Opis artykułu
 Part differs	Inny artykuł
 Part note	Uwaga do artykułu
-Part numbers	Numery artykułów
 Part {} contains itself: {}	Artykuł {} zawiera sam siebie: {}
 Part {} has no position number in the bill of materials	Artykuł {} nie ma numeru pozycji w zestawieniu materiałów
 Part {} is {} in the PLM system (used by {})	Artykuł {} ma w systemie PLM stan {} (używany przez {})
@@ -2853,6 +2851,7 @@ Wattmeter and varmeter, recording	Watomierz i waromierz rejestrujący
 Wattmeter, recording	Watomierz rejestrujący
 Wavemeter	Falomierz
 Wearing part	Część zużywająca się
+Weight (kg)	Masa (kg)
 Weld stud	Kołek do przyspawania
 Weld studs	Kołki do przyspawania
 Wetted material	Materiał w kontakcie z medium

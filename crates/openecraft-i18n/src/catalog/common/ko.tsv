@@ -41,6 +41,7 @@ Approve	승인
 Approvers	승인자
 Archive	아카이브
 Area	영역
+As drawn	그린 대로
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	모든 웹사이트와 마찬가지로, 이 페이지를 제공하는 서버는 응답하기 위해 사용자 기기의 IP 주소를 받습니다.
 Aspect	측면
 At rest	초기 상태
@@ -105,6 +106,7 @@ Circuit breaker	차단기
 Circuits	회로
 Class	클래스
 Classes	클래스
+Classification	분류
 Clear filters	필터 지우기
 Clearance bottom	아래쪽 이격 거리
 Clearance top	위쪽 이격 거리
@@ -666,6 +668,7 @@ Part data is maintained in the parts management	부품 데이터는 부품 관�
 Part number	부품 번호
 Part number already exists	부품 번호가 이미 있습니다
 Part number of the luminaire	조명기구의 부품 번호
+Part numbers	부품 번호
 Part numbers that differ only in case	대소문자만 다른 부품 번호
 Part picture	부품 이미지
 Part {}	부품 {}
