@@ -268,6 +268,8 @@ pub struct HarnessWire {
     /// Cable tag and core, if the wire is a cable core.
     pub cable: String,
     pub core: String,
+    /// Outer diameter of that cable (mm); 0: a single wire.
+    pub cable_diameter: f32,
     /// The key of its connection: its two connection points.
     pub key: crate::netlist::ConnectionKey,
 }
@@ -325,6 +327,7 @@ fn listed<'a>(prj: &Project, conns: impl Iterator<Item = &'a crate::netlist::Con
                 potential: c.potential.clone(),
                 cable: c.cable.clone(),
                 core: c.core.clone(),
+                cable_diameter: if c.cable.is_empty() { 0.0 } else { prj.cable(&c.cable).map_or(0.0, crate::routing3d::cable_diameter) },
                 key: c.key,
             }
         })
@@ -375,10 +378,20 @@ pub fn outer_diameter(cross_section: &str) -> f32 {
     1.0 + 1.6 * cs.sqrt()
 }
 
-/// Diameter of the bundle (wires packed round, 15 % gaps).
+/// Diameter of the bundle (wires packed round, 15 % gaps). A cable counts once, with its own outer diameter.
 pub fn bundle_diameter(wires: &[HarnessWire]) -> f32 {
-    let sum: f32 = wires.iter().map(|w| outer_diameter(&w.cross_section).powi(2)).sum();
-    sum.sqrt() * 1.15
+    let mut cables: HashSet<&str> = HashSet::new();
+    let (mut sum, mut things) = (0.0f32, 0);
+    for w in wires {
+        let cable = w.cable_diameter > 0.0;
+        if cable && !cables.insert(&w.cable) {
+            continue;
+        }
+        sum += if cable { w.cable_diameter } else { outer_diameter(&w.cross_section) }.powi(2);
+        things += 1;
+    }
+    // A cable alone is round already.
+    sum.sqrt() * if things == 1 && !cables.is_empty() { 1.0 } else { 1.15 }
 }
 
 #[cfg(test)]

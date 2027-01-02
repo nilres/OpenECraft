@@ -2,6 +2,7 @@
 (any)	(любой)
 (missing main function)	(отсутствует главная функция)
 (no part)	(без изделия)
+- - closes a loop, not to scale	- - замыкает петлю, не в масштабе
 // branch not to scale	// ответвление не в масштабе
 1 · First circuit: push buttons and lamps	1 · Первая цепь: кнопки и лампы
 10 · Pump room	10 · Насосная
@@ -2789,6 +2790,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	В середине ряда, отдельностоящий
 Within a suite, wall mounted	В середине ряда, настенный
 Within a suite, wall mounted, roof covered	В середине ряда, настенный, крыша закрыта
+Without a node: {}	Без узла: {}
 Word document	Документ Word
 Working line	Рабочая линия
 Workshop, fine work	Мастерская, тонкая работа

@@ -2,6 +2,7 @@
 (any)	(모두)
 (missing main function)	(주 기능 누락됨)
 (no part)	(부품 없음)
+- - closes a loop, not to scale	- - 루프를 닫음, 축척 아님
 // branch not to scale	// 분기가 실척이 아님
 1 · First circuit: push buttons and lamps	1 · 첫 번째 회로: 푸시 버튼과 표시등
 10 · Pump room	10 · 펌프실
@@ -2665,6 +2666,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	열 중간, 독립형
 Within a suite, wall mounted	열 중간, 벽면 장착
 Within a suite, wall mounted, roof covered	열 중간, 벽면 장착, 지붕 덮음
+Without a node: {}	노드 없음: {}
 Word document	Word 문서
 Working line	작동 라인
 Workshop, fine work	작업장, 정밀 작업

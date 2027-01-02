@@ -203,3 +203,19 @@ fn branches_that_move_different_nodes_merge_also_with_one_from_before_the_numeri
         assert_eq!(h.fixings[0].segment, harness::Place::Id(h.segments[1].id));
     }
 }
+
+#[test]
+fn a_cable_is_listed_with_its_shield() {
+    use crate::model::line::{Shield, ShieldExtent};
+    let mut prj = demo_project();
+    crate::testkit::with_cable(&mut prj);
+    let c = prj.cables.iter_mut().find(|c| c.tag == "-W77").unwrap();
+    c.shields = vec![Shield { id: 1, name: "SH".into(), ..Default::default() }, Shield { id: 2, name: "no part".into(), extent: ShieldExtent::External, ..Default::default() }];
+    let an = Analysis::build(&prj);
+    let doc = document(&prj, &an, None).unwrap();
+    let cables = doc["harnesses"][0]["cables"].as_array().unwrap();
+    assert_eq!(cables.len(), 1);
+    assert_eq!((&cables[0]["tag"], &cables[0]["cores"]), (&json!("-W77"), &json!(["1", "2"])));
+    assert_eq!(cables[0]["shields"][0], json!({ "name": "SH", "extent": "all", "cores": ["1", "2"], "ends": "both" }));
+    assert_eq!(cables[0]["shields"][1]["cores"], json!([]));
+}
