@@ -8,6 +8,7 @@ license = "MIT OR Apache-2.0"
 [dependencies]
 aes = "0.9"
 base64 = { workspace = true }
+cbc = { version = "0.2", features = ["alloc"] }
 flate2 = "1"
 image = { workspace = true, features = ["gif", "png"] }
 openecraft-base = { path = "../openecraft-base" }

@@ -5167,6 +5167,7 @@ version = "0.1.8"
 dependencies = [
  "aes",
  "base64",
+ "cbc",
  "flate2",
  "image",
  "openecraft-base",
