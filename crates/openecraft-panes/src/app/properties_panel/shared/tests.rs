@@ -190,10 +190,10 @@ fn a_narrow_pane_cuts_no_text_off() {
         pane(&mut kit, ui);
         ui.min_rect()
     };
-    // Tall enough for every property of a device.
-    let height = 1800.0;
-    frame_of(height, &ctx, Vec::new(), &mut narrow);
-    let (drawn, texts) = frame_of(height, &ctx, Vec::new(), &mut narrow);
+    // High enough for every property: one more of them does not push the last one off the screen.
+    let screen = egui::vec2(900.0, 5000.0);
+    frame_of(&ctx, screen, Vec::new(), &mut narrow);
+    let (drawn, texts) = frame_of(&ctx, screen, Vec::new(), &mut narrow);
     assert!(texts.iter().any(|(t, _)| t == "Place"), "{texts:?}");
     let top = texts.iter().find(|(t, _)| t == "Properties of 2 devices").expect("the card of the devices").1.top();
     for (text, rect) in texts.iter().filter(|(_, rect)| rect.top() >= top) {
