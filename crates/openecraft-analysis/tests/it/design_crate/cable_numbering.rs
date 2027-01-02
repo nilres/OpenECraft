@@ -50,6 +50,34 @@ fn tags_change_places_and_each_structure_counts_on_its_own() {
 }
 
 #[test]
+fn what_names_a_cable_follows_when_two_change_places() {
+    let mut prj = project(&["-W2", "-W1"]);
+    for (i, tag) in ["-W2", "-W1"].into_iter().enumerate() {
+        let id = prj.new_id();
+        let x = 20.0 + 20.0 * i as f32;
+        prj.pages[0].wires.push(Wire { id, a: p(x, 100.0), b: p(x, 120.0), cable: tag.into(), core: "BK".into(), ..Default::default() });
+        prj.field.route_mut(tag).via = vec![10 + i as u64];
+    }
+    let plan = plan(&prj, &drawn(&prj), &Options::default());
+    apply(&mut prj, &plan);
+    assert_eq!(prj.pages[0].wires.iter().map(|w| (w.cable.as_str(), w.core.as_str())).collect::<Vec<_>>(), [("-W1", "BK"), ("-W2", "BK")]);
+    assert_eq!([prj.field.route_mut("-W1").via[0], prj.field.route_mut("-W2").via[0]], [10, 11]);
+    let [first, second] = [prj.cables[0].id, prj.cables[1].id];
+    assert_eq!([prj.pages[0].cable_defs[0].cable_ref.id(), prj.pages[0].cable_defs[1].cable_ref.id()], [Some(first), Some(second)], "bound to their rows");
+}
+
+/// Every cable once more through the whole project took 15 s here.
+#[test]
+fn a_large_project_is_numbered_in_one_pass() {
+    let mut prj = openecraft_core::sample::bench_project(500, 1);
+    let plan = plan(&prj, &drawn(&prj), &Options { start: 7, ..Default::default() });
+    assert!(plan.renamed.len() > 100);
+    let started = std::time::Instant::now();
+    apply(&mut prj, &plan);
+    assert!(started.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(3)), "{:?}", started.elapsed());
+}
+
+#[test]
 fn manual_cables_come_first_and_tags_in_use_and_released_cables_stay() {
     let mut prj = project(&["-W5", "-W6", "-W7"]);
     prj.cables[0].generated = true;
