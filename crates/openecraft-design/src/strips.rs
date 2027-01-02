@@ -27,7 +27,7 @@ pub struct Terminal {
     pub key: String,
 }
 
-fn is_terminal(prj: &Project, s: &SymbolInst) -> bool {
+pub(crate) fn is_terminal(prj: &Project, s: &SymbolInst) -> bool {
     prj.symbol(&s.sym).map(|d| s.func(&d)) == Some(Func::Terminal)
 }
 
@@ -1076,7 +1076,26 @@ pub const TERMINAL_TYPES: [&str; 11] = [
 /// What kind of terminal `s` is (one of [`TERMINAL_TYPES`]): as entered, else as its symbol shows, else as its part says,
 /// else a feed-through terminal.
 pub fn terminal_type(prj: &Project, s: &SymbolInst) -> &'static str {
-    let known = |t: &str| TERMINAL_TYPES.into_iter().find(|k| k.eq_ignore_ascii_case(t.trim()));
+    terminal_type_in(prj, s, || strip_terminal_type(prj, &s.tag))
+}
+
+fn known_type(t: &str) -> Option<&'static str> {
+    TERMINAL_TYPES.into_iter().find(|k| k.eq_ignore_ascii_case(t.trim()))
+}
+
+/// The type the part `part` of a terminal names. A strip with nothing but a PE part gives that one to every terminal.
+fn type_of_part(part: &Part) -> Option<&'static str> {
+    part.data_value("Terminal type").and_then(|t| known_type(&t)).filter(|t| *t != "PE")
+}
+
+/// The type the part of the strip `strip` gives its terminals, for [`terminal_type_in`].
+pub fn strip_terminal_type(prj: &Project, strip: &str) -> Option<&'static str> {
+    terminal_part(prj, strip, false).and_then(|p| type_of_part(&p))
+}
+
+/// [`terminal_type`] with the type of its strip ([`strip_terminal_type`]) given, so that the terminals of a strip look its
+/// part up once.
+pub fn terminal_type_in(prj: &Project, s: &SymbolInst, of_strip: impl FnOnce() -> Option<&'static str>) -> &'static str {
     let by_symbol = || match prj.origin_symbol(&s.sym) {
         PE_SYMBOL => Some("PE"),
         "term_n" => Some("N"),
@@ -1084,12 +1103,11 @@ pub fn terminal_type(prj: &Project, s: &SymbolInst) -> &'static str {
         "term_fuse" => Some("Fuse"),
         _ => None,
     };
-    let by_part = || {
-        let part = own_part(prj, prj.function_of(s)).or_else(|| terminal_part(prj, &s.tag, false))?;
-        // A strip with nothing but a PE part gives that one to every terminal.
-        part.data_value("Terminal type").and_then(|t| known(&t)).filter(|t| *t != "PE")
+    let by_part = || match areas::part_of(prj, s) {
+        Some(number) => part_by_number(prj, &number).and_then(|p| type_of_part(&p)),
+        None => own_part(prj, prj.function_of(s)).map_or_else(of_strip, |p| type_of_part(&p)),
     };
-    prj.function_of(s).own(prj, "terminal.type").and_then(|t| known(&t)).or_else(by_symbol).or_else(by_part).unwrap_or(TERMINAL_TYPES[0])
+    prj.function_of(s).own(prj, "terminal.type").and_then(|t| known_type(&t)).or_else(by_symbol).or_else(by_part).unwrap_or(TERMINAL_TYPES[0])
 }
 
 /// The potential types (attribute `potential_type`) of the connection points of terminal `s` that are connected inside

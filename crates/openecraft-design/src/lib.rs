@@ -7,7 +7,9 @@ use openecraft_model::{changes, devdesc, document, draw, engine, frame, function
 pub mod adoption;
 pub mod beyond;
 pub mod bill;
+pub mod cable_numbering;
 pub mod cabledef;
+pub mod cablegen;
 pub mod climate;
 pub mod conductors;
 pub mod conndef;
@@ -57,6 +59,7 @@ pub mod shortcircuit;
 pub mod shortest;
 pub mod shield_point;
 pub mod sizing;
+pub mod shield_symbol;
 pub mod strips;
 pub mod terminal_join;
 pub mod structure_boxes;

@@ -145,7 +145,7 @@ fn macro_node(ui: &mut egui::Ui, lib: &MacroLibrary, selected: Option<&str>, nod
 /// A macro of the macro list; a click selects it.
 fn macro_row(ui: &mut egui::Ui, lib: &MacroLibrary, selected: Option<&str>, name: &str, pick: &mut Option<String>) {
     let Some(m) = lib.get(name) else { return };
-    let icon = if m.kind == MacroKind::Page { "🗋" } else { "☐" };
+    let icon = if m.is_page() { "🗋" } else { "☐" };
     let sel = selected == Some(name);
     if ui.selectable_label(sel, format!("{icon} {}", m.name)).on_hover_text(&m.description).opens("macros", name, sel).clicked() {
         *pick = Some(m.name.clone());
@@ -153,7 +153,7 @@ fn macro_row(ui: &mut egui::Ui, lib: &MacroLibrary, selected: Option<&str>, name
 }
 
 /// The rows of a grid for the description, the version and the source of a macro.
-fn data_fields(ui: &mut egui::Ui, data: &mut macros::MacroData, description: &mut String) {
+pub fn data_fields(ui: &mut egui::Ui, data: &mut macros::MacroData, description: &mut String) {
     ui.label(tr("Description"));
     ui.text_edit_multiline(description);
     ui.end_row();
@@ -283,7 +283,7 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                 if ui.add_enabled_ui(can_save_selection, |ui| icons::text_button(ui, Icon::Save, tr("Save selection as macro…"))).inner.clicked() {
                     out.save = Some(false);
                 }
-                if ui.button(tr("Save page as macro…")).clicked() {
+                if ui.button(tr("Save page as macro…")).on_hover_text(tr("Several pages marked in the page list become one macro")).clicked() {
                     out.save = Some(true);
                 }
                 ui.menu_button(tr("Library"), |ui| {
@@ -477,7 +477,7 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                         number = super::symbol_inputs_ui::typed(ui, id, &m.number, ui.spacing().text_edit_width, &derived).map(|n| (m.name.clone(), n));
                         ui.end_row();
                         data_fields(ui, &mut m.data, &mut m.description);
-                        if m.kind == MacroKind::Page {
+                        if m.is_page() {
                             ui.label(tr("Page description"));
                             ui.text_edit_singleline(&mut m.page_description);
                             ui.end_row();
@@ -621,7 +621,11 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                 ui.add_space(6.0);
                 let menu = row_menu::actions(ui, "macros");
                 ui.horizontal_wrapped(|ui| {
-                    let label = if m.kind == MacroKind::Page { tr("➕ Insert as new page") } else { tr("➕ Insert (click into the page)") };
+                    let label = match m.kind {
+                        MacroKind::Window => tr("➕ Insert (click into the page)"),
+                        MacroKind::Page => tr("➕ Insert as new page"),
+                        MacroKind::Pages => tr("➕ Insert as new pages"),
+                    };
                     if ui.button(label).offered(label).clicked() {
                         out.action = Some(MacroAction::Insert(i));
                     }
