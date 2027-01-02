@@ -183,7 +183,9 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// A safety subsystem can be without a category and state an identical second channel ([`safety::Subsystem`]), both
 /// left out where they say nothing: 0.1.8 would read a missing category as category 3. The installation conditions
 /// can name the sizing tables and what those of the NFPA ask for ([`electrical::Conditions::nfpa`]), left out when not
-/// set, which 0.1.8 would drop on a save. 2026.12.22 names the device or cable of a
+/// set, which 0.1.8 would drop on a save, as it would the wire type, the part and the length of a definition
+/// point ([`ConnDef`]) and the wire type and the part of a potential, a connection class and the project default
+/// ([`potentials::WireDefaults`]). 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
 /// and cable definitions, the layout, harnesses, side tables). The builds before would read the ids
 /// as no tag, so they refuse the file; every project is written in it. They would also drop the
@@ -4727,6 +4729,15 @@ pub struct ConnDef {
     /// Connection class the wires of the connection take.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub class: String,
+    /// Wire type (conductor construction) the wires of the connection take, e.g. `H07V-K`.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub wire_type: String,
+    /// Part number of the wire.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub part: String,
+    /// Length of the connection set by hand in metres (0: not set).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub length: f32,
     /// Cable and core of the wire it sits on.
     #[serde(skip_serializing_if = "String::is_empty", serialize_with = "device_ref::pair::first", deserialize_with = "device_ref::pair::read_first")]
     pub cable: String,
