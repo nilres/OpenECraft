@@ -4,7 +4,7 @@ use super::diagrams::{terminal_extras, ByPin, Phases, Wired};
 use super::kept::State;
 use super::{address_at, addresses_by_net, Addresses, Table};
 use openecraft_core::frame;
-use openecraft_core::model::{natural_cmp, Project, StripReport};
+use openecraft_core::model::{natural_cmp, Project, StripReport, SymbolInst};
 use openecraft_core::netlist::{pin_designation, Connection, Netlist, PinRef};
 use openecraft_core::report_queries::Reader;
 use openecraft_core::strips::{self, ElementKind};
@@ -70,6 +70,10 @@ impl Diagram {
             return true;
         }
         let State { prj, netlist, open, connections, .. } = &self.state;
+        // A piece of a terminal brings the nets of another place, which the rows know nothing of.
+        if prj.pages.iter().any(|p| p.symbols.iter().any(SymbolInst::is_piece)) {
+            return false;
+        }
         let (nets, mut fed) = (changed.nets(open), self.phases.follow(prj, netlist, &changed));
         // The points of a card are found by its tag.
         let addresses = addresses_by_net(prj, netlist);
@@ -118,6 +122,42 @@ fn table(strips: &[StripRows]) -> Table {
     t
 }
 
+/// A connection point of a terminal, wherever it is drawn.
+struct Clamp {
+    bottom: bool,
+    /// The point of the drawing that shows it first, and its designation.
+    pin: usize,
+    name: String,
+    ends: Vec<PinRef>,
+}
+
+/// The connection points of the terminal drawn at `terminal` with those of its `pieces` (roadmap F08.9). The point of a
+/// piece is that of the same designation, one without a designation that of the terminal at its place, as the netlist
+/// joins them; what no drawing before shows is a further point.
+fn clamps(prj: &Project, terminal: (usize, usize), pieces: &[(usize, usize)]) -> Vec<Clamp> {
+    let mut out: Vec<Clamp> = Vec::new();
+    let mut last = 0;
+    for &(page, sym) in std::iter::once(&terminal).chain(pieces) {
+        let (s, own) = (&prj.pages[page].symbols[sym], (page, sym) == terminal);
+        for bottom in [false, true] {
+            for pin in prj.symbol(&s.sym).map_or_else(|| vec![usize::from(bottom)], |d| d.side_pins(bottom)) {
+                let (end, name) = (PinRef { page, sym, pin }, s.pins.get(pin).cloned().unwrap_or_default());
+                let known = match name.is_empty() {
+                    _ if own => None,
+                    true => out.iter_mut().find(|c| (c.ends[0].page, c.ends[0].sym) == terminal && c.pin == pin.min(last)),
+                    false => out.iter_mut().find(|c| c.name == name),
+                };
+                match known {
+                    Some(c) => c.ends.push(end),
+                    None => out.push(Clamp { bottom, pin, name, ends: vec![end] }),
+                }
+                last = last.max(if own { pin } else { 0 });
+            }
+        }
+    }
+    out
+}
+
 /// The terminal diagram by connection point: a row for each pair of an external and an internal connection point, so
 /// that a terminal with more than two has several. A point is named by its designation, else by its place in the
 /// symbol; one without a connection has no target. Jumpers are no targets: the first row of a terminal has their number.
@@ -144,6 +184,7 @@ pub(super) fn terminal_points(prj: &Project, nl: &Netlist, open: &Netlist, conns
     let _kept = strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     let mut targets = strips::NetTargets::new(prj, open);
     let addresses = addresses_by_net(prj, nl);
+    let pieces = prj.pieces();
     let mut at: HashMap<PinRef, Vec<(PinRef, &Connection)>> = HashMap::new();
     for c in conns.iter().filter(|c| c.joint.is_empty()) {
         at.entry(c.a).or_default().push((c.b, c));
@@ -164,14 +205,16 @@ pub(super) fn terminal_points(prj: &Project, nl: &Netlist, open: &Netlist, conns
             let s = &prj.pages[term.page].symbols[term.sym];
             row[1].clone_from(&term.key);
             row[11] = address_at(&addresses, nl, term.id);
+            let clamps = clamps(prj, (term.page, term.sym), pieces.get(&s.id).map_or(&[], Vec::as_slice));
+            let drawn = |end: &PinRef| clamps.iter().any(|c| c.ends.iter().any(|e| (e.page, e.sym) == (end.page, end.sym)));
             // Designation, targets and cables with their cores of a connection point.
-            let point = |pin: usize| -> [String; 3] {
-                let ends = at.get(&PinRef { page: term.page, sym: term.sym, pin }).into_iter().flatten().filter(|(other, _)| (other.page, other.sym) != (term.page, term.sym));
+            let point = |clamp: &Clamp| -> [String; 3] {
+                let ends = clamp.ends.iter().flat_map(|end| at.get(end).into_iter().flatten()).filter(|(other, _)| !drawn(other));
                 let (targets, cables): (Vec<String>, Vec<String>) = ends.map(|(other, c)| (pin_designation(prj, *other), format!("{} {}", c.cable, c.core).trim().to_string())).unzip();
-                let name = s.pins.get(pin).filter(|d| !d.is_empty()).cloned().unwrap_or_else(|| (pin + 1).to_string());
+                let name = if clamp.name.is_empty() { (clamp.pin + 1).to_string() } else { clamp.name.clone() };
                 [name, targets.join(", "), cables.into_iter().filter(|c| !c.is_empty()).collect::<Vec<_>>().join(", ")]
             };
-            let side = |bottom: bool| -> Vec<[String; 3]> { prj.symbol(&s.sym).map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom)).into_iter().map(point).collect() };
+            let side = |bottom: bool| -> Vec<[String; 3]> { clamps.iter().filter(|c| c.bottom == bottom).map(point).collect() };
             let (external, internal) = (side(below), side(!below));
             for i in 0..external.len().max(internal.len()).max(1) {
                 let mut row = row.clone();

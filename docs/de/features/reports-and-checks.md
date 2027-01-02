@@ -49,7 +49,8 @@ sie nach jeder Spalte, z. B. einem Aspekt (`report --kind structure_overview`,
 einem externen und einem internen Anschluss einer Klemme, eine Klemme mit vier Anschlüssen also zwei. Jede Zeile nennt beide
 Anschlüsse, was dort angeschlossen ist, und das Kabel mit der Ader. Ein Anschluss ohne Bezeichnung heißt nach seiner Nummer,
 einer ohne Verbindung hat kein Ziel. Eine Brücke ist kein Ziel: Ihre Nummer steht in der ersten Zeile der Klemme. Eine
-Leiste, die aus dem Klemmenplan herausgelassen ist, fehlt auch hier.
+verteilt gezeichnete Klemme hat die Anschlüsse aller ihrer Teile. Eine Leiste, die aus dem Klemmenplan herausgelassen ist,
+fehlt auch hier.
 
 **Verbindungsverfolgung**: *Verbindungsverfolgung* (`connection_tracking`) listet die Verbindungen in der Reihenfolge,
 in der man sie von Betriebsmittel zu Betriebsmittel verfolgt, durch Klemmen, gekoppelte Stecker, Pole und Kontakte

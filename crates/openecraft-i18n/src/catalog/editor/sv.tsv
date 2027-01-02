@@ -339,6 +339,7 @@ Assign selection	Tilldela markering
 Assign to cable	Tilldela kabel
 Assign to existing device	Tilldela befintlig apparat
 Assign to harness	Tilldela kabelstam
+Assign to the area	Tilldela området
 Assign wires: select them in the schematic › Assign to cable.	Tilldela ledningar: välj dem i schemat › Tilldela kabel.
 Assigned objects and pages go into this section of the option; empty: those in a section stay there	Tilldelade objekt och sidor hamnar i detta avsnitt av alternativet; tomt: de som redan är i ett avsnitt stannar där
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynkronmotorer på nätet ökar den högsta kortslutningsströmmen (IEC 60909-0)
@@ -531,6 +532,7 @@ Choose	Välj
 Choose a cabinet first: mounting planes divide its inside.	Välj först ett skåp: monteringsplan delar dess inre.
 Choose a fill first: a shape without a fill needs its outline	Välj först en fyllning: en form utan fyllning behöver sin kontur
 Choose a model of the service	Välj en modell från tjänsten
+Choose a part…	Välj en artikel…
 Choose a revision, a checkpoint or a project file to compare the project with.	Välj en revision, en kontrollpunkt eller en projektfil att jämföra projektet med.
 Choose a room first: floor-standing parts go on its floor.	Välj först ett rum: golvstående artiklar ställs på dess golv.
 Choose another project	Välj ett annat projekt
@@ -886,6 +888,7 @@ Description {}	Beskrivning {}
 Descriptions	Beskrivningar
 Deselect	Avmarkera
 Designation side	Beteckningens sida
+Designations of the parts	Artiklarnas beteckningar
 Designations separated by blanks; empty: those of the symbol	Beteckningar åtskilda med blanksteg; tomt: symbolens beteckningar
 Designations with letters	Beteckningar med bokstäver
 Destination: each end shows the connection point at the other end	Destination: varje ände visar anslutningspunkten i den andra änden
@@ -1227,6 +1230,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	Första i listan
 First row	Första raden
 First rung	Första stegpinnen
+First terminal on the top level	Första plinten på den översta våningen
 First value	Första värde
 Fit all plastic covers	Montera alla plastkåpor
 Fit in	Passa in emellan
@@ -1579,6 +1583,8 @@ Its pages replace the pages taken out	Dess sidor ersätter de utlyfta sidorna
 Its wires take their values from the potential or the project default again	Dess ledningar får åter sina värden från potentialen eller projektets standard
 Join collinear wires	Slå ihop kolinjära ledningar
 Join identifiers that get the same text	Slå ihop beteckningar som får samma text
+Join the marked rows in groups of {}	Förena de markerade raderna i grupper om {}
+Join the marked rows into one terminal	Förena de markerade raderna till en plint
 Join the segments here	Foga ihop segmenten här
 Joins	Förbinder
 Joins the identifier that exists	Slås ihop med den befintliga beteckningen
@@ -1790,6 +1796,8 @@ Mark as not wirable; describe the problem in the note	Markera som ej inkopplings
 Mark as open	Markera som öppen
 Mark as wired	Markera som inkopplad
 Mark the row; with Shift all rows from the one marked last	Markera raden; med Skift alla rader från den senast markerade
+Marked rows to the end	Markerade rader till slutet
+Marked rows to the start	Markerade rader till början
 Marked rows: {}	Markerade rader: {}
 Marker material	Märkmaterial
 Marking…	Märkning…
@@ -1891,7 +1899,6 @@ Moves to the top level as page {}	Flyttas till översta nivån som sida {}
 Moves to {}	Flyttas till {}
 Moves to {} as page {}	Flyttas till {} som sida {}
 Moving	Flytta
-Multi-line	Flerpolig
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Kraftsymboler och ledare i flerlinjeutförande för enlinjesymbolerna på den aktuella sidan, på en ny sida
 Multiple copy	Multipelkopiera
 Multiple copy…	Multipelkopiera…
@@ -2195,6 +2202,7 @@ Only parts whose function template provides the device's main function	Endast ar
 Only plain holes: a thread keeps its tap drill, a cutout its size	Endast släta hål: en gänga behåller sitt förborrade hål, ett urtag sin storlek
 Only rows that pass all filters are shown	Endast rader som klarar alla filter visas
 Only tags with a question mark (pasted to number later)	Endast beteckningar med frågetecken (inklistrade för senare numrering)
+Only terminal parts whose function templates fit the terminals of the area	Endast plintartiklar vars funktionsmallar passar plintarna i området
 Only the devices of a structure	Endast apparaterna i en struktur
 Only the differing aspects of another page	Endast de avvikande aspekterna för en annan sida
 Only the largest body	Endast den största kroppen
@@ -2988,6 +2996,7 @@ Select a file to import it	Välj en fil för att importera den
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Välj en funktionsdefinition. Projektdefinitioner (fetstil) kan ändras och sparas i egenskapsbibliotek.
 Select a macro.	Välj ett makro.
 Select a part. Double click adds it to the device.	Välj en artikel. Dubbelklick lägger till den i apparaten.
+Select a part. Double click assigns it to the area.	Markera en artikel. Dubbelklick tilldelar den till området.
 Select a part. Double click puts it in place of {}.	Välj en artikel. Dubbelklick sätter den i stället för {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Välj ett placeringsschema. Ett schema placerar egenskaper bredvid symboler; symboler som använder det uppdateras när det ändras.
 Select a project in the list	Välj ett projekt i listan
@@ -3154,7 +3163,6 @@ Simulation control	Simuleringsstyrning
 Simulation speed	Simuleringshastighet
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Simulering: klicka på en tryckknapp eller en brytare för att manövrera den; med Shift förblir en tryckknapp intryckt
 Single step	Enkelsteg
-Single-line	Enlinje
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Enlinjesymboler för de kraftapparater i kretsschemat som ännu saknar sådana, på en ny översiktssida
 Site plan, building {}	Situationsplan, byggnad {}
 Size {} × {} mm	Storlek {} × {} mm
@@ -3178,7 +3186,6 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Vissa ledningar saknar längd: placera deras apparater i skåplayouten eller ange fältlängden.
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Någon på en plats som tittar åt ett håll: armaturernas bländning värderas där, och inte längre vid antagna sittplatser
 Sort	Sortering
-Sort by designation	Sortera efter beteckning
 Sort by number	Sortera efter nummer
 Sort by the new designations	Sortera efter de nya beteckningarna
 Sort order	Sorteringsordning
@@ -3200,6 +3207,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Varvtal: {} %
 Spline	Spline
 Split down	Dela nedåt
+Split into single terminals	Dela upp i enkla plintar
 Split project	Delat projekt
 Split right	Dela åt höger
 Split the segment here	Dela segmentet här
@@ -3328,6 +3336,7 @@ Take over	Ta över
 Take over again	Ta över igen
 Take over cut lengths	Överför kaplängder
 Take over selected ({})	Överför markerade ({})
+Take over the connection point designations	Ta över anslutningspunktsbeteckningarna
 Take over {} changes	Överför {} ändringar
 Take page out of its option	Ta ut sidan ur dess alternativ
 Take pre-planning from the selected segment	Ta förplanering från det valda segmentet
@@ -3663,6 +3672,8 @@ The tables the plugins show of the open project, up to date after every change	T
 The target languages changed meanwhile	Målspråken har ändrats under tiden
 The target's state is never overwritten: synchronize the item first	Målets tillstånd skrivs aldrig över: synkronisera objektet först
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Plintartiklarna anger inga ändstopp eller gavelplattor (tekniska data End bracket, End plate).
+The terminal parts that fit the terminals of the area	Plintartiklarna som passar plintarna i området
+The terminals of the area get the connection point designations of the function templates they fill	Plintarna i området får anslutningspunktsbeteckningarna från de funktionsmallar de fyller
 The text has an error: correct it on the Text tab to edit its elements.	Texten har ett fel: rätta det på fliken Text för att redigera dess element.
 The time on the clocks of the place: drag it through the day	Tiden enligt platsens klockor: dra den genom dagen
 The timing diagram follows this value now	Tidsdiagrammet följer nu det här värdet
@@ -3717,6 +3728,7 @@ This representation has no drawing to place	Den här representationen har ingen 
 This value is no longer followed	Det här värdet följs inte längre
 This value is set by hand	Det här värdet är manuellt satt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Det här fönstret visar paneler från flera projekt: släpp projektet på huvudfönstret eller på ett projekts fönster
+Those the function templates of the parts name; a row without one stays as it is	De som artiklarnas funktionsmallar anger; en rad utan någon förblir som den är
 Three fingers	Tre fingrar
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Här måste tre ledare mötas: en i dess riktning och två tvärs över. Till dess kedjas förbindelsen i schemats ordning.
 Three-phase short-circuit current at the supply point	Trefasig kortslutningsström vid matningspunkten

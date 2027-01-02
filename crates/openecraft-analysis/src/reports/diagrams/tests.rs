@@ -77,6 +77,30 @@ fn a_terminal_with_several_points_has_a_row_for_each_pair() {
     assert!(points(&k.prj).is_empty());
 }
 
+/// Roadmap F08.9: what is connected at a piece stands at the point of the terminal it is, a further point has its own row.
+#[test]
+fn the_points_of_a_terminal_include_those_of_its_pieces() {
+    use openecraft_core::geom::p;
+    let mut k = openecraft_core::testkit::Kit::new();
+    let x = k.sym("term", 80.0, 80.0, "-X1", "1");
+    let piece = openecraft_core::placement_ops::place(&mut k.prj, x, 0, "term", p(160.0, 80.0), 0, false).unwrap().id;
+    for (i, at) in [x, piece].into_iter().enumerate() {
+        let lamp = k.sym("lamp", 80.0 + 80.0 * i as f32, 140.0, &format!("-H{}", i + 1), "");
+        k.wire_at((at, 1), (lamp, 0));
+    }
+    let mut points = |names: [[&str; 2]; 2]| -> Vec<[String; 5]> {
+        for (id, names) in [x, piece].into_iter().zip(names) {
+            k.prj.pages[0].symbols.iter_mut().find(|s| s.id == id).unwrap().pins = names.map(String::from).to_vec();
+        }
+        let t = crate::checked_analysis(&k.prj).report(&k.prj, ReportKind::TerminalPoints).unwrap();
+        t.rows.iter().map(|r| [1, 4, 6, 7, 9].map(|i| r[i].clone())).collect()
+    };
+    let text = |r: [&str; 5]| r.map(String::from);
+    assert_eq!(points([["", ""], ["", ""]]), [text(["1", "", "1", "2", "-H1:X1, -H2:X1"])]);
+    assert_eq!(points([["a", "b"], ["a", "b"]]), [text(["1", "", "a", "b", "-H1:X1, -H2:X1"])]);
+    assert_eq!(points([["a", "b"], ["c", "d"]]), [text(["1", "", "a", "b", "-H1:X1"]), text(["1", "", "c", "d", "-H2:X1"])]);
+}
+
 /// Cables stand at their point; a jumper is a number and no target.
 #[test]
 fn the_points_of_the_demo_name_the_cables_and_no_jumpers() {

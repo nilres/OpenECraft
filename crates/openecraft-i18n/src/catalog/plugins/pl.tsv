@@ -86,6 +86,7 @@ Also renumber terminal strips, plugs and PLC cards	Przenumeruj również listwy 
 Also renumber wires with a fixed number	Przenumeruj także przewody ze stałym numerem
 Also send every item the master library does not have	Wyślij także każdy element, którego nie ma biblioteka główna
 Also the items of layers that are not printed	Także elementy warstw, które nie są drukowane
+Also the terminal parts that do not fit, with the reason	Także artykuły zacisków, które nie pasują, z podaniem powodu
 Also what inactive project options switch off; these hits name their option	Także to, co wyłączają nieaktywne opcje projektu; te trafienia podają swoją opcję
 Altitude of the site in m	Wysokość miejsca instalacji w m n.p.m.
 Ambient temperature of the conductors in °C	Temperatura otoczenia przewodów w °C
@@ -388,7 +389,7 @@ Draw wires in their colour	Rysuj przewody w ich kolorze
 Draw wires to the connection points facing its free arms	Narysować przewody do punktów przyłączenia naprzeciw jego wolnych ramion
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Skala rysunku: rzeczywista długość na milimetr strony, np. 50 dla 1 : 50 (rozmiary kształtów, nowe wymiary)
 Draws a circuit from a description on a new page	Rysuje obwód według opisu na nowej stronie
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Rysuje funkcję urządzenia jeszcze raz, np. jednokreskowo lub na stronie przeglądu: nowy symbol pokazuje jej dane. Funkcja narysowana tylko jednokreskowo otrzymuje w ten sposób swój symbol wielokreskowy. Typ reprezentacji wynika ze strony i symbolu. Z enclosure zamiast page i symbol umieszcza urządzenie funkcji głównej w zabudowie szafy
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Rysuje funkcję urządzenia jeszcze raz, np. jednokreskowo lub na stronie przeglądu: nowy symbol pokazuje jej dane. Funkcja narysowana tylko jednokreskowo otrzymuje w ten sposób swój symbol wielokreskowy. Zacisk narysowany jeszcze raz na stronie schematu jest jego częścią: tam okablowaną, połączoną z zaciskiem i stanowiącą z nim jeden zacisk na listwie. Typ reprezentacji wynika ze strony i symbolu. Z enclosure zamiast page i symbol umieszcza urządzenie funkcji głównej w zabudowie szafy
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Rysuje stronę jako SVG tak, jak pokazuje ją podgląd; opcje: czarno-biało, wyśrodkowaną na elementach, z elementami warstw, które nie są drukowane, bez odsyłaczy (każda domyślnie wyłączona)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Rysuje obszar o obrysie dowolnego kształtu: urządzenia, których funkcja główna w nim leży, przejmują jego oznaczenia struktury zamiast oznaczeń strony
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Rysuje przewód między dwoma punktami połączeń, np. -K1:A1 do -S1:14 (#id:pin dla niejednoznacznych, nazwa dla potencjałów, 1, 2… dla punktów bez oznaczenia)
@@ -468,7 +469,6 @@ Flat pattern of a copper bar (DXF)	Rozwinięcie szyny miedzianej (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Rozwinięcia wszystkich szyn miedzianych (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Dachy płaskie i pola naziemne: kierunek, w którym zwrócone są moduły, w stopniach, przeciwnie do ruchu wskazówek zegara patrząc z góry (0: w stronę +z)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Dla symbolu: klucz dostarczonego symbolu, zamiast którego jest rysowany, np. coil; oba muszą mieć te same punkty przyłączeniowe
-Forgets the manual order of the pins of a plug: they follow their designations	Zapomina ręczną kolejność pinów wtyku: są ułożone według oznaczeń
 Forgets the whole record instead: every wire is new again	Zamiast tego zapomina cały zapis: każdy przewód jest znowu nowy
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formularz: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schematy zacisków i kabli jako rysunki), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Format nazwy urządzenia, wyrażenie języka formatów: letter, n (licznik, sam lub jako pad(n, width)), page, column i row połączone znakiem &; domyślnie format oznaczeń projektu (device_tags), w przeciwnym razie letter & n
@@ -515,6 +515,7 @@ Give a device tag or a part number	Podaj oznaczenie urządzenia lub numer częś
 Give a macro box, the name of a macro or all	Podaj ramkę makra, nazwę makra lub wszystkie
 Give a macro or the name of one the project has	Podaj makro lub nazwę makra projektu
 Give either a page or a building and a level	Podaj stronę albo budynek i poziom
+Give either before or steps	Podaj before albo steps
 Give either view or definition	Podaj albo view, albo definition
 Give items to add or to release	Podaj elementy do dodania lub zwolnienia
 Give only one of {}	Podaj tylko jedno z {}
@@ -525,6 +526,7 @@ Give the length	Podaj długość
 Give the month and the day together	Podaj miesiąc i dzień razem
 Give the name and the text of the file, or remove	Podaj nazwę i tekst pliku lub remove
 Give the segments or the scheme of a plugin, not both	Podaj segmenty albo schemat wtyczki, nie oba
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	Nadaje zaciskom obszaru oznaczenia punktów połączeń z szablonów funkcji, które zajmują; replaced podaje poprzednie (domyślnie false)
 Give the text of a weather file (epw), synthetic or remove	Podaj tekst pliku pogodowego (epw), synthetic lub remove
 Give the window (id) or the room	Podaj okno (id) lub pomieszczenie
 Give values or a value set	Podaj wartości lub zestaw wartości
@@ -596,6 +598,7 @@ Id of the cable, for cables that share the tag (old files)	Id kabla dla kabli o 
 Id of the door or window (as listed by list_rooms)	Id drzwi lub okna (jak w list_rooms)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	ID elementu, na którym jest montowany, 0 dla płaszczyzny; domyślnie szyna, a dla punktu chwytu tylnej strony to, na czym już jest
 Id of the main terminal (see get_strip)	Id zacisku głównego (zob. get_strip)
+Id of the one to put them before, together; without it and without steps: at the end	Id elementu, przed którym umieścić je razem; bez niego i bez steps: na końcu
 Id of the panel item (from mounting_list)	Identyfikator elementu zabudowy (z mounting_list)
 Id of the path or reservation	Identyfikator ścieżki lub rezerwacji
 Id of the region	Id obszaru
@@ -608,11 +611,15 @@ Identifier, e.g. A1 or CAB1	Identyfikator, np. A1 lub CAB1
 Ids of interruption points	Identyfikatory punktów przerwania
 Ids of page items	Identyfikatory elementów stron
 Ids of symbols and connection symbols (default: all symbols of the page)	Id symboli i symboli połączeń (domyślnie: wszystkie symbole strony)
+Ids of terminals of the blocks to split (see get_strip)	Id zacisków z bloków do rozdzielenia (zob. get_strip)
 Ids of the connection definition points	Identyfikatory punktów definicji połączenia
 Ids of the kept content (default: all of it)	Identyfikatory zachowanej zawartości (domyślnie: cała)
 Ids of the pages to move, instead of or beside their names	Identyfikatory stron do przeniesienia, zamiast nazw lub obok nich
+Ids of the symbols of the pins to move (see get_plug)	Id symboli pinów do przesunięcia (zob. get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id symboli pinów do ponumerowania (zob. get_plug); bez nich wszystkie
 Ids of the terminals (see get_strip)	Identyfikatory zacisków (zob. get_strip)
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id zacisków do połączenia (zob. get_strip); blok łączy się ze wszystkimi swoimi piętrami
+Ids of the terminals to move (see get_strip)	Id zacisków do przesunięcia (zob. get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id zacisków do ponumerowania (zob. get_strip); bez nich wszystkie
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Natężenie oświetlenia na płaszczyźnie roboczej, które pole ma osiągnąć, w lx; bez: to, czego wymaga pomieszczenie
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Natężenie oświetlenia na zewnątrz, które osiąga połowa godzin dziennych w roku, w lx; 0: nieznane
@@ -629,6 +636,7 @@ Installation plan: the aspects of the device tags shown, comma separated (assign
 Installation site (++) the region gives; empty = inherited	Miejsce instalacji (++) nadawane przez obszar; puste = dziedziczone
 Installation site aspect (++) of the page; the devices on the page move along	Aspekt miejsca instalacji (++) strony; urządzenia na stronie są przenoszone razem z nią
 Installation site filter (++)	Filtr miejsca instalacji (++)
+Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay	Zamiast before: każdy przesuwa się o tyle miejsc, ujemnie w stronę początku, dzięki czemu odstępy między nimi pozostają
 Integration profiles and status	Profile i stan integracji
 Interruption point {} is not vertical: its texts already run along the conductor	Punkt przerwania {} nie jest pionowy: jego teksty biegną już wzdłuż przewodu
 Interruption points refer to: all (default), star, pairs or chain	Punkty przerwania odsyłają do: all (domyślnie), star, pairs lub chain
@@ -662,6 +670,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	Jej kolor (indeks koloru AutoCAD, od 1 do 255)
 Its name	Jego nazwa
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Połącz z urządzeniem o nowym oznaczeniu, jeśli istnieje: funkcje, artykuły i dane przechodzą do niego (domyślnie wyłączone)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	Łączy zaciski listwy w zaciski wielopiętrowe, w kolejności listwy: wszystkie w jeden albo w grupy o podanej liczbie pięter (dziesięć zacisków po cztery daje dwa bloki i dwa pojedyncze); oznaczenia i mostki pozostają
 Jumper number	Numer mostka
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Zachowaj połączenia (domyślnie): dołączone przewody rozciągają się, przesuwane przewody pozostają na punktach połączenia i przewodach, na których się kończą; false je odłącza
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Zachowaj stopień ochrony: wymiennik ciepła lub chłodziarka zamiast wentylatorów z filtrem
@@ -725,6 +734,7 @@ Length inside an enclosure per end in metres	Długość wewnątrz obudowy na kon
 Length of a shield pigtail in mm	Długość pigtailu ekranu w mm
 Letter-code class (list_letter_codes), e.g. relay	Klasa kodu literowego (list_letter_codes), np. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Piętra bloku: designation (piętra o wspólnym oznaczeniu nadal mają wspólne; domyślnie), block (jeden numer dla bloku, więc 7, 8a, 9b z letters=keep stają się 1, 1a, 1b) lub each (numer dla każdego piętra)
+Levels of each block; without it all terminals form one	Piętra każdego bloku; bez podania wszystkie zaciski tworzą jeden
 Library id or customer rule set name to no longer verify against	Identyfikator biblioteki lub nazwa zestawu reguł klienta, względem którego nie ma być już przeprowadzana weryfikacja
 Library id or customer rule set name to verify against	Identyfikator biblioteki lub nazwa zestawu reguł klienta, względem którego ma być przeprowadzana weryfikacja
 Library the symbols are listed under (default: KiCad)	Biblioteka, pod którą wyświetlane są symbole (domyślnie: KiCad)
@@ -802,6 +812,7 @@ Lists the structure management: aspects of the pages, defined and used identifie
 Lists the subprojects taken out of the project, or the project it was taken from	Wyświetla listę podprojektów wydzielonych z projektu lub projekt, z którego został wydzielony
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Wyświetla listę symboli oferowanych do umieszczenia, z ich punktami połączeń względem punktu wstawienia; wycofany tylko wtedy, gdy zapytanie jest jego kluczem lub nazwą
 Lists the ten cabinets of the project most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure	Wyświetla listę dziesięciu szaf projektu najbardziej podobnych do danej, z wartością procentową z rozmiaru szafy oraz liczby, rozmiaru, położenia i części jej elementów: szablony dla take_over_enclosure
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Wyświetla artykuły zacisków z projektu i wbudowanego katalogu pasujące do obszaru od zacisku do następnego zacisku głównego: szablon funkcji dla każdego zacisku z wystarczającą liczbą punktów połączeń, PE dla zacisku PE; open to to, co pozostaje wolne. Dla set_area_part
 Lists the terminal strips with their number of terminals and length on the rail	Wyświetla listę listew zaciskowych z liczbą zacisków i długością na szynie
 Lists the terminations chosen for wire ends and the kinds there are	Wyświetla wybrane zakończenia końców przewodów i dostępne rodzaje
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Podaje teksty symboli, przewodów i linii definicji kabli strony tak, jak pokazuje je tryb tekstu, także puste: nazwę pola, jego tekst, obszar w mm i ustawienia
@@ -895,6 +906,8 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Przesuwa jeden koniec przewodu: odłącza się od tego, do czego był podłączony, i łączy z tym, co napotka; przewód pozostaje prostokątny
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Przesuwa lub obraca obserwatora pomieszczenia albo zmienia jego nazwę lub wysokość oczu
 Moves pages to another structure, e.g. another function or location, in one step	Przenosi strony do innej struktury, np. innej funkcji lub lokalizacji, w jednym kroku
+Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered	Przesuwa kilka pinów wtyku w jednym kroku: razem przed inny albo każdy o kilka miejsc; nic nie jest przenumerowywane
+Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered	Przesuwa kilka zacisków listwy w jednym kroku: razem przed inny albo każdy o kilka miejsc; bloki przesuwają się w całości i nic nie jest przenumerowywane
 Moves symbols, wires and texts; connected wire ends follow	Przesuwa symbole, przewody i teksty; podłączone końce przewodów podążają za nimi
 Moves the page before this page of its section (or of the section given)	Przenosi stronę przed tę stronę jej sekcji (lub podanej sekcji)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Przenosi sekcję przed tę sekcję jej sekcji nadrzędnej (lub podanej); sekcja zachowuje swój numer, chyba że jest tam już zajęty (przenumerowanie: renumber_pages sections)
@@ -1539,8 +1552,11 @@ Smallest web between holes	Najmniejszy mostek między otworami
 Sort by the new designations; without it everything keeps its place	Sortuj według nowych oznaczeń; bez tego wszystko zachowuje swoje miejsce
 Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Sortuje identyfikatory aspektu, poziom po poziomie, lub kody aspektu strony; potem można je znów przesuwać ręcznie, a nic nie jest przenumerowywane
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sortuje strony według ich oznaczenia w obrębie sekcji: według poziomów drzewa stron (bez nich według wszystkich aspektów), według kodów aspektu strony w kolejności ich definicji, następnie według numeru strony
+Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten	Sortuje jednorazowo piny wtyku według kryterium; bez niego według ich oznaczeń, a kolejność ustawiona ręcznie zostaje zapomniana
+Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Sortuje jednorazowo zaciski listwy według kryterium; piętra bloku pozostają razem
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Źródło połączenia: placement (koniec umieszczony jako pierwszy) lub tag_order (koniec, którego oznaczenie urządzenia jest pierwsze)
 Spare terminals at the end of the strip	Zaciski rezerwowe na końcu listwy
+Splits multi-level terminals of a strip into single terminals side by side	Rozdziela zaciski wielopiętrowe listwy na pojedyncze zaciski obok siebie
 Springback in percent of the angle	Sprężynowanie w procentach kąta
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Normy oddzielone przecinkami, wygrywa pierwsze trafienie, np. acme, nfpa; puste: tylko General; nazwy są zapisywane małymi literami i zawierają tylko litery, cyfry, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Zacznij od nowa na każdej stronie, której oznaczenie (struktura i rodzaj dokumentu) różni się od poprzedniej strony
@@ -1656,6 +1672,7 @@ The cycle time has to be between 1 and 10000 ms	Czas cyklu musi mieścić się w
 The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definicja jako JSON z nazwą (snake_case) i tytułem: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout lub {\"format\": \"…\"}), leaf (tytuł obiektu jako format), sorts (format, descending), columns (header, format, width) oraz inputs (name, label, of: przeszukiwane formaty)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definicja jako JSON z nazwą (snake_case) i tytułem: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load lub assembly), filter, each, sorts (format, descending) i columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (krok z list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definicja jako JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load lub assembly), filter, each, sorts (format, descending) i columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The designations the function templates of the parts name, for the terminals or pins that fill them; one without a name stays. Goes before the numbers	Oznaczenia podane przez szablony funkcji artykułów dla zacisków lub pinów, które je wypełniają; te bez nazwy pozostają bez zmian. Mają pierwszeństwo przed numerami
 The devices do not fit onto rail {}	Urządzenia nie mieszczą się na szynie {}
 The devices on the pages get the new structure too (default true)	Urządzenia na stronach też otrzymują nową strukturę (domyślnie true)
 The drawing as DXF text	Rysunek jako tekst DXF
@@ -1664,6 +1681,7 @@ The feedback (CSV with header or JSON)	Informacja zwrotna (CSV z nagłówkiem lu
 The fields of its dialog with their values	Pola jego okna dialogowego z wartościami
 The file the new revision was read from, to link instead (default: the linked file stays)	Plik, z którego wczytano nową wersję, do powiązania w jego miejsce (domyślnie: powiązany plik pozostaje)
 The first page number must not be negative	Pierwszy numer strony nie może być ujemny
+The first terminal of a block is on its top level instead of the bottom	Pierwszy zacisk bloku znajduje się na najwyższym piętrze zamiast na najniższym
 The format xlsx needs a path	Format xlsx wymaga ścieżki
 The group to show: its path from an earlier answer (default: the outermost groups)	Grupa do pokazania: jej path z wcześniejszej odpowiedzi (domyślnie: grupy najbardziej zewnętrzne)
 The items of General are the project's own: edit them where they are	Elementy General należą do projektu: edytuj je tam, gdzie są
@@ -1954,6 +1972,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (jeden numer dla wszystkich przewodów połączenia) lub wire (każdy przewód między dwoma punktami połączenia własny numer)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi lub other
 copper or aluminium	copper lub aluminium
+designation (default), page (page by page, left to right), cable (by the cables and their cores) or numeric (by the first number)	designation (domyślnie), page (strona po stronie, od lewej do prawej), cable (według kabli i ich żył) albo numeric (według pierwszej liczby)
+designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation (zapomina kolejność ustawioną ręcznie), page (strona po stronie, od lewej do prawej), cable (według kabli zewnętrznych i ich żył), jumper (zaciski mostka obok siebie) albo numeric (według pierwszej liczby)
 device (default), position, cross_section or number	device (domyślnie), position, cross_section lub number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection lub inspection_data
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (domyślnie): podana długość; free: długość wolnego miejsca, w którym leży; neighbour: długość najbliższej szyny, kanału lub systemu szyn zbiorczych o tym samym kierunku, z oboma końcami, jeśli leży obok

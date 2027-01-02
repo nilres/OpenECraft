@@ -44,7 +44,8 @@ column, e.g. one aspect (`report --kind structure_overview`, `cable_totals`,
 pair of an external and an internal connection point of a terminal, so a terminal with four connection points has two. Each
 row names both points, what is connected there and its cable with the core. A point without a designation is named by its
 number, one with nothing connected has no target. A jumper is no target: its number stands in the first row of the
-terminal. A strip left out of the terminal diagram is left out here too.
+terminal. A terminal drawn in pieces has the points of all its pieces. A strip left out of the terminal diagram is left out
+here too.
 
 **Connection tracking**: *Connection tracking* (`connection_tracking`) lists the connections in the order they are
 followed from device to device, through terminals, coupled plugs, poles and contacts (open or closed): path, step, both

@@ -128,6 +128,42 @@ fn a_strip_with_nothing_but_the_part_of_an_area_is_billed() {
     assert_eq!(bill(&prj), 1.0);
 }
 
+/// Roadmap F08.13: the templates of the parts name the terminals that fill them, each area by its own part.
+#[test]
+fn terminals_take_the_designations_of_the_templates_they_fill() {
+    use openecraft_core::member_numbers::{number_terminals, Numbering};
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
+    let (mut prj, ids) = demo();
+    let functions = ["U1", "", "W1"].map(|d| FunctionTemplate { designation: d.into(), ..FunctionTemplate::new(FnKind::Terminal, "1 2") });
+    prj.parts.push(Part { number: "ACME.MOTOR".into(), functions: functions.to_vec(), ..Default::default() });
+    set_part(&mut prj, "-X1", ids[0], "ACME.MOTOR").unwrap();
+    let labels = |prj: &Project| terminals(prj, "-X1").into_iter().map(|t| t.label).collect::<Vec<_>>();
+    let rule = Numbering { by_part: true, ..Default::default() };
+    number_terminals(&mut prj, &Default::default(), &[], "-X1", &[], &rule).unwrap();
+    // The one the second template does not name stays, and so does the one without a template.
+    assert_eq!(labels(&prj), ["U1", "2", "W1", "PE"]);
+    // A second area with the part would give them again: refused, nothing changes.
+    set_part(&mut prj, "-X1", ids[3], "ACME.MOTOR").unwrap();
+    assert!(number_terminals(&mut prj, &Default::default(), &[], "-X1", &[], &rule).is_err());
+    assert_eq!(labels(&prj), ["U1", "2", "W1", "PE"]);
+}
+
+/// The pins of a plug take the designations its housing names, whatever stood there.
+#[test]
+fn pins_take_the_designations_of_the_housing() {
+    use openecraft_core::member_numbers::{number_pins, Numbering};
+    use openecraft_core::model::{DeviceData, PartRef, SymbolInst};
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
+    let mut prj = Project { next_id: 100, ..Default::default() };
+    for (id, label) in [(1, "1"), (2, "2"), (3, "3")] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "plug_pair".into(), tag: "-X10".into(), label: label.into(), ..Default::default() });
+    }
+    prj.parts.push(Part { number: "ACME.PLUG".into(), functions: vec![FunctionTemplate::new(FnKind::PlugPin, "A"), FunctionTemplate::new(FnKind::PlugPin, "B")], ..Default::default() });
+    prj.devices.insert("-X10".into(), DeviceData { parts: vec![PartRef { number: "ACME.PLUG".into(), count: 1, ..Default::default() }], ..Default::default() });
+    number_pins(&mut prj, &Default::default(), &[], "-X10", &[], &Numbering { by_part: true, ..Default::default() }).unwrap();
+    assert_eq!(openecraft_core::plugs::pins(&prj, "-X10").into_iter().map(|p| p.label).collect::<std::collections::BTreeSet<_>>(), ["A", "B", "3"].map(String::from).into());
+}
+
 /// The part of an area is kept in the project and goes along with a copy of its main terminal.
 #[test]
 fn the_part_of_an_area_goes_with_a_copy() {
@@ -138,4 +174,90 @@ fn the_part_of_an_area_goes_with_a_copy() {
     let page = terminals(&prj, "-X1")[1].page;
     let clip = openecraft_core::ops::copy_with_data(&prj, page, &[ids[1]].into());
     assert!(clip.parts.iter().any(|p| p.number == "GEN.TB-DISC-4"));
+}
+
+/// A terminal part for the tests: one function template for each entry of `points`.
+fn terminal_part(number: &str, points: &[&str]) -> openecraft_core::parts::Part {
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
+    Part { number: number.into(), group: "Terminals".into(), functions: points.iter().map(|p| FunctionTemplate::new(FnKind::Terminal, p)).collect(), ..Default::default() }
+}
+
+/// The connection point designations of the terminals of -X1.
+fn pins(prj: &Project) -> Vec<Vec<String>> {
+    terminals(prj, "-X1").iter().map(|t| prj.pages[t.page].symbols[t.sym].pins.clone()).collect()
+}
+
+#[test]
+fn a_part_fits_an_area_whose_terminals_all_find_a_template() {
+    use openecraft_core::strips::area_parts::{area_from, wanted};
+    let (mut prj, ids) = demo();
+    set_main(&mut prj, "-X1", &[ids[0], ids[2], ids[3]], true).unwrap();
+    let fits = |prj: &Project, id: u64, part: &openecraft_core::parts::Part| wanted(prj, &area_from(prj, "-X1", id).unwrap()).fits(part);
+    // The area of terminals 1 and 2 ends at the next main terminal.
+    assert_eq!(keys(&area_from(&prj, "-X1", ids[0]).unwrap().terminals), ["1", "2"]);
+    assert!(fits(&prj, ids[0], &terminal_part("ONE", &["1 2"])).is_err());
+    assert_eq!(fits(&prj, ids[0], &terminal_part("TWO", &["1 2", "3 4"])), Ok(0));
+    assert_eq!(fits(&prj, ids[0], &terminal_part("THREE", &["1 2", "3 4", "5 6"])), Ok(1));
+    // Fewer points than drawn; a template that names none says nothing about them.
+    assert!(fits(&prj, ids[0], &terminal_part("SHORT", &["1 2", "3"])).unwrap_err().contains('2'));
+    assert_eq!(fits(&prj, ids[0], &terminal_part("SILENT", &["", ""])), Ok(0));
+    // PE for PE alone.
+    let real = |n: &str| openecraft_core::parts::find_part(&prj, None, n).unwrap().into_owned();
+    let pe = openecraft_core::parts::catalog().iter().find(|p| is_terminal_part(p) && is_pe_part(p) && part_levels(p) == 1).unwrap();
+    assert_eq!((fits(&prj, ids[3], pe).is_ok(), fits(&prj, ids[2], pe).is_ok()), (true, false));
+    assert_eq!((fits(&prj, ids[3], &real("GEN.TB-2.5")).is_ok(), fits(&prj, ids[2], &real("GEN.TB-2.5")).is_ok()), (false, true));
+    // A terminal inside an area begins one at itself; a strip without main terminals has none.
+    assert_eq!(keys(&area_from(&prj, "-X1", ids[1]).unwrap().terminals), ["2"]);
+    prj.strips.entry("-X1".into()).or_default().no_main_terminals = true;
+    assert!(area_from(&prj, "-X1", ids[0]).is_err());
+}
+
+#[test]
+fn the_terminals_of_an_area_take_the_points_of_their_templates_and_no_other_does() {
+    use openecraft_core::strips::area_parts::take_points;
+    let (mut prj, ids) = demo();
+    prj.parts.push(terminal_part("PAIR", &["11 12", "21 22"]));
+    prj.parts.push(terminal_part("LONG", &["a b c"]));
+    set_part(&mut prj, "-X1", ids[1], "PAIR").unwrap();
+    let before = pins(&prj);
+    let had = take_points(&mut prj, "-X1", ids[1]).unwrap();
+    assert_eq!(had, [(ids[1], before[1].clone()), (ids[2], before[2].clone())]);
+    let after = pins(&prj);
+    assert_eq!((&after[1], &after[2]), (&vec!["11".to_string(), "12".into()], &vec!["21".to_string(), "22".into()]));
+    // Before the area, and beyond the last template.
+    assert_eq!((&after[0], &after[3]), (&before[0], &before[3]));
+    assert!(take_points(&mut prj, "-X1", ids[1]).unwrap().is_empty());
+    // Another number of points than drawn: the terminal keeps its own.
+    set_part(&mut prj, "-X1", ids[0], "LONG").unwrap();
+    assert!(take_points(&mut prj, "-X1", ids[0]).unwrap().is_empty());
+}
+
+/// Roadmap F08.9: the points of the template go to the terminal and its pieces in turn.
+#[test]
+fn a_terminal_in_pieces_takes_the_points_piece_by_piece() {
+    use openecraft_core::strips::area_parts::{area_from, take_points, wanted};
+    let (mut prj, ids) = demo();
+    prj.parts.push(terminal_part("FOUR", &["1 2 3 4"]));
+    let t = terminals(&prj, "-X1")[2].clone();
+    let mut piece = prj.pages[t.page].symbols[t.sym].clone();
+    (piece.id, piece.function, piece.piece) = (9_000_001, t.id, true);
+    prj.pages[t.page].symbols.push(piece);
+    set_main(&mut prj, "-X1", &[ids[3]], true).unwrap();
+    set_part(&mut prj, "-X1", ids[2], "FOUR").unwrap();
+    assert!(wanted(&prj, &area_from(&prj, "-X1", ids[2]).unwrap()).fits(&terminal_part("SHORT", &["1 2"])).is_err());
+    assert_eq!(take_points(&mut prj, "-X1", ids[2]).unwrap().len(), 2);
+    let of = |id: u64| prj.pages[t.page].symbols.iter().find(|s| s.id == id).unwrap().pins.clone();
+    assert_eq!((of(t.id), of(9_000_001)), (vec!["1".to_string(), "2".into()], vec!["3".to_string(), "4".into()]));
+}
+
+/// The terminals without a template are named by the check for a strip without data of its own too.
+#[test]
+fn the_check_names_the_areas_of_a_strip_without_data() {
+    let (mut prj, ids) = demo();
+    prj.strips.remove("-X1");
+    set_part(&mut prj, "-X1", ids[1], "GEN.TB-DISC-4").unwrap();
+    let said = findings(&prj, "-X1");
+    assert_eq!(said.len(), 1);
+    let an = openecraft_analysis::checked_analysis(&prj);
+    assert!(an.issues.iter().any(|i| i.message() == said[0].0 && i.target.is_some_and(|(_, id)| id == ids[2])));
 }

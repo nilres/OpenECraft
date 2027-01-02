@@ -76,6 +76,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Een taakgebied is minstens 100 mm breed en diep
 A task area lies between the floor and the ceiling at {} mm	Een taakgebied ligt op {} mm tussen de vloer en het plafond
 A template writes programs of sheets, not of copper bars	Een sjabloon schrijft programma's voor platen, niet voor koperrails
+A terminal has at most {} levels	Een klem heeft hoogstens {} etages
 A text of {} is closer than {} mm to a text of {}	Een tekst van {} staat dichter dan {} mm bij een tekst van {}
 A text of {} is {} mm high, less than the least height of {} mm	Een tekst van {} is {} mm hoog, minder dan de kleinste hoogte van {} mm
 A text of {} is {} mm high, less than {} mm	Een tekst van {} is {} mm hoog, minder dan {} mm
@@ -251,8 +252,11 @@ Busbar systems	Railsystemen
 Buzzer	Zoemer
 Buzzer BZ (JIS)	Zoemer BZ (JIS)
 By cross-section (thickest first)	Per doorsnede (dikste eerst)
+By designation	Op benaming
 By device	Per apparaat
 By external cables	Op externe kabels
+By jumpers	Op bruggen
+By number	Op nummer
 By position (top left first)	Per positie (linksboven eerst)
 By wire number	Per draadnummer
 CH (Switzerland)	CH (Zwitserland)
@@ -1243,6 +1247,8 @@ Manual switch NO	Handschakelaar maakcontact
 Manual switch NO, latching	Handschakelaar maakcontact, vergrendelend
 Manufacturer's table	Fabrikanttabel
 Manufacturing line (stations as levels)	Productielijn (stations als niveaus)
+Mark at least two terminals to join	Markeer minstens twee klemmen om samen te voegen
+Mark at least {} terminals for {} levels	Markeer minstens {} klemmen voor {} etages
 Marker {}	Markering {}
 Marking (CSV)	Markering (CSV)
 Marking (Excel)	Markering (Excel)
@@ -1438,6 +1444,7 @@ No wire {} in the list	Geen draad {} in de lijst
 No wires at the pins of {}	Geen draden aan de pinnen van {}
 Nominal discharge current	Nominale ontladingsstroom
 Non-return valve	Terugslagventiel
+None of the marked terminals has several levels	Geen van de gemarkeerde klemmen heeft meerdere etages
 Not a DWG file	Geen DWG-bestand
 Not a DXF file	Geen DXF-bestand
 Not a DXF file (binary DXF is not supported)	Geen DXF-bestand (binaire DXF wordt niet ondersteund)
@@ -2373,6 +2380,7 @@ Terminal strip overview	Overzicht klemmenstroken
 Terminal strip {}	Klemmenstrook {}
 Terminal strips and PLC addresses	Klemmenstroken en PLC-adressen
 Terminal {}	Klem {}
+Terminal {} is drawn with {} connection points, its template has {}	Klem {} is getekend met {} aansluitpunten, zijn functiesjabloon heeft er {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klem {} van klemmenstrook {} heeft het artikel {} van zijn gebied: wijzig het artikel van het gebied bij de hoofdklem
 Terminal, square (CH)	Klem, vierkant (CH)
 Termination (from)	Afwerking (van)
@@ -2429,7 +2437,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Het demoproject: PLC-in- en uitgangen, opbouwtekening van de kast met rails, kabelgoten en deurapparaten, deurkabelboom en motorkabel.
 The drawing has more than one symbol (block OEC_SYMBOL)	De tekening heeft meer dan één symbool (blok OEC_SYMBOL)
 The drawing has more than {} MB	De tekening is groter dan {} MB
-The drawing has more than {} objects	De tekening heeft meer dan {} objecten
 The drawing has more than {} points	De tekening heeft meer dan {} punten
 The drawing has no closed outline	De tekening heeft geen gesloten contour
 The drawing of page {} cannot be read: {}	De tekening van pagina {} kan niet worden gelezen: {}
@@ -2528,8 +2535,11 @@ The page {} belongs in {}	De pagina {} hoort in {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De met de hand getekende pagina's met hun apparaten; geen rapportpagina's, boorpatronen of modelweergaven
 The pages were changed after the submission; submit the revision again	De pagina's zijn na het indienen gewijzigd; dien de revisie opnieuw in
 The pairs the current passes through name connection point {}, which the definition does not have	De paren waar de stroom doorheen gaat noemen aansluitpunt {}, dat de definitie niet heeft
+The part is a PE terminal, the terminal is not	Het artikel is een PE-klem, de klem niet
+The part is {} terminals, the area has {}	Het artikel is {} klemmen, het gebied heeft er {}
 The part numbers {} differ only in case	De artikelnummers {} verschillen alleen in hoofdletters
 The part {} belongs in {}	Het artikel {} hoort in {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	De artikelen geven de benaming {} meer dan eens, of een klem die niet wordt genummerd heeft die al; markeer de te nummeren rijen
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Het wachtwoord van een PDF heeft maximaal 127 letters, cijfers en tekens van het Engelse toetsenbord
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Het schema tekent de afscherming aan andere uiteinden dan de kabel aangeeft; de verbindingslijst volgt het schema. Oplossing: plaats een symbool kabelafscherming aan elk uiteinde waar de afscherming is aangesloten, of wijzig de uiteinden van de afscherming van de kabel.
 The plot boundary crosses itself	De perceelgrens snijdt zichzelf
@@ -2610,6 +2620,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Het sjabloon heeft geen sectie
 The template is longer than {} characters	Het sjabloon is langer dan {} tekens
 The template of {} has no section [{}]	Het sjabloon van {} heeft geen sectie [{}]
+The terminal is a PE terminal, the part is not	De klem is een PE-klem, het artikel niet
 The text to find must not be empty	De te zoeken tekst mag niet leeg zijn
 The time of day is 0 to 24 hours	De tijd van de dag is 0 tot 24 uur
 The time zone is -12 to 14 hours from UTC	De tijdzone is -12 tot 14 uur ten opzichte van UTC
@@ -3247,6 +3258,7 @@ yellow	geel
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tekens van deze naam die een opmerking of een regel kunnen beëindigen, staan als _ in het programma
 {}: column {} holds a formula without a value: {}	{}: kolom {} bevat een formule zonder waarde: {}
 {}: compression method not supported	{}: compressiemethode wordt niet ondersteund
+{}: connection point {} of terminal {} is drawn {} times	{}: aansluitpunt {} van klem {} is {} keer getekend
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: aansluitpunten {} van het symbool zijn bedraad; alleen een tekening zonder draden kan een paarkruisverwijzing zijn
 {}: connection points {} used by {} functions (pages {})	{}: aansluitpunten {} gebruikt door {} functies (pagina's {})
 {}: core {} is not a core of the cable ({})	{}: ader {} is geen ader van de kabel ({})
@@ -3342,11 +3354,13 @@ yellow	geel
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: zwenkframe {} kan niet uitzwenken: de vrije rand zou tegen de zijkant van de kast stoten
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: zwenkframe {} kan niet uitzwenken: {} op de achterzijde zou tegen de zijkant van de kast stoten
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbool {} tekent geen hoofdfunctie; vervang eerst het symbool
+{}: symbol {} has not as many connection points as the terminal	{}: symbool {} heeft niet evenveel aansluitpunten als de klem
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbool {} heeft {} aansluitpunten, het getekende symbool heeft er {}
 {}: symbol {} is no function of this device	{}: symbool {} is geen functie van dit apparaat
 {}: terminal {} does not stand next to its block {}	{}: klem {} staat niet naast zijn blok {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klem {} bestaat al; een tweede symbool op die etage zou dezelfde klem zijn
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klem {} heeft in het projectbestand een etage die niet 1 tot 9 is; die telt als geen etage
+{}: terminal {} shows connection points {}, which part {} does not have	{}: klem {} toont de aansluitpunten {}, die artikel {} niet heeft
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: klem {} staat op hetzelfde blok als klem {} ervoor, alleen de eerste klem van een blok kan een hoofdklem zijn
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: klem {} staat op het blok van een klem die niet op de strook zit
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: klem {} staat op het blok van klem {}, maar in een ander gebied
@@ -3392,10 +3406,12 @@ yellow	geel
 {}: the station has no port {}	{}: het station heeft geen poort {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: de strings van PV-veld {} verbinden {} modules, het veld heeft er {}
 {}: the symbol is the function of further placements	{}: het symbool is de functie van extra plaatsingen
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: de klem zelf staat op pagina {}, die niet wordt geëvalueerd; een deel heeft haar op een schemapagina nodig
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) is groter dan het werkbereik van {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} is {} mm dik, {} verwerkt maximaal {} mm
 {}: there is no letter-code class {}	{}: er is geen lettercodeklasse {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dit is de enige plaatsing van de hoofdfunctie; draag de rol over met set_main_function of verwijder het apparaat met delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: twee klemmen zouden {} zijn; nummer ze eerst, zodat elke benaming maar één keer voorkomt
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spanningsval gecontroleerd met {} A, de hoogste stroom volgens de nominale stromen van {} en van de beveiliging ervoor
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spanningsval van de voeding tot {} niet geverifieerd: {} % als de belastingen hun hoogste stroom opnemen, boven {} %
 {}: voltage drop {} V ({} %) above {} %	{}: spanningsval {} V ({} %) boven {} %

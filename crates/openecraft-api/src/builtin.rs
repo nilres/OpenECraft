@@ -341,7 +341,7 @@ pub const TYPED: &[&str] = &[
     "add_connection_definition", "place_definition_point", "place_definition_points", "update_definition_points", "merge_definition_points", "update_connections", "add_unplaced_connection", "delete_unplaced_connection", "place_connection", "unplace_connection", "set_wiring_order", "order_wiring", "wiring_rules", "add_t_junction", "add_corner", "add_crossing", "add_bridge", "update_connection_symbol", "list_connection_symbols",
     // plugs, potentials, single line, languages, templates, check settings, integration, racks, pre-planning, engineering, reports, lifecycle
     "check_settings", "electrical_sizing", "temperature_rise", "integration_status", "list_project_languages", "list_dictionary", "list_do_not_translate", "suggest_translations", "list_plugs", "get_plug", "get_pinout", "list_potentials", "list_racks", "list_report_blocks", "list_report_schemes", "run_report_definition", "list_report_definitions", "list_single_line", "get_template",
-    "connect_flat_cable", "move_plug_pin", "number_plug_pins", "sort_plug_pins", "couple_plugs", "uncouple_plugs", "define_plug", "add_plug_pins", "remove_plug_pins", "rename_plug_pin", "set_plug_contacts",
+    "connect_flat_cable", "move_plug_pin", "move_plug_pins", "number_plug_pins", "sort_plug_pins", "couple_plugs", "uncouple_plugs", "define_plug", "add_plug_pins", "remove_plug_pins", "rename_plug_pin", "set_plug_contacts",
     "set_potential", "delete_potential", "set_wire_defaults", "set_wire_colors", "set_wire_color_code", "delete_wire_color_code", "load_potential_preset", "list_connection_classes", "set_connection_class", "remove_connection_class",
     "single_line_to_schematic", "schematic_to_single_line", "sync_single_line",
     "set_project_languages", "set_translation", "fill_translations", "machine_translate", "run_translation", "remove_project_language", "collect_texts", "add_do_not_translate", "remove_do_not_translate",
@@ -386,7 +386,7 @@ pub const TYPED: &[&str] = &[
     // regions
     "list_regions", "get_regions_at", "add_region", "update_region", "delete_region",
     // terminals
-    "list_strips", "list_member_numberings", "set_member_numbering", "add_strip", "add_spare_terminal", "get_strip", "set_terminal", "set_terminal_part", "set_jumper_kind", "set_strip", "move_terminal", "set_main_terminals", "set_area_part", "number_terminals", "renumber_strip", "renumber_jumpers",
+    "list_strips", "list_member_numberings", "set_member_numbering", "add_strip", "add_spare_terminal", "get_strip", "set_terminal", "set_terminal_part", "set_jumper_kind", "set_strip", "move_terminal", "move_terminals", "sort_strip", "join_terminals", "split_terminals", "set_main_terminals", "set_area_part", "list_area_parts", "number_terminals", "renumber_strip", "renumber_jumpers",
     // config, device boxes, devices
     "list_macro_boxes", "get_configuration", "made_by", "show_component_tree", "list_device_boxes", "list_devices", "list_placements", "list_accessories", "list_unplaced", "list_unplaced_devices",
     "set_option", "delete_option", "add_rule", "delete_rule", "convert_configurator", "list_config_instances", "create_config_instance", "set_config_values", "pin_component", "generate_configuration", "detach_generated", "delete_config_instance", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",
