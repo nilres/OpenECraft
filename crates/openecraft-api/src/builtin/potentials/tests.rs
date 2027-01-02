@@ -372,6 +372,19 @@ fn a_potential_states_its_frequency_and_counter_potentials() {
     assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "counter_potentials": [] })).unwrap()["counter_potentials"], json!([]));
 }
 
+/// F06.12: the command names the places of a potential, and refuses a name that is none.
+#[test]
+fn the_places_of_a_potential_are_listed() {
+    let mut s = demo_session();
+    let all = run(&mut s, "list_potential_places", json!({})).unwrap();
+    let drawn = all.as_array().unwrap().iter().find(|p| !p["symbols"].as_array().unwrap().is_empty()).expect("a potential symbol in the demo").clone();
+    assert!(!drawn["pages"].as_array().unwrap().is_empty() && !drawn["wires"].as_array().unwrap().is_empty(), "{drawn}");
+    assert!(drawn["symbols"][0]["reference"].as_str().unwrap().starts_with('/'), "{drawn}");
+    let one = run(&mut s, "list_potential_places", json!({ "name": drawn["name"] })).unwrap();
+    assert_eq!(one, json!([drawn]));
+    assert_eq!(run(&mut s, "list_potential_places", json!({ "name": "nope" })).unwrap_err(), "No potential nope");
+}
+
 /// F06.6: a potential and a definition point take a layer of the project, and no other name.
 #[test]
 fn a_layer_is_given_to_the_connections_by_command() {

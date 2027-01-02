@@ -56,6 +56,10 @@ devices (fuses, circuit breakers) up to the main contacts that switch it and the
 main contacts and main switches too. Tracking stops where a wire has a potential name of its own (`1L1` behind a breaker). The command
 `track_connection` (`wire`, `extent` net, signal or potential) lists the pages, wires and connection points reached.
 
+The card *Places in the drawing* of the Potentials pane (*Connections › Potentials*) lists every potential with a symbol, also one
+without a definition: the cross references of its potential symbols and interruption points (a click shows one), its pages, and
+*Track potential*, which tracks it from there. The command `list_potential_places` (optional `name`) gives the same with the wires.
+
 **Only the wire number** in the properties of a connection definition point (`number_only` of the commands of the definition points) makes it a point for
 the number and nothing else: its other values go, the commands refuse new ones, and the wires keep theirs, the cable core too. A
 colour typed for the connection in the Connections pane goes to another of its points, or to a new one.

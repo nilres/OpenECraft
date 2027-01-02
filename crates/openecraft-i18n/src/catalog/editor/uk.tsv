@@ -2067,6 +2067,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	У технічних даних виробу немає розташування контактів: контакти показано в ряд (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Не позначено жодного розміщення для заміни
 No plugin adds a pane.	Жоден плагін не додає панель.
+No potential symbol is placed yet	Символи потенціалів ще не розміщено
 No problems found	Проблем не знайдено
 No program: the outputs are what is set by hand.	Програми немає: виходи набувають значень, заданих вручну.
 No projects. Add a folder with project files.	Немає проєктів. Додайте папку з файлами проєктів.
@@ -2476,6 +2477,7 @@ Placement schemes	Схеми розміщення
 Placements: {} of {} checked	Розміщення: позначено {} з {}
 Places	Місця
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Розміщує одразу всі пристрої списку, кожен поруч із попереднім. Ctrl+клацання або Shift+клацання у списку вибирає деякі з них.
+Places in the drawing	Місця на кресленні
 Placing symbols	Розміщення символів
 Placing {}	Розміщення {}
 Placing {} devices in a row	Розміщення {} пристроїв у ряд
@@ -4176,6 +4178,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (заблоковано користувачем {})
 {} (missing)	{} (відсутня)
 {} (no such device)	{} (немає такого пристрою)
+{} (not defined)	{} (не визначено)
 {} (not placed in the layout)	{} (не розміщено в компонуванні)
 {} (open)	{} (розімкнена)
 {} (own list)	{} (власний список)

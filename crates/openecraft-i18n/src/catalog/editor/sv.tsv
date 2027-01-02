@@ -2069,6 +2069,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Ingen stiftlayout i artikelns tekniska data: stiften visas på en rad (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Ingen placering att ersätta är markerad
 No plugin adds a pane.	Inget plugin lägger till en panel.
+No potential symbol is placed yet	Ingen potentialsymbol är placerad ännu
 No problems found	Inga problem hittades
 No program: the outputs are what is set by hand.	Inget program: utgångarna är det som sätts manuellt.
 No projects. Add a folder with project files.	Inga projekt. Lägg till en mapp med projektfiler.
@@ -2478,6 +2479,7 @@ Placement schemes	Placeringsscheman
 Placements: {} of {} checked	Placeringar: {} av {} markerade
 Places	Platser
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Placerar alla apparater i listan på en gång, var och en bredvid den föregående. Ctrl+klick eller Skift+klick i listan väljer några av dem.
+Places in the drawing	Platser på ritningen
 Placing symbols	Placera symboler
 Placing {}	Placerar {}
 Placing {} devices in a row	Placerar {} apparater i rad
@@ -4181,6 +4183,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (låst av {})
 {} (missing)	{} (saknas)
 {} (no such device)	{} (ingen sådan apparat)
+{} (not defined)	{} (ej definierad)
 {} (not placed in the layout)	{} (inte placerad i layouten)
 {} (open)	{} (öppen)
 {} (own list)	{} (egen lista)
