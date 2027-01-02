@@ -83,6 +83,7 @@ Cable overview	Visão geral de cabos
 Cable tag	Identificador do cabo
 Cable tag, e.g. -W20	Identificação do cabo, p. ex. -W20
 Cables	Cabos
+Cables made by hand too	Também os cabos criados à mão
 Calculate	Calcular
 Calculating …	Calculando …
 Cancel	Cancelar
@@ -167,6 +168,7 @@ Controller	Controlador
 Cooling	Refrigeração
 Copper	Cobre
 Copper bars	Barras de cobre
+Copy	Copiar
 Core	Veia
 Cores	Veias
 Corner	Canto
@@ -237,6 +239,7 @@ Documentation	Documentação
 Documents	Documentos
 Done	Concluído
 Door	Porta
+Door (inside)	Porta (lado interno)
 Door cutout	Recorte da porta
 Download	Baixar
 Download the report as an Excel workbook	Baixar o relatório como pasta de trabalho do Excel
@@ -319,6 +322,7 @@ Function definitions	Definições de função
 Function template	Modelo de função
 Function test	Teste de funcionamento
 Function text	Texto de função
+Function texts	Textos de função
 Functional safety	Segurança funcional
 Functions	Funções
 Fuse	Fusível
@@ -704,6 +708,7 @@ Parts	Peças
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Peças (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Aprovado
 Password	Senha
+Paste	Colar
 Phase sequence	Sequência de fases
 Phases	Fases
 Phone	Telefone

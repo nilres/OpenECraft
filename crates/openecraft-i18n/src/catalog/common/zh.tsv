@@ -81,6 +81,7 @@ Cable overview	电缆概览
 Cable tag	电缆标识符
 Cable tag, e.g. -W20	电缆标识，例如 -W20
 Cables	电缆
+Cables made by hand too	也包括手动创建的电缆
 Calculate	计算
 Calculating …	正在计算…
 Cancel	取消
@@ -162,6 +163,7 @@ Controller	控制器
 Cooling	冷却
 Copper	铜
 Copper bars	铜排
+Copy	复制
 Core	芯线
 Cores	芯线
 Corner	角
@@ -231,6 +233,7 @@ Documentation	文档
 Documents	文档
 Done	完成
 Door	柜门
+Door (inside)	柜门（内侧）
 Door cutout	柜门开孔
 Download	下载
 Download the report as an Excel workbook	将报告下载为 Excel 工作簿
@@ -313,6 +316,7 @@ Function definitions	功能定义
 Function template	功能模板
 Function test	功能测试
 Function text	功能文本
+Function texts	功能文本
 Functional safety	功能安全
 Functions	功能
 Fuse	熔断器
@@ -696,6 +700,7 @@ Parts	部件
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	部件 (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	通过
 Password	密码
+Paste	粘贴
 Phase sequence	相序
 Phases	相
 Phone	电话

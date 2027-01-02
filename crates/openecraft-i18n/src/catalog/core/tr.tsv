@@ -156,6 +156,7 @@ An option cannot hide all pages	Bir seçenek tüm sayfaları gizleyemez
 An outline has 3 to {} corners, not {}	Bir dış hattın 3 ile {} arasında köşesi olur, {} değil
 Analog input module	Analog giriş modülü
 Analog output module	Analog çıkış modülü
+Analysed: its symbols and wires give devices, connections and reports	Analiz edilir: sembolleri ve telleri cihazları, bağlantıları ve raporları verir
 Analysis	Analiz
 Another program changed library items of the master library during the send: the contents before that are in {}	Gönderim sırasında başka bir program ana kitaplığın öğelerini değiştirdi: önceki içerik şurada: {}
 Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Projeyi açık tutan başka bir programın işlem günlüğünde henüz dosyalarda olmayan değişiklikleri var: bunlar ona bırakılıyor
@@ -429,6 +430,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	{} b
 Connections of the conductors	İletken bağlantıları
 Connector pin-outs and flat cables	Konnektör pin dizilimleri ve yassı kablolar
 Connector pin-outs: mating faces and pin tables (SVG)	Konnektör pin dizilimleri: eşleşme yüzleri ve pin tabloları (SVG)
+Connects automatically: the connections are made from the drawing	Otomatik bağlar: bağlantılar çizimden oluşturulur
 Contact material	Kontak malzemesi
 Contactor (single-line)	Kontaktör (tek hat)
 Contactor at least (AC-3)	Kontaktör en az (AC-3)
@@ -649,6 +651,7 @@ Downward shift of the connection point designations	Bağlantı noktası tanımla
 Downwards	Aşağıya
 Drag chain	Enerji zinciri
 Drawing number	Çizim numarası
+Drawing only: takes no functions	Yalnızca çizim: fonksiyon almaz
 Drawn	Çizilmiş
 Drill	Matkap
 Drilling	Delme
@@ -1239,6 +1242,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Kutuyu güncellemek onun yerine {} standardındakini çizer
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: güncelleme şeması kutularının yalnızca bazılarını alıyor ve proje her addan tek makro tutar. Tüm kutularını güncelleyin
 Macros {} and {} have the same item number {}	{} ve {} makroları aynı {} öğe numarasına sahip
+Made from a report	Bir rapordan oluşturulur
 Magnetic sensor	Manyetik sensör
 Magnetic trip current	Manyetik açma akımı
 Main bonding	Ana eş potansiyel kuşaklama
@@ -1501,6 +1505,7 @@ Not a valid property library: {}	Geçerli bir özellik kütüphanesi değil: {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Tel renk kodu değil: {} (bir ila altı harf, ör. LBU)
 Not actuated	Tahrik edilmemiş
 Not an Excel workbook (.xlsx)	Excel çalışma kitabı (.xlsx) değil
+Not analysed: its symbols and wires give no connections	Analiz edilmez: sembolleri ve telleri bağlantı vermez
 Not connected	Bağlı değil
 Not found	Bulunamadı
 Not grouped	Gruplandırılmamış
@@ -1692,7 +1697,9 @@ Page property of the property database (by key)	Özellik veritabanının sayfa �
 Page structure (=A1+CAB1)	Sayfa yapısı (=A1+CAB1)
 Page types	Sayfa tipleri
 Page {} already exists	{} sayfası zaten var
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	{} sayfası {} sayfa tipini alamaz: türünün tipine dayanmıyor ({})
 Page {} has no single-line symbols	{} sayfasında tek hatlı sembol yok
+Page {} holds functions, which a graphic page type does not take: {}	{} sayfası, grafik sayfa tipinin kabul etmediği fonksiyonlar içeriyor: {}
 Page {} is locked	Sayfa {} kilitli
 Page {} is no schematic, overview or graphics page: it takes no objects	{} sayfası bir şema, genel bakış veya grafik sayfası değil: nesne alamaz
 Page {} is out in subproject {}: insert or discard the subproject first	Sayfa {}, {} alt projesine çıkarıldı: önce alt projeyi geri ekleyin veya vazgeçin
@@ -3004,6 +3011,7 @@ auto: {} (cable {})	otomatik: {} (kablo {})
 auto: {} (connection class {})	otomatik: {} (bağlantı sınıfı {})
 auto: {} (potential {})	otomatik: {} (potansiyel {})
 auto: {} (project default)	otomatik: {} (proje varsayılanı)
+automatic	otomatik
 back-up {}	yedek koruma {}
 bayed (open)	yan yana bağlı (açık)
 below	altta
@@ -3047,6 +3055,7 @@ in {}	{} içinde
 in-line	geçiş
 incl.	dahil
 instead of {}	{} yerine
+interactive	etkileşimli
 intolerable	dayanılmaz
 ip (kA)	ip (kA)
 is	eşittir

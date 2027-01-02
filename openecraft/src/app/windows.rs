@@ -910,6 +910,7 @@ impl App {
         self.rename_cable_window(ctx);
         self.cable_generation_window(ctx);
         self.cable_numbering_window(ctx);
+        self.cable_selection_window(ctx);
         self.replace_symbol_window(ctx);
         self.format_window(ctx);
         self.released_window(ctx);
