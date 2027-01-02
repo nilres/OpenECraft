@@ -116,9 +116,9 @@ within a version; new fields may be added, a change of meaning raises `version`.
 
 ## Wire processing list (CSV)
 
-Semicolon separated, the first row holds the column names (not translated):
+Semicolon separated unless `separator` says otherwise, the first row holds the column names (not translated):
 
-`sequence;harness;wire;cable;core;color;cross_section_mm2;length_mm;cut_length_mm;from;strip_from_mm;terminal_from;seal_from;to;strip_to_mm;terminal_to;seal_to;marking`
+`sequence;harness;wire;cable;core;color;cross_section_mm2;length_mm;cut_length_mm;from;strip_from_mm;terminal_from;seal_from;to;strip_to_mm;terminal_to;seal_to;marking;bundle;direction_from;direction_to;track`
 
 The rows are in processing order: by cross-section, colour and the terminals and
 seals of both ends (fewest changeovers), longest wire first. Terminals and stripping
@@ -134,6 +134,33 @@ The list and the machine formats below also take the single wires of the panel l
 rows `harness`, `cable`, `core` and the seals are empty, and the terminals and stripping
 lengths are those of the panel wiring: a twin ferrule is named at the first of its two wires
 that is in the list, the other end is only stripped.
+
+The last four columns say how the wire runs, as far as the panel layout knows it. They stand
+behind the others, so a script that reads the columns before them goes on working. A cell is
+empty where the project does not know the value:
+
+| Column | Holds |
+| --- | --- |
+| `bundle` | the bundles of the 3D routing the wire is tied into, as the bundle report names them (`B3`), several with a space between them; a cable core has those of its cable |
+| `direction_from`, `direction_to` | how the wire leaves its connection point, as the panel layout shows the face the device is mounted on: `up`, `down`, `left`, `right` or `front` (away from the face). Only where the part data has the connection point; the direction of a point made from a function template is an assumption and left out |
+| `track` | what the wire runs through from its `from` to its `to` end, separated by ` > `: cable ducts by the place of their middle on their face in mm and the enclosure, as ducts have no name (`duct 320/40 (+CAB1)`, on the door `duct door 320/40 (+CAB1)`), and routing paths by their name (`path Tray (+CAB1)`). In a harness with a stored topology these are its segments (`S1 > S4`) |
+
+The track of a wire that runs along a routing path on a door is empty, and so is that of a
+wire without a way and of a cable core (it runs with its cable), unless its harness gives it.
+
+`wires` limits the list and the machine formats to the wires named, separated by semicolons.
+A name is the stable ID of the wire, its number, or its two ends in either order
+(`-S1:13|-K1:A1`). Number, cable, core, colour and cross-section may follow the ends in this
+order (`-S1:13|-K1:A1|12`): those left out at the end fit every wire, an empty one only a wire
+without it. A name stands for every wire it fits; with `#2` behind it only for the second of
+them in the list, so parallel wires between the same two points can be asked for one by one.
+A name that fits no wire is an error. Without `source`, `harness` and `enclosure` the wires are
+looked for in all harnesses and the whole panel layout.
+
+`separator` (`semicolon`, `comma` or `tab`) and `encoding` (`utf-8`, `utf-8-bom` or
+`windows-1252`) set the file of this list; the machine formats keep theirs. A field that holds
+the separator is quoted. A character Windows-1252 lacks is an error that names it, nothing is
+replaced. Without `path` the list in Windows-1252 cannot be given as text.
 
 With `scope=new` the list and the machine formats hold only the wires no machine got yet, or
 got otherwise; `mark_wires_exported` records the wires of a list as given to the machine. The

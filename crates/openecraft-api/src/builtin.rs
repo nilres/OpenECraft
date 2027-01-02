@@ -330,7 +330,7 @@ pub const TYPED: &[&str] = &[
     // devices
     "add_device_part", "list_bill_of_materials", "list_parts_without_device", "import_bill_quantities", "number_bill_of_materials", "set_bill_position", "remove_bill_positions", "set_device_part_quantity", "add_accessory", "select_part", "select_variants", "set_part_data", "replace_part", "save_project_part", "delete_project_part", "remove_device_part", "replace_device_part", "add_accessories", "list_accessory_lists", "set_accessory_list", "set_part_accessory", "remove_part_accessory", "set_part_mounting", "set_part_macro", "list_part_functions", "set_part_function", "copy_part_symbols", "use_part_symbols", "list_part_variants", "set_part_variant_default", "remove_part_variant", "move_circuit_section",
     // structure
-    "define_structure", "remove_structure", "move_structure", "tidy_structure", "set_structure_aspects", "structure_notation", "set_structure_notation", "set_page_tree", "set_work_area", "delete_work_area",
+    "define_structure", "remove_structure", "move_structure", "sort_structure", "tidy_structure", "set_structure_aspects", "structure_notation", "set_structure_notation", "set_page_tree", "set_work_area", "delete_work_area",
     // wiring
     "renumber_wires", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_mounting_marks", "remove_old_wiring_marks",
     // drawing

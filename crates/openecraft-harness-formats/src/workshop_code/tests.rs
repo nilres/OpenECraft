@@ -69,7 +69,7 @@ fn a_wire_is_found_by_its_id_in_the_lists_for_wire_machines() {
     }
     assert!(found > 0, "the demo has routed wires");
     for row in processing_rows_with_ids(&prj, &an, None).unwrap() {
-        for i in wires(&prj, &an, row.last().unwrap()) {
+        for i in wires(&prj, &an, &row[17]) {
             let w = &an.wiring[i];
             assert!((w.from == row[8] && w.to == row[12]) || (w.from == row[12] && w.to == row[8]));
         }

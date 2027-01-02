@@ -418,6 +418,8 @@ platziert ein Betriebsmittel mit ihm. Ein verwendeter Artikel, der nicht auf der
 Seite ziehen. *CSV / Excel importieren* liest Einträge aus einer CSV-Datei oder einer Excel-Arbeitsmappe mit den Spalten
 `Part`, `Allowed`, `Section` und `Description`, zusätzlich zur Liste oder an ihrer Stelle; der Export schreibt sie mit den
 verwendeten und übrigen Mengen. Eine Zeile, die sich nicht lesen lässt, weist die Datei zurück.
+*Nach Produktgruppe* listet die Artikel, auch die verwendeten außerhalb der Liste, nach Hauptgruppe und Produktgruppe in der
+Reihenfolge ihrer Artikelnummern; sonst stehen sie in der Reihenfolge ihrer Eingabe.
 Befehle: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; der Kommandozeile
 `import_monitored_parts`; Exporte `monitored_parts_csv` und `monitored_parts_xlsx`.
 

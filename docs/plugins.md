@@ -269,7 +269,7 @@ levels the view is a list. `leaf` is the title of an object as a format, `sorts`
 order, and each of the `inputs` is a text that keeps the objects where one of its formats
 (`of`) contains it. The built-in plugin `project_views` brings `devices_by_structure` and
 `devices_by_type`, for the pages `pages` and `pages_by_structure` (levels `section`,
-`page_tree` and `panel_layout`), and `connections` and `cables`. The root `wire_unit` lists the numbering units of the
+`page_tree` and `panel_layout`) and the table `page_list`, and `connections` and `cables`. The root `wire_unit` lists the numbering units of the
 connections, made from the analysis; a unit is the object `wire:<id>` of its first wire and its
 formats read `wire.number`, `wire.points` and `wire.name`. The views `messages` (root `issue`: the messages of the check by the category of their
 check, each the object `issue:<key>` of its finding; names `issue.severity`, `issue.check`, `issue.message`,
@@ -634,7 +634,7 @@ models; no request follows.
 A command that answers with an error leaves the project unchanged, also in the editor
 and the MCP server.
 
-The structure identifiers are in the text form in `project.structures` (`entries` per aspect, as in a structure template file), without the hidden ids of their levels. The host carries the ids over to the project a command answers with, by aspect and identifier; a project answered with `segments` rows works too. An entry may have a `sort_key`, the manual place of the identifier among those of its level (`move_structure`): optional, base-62 characters (`0-9A-Za-z`) not ending in `0`, compared in plain byte order (`"10"` comes before `"2"`); identifiers with a key come before those without, which follow by text, and a level with a key that breaks these rules gets new keys at its next move. A plugin that leaves the keys out keeps the order the host had. `API_VERSION` stays the same.
+The structure identifiers are in the text form in `project.structures` (`entries` per aspect, as in a structure template file), without the hidden ids of their levels. The host carries the ids over to the project a command answers with, by aspect and identifier; a project answered with `segments` rows works too. An entry may have a `sort_key`, the manual place of the identifier among those of its level (`move_structure`): optional, base-62 characters (`0-9A-Za-z`) not ending in `0`, compared in plain byte order (`"10"` comes before `"2"`); identifiers with a key come before those without, which follow by text, and a level with a key that breaks these rules gets new keys at its next move. A plugin that leaves the keys out keeps the order the host had. An entry may also have a `supplement`, the supplementary field beside the description; one left out or empty stays as the host has it. `API_VERSION` stays the same.
 
 Devices and cables are named by their tags in the project a plugin gets: a symbol, wire, connection or cable definition, enclosure, panel item, harness end, cable accessory or side table holds the tag of its device or cable (a connection point `tag:pin`), and the tables `devices`, `strips`, `plugs` and `plc_cards`, the layings of routes and the fluid links are keyed by tag. The ID form in which project files store them since format 2026.12.27 (`{"id": 17}`, `~17`) never reaches a plugin; the hidden ids stay in `device_ids`. The host binds the texts of the project a command answers with to the devices and cables of those tags. `API_VERSION` stays the same.
 
