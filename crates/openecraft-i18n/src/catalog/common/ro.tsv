@@ -77,6 +77,7 @@ CPU	CPU
 Cable	Cablu
 Cable clamp rail	Șină de fixare a cablurilor
 Cable core	Fir de cablu
+Cable cores	Conductoare de cablu
 Cable definition	Definire cablu
 Cable duct	Canal de cablu
 Cable overview	Prezentare cabluri
@@ -188,6 +189,8 @@ Custom	Personalizat
 Cut threads on the machine	Executarea filetelor pe mașină
 Cutout	Decupaj
 Cutouts	Decupaje
+DC +	DC +
+DC -	DC -
 DCavg (%)	DCavg (%)
 DWG drawing	Desen DWG
 DXF drawing	Desen DXF
@@ -223,6 +226,7 @@ Device {}	Dispozitiv {}
 Device {} already exists	Dispozitivul {} există deja
 Devices	Dispozitive
 Diameter (mm)	Diametru (mm)
+Digits	Cifre
 Dimensions	Dimensiuni
 Diode	Diodă
 Direction	Direcție
@@ -231,6 +235,7 @@ Discard changes	Renunță la modificări
 Discard the unsaved changes of {}?	Renunțați la modificările nesalvate din {}?
 Disconnector, main switch	Separator, întrerupător principal
 Display	Afișare
+Do not show the numbers on the pages	Nu afișa numerele pe pagini
 Document	Document
 Documentation	Documentație
 Documents	Documente
@@ -304,6 +309,7 @@ Fluid device groups	Grupuri de dispozitive de fluid
 Fluid netlist	Listă de rețele de fluid
 Fluid power	Tehnică fluidică
 Format	Format
+Format (placeholders)	Format (substituenți)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Format al proiectului care spune dacă blocul se aplică, de ex. project.name = \"Line 1\"; un bloc care nu se aplică nu are pagini; gol: se aplică
 Forms and frames	Formulare și chenare
 Frame	Cadru
@@ -399,6 +405,7 @@ Key of the setting, e.g. project.warn_moved or warn_moved	Cheia setării, de ex.
 Kind	Tip
 Label	Etichetă
 Labeling scheme	Schemă de marcare
+Labels placed on a wire still show them	Etichetele plasate pe un conductor le afișează în continuare
 Language	Limbă
 Languages	Limbi
 Larger round holes are milled, mm	Găurile rotunde mai mari sunt frezate, mm
@@ -514,7 +521,9 @@ Name of the plot, e.g. the cadastral parcel	Numele terenului, de ex. parcela cad
 Name of the point, e.g. a survey point	Numele punctului, de ex. un punct geodezic
 Name of the template	Numele șablonului
 Name of the title block	Numele cartușului
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nume: letter (litere de identificare), n (contor), page, column și row (unde se află funcția principală), unite cu &
 Net	Rețea
+Neutral (N)	Neutru (N)
 Never	Niciodată
 New	Nou
 New accessory list	Listă nouă de accesorii
@@ -549,6 +558,7 @@ No labeling scheme named {}	Nicio schemă de marcare cu numele {}
 No layer {}	Niciun strat {}
 No machine {}	Nu există mașina {}
 No macro named {}	Niciun macro cu numele {}
+No numbers for	Fără numere pentru
 No observer {}	Niciun observator {}
 No page named {}	Nicio pagină cu numele {}
 No page with id {}	Nu există nicio pagină cu ID-ul {}
@@ -591,6 +601,8 @@ No wire with id {}	Niciun conductor cu ID-ul {}
 No workspace named {}	Niciun spațiu de lucru numit {}
 Nominal size	Diametru nominal
 None	Niciuna
+None chosen: all	Niciuna aleasă: toate
+None chosen: all; hoses and pipes stay	Niciuna aleasă: toate; furtunurile și țevile rămân
 Not OK	Nu este OK
 Not a check scheme: {}	Nu este o schemă de verificare: {}
 Not a language code: {}	Nu este un cod de limbă: {}
@@ -617,15 +629,22 @@ Number of devices	Număr de dispozitive
 Number of down conductors (0: as many as the class needs for the walls)	Numărul conductoarelor de coborâre (0: câte cere clasa pentru pereți)
 Number the sections 1, 2, 3 … on every level first	Numerotează mai întâi secțiunile 1, 2, 3 … pe fiecare nivel
 Numbering schemes of the revision index	Scheme de numerotare a indicelui de revizie
+Numbering schemes of wires and devices	Scheme de numerotare ale conductoarelor și dispozitivelor
 Numbers the slots of the cards of a rack in the order of its table	Numerotează sloturile cardurilor unui rack în ordinea tabelului său
 OK	OK
 Object	Obiect
 Off	Dezactivat
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Versiunile mai vechi ale OpenECraft, inclusiv cele ale colegilor, nu pot deschide proiectul convertit.
 On	Activat
+One number per connection (shared by its wires)	Un număr pe conexiune (comun conductoarelor sale)
+One number per wire (between two connection points)	Un număr pe conductor (între două puncte de conexiune)
+Only at function definitions	Doar la definițiile de funcție
 Only cables with a question mark in their tag get a number	Doar cablurile cu un semn de întrebare în identificator primesc un număr
+Only conductors	Doar conductoarele
 Only rows containing this text	Doar rândurile care conțin acest text
 Only the boxes this update scheme takes	Numai casetele pe care le ia această schemă de actualizare
+Only the wires the filter of this scheme keeps are numbered, the others keep their numbers	Sunt numerotate doar conductoarele păstrate de filtrul acestei scheme, celelalte își păstrează numerele
+Only trades	Doar specialitățile
 Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web și de e-mail (http, https, mailto) sunt linkuri
 Only {} connected	Doar {} conectat
 Open	Deschis
@@ -666,6 +685,7 @@ PV array	Câmp fotovoltaic
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Unitate de ambalare
 Page	Pagină
+Page / column (3.4.1)	Pagină / coloană (3.4.1)
 Page description	Descrierea paginii
 Page name	Nume pagină
 Page name as shown by list_pages	Numele paginii așa cum îl afișează list_pages
@@ -702,6 +722,7 @@ Parts	Articole
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Articole (CSV, JSON, BMEcat, XML EPLAN, EDZ, AASX, ZIP)
 Passed	Admis
 Password	Parolă
+Phase (L)	Fază (L)
 Phase sequence	Succesiunea fazelor
 Phases	Faze
 Phone	Telefon
@@ -734,6 +755,7 @@ Position switch, proximity sensor	Limitator de cursă, senzor de proximitate
 Position switches	Limitatoare de cursă
 Potential	Potențial
 Potential name	Nume potențial
+Potential name (L1, +24V, otherwise counted)	Nume potențial (L1, +24V, altfel numerotat)
 Potential overview	Prezentare potențiale
 Potentials	Potențiale
 Power	Putere
@@ -743,6 +765,7 @@ Power supply	Alimentare
 Power supply unit	Sursă de alimentare
 Pre-planning	Preplanificare
 Preferred: the routing takes a longer way along it	Preferată: pozarea acceptă un traseu mai lung pe ea
+Prefix	Prefix
 Press	Presă
 Previous page	Pagina anterioară
 Price	Preț
@@ -774,6 +797,7 @@ Prospective fault current at the origin (kA)	Curent de defect prezumat la origin
 Protection	Protecție
 Protective conductor (Ω)	Conductor de protecție (Ω)
 Protective device	Dispozitiv de protecție
+Protective earth (PE)	Conductor de protecție (PE)
 Protective measure	Măsură de protecție
 Pump	Pompă
 Push button, switch	Buton, comutator
@@ -890,6 +914,7 @@ Select a part in the tree or create a new one.	Selectați un articol din arbore 
 Selection list	Listă de selecție
 Sensors, switches, pushbuttons	Senzori, comutatoare, butoane
 Separator text	Text separator
+Sequential (1, 2, 3 …)	Secvențial (1, 2, 3 …)
 Server	Server
 Service space	Spațiu de service
 Settings	Setări
@@ -909,6 +934,7 @@ Sign in with Cloudflare Access	Autentificare cu Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Autentificare cu Cloudflare Access în browserul web…
 Sign out	Deconectare
 Sign the report	Semnează raportul
+Signal	Semnal
 Signal lamp	Lampă de semnalizare
 Signal range	Domeniu de semnal
 Signal type	Tip de semnal
@@ -921,6 +947,7 @@ Signed in with Cloudflare Access	Autentificat cu Cloudflare Access
 Signed out	Deconectat
 Signing in…	Se conectează…
 Simulation	Simulare
+Single wires	Conductoare individuale
 Single-line	Monofilar
 Single-line / multi-line	Monofilar / multifilar
 Single-line diagram	Schemă monofilară
@@ -941,6 +968,7 @@ Standard	Standard
 Standards	Standarde
 Star source	Sursa stelei
 Start	Start
+Start at	Început la
 Started	Început
 State	Stare
 Station	Stație
@@ -1140,6 +1168,7 @@ Wire number	Număr de conductor
 Wire numbering	Numerotare conductoare
 Wired	Cablat
 Wires	Conductoare
+Wires of harnesses	Conductoare din cablaje
 Wiring	Cablare
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Acolo se desfășoară o muncă periculoasă în întuneric: zona păstrează o zecime din iluminarea ei, cel puțin 15 lx, în funcționare de siguranță
 Workflow bundles	Pachete de scheme

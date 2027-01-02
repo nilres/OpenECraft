@@ -118,6 +118,7 @@ fn numbers_are_labelled_on_the_longest_wire() {
 #[test]
 fn format_digits_step_and_skipped_kinds() {
     use openecraft_core::model::potentials::PotentialKind;
+    use openecraft_core::model::designation_schemes::ConnectionFilter;
     let mut prj = demo_project();
     let (open, bridged) = nets(&prj);
     prj.wire_numbering = WireNumbering { scheme: NumberScheme::Format, format: "{page}-{n}".into(), digits: 3, step: 10, start: 10, ..Default::default() };
@@ -134,7 +135,7 @@ fn format_digits_step_and_skipped_kinds() {
 
     // Connections of PE potentials get no number.
     prj.potentials.push(openecraft_core::model::potentials::PotentialDef { name: "PE".into(), kind: PotentialKind::Pe, ..Default::default() });
-    prj.wire_numbering = WireNumbering { skip_kinds: vec![PotentialKind::Pe], ..Default::default() };
+    prj.wire_numbering = WireNumbering { filter: ConnectionFilter { skip_kinds: vec![PotentialKind::Pe], ..Default::default() }, ..Default::default() };
     renumber(&mut prj, &open, &bridged, false);
     let mut pe = 0;
     for net in numbered(&open) {
@@ -432,4 +433,50 @@ fn the_next_free_number_counts_on_from_the_last_digits() {
     assert_eq!(next(&prj, ""), "1");
     prj.wire_numbering = WireNumbering { prefix: "W".into(), digits: 2, start: 1, ..Default::default() };
     assert_eq!(next(&prj, ""), "W03");
+}
+
+/// The connections by whether the filter keeps them: every kept one is numbered, every other one is not.
+fn numbered_by(prj: &Project, filter: openecraft_core::model::designation_schemes::ConnectionFilter) -> (usize, usize) {
+    let mut prj = prj.clone();
+    let (open, bridged) = nets(&prj);
+    clear(&mut prj, true);
+    prj.wire_numbering = WireNumbering { filter: filter.clone(), ..Default::default() };
+    renumber(&mut prj, &open, &bridged, true);
+    let chosen = Chosen::new(&prj, &filter, &bridged);
+    let (mut kept, mut left) = (0, 0);
+    for net in numbered(&open) {
+        assert_eq!(chosen.keeps(net), !number_of(&prj, net).is_empty());
+        if chosen.keeps(net) { kept += 1 } else { left += 1 }
+    }
+    (kept, left)
+}
+
+#[test]
+fn the_wires_are_numbered_by_trade_function_definition_and_conductor() {
+    use openecraft_core::model::designation_schemes::{ConductorType, ConnectionFilter, Trade};
+    let prj = demo_project();
+    let total = numbered(&nets(&prj).0).len();
+    assert_eq!(numbered_by(&prj, ConnectionFilter::default()), (total, 0), "without a filter every connection as before");
+    assert_eq!(numbered_by(&prj, ConnectionFilter { trades: vec![Trade::Electrical], ..Default::default() }), (total, 0));
+    assert_eq!(numbered_by(&prj, ConnectionFilter { trades: vec![Trade::Fluid], ..Default::default() }), (0, total));
+    // Every connection is carried by one of the three.
+    let by = ConductorType::ALL.map(|c| numbered_by(&prj, ConnectionFilter { conductors: vec![c], ..Default::default() }).0);
+    assert!(by.iter().all(|n| *n > 0), "the demo has wires, a motor cable and a door harness: {by:?}");
+    assert_eq!(by.iter().sum::<usize>(), total);
+    let coils = looped();
+    let coil = openecraft_core::functions::of_symbol(&coils, &coils.pages[0].symbols[0]).unwrap().key.clone();
+    assert_eq!(numbered_by(&coils, ConnectionFilter { functions: vec![coil], ..Default::default() }), (1, 0));
+    assert_eq!(numbered_by(&coils, ConnectionFilter { functions: vec!["fn.gone".into()], ..Default::default() }), (0, 1));
+}
+
+#[test]
+fn hidden_numbers_stay_on_the_connections_and_off_the_pages() {
+    let mut prj = demo_project();
+    let (open, _) = nets(&prj);
+    assert!((0..prj.pages.len()).any(|p| !numbers_drawn(&prj, &open, p).is_empty()));
+    let before = wire_numbers(&prj, &open, None);
+    prj.wire_numbering.hidden = true;
+    assert!((0..prj.pages.len()).all(|p| numbers_drawn(&prj, &open, p).is_empty()));
+    assert!(numbers_drawn_by_page(&prj, &open).iter().all(Vec::is_empty) && numbers_drawn_by_page(&prj, &open).len() == prj.pages.len());
+    assert_eq!(wire_numbers(&prj, &open, None), before);
 }

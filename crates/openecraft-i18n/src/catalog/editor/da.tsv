@@ -947,7 +947,6 @@ Diameter / bends	Diameter / bøjninger
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	Diameter på en rundtråd; 0: et bånd 30 x 3,5 mm
 Diameter of the rod	Stangens diameter
 Dictionary for translators: one column per language	Ordbog til oversættere: én kolonne pr. sprog
-Digits	Cifre
 Dimension	Målsætning
 Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Målsæt højden mellem to punkter på den viste flade: klik på begge, derefter hvor linjen skal ligge; en ende på et punkt af et element følger det
 Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Målsæt den lige afstand mellem to punkter på den viste flade: klik på begge, derefter hvor linjen skal ligge; en ende på et punkt af et element følger det
@@ -1106,6 +1105,7 @@ Edit harness	Rediger ledningsnet
 Edit in table	Rediger i tabel
 Edit in table…	Rediger i tabel…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Redigeringstilstand: træk bygningerne på plads i situationsplanen og drej dem; et klik på et rum åbner det ikke længere
+Edit schemes…	Rediger skemaer…
 Edit several identifiers	Rediger flere betegnelser
 Edit template	Rediger skabelon
 Editable copy of this plot frame	Redigerbar kopi af denne plotramme
@@ -1958,7 +1958,6 @@ Named copy of this form, for report blocks	Navngiven kopi af denne formular til 
 Names as its author	Angiver som sin forfatter
 Names of the programs	Programmernes navne
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Navne: letter (kendingsbogstaver), n (tæller), page, column og row (hvor enheden placeres), forbundet med &; pad_digits(page, 2) skriver side 9 som 09. Uden n får en anden enhed på samme sted .2.
-Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Navne: letter (kendingsbogstaver), n (tæller), page, column og row (hvor hovedfunktionen står), forbundet med &
 Navigators	Navigatorer
 Negated	Negeret
 Nested in {}	Indlejret i {}
@@ -2093,7 +2092,6 @@ No macro box fits the filter.	Ingen makroboks passer til filteret.
 No macros yet. Select items in a schematic and save them as a macro.	Endnu ingen makroer. Vælg elementer i et diagram, og gem dem som en makro.
 No modules: plug in PLC cards of the schematic.	Ingen moduler: Isæt PLC-kort fra diagrammet.
 No neighbour to adopt the tag from; it keeps the one it had	Ingen nabo at overtage mærket fra; det hidtidige beholdes
-No numbers for	Ingen numre for
 No option fits the filter.	Ingen option passer til filteret.
 No other cabinet in the project	Intet andet skab i projektet
 No other symbol fits these placements	Intet andet symbol passer til disse placeringer
@@ -2585,7 +2583,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Effekttab, der ikke dækkes af artiklerne (tekniske data Power loss: 7.5 W)
 Power: {} W	Effekt: {} W
 Pre-planning (CSV, Excel)	Forprojektering (CSV, Excel)
-Prefix	Præfiks
 Prefix by the kind of the target page	Præfiks efter målsidens type
 Press a key…	Tryk på en tast…
 Pressure: {} bar	Tryk: {} bar
@@ -3284,7 +3281,6 @@ Star a command in Plugin commands to pin it here	Marker en kommando med stjernen
 Star: the first point refers to all, the others to it	Stjerne: det første punkt henviser til alle, de andre til det
 Start again when the page structure changes	Start forfra, når sidestrukturen ændres
 Start angle	Startvinkel
-Start at	Start ved
 Start byte	Startbyte
 Start of a move: Keep connections the other way round	Start af en flytning: Bevar forbindelser omvendt
 Start of the arc	Buens start
@@ -3667,7 +3663,6 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Projektserveren svarer ikke: ændringer gemmes ikke der, før forbindelsen er tilbage
 The project server has confirmed no save of this session yet	Projektserveren har endnu ikke bekræftet nogen lagring i denne session
 The project server {} could not open {}.	Projektserveren {} kunne ikke åbne {}.
-The project uses the schemes of {}	Projektet bruger skemaerne fra {}
 The project would be saved as {}. There is a project already, which would be replaced.	Projektet ville blive gemt som {}. Der er allerede et projekt, som ville blive erstattet.
 The project's list; a change here gives the kind a list of its own.	Projektets liste; en ændring her giver typen sin egen liste.
 The project's own page templates as a file	Projektets egne sideskabeloner som fil
@@ -3902,7 +3897,6 @@ Use as project default	Brug som projektstandard
 Use for all pages	Brug til alle sider
 Use key	Brug nøgle
 Use main terminals	Brug hovedklemmer
-Use schemes	Brug skemaer
 Use the project's list	Brug projektets liste
 Use the title bar of the system	Brug systemets titellinje
 Used by {} pages	Bruges af {} sider

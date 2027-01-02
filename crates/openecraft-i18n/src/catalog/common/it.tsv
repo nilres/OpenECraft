@@ -77,6 +77,7 @@ CPU	CPU
 Cable	Cavo
 Cable clamp rail	Barra fermacavi
 Cable core	Anima del cavo
+Cable cores	Conduttori di cavo
 Cable definition	Definizione cavo
 Cable duct	Canalina
 Cable overview	Panoramica cavi
@@ -188,6 +189,8 @@ Custom	Personalizzato
 Cut threads on the machine	Esegui le filettature sulla macchina
 Cutout	Apertura
 Cutouts	Forature
+DC +	DC +
+DC -	DC -
 DCavg (%)	DCavg (%)
 DWG drawing	Disegno DWG
 DXF drawing	Disegno DXF
@@ -223,6 +226,7 @@ Device {}	Dispositivo {}
 Device {} already exists	Il dispositivo {} esiste già
 Devices	Dispositivi
 Diameter (mm)	Diametro (mm)
+Digits	Cifre
 Dimensions	Dimensioni
 Diode	Diodo
 Direction	Direzione
@@ -231,6 +235,7 @@ Discard changes	Scarta le modifiche
 Discard the unsaved changes of {}?	Ignorare le modifiche non salvate di {}?
 Disconnector, main switch	Sezionatore, interruttore generale
 Display	Visualizzazione
+Do not show the numbers on the pages	Non mostrare i numeri sulle pagine
 Document	Documento
 Documentation	Documentazione
 Documents	Documenti
@@ -304,6 +309,7 @@ Fluid device groups	Gruppi di dispositivi fluidici
 Fluid netlist	Netlist fluidica
 Fluid power	Fluidica
 Format	Formato
+Format (placeholders)	Formato (segnaposto)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formato del progetto che dice se il blocco vale, ad es. project.name = \"Line 1\"; un blocco che non vale non ha pagine; vuoto: vale
 Forms and frames	Moduli e cornici
 Frame	Cornice
@@ -399,6 +405,7 @@ Key of the setting, e.g. project.warn_moved or warn_moved	Chiave dell'impostazio
 Kind	Tipo
 Label	Etichetta
 Labeling scheme	Schema di marcatura
+Labels placed on a wire still show them	Le etichette poste su un conduttore li mostrano ancora
 Language	Lingua
 Languages	Lingue
 Larger round holes are milled, mm	I fori tondi più grandi vengono fresati, mm
@@ -514,7 +521,9 @@ Name of the plot, e.g. the cadastral parcel	Nome del lotto, p. es. la particella
 Name of the point, e.g. a survey point	Nome del punto, p. es. un caposaldo
 Name of the template	Nome del modello
 Name of the title block	Nome del cartiglio
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nomi: letter (lettere identificative), n (contatore), page, column e row (dove si trova la funzione principale), uniti con &
 Net	Rete
+Neutral (N)	Neutro (N)
 Never	Mai
 New	Nuovo
 New accessory list	Nuovo elenco accessori
@@ -549,6 +558,7 @@ No labeling scheme named {}	Nessuno schema di marcatura denominato {}
 No layer {}	Nessun livello {}
 No machine {}	Nessuna macchina {}
 No macro named {}	Nessuna macro denominata {}
+No numbers for	Nessun numero per
 No observer {}	Nessun osservatore {}
 No page named {}	Nessuna pagina denominata {}
 No page with id {}	Nessuna pagina con ID {}
@@ -591,6 +601,8 @@ No wire with id {}	Nessun conduttore con ID {}
 No workspace named {}	Nessuna area di lavoro di nome {}
 Nominal size	Diametro nominale
 None	Nessuno
+None chosen: all	Nessuno scelto: tutti
+None chosen: all; hoses and pipes stay	Nessuno scelto: tutti; i tubi restano
 Not OK	Non OK
 Not a check scheme: {}	Non è uno schema di verifica: {}
 Not a language code: {}	Non è un codice lingua: {}
@@ -617,15 +629,22 @@ Number of devices	Numero di dispositivi
 Number of down conductors (0: as many as the class needs for the walls)	Numero di calate (0: quante ne richiede la classe per i muri)
 Number the sections 1, 2, 3 … on every level first	Numerare prima le sezioni 1, 2, 3 … a ogni livello
 Numbering schemes of the revision index	Schemi di numerazione dell'indice di revisione
+Numbering schemes of wires and devices	Schemi di numerazione di conduttori e dispositivi
 Numbers the slots of the cards of a rack in the order of its table	Numera gli slot delle schede di un rack nell’ordine della sua tabella
 OK	OK
 Object	Oggetto
 Off	Disattivato
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Le versioni precedenti di OpenECraft, anche quelle dei colleghi, non possono aprire il progetto convertito.
 On	Attivato
+One number per connection (shared by its wires)	Un numero per collegamento (comune ai suoi conduttori)
+One number per wire (between two connection points)	Un numero per conduttore (tra due punti di connessione)
+Only at function definitions	Solo alle definizioni di funzione
 Only cables with a question mark in their tag get a number	Ricevono un numero solo i cavi con un punto interrogativo nella sigla
+Only conductors	Solo conduttori
 Only rows containing this text	Solo righe che contengono questo testo
 Only the boxes this update scheme takes	Solo i riquadri presi da questo schema di aggiornamento
+Only the wires the filter of this scheme keeps are numbered, the others keep their numbers	Solo i conduttori mantenuti dal filtro di questo schema vengono numerati, gli altri mantengono i loro numeri
+Only trades	Solo discipline
 Only web and e-mail addresses (http, https, mailto) are links	Solo gli indirizzi web ed e-mail (http, https, mailto) sono link
 Only {} connected	Solo {} collegato
 Open	Aperto
@@ -666,6 +685,7 @@ PV array	Campo fotovoltaico
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Unità di imballaggio
 Page	Pagina
+Page / column (3.4.1)	Pagina / colonna (3.4.1)
 Page description	Descrizione pagina
 Page name	Nome della pagina
 Page name as shown by list_pages	Nome pagina come mostrato da list_pages
@@ -702,6 +722,7 @@ Parts	Articoli
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Articoli (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Superato
 Password	Password
+Phase (L)	Fase (L)
 Phase sequence	Senso ciclico delle fasi
 Phases	Fasi
 Phone	Telefono
@@ -734,6 +755,7 @@ Position switch, proximity sensor	Interruttore di posizione, sensore di prossimi
 Position switches	Interruttori di posizione
 Potential	Potenziale
 Potential name	Nome potenziale
+Potential name (L1, +24V, otherwise counted)	Nome potenziale (L1, +24V, altrimenti numerato)
 Potential overview	Panoramica potenziali
 Potentials	Potenziali
 Power	Potenza
@@ -743,6 +765,7 @@ Power supply	Alimentazione
 Power supply unit	Alimentatore
 Pre-planning	Preprogettazione
 Preferred: the routing takes a longer way along it	Preferito: il percorso accetta un tragitto più lungo per passarvi
+Prefix	Prefisso
 Press	Pressa
 Previous page	Pagina precedente
 Price	Prezzo
@@ -774,6 +797,7 @@ Prospective fault current at the origin (kA)	Corrente di guasto presunta all'ori
 Protection	Protezione
 Protective conductor (Ω)	Conduttore di protezione (Ω)
 Protective device	Dispositivo di protezione
+Protective earth (PE)	Conduttore di protezione (PE)
 Protective measure	Misura di protezione
 Pump	Pompa
 Push button, switch	Pulsante, interruttore
@@ -890,6 +914,7 @@ Select a part in the tree or create a new one.	Seleziona un articolo nell'albero
 Selection list	Elenco di selezione
 Sensors, switches, pushbuttons	Sensori, interruttori, pulsanti
 Separator text	Testo separatore
+Sequential (1, 2, 3 …)	Sequenziale (1, 2, 3 …)
 Server	Server
 Service space	Spazio di servizio
 Settings	Impostazioni
@@ -909,6 +934,7 @@ Sign in with Cloudflare Access	Accedi con Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Accesso con Cloudflare Access nel browser web…
 Sign out	Esci
 Sign the report	Firma il rapporto
+Signal	Segnale
 Signal lamp	Lampada di segnalazione
 Signal range	Campo del segnale
 Signal type	Tipo di segnale
@@ -921,6 +947,7 @@ Signed in with Cloudflare Access	Accesso eseguito con Cloudflare Access
 Signed out	Disconnesso
 Signing in…	Accesso in corso…
 Simulation	Simulazione
+Single wires	Conduttori singoli
 Single-line	Unifilare
 Single-line / multi-line	Unifilare / multifilare
 Single-line diagram	Schema unifilare
@@ -941,6 +968,7 @@ Standard	Norma
 Standards	Norme
 Star source	Sorgente a stella
 Start	Inizio
+Start at	Inizia da
 Started	Avviato
 State	Stato
 Station	Stazione
@@ -1140,6 +1168,7 @@ Wire number	Numero conduttore
 Wire numbering	Numerazione conduttori
 Wired	Cablato
 Wires	Conduttori
+Wires of harnesses	Conduttori di cablaggi
 Wiring	Cablatura
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Vi si svolge un lavoro pericoloso al buio: l'area mantiene un decimo del suo illuminamento, almeno 15 lx, in funzionamento di emergenza
 Workflow bundles	Gruppi di schemi

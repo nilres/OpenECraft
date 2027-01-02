@@ -947,7 +947,6 @@ Diameter / bends	Diameter / bochten
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	Diameter van een ronddraad; 0: een strip 30 x 3,5 mm
 Diameter of the rod	Diameter van de staaf
 Dictionary for translators: one column per language	Woordenboek voor vertalers: één kolom per taal
-Digits	Cijfers
 Dimension	Maatvoering
 Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	De hoogte tussen twee punten van het getoonde vlak bematen: klik op beide, daarna waar de lijn komt; een uiteinde op een punt van een element volgt het
 Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	De rechte afstand tussen twee punten van het getoonde vlak bematen: klik op beide, daarna waar de lijn komt; een uiteinde op een punt van een element volgt het
@@ -1106,6 +1105,7 @@ Edit harness	Kabelboom bewerken
 Edit in table	Bewerken in tabel
 Edit in table…	Bewerken in tabel…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Bewerkmodus: sleep de gebouwen naar hun plaats in de situatietekening en draai ze; een klik op een ruimte opent die niet meer
+Edit schemes…	Schema's bewerken…
 Edit several identifiers	Meerdere aanduidingen bewerken
 Edit template	Sjabloon bewerken
 Editable copy of this plot frame	Bewerkbare kopie van dit plotkader
@@ -1958,7 +1958,6 @@ Named copy of this form, for report blocks	Benoemde kopie van dit formulier, voo
 Names as its author	Noemt als auteur
 Names of the programs	Namen van de programma's
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Namen: letter (kenletters), n (teller), page, column en row (waar het apparaat geplaatst wordt), verbonden met &; pad_digits(page, 2) schrijft pagina 9 als 09. Zonder n krijgt een tweede apparaat op dezelfde plek .2.
-Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Namen: letter (kenletters), n (teller), page, column en row (waar de hoofdfunctie staat), verbonden met &
 Navigators	Navigators
 Negated	Omgekeerd
 Nested in {}	Genest in {}
@@ -2093,7 +2092,6 @@ No macro box fits the filter.	Geen macrokader past bij het filter.
 No macros yet. Select items in a schematic and save them as a macro.	Nog geen macro's. Selecteer elementen in een schema en sla ze op als macro.
 No modules: plug in PLC cards of the schematic.	Geen modules: plaats PLC-kaarten uit het schema.
 No neighbour to adopt the tag from; it keeps the one it had	Geen buur om de codering van over te nemen; de vorige blijft
-No numbers for	Geen nummers voor
 No option fits the filter.	Geen optie voldoet aan het filter.
 No other cabinet in the project	Geen andere kast in het project
 No other symbol fits these placements	Geen ander symbool past bij deze plaatsingen
@@ -2585,7 +2583,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Vermogensverlies dat niet door de artikelen wordt gedekt (technische gegevens Power loss: 7.5 W)
 Power: {} W	Vermogen: {} W
 Pre-planning (CSV, Excel)	Voorplanning (CSV, Excel)
-Prefix	Voorvoegsel
 Prefix by the kind of the target page	Voorvoegsel naar het soort doelpagina
 Press a key…	Druk op een toets…
 Pressure: {} bar	Druk: {} bar
@@ -3284,7 +3281,6 @@ Star a command in Plugin commands to pin it here	Markeer een opdracht met de ste
 Star: the first point refers to all, the others to it	Ster: het eerste punt verwijst naar alle, de andere naar dit punt
 Start again when the page structure changes	Opnieuw beginnen wanneer de paginastructuur verandert
 Start angle	Beginhoek
-Start at	Beginnen bij
 Start byte	Startbyte
 Start of a move: Keep connections the other way round	Begin van een verplaatsing: Verbindingen behouden omgekeerd
 Start of the arc	Begin van de boog
@@ -3667,7 +3663,6 @@ The project of the last session is now kept in the browser's file system.	Het pr
 The project server does not answer: changes are not saved on it until the connection is back	De projectserver antwoordt niet: wijzigingen worden daar pas opgeslagen als de verbinding terug is
 The project server has confirmed no save of this session yet	De projectserver heeft nog geen opslag van deze sessie bevestigd
 The project server {} could not open {}.	De projectserver {} kon {} niet openen.
-The project uses the schemes of {}	Het project gebruikt de schema's van {}
 The project would be saved as {}. There is a project already, which would be replaced.	Het project zou worden opgeslagen als {}. Daar staat al een project, dat zou worden vervangen.
 The project's list; a change here gives the kind a list of its own.	De lijst van het project; een wijziging hier geeft de soort een eigen lijst.
 The project's own page templates as a file	De eigen paginasjablonen van het project als bestand
@@ -3902,7 +3897,6 @@ Use as project default	Als projectstandaard gebruiken
 Use for all pages	Voor alle pagina's gebruiken
 Use key	Sleutel gebruiken
 Use main terminals	Hoofdklemmen gebruiken
-Use schemes	Schema's gebruiken
 Use the project's list	Lijst van het project gebruiken
 Use the title bar of the system	Titelbalk van het systeem gebruiken
 Used by {} pages	Gebruikt door {} pagina's

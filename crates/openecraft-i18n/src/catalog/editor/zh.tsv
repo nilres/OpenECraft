@@ -919,7 +919,6 @@ Diameter / bends	直径 / 弯曲
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	圆导线的直径；0：扁钢 30 x 3.5 mm
 Diameter of the rod	接闪杆直径
 Dictionary for translators: one column per language	供翻译人员使用的词典：每种语言一列
-Digits	位数
 Dimension	尺寸标注
 Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	标注所示面上两点之间的高度：依次单击两点，再单击线的位置；位于元件点上的端点随元件移动
 Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	标注所示面上两点之间的直线距离：依次单击两点，再单击线的位置；位于元件点上的端点随元件移动
@@ -1077,6 +1076,7 @@ Edit harness	编辑线束
 Edit in table	在表格中编辑
 Edit in table…	在表格中编辑…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	编辑模式：在总平面图中将建筑物拖到其位置并旋转；单击房间不再打开它
+Edit schemes…	编辑方案…
 Edit several identifiers	编辑多个标识符
 Edit template	编辑模板
 Editable copy of this plot frame	此图框的可编辑副本
@@ -1908,7 +1908,6 @@ Named copy of this form, for report blocks	此表单的命名副本，用于报�
 Names as its author	自称的作者
 Names of the programs	程序名称
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	名称：letter（标识字母）、n（计数器）、page、column 和 row（设备放置的位置），用 & 连接；pad_digits(page, 2) 将第 9 页写为 09。没有 n 时，同一位置的第二个设备得到 .2。
-Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	名称：letter（标识字母）、n（计数器）、page、column 和 row（主功能所在位置），用 & 连接
 Navigators	导航器
 Negated	取反
 Neutral conductor (N)	中性导体 (N)
@@ -2037,7 +2036,6 @@ No macro box fits the filter.	没有符合筛选条件的宏边框。
 No macros yet. Select items in a schematic and save them as a macro.	尚无宏。在原理图中选择元素并将其另存为宏。
 No modules: plug in PLC cards of the schematic.	没有模块：请插入原理图中的 PLC 卡件。
 No neighbour to adopt the tag from; it keeps the one it had	没有可获取标识符的相邻功能；保留原有标识符
-No numbers for	不编号
 No option fits the filter.	没有符合筛选条件的选项。
 No other cabinet in the project	项目中没有其他机柜
 No panel items: place the devices in the panel layout.	没有布局元件：请在安装板布局中放置设备。
@@ -2510,7 +2508,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	部件未涵盖的功率损耗（技术数据 Power loss: 7.5 W）
 Power: {} W	功率：{} W
 Pre-planning (CSV, Excel)	预规划 (CSV, Excel)
-Prefix	前缀
 Prefix by the kind of the target page	按目标页类型的前缀
 Press a key…	请按键…
 Pressure: {} bar	压力：{} bar
@@ -3185,7 +3182,6 @@ Standoff height	支撑高度
 Star a command in Plugin commands to pin it here	在插件命令中点击星标即可将命令固定到此处
 Star: the first point refers to all, the others to it	星形：第一个点引用所有点，其他点引用第一个点
 Start again when the page structure changes	页结构更改时重新开始
-Start at	起始值
 Start byte	起始字节
 Start of a move: Keep connections the other way round	开始移动时：保持连接反向
 Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow	起始值、步长、前缀、顺序以及字母、N 和 PE 的处理方式；耦合的对接插头的引脚随之更改
@@ -3549,7 +3545,6 @@ The project keeps its revision of this item: unpin it to take the source's	项�
 The project server does not answer: changes are not saved on it until the connection is back	项目服务器无响应：在连接恢复之前，更改不会保存到服务器上
 The project server has confirmed no save of this session yet	项目服务器尚未确认本次会话的任何保存
 The project server {} could not open {}.	项目服务器 {} 无法打开 {}。
-The project uses the schemes of {}	项目使用 {} 的方案
 The project would be saved as {}. There is a project already, which would be replaced.	项目将保存为 {}。那里已有一个项目，它将被替换。
 The project's list; a change here gives the kind a list of its own.	项目的列表；在此更改会为该类型建立自己的列表。
 The project's own page templates as a file	项目自己的页模板，作为文件
@@ -3782,7 +3777,6 @@ Use as project default	用作项目默认值
 Use for all pages	用于所有页
 Use key	使用密钥
 Use main terminals	使用主端子
-Use schemes	使用方案
 Use the project's list	使用项目的列表
 Use the title bar of the system	使用系统标题栏
 Used by {} pages	由 {} 个页使用

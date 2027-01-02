@@ -945,7 +945,6 @@ Diameter / bends	Діаметр / згини
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	Діаметр круглого дроту; 0: смуга 30 x 3,5 мм
 Diameter of the rod	Діаметр стрижня
 Dictionary for translators: one column per language	Словник для перекладачів: один стовпець на мову
-Digits	Цифри
 Dimension	Розмір
 Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Вказати висоту між двома точками показаної поверхні: клацніть обидві, потім місце лінії; кінець на точці елемента рухається за ним
 Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Вказати відстань по прямій між двома точками показаної поверхні: клацніть обидві, потім місце лінії; кінець на точці елемента рухається за ним
@@ -1104,6 +1103,7 @@ Edit harness	Змінити джгут
 Edit in table	Редагувати в таблиці
 Edit in table…	Редагувати в таблиці…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Режим редагування: перетягуйте будівлі на їхні місця на ситуаційному плані й повертайте їх; клацання по приміщенню більше не відкриває його
+Edit schemes…	Редагувати схеми…
 Edit several identifiers	Редагувати кілька позначень
 Edit template	Редагувати шаблон
 Editable copy of this plot frame	Редагована копія цієї рамки аркуша
@@ -1956,7 +1956,6 @@ Named copy of this form, for report blocks	Іменована копія ціє�
 Names as its author	Вказує автором
 Names of the programs	Імена програм
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Імена: letter (літерний код), n (лічильник), page, column і row (місце розміщення пристрою), з'єднані знаком &; pad_digits(page, 2) записує сторінку 9 як 09. Без n другий пристрій у тому самому місці отримує .2.
-Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Імена: letter (літерний код), n (лічильник), page, column і row (місце головної функції), з'єднані знаком &
 Navigators	Навігатори
 Negated	Інвертовано
 Nested in {}	Вкладено в {}
@@ -2091,7 +2090,6 @@ No macro box fits the filter.	Немає рамок макросів, що ві�
 No macros yet. Select items in a schematic and save them as a macro.	Макросів ще немає. Виберіть елементи на схемі та збережіть їх як макрос.
 No modules: plug in PLC cards of the schematic.	Немає модулів: встановіть плати ПЛК зі схеми.
 No neighbour to adopt the tag from; it keeps the one it had	Немає сусіда, у якого можна перейняти позначення; лишається попереднє
-No numbers for	Без номерів для
 No option fits the filter.	Жодна опція не відповідає фільтру.
 No other cabinet in the project	У проєкті немає іншої шафи
 No other symbol fits these placements	Жоден інший символ не підходить для цих розміщень
@@ -2583,7 +2581,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Втрати потужності, не враховані виробами (технічні дані Power loss: 7.5 W)
 Power: {} W	Потужність: {} W
 Pre-planning (CSV, Excel)	Попереднє планування (CSV, Excel)
-Prefix	Префікс
 Prefix by the kind of the target page	Префікс за видом цільової сторінки
 Press a key…	Натисніть клавішу…
 Pressure: {} bar	Тиск: {} bar
@@ -3282,7 +3279,6 @@ Star a command in Plugin commands to pin it here	Позначте команду
 Star: the first point refers to all, the others to it	Зірка: перша точка посилається на всі, інші – на неї
 Start again when the page structure changes	Починати знову, коли змінюється структура сторінки
 Start angle	Початковий кут
-Start at	Почати з
 Start byte	Початковий байт
 Start of a move: Keep connections the other way round	Початок переміщення: «Зберігати з'єднання» навпаки
 Start of the arc	Початок дуги
@@ -3662,7 +3658,6 @@ The project of the last session is now kept in the browser's file system.	Про
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проєктів не відповідає: зміни не зберігаються на ньому, доки з'єднання не відновиться
 The project server has confirmed no save of this session yet	Сервер проєктів ще не підтвердив жодного збереження в цьому сеансі
 The project server {} could not open {}.	Сервер проєктів {} не зміг відкрити {}.
-The project uses the schemes of {}	Проєкт використовує схеми з {}
 The project would be saved as {}. There is a project already, which would be replaced.	Проєкт буде збережено як {}. Там уже є проєкт, його буде замінено.
 The project's list; a change here gives the kind a list of its own.	Список проєкту; зміна тут дає виду власний список.
 The project's own page templates as a file	Власні шаблони сторінок проєкту як файл
@@ -3897,7 +3892,6 @@ Use as project default	Використовувати як стандарт пр
 Use for all pages	Використовувати для всіх сторінок
 Use key	Використати ключ
 Use main terminals	Використовувати головні клеми
-Use schemes	Використати схеми
 Use the project's list	Використати список проєкту
 Use the title bar of the system	Використовувати заголовок вікна системи
 Used by {} pages	Використовується на {} сторінках

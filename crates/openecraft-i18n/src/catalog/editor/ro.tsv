@@ -946,7 +946,6 @@ Diameter / bends	Diametru / curburi
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	Diametrul unei sârme rotunde; 0: o platbandă 30 x 3,5 mm
 Diameter of the rod	Diametrul tijei
 Dictionary for translators: one column per language	Dicționar pentru traducători: o coloană pentru fiecare limbă
-Digits	Cifre
 Dimension	Cotă
 Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Cotează înălțimea între două puncte ale feței afișate: faceți clic pe ambele, apoi unde vine linia; un capăt pe un punct al unui element îl urmează
 Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Cotează distanța în linie dreaptă între două puncte ale feței afișate: faceți clic pe ambele, apoi unde vine linia; un capăt pe un punct al unui element îl urmează
@@ -1105,6 +1104,7 @@ Edit harness	Editare cablaj
 Edit in table	Editare în tabel
 Edit in table…	Editare în tabel…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Mod de editare: trageți clădirile la locul lor în planul de situație și rotiți-le; un clic pe o încăpere nu o mai deschide
+Edit schemes…	Editează schemele…
 Edit several identifiers	Editează mai mulți identificatori
 Edit template	Editare șablon
 Editable copy of this plot frame	Copie editabilă a acestui chenar
@@ -1957,7 +1957,6 @@ Named copy of this form, for report blocks	Copie denumită a acestui formular, p
 Names as its author	Indică drept autor
 Names of the programs	Numele programelor
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nume: letter (litere de identificare), n (contor), page, column și row (unde este plasat dispozitivul), unite cu &; pad_digits(page, 2) scrie pagina 9 ca 09. Fără n, un al doilea dispozitiv în același loc primește .2.
-Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nume: letter (litere de identificare), n (contor), page, column și row (unde se află funcția principală), unite cu &
 Navigators	Navigatoare
 Negated	Negat
 Nested in {}	Imbricat în {}
@@ -2092,7 +2091,6 @@ No macro box fits the filter.	Nicio casetă macro nu corespunde filtrului.
 No macros yet. Select items in a schematic and save them as a macro.	Încă nu există macro-uri. Selectați elemente într-o schemă și salvați-le ca macro.
 No modules: plug in PLC cards of the schematic.	Nu există module: inserați carduri PLC din schemă.
 No neighbour to adopt the tag from; it keeps the one it had	Niciun vecin de la care să se preia eticheta; rămâne cea anterioară
-No numbers for	Fără numere pentru
 No option fits the filter.	Nicio opțiune nu corespunde filtrului.
 No other cabinet in the project	Niciun alt dulap în proiect
 No other symbol fits these placements	Niciun alt simbol nu se potrivește acestor amplasări
@@ -2584,7 +2582,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Putere disipată neacoperită de articole (date tehnice Power loss: 7.5 W)
 Power: {} W	Putere: {} W
 Pre-planning (CSV, Excel)	Preplanificare (CSV, Excel)
-Prefix	Prefix
 Prefix by the kind of the target page	Prefix după tipul paginii țintă
 Press a key…	Apăsați o tastă…
 Pressure: {} bar	Presiune: {} bar
@@ -3283,7 +3280,6 @@ Star a command in Plugin commands to pin it here	Marcați o comandă cu steaua �
 Star: the first point refers to all, the others to it	Stea: primul punct face referire la toate, celelalte la el
 Start again when the page structure changes	Reîncepere când se schimbă structura paginii
 Start angle	Unghi de început
-Start at	Început la
 Start byte	Octet de start
 Start of a move: Keep connections the other way round	Începutul unei mutări: Păstrează conexiunile invers
 Start of the arc	Începutul arcului
@@ -3662,7 +3658,6 @@ The project of the last session is now kept in the browser's file system.	Proiec
 The project server does not answer: changes are not saved on it until the connection is back	Serverul de proiecte nu răspunde: modificările nu sunt salvate pe el până nu revine conexiunea
 The project server has confirmed no save of this session yet	Serverul de proiecte nu a confirmat încă nicio salvare a acestei sesiuni
 The project server {} could not open {}.	Serverul de proiecte {} nu a putut deschide {}.
-The project uses the schemes of {}	Proiectul folosește schemele din {}
 The project would be saved as {}. There is a project already, which would be replaced.	Proiectul ar fi salvat ca {}. Acolo există deja un proiect, care ar fi înlocuit.
 The project's list; a change here gives the kind a list of its own.	Lista proiectului; o modificare aici dă tipului o listă proprie.
 The project's own page templates as a file	Șabloanele de pagină proprii ale proiectului ca fișier
@@ -3897,7 +3892,6 @@ Use as project default	Utilizare ca implicit pentru proiect
 Use for all pages	Utilizare pentru toate paginile
 Use key	Folosește cheia
 Use main terminals	Folosește borne principale
-Use schemes	Folosește schemele
 Use the project's list	Folosește lista proiectului
 Use the title bar of the system	Folosește bara de titlu a sistemului
 Used by {} pages	Utilizat de {} pagini

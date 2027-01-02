@@ -106,6 +106,7 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
     "crates/openecraft-design/src/interchange.rs",
     "crates/openecraft-design/src/macro_boxes/schemes.rs",
     "crates/openecraft-model/src/identity.rs",
+    "crates/openecraft-model/src/model/designation_schemes.rs",
     "crates/openecraft-model/src/model/member_numbering.rs",
     "crates/openecraft-model/src/model/standards.rs",
     // The rename of a property follows General and every standard.
@@ -115,7 +116,7 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
 
 #[test]
 fn kinds_chosen_by_name_are_read_through_the_standards() {
-    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes", "prj.comparison_schemes", "prj.macro_update_schemes", "scheme_bundles.bundles", "prj.member_numberings"];
+    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes", "prj.comparison_schemes", "prj.macro_update_schemes", "scheme_bundles.bundles", "prj.member_numberings", "prj.designation_schemes"];
     let names = |text: &str| text.lines().any(|l| !l.trim_start().starts_with("//") && fields.iter().any(|f| l.contains(f)));
     let found: Vec<String> = all_rust_files()
         .iter()
@@ -596,7 +597,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("unplaced", &["index", "letter_codes", "model", "ops", "parts", "plc", "plc_hw", "plugs", "symbols"]),
     ("unused_items", &["block_format", "forms", "frame", "functions", "marking", "model", "preplanning", "properties"]),
     ("mounting", &["model"]),
-    ("wirenum", &["frame", "model", "netlist"]),
+    // functions: the filter of a numbering names function definitions (F25.3)
+    ("wirenum", &["frame", "functions", "model", "netlist"]),
     ("changes", &["engine", "model", "options"]),
     ("history", &["changes", "model", "engine"]),
     ("translation", &["model"]),

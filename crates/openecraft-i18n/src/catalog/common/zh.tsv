@@ -75,6 +75,7 @@ CPU	CPU
 Cable	电缆
 Cable clamp rail	电缆夹紧导轨
 Cable core	电缆芯线
+Cable cores	电缆芯线
 Cable definition	电缆定义
 Cable duct	线槽
 Cable overview	电缆概览
@@ -183,6 +184,8 @@ Custom	自定义
 Cut threads on the machine	在机器上攻丝
 Cutout	开孔
 Cutouts	开孔
+DC +	DC +
+DC -	DC -
 DCavg (%)	DCavg (%)
 DWG drawing	DWG 图纸
 DXF drawing	DXF 图纸
@@ -217,6 +220,7 @@ Device {}	设备 {}
 Device {} already exists	设备 {} 已存在
 Devices	设备
 Diameter (mm)	直径 (mm)
+Digits	位数
 Dimensions	尺寸
 Diode	二极管
 Direction	方向
@@ -225,6 +229,7 @@ Discard changes	放弃更改
 Discard the unsaved changes of {}?	要放弃 {} 未保存的更改吗？
 Disconnector, main switch	隔离开关、主开关
 Display	显示
+Do not show the numbers on the pages	页面上不显示编号
 Document	文档
 Documentation	文档
 Documents	文档
@@ -298,6 +303,7 @@ Fluid device groups	流体设备组
 Fluid netlist	流体网络表
 Fluid power	流体动力
 Format	格式
+Format (placeholders)	格式（占位符）
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	说明块是否适用的项目格式，例如 project.name = \"Line 1\"；不适用的块没有页面；空：适用
 Forms and frames	表单和图框
 Frame	外框
@@ -392,6 +398,7 @@ Key of the setting, e.g. project.warn_moved or warn_moved	设置的键，例如 
 Kind	类型
 Label	标签
 Labeling scheme	标记方案
+Labels placed on a wire still show them	放在导线上的标签仍会显示
 Language	语言
 Languages	语言
 Larger round holes are milled, mm	大于此值的圆孔将被铣削，mm
@@ -507,7 +514,9 @@ Name of the plot, e.g. the cadastral parcel	场地名称，例如地籍宗地
 Name of the point, e.g. a survey point	点的名称，例如测量点
 Name of the template	模板名称
 Name of the title block	标题栏名称
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	名称：letter（标识字母）、n（计数器）、page、column 和 row（主功能所在位置），用 & 连接
 Net	网络
+Neutral (N)	中性线 (N)
 Never	从不
 New	新建
 New group	新建组
@@ -541,6 +550,7 @@ No labeling scheme named {}	没有名为 {} 的标记方案
 No layer {}	没有图层 {}
 No machine {}	机器 {} 不存在
 No macro named {}	没有名为 {} 的宏
+No numbers for	不编号
 No observer {}	观察者 {} 不存在
 No page named {}	没有名为 {} 的页
 No page with id {}	不存在 ID 为 {} 的页
@@ -583,6 +593,8 @@ No wire with id {}	没有 ID 为 {} 的导线
 No workspace named {}	不存在名为 {} 的工作区
 Nominal size	公称尺寸
 None	无
+None chosen: all	未选择：全部
+None chosen: all; hoses and pipes stay	未选择：全部；软管和管道保留
 Not OK	不合格
 Not a check scheme: {}	不是检查方案：{}
 Not a language code: {}	不是语言代码：{}
@@ -609,15 +621,22 @@ Number of devices	设备数
 Number of down conductors (0: as many as the class needs for the walls)	引下线数量（0：按类别对墙体所需的数量）
 Number the sections 1, 2, 3 … on every level first	先在每一级将分节编号为 1, 2, 3 …
 Numbering schemes of the revision index	修订索引的编号方案
+Numbering schemes of wires and devices	导线和设备的编号方案
 Numbers the slots of the cards of a rack in the order of its table	按机架表格中的顺序为其卡件的插槽编号
 OK	OK
 Object	对象
 Off	关
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	较早版本的 OpenECraft（包括同事使用的版本）无法打开转换后的项目。
 On	开
+One number per connection (shared by its wires)	每个连接一个编号（其导线共用）
+One number per wire (between two connection points)	每根导线一个编号（两个连接点之间）
+Only at function definitions	仅限功能定义
 Only cables with a question mark in their tag get a number	只有标识符中带问号的电缆才会获得编号
+Only conductors	仅限导体
 Only rows containing this text	仅包含此文本的行
 Only the boxes this update scheme takes	仅此更新方案选取的边框
+Only the wires the filter of this scheme keeps are numbered, the others keep their numbers	仅对此方案的筛选保留的导线编号，其他导线保留其编号
+Only trades	仅限专业
 Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
 Only {} connected	仅 {} 已连接
 Open	待完成
@@ -658,6 +677,7 @@ PV array	光伏阵列
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	包装数量
 Page	页
+Page / column (3.4.1)	页 / 列 (3.4.1)
 Page description	页描述
 Page name	页名
 Page name as shown by list_pages	list_pages 显示的页名
@@ -694,6 +714,7 @@ Parts	部件
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	部件 (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	通过
 Password	密码
+Phase (L)	相线 (L)
 Phase sequence	相序
 Phases	相
 Phone	电话
@@ -726,6 +747,7 @@ Position switch, proximity sensor	位置开关、接近开关
 Position switches	位置开关
 Potential	电位
 Potential name	电位名称
+Potential name (L1, +24V, otherwise counted)	电位名称（L1、+24V，否则按计数）
 Potential overview	电位概览
 Potentials	电位
 Power	功率
@@ -735,6 +757,7 @@ Power supply	供电
 Power supply unit	电源
 Pre-planning	预规划
 Preferred: the routing takes a longer way along it	优先：即使路线更长也沿此路径布线
+Prefix	前缀
 Press	压力机
 Previous page	上一页
 Price	价格
@@ -766,6 +789,7 @@ Prospective fault current at the origin (kA)	电源进线处的预期故障电�
 Protection	保护
 Protective conductor (Ω)	保护导体 (Ω)
 Protective device	保护设备
+Protective earth (PE)	保护导体 (PE)
 Protective measure	保护措施
 Pump	泵
 Push button, switch	按钮、开关
@@ -880,6 +904,7 @@ Select a part in the tree or create a new one.	在树中选择一个部件或新
 Selection list	选择列表
 Sensors, switches, pushbuttons	传感器、开关、按钮
 Separator text	分隔文本
+Sequential (1, 2, 3 …)	连续（1、2、3 …）
 Server	服务器
 Service space	维护空间
 Settings	设置
@@ -899,6 +924,7 @@ Sign in with Cloudflare Access	使用 Cloudflare Access 登录
 Sign in with Cloudflare Access in the web browser…	正在网页浏览器中使用 Cloudflare Access 登录…
 Sign out	注销
 Sign the report	在报告上签名
+Signal	信号
 Signal lamp	信号灯
 Signal range	信号范围
 Signal type	信号类型
@@ -911,6 +937,7 @@ Signed in with Cloudflare Access	已使用 Cloudflare Access 登录
 Signed out	已注销
 Signing in…	正在登录…
 Simulation	仿真
+Single wires	单根导线
 Single-line	单线
 Single-line / multi-line	单线 / 多线
 Single-line diagram	单线图
@@ -930,6 +957,7 @@ Stand-offs	支座
 Standard	标准
 Standards	标准
 Start	开始
+Start at	起始值
 Started	已开始
 State	状态
 Station	站
@@ -1124,6 +1152,7 @@ Wire number	线号
 Wire numbering	导线编号
 Wired	已接线
 Wires	导线
+Wires of harnesses	线束的导线
 Wiring	接线
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	在那里进行在黑暗中危险的工作：应急运行时该区域保持其照度的十分之一，至少 15 lx
 Workflow bundles	方案组合

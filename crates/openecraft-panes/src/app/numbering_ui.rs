@@ -38,6 +38,10 @@ pub struct NumberingUi {
     pub letters: String,
     /// The settings of new device tags as edited.
     pub tags: Option<TagsDraft>,
+    /// The name the settings of wires or devices are kept by as a scheme, as typed.
+    pub scheme: String,
+    /// The scheme whose filter limits the numbering of the wires; empty: all.
+    pub run_filter: String,
 }
 
 /// The settings of new device tags being edited: a format being typed may not be readable yet, so the draft is

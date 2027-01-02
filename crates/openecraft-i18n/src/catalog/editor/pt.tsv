@@ -946,7 +946,6 @@ Diameter / bends	Diâmetro / curvas
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	Diâmetro de um fio redondo; 0: uma fita 30 x 3,5 mm
 Diameter of the rod	Diâmetro da haste
 Dictionary for translators: one column per language	Dicionário para tradutores: uma coluna por idioma
-Digits	Dígitos
 Dimension	Cota
 Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Cotar a altura entre dois pontos da face mostrada: clique em ambos e depois onde fica a linha; uma extremidade num ponto de um elemento segue-o
 Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Cotar a distância reta entre dois pontos da face mostrada: clique em ambos e depois onde fica a linha; uma extremidade num ponto de um elemento segue-o
@@ -1105,6 +1104,7 @@ Edit harness	Editar chicote
 Edit in table	Editar em tabela
 Edit in table…	Editar em tabela…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Modo de edição: arraste os edifícios para os seus lugares na planta de situação e gire-os; um clique num ambiente não o abre mais
+Edit schemes…	Editar esquemas…
 Edit several identifiers	Editar vários identificadores
 Edit template	Editar modelo
 Editable copy of this plot frame	Cópia editável desta moldura de plotagem
@@ -1957,7 +1957,6 @@ Named copy of this form, for report blocks	Cópia nomeada deste formulário, par
 Names as its author	Indica como autor
 Names of the programs	Nomes dos programas
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nomes: letter (letras de identificação), n (contador), page, column e row (onde o dispositivo é colocado), unidos com &; pad_digits(page, 2) escreve a página 9 como 09. Sem n, um segundo dispositivo no mesmo lugar recebe .2.
-Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nomes: letter (letras de identificação), n (contador), page, column e row (onde está a função principal), unidos com &
 Navigators	Navegadores
 Negated	Negado
 Nested in {}	Aninhado em {}
@@ -2092,7 +2091,6 @@ No macro box fits the filter.	Nenhuma caixa de macro corresponde ao filtro.
 No macros yet. Select items in a schematic and save them as a macro.	Ainda não há macros. Selecione itens em um esquema elétrico e salve-os como macro.
 No modules: plug in PLC cards of the schematic.	Nenhum módulo: insira cartões de CLP do esquema elétrico.
 No neighbour to adopt the tag from; it keeps the one it had	Nenhum vizinho de quem assumir a identificação; mantém a que tinha
-No numbers for	Sem números para
 No option fits the filter.	Nenhuma opção corresponde ao filtro.
 No other cabinet in the project	Nenhum outro armário no projeto
 No other symbol fits these placements	Nenhum outro símbolo se ajusta a estas colocações
@@ -2584,7 +2582,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Perda de potência não coberta pelas peças (dados técnicos Power loss: 7.5 W)
 Power: {} W	Potência: {} W
 Pre-planning (CSV, Excel)	Pré-planejamento (CSV, Excel)
-Prefix	Prefixo
 Prefix by the kind of the target page	Prefixo conforme o tipo da página de destino
 Press a key…	Pressione uma tecla…
 Pressure: {} bar	Pressão: {} bar
@@ -3283,7 +3280,6 @@ Star a command in Plugin commands to pin it here	Marque um comando com a estrela
 Star: the first point refers to all, the others to it	Estrela: o primeiro ponto refere-se a todos, os outros a ele
 Start again when the page structure changes	Recomeçar quando a estrutura da página mudar
 Start angle	Ângulo inicial
-Start at	Começar em
 Start byte	Byte inicial
 Start of a move: Keep connections the other way round	Início de um movimento: Manter conexões ao contrário
 Start of the arc	Início do arco
@@ -3663,7 +3659,6 @@ The project of the last session is now kept in the browser's file system.	O proj
 The project server does not answer: changes are not saved on it until the connection is back	O servidor de projetos não responde: as alterações não são salvas nele até a conexão voltar
 The project server has confirmed no save of this session yet	O servidor de projetos ainda não confirmou nenhum salvamento desta sessão
 The project server {} could not open {}.	O servidor de projetos {} não conseguiu abrir {}.
-The project uses the schemes of {}	O projeto usa os esquemas de {}
 The project would be saved as {}. There is a project already, which would be replaced.	O projeto seria guardado como {}. Já existe aí um projeto, que seria substituído.
 The project's list; a change here gives the kind a list of its own.	A lista do projeto; uma alteração aqui dá ao tipo uma lista própria.
 The project's own page templates as a file	Os modelos de página próprios do projeto como arquivo
@@ -3898,7 +3893,6 @@ Use as project default	Usar como padrão do projeto
 Use for all pages	Usar para todas as páginas
 Use key	Usar chave
 Use main terminals	Usar bornes principais
-Use schemes	Usar esquemas
 Use the project's list	Usar a lista do projeto
 Use the title bar of the system	Usar a barra de título do sistema
 Used by {} pages	Usado por {} páginas

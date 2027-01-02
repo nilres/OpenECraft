@@ -511,6 +511,23 @@ numbering gets a *Format* scheme with placeholders (`{page}`, `{column}`, `{row}
 value of the rest), counter digits and step, and potential kinds that get no number
 (e.g. PE). Commands: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
 
+**Filters of the wire numbering** say which connections get a number: none of chosen potential kinds, only those of
+chosen trades (electrical engineering, fluid power, process engineering), only those at a function with one of the
+chosen function definitions, only those carried by single wires, cable cores or wires of harnesses. A connection that
+is left out loses an automatic number; one set by hand stays. *Do not show the numbers on the pages* keeps the numbers
+in the lists only; labels placed on a wire still show them. `set_wire_numbering` takes `skip_kinds`, `trades`,
+`functions`, `conductors` and `hidden`.
+
+**Numbering schemes of wires and devices** keep these settings by a name: *Save scheme* in the wire numbering and in
+*Device tags…* stores what the project numbers by now, and the list beside it takes a scheme. The project numbers by a
+copy, so a scheme changed later changes nothing until it is taken again; numbers and tags that exist stay until the
+next run. A scheme holds the wire numbering, the tags of new devices with their formats per identifying letter, or
+both. The pane *Schemes* edits, copies, exports and imports schemes; a scheme imported into another project numbers
+the same way. They are library items: a standard of the project can bring them. A scheme can also hold a filter alone:
+chosen beside *Number wires* (`renumber_wires --filter Control`), it limits that run, and all other connections keep
+their numbers. Commands: `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
+`import_designation_scheme`.
+
 The device numbering takes all devices, those on the current page, the devices selected on the page or
 those of a structure with everything below it (`=A1` also takes the devices of `=A1.P2`). *Only tags with
 a question mark* numbers the devices to be numbered later (`-K1?`) and leaves all others. *One counter for

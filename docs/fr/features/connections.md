@@ -564,6 +564,25 @@ valeur du reste), le nombre de chiffres du compteur et le pas, et les types de p
 qui ne reçoivent pas de numéro (par exemple PE). Commandes : `renumber_devices`,
 `renumber_pages`, `set_wire_numbering`.
 
+**Les filtres de la numérotation des fils** disent quelles liaisons reçoivent un numéro : aucune de certains types de
+potentiel, seulement celles de certains métiers (électrotechnique, technique des fluides, génie des procédés),
+seulement celles à une fonction ayant une des définitions de fonction choisies, seulement celles portées par des fils
+isolés, des conducteurs de câble ou des fils de faisceaux. Une liaison exclue perd un numéro automatique ; un numéro
+saisi à la main reste. *Ne pas afficher les numéros sur les pages* ne garde les numéros que dans les listes ; les
+étiquettes placées sur un fil les affichent encore. `set_wire_numbering` accepte `skip_kinds`, `trades`, `functions`,
+`conductors` et `hidden`.
+
+**Les schémas de numérotation des fils et des appareils** gardent ces réglages sous un nom : *Enregistrer le schéma*
+dans la numérotation des fils et dans *Repères des appareils…* enregistre ce selon quoi le projet numérote
+actuellement, et la liste voisine reprend un schéma. Le projet numérote selon une copie : un schéma modifié plus tard
+ne change rien tant qu'il n'est pas repris ; les numéros et repères existants restent jusqu'au prochain passage. Un
+schéma contient la numérotation des fils, les repères des nouveaux appareils avec leurs formats par lettre repère, ou
+les deux. Le volet *Schémas* modifie, copie, exporte et importe les schémas ; un schéma importé dans un autre projet
+numérote de la même manière. Ce sont des éléments de bibliothèque : une norme du projet peut les apporter. Un schéma
+peut aussi ne contenir qu'un filtre : choisi à côté de *Numéroter les fils* (`renumber_wires --filter Control`), il
+limite ce passage, et toutes les autres liaisons gardent leurs numéros. Commandes : `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
+`import_designation_scheme`.
+
 La numérotation des appareils prend tous les appareils, ceux de la page courante, ceux sélectionnés sur la
 page ou ceux d'une structure avec tout ce qui est en dessous (`=A1` prend aussi les appareils de
 `=A1.P2`). *Seulement les repères avec un point d'interrogation* numérote les appareils à numéroter plus

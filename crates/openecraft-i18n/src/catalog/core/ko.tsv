@@ -493,8 +493,6 @@ Cutout legend	컷아웃 목록
 Cylinder	실린더
 Cylinder, double-acting	실린더, 복동식
 Cylinder, single-acting	실린더, 단동식
-DC +	DC +
-DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC 제어 회로는 파란색이어야 합니다(IEC 60204-1, 13.2.4)
 DC/DC converter	DC/DC 컨버터
 DGP {}	DGP {}
@@ -790,7 +788,6 @@ Foot switch NO	풋 스위치 a접점
 Foot switch NO (NFPA)	풋 스위치 a접점(NFPA)
 Force	힘
 Fork terminal	Y형 단자
-Format (placeholders)	형식(자리 표시자)
 Forms documentation	양식 문서
 Foundation earth electrode	기초 접지극
 Frame size	프레임 크기
@@ -1341,7 +1338,6 @@ Nesting level	중첩 수준
 Net {}	네트 {}
 Nets	네트
 Network (m)	네트워크(m)
-Neutral (N)	중성선(N)
 Neutral and protective conductors identified	중성선과 보호 도체 표시됨
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	중성선은 하늘색이어야 합니다(IEC 60204-1, 13.2.3)
 New own item of the visual inspection	외관 검사의 새 자체 항목
@@ -1458,9 +1454,7 @@ Ohmmeter	저항계
 Oil resistant	내유성
 On another computer, not looked at	다른 컴퓨터에 있음, 확인하지 않음
 One number per block	블록마다 번호 하나
-One number per connection (shared by its wires)	연결당 번호 하나(전선 공통)
 One number per designation	명칭마다 번호 하나
-One number per wire (between two connection points)	전선당 번호 하나(두 연결 지점 사이)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	+24V / 0V 전위, 푸시 버튼, 선택 스위치, 표시등, 퓨즈가 있는 회로도 한 페이지; 부품과 자재 명세서.
 One schematic page, the potentials of IEC 60204-1	회로도 페이지 한 개, IEC 60204-1의 전위
 One-way flow control valve	일방향 유량 제어 밸브
@@ -1579,7 +1573,6 @@ Pack downwards	아래로 붙이기
 Pack to the left	왼쪽으로 붙이기
 Pack to the right	오른쪽으로 붙이기
 Pack upwards	위로 붙이기
-Page / column (3.4.1)	페이지 / 열(3.4.1)
 Page by page	페이지별로
 Page designation	페이지 식별자
 Page designation (=A1+CAB1&EFS)	페이지 식별자(=A1+CAB1&EFS)
@@ -1640,7 +1633,6 @@ Per manufacturer	제조업체별
 Per product group	제품 그룹별
 Performance level (PL)	성능 수준(PL)
 Permitted (s)	허용(s)
-Phase (L)	선도체(L)
 Phase meter	위상계
 Phase unbalance {} % above {} %	상 불평형 {} %가 {} %를 초과함
 Phase {}	상 {}
@@ -1718,7 +1710,6 @@ Potential L3	전위 L3
 Potential N	전위 N
 Potential PE	전위 PE
 Potential definitions	전위 정의
-Potential name (L1, +24V, otherwise counted)	전위 이름(L1, +24V, 그 외에는 순번)
 Potential {} defined {} times	전위 {}이(가) {}번 정의됨
 Potentials / Connectors	전위 / 커넥터
 Potentials, interruption points	전위, 중단점
@@ -1792,7 +1783,6 @@ Protective conductor {} with wire colour {} (must be GNYE)	전선 색상이 {1}�
 Protective conductors must be green-yellow (IEC 60204-1, 13.2.2)	보호 도체는 녹황색이어야 합니다(IEC 60204-1, 13.2.2)
 Protective devices	보호 장치
 Protective earth	보호 접지
-Protective earth (PE)	보호 도체(PE)
 Protective earth terminal	보호 접지 단자
 Protective hose	보호 호스
 Protective, earthing and bonding conductors present and adequate	보호, 접지 및 본딩 도체가 있고 적절함
@@ -2066,7 +2056,6 @@ Sensor and measurement	센서 및 측정
 Sensor, measuring transducer	센서, 측정 변환기
 Sensors	센서
 Separator of the fields: semicolon (default), comma or tab	필드 구분 기호: semicolon (세미콜론, 기본값), comma (쉼표) 또는 tab (탭)
-Sequential (1, 2, 3 …)	순차(1, 2, 3 …)
 Serial number	일련 번호
 Service unit	서비스 유닛
 Service unit (filter, regulator, lubricator)	서비스 유닛(필터, 레귤레이터, 루브리케이터)
@@ -2098,7 +2087,6 @@ Short circuit between {} and {} through {}	{}와(과) {} 사이가 {}을(를) �
 Shut-off valve	차단 밸브
 Side of the connection point designations	연결 지점 명칭의 쪽
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
-Signal	신호
 Signal and operating devices	신호 및 조작 장치
 Signal devices	신호 장치
 Signal name	신호 이름
@@ -2356,6 +2344,7 @@ The coordinates of the reference point must be numbers	기준점의 좌표는 �
 The coordinates of the reference point {} are not valid	기준점 {}의 좌표가 유효하지 않습니다
 The corner radius is at most half the short side: {} mm	모서리 반경은 짧은 변의 절반 이하입니다: {} mm
 The corners of the plot boundary must be numbers	부지 경계의 꼭짓점은 숫자여야 합니다
+The counter has at most 9 digits	카운터는 최대 9자리입니다
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	부지의 주광이 한 시점으로 설정되었지만 기준점에 위도와 경도가 없어 태양의 위치를 정할 수 없습니다
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	데모 프로젝트: PLC 입력 및 출력, 레일, 덕트, 도어 장치가 있는 외함 배치도, 도어 하네스 및 모터 케이블.
 The device pages have the property {} twice	기기 페이지에 속성 {}이(가) 두 번 있습니다
@@ -2511,6 +2500,7 @@ The row has no quantity	행에 수량이 없습니다
 The row is for the part {}, the project has {} there	행은 부품 {}에 대한 것이지만 프로젝트의 그 위치에는 {}이(가) 있습니다
 The rows of the part have different position numbers: {}	부품의 행마다 위치 번호가 다릅니다: {}
 The scale must be greater than 0	축척은 0보다 커야 합니다
+The scheme {} holds no settings of wires or devices, only a filter	스키마 {}에는 전선이나 기기 설정이 없고 필터만 있습니다
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	구역 [mill_lift]은(는) {x} 및 {y} 앞의 행에서 공구를 올리고 뒤의 행에서 내려야 합니다
 The section [{}] needs the placeholders {}	구역 [{}]에는 자리 표시자 {}이(가) 필요합니다
 The section needs a name	구역에는 이름이 필요합니다

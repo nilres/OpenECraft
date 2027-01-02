@@ -494,8 +494,6 @@ Cutout legend	切り欠き一覧
 Cylinder	シリンダー
 Cylinder, double-acting	シリンダー、複動
 Cylinder, single-acting	シリンダー、単動
-DC +	DC +
-DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC 制御回路は青にしてください (IEC 60204-1、13.2.4)
 DC/DC converter	DC/DC コンバーター
 DGP {}	DGP {}
@@ -792,7 +790,6 @@ Foot switch NO	フットスイッチ a接点
 Foot switch NO (NFPA)	フットスイッチ a接点 (NFPA)
 Force	力
 Fork terminal	Y形端子
-Format (placeholders)	書式 (プレースホルダー)
 Forms documentation	フォームドキュメント
 Foundation earth electrode	基礎接地極
 Frame size	フレームサイズ
@@ -1355,7 +1352,6 @@ Nesting level	入れ子レベル
 Net {}	ネット {}
 Nets	ネット
 Network (m)	ネットワーク (m)
-Neutral (N)	中性線 (N)
 Neutral and protective conductors identified	中性線と保護導体に表示あり
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	中性線は水色である必要があります (IEC 60204-1、13.2.3)
 New own item of the visual inspection	目視点検の新しい独自項目
@@ -1472,9 +1468,7 @@ Ohmmeter	抵抗計
 Oil resistant	耐油性
 On another computer, not looked at	別のコンピューター上、未確認
 One number per block	ブロックごとに 1 つの番号
-One number per connection (shared by its wires)	接続ごとに 1 つの番号（その電線で共通）
 One number per designation	名称ごとに 1 つの番号
-One number per wire (between two connection points)	電線ごとに 1 つの番号（2 つの接続ポイントの間）
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	+24V / 0V の電位、押しボタン、セレクタスイッチ、表示灯、ヒューズを含む1枚の回路図ページ。部品と部品表。
 One schematic page, the potentials of IEC 60204-1	回路図ページ 1 枚、IEC 60204-1 の電位
 One-way flow control valve	ワンウェイ流量制御弁
@@ -1593,7 +1587,6 @@ Pack downwards	下に寄せる
 Pack to the left	左に寄せる
 Pack to the right	右に寄せる
 Pack upwards	上に寄せる
-Page / column (3.4.1)	ページ / 列 (3.4.1)
 Page by page	ページごとに
 Page designation	ページ識別子
 Page designation (=A1+CAB1&EFS)	ページ識別子 (=A1+CAB1&EFS)
@@ -1655,7 +1648,6 @@ Per manufacturer	メーカーごと
 Per product group	製品グループごと
 Performance level (PL)	パフォーマンスレベル (PL)
 Permitted (s)	許容 (s)
-Phase (L)	相導体 (L)
 Phase meter	位相計
 Phase unbalance {} % above {} %	相不平衡 {} % が {} % を超えています
 Phase {}	相 {}
@@ -1733,7 +1725,6 @@ Potential L3	電位 L3
 Potential N	電位 N
 Potential PE	電位 PE
 Potential definitions	電位定義
-Potential name (L1, +24V, otherwise counted)	電位名 (L1、+24V、それ以外は連番)
 Potential {} defined {} times	電位 {} が {} 回定義されています
 Potentials / Connectors	電位 / コネクター
 Potentials, interruption points	電位、中断ポイント
@@ -1808,7 +1799,6 @@ Protective conductor {} with wire colour {} (must be GNYE)	保護導体 {} の�
 Protective conductors must be green-yellow (IEC 60204-1, 13.2.2)	保護導体は緑/黄である必要があります (IEC 60204-1、13.2.2)
 Protective devices	保護機器
 Protective earth	保護接地
-Protective earth (PE)	保護導体 (PE)
 Protective earth terminal	保護接地端子
 Protective hose	保護ホース
 Protective, earthing and bonding conductors present and adequate	保護導体、接地線、ボンディング導体があり適切
@@ -2082,7 +2072,6 @@ Sensor and measurement	センサーと計測
 Sensor, measuring transducer	センサー、変換器
 Sensors	センサー
 Separator of the fields: semicolon (default), comma or tab	フィールドの区切り: semicolon (セミコロン、既定)、comma (コンマ) または tab (タブ)
-Sequential (1, 2, 3 …)	連番 (1、2、3 …)
 Serial number	シリアル番号
 Service unit	エアサービスユニット
 Service unit (filter, regulator, lubricator)	FRL ユニット (フィルター、レギュレーター、ルブリケーター)
@@ -2114,7 +2103,6 @@ Short circuit between {} and {} through {}	{} と {} の間が {} を経て短�
 Shut-off valve	遮断弁
 Side of the connection point designations	接続ポイントの名称の側
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
-Signal	信号
 Signal and operating devices	表示機器と操作機器
 Signal devices	表示機器
 Signal name	信号名
@@ -2375,6 +2363,7 @@ The coordinates of the reference point must be numbers	基準点の座標は数�
 The coordinates of the reference point {} are not valid	基準点 {} の座標が無効です
 The corner radius is at most half the short side: {} mm	角の半径は短い辺の半分以下です: {} mm
 The corners of the plot boundary must be numbers	敷地境界の頂点は数値でなければなりません
+The counter has at most 9 digits	カウンターは最大9桁です
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	敷地の昼光がある時刻に設定されていますが、その基準点には緯度と経度がありません: 太陽の位置を決められません
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	デモプロジェクト：PLC の入出力、レール、配線ダクト、扉機器を含む盤の配置図、扉ハーネス、モータケーブル。
 The device pages have the property {} twice	機器のページにプロパティ {} が 2 回あります
@@ -2530,6 +2519,7 @@ The row has no quantity	行に数量がありません
 The row is for the part {}, the project has {} there	行は部品 {} のものですが、プロジェクトのその場所には {} があります
 The rows of the part have different position numbers: {}	部品の行の位置番号が異なります: {}
 The scale must be greater than 0	尺度は 0 より大きくしてください
+The scheme {} holds no settings of wires or devices, only a filter	スキーム {} には電線や機器の設定がなく、フィルターだけがあります
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	セクション [mill_lift] は {x} と {y} より前の行で工具を上げ、後の行で下げる必要があります
 The section [{}] needs the placeholders {}	セクション [{}] にはプレースホルダー {} が必要です
 The section needs a name	セクションには名前が必要です

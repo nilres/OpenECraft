@@ -591,6 +591,24 @@ Wert des Rests), Zählerstellen und Schrittweite sowie Potenzialarten, die keine
 erhalten
 (z. B. PE). Befehle: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
 
+**Filter der Leitungsnummerierung** legen fest, welche Verbindungen eine Nummer erhalten: keine bestimmter
+Potenzialarten, nur die bestimmter Gewerke (Elektrotechnik, Fluidtechnik, Verfahrenstechnik), nur die an einer
+Funktion mit einer der gewählten Funktionsdefinitionen, nur die aus Einzelleitungen, Kabeladern oder Leitungen von
+Kabelbäumen. Eine ausgelassene Verbindung verliert eine automatische Nummer; eine von Hand gesetzte bleibt. *Nummern
+nicht auf den Seiten zeigen* behält die Nummern nur in den Listen; auf einer Leitung platzierte Beschriftungen zeigen
+sie weiterhin. `set_wire_numbering` nimmt `skip_kinds`, `trades`, `functions`, `conductors` und `hidden`.
+
+**Nummerierungsschemata für Leitungen und Betriebsmittel** halten diese Einstellungen unter einem Namen fest: *Schema
+speichern* in der Leitungsnummerierung und in *Betriebsmittelkennzeichen…* speichert, wonach das Projekt jetzt
+nummeriert, und die Liste daneben übernimmt ein Schema. Das Projekt nummeriert nach einer Kopie: Ein später geändertes
+Schema ändert nichts, bis es wieder übernommen wird; vorhandene Nummern und Kennzeichen bleiben bis zum nächsten Lauf.
+Ein Schema enthält die Leitungsnummerierung, die Kennzeichen neuer Betriebsmittel mit ihren Formaten je Kennbuchstabe
+oder beides. Das Fenster *Schemata* bearbeitet, kopiert, exportiert und importiert Schemata; ein in ein anderes Projekt
+importiertes Schema nummeriert genauso. Sie sind Bibliothekselemente: Eine Norm des Projekts kann sie mitbringen. Ein
+Schema kann auch nur einen Filter enthalten: Neben *Leitungen nummerieren* gewählt (`renumber_wires --filter Control`),
+begrenzt er diesen Lauf, und alle anderen Verbindungen behalten ihre Nummern. Befehle: `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
+`import_designation_scheme`.
+
 Die Betriebsmittelnummerierung nimmt alle Betriebsmittel, die auf der aktuellen Seite, die auf der Seite
 ausgewählten oder die einer Struktur mit allem darunter (`=A1` nimmt auch die Betriebsmittel von
 `=A1.P2`). *Nur Kennzeichen mit Fragezeichen* nummeriert die Betriebsmittel, die später nummeriert werden

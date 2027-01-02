@@ -947,7 +947,6 @@ Diameter / bends	Diameter / böjar
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	Diameter på en rundtråd; 0: ett band 30 x 3,5 mm
 Diameter of the rod	Stavens diameter
 Dictionary for translators: one column per language	Ordlista för översättare: en kolumn per språk
-Digits	Siffror
 Dimension	Måttsättning
 Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Måttsätt höjden mellan två punkter på den visade ytan: klicka på båda, sedan där linjen ska ligga; en ände på en punkt av ett element följer det
 Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Måttsätt det raka avståndet mellan två punkter på den visade ytan: klicka på båda, sedan där linjen ska ligga; en ände på en punkt av ett element följer det
@@ -1106,6 +1105,7 @@ Edit harness	Redigera kabelstam
 Edit in table	Redigera i tabell
 Edit in table…	Redigera i tabell…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Redigeringsläge: dra byggnaderna till sina platser i situationsplanen och vrid dem; ett klick på ett rum öppnar det inte längre
+Edit schemes…	Redigera scheman…
 Edit several identifiers	Redigera flera beteckningar
 Edit template	Redigera mall
 Editable copy of this plot frame	Redigerbar kopia av den här ritningsramen
@@ -1958,7 +1958,6 @@ Named copy of this form, for report blocks	Namngiven kopia av det här formulär
 Names as its author	Anger som sin upphovsman
 Names of the programs	Programmens namn
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Namn: letter (identifieringsbokstäver), n (räknare), page, column och row (där enheten placeras), sammanfogade med &; pad_digits(page, 2) skriver sida 9 som 09. Utan n får en andra enhet på samma plats .2.
-Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Namn: letter (identifieringsbokstäver), n (räknare), page, column och row (där huvudfunktionen står), sammanfogade med &
 Navigators	Navigatorer
 Negated	Negerat
 Nested in {}	Kapslad i {}
@@ -2093,7 +2092,6 @@ No macro box fits the filter.	Ingen makroruta passar filtret.
 No macros yet. Select items in a schematic and save them as a macro.	Inga makron ännu. Markera objekt i ett schema och spara dem som ett makro.
 No modules: plug in PLC cards of the schematic.	Inga moduler: sätt i PLC-kort från schemat.
 No neighbour to adopt the tag from; it keeps the one it had	Ingen granne att överta beteckningen från; den tidigare behålls
-No numbers for	Inga nummer för
 No option fits the filter.	Inget alternativ matchar filtret.
 No other cabinet in the project	Inget annat skåp i projektet
 No other symbol fits these placements	Ingen annan symbol passar dessa placeringar
@@ -2585,7 +2583,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Effektförlust som inte täcks av artiklarna (tekniska data Power loss: 7.5 W)
 Power: {} W	Effekt: {} W
 Pre-planning (CSV, Excel)	Förplanering (CSV, Excel)
-Prefix	Prefix
 Prefix by the kind of the target page	Prefix efter målsidans typ
 Press a key…	Tryck på en tangent…
 Pressure: {} bar	Tryck: {} bar
@@ -3284,7 +3281,6 @@ Star a command in Plugin commands to pin it here	Markera ett kommando med stjär
 Star: the first point refers to all, the others to it	Stjärna: den första punkten hänvisar till alla, de andra till den
 Start again when the page structure changes	Börja om när sidstrukturen ändras
 Start angle	Startvinkel
-Start at	Börja vid
 Start byte	Startbyte
 Start of a move: Keep connections the other way round	Början av en flytt: Behåll anslutningar omvänt
 Start of the arc	Bågens början
@@ -3667,7 +3663,6 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Projektservern svarar inte: ändringar sparas inte där förrän anslutningen är tillbaka
 The project server has confirmed no save of this session yet	Projektservern har ännu inte bekräftat någon sparning i den här sessionen
 The project server {} could not open {}.	Projektservern {} kunde inte öppna {}.
-The project uses the schemes of {}	Projektet använder scheman från {}
 The project would be saved as {}. There is a project already, which would be replaced.	Projektet skulle sparas som {}. Där finns redan ett projekt, som skulle ersättas.
 The project's list; a change here gives the kind a list of its own.	Projektets lista; en ändring här ger slaget en egen lista.
 The project's own page templates as a file	Projektets egna sidmallar som en fil
@@ -3902,7 +3897,6 @@ Use as project default	Använd som projektstandard
 Use for all pages	Använd för alla sidor
 Use key	Använd nyckel
 Use main terminals	Använd huvudplintar
-Use schemes	Använd scheman
 Use the project's list	Använd projektets lista
 Use the title bar of the system	Använd systemets namnlist
 Used by {} pages	Används av {} sidor

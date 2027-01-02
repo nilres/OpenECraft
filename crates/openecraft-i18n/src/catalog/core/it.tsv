@@ -523,8 +523,6 @@ Cutout legend	Legenda delle aperture
 Cylinder	Cilindro
 Cylinder, double-acting	Cilindro a doppio effetto
 Cylinder, single-acting	Cilindro a semplice effetto
-DC +	DC +
-DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	I circuiti di comando in DC dovrebbero essere blu (IEC 60204-1, 13.2.4)
 DC/DC converter	Convertitore DC/DC
 DGP {}	DGP {}
@@ -830,7 +828,6 @@ Fork terminal	Capocorda a forcella
 Form of the report {}: nothing fills in the placeholder {}	Modulo del report {}: nulla riempie il segnaposto {}
 Form of the report {}: the report has no column {}	Modulo del report {}: il report non ha una colonna {}
 Form {}	Forma {}
-Format (placeholders)	Formato (segnaposto)
 Forms documentation	Documentazione dei moduli
 Foundation earth electrode	Dispersore di fondazione
 Frame size	Grandezza costruttiva
@@ -1418,7 +1415,6 @@ Nesting level	Livello di annidamento
 Net {}	Rete {}
 Nets	Reti
 Network (m)	Rete (m)
-Neutral (N)	Neutro (N)
 Neutral and protective conductors identified	Conduttori di neutro e di protezione identificati
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	I conduttori di neutro devono essere blu chiaro (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Nuova voce propria dell'esame a vista
@@ -1544,9 +1540,7 @@ Ohmmeter	Ohmmetro
 Oil resistant	Resistente all'olio
 On another computer, not looked at	Su un altro computer, non esaminato
 One number per block	Un numero per blocco
-One number per connection (shared by its wires)	Un numero per collegamento (comune ai suoi conduttori)
 One number per designation	Un numero per designazione
-One number per wire (between two connection points)	Un numero per conduttore (tra due punti di connessione)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Una pagina di schema con i potenziali +24V / 0V, pulsanti, un selettore, spie e un fusibile; articoli e distinta materiali.
 One schematic page, the potentials of IEC 60204-1	Una pagina di schema, i potenziali secondo IEC 60204-1
 One-way flow control valve	Regolatore di flusso unidirezionale
@@ -1668,7 +1662,6 @@ Pack downwards	Accosta verso il basso
 Pack to the left	Accosta a sinistra
 Pack to the right	Accosta a destra
 Pack upwards	Accosta verso l'alto
-Page / column (3.4.1)	Pagina / colonna (3.4.1)
 Page by page	Pagina per pagina
 Page designation	Designazione della pagina
 Page designation (=A1+CAB1&EFS)	Designazione della pagina (=A1+CAB1&EFS)
@@ -1732,7 +1725,6 @@ Per manufacturer	Per produttore
 Per product group	Per gruppo di prodotti
 Performance level (PL)	Performance Level (PL)
 Permitted (s)	Ammesso (s)
-Phase (L)	Fase (L)
 Phase meter	Fasometro
 Phase unbalance {} % above {} %	Squilibrio delle fasi {} % superiore al {} %
 Phase {}	Fase {}
@@ -1812,7 +1804,6 @@ Potential L3	Potenziale L3
 Potential N	Potenziale N
 Potential PE	Potenziale PE
 Potential definitions	Definizioni di potenziale
-Potential name (L1, +24V, otherwise counted)	Nome potenziale (L1, +24V, altrimenti numerato)
 Potential {} defined {} times	Potenziale {} definito {} volte
 Potentials / Connectors	Potenziali / connettori
 Potentials, interruption points	Potenziali, punti di interruzione
@@ -1888,7 +1879,6 @@ Protective conductor {} with wire colour {} (must be GNYE)	Conduttore di protezi
 Protective conductors must be green-yellow (IEC 60204-1, 13.2.2)	I conduttori di protezione devono essere giallo-verdi (IEC 60204-1, 13.2.2)
 Protective devices	Dispositivi di protezione
 Protective earth	Terra di protezione
-Protective earth (PE)	Conduttore di protezione (PE)
 Protective earth terminal	Morsetto di terra di protezione
 Protective hose	Guaina protettiva
 Protective, earthing and bonding conductors present and adequate	Conduttori di protezione, di terra ed equipotenziali presenti e adeguati
@@ -2167,7 +2157,6 @@ Sensor and measurement	Sensori e misura
 Sensor, measuring transducer	Sensore, trasduttore di misura
 Sensors	Sensori
 Separator of the fields: semicolon (default), comma or tab	Separatore dei campi: semicolon (punto e virgola, predefinito), comma (virgola) o tab (tabulazione)
-Sequential (1, 2, 3 …)	Sequenziale (1, 2, 3 …)
 Serial number	Numero di serie
 Service unit	Gruppo trattamento aria
 Service unit (filter, regulator, lubricator)	Gruppo di trattamento aria (filtro, regolatore, lubrificatore)
@@ -2199,7 +2188,6 @@ Short circuit between {} and {} through {}	Cortocircuito tra {} e {} tramite {}
 Shut-off valve	Valvola di intercettazione
 Side of the connection point designations	Lato delle designazioni dei punti di connessione
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
-Signal	Segnale
 Signal and operating devices	Dispositivi di segnalazione e comando
 Signal devices	Dispositivi di segnalazione
 Signal name	Nome del segnale
@@ -2477,6 +2465,7 @@ The coordinates of the reference point must be numbers	Le coordinate del punto d
 The coordinates of the reference point {} are not valid	Le coordinate del punto di riferimento {} non sono valide
 The corner radius is at most half the short side: {} mm	Il raggio dell'angolo è al massimo la metà del lato corto: {} mm
 The corners of the plot boundary must be numbers	I vertici del confine del lotto devono essere numeri
+The counter has at most 9 digits	Il contatore ha al massimo 9 cifre
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	La luce diurna del lotto è impostata su un momento e il suo punto di riferimento non ha latitudine e longitudine: il sole non può essere collocato
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Il progetto dimostrativo: ingressi e uscite del PLC, layout del quadro con guide, canaline e apparecchi sulla porta, cablaggio della porta e cavo motore.
 The device pages have the property {} twice	Le pagine dei dispositivi hanno due volte la proprietà {}
@@ -2647,6 +2636,7 @@ The row has no quantity	La riga non ha quantità
 The row is for the part {}, the project has {} there	La riga è per l'articolo {}, il progetto lì ha {}
 The rows of the part have different position numbers: {}	Le righe dell'articolo hanno numeri di posizione diversi: {}
 The scale must be greater than 0	La scala deve essere maggiore di 0
+The scheme {} holds no settings of wires or devices, only a filter	Lo schema {} non contiene impostazioni di conduttori o dispositivi, solo un filtro
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	La sezione [mill_lift] deve sollevare l'utensile in una riga prima di {x} e {y} e abbassarlo in una riga dopo
 The section [{}] needs the placeholders {}	La sezione [{}] richiede i segnaposto {}
 The section needs a name	La sezione ha bisogno di un nome

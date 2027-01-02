@@ -557,6 +557,24 @@ contado por cada valor del resto), dígitos y paso del contador, y tipos de pote
 no reciben número (p. ej. PE). Comandos: `renumber_devices`, `renumber_pages`,
 `set_wire_numbering`.
 
+**Los filtros de la numeración de hilos** dicen qué conexiones reciben un número: ninguna de ciertos tipos de
+potencial, solo las de ciertos oficios (electrotecnia, técnica de fluidos, ingeniería de procesos), solo las que están
+en una función con una de las definiciones de función elegidas, solo las que llevan hilos sueltos, conductores de cable
+o hilos de mazos. Una conexión excluida pierde un número automático; uno puesto a mano se conserva. *No mostrar los
+números en las páginas* deja los números solo en las listas; las etiquetas colocadas en un hilo los siguen mostrando.
+`set_wire_numbering` acepta `skip_kinds`, `trades`, `functions`, `conductors` y `hidden`.
+
+**Los esquemas de numeración de hilos y dispositivos** guardan estos ajustes con un nombre: *Guardar esquema* en la
+numeración de hilos y en *Identificadores de los equipos…* guarda según qué numera ahora el proyecto, y la lista de al
+lado toma un esquema. El proyecto numera según una copia: un esquema cambiado más tarde no cambia nada hasta que se
+toma de nuevo; los números e identificadores existentes se quedan hasta la próxima ejecución. Un esquema contiene la
+numeración de hilos, los identificadores de los dispositivos nuevos con sus formatos por letra de código, o ambos. El
+panel *Esquemas* edita, copia, exporta e importa esquemas; un esquema importado en otro proyecto numera igual. Son
+elementos de biblioteca: una norma del proyecto puede aportarlos. Un esquema también puede contener solo un filtro:
+elegido junto a *Numerar hilos* (`renumber_wires --filter Control`), limita esa ejecución, y todas las demás
+conexiones conservan sus números. Comandos: `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
+`import_designation_scheme`.
+
 La numeración de dispositivos toma todos los dispositivos, los de la página actual, los seleccionados en la
 página o los de una estructura con todo lo que hay debajo (`=A1` toma también los dispositivos de
 `=A1.P2`). *Solo identificadores con signo de interrogación* numera los dispositivos que se numeran después

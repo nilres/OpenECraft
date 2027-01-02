@@ -173,7 +173,6 @@ A new project	Uusi projekti
 A new release is downloaded in the background and installed when you close OpenECraft.	Uusi versio ladataan taustalla ja asennetaan, kun suljet OpenECraftin.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Uusi versio ladataan taustalla ja se korvaa tämän asennuksen; sitä käytetään seuraavasta käynnistyksestä alkaen.
 A new release is shown in the status bar; Install update downloads and installs it.	Uusi versio näkyy tilarivillä; Asenna päivitys lataa ja asentaa sen.
-A number once given is not given again	Kerran annettua numeroa ei anneta uudelleen
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Numeroitu osio, joka sisältää sivuja kuin kansio; sivujen nimet alkavat sen numerolla (2.3.1)
 A page for every level that has none yet	Sivu jokaiselle kerrokselle, jolla ei vielä ole sivua
 A page with the installation plan of this level for printing and the PDF export	Sivu, jolla on tämän kerroksen asennussuunnitelma tulostusta ja PDF-vientiä varten
@@ -1404,7 +1403,6 @@ Did not follow the new values, check them: {}	Ei mukautunut uusiin arvoihin, tar
 Differences	Erot
 Different conditions	Eri ehdot
 Digest	Tiiviste
-Digits	Numeroita
 Dimension	Mitoitus
 Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Mitoita korkeus näytetyn pinnan kahden pisteen välillä: napsauta molempia ja sitten viivan paikkaa; kohteen pisteessä oleva pää seuraa kohdetta
 Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Mitoita suora etäisyys näytetyn pinnan kahden pisteen välillä: napsauta molempia ja sitten viivan paikkaa; kohteen pisteessä oleva pää seuraa kohdetta
@@ -1612,6 +1610,7 @@ Edit harness	Muokkaa johtosarjaa
 Edit in table	Muokkaa taulukossa
 Edit in table…	Muokkaa taulukossa…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Muokkaustila: vedä rakennukset paikoilleen asemapiirroksessa ja käännä niitä; huoneen napsautus ei enää avaa sitä
+Edit schemes…	Muokkaa kaavoja…
 Edit scheme…	Muokkaa mallia…
 Edit several identifiers	Muokkaa useita tunnuksia
 Edit template	Muokkaa mallia
@@ -1781,7 +1780,6 @@ Fill	Täytä
 Fill and stroke	Täyttö ja viiva
 Fill cable ducts from the floor up	Täytä johtokourut pohjalta ylöspäin
 Fill gaps	Täytä aukot
-Fill the gaps of deleted devices	Täytä poistettujen laitteiden aukot
 Fill:	Täyttö:
 Filled	Täytetty
 Filled arrow	Täytetty nuoli
@@ -2768,7 +2766,6 @@ Named {} in the project	Nimetty projektissa nimellä {}
 Names as its author	Ilmoittaa tekijäkseen
 Names of the programs	Ohjelmien nimet
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nimet: letter (tunnuskirjaimet), n (laskuri), page, column ja row (mihin laite sijoitetaan), yhdistettynä merkillä &; pad_digits(page, 2) kirjoittaa sivun 9 muodossa 09. Ilman n:ää toinen laite samassa paikassa saa .2.
-Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nimet: letter (tunnuskirjaimet), n (laskuri), page, column ja row (missä päätoiminto on), yhdistettynä merkillä &
 Navigators	Navigaattorit
 Negated	Käänteinen
 Nested in {}	Sisäkkäin laitteessa {}
@@ -2957,7 +2954,6 @@ No macro box fits the filter.	Mikään makrolaatikko ei vastaa suodatinta.
 No macros yet. Select items in a schematic and save them as a macro.	Ei vielä makroja. Valitse kohteita piirikaaviossa ja tallenna ne makrona.
 No modules: plug in PLC cards of the schematic.	Ei moduuleja: asenna piirikaavion PLC-kortteja.
 No neighbour to adopt the tag from; it keeps the one it had	Ei naapuria, jolta tunnuksen voisi periä; entinen säilyy
-No numbers for	Ei numeroita kohteille
 No object of this project gives a text for it	Mikään tämän projektin objekti ei tuota sille tekstiä
 No option fits the filter.	Mikään vaihtoehto ei vastaa suodatinta.
 No other cabinet in the project	Projektissa ei ole muuta kaappia
@@ -3130,7 +3126,6 @@ Of it the feeder cables up to the board: {} %	Tästä syöttökaapelit jakokesku
 Of the outer diameter, as laid fixed	Ulkohalkaisijasta, kiinteästi asennettuna
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Ulkohalkaisijasta; putket taivutetaan puolentoista halkaisijan käyrillä
 Off: a message stays accepted while its check finds it about the same objects, also after a rename	Pois: viesti pysyy hyväksyttynä niin kauan kuin tarkistus löytää sen samoista objekteista, myös uudelleennimeämisen jälkeen
-Off: identifying letters and a counter per structure (-K1, -K2).	Pois: tunnuskirjaimet ja laskuri rakennetta kohden (-K1, -K2).
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Pois: sen reiät ja aukot jätetään pois porauskuviosta ja koneiden ohjelmista, ne tehdään käsin tai ovat jo olemassa
 Off: no triangle with the revision index, also where the revision style puts one	Pois: ei revisioindeksin kolmiota silloinkaan, kun revisiotyyli asettaa sellaisen
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Pois: säävuoden aikana kaihtimet ovat asetetulla tavalla tunteina, jolloin aurinko paistaa työtasolle, ja nostettuina muina aikoina. Päällä: ne pysyvät asetettuina koko vuoden
@@ -3617,7 +3612,6 @@ Power loss at 80 %	Tehohäviö 80 %:ssa
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Häviöteho, jota osat eivät kata (tekninen tieto Power loss: 7.5 W)
 Power: {} W	Teho: {} W
 Pre-planning (CSV, Excel)	Esisuunnittelu (CSV, Excel)
-Prefix	Etuliite
 Prefix by the kind of the target page	Etuliite kohdesivun lajin mukaan
 Preparing the macro library	Valmistellaan makrokirjastoa
 Preserve junction target paths	Säilytä haaroituksen kohdepolut
@@ -4612,7 +4606,6 @@ Start a PLC gateway?	Käynnistetäänkö PLC-yhdyskäytävä?
 Start a new empty parts database? Its {} parts stay in the parts folder of this one.	Aloitetaanko uusi tyhjä osatietokanta? Nykyisen tietokannan {} osaa jäävät sen osakansioon.
 Start again when the page structure changes	Aloita alusta, kun sivun rakenne muuttuu
 Start angle	Alkukulma
-Start at	Aloita kohdasta
 Start byte	Aloitustavu
 Start of a move: Keep connections the other way round	Siirron alku: Säilytä liitännät päinvastoin
 Start of the arc	Kaaren alku
@@ -4751,7 +4744,6 @@ Table	Taulukko
 Table import failed: {}	Taulukon tuonti epäonnistui: {}
 Tablet mode	Tablettitila
 Tag field	Tunnuskenttä
-Tag new devices by format	Nimeä uudet laitteet muodon mukaan
 Tag placed by hand	Tunnus sijoitettu käsin
 Tags shown as	Laitetunnukset näytetään muodossa
 Take	Ota käyttöön
@@ -5246,7 +5238,6 @@ The project server {} could not open {}.	Projektipalvelin {} ei voinut avata pro
 The project session has ended (it expired or the server restarted). The project is opened again with your sign-in; your changes are kept.	Projektin istunto on päättynyt (se vanheni tai palvelin käynnistyi uudelleen). Projekti avataan uudelleen kirjautumisellasi; muutoksesi säilyvät.
 The project session has ended: opening the project again…	Projektin istunto on päättynyt: projektia avataan uudelleen…
 The project the files were read for is closed: none was taken	Projekti, jota varten tiedostot luettiin, on suljettu: yhtään ei otettu käyttöön
-The project uses the schemes of {}	Projekti käyttää kaavioita paketista {}
 The project was not saved.	Projektia ei tallennettu.
 The project would be saved as {}. There is a project already, which would be replaced.	Projekti tallennettaisiin nimellä {}. Siellä on jo projekti, joka korvattaisiin.
 The project's list; a change here gives the kind a list of its own.	Projektin luettelo; muutos tässä antaa lajille oman luettelon.
@@ -5593,7 +5584,6 @@ Use key	Käytä avainta
 Use main terminals	Käytä pääriviliittimiä
 Use plugin default	Käytä laajennuksen oletusta
 Use saved sign-in	Käytä tallennettua kirjautumista
-Use schemes	Käytä kaavioita
 Use the project's list	Käytä projektin luetteloa
 Use the title bar of the system	Käytä järjestelmän otsikkopalkkia
 Used by {} pages	Käytössä {} sivulla
