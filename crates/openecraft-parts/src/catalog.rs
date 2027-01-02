@@ -1153,6 +1153,7 @@ Breaking capacity: 100 kA".into();
     door_fronts(&mut c);
     let mut parts = c.parts;
     parts.iter_mut().for_each(example_energy);
+    parts.iter_mut().for_each(example_cutouts);
     parts.iter_mut().for_each(example_safety);
     parts.iter_mut().for_each(add_generated_models);
     parts.iter_mut().for_each(|p| {
@@ -1214,6 +1215,20 @@ fn door_fronts(c: &mut C) {
         };
         let line = format!("Outside: {out:.0}");
         p.tech_data = if p.tech_data.is_empty() { line } else { format!("{}\n{line}", p.tech_data) };
+    }
+}
+
+/// Gives the invented devices for the door the cutout usual for their size, from no data sheet: 22 mm command and
+/// signal devices, meters in the DIN sizes. The part says so.
+fn example_cutouts(p: &mut Part) {
+    let cutout = match (p.subgroup.as_str(), p.width) {
+        ("Indicator lamp" | "Pushbutton" | "Emergency stop" | "Selector switch" | "Key switch" | "Horn", _) if p.height <= 60.0 => "Ø22.5",
+        ("Ammeter" | "Voltmeter", 72.0) => "68 x 68",
+        ("Ammeter" | "Voltmeter", 96.0) => "92 x 92",
+        _ => return,
+    };
+    if crate::is_invented(&p.number) && p.cutouts(true).is_empty() && p.mounting_data.set("Door cutout", cutout) && p.note.is_empty() {
+        p.note = "Invented part: its door cutout is an example value, not from a data sheet".into();
     }
 }
 

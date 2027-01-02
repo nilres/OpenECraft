@@ -727,7 +727,7 @@ fn mixed() -> Project {
     prj
 }
 
-fn on(paper: Paper, margin: f32) -> Options {
+fn on(paper: Paper, margin: f32) -> Options<'static> {
     Options { paper: Some(OnPaper::new(paper, margin).unwrap()), ..Default::default() }
 }
 
@@ -949,4 +949,63 @@ fn the_beginnings_of_a_text_measured_at_once_are_as_wide_as_each_alone() {
         let alone: Vec<f32> = ends.iter().map(|&end| d.measure(&text[..end], text, 1.8)).collect();
         assert_eq!(d.measure_to(text, &ends, 1.8), alone, "{text}");
     }
+}
+
+#[test]
+fn links_open_with_the_zoom_asked_for() {
+    let prj = demo_project();
+    let views = |options: Options| -> Vec<String> {
+        let pdf = export(&prj, options);
+        pdf.lines().filter(|l| l.contains("/Subtype /Link") && l.contains("/Dest")).map(|l| l[l.find("0 R /").unwrap()..].to_string()).collect()
+    };
+    let keep = views(Options::default());
+    let placed = keep.iter().filter(|v| v.contains("/XYZ")).count();
+    assert!(placed > 0 && keep.iter().filter(|v| v.contains("/XYZ")).all(|v| v.contains(" null]")));
+    let twice = views(Options { zoom: LinkZoom::parse("200 %").unwrap(), ..Default::default() });
+    assert_eq!(twice.iter().filter(|v| v.contains(" 2.0000]")).count(), placed);
+    assert!(views(Options { zoom: LinkZoom::Page, ..Default::default() }).iter().all(|v| v.contains("/Fit]")));
+    // On smaller paper the drawing is enlarged by what the paper took from it.
+    let small = views(Options { zoom: LinkZoom::Factor(1.0), ..on(Paper::A4, 0.0) });
+    let factor: f32 = small.iter().find(|v| v.contains("/XYZ")).and_then(|v| v.split(']').next()?.split_whitespace().last()?.parse().ok()).unwrap();
+    assert!((factor - 1.414).abs() < 0.02, "{factor}");
+    for wrong in ["5", "9999", "big", "NaN"] {
+        assert!(LinkZoom::parse(wrong).is_err(), "{wrong}");
+    }
+}
+
+#[test]
+fn bookmarks_are_grouped_by_page_type() {
+    let prj = demo_project();
+    let mut types: Vec<String> = Vec::new();
+    for page in &prj.pages {
+        let title = prj.page_type(page).title();
+        if !types.contains(&title) {
+            types.push(title);
+        }
+    }
+    let pdf = export(&prj, Options { bookmarks: Bookmarks::PageType, ..Default::default() });
+    assert!(types.len() > 1);
+    assert_eq!(pdf.matches("/Parent 4 0 R").count(), types.len(), "only the groups at the top");
+    assert!(types.iter().all(|t| pdf.contains(&format!("/Title ({t}) /Parent 4 0 R"))), "{types:?}");
+    assert!(pdf.contains(&format!("/Count {} >>", types.len() + prj.pages.len())), "every page has its bookmark");
+}
+
+#[test]
+fn a_pattern_gives_the_texts_of_the_bookmarks() {
+    let mut prj = demo_project();
+    prj.info.properties.insert("lot".into(), "7".into());
+    for page in &mut prj.pages {
+        page.description.clear();
+    }
+    prj.pages[0].description = "Feed\nand drive".into();
+    let titles = |text| {
+        let pdf = export(&prj, Options { bookmark_text: text, ..Default::default() });
+        [0, 1].map(|i| page_title(&prj, i, text)).map(|t| (pdf.contains(&format!("/Title {}", text_string(&t))), t))
+    };
+    assert_eq!(titles("Lot {prop:lot}: {sheet}"), [(true, "Lot 7: 1".into()), (true, "Lot 7: 2".into())]);
+    // In one line; without a value the page has the bookmark it has without a pattern.
+    assert_eq!(titles("{page.description}"), [(true, "Feed and drive".into()), (true, openecraft_core::structure::page_full_name(&prj.pages[1]))]);
+    // The groups by page type keep their names.
+    let pdf = export(&prj, Options { bookmark_text: "{sheet}", bookmarks: Bookmarks::PageType, ..Default::default() });
+    assert!(pdf.contains(&format!("/Title {} /Parent 4 0 R", text_string(&prj.page_type(&prj.pages[0]).title()))));
 }

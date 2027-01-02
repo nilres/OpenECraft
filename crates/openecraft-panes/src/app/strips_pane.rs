@@ -116,7 +116,7 @@ impl StripsPane {
                             for t in terminals {
                                 let menu = row_menu::begin(ui, ("terminal", tag, &t.label, t.place));
                                 if t.spare {
-                                    let payload = PlacePayload { symbol: "term", tag: tag.clone(), label: t.label.clone(), pins: Vec::new() };
+                                    let payload = PlacePayload { symbol: "term", tag: tag.clone(), label: t.label.clone(), pins: Vec::new(), stored: 0 };
                                     if free_entry(ui, ("strip_free", tag, &t.label), payload.clone(), t.title(), shut) {
                                         places.place = Some(payload);
                                     }
@@ -162,7 +162,7 @@ impl StripsPane {
                             for p in pins {
                                 let menu = row_menu::begin(ui, ("pin", plug, &p.label, p.place));
                                 if p.place.is_none() {
-                                    let payload = PlacePayload { symbol: p.symbol, tag: plug.clone(), label: p.label.clone(), pins: Vec::new() };
+                                    let payload = PlacePayload { symbol: p.symbol, tag: plug.clone(), label: p.label.clone(), pins: Vec::new(), stored: 0 };
                                     if free_entry(ui, ("plug_free", plug, &p.label), payload.clone(), p.title(), shut) {
                                         places.place = Some(payload);
                                     }

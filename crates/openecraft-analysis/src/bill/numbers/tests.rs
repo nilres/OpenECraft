@@ -88,8 +88,8 @@ fn the_numbers_begin_again_per_manufacturer_and_one_given_twice_there_is_told() 
     prj.bill_numbers = numbered(&prj, Numbering { restart: Restart::Manufacturer, sort: SortBy::Description, ..Default::default() });
     let by = groups(&prj, &builtin_analysis(&prj), GroupBy::Manufacturer);
     for g in &by {
-        assert_eq!(g.lines.iter().map(|l| l.position).collect::<Vec<_>>(), (1..=g.lines.len() as u32).map(Some).collect::<Vec<_>>(), "{}", g.title);
-        assert!(g.lines.windows(2).all(|w| by_text(&w[0].description, &w[1].description) != Ordering::Greater), "{}", g.title);
+        assert_eq!(g.lines.iter().map(|l| l.position).collect::<Vec<_>>(), (1..=g.lines.len() as u32).map(Some).collect::<Vec<_>>(), "{}", g.title());
+        assert!(g.lines.windows(2).all(|w| by_text(&w[0].description, &w[1].description) != Ordering::Greater), "{}", g.title());
     }
     assert!(told(&prj).is_empty(), "the same number at another manufacturer is none given twice");
     let two = by.iter().find(|g| g.lines.len() > 1).expect("a manufacturer with two parts");

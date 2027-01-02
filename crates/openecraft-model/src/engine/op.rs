@@ -247,6 +247,7 @@ project_fields!(
     comparison_schemes: Vec<crate::model::comparison::ComparisonScheme>,
     scheme_bundles: crate::model::workflow_bundle::SchemeBundles,
     collected_files: Vec<Document>,
+    monitored_parts: Vec<crate::model::monitored::MonitoredPart>,
     component_classes: Vec<openecraft_parts::Shared<crate::model::macros::Macro>>,
     macro_update_schemes: Vec<crate::model::macro_box::MacroUpdateScheme>,
     bill_numbers: crate::model::bill_numbers::BillNumbers,
