@@ -245,7 +245,6 @@ impl CablesPane {
                                 out.command = Some(("keep_generated_cables", json!({ "cables": c.tag })));
                                 ui.close();
                             }
-                            }
                             for (all, text, hint) in [
                                 (false, tr("Reassign cores"), tr("Protective conductors on protective cores, shields on shields, colour and cross-section as the wires ask; cores that fit stay")),
                                 (true, tr("Reassign all cores"), tr("The same rules, all cores anew in the order of the drawing")),
