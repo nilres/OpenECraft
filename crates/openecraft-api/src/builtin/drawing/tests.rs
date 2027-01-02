@@ -4279,3 +4279,49 @@ fn the_update_of_a_macro_lists_the_data_it_replaced() {
     assert_eq!((&done["updated"], &done["data_replaced"]), (&json!(1), &json!([{"macro_box": placed, "version": "1a", "description": ""}])), "{done}");
     assert_eq!(s.project().unwrap().pages[1].macro_boxes[0].data.version, "2");
 }
+
+#[test]
+fn an_update_scheme_of_macros_is_kept_and_chooses_the_boxes_of_an_update() {
+    let mut s = demo_session();
+    let set = |s: &mut Session, args: Value| run(s, "set_macro_update_scheme", args);
+    let list = set(&mut s, json!({"name": " Drives ", "macros": ["Drive*", " "], "new_version": true})).unwrap();
+    assert_eq!(list["schemes"], json!([{ "name": "Drives", "macros": ["Drive*"], "pages": [], "new_version": true, "boxes": 0, "unmatched": ["Drive*"], "standard": "general" }]));
+    // What is not given stays.
+    let list = set(&mut s, json!({"name": "Drives", "pages": ["1"]})).unwrap();
+    assert_eq!((&list["schemes"][0]["macros"], &list["schemes"][0]["pages"], &list["schemes"][0]["new_version"]), (&json!(["Drive*"]), &json!(["1"]), &json!(true)));
+    set(&mut s, json!({"name": "Pumps"})).unwrap();
+    assert!(set(&mut s, json!({"name": " "})).is_err());
+    assert!(set(&mut s, json!({"name": "Pumps", "macros": "Drive"})).is_err());
+    assert_eq!(run(&mut s, "list_macro_update_schemes", json!({})).unwrap()["schemes"].as_array().unwrap().len(), 2);
+    set(&mut s, json!({"name": "Pumps", "remove": true})).unwrap();
+    assert!(set(&mut s, json!({"name": "Pumps", "remove": true})).is_err());
+    assert_eq!(s.project().unwrap().macro_update_schemes.len(), 1);
+    // The update of one macro takes the boxes of the scheme alone.
+    let page = s.project().unwrap().pages[1].name.clone();
+    let made = |text: &str| json!({ "name": "Motor", "kind": "Window", "clip": { "texts": [{ "id": 1, "pos": { "x": 0.0, "y": 0.0 }, "text": text, "size": 3.0 }] } });
+    for x in [10, 60] {
+        run(&mut s, "insert_macro", json!({"page": page, "macro": made("old").to_string(), "x": x, "y": 10})).unwrap();
+    }
+    set(&mut s, json!({"name": "Here", "pages": ["no such page"]})).unwrap();
+    let update = |s: &mut Session, scheme: &str| run(s, "update_macro", json!({"macro": made("new").to_string(), "scheme": scheme}));
+    assert!(update(&mut s, "Unknown").is_err());
+    assert_eq!(update(&mut s, "Here").unwrap()["updated"], json!(0));
+    set(&mut s, json!({"name": "Here", "pages": [page]})).unwrap();
+    assert_eq!(update(&mut s, "Here").unwrap()["updated"], json!(2));
+}
+
+#[test]
+fn an_update_scheme_of_a_standard_is_used_and_not_changed() {
+    let mut s = demo_session();
+    run(&mut s, "set_macro_update_scheme", json!({"name": "Drives", "macros": ["Drive*"]})).unwrap();
+    let company = openecraft_core::model::macro_box::MacroUpdateScheme { name: "Drives".into(), new_version: true, ..Default::default() };
+    let prj = s.project_mut().unwrap();
+    prj.standards.order = vec!["acme".into()];
+    prj.standards.libraries.entry("acme".into()).or_default().macro_update_scheme.push(company);
+    let list = run(&mut s, "list_macro_update_schemes", json!({})).unwrap();
+    assert_eq!((list["schemes"].as_array().unwrap().len(), &list["schemes"][0]["standard"], &list["schemes"][0]["new_version"]), (1, &json!("acme"), &json!(true)));
+    for args in [json!({"name": "Drives", "macros": []}), json!({"name": "Drives", "remove": true})] {
+        assert!(run(&mut s, "set_macro_update_scheme", args).unwrap_err().contains("acme"));
+    }
+    assert_eq!(s.project().unwrap().macro_update_schemes[0].macros, ["Drive*"]);
+}
