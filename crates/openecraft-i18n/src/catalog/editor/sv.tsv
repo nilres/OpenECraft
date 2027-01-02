@@ -1149,6 +1149,10 @@ Export library…	Exportera bibliotek…
 Export macros (JSON)…	Exportera makron (JSON)…
 Export marking (CSV)…	Exportera märkning (CSV)…
 Export marking (Excel)…	Exportera märkning (Excel)…
+Export profile	Exportprofil
+Export profile {} deleted	Exportprofilen {} har tagits bort
+Export profile {} saved	Exportprofilen {} har sparats
+Export profile {} saved, without the password	Exportprofilen {} har sparats, utan lösenordet
 Export settings…	Exportera inställningar…
 Export symbol table (CSV)…	Exportera symboltabell (CSV)…
 Export the messages as CSV	Exportera meddelandena som CSV
@@ -1566,6 +1570,7 @@ Keep the values	Behåll värdena
 Keep this route when recalculating, as long as it is still possible	Behåll den här dragningen vid omberäkning, så länge den fortfarande är möjlig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Håller sidan kvar: korsreferenser och hopp från navigatorerna öppnar sitt mål på en andra sida
 Keeps the rows that do not match the filter	Behåller raderna som inte matchar filtret
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Sparar inställningarna under det här namnet, i stället för dem som profilen med namnet har; ett lösenord sparas aldrig
 Kept changes	Sparade ändringar
 Kept in the settings file of the user and used by every project.	Sparas i användarens inställningsfil och används av varje projekt.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Sparas i användarens inställningsfil. Ett projekt kan ange ett eget antal ångra-steg; namnet och de senaste projekten är inställningar för den här datorn.
@@ -3360,6 +3365,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin vänstra sida mot den valdas högra sida; ledningar går mellan dem genom kabelgenomföringar
 The enclosures bayed with this one beside it, as they stand in the line-up	Skåpen som är sammanbyggda med detta bredvid det, som de står i raden
 The endpoint cannot start: {}	Slutpunkten kan inte starta: {}
+The export profile {} belongs to another export: choose another name	Exportprofilen {} hör till en annan export: välj ett annat namn
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Den yta på skåpet som plåten är parallell med: dess plats och avstånd mäts på och från den ytan
 The file could not be imported as parts.	Filen kunde inte importeras som artiklar.
 The file has settings this version does not know, they are left out: {}	Filen har inställningar som den här versionen inte känner till; de utelämnas: {}
@@ -3547,6 +3553,7 @@ The service answered with an error: {}	Tjänsten svarade med ett fel: {}
 The service cannot be reached: {}	Tjänsten kan inte nås: {}
 The service is busy or the limit of the account is reached ({}): {}	Tjänsten är upptagen eller kontots gräns är nådd ({}): {}
 The service refused the key ({}): {}	Tjänsten avvisade nyckeln ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Inställningarna i det här fönstret, sparade i projektet under ett namn; Arkiv › Export och kommandoraden kör exporten med dem
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Den andel av dagsljuset som smutsen lämnar på fönstrens glas: 0,9 för fönster som putsas, 1 för rent glas
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Den andel av tyget som är öppningar: där går ljuset rakt igenom, och solen med det
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Den andel av användningstimmarna där enbart dagsljuset når den krävda belysningsstyrkan, som medelvärde över arbetsplanet
