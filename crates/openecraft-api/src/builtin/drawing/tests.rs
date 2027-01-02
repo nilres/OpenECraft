@@ -4540,6 +4540,7 @@ fn a_value_typed_for_a_connection_keeps_its_cable_core() {
     openecraft_core::conndef::apply_all(&mut prj);
     assert_eq!(shown(&prj), ["RD", "-W1", "1"]);
 }
+
 /// F06.8: an unplaced connection gives its values to the one drawn between its points, and a
 /// drawing is taken away again without losing them.
 #[test]
