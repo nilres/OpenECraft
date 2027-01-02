@@ -697,7 +697,7 @@ fn new_merge_rules_of_a_record_are_replayed() {
 #[test]
 fn replayed_as_theirs_only_the_rows_of_a_list_the_line_changed_are_put() {
     use crate::model::structure::{Aspect, StructureSegment};
-    let segment = |id, identifier: &str| StructureSegment { id, aspect: Aspect::Location, identifier: identifier.into(), description: String::new(), defined: false, sort_key: String::new() };
+    let segment = |id, identifier: &str| StructureSegment::new(id, Aspect::Location, identifier);
     let with = |segments: &[(u64, &str)]| {
         let mut p = project();
         p.structures.segments = segments.iter().map(|(id, text)| segment(*id, text)).collect();

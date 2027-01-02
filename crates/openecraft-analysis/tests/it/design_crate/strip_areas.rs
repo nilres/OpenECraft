@@ -164,6 +164,18 @@ fn pins_take_the_designations_of_the_housing() {
     assert_eq!(openecraft_core::plugs::pins(&prj, "-X10").into_iter().map(|p| p.label).collect::<std::collections::BTreeSet<_>>(), ["A", "B", "3"].map(String::from).into());
 }
 
+/// The part of an area is kept in the project and goes along with a copy of its main terminal.
+#[test]
+fn the_part_of_an_area_goes_with_a_copy() {
+    let (mut prj, ids) = demo();
+    prj.parts.retain(|p| p.number != "GEN.TB-DISC-4");
+    set_part(&mut prj, "-X1", ids[1], "GEN.TB-DISC-4").unwrap();
+    assert!(prj.parts.iter().any(|p| p.number == "GEN.TB-DISC-4"));
+    let page = terminals(&prj, "-X1")[1].page;
+    let clip = openecraft_core::ops::copy_with_data(&prj, page, &[ids[1]].into());
+    assert!(clip.parts.iter().any(|p| p.number == "GEN.TB-DISC-4"));
+}
+
 /// A terminal part for the tests: one function template for each entry of `points`.
 fn terminal_part(number: &str, points: &[&str]) -> openecraft_core::parts::Part {
     use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
