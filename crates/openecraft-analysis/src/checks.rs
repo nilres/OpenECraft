@@ -76,7 +76,7 @@ pub fn builtin() -> Vec<Check> {
         reading("mounting_pages", tr_const!("Mounting layout pages"), &[Area::Pages, Area::Rest], |prj, _| check_layout(prj)).explained(tr_const!("A mounting layout page shows an enclosure that was deleted or renamed, or a device of the schematic is not placed in the panel layout yet. Fix: give the page an existing enclosure or delete it; place the device in the panel layout if it belongs there.")),
         reading("busbars", tr_const!("Busbar systems"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| openecraft_core::panel::busbars::problems(prj, rd.netlist())).explained(tr_const!("A device sits on a busbar system it is not made for (another centre distance of the bars, or it does not reach all bars), or the bars join more conductors than they are and make a short circuit. Fix: choose a part or an adapter for the system, move the device, or correct the connections to the bars.")),
         reading("wires", tr_const!("Cables and wire numbers"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open, Area::Connections], |prj, rd| check_wires(prj, rd.netlist(), rd.open(), rd.connections())).explained(tr_const!("The data of cables and wires contradicts itself: a cable without a tag or length, defined twice or unknown, a core that the cable does not have or that several connections use, or wire numbers that differ within a connection or repeat over several potentials. Fix: correct the cable or core at the wire named, enter the length of the cable, or number the connections again.")),
-        reading("potentials", tr_const!("Potential definitions"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open], |prj, rd| check_potentials(prj, rd.netlist(), rd.open())).explained(tr_const!("A potential is not defined or defined twice, a wire differs in colour or cross-section from the definition of its potential, or green-yellow is not used for the protective conductor alone. Fix: define the potential once in the Potentials pane, and set the colour or cross-section of the wire back to that of the potential, or change the definition.")),
+        reading("potentials", tr_const!("Potential definitions"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open], |prj, rd| check_potentials(prj, rd.netlist(), rd.open())).explained(tr_const!("A potential is not defined or defined twice, a wire differs in colour or cross-section from the definition of its potential, green-yellow is not used for the protective conductor alone, or a consumer is connected to two potentials that do not go together by their counter potentials. Fix: define the potential once in the Potentials pane, set the colour or cross-section of the wire back to that of the potential, or change the definition, and connect the consumer to a counter potential or name it in the definition.")),
         reading("plugs", tr_const!("Plugs"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::plugs::problems(prj).into_iter().map(|(message, target)| Issue::plain(Severity::Warning, message, target)).collect()).explained(tr_const!("A pin of a plug is placed more than once, the plug has more pins than its parts, or its counterpart is no plug, does not exist, is of the same side (both male or both female) or is not coupled back to it. Fix: give the pin another designation, choose a part with enough pins, correct the side in the definition, or couple the two plugs with each other.")),
         reading("connectors", tr_const!("Connector pin-outs and flat cables"), &[Area::Pages, Area::Rest, Area::Connections], |prj, rd| openecraft_core::pinout::problems(prj, rd.connections())).explained(tr_const!("A connector uses a pin its part does not have, or a flat cable does not fit its connector: another number of cores, or a core on another pin than its own. Fix: correct the pin designation, choose a fitting part, or connect the cores in the order of the pins.")),
         reading("terminal_strips_and_plc", tr_const!("Terminal strips and PLC addresses"), &[Area::Pages, Area::Rest, Area::Layout, Area::Netlist], |prj, rd| check_strips_and_plc(prj, rd.netlist())).explained(tr_const!("A jumper of a terminal strip joins no terminals, ends at one that is not on the strip or does not fit the terminal, or a PLC address or symbolic address is used more than once. Fix: set the jumper again in the strip window, and give each PLC point an address of its own.")),
@@ -88,8 +88,11 @@ pub fn builtin() -> Vec<Check> {
         reading("conflicting_definition_points", tr_const!("Definition points that contradict each other"), &[Area::Pages, Area::Rest, Area::Open, Area::Connections], |prj, rd| {
             let mut v = openecraft_core::conndef::conflicts(prj, rd.open());
             v.extend(openecraft_core::conndef::drawn_plans(prj, rd.connections()));
+            v.extend(openecraft_core::conndef::lost_orders(prj, rd.open()));
             v
-        }).explained(tr_const!("Two definition points on one connection give it different values, or a point plans a connection that is drawn by now, so its values are not read. Fix: delete one of the points, or give both the same values.")),
+        }).explained(tr_const!("Two definition points on one connection give it different values, or a point plans a connection that is drawn by now, so its values are not read, or the wiring order of a net names a connection point that left it. Fix: delete one of the points, give both the same values, or set the wiring order again.")),
+        reading("wiring_order", tr_const!("Wiring order of nets"), &[Area::Pages, Area::Rest, Area::Layout, Area::Printing, Area::Open, Area::Connections], |prj, rd| [openecraft_core::panel::shorten::unordered(prj, rd.open(), rd.connections()), openecraft_core::conndef::changed_released(prj, rd.open())].concat())
+            .explained(tr_const!("A rule says how the net is wired, but its order cannot be worked out: a device is not placed in the panel layout, or the device the rule puts first is not on the net. The net is wired in the order of the drawing. Fix: place the device and work out the order again, change the rule, or set the wiring order of the net by hand. A net on released pages has other connection points than at its release: start a revision for its pages, or bring the connection points back.")),
         reading("cable_cores", tr_const!("Cable cores and shields"), &[Area::Pages, Area::Rest, Area::Open, Area::Connections], |prj, rd| check_cable_cores(prj, rd.open(), rd.connections())).explained(tr_const!("The core table of a cable does not fit the cable or the schematic: data for a core the cable does not have, a core that carries a connection no longer drawn, or a connection carried by several cores. Fix: assign the cores of the cable again, or remove the core or shield that is left over.")),
         reading("core_count_mismatch", tr_const!("Cores against the cable part"), &[Area::Rest], |prj, _| check_core_count(prj)).explained(tr_const!("The cable has another number of cores than its part names: a core was added or removed by hand, or the part was changed in the parts database. Fix: select the part again (select_line or apply_cable_part), or correct the cores of the cable.")),
         reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| check_orphan_points(prj)).explained(tr_const!("A connection definition point gives a wire its data (cross-section, colour, number) only where it sits on the wire. This one sits on no wire, so its data is not used. Fix: move it onto its wire, or delete it.")),
@@ -1397,6 +1400,14 @@ fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     for (name, n) in names.iter().filter(|(_, n)| **n > 1) {
         v.push(openecraft_core::issue!(Severity::Error, None, "Potential {} defined {} times", name, n));
     }
+    for d in &prj.potentials {
+        for c in d.counters.iter().filter(|c| prj.potential(c).is_none()) {
+            v.push(openecraft_core::issue!(Severity::Warning, None, "{} names the counter potential {}, which is no defined potential", d.name, c));
+        }
+    }
+    for w in openecraft_core::potentials::wrong_pairs(prj, nl) {
+        v.push(openecraft_core::issue!(Severity::Warning, Some(w.at), "{} is connected to {} and {}, which is no counter potential of {}", w.tag, w.potential, w.other, w.potential));
+    }
     if !prj.potentials.is_empty() {
         let mut undefined: BTreeMap<String, (usize, u64)> = BTreeMap::new();
         for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
@@ -1509,6 +1520,9 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
         let place = ids.first().and_then(|id| Some((*pages.get(id)?, *id)));
         Issue::plain(severity, message, place).about(ids)
     };
+    // Once for all strips.
+    let (tags, pieces) = (openecraft_core::strips::strip_tags(prj), prj.pieces());
+    let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     for strip in prj.strips.keys() {
         let chains = openecraft_core::strips::chains(prj, strip);
         for p in openecraft_core::strips::link_problems(prj, strip) {
@@ -1524,7 +1538,18 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
             let severity = if j.problem == Some(openecraft_core::strips::JumperProblem::NoPart) { Severity::Info } else { Severity::Warning };
             v.push(at_terminals(severity, message, chains.iter().find(|c| c.number == j.number).map(|c| c.ids.clone()).unwrap_or_default()));
         }
-        v.extend(openecraft_core::strips::level_findings(prj, strip).into_iter().map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
+        v.extend(openecraft_core::strips::level_findings_with(prj, strip, &pieces).into_iter().map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
+    }
+    // A strip without data of its own can have areas with a part and distributed terminals too.
+    let drawn: BTreeSet<&str> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| (s.area_start || s.is_piece()) && !prj.strips.contains_key(&s.tag)).map(|s| s.tag.as_str()).collect();
+    for strip in drawn {
+        let of_areas = openecraft_core::strips::areas::findings(prj, strip);
+        let of_pieces = openecraft_core::strips::distributed::findings(prj, strip, &pieces);
+        v.extend(of_areas.into_iter().chain(of_pieces).map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
+    }
+    for (page, s) in openecraft_core::netlist::opened_terminals(prj) {
+        let name = format!("{}:{}", s.tag, prj.terminal_key(s));
+        v.push(openecraft_core::issue!(Severity::Info, Some((page, s.id)), "Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed", name).discriminated("opened"));
     }
     for tag in prj.devices.keys() {
         for (id, part) in openecraft_core::strips::unused_terminal_parts(prj, tag) {
@@ -1730,6 +1755,37 @@ fn clamp_name(def: &openecraft_core::symbols::SymbolDef, pin: usize) -> String {
     }
 }
 
+/// The drawing that stands for the clamp at `end` where it is a connection point of a piece of a terminal (roadmap F08.9),
+/// else `end`: a clamp is one, on however many pages wires are drawn to it. A point with a designation is that of the
+/// terminal or of the first piece that shows it, one without is that of the terminal at its place. `pieces`:
+/// [`openecraft_core::model::Project::pieces`], read once for all ends.
+fn at_terminal(prj: &Project, pieces: &std::collections::HashMap<u64, Vec<(usize, usize)>>, end: PinRef) -> PinRef {
+    let s = &prj.pages[end.page].symbols[end.sym];
+    if !s.is_piece() {
+        return end;
+    }
+    let own = || {
+        let (page, f) = prj.function_place(s)?;
+        let sym = prj.pages[page].symbols.iter().position(|x| x.id == f.id)?;
+        let Some(name) = s.pins.get(end.pin).filter(|n| !n.is_empty()) else {
+            // As the netlist joins them ([`openecraft_core::model::Project::pieces`]).
+            return Some(PinRef { page, sym, pin: end.pin.min(f.pins.len().checked_sub(1)?) });
+        };
+        let further = pieces.get(&f.id).into_iter().flatten().map(|&(page, sym)| (page, sym, &prj.pages[page].symbols[sym]));
+        std::iter::once((page, sym, f)).chain(further).find_map(|(page, sym, x)| Some(PinRef { page, sym, pin: x.pins.iter().position(|n| n == name)? }))
+    };
+    own().unwrap_or(end)
+}
+
+/// The clamp of connection point `pin` of the terminal drawn as `s`, as messages name it: a piece shows further points of the
+/// part, named by their designation, the terminal itself has sides ([`clamp_name`]).
+fn terminal_clamp_name(s: &openecraft_core::model::SymbolInst, def: &openecraft_core::symbols::SymbolDef, pin: usize) -> String {
+    match s.pins.get(pin).filter(|n| s.is_piece() && !n.is_empty()) {
+        Some(name) => name.clone(),
+        None => clamp_name(def, pin),
+    }
+}
+
 /// The connection point of a part at end `end` of a connection, if the part tells the
 /// wires its clamp takes: where it is (`-A1:X80.1`, `X1:5 (2)` for the second side of
 /// terminal 5) and the point.
@@ -1742,12 +1798,14 @@ fn clamp_at(prj: &Project, end: PinRef) -> Option<(String, openecraft_parts::Con
     let (parts, pin, at) = match def.func {
         Func::Potential | Func::Interruption => return None,
         Func::Terminal => {
-            let side = terminal_side(&def, end.pin).to_string();
+            // A side of the terminal itself is none of a piece that shows points of its own.
+            let named = s.pins.get(end.pin).filter(|n| s.is_piece() && !n.is_empty()).cloned();
+            let side = named.unwrap_or_else(|| terminal_side(&def, end.pin).to_string());
             // A terminal on an upper level has the part of the block it stands on.
             let function = prj.function_of(s);
             let base = function.own_level().and_then(|_| openecraft_core::model::terminal_blocks::base(prj, function)).unwrap_or(function);
             let part = openecraft_core::strips::part_of_terminal(prj, base)?;
-            let at = format!("{}:{} ({})", s.tag, prj.terminal_key(s), clamp_name(&def, end.pin));
+            let at = format!("{}:{} ({})", s.tag, prj.terminal_key(s), terminal_clamp_name(s, &def, end.pin));
             (vec![part], side, at)
         }
         _ => {
@@ -1765,9 +1823,12 @@ fn check_clamp_wires(prj: &Project, conns: &[openecraft_core::netlist::Connectio
     use openecraft_core::production::cross_section_mm2;
     /// The point, the symbol showing it and the cross-sections of its wires.
     type Clamp = (openecraft_parts::ConnectionPoint, (usize, u64), Vec<String>);
+    let pieces = prj.pieces();
+    let tags = openecraft_core::strips::strip_tags(prj);
+    let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     let mut points: BTreeMap<String, Clamp> = BTreeMap::new();
     for c in conns.iter().filter(|c| c.joint.is_empty()) {
-        for end in [c.a, c.b] {
+        for end in [c.a, c.b].map(|end| at_terminal(prj, &pieces, end)) {
             if let Some((at, point)) = clamp_at(prj, end) {
                 let target = (end.page, prj.pages[end.page].symbols[end.sym].id);
                 points.entry(at).or_insert_with(|| (point, target, Vec::new())).2.push(c.cross_section.clone());
@@ -1804,12 +1865,18 @@ fn check_clamp_wires(prj: &Project, conns: &[openecraft_core::netlist::Connectio
 /// T at the terminal where the wires are joined elsewhere). Two wires sharing a twin
 /// ferrule are fine.
 fn check_terminal_clamps(prj: &Project, conns: &[openecraft_core::netlist::Connection], ends: &openecraft_core::production::Ends) -> Vec<Issue> {
+    let tags = openecraft_core::strips::strip_tags(prj);
+    let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     // The far ends of the wires at each clamp.
     let mut wires: BTreeMap<(usize, usize, usize), Vec<String>> = BTreeMap::new();
+    let pieces = prj.pieces();
     for c in conns.iter().filter(|c| c.joint.is_empty()) {
         for (end, far) in [(c.a, c.b), (c.b, c.a)] {
+            let end = at_terminal(prj, &pieces, end);
             let s = &prj.pages[end.page].symbols[end.sym];
-            if s.tag.is_empty() || prj.symbol(&s.sym).map(|d| s.func(&d)) != Some(Func::Terminal) || clamp_at(prj, end).is_some() {
+            // A piece draws no function of its own.
+            let terminal = s.is_piece() || prj.symbol(&s.sym).map(|d| s.func(&d)) == Some(Func::Terminal);
+            if s.tag.is_empty() || !terminal || clamp_at(prj, end).is_some() {
                 continue;
             }
             wires.entry((end.page, end.sym, end.pin)).or_default().push(pin_designation(prj, far));
@@ -1826,7 +1893,7 @@ fn check_terminal_clamps(prj: &Project, conns: &[openecraft_core::netlist::Conne
             continue;
         }
         let s = &prj.pages[page].symbols[sym];
-        let at = prj.symbol(&s.sym).map(|d| format!("{}:{} ({})", s.tag, prj.terminal_key(s), clamp_name(&d, pin))).unwrap_or_default();
+        let at = prj.symbol(&s.sym).map(|d| format!("{}:{} ({})", s.tag, prj.terminal_key(s), terminal_clamp_name(s, &d, pin))).unwrap_or_default();
         v.push(openecraft_core::issue!(Severity::Info, Some((page, s.id)), "{}: {} wires at one clamp of the terminal; use a terminal with more connection points, a jumper or a twin ferrule", at, n).discriminated(format!("{pin}|{n}")));
     }
     v
