@@ -575,8 +575,17 @@ Werte sich unterscheiden, und Esc verwirft das Getippte. Was ein einzelnes Objek
 (Bezeichnung, Klemmennummer und Etage, SPS-Adresse und Kanal, Ader), steht nicht in der Liste.
 *Start › Suchen › Gleichen Typ auswählen*, auch im Kontextmenü der Auswahl, nimmt alles vom
 gleichen Typ auf der Seite dazu: gleiche Symbole, Leitungen, Texte, Formen derselben Art;
-Elemente auf einer ausgeblendeten oder gesperrten Ebene bleiben weg. Befehl: `set_properties`
-mit `objects`.
+Elemente auf einer ausgeblendeten oder gesperrten Ebene bleiben weg.
+*Gleichen Typ im Rahmen auswählen*, an denselben Stellen, nimmt nur, was im kleinsten Rahmen
+um die Auswahl liegt: einem Strukturkasten, einer Region oder einer Gerätebox. Ein Symbol oder
+ein Text liegt mit seinem Einfügepunkt darin, alles andere als Ganzes. Befehl:
+`set_properties` mit `objects`.
+
+*Einfügen* macht aus den kopierten Betriebsmitteln neue mit den nächsten freien Kennzeichen.
+*Einfügen und Kennzeichen behalten* (`Umschalt+V`) lässt die Kennzeichen, wie sie sind: Die
+Funktionen gehören zum Betriebsmittel mit demselben Kennzeichen, eine weitere Hauptfunktion
+als Hilfsfunktion; Kabel erhalten in beiden Fällen eigene Kennzeichen. Befehl: `copy_items`
+mit `tags` und `to_page`.
 
 ## Texte
 
@@ -905,7 +914,7 @@ Schaltschrankaufbau, dort in der 2D- und der 3D-Ansicht. Ein Klick geht dorthin.
 
 Seiten (wahlweise nach Struktur gruppiert, mit den Beschreibungen der
 Strukturkennzeichenverwaltung), Betriebsmittel (auf der Seite auswählen, weitere
-Funktionen platzieren, umbenennen), Verbindungen (filtern, zeigen, auswählen, eine
+Funktionen platzieren, umbenennen, einen Artikel wählen), Verbindungen (filtern, zeigen, auswählen, eine
 Verbindungsdefinition hinzufügen), Kabel (Adern in ihrer Reihenfolge mit ihren Leitungen, *Nach oben* / *Nach unten*,
 Kabeldefinitionen, eine Kabeldefinition zeichnen), Ebenen und die Prüfung.
 Die Registerkarte *Nicht platziert* listet, was die Projektdaten haben, der Schaltplan
@@ -916,6 +925,14 @@ definierten Potenziale, die noch kein Potenzialanschlusspunkt trägt; eines davo
 Seite ziehen (oder anklicken, dann in die Seite klicken), um es mit Kennzeichen, Adresse
 und Bezeichnungen zu platzieren. Befehl:
 `list_unplaced`.
+
+Die Registerkarte *Betriebsmittel* listet auch die Betriebsmittel ohne Symbol, gekennzeichnet mit
+*(kein Symbol)*: die vorab geplanten und die, deren Symbole gelöscht wurden, während ihre Daten
+blieben. *Neues Betriebsmittel…* (die Schaltfläche der Registerkarte und *Betriebsmittel › Betriebsmittel* im Menüband) legt sie
+mit Kennzeichen, Artikel und Beschreibung an, eines oder eine Reihe, deren letzte Nummer weitergezählt wird (`-K08`, `-K09`,
+`-K10`). Ihr Kontextmenü platziert das Betriebsmittel mit der Funktion, die mit ihren Daten aufbewahrt ist, sonst mit dem Symbol seines Artikels, wählt einen
+Artikel oder löscht das Betriebsmittel mit seinen Daten.
+Befehle: `create_devices`, `list_unplaced_devices`, `delete_device`.
 
 *Von der Seite nehmen* (Kontextmenü eines Symbols) bewahrt eine Funktion eines Betriebsmittels in der
 Registerkarte *Nicht platziert* unter *Mit ihren Daten aufbewahrt* auf: Kennzeichen, Funktionstext,

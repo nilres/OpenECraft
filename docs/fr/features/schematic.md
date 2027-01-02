@@ -575,8 +575,17 @@ diffèrent, et Échap abandonne ce qui a été tapé. Ce qui nomme un seul objet
 numéro et étage de borne, adresse et voie API, conducteur) n'est pas listé. *Accueil ›
 Rechercher › Sélectionner le même type*, aussi dans le menu contextuel de la sélection, ajoute
 tout ce qui est du même type sur la page : mêmes symboles, fils, textes, formes du même genre ;
-les éléments d'un calque masqué ou verrouillé sont laissés de côté. Commande : `set_properties`
-avec `objects`.
+les éléments d'un calque masqué ou verrouillé sont laissés de côté.
+*Sélectionner le même type dans le cadre*, aux mêmes endroits, ne prend que ce qui se trouve
+dans le plus petit cadre autour de la sélection : un cadre de structure, une région ou une boîte
+d'appareil. Un symbole ou un texte y est par son point d'insertion, tout le reste en entier.
+Commande : `set_properties` avec `objects`.
+
+*Coller* fait des appareils copiés de nouveaux appareils avec les prochains repères libres.
+*Coller en gardant les repères* (`Shift+V`) laisse les repères tels quels : les fonctions
+rejoignent l'appareil du même repère, une fonction principale de plus comme fonction
+auxiliaire ; les câbles reçoivent dans les deux cas leurs propres repères. Commande :
+`copy_items` avec `tags` et `to_page`.
 
 ## Textes
 
@@ -900,7 +909,7 @@ d'armoire, en vue 2D et en vue 3D. Un clic y mène. Commande : `list_placements`
 
 Pages (au choix regroupées par structure avec les descriptions de la
 gestion des identificateurs de structure), appareils (sélectionner sur la page, placer
-d'autres fonctions, renommer), liaisons (filtrer, montrer, sélectionner, ajouter une
+d'autres fonctions, renommer, sélectionner un article), liaisons (filtrer, montrer, sélectionner, ajouter une
 définition de liaison), câbles (conducteurs dans leur ordre avec leurs fils, *Monter* / *Descendre*, définitions de câble,
 tracer une définition de câble), calques et le contrôle.
 L'onglet *Non placés* liste ce que les données du projet possèdent mais pas le schéma :
@@ -911,6 +920,13 @@ dans le projet qu'aucun point de connexion de potentiel ne porte encore ; faites
 glisser un dans la page (ou cliquez dessus, puis dans la page) pour le placer avec
 repère, adresse et désignations. Commande :
 `list_unplaced`.
+
+L'onglet *Appareils* liste aussi les appareils sans symbole, marqués *(sans symbole)* : ceux prévus
+à l'avance et ceux dont les symboles ont été supprimés alors que leurs données sont restées.
+*Nouvel appareil…* (le bouton de l'onglet et *Appareils › Appareils* du ruban) les crée avec repère, article et
+description, un seul ou une série dont le dernier numéro est incrémenté (`-K08`, `-K09`, `-K10`). Leur menu contextuel
+place l'appareil avec la fonction conservée avec ses données, sinon avec le symbole de son article, sélectionne un article ou supprime l'appareil avec
+ses données. Commandes : `create_devices`, `list_unplaced_devices`, `delete_device`.
 
 *Retirer de la page* (menu contextuel d'un symbole) conserve une fonction d'un appareil dans l'onglet
 *Non placés*, sous *Conservées avec leurs données* : repère, texte de fonction, points de connexion,
