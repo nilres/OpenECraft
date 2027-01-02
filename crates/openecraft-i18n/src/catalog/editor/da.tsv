@@ -39,6 +39,7 @@
 0: that of the use	0: værdien for anvendelsen
 0: that of the use or of the room	0: værdien for anvendelsen eller rummet
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: lamellerne ligger fladt; 90: lukket, ydrekanten nede; under 0: ydrekanten oppe
+0: the voltage of the part, unlimited without one	0: artiklens spænding, ubegrænset uden en sådan
 1 cable duct	1 kabelkanal
 1 connection drawn automatically	1 forbindelse tegnet automatisk
 1 device	1 enhed
@@ -156,6 +157,7 @@ Across flats	Nøglevidde
 Active: a filter that is not active stays in the form and keeps every row	Aktiv: et filter, der ikke er aktivt, bliver i formularen og beholder alle rækker
 Actuators on the door	Betjeningselementer på døren
 Add I/O point texts	Tilføj tekster for et I/O-punkt
+Add a cable part…	Tilføj en kabelartikel…
 Add a command	Tilføj en kommando
 Add a fixing here	Tilføj en fastgørelse her
 Add a level	Tilføj niveau
@@ -554,6 +556,7 @@ Choose file…	Vælg fil…
 Choose image…	Vælg billede…
 Choose pages	Vælg sider
 Choose the building.	Vælg bygningen.
+Choose the part by hand only	Vælg kun artiklen i hånden
 Choose the symbol to draw instead	Vælg det symbol, der skal tegnes i stedet
 Choose the symbol to replace	Vælg det symbol, der skal erstattes
 Chooses the pages whose structure starts with this	Vælger de sider, hvis struktur begynder med dette
@@ -746,7 +749,7 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Kopierer plugins' symboler til projektbiblioteket, hvor Indsætningscenter tilbyder dem; projektet tegner dem derefter uden plugins
 Copies to {}	Kopierer til {}
 Copper busbar system: click start and end point	Kobbersamleskinnesystem: Klik på start- og slutpunkt
-Copy	Kopiér
+Copy / cut / paste (devices get new tags)	Kopiér / klip / sæt ind (enheder får nye mærkninger)
 Copy as a new machine	Kopiér som ny maskine
 Copy as new	Kopiér som ny
 Copy built-in…	Kopiér indbygget…
@@ -764,6 +767,7 @@ Core designations separated by blanks	Lederbetegnelser adskilt af mellemrum
 Core labels placed by hand	Lederbetegnelser placeret manuelt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledere 1, 2, 3 … for de krydsede ledninger plus GNYE
 Cores against the part: not verified, the part is unknown or states none	Ledere mod artiklen: ikke verificeret, artiklen er ukendt eller angiver ingen
+Cores needed	Nødvendige ledere
 Cores of the part the cable does not have: {}	Artiklens ledere, som kablet ikke har: {}
 Corner {}	Hjørne {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hjørne: to ledere i ret vinkel; med automatisk forbindelse slået til forbindes tilslutningspunkter over for dets arme med det
@@ -835,6 +839,7 @@ Dark grid	Mørkt gitter
 Dash-dot	Streg-punkt
 Dashed	Stiplet
 Data entered by hand was replaced in {} macro boxes	Data indtastet i hånden blev erstattet i {} makrobokse
+Data of the cable, its potentials or the part is missing, so this was not compared	Data om kablet, dets potentialer eller artiklen mangler, så dette blev ikke sammenlignet
 Data of the project: {}	Projektets data: {}
 Day	Dag
 Daylight	Dagslys
@@ -1009,7 +1014,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Også udførte
 Done.	Færdig.
 Door (front)	Dør (forside)
-Door (inside)	Dør (inderside)
 Door NC data (DWG)	NC-data for dør (DWG)
 Door NC data (DXF)	Dør-NC-data (DXF)
 Door clearance	Dørfrigang
@@ -1096,6 +1100,7 @@ Duct fill	Kanalfyldning
 Duct fill limit	Grænse for kanalfyldning
 Duplicate	Dupliker
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	F.eks. et til motoren og et til dens bremse; ellers ét kabel pr. enhedspar
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Hvert kabel får den første artikel på listen med nok ledere til sine forbindelser og reserver, aldrig en tyndere eller en til lavere spænding.
 Each click into the page places the next one; Esc ends it	Hvert klik på siden placerer den næste; Esc afslutter
 Each device tag of the column links to its device on a report page	Hver enhedsbetegnelse i kolonnen linker til sin enhed på en rapportside
 Each example builds on the one before and shows more of the features.	Hvert eksempel bygger på det forrige og viser flere af funktionerne.
@@ -1348,7 +1353,6 @@ Full screen	Fuld skærm
 Fullest stretch	Fyldeste strækning
 Function properties	Funktionsegenskaber
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Funktionstekst for de funktioner i denne kolonne, der ikke har deres egen (enhedsliste, klemme-, stik- og PLC-diagrammer)
-Function texts	Funktionstekster
 Function texts of the device…	Enhedens funktionstekster…
 Function texts of {}	Funktionstekster for {}
 Function {}	Funktion {}
@@ -2035,6 +2039,7 @@ New page	Ny side
 New page after the current one	Ny side efter den aktuelle
 New page from template	Ny side fra skabelon
 New page in this section	Ny side i dette afsnit
+New page of type {}	Ny side af typen {}
 New pages for every group (strip, plug, cable, device …)	Nye sider for hver gruppe (klemrække, stik, kabel, enhed …)
 New partition	Ny skillevæg
 New plate on stand-offs	Ny plade på afstandsbolte
@@ -2100,6 +2105,7 @@ No blinds	Ingen solafskærmning
 No bus systems.	Ingen bussystemer.
 No busbar	Ingen skinne
 No cable passage to {}: wires to it are not routed	Ingen kabelgennemføring til {}: Ledninger dertil føres ikke
+No cable to choose a part for.	Intet kabel at vælge artikel til.
 No cables defined.	Ingen kabler defineret.
 No cables yet. Draw a cable definition across wires or add a cable.	Endnu ingen kabler. Tegn en kabeldefinition hen over ledninger, eller tilføj et kabel.
 No change requests yet.	Endnu ingen ændringsanmodninger.
@@ -2139,6 +2145,7 @@ No other cabinet in the project	Intet andet skab i projektet
 No other symbol fits these placements	Intet andet symbol passer til disse placeringer
 No panel items: place the devices in the panel layout.	Ingen layoutelementer: placer enhederne i tavlelayoutet.
 No part matches.	Ingen dele passer.
+No part of the list fits	Ingen artikel på listen passer
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Ingen artikler er markeret til gulvmontage endnu. Markér en i artikelstyringen: artikeleditor › Monteringsdata › Gulvmontage.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Ingen artikler er markeret til vægmontage endnu. Markér en i artikelstyringen: artikeleditor › Monteringsdata › Vægmontage.
 No parts of the product group Cables in the parts database.	Ingen artikler fra produktgruppen Kabler i artikeldatabasen.
@@ -2514,7 +2521,6 @@ Parts store	Artikellager
 Parts with functions: the device gets the part, its first function is placed.	Artikler med funktioner: enheden får artiklen, dens første funktion placeres.
 Parts without a device ({})	Artikler uden enhed ({})
 Parts: {}	Artikler: {}
-Paste	Sæt ind
 Paste and keep tags	Indsæt og behold betegnelser
 Paste pages adapted	Indsæt sider tilpasset
 Paste pages adapted…	Indsæt sider tilpasset…
@@ -3137,6 +3143,9 @@ Select an item in the list or in the 3D view.	Vælg et element på listen eller 
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Markér og træk elementer; håndtagene på det markerede ændrer dets størrelse, det runde håndtag drejer det; Del sletter
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Vælg og træk knuder og omrids, hjørnerne af et markeret omrids og dets runde håndtag; træk i baggrunden for at panorere, rul for at zoome
 Select assembly	Vælg samling
+Select cable parts	Vælg kabelartikler
+Select cable parts leaves this cable alone	Vælg kabelartikler rører ikke dette kabel
+Select cable parts…	Vælg kabelartikler…
 Select device	Vælg enhed
 Select none	Vælg ingen
 Select objects on the page first	Markér først objekter på siden
@@ -3336,6 +3345,7 @@ Source project	Kildeprojekt
 Space	Mellemrum
 Space behind the door that devices must keep free (door-mounted devices, handles)	Plads bag døren, som enheder skal holde fri (dørmonterede enheder, greb)
 Space kept free of routes, or for one class only: click two corners	Plads, der holdes fri for føringer eller kun til én klasse: Klik på to hjørner
+Spare cores	Reserveledere
 Spare terminal {} added to {}	Reserveklemme {} tilføjet til {}
 Spare terminals	Reserveklemmer
 Special text	Specialtekst
@@ -3639,6 +3649,7 @@ The linked file is not found; the embedded copy is drawn	Den tilknyttede fil fin
 The list changed since it was shown	Listen er ændret, siden den blev vist
 The list changed since it was shown. Try again.	Listen er ændret, siden den blev vist. Prøv igen.
 The list changed since it was shown; nothing was changed.	Listen er ændret, siden den blev vist; intet er ændret.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	Listen er tom: alle kabelartikler tages med, først nærmeste tværsnit og derefter færrest ledere.
 The list is not complete.	Listen er ikke komplet.
 The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Listen over de ledninger, der er valgt på den viste side, eksporteret eller ej; de registreres ikke som eksporteret
 The local recovery copy is of {}: your latest changes are not in it yet	Den lokale gendannelseskopi er fra {}: dine seneste ændringer er endnu ikke med i den
@@ -3856,6 +3867,8 @@ The {} marked terminals of {}	De {} markerede klemmer i {}
 Their places, sizes and busbars are set in the Buildings pane.	Deres placeringer, mål og skinner indstilles i ruden Bygninger.
 Theme	Tema
 Then by…	Derefter efter…
+Then choose their parts from the preselection list	Vælg derefter deres artikler fra forvalgslisten
+Then number the generated cables	Nummerér derefter de genererede kabler
 There are several planned devices {} in the segment: change the tag of one of them	Der er flere planlagte enheder {} i segmentet: ændr mærkningen af en af dem
 There are several segments {}: rename one of them	Der er flere segmenter {}: omdøb et af dem
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Disse aspekter bliver på siden, og dens enheder arver dem, men sidens fulde navn, krydsreferencer og sidenumre udelader dem
@@ -4044,6 +4057,7 @@ Visible	Synlig
 Voltage (line to line)	Spænding (mellem faser)
 Voltage at maximum power	Spænding ved maksimal effekt
 Voltage drop: {} V ({} %)	Spændingsfald: {} V ({} %)
+Voltage up to	Spænding op til
 Voltage: {} V AC	Spænding: {} V AC
 Voltage: {} V DC	Spænding: {} V DC
 WASM plugin (ZIP)	WASM-plugin (ZIP)
@@ -4255,6 +4269,7 @@ empty	tom
 from the definition point on page {}	fra definitionspunktet på side {}
 from the parts	fra artiklerne
 from the wire	fra ledningen
+from this many cores in use	fra så mange ledere i brug
 given	angivet
 horizontal	vandret
 if	hvis
@@ -4346,6 +4361,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (under udvikling)
 {} (locked by {})	{} (låst af {})
 {} (missing)	{} (mangler)
+{} (new)	{} (ny)
 {} (no such device)	{} (intet sådant apparat)
 {} (not defined)	{} (ikke defineret)
 {} (not placed in the layout)	{} (ikke placeret i layoutet)

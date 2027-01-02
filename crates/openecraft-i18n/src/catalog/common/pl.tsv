@@ -83,6 +83,7 @@ Cable overview	Przegląd kabli
 Cable tag	Oznaczenie kabla
 Cable tag, e.g. -W20	Oznaczenie kabla, np. -W20
 Cables	Kable
+Cables made by hand too	Także kable utworzone ręcznie
 Calculate	Oblicz
 Calculating …	Obliczanie …
 Cancel	Anuluj
@@ -167,6 +168,7 @@ Controller	Sterownik
 Cooling	Chłodzenie
 Copper	Miedź
 Copper bars	Szyny miedziane
+Copy	Kopiuj
 Core	Żyła
 Cores	Żyły
 Corner	Narożnik
@@ -237,6 +239,7 @@ Documentation	Dokumentacja
 Documents	Dokumenty
 Done	Wykonano
 Door	Drzwi
+Door (inside)	Drzwi (wnętrze)
 Door cutout	Wycięcie w drzwiach
 Download	Pobierz
 Download the report as an Excel workbook	Pobierz protokół jako skoroszyt Excel
@@ -322,6 +325,7 @@ Function definitions	Definicje funkcji
 Function template	Szablon funkcji
 Function test	Próba działania
 Function text	Tekst funkcji
+Function texts	Teksty funkcji
 Functional safety	Bezpieczeństwo funkcjonalne
 Functions	Funkcje
 Fuse	Bezpiecznik
@@ -707,6 +711,7 @@ Parts	Artykuły
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artykuły (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Pozytywny
 Password	Hasło
+Paste	Wklej
 Phase sequence	Kolejność faz
 Phases	Fazy
 Phone	Telefon
