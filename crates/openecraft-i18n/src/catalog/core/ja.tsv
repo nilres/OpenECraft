@@ -2395,8 +2395,8 @@ The project does not have the macro {}: its macro library is needed to change th
 The project does not open: {}	プロジェクトを開けません: {}
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
-The project has no linked files collected in it	プロジェクトに取り込まれたリンク先ファイルがありません
 The project has no device of this tag	プロジェクトにこの記号の機器はありません
+The project has no linked files collected in it	プロジェクトに取り込まれたリンク先ファイルがありません
 The project has no panel layout	プロジェクトに盤レイアウトがありません
 The project has no report blocks	プロジェクトにレポートブロックがありません
 The project has several enclosures: name one	プロジェクトに複数のエンクロージャーがあります: 1 つを指定してください

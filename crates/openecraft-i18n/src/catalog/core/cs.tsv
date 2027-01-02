@@ -2496,8 +2496,8 @@ The project does not open: {}	Projekt nelze otevřít: {}
 The project file {} is missing	Soubor projektu {} chybí
 The project folder holds a backup of {}: {}	Složka projektu obsahuje zálohu z {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Složka projektu je pro denní zálohu příliš velká (více než {} MB)
-The project has no linked files collected in it	V projektu nejsou shromážděny žádné propojené soubory
 The project has no device of this tag	Projekt nemá přístroj s tímto označením
+The project has no linked files collected in it	V projektu nejsou shromážděny žádné propojené soubory
 The project has no panel layout	Projekt nemá rozvržení rozváděče
 The project has no report blocks	Projekt nemá žádné bloky výkazů
 The project has several enclosures: name one	Projekt má několik skříní: uveďte jednu

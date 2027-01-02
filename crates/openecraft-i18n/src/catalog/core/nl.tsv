@@ -2502,8 +2502,8 @@ The project does not open: {}	Het project gaat niet open: {}
 The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}
 The project folder is too large for the daily backup (more than {} MB)	De projectmap is te groot voor de dagelijkse back-up (meer dan {} MB)
-The project has no linked files collected in it	In het project zijn geen gekoppelde bestanden verzameld
 The project has no device of this tag	Het project heeft geen apparaat met deze code
+The project has no linked files collected in it	In het project zijn geen gekoppelde bestanden verzameld
 The project has no panel layout	Het project heeft geen kastlay-out
 The project has no report blocks	Het project heeft geen rapportblokken
 The project has several enclosures: name one	Het project heeft meerdere behuizingen: noem er een
