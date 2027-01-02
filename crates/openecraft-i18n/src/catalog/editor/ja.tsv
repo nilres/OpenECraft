@@ -654,6 +654,7 @@ Code step	コードステップ
 Codes of the classes	クラスのコード
 Codes of the structure management	構造管理のコード
 Collaboration	共同作業
+Collect connections	接続を集める
 Collect texts from the project	プロジェクトからテキストを収集
 Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	複数の部分に分けて描画された端子の図形を完全な端子にまとめます。対象はマークした行、または端子台のすべてです
 Collision classes	干渉クラス
@@ -706,6 +707,7 @@ Connection preview	接続のプレビュー
 Connection:	接続:
 Connections ({})	接続 ({})
 Connections / harness	接続 / ハーネス
+Connections added to the cable: {}.	ケーブルに追加した接続: {}。
 Connections between locations, current page	設置場所間の接続、現在のページ
 Connections between locations, whole project	設置場所間の接続、プロジェクト全体
 Connections left without a cable, as they end on released pages: {}	リリース済みページで終わるためケーブルなしのままの接続: {}
@@ -2081,6 +2083,7 @@ No cables defined.	ケーブルが定義されていません。
 No cables yet. Draw a cable definition across wires or add a cable.	ケーブルはまだありません。電線を横切るケーブル定義を描画するか、ケーブルを追加してください。
 No change requests yet.	変更依頼はまだありません。
 No changes since revision {}.	リビジョン {} 以降の変更はありません。
+No connection fits a free core of the cable.	ケーブルの空き芯線に合う接続はありません。
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	ここにはケーブルのない接続がありません。設置場所間の接続には、両方の機器のタグに設置場所 (+) が必要です。
 No data of other systems imported yet.	他のシステムのデータはまだインポートされていません。
 No designation changes.	名称の変更はありません。
@@ -3795,6 +3798,7 @@ Then choose their parts from the preselection list	続けて事前選択リス�
 Then number the generated cables	続けて生成したケーブルに番号付け
 There are several planned devices {} in the segment: change the tag of one of them	セグメントに計画済みデバイス {} が複数あります。いずれかのタグを変更してください
 There are several segments {}: rename one of them	セグメント {} が複数あります。いずれかの名前を変更してください
+There is no other connection between the devices of the cable.	このケーブルの機器の間に他の接続はありません。
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	これらのアスペクトはページに残り、その機器に継承されますが、ページの完全名、相互参照、ページ番号には含まれません
 These options came along without their configurator condition, which the target does not have or does not meet: {}	これらのオプションは構成条件なしでコピーされました。コピー先にその条件がないか、条件を満たしていません: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	プロジェクトの次の部品がこのシンボルを指定しています。削除すると、種類の組み込みシンボルが代わりに使われます:
@@ -4076,6 +4080,7 @@ Wires for wire machines	電線加工機用の電線
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	ここから4方向すべてに接続線が出ている必要があります。それまでは接続は回路図の順序でつながれます。
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	クラスの電線は、電線または接続定義ポイントで設定されていない限り、その色、断面積、電線タイプを引き継ぎます。クラスが電線を接続することはありません。
 Wires of the connection	接続の電線
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	このケーブルと同じ機器の間にあるケーブルなしの電線に、合う空き芯線を割り当てます
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	電線も、板上の配線ダクトだけでなく、障害物を考慮した 3D ルートを使用します
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	独自の色または断面積を持たない電線は、接続の電位からその値を引き継ぎます。ケーブル心線はケーブルの値を保持します。
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	配線、開いた配線ダクト、手前の壁など レイアウト空間 › 表示 の設定をワンクリックで

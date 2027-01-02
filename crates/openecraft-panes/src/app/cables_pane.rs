@@ -268,6 +268,7 @@ impl CablesPane {
                                     ui.close();
                                 }
                             }
+                            cores_menu(ui, can, c, &mut out);
                             let mut known = c.length_known(prj);
                             if ui.add_enabled(can.cores, egui::Checkbox::new(&mut known, tr("Length known"))).on_hover_text(tr("The length entered stays: planning the routes does not write over it")).clicked() {
                                 out.command = Some(("set_cable", json!({ "cable": c.tag, "fixed_length": known })));
@@ -335,6 +336,18 @@ fn core_row(
             }
         }
     });
+}
+
+/// What puts connections on the free cores of `c`, for its context menu.
+fn cores_menu(ui: &mut egui::Ui, can: &CablesCan, c: &Cable, out: &mut CablesOut) {
+    if c.media.is_fluid() {
+        return;
+    }
+    let hint = tr("Wires on no cable between the same devices as this cable get its free cores, each one that fits");
+    if ui.add_enabled(can.cores, egui::Button::new(tr("Collect connections"))).on_hover_text(hint).clicked() {
+        out.command = Some(("collect_cable_connections", json!({ "cable": c.tag })));
+        ui.close();
+    }
 }
 
 /// What is chosen by hand for `c`, for its context menu; `why` says why it is locked.
@@ -414,7 +427,23 @@ fn shield_rows(ui: &mut egui::Ui, c: &Cable, command: &mut Option<(&'static str,
 /// What `reassign_cores` answered, as the editor tells it.
 pub fn reassigned(prj: &Project, connections: &[Connection], answer: &Value) -> String {
     let moved = answer["moved"].as_array().map_or(0, Vec::len);
-    let mut text = if moved == 0 { tr("No connection moved.").to_string() } else { tr_fmt!("Connections moved to another core: {}.", moved) };
+    let text = if moved == 0 { tr("No connection moved.").to_string() } else { tr_fmt!("Connections moved to another core: {}.", moved) };
+    with_misfits(text, prj, connections, answer)
+}
+
+/// What `collect_cable_connections` answered, as the editor tells it.
+pub fn collected(prj: &Project, connections: &[Connection], answer: &Value) -> String {
+    let count = |key: &str| answer[key].as_array().map_or(0, Vec::len);
+    let text = match (count("collected"), count("not_fitting")) {
+        (0, 0) => tr("There is no other connection between the devices of the cable.").to_string(),
+        (0, _) => tr("No connection fits a free core of the cable.").to_string(),
+        (n, _) => tr_fmt!("Connections added to the cable: {}.", n),
+    };
+    with_misfits(text, prj, connections, answer)
+}
+
+/// `text` with a line for each connection of `not_fitting`.
+fn with_misfits(mut text: String, prj: &Project, connections: &[Connection], answer: &Value) -> String {
     let open: Vec<String> = answer["not_fitting"].as_array().into_iter().flatten().filter_map(|n| {
         let key: ConnectionKey = n["connection"].as_str()?.parse().ok()?;
         let ends = connection_label(prj, connections, key).unwrap_or_else(|| key.to_string());

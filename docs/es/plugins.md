@@ -1098,7 +1098,8 @@ toca. Los cables que se muestran en páginas liberadas se quedan (`released`), y
 ellas solo se cuentan (`connections_on_released_pages`).
 `number_cables` da a los cables nuevas identificaciones en el orden del dibujo, por estructura y letras
 identificativas (`start`, `step`, `keep_existing`: solo las que tienen un signo de interrogación, `keep_letters`: activado salvo `false`,
-`manual_first`, `by_ends`, `cables`, `dry_run`); los cables de páginas liberadas conservan la suya (`released`). `cable_selection` muestra y fija la lista de preselección del proyecto (`list` de objetos con
+`manual_first`, `by_ends`, `cables`, `dry_run`); los cables de páginas liberadas conservan la suya (`released`). `collect_cable_connections` (`cable`, `connections`, `dry_run`) pone las conexiones sin cable entre los mismos aparatos que las dibujadas del cable en sus conductores libres según las mismas reglas: `collected` con el conductor de cada una, `not_fitting` como arriba.
+`cable_selection` muestra y fija la lista de preselección del proyecto (`list` de objetos con
 `part` y `max_voltage`, `spares`, `spares_from`), que `select_line` también toma; `select_cable_parts` elige de ella los
 artículos de los cables generados (`cables`, `manual`: también los creados a mano, `dry_run`) e indica en
 `not_verified` lo que no se comparó por falta de datos. Un cable con `manual_part` (`set_cable`) no se toca.

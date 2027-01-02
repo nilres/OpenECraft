@@ -246,6 +246,7 @@ Connection point designations separated by commas or blanks	Designações dos po
 Connection point designations, comma separated, e.g. 13,14	Designações dos pontos de conexão, separadas por vírgula, por exemplo, 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Ponto de conexão, p. ex. -K1:13, ou um dispositivo, p. ex. -K1 (todos os seus pontos de conexão)
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Os pontos de conexão mantêm suas designações e só os conectados sem designação recebem uma (padrão); false: todas são atribuídas de novo, as dos pontos aos quais nada está conectado são apagadas
+Connection {} is on a cable or does not run between the devices of cable {}	A conexão {} está em um cabo ou não liga os dispositivos do cabo {}
 Connector id (required unless removing)	ID do conector (obrigatório, exceto ao remover)
 Connects two connection points with wires routed around symbols and other wires	Conecta dois pontos de conexão com fios roteados em torno de símbolos e outros fios
 Constraints of the panel layout	Restrições do layout do painel
@@ -477,6 +478,7 @@ Files: dxf (default), dwg or csv	Arquivos: dxf (padrão), dwg ou csv
 Filter of a run	Filtro de uma execução
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Localiza e substitui texto em uma coluna de todas as linhas (filtradas); sem texto a localizar, a coluna é preenchida com a substituição
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Localiza texto em todo o projeto: páginas, identificadores de dispositivo, textos de função, textos livres, números de fio, bornes, cabos, peças, descrições e os valores das propriedades definidas
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Encontra as conexões sem cabo entre os mesmos dispositivos que as conexões desenhadas de um cabo e coloca cada uma em um condutor livre adequado segundo as regras de reassign_cores. As conexões do cabo permanecem nos seus condutores. Indica as conexões para as quais nenhum condutor livre serve, que continuam fios simples
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Encontra o menor campo regular de luminárias de uma peça no teto de uma sala que atinge a iluminância exigida, calculando campos de linhas e colunas: o número de luminárias, as colunas, as linhas e seu espaçamento (mm), os locais na planta baixa da sala (x, z em mm) e o que a sala obtém com elas: a iluminância mantida em média e no ponto mais escuro (lx), a uniformidade, se iluminância e uniformidade são atingidas, a parcela do fluxo luminoso que está no plano de trabalho e a potência (W, W/m²). As luminárias nas paredes permanecem e contam. Não altera nada
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Localiza o menor tamanho padrão de um sistema de gabinete que comporta o layout e o aplica
 Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Encontra o que significa um código em uma etiqueta ou lista da oficina: fios roteados por número, ponto de conexão, dispositivo ou ID das listas para máquinas de fios, e itens do painel por identificação de dispositivo ou número de peça
@@ -1170,6 +1172,7 @@ Only doors and windows open	Apenas portas e janelas abrem
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Somente para páginas deste tipo: schematic, cover, report, mounting, overview, graphic ou document
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Apenas para este tipo de item de biblioteca (p. ex. plot_frame): general sozinho dá-lhe só General, uma ordem vazia devolve-o à lista do projeto
 Only lines without a translation into this language	Apenas linhas sem tradução para este idioma
+Only list the connections and their cores, change nothing	Apenas listar as conexões e seus condutores, nada alterar
 Only list the new tags, change nothing	Somente listar os novos identificadores, não alterar nada
 Only list what the import would bring (default: false)	Listar apenas o que a importação traria (padrão: false)
 Only list what would be sent (default true); false sends it	Somente listar o que seria enviado (padrão true); false envia
@@ -1207,6 +1210,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Somente estes tipos, separados por vírgulas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Somente estes tipos, separados por vírgulas: page, function_text, text, description
 Only these objects (ids of page items)	Somente estes objetos (IDs de itens de página)
+Only these of the connections found, keys separated by spaces; without it all of them	Apenas estas das conexões encontradas, chaves separadas por espaços; sem indicação, todas
 Only these pages (names separated by commas)	Somente estas páginas (nomes separados por vírgulas)
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Somente este aspecto: assignment (==), function (=), installation (++), location (+), other (#) ou product (-); padrão: todos
 Only this block	Apenas este bloco
@@ -2234,6 +2238,7 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {} segments need {} bends	{} trechos precisam de {} dobras
 {} takes one of {}, not {}	{} aceita um de {}, não {}
 {} would stand outside the room {}	{} ficaria fora da sala {}
+{}: none of its connections is drawn yet, so its devices are not known	{}: nenhuma das suas conexões está desenhada ainda, por isso os seus dispositivos não são conhecidos
 {}: part {} is being phased out	{}: a peça {} está em descontinuação
 {}: part {} is being phased out, successor {}	{}: a peça {} está em descontinuação, sucessora {}
 {}: part {} is discontinued	{}: a peça {} foi descontinuada

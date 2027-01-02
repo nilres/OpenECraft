@@ -670,6 +670,7 @@ Code step	Kódlépés
 Codes of the classes	Az osztályok kódjai
 Codes of the structure management	A struktúrakezelés kódjai
 Collaboration	Együttműködés
+Collect connections	Kapcsolatok összegyűjtése
 Collect texts from the project	Szövegek gyűjtése a projektből
 Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	A részekben megrajzolt sorkapcsok ábrázolásait teljes sorkapcsokká gyűjti össze; a kijelölt sorokat vagy a léc összes sorkapcsát
 Collision classes	Ütközési osztályok
@@ -723,6 +724,7 @@ Connection preview	Összeköttetések előnézete
 Connection:	Összeköttetés:
 Connections ({})	Összeköttetések ({})
 Connections / harness	Összeköttetések / kábelköteg
+Connections added to the cable: {}.	A kábelhez hozzáadott kapcsolatok: {}.
 Connections between locations, current page	Helyek közötti összeköttetések, aktuális oldal
 Connections between locations, whole project	Helyek közötti összeköttetések, teljes projekt
 Connections left without a cable, as they end on released pages: {}	Kábel nélkül hagyott összeköttetések, mert kiadott oldalakon végződnek: {}
@@ -2135,6 +2137,7 @@ No cables defined.	Nincsenek definiált kábelek.
 No cables yet. Draw a cable definition across wires or add a cable.	Még nincsenek kábelek. Rajzoljon kábeldefiníciót vezetékeken keresztül, vagy adjon hozzá egy kábelt.
 No change requests yet.	Még nincsenek módosítási kérelmek.
 No changes since revision {}.	Nincs változás a(z) {} revízió óta.
+No connection fits a free core of the cable.	Egyik kapcsolat sem illik a kábel szabad eréhez.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Itt nincs kábel nélküli összeköttetés. A helyek közötti összeköttetésekhez mindkét eszköz azonosítójában hely (+) kell.
 No data of other systems imported yet.	Még nincsenek más rendszerekből importált adatok.
 No designation changes.	Egy megnevezés sem változik.
@@ -3908,6 +3911,7 @@ Then choose their parts from the preselection list	Utána a cikkeik kiválasztá
 Then number the generated cables	Utána a létrehozott kábelek számozása
 There are several planned devices {} in the segment: change the tag of one of them	A szegmensben több {} tervezett készülék van: módosítsa az egyik azonosítóját
 There are several segments {}: rename one of them	Több {} szegmens van: nevezze át az egyiket
+There is no other connection between the devices of the cable.	A kábel készülékei között nincs más kapcsolat.
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Ezek az aspektusok az oldalon maradnak, és az eszközei öröklik őket, de az oldal teljes neve, a kereszthivatkozások és az oldalszámok elhagyják őket
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Ezek a beállítások a konfigurátorfeltételük nélkül kerültek át, mert a cél nem rendelkezik vele, vagy nem teljesíti: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	A projekt következő alkatrészei hivatkoznak a szimbólumra. Nélküle a fajta beépített szimbóluma lép a helyére:
@@ -4192,6 +4196,7 @@ Wires for wire machines	Vezetékek vezetékfeldolgozó gépekhez
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Innen mind a négy irányban vezetéknek kell indulnia. Addig a kapcsolat a kapcsolási rajz sorrendjében fűződik.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Egy osztály vezetékei átveszik a színét, keresztmetszetét és vezetéktípusát, ha ezek nincsenek beállítva a vezetéken vagy az összeköttetés-definíciós pontján; az osztály soha nem köti össze őket.
 Wires of the connection	A kapcsolat vezetékei
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Az e kábellel azonos készülékek közötti, kábel nélküli vezetékek megkapják a szabad ereit, mindegyik a hozzá illőt
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	A vezetékek is az akadályokat figyelembe vevő 3D nyomvonalakat követik, nem csak a lapon lévő kábelcsatornákat
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	A saját szín vagy keresztmetszet nélküli vezetékek ezeket az összeköttetésük potenciáljától veszik át; a kábelerek megtartják a kábel értékeit.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Vezetékek, nyitott kábelcsatornák, elöl lévő falak és a Szerelési tér › Megjelenítés többi beállítása egy kattintással

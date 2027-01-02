@@ -234,6 +234,12 @@ conductores de reserva quedan libres.
 Reasignar conductores solo la pone en un conductor de ese par, y `cable_cores` notifica un conductor de otro par. `2`, `2.1` y `2.2` son un solo par: la
 parte tras el punto cuenta sus conductores. Si el campo queda vacío, sirve cualquier conductor.
 
+**Recopilar conexiones** en el mismo menú encuentra los hilos junto a un cable: conexiones que no están en ningún
+cable ni mazo, que no son puentes y que unen los mismos dos aparatos que una conexión dibujada del cable. Cada
+una recibe un conductor libre que sirva según las reglas anteriores; las conexiones del cable siguen en sus
+conductores. Una conexión para la que no sirve ningún conductor libre sigue siendo un hilo suelto y se indica. Es
+un solo paso de deshacer, y *Sin conexión* en el conductor quita una de ellas.
+
 Una línea trazada a mano sin artículo numera los conductores de su cable nuevo. Con un *Cable estándar* en
 *Conexiones › Cruces de cables…* (`standard_cable --part GEN.CBL-5G2.5`), las conexiones cruzadas reciben los conductores de ese cable
 que les corresponden, con su sección y los pares trenzados; el cable nuevo solo tiene esos conductores y no toma ni el artículo ni su tipo. Una

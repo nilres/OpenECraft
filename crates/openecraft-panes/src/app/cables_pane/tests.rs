@@ -191,6 +191,19 @@ fn a_core_of_a_hose_line_is_offered_hoses() {
     assert!(hose_choices(&s.prj, &hoses, "-H1", "2").iter().all(|h| h.0 != key), "another core carries it");
 }
 
+#[test]
+fn the_message_of_collected_connections_counts_them_and_names_the_rest() {
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || {
+        let prj = Project::default();
+        let key = ConnectionKey::new((1, 0), (2, 0)).to_string();
+        let told = |answer: Value| collected(&prj, &[], &answer);
+        assert_eq!(told(json!({ "collected": [], "not_fitting": [] })), "There is no other connection between the devices of the cable.");
+        assert_eq!(told(json!({ "collected": [{ "core": "1" }], "not_fitting": [] })), "Connections added to the cable: 1.");
+        let left = told(json!({ "collected": [], "not_fitting": [{ "connection": key, "reason": "none_free" }] }));
+        assert_eq!(left, format!("No connection fits a free core of the cable.\n{key}: the cores that fit are in use"));
+    });
+}
+
 /// F09.10: missing data reads as not verified, never as enough.
 #[test]
 fn the_pane_says_whether_the_rated_voltage_suffices() {

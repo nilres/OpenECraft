@@ -246,6 +246,7 @@ Connection point designations separated by commas or blanks	Позначення
 Connection point designations, comma separated, e.g. 13,14	Позначення точок підключення через кому, напр. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Точка підключення, напр. -K1:13, або пристрій, напр. -K1 (усі його точки підключення)
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Точки підключення зберігають свої позначення, і лише підключені без позначення отримують його (типово); false: усі присвоюються заново, а в точок, до яких нічого не підключено, видаляються
+Connection {} is on a cable or does not run between the devices of cable {}	З'єднання {} є на кабелі або не з'єднує пристрої кабелю {}
 Connector id (required unless removing)	Ідентифікатор конектора (обов’язковий, крім вилучення)
 Connects two connection points with wires routed around symbols and other wires	З’єднує дві точки підключення проводами, прокладеними в обхід символів та інших проводів
 Constraints of the panel layout	Залежності компонування шафи
@@ -476,6 +477,7 @@ Files: dxf (default), dwg or csv	Файли: dxf (типово), dwg або csv
 Filter of a run	Фільтр запуску
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Знаходить і замінює текст у стовпці всіх (відфільтрованих) рядків; без тексту пошуку стовпець заповнюється заміною
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Шукає текст в усьому проєкті: сторінки, позначення пристроїв, тексти функцій, вільні тексти, номери проводів, клеми, кабелі, вироби, описи та значення визначених властивостей
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Знаходить з'єднання без кабелю між тими самими пристроями, що й накреслені з'єднання кабелю, і розміщує кожне на відповідній вільній жилі за правилами reassign_cores. З'єднання кабелю лишаються на своїх жилах. Називає з'єднання, для яких немає відповідної вільної жили; вони лишаються окремими проводами
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Знаходить найменше регулярне поле світильників виробу на стелі приміщення, яке досягає потрібної освітленості, розраховуючи поля з рядків і стовпців: кількість світильників, стовпці, рядки та їхній крок (mm), місця на плані приміщення (x, z у mm) і що приміщення отримує з ними: підтримувану освітленість у середньому та в найтемнішій точці (lx), рівномірність, чи досягаються освітленість і рівномірність, частку світлового потоку, що потрапляє на робочу площину, і потужність (W, W/m²). Світильники на стінах залишаються й враховуються. Нічого не змінює
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Знаходить найменший стандартний розмір системи корпусів, що вміщує компонування, і застосовує його
 Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Знаходить, що означає код на етикетці або в списку цеху: прокладені проводи за номером, точкою підключення, пристроєм або ID зі списків для верстатів обробки проводів і елементи шафи за позначенням пристрою або артикулом
@@ -1169,6 +1171,7 @@ Only doors and windows open	Відчиняються лише двері та в
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Лише для сторінок цього типу: schematic, cover, report, mounting, overview, graphic або document
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Лише для цього виду елементів бібліотеки (напр. plot_frame): лише general дає йому лише General, порожній порядок повертає його до списку проєкту
 Only lines without a translation into this language	Лише рядки без перекладу цією мовою
+Only list the connections and their cores, change nothing	Лише показати з'єднання та їхні жили, нічого не змінювати
 Only list the new tags, change nothing	Лише перелічити нові позначення, нічого не змінювати
 Only list what the import would bring (default: false)	Лише перелічити, що дав би імпорт (за замовчуванням: false)
 Only list what would be sent (default true); false sends it	Лише перелічити, що було б надіслано (типово true); false надсилає
@@ -1206,6 +1209,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Лише ці типи через кому: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Лише ці типи через кому: page, function_text, text, description
 Only these objects (ids of page items)	Лише ці об'єкти (ідентифікатори елементів сторінок)
+Only these of the connections found, keys separated by spaces; without it all of them	Лише ці зі знайдених з'єднань, ключі через пробіл; без зазначення всі
 Only these pages (names separated by commas)	Лише ці сторінки (назви через кому)
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Лише цей аспект: assignment (==), function (=), installation (++), location (+), other (#) або product (-); типово: усі
 Only this block	Лише цей блок
@@ -2233,6 +2237,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {} segments need {} bends	Для {} ділянок потрібно {} згинів
 {} takes one of {}, not {}	{} приймає одне зі значень {}, а не {}
 {} would stand outside the room {}	{} опинився б за межами приміщення {}
+{}: none of its connections is drawn yet, so its devices are not known	{}: жодне з його з'єднань ще не накреслено, тому його пристрої невідомі
 {}: part {} is being phased out	{}: виріб {} знімається з виробництва
 {}: part {} is being phased out, successor {}	{}: виріб {} знімається з виробництва, наступник {}
 {}: part {} is discontinued	{}: виріб {} знято з виробництва

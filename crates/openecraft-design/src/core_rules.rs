@@ -139,6 +139,21 @@ fn misfit(a: &Asks, c: &Core) -> Option<Misfit> {
     None
 }
 
+/// The connections on no cable that run between the same two devices as a drawn one of the cable
+/// `tag`, each once: no jumper and no wire of a harness.
+pub fn alongside(prj: &Project, conns: &[Connection], tag: &str) -> Vec<ConnectionKey> {
+    let devices = |c: &Connection| {
+        let mut pair = [c.a, c.b].map(|at| prj.pages[at.page].symbols[at.sym].tag.as_str());
+        pair.sort_unstable();
+        (!pair[0].is_empty() && pair[0] != pair[1]).then_some(pair)
+    };
+    let wired = |c: &&Connection| c.joint.is_empty();
+    let own: HashSet<[&str; 2]> = conns.iter().filter(wired).filter(|c| c.cable == tag).filter_map(devices).collect();
+    let carried: HashSet<ConnectionKey> = prj.cables.iter().flat_map(|c| &c.core_rows).filter_map(|r| r.connection).chain(conns.iter().filter(|c| !c.cable.is_empty()).map(|c| c.key)).collect();
+    let mut seen = HashSet::new();
+    conns.iter().filter(wired).filter(|c| c.harness.is_empty() && !carried.contains(&c.key) && devices(c).is_some_and(|d| own.contains(&d)) && seen.insert(c.key)).map(|c| c.key).collect()
+}
+
 /// Where the connections of the cable `tag` go, in the order of the drawing; `keep`: one on a core
 /// that fits stays there. One that fits nowhere stays on its core and is named. `conns`: the
 /// connections of the project.

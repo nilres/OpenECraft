@@ -237,6 +237,13 @@ bleiben frei.
 zuordnen legt sie nur auf eine Ader dieses Paars, und `cable_cores` meldet eine Ader eines anderen Paars. `2`, `2.1` und `2.2` sind ein Paar: Der Teil
 hinter dem Punkt zählt seine Adern. Bleibt das Feld leer, passt jede Ader.
 
+**Verbindungen einsammeln** im selben Menü findet die Drähte neben einem Kabel: Verbindungen, die auf keinem
+Kabel, in keinem Kabelbaum und keine Brücke sind und zwischen denselben zwei Geräten verlaufen wie eine
+gezeichnete Verbindung des Kabels. Jede erhält nach den Regeln oben eine passende freie Ader; die Verbindungen
+des Kabels bleiben auf ihren Adern. Eine Verbindung, zu der keine freie Ader passt, bleibt ein Einzeldraht und
+wird genannt. Es ist ein Schritt für Rückgängig, und *Keine Verbindung* an der Ader nimmt eine einzelne wieder
+heraus.
+
 **Leiter durch einen Stromwandler**: Mit *Der Leiter läuft durch* in den Eigenschaften eines Stromwandlers (`function.conductor_passes`) läuft der Leiter
 seiner Primärseite in einem Stück durch ihn, wie bei einem Aufsteck- oder Schienenstromwandler. Die Verbindung geht dann vom Betriebsmittel davor zum
 Betriebsmittel dahinter, mit einer Nummer, einer Länge und zwei Leitungsenden; P1 und P2 zeigen nur, wo sie durchläuft. Potenziale, Strom und Schutz

@@ -242,6 +242,7 @@ Connection point designations separated by commas or blanks	쉼표나 공백으�
 Connection point designations, comma separated, e.g. 13,14	쉼표로 구분된 연결 지점 명칭(예: 13,14)
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	연결점(예: -K1:13) 또는 장치(예: -K1, 모든 연결점)
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	연결 지점은 명칭을 유지하고 명칭이 없는 연결된 지점에만 명칭을 지정합니다(기본값). false: 모두 새로 지정하고, 아무것도 연결되지 않은 지점의 명칭은 지웁니다
+Connection {} is on a cable or does not run between the devices of cable {}	연결 {}은(는) 케이블에 있거나 케이블 {}의 장치 사이에 있지 않습니다
 Connector id (required unless removing)	커넥터 ID(제거하는 경우 외에는 필수)
 Connects two connection points with wires routed around symbols and other wires	심볼과 다른 전선을 우회하는 경로의 전선으로 두 연결 지점을 연결합니다
 Constraints of the panel layout	패널 배치의 구속
@@ -472,6 +473,7 @@ Files: dxf (default), dwg or csv	파일: dxf(기본값), dwg 또는 csv
 Filter of a run	실행 필터
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	모든 (필터링된) 행의 열에서 텍스트를 찾아 바꿉니다. 찾을 텍스트가 없으면 열을 바꿀 텍스트로 채웁니다
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	프로젝트 전체에서 텍스트를 찾습니다: 페이지, 장치 태그, 기능 텍스트, 자유 텍스트, 전선 번호, 단자, 케이블, 부품, 설명 및 정의된 속성의 값
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	케이블에 그려진 연결과 같은 장치 사이에 있고 케이블에 속하지 않은 연결을 찾아 reassign_cores 규칙에 따라 맞는 빈 심선에 놓습니다. 케이블의 연결은 그 심선에 그대로 있습니다. 맞는 빈 심선이 없는 연결을 표시하며, 이들은 단일 전선으로 남습니다
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	방 천장에 놓을 수 있는 부품의 가장 작은 규칙적 조명기구 배열 중 요구 조도에 도달하는 것을 행과 열의 배열을 계산해 찾습니다: 조명기구 수, 열, 행과 그 간격(mm), 방 평면도에서의 위치(x, z, mm), 그리고 이 배열로 방이 얻는 값: 평균과 가장 어두운 점의 유지 조도(lx), 균제도, 조도와 균제도의 도달 여부, 작업면에 닿는 광속의 비율, 전력(W, W/m²). 벽의 조명기구는 그대로 유지되며 계산에 포함됩니다. 아무것도 변경하지 않습니다
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	레이아웃을 수용하는 외함 시스템의 가장 작은 표준 크기를 찾아 적용합니다
 Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	작업장의 라벨이나 목록에 있는 코드가 가리키는 것을 찾습니다: 전선은 번호, 연결점, 장치 또는 전선 가공기 목록의 ID로, 패널 항목은 장치 태그 또는 부품 번호로 찾습니다
@@ -1154,6 +1156,7 @@ Only doors and windows open	문과 창만 열립니다
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	이 유형의 페이지만: schematic, cover, report, mounting, overview, graphic 또는 document
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	이 라이브러리 항목 종류에만 해당 (예: plot_frame): general만 쓰면 General만, 빈 순서는 프로젝트 목록으로 되돌립니다
 Only lines without a translation into this language	이 언어로 번역되지 않은 줄만
+Only list the connections and their cores, change nothing	연결과 그 심선만 나열하고 아무것도 변경하지 않음
 Only list the new tags, change nothing	새 태그만 나열하고 아무것도 변경하지 않음
 Only list what the import would bring (default: false)	가져올 내용만 나열 (기본값: false)
 Only list what would be sent (default true); false sends it	보낼 내용만 나열 (기본값 true); false이면 보냅니다
@@ -1191,6 +1194,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	이 종류만(쉼표로 구분): page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	이 종류만(쉼표로 구분): page, function_text, text, description
 Only these objects (ids of page items)	이 개체만(페이지 항목의 ID)
+Only these of the connections found, keys separated by spaces; without it all of them	찾은 연결 중 이것만, 키는 공백으로 구분; 지정하지 않으면 모두
 Only these pages (names separated by commas)	이 페이지만(이름은 쉼표로 구분)
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	이 측면만: assignment (==), function (=), installation (++), location (+), other (#) 또는 product (-). 기본값: 모두
 Only this block	이 블록만
@@ -2207,6 +2211,7 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} segments need {} bends	구간 {}개에는 굽힘 {}개가 필요합니다
 {} takes one of {}, not {}	{}은(는) {} 중 하나를 받습니다. {}이(가) 아닙니다
 {} would stand outside the room {}	{}이(가) 방 {} 밖에 놓이게 됩니다
+{}: none of its connections is drawn yet, so its devices are not known	{}: 아직 그려진 연결이 없어 장치를 알 수 없습니다
 {}: part {} is being phased out	{}: 부품 {}이(가) 단종 예정입니다
 {}: part {} is being phased out, successor {}	{}: 부품 {}이(가) 단종 예정입니다. 후속 제품 {}
 {}: part {} is discontinued	{}: 부품 {}이(가) 단종되었습니다

@@ -246,6 +246,7 @@ Connection point designations separated by commas or blanks	Anslutningspunktsbet
 Connection point designations, comma separated, e.g. 13,14	Anslutningspunktsbeteckningar, kommaseparerade, t.ex. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Anslutningspunkt, t.ex. -K1:13, eller en enhet, t.ex. -K1 (alla dess anslutningspunkter)
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Anslutningspunkterna behåller sina beteckningar och bara anslutna utan beteckning får en (standard); false: alla ges på nytt, och de för punkter som inget är anslutet till töms
+Connection {} is on a cable or does not run between the devices of cable {}	Förbindningen {} ligger på en kabel eller går inte mellan apparaterna för kabel {}
 Connector id (required unless removing)	Anslutnings-ID (krävs utom vid borttagning)
 Connects two connection points with wires routed around symbols and other wires	Ansluter två anslutningspunkter med ledningar som dras runt symboler och andra ledningar
 Constraints of the panel layout	Villkor för skåplayouten
@@ -477,6 +478,7 @@ Files: dxf (default), dwg or csv	Filer: dxf (standard), dwg eller csv
 Filter of a run	Filter för en körning
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Söker efter och ersätter text i en kolumn för alla (filtrerade) rader; utan söktext fylls kolumnen med ersättningen
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Söker text i hela projektet: sidor, apparatbeteckningar, funktionstexter, fria texter, ledningsnummer, plintar, kablar, artiklar, beskrivningar och värdena för definierade egenskaper
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Hittar förbindningar utan kabel som går mellan samma apparater som en kabels ritade förbindningar och lägger var och en på en ledig ledare som passar enligt reglerna för reassign_cores. Kabelns förbindningar stannar på sina ledare. Anger de förbindningar som ingen ledig ledare passar; de förblir enskilda trådar
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Hittar det minsta regelbundna fältet av armaturer av en artikel i ett rums tak som når den krävda belysningsstyrkan, genom att beräkna fält av rader och kolumner: antalet armaturer, kolumnerna, raderna och deras avstånd (mm), platserna i rummets planritning (x, z i mm) och vad rummet får med dem: underhållsvärdet för belysningsstyrkan i medel och i den mörkaste punkten (lx), jämnheten, om belysningsstyrka och jämnhet nås, den andel av ljusflödet som hamnar på arbetsplanet och effekten (W, W/m²). Armaturer på väggarna finns kvar och räknas med. Ändrar ingenting
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Söker den minsta standardstorleken i ett kapslingssystem som rymmer layouten och tillämpar den
 Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Hittar vad en kod på en etikett eller lista i verkstaden står för: dragna ledningar efter nummer, anslutningspunkt, apparat eller ID i listorna för ledningsmaskiner, och skåpets objekt efter apparatbeteckning eller artikelnummer
@@ -1170,6 +1172,7 @@ Only doors and windows open	Endast dörrar och fönster öppnas
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Endast för sidor av denna typ: schematic, cover, report, mounting, overview, graphic eller document
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Bara för denna typ av biblioteksobjekt (t.ex. plot_frame): enbart general ger den bara General, en tom ordning för den tillbaka till projektets lista
 Only lines without a translation into this language	Endast rader utan översättning till det här språket
+Only list the connections and their cores, change nothing	Lista bara förbindningarna och deras ledare, ändra inget
 Only list the new tags, change nothing	Lista endast de nya beteckningarna, ändra ingenting
 Only list what the import would bring (default: false)	Lista bara vad importen skulle ge (standard: false)
 Only list what would be sent (default true); false sends it	Lista bara vad som skulle skickas (standard true); false skickar det
@@ -1207,6 +1210,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Endast de här typerna, åtskilda med kommatecken: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Endast de här typerna, åtskilda med kommatecken: page, function_text, text, description
 Only these objects (ids of page items)	Endast dessa objekt (ID:n för sidobjekt)
+Only these of the connections found, keys separated by spaces; without it all of them	Bara dessa av de funna förbindningarna, nycklar åtskilda med blanksteg; utan uppgift alla
 Only these pages (names separated by commas)	Endast de här sidorna (namn åtskilda med kommatecken)
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Endast denna aspekt: assignment (==), function (=), installation (++), location (+), other (#) eller product (-); standard: alla
 Only this block	Endast det här blocket
@@ -2234,6 +2238,7 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {} segments need {} bends	{} avsnitt kräver {} bockningar
 {} takes one of {}, not {}	{} tar ett av {}, inte {}
 {} would stand outside the room {}	{} skulle stå utanför rummet {}
+{}: none of its connections is drawn yet, so its devices are not known	{}: ingen av dess förbindningar är ritad ännu, så dess apparater är inte kända
 {}: part {} is being phased out	{}: artikel {} håller på att fasas ut
 {}: part {} is being phased out, successor {}	{}: artikel {} håller på att fasas ut, efterföljare {}
 {}: part {} is discontinued	{}: artikel {} har utgått

@@ -669,6 +669,7 @@ Code step	Pas de cod
 Codes of the classes	Codurile claselor
 Codes of the structure management	Codurile gestionării structurii
 Collaboration	Colaborare
+Collect connections	Colectează conexiunile
 Collect texts from the project	Colectare texte din proiect
 Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	Adună reprezentările bornelor desenate în părți în borne complete; rândurile marcate sau toate cele ale șirului
 Collision classes	Clase de coliziune
@@ -722,6 +723,7 @@ Connection preview	Previzualizarea conexiunilor
 Connection:	Conexiune:
 Connections ({})	Conexiuni ({})
 Connections / harness	Conexiuni / cablaj
+Connections added to the cable: {}.	Conexiuni adăugate la cablu: {}.
 Connections between locations, current page	Conexiuni între amplasamente, pagina curentă
 Connections between locations, whole project	Conexiuni între amplasamente, întregul proiect
 Connections left without a cable, as they end on released pages: {}	Conexiuni lăsate fără cablu, deoarece se termină pe pagini eliberate: {}
@@ -2132,6 +2134,7 @@ No cables defined.	Nu sunt definite cabluri.
 No cables yet. Draw a cable definition across wires or add a cable.	Încă nu există cabluri. Desenați o definire de cablu peste conductoare sau adăugați un cablu.
 No change requests yet.	Încă nu există cereri de modificare.
 No changes since revision {}.	Nicio modificare de la revizia {}.
+No connection fits a free core of the cable.	Nicio conexiune nu se potrivește unui conductor liber al cablului.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Nicio conexiune fără cablu aici. Conexiunile între amplasamente cer un amplasament (+) în identificatorul ambelor aparate.
 No data of other systems imported yet.	Încă nu au fost importate date ale altor sisteme.
 No designation changes.	Nicio denumire nu se modifică.
@@ -3903,6 +3906,7 @@ Then choose their parts from the preselection list	Apoi alege articolele lor din
 Then number the generated cables	Apoi numerotează cablurile generate
 There are several planned devices {} in the segment: change the tag of one of them	În segment există mai multe dispozitive planificate {}: schimbați marcajul unuia dintre ele
 There are several segments {}: rename one of them	Există mai multe segmente {}: redenumiți unul dintre ele
+There is no other connection between the devices of the cable.	Nu există altă conexiune între aparatele cablului.
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Aceste aspecte rămân pe pagină și dispozitivele ei le moștenesc, dar numele complet al paginii, referințele încrucișate și numerele de pagină le omit
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Aceste opțiuni au fost copiate fără condiția lor de configurator, pe care ținta nu o are sau nu o îndeplinește: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Aceste articole ale proiectului indică simbolul. Fără el, simbolul încorporat al tipului îi ia locul:
@@ -4187,6 +4191,7 @@ Wires for wire machines	Conductoare pentru mașini de conductoare
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	De aici trebuie să plece fire în toate cele patru direcții. Până atunci conexiunea este înlănțuită în ordinea din schemă.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Conductoarele unei clase preiau culoarea, secțiunea și tipul ei de conductor, dacă acestea nu sunt setate pe conductor sau pe punctul său de definire a conexiunii; clasa nu le conectează niciodată.
 Wires of the connection	Firele conexiunii
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Firele fără cablu dintre aceleași aparate ca acest cablu primesc conductoarele lui libere, fiecare unul potrivit
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Și conductoarele urmează traseele 3D care țin cont de obstacole, nu doar canalele de cablu de pe placă
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Conductoarele fără culoare sau secțiune proprie le preiau de la potențialul conexiunii lor; firele de cablu păstrează valorile cablului.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Fire, canale de cablu deschise, pereți în față și celelalte setări din Spațiu de montaj › Afișare dintr-un clic

@@ -669,6 +669,7 @@ Code step	Etapa de código
 Codes of the classes	Códigos das classes
 Codes of the structure management	Códigos do gerenciamento de estruturas
 Collaboration	Colaboração
+Collect connections	Reunir conexões
 Collect texts from the project	Coletar textos do projeto
 Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	Reúne as representações de bornes desenhados em partes em bornes completos; as linhas marcadas, ou todas da régua
 Collision classes	Classes de colisão
@@ -722,6 +723,7 @@ Connection preview	Pré-visualização de conexões
 Connection:	Conexão:
 Connections ({})	Conexões ({})
 Connections / harness	Conexões / chicote
+Connections added to the cable: {}.	Conexões adicionadas ao cabo: {}.
 Connections between locations, current page	Conexões entre locais, página atual
 Connections between locations, whole project	Conexões entre locais, projeto inteiro
 Connections left without a cable, as they end on released pages: {}	Conexões deixadas sem cabo, pois terminam em páginas liberadas: {}
@@ -2132,6 +2134,7 @@ No cables defined.	Nenhum cabo definido.
 No cables yet. Draw a cable definition across wires or add a cable.	Ainda não há cabos. Desenhe uma definição de cabo atravessando fios ou adicione um cabo.
 No change requests yet.	Ainda não há solicitações de alteração.
 No changes since revision {}.	Nenhuma alteração desde a revisão {}.
+No connection fits a free core of the cable.	Nenhuma conexão serve a um condutor livre do cabo.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Nenhuma conexão sem cabo aqui. Conexões entre locais precisam de um local (+) no identificador dos dois dispositivos.
 No data of other systems imported yet.	Nenhum dado de outros sistemas importado ainda.
 No designation changes.	Nenhuma designação muda.
@@ -3904,6 +3907,7 @@ Then choose their parts from the preselection list	Depois escolher suas peças n
 Then number the generated cables	Depois numerar os cabos gerados
 There are several planned devices {} in the segment: change the tag of one of them	Há vários dispositivos planejados {} no segmento: altere a identificação de um deles
 There are several segments {}: rename one of them	Há vários segmentos {}: renomeie um deles
+There is no other connection between the devices of the cable.	Não há outra conexão entre os dispositivos do cabo.
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Esses aspectos permanecem na página e seus dispositivos os herdam, mas o nome completo da página, as referências cruzadas e os números de página os omitem
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Estas opções vieram sem a condição do configurador, que o destino não tem ou não cumpre: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Estas peças do projeto indicam o símbolo. Sem ele, o símbolo integrado do tipo o substitui:
@@ -4188,6 +4192,7 @@ Wires for wire machines	Fios para máquinas de fios
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Aqui devem sair fios nas quatro direções. Até então a conexão é encadeada na ordem do esquema.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Os fios de uma classe recebem sua cor, seção transversal e tipo de condutor, a menos que estejam definidos no fio ou em seu ponto de definição de conexão; a classe nunca os conecta.
 Wires of the connection	Fios da conexão
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Fios sem cabo entre os mesmos dispositivos deste cabo recebem os condutores livres dele, cada um o que lhe serve
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Os fios também seguem as rotas 3D que evitam obstáculos, em vez de apenas as canaletas da placa
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Os fios sem cor ou seção transversal próprias as obtêm do potencial de sua conexão; as veias de cabo mantêm os valores do cabo.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Fios, canaletas abertas, paredes à frente e as outras configurações de Espaço de montagem › Mostrar com um clique

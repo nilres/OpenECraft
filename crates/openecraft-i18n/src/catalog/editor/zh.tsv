@@ -651,6 +651,7 @@ Code step	代码步骤
 Codes of the classes	各类别的代码
 Codes of the structure management	结构标识符管理的代码
 Collaboration	协作
+Collect connections	收集连接
 Collect texts from the project	从项目中收集文本
 Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	将分成多个部分绘制的端子的图形合并为完整的端子；已标记的行，或端子排的全部端子
 Collision classes	碰撞类别
@@ -703,6 +704,7 @@ Connection preview	连接预览
 Connection:	连接：
 Connections ({})	连接（{}）
 Connections / harness	连接 / 线束
+Connections added to the cable: {}.	已添加到电缆的连接：{}。
 Connections between locations, current page	位置之间的连接，当前页
 Connections between locations, whole project	位置之间的连接，整个项目
 Connections left without a cable, as they end on released pages: {}	因终止于已发布页面而未分配电缆的连接：{}
@@ -2077,6 +2079,7 @@ No cables defined.	未定义电缆。
 No cables yet. Draw a cable definition across wires or add a cable.	尚无电缆。在导线上绘制电缆定义或添加电缆。
 No change requests yet.	尚无变更请求。
 No changes since revision {}.	自修订 {} 以来没有更改。
+No connection fits a free core of the cable.	没有连接适合该电缆的空闲线芯。
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	此处没有缺少电缆的连接。位置之间的连接要求两个设备的标识符中都有位置 (+)。
 No data of other systems imported yet.	尚未导入其他系统的数据。
 No designation changes.	没有标识发生变化。
@@ -3789,6 +3792,7 @@ Then choose their parts from the preselection list	然后从预选列表中选�
 Then number the generated cables	然后为生成的电缆编号
 There are several planned devices {} in the segment: change the tag of one of them	规划段中有多个已规划设备 {}：请更改其中一个的位号
 There are several segments {}: rename one of them	有多个规划段 {}：请重命名其中一个
+There is no other connection between the devices of the cable.	该电缆的设备之间没有其他连接。
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	这些方面保留在页上并由其设备继承，但页的全名、交叉引用和页码中不包含它们
 These options came along without their configurator condition, which the target does not have or does not meet: {}	这些选项已复制，但不带配置器条件，因为目标没有该条件或不满足该条件：{}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	项目的以下部件指定了此符号。没有该符号时，将使用该类型的内置符号代替:
@@ -4069,6 +4073,7 @@ Wires for wire machines	用于导线加工机的导线
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	此处必须有连接线通往四个方向。在此之前连接按原理图顺序串接。
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	除非在导线或其连接定义点上已设置，否则类别的导线采用其颜色、截面积和导线类型；类别从不连接它们。
 Wires of the connection	连接的导线
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	与此电缆位于相同设备之间且不属于电缆的导线获得其空闲线芯，各取合适的一根
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	导线也采用避障的 3D 路径，而不是仅使用安装板上的线槽
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	没有自身颜色或截面积的导线从其连接的电位获取；电缆芯线保留电缆的值。
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	一键切换导线、打开的线槽、前方的墙以及 布局空间 › 显示 中的其他设置

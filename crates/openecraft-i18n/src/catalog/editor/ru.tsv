@@ -669,6 +669,7 @@ Code step	Шаг кода
 Codes of the classes	Коды классов
 Codes of the structure management	Коды управления структурой
 Collaboration	Совместная работа
+Collect connections	Собрать соединения
 Collect texts from the project	Собрать тексты из проекта
 Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	Собирает изображения клемм, начерченных частями, в полные клеммы; отмеченные строки или все в колодке
 Collision classes	Классы коллизий
@@ -721,6 +722,7 @@ Connection preview	Предпросмотр соединений
 Connection:	Соединение:
 Connections ({})	Соединения ({})
 Connections / harness	Соединения / жгут
+Connections added to the cable: {}.	Добавлено соединений в кабель: {}.
 Connections between locations, current page	Соединения между местами установки, текущий лист
 Connections between locations, whole project	Соединения между местами установки, весь проект
 Connections left without a cable, as they end on released pages: {}	Соединения, оставленные без кабеля, так как они заканчиваются на выпущенных листах: {}
@@ -2131,6 +2133,7 @@ No cables defined.	Кабели не определены.
 No cables yet. Draw a cable definition across wires or add a cable.	Кабелей пока нет. Нарисуйте определение кабеля через провода или добавьте кабель.
 No change requests yet.	Запросов на изменение пока нет.
 No changes since revision {}.	Нет изменений с ревизии {}.
+No connection fits a free core of the cable.	Ни одно соединение не подходит к свободной жиле кабеля.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Здесь нет соединений без кабеля. Для соединений между местами установки нужно место (+) в обозначениях обоих устройств.
 No data of other systems imported yet.	Данные других систем ещё не импортированы.
 No designation changes.	Ни одно обозначение не меняется.
@@ -3903,6 +3906,7 @@ Then choose their parts from the preselection list	Затем выбрать и�
 Then number the generated cables	Затем пронумеровать созданные кабели
 There are several planned devices {} in the segment: change the tag of one of them	В сегменте несколько запланированных устройств {}: измените обозначение одного из них
 There are several segments {}: rename one of them	Есть несколько сегментов {}: переименуйте один из них
+There is no other connection between the devices of the cable.	Других соединений между устройствами кабеля нет.
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Эти аспекты остаются у листа, и его устройства их наследуют, но полное имя листа, перекрёстные ссылки и номера листов их опускают
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Эти опции скопированы без условия конфигуратора, которого в цели нет или которое там не выполняется: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Эти изделия проекта указывают этот символ. Без него его заменит встроенный символ данного вида:
@@ -4187,6 +4191,7 @@ Wires for wire machines	Провода для станков обработки 
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Отсюда должны выходить провода во всех четырёх направлениях. До тех пор соединение выстраивается в порядке схемы.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Провода класса получают его цвет, сечение и тип провода, если они не заданы на проводе или его точке определения соединения; класс никогда их не соединяет.
 Wires of the connection	Провода соединения
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Провода без кабеля между теми же устройствами, что и у этого кабеля, получают его свободные жилы, каждый подходящую
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Провода тоже прокладываются по 3D-трассам с обходом препятствий, а не только по кабельным каналам на панели
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Провода без собственного цвета или сечения получают их от потенциала своего соединения; жилы кабелей сохраняют значения кабеля.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Провода, открытые кабельные каналы, стены спереди и другие настройки Монтажное пространство › Показать одним щелчком

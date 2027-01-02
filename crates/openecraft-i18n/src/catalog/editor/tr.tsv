@@ -687,6 +687,7 @@ Code step	Kod adımı
 Codes of the classes	Sınıfların kodları
 Codes of the structure management	Yapı yönetiminin kodları
 Collaboration	İş birliği
+Collect connections	Bağlantıları topla
 Collect texts from the project	Projeden metinleri topla
 Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	Bölümler halinde çizilmiş klemenslerin çizimlerini tam klemenslerde toplar; işaretli satırlar veya şeridin tümü
 Collision classes	Çakışma sınıfları
@@ -741,6 +742,7 @@ Connection preview	Bağlantı önizlemesi
 Connection:	Bağlantı:
 Connections ({})	Bağlantılar ({})
 Connections / harness	Bağlantılar / kablo demeti
+Connections added to the cable: {}.	Kabloya eklenen bağlantılar: {}.
 Connections between locations, current page	Konumlar arası bağlantılar, geçerli sayfa
 Connections between locations, whole project	Konumlar arası bağlantılar, tüm proje
 Connections left without a cable, as they end on released pages: {}	Yayımlanmış sayfalarda bittikleri için kablosuz bırakılan bağlantılar: {}
@@ -2212,6 +2214,7 @@ No cables defined.	Tanımlı kablo yok.
 No cables yet. Draw a cable definition across wires or add a cable.	Henüz kablo yok. Tellerin üzerinden bir kablo tanımı çizin veya bir kablo ekleyin.
 No change requests yet.	Henüz değişiklik talebi yok.
 No changes since revision {}.	{} revizyonundan bu yana değişiklik yok.
+No connection fits a free core of the cable.	Hiçbir bağlantı kablonun boş bir damarına uymuyor.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Burada kablosuz bağlantı yok. Konumlar arası bağlantılar için her iki cihazın etiketinde bir konum (+) gerekir.
 No data of other systems imported yet.	Henüz diğer sistemlerden veri içe aktarılmadı.
 No designation changes.	Hiçbir tanım değişmiyor.
@@ -4043,6 +4046,7 @@ Then choose their parts from the preselection list	Ardından parçalarını ön 
 Then number the generated cables	Ardından oluşturulan kabloları numaralandır
 There are several planned devices {} in the segment: change the tag of one of them	Segmentte birden fazla {} planlanmış cihaz var: birinin etiketini değiştirin
 There are several segments {}: rename one of them	Birden fazla {} segmenti var: birini yeniden adlandırın
+There is no other connection between the devices of the cable.	Kablonun cihazları arasında başka bağlantı yok.
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Bu yönler sayfada kalır ve sayfanın cihazları onları devralır, ancak sayfanın tam adı, çapraz referanslar ve sayfa numaraları onları içermez
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Bu seçenekler, hedefte bulunmayan veya karşılanmayan yapılandırıcı koşulları olmadan kopyalandı: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Projenin bu parçaları sembolü belirtiyor. Sembol olmadan türün yerleşik sembolü onun yerini alır:
@@ -4335,6 +4339,7 @@ Wires for wire machines	Tel makineleri için teller
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Buradan dört yöne de tel çıkmalı. O zamana kadar bağlantı şema sırasında zincirlenir.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Bir sınıfın telleri, telde veya bağlantı tanım noktasında ayarlanmamışsa sınıfın rengini, kesitini ve tel tipini alır; sınıf onları asla bağlamaz.
 Wires of the connection	Bağlantının telleri
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Bu kabloyla aynı cihazlar arasındaki kablosuz teller onun boş damarlarını alır, her biri uygun olanı
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Teller de yalnızca plakadaki kablo kanalları yerine engelleri dikkate alan 3D güzergâhları kullanır
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Kendi rengi veya kesiti olmayan teller bunları bağlantılarının potansiyelinden alır; kablo damarları kablonun değerlerini korur.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Teller, açık kablo kanalları, öndeki duvarlar ve Montaj alanı › Göster altındaki diğer ayarlar tek tıklamayla

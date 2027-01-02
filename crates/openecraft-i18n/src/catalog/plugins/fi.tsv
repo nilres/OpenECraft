@@ -453,6 +453,7 @@ Connection point: its designation, or #id for its stable id	Liitäntäpiste: sen
 Connection points as name:x,y separated by semicolons, in mm from the top left corner, y downwards	Liitäntäpisteet muodossa nimi:x,y puolipistein erotettuina, mm vasemmasta yläkulmasta, y alaspäin
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Liitäntäpisteet säilyttävät tunnuksensa, ja vain kytketyt pisteet, joilla ei ole tunnusta, saavat sellaisen (oletus); false: kaikki annetaan uudelleen, ja kytkemättömien pisteiden tunnukset tyhjennetään
 Connection {} is already carried by core {} of cable {}	Yhteys {0} kulkee jo kaapelin {2} johtimessa {1}
+Connection {} is on a cable or does not run between the devices of cable {}	Liitäntä {} on kaapelissa tai ei kulje kaapelin {} laitteiden välillä
 Connections separated by semicolons, each by its two ends (-S1:13|-K1:A1) or by the key of list_connections	Kytkennät puolipisteellä erotettuina, kukin molemmilla päillään (-S1:13|-K1:A1) tai list_connections-avaimella
 Connector id (required unless removing)	Konnektorin ID (pakollinen, paitsi poistettaessa)
 Connects modules of a PV array as a string: modules in series, strings of this kind in parallel, on an MPP tracker of an inverter or charge controller; without series the modules no string takes yet, without inverter the first device with PV input data	Kytkee aurinkopaneelikentän moduulit paneeliketjuksi: moduulit sarjaan, tämän tyyppiset paneeliketjut rinnan, invertterin tai lataussäätimen MPP-seuraajaan; ilman series-arvoa moduulit joita mikään paneeliketju ei vielä käytä, ilman inverter-arvoa ensimmäinen laite jolla on PV-tulotiedot
@@ -835,6 +836,7 @@ Fills lines of the project texts without a translation with the translations of 
 Filter of a run	Ajon suodatin
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Etsii ja korvaa tekstiä kaikkien (suodatettujen) rivien sarakkeessa; ilman hakutekstiä sarake täytetään korvaavalla tekstillä
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Etsii tekstiä koko projektista: sivut, laitetunnukset, toimintotekstit, vapaat tekstit, johtonumerot, riviliittimet, kaapelit, osat, kuvaukset ja määriteltyjen ominaisuuksien arvot
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Etsii kaapelittomat liitännät, jotka kulkevat samojen laitteiden välillä kuin kaapelin piirretyt liitännät, ja asettaa kunkin sopivaan vapaaseen johtimeen komennon reassign_cores sääntöjen mukaan. Kaapelin liitännät pysyvät johtimissaan. Nimeää liitännät, joihin mikään vapaa johdin ei sovi; ne jäävät yksittäisiksi johdoiksi
 Finds the objects whose property path has a value, or one that satisfies a comparison such as > 5 kW	Etsii kohteet, joiden ominaisuuspolulla on arvo tai joiden arvo toteuttaa vertailun, kuten > 5 kW
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Etsii osan pienimmän säännöllisen valaisinkentän tilan katolla, joka saavuttaa vaaditun valaistusvoimakkuuden laskemalla rivien ja sarakkeiden kenttiä: valaisimien määrän, sarakkeet, rivit ja niiden välin (mm), paikat tilan pohjapiirroksessa (x, z mm:nä) sekä sen, mitä tila niillä saa: ylläpidetyn valaistusvoimakkuuden keskimäärin ja tummimmassa pisteessä (lx), tasaisuuden, saavutetaanko valaistusvoimakkuus ja tasaisuus, työtasolle osuvan valovirran osuuden ja tehon (W, W/m²). Seinillä olevat valaisimet pysyvät ja ne lasketaan mukaan. Ei muuta mitään
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Etsii kotelojärjestelmän pienimmän vakiokoon, johon asennus mahtuu, ja käyttää sitä
@@ -2071,6 +2073,7 @@ Only lines with a machine-made translation into this language	Vain rivit, joilla
 Only lines without a translation into this language	Vain rivit, joilla ei ole käännöstä tälle kielelle
 Only lines, arcs, polylines and open splines take arrows	Vain viivat, kaaret, murtoviivat ja avoimet splinit tukevat nuolia
 Only list the cables it would make, change nothing	Luettelee vain luotavat kaapelit eikä muuta mitään
+Only list the connections and their cores, change nothing	Luettele vain liitännät ja niiden johtimet, älä muuta mitään
 Only list the new tags, change nothing	Luettele vain uudet tunnukset, älä muuta mitään
 Only list the translations, change nothing	Luettelee vain käännökset eikä muuta mitään
 Only list what a run would do, change nothing	Listaa vain mitä ajo tekisi, älä muuta mitään
@@ -2145,6 +2148,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Vain nämä lajit pilkuilla erotettuina: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Vain nämä lajit pilkuilla erotettuina: page, function_text, text, description
 Only these objects (ids of page items)	Vain nämä kohteet (sivun kohteiden tunnukset)
+Only these of the connections found, keys separated by spaces; without it all of them	Vain nämä löydetyistä liitännöistä, avaimet välilyönnein erotettuina; ilman arvoa kaikki
 Only these pages (names separated by commas)	Vain nämä sivut (nimet pilkuilla erotettuina)
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Vain tämä aspekti: assignment (==), function (=), installation (++), location (+), other (#) tai product (-); oletus: kaikki
 Only this block	Vain tämä lohko
@@ -3949,6 +3953,7 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} takes one of {}, not {}	{} hyväksyy yhden arvoista {}, ei {}
 {} would be {} on page {}: place the function on a page of its structure	{} olisi {} sivulla {}: sijoita toiminto sen rakenteen mukaiselle sivulle
 {} would stand outside the room {}	{} jäisi tilan {} ulkopuolelle
+{}: none of its connections is drawn yet, so its devices are not known	{}: yhtään sen liitännöistä ei ole vielä piirretty, joten sen laitteita ei tunneta
 {}: part {} is being phased out	{}: osa {} on poistumassa
 {}: part {} is being phased out, successor {}	{}: osa {} on poistumassa, seuraaja {}
 {}: part {} is discontinued	{}: osa {} on poistunut valikoimasta

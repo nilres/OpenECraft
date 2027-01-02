@@ -1,5 +1,5 @@
 use openecraft_core::cabledef;
-use openecraft_core::core_rules::{apply, draw, plan, Misfit, Place};
+use openecraft_core::core_rules::{alongside, apply, apply_new, draw, plan, plan_new, Misfit, Place};
 use openecraft_core::geom::p;
 use openecraft_core::model::*;
 use openecraft_core::netlist::{connections, Connection, Netlist};
@@ -244,4 +244,67 @@ fn without_a_standard_cable_the_cores_are_numbered() {
         draw(&mut prj, 0, across(), CABLE);
         assert_eq!(prj.cable(CABLE).unwrap().cores, "1 2 3 4");
     }
+}
+
+/// Takes the wires of the points `points` of [`motor`] off the cable.
+fn loose(prj: &mut Project, points: &[&str]) {
+    for c in drawn(prj) {
+        let at = if prj.pages[0].symbols[c.a.sym].tag == "-M1" { c.a } else { c.b };
+        if points.contains(&prj.pages[0].symbols[at.sym].pins[at.pin].as_str()) {
+            for w in c.wires.iter() {
+                prj.pages[0].wires.iter_mut().find(|x| x.id == w.1).unwrap().set_cable("");
+            }
+            prj.cables[0].core_rows.iter_mut().filter(|r| r.connection == Some(c.key)).for_each(|r| r.connection = None);
+        }
+    }
+}
+
+fn collect(prj: &mut Project) -> Vec<Place> {
+    let conns = drawn(prj);
+    let keys = alongside(prj, &conns, CABLE);
+    let plan = plan_new(prj, &conns, CABLE, &keys);
+    apply_new(prj, &conns, CABLE, &plan);
+    plan
+}
+
+/// F09.3: the wires beside a cable become its cores, the protective one on the protective core.
+#[test]
+fn connections_between_the_devices_of_a_cable_are_collected() {
+    let mut prj = motor("1 2 3 GNYE", "1.5 mm²", ["3", "", "", ""]);
+    loose(&mut prj, &["V1", "W1", "PE"]);
+    assert_eq!(cores(&prj), [("U1".to_string(), "3".to_string())]);
+    let done = collect(&mut prj);
+    assert!(done.len() == 3 && done.iter().all(|p| p.moves() && p.misfit.is_none()), "{done:?}");
+    assert_eq!(cores(&prj), pairs([("PE", "GNYE"), ("U1", "3"), ("V1", "1"), ("W1", "2")]));
+    assert!(collect(&mut prj).is_empty(), "a second run finds none");
+}
+
+/// What the cable has stays, even on a core that a new connection needs or that does not suit it.
+#[test]
+fn collecting_moves_no_connection_the_cable_has() {
+    let mut prj = motor("1 2 GNYE", "1.5 mm²", ["GNYE", "1", "", ""]);
+    loose(&mut prj, &["W1", "PE"]);
+    let done = collect(&mut prj);
+    assert_eq!(cores(&prj), pairs([("PE", ""), ("U1", "GNYE"), ("V1", "1"), ("W1", "2")]).into_iter().filter(|c| !c.1.is_empty()).collect::<Vec<_>>());
+    assert_eq!(done.iter().filter_map(|p| p.misfit).collect::<Vec<_>>(), [Misfit::NoneFree], "the protective conductor stays a single wire");
+}
+
+#[test]
+fn only_connections_on_no_cable_between_the_same_devices_are_found() {
+    let found = |prj: &Project| alongside(prj, &drawn(prj), CABLE).len();
+    let mut prj = motor("1 2 3 GNYE", "1.5 mm²", ["1", "", "", ""]);
+    assert_eq!(found(&prj), 0, "all on the cable, with a core or without");
+    loose(&mut prj, &["V1", "W1", "PE"]);
+    assert_eq!(found(&prj), 3);
+    // Another cable, a harness and another device each take one away.
+    let conns = drawn(&prj);
+    let free: Vec<&Connection> = conns.iter().filter(|c| c.cable.is_empty()).collect();
+    let (first, second, third) = (free[0].wires[0].1, free[1].key, free[2].key);
+    prj.pages[0].wires.iter_mut().find(|w| w.id == first).unwrap().set_cable("-W2");
+    assert_eq!(found(&prj), 2);
+    prj.harnesses.push(harness::Harness { tag: "-WH1".into(), wires: vec![second], ..Default::default() });
+    assert_eq!(found(&prj), 1);
+    let at = conns.iter().find(|c| c.key == third).map(|c| if prj.pages[0].symbols[c.a.sym].tag == "-X1" { c.a } else { c.b }).unwrap();
+    prj.pages[0].symbols[at.sym].tag = "-X2".into();
+    assert_eq!(found(&prj), 0);
 }
