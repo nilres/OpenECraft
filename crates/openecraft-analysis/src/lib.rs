@@ -3,6 +3,7 @@
 //! holds the built-in registries ([`checks::builtin`], [`reports::builtin`]) and puts
 //! the analysis together with them.
 
+pub mod bill;
 pub mod checks;
 pub mod incoming;
 pub mod report_def;
