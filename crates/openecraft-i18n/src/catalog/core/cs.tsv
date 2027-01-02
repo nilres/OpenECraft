@@ -1142,6 +1142,7 @@ Labeling scheme {} comes from standard {}, further down the list than {}	Schéma
 Labeling schemes	Schémata popisů
 Lamp voltage	Napětí žárovky
 Languages and dictionary	Jazyky a slovník
+Languages of the project in the file, in this order, e.g. de, en: all pages once per language, each language with its bookmarks (default: the language of the export)	Jazyky projektu v souboru, v tomto pořadí, např. de, en: všechny strany jednou pro každý jazyk, každý jazyk se svými záložkami (výchozí: jazyk exportu)
 Larger than 20 MB	Větší než 20 MB
 Last column of the page	Poslední sloupec stránky
 Last edited by	Naposledy upravil
@@ -2690,6 +2691,7 @@ This project is not a subproject	Tento projekt není podprojekt
 This quantity is counted by the program: change what it counts	Toto množství počítá program: změňte to, co počítá
 Thousand circular mils	Tisíc kruhových milů
 Threads	Závity
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Tři odkazy na každém symbolu: vlevo na další místo jeho přístroje, vpravo na předchozí, uprostřed na hlavní funkci, odtud na stránku přístroje (s device_pages)
 Through hole	Průchozí otvor
 Through hole with nut	Průchozí otvor s maticí
 Through-beam receiver, 3-wire	Přijímač jednocestné závory, 3vodičový

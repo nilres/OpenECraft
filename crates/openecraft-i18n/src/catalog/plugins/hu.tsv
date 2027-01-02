@@ -2079,7 +2079,6 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} nem olyan könyvtárelem, amely eltér a törzskönyvtártól (a nevek <kind>:<key> alakúak, ahogy a próbafutás felsorolja)
 {} is no pair from>to of representation types	{} nem ábrázolástípusok honnan>hova párja
 {} is not a connection point (TAG:PIN)	{} nem csatlakozási pont (AZONOSÍTÓ:TŰ)
-{} is not a language of the project	{} nem a projekt nyelve
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	A(z) {} nem a check által mutatott üzenetkód (pl. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	A(z) {} nem a check által mutatott üzenet-ujjlenyomat (code:hash:item)
 {} is not in that section	{} nincs abban a szakaszban

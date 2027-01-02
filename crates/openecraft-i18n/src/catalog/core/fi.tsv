@@ -3994,6 +3994,7 @@ This report cannot be limited to the working section {}: its rows are not each a
 Thousand circular mils	Tuhat circular miliä
 Thread	Kierre
 Threads	Kierteet
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Kolme linkkiä jokaisessa symbolissa: vasemmalla laitteen seuraavaan paikkaan, oikealla edelliseen, keskellä päätoimintoon, sieltä laitteen sivulle (device_pages-valinnan kanssa)
 Through hole	Läpireikä
 Through hole with nut	Läpireikä mutterilla
 Through-beam receiver, 3-wire	Läpisäteilyvalokennon vastaanotin, 3-johtiminen

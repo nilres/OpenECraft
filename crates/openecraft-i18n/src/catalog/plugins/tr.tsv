@@ -2170,7 +2170,6 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} is no pair from>to of representation types	{}, gösterim türlerinin kaynak>hedef çifti değil
 {} is no symbol of the project	{} projenin bir sembolü değil
 {} is not a connection point (TAG:PIN)	{} bir bağlantı noktası değil (ETİKET:PIN)
-{} is not a language of the project	{} projenin bir dili değil
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{}, check tarafından gösterilen bir mesaj kodu değil (ör. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{}, check tarafından gösterilen bir mesaj parmak izi değil (code:hash:item)
 {} is not in that section	{} o bölümde değil

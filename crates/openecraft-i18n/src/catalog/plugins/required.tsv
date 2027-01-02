@@ -4052,7 +4052,6 @@ z of the foot of the rod in the floor plan of the building, mm	z des Fußes der 
 {} is no variant of {}	{} ist keine Variante von {}	{} n'est pas une variante de {}	{} no es una variante de {}
 {} is not a PLC device	{} ist kein SPS-Gerät	{} n'est pas un appareil API	{} no es un dispositivo PLC
 {} is not a connection point (TAG:PIN)	{} ist kein Anschluss (BMK:ANSCHLUSS)	{} n'est pas un point de connexion (REPÈRE:BORNE)	{} no es un punto de conexión (IDENT:PUNTO)
-{} is not a language of the project	{} ist keine Sprache des Projekts	{} n'est pas une langue du projet	{} no es un idioma del proyecto
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} ist kein Meldungscode, wie ihn check anzeigt (z. B. wires.3f9a1c)	{} n'est pas un code de message tel que check l'affiche (p. ex. wires.3f9a1c)	{} no es un código de mensaje como lo muestra check (p. ej. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} ist kein Fingerabdruck einer Meldung, wie ihn check anzeigt (code:hash:item)	{} n'est pas une empreinte de message telle que check l'affiche (code:hash:item)	{} no es una huella de mensaje como la muestra check (code:hash:item)
 {} is not in that section	{} liegt nicht in diesem Abschnitt	{} n'est pas dans cette section	{} no está en esa sección

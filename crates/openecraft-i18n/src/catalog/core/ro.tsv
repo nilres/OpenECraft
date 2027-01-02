@@ -2689,6 +2689,7 @@ This project is not a subproject	Acest proiect nu este un subproiect
 This quantity is counted by the program: change what it counts	Această cantitate este numărată de program: modificați ceea ce numără
 Thousand circular mils	O mie de circular mil
 Threads	Filete
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Trei legături pe fiecare simbol: în stânga la următorul loc al dispozitivului său, în dreapta la cel anterior, la mijloc la funcția principală, de acolo la pagina dispozitivului (cu device_pages)
 Through hole	Gaură de trecere
 Through hole with nut	Gaură de trecere cu piuliță
 Through-beam receiver, 3-wire	Receptor barieră unidirecțională, 3 fire

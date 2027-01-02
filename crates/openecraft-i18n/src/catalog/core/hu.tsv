@@ -2687,6 +2687,7 @@ This project is not a subproject	Ez a projekt nem alprojekt
 This quantity is counted by the program: change what it counts	Ezt a mennyiséget a program számolja: módosítsa azt, amit számol
 Thousand circular mils	Ezer circular mil
 Threads	Menetek
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Három hivatkozás minden szimbólumon: balra a készülék következő helyére, jobbra az előzőre, középen a főfunkcióra, onnan a készülék oldalára (device_pages esetén)
 Through hole	Átmenő furat
 Through hole with nut	Átmenő furat anyával
 Through-beam receiver, 3-wire	Egyutas fénysorompó vevője, 3 vezetékes

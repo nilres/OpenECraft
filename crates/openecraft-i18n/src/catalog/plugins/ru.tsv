@@ -2079,7 +2079,6 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} не является элементом библиотеки, отличающимся от основной библиотеки (имена имеют вид <kind>:<key>, как их перечисляет пробный запуск)
 {} is no pair from>to of representation types	{} не является парой от>к типов представления
 {} is not a connection point (TAG:PIN)	{} не является точкой подключения (TAG:PIN)
-{} is not a language of the project	{} не является языком проекта
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} не является кодом сообщения, как его показывает check (например wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} не является отпечатком сообщения, как его показывает check (code:hash:item)
 {} is not in that section	{} не входит в этот раздел

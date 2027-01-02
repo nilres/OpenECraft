@@ -2585,6 +2585,7 @@ This project is not a subproject	このプロジェクトはサブプロジェ�
 This quantity is counted by the program: change what it counts	この数量はプログラムが数えています: 数える対象を変更してください
 Thousand circular mils	1000サーキュラーミル
 Threads	ねじ
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	各シンボルに3つのリンク：左は機器の次の位置へ、右は前の位置へ、中央は主機能へ、主機能からは機器のページへ（device_pages 使用時）
 Through hole	貫通穴
 Through hole with nut	ナット付き貫通穴
 Through-beam receiver, 3-wire	透過形受光器 (3 線式)
