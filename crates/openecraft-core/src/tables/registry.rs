@@ -5,7 +5,7 @@
 //! reads `5.5 kW` as well as a bare number in the unit of its column.
 
 use super::*;
-use crate::properties::{self, Object, ObjectClass};
+use crate::properties::{self, Object, ObjectClass, PropDef};
 use crate::schema::path::{self, Comparison, Path};
 use crate::schema::Schema;
 use std::collections::BTreeMap;
@@ -94,6 +94,51 @@ pub fn object_of(prj: &Project, kind: TableKind, key: &str) -> Option<Object> {
         _ => return None,
     };
     obj.exists(prj).then_some(obj)
+}
+
+/// The key of the property a column of the table itself shows, where the properties can change it too.
+fn built_in_key(kind: TableKind, column: usize) -> Option<&'static str> {
+    Some(match (kind, column) {
+        (TableKind::Devices, 1) | (TableKind::Terminals | TableKind::Plugs, 2) | (TableKind::Plc, 3) => "function.function_text",
+        (TableKind::Devices, 2) => "device.description",
+        (TableKind::Terminals, 1) => "terminal.number",
+        (TableKind::Cables, 1) => "cable.type",
+        (TableKind::Cables, 2) => "cable.cores",
+        (TableKind::Cables, 3) => "cable.cross_section",
+        (TableKind::Cables, 4) => "cable.length",
+        (TableKind::Cables, 5) => "cable.part",
+        (TableKind::Cables, 6) => "cable.description",
+        (TableKind::Plugs, 1) => "function.label",
+        (TableKind::Plc, 1) => "plc.address",
+        (TableKind::Plc, 8) => "plc.symbolic",
+        (TableKind::Pages, 0) => "page.name",
+        (TableKind::Pages, 1) => "page.description",
+        (TableKind::Parts, 6) => "part.voltage",
+        (TableKind::Parts, 7) => "part.current",
+        _ => return None,
+    })
+}
+
+/// The property the column `column` of a table shows; `cols`: its property columns ([`property_columns`]).
+pub fn column_property<'a>(prj: &'a Project, kind: TableKind, cols: &[PropColumn], column: usize) -> Option<&'a PropDef> {
+    let key = match column.checked_sub(kind.columns().len()) {
+        Some(index) => cols.get(index)?.key.as_str(),
+        None => built_in_key(kind, column)?,
+    };
+    properties::def(prj, key)
+}
+
+/// The object whose property ([`column_property`]) the cell of `row` in the column `column` shows. A channel of a PLC card
+/// with several has none.
+pub fn cell_object(prj: &Project, kind: TableKind, row: &Row, column: usize) -> Option<Object> {
+    match built_in_key(kind, column).and_then(|key| key.split('.').next()) {
+        Some("function") if kind == TableKind::Devices => Some(Object::Function(row.target?.1)),
+        Some("function" | "terminal" | "plc") => Some(Object::Function(row.key.parse().ok()?)),
+        Some("part") => Some(Object::Part(row.key.clone())),
+        // The row is there, so the device is: not looked for on every page.
+        _ if kind == TableKind::Devices => Some(Object::Device(row.key.clone())),
+        _ => object_of(prj, kind, &row.key),
+    }
 }
 
 /// A cell of a property column: a quantity as `5.5 kW` in the unit of the view, other

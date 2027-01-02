@@ -2515,6 +2515,8 @@ fn strips_before(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<(Vec<Value>
             text_value(&format!("{length:.1}")),
             text_value(&parts.join(", ")),
             text_value(&pages.join(", ")),
+            // No strip of the examples is left out of the overview (F08.1).
+            Value::Bool(true),
         ];
         rows.push((values, terms.first().map(|t| (t.page, t.id))));
     }

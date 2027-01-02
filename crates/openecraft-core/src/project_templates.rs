@@ -54,6 +54,8 @@ pub fn as_template(prj: &Project) -> Project {
     t.inspection = Default::default();
     t.wiring_marks.clear();
     t.mounting_marks.clear();
+    t.layout.manufacturing.wire_exports_of.clear();
+    t.layout.manufacturing.wire_exports.clear();
     t.preplanning.segments.clear();
     t.subprojects = Default::default();
     t.check_settings.accepted.clear();
