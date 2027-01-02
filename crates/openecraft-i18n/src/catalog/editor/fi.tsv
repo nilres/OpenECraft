@@ -4381,6 +4381,7 @@ Settings taken over: {}	Asetukset otettiin käyttöön: {}
 Settings › Parts database switches back to it.	Kohdassa Asetukset › Osatietokanta voit vaihtaa takaisin siihen.
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Asetukset ja sitten osio rivejä ohjelman jokaiselle vaiheelle. Aaltosulkeissa olevat nimet korvataan; isoilla kirjaimilla myös teksti tulee isoilla.
 Settings…	Asetukset…
+Several are called {}: give each a name of its own first	Usealla on nimi {}: anna ensin jokaiselle oma nimi
 Several groups on one page: a group starts on a page only where this many of its rows, or all of them, fit; 0: the rows run on whatever their group	Useita ryhmiä yhdellä sivulla: ryhmä alkaa sivulla vain kohdassa, johon mahtuu vähintään näin monta sen riviä tai ne kaikki; 0: rivit jatkuvat ryhmästä riippumatta
 Several pages marked in the page list become one macro	Useat sivuluettelossa merkityt sivut muodostavat yhden makron
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Osoittimen alla on useita ikkunoita: napsauta sitä, johon objektit pudotetaan, ja vedä ne uudelleen.
@@ -4900,6 +4901,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Avustaja haluaa muuttaa projektia: {}
 The band of 500 mm around the task area, as far as it lies in the room	500 mm:n kaista tehtäväalueen ympärillä, siltä osin kuin se on tilassa
 The block is not generated again and its pages keep the content they show now	Lohkoa ei luoda uudelleen, ja sen sivut säilyttävät nykyisen sisältönsä
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	Kotelon {} runko seuraa järjestelmästä ja koosta: valitse valmistajan osa tai muuta niitä kaappiasennuksessa
 The branch at GitHub that gets the changes	GitHub-haara, johon muutokset tulevat
 The branch has the pull request #{} already, and no other one was made	Haaralla on jo pull request #{}, eikä uutta luotu
 The branch {} and the project changed the same values	Haara {} ja projekti muuttivat samoja arvoja
@@ -5454,6 +5456,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Tämä sivu
 This page contains schematic content which is not evaluated on non-schematic pages.	Tämä sivu sisältää piirikaaviosisältöä, jota ei arvioida muilla kuin piirikaaviosivuilla.
 This page in the simulated state (SVG)	Tämä sivu simuloidussa tilassa (SVG)
+This place is no longer in the project	Tätä paikkaa ei enää ole projektissa
 This plugin is not started before you allow it. What it says about itself is not proven.	Tätä laajennusta ei käynnistetä, ennen kuin sallit sen. Sen itsestään antamia tietoja ei ole todistettu.
 This project folder looks like a copy of {}. Give it a new project ID?	Tämä projektikansio näyttää kopiolta kohteesta {}. Annetaanko sille uusi projektitunnus?
 This project has a stored script that is to run by itself after changes of the project:	Tässä projektissa on tallennettu skripti, joka suoritetaan automaattisesti projektin muutosten jälkeen:

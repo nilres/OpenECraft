@@ -663,6 +663,7 @@ EPLAN symbol library (.esl, .epj)	Бібліотека символів EPLAN (.
 ERP	ERP
 ERP item master and bill of materials (CSV)	Довідник номенклатури ERP і специфікація (CSV)
 ETIM class	Клас ETIM
+Each one in the project counts once	Кожен у проєкті рахується один раз
 Earth electrode	Заземлювач
 Earth rod	Вертикальний заземлювач
 East-west on a flat roof	Схід-захід на плоскому даху
@@ -820,6 +821,9 @@ Fluid power and process	Гідропневматика і технологія �
 Fluid power settings	Параметри гідро- та пневмотехніки
 Flush-mounted in the floor	Приховане в підлозі
 Flush-mounted in the wall	Приховане в стіні
+Follows from the length of the cable	Випливає з довжини кабелю
+Follows from the length of the rail, duct or busbar in the panel layout	Випливає з довжини рейки, каналу або шини в компонуванні шафи
+Follows from the system, the size and the build of the enclosure	Випливає із системи, розміру та виконання корпусу
 Foot switch NC	Педальний вимикач, розмикальний
 Foot switch NO	Педальний вимикач, замикальний
 Foot switch NO (NFPA)	Педальний вимикач, замикальний (NFPA)
