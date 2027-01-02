@@ -197,6 +197,7 @@ Beacon, rotating	회전 경광등
 Bedroom	침실
 Belongs to	소속
 Bends	굽힘
+Between 1 and {} terminals can be generated at once	한 번에 1~{}개의 단자를 생성할 수 있습니다
 Between section and page number: nothing or one character that is no letter, digit, blank or /	구역과 페이지 번호 사이: 없음 또는 문자, 숫자, 공백, /가 아닌 한 글자
 Bimetal switch NC	바이메탈 스위치 b접점
 Bimetal switch NO	바이메탈 스위치 a접점
@@ -881,6 +882,8 @@ Generic digital module 8 inputs / 8 outputs	일반 디지털 모듈 입력 8점 
 Generic digital output module 16 channels	일반 디지털 출력 모듈 16채널
 Generic digital output module 8 channels	일반 디지털 출력 모듈 8채널
 Generic function	일반 기능
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	명칭을 하나 이상 입력하십시오. 예: 1 또는 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	범위 또는 단자 수 중 하나만 입력하십시오
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	눈부심을 평가하지 않음: 조명기구의 발광면이 1.5 m²를 넘어 평가 대상 크기보다 큽니다
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	눈부심을 평가하지 않음: 조명기구의 발광면이 0.005 m² 미만으로 평가 대상 크기보다 작습니다
 Glare is not rated: a luminaire lights the room by way of the ceiling	눈부심을 평가하지 않음: 조명기구가 천장을 거쳐 방을 비춥니다
@@ -2449,6 +2452,7 @@ The node {} does not lie between two segments	노드 {}이(가) 두 세그먼트
 The node {} has connectors: its segments end there	노드 {}에 커넥터가 있어 세그먼트가 그곳에서 끝납니다
 The number of devices must be between 1 and {}	장치 수는 1에서 {} 사이여야 합니다
 The number of the simulation step is too large: {}	시뮬레이션 단계의 숫자가 너무 큽니다: {}
+The number of {} is too large to count up	{}의 번호가 너무 커서 더 늘릴 수 없습니다
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	개정 인덱스에 선택한 번호 매기기 구성표가 더 이상 프로젝트의 어느 표준에도 없어 적용되지 않습니다. 다른 것을 선택하거나 파일을 복원하십시오
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	종류 {}의 번호 체계는 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	종류 {}의 번호 체계는 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
@@ -2992,6 +2996,7 @@ yellow	노랑
 {} % on half of the working plane	작업면의 절반에서 {} %
 {} % on half of the working plane: {} lx at {} lx outside	작업면의 절반에서 {} %: 바깥 {} lx에서 {} lx
 {} (multi-line)	{}(복선)
+{} (not placed)	{}(배치되지 않음)
 {} (rear)	{}(후면)
 {} (routed)	{}(배선 경로)
 {} (set on another wire of this connection)	{}(이 연결의 다른 전선에 설정됨)
@@ -3040,6 +3045,7 @@ yellow	노랑
 {} has no input or output {}	{}에 입력 또는 출력 {}이(가) 없습니다
 {} has no input {}	{}에 입력 {}이(가) 없습니다
 {} has no number at its end to count on	{} 끝에 이어서 셀 번호가 없습니다
+{} has no number to count up	{}에는 올릴 번호가 없습니다
 {} has no symbol for a function text	{}에 기능 텍스트를 위한 심볼이 없습니다
 {} has nothing to manufacture	{}에는 제작할 항목이 없습니다
 {} has three phases: it needs a three-phase protective device	{}은(는) 3상입니다: 3상 보호 장치가 필요합니다
@@ -3313,6 +3319,7 @@ yellow	노랑
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: 단자 {}이(가) 단자대에 없는 단자의 블록에 있습니다
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: 단자 {}은(는) 단자 {}의 블록에 있지만 다른 영역에 있습니다
 {}: terminal {} uses {} levels, its part {} has {}	{}: 단자 {}은(는) {}단을 사용하지만 해당 부품 {}은(는) {}단입니다
+{}: terminal {} would be there twice	{}: 단자 {}이(가) 중복됩니다
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: 단자 {}이(가) 바닥에서 {} mm 높이에 있습니다. 최소 {} mm가 필요합니다
 {}: the busbar {} of earth electrode {} does not exist	{0}: 접지극 {2}의 부스바 {1}이(가) 없습니다
 {}: the class {} has the letter code {} in {}	{}: 클래스 {}의 문자 코드는 {}입니다({} 기준)
@@ -3339,6 +3346,7 @@ yellow	노랑
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: 프로젝트의 기록을 모두 읽을 수 없으며, 프로젝트가 이 항목을 제거했을 수 있습니다. 선택한 경우에만 가져옵니다
 {}: the labels of the two symbols differ	{}: 두 심볼의 레이블이 다릅니다
 {}: the layer has no name	{}: 레이어에 이름이 없습니다
+{}: the level comes from the place in the pattern, not from the designation	{}: 단은 명칭이 아니라 패턴의 위치로 결정됩니다
 {}: the lightning protection has no earth electrode	{}: 피뢰에 접지극이 없습니다
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: 피뢰가 따라갈 벽이 없습니다: 건물에 방이나 지붕이 없습니다
 {}: the module {} of PV array {} has no electrical data	{0}: 태양광 어레이 {2}의 모듈 {1}에 전기 데이터가 없습니다

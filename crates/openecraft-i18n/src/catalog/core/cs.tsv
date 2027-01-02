@@ -213,6 +213,7 @@ Beacon, rotating	Rotační maják
 Bedroom	Ložnice
 Belongs to	Patří k
 Bends	Ohyby
+Between 1 and {} terminals can be generated at once	Najednou lze vytvořit 1 až {} svorek
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Mezi oddílem a číslem stránky: nic nebo jeden znak, který není písmeno, číslice, mezera ani /
 Bimetal switch NC	Bimetalový spínač, rozpínací
 Bimetal switch NO	Bimetalový spínač, spínací
@@ -923,6 +924,8 @@ Generic digital module 8 inputs / 8 outputs	Obecný digitální modul 8 vstupů 
 Generic digital output module 16 channels	Obecný modul digitálních výstupů 16 kanálů
 Generic digital output module 8 channels	Obecný modul digitálních výstupů 8 kanálů
 Generic function	Obecná funkce
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Zadejte alespoň jedno označení, např. 1 nebo 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Zadejte buď rozsah, nebo počet svorek
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Oslnění se nehodnotí: svítidlo má svítivou plochu nad 1,5 m², větší, než pro jakou je hodnocení určeno
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Oslnění se nehodnotí: svítidlo má svítivou plochu pod 0,005 m², menší, než pro jakou je hodnocení určeno
 Glare is not rated: a luminaire lights the room by way of the ceiling	Oslnění se nehodnotí: svítidlo osvětluje místnost přes strop
@@ -2573,6 +2576,7 @@ The node {} does not lie between two segments	Uzel {} neleží mezi dvěma úsek
 The node {} has connectors: its segments end there	Uzel {} má konektory: jeho úseky tam končí
 The number of devices must be between 1 and {}	Počet přístrojů musí být mezi 1 a {}
 The number of the simulation step is too large: {}	Číslo v kroku simulace je příliš velké: {}
+The number of {} is too large to count up	Číslo v {} je příliš velké na zvyšování
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schéma číslování zvolené pro index revize už není v žádné normě projektu a neplatí: zvolte jiné, nebo obnovte jeho soubor
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schéma číslování druhu {} pochází z normy {}, níže v seznamu než {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma číslování druhu {} pochází z normy {}: chcete-li změnit schéma projektu, odeberte je z normy nebo odeberte normu ze seznamu
@@ -3127,6 +3131,7 @@ yellow	žlutá
 {} % on half of the working plane	{} % na polovině pracovní roviny
 {} % on half of the working plane: {} lx at {} lx outside	{} % na polovině pracovní roviny: {} lx při {} lx venku
 {} (multi-line)	{} (vícepólové)
+{} (not placed)	{} (neumístěna)
 {} (rear)	{} (vzadu)
 {} (routed)	{} (vedeno)
 {} (set on another wire of this connection)	{} (nastaveno na jiném vodiči tohoto spojení)
@@ -3178,6 +3183,7 @@ yellow	žlutá
 {} has no input or output {}	{} nemá vstup ani výstup {}
 {} has no input {}	{} nemá vstup {}
 {} has no number at its end to count on	{} nemá na konci číslo, od kterého by šlo počítat
+{} has no number to count up	{} nemá číslo ke zvyšování
 {} has no part {}	{} nemá artikl {}
 {} has no symbol for a function text	{} nemá symbol pro text funkce
 {} has nothing to manufacture	{} nemá nic k výrobě
@@ -3465,6 +3471,7 @@ yellow	žlutá
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: svorka {} stojí na bloku svorky, která není na svorkovnici
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: svorka {} je na bloku svorky {}, ale v jiné oblasti
 {}: terminal {} uses {} levels, its part {} has {}	{}: svorka {} používá {} pater, její artikl {} má {}
+{}: terminal {} would be there twice	{}: svorka {} by tam byla dvakrát
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: svorky {} jsou {} mm nad podlahou, vyžaduje se alespoň {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D model {} má {} mm, skříň {} mm: nepoužije se, 3D pohled ukazuje jednoduché stěny
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: přípojnicový systém s {} přípojnicemi spojuje {} vodiče ({}): zkrat
@@ -3494,6 +3501,7 @@ yellow	žlutá
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: historii projektu nelze přečíst celou a projekt mohl položku odebrat. Převezme se, jen když ji vyberete
 {}: the labels of the two symbols differ	{}: popisky obou symbolů se liší
 {}: the layer has no name	{}: vrstva nemá název
+{}: the level comes from the place in the pattern, not from the designation	{}: patro plyne z místa ve vzoru, ne z označení
 {}: the lightning protection has no earth electrode	{}: ochrana před bleskem nemá zemnič
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ochrana před bleskem nemá zdi, podél kterých by vedla: budova nemá místnosti ani střechy
 {}: the module {} of PV array {} has no electrical data	{}: modul {} FV pole {} nemá elektrická data

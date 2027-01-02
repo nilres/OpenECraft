@@ -335,6 +335,7 @@ Deletes the report blocks at and below a structure level with the pages they gen
 Depth in mm	深度 (mm)
 Description of each device	每个设备的描述
 Designation or key of the terminal it stands beside; without it at the end of the strip	附件旁边的端子的标识或键；未指定时在端子排末尾
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	第一个端子的名称，用逗号分隔，底层在前 (1, 1a, 1b, 1PE)：每增加一个端子，其第一个编号递增；带 PE 的是保护接地端子。末尾的范围代替 count 表示数量（1,1a,1b,1PE,2-4PE 或 1-6）
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	带字母的标识：skip（保持不变；默认）、keep（仅替换其第一个数字；连续且数字相同的标识保持同一个编号）或 replace（以编号取代）
 Device description id (empty: from the parts)	设备描述 ID（空：取自部件）
 Device description id of the head (list_device_descriptions)	头模块的设备描述 ID (list_device_descriptions)
@@ -441,6 +442,7 @@ End holes from the bar end as a multiple of the width	端孔距铜排端部的�
 End: device tag and connection point, e.g. -S1:14	终点：设备标识符和连接点，例如 -S1:14
 Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	在端子排的导轨上、端子旁边输入附件部件（隔板、终端盖板、标签支架），附件随该端子移动；它取代旁边相同部件的自动附件，并包含在物料清单、端子图和端子排长度中
 Escape route: its id as calculate_emergency_lighting shows it	疏散路线：其 id，如 calculate_emergency_lighting 所示
+Every designation is a terminal of its own instead of a level of one terminal	每个名称都是一个单独的端子，而不是一个端子的一层
 Every macro box of the project	项目的所有宏边框
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	一步交换连接的来源和目标；每一端的端接和其他数据保留在其连接点上
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	将放置的符号更换为连接点数量相同的符号；数据和导线保持不变。update_symbol 也接受连接点数量不同的符号
@@ -530,6 +532,7 @@ Gap in mm between the devices on the rail or the items packed, or before the duc
 General always comes last: {}	General 始终排在最后：{}
 Generates a report as table	以表格形式生成报表
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	为原理图中尚无单线表示的动力设备生成单线图，放在指定页之后的新概览页上
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	按编号模式生成端子而不放置，没有此标识的端子排时新建端子排；每个端子稍后用 place_unplaced_function 或从端子排/插头导航器放置，并保持为同一端子
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	为面的机器生成其 CNC 程序（ISO G 代码、Heidenhain、冲压代码或 CSV）
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	为某页的单线符号生成多线原理图（动力符号、导线、接触器线圈），放在该页之后的新页上
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	重新生成某一结构层级及其下层的报表块页面；其他报表块和固定页面保持不变
@@ -615,6 +618,7 @@ How far it hangs below the ceiling in mm (0: on the ceiling)	其在天花板下�
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	从窗上缘降下的距离，0（升起）到 1（一直降到底）
 How far right of the middle of the line the shield is drawn, in mm	屏蔽到线中点右侧的距离，单位 mm
 How many are placed (1 by default); those that find no room are left out	放置的数量（默认 1）；没有空间的将被省略
+How many terminals with these designations (1 without it)	具有这些名称的端子数量（不指定时为 1）
 Hyperlink (URL)	超链接 (URL)
 ID of the routing path	布线路径的 ID
 IP address or bus address	IP 地址或总线地址
@@ -1141,6 +1145,7 @@ Only lines without a translation into this language	仅限未翻译为此语言�
 Only list the new tags, change nothing	仅列出新标识符，不做任何更改
 Only list what would be sent (default true); false sends it	仅列出将发送的内容（默认 true）；false 表示发送
 Only list what would change	仅列出将更改的内容
+Only lists the designations, nothing is changed	仅列出名称，不做任何更改
 Only lists what would change, nothing is changed	仅列出会更改的内容，不作任何更改
 Only macros that state another version than the box	仅注明的版本与边框不同的宏
 Only macros with another version	仅其他版本的宏

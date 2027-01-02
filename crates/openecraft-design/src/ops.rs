@@ -109,6 +109,7 @@ pub fn next_contact_pins(prj: &Project, tag: &str, kind: ContactKind, exclude: O
 
 fn next_terminal(prj: &Project, strip: &str) -> String {
     let max = symbols_with_tag(prj, strip)
+        .chain(prj.unplaced_functions().filter(|s| s.tag == strip))
         .filter(|s| prj.symbol(&s.sym).map(|d| s.func(&d)) == Some(Func::Terminal))
         .filter_map(|s| s.label.parse::<u32>().ok())
         .max()

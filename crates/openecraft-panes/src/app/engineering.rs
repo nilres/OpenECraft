@@ -62,6 +62,8 @@ pub struct EngineeringUi {
     pub drawn_kind: Option<JumperKind>,
     /// The tag typed for a new terminal strip (New terminal strip dialog).
     pub new_strip: Option<String>,
+    /// The Generate terminals dialog.
+    pub generate: Option<super::terminal_gen_ui::GenerateUi>,
     /// The Optimize terminals drawn in pieces dialog.
     pub optimize: Option<super::terminal_optimize_ui::OptimizeUi>,
     pub show_plc: bool,
@@ -981,7 +983,7 @@ fn strip_reports(ui: &mut egui::Ui, strip: &str, data: &StripData, can: (bool, &
 fn entered_accessories(ui: &mut egui::Ui, session: &Session, strip: &str, can: (bool, &str), steps: &mut Vec<Step>) {
     let prj = &session.prj;
     let entered = prj.strips.get(strip).map(|d| d.accessories.as_slice()).unwrap_or_default();
-    let terminals = strips::terminals(prj, strip);
+    let terminals = strips::all_terminals(prj, strip);
     for (index, a) in entered.iter().enumerate() {
         let response = ui.add_enabled_ui(can.0, |ui| {
             ui.horizontal_wrapped(|ui| {
@@ -1059,7 +1061,7 @@ impl StripKept {
             data: text(kept(sections, |l| l.device(strip))),
             spares: text(kept(sections, |l| l.spares(prj, strip))),
             sort: text(kept(sections, |l| l.sorts_strip(prj, strip, &list))),
-            renumber: text(kept(sections, |l| l.renumbers(prj, &list))),
+            renumber: text(kept(sections, |l| l.renumbers(prj, strip))),
             list,
             moves,
         }
@@ -1163,6 +1165,9 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 ui.separator();
                 ui.label(tr("Spare terminals"));
                 ui.add_enabled(shut.spares.is_none(), egui::DragValue::new(&mut spares).range(0..=strips::MAX_SPARES).clamp_existing_to_range(false)).on_disabled_hover_text(why(&shut.spares));
+                if ui.add_enabled(can_add, egui::Button::new(tr("Generate terminals…"))).on_hover_text(tr("Terminals by a numbering pattern, to be placed later")).clicked() {
+                    st.generate = Some(super::terminal_gen_ui::GenerateUi::new(&strip));
+                }
                 ui.separator();
                 if ui.add_enabled(commands && shut.renumber.is_none(), egui::Button::new(tr("Renumber 1 … n"))).on_hover_text(tr("In strip order; PE and other non-numeric terminals keep their designation")).on_disabled_hover_text(why(&shut.renumber)).clicked() {
                     out.steps.push(Step::Renumber(strip.clone()));

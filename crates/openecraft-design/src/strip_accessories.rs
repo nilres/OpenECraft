@@ -18,7 +18,7 @@ pub struct Place<'a> {
 /// The id of the terminal `place` names, 0 for none.
 fn terminal_at(prj: &Project, strip: &str, place: Place) -> Result<u64, String> {
     let Some(key) = place.terminal else { return Ok(0) };
-    let list = strips::terminals(prj, strip);
+    let list = strips::all_terminals(prj, strip);
     let found = list.iter().find(|t| t.key == key).or_else(|| list.iter().find(|t| t.label == key));
     found.map(|t| t.id).ok_or_else(|| tr_fmt!("No terminal {} on strip {}", key, strip))
 }
@@ -57,7 +57,7 @@ pub fn remove(prj: &mut Project, strip: &str, index: usize) -> Result<String, St
 
 /// Where the entered accessory `a` of `strip` stands, for a list.
 pub fn place_title(prj: &Project, strip: &str, a: &StripAccessory) -> String {
-    match strips::terminals(prj, strip).into_iter().find(|t| t.id == a.terminal) {
+    match strips::all_terminals(prj, strip).into_iter().find(|t| t.id == a.terminal) {
         Some(t) if a.before => tr_fmt!("before terminal {}", t.key),
         Some(t) => tr_fmt!("after terminal {}", t.key),
         None if a.terminal == 0 && a.before => openecraft_i18n::tr("at the start of the strip").into(),

@@ -335,6 +335,7 @@ Deletes the report blocks at and below a structure level with the pages they gen
 Depth in mm	깊이(mm)
 Description of each device	각 장치의 설명
 Designation or key of the terminal it stands beside; without it at the end of the strip	옆에 놓을 단자의 명칭 또는 키. 지정하지 않으면 단자대의 끝
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	첫 단자의 명칭을 쉼표로 구분하여 아래 단부터(1, 1a, 1b, 1PE): 단자마다 첫 번호가 증가합니다. PE가 있는 것은 보호 접지 단자입니다. 끝의 범위는 count 대신 개수를 나타냅니다 (1,1a,1b,1PE,2-4PE 또는 1-6)
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	문자가 있는 명칭: skip(그대로 둠, 기본값), keep(첫 번째 번호만 바꿈. 같은 번호가 연속되면 하나의 번호를 유지) 또는 replace(번호로 대체)
 Device description id (empty: from the parts)	장치 설명 ID(비우면 부품에서)
 Device description id of the head (list_device_descriptions)	헤드의 장치 설명 ID(list_device_descriptions)
@@ -441,6 +442,7 @@ End holes from the bar end as a multiple of the width	바 끝에서 끝 구멍�
 End: device tag and connection point, e.g. -S1:14	끝: 장치 태그 및 연결 지점(예: -S1:14)
 Enters an accessory part (partition, end plate, label holder) on the rail of a strip beside a terminal, with which it moves; it takes the place of an automatic one of the same part next to it and is in the bill of materials, the terminal diagram and the length of the strip	단자대의 레일에서 단자 옆에 부속품(분리판, 엔드 플레이트, 라벨 홀더)을 입력합니다. 부속품은 단자와 함께 이동하고, 옆에 있는 같은 부품의 자동 부속품을 대신하며, 자재 명세서와 단자 다이어그램, 단자대의 길이에 포함됩니다
 Escape route: its id as calculate_emergency_lighting shows it	피난 경로: calculate_emergency_lighting이 표시하는 ID
+Every designation is a terminal of its own instead of a level of one terminal	명칭마다 한 단자의 단이 아니라 별도의 단자
 Every macro box of the project	프로젝트의 모든 매크로 박스
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	연결의 원본과 대상을 한 단계로 바꿉니다. 각 끝의 단말 처리와 기타 데이터는 해당 연결점에 남습니다
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	배치의 심볼을 연결 지점 수가 같은 심볼로 교체합니다. 데이터와 전선은 유지됩니다. update_symbol은 연결 지점 수가 다른 심볼도 허용합니다
@@ -530,6 +532,7 @@ Gap in mm between the devices on the rail or the items packed, or before the duc
 General always comes last: {}	General은 항상 마지막입니다: {}
 Generates a report as table	보고서를 표로 생성합니다
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	아직 단선도가 없는 회로도의 전력 장치에 대해 지정한 페이지 다음의 새 개요 페이지에 단선도를 생성합니다
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	번호 패턴으로 단자를 배치하지 않고 생성합니다. 이 태그의 단자대가 없으면 새로 만듭니다. 각 단자는 나중에 place_unplaced_function 또는 단자대/플러그 탐색기에서 배치하며 같은 단자로 유지됩니다
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	면의 기계용 CNC 프로그램(ISO G 코드, Heidenhain, 펀칭 코드 또는 CSV)을 생성합니다
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	페이지의 단선 심볼에 대해 그 다음의 새 페이지에 복선 회로도(전력 심볼, 도체, 접촉기 코일)를 생성합니다
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	구조 수준과 그 하위의 보고서 블록 페이지를 다시 생성합니다. 다른 블록과 고정 페이지는 그대로 유지됩니다
@@ -615,6 +618,7 @@ How far it hangs below the ceiling in mm (0: on the ceiling)	천장 아래로 �
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	창문 위쪽 가장자리에서 내려간 정도, 0(위) ~ 1(끝까지 아래)
 How far right of the middle of the line the shield is drawn, in mm	차폐를 선의 중앙에서 오른쪽으로 얼마나 떨어져 그릴지 (mm)
 How many are placed (1 by default); those that find no room are left out	배치할 개수(기본값 1). 자리가 없는 것은 생략
+How many terminals with these designations (1 without it)	이 명칭의 단자 수(지정하지 않으면 1)
 Hyperlink (URL)	하이퍼링크(URL)
 ID of the routing path	배선 경로의 ID
 IP address or bus address	IP 주소 또는 버스 주소
@@ -1141,6 +1145,7 @@ Only lines without a translation into this language	이 언어로 번역되지 �
 Only list the new tags, change nothing	새 태그만 나열하고 아무것도 변경하지 않음
 Only list what would be sent (default true); false sends it	보낼 내용만 나열 (기본값 true); false이면 보냅니다
 Only list what would change	변경될 내용만 나열
+Only lists the designations, nothing is changed	명칭만 나열하고 아무것도 변경하지 않습니다
 Only lists what would change, nothing is changed	변경될 내용만 나열하며 아무것도 변경하지 않습니다
 Only macros that state another version than the box	박스와 다른 버전을 가진 매크로만
 Only macros with another version	다른 버전의 매크로만
