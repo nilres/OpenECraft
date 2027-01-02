@@ -2025,7 +2025,6 @@ Unknown source rule: {}	Ismeretlen forrásszabály: {}
 Unknown state: {}	Ismeretlen állapot: {}
 Unknown station kind: {}	Ismeretlen állomásfajta: {}
 Unknown surface {}	Ismeretlen felülettípus: {}
-Unknown table: {}	Ismeretlen táblázat: {}
 Unknown termination: {}	Ismeretlen lezárás: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Ismeretlen szövegmező: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable vagy cable_definition)
 Unknown units: {} (mm, in or fraction)	Ismeretlen mértékegység: {} (mm, in vagy fraction)

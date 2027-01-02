@@ -2000,7 +2000,6 @@ Unknown source rule: {}	未知的来源规则：{}
 Unknown state: {}	未知状态：{}
 Unknown station kind: {}	未知站类型：{}
 Unknown surface {}	未知表面 {}
-Unknown table: {}	未知表格：{}
 Unknown termination: {}	未知的端接方式：{}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	未知文本字段：{} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable 或 cable_definition)
 Unknown units: {} (mm, in or fraction)	未知单位：{}（mm、in 或 fraction）

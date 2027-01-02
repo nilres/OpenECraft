@@ -318,7 +318,7 @@ pub struct App {
     confirm_delete_page: Option<(u64, usize)>,
     /// A file read into a table, waiting for the answer whether the cells working sections keep are left out: the project
     /// and its table, the file and what is told.
-    import_kept: Option<((u32, openecraft_core::tables::TableKind), Vec<u8>, String)>,
+    import_kept: Option<tables_ui::KeptImport>,
     /// The window Project maintenance, when open.
     maintenance: Option<maintenance_ui::Maintenance>,
     /// Project folders that did not open and their repair, planned, asked about or made, one after the other.
@@ -401,7 +401,7 @@ pub struct App {
     singleline_ui: singleline_ui::SingleLineUi,
     languages_ui: languages_ui::LanguagesUi,
     machining_ui: machining_ui::MachiningUi,
-    tables_ui: tables_ui::TablesUi,
+    tables_ui: Box<tables_ui::TablesUi>,
     bill_ui: openecraft_panes::app::bill_ui::BillUi,
     monitored_ui: openecraft_panes::app::monitored_ui::MonitoredUi,
     config_ui: config_ui::ConfigUi,

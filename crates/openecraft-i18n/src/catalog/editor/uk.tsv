@@ -79,6 +79,7 @@ A cable for each symbol of a device	Окремий кабель для кожн�
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Кабельний ввід для кожного кабелю, що виходить із шафи й не знаходить вільного відповідного вводу
 A cable of the bus type for every connection without cable	Кабель шинного типу для кожного з’єднання без кабелю
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, що виходить із шафи й не знаходить вільного вводу, отримує ввід свого розміру: у даху для пристрою в приміщенні, у днищі для поля або шафи, що висить на стіні
+A change of this column in the file is not applied	Зміна цього стовпця у файлі не застосовується
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Змінений код робить систему власною системою проєкту; шаблон проєкту передає її далі. Пристрої зберігають позначення, доки їх не перейменують.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Контрольна точка зберігає весь проєкт (сторінки, пристрої, вироби, параметри) без затвердження ревізії. Затвердження ревізії теж його зберігає.
 A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	Схема порівняння зіставляє об'єкти проєктів без спільної історії за назвами та властивостями. Перенести зміни тоді не можна.
@@ -97,6 +98,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A function drawn in {} shows its cross references to {}	Функція, накреслена в {}, показує свої перехресні посилання на {}
 A further view of the model beside the others, at the same scale	Ще один вигляд моделі поруч з іншими, у тому самому масштабі
 A grid size the page keeps as its own; (your grid size): the page uses yours	Крок сітки, який сторінка залишає за собою; (ваш крок сітки): сторінка використовує ваш
+A heading cannot contain {}: {}	Заголовок не може містити {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Великий текст через кожну сторінку, наприклад ЧЕРНЕТКА, поки готується зміна; тексти приймають заповнювачі, порожньо: без штампа.
 A level on top of the highest one	Поверх над найвищим
 A local file opens locally, a server project is opened on the project server again	Локальний файл відкривається локально, проєкт сервера знову відкривається на сервері проєктів
@@ -1457,6 +1459,7 @@ Harness {} has blanks around its tag: remove them	Навколо позначе�
 Head (CPU / coupler)	Головний модуль (CPU / з’єднувач)
 Header	Заголовок
 Header row	Рядок заголовка
+Heading in the file	Заголовок у файлі
 Headings	Заголовки
 Heat map	Теплова карта
 Heated to {} % of what trips it	Нагрів: {} % від порога спрацювання
@@ -2325,6 +2328,7 @@ Only designations with ?	Лише позначення з ?
 Only devices on the current page	Лише пристрої на поточній сторінці
 Only frames no page uses can be deleted	Видаляти можна лише рамки, які не використовує жодна сторінка
 Only in the project	Лише в проєкті
+Only informs	Лише для відомості
 Only messages of the current page	Лише повідомлення поточної сторінки
 Only of the same function category	Лише тієї самої категорії функцій
 Only on pages of these types (none ticked: on all)	Лише на сторінках цих типів (нічого не позначено: на всіх)
@@ -3586,6 +3590,7 @@ The check warns about cable ducts filled above this level	Перевірка п�
 The checkpoints changed meanwhile	Контрольні точки тим часом змінилися
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Перевірки дотримуються відстаней між класами й дозволяють класам перекриватися, як задано в розділі «Перевірки компонування»
 The column holds device tags	Стовпець містить позначення пристроїв
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	Показувані й записувані у файл стовпці, їхній порядок і мова файлу; файл читається зі схемою, з якою записаний
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Команди всіх плагінів за плагінами, з пошуком; зірочка закріплює команду на вкладці «Плагіни»
 The comment or markup is no longer in the project	Коментаря або позначки більше немає в проєкті
 The comparison scheme {} is not there any more	Схеми порівняння {} більше немає
@@ -3826,6 +3831,7 @@ The rooms of the level side by side; click the level again for all of the plant	
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Приміщення з потрібними та досягнутими освітленістю та рівномірністю; клік показує приміщення
 The same position number: {}	Той самий номер позиції: {}
 The scheme has this rule already	У схемі вже є це правило
+The scheme needs a column	Схемі потрібен стовпець
 The second fault is checked at the line-to-earth voltage	Подвійне замикання перевіряється при напрузі між фазою та землею
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Вибраний пристрій виділяється на всіх сторінках: котушка з усіма її контактами, інші функції пристрою
 The selected devices side by side on the selected rail, from its left end	Вибрані пристрої поруч один з одним на вибраній рейці, від її лівого кінця

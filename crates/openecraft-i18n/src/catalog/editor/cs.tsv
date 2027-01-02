@@ -79,6 +79,7 @@ A cable for each symbol of a device	Kabel pro každý symbol přístroje
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Kabelová vývodka pro každý kabel, který opouští skříň a nenajde volnou vývodku, která jej pojme
 A cable of the bus type for every connection without cable	Kabel typu sběrnice pro každé spojení bez kabelu
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel, který opouští skříň a nenajde volnou vývodku, dostane vývodku své velikosti: ve stropě pro přístroj v místnosti, ve dně pro pole nebo skříň zavěšenou na stěně
+A change of this column in the file is not applied	Změna tohoto sloupce v souboru se nepoužije
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Změněný kód udělá ze systému vlastní systém projektu; šablona projektu jej předává dál. Přístroje si ponechají označení, dokud se nepřejmenují.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Kontrolní bod uchovává celý projekt (stránky, přístroje, artikly, nastavení) bez uvolnění revize. Uvolnění revize ho uchovává také.
 A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	Schéma porovnání páruje objekty projektů bez společné historie podle názvů a vlastností. Nic pak nelze převzít.
@@ -97,6 +98,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A function drawn in {} shows its cross references to {}	Funkce nakreslená v {} zobrazuje své křížové odkazy na {}
 A further view of the model beside the others, at the same scale	Další pohled na model vedle ostatních, ve stejném měřítku
 A grid size the page keeps as its own; (your grid size): the page uses yours	Velikost mřížky, kterou si stránka ponechá jako vlastní; (vaše velikost mřížky): stránka používá vaši
+A heading cannot contain {}: {}	Nadpis nesmí obsahovat {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Velký text přes každou stránku, např. NÁVRH, když se připravuje revize; texty přijímají zástupné symboly, prázdné: žádné razítko.
 A level on top of the highest one	Podlaží nad nejvyšším
 A local file opens locally, a server project is opened on the project server again	Místní soubor se otevře místně, projekt ze serveru se znovu otevře na serveru projektů
@@ -1458,6 +1460,7 @@ Harness {} has blanks around its tag: remove them	Svazek {} má kolem značky me
 Head (CPU / coupler)	Hlavní modul (CPU / sběrnicový modul)
 Header	Záhlaví
 Header row	Řádek záhlaví
+Heading in the file	Nadpis v souboru
 Headings	Nadpisy
 Heat map	Tepelná mapa
 Heated to {} % of what trips it	Zahřátí na {} % hodnoty vybavení
@@ -2326,6 +2329,7 @@ Only designations with ?	Jen označení se znakem ?
 Only devices on the current page	Pouze přístroje na aktuální stránce
 Only frames no page uses can be deleted	Odstranit lze jen rámečky, které nepoužívá žádná stránka
 Only in the project	Jen v projektu
+Only informs	Pouze informace
 Only messages of the current page	Pouze hlášení aktuální stránky
 Only of the same function category	Pouze ze stejné kategorie funkcí
 Only on pages of these types (none ticked: on all)	Jen na stránkách těchto typů (nic nezaškrtnuto: na všech)
@@ -3587,6 +3591,7 @@ The check warns about cable ducts filled above this level	Kontrola upozorní na 
 The checkpoints changed meanwhile	Kontrolní body se mezitím změnily
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontroly dodržují vzdálenosti mezi třídami a nechávají třídy překrývat podle nastavení v Kontrolách rozvržení
 The column holds device tags	Sloupec obsahuje označení přístrojů
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	Zobrazené a do souboru zapisované sloupce, jejich pořadí a jazyk souboru; soubor se načítá se schématem, se kterým byl zapsán
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Příkazy všech pluginů podle pluginu, s vyhledáváním; hvězdička připne příkaz na kartu Pluginy
 The comment or markup is no longer in the project	Komentář nebo značka už v projektu není
 The comparison scheme {} is not there any more	Schéma porovnání {} už neexistuje
@@ -3827,6 +3832,7 @@ The rooms of the level side by side; click the level again for all of the plant	
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Místnosti s požadovanou a dosaženou osvětleností a rovnoměrností; kliknutí zobrazí místnost
 The same position number: {}	Stejné číslo pozice: {}
 The scheme has this rule already	Schéma už toto pravidlo má
+The scheme needs a column	Schéma potřebuje sloupec
 The second fault is checked at the line-to-earth voltage	Druhá porucha se kontroluje při napětí fáze proti zemi
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Vybraný přístroj se zvýrazní na všech stránkách: cívka se všemi svými kontakty, ostatní funkce přístroje
 The selected devices side by side on the selected rail, from its left end	Vybrané přístroje vedle sebe na vybrané liště, od jejího levého konce

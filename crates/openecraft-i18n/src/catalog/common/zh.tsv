@@ -1045,6 +1045,7 @@ The classes cannot be read: {}	无法读取类别：{}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	按顺序排列的命令：[{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	副本获得其结构或部分中最大编号之后的下一个编号
 The doors shown closed (otherwise they are left out and the inside shows)	显示关闭的门（否则省略门，可看到内部）
+The export profile {} is no scheme of a table	导出配置 {} 不是表格方案
 The first {} of {} rows	前 {} 行，共 {} 行
 The freestanding PV array {} stands outside the plot boundary	地面光伏阵列 {} 位于场地边界之外
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	眩光按假定座位评定：在网格上，坐姿，沿房间两轴方向看
@@ -1142,6 +1143,7 @@ Unknown segment: {}	未知布线段：{}
 Unknown setting: {}	未知设置：{}
 Unknown symbol {}	未知符号 {}
 Unknown symbol: {}	未知符号：{}
+Unknown table: {}	未知表格：{}
 Unknown view: {}	未知视图：{}
 Unplaced	未放置
 Update	更新
