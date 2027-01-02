@@ -526,6 +526,7 @@ Choose a fill first: a shape without a fill needs its outline	Välj först en fy
 Choose a model of the service	Välj en modell från tjänsten
 Choose a revision, a checkpoint or a project file to compare the project with.	Välj en revision, en kontrollpunkt eller en projektfil att jämföra projektet med.
 Choose a room first: floor-standing parts go on its floor.	Välj först ett rum: golvstående artiklar ställs på dess golv.
+Choose an open project or a project file to copy pages from.	Välj ett öppet projekt eller en projektfil att kopiera sidor från.
 Choose another project	Välj ett annat projekt
 Choose file…	Välj fil…
 Choose image…	Välj bild…
@@ -720,6 +721,8 @@ Copy as a new machine	Kopiera som ny maskin
 Copy as new	Kopiera som ny
 Copy built-in…	Kopiera inbyggd…
 Copy of	Kopia av
+Copy pages between projects	Kopiera sidor mellan projekt
+Copy pages between projects…	Kopiera sidor mellan projekt…
 Copy project	Kopiera projekt
 Copy project…	Kopiera projekt…
 Copy selected…	Kopiera markerade…
@@ -1699,6 +1702,7 @@ List for	Lista för
 List projects	Lista projekt
 Listening on {}	Lyssnar på {}
 Lists and turns only the pages of a working section; the page open is always listed	Listar och bläddrar bara bland sidorna i ett arbetsavsnitt; den öppna sidan finns alltid i listan
+Lists only the pages of a working section	Listar bara sidorna i ett arbetsavsnitt
 Live	Spänningsförande
 Load WASM plugin…	Läs in WASM-plugin…
 Load losses	Belastningsförluster
@@ -3095,6 +3099,7 @@ Shows the observer in the lighting view	Visar observatören i belysningsvyn
 Shows the page and the 3D view side by side in this workspace	Visar sidan och 3D-vyn sida vid sida i den här arbetsytan
 Shows the page as a second page in a window of its own, to move to another monitor	Visar sidan som andra sida i ett eget fönster som kan flyttas till en annan skärm
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Visar sidan i ett eget fönster med menyfliksområdet, som kan flyttas till en annan skärm; ändringar hålls i takt med huvudfönstret
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Visar sidorna i ett annat öppet projekt eller en projektfil bredvid sidorna i det här; de valda sidorna kopieras med den struktur, de namn och de apparatbeteckningar du ger dem
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Visar den panel som senast klickades (egenskaper, en navigator, ett verktyg, …) i ett eget fönster som kan flyttas till en annan skärm; att dra dess flik ut ur fönstret gör samma sak
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Visar egenskaperna som är sparade på projektservern; du ändrar dem här om du får och ingen har låst projektdata
 Shows the room in the lighting view	Visar rummet i belysningsvyn
@@ -3376,6 +3381,7 @@ The comment or markup is no longer in the project	Kommentaren eller markeringen 
 The comparison scheme {} is not there any more	Jämförelseschemat {} finns inte längre
 The connection runs from {} to {} now	Förbindelsen går nu från {} till {}
 The coordinates start from the page origin again	Koordinaterna utgår åter från sidans origo
+The copies are inserted after page {}	Kopiorna infogas efter sidan {}
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopian skapas från det läge som är sparat på projektservern. Ändringar som andra användare ännu inte har sparat ingår inte. Sessioner, lås och åtkomsträttigheter kopieras inte; originalet förblir som det är.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Kopian från den senaste sessionen kan innehålla ändringar som saknas i den reparerade mappen: den förblir öppen, och det reparerade projektet öppnas i ett eget fönster.
 The crossed wires get free cores of the cable in order	De korsade ledningarna får kabelns lediga ledare i ordning

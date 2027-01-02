@@ -1596,3 +1596,32 @@ fn copy_pages_from_project_fits_the_structure_and_replaces_pages() {
     assert_eq!((pages.len(), pages[count - 1].description.as_str(), pages[count - 1].name.as_str()), (count, "Second", "50"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// F02.4: a working section of the source file limits the pages, those chosen by structure too.
+#[test]
+fn copy_pages_from_project_takes_the_pages_of_a_working_section() {
+    use openecraft_core::forms::{ReportRoot, ViewDef};
+    let mut from = openecraft_core::sample::demo_project();
+    let found: Vec<usize> = (0..from.pages.len()).filter(|&i| !from.pages[i].symbols.is_empty() && transfer::copies(from.pages[i].kind)).take(2).collect();
+    for (&i, location) in found.iter().zip(["KEPT1", "KEPT2"]) {
+        from.pages[i].description = "kept".into();
+        from.pages[i].location = location.into();
+    }
+    from.forms.view_defs.push(ViewDef { name: "some".into(), root: ReportRoot::Page, filter: "page.description = \"kept\"".into(), working_section: true, ..Default::default() });
+    let structure = openecraft_core::structure::page_structure(&from.pages[found[0]]);
+    let dir = temp_dir("mgmt-section-pages");
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("demo.oec");
+    std::fs::write(&path, from.to_json()).unwrap();
+    let copied = |args: Value| {
+        let mut s = session();
+        run(&mut s, "new_project", json!({})).unwrap();
+        let mut all = json!({ "path": path.display().to_string() });
+        all.as_object_mut().unwrap().extend(args.as_object().unwrap().clone());
+        run(&mut s, "copy_pages_from_project", all).map(|out| out["pages"].as_array().unwrap().len())
+    };
+    assert_eq!(copied(json!({ "working_section": "some" })), Ok(2));
+    assert_eq!(copied(json!({ "working_section": "some", "structure": structure })), Ok(1));
+    assert!(copied(json!({ "working_section": "missing" })).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}

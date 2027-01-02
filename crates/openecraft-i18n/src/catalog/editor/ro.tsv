@@ -525,6 +525,7 @@ Choose a fill first: a shape without a fill needs its outline	Alegeți mai înt�
 Choose a model of the service	Alegeți un model al serviciului
 Choose a revision, a checkpoint or a project file to compare the project with.	Alegeți o revizie, un punct de control sau un fișier de proiect cu care să comparați proiectul.
 Choose a room first: floor-standing parts go on its floor.	Alegeți mai întâi o încăpere: articolele care stau pe pardoseală se pun pe pardoseala ei.
+Choose an open project or a project file to copy pages from.	Alegeți un proiect deschis sau un fișier de proiect din care se copiază pagini.
 Choose another project	Alege alt proiect
 Choose file…	Alegere fișier…
 Choose image…	Alege imaginea…
@@ -719,6 +720,8 @@ Copy as a new machine	Copiază ca mașină nouă
 Copy as new	Copiere ca nou
 Copy built-in…	Copiere element integrat…
 Copy of	Copie a
+Copy pages between projects	Copiere pagini între proiecte
+Copy pages between projects…	Copiere pagini între proiecte…
 Copy project	Copiere proiect
 Copy project…	Copiere proiect…
 Copy selected…	Copiere selecție…
@@ -1698,6 +1701,7 @@ List for	Lista pentru
 List projects	Listare proiecte
 Listening on {}	Ascultă pe {}
 Lists and turns only the pages of a working section; the page open is always listed	Listează și parcurge doar paginile unei secțiuni de lucru; pagina deschisă este mereu în listă
+Lists only the pages of a working section	Listează doar paginile unei secțiuni de lucru
 Live	Sub tensiune
 Load WASM plugin…	Încarcă plugin WASM…
 Load losses	Pierderi în sarcină
@@ -3094,6 +3098,7 @@ Shows the observer in the lighting view	Afișează observatorul în vizualizarea
 Shows the page and the 3D view side by side in this workspace	Afișează pagina și vederea 3D una lângă alta în acest spațiu de lucru
 Shows the page as a second page in a window of its own, to move to another monitor	Afișează pagina ca a doua pagină într-o fereastră proprie, de mutat pe alt monitor
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Afișează pagina într-o fereastră proprie cu panglica, de mutat pe alt monitor; modificările rămân în pas cu fereastra principală
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Arată paginile altui proiect deschis sau ale unui fișier de proiect lângă cele ale acestuia; paginile alese se copiază cu structura, numele și identificatorii aparatelor pe care le dați
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Afișează ultimul panou pe care s-a făcut clic (proprietăți, un navigator, un instrument, …) într-o fereastră proprie, de mutat pe alt monitor; tragerea filei sale în afara ferestrei face același lucru
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Afișează proprietățile salvate pe serverul de proiecte; le modificați aici dacă aveți dreptul și nimeni nu a blocat datele proiectului
 Shows the room in the lighting view	Afișează încăperea în vizualizarea iluminatului
@@ -3372,6 +3377,7 @@ The comment or markup is no longer in the project	Comentariul sau marcajul nu ma
 The comparison scheme {} is not there any more	Schema de comparare {} nu mai există
 The connection runs from {} to {} now	Conexiunea merge acum de la {} la {}
 The coordinates start from the page origin again	Coordonatele pornesc din nou de la originea paginii
+The copies are inserted after page {}	Copiile se inserează după pagina {}
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Copia este creată din starea salvată pe serverul de proiecte. Modificările pe care alți utilizatori nu le-au salvat încă nu fac parte din ea. Sesiunile, blocările și drepturile de acces nu se copiază; originalul rămâne așa cum este.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Copia ultimei sesiuni poate conține modificări care lipsesc din dosarul reparat: rămâne deschisă, iar proiectul reparat se deschide într-o fereastră proprie.
 The crossed wires get free cores of the cable in order	Conductoarele intersectate primesc pe rând fire libere ale cablului

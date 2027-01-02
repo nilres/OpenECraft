@@ -394,6 +394,8 @@ pub struct App {
     page_clip: Option<Box<transfer_ui::PageClip>>,
     /// The dialog that adapts the copied pages while they are pasted, and the project it is asked in.
     adapt_pages: Option<(u32, Box<openecraft_panes::app::adapt_ui::AdaptPages>)>,
+    /// The window that copies pages between two projects.
+    copy_between: Option<Box<openecraft_panes::app::copy_between_ui::CopyBetween>>,
     /// Section whose properties are shown.
     section_props: Option<u64>,
     message: Option<(Message, f64)>,
@@ -903,6 +905,7 @@ impl App {
             page_marks: Default::default(),
             page_clip: None,
             adapt_pages: None,
+            copy_between: None,
             section_props: None,
             message: None,
             messages: Vec::new(),
@@ -1795,6 +1798,7 @@ impl App {
         self.page_filter.forget();
         self.page_list = Default::default();
         self.adapt_pages.take_if(|(project, _)| *project == self.current);
+        self.copy_between.take_if(|c| c.uses(self.current));
         self.structure_ui.remove(&self.current);
         self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();

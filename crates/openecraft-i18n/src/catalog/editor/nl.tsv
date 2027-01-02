@@ -526,6 +526,7 @@ Choose a fill first: a shape without a fill needs its outline	Kies eerst een vul
 Choose a model of the service	Kies een model van de dienst
 Choose a revision, a checkpoint or a project file to compare the project with.	Kies een revisie, een controlepunt of een projectbestand om het project mee te vergelijken.
 Choose a room first: floor-standing parts go on its floor.	Kies eerst een ruimte: vloerstaande artikelen komen op de vloer.
+Choose an open project or a project file to copy pages from.	Kies een geopend project of een projectbestand waaruit pagina's gekopieerd worden.
 Choose another project	Ander project kiezen
 Choose file…	Bestand kiezen…
 Choose image…	Afbeelding kiezen…
@@ -720,6 +721,8 @@ Copy as a new machine	Kopiëren als nieuwe machine
 Copy as new	Als nieuw kopiëren
 Copy built-in…	Ingebouwd kopiëren…
 Copy of	Kopie van
+Copy pages between projects	Pagina's tussen projecten kopiëren
+Copy pages between projects…	Pagina's tussen projecten kopiëren…
 Copy project	Project kopiëren
 Copy project…	Project kopiëren…
 Copy selected…	Selectie kopiëren…
@@ -1699,6 +1702,7 @@ List for	Lijst voor
 List projects	Projecten weergeven
 Listening on {}	Luistert op {}
 Lists and turns only the pages of a working section; the page open is always listed	Toont en doorbladert alleen de pagina's van een werksectie; de geopende pagina staat altijd in de lijst
+Lists only the pages of a working section	Toont alleen de pagina's van een werksectie
 Live	Onder spanning
 Load WASM plugin…	WASM-plugin laden…
 Load losses	Kortsluitverliezen
@@ -3095,6 +3099,7 @@ Shows the observer in the lighting view	Toont de waarnemer in de verlichtingswee
 Shows the page and the 3D view side by side in this workspace	Toont de pagina en de 3D-weergave naast elkaar in deze werkruimte
 Shows the page as a second page in a window of its own, to move to another monitor	Toont de pagina als tweede pagina in een eigen venster, om naar een andere monitor te verplaatsen
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Toont de pagina in een eigen venster met het lint, om naar een andere monitor te verplaatsen; bewerkingen blijven gelijk met het hoofdvenster
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Toont de pagina's van een ander geopend project of van een projectbestand naast die van dit project; de gekozen pagina's worden gekopieerd met de structuur, namen en componentcoderingen die u ze geeft
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Toont het laatst aangeklikte paneel (eigenschappen, een navigator, een gereedschap, …) in een eigen venster, om naar een andere monitor te verplaatsen; het tabblad uit het venster slepen doet hetzelfde
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Toont de eigenschappen die op de projectserver zijn opgeslagen; je wijzigt ze hier als je dat mag en niemand de projectgegevens heeft vergrendeld
 Shows the room in the lighting view	Toont de ruimte in de verlichtingsweergave
@@ -3376,6 +3381,7 @@ The comment or markup is no longer in the project	De opmerking of markering staa
 The comparison scheme {} is not there any more	Het vergelijkingsschema {} bestaat niet meer
 The connection runs from {} to {} now	De verbinding loopt nu van {} naar {}
 The coordinates start from the page origin again	De coördinaten beginnen weer bij de oorsprong van de pagina
+The copies are inserted after page {}	De kopieën worden na pagina {} ingevoegd
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	De kopie wordt gemaakt van de toestand die op de projectserver is opgeslagen. Wijzigingen die andere gebruikers nog niet hebben opgeslagen, horen er niet bij. Sessies, vergrendelingen en toegangsrechten worden niet gekopieerd; het origineel blijft zoals het is.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	De kopie van de laatste sessie kan wijzigingen bevatten die in de gerepareerde map ontbreken: ze blijft open en het gerepareerde project wordt in een eigen venster geopend.
 The crossed wires get free cores of the cable in order	De gekruiste draden krijgen op volgorde vrije aders van de kabel

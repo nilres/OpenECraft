@@ -780,6 +780,7 @@ Choose a revision, a checkpoint or a project file to compare the project with.	V
 Choose a room first: floor-standing parts go on its floor.	Valitse ensin huone: lattialle sijoitettavat osat tulevat sen lattialle.
 Choose a room first: outlets, switches and heating circuit manifolds go on its walls.	Valitse ensin tila: pistorasiat, kytkimet ja lämmityspiirien jakotukit sijoitetaan sen seinille.
 Choose a room first: wall-mounted parts go on its walls and ceiling.	Valitse ensin tila: seinäasenteiset osat sijoitetaan sen seinille ja kattoon.
+Choose an open project or a project file to copy pages from.	Valitse avoin projekti tai projektitiedosto, josta sivut kopioidaan.
 Choose another project	Valitse toinen projekti
 Choose file…	Valitse tiedosto…
 Choose folder…	Valitse kansio…
@@ -1101,6 +1102,8 @@ Copy into project and edit all {} placements	Kopioi projektiin ja muokkaa kaikki
 Copy of	Kopio projektista
 Copy of {} named	Kopio kohteesta {} nimellä
 Copy pages	Kopioi sivut
+Copy pages between projects	Kopioi sivuja projektien välillä
+Copy pages between projects…	Kopioi sivuja projektien välillä…
 Copy project	Kopioi projekti
 Copy project…	Kopioi projekti…
 Copy selected…	Kopioi valitut…
@@ -2449,6 +2452,7 @@ List for	Luettelo:
 List projects	Luettele projektit
 Listening on {}	Kuuntelee osoitteessa {}
 Lists and turns only the pages of a working section; the page open is always listed	Luettelee ja selaa vain työosion sivut; avoin sivu on aina luettelossa
+Lists only the pages of a working section	Luettelee vain työosion sivut
 Lists the files that links of texts, properties and parts name by a path. Taken into the project, they are in its archives, backups and copies; the originals stay.	Listaa tiedostot, joihin tekstien, ominaisuuksien ja osien linkit viittaavat polulla. Projektiin otettuina ne sisältyvät sen arkistoihin, varmuuskopioihin ja kopioihin; alkuperäiset säilyvät.
 Lists the symbols, title blocks, plot frames, layers, schemes and other library items of the project that nothing in it refers to	Listaa projektin symbolit, nimiöt, piirustuskehykset, tasot, skeemat ja muut kirjastokohteet, joihin mikään projektissa ei viittaa
 Lists what Generate would do; nothing is changed	Listaa mitä Luo tekisi; mitään ei muuteta
@@ -4381,6 +4385,7 @@ Shows the observer in the lighting view	Näyttää tarkkailijan valaistusnäkym�
 Shows the page and the 3D view side by side in this workspace	Näyttää sivun ja 3D-näkymän rinnakkain tässä työtilassa
 Shows the page as a second page in a window of its own, to move to another monitor	Näyttää sivun toisena sivuna omassa ikkunassaan, jonka voi siirtää toiselle näytölle
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Näyttää sivun omassa ikkunassaan valintanauhan kanssa, siirrettäväksi toiselle näytölle; muokkaukset pysyvät pääikkunan tahdissa
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Näyttää toisen avoimen projektin tai projektitiedoston sivut tämän projektin sivujen vieressä; valitut sivut kopioidaan niille antamallasi rakenteella, nimillä ja laitetunnuksilla
 Shows the pages that look different between two commits or branches, before and after	Näyttää sivut, jotka näyttävät erilaisilta kahden commitin tai haaran välillä, ennen ja jälkeen
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Näyttää viimeksi napsautetun paneelin (ominaisuudet, navigaattori, työkalu, …) omassa ikkunassaan, jonka voi siirtää toiselle näytölle; välilehden vetäminen ulos ikkunasta tekee saman
 Shows the project as this branch has it. The changes have to be committed, and the undo steps are those of that branch	Näyttää projektin sellaisena kuin se on tässä haarassa. Muutosten on oltava commitoituja, ja kumoamisaskeleet ovat kyseisen haaran omia
@@ -4831,6 +4836,7 @@ The connection runs from {} to {} now	Liitäntä kulkee nyt kohteesta {} kohtees
 The control points of all wires, cables and tubes snap to these lines, the same on all faces of an enclosure; 0: none	Kaikkien johtojen, kaapeleiden ja putkien ohjauspisteet tarttuvat näihin viivoihin samalla tavoin kotelon kaikilla pinnoilla; 0: ei käytössä
 The conversion cannot be applied, the column is not imported: {}	Muunnosta ei voi käyttää, saraketta ei tuoda: {}
 The coordinates start from the page origin again	Koordinaatit alkavat taas sivun origosta
+The copies are inserted after page {}	Kopiot lisätään sivun {} jälkeen
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopio luodaan projektipalvelimelle tallennetusta tilasta. Muutokset, joita muut käyttäjät eivät ole vielä tallentaneet, eivät kuulu siihen. Istuntoja, lukituksia ja käyttöoikeuksia ei kopioida; alkuperäinen säilyy ennallaan.
 The copy keeps a finding that names the value until it is entered	Kopio säilyttää arvon nimeävän havainnon, kunnes se syötetään
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Viime istunnon kopiossa voi olla muutoksia, jotka puuttuvat korjatusta kansiosta: se pysyy avoinna, ja korjattu projekti avautuu omaan ikkunaansa.

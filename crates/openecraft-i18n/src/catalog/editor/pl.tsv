@@ -526,6 +526,7 @@ Choose a fill first: a shape without a fill needs its outline	Najpierw wybierz w
 Choose a model of the service	Wybierz model usługi
 Choose a revision, a checkpoint or a project file to compare the project with.	Wybierz rewizję, punkt kontrolny lub plik projektu, z którym ma zostać porównany projekt.
 Choose a room first: floor-standing parts go on its floor.	Najpierw wybierz pomieszczenie: artykuły stojące na podłodze stawia się na jego podłodze.
+Choose an open project or a project file to copy pages from.	Wybierz otwarty projekt lub plik projektu, z którego kopiować strony.
 Choose another project	Wybierz inny projekt
 Choose file…	Wybierz plik…
 Choose image…	Wybierz obraz…
@@ -720,6 +721,8 @@ Copy as a new machine	Kopiuj jako nową maszynę
 Copy as new	Kopiuj jako nowy
 Copy built-in…	Kopiuj wbudowany…
 Copy of	Kopia projektu
+Copy pages between projects	Kopiuj strony między projektami
+Copy pages between projects…	Kopiuj strony między projektami…
 Copy project	Kopiuj projekt
 Copy project…	Kopiuj projekt…
 Copy selected…	Kopiuj zaznaczone…
@@ -1700,6 +1703,7 @@ List for	Lista dla
 List projects	Wyświetl projekty
 Listening on {}	Nasłuchuje na {}
 Lists and turns only the pages of a working section; the page open is always listed	Wyświetla i przegląda tylko strony sekcji roboczej; otwarta strona jest zawsze na liście
+Lists only the pages of a working section	Wyświetla tylko strony sekcji roboczej
 Live	Pod napięciem
 Load WASM plugin…	Wczytaj wtyczkę WASM…
 Load losses	Straty obciążeniowe
@@ -3096,6 +3100,7 @@ Shows the observer in the lighting view	Pokazuje obserwatora w widoku oświetlen
 Shows the page and the 3D view side by side in this workspace	Pokazuje stronę i widok 3D obok siebie w tym obszarze roboczym
 Shows the page as a second page in a window of its own, to move to another monitor	Pokazuje stronę jako drugą stronę we własnym oknie, które można przenieść na inny monitor
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Pokazuje stronę we własnym oknie ze wstążką, do przeniesienia na inny monitor; zmiany pozostają zgodne z oknem głównym
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Pokazuje strony innego otwartego projektu lub pliku projektu obok stron tego projektu; wybrane strony są kopiowane ze strukturą, nazwami i oznaczeniami urządzeń, które im nadasz
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Pokazuje ostatnio kliknięty panel (właściwości, nawigator, narzędzie, …) we własnym oknie, które można przenieść na inny monitor; przeciągnięcie jego karty poza okno działa tak samo
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Pokazuje właściwości zapisane na serwerze projektów; zmieniasz je tutaj, jeśli masz do tego prawo i nikt nie zablokował danych projektu
 Shows the room in the lighting view	Pokazuje pomieszczenie w widoku oświetlenia
@@ -3377,6 +3382,7 @@ The comment or markup is no longer in the project	Komentarza lub oznaczenia nie 
 The comparison scheme {} is not there any more	Schemat porównania {} już nie istnieje
 The connection runs from {} to {} now	Połączenie biegnie teraz od {} do {}
 The coordinates start from the page origin again	Współrzędne znów zaczynają się od początku strony
+The copies are inserted after page {}	Kopie są wstawiane za stroną {}
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopia powstaje ze stanu zapisanego na serwerze projektów. Zmiany, których inni użytkownicy jeszcze nie zapisali, nie są jej częścią. Sesje, blokady i prawa dostępu nie są kopiowane; oryginał pozostaje bez zmian.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Kopia z ostatniej sesji może zawierać zmiany, których brakuje w naprawionym folderze: pozostaje otwarta, a naprawiony projekt otwiera się we własnym oknie.
 The crossed wires get free cores of the cable in order	Przecięte przewody otrzymują kolejno wolne żyły kabla

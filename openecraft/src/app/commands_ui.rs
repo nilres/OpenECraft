@@ -895,6 +895,7 @@ impl App {
             Cmd::CopyPages => self.copy_pages(ctx),
             Cmd::PastePages => self.paste_pages(ctx),
             Cmd::PastePagesAdapted => self.open_adapt_pages(ctx),
+            Cmd::CopyPagesBetween => self.open_copy_between(),
             Cmd::SortPages => {
                 let id = self.session.prj.pages[page].id;
                 // A step on the pages by their place, as the command `sort_pages` does it: also for pages whose names or

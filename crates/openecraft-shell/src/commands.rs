@@ -72,6 +72,7 @@ pub enum Cmd {
     CopyPages,
     PastePages,
     PastePagesAdapted,
+    CopyPagesBetween,
     SavePageAsTemplate,
     Undo,
     Redo,
@@ -825,6 +826,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Inserts the copied pages after the current page (Ctrl+V in the page list): the copies get free page names and their devices new tags")),
     d(C::PastePagesAdapted, "paste_pages_adapted", tr_const!("Paste pages adapted…"), I::Paste)
         .tip(tr_const!("Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page")),
+    d(C::CopyPagesBetween, "copy_pages_between", tr_const!("Copy pages between projects…"), I::Copy)
+        .tip(tr_const!("Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them")),
     d(C::SavePageAsTemplate, "save_page_as_template", tr_const!("Save page as template…"), I::Template),
     d(C::Undo, "undo", tr_const!("Undo"), I::Undo).keys("Ctrl+Z"),
     d(C::Redo, "redo", tr_const!("Redo"), I::Redo).keys("Ctrl+Y|Ctrl+Shift+Z"),

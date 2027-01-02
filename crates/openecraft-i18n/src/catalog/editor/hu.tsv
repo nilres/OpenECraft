@@ -526,6 +526,7 @@ Choose a fill first: a shape without a fill needs its outline	Először válassz
 Choose a model of the service	Válassza ki a szolgáltatás egy modelljét
 Choose a revision, a checkpoint or a project file to compare the project with.	Válasszon egy revíziót, ellenőrzőpontot vagy projektfájlt, amellyel a projektet össze kívánja hasonlítani.
 Choose a room first: floor-standing parts go on its floor.	Először válasszon helyiséget: a padlón álló alkatrészek a padlójára kerülnek.
+Choose an open project or a project file to copy pages from.	Válasszon egy megnyitott projektet vagy projektfájlt, amelyből oldalakat másol.
 Choose another project	Másik projekt választása
 Choose file…	Fájl kiválasztása…
 Choose image…	Kép kiválasztása…
@@ -720,6 +721,8 @@ Copy as a new machine	Másolás új gépként
 Copy as new	Másolás újként
 Copy built-in…	Beépített másolása…
 Copy of	Ennek másolata
+Copy pages between projects	Oldalak másolása projektek között
+Copy pages between projects…	Oldalak másolása projektek között…
 Copy project	Projekt másolása
 Copy project…	Projekt másolása…
 Copy selected…	Kijelöltek másolása…
@@ -1700,6 +1703,7 @@ List for	Lista ehhez:
 List projects	Projektek listázása
 Listening on {}	Figyel: {}
 Lists and turns only the pages of a working section; the page open is always listed	Csak egy munkaszakasz oldalait listázza és lapozza; a megnyitott oldal mindig szerepel a listában
+Lists only the pages of a working section	Csak egy munkaszakasz oldalait listázza
 Live	Feszültség alatt
 Load WASM plugin…	WASM-bővítmény betöltése…
 Load losses	Rövidzárási veszteségek
@@ -3098,6 +3102,7 @@ Shows the observer in the lighting view	Megjeleníti a megfigyelőt a világít�
 Shows the page and the 3D view side by side in this workspace	Ebben a munkaterületben egymás mellett mutatja az oldalt és a 3D nézetet
 Shows the page as a second page in a window of its own, to move to another monitor	Az oldalt második oldalként mutatja saját ablakban, amely másik monitorra helyezhető
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Az oldalt saját ablakban mutatja a menüszalaggal, másik monitorra helyezhető; a szerkesztések összhangban maradnak a főablakkal
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Egy másik megnyitott projekt vagy egy projektfájl oldalait mutatja e projekt oldalai mellett; a kiválasztott oldalak az Ön által megadott struktúrával, nevekkel és készülékjelölésekkel másolódnak
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Az utoljára kattintott panelt (tulajdonságok, navigátor, eszköz, …) saját ablakban mutatja, amely másik monitorra helyezhető; a lapfül kihúzása az ablakból ugyanezt teszi
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	A projektszerveren mentett tulajdonságokat mutatja; itt módosíthatja őket, ha van rá joga, és senki sem zárolta a projektadatokat
 Shows the room in the lighting view	Megjeleníti a helyiséget a világítási nézetben
@@ -3377,6 +3382,7 @@ The comment or markup is no longer in the project	A megjegyzés vagy a jelölés
 The comparison scheme {} is not there any more	A(z) {} összehasonlítási séma már nem létezik
 The connection runs from {} to {} now	A kapcsolat most innen: {}, ide: {}
 The coordinates start from the page origin again	A koordináták ismét a lap origójától indulnak
+The copies are inserted after page {}	A másolatok a(z) {} oldal után kerülnek be
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	A másolat a projektszerveren mentett állapotból készül. Azok a módosítások, amelyeket más felhasználók még nem mentettek, nem részei. A munkamenetek, zárolások és hozzáférési jogok nem másolódnak; az eredeti változatlan marad.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Az utolsó munkamenet másolata olyan módosításokat tartalmazhat, amelyek a javított mappából hiányoznak: nyitva marad, a javított projekt pedig saját ablakban nyílik meg.
 The crossed wires get free cores of the cable in order	A keresztezett vezetékek sorban megkapják a kábel szabad ereit

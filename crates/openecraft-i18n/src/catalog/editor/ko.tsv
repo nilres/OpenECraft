@@ -512,6 +512,7 @@ Choose a fill first: a shape without a fill needs its outline	먼저 채움을 �
 Choose a model of the service	서비스의 모델 선택
 Choose a revision, a checkpoint or a project file to compare the project with.	프로젝트와 비교할 개정, 체크포인트 또는 프로젝트 파일을 선택하세요.
 Choose a room first: floor-standing parts go on its floor.	먼저 방을 선택하십시오: 바닥 설치형 부품은 방 바닥에 설치합니다.
+Choose an open project or a project file to copy pages from.	페이지를 복사할 열린 프로젝트 또는 프로젝트 파일을 선택하십시오.
 Choose another project	다른 프로젝트 선택
 Choose file…	파일 선택…
 Choose image…	이미지 선택…
@@ -700,6 +701,8 @@ Copy as a new machine	새 기계로 복사
 Copy as new	새로 복사
 Copy built-in…	기본 제공 항목 복사…
 Copy of	복사 원본
+Copy pages between projects	프로젝트 간 페이지 복사
+Copy pages between projects…	프로젝트 간 페이지 복사…
 Copy project	프로젝트 복사
 Copy project…	프로젝트 복사…
 Copy selected…	선택 항목 복사…
@@ -1650,6 +1653,7 @@ List for	목록:
 List projects	프로젝트 나열
 Listening on {}	{}에서 수신 대기 중
 Lists and turns only the pages of a working section; the page open is always listed	작업 구역의 페이지만 표시하고 이동합니다. 열린 페이지는 항상 표시됩니다
+Lists only the pages of a working section	작업 구역의 페이지만 표시합니다
 Live	통전 중
 Load WASM plugin…	WASM 플러그인 불러오기…
 Load losses	부하 손실
@@ -3003,6 +3007,7 @@ Shows the observer in the lighting view	조명 보기에서 관찰자를 표시�
 Shows the page and the 3D view side by side in this workspace	이 작업 공간에서 페이지와 3D 보기를 나란히 표시합니다
 Shows the page as a second page in a window of its own, to move to another monitor	페이지를 두 번째 페이지로 별도 창에 표시하여 다른 모니터로 옮길 수 있습니다
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	페이지를 리본과 함께 별도 창에 표시하여 다른 모니터로 옮길 수 있습니다. 편집은 기본 창과 동기화됩니다
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	열려 있는 다른 프로젝트 또는 프로젝트 파일의 페이지를 이 프로젝트의 페이지 옆에 표시합니다. 선택한 페이지는 지정한 구조, 이름, 장치 태그로 복사됩니다
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	마지막으로 클릭한 패널(속성, 탐색기, 도구 등)을 별도 창에 표시하여 다른 모니터로 옮길 수 있습니다. 탭을 창 밖으로 끌어도 같습니다
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	프로젝트 서버에 저장된 속성을 표시합니다. 권한이 있고 아무도 프로젝트 데이터를 잠그지 않았으면 여기에서 변경합니다
 Shows the room in the lighting view	조명 보기에서 방을 표시합니다
@@ -3271,6 +3276,7 @@ The comment or markup is no longer in the project	주석 또는 마크업이 더
 The comparison scheme {} is not there any more	비교 스키마 {}이(가) 더 이상 없습니다
 The connection runs from {} to {} now	이제 연결이 {}에서 {}(으)로 갑니다
 The coordinates start from the page origin again	좌표가 다시 페이지 원점에서 시작합니다
+The copies are inserted after page {}	복사본은 페이지 {} 뒤에 삽입됩니다
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	사본은 프로젝트 서버에 저장된 상태로 만들어집니다. 다른 사용자가 아직 저장하지 않은 변경 내용은 포함되지 않습니다. 세션, 잠금 및 액세스 권한은 복사되지 않으며 원본은 그대로 유지됩니다.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	마지막 세션의 사본에는 복구된 폴더에 없는 변경 사항이 있을 수 있습니다. 사본은 열린 상태로 유지되고 복구된 프로젝트는 별도의 창에서 열립니다.
 The crossed wires get free cores of the cable in order	교차된 전선이 케이블의 빈 심선을 순서대로 받습니다
