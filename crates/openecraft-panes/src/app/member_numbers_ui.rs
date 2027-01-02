@@ -121,15 +121,15 @@ pub fn sort_menu<'a>(ui: &mut egui::Ui, all: &[SortBy], enabled: bool, kept: imp
     by
 }
 
-/// The buttons that put the marked rows at the start or the end of `rows`; `off`: why they may not go there.
-pub fn ends_buttons(ui: &mut egui::Ui, st: &NumberingUi, rows: &[u64], off: Option<&str>) -> Option<Move> {
+/// The buttons that put the marked rows at the start, before the row `first`, or at the end; `off`: why they may not go there.
+pub fn ends_buttons(ui: &mut egui::Ui, st: &NumberingUi, first: Option<u64>, off: Option<&str>) -> Option<Move> {
     if st.marked.is_empty() {
         return None;
     }
     let mut to = None;
     let button = |ui: &mut egui::Ui, text: &str| ui.add_enabled(off.is_none(), egui::Button::new(text)).on_disabled_hover_text(off.unwrap_or_default()).clicked();
     if button(ui, tr("Marked rows to the start")) {
-        to = rows.first().map(|id| Move::Before(Some(*id)));
+        to = first.map(|id| Move::Before(Some(id)));
     }
     if button(ui, tr("Marked rows to the end")) {
         to = Some(Move::Before(None));

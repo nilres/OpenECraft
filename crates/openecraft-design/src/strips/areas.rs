@@ -86,7 +86,7 @@ pub fn designations(prj: &Project, strip: &str) -> Vec<Option<String>> {
             named.extend(a.terminals.iter().map(|t| (t.id, own.next().flatten())));
         }
     }
-    terminals(prj, strip).iter().map(|t| named.remove(&t.id).flatten()).collect()
+    all_terminals(prj, strip).iter().map(|t| named.remove(&t.id).flatten()).collect()
 }
 
 /// The part of a terminal that stands in an area with one.
@@ -166,14 +166,14 @@ pub fn set_main(prj: &mut Project, strip: &str, ids: &[u64], main: bool) -> Resu
 /// Takes the mark of a main terminal off those that stand on the block of a terminal before them: a block is in one
 /// area. One whose area has a part keeps it and is named by [`findings`].
 pub(crate) fn settle(prj: &mut Project, strip: &str) {
-    let (list, all) = (terminals(prj, strip), all_terminals(prj, strip));
+    let list = all_terminals(prj, strip);
     let inside = |t: &&Terminal| {
-        let s = &prj.pages[t.page].symbols[t.sym];
-        s.area_start && s.area_part.is_empty() && no_start(prj, strip, &all, t.id).is_some()
+        let s = symbol_of(prj, t);
+        s.area_start && s.area_part.is_empty() && no_start(prj, strip, &list, t.id).is_some()
     };
     let off: Vec<Terminal> = list.iter().filter(inside).cloned().collect();
     for t in &off {
-        prj.pages[t.page].symbols[t.sym].area_start = false;
+        symbol_of_mut(prj, t).area_start = false;
     }
 }
 
