@@ -254,7 +254,7 @@ pub struct ExchangeRequest {
 }
 
 fn page_name(prj: &Project, id: u64) -> Option<String> {
-    prj.pages.iter().find(|p| p.id == id).map(crate::structure::page_full_name)
+    prj.pages.iter().find(|p| p.id == id).map(|p| prj.page_full_name(p))
 }
 
 /// The page a name or full name stands for: `Ok(None)` if no page has it, an error
