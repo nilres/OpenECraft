@@ -339,9 +339,14 @@ The pane *Bill of materials* lists every part with its quantity as the report co
 grouped or by manufacturer, product group, structure or location of the devices. A click on a
 column title sorts it. A click on a part number shows its devices below the list: their
 quantity is changed there, the part replaced, and a click on the tag goes to the device on its
-page or in the panel layout. Cables, enclosures, wiring and marking material are named there
-without a quantity of their own to edit; a metered cable without a length counts as `?`. Part
-numbers that differ only in case or spaces name each other. Command: `list_bill_of_materials`.
+page or in the panel layout. The enclosures, mounting planes, accessories, rails, ducts and
+busbars of the panel layout and the cables that need the part have rows there too: a click goes to
+the place and the part is replaced there. Their quantity follows from the project and is not
+edited; pointing at it tells from what. Parts that follow from the system and the size of an
+enclosure, such as side panels, are changed at the enclosure. Harnesses, wiring and marking material
+are only named; a metered cable without a length counts as `?`. Part numbers that differ only in
+case or spaces name each other. Commands: `list_bill_of_materials`, and for the places
+`set_panel_item`, `set_enclosure`, `set_mounting_plane` and `apply_cable_part`.
 
 *Group by* in that pane makes the list a tree: choose manufacturer, product group, structure or
 location, add further levels with *Then by…* (location, then manufacturer), or take any property
@@ -371,8 +376,9 @@ program, such as cables, enclosures and wiring. Exports: `bill_quantities_csv`,
 
 *Parts without a device* in that pane shows, instead of the bill, the parts the project holds that
 no device, cable, harness or planned device and nothing in the panel layout uses. Drag one by its
-number onto a schematic page and it becomes a device there. Commands:
-`list_parts_without_device`, `place_part`.
+number onto a schematic page and it becomes a device there. The menu of a part (right click) shows
+it in the parts management or removes it from the project. Commands:
+`list_parts_without_device`, `place_part`, `delete_project_part`.
 
 **Monitored parts** (tab *Devices*, a pane): the parts the project is meant to use, entered before or while the
 schematic is drawn, each with the number allowed, the part of the plant and a description. A part can have several

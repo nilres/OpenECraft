@@ -3,6 +3,7 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
+use openecraft_analysis::bill::places::{At, Counted, Place};
 use openecraft_core::issue::Issue;
 use openecraft_core::model::{unreadable::unknown, Project};
 use openecraft_core::parts::{self, Part, PartFilter, PartsDb};
@@ -139,6 +140,8 @@ pub struct TerminalScope {
 
 struct SelectRequest {
     tag: String,
+    /// The part is for this place of the bill of materials, no device; `tag` is its title.
+    place: Option<Box<Place>>,
     /// The part is for these terminals of the strip `tag`, not for the device.
     terminals: Option<TerminalScope>,
     /// The assigned part the chosen one replaces; `None` adds it to the device.
@@ -150,6 +153,8 @@ struct SelectRequest {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Choice {
     pub tag: String,
+    /// The place without a device it is for.
+    pub place: Option<At>,
     /// The terminals of the strip `tag` it is for; none: for the device.
     pub terminals: Option<TerminalScope>,
     pub number: String,
@@ -471,19 +476,25 @@ impl PartsUi {
 
     /// Opens the part selection dialog for a device, to add a part to it.
     pub fn select_for(&mut self, tag: &str) {
-        self.select = Some(SelectRequest { tag: tag.to_string(), terminals: None, replace: None });
+        self.select = Some(SelectRequest { tag: tag.to_string(), place: None, terminals: None, replace: None });
         self.sel_part = None;
     }
 
     /// Opens the part selection dialog for a device, to replace its part `old`.
     pub fn replace_for(&mut self, tag: &str, old: &str) {
-        self.select = Some(SelectRequest { tag: tag.to_string(), terminals: None, replace: Some(old.to_string()) });
+        self.select = Some(SelectRequest { tag: tag.to_string(), place: None, terminals: None, replace: Some(old.to_string()) });
+        self.sel_part = None;
+    }
+
+    /// Opens the part selection dialog for a place in the panel layout or a cable, to replace its part `old`.
+    pub fn replace_at(&mut self, place: Place, old: &str) {
+        self.select = Some(SelectRequest { tag: place.title(), place: Some(Box::new(place)), terminals: None, replace: Some(old.to_string()) });
         self.sel_part = None;
     }
 
     /// Opens the part selection dialog for terminals of the strip `tag`.
     pub fn terminals_for(&mut self, tag: &str, terminals: TerminalScope) {
-        self.select = Some(SelectRequest { tag: tag.to_string(), terminals: Some(terminals), replace: None });
+        self.select = Some(SelectRequest { tag: tag.to_string(), place: None, terminals: Some(terminals), replace: None });
         self.sel_part = None;
     }
 
@@ -910,6 +921,15 @@ impl PartsUi {
         let tag = req.tag.clone();
         let terminals = req.terminals.clone();
         let mut replace = req.replace.clone();
+        let place = req.place.as_ref().map(|p| p.at);
+        // For a place the parts of the product group of the one it has, for a rail or a duct of its subgroup.
+        let old = req.place.as_ref().and(req.replace.as_ref()).and_then(|old| parts::find_part(prj, Some(db), old));
+        let profile = req.place.as_ref().is_some_and(|p| p.counted == Counted::Length);
+        let same_kind = |p: &Part| match (place, &old) {
+            (Some(At::Cable(_)), _) => p.group == "Cables",
+            (Some(_), Some(old)) => p.group == old.group && (!profile || p.subgroup == old.subgroup),
+            _ => true,
+        };
         // The parts assigned to the device, each once: one of them can be replaced.
         let mut assigned: Vec<&str> = Vec::new();
         for r in prj.devices.get(&tag).map(|d| d.parts.as_slice()).unwrap_or_default() {
@@ -941,28 +961,31 @@ impl PartsUi {
         let screen = ctx.content_rect();
         let max = vec2(screen.width() * 0.95, screen.height() * 0.9);
         window.open(&mut open).default_size([760.0, 480.0]).max_size(max).constrain(true).collapsible(false).show(ctx, |ui| {
-            egui::Panel::top("sel_options").show(ui, |ui| {
-                ui.horizontal_wrapped(|ui| {
-                    ui.checkbox(&mut self.sel_matching, tr("Device selection"))
-                        .on_hover_text(tr("Only parts whose function template provides the device's main function"));
-                    if terminals.is_none() && (!assigned.is_empty() || replace.is_some()) {
-                        ui.separator();
-                        let mode = |r: &Option<String>| r.as_ref().map_or_else(|| tr("Add to the device's parts").to_string(), |n| tr_fmt!("Replace {}", n));
-                        egui::ComboBox::from_id_salt("sel_replace")
-                            .selected_text(mode(&replace))
-                            .show_ui(ui, |ui| {
-                                ui.selectable_value(&mut replace, None, mode(&None));
-                                for n in &assigned {
-                                    let n = Some(n.to_string());
-                                    let text = mode(&n);
-                                    ui.selectable_value(&mut replace, n, text);
-                                }
-                            })
-                            .response
-                            .on_hover_text(tr("Whether the chosen part is added to the device or replaces one of its parts"));
-                    }
+            // They ask about a device.
+            if place.is_none() {
+                egui::Panel::top("sel_options").show(ui, |ui| {
+                    ui.horizontal_wrapped(|ui| {
+                        ui.checkbox(&mut self.sel_matching, tr("Device selection"))
+                            .on_hover_text(tr("Only parts whose function template provides the device's main function"));
+                        if terminals.is_none() && (!assigned.is_empty() || replace.is_some()) {
+                            ui.separator();
+                            let mode = |r: &Option<String>| r.as_ref().map_or_else(|| tr("Add to the device's parts").to_string(), |n| tr_fmt!("Replace {}", n));
+                            egui::ComboBox::from_id_salt("sel_replace")
+                                .selected_text(mode(&replace))
+                                .show_ui(ui, |ui| {
+                                    ui.selectable_value(&mut replace, None, mode(&None));
+                                    for n in &assigned {
+                                        let n = Some(n.to_string());
+                                        let text = mode(&n);
+                                        ui.selectable_value(&mut replace, n, text);
+                                    }
+                                })
+                                .response
+                                .on_hover_text(tr("Whether the chosen part is added to the device or replaces one of its parts"));
+                        }
+                    });
                 });
-            });
+            }
             egui::Panel::bottom("sel_buttons").show(ui, |ui| {
                 ui.horizontal(|ui| {
                     let button = |ui: &mut egui::Ui| match (&terminals, &replace) {
@@ -984,7 +1007,8 @@ impl PartsUi {
                 let shown: Vec<&Part> = all
                     .iter()
                     .copied()
-                    .filter(|p| !self.sel_matching || placed.is_empty() || parts::fits_device(p, &placed, main))
+                    .filter(|p| same_kind(p))
+                    .filter(|p| !self.sel_matching || place.is_some() || placed.is_empty() || parts::fits_device(p, &placed, main))
                     .collect();
                 let h = ui.available_height();
                 ui.horizontal_top(|ui| {
@@ -1029,7 +1053,7 @@ impl PartsUi {
         }
         // A double click takes the part marked before it with its accessories, another part alone.
         let accessories = if chosen == self.sel_accessories.0 && replace.is_none() && terminals.is_none() { std::mem::take(&mut self.sel_accessories.1).into_iter().collect() } else { Vec::new() };
-        chosen.map(|number| Choice { tag, terminals, number, replace, accessories })
+        chosen.map(|number| Choice { tag, place, terminals, number, replace, accessories })
     }
 }
 

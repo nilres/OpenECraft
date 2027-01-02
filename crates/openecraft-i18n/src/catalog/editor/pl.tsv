@@ -3019,6 +3019,7 @@ Settings scheme (JSON)	Schemat ustawień (JSON)
 Settings taken over: {}	Przejęto ustawienia: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Ustawienia, a potem sekcja wierszy dla każdego kroku programu. Nazwy w nawiasach klamrowych są zastępowane; wielkimi literami zapisywany jest wtedy także tekst.
 Settings…	Ustawienia…
+Several are called {}: give each a name of its own first	Kilka nosi nazwę {}: najpierw nadaj każdemu własną nazwę
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Pod wskaźnikiem znajduje się kilka okien: kliknij to, do którego mają trafić obiekty, i przeciągnij je ponownie.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Pod wskaźnikiem znajduje się kilka okien: kliknij to, do którego ma trafić strona, i przeciągnij stronę ponownie.
 Shade every second row	Cieniuj co drugi wiersz
@@ -3357,6 +3358,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	Asystent korzysta z połączonej przez Ciebie usługi AI z Twoim własnym kluczem. Klucze są przechowywane w magazynie poświadczeń systemu (Windows, macOS) lub tylko na czas tej sesji; nigdy w ustawieniach ani w projekcie.
 The assistant wants to change the project: {}	Asystent chce zmienić projekt: {}
 The band of 500 mm around the task area, as far as it lies in the room	Pas 500 mm wokół obszaru zadania wzrokowego, o ile leży w pomieszczeniu
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	Korpus {} wynika z systemu i rozmiaru: wybierz artykuł producenta lub zmień je w zabudowie szafy
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	Przeglądarka nie może już zapisać projektu i nie ponawia prób: zmiany są tylko w pamięci tej strony. Pozostaw ją otwartą i użyj polecenia Zapisz, które pobiera projekt jako plik.
 The browser keeps no settings file: the environment keeps the program default.	Przeglądarka nie ma pliku ustawień: środowisko zachowuje ustawienie domyślne programu.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Przeglądarka nie przechowuje pliku ustawień: nazwa i ostatnie projekty zachowują wartość domyślną programu; liczba kroków cofania pochodzi z projektu lub z wartości domyślnej programu.
@@ -3673,6 +3675,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Ta strona
 This page contains schematic content which is not evaluated on non-schematic pages.	Ta strona zawiera elementy schematu, które nie są analizowane na stronach innych niż schemat.
 This page in the simulated state (SVG)	Ta strona w stanie symulowanym (SVG)
+This place is no longer in the project	Tego miejsca nie ma już w projekcie
 This plugin is not started before you allow it. What it says about itself is not proven.	Ta wtyczka nie zostanie uruchomiona, dopóki na to nie zezwolisz. To, co podaje o sobie, nie jest potwierdzone.
 This project folder looks like a copy of {}. Give it a new project ID?	Ten folder projektu wygląda na kopię {}. Nadać mu nowy identyfikator projektu?
 This project has changed since the check	Ten projekt zmienił się od czasu kontroli

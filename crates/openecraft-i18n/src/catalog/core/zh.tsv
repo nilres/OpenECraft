@@ -611,6 +611,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN 符号库 (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP 物料主数据和物料清单 (CSV)
 ETIM class	ETIM 类别
+Each one in the project counts once	项目中每个计数一次
 Earth electrode	接地极
 Earth rod	垂直接地极
 East-west on a flat roof	平屋顶上东西向
@@ -764,6 +765,9 @@ Fluid power and process	流体动力和过程工程
 Fluid power settings	流体技术设置
 Flush-mounted in the floor	地面暗装
 Flush-mounted in the wall	墙内暗装
+Follows from the length of the cable	由电缆长度得出
+Follows from the length of the rail, duct or busbar in the panel layout	由安装板布局中导轨、线槽或母线的长度得出
+Follows from the system, the size and the build of the enclosure	由箱体的系统、尺寸和结构得出
 Foot switch NC	脚踏开关，常闭
 Foot switch NO	脚踏开关，常开
 Foot switch NO (NFPA)	脚踏开关，常开 (NFPA)

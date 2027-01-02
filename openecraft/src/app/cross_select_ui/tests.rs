@@ -238,6 +238,26 @@ fn a_bom_line_selects_its_device_in_the_page_and_the_layout() {
 }
 
 #[test]
+fn the_places_of_the_bill_are_shown_in_the_layout_and_on_the_page() {
+    use openecraft_analysis::bill::places::At;
+    use openecraft_panes::app::bill_ui::BillOut;
+    let (mut app, ctx) = app();
+    let prj = &app.session.prj;
+    let (e, cable) = (&prj.layout.enclosures[0], &prj.cables[0]);
+    let (enclosure, rail) = (e.id, e.items.iter().find(|i| i.part == panel::RAIL_PART).unwrap().id);
+    let (cable, tag) = (cable.id, cable.tag.clone());
+    let show = |app: &mut App, at| app.bill_asked(&ctx, BillOut { show_place: Some(at), ..Default::default() });
+    show(&mut app, At::Item(enclosure, rail));
+    assert_eq!(app.panel_ui.pick().items, vec![(0, rail)]);
+    assert!(app.pane_shown(Pane::LayoutView));
+    show(&mut app, At::Cable(cable));
+    let found = cross_select::in_schematic(&app.session.prj, &app.session.analysis, &LayoutPick { cables: vec![tag], ..Default::default() }, app.session.page);
+    assert!(found.iter().any(|f| f.0 == app.session.page && app.editor.selection.contains(&f.1)));
+    show(&mut app, At::Enclosure(enclosure));
+    assert_eq!(app.panel_ui.enclosure, 0);
+}
+
+#[test]
 fn a_plc_point_selects_its_card_in_the_page_and_the_layout() {
     let (mut app, _ctx) = app();
     let points = openecraft_core::plc::points(&app.session.prj, &app.session.analysis.netlist);

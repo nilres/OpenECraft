@@ -377,10 +377,15 @@ nicht gruppiert oder nach Hersteller, Produktgruppe, Struktur oder Ort der Betri
 Klick auf einen Spaltentitel sortiert sie. Ein Klick auf eine Artikelnummer zeigt ihre
 Betriebsmittel unter der Liste: Dort wird die Menge geändert, der Artikel ersetzt, und ein
 Klick auf das Kennzeichen geht zum Betriebsmittel auf seiner Seite oder im Schaltschrankaufbau.
-Kabel, Gehäuse, Verdrahtungs- und Beschriftungsmaterial sind dort ohne eigene änderbare Menge
-genannt; ein Kabel nach Metern ohne Länge zählt als `?`. Artikelnummern, die sich nur in
-Groß- und Kleinschreibung oder Leerzeichen unterscheiden, nennen einander. Befehl:
-`list_bill_of_materials`.
+Die Gehäuse, Montageebenen, Zubehörteile, Schienen, Kanäle und Sammelschienen des
+Schaltschrankaufbaus und die Kabel, die den Artikel brauchen, haben dort auch Zeilen: Ein Klick
+geht zu der Stelle, und der Artikel wird dort ersetzt. Ihre Menge folgt aus dem Projekt und wird
+nicht geändert; zeigt man auf sie, steht da, woraus. Artikel, die aus System und Größe eines
+Gehäuses folgen, etwa Seitenwände, werden am Gehäuse geändert. Kabelbäume, Verdrahtungs- und
+Beschriftungsmaterial sind nur genannt; ein Kabel nach Metern ohne Länge zählt als `?`.
+Artikelnummern, die sich nur in Groß- und Kleinschreibung oder Leerzeichen unterscheiden, nennen
+einander. Befehle: `list_bill_of_materials` und für die Stellen `set_panel_item`,
+`set_enclosure`, `set_mounting_plane` und `apply_cable_part`.
 
 *Gruppieren nach* in diesem Bereich macht aus der Liste einen Baum: Wählen Sie Hersteller,
 Produktgruppe, Struktur oder Ort, mit *Dann nach…* weitere Ebenen (Ort, dann Hersteller) oder mit
@@ -414,7 +419,9 @@ zählt das Programm, etwa Kabel, Gehäuse und Verdrahtung. Exporte: `bill_quanti
 *Artikel ohne Betriebsmittel* in diesem Bereich zeigt statt der Stückliste die Artikel des
 Projekts, die kein Betriebsmittel, kein Kabel, kein Kabelbaum, kein geplantes Betriebsmittel und
 nichts im Schaltschrankaufbau verwendet. An seiner Nummer auf eine Schaltplanseite gezogen wird
-ein Artikel dort zum Betriebsmittel. Befehle: `list_parts_without_device`, `place_part`.
+ein Artikel dort zum Betriebsmittel. Das Menü eines Artikels (Rechtsklick) zeigt ihn in der
+Artikelverwaltung oder entfernt ihn aus dem Projekt. Befehle: `list_parts_without_device`,
+`place_part`, `delete_project_part`.
 
 **Überwachte Artikel** (Register *Betriebsmittel*, ein Bereich): die Artikel, die das Projekt verwenden soll, eingetragen
 bevor oder während der Schaltplan entsteht, jeder mit erlaubter Anzahl, Anlagenteil und Beschreibung. Ein Artikel kann

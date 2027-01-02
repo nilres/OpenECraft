@@ -647,6 +647,7 @@ EPLAN symbol library (.esl, .epj)	Biblioteca de símbolos EPLAN (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	Cadastro de itens e lista de materiais do ERP (CSV)
 ETIM class	Classe ETIM
+Each one in the project counts once	Cada um no projeto conta uma vez
 Earth electrode	Eletrodo de aterramento
 Earth rod	Haste de aterramento
 East-west on a flat roof	Leste-oeste em telhado plano
@@ -803,6 +804,9 @@ Fluid power and process	Tecnologia de fluidos e de processos
 Fluid power settings	Configurações de tecnologia de fluidos
 Flush-mounted in the floor	Embutido no piso
 Flush-mounted in the wall	Embutido na parede
+Follows from the length of the cable	Resulta do comprimento do cabo
+Follows from the length of the rail, duct or busbar in the panel layout	Resulta do comprimento do trilho, da canaleta ou do barramento no layout do painel
+Follows from the system, the size and the build of the enclosure	Resulta do sistema, do tamanho e da construção do gabinete
 Foot switch NC	Pedal NF
 Foot switch NO	Pedal NA
 Foot switch NO (NFPA)	Pedal NA (NFPA)

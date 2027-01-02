@@ -647,6 +647,7 @@ EPLAN symbol library (.esl, .epj)	Knihovna symbolů EPLAN (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	Kmenová data položek ERP a kusovník (CSV)
 ETIM class	Třída ETIM
+Each one in the project counts once	Každý v projektu se počítá jednou
 Earth electrode	Zemnič
 Earth rod	Tyčový zemnič
 East-west on a flat roof	Východ-západ na ploché střeše
@@ -803,6 +804,9 @@ Fluid power and process	Tekutinová a procesní technika
 Fluid power settings	Nastavení tekutinových mechanismů
 Flush-mounted in the floor	Pod omítkou v podlaze
 Flush-mounted in the wall	Pod omítkou ve stěně
+Follows from the length of the cable	Vyplývá z délky kabelu
+Follows from the length of the rail, duct or busbar in the panel layout	Vyplývá z délky lišty, kanálu nebo přípojnice v rozvržení rozváděče
+Follows from the system, the size and the build of the enclosure	Vyplývá ze systému, velikosti a provedení skříně
 Foot switch NC	Nožní spínač, rozpínací
 Foot switch NO	Nožní spínač, spínací
 Foot switch NO (NFPA)	Nožní spínač, spínací (NFPA)

@@ -33,6 +33,31 @@ fn material_ownership_and_exclusion_are_editable_without_changing_mounts() {
     assert_eq!(e["owner_device"],"");assert_eq!(e["bom_excluded"],false);
 }
 
+/// As the panel layout does it: the size comes from the part, the centre line stays and the devices sit on the new rail.
+#[test]
+fn another_part_of_a_rail_brings_its_cross_section() {
+    let mut s = demo();
+    let e = &s.project().unwrap().layout.enclosures[0];
+    let name = e.name.clone();
+    let rail = e.items.iter().find(|i| i.part == panel::RAIL_PART).unwrap().clone();
+    let on_rail = e.items.iter().find(|i| i.seated_on(&rail)).unwrap().id;
+    let part = "GEN.RAIL-TS35X15-1M";
+    let mut direct = s.project().unwrap().clone();
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": rail.id, "part": part })).unwrap();
+    assert_eq!(it["part"], part);
+    let found = openecraft_core::parts::find_part(&direct, None, part).unwrap().into_owned();
+    direct.parts.push(found);
+    assert!(panel::change_profile(&mut direct, 0, rail.id, part));
+    let (now, direct) = (&s.project().unwrap().layout.enclosures[0], &direct.layout.enclosures[0]);
+    let (a, b) = (now.item(rail.id).unwrap(), direct.item(rail.id).unwrap());
+    assert_eq!((a.x, a.y, a.w, a.h, a.d), (b.x, b.y, b.w, b.h, b.d));
+    assert_eq!((a.center(), a.d), (rail.center(), 15.0));
+    assert_eq!(now.item(on_rail).unwrap().z, direct.item(on_rail).unwrap().z);
+    // A size given in the same call counts.
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": rail.id, "part": panel::RAIL_PART, "depth": 9.0 })).unwrap();
+    assert_eq!(it["d"], 9.0);
+}
+
 #[test]
 fn physical_article_changes_update_primary_assignments_and_keep_literal_spares() {
     let mut s=demo();let prj=s.project_mut().unwrap();

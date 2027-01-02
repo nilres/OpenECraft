@@ -645,6 +645,7 @@ EPLAN symbol library (.esl, .epj)	Библиотека символов EPLAN (.
 ERP	ERP
 ERP item master and bill of materials (CSV)	Основные данные позиций ERP и спецификация (CSV)
 ETIM class	Класс ETIM
+Each one in the project counts once	Каждый в проекте считается один раз
 Earth electrode	Заземлитель
 Earth rod	Вертикальный заземлитель
 East-west on a flat roof	Восток-запад на плоской крыше
@@ -801,6 +802,9 @@ Fluid power and process	Гидропневматика и технологиче
 Fluid power settings	Настройки гидропневматики
 Flush-mounted in the floor	Скрытая в полу
 Flush-mounted in the wall	Скрытая в стене
+Follows from the length of the cable	Следует из длины кабеля
+Follows from the length of the rail, duct or busbar in the panel layout	Следует из длины рейки, канала или шины в компоновке шкафа
+Follows from the system, the size and the build of the enclosure	Следует из системы, размера и исполнения корпуса
 Foot switch NC	Ножной выключатель, размыкающий контакт
 Foot switch NO	Ножной выключатель, замыкающий контакт
 Foot switch NO (NFPA)	Ножной выключатель, замыкающий контакт (NFPA)
