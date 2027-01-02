@@ -1081,7 +1081,7 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
         Some(name) => {
             let mut like = Page::default();
             like.designation.extend(codes.iter().filter(|(_, c)| !c.is_empty()).map(|(k, c)| (k.key.to_string(), c.clone())));
-            Some(structure::page_name::check(prj, None, name, &structure::page_designation(&like))?)
+            Some(structure::page_name::check(prj, None, name, &prj.page_designation(&like))?)
         }
         None => None,
     };
@@ -1111,7 +1111,7 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
     if let Some(d) = a.str("description") {
         pg.description = d.into();
     }
-    Ok(page_json(pg))
+    Ok(page_json(prj, &prj.pages[i]))
 }
 
 /// The level of an installation plan page: `building` and `level`; the only building

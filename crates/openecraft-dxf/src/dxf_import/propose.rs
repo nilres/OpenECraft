@@ -15,7 +15,7 @@ pub fn propose(prj: &Project, text: &str, description: &str, after: usize, opts:
     let mut then = prj.clone();
     let r = import_page(&mut then, text, description, after, opts)?;
     let page = &then.pages[r.page];
-    let mut rows = vec![Row { changes: change("description", "", description).into_iter().collect(), ..row(Kind::Document, &crate::structure::page_full_name(page), Action::Add) }];
+    let mut rows = vec![Row { changes: change("description", "", description).into_iter().collect(), ..row(Kind::Document, &then.page_full_name(page), Action::Add) }];
 
     let used: BTreeSet<&str> = page.symbols.iter().map(|s| s.sym.as_str()).collect();
     for s in then.symbols.iter().filter(|s| used.contains(s.key.as_str())) {

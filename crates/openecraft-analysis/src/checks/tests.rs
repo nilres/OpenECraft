@@ -612,6 +612,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "symbol_inputs" => openecraft_core::symbol_inputs::problems(prj),
         "route_rules" => openecraft_core::routing3d::manual::rule_problems(prj, an),
         "door_crossings" => openecraft_core::panel::crossings::problems(prj),
+        "drilling_data" => openecraft_core::panel::drilling_problems(prj),
         "readability" => check_readability(prj, &an.index, &an.netlist, &an.open),
         "mounting_pages" => check_layout(prj),
         "duct_fill" => check_duct_fill(prj, &an.duct_fill),
@@ -653,6 +654,8 @@ fn odd_demo() -> Project {
     odd.monitored_parts.push(openecraft_core::model::monitored::MonitoredPart { part: "NOT.USED".into(), allowed: 1, ..Default::default() });
     let applies_to = openecraft_core::routing3d::RuleTarget::Route("-K99:1|-K99:2".into());
     odd.layout.route_rules.push(openecraft_core::routing3d::RouteRule { id: 999_001, applies_to, ..Default::default() });
+    // Screwed onto the plate, without a part that says where.
+    odd.layout.enclosures[0].items.push(openecraft_core::panel::PanelItem { id: 999_003, tag: "-ZZ1".into(), x: 10.0, y: 10.0, w: 40.0, h: 40.0, ..Default::default() });
     odd.layout.enclosures[0].door_crossings.push(openecraft_core::routing3d::DoorCrossing { id: 999_002, name: "C1".into(), leaf: 9, ..Default::default() });
     let to = an.ends.wires_at(&at)[0].0.clone();
     openecraft_core::production::set_termination(&mut odd, &at, &to, Some(openecraft_core::production::Termination::TwinFerrule));
