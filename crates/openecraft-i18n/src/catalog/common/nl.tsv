@@ -143,7 +143,6 @@ Commercial data	Commerciële gegevens
 Compacting the database…	Database wordt gecomprimeerd…
 Company	Bedrijf
 Comparison schemes	Vergelijkingsschema's
-Component	Onderdeel
 Components (assembly)	Componenten (samenstel)
 Condition	Voorwaarde
 Conductor	Geleider
@@ -463,6 +462,7 @@ Lifecycle	Levenscyclus
 Light	Licht
 Light distribution	Lichtverdeling
 Lighting	Verlichting
+Limit	Grenswaarde
 Limit (%)	Grenswaarde (%)
 Limit of the glare rating	Limiet van de verblindingswaarde
 Limits	Grenswaarden
@@ -638,6 +638,7 @@ Not a symbol id: {}	Geen symbool-ID: {}
 Not a title block file: {}	Geen titelblokbestand: {}
 Not a valid part: {}	Geen geldig artikel: {}
 Not a valid rule set file: {}	Geen geldig regelsetbestand: {}
+Not a voltage in V: {}	Geen spanning in V: {}
 Not applicable	Niet van toepassing
 Not imported	Niet geïmporteerd
 Not in the schematic	Niet in het schema
@@ -1037,6 +1038,7 @@ Tags to be numbered later (-K1?)	Later te nummeren aanduidingen (-K1?)
 Target	Doel
 Task area	Taakgebied
 Technical data	Technische gegevens
+Temperature	Temperatuur
 Temperature-rise verification (IEC 61439-1)	Verificatie van de temperatuurstijging (IEC 61439-1)
 Terminal	Klem
 Terminal diagram	Klemmenplan

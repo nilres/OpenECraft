@@ -22,7 +22,7 @@ fn sample(k: &SchemeKind) -> Value {
             });
             group.as_object_mut().unwrap().extend(filter.as_object().unwrap().clone());
             wires["groups"] = json!([group]);
-            let devices = json!({ "by_format": true, "format": "letter & page & n", "letters": { "Q": "letter & n" }, "start": 3, "step": 2, "reuse": "fill_gaps", "insertion": "later", "paste": "keep", "paste_prefix": true, "not_numbered": ["terminals", "plc"], "keep_prefix": true, "keep_letters": true, "signs": { "W": "" } });
+            let devices = json!({ "by_format": true, "format": "letter & page & n", "letters": { "Q": "letter & n" }, "start": 3, "step": 2, "reuse": "fill_gaps", "insertion": "later", "paste": "keep", "paste_ask": true, "paste_prefix": true, "not_numbered": ["terminals", "plc"], "keep_prefix": true, "keep_letters": true, "signs": { "W": "" } });
             json!({ "name": "Plant", "description": "Power", "wires": wires, "devices": devices, "filter": filter })
         }
         other => panic!("no sample of {other}"),

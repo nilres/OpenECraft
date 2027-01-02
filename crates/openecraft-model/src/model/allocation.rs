@@ -443,6 +443,9 @@ pub struct DeviceTags {
     /// The tags of pasted devices when neither the user nor the command says it.
     #[serde(skip_serializing_if = "PasteTags::is_default")]
     pub paste: PasteTags,
+    /// The editor asks at each paste which of them it is to be; `paste` is what it offers first. Commands never ask.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub paste_ask: bool,
     /// A copy with a tag of its own counts the number before the letters when its tag has one (`-2K5` → `-3K5`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub paste_prefix: bool,
@@ -476,6 +479,7 @@ struct StoredTags {
     reuse: Reuse,
     insertion: Insertion,
     paste: PasteTags,
+    paste_ask: bool,
     paste_prefix: bool,
     not_numbered: BTreeSet<DeviceGroup>,
     keep_prefix: bool,
@@ -486,14 +490,14 @@ struct StoredTags {
 impl Default for StoredTags {
     fn default() -> StoredTags {
         let d = DeviceTags::default();
-        StoredTags { by_format: d.by_format, format: d.format, letters: d.letters, start: d.start, step: d.step, reuse: d.reuse, insertion: d.insertion, paste: d.paste, paste_prefix: d.paste_prefix, not_numbered: d.not_numbered, keep_prefix: d.keep_prefix, keep_letters: d.keep_letters, signs: d.signs }
+        StoredTags { by_format: d.by_format, format: d.format, letters: d.letters, start: d.start, step: d.step, reuse: d.reuse, insertion: d.insertion, paste: d.paste, paste_ask: d.paste_ask, paste_prefix: d.paste_prefix, not_numbered: d.not_numbered, keep_prefix: d.keep_prefix, keep_letters: d.keep_letters, signs: d.signs }
     }
 }
 
 impl From<StoredTags> for DeviceTags {
     fn from(s: StoredTags) -> DeviceTags {
         let up = |f: String| upgrade(&f).unwrap_or(f);
-        DeviceTags { by_format: s.by_format, format: up(s.format), letters: s.letters.into_iter().map(|(l, f)| (l, up(f))).collect(), start: s.start, step: s.step, reuse: s.reuse, insertion: s.insertion, paste: s.paste, paste_prefix: s.paste_prefix, not_numbered: s.not_numbered, keep_prefix: s.keep_prefix, keep_letters: s.keep_letters, signs: s.signs }
+        DeviceTags { by_format: s.by_format, format: up(s.format), letters: s.letters.into_iter().map(|(l, f)| (l, up(f))).collect(), start: s.start, step: s.step, reuse: s.reuse, insertion: s.insertion, paste: s.paste, paste_ask: s.paste_ask, paste_prefix: s.paste_prefix, not_numbered: s.not_numbered, keep_prefix: s.keep_prefix, keep_letters: s.keep_letters, signs: s.signs }
     }
 }
 
@@ -505,7 +509,7 @@ pub const BY_PLACE: &str = "letter & page & \".\" & column & row";
 
 impl Default for DeviceTags {
     fn default() -> DeviceTags {
-        DeviceTags { by_format: false, format: BY_PLACE.into(), letters: BTreeMap::new(), start: 1, step: 1, reuse: Reuse::Never, insertion: Insertion::Number, paste: PasteTags::New, paste_prefix: false, not_numbered: BTreeSet::new(), keep_prefix: false, keep_letters: false, signs: BTreeMap::new() }
+        DeviceTags { by_format: false, format: BY_PLACE.into(), letters: BTreeMap::new(), start: 1, step: 1, reuse: Reuse::Never, insertion: Insertion::Number, paste: PasteTags::New, paste_ask: false, paste_prefix: false, not_numbered: BTreeSet::new(), keep_prefix: false, keep_letters: false, signs: BTreeMap::new() }
     }
 }
 

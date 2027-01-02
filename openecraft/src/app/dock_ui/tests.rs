@@ -1095,3 +1095,97 @@ fn another_sign_of_a_device_group_draws_the_page_again() {
     app.session.undo();
     assert!(recorded(&mut app), "undone");
 }
+
+/// F25.8: with the question on, Ctrl+V and Paste change nothing until it is answered; the answer pastes where the paste
+/// was asked for, and "always" writes it into the project as a step of its own.
+#[test]
+fn a_paste_asks_for_the_tags_when_the_project_says_so() {
+    use openecraft_core::{ops, ops::PasteTags};
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    let (page, id) = app.session.prj.pages.iter().enumerate().find_map(|(i, p)| Some((i, p.symbols.iter().find(|s| s.tag == "-Q1")?.id))).unwrap();
+    app.session.page = page;
+    app.active_doc = Pane::Page;
+    app.editor.keys_active = true;
+    app.session.prj.test_edit().device_tags.paste_ask = true;
+    app.session.commit(true);
+    let text = ops::copy_with_data(&app.session.prj, page, &std::collections::BTreeSet::from([id])).to_text();
+    let tag = |app: &App| {
+        let new = *app.editor.selection.first().expect("pasted");
+        app.session.prj.pages[page].symbols.iter().find(|s| s.id == new).unwrap().tag.clone()
+    };
+    let (before, rev) = (app.session.prj.clone(), app.session.history.rev);
+    frame(&mut app, &ctx, vec![egui::Event::Paste(text)]);
+    assert!(!app.session.commit(true) && app.session.prj == before, "nothing pasted yet");
+    let mut question = app.numbering_ui.paste.take().expect("asked");
+    assert_eq!((question.tags, question.always, question.page), (PasteTags::New, false, before.pages[page].id));
+    question.tags = PasteTags::Keep;
+    // Another page was opened meanwhile: the paste goes where it was asked for.
+    app.session.page = 0;
+    app.answer_paste(&ctx, &question);
+    assert_eq!((app.session.page, app.session.history.rev, tag(&app).as_str()), (page, rev + 1, "-Q1"), "one undo step");
+    app.session.undo();
+    assert!(app.session.prj == before && before.device_tags.paste_ask, "it asks again");
+    // Paste asks too; answered for good, the next one does not.
+    app.exec(&ctx, Cmd::Paste);
+    let question = numbering_ui::PasteQuestion { tags: PasteTags::Later, always: true, ..app.numbering_ui.paste.take().expect("asked") };
+    app.numbering_ui.paste = Some(question.clone());
+    let window = |app: &mut App, events: Vec<egui::Event>| ctx.run_ui(egui::RawInput { events, ..Default::default() }, |ui| app.numbering_windows(ui.ctx())).drop_without_applying_deltas();
+    window(&mut app, vec![]);
+    assert!(app.numbering_ui.paste.is_some(), "open until it is answered");
+    // Enter pastes: a step for the setting, one for the paste.
+    let rev = app.session.history.rev;
+    window(&mut app, vec![egui::Event::Key { key: egui::Key::Enter, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE }]);
+    assert!(app.numbering_ui.paste.is_none());
+    assert!(tag(&app).ends_with('?'));
+    assert_eq!((app.session.prj.device_tags.paste, app.session.prj.device_tags.paste_ask, app.session.history.rev), (PasteTags::Later, false, rev + 2));
+    app.exec(&ctx, Cmd::Paste);
+    assert!(app.numbering_ui.paste.is_none() && tag(&app).ends_with('?'));
+    // The commands that name the tags never ask, nor does a clip without devices.
+    app.session.prj.test_edit().device_tags.paste_ask = true;
+    app.exec(&ctx, Cmd::PasteKeepTags);
+    assert!(app.numbering_ui.paste.is_none() && tag(&app) == "-Q1");
+    assert!(!ops::asks_for_tags(&app.session.prj, &ops::Clip::default()));
+    // A page deleted meanwhile: nothing is pasted.
+    let rev = app.session.history.rev;
+    app.answer_paste(&ctx, &numbering_ui::PasteQuestion { page: u64::MAX, ..question });
+    assert_eq!(app.session.history.rev, rev);
+}
+
+/// F25.8: the question belongs to its project: another one has pages of the same ids.
+#[test]
+fn the_question_at_a_paste_goes_with_its_project() {
+    use super::super::numbering_ui::{Asked, PasteQuestion};
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    let asked = |app: &App| PasteQuestion::new(&app.session.prj, 0, Asked::Copies { items: Default::default(), count: 1, by: (10., 0.) });
+    let question = asked(&app);
+    app.ask_paste(question.clone());
+    assert_eq!(app.numbering_ui.paste.as_ref().unwrap().project, Some(app.current));
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    assert!(app.numbering_ui.paste.is_none(), "its project is gone");
+    // That of a project closed meanwhile is not put to the one in front.
+    app.numbering_ui.paste = Some(PasteQuestion { project: Some(app.current + 1), ..question });
+    ctx.run_ui(egui::RawInput::default(), |ui| app.numbering_windows(ui.ctx())).drop_without_applying_deltas();
+    assert!(app.numbering_ui.paste.is_none());
+}
+
+/// F25.8: the copies of the window and of the mouse wait for the answer too.
+#[test]
+fn a_multiple_copy_asks_for_the_tags_when_the_project_says_so() {
+    use super::super::numbering_ui::{Asked, PasteQuestion};
+    use openecraft_core::ops::PasteTags;
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    let (page, id) = app.session.prj.pages.iter().enumerate().find_map(|(i, p)| Some((i, p.symbols.iter().find(|s| s.tag == "-Q1")?.id))).unwrap();
+    app.session.page = page;
+    app.active_doc = Pane::Page;
+    app.session.prj.test_edit().device_tags.paste_ask = true;
+    app.session.commit(true);
+    let (before, rev) = (app.session.prj.clone(), app.session.history.rev);
+    app.multiple_copy(&ctx, [id].into(), 2, (0., 300.));
+    assert!(app.session.prj == before, "nothing copied before the answer");
+    let question = app.numbering_ui.paste.take().expect("asked");
+    assert!(matches!(question.what, Asked::Copies { count: 2, .. }));
+    app.answer_paste(&ctx, &PasteQuestion { tags: PasteTags::Keep, ..question });
+    assert_eq!((app.editor.selection.len(), app.session.history.rev), (2, rev + 1), "one undo step");
+    let copies = app.session.prj.pages[page].symbols.iter().filter(|s| app.editor.selection.contains(&s.id));
+    assert!(copies.map(|s| s.tag.as_str()).eq(["-Q1", "-Q1"]));
+}

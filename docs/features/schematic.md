@@ -558,6 +558,10 @@ click ends it. What was copied with *Copy* stays on the clipboard.
 it. Commands: `device_tags` with `paste`; `copy_items` without `tags` follows it. Macros do
 not: their devices always get new tags.
 
+With *Ask at each paste, with this choice first* there, *Paste* and `Ctrl+V` ask which tags the devices get before
+anything is pasted. *Always paste this way in this project* takes the answer as the project's choice and ends the
+question. *Multiple copy…* asks in the same way, macros do not. Command: `device_tags` with `paste_ask`; commands never ask.
+
 The same dialog switches the automatic numbering off for groups of devices: general devices, fluid devices, device
 boxes, terminal strips, plugs and PLC cards. A device of such a group keeps its tag when it is pasted and gets one to
 be numbered later (`-K1?`) when it is placed. *Paste with new tags* and the tags chosen in a command go before it.
