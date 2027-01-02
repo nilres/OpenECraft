@@ -422,6 +422,8 @@ Bus system	Sběrnicový systém
 Bus systems	Sběrnicové systémy
 Bus topology	Topologie sběrnice
 Busbar systems in the duct and rail totals	Přípojnicové systémy v součtech kanálů a lišt
+By description	Podle popisu
+By identifier	Podle identifikátoru
 By macro	Podle makra
 By page	Podle stránky
 By placement: the end placed first	Podle umístění: konec umístěný jako první
@@ -2257,6 +2259,7 @@ Origin of the plant	Počátek zařízení
 Origin x	Původ x
 Origin y	Původ y
 Origin z	Původ z
+Original designation	Původní označení
 Other service (OpenAI compatible)	Jiná služba (kompatibilní s OpenAI)
 Other values ({})	Další hodnoty ({})
 Otherwise from the plant layout, or next to the other line-ups	Jinak z dispozice zařízení nebo vedle ostatních řad skříní
@@ -3146,6 +3149,7 @@ Sort by designation	Seřadit podle označení
 Sort by number	Seřadit podle čísla
 Sort order	Řazení
 Sort pages by designation	Seřadit stránky podle označení
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Jednou seřadí identifikátory každé úrovně; potom je lze znovu přesouvat ručně
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Seřadí stránky v rámci jejich oddílů podle označení: úrovně stromu stránek a pořadí druhů dokumentů (správa struktury)
 Source and target	Zdroj a cíl
 Source and target of connections	Zdroj a cíl spojení
@@ -3844,6 +3848,7 @@ What it may do	Co smí dělat
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	K čemu slouží jeho přístroje (IEC 81346-2): dává jim písmena schématu projektu a umožňuje kontrole porovnat jejich označení
 What should be checked or changed?	Co se má zkontrolovat nebo změnit?
 What the copy holds	Co kopie obsahuje
+What the identifier was called before it was renamed for the first time	Jak se identifikátor jmenoval, než byl poprvé přejmenován
 What the program told since it was started: messages, warnings and errors with their time	Co program ohlásil od spuštění: zprávy, varování a chyby s časem
 What waited for the files of the project was not done: another project or branch is shown there now	To, co čekalo na soubory projektu, nebylo provedeno: nyní je tam zobrazen jiný projekt nebo jiná větev
 What waited for the files of the project was not done: the window closes	To, co čekalo na soubory projektu, nebylo provedeno: okno se zavírá

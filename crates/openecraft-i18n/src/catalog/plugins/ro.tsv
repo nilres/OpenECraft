@@ -1059,6 +1059,7 @@ Only shows what would change	Afișează numai ce s-ar modifica
 Only the area around the items, in the middle	Doar zona din jurul elementelor, la mijloc
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Numai dispozitivele acestei structuri și ale celor aflate dedesubt, de ex. =A1, +L1 sau =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Numai dispozitivele lipite pentru numerotare ulterioară (-K1?); toate celelalte își păstrează identificatorii
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Numai identificatorii unui aspect au un câmp suplimentar, nu și codurile unui aspect de pagină
 Only the items of this kind, e.g. part, symbol or title_block	Doar elementele de acest tip, de ex. part, symbol sau title_block
 Only the items whose number starts with these segments, e.g. 1.10	Doar elementele al căror număr începe cu aceste segmente, de ex. 1.10
 Only the objects of this work area	Numai obiectele acestei zone de lucru
@@ -1493,6 +1494,7 @@ Smallest inner radius as a multiple of the thickness	Cea mai mică rază interio
 Smallest room kept, m² (default 1; kept with the floor plan)	Cea mai mică încăpere păstrată, m² (implicit 1; salvată cu planul)
 Smallest web at cutouts	Cea mai mică punte de material la decupaje
 Smallest web between holes	Cea mai mică punte de material între găuri
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Sortează identificatorii unui aspect, nivel cu nivel, sau codurile unui aspect de pagină; apoi pot fi mutate din nou manual și nimic nu este renumerotat
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sortează paginile după denumirea lor în cadrul secțiunilor: după nivelurile arborelui paginilor (fără ele, după toate aspectele), după codurile unui aspect de pagină în ordinea definirii lor, apoi după numărul paginii
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Sursa unei conexiuni: placement (capătul plasat primul) sau tag_order (capătul al cărui marcaj de echipament vine primul)
 Spare terminals at the end of the strip	Borne de rezervă la capătul șirului
@@ -1523,6 +1525,7 @@ Structure of the target page: different (default), always or never	Structura pag
 Subprojects, model options and the project data check	Subproiecte, opțiuni de model și verificarea datelor proiectului
 Suggest parts	Sugerează articole
 Suggests parts for the devices that have none	Sugerează articole pentru dispozitivele care nu au niciunul
+Supplementary field: a second text beside the description; not for a code of a page aspect	Câmp suplimentar: un al doilea text lângă descriere; nu pentru un cod al unui aspect de pagină
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Alimentarea (tensiune, sistem de legare la pământ, curenți de scurtcircuit) și condițiile de pozare ale conductoarelor; modifică valorile indicate
 Switch checks off, change message levels, accept messages as checked	Dezactivați verificări, modificați nivelurile mesajelor, acceptați mesaje ca verificate
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Activează sau dezactivează o verificare, setează nivelul mesajelor ei sau categoria ei în schema de verificare pe care o folosește proiectul (nume așa cum sunt afișate de list_checks)
@@ -1905,6 +1908,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (un suport de tijă pe acoperiș) sau concrete_base (pe acoperișuri plate)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical sau aligned (drept între puncte, implicit)
 hose, tube or pipe	hose, tube sau pipe
+identifier (default) or description (those without one last)	identifier (identificator, implicit) sau description (descriere; cei fără descriere la sfârșit)
 identifiers, descriptions or both (default)	identifiers, descriptions sau both (implicit)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (mașini, faze BK) sau iec60445 (faze BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (implicit), csv sau xlsx (Excel, necesită path)

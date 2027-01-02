@@ -423,6 +423,8 @@ Bus system	System magistrali
 Bus systems	Systemy magistral
 Bus topology	Topologia magistrali
 Busbar systems in the duct and rail totals	Systemy szyn zbiorczych w sumach kanałów i szyn
+By description	Według opisu
+By identifier	Według identyfikatora
 By macro	Według makra
 By page	Według strony
 By placement: the end placed first	Według rozmieszczenia: koniec umieszczony jako pierwszy
@@ -2259,6 +2261,7 @@ Origin of the plant	Początek układu instalacji
 Origin x	Początek x
 Origin y	Początek y
 Origin z	Początek z
+Original designation	Oznaczenie pierwotne
 Other service (OpenAI compatible)	Inna usługa (zgodna z OpenAI)
 Other values ({})	Inne wartości ({})
 Otherwise from the plant layout, or next to the other line-ups	W przeciwnym razie z planu instalacji lub obok innych szeregów szaf
@@ -3148,6 +3151,7 @@ Sort by designation	Sortuj według oznaczenia
 Sort by number	Sortuj według numeru
 Sort order	Kolejność sortowania
 Sort pages by designation	Sortuj strony według oznaczenia
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sortuje raz identyfikatory każdego poziomu; potem można je znów przesuwać ręcznie
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sortuje strony w obrębie ich sekcji według oznaczenia: poziomy drzewa stron i kolejność rodzajów dokumentów (zarządzanie strukturą)
 Source and target	Źródło i cel
 Source and target of connections	Źródło i cel połączeń
@@ -3850,6 +3854,7 @@ What it may do	Co może robić
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Do czego służą jego urządzenia (IEC 81346-2): nadaje im litery schematu projektu i pozwala kontroli porównać ich oznaczenia
 What should be checked or changed?	Co należy sprawdzić lub zmienić?
 What the copy holds	Zawartość kopii
+What the identifier was called before it was renamed for the first time	Jak nazywał się identyfikator, zanim po raz pierwszy zmieniono jego nazwę
 What the program told since it was started: messages, warnings and errors with their time	Co program zgłosił od uruchomienia: komunikaty, ostrzeżenia i błędy z ich czasem
 What waited for the files of the project was not done: another project or branch is shown there now	To, co czekało na pliki projektu, nie zostało wykonane: jest tam teraz pokazany inny projekt lub inna gałąź
 What waited for the files of the project was not done: the window closes	To, co czekało na pliki projektu, nie zostało wykonane: okno jest zamykane

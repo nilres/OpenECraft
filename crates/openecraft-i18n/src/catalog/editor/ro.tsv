@@ -422,6 +422,8 @@ Bus system	Sistem de magistrală
 Bus systems	Sisteme de magistrală
 Bus topology	Topologie de magistrală
 Busbar systems in the duct and rail totals	Sisteme de bare colectoare în totalurile canalelor și șinelor
+By description	După descriere
+By identifier	După identificator
 By macro	După macro
 By page	După pagină
 By placement: the end placed first	După plasare: capătul plasat primul
@@ -2257,6 +2259,7 @@ Origin of the plant	Originea instalației
 Origin x	Origine x
 Origin y	Origine y
 Origin z	Origine z
+Original designation	Denumirea inițială
 Other service (OpenAI compatible)	Alt serviciu (compatibil OpenAI)
 Other values ({})	Alte valori ({})
 Otherwise from the plant layout, or next to the other line-ups	Altfel din planul de amplasare a instalației sau lângă celelalte rânduri de carcase
@@ -3146,6 +3149,7 @@ Sort by designation	Sortare după denumire
 Sort by number	Sortare după număr
 Sort order	Ordine de sortare
 Sort pages by designation	Sortează paginile după denumire
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sortează o dată identificatorii fiecărui nivel; apoi pot fi mutați din nou manual
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sortează paginile în cadrul secțiunilor lor după denumire: nivelurile arborelui paginilor și ordinea tipurilor de document (gestionarea structurii)
 Source and target	Sursă și destinație
 Source and target of connections	Sursa și destinația conexiunilor
@@ -3843,6 +3847,7 @@ What it may do	Ce are voie să facă
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	La ce servesc dispozitivele sale (IEC 81346-2): le dă literele schemei proiectului și permite verificării să le compare identificatorii
 What should be checked or changed?	Ce trebuie verificat sau modificat?
 What the copy holds	Ce conține copia
+What the identifier was called before it was renamed for the first time	Cum se numea identificatorul înainte de a fi redenumit prima dată
 What the program told since it was started: messages, warnings and errors with their time	Ce a comunicat programul de la pornire: mesaje, avertismente și erori cu ora lor
 What waited for the files of the project was not done: another project or branch is shown there now	Ce aștepta fișierele proiectului nu a fost făcut: acolo este afișat acum alt proiect sau altă ramură
 What waited for the files of the project was not done: the window closes	Ce aștepta fișierele proiectului nu a fost făcut: fereastra se închide

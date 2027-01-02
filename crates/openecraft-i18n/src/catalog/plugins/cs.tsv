@@ -1060,6 +1060,7 @@ Only shows what would change	Pouze zobrazí, co by se změnilo
 Only the area around the items, in the middle	Jen oblast kolem prvků, uprostřed
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Pouze přístroje této struktury a toho, co leží pod ní, např. =A1, +L1 nebo =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Pouze přístroje vložené k pozdějšímu očíslování (-K1?); všechny ostatní si ponechají svá označení
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Doplňkové pole mají jen identifikátory aspektu, ne kódy aspektu stránky
 Only the items of this kind, e.g. part, symbol or title_block	Jen položky tohoto druhu, např. part, symbol nebo title_block
 Only the items whose number starts with these segments, e.g. 1.10	Jen položky, jejichž číslo začíná těmito segmenty, např. 1.10
 Only the objects of this work area	Pouze objekty této pracovní oblasti
@@ -1494,6 +1495,7 @@ Smallest inner radius as a multiple of the thickness	Nejmenší vnitřní polom�
 Smallest room kept, m² (default 1; kept with the floor plan)	Nejmenší ponechaná místnost, m² (výchozí 1; ukládá se s půdorysem)
 Smallest web at cutouts	Nejmenší můstek u výřezů
 Smallest web between holes	Nejmenší můstek mezi otvory
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Seřadí identifikátory aspektu, úroveň po úrovni, nebo kódy aspektu stránky; potom je lze znovu přesouvat ručně a nic se nepřečíslovává
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Seřadí stránky podle jejich označení v rámci oddílů: podle úrovní stromu stránek (bez nich podle všech aspektů), podle kódů aspektu stránky v pořadí jejich definice, poté podle čísla stránky
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Zdroj spojení: placement (konec umístěný jako první) nebo tag_order (konec, jehož označení zařízení je první)
 Spare terminals at the end of the strip	Rezervní svorky na konci svorkovnice
@@ -1524,6 +1526,7 @@ Structure of the target page: different (default), always or never	Struktura cí
 Subprojects, model options and the project data check	Podprojekty, volby modelu a kontrola dat projektu
 Suggest parts	Navrhnout artikly
 Suggests parts for the devices that have none	Navrhne artikly pro přístroje, které žádný nemají
+Supplementary field: a second text beside the description; not for a code of a page aspect	Doplňkové pole: druhý text vedle popisu; ne pro kód aspektu stránky
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Napájení (napětí, soustava uzemnění, zkratové proudy) a podmínky uložení vodičů; změní zadané hodnoty
 Switch checks off, change message levels, accept messages as checked	Vypnout kontroly, změnit úrovně hlášení, přijmout hlášení jako zkontrolovaná
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Zapne nebo vypne kontrolu, nastaví úroveň jejích hlášení nebo její kategorii ve schématu kontroly, které projekt používá (názvy, jak je zobrazuje list_checks)
@@ -1906,6 +1909,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (držák tyče na střeše) nebo concrete_base (na plochých střechách)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical nebo aligned (přímo mezi body, výchozí)
 hose, tube or pipe	hose, tube nebo pipe
+identifier (default) or description (those without one last)	identifier (identifikátor, výchozí) nebo description (popis; ty bez popisu nakonec)
 identifiers, descriptions or both (default)	identifiers, descriptions nebo both (výchozí)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (stroje, fázové vodiče BK) nebo iec60445 (fázové vodiče BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (výchozí), csv nebo xlsx (Excel, vyžaduje path)

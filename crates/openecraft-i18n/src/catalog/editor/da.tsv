@@ -423,6 +423,8 @@ Bus system	Bussystem
 Bus systems	Bussystemer
 Bus topology	Bustopologi
 Busbar systems in the duct and rail totals	Samleskinnesystemer i summerne for kanaler og skinner
+By description	Efter beskrivelse
+By identifier	Efter betegnelse
 By macro	Efter makro
 By page	Efter side
 By placement: the end placed first	Efter placering: den ende, der blev placeret først
@@ -2258,6 +2260,7 @@ Origin of the plant	Anlæggets origo
 Origin x	Oprindelse x
 Origin y	Oprindelse y
 Origin z	Oprindelse z
+Original designation	Oprindelig betegnelse
 Other service (OpenAI compatible)	Anden tjeneste (OpenAI-kompatibel)
 Other values ({})	Andre værdier ({})
 Otherwise from the plant layout, or next to the other line-ups	Ellers fra anlægslayoutet eller ved siden af de andre sammenbygninger
@@ -3147,6 +3150,7 @@ Sort by designation	Sortér efter betegnelse
 Sort by number	Sortér efter nummer
 Sort order	Sorteringsrækkefølge
 Sort pages by designation	Sortér sider efter betegnelse
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sorterer betegnelserne på hvert niveau én gang; derefter kan de igen flyttes i hånden
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorterer siderne inden for deres afsnit efter betegnelse: sidetræets niveauer og dokumenttypernes rækkefølge (strukturstyring)
 Source and target	Kilde og mål
 Source and target of connections	Kilde og mål for forbindelser
@@ -3848,6 +3852,7 @@ What it may do	Hvad det må
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Hvad dets enheder er til (IEC 81346-2): giver dem bogstaverne fra projektets skema og lader kontrollen sammenligne deres mærkninger
 What should be checked or changed?	Hvad skal kontrolleres eller ændres?
 What the copy holds	Hvad kopien indeholder
+What the identifier was called before it was renamed for the first time	Hvad betegnelsen hed, før den blev omdøbt første gang
 What the program told since it was started: messages, warnings and errors with their time	Hvad programmet har meldt siden start: meddelelser, advarsler og fejl med deres tid
 What waited for the files of the project was not done: another project or branch is shown there now	Det, der ventede på projektets filer, blev ikke udført: et andet projekt eller en anden gren vises der nu
 What waited for the files of the project was not done: the window closes	Det, der ventede på projektets filer, blev ikke udført: vinduet lukkes

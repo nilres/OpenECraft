@@ -1669,7 +1669,6 @@ Part description	Parça açıklaması
 Part differs	Parça farklı
 Part note	Parça notu
 Part numbers	Parça numaraları
-Part numbers that differ only in case	Yalnızca büyük/küçük harfte farklı parça numaraları
 Part {} has no position number in the bill of materials	{} parçasının malzeme listesinde pozisyon numarası yok
 Part {} is {} in the PLM system (used by {})	{0} parçası PLM sisteminde {1} durumunda ({2} tarafından kullanılıyor)
 Partial	Kısmi
@@ -2271,7 +2270,6 @@ Suitable for drag chains	Enerji zincirine uygun
 Sum	Toplam
 Sun {} h a year, {} h where it shines longest	Güneş yılda {} sa, en uzun parladığı yerde {} sa
 Supplementary bonding	Tamamlayıcı eş potansiyel kuşaklama
-Supplementary field	Ek alan
 Supplementary fields	Ek alanlar
 Suppliers	Tedarikçiler
 Supply and metering	Besleme ve ölçüm

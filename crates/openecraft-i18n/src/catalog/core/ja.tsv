@@ -1594,7 +1594,6 @@ Part description	部品の説明
 Part differs	部品が異なります
 Part note	部品の備考
 Part numbers	部品番号
-Part numbers that differ only in case	大文字と小文字だけが異なる部品番号
 Part {} has no position number in the bill of materials	部品 {} には部品表の位置番号がありません
 Part {} is {} in the PLM system (used by {})	部品 {} は PLM システムで {} です ({} で使用)
 Partial	部分的
@@ -2190,7 +2189,6 @@ Suitable for drag chains	ケーブルキャリア対応
 Sum	合計
 Sun {} h a year, {} h where it shines longest	日照 年間 {} 時間、最長で {} 時間
 Supplementary bonding	補助等電位ボンディング
-Supplementary field	補足フィールド
 Supplementary fields	補足フィールド
 Suppliers	仕入先
 Supply and metering	受電と計量

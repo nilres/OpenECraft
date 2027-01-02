@@ -1059,6 +1059,7 @@ Only shows what would change	Только показывает, что изме�
 Only the area around the items, in the middle	Только область вокруг элементов, по центру
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Только устройства этой структуры и того, что ниже неё, напр. =A1, +L1 или =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Только устройства, вставленные для последующей нумерации (-K1?); все остальные сохраняют свои обозначения
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Дополнительное поле есть только у идентификаторов аспекта, но не у кодов аспекта листа
 Only the items of this kind, e.g. part, symbol or title_block	Только элементы этого вида, например part, symbol или title_block
 Only the items whose number starts with these segments, e.g. 1.10	Только элементы, номер которых начинается с этих сегментов, например, 1.10
 Only the objects of this work area	Только объекты этой рабочей области
@@ -1493,6 +1494,7 @@ Smallest inner radius as a multiple of the thickness	Минимальный вн
 Smallest room kept, m² (default 1; kept with the floor plan)	Наименьшее сохраняемое помещение, m² (по умолчанию 1; хранится с планом)
 Smallest web at cutouts	Минимальная перемычка у вырезов
 Smallest web between holes	Минимальная перемычка между отверстиями
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Сортирует идентификаторы аспекта уровень за уровнем или коды аспекта листа; затем их снова можно перемещать вручную, и ничего не перенумеровывается
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Сортирует листы внутри разделов по их обозначению: по уровням дерева листов (без них по всем аспектам), по кодам аспекта листа в порядке их определения, затем по номеру листа
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Источник соединения: placement (конец, размещённый первым) или tag_order (конец, обозначение устройства которого идёт первым)
 Spare terminals at the end of the strip	Резервные клеммы в конце колодки
@@ -1523,6 +1525,7 @@ Structure of the target page: different (default), always or never	Структ�
 Subprojects, model options and the project data check	Подпроекты, опции модели и проверка данных проекта
 Suggest parts	Предложить изделия
 Suggests parts for the devices that have none	Предлагает изделия для устройств, у которых их нет
+Supplementary field: a second text beside the description; not for a code of a page aspect	Дополнительное поле: второй текст рядом с описанием; не для кода аспекта листа
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Питание (напряжение, тип системы заземления, токи короткого замыкания) и условия прокладки проводников; изменяет указанные значения
 Switch checks off, change message levels, accept messages as checked	Отключать проверки, изменять уровни сообщений, принимать сообщения как проверенные
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Включает или отключает проверку, задаёт уровень её сообщений или её категорию в схеме проверки, которую использует проект (имена, как показывает list_checks)
@@ -1905,6 +1908,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (держатель стержня на крыше) или concrete_base (на плоских крышах)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical или aligned (по прямой между точками, по умолчанию)
 hose, tube or pipe	hose, tube или pipe
+identifier (default) or description (those without one last)	identifier (идентификатор, по умолчанию) или description (описание; без описания — последними)
 identifiers, descriptions or both (default)	identifiers, descriptions или both (по умолчанию)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (машины, фазы BK) или iec60445 (фазы BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (по умолчанию), csv или xlsx (Excel, требуется path)

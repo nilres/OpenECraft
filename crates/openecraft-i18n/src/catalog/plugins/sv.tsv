@@ -1060,6 +1060,7 @@ Only shows what would change	Visar bara vad som skulle ändras
 Only the area around the items, in the middle	Bara området runt objekten, i mitten
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Endast apparaterna i denna struktur och det som ligger under den, t.ex. =A1, +L1 eller =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Endast apparater inklistrade för senare numrering (-K1?); alla andra behåller sina beteckningar
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Bara beteckningarna för en aspekt har ett tilläggsfält, inte koderna för en sidaspekt
 Only the items of this kind, e.g. part, symbol or title_block	Endast objekten av denna typ, t.ex. part, symbol eller title_block
 Only the items whose number starts with these segments, e.g. 1.10	Bara objekten vars nummer börjar med dessa segment, t.ex. 1.10
 Only the objects of this work area	Endast objekten i detta arbetsområde
@@ -1494,6 +1495,7 @@ Smallest inner radius as a multiple of the thickness	Minsta innerradie som en mu
 Smallest room kept, m² (default 1; kept with the floor plan)	Minsta rum som behålls, m² (standard 1; sparas med planritningen)
 Smallest web at cutouts	Minsta material vid urtag
 Smallest web between holes	Minsta material mellan hål
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Sorterar beteckningarna för en aspekt, nivå för nivå, eller koderna för en sidaspekt; därefter kan de flyttas för hand igen, och inget numreras om
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorterar sidorna efter deras beteckning inom avsnitten: efter sidträdets nivåer (utan dem efter alla aspekter), efter koderna för en sidaspekt i den ordning de definierades, sedan efter sidnummer
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Källa för en förbindelse: placement (änden som placerades först) eller tag_order (änden vars apparatbeteckning kommer först)
 Spare terminals at the end of the strip	Reservplintar i slutet av plintraden
@@ -1524,6 +1526,7 @@ Structure of the target page: different (default), always or never	Målsidans st
 Subprojects, model options and the project data check	Delprojekt, modellalternativ och kontrollen av projektdata
 Suggest parts	Föreslå artiklar
 Suggests parts for the devices that have none	Föreslår artiklar för apparater som saknar artikel
+Supplementary field: a second text beside the description; not for a code of a page aspect	Tilläggsfält: en andra text bredvid beskrivningen; inte för en kod för en sidaspekt
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Matning (spänning, jordningssystem, kortslutningsströmmar) och förläggningsförhållanden för ledarna; ändrar de angivna värdena
 Switch checks off, change message levels, accept messages as checked	Stäng av kontroller, ändra meddelandenivåer, godkänn meddelanden som kontrollerade
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Slår på eller av en kontroll, anger nivån för dess meddelanden eller dess kategori i det kontrollschema som projektet använder (namn som de visas av list_checks)
@@ -1906,6 +1909,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (en stavhållare på taket) eller concrete_base (på platta tak)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical eller aligned (rakt mellan punkterna, standard)
 hose, tube or pipe	hose, tube eller pipe
+identifier (default) or description (those without one last)	identifier (beteckning, standard) eller description (beskrivning; de utan sist)
 identifiers, descriptions or both (default)	identifiers, descriptions eller both (standard)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (maskiner, fasledare BK) eller iec60445 (fasledare BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (standard), csv eller xlsx (Excel, kräver path)

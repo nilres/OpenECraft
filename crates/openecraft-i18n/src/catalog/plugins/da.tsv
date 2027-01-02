@@ -1060,6 +1060,7 @@ Only shows what would change	Viser kun, hvad der ville blive ændret
 Only the area around the items, in the middle	Kun området omkring elementerne, i midten
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Kun enhederne i denne struktur og det, der ligger under den, f.eks. =A1, +L1 eller =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Kun enheder indsat til senere nummerering (-K1?); alle andre beholder deres betegnelser
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Kun betegnelserne for et aspekt har et ekstra felt, ikke koderne for et sideaspekt
 Only the items of this kind, e.g. part, symbol or title_block	Kun elementerne af denne type, f.eks. part, symbol eller title_block
 Only the items whose number starts with these segments, e.g. 1.10	Kun elementerne, hvis nummer begynder med disse segmenter, f.eks. 1.10
 Only the objects of this work area	Kun objekterne i dette arbejdsområde
@@ -1494,6 +1495,7 @@ Smallest inner radius as a multiple of the thickness	Mindste indvendige radius s
 Smallest room kept, m² (default 1; kept with the floor plan)	Mindste rum der beholdes, m² (standard 1; gemmes med plantegningen)
 Smallest web at cutouts	Mindste materiale ved udskæringer
 Smallest web between holes	Mindste materiale mellem huller
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Sorterer betegnelserne for et aspekt, niveau for niveau, eller koderne for et sideaspekt; derefter kan de igen flyttes i hånden, og intet omnummereres
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorterer siderne efter deres betegnelse inden for afsnittene: efter sidetræets niveauer (uden dem efter alle aspekter), efter koderne for et sideaspekt i den rækkefølge, de er defineret, derefter efter sidenummer
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Kilde for en forbindelse: placement (den ende, der blev placeret først) eller tag_order (den ende, hvis apparatbetegnelse kommer først)
 Spare terminals at the end of the strip	Reserveklemmer i enden af klemrækken
@@ -1524,6 +1526,7 @@ Structure of the target page: different (default), always or never	Målsidens st
 Subprojects, model options and the project data check	Delprojekter, modeloptioner og kontrollen af projektdataene
 Suggest parts	Foreslå artikler
 Suggests parts for the devices that have none	Foreslår artikler til enheder, der ikke har nogen
+Supplementary field: a second text beside the description; not for a code of a page aspect	Ekstra felt: en anden tekst ved siden af beskrivelsen; ikke for en kode for et sideaspekt
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Forsyning (spænding, jordingssystem, kortslutningsstrømme) og installationsforhold for lederne; ændrer de angivne værdier
 Switch checks off, change message levels, accept messages as checked	Slå kontroller fra, ændr meddelelsesniveauer, accepter meddelelser som kontrolleret
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Slår en kontrol til eller fra, angiver niveauet for dens meddelelser eller dens kategori i det kontrolskema, projektet bruger (navne som vist af list_checks)
@@ -1906,6 +1909,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (en stangholder på taget) eller concrete_base (på flade tage)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical eller aligned (lige mellem punkterne, standard)
 hose, tube or pipe	hose, tube eller pipe
+identifier (default) or description (those without one last)	identifier (betegnelse, standard) eller description (beskrivelse; dem uden til sidst)
 identifiers, descriptions or both (default)	identifiers, descriptions eller both (standard)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (maskiner, faseledere BK) eller iec60445 (faseledere BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (standard), csv eller xlsx (Excel, kræver path)

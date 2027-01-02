@@ -1970,6 +1970,7 @@ Only the devices not placed yet	Vain vielä sijoittamattomat laitteet
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Vain tämän rakenteen ja sen alla olevien laitteet, esim. =A1, +L1 tai =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Vain myöhemmin numeroitaviksi liitetyt laitteet (-K1?); kaikki muut säilyttävät tunnuksensa
 Only the entries of pin_labels and contact_image can be removed	Vain merkinnät pin_labels ja contact_image voidaan poistaa
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Vain aspektin tunnuksilla on lisäkenttä, ei sivuaspektin koodeilla
 Only the items of this kind, e.g. part, symbol or title_block	Vain tämän lajin kohteet, esim. part, symbol tai title_block
 Only the items of this standard, e.g. general; default: of every standard, with key General's first	Vain tämän standardin kohteet, esim. general; oletus: kaikista standardeista, ja avaimella Generalin kohde ensin
 Only the items whose number starts with these segments, e.g. 1.10	Vain nimikkeet, joiden numero alkaa näillä segmenteillä, esim. 1.10
@@ -2724,6 +2725,7 @@ Smallest web at cutouts	Pienin kannas aukkojen kohdalla
 Smallest web between holes	Pienin kannas reikien välissä
 Smallest web from a hole to the edges and between holes as a multiple of the thickness (at least 1 mm)	Pienin kannas reiästä reunoihin ja reikien välillä paksuuden monikertana (vähintään 1 mm)
 Socket outlets, switches, lights and heating elements in the rooms and in the schematic, the final circuits of the schematic with their cable lengths and voltage drops	Pistorasiat, kytkimet, valaisimet ja lämmityselementit huoneissa ja piirikaaviossa sekä piirikaavion ryhmäjohdot kaapelipituuksineen ja jännitehäviöineen
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Lajittelee aspektin tunnukset taso kerrallaan tai sivuaspektin koodit; sen jälkeen niitä voi taas siirtää käsin, eikä mitään numeroida uudelleen
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Lajittelee sivut tunnuksensa mukaan osioiden sisällä: sivupuun tasojen mukaan (ilman niitä kaikkien aspektien mukaan), sivuaspektin koodien määrittelyjärjestyksen mukaan, sitten sivunumeron mukaan
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Liitännän lähde: placement (ensin sijoitettu pää) tai tag_order (pää, jonka laitetunnus tulee ensin)
 Spacing of the row in mm, in steps of 4 mm; without it the width of the symbol in steps of 8 mm	Rivin väli mm:nä 4 mm:n askelin; ilman sitä symbolin leveys 8 mm:n askelin
@@ -2778,6 +2780,7 @@ Subprojects, model options and the project data check	Aliprojektit, mallin vaiht
 Suggest parts	Ehdota osia
 Suggests a change of the check settings or the acceptance of a message, which a person confirms in the check settings: for what a program may not do itself	Ehdottaa tarkistusasetusten muutosta tai viestin hyväksyntää, jonka ihminen vahvistaa tarkistusasetuksissa: sitä varten, mitä ohjelma ei saa tehdä itse
 Suggests parts for the devices that have none	Ehdottaa osia laitteille, joilla ei ole osaa
+Supplementary field: a second text beside the description; not for a code of a page aspect	Lisäkenttä: toinen teksti kuvauksen vieressä; ei sivuaspektin koodille
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Syöttö (jännite, maadoitusjärjestelmä, oikosulkuvirrat) ja johtimien asennusolosuhteet; muuttaa annetut arvot
 Switch checks off, change message levels, accept messages as checked	Poista tarkistuksia käytöstä, muuta ilmoitusten tasoja, hyväksy ilmoituksia tarkistetuiksi
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Ottaa tarkistuksen käyttöön tai poistaa sen käytöstä, asettaa sen ilmoitusten tason tai sen luokan projektin käyttämässä tarkistusskeemassa (nimet sellaisina kuin list_checks ne näyttää)
@@ -3522,6 +3525,7 @@ graphic, table or auto (as the report form says)	graphic, table tai auto (raport
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (tangon pidike katolla) tai concrete_base (tasakatoilla)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical tai aligned (suoraan pisteiden välillä, oletus)
 hose, tube or pipe	hose, tube tai pipe
+identifier (default) or description (those without one last)	identifier (tunnus, oletus) tai description (kuvaus; ilman kuvausta olevat viimeisinä)
 identifiers, descriptions or both (default)	identifiers, descriptions tai both (oletus)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (koneet, vaiheet BK) tai iec60445 (vaiheet BN, BK, GY)
 incoming, outgoing, or arrow: without a type, as the arrow points	incoming, outgoing tai arrow: ilman tyyppiä nuolen suunnan mukaan

@@ -1572,7 +1572,6 @@ Part description	部件描述
 Part differs	部件不同
 Part note	部件备注
 Part numbers	部件编号
-Part numbers that differ only in case	仅大小写不同的部件编号
 Part {} has no position number in the bill of materials	部件 {} 在物料清单中没有位置编号
 Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}（被 {} 使用）
 Partial	部分
@@ -2164,7 +2163,6 @@ Suitable for drag chains	适用于拖链
 Sum	总和
 Sun {} h a year, {} h where it shines longest	全年日照 {} h，最长处 {} h
 Supplementary bonding	辅助等电位联结
-Supplementary field	附加字段
 Supplementary fields	附加字段
 Suppliers	供应商
 Supply and metering	供电与计量

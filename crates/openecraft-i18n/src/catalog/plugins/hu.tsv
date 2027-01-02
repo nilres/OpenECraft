@@ -1059,6 +1059,7 @@ Only shows what would change	Csak megjeleníti, mi változna
 Only the area around the items, in the middle	Csak az elemek körüli terület, középen
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Csak ennek a struktúrának és az alatta lévőknek a készülékei, pl. =A1, +L1 vagy =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Csak a későbbi számozásra beillesztett készülékek (-K1?); az összes többi megtartja az azonosítóját
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Csak egy aspektus azonosítóinak van kiegészítő mezője, egy oldalaspektus kódjainak nincs
 Only the items of this kind, e.g. part, symbol or title_block	Csak az ilyen fajtájú elemek, pl. part, symbol vagy title_block
 Only the items whose number starts with these segments, e.g. 1.10	Csak azok az elemek, amelyek száma ezekkel a szegmensekkel kezdődik, pl. 1.10
 Only the objects of this work area	Csak ennek a munkaterületnek az objektumai
@@ -1493,6 +1494,7 @@ Smallest inner radius as a multiple of the thickness	Legkisebb belső sugár a v
 Smallest room kept, m² (default 1; kept with the floor plan)	Legkisebb megtartott helyiség, m² (alapértelmezett 1; az alaprajzzal együtt tárolódik)
 Smallest web at cutouts	Legkisebb anyaghíd a kivágásoknál
 Smallest web between holes	Legkisebb anyaghíd a furatok között
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Rendezi egy aspektus azonosítóit szintenként, vagy egy oldalaspektus kódjait; utána kézzel újra áthelyezhetők, és semmi sem számozódik át
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Rendezi az oldalakat a szakaszokon belül a jelölésük szerint: az oldalfa szintjei szerint (ezek nélkül minden aspektus szerint), egy oldalaspektus kódjainak definiálási sorrendje szerint, majd oldalszám szerint
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Egy kapcsolat forrása: placement (az elsőként elhelyezett vég) vagy tag_order (az a vég, amelynek eszközjelölése előbb következik)
 Spare terminals at the end of the strip	Tartalék sorkapcsok a léc végén
@@ -1523,6 +1525,7 @@ Structure of the target page: different (default), always or never	A céloldal s
 Subprojects, model options and the project data check	Alprojektek, modellopciók és a projektadatok ellenőrzése
 Suggest parts	Alkatrészek javaslása
 Suggests parts for the devices that have none	Alkatrészt javasol azoknak a készülékeknek, amelyeknek nincs
+Supplementary field: a second text beside the description; not for a code of a page aspect	Kiegészítő mező: második szöveg a leírás mellett; oldalaspektus kódjához nem
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Betáplálás (feszültség, földelési rendszer, zárlati áramok) és a vezetők fektetési feltételei; módosítja a megadott értékeket
 Switch checks off, change message levels, accept messages as checked	Ellenőrzések kikapcsolása, üzenetszintek módosítása, üzenetek elfogadása ellenőrzöttként
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Be- vagy kikapcsol egy ellenőrzést, beállítja üzeneteinek szintjét vagy kategóriáját a projekt által használt ellenőrzési sémában (nevek a list_checks szerint)
@@ -1905,6 +1908,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (rúdtartó a tetőn) vagy concrete_base (lapostetőkön)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical vagy aligned (egyenesen a pontok között, alapértelmezés)
 hose, tube or pipe	hose, tube vagy pipe
+identifier (default) or description (those without one last)	identifier (azonosító, alapértelmezett) vagy description (leírás; a leírás nélküliek a végén)
 identifiers, descriptions or both (default)	identifiers, descriptions vagy both (alapértelmezett)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (gépek, fázisvezetők BK) vagy iec60445 (fázisvezetők BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (alapértelmezett), csv vagy xlsx (Excel, path szükséges)

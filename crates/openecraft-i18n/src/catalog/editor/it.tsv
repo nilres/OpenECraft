@@ -423,6 +423,8 @@ Bus system	Sistema bus
 Bus systems	Sistemi bus
 Bus topology	Topologia bus
 Busbar systems in the duct and rail totals	Sistemi di sbarre nei totali di canaline e guide
+By description	Per descrizione
+By identifier	Per identificatore
 By macro	Per macro
 By page	Per pagina
 By placement: the end placed first	Per posizionamento: l'estremità posizionata per prima
@@ -2258,6 +2260,7 @@ Origin of the plant	Origine dell'impianto
 Origin x	Origine x
 Origin y	Origine y
 Origin z	Origine z
+Original designation	Designazione originale
 Other service (OpenAI compatible)	Altro servizio (compatibile con OpenAI)
 Other values ({})	Altri valori ({})
 Otherwise from the plant layout, or next to the other line-ups	Altrimenti dal layout dell'impianto o accanto alle altre file di armadi
@@ -3147,6 +3150,7 @@ Sort by designation	Ordina per designazione
 Sort by number	Ordina per numero
 Sort order	Ordinamento
 Sort pages by designation	Ordina pagine per designazione
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Ordina una volta gli identificatori di ogni livello; poi si possono di nuovo spostare a mano
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Ordina le pagine all'interno delle loro sezioni per designazione: i livelli dell'albero delle pagine e l'ordine dei tipi di documento (gestione strutture)
 Source and target	Fonte e destinazione
 Source and target of connections	Fonte e destinazione delle connessioni
@@ -3848,6 +3852,7 @@ What it may do	Che cosa può fare
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	A cosa servono i suoi dispositivi (IEC 81346-2): assegna loro le lettere dello schema del progetto e consente alla verifica di confrontarne le sigle
 What should be checked or changed?	Cosa deve essere verificato o modificato?
 What the copy holds	Cosa contiene la copia
+What the identifier was called before it was renamed for the first time	Come si chiamava l'identificatore prima di essere rinominato per la prima volta
 What the program told since it was started: messages, warnings and errors with their time	Ciò che il programma ha segnalato dall'avvio: messaggi, avvisi ed errori con la loro ora
 What waited for the files of the project was not done: another project or branch is shown there now	Ciò che attendeva i file del progetto non è stato eseguito: ora lì è mostrato un altro progetto o un altro ramo
 What waited for the files of the project was not done: the window closes	Ciò che attendeva i file del progetto non è stato eseguito: la finestra si chiude
