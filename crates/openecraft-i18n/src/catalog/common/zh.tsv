@@ -34,6 +34,7 @@ Add link	添加链接
 Add to favorites	添加到收藏夹
 Address	地址
 Administrator	管理员
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	必须找到所有词；AND、OR 和 NOT 用大写，文本放在引号中，* 和 ? 作为通配符
 Aluminium	铝
 Ambient temperature	环境温度
 Angle	角度
@@ -59,6 +60,7 @@ Bold	粗体
 Bottom	底板
 Bottom with removable gland plate	带可拆卸法兰板的底板
 Brake	制动器
+Break point	断开点
 Breaking capacity	分断能力
 Breaking capacity of {} below the fault current at the origin	{} 的分断能力低于电源进线处的故障电流
 Bridge	桥接
@@ -141,6 +143,7 @@ Connected to	连接到
 Connecting…	正在连接…
 Connection class	连接类别
 Connection class {} already exists	连接类别 {} 已存在
+Connection definition point	连接定义点
 Connection point	连接点
 Connection point {}	连接点 {}
 Connection points	连接点
@@ -201,6 +204,7 @@ Depth	深度
 Descending	降序
 Description	描述
 Description (for a whole page: default the page description)	描述（整页：默认为页描述）
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	生成页面的描述；{report}, {group}, {from}, {to}, {page}, {pages} 和花括号中的列名会被替换；空：报表标题加组
 Designation	标识
 Device	设备
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	组件所属的设备（光伏发电机）；其部件在物料清单中计算组件数量
@@ -294,6 +298,7 @@ Fluid device groups	流体设备组
 Fluid netlist	流体网络表
 Fluid power	流体动力
 Format	格式
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	说明块是否适用的项目格式，例如 project.name = \"Line 1\"；不适用的块没有页面；空：适用
 Forms and frames	表单和图框
 Frame	外框
 Frequency	频率
@@ -352,6 +357,7 @@ Inch	英寸
 Incomplete	不完整
 Info	信息
 Input	输入
+Input bytes	输入字节
 Insert after this page (default: at the end)	在此页之后插入（默认：在末尾）
 Inspection and test report	检验和测试报告
 Inspector	检验员
@@ -491,6 +497,7 @@ Mounting layout	安装布局
 Mounting layout {}	安装布局 {}
 Mounting plate	安装板
 Mounting rail	安装导轨
+Multi-line	多线
 NC contact	常闭触点
 NO contact	常开触点
 Name	名称
@@ -586,6 +593,7 @@ Not a title block file: {}	不是标题栏文件：{}
 Not a valid part: {}	不是有效的部件：{}
 Not a valid rule set file: {}	不是有效的规则集文件：{}
 Not applicable	不适用
+Not imported	未导入
 Not in the schematic	不在原理图中
 Not passed	未通过
 Not placed	未放置
@@ -597,6 +605,7 @@ Note	注释
 Notes	备注
 Number	编号
 Number of cables	电缆数
+Number of devices	设备数
 Number of down conductors (0: as many as the class needs for the walls)	引下线数量（0：按类别对墙体所需的数量）
 Number the sections 1, 2, 3 … on every level first	先在每一级将分节编号为 1, 2, 3 …
 Numbering schemes of the revision index	修订索引的编号方案
@@ -628,6 +637,7 @@ Other aspect	其他方面
 Outer diameter	外径
 Outline	轮廓
 Output	输出
+Output bytes	输出字节
 Output file; without it the content is returned	输出文件；如果不指定，则返回内容
 Output voltage (V)	输出电压 (V)
 Overlap of nibbling hits (0 … 0.9)	步冲冲程的重叠率 (0 … 0.9)
@@ -680,7 +690,7 @@ Part picture	部件图片
 Part {}	部件 {}
 Partition	隔板
 Parts	部件
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部件 (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	部件 (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	通过
 Password	密码
 Phase sequence	相序
@@ -900,12 +910,14 @@ Signed in with Cloudflare Access	已使用 Cloudflare Access 登录
 Signed out	已注销
 Signing in…	正在登录…
 Simulation	仿真
+Single-line	单线
 Single-line / multi-line	单线 / 多线
 Single-line diagram	单线图
 Site	场地
 Site plan	场地平面图
 Size	大小
 Slot	槽
+Slot number	插槽编号
 Smallest illuminance	最小照度
 Solenoid not linked	电磁线圈未关联
 Sort by	排序方式
@@ -982,6 +994,7 @@ The macro needs a name	宏需要名称
 The month is 1 to 12 and the day one of that month	月份为 1 到 12，日期为该月中的一天
 The numbering scheme needs a name	编号方案需要名称
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	标注总宽度和总高度（顶视图中为深度；等轴测视图中不标注）
+The pages of a group take the function and location of its device tag instead of those of the block	组的页面采用其设备标识符的功能和位置，而不是块的
 The part number must not be empty	部件编号不能为空
 The plugin Project management is switched off	项目管理插件已关闭
 The plugin Sheets is switched off	插件图纸已关闭
@@ -1008,6 +1021,7 @@ Thickest sheet or bar, mm	最厚板材或铜排，mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	本页面不设置 Cookie，不使用跟踪，也不从其他服务器加载任何内容。
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部件端口的螺纹或外径，例如 G1/4 或 8 mm：所有连接点共用一个，或按顺序为每个连接点各写一个，用分号分隔
 Thyristor, triac, transistor	晶闸管、双向晶闸管、晶体管
+Tightening torque	拧紧力矩
 Time	时间
 Time per drilling, punching or bending operation, s	每次钻孔、冲孔或折弯操作的时间，s
 Time per tool change, s	每次换刀时间，s
@@ -1019,6 +1033,7 @@ To check	待检查
 Tools	刀具
 Top	顶部
 Total	合计
+Total quantity	总数量
 Total weight	总重量
 Transformer	变压器
 Tutorial	教程
@@ -1075,6 +1090,8 @@ User name	用户名
 Users	用户
 VAT ID	增值税号
 Value	值
+Value set	值集
+Values	值
 Variant	变体
 Variant of the macro (default: its first)	宏的变体（默认：第一个）
 Version	版本

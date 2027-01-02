@@ -43,6 +43,7 @@ Add to favorites	Zu Favoriten hinzufügen	Ajouter aux favoris	Añadir a favorito
 Address	Adresse	Adresse	Dirección
 Administrator	Administrator	Administrateur	Administrador
 Advanced	Erweitert	Avancé	Avanzado
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Alle Wörter müssen vorkommen; AND, OR und NOT in Großbuchstaben, Texte in Anführungszeichen, * und ? als Platzhalter	Tous les mots doivent être trouvés ; AND, OR et NOT en majuscules, textes entre guillemets, * et ? comme jokers	Deben encontrarse todas las palabras; AND, OR y NOT en mayúsculas, textos entre comillas, * y ? como comodines
 Aluminium	Aluminium	Aluminium	Aluminio
 Ambient temperature	Umgebungstemperatur	Température ambiante	Temperatura ambiente
 Angle	Winkel	Angle	Ángulo
@@ -80,6 +81,7 @@ Bottom	Boden	Fond	Fondo
 Bottom with removable gland plate	Boden mit abnehmbarer Flanschplatte	Fond avec plaque passe-câbles amovible	Fondo con placa pasacables desmontable
 Brake	Bremse	Frein	Freno
 Branches need a project folder	Zweige brauchen einen Projektordner	Les branches ont besoin d'un dossier de projet	Las ramas necesitan una carpeta de proyecto
+Break point	Trennpunkt	Point de coupure	Punto de corte
 Breaking capacity	Ausschaltvermögen	Pouvoir de coupure	Poder de corte
 Breaking capacity of {} below the fault current at the origin	Ausschaltvermögen von {} unter dem Kurzschlussstrom am Speisepunkt	Pouvoir de coupure de {} inférieur au courant de défaut à l'origine	Poder de corte de {} inferior a la corriente de defecto en el origen
 Bridge	Brücke	Pont	Puente
@@ -177,6 +179,7 @@ Connected to	Verbunden mit	Relié à	Conectado a
 Connecting…	Verbinde …	Connexion…	Conectando…
 Connection class	Verbindungsklasse	Classe de liaison	Clase de conexión
 Connection class {} already exists	Verbindungsklasse {} existiert bereits	La classe de liaison {} existe déjà	La clase de conexión {} ya existe
+Connection definition point	Verbindungsdefinitionspunkt	Point de définition de liaison	Punto de definición de conexión
 Connection point	Anschluss	Point de raccordement	Punto de conexión
 Connection point index {} is out of range	Anschlussindex {} liegt außerhalb des Bereichs	L’indice de port {} est hors limites	El índice de puerto {} está fuera de rango
 Connection point {}	Anschlusspunkt {}	Point de connexion {}	Punto de conexión {}
@@ -241,6 +244,7 @@ Depth	Tiefe	Profondeur	Profundidad
 Descending	Absteigend	Décroissant	Descendente
 Description	Beschreibung	Description	Descripción
 Description (for a whole page: default the page description)	Beschreibung (für eine ganze Seite: Standard die Seitenbeschreibung)	Description (pour une page entière : par défaut la description de la page)	Descripción (para una página entera: por defecto la descripción de la página)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Beschreibung der erzeugten Seiten; {report}, {group}, {from}, {to}, {page}, {pages} und Spaltennamen in geschweiften Klammern werden ersetzt; leer: der Titel der Auswertung mit der Gruppe	Description des pages générées ; {report}, {group}, {from}, {to}, {page}, {pages} et les noms de colonnes entre accolades sont remplacés ; vide : le titre du rapport avec le groupe	Descripción de las páginas generadas; {report}, {group}, {from}, {to}, {page}, {pages} y los nombres de columnas entre llaves se sustituyen; vacío: el título del informe con el grupo
 Designation	Bezeichnung	Désignation	Designación
 Device	Betriebsmittel	Appareil	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Betriebsmittel (PV-Generator), zu dem die Module gehören; seine Artikel zählen sie dann in der Stückliste	Appareil (générateur photovoltaïque) auquel appartiennent les modules ; ses articles les comptent alors dans la nomenclature	Dispositivo (generador fotovoltaico) al que pertenecen los módulos; sus artículos los cuentan entonces en la lista de materiales
@@ -355,6 +359,7 @@ Fluid device groups	Fluid-Gerätegruppen	Groupes d'appareils fluidiques	Grupos d
 Fluid netlist	Fluid-Netzliste	Liste des réseaux fluidiques	Lista de redes de fluidos
 Fluid power	Fluidtechnik	Technique des fluides	Técnica de fluidos
 Format	Format	Format	Formato
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Format des Projekts, das sagt, ob der Block gilt, z. B. project.name = \"Line 1\"; ein Block, der nicht gilt, hat keine Seiten; leer: er gilt	Format du projet qui dit si le bloc s'applique, p. ex. project.name = \"Line 1\" ; un bloc qui ne s'applique pas n'a pas de pages ; vide : il s'applique	Formato del proyecto que dice si el bloque se aplica, p. ej. project.name = \"Line 1\"; un bloque que no se aplica no tiene páginas; vacío: se aplica
 Forms and frames	Formulare und Rahmen	Formulaires et cadres	Formularios y marcos
 Frame	Rahmen	Cadre	Marco
 Frequency	Frequenz	Fréquence	Frecuencia
@@ -425,6 +430,7 @@ Incomplete	Unvollständig	Incomplet	Incompleto
 Infer panel rotation from part dimensions	Drehung aus Artikelabmessungen ableiten	Déduire la rotation des dimensions de l’article	Deducir la rotación de las dimensiones del artículo
 Info	Hinweis	Info	Información
 Input	Eingang	Entrée	Entrada
+Input bytes	Eingangsbytes	Octets d'entrée	Bytes de entrada
 Input {} is given by the macro {}. Change the values of the macro	Die Eingabe {} gibt das Makro {} vor. Die Werte des Makros ändern	L'entrée {} est donnée par la macro {}. Modifier les valeurs de la macro	La entrada {} la da la macro {}. Cambie los valores de la macro
 Insert after this page (default: at the end)	Nach dieser Seite einfügen (Standard: am Ende)	Insérer après cette page (par défaut : à la fin)	Insertar después de esta página (por defecto: al final)
 Inspection and test report	Prüfprotokoll	Rapport de vérification	Informe de inspección y ensayo
@@ -591,6 +597,7 @@ Mounting layout	Montageplan	Implantation	Distribución de montaje
 Mounting layout {}	Montageplan {}	Implantation {}	Distribución de montaje {}
 Mounting plate	Montageplatte	Plaque de montage	Placa de montaje
 Mounting rail	Tragschiene	Rail de montage	Carril de montaje
+Multi-line	Mehrpolig	Multifilaire	Multifilar
 NC contact	Öffner	Contact NF	Contacto NC
 NO contact	Schließer	Contact NO	Contacto NA
 Name	Name	Nom	Nombre
@@ -598,6 +605,7 @@ Name (default: the name of the file)	Name (Standard: der Name der Datei)	Nom (pa
 Name of the copy	Name der Kopie	Nom de la copie	Nombre de la copia
 Name of the plot, e.g. the cadastral parcel	Name des Grundstücks, z. B. das Flurstück	Nom du terrain, p. ex. la parcelle cadastrale	Nombre de la parcela, p. ej. la parcela catastral
 Name of the point, e.g. a survey point	Name des Punkts, z. B. ein Vermessungspunkt	Nom du point, p. ex. un point géodésique	Nombre del punto, p. ej. un punto topográfico
+Name of the shield	Name des Schirms	Nom du blindage	Nombre de la pantalla
 Name of the template	Name der Vorlage	Nom du modèle	Nombre de la plantilla
 Name of the title block	Name des Schriftfelds	Nom du cartouche	Nombre del cajetín
 Name of the title block (one of the project's own is replaced)	Name des Schriftfelds (ein eigenes des Projekts wird ersetzt)	Nom du cartouche (un cartouche propre au projet est remplacé)	Nombre del cajetín (uno propio del proyecto se sustituye)
@@ -621,6 +629,7 @@ No PLC named {}	Keine SPS namens {}	Aucun automate nommé {}	Ningún PLC llamado
 No Vault item matches a part of the project	Kein Vault-Element passt zu einem Artikel des Projekts	Aucun élément Vault ne correspond à un article du projet	Ningún elemento de Vault coincide con un artículo del proyecto
 No accessory list {}	Keine Zubehörliste {}	Aucune liste d'accessoires {}	No existe la lista de accesorios {}
 No building named {}	Kein Gebäude namens {}	Aucun bâtiment nommé {}	Ningún edificio llamado {}
+No cable definition {}	Keine Kabeldefinition {}	Aucune définition de câble {}	No existe la definición de cable {}
 No cable {}	Kein Kabel {}	Aucun câble {}	No hay manguera {}
 No circuit {}	Kein Stromkreis {}	Aucun circuit {}	Ningún circuito {}
 No circuits found	Keine Stromkreise gefunden	Aucun circuit trouvé	No se encontraron circuitos
@@ -710,6 +719,7 @@ Not a valid design specification: {}	Keine gültige Entwurfsspezifikation: {}	Sp
 Not a valid part: {}	Kein gültiger Artikel: {}	Article non valide : {}	No es un artículo válido: {}
 Not a valid rule set file: {}	Keine gültige Regelwerksdatei: {}	Fichier de règles non valide : {}	Archivo de reglas no válido: {}
 Not applicable	Entfällt	Sans objet	No aplicable
+Not imported	Nicht importiert	Non importé	No importado
 Not in the file	Nicht in der Datei	Absent du fichier	No está en el archivo
 Not in the schematic	Nicht im Schaltplan	Pas dans le schéma	No está en el esquema
 Not passed	Nicht bestanden	Non conforme	No aprobado
@@ -724,6 +734,7 @@ Notes	Notizen	Notes	Notas
 Nothing changed since the last commit	Seit dem letzten Commit wurde nichts geändert	Rien n'a changé depuis le dernier commit	Nada cambió desde el último commit
 Number	Nummer	Numéro	Número
 Number of cables	Anzahl Kabel	Nombre de câbles	Número de cables
+Number of devices	Anzahl Geräte	Nombre d'appareils	Número de equipos
 Number of down conductors (0: as many as the class needs for the walls)	Zahl der Ableitungen (0: so viele, wie die Klasse für die Wände braucht)	Nombre de conducteurs de descente (0 : autant que la classe en exige pour les murs)	Número de bajantes (0: tantas como la clase necesita para los muros)
 Number of slots (0: no limit)	Anzahl der Steckplätze (0: unbegrenzt)	Nombre d'emplacements (0 : sans limite)	Número de ranuras (0: sin límite)
 Number the sections 1, 2, 3 … on every level first	Zuerst die Abschnitte auf jeder Ebene mit 1, 2, 3 … nummerieren	Numéroter d'abord les sections 1, 2, 3 … à chaque niveau	Numerar primero las secciones 1, 2, 3 … en cada nivel
@@ -760,6 +771,7 @@ Out of date	Veraltet	Périmé	Desactualizado
 Outer diameter	Außendurchmesser	Diamètre extérieur	Diámetro exterior
 Outline	Kontur	Contour	Contorno
 Output	Ausgang	Sortie	Salida
+Output bytes	Ausgangsbytes	Octets de sortie	Bytes de salida
 Output file; without it the content is returned	Ausgabedatei; ohne sie wird der Inhalt zurückgegeben	Fichier de sortie ; sans lui, le contenu est renvoyé	Archivo de salida; sin él se devuelve el contenido
 Output voltage (V)	Ausgangsspannung (V)	Tension de sortie (V)	Tensión de salida (V)
 Overlap of nibbling hits (0 … 0.9)	Überlappung der Nibbelhübe (0 … 0.9)	Recouvrement des coups de grignotage (0 … 0.9)	Solape de los golpes de roedura (0 … 0.9)
@@ -818,7 +830,7 @@ Part quantity exceeds the supported range	Die Bauteilmenge überschreitet den un
 Part {}	Artikel {}	Article {}	Artículo {}
 Partition	Trennwand	Séparation	Pared de separación
 Parts	Artikel	Articles	Artículos
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikel (CSV, JSON, BMEcat, EPLAN-XML, EDZ, ZIP)	Articles (CSV, JSON, BMEcat, XML EPLAN, EDZ, ZIP)	Artículos (CSV, JSON, BMEcat, XML de EPLAN, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikel (CSV, JSON, BMEcat, EPLAN-XML, EDZ, AASX, ZIP)	Articles (CSV, JSON, BMEcat, XML EPLAN, EDZ, AASX, ZIP)	Artículos (CSV, JSON, BMEcat, XML de EPLAN, EDZ, AASX, ZIP)
 Parts of the project as saved filters, which exports and reports can be limited to	Teile des Projekts als gespeicherte Filter, auf die sich Exporte und Berichte beschränken lassen	Parties du projet sous forme de filtres enregistrés, auxquelles les exports et les rapports peuvent être limités	Partes del proyecto como filtros guardados, a las que se pueden limitar las exportaciones y los informes
 Passed	Bestanden	Conforme	Aprobado
 Password	Passwort	Mot de passe	Contraseña
@@ -1067,12 +1079,14 @@ Signed in with Cloudflare Access	Mit Cloudflare Access angemeldet	Connecté avec
 Signed out	Abgemeldet	Déconnecté	Sesión cerrada
 Signing in…	Anmeldung…	Connexion…	Iniciando sesión…
 Simulation	Simulation	Simulation	Simulación
+Single-line	Einpolig	Unifilaire	Unifilar
 Single-line / multi-line	Einpolig / allpolig	Unifilaire / multifilaire	Unifilar / multifilar
 Single-line diagram	Übersichtsschaltplan	Schéma unifilaire	Esquema unifilar
 Site	Grundstück	Terrain	Parcela
 Site plan	Lageplan	Plan de masse	Plano de situación
 Size	Größe	Taille	Tamaño
 Slot	Schlitz	Fente	Ranura
+Slot number	Steckplatznummer	Numéro d'emplacement	Número de slot
 Smallest illuminance	Kleinste Beleuchtungsstärke	Éclairement minimal	Iluminancia mínima
 Solenoid not linked	Magnetspule nicht verknüpft	Bobine non liée	Bobina no vinculada
 Sort by	Sortieren nach	Trier par	Ordenar por
@@ -1150,6 +1164,7 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	Die Kopien erhalten die nächste Nummer nach der höchsten ihrer Struktur oder ihres Abschnitts	Les copies reçoivent le numéro suivant le plus élevé de leur structure ou de leur section	Las copias reciben el número siguiente al más alto de su estructura o sección
 The door and its devices dashed over the mounting plate	Die Tür und ihre Betriebsmittel gestrichelt über der Montageplatte	La porte et ses appareils en tirets sur la plaque de montage	La puerta y sus aparatos en trazos sobre la placa de montaje
 The doors shown closed (otherwise they are left out and the inside shows)	Die Türen geschlossen gezeigt (sonst werden sie weggelassen und das Innere ist zu sehen)	Les portes montrées fermées (sinon elles sont omises et l'intérieur est visible)	Las puertas mostradas cerradas (si no, se omiten y se ve el interior)
+The drawing has more than {} objects	Die Zeichnung hat mehr als {} Objekte	Le dessin a plus de {} objets	El dibujo tiene más de {} objetos
 The first {} of {} rows	Die ersten {} von {} Zeilen	Les {} premières lignes sur {}	Las primeras {} de {} filas
 The freestanding PV array {} stands outside the plot boundary	Die Freiflächenanlage {} steht außerhalb der Grundstücksgrenze	Le champ au sol {} se trouve hors de la limite du terrain	El campo sobre suelo {} está fuera del límite de la parcela
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Die Blendung wird an angenommenen Sitzplätzen bewertet: in einem Raster, sitzend, mit Blick entlang beider Achsen des Raums	L'éblouissement est évalué à des places supposées : sur une grille, assis, regardant le long des deux axes de la salle	El deslumbramiento se evalúa en asientos supuestos: sobre una retícula, sentado, mirando a lo largo de ambos ejes de la sala
@@ -1167,6 +1182,7 @@ The mounting layout shows no enclosure	Der Montageplan zeigt keinen Schaltschran
 The numbering scheme needs a name	Das Nummerierungsschema braucht einen Namen	Le schéma de numérotation a besoin d'un nom	El esquema de numeración necesita un nombre
 The operation journal cannot be read: {}	Das Operationsjournal kann nicht gelesen werden: {}	Le journal des transactions ne peut pas être lu : {}	No se puede leer el diario de operaciones: {}
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Gesamtbreite und -höhe bemaßt (die Tiefe in einer Draufsicht; nicht in einer isometrischen Ansicht)	La largeur et la hauteur hors tout cotées (la profondeur dans une vue de dessus ; pas dans une vue isométrique)	El ancho y el alto totales acotados (la profundidad en una vista superior; no en una vista isométrica)
+The pages of a group take the function and location of its device tag instead of those of the block	Die Seiten einer Gruppe übernehmen Funktion und Ort ihres Betriebsmittelkennzeichens statt denen des Blocks	Les pages d'un groupe prennent la fonction et l'emplacement de son repère au lieu de ceux du bloc	Las páginas de un grupo toman la función y la ubicación de su identificador de aparato en lugar de las del bloque
 The parameter {} is there twice	Den Parameter {} gibt es zweimal	Le paramètre {} existe deux fois	El parámetro {} existe dos veces
 The part number must not be empty	Die Artikelnummer darf nicht leer sein	Le numéro d'article ne doit pas être vide	El número de artículo no puede estar vacío
 The plugin Project management is switched off	Das Plugin Projektverwaltung ist ausgeschaltet	Le plugin Gestion de projets est désactivé	El plugin Gestión de proyectos está desactivado
@@ -1213,6 +1229,7 @@ This page sets no cookies, uses no tracking and loads nothing from other servers
 This text cannot be typed into	In diesen Text kann nicht geschrieben werden	Ce texte ne peut pas être saisi	En este texto no se puede escribir
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gewinde oder Außendurchmesser der Anschlüsse eines Fluidartikels, z. B. G1/4 oder 8 mm: einer für alle Anschlusspunkte oder je einer in ihrer Reihenfolge, durch Semikolons getrennt	Filetages ou diamètres extérieurs des orifices d'un article fluidique, p. ex. G1/4 ou 8 mm : un pour tous les points de connexion, ou un pour chacun dans leur ordre, séparés par des points-virgules	Roscas o diámetros exteriores de las conexiones de un artículo de fluidos, p. ej. G1/4 u 8 mm: uno para todos los puntos de conexión, o uno para cada uno en su orden, separados por punto y coma
 Thyristor, triac, transistor	Thyristor, Triac, Transistor	Thyristor, triac, transistor	Tiristor, triac, transistor
+Tightening torque	Anzugsdrehmoment	Couple de serrage	Par de apriete
 Time	Zeit	Temps	Tiempo
 Time per drilling, punching or bending operation, s	Zeit pro Bohr-, Stanz- oder Biegevorgang, s	Temps par perçage, poinçonnage ou pliage, s	Tiempo por taladrado, punzonado o doblado, s
 Time per tool change, s	Zeit pro Werkzeugwechsel, s	Temps par changement d'outil, s	Tiempo por cambio de herramienta, s
@@ -1225,6 +1242,7 @@ Tool	Werkzeug	Outil	Herramienta
 Tools	Werkzeuge	Outils	Herramientas
 Top	Oben	Haut	Arriba
 Total	Gesamt	Total	Total
+Total quantity	Gesamtmenge	Quantité totale	Cantidad total
 Total weight	Gesamtgewicht	Poids total	Peso total
 Transformer	Transformator	Transformateur	Transformador
 Tutorial	Tutorial	Tutoriel	Tutorial
@@ -1291,7 +1309,9 @@ User name	Benutzername	Nom d'utilisateur	Nombre de usuario
 Users	Benutzer	Utilisateurs	Usuarios
 VAT ID	Umsatzsteuer-ID	Numéro de TVA	NIF-IVA
 Value	Wert	Valeur	Valor
+Value set	Wertesatz	Jeu de valeurs	Conjunto de valores
 Value set of the macro; values given too come first	Wertesatz des Makros; zusätzlich angegebene Werte gehen vor	Jeu de valeurs de la macro ; les valeurs données en plus priment	Conjunto de valores de la macro; los valores indicados además tienen prioridad
+Values	Werte	Valeurs	Valores
 Values of the macro's parameters and placeholders by name	Werte der Parameter und Platzhalter des Makros nach Name	Valeurs des paramètres et des espaces réservés de la macro par nom	Valores de los parámetros y marcadores de posición de la macro por nombre
 Variant	Variante	Variante	Variante
 Variant of the macro (default: its first)	Variante des Makros (Standard: seine erste)	Variante de la macro (par défaut : la première)	Variante de la macro (por defecto: la primera)

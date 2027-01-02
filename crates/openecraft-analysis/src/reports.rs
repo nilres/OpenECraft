@@ -25,6 +25,7 @@ mod diagrams;
 mod device_list;
 pub(crate) mod electrical_reports;
 mod fluid_reports;
+mod inventory;
 mod kept;
 mod overviews;
 mod structure_overview;
@@ -104,14 +105,18 @@ pub(crate) fn step_table(prj: &Project, an: &Analysis, kind: ReportKind) -> Tabl
         ReportKind::BoardOverview => electrical_reports::board_overview(prj, netlist, conns),
         ReportKind::CopperBars => copper_bars(prj),
         ReportKind::KnxDevices => knx_devices(prj),
-        ReportKind::DevicePartsList => overviews::parts_list(prj, idx, an, &an.ends),
-        ReportKind::PartCompanies => overviews::companies(prj, idx, an, &an.ends),
-        ReportKind::PlugOverview => overviews::plug_overview(prj, netlist, open),
-        ReportKind::SymbolOverview => overviews::symbol_overview(prj),
-        ReportKind::FormsOverview => overviews::forms_overview(prj),
-        ReportKind::FrameOverview => overviews::frame_overview(prj),
-        ReportKind::OptionsOverview => overviews::options_overview(prj),
+        ReportKind::DevicePartsList => inventory::parts_list(prj, idx, an, &an.ends),
+        ReportKind::PartCompanies => inventory::companies(prj, idx, an, &an.ends),
+        ReportKind::PlugOverview => inventory::plug_overview(prj, netlist, open),
+        ReportKind::SymbolOverview => inventory::symbol_overview(prj),
+        ReportKind::FormsOverview => inventory::forms_overview(prj),
+        ReportKind::FrameOverview => inventory::frame_overview(prj),
+        ReportKind::OptionsOverview => inventory::options_overview(prj),
         ReportKind::ConnectionTracking => connection_tracking(prj, netlist, conns),
+        ReportKind::AssemblyOverview => overviews::assembly_overview(prj, idx, an, &an.ends),
+        ReportKind::PlcCardOverview => overviews::plc_card_overview(prj, idx),
+        ReportKind::TitlePage => overviews::title_page(prj),
+        ReportKind::PlacedMacros => overviews::placed_macros(prj),
         ReportKind::PlcAssignment
         | ReportKind::TubingList
         | ReportKind::PctLoops
@@ -140,6 +145,33 @@ pub fn device_list_in(prj: &Project, an: &Analysis, units: &openecraft_core::tab
     device_list::device_list(prj, &an.index, units)
 }
 
+/// The reports of calculations that reckon with every terminal closed ([`openecraft_core::netlist::as_drawn`]).
+fn calculates(k: ReportKind) -> bool {
+    use ReportKind as K;
+    matches!(k, K::ShortCircuit | K::Selectivity | K::LoadCalculation | K::PowerSupplyBudget | K::CableSizing | K::InstallationCircuits | K::BoardOverview)
+}
+
+/// `t` of a calculation ([`calculates`]) with a row that names the terminals drawn open, which it takes as closed.
+fn name_closed_terminals(prj: &Project, k: ReportKind, mut t: Table) -> Table {
+    let opened: Vec<String> = openecraft_core::netlist::opened_terminals(prj).map(|(_, s)| format!("{}:{}", s.tag, prj.terminal_key(s))).collect();
+    if !calculates(k) || t.failed || opened.is_empty() || t.headers.is_empty() {
+        return t;
+    }
+    // Before the rows that sum the others, which are the last ones.
+    let at = t.rows.len() - t.sum_rows.min(t.rows.len());
+    let mut row = vec![String::new(); t.headers.len()];
+    row[0] = tr_fmt!("Calculated with these opened terminals closed: {}", opened.join(", "));
+    t.rows.insert(at, row);
+    t.targets.insert(at, openecraft_core::netlist::opened_terminals(prj).next().map(|(page, s)| (page, s.id)));
+    if at < t.parts.len() {
+        t.parts.insert(at, Vec::new());
+    }
+    if at <= t.depth.len() && t.tree_column.is_some() {
+        t.depth.insert(at, 0);
+    }
+    t
+}
+
 /// The built-in reports as registry entries, in the order of the Reports menu.
 pub fn builtin() -> Vec<Report> {
     ReportKind::ALL
@@ -153,8 +185,8 @@ pub fn builtin() -> Vec<Report> {
                 name: k.name().into(),
                 title: Text::Borrowed(k.title_key()),
                 keywords: keywords(k).iter().map(|w| (*w).to_string()).collect(),
-                run: Arc::new(move |prj, an| Ok(table(prj, an, k))),
-                reads: Some(reads),
+                run: Arc::new(move |prj, an| Ok(name_closed_terminals(prj, k, table(prj, an, k)))),
+                reads: Some(if calculates(k) { Arc::new(move |rd: &Reader| Ok(name_closed_terminals(&rd.view(&[Area::Pages, Area::Rest]), k, reads(rd)?))) } else { reads }),
                 // A property a report shows with the project information can show a setting through its format.
                 stamp: areas.contains(&Area::Info).then(|| Arc::new(openecraft_core::settings::stamp) as Arc<StampFn>),
                 areas,
@@ -168,7 +200,7 @@ pub fn builtin() -> Vec<Report> {
 /// [`openecraft_core::report_queries::Reader`]. A function gets a [`Reader::view`] of its areas, so a
 /// field it did not declare is empty and a test on the examples shows it.
 fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
-    use Area::{Connections, DuctFill, Ends, Field, Forms, Index, IndexRead, Info, Layout, Netlist, Open, OpenWires, Pages, PagesRead, Parts, Printing, Rest, Routing, Wiring};
+    use Area::{Connections, DuctFill, Ends, Field, Forms, Index, IndexRead, Info, Layout, Macros, Netlist, Open, OpenWires, Pages, PagesRead, Parts, Printing, Rest, Routing, Template, Wiring};
     let layout_and_parts = |f: fn(&Project) -> Table| -> Option<(Vec<Area>, Arc<ReadsFn>)> { Some((vec![Layout, Parts], Arc::new(move |rd: &Reader| Ok(f(&rd.view(&[Layout, Parts])))))) };
     let project: [Area; 2] = [Pages, Rest];
     match k {
@@ -201,23 +233,37 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
             Arc::new(move |rd: &Reader| Ok(bom(&rd.view(&[PagesRead, Rest, Layout, Parts, Forms]), rd.index(), rd, rd.ends()))),
         )),
         ReportKind::DevicePartsList | ReportKind::PartCompanies => {
-            let table = if k == ReportKind::DevicePartsList { overviews::parts_list } else { overviews::companies };
+            let table = if k == ReportKind::DevicePartsList { inventory::parts_list } else { inventory::companies };
             Some((
                 vec![PagesRead, Rest, Layout, Parts, IndexRead, Connections, Ends, Wiring, Routing],
                 Arc::new(move |rd: &Reader| Ok(table(&rd.view(&[PagesRead, Rest, Layout, Parts]), rd.index(), rd, rd.ends()))),
             ))
         }
-        ReportKind::PlugOverview => Some((vec![Pages, Rest, Netlist, Open], Arc::new(move |rd: &Reader| Ok(overviews::plug_overview(&rd.view(&project), rd.netlist(), rd.open()))))),
-        ReportKind::SymbolOverview => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(overviews::symbol_overview(&rd.view(&project)))))),
-        ReportKind::FormsOverview => Some((vec![Pages, Rest, Forms], Arc::new(|rd: &Reader| Ok(overviews::forms_overview(&rd.view(&[Pages, Rest, Forms])))))),
-        ReportKind::FrameOverview => Some((vec![Pages, Rest, Forms], Arc::new(|rd: &Reader| Ok(overviews::frame_overview(&rd.view(&[Pages, Rest, Forms])))))),
-        ReportKind::OptionsOverview => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(overviews::options_overview(&rd.view(&project)))))),
+        ReportKind::PlugOverview => Some((vec![Pages, Rest, Netlist, Open], Arc::new(move |rd: &Reader| Ok(inventory::plug_overview(&rd.view(&project), rd.netlist(), rd.open()))))),
+        ReportKind::SymbolOverview => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(inventory::symbol_overview(&rd.view(&project)))))),
+        ReportKind::FormsOverview => Some((vec![Pages, Rest, Forms], Arc::new(|rd: &Reader| Ok(inventory::forms_overview(&rd.view(&[Pages, Rest, Forms])))))),
+        ReportKind::FrameOverview => Some((vec![Pages, Rest, Forms], Arc::new(|rd: &Reader| Ok(inventory::frame_overview(&rd.view(&[Pages, Rest, Forms])))))),
+        ReportKind::OptionsOverview => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(inventory::options_overview(&rd.view(&project)))))),
         // The places of the steps count the columns: a scope of its own, as for the connection list.
         ReportKind::ConnectionTracking => Some((
             vec![Pages, Rest, Netlist, Connections],
             Arc::new(move |rd: &Reader| {
                 let prj = rd.view(&project);
                 Ok(openecraft_core::frame::with_column_offsets(&prj, || connection_tracking(&prj, rd.netlist(), rd.connections())))
+            }),
+        )),
+        ReportKind::AssemblyOverview => Some((
+            vec![Pages, Rest, Layout, Parts, Index, Connections, Ends, Wiring, Routing],
+            Arc::new(move |rd: &Reader| Ok(overviews::assembly_overview(&rd.view(&[Pages, Rest, Layout, Parts]), rd.index(), rd, rd.ends()))),
+        )),
+        ReportKind::TitlePage => Some((vec![Pages, Rest, Info, Template], Arc::new(|rd: &Reader| Ok(overviews::title_page(&rd.view(&[Pages, Rest, Info, Template])))))),
+        ReportKind::PlacedMacros => Some((vec![Pages, Rest, Macros], Arc::new(|rd: &Reader| Ok(overviews::placed_macros(&rd.view(&[Pages, Rest, Macros])))))),
+        // The references to the cards count the columns: a scope of its own, as for the connection list.
+        ReportKind::PlcCardOverview => Some((
+            vec![Pages, Rest, Parts, Index],
+            Arc::new(|rd: &Reader| {
+                let prj = rd.view(&[Pages, Rest, Parts]);
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || overviews::plc_card_overview(&prj, rd.index())))
             }),
         )),
         ReportKind::CableOverview => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_overview(&rd.view(&project), rd.connections()))))),
@@ -312,6 +358,10 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
         K::KnxDevices => &["KNX", "ETS", "Physical address", "Bus load", "Line coupler", "Physikalische Adresse", "Busspannungsversorgung"],
         K::DrillingPattern => &["Drilling plan", "Hole pattern", "Bohrbild", "NC"],
         K::CutoutLegend => &["Cut-out legend", "Openings", "Drilling view", "Ausbruchlegende", "Durchbrüche"],
+        K::AssemblyOverview => &["Modules", "Components", "Baugruppenübersicht"],
+        K::PlacedMacros => &["Placeholder objects", "Value sets", "Macro boxes", "Platzhalterobjekte"],
+        K::TitlePage => &["Cover sheet", "Project properties", "Project data", "Titelblatt", "Deckblatt"],
+        K::PlcCardOverview => &["Modules", "Rack", "I/O cards", "SPS-Kartenübersicht"],
         K::StructureOverview => &["IEC 81346", "IEC 61355", "Legend", "Strukturkennzeichenübersicht"],
         K::CableTotals => &["Cable drums", "Kabeltrommel"],
         K::DuctsRailsTotals => &["Wiring duct", "Mounting rail", "Cut list", "Kabelkanal", "Tragschiene"],
@@ -1140,6 +1190,8 @@ fn address_at(addresses: &Addresses, nl: &Netlist, id: u64) -> String {
 }
 
 fn plug_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
+    let drawn = openecraft_core::netlist::as_drawn(prj, nl);
+    let nl = &*drawn;
     let mut t = Table::with_widths(&[
         (tr_const!("Plug"), 0.8),
         (tr_const!("Pin"), 0.6),
@@ -1165,6 +1217,10 @@ fn plug_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
 /// The connections in the order they are followed from device to device ([`openecraft_core::tracking`]), a way after the
 /// other: named by its first and its last connection point, with a number where ways share both.
 fn connection_tracking(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Table {
+    let drawn = openecraft_core::netlist::as_drawn(prj, nl);
+    let nl = &*drawn;
+    let drawn_connections = openecraft_core::netlist::connections_as_drawn(prj, conns);
+    let conns = &*drawn_connections;
     let mut t = Table::with_widths(&[
         (tr_const!("Connection path"), 1.8),
         (tr_const!("Step no."), 0.4),
@@ -1419,6 +1475,8 @@ fn harness_data(prj: &Project, an: &dyn openecraft_core::harness::Wired, ends: &
 }
 
 fn potential_list(prj: &Project, nl: &Netlist) -> Table {
+    let drawn = openecraft_core::netlist::as_drawn(prj, nl);
+    let nl = &*drawn;
     let mut t = Table::with_widths(&[
         (tr_const!("Potential"), 1.0),
         (tr_const!("Type"), 1.2),
