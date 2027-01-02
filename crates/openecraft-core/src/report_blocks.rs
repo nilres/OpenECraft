@@ -127,12 +127,14 @@ pub fn graphic_columns(kind: impl Into<ReportId>) -> &'static [&'static str] {
 }
 
 /// The columns of a report only its graphic reads (the jumper kind and conductor as
-/// codes, the devices wired directly, the geometry of a copper bar): the table form
-/// leaves them out unless its report form names them.
+/// codes, the devices wired directly, the geometry of a copper bar) and the PLC address behind
+/// a terminal or pin: the table form leaves them out unless its report form names them.
 pub fn helper_columns(kind: impl Into<ReportId>) -> &'static [&'static str] {
     let kind = kind.into();
     if kind == ReportId::from(ReportKind::TerminalDiagram) {
-        &["Jumper kind", "Conductor kind", "External wired", "Internal wired"]
+        &["Jumper kind", "Conductor kind", "External wired", "Internal wired", "PLC address"]
+    } else if kind == ReportId::from(ReportKind::PlugDiagram) {
+        &["PLC address"]
     } else if kind == ReportId::from(ReportKind::CopperBars) {
         &["Geometry"]
     } else {
