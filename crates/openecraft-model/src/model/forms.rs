@@ -177,6 +177,9 @@ pub struct ReportForm {
     /// Every second row shaded.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shade_rows: bool,
+    /// Columns whose value starts a new page of a report page whenever it differs from that of the row above.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub new_page: Vec<String>,
     /// Alignment of columns by header name (default: left).
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub align: BTreeMap<String, Anchor>,
@@ -209,13 +212,18 @@ pub struct SortKey {
     pub descending: bool,
 }
 
-/// Keeps the rows whose cell in `column` passes (case-insensitive).
+/// Keeps the rows whose cell in `column` passes (case-insensitive), or with `negated` those whose cell does not.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct RowFilter {
     pub column: String,
     pub op: FilterOp,
     pub value: String,
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub negated: bool,
+    /// Kept in the form without filtering.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub inactive: bool,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -363,6 +371,10 @@ impl Default for ReportScheme {
 
 impl RowFilter {
     pub fn passes(&self, cell: &str) -> bool {
+        self.inactive || self.matches(cell) != self.negated
+    }
+
+    fn matches(&self, cell: &str) -> bool {
         let (c, v) = (cell.to_lowercase(), self.value.trim().to_lowercase());
         match self.op {
             FilterOp::Contains => c.contains(&v),
@@ -641,6 +653,9 @@ pub enum ReportRoot {
     /// parts, potentials (keyed by [`crate::properties::Object::Place`]), what the Unplaced pane
     /// lists. Views only.
     Unplaced,
+    /// The harnesses with their connectors, wires, protections, fixings and parts, what the Harness navigator
+    /// lists. Views only.
+    HarnessItem,
     /// The name of a kind of a newer version, saved as it was read: refusing it would keep the whole
     /// project from being opened for one definition. New kinds therefore are plain names.
     #[serde(untagged)]
@@ -693,6 +708,7 @@ impl ReportRoot {
             ReportRoot::PlugContact => tr("Plug pins"),
             ReportRoot::PlugSide => tr("Plug sides"),
             ReportRoot::Unplaced => tr("Unplaced"),
+            ReportRoot::HarnessItem => tr("Harnesses"),
             ReportRoot::Unknown(name) => name,
         }
     }
@@ -730,6 +746,7 @@ impl ReportRoot {
             | ReportRoot::PlugContact
             | ReportRoot::PlugSide
             | ReportRoot::Unplaced
+            | ReportRoot::HarnessItem
             | ReportRoot::Unknown(_) => return None,
         })
     }

@@ -154,7 +154,7 @@ pub enum Put {
     /// The project's title block of that name (the first of it).
     TitleBlock(String, Form),
     /// The form of a report, or of its scheme of that name.
-    Report(ReportId, String, ReportForm),
+    Report(ReportId, String, Box<ReportForm>),
     Stamp(Stamp),
 }
 
@@ -174,13 +174,13 @@ pub fn put(forms: &mut Forms, put: Put) -> Result<(), String> {
     match put {
         Put::TitleBlock(name, form) => *forms.title_blocks.iter_mut().find(|f| f.name == name).ok_or_else(|| tr_fmt!("No title block of the project named {}", name))? = form,
         Put::Report(kind, scheme, form) if scheme.is_empty() => {
-            if form == ReportForm::default() {
+            if *form == ReportForm::default() {
                 forms.reports.remove(&kind);
             } else {
-                forms.reports.insert(kind, form);
+                forms.reports.insert(kind, *form);
             }
         }
-        Put::Report(kind, scheme, form) => forms.schemes.iter_mut().find(|s| s.kind == kind && s.name == scheme).ok_or_else(|| tr_fmt!("Unknown scheme: {}", scheme))?.form = form,
+        Put::Report(kind, scheme, form) => forms.schemes.iter_mut().find(|s| s.kind == kind && s.name == scheme).ok_or_else(|| tr_fmt!("Unknown scheme: {}", scheme))?.form = *form,
         Put::Stamp(stamp) => forms.stamp = stamp,
     }
     Ok(())
@@ -391,6 +391,33 @@ pub fn column_combo(ui: &mut egui::Ui, id: (&str, usize), column: &mut String, h
     changed
 }
 
+/// The columns whose value starts a new page when it changes.
+pub fn new_page_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str], titles: &[&str]) -> Edit {
+    ui.label(RichText::new(tr("New page")).strong()).on_hover_text(tr("A new page starts whenever the value of the column differs from that of the row above; sort the rows by it"));
+    let mut edit = Edit::None;
+    let mut remove = None;
+    for (i, c) in form.new_page.iter_mut().enumerate() {
+        let menu = row_menu::begin(ui, ("new_page", row_menu::content(c)));
+        ui.horizontal(|ui| {
+            edit.changed(column_combo(ui, ("rfnewpage", i), c, headers, titles));
+            if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                remove = Some(i);
+            }
+        });
+        menu.end(ui);
+    }
+    if let Some(i) = remove {
+        form.new_page.remove(i);
+        edit.clicked(true, "remove_new_page_column");
+    }
+    let free = headers.iter().find(|h| !form.new_page.iter().any(|x| x == **h));
+    if let (Some(free), true) = (free, icons::text_button(ui, Icon::Plus, tr("Add column")).clicked()) {
+        form.new_page.push(free.to_string());
+        edit.clicked(true, "add_new_page_column");
+    }
+    edit
+}
+
 pub fn filter_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str], titles: &[&str]) -> Edit {
     ui.label(RichText::new(tr("Filter")).strong()).on_hover_text(tr("Only rows that pass all filters are shown"));
     let mut edit = Edit::None;
@@ -398,7 +425,11 @@ pub fn filter_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str],
     for (i, f) in form.filters.iter_mut().enumerate() {
         let menu = row_menu::begin(ui, ("filter", row_menu::content(f)));
         ui.horizontal(|ui| {
-            let mut changed = column_combo(ui, ("rffcol", i), &mut f.column, headers, titles);
+            let mut active = !f.inactive;
+            let mut changed = ui.checkbox(&mut active, "").on_hover_text(tr("Active: a filter that is not active stays in the form and keeps every row")).changed();
+            f.inactive = !active;
+            changed |= column_combo(ui, ("rffcol", i), &mut f.column, headers, titles);
+            changed |= ui.checkbox(&mut f.negated, tr("Negated")).on_hover_text(tr("Keeps the rows that do not match the filter")).changed();
             egui::ComboBox::from_id_salt(("rffop", i)).selected_text(f.op.title()).width(120.0).show_ui(ui, |ui| {
                 for op in forms::FilterOp::ALL {
                     changed |= ui.selectable_value(&mut f.op, op, op.title()).changed();
@@ -1571,6 +1602,8 @@ fn report_form_tab(session: &mut Session, plugins: &Plugins, fu: &mut FormsUi, e
                 edit.and(filter_editor(ui, &mut form, &all_headers, &all_titles));
                 ui.add_space(8.0);
                 edit.and(sort_editor(ui, &mut form, &all_headers, &all_titles));
+                ui.add_space(8.0);
+                edit.and(new_page_editor(ui, &mut form, &all_headers, &all_titles));
             });
         });
         ui.add_space(6.0);
@@ -1590,7 +1623,7 @@ fn report_form_tab(session: &mut Session, plugins: &Plugins, fu: &mut FormsUi, e
             edit.clicked(true, "move_report_column");
         }
     }
-    let edits = vec![(edit, Put::Report(kind, fu.scheme.clone(), form))];
+    let edits = vec![(edit, Put::Report(kind, fu.scheme.clone(), Box::new(form)))];
     out.errors = forms_write(session, fu, edits, steps);
     out.typed = name;
     if let Some(args) = command {

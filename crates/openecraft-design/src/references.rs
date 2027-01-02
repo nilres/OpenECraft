@@ -342,12 +342,22 @@ pub fn of_symbol(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sym
     references(prj, idx, page_i, def, symbol, true)
 }
 
+/// Whether a function drawn in `from` refers to the symbol `sym_id` on `page` ([`representation::refers`]); `from` is
+/// none while the project switches nothing off.
+fn refers_to(prj: &Project, from: Option<&representation::RepresentationType>, page: usize, sym_id: u64) -> bool {
+    let Some(from) = from else { return true };
+    let target = prj.pages.get(page).and_then(|p| p.symbols.iter().find(|s| s.id == sym_id));
+    target.is_none_or(|s| representation::refers(prj, from, representation::placed_type(prj, page, s)))
+}
+
 /// [`of_symbol`]; without `contacts` the main function of a device leaves out its contacts
 /// and the other functions its contact image shows ([`in_contact_image`]), keeping the rest, PLC points and boxes.
 fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol: &SymbolInst, contacts: bool) -> Vec<Reference> {
+    let from = (!prj.xref.unreferred.is_empty()).then(|| representation::placed_type(prj, page_i, symbol));
+    let to = |loc: &&Loc| refers_to(prj, from, loc.page, loc.sym_id);
     let mut refs = Vec::new();
     let mut add = |loc: &Loc| {
-        if loc.sym_id != symbol.id { refs.push(Reference { text: loc.reference_from(prj, page_i), page: Some(loc.page), sym_id: loc.sym_id }); }
+        if loc.sym_id != symbol.id && to(&loc) { refs.push(Reference { text: loc.reference_from(prj, page_i), page: Some(loc.page), sym_id: loc.sym_id }); }
     };
     if let Some((page, f)) = prj.function_place(symbol).filter(|_| !symbol.tag.is_empty()) {
         add(&Loc { page, sym_id: f.id, pos: f.pos });
@@ -359,14 +369,14 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
         Func::Aux(_) | Func::Auxiliary if device.is_some_and(|d| !pairs(prj, d, symbol.id).is_empty()) => {}
         Func::Aux(_) | Func::Auxiliary => {
             if let Some(device) = device.filter(|d| !d.mains.is_empty()) {
-                for loc in per_type(prj, device.mains.iter()) { add(loc); }
+                for loc in per_type(prj, device.mains.iter().filter(to)) { add(loc); }
             } else { refs.push(Reference::missing()); }
         }
         Func::Overview | Func::Plc => {
-            if let Some(device) = device { for loc in per_type(prj, device.mains.iter()) { add(loc); } }
+            if let Some(device) = device { for loc in per_type(prj, device.mains.iter().filter(to)) { add(loc); } }
         }
         Func::Main { .. } if !symbol.box_role.is_device() => {
-            if let Some(device) = device { for loc in per_type(prj, device.mains.iter().filter(|l| l.page != page_i)) { add(loc); } }
+            if let Some(device) = device { for loc in per_type(prj, device.mains.iter().filter(|l| l.page != page_i).filter(to)) { add(loc); } }
         }
         Func::Main { .. } => {
             if let Some(device) = device {
@@ -376,7 +386,7 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
                     }
                 }
                 for loc in &device.plc_points { add(loc); }
-                for loc in per_type(prj, device.boxes.iter().filter(|l| l.page != page_i)) { add(loc); }
+                for loc in per_type(prj, device.boxes.iter().filter(|l| l.page != page_i).filter(to)) { add(loc); }
             }
         }
         Func::Interruption => {
@@ -385,7 +395,7 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
             refs.extend(others.iter().zip(texts).map(|(loc, text)| Reference { text, page: Some(loc.page), sym_id: loc.sym_id }));
             if refs.is_empty() { refs.push(Reference::missing()); }
         }
-        Func::Plug(kind) => refs.extend(mating_pins(prj, idx, page_i, symbol, kind, true)),
+        Func::Plug(kind) => refs.extend(mating_pins(prj, idx, page_i, symbol, kind, true).into_iter().filter(|r| r.page.is_none_or(|page| refers_to(prj, from, page, r.sym_id)))),
         _ => {}
     }
     if matches!(symbol.func(def), Func::Main { .. }) && !symbol.tag.is_empty() {
@@ -393,7 +403,7 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
     }
     if let Some(device) = device.filter(|_| !symbol.is_placement()) {
         let placed = placed(prj, device, symbol.id);
-        refs.extend(placed.into_iter().map(|loc| Reference { text: loc.reference_from(prj, page_i), page: Some(loc.page), sym_id: loc.sym_id }));
+        refs.extend(placed.into_iter().filter(to).map(|loc| Reference { text: loc.reference_from(prj, page_i), page: Some(loc.page), sym_id: loc.sym_id }));
     }
     refs
 }

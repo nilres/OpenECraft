@@ -35,6 +35,7 @@ fn cabinet(depth: f32) -> (Project, Vec<Connection>) {
         harness: "-WH1".into(),
         joint: "",
         wires: Arc::new([]),
+        description: String::new(),
         route_traced: false,
     };
     let conns = vec![conn(0, 1), conn(2, 3)];
@@ -81,4 +82,64 @@ fn a_wire_without_a_way_is_left_to_the_panel() {
     let (mut prj, conns) = cabinet(235.0);
     prj.harnesses[0].space = 0;
     assert!(all(&prj, &conns).is_empty());
+}
+
+/// The cabinet with a second wire `-S1 – -K1` beside the first; both are cores of -W5.
+fn cable() -> (Project, Vec<Connection>) {
+    let (mut prj, mut conns) = cabinet(235.0);
+    let mut symbols = prj.pages[0].symbols.clone();
+    for (i, tag) in ["-K1", "-S1"].into_iter().enumerate() {
+        symbols.push(SymbolInst { id: 31 + i as u64, sym: "coil".into(), tag: tag.into(), ..Default::default() });
+    }
+    prj.pages[0].symbols = symbols;
+    // Drawn the other way round.
+    let (a, b) = (PinRef { page: 0, sym: 4, pin: 1 }, PinRef { page: 0, sym: 5, pin: 1 });
+    conns.push(Connection { key: connection_key(&prj, a, b), a, b, number: "4".into(), ..conns[1].clone() });
+    for (c, core) in conns[1..].iter_mut().zip(["1", "2"]) {
+        (c.cable, c.core) = ("-W5".into(), core.into());
+    }
+    prj.cables.push(crate::model::Cable { id: 50, tag: "-W5".into(), cores: "1 2".into(), diameter: 9.0, ..Default::default() });
+    (prj, conns)
+}
+
+#[test]
+fn the_cores_of_a_cable_take_one_way_and_have_one_length() {
+    let (prj, conns) = cable();
+    let routes = all(&prj, &conns);
+    assert_eq!(routes.len(), 3);
+    assert_eq!(routes[&conns[1].key].length, routes[&conns[2].key].length);
+    let wires = crate::harness::listed(&prj, conns.iter(), &|_, _| None);
+    let t = topology::stored(&prj.harnesses[0], &wires, &[]);
+    let of = |id: u64| t.segments.iter().find(|s| s.id == id).unwrap().diameter;
+    // The cable alone, and beside the wire to -S2.
+    assert_near(&[of(43)], &[9.0]);
+    let wire = crate::harness::outer_diameter("1.5");
+    assert_near(&[of(41)], &[(81.0 + wire * wire).sqrt() * 1.15]);
+}
+
+#[test]
+fn a_cable_whose_cores_part_is_left_to_the_panel() {
+    let (mut prj, mut conns) = cable();
+    // Its second core goes on to -S2.
+    prj.pages[0].symbols[5].tag = "-S2".into();
+    conns[2].key = connection_key(&prj, conns[2].a, conns[2].b);
+    assert!(all(&prj, &conns).keys().eq([&conns[0].key]));
+}
+
+#[test]
+fn a_cable_with_a_core_outside_the_harness_is_left_to_the_panel() {
+    let (prj, mut conns) = cable();
+    conns[2].harness.clear();
+    assert!(all(&prj, &conns).keys().eq([&conns[0].key]));
+}
+
+#[test]
+fn the_cores_of_a_cable_take_the_same_of_two_equal_ways() {
+    let (mut prj, conns) = cable();
+    let twin = Segment { id: 44, name: "S44".into(), ..prj.harnesses[0].segments[2].clone() };
+    prj.harnesses[0].segments.push(twin);
+    let wires = crate::harness::listed(&prj, conns.iter(), &|_, _| None);
+    let t = topology::stored(&prj.harnesses[0], &wires, &[]);
+    let of = |n: usize| t.routes[wires.iter().position(|w| w.key == conns[n].key).unwrap()].clone().unwrap();
+    assert_eq!(of(1), of(2).into_iter().rev().collect::<Vec<_>>());
 }

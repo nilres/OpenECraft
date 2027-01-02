@@ -36,7 +36,8 @@ beside those of IEC 60757, each with its name and the colour it is drawn in, suc
 `LBU` light blue for the neutral and `DBU` dark blue for DC control circuits; they are
 accepted wherever a wire colour is (wires, potentials, the default, two colours such
 as `WH/LBU`) and the wire lists, wire labels and marking show them as written. A code
-that wires or potentials use cannot be deleted.
+that wires or potentials use cannot be deleted. Report formats read the name of the colour as `connection.color_name` (`list_connections` gives it
+too): those of IEC 60757 are translated by the program, those of the project by its dictionary.
 
 ## Connection classes
 
@@ -69,6 +70,18 @@ in the wire properties (or `update_wire` with an empty `core_offset` / `cable_of
 places them automatically again. Cable overview and
 cable diagram reports, cables in the BOM by length, checks for unknown cables, cores
 used twice or not in the cable.
+
+*Extra length of field cables* in the properties of a device adds its length to every field cable that ends at the device, once per
+end, e.g. for the way inside a machine from the last node to the motor. It comes on top of the reserve and the length inside an enclosure
+that the rules of the *Field wiring* give every cable; the cut length is rounded up afterwards. `field_plan` shows both ends as
+`extra_m`. A negative length is reported and not added. Cables routed in 3D inside an enclosure do not read it.
+
+**Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
+cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
+whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
+states it too. A core without a cross-section is no answer to a connection that asks for one.
+Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
+core fits stays where it is and is named. Spare cores are left free.
 
 ## Connection and cable definitions
 
@@ -197,7 +210,7 @@ points of one connection give different values, as after joining two wires, the 
 nearer the source of the connection counts; the check *Definition points that contradict
 each other* (`conflicting_definition_points`) reports the connection once. The wire
 properties show where the number and the values of
-the points come from. A point placed on no line by the command
+the points come from. The *Description* of a point is a remark on its connection, which report formats can show. A point placed on no line by the command
 `place_definition_point` plans a connection between two connection points before it is
 drawn; the command `list_connections` lists it with the values of the point. Once the connection is drawn, the check reports
 the planned point, which it no longer reads. The check reports
@@ -282,6 +295,13 @@ horizontal, `variant` 1 or 2), `add_bridge` (`direction` the connection comes fr
 with `autoconnect` to draw the wires to facing connection points, `update_connection_symbol`,
 `list_connection_symbols` (kind, routing, links and the wires of each). `autoconnect`
 takes the ids of connection symbols too.
+
+## Cutting a section
+
+*Home › Cut section* cuts the selection out and keeps its connections: every wire that leaves the section ends at an
+interruption point with the next free number, and the section takes along a point of the same number on a short wire. Pasted on
+another page, it is connected as before, and each point refers to its counterpart. The command `move_circuit_section` does both in
+one step, with a `prefix` for the numbers.
 
 ## Source and target
 

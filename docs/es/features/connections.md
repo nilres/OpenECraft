@@ -38,7 +38,8 @@ ejemplo `LBU` azul claro para el neutro y `DBU` azul oscuro para los circuitos d
 DC; se aceptan allí donde se indica un color de hilo (hilos, potenciales, valor por
 defecto, dos colores como `WH/LBU`) y las listas de hilos, las etiquetas de hilos y el
 marcado los muestran tal como están escritos. Un código que usan hilos o potenciales no
-se puede eliminar.
+se puede eliminar. Los formatos de informe leen el nombre del color como `connection.color_name` (`list_connections` también lo da): los de
+IEC 60757 los traduce el programa, los del proyecto su diccionario.
 
 ## Clases de conexión
 
@@ -74,6 +75,19 @@ seleccionado se pueden arrastrar a su sitio y conservan su desplazamiento desde 
 cables y
 diagrama de cables, cables en la lista de materiales por longitud, comprobaciones de
 cables desconocidos y de conductores usados dos veces o que no están en el cable.
+
+*Longitud adicional de los cables de campo* en las propiedades de un aparato se suma a cada cable de campo que termina en él, una vez por
+extremo, p. ej. para el recorrido dentro de una máquina desde el último nodo hasta el motor. Se añade a la reserva y a la longitud dentro del armario
+que las reglas del *Cableado de campo* dan a cada cable; después se redondea la longitud de corte. `field_plan` muestra ambos
+extremos como `extra_m`. Una longitud negativa se señala y no se suma. Los cables tendidos en 3D dentro de un armario no la leen.
+
+**Reasignar conductores** en el menú contextual de un cable del navegador de cables pone sus
+conexiones en conductores que sirven: un conductor de protección en un conductor de protección, una
+pantalla en una pantalla, y una conexión cuyo hilo o potencial indica una sección, o cuyo hilo indica
+un color, solo en un conductor que también lo indica. Un conductor sin sección no responde a una
+conexión que pide una. Las conexiones que sirven se quedan; *Reasignar todos los conductores* las
+toma de nuevo en el orden del dibujo. Lo que no encaja en ninguno queda donde está y se indica. Los
+conductores de reserva quedan libres.
 
 ## Definiciones de conexión y de cable
 
@@ -217,7 +231,7 @@ antiguo pasan a esos puntos al abrirlo. Cuando dos puntos de una conexión dan v
 distintos, como tras unir dos hilos, cuenta el punto más cercano al origen de la conexión;
 la comprobación *Puntos de definición contradictorios* (`conflicting_definition_points`)
 notifica la conexión una vez. Las propiedades del hilo muestran de dónde vienen el número y los valores
-de los puntos. Un
+de los puntos. La *Descripción* de un punto es una observación sobre su conexión, que los formatos de informe pueden mostrar. Un
 punto colocado sin línea con el comando `place_definition_point` planifica una conexión
 entre dos puntos de conexión antes de dibujarla; el comando `list_connections` la lista con
 los valores del punto. Una vez dibujada la conexión, la comprobación
@@ -312,6 +326,13 @@ indica), `add_corner` (los brazos, de los hilos que hay allí, p. ej. `down left
 hilos hacia los puntos de conexión enfrentados, `update_connection_symbol`,
 `list_connection_symbols` (tipo, encaminamiento, vínculos y los hilos de cada uno).
 `autoconnect` admite también los identificadores de símbolos de conexión.
+
+## Cortar una sección
+
+*Inicio › Cortar sección* corta la selección conservando sus conexiones: cada hilo que sale de la sección termina en un
+punto de interrupción con el siguiente número libre, y la sección se lleva un punto del mismo número en un hilo corto. Pegada en
+otra página está conectada como antes, y cada punto remite a su contraparte. El comando `move_circuit_section` hace ambas cosas en
+un paso, con un `prefix` para los números.
 
 ## Origen y destino
 

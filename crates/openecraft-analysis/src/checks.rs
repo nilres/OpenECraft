@@ -49,8 +49,8 @@ pub fn trade_of(check: &str) -> &'static str {
     match check {
         "numbers_not_finite" | "assembly_cycle" | "variant_cycle" | "part_number_case" | "part_number_twice" | "part_properties" | "part_system_numbers" | "part_symbols" | "accessories" | "required_accessories" | "main_functions" | "integration" | "foreign_keys" | "record_references" | "configurations" | "structure" | "irregular_tags"
         | "representation_types" | "page_numbers" | "letter_codes" | "translations" | "readability" | "moved_lines" | "expensive_formats" | "standards"
-        | "property_arrangements" | "preplanning" | "plot_frame_areas" | "values_at_disallowed_levels" | "item_numbers" | "symbol_inputs" | "macro_values" => "",
-        "mounting_pages" | "duct_fill" | "climate" | "temperature_rise" | "enclosure_models" | "separation" | "mounting_marks" | "routing_3d" | "route_rules" | "door_crossings" => "mechanical",
+        | "property_arrangements" | "preplanning" | "plot_frame_areas" | "values_at_disallowed_levels" | "item_numbers" | "bill_numbers" | "monitored_parts" | "symbol_inputs" | "macro_values" => "",
+        "mounting_pages" | "duct_fill" | "climate" | "temperature_rise" | "enclosure_models" | "separation" | "mounting_marks" | "routing_3d" | "route_rules" | "door_crossings" | "drilling_data" => "mechanical",
         "fluid_and_process" => "fluid",
         "buildings" | "installation" | "knx" => "installation",
         _ => "electrical",
@@ -132,6 +132,7 @@ pub fn builtin() -> Vec<Check> {
         reading("routing_3d", tr_const!("3D routing"), &[Area::Routing], |_, rd| check_routing(rd.routing())).explained(tr_const!("A wire, cable or tube finds no way through the enclosure in 3D, or a frozen route changed its length. The way needs free space for its thickness and room to bend with its radius. Fix: move its ends or the items in the way, add a duct or a routing path, or choose a thinner line; release a frozen route to route it anew.")),
         reading("route_rules", tr_const!("Routing rules"), &[Area::Pages, Area::Rest, Area::Connections, Area::Wiring, Area::Routing], |prj, rd| if prj.layout.route_rules.is_empty() { Vec::new() } else { openecraft_core::routing3d::manual::rule_problems(prj, rd) }).explained(tr_const!("A routing rule leads a wire, or all wires and cables it applies to, through cable ducts and routing paths or round them. A step is skipped where its duct or path is gone, closed, does not admit them or lies on no way of theirs; the other steps still hold. Fix: change or remove the rule, or open the way.")),
         reading("door_crossings", tr_const!("Door crossings"), &[Area::Rest], |prj, _| openecraft_core::panel::crossings::problems(prj)).explained(tr_const!("A door crossing is where wires, cables and tubes cross the hinge of a door leaf. It has to lie on a leaf that exists, within its height and beside the other crossings of the leaf. Fix: move, narrow or remove the crossing, or give it another leaf.")),
+        reading("drilling_data", tr_const!("Drilling data"), &[Area::Layout, Area::Parts], |prj, _| panel::drilling_problems(prj)).explained(tr_const!("A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.")),
         reading("structure", tr_const!("Structure identifiers"), &[Area::Pages, Area::Rest], |prj, _| {
             let mut v: Vec<Issue> = openecraft_core::structure::problems(prj).into_iter().map(|message| Issue::plain(Severity::Warning, message, None)).collect();
             v.extend(openecraft_core::structure_boxes::problems(prj));
@@ -149,6 +150,11 @@ pub fn builtin() -> Vec<Check> {
         )
         .explained(tr_const!("The tag of a device, cable or harness is not made of a structure and a name as the project writes them, so it is kept as it was typed and does not follow a change of the structure. Fix: write the tag with its structure identifiers and name in the order of the project; if it is meant to be so, nothing has to be done.")),
         Check::declared("representation_types", tr_const!("Representation types"), of_inactive_types, |found| check_representation_types(found)).explained(tr_const!("A device is drawn with a symbol of a representation type that is not active in this project. Fix: activate the representation type in the project settings, or replace the symbol by one of an active type.")),
+        reading("bill_numbers", tr_const!("Position numbers of the bill of materials"), &[Area::PagesRead, Area::Rest, Area::Layout, Area::Parts, Area::IndexRead, Area::Connections, Area::Ends, Area::Wiring, Area::Routing], |prj, rd| {
+            // Most projects have none: nothing is counted for them.
+            if prj.bill_numbers.is_empty() { Vec::new() } else { check_bill_numbers(prj, rd.index(), rd, rd.ends()) }
+        }).explained(tr_const!("The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.")),
+        reading("monitored_parts", tr_const!("Monitored parts"), &[Area::PagesRead, Area::Rest, Area::Layout, Area::Parts, Area::IndexRead, Area::Connections, Area::Ends, Area::Wiring, Area::Routing], |prj, rd| crate::monitored::problems(prj, rd.index(), rd, rd.ends())).explained(tr_const!("The project has a list of the parts it is meant to use, and it uses a part more often than allowed, has some of it still to place, or uses a part that is not on the list. Fix: remove or exchange the surplus part, or change the number allowed in the pane Monitored parts; what is still to be used is a note until the project is finished.")),
         reading("page_numbers", tr_const!("Page numbers used more than once"), &[Area::Pages, Area::Rest], |prj, _| check_page_numbers(prj)).explained(tr_const!("Two pages have the same name, so a cross reference or an interruption point that names a page cannot tell them apart. Fix: rename or renumber one of the pages.")),
         Check::declared("plot_frame_areas", tr_const!("Path areas of the plot frames"), frames_with_areas, |frames| check_plot_frame_areas(frames)).explained(tr_const!("The path areas of a plot frame say where its columns and rows are. An area that overlaps another gives a position two designations, one outside the border lies where no path is, and one without width or height holds no position. Fix: correct the edges and sizes of the areas in the plot frame tab, or set the frame back to even columns and rows.")),
         reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())).explained(tr_const!("An interruption point continues a connection on another page by its name. A point set to outgoing needs a point of the same name set to incoming on a later page, and the other way round. Fix: correct the name or the direction of the point, or add the missing point on the other page.")),
@@ -252,13 +258,13 @@ fn check_plot_frame_areas(frames: &[(PlotFrame, Option<usize>)]) -> Vec<Issue> {
     v
 }
 
-/// Pages whose full name (designation and number, `structure::page_full_name`) a page before them has: cross
+/// Pages whose full name (designation and number, `Project::page_full_name`) a page before them has: cross
 /// references and the pages a name finds cannot tell them apart. Pages of different designations may share a number.
 fn check_page_numbers(prj: &Project) -> Vec<Issue> {
     let mut seen: BTreeSet<String> = BTreeSet::new();
     let mut v = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
-        let full = openecraft_core::structure::page_full_name(pg);
+        let full = prj.page_full_name(pg);
         if !seen.insert(full.clone()) {
             let found = openecraft_core::issue!(Severity::Warning, Some((pi, 0)), "Page name {} is used more than once: cross references are ambiguous", full).about([pg.id]).discriminated("");
             v.push(if pg.locked { found } else { found.fixed_by(quick_fix(tr_const!("Give the page the next free page number"), &[], "renumber_page", json!({ "id": pg.id }))) });
@@ -362,8 +368,8 @@ fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str,
     let contained = prj.configuration.instances.iter().flat_map(|i| openecraft_core::macro_class::instances::contained(prj, i)).map(|m| m.name.clone());
     let macros = prj.pages.iter().flat_map(|p| &p.macro_boxes).map(|b| b.name.clone()).chain(contained).map(|name| ("component_class", name));
     let arrangements = prj.scheme_usage().into_keys().map(|name| ("property_scheme", name));
-    let marking = &prj.revision_marking;
-    let chosen = [("check_scheme", &prj.check_settings.scheme_id), ("revision_style", &marking.style), ("revision_index_scheme", &marking.index_scheme)];
+    let (marking, bundled) = (&prj.revision_marking, &prj.scheme_bundles);
+    let chosen = [("check_scheme", &prj.check_settings.scheme_id), ("revision_style", &marking.style), ("revision_index_scheme", &marking.index_scheme), ("comparison_scheme", &bundled.comparison), ("import_scheme", &bundled.import)];
     let chosen = chosen.into_iter().filter_map(|(kind, id)| prj.key_of_id(kind, id).map(|key| (kind, key)));
     frames.chain(title_blocks).chain(symbols).chain(reports).chain(tables).chain(labeling).chain(numbering).chain(arrangements).chain(chosen).chain(macros).collect()
 }
@@ -496,12 +502,15 @@ fn lost_choices(prj: &Project) -> Vec<(&'static str, usize)> {
     let lost = |r: &str| !r.is_empty() && openecraft_core::props::scheme(prj, r).is_none();
     let placed: usize = prj.scheme_usage().into_iter().filter(|(r, _)| lost(r)).map(|(_, n)| n).sum();
     let defaults = prj.property_db.symbol_schemes.values().chain(prj.property_db.functions.iter().map(|d| &d.scheme)).filter(|r| lost(r)).count();
-    let marking = &prj.revision_marking;
+    let (marking, bundled) = (&prj.revision_marking, &prj.scheme_bundles);
+    let gone = |kind: &str, id: &str| usize::from(!id.is_empty() && prj.scheme_in_use(kind).is_none());
     let chosen = [
         ("property_scheme", placed + defaults),
         ("check_scheme", usize::from(!prj.check_settings.scheme_id.is_empty() && prj.checks().scheme.is_none())),
         ("revision_style", usize::from(!marking.style.is_empty() && prj.revision_style_by_id(&marking.style).is_none())),
         ("revision_index_scheme", usize::from(!marking.index_scheme.is_empty() && prj.revision_index_scheme_by_id(&marking.index_scheme).is_none())),
+        ("comparison_scheme", gone("comparison_scheme", &bundled.comparison)),
+        ("import_scheme", gone("import_scheme", &bundled.import)),
     ];
     chosen.into_iter().filter(|(_, n)| *n > 0).collect()
 }
@@ -513,6 +522,8 @@ fn check_lost_choices(lost: &[(&'static str, usize)]) -> Vec<Issue> {
         .map(|(kind, n)| match *kind {
             "check_scheme" => issue!(Severity::Warning, None, "The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file"),
             "revision_style" => issue!(Severity::Warning, None, "The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file"),
+            "comparison_scheme" => issue!(Severity::Warning, None, "The comparison scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file"),
+            "import_scheme" => issue!(Severity::Warning, None, "The import scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file"),
             "revision_index_scheme" => issue!(Severity::Warning, None, "The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file"),
             _ => issue!(Severity::Warning, None, "{} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file", n),
         })
@@ -564,6 +575,8 @@ fn check_standards(prj: &Project, used: &std::collections::BTreeSet<(&'static st
             "check_scheme" => issue!(Severity::Warning, None, "Check scheme {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
             "component_class" => issue!(Severity::Warning, None, "Macro {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
             "revision_style" => issue!(Severity::Warning, None, "Revision style {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
+            "comparison_scheme" => issue!(Severity::Warning, None, "Comparison scheme {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
+            "import_scheme" => issue!(Severity::Warning, None, "Import scheme {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
             "revision_index_scheme" => issue!(Severity::Warning, None, "The numbering scheme of the revision index {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
             _ => issue!(Severity::Warning, None, "Plot frame {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
         })
@@ -873,6 +886,10 @@ fn check_function_parts(prj: &Project) -> Vec<Issue> {
         }
     }
     issues
+}
+
+fn check_bill_numbers(prj: &Project, idx: &Index, an: &dyn openecraft_core::harness::Wired, ends: &openecraft_core::production::Ends) -> Vec<Issue> {
+    crate::bill::numbers::problems(prj, crate::reports::bom_groups(prj, idx, an, ends).keys())
 }
 
 /// Accessories (auxiliary and signal contacts, …) only work attached to a part they
@@ -1485,7 +1502,15 @@ fn check_pole_pairs(prj: &Project) -> Vec<Issue> {
 fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
     use openecraft_core::strips::LinkProblem;
     let mut v = Vec::new();
+    // A finding with the terminals it is about and its place at the first one, so that a check of the
+    // strip alone finds it and a click leads there.
+    let pages = std::cell::LazyCell::new(|| prj.pages.iter().enumerate().flat_map(|(page, p)| p.symbols.iter().map(move |s| (s.id, page))).collect::<HashMap<u64, usize>>());
+    let at_terminals = |severity, message: String, ids: Vec<u64>| {
+        let place = ids.first().and_then(|id| Some((*pages.get(id)?, *id)));
+        Issue::plain(severity, message, place).about(ids)
+    };
     for strip in prj.strips.keys() {
+        let chains = openecraft_core::strips::chains(prj, strip);
         for p in openecraft_core::strips::link_problems(prj, strip) {
             v.push(match p {
                 LinkProblem::Loose { key: Some(key), ids } => openecraft_core::issue!(Severity::Warning, None, "{}: a jumper of terminal {} ends at a terminal that is not on the strip", strip, key).about(ids).discriminated("loose"),
@@ -1497,9 +1522,9 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
         for j in openecraft_core::strips::strip_jumpers(prj, strip) {
             let Some(message) = j.problem_text(strip) else { continue };
             let severity = if j.problem == Some(openecraft_core::strips::JumperProblem::NoPart) { Severity::Info } else { Severity::Warning };
-            v.push(Issue::plain(severity, message, None));
+            v.push(at_terminals(severity, message, chains.iter().find(|c| c.number == j.number).map(|c| c.ids.clone()).unwrap_or_default()));
         }
-        v.extend(openecraft_core::strips::level_problems(prj, strip).into_iter().map(|m| Issue::plain(Severity::Warning, m, None)));
+        v.extend(openecraft_core::strips::level_findings(prj, strip).into_iter().map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
     }
     for tag in prj.devices.keys() {
         for (id, part) in openecraft_core::strips::unused_terminal_parts(prj, tag) {
@@ -1621,6 +1646,7 @@ fn check_wiring_marks(prj: &Project, wiring: &[RoutedWire]) -> Vec<Issue> {
     for w in wiring {
         match openecraft_core::wiring::status(prj, w) {
             openecraft_core::wiring::Status::Changed => v.push(openecraft_core::issue!(Severity::Warning, None, "Wire {} – {} changed after it was wired", w.from, w.to)),
+            openecraft_core::wiring::Status::OneEndChanged(_) => v.push(openecraft_core::issue!(Severity::Warning, None, "Wire {} – {} changed after one end of it was connected", w.from, w.to)),
             openecraft_core::wiring::Status::Problem => {
                 let note = openecraft_core::wiring::mark_of(prj, w).map(|m| m.note.clone()).unwrap_or_default();
                 v.push(openecraft_core::issue!(Severity::Warning, None, "Wiring problem {} – {}: {}", w.from, w.to, note));

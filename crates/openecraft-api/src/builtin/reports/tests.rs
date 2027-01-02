@@ -614,6 +614,12 @@ fn report_blocks_and_schemes_are_set_and_generated_in_typed_steps_that_undo() {
     assert_eq!((scheme.forms.schemes.len(), scheme.forms.schemes[0].form.rows), (1, 2));
     let again = step(&p, &scheme, "set_report_scheme", json!({ "name": "Short", "kind": "cable-connections", "form": { "rows": 3 } }), true, &[]);
     assert_eq!((again.forms.schemes.len(), again.forms.schemes[0].form.rows), (1, 3), "replaced");
+    // A negated filter: no core of -W1 is left.
+    let filter = json!({ "column": "Cable", "op": "Equals", "value": "-W1", "negated": true });
+    let others = step(&p, &scheme, "set_report_scheme", json!({ "name": "Short", "kind": "cable_connections", "form": { "filters": [filter] } }), true, &[]);
+    let others = step(&p, &others, "set_report_block", json!({ "name": "Cables", "kind": "cable_connections", "scheme": "Short" }), true, &[]);
+    let others = step(&p, &others, "generate_report_blocks", json!({ "name": "Cables" }), true, &[]);
+    assert!(pages_of(&others, "Cables").is_empty(), "a page set per cable, and the project has only that one");
     let block = step(&p, &scheme, "set_report_block", json!({ "name": "Cables", "kind": "cable_connections", "scheme": "Short", "function": "=A1" }), true, &[]);
     assert_eq!((block.report_blocks[0].scheme.as_str(), block.report_blocks[0].function.as_str()), ("Short", "A1"));
     let both = step(&p, &block, "set_report_block", json!({ "name": "Devices", "kind": "device_list", "per_group": false }), true, &[]);
@@ -889,4 +895,18 @@ fn detaching_the_pages_of_a_frozen_block_is_one_step() {
     let free = step(&p, &frozen, "detach_report_pages", json!({ "name": "List" }), true, &[]);
     assert!(pages_of(&free, "List").is_empty());
     assert_eq!(free.pages.len(), frozen.pages.len());
+}
+
+#[test]
+fn the_standard_form_of_a_report_is_set_and_reset_in_typed_steps() {
+    use crate::builtin::step_testing::refused;
+    let (p, prj) = setup();
+    let kind = openecraft_core::model::ReportId::from(openecraft_core::model::ReportKind::DeviceList);
+    let form = json!({ "title": "Devices", "new_page": [device_list_headers(&prj)[1]] });
+    let set = step(&p, &prj, "set_report_form", json!({ "kind": "device_list", "form": form }), true, &[]);
+    assert_eq!((set.forms.reports[&kind].title.as_str(), set.forms.reports[&kind].new_page.len()), ("Devices", 1));
+    let reset = step(&p, &set, "set_report_form", json!({ "kind": "device_list" }), true, &[]);
+    assert!(!reset.forms.reports.contains_key(&kind));
+    assert!(refused(&p, &prj, "set_report_form", json!({ "kind": "rockets" })).contains("rockets"));
+    assert!(refused(&p, &prj, "set_report_form", json!({ "kind": "device_list", "form": { "new_page": 3 } })).contains("Invalid form"));
 }

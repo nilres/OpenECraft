@@ -11,11 +11,13 @@
 3D routing	Prowadzenie 3D
 3D view	Widok 3D
 A connection class needs a name	Klasa połączenia musi mieć nazwę
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	Kopia zastępuje stronę o tej samej nazwie w jej miejscu; urządzenia narysowane na tej stronie zachowują oznaczenia
 A cutout needs a width and a height	Wycięcie wymaga szerokości i wysokości
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Oprawa jest obliczana tylko na podstawie swojego strumienia świetlnego: podaj rozsył światła dla jej artykułu
 A motion named {} already exists	Ruch o nazwie {} już istnieje
 A routing path needs {} points at least	Ścieżka prowadzenia wymaga co najmniej {} punktów
 A scenario named {} already exists	Scenariusz o nazwie {} już istnieje
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Drugi program do każdego, który zostawia mostki podtrzymujące: przecina tylko te mostki, gdy elementy są wyłamane
 A section cannot be moved into itself	Sekcji nie można przenieść do niej samej
 Above	Powyżej
 Above {} V: no SELV or PELV	Powyżej {} V: ani SELV, ani PELV
@@ -107,6 +109,7 @@ Circuit breaker	Wyłącznik nadprądowy
 Circuits	Obwody
 Class	Klasa
 Classes	Klasy
+Classification	Klasyfikacja
 Clear filters	Wyczyść filtry
 Clearance bottom	Odstęp dolny
 Clearance top	Odstęp górny
@@ -160,6 +163,7 @@ Core	Żyła
 Cores	Żyły
 Corner	Narożnik
 Corner radius	Promień narożnika
+Correction of the time estimate	Korekta szacowania czasu
 Cost of running closer than the segregation distance	Koszt prowadzenia bliżej niż odległość separacji
 Count	Liczba
 Count once for the whole device or terminal strip	Licz raz dla całego aparatu lub listwy zaciskowej
@@ -174,6 +178,7 @@ Currency	Waluta
 Current	Prąd
 Current (A)	Prąd (A)
 Custom	Niestandardowy
+Cut threads on the machine	Nacinaj gwinty na maszynie
 Cutout	Wycięcie
 Cutouts	Wycięcia
 DCavg (%)	DCavg (%)
@@ -292,6 +297,7 @@ Floor plan	Rzut
 Fluid device	Urządzenie płynowe
 Fluid device groups	Grupy urządzeń płynowych
 Fluid netlist	Lista sieci płynowych
+Fluid power	Technika płynowa
 Format	Format
 Forms and frames	Formularze i ramki
 Frame	Ramka
@@ -319,6 +325,7 @@ Glare rating	Wskaźnik olśnienia
 Graphics	Grafika
 Grid	Siatka
 Group	Grupa
+Group by	Grupuj według
 Group the pages by structure	Grupuj strony według struktury
 Groups	Grupy
 Harness	Wiązka przewodów
@@ -326,6 +333,7 @@ Harness data	Dane wiązki
 Harness tag, e.g. -WH1	Oznaczenie wiązki, np. -WH1
 Harness {} has no wires	Wiązka {} nie ma przewodów
 Harnesses	Wiązki przewodów
+Harnesses in the bill of materials	Wiązki przewodów w zestawieniu materiałów
 Heating	Ogrzewanie
 Height	Wysokość
 Height above floor	Wysokość nad podłogą
@@ -334,6 +342,7 @@ Highest short-circuit current	Największy prąd zwarciowy
 History	Historia
 Hose no.	Nr węża
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Jak blado jest rysowany, w procentach w stronę papieru (0: we własnych kolorach)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Jak nazywają się programy, bez rozszerzenia, z symbolami zastępczymi {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} i {number}; {number:4} ma cztery cyfry; puste: {enclosure}_{sheet}
 IT system	Układ IT
 Identifier	Identyfikator
 Identifying letter	Litera kodu
@@ -382,8 +391,12 @@ Key	Klucz
 Key of the setting, e.g. project.warn_moved or warn_moved	Klucz ustawienia, np. project.warn_moved lub warn_moved
 Kind	Rodzaj
 Label	Etykieta
+Labeling scheme	Schemat oznaczania
 Language	Język
 Languages	Języki
+Larger round holes are milled, mm	Większe otwory okrągłe są frezowane, mm
+Largest difference between hole and tool, mm	Największa różnica między otworem a narzędziem, mm
+Largest difference of the next tool from the hole, mm	Największa różnica między następnym narzędziem a otworem, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Największy dopuszczalny wskaźnik olśnienia (UGR), od 10 do 40; 0: wartość dla przeznaczenia
 Largest illuminance	Największe natężenie oświetlenia
 Last change	Ostatnia zmiana
@@ -399,6 +412,9 @@ Legal notice	Nota prawna
 Legal notice of the operator, disclaimer and privacy notice	Nota prawna operatora, wyłączenie odpowiedzialności i informacja o ochronie prywatności
 Length	Długość
 Length counted for what runs along it, in mm (0: as drawn)	Długość w mm liczona dla wszystkiego, co nią biegnie (0: jak narysowano)
+Length from which an edge of a cutout gets one holding tab, mm	Długość, od której krawędź wycięcia otrzymuje jeden mostek podtrzymujący, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Długość, od której krawędź wycięcia otrzymuje trzy mostki podtrzymujące, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Długość, od której krawędź wycięcia otrzymuje dwa mostki podtrzymujące, mm
 Letter-code class	Klasa kodu literowego
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Litery od A do Z, dalsze dopuszczalne kody po | (QA|FC); puste: litery symboli
 Level	Poziom
@@ -433,6 +449,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Strumień świetlny
 MTTFd (years)	MTTFd (lata)
 Machine	Maszyna
+Machine of the copper bars	Maszyna dla szyn miedzianych
+Machine of the sheet metal faces	Maszyna dla powierzchni blaszanych
 Macro	Makro
 Macro name	Nazwa makra
 Macro of the library (default: its only macro)	Makro z biblioteki (domyślnie: jej jedyne makro)
@@ -459,6 +477,7 @@ Messages	Komunikaty
 Metal carriers meeting at a node are connected	Metalowe nośniki kabli stykające się w węźle są połączone
 Metre	Metr
 Millimetre	Milimetr
+Milling feed, mm/min	Posuw frezowania, mm/min
 Minimum digits of the counter (leading zeros)	Minimalna liczba cyfr licznika (zera wiodące)
 Missing parameter: {}	Brak parametru: {}
 Missing value for --{}	Brak wartości dla --{}
@@ -491,6 +510,7 @@ Never	Nigdy
 New	Nowy
 New accessory list	Nowa lista akcesoriów
 New group	Nowa grupa
+New identifier	Nowy identyfikator
 New installation	Nowa instalacja
 New name	Nowa nazwa
 New part number	Nowy numer artykułu
@@ -504,8 +524,10 @@ No circuit {}	Brak obwodu {}
 No circuits found	Nie znaleziono obwodów
 No connection point {}	Brak punktu przyłączeniowego {}
 No connection {}	Brak połączenia {}
+No copper bar {}	Brak szyny miedzianej {}
 No core {} on cable {}	Brak żyły {} w kablu {}
 No device {}	Brak urządzenia {}
+No enclosure in the panel layout yet.	W układzie szafy nie ma jeszcze obudowy.
 No enclosure named {}	Brak obudowy o nazwie {}
 No enclosure {}	Brak obudowy {}
 No escape route {}	Brak drogi ewakuacyjnej {}
@@ -554,6 +576,7 @@ No terminal strip {}	Brak listwy zaciskowej {}
 No terminal {} on strip {}	Brak zacisku {} na listwie {}
 No title block named {}	Brak tabliczki rysunkowej o nazwie {}
 No title block of the project named {}	Brak tabliczki rysunkowej projektu o nazwie {}
+No update scheme {}	Brak schematu aktualizacji {}
 No user defined property {}	Brak właściwości zdefiniowanej przez użytkownika {}
 No wire with id {}	Brak przewodu o identyfikatorze {}
 No workspace named {}	Nie ma obszaru roboczego o nazwie {}
@@ -589,7 +612,9 @@ Off	Wył.
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Starsze wersje OpenECraft, także te u współpracowników, nie mogą otworzyć przekonwertowanego projektu.
 On	Wł.
 Only rows containing this text	Tylko wiersze zawierające ten tekst
+Only the boxes this update scheme takes	Tylko ramki, które obejmuje ten schemat aktualizacji
 Only web and e-mail addresses (http, https, mailto) are links	Tylko adresy internetowe i e-mail (http, https, mailto) są linkami
+Only {} connected	Podłączono tylko {}
 Open	Otwarte
 Open link	Otwórz łącze
 Open the dialogs again that were open at exit in the reopened project	Otwórz ponownie w ponownie otwartym projekcie okna dialogowe otwarte przy zamykaniu
@@ -597,6 +622,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft jest dostarczany bez gwarancji. Jego obliczenia i kontrole wspomagają projektowanie; wykwalifikowana osoba musi sprawdzić wyniki pod kątem obowiązujących norm i przepisów.
 Opening	Otwór
 Operating pressure	Ciśnienie robocze
+Operations	Operacje
 Option {}: {} is not one of its choices	Opcja {}: {} nie jest jedną z jej wartości do wyboru
 Order number	Numer zamówieniowy
 Orientation	Orientacja
@@ -608,6 +634,7 @@ Outline	Obrys
 Output	Wyjście
 Output file; without it the content is returned	Plik wyjściowy; bez niego zwracana jest zawartość
 Output voltage (V)	Napięcie wyjściowe (V)
+Overlap of nibbling hits (0 … 0.9)	Nakładanie się uderzeń przy nadkrawaniu (0 … 0.9)
 Overview	Przegląd
 Own item of the visual inspection	Własny punkt oględzin
 PCT loop	Pętla AKPiA
@@ -625,6 +652,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Ilość w opakowaniu
 Page	Strona
 Page description	Opis strony
+Page name	Nazwa strony
 Page name as shown by list_pages	Nazwa strony w postaci wyświetlanej przez list_pages
 Page name as shown by list_pages (default: all pages)	Nazwa strony wyświetlana przez list_pages (domyślnie: wszystkie strony)
 Page name {} is used more than once: cross references are ambiguous	Nazwa strony {} jest używana więcej niż raz: odsyłacze są niejednoznaczne
@@ -650,6 +678,8 @@ Part data is maintained in the parts management	Dane artykułów są utrzymywane
 Part number	Numer artykułu
 Part number already exists	Numer artykułu już istnieje
 Part number of the luminaire	Numer artykułu oprawy
+Part numbers	Numery artykułów
+Part numbers that differ only in case	Numery artykułów różniące się tylko wielkością liter
 Part picture	Obraz artykułu
 Part {}	Artykuł {}
 Partition	Przegroda
@@ -682,7 +712,9 @@ Plugs	Wtyki
 Polarity	Biegunowość
 Poles	Bieguny
 Ports	Porty
+Pos	Poz.
 Position	Pozycja
+Position number	Numer pozycji
 Position switch, proximity sensor	Łącznik pozycyjny, czujnik zbliżeniowy
 Position switches	Łączniki pozycyjne
 Potential	Potencjał
@@ -720,6 +752,7 @@ Project management	Zarządzanie projektami
 Project manager	Kierownik projektu
 Project name	Nazwa projektu
 Project properties	Właściwości projektu
+Project the macro was made in	Projekt, w którym powstało makro
 Properties	Właściwości
 Property	Właściwość
 Prospective fault current at the origin (kA)	Spodziewany prąd zwarciowy w złączu (kA)
@@ -738,6 +771,7 @@ RCD trip time at 5 × IΔn (ms)	Czas zadziałania RCD przy 5 × IΔn (ms)
 Rack	Kaseta
 Rail	Szyna
 Range	Zakres
+Rapid traverse, mm/min	Posuw szybki, mm/min
 Rated current	Prąd znamionowy
 Rated diversity factor	Znamionowy współczynnik obciążenia
 Rated power	Moc znamionowa
@@ -795,6 +829,7 @@ Restore	Przywróć
 Result	Wynik
 Reviewer	Recenzent
 Revision	Rewizja
+Revision style	Styl rewizji
 Revision {}	Rewizja {}
 Rework	Poprawka
 Right	Prawo
@@ -831,12 +866,12 @@ Search	Wyszukaj
 Search parts	Wyszukaj artykuły
 Searching…	Wyszukiwanie…
 Section	Sekcja
+Section of the option	Sekcja opcji
 Segment	Odcinek
 Segment {} already exists	Segment {} już istnieje
 Select	Zaznacz
 Select a part in the tree or create a new one.	Wybierz artykuł w drzewie lub utwórz nowy.
 Selection list	Lista wyboru
-Sensor	Czujnik
 Sensors, switches, pushbuttons	Czujniki, łączniki, przyciski
 Separator text	Tekst separatora
 Server	Serwer
@@ -844,8 +879,10 @@ Service space	Przestrzeń serwisowa
 Settings	Ustawienia
 Shape	Kształt
 Sheets	Arkusze
+Shield	Ekran
 Short-circuit current	Prąd zwarciowy
 Short-circuit voltage	Napięcie zwarcia
+Shortest path between the hits of a tool	Najkrótsza droga między uderzeniami narzędzia
 Show history	Pokaż historię
 Show the logos of the catalogs	Pokaż loga katalogów
 Show the page that was open last in the reopened project	Pokaż ostatnio otwartą stronę w ponownie otwartym projekcie
@@ -878,6 +915,7 @@ Smallest illuminance	Najmniejsze natężenie oświetlenia
 Solenoid not linked	Cewka niepowiązana
 Sort by	Sortuj według
 Source	Źródło
+Source of the macro, e.g. a drawing number	Źródło makra, np. numer rysunku
 Spare	Rezerwa
 Stairs	Schody
 Stand-offs	Kołki dystansowe
@@ -900,6 +938,7 @@ Subproject name	Nazwa podprojektu
 Subsystem	Podsystem
 Successor	Następca
 Summary	Podsumowanie
+Supplementary field	Pole dodatkowe
 Supplier	Dostawca
 Supply	Zasilanie mediami
 Supply system	Sieć zasilająca
@@ -937,6 +976,7 @@ The PLC plugin is switched off	Wtyczka PLC jest wyłączona
 The change could not be made an undo step and was not made	Zmiana nie mogła zostać krokiem cofania i nie została wykonana
 The changes are listed as files only: {}	Zmiany są wymienione tylko jako pliki: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Polecenia w kolejności: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	Kopie otrzymują numer następny po najwyższym w swojej strukturze lub sekcji
 The doors shown closed (otherwise they are left out and the inside shows)	Drzwi pokazane jako zamknięte (w przeciwnym razie są pomijane i widać wnętrze)
 The first {} of {} rows	Pierwsze {} z {} wierszy
 The freestanding PV array {} stands outside the plot boundary	Naziemne pole PV {} stoi poza granicą działki
@@ -971,10 +1011,13 @@ The template has no parameter {}	Szablon nie ma parametru {}
 There is a connection symbol at this point already	W tym punkcie jest już symbol połączenia
 There is no room for the items side by side	Brak miejsca na elementy obok siebie
 Thermal	Termika
+Thickest sheet or bar, mm	Najgrubsza blacha lub szyna, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ta strona nie zapisuje plików cookie, nie stosuje śledzenia i nie ładuje niczego z innych serwerów.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gwinty lub średnice zewnętrzne przyłączy elementu płynowego, np. G1/4 lub 8 mm: jeden dla wszystkich punktów przyłączenia albo po jednym dla każdego w ich kolejności, oddzielone średnikami
 Thyristor, triac, transistor	Tyrystor, triak, tranzystor
 Time	Czas
+Time per drilling, punching or bending operation, s	Czas na operację wiercenia, wykrawania lub gięcia, s
+Time per tool change, s	Czas na wymianę narzędzia, s
 Title block	Tabliczka rysunkowa
 Title blocks	Tabliczki rysunkowe
 To	Do
@@ -1003,6 +1046,7 @@ Unknown face: {}	Nieznana ściana: {}
 Unknown field: {}	Nieznane pole: {}
 Unknown format: {}	Nieznany format: {}
 Unknown function definition: {}	Nieznana definicja funkcji: {}
+Unknown handle: {}	Nieznany punkt chwytu: {}
 Unknown kind of library item: {}	Nieznany rodzaj elementu biblioteki: {}
 Unknown kind of library item: {} (kinds: {})	Nieznany rodzaj elementu biblioteki: {} (rodzaje: {})
 Unknown language: {}	Nieznany język: {}
@@ -1027,6 +1071,7 @@ Unknown symbol: {}	Nieznany symbol: {}
 Unknown view: {}	Nieznany widok: {}
 Unplaced	Nieumieszczone
 Update	Aktualizuj
+Update schemes of macros	Schematy aktualizacji makr
 Upload	Prześlij
 Uploading {}…	Przesyłanie {}…
 Use	Przeznaczenie
@@ -1039,6 +1084,7 @@ Value	Wartość
 Variant	Wariant
 Variant of the macro (default: its first)	Wariant makra (domyślnie: pierwszy)
 Version	Wersja
+Version of the macro, e.g. 1.2	Wersja makra, np. 1.2
 View	Widok
 Viewer	Przeglądający
 Visual inspection	Oględziny
@@ -1056,16 +1102,19 @@ White	Biały
 Why the message is accepted	Dlaczego komunikat został zaakceptowany
 Width	Szerokość
 Width and height must be greater than 0	Szerokość i wysokość muszą być większe niż 0
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Szerokość mostków podtrzymujących, które trzymają element frezowanego wycięcia w blasze, mm; 0: brak
 Window	Okno
 Wire	Przewód
 Wire colour code {} is used {} times (wires, potentials, wire default)	Kod koloru przewodu {} jest użyty {} razy (przewody, potencjały, domyślny)
 Wire colours	Kolory przewodów
+Wire list	Lista przewodów
 Wire number	Numer przewodu
 Wire numbering	Numeracja przewodów
 Wired	Podłączone
 Wires	Przewody
 Wiring	Okablowanie
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Wykonuje się tam pracę niebezpieczną w ciemności: obszar zachowuje podczas pracy awaryjnej jedną dziesiątą swojego natężenia oświetlenia, co najmniej 15 lx
+Workflow bundles	Zestawy schematów
 Working plane	Płaszczyzna robocza
 X position in mm (not for a whole page)	Położenie X w mm (nie dla całej strony)
 Y position in mm, downwards (not for a whole page)	Położenie Y w mm, w dół (nie dla całej strony)
@@ -1109,6 +1158,7 @@ yes	tak
 {} changes of the operation journal were not in the files yet: they were replayed	Zmiany dziennika operacji, których nie było jeszcze w plikach, zostały zastosowane ponownie: {}
 {} circuits	Obwody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nie stoi na podłodze: wybierz artykuł oznaczony do montażu na podłodze
+{} errors, {} warnings	Błędy: {}, ostrzeżenia: {}
 {} exists already	{} już istnieje
 {} exists already: pass overwrite to replace it	{} już istnieje: podaj overwrite, aby go zastąpić
 {} is missing at this revision	Brak {} w tej rewizji
@@ -1124,6 +1174,7 @@ yes	tak
 {} parts	Artykuły: {}
 {} projects	Projekty: {}
 {} users	Użytkownicy: {}
+{} wires have no length yet: they are not in the list of new wires	Przewody bez długości: {}; nie ma ich na liście nowych przewodów
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, razem z przewodem do {}
 {}: {}	{}: {}

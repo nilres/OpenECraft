@@ -25,6 +25,7 @@ pub mod arrangement_ui;
 pub mod assistant_ui;
 pub mod attrs;
 pub mod backstage;
+pub mod bill_ui;
 pub mod cables_pane;
 pub mod cables_ui;
 pub mod connections_pane;
@@ -43,6 +44,7 @@ pub mod cross_select_ui;
 pub mod dialog;
 pub mod dock_ui;
 pub mod edge_tabs_ui;
+pub mod monitored_ui;
 pub mod monitors_ui;
 pub mod mounting_views_ui;
 pub mod page_views_ui;
@@ -50,9 +52,11 @@ pub mod pane_windows_ui;
 pub mod project_windows_ui;
 pub mod files;
 pub mod find_ui;
+pub mod go_to_ui;
 pub mod help_pane;
 pub mod layout_panes;
 pub mod insert_center_ui;
+pub mod adapt_ui;
 pub mod navigator;
 pub mod plc_pane;
 pub mod strips_pane;
@@ -84,6 +88,7 @@ pub mod buildings_ui;
 pub mod floor_plan_ui;
 pub mod installation_ui;
 pub mod harness_ui;
+pub mod harnesses_pane;
 pub mod integration_ui;
 pub mod languages_ui;
 pub mod lighting_ui;
@@ -95,10 +100,14 @@ pub mod electrical_ui;
 pub mod inspection_ui;
 pub mod plc_ui;
 pub mod plugins_ui;
+pub mod export_profile_ui;
+pub mod machining_ui;
 pub mod records_ui;
 pub mod plug_sides_ui;
 pub mod plugs_ui;
 pub mod tables_ui;
+pub mod page_filter_ui;
+pub mod page_list_ui;
 pub mod pages_ui;
 pub mod page_dnd;
 pub mod page_move_ui;
@@ -109,6 +118,8 @@ pub mod potentials_ui;
 pub mod connection_classes_ui;
 pub mod projects_ui;
 pub mod properties_ui;
+pub mod property_editors_ui;
+pub mod structure_bulk_ui;
 pub mod structure_ui;
 pub mod preplanning_ui;
 pub mod window_frame_ui;
@@ -118,7 +129,7 @@ pub mod simulation_ui;
 pub mod singleline_ui;
 pub mod remote_ui;
 #[cfg(test)]
-mod testkit;
+pub(crate) mod testkit;
 pub mod branches_ui;
 pub mod git_ui;
 pub mod requests_ui;
@@ -178,6 +189,8 @@ pub struct ShellState {
     pub docks: Vec<(String, String)>,
     /// Panes the user floated or docked against their default (current workspace).
     pub placement: crate::dock::Placement,
+    /// Per-document overrides for automatic left/right side-panel hiding.
+    pub panel_auto_hide: crate::dock::PanelAutoHide,
     /// The pages of the second pages (number, page id).
     pub page_views: Vec<(u32, u64)>,
     /// The id of the page shown when the editor ended (0: none), shown again at the start
@@ -206,6 +219,8 @@ pub struct ShellState {
     pub frame_stats: bool,
     /// How cross references of new projects name the target page.
     pub xref_page: openecraft_core::model::XrefPage,
+    /// The name of the working section the page list was limited to last, for the next start; empty: all pages.
+    pub page_filter: String,
     /// Extend the schematic placement crosshair to the edges of the canvas.
     pub full_crosshair: bool,
     /// Multiple copy places the copies with the mouse, not at a distance in mm.
@@ -289,6 +304,7 @@ impl Default for ShellState {
             workspace: "schematic".into(),
             docks: Vec::new(),
             placement: crate::dock::Placement::default(),
+            panel_auto_hide: crate::dock::PanelAutoHide::default(),
             page_views: Vec::new(),
             last_page: 0,
             open_dialogs: Vec::new(),
@@ -302,6 +318,7 @@ impl Default for ShellState {
             view_3d: crate::panel_ui::Prefs3d::default(),
             frame_stats: false,
             xref_page: openecraft_core::model::XrefPage::Full,
+            page_filter: String::new(),
             full_crosshair: false,
             copy_with_mouse: false,
             dynamic_input: true,
@@ -409,6 +426,8 @@ pub enum Deferred {
     Cmd(Cmd),
     /// A device shown in the panel layout (`true`: in the 3D view).
     Focus(String, bool),
+    /// An item of the panel layout shown there: enclosure, item id, in the 3D view.
+    FocusItem(usize, u64, bool),
     /// A page shown (and an item on it selected) by a reference: where a frozen page sends it.
     Goto(usize, u64),
     /// A page shown in the page pane worked in, frozen or not; `true`: opened, not turned
@@ -568,7 +587,7 @@ pub fn view_may_edit(ctx: &egui::Context, rect: egui::Rect) -> bool {
 pub struct ViewCopy {
     /// The generation of the project the copy is.
     generation: Option<u64>,
-    prj: Project,
+    prj: Box<Project>,
 }
 
 impl ViewCopy {
@@ -577,7 +596,7 @@ impl ViewCopy {
         let generation = session.prj.generation();
         if self.generation != Some(generation) {
             openecraft_core::engine::stats::cloned_project();
-            self.prj = Project::clone(&session.prj);
+            *self.prj = Project::clone(&session.prj);
             self.generation = Some(generation);
         }
         &mut self.prj

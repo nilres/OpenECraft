@@ -11,11 +11,13 @@
 3D routing	Pozare 3D
 3D view	Vedere 3D
 A connection class needs a name	O clasă de conexiune are nevoie de un nume
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	O copie înlocuiește pagina cu același nume la locul ei; aparatele desenate pe acea pagină își păstrează identificatorii
 A cutout needs a width and a height	Un decupaj are nevoie de o lățime și o înălțime
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Un corp de iluminat este calculat numai după fluxul său luminos: atribuiți articolului său o distribuție luminoasă
 A motion named {} already exists	Există deja o mișcare cu numele {}
 A routing path needs {} points at least	O cale de pozare necesită cel puțin {} puncte
 A scenario named {} already exists	Există deja un scenariu cu numele {}
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Un al doilea program pentru fiecare care lasă punți de fixare: taie doar aceste punți, după ce piesele au fost scoase
 A section cannot be moved into itself	O secțiune nu poate fi mutată în ea însăși
 Above	Deasupra
 Above {} V: no SELV or PELV	Peste {} V: nici SELV, nici PELV
@@ -107,6 +109,7 @@ Circuit breaker	Întrerupător automat
 Circuits	Circuite
 Class	Clasă
 Classes	Clase
+Classification	Clasificare
 Clear filters	Ștergere filtre
 Clearance bottom	Distanță jos
 Clearance top	Distanță sus
@@ -160,6 +163,7 @@ Core	Fir
 Cores	Fire
 Corner	Colț
 Corner radius	Rază de colț
+Correction of the time estimate	Corecția estimării de timp
 Cost of running closer than the segregation distance	Costul trecerii mai aproape decât distanța de separare
 Count	Număr
 Counterpart	Contrapiesă
@@ -173,6 +177,7 @@ Currency	Monedă
 Current	Curent
 Current (A)	Curent (A)
 Custom	Personalizat
+Cut threads on the machine	Executarea filetelor pe mașină
 Cutout	Decupaj
 Cutouts	Decupaje
 DCavg (%)	DCavg (%)
@@ -288,6 +293,7 @@ Floor plan	Plan
 Fluid device	Dispozitiv de fluid
 Fluid device groups	Grupuri de dispozitive de fluid
 Fluid netlist	Listă de rețele de fluid
+Fluid power	Tehnică fluidică
 Format	Format
 Forms and frames	Formulare și chenare
 Frame	Cadru
@@ -315,6 +321,7 @@ Glare rating	Indice de orbire
 Graphics	Grafică
 Grid	Grilă
 Group	Grup
+Group by	Grupare după
 Group the pages by structure	Gruparea paginilor după structură
 Groups	Grupe
 Harness	Cablaj
@@ -322,6 +329,7 @@ Harness data	Date de cablaj
 Harness tag, e.g. -WH1	Identificatorul cablajului, de ex. -WH1
 Harness {} has no wires	Cablajul {} nu are conductoare
 Harnesses	Cablaje
+Harnesses in the bill of materials	Cablaje în lista de materiale
 Heating	Încălzire
 Height	Înălțime
 Height above floor	Înălțime deasupra podelei
@@ -330,6 +338,7 @@ Highest short-circuit current	Cel mai mare curent de scurtcircuit
 History	Istoric
 Hose no.	Nr. furtun
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Cât de șters este desenat, procent spre hârtie (0: în culorile sale)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Cum se numesc programele, fără extensie, cu substituenții {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} și {number}; {number:4} are patru cifre; gol: {enclosure}_{sheet}
 IT system	Schemă IT
 Identifier	Identificator
 Identifying letter	Literă de identificare
@@ -378,8 +387,12 @@ Key	Cheie
 Key of the setting, e.g. project.warn_moved or warn_moved	Cheia setării, de ex. project.warn_moved sau warn_moved
 Kind	Tip
 Label	Etichetă
+Labeling scheme	Schemă de marcare
 Language	Limbă
 Languages	Limbi
+Larger round holes are milled, mm	Găurile rotunde mai mari sunt frezate, mm
+Largest difference between hole and tool, mm	Cea mai mare diferență între gaură și sculă, mm
+Largest difference of the next tool from the hole, mm	Cea mai mare diferență între scula următoare și gaură, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Cel mai mare indice de orbire (UGR) admis, de la 10 la 40; 0: cel al utilizării
 Largest illuminance	Cea mai mare iluminare
 Last change	Ultima modificare
@@ -395,6 +408,9 @@ Legal notice	Informații legale
 Legal notice of the operator, disclaimer and privacy notice	Informații legale ale operatorului, declinarea răspunderii și notificarea de confidențialitate
 Length	Lungime
 Length counted for what runs along it, in mm (0: as drawn)	Lungime în mm socotită pentru tot ce trece pe ea (0: ca în desen)
+Length from which an edge of a cutout gets one holding tab, mm	Lungimea de la care o margine a unui decupaj primește o punte de fixare, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Lungimea de la care o margine a unui decupaj primește trei punți de fixare, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Lungimea de la care o margine a unui decupaj primește două punți de fixare, mm
 Letter-code class	Clasa codului de litere
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Litere de la A la Z, alte coduri acceptate după | (QA|FC); gol: literele simbolurilor
 Level	Nivel
@@ -429,6 +445,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Flux luminos
 MTTFd (years)	MTTFd (ani)
 Machine	Mașină
+Machine of the copper bars	Mașina pentru barele de cupru
+Machine of the sheet metal faces	Mașina pentru fețele din tablă
 Macro	Macro
 Macro name	Nume macro
 Macro of the library (default: its only macro)	Macro-ul bibliotecii (implicit: singurul ei macro)
@@ -455,6 +473,7 @@ Messages	Mesaje
 Metal carriers meeting at a node are connected	Suporturile metalice de cabluri care se întâlnesc într-un nod sunt conectate
 Metre	Metru
 Millimetre	Milimetru
+Milling feed, mm/min	Avans de frezare, mm/min
 Minimum digits of the counter (leading zeros)	Numărul minim de cifre al contorului (zerouri la început)
 Missing parameter: {}	Parametru lipsă: {}
 Missing value for --{}	Valoare lipsă pentru --{}
@@ -487,6 +506,7 @@ Never	Niciodată
 New	Nou
 New accessory list	Listă nouă de accesorii
 New group	Grup nou
+New identifier	Identificator nou
 New installation	Instalație nouă
 New name	Nume nou
 New part number	Număr de articol nou
@@ -500,8 +520,10 @@ No circuit {}	Niciun circuit {}
 No circuits found	Nu s-au găsit circuite
 No connection point {}	Niciun punct de conectare {}
 No connection {}	Nicio conexiune {}
+No copper bar {}	Nu există bara de cupru {}
 No core {} on cable {}	Niciun fir {} pe cablul {}
 No device {}	Niciun dispozitiv {}
+No enclosure in the panel layout yet.	Nu există încă nicio carcasă în amplasarea panoului.
 No enclosure named {}	Nicio carcasă cu numele {}
 No enclosure {}	Nicio carcasă {}
 No escape route {}	Nicio cale de evacuare {}
@@ -550,6 +572,7 @@ No terminal strip {}	Nu există șirul de borne {}
 No terminal {} on strip {}	Nu există borna {} pe șirul {}
 No title block named {}	Niciun cartuș numit {}
 No title block of the project named {}	Niciun cartuș al proiectului numit {}
+No update scheme {}	Nicio schemă de actualizare {}
 No user defined property {}	Nu există proprietatea definită de utilizator {}
 No wire with id {}	Niciun conductor cu ID-ul {}
 No workspace named {}	Niciun spațiu de lucru numit {}
@@ -585,7 +608,9 @@ Off	Dezactivat
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Versiunile mai vechi ale OpenECraft, inclusiv cele ale colegilor, nu pot deschide proiectul convertit.
 On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
+Only the boxes this update scheme takes	Numai casetele pe care le ia această schemă de actualizare
 Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web și de e-mail (http, https, mailto) sunt linkuri
+Only {} connected	Doar {} conectat
 Open	Deschis
 Open link	Deschide linkul
 Open the dialogs again that were open at exit in the reopened project	Redeschide în proiectul redeschis dialogurile deschise la ieșire
@@ -593,6 +618,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft este oferit fără garanție. Calculele și verificările sale sprijină proiectarea; o persoană calificată trebuie să verifice rezultatele în raport cu standardele și reglementările aplicabile.
 Opening	Deschidere
 Operating pressure	Presiune de lucru
+Operations	Operații
 Option {}: {} is not one of its choices	Opțiunea {}: {} nu este una dintre opțiunile sale de alegere
 Order number	Număr de comandă
 Orientation	Orientare
@@ -604,6 +630,7 @@ Outline	Contur
 Output	Ieșire
 Output file; without it the content is returned	Fișier de ieșire; fără el, conținutul este returnat
 Output voltage (V)	Tensiune de ieșire (V)
+Overlap of nibbling hits (0 … 0.9)	Suprapunerea loviturilor de nibelare (0 … 0.9)
 Overview	Prezentare generală
 Own item of the visual inspection	Punct propriu al examinării vizuale
 PCT loop	Buclă AMC
@@ -621,6 +648,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Unitate de ambalare
 Page	Pagină
 Page description	Descrierea paginii
+Page name	Nume pagină
 Page name as shown by list_pages	Numele paginii așa cum îl afișează list_pages
 Page name as shown by list_pages (default: all pages)	Numele paginii, așa cum este afișat de list_pages (implicit: toate paginile)
 Page name {} is used more than once: cross references are ambiguous	Numele de pagină {} este folosit de mai multe ori: referințele încrucișate sunt ambigue
@@ -646,6 +674,8 @@ Part data is maintained in the parts management	Datele articolelor sunt gestiona
 Part number	Număr de articol
 Part number already exists	Numărul de articol există deja
 Part number of the luminaire	Numărul articolului corpului de iluminat
+Part numbers	Numere de articol
+Part numbers that differ only in case	Numere de articol care diferă doar prin majuscule/minuscule
 Part picture	Imaginea articolului
 Part {}	Articolul {}
 Partition	Perete despărțitor
@@ -678,7 +708,9 @@ Plugs	Conectori
 Polarity	Polaritate
 Poles	Poli
 Ports	Porturi
+Pos	Poz.
 Position	Poziție
+Position number	Număr de poziție
 Position switch, proximity sensor	Limitator de cursă, senzor de proximitate
 Position switches	Limitatoare de cursă
 Potential	Potențial
@@ -716,6 +748,7 @@ Project management	Gestionarea proiectelor
 Project manager	Manager de proiect
 Project name	Nume proiect
 Project properties	Proprietăți proiect
+Project the macro was made in	Proiectul în care a fost creat macro-ul
 Properties	Proprietăți
 Property	Proprietate
 Prospective fault current at the origin (kA)	Curent de defect prezumat la origine (kA)
@@ -734,6 +767,7 @@ RCD trip time at 5 × IΔn (ms)	Timp de declanșare DDR la 5 × IΔn (ms)
 Rack	Rack
 Rail	Șină
 Range	Domeniu
+Rapid traverse, mm/min	Avans rapid, mm/min
 Rated current	Curent nominal
 Rated diversity factor	Factor nominal de diversitate
 Rated power	Putere nominală
@@ -791,6 +825,7 @@ Restore	Restaurare
 Result	Rezultat
 Reviewer	Examinator
 Revision	Revizie
+Revision style	Stil de revizie
 Revision {}	Revizia {}
 Rework	Remaniere
 Right	Dreapta
@@ -827,12 +862,12 @@ Search	Căutare
 Search parts	Căutare articole
 Searching…	Se caută…
 Section	Secțiune
+Section of the option	Secțiunea opțiunii
 Segment	Segment
 Segment {} already exists	Segmentul {} există deja
 Select	Selectare
 Select a part in the tree or create a new one.	Selectați un articol din arbore sau creați unul nou.
 Selection list	Listă de selecție
-Sensor	Senzor
 Sensors, switches, pushbuttons	Senzori, comutatoare, butoane
 Separator text	Text separator
 Server	Server
@@ -840,8 +875,10 @@ Service space	Spațiu de service
 Settings	Setări
 Shape	Formă
 Sheets	Foi
+Shield	Ecran
 Short-circuit current	Curent de scurtcircuit
 Short-circuit voltage	Tensiune de scurtcircuit
+Shortest path between the hits of a tool	Cel mai scurt traseu între loviturile unei scule
 Show history	Afișare istoric
 Show the logos of the catalogs	Afișare logouri ale cataloagelor
 Show the page that was open last in the reopened project	Afișează în proiectul redeschis pagina deschisă ultima dată
@@ -874,6 +911,7 @@ Smallest illuminance	Cea mai mică iluminare
 Solenoid not linked	Bobină nelegată
 Sort by	Sortare după
 Source	Sursă
+Source of the macro, e.g. a drawing number	Sursa macro-ului, de ex. un număr de desen
 Spare	Rezervă
 Stairs	Scări
 Stand-offs	Distanțiere
@@ -896,6 +934,7 @@ Subproject name	Nume subproiect
 Subsystem	Subsistem
 Successor	Succesor
 Summary	Rezumat
+Supplementary field	Câmp suplimentar
 Supplier	Furnizor
 Supply	Alimentare
 Supply system	Rețea de alimentare
@@ -933,6 +972,7 @@ The PLC plugin is switched off	Pluginul PLC este dezactivat
 The change could not be made an undo step and was not made	Modificarea nu a putut deveni un pas de anulare și nu a fost făcută
 The changes are listed as files only: {}	Modificările sunt listate doar ca fișiere: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Comenzile în ordinea lor: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	Copiile primesc numărul următor celui mai mare din structura sau secțiunea lor
 The doors shown closed (otherwise they are left out and the inside shows)	Ușile afișate închise (altfel sunt omise și se vede interiorul)
 The first {} of {} rows	Primele {} din {} rânduri
 The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol {} se află în afara limitei terenului
@@ -967,10 +1007,13 @@ The template has no parameter {}	Șablonul nu are parametrul {}
 There is a connection symbol at this point already	Există deja un simbol de conexiune în acest punct
 There is no room for the items side by side	Nu este loc pentru elemente unul lângă altul
 Thermal	Termic
+Thickest sheet or bar, mm	Cea mai groasă tablă sau bară, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Această pagină nu setează cookie-uri, nu folosește urmărire și nu încarcă nimic de pe alte servere.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Filete sau diametre exterioare ale porturilor unui articol de fluide, de ex. G1/4 sau 8 mm: unul pentru toate punctele de conexiune sau câte unul pentru fiecare în ordinea lor, separate prin punct și virgulă
 Thyristor, triac, transistor	Tiristor, triac, tranzistor
 Time	Timp
+Time per drilling, punching or bending operation, s	Timp per operație de găurire, poansonare sau îndoire, s
+Time per tool change, s	Timp per schimbare de sculă, s
 Title block	Cartuș
 Title blocks	Cartușe
 To	Către
@@ -999,6 +1042,7 @@ Unknown face: {}	Față necunoscută: {}
 Unknown field: {}	Câmp necunoscut: {}
 Unknown format: {}	Format necunoscut: {}
 Unknown function definition: {}	Definiție de funcție necunoscută: {}
+Unknown handle: {}	Punct de prindere necunoscut: {}
 Unknown kind of library item: {}	Tip de element de bibliotecă necunoscut: {}
 Unknown kind of library item: {} (kinds: {})	Tip de element de bibliotecă necunoscut: {} (tipuri: {})
 Unknown language: {}	Limbă necunoscută: {}
@@ -1023,6 +1067,7 @@ Unknown symbol: {}	Simbol necunoscut: {}
 Unknown view: {}	Vizualizare necunoscută: {}
 Unplaced	Neplasate
 Update	Actualizare
+Update schemes of macros	Scheme de actualizare a macro-urilor
 Upload	Încărcare
 Uploading {}…	Se încarcă {}…
 Use	Utilizare
@@ -1035,6 +1080,7 @@ Value	Valoare
 Variant	Variantă
 Variant of the macro (default: its first)	Varianta macro-ului (implicit: prima)
 Version	Versiune
+Version of the macro, e.g. 1.2	Versiunea macro-ului, de ex. 1.2
 View	Vizualizare
 Viewer	Vizualizator
 Visual inspection	Examinare vizuală
@@ -1052,16 +1098,19 @@ White	Alb
 Why the message is accepted	De ce este acceptat mesajul
 Width	Lățime
 Width and height must be greater than 0	Lățimea și înălțimea trebuie să fie mai mari decât 0
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Lățimea punților de fixare care țin piesa unui decupaj frezat în tablă, mm; 0: niciuna
 Window	Fereastră
 Wire	Conductor
 Wire colour code {} is used {} times (wires, potentials, wire default)	Codul de culoare a conductorului {} este folosit de {} ori (conductoare, potențiale, implicit)
 Wire colours	Culori de conductor
+Wire list	Listă de conductoare
 Wire number	Număr de conductor
 Wire numbering	Numerotare conductoare
 Wired	Cablat
 Wires	Conductoare
 Wiring	Cablare
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Acolo se desfășoară o muncă periculoasă în întuneric: zona păstrează o zecime din iluminarea ei, cel puțin 15 lx, în funcționare de siguranță
+Workflow bundles	Pachete de scheme
 Working plane	Plan util
 X position in mm (not for a whole page)	Poziția X în mm (nu pentru o pagină întreagă)
 Y position in mm, downwards (not for a whole page)	Poziția Y în mm, în jos (nu pentru o pagină întreagă)
@@ -1105,6 +1154,7 @@ yes	da
 {} changes of the operation journal were not in the files yet: they were replayed	{} modificări din jurnalul operațiilor nu erau încă în fișiere: au fost aplicate din nou
 {} circuits	{} circuite
 {} does not stand on the floor: choose a part marked for floor mounting	{} nu stă pe pardoseală: alegeți un articol marcat pentru montaj pe pardoseală
+{} errors, {} warnings	{} erori, {} avertismente
 {} exists already	{} există deja
 {} exists already: pass overwrite to replace it	{} există deja: indicați overwrite pentru a-l înlocui
 {} is missing at this revision	{} lipsește din această revizie
@@ -1120,6 +1170,7 @@ yes	da
 {} parts	{} articole
 {} projects	{} proiecte
 {} users	{} utilizatori
+{} wires have no length yet: they are not in the list of new wires	Conductoare fără lungime: {}; nu sunt în lista de conductoare noi
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, împreună cu conductorul spre {}
 {}: {}	{}: {}

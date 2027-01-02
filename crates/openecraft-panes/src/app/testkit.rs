@@ -13,6 +13,7 @@ pub struct PropertiesKit {
     pub session: Session,
     pub plugins: Plugins,
     pub parts_db: PartsDb,
+    pub macro_lib: openecraft_core::macros::MacroLibrary,
     pub editor: Editor,
     pub tab: PropTab,
     pub grids: super::properties_ui::PropertiesUi,
@@ -27,7 +28,7 @@ impl PropertiesKit {
         let plugins = Plugins::new(Vec::<String>::new());
         session.wait_opened(&plugins);
         session.refresh(&plugins, false);
-        PropertiesKit { session, plugins, parts_db: PartsDb::default(), editor: Editor::default(), tab: PropTab::Device, grids: Default::default(), mounting_defaults: Default::default() }
+        PropertiesKit { session, plugins, parts_db: PartsDb::default(), macro_lib: Default::default(), editor: Editor::default(), tab: PropTab::Device, grids: Default::default(), mounting_defaults: Default::default() }
     }
 
     pub fn state(&mut self) -> PropertiesState<'_> {
@@ -35,9 +36,11 @@ impl PropertiesKit {
             session: &mut self.session,
             plugins: &self.plugins,
             parts_db: &self.parts_db,
+            macro_lib: &self.macro_lib,
             editor: &mut self.editor,
             tab: &mut self.tab,
             grids: &mut self.grids,
+            project: 0,
             tab_step: None,
             limits: Default::default(),
             outside: None,
@@ -64,10 +67,15 @@ impl PropertiesKit {
 
 /// One frame of `ctx`: what `draw` returns and the texts drawn with their places.
 pub fn frame<R>(ctx: &egui::Context, events: Vec<egui::Event>, draw: &mut dyn FnMut(&mut egui::Ui) -> R) -> (R, Vec<(String, egui::Rect)>) {
+    frame_of(ctx, egui::vec2(900.0, 900.0), events, draw)
+}
+
+/// [`frame`] on a screen of the size `screen`: what lies beyond it is not drawn.
+pub fn frame_of<R>(ctx: &egui::Context, screen: egui::Vec2, events: Vec<egui::Event>, draw: &mut dyn FnMut(&mut egui::Ui) -> R) -> (R, Vec<(String, egui::Rect)>) {
     let mut out = None;
     // Two clicks one after the other are no double click.
     let time = Some(ctx.input(|i| i.time) + 0.2);
-    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 900.0))), events, time, ..Default::default() };
+    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, screen)), events, time, ..Default::default() };
     let egui::FullOutput { shapes, mut textures_delta, .. } = ctx.run_ui(input, |ui| out = Some(draw(ui)));
     textures_delta.clear();
     let mut texts = Vec::new();

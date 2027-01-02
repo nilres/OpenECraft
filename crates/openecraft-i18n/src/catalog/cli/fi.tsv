@@ -177,7 +177,6 @@ Id of the plugin (default: all installed ones)	Lisäosan tunnus (oletus: kaikki 
 Id of the plugin (default: all)	Lisäosan tunnus (oletus: kaikki)
 Id of the plugin to disable	Poistettavan laajennuksen ID
 Id of the plugin to enable	Otettavan laajennuksen ID
-Import scheme of the project, else of its master library, that says which columns hold the tag, the ID and the fields (list_import_schemes)	Projektin tai muuten sen pääkirjaston tuontimääritys, joka kertoo, missä sarakkeissa ovat laitetunnus, ID ja kentät (list_import_schemes)
 Imports EPLAN symbols from a file, a selected article in a folder or all window macros of a folder; from an EPLAN project export (PXF) it reads the symbol definitions into the symbol library like the command import_eplan_symbol_definitions, so that window macros get their connection points	Tuo EPLAN-symboleja tiedostosta, valitusta osasta kansiossa tai kansion kaikista ikkunamakroista; EPLAN-projektiviennistä (PXF) se lukee symbolimäärittelyt symbolikirjastoon komennon import_eplan_symbol_definitions tavoin, jotta ikkunamakrot saavat liitäntäpisteensä
 Imports a DWG drawing (AutoCAD R12 … 2018) as graphics (lines, arcs, texts, blocks) on a new schematic page	Tuo DWG-piirustuksen (AutoCAD R12 … 2018) grafiikkana (viivat, kaaret, tekstit, lohkot) uudelle piirikaaviosivulle
 Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schematic page	Tuo DXF-piirustuksen grafiikkana (viivat, kaaret, tekstit, lohkot) uudelle piirikaaviosivulle
@@ -204,6 +203,7 @@ KiCad netlist (.net) or symbol library (.kicad_sym)	KiCad-netlista (.net) tai sy
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Palvelimen laji: OpenECraft (osapalvelin) tai Eplan (EPLAN Data Portal: vain haku ja lukeminen, tokeni on EPLAN-tilin henkilökohtainen käyttöoikeustokeni)
 LDT or IES file	LDT- tai IES-tiedosto
 Language of the export (a project language)	Viennin kieli (projektin kieli)
+Leaves out the structure aspects the pages of this project do not use	Jättää pois rakenteen aspektit, joita tämän projektin sivut eivät käytä
 Lets in the computer whose request to join shows the code (share_requests). An AI agent asks its user first, each time; it is refused unless the setting OPENECRAFT_AGENTS_APPROVE_JOINS=true lets agents approve: the user then approves in a terminal, with this command and --project	Päästää sisään sen tietokoneen, jonka liittymispyyntö näyttää koodin (share_requests). Tekoälyagentti kysyy ensin käyttäjältään joka kerta; pyyntö hylätään, ellei asetus OPENECRAFT_AGENTS_APPROVE_JOINS=true salli agenttien hyväksyä: käyttäjä hyväksyy tällöin päätteessä tällä komennolla ja valinnalla --project
 Library file	Kirjastotiedosto
 Library folder of the shipped symbols; the file goes to <folder>/<standard>/symbol/	Toimitettujen symbolien kirjastokansio; tiedosto tallentuu polkuun <folder>/<standard>/symbol/
@@ -297,7 +297,6 @@ Nothing was written: {} already has other files with the names of the skill, or 
 Number of hits to skip	Ohitettavien osumien määrä
 Only list the files (default: true)	Luettele vain tiedostot (oletus: true)
 Only list the new values, change nothing	Luettele vain uudet arvot, älä muuta mitään
-Only list what the import would change (default: true)	Luettele vain, mitä tuonti muuttaisi (oletus: true)
 Only list what would go (default true); false removes it	Luettele vain poistettavat (oletus true); false poistaa ne
 Only lists the conflicts, changes nothing	Luettelee vain ristiriidat, ei muuta mitään
 Only show the changes, write nothing	Näytä vain muutokset, älä kirjoita mitään

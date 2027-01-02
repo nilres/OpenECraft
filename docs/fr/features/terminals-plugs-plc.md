@@ -4,7 +4,7 @@ Les borniers avec bornes à étages et accessoires, les connecteurs, les cartes 
 
 Une nouvelle borne rejoint avec le numéro suivant le bornier de la dernière borne placée ou sélectionnée ; sans celle-ci, elle commence au numéro 1 un nouveau bornier avec le prochain repère libre (`-X2` quand `-X1` existe), nommé selon le format des repères d'appareil du projet.
 
-Avec un **sens de recherche** (Gauche, Droite, Haut ou Bas), une nouvelle borne rejoint plutôt le bornier de la borne la plus proche dans ce sens depuis l'endroit où elle est placée, et un contact ou une autre fonction sans repère propre prend le repère de l'appareil le plus proche portant sa lettre ; s'il n'y en a aucun dans ce sens, elle commence un nouveau bornier ou un nouvel appareil, et tant qu'elle est attachée au curseur elle affiche le repère qu'elle prendra ou `-X?`. Le projet le définit avec le paramètre *Sens de recherche de la reprise du bornier et du repère* (`set_setting search_direction Left`, aussi au niveau de l'entreprise, du poste de travail ou de l'utilisateur), une page le remplace par la propriété du même nom (`set_properties` avec `page.search_direction` ; vide : comme le projet). Sans sens de recherche, les bornes et les contacts rejoignent comme avant le dernier bornier ou appareil placé.
+Avec un **sens de recherche** (Gauche, Droite, Haut ou Bas), une nouvelle borne rejoint plutôt le bornier de la borne la plus proche dans ce sens depuis l'endroit où elle est placée, et un contact ou une autre fonction sans repère propre prend le repère de l'appareil le plus proche portant sa lettre ; s'il n'y en a aucun dans ce sens, elle commence un nouveau bornier ou un nouvel appareil, et tant qu'elle est attachée au curseur elle affiche le repère qu'elle prendra ou `-X?`. Le projet le définit avec le paramètre *Sens de recherche de la reprise du bornier et du repère* (`set_setting search_direction Left`, aussi au niveau de l'entreprise, du poste de travail ou de l'utilisateur), une page le remplace par la propriété du même nom (`set_properties` avec `page.search_direction` ; vide : comme le projet). Sans sens de recherche, les bornes et les contacts rejoignent comme avant le dernier bornier ou appareil placé. Un repère repris est déterminé de nouveau quand la fonction est déplacée : déposée dans la rangée d'un autre bornier, une borne le rejoint, avec le prochain numéro libre si le sien y est pris. Un repère saisi lui est propre et reste ; *Reprendre le repère* dans les propriétés (`adopt_device_tag`) revient au repère repris. Les bornes des blocs à étages gardent leur bornier, les points API leur carte.
 
 ## Éditeur de borniers
 
@@ -118,6 +118,17 @@ d'une borne dont l'article ne dit rien de ses points de serrage (il faut une bor
 plus de points de raccordement, un pont ou un embout double). Le symbole *Borne à quatre
 points de raccordement* a deux points de serrage de chaque côté : un conducteur à chacun,
 le plan de bornes nomme les deux conducteurs d'un côté.
+
+**Constats d'un bornier** : la fenêtre des borniers liste ce que le contrôle du projet a trouvé sur les bornes du bornier, dont les ponts et les étages qui ne conviennent pas ; un clic mène à la borne. Tant que les constats sont d'un état antérieur, la fenêtre le dit, et *Contrôler ce bornier* met à jour ceux de ce bornier. En ligne de commande et via MCP : `check` avec `device` et le repère du bornier.
+
+**Type d'une borne** (propriété *Type de borne* : traversée, sectionnement, fusible, commutation, diode, PE, N …) : la fenêtre des borniers l'a dans
+la colonne *Type* et `get_strip` comme `type`. Si aucun n'est saisi, il vient du symbole (bornes PE, N, de sectionnement et à fusible), sinon des données techniques
+`Terminal type` de l'article, sinon c'est une borne de traversée. Le contrôle du bornier nomme aussi une borne dont les points sont reliés à l'intérieur
+mais ont des types de potentiel différents (attribut `potential_type` des points).
+
+**Adresse API derrière une borne ou une broche** : le plan de bornes et le plan de connecteurs ont la colonne *Adresse API* avec les adresses des points API auxquels mène une borne ou une broche, aussi à travers d'autres bornes, ponts et connecteurs. La forme tableau la montre quand le formulaire de rapport la nomme ; les définitions de rapport sur les bornes et les broches l'ont comme `plc_address`. Les potentiels d'alimentation ne nomment aucune adresse.
+
+**Rapports d'un bornier** (fenêtre des borniers, *Rapports* ; `set_strip left_out_of=…`) : un bornier peut être laissé hors du plan de bornes, du plan de raccordement des bornes, de la vue d'ensemble des borniers ou de l'alignement des bornes, chacun pour soi. Partout ailleurs il reste un bornier : sur le rail, dans la nomenclature, dans la liste des réseaux et dans les contrôles. Les blocs de rapport perdent les pages d'un bornier laissé hors du rapport à leur prochaine génération. Vos propres définitions de rapport sur les bornes, les borniers et les éléments de bornier montrent chaque bornier ; le nom `listed` (`terminal.listed`, `terminal_strip.listed`, `strip_element.listed`) dit si le rapport intégré le montre, aussi comme filtre.
 
 **Même numéro de fil des deux côtés** (fenêtre du bornier, `set_strip same_number=true`) :
 les bornes du bornier sont des bornes de passage pour les numéros de fil. Lors de la

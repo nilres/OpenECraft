@@ -21,12 +21,13 @@
 //! the devices on it inherit `=A1+CAB1`. Their codes are project data
 //! ([`PageAspect`]), so any classification (DCC, ICC, a customer list) works.
 
+use openecraft_base::error_kind::{coded, ErrorKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::geom::{P as Pt, R};
 use crate::model::structure::{in_places, split_level};
 use crate::model::{natural_cmp, Page, PageKind, Project};
 use crate::sort_key;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 pub use page_name::PageNameError;
 
 pub mod notation;
@@ -186,6 +187,19 @@ impl Dt {
             Aspect::Other => &mut self.other,
             Aspect::Product => &mut self.product,
         }
+    }
+
+    /// Whether it lies in the structure node `node` (`=A1`, `+L1`, `==PRD=A1+L1-U1`): each aspect the node
+    /// names is its own or a level above it (`=A1` above `=A1.2`, the product `U1` above `U1-A2`). A node
+    /// that names none holds nothing.
+    pub fn lies_in(&self, node: &Dt) -> bool {
+        let mut named = Aspect::ALL.into_iter().filter(|a| !node.get(*a).is_empty()).peekable();
+        named.peek().is_some()
+            && named.all(|a| {
+                let (n, own) = (node.get(a), self.get(a));
+                let below: &[char] = if a == Aspect::Product { &['.', '-'] } else { &['.'] };
+                own == n || own.strip_prefix(n).is_some_and(|rest| rest.starts_with(below))
+            })
     }
 
     /// `==PRD=A1++HALL1+CAB1#S1-U1` (empty without structure).
@@ -503,7 +517,8 @@ pub fn page_aspects_of(page: &Page) -> String {
     PAGE_ASPECTS.iter().filter(|k| !k.of(page).is_empty()).map(|k| k.format(k.of(page))).collect()
 }
 
-/// Designation of a page without its number, e.g. `=A1+CAB1&EFS`.
+/// Designation of a page without its number, e.g. `=A1+CAB1&EFS`, with every aspect: what names the page in
+/// its project is [`Project::page_designation`].
 pub fn page_designation(page: &Page) -> String {
     format!("{}{}", page_structure(page), page_aspects_of(page))
 }
@@ -518,7 +533,7 @@ pub fn set_page_aspect(prj: &mut Project, page: usize, kind: &PageAspectKind, co
     } else {
         pg.designation.insert(kind.key.to_string(), code.to_string());
     }
-    if prj.structures.page_numbers == PageNumbers::PerDesignation && name_taken(prj, Some(page), &prj.pages[page].name, &page_designation(&prj.pages[page])) {
+    if prj.structures.page_numbers == PageNumbers::PerDesignation && name_taken(prj, Some(page), &prj.pages[page].name, &prj.page_designation(&prj.pages[page])) {
         prj.give_page_number(page, crate::sections::next_name_like(prj, page));
     }
 }
@@ -533,7 +548,7 @@ pub fn name_taken(prj: &Project, except: Option<usize>, name: &str, designation:
 /// The page that takes `name` (see [`name_taken`]).
 pub fn taken_by(prj: &Project, except: Option<usize>, name: &str, designation: &str) -> Option<usize> {
     let per = prj.structures.page_numbers == PageNumbers::PerDesignation;
-    prj.pages.iter().enumerate().position(|(i, p)| Some(i) != except && p.name == name && (!per || page_designation(p) == designation))
+    prj.pages.iter().enumerate().position(|(i, p)| Some(i) != except && p.name == name && (!per || prj.page_designation(p) == designation))
 }
 
 /// Splits a page designation (`=A1+CAB1&EFS`, `&EFS`) into its structure and page
@@ -555,6 +570,26 @@ pub fn parse_designation(s: &str) -> Option<(Dt, BTreeMap<String, String>)> {
         rest = &after[end..];
     }
     rest.is_empty().then_some((dt, codes))
+}
+
+/// The aspects of the page designation `there` that differ from those of `here`; all of `there` where it lacks an aspect
+/// `here` has, which the rest alone would not tell.
+pub fn differing_designation(there: &str, here: &str) -> String {
+    let (Some((own, own_codes)), Some((other, other_codes))) = (parse_designation(there), parse_designation(here)) else {
+        return there.to_string();
+    };
+    let code = |codes: &BTreeMap<String, String>, k: &PageAspectKind| codes.get(k.key).cloned().unwrap_or_default();
+    let structure = Aspect::ALL.into_iter().map(|a| (own.get(a).to_string(), other.get(a).to_string(), a.prefix()));
+    let codes = PAGE_ASPECTS.iter().map(|k| (code(&own_codes, k), code(&other_codes, k), k.prefix));
+    let mut differing = String::new();
+    for (own, _, prefix) in structure.chain(codes).filter(|(own, other, _)| own != other) {
+        if own.is_empty() {
+            return there.to_string();
+        }
+        differing += prefix;
+        differing += &own;
+    }
+    differing
 }
 
 /// Does a page have every aspect and page aspect a designation sets (see
@@ -591,13 +626,70 @@ pub fn is_open_tag(tag: &str) -> bool {
     }
 }
 
-/// Page name with its designation, e.g. `=A1+CAB1&EFS/3` (just `3` without).
+/// Page name with its designation, e.g. `=A1+CAB1&EFS/3` (just `3` without), with every aspect: for a page
+/// without its project at hand; its name there is [`Project::page_full_name`].
 pub fn page_full_name(page: &Page) -> String {
     let s = page_designation(page);
     if s.is_empty() {
         page.name.clone()
     } else {
         format!("{s}/{}", page.name)
+    }
+}
+
+impl Structures {
+    /// Does the aspect or page aspect of the key only describe pages ([`Structures::describing`])?
+    pub fn describes(&self, key: &str) -> bool {
+        self.describing.iter().any(|k| k == key)
+    }
+}
+
+impl Project {
+    /// The designation that names a page: its aspects and page aspects without those that only describe it.
+    pub fn page_designation(&self, page: &Page) -> String {
+        if self.structures.describing.is_empty() {
+            return page_designation(page);
+        }
+        let mut dt = Dt::of_page(page);
+        Aspect::ALL.into_iter().filter(|a| self.structures.describes(a.key())).for_each(|a| dt.get_mut(a).clear());
+        let codes: String = PAGE_ASPECTS.iter().filter(|k| !k.of(page).is_empty() && !self.structures.describes(k.key)).map(|k| k.format(k.of(page))).collect();
+        format!("{}{codes}", dt.structure())
+    }
+
+    /// The full name of a page: its name with [`Project::page_designation`] in front.
+    pub fn page_full_name(&self, page: &Page) -> String {
+        let s = self.page_designation(page);
+        if s.is_empty() { page.name.clone() } else { format!("{s}/{}", page.name) }
+    }
+
+    /// Pages whose full name an earlier page has, with that page: pairs of page numbers.
+    pub fn pages_named_alike(&self) -> Vec<(usize, usize)> {
+        let mut seen: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+        let mut v = Vec::new();
+        for (i, page) in self.pages.iter().enumerate() {
+            match seen.entry(self.page_full_name(page)) {
+                std::collections::hash_map::Entry::Occupied(first) => v.push((*first.get(), i)),
+                std::collections::hash_map::Entry::Vacant(free) => {
+                    free.insert(i);
+                }
+            }
+        }
+        v
+    }
+
+    /// Refuses an edit after which pages share a full name that did not share one `before` it
+    /// ([`Project::pages_named_alike`]); names ten pages at most, with every aspect.
+    pub fn refuse_named_alike(&self, before: &[(usize, usize)]) -> Result<(), String> {
+        const PAIRS: usize = 5;
+        let new: Vec<(usize, usize)> = self.pages_named_alike().into_iter().filter(|pair| !before.contains(pair)).collect();
+        if new.is_empty() {
+            return Ok(());
+        }
+        let mut pages: Vec<String> = new.iter().take(PAIRS).map(|&(i, j)| tr_fmt!("{} and {}", page_full_name(&self.pages[i]), page_full_name(&self.pages[j]))).collect();
+        if new.len() > PAIRS {
+            pages.push("…".into());
+        }
+        Err(coded(ErrorKind::NameConflict, tr_fmt!("Two pages would have the same full name: {}. Rename or renumber them first", pages.join(", "))))
     }
 }
 
@@ -612,19 +704,19 @@ pub fn find_page(prj: &Project, name: &str) -> Result<Option<usize>, PageNameErr
     if let [i] = named[..] {
         return Ok(Some(i));
     }
-    let full: Vec<usize> = prj.pages.iter().enumerate().filter(|(_, pg)| page_full_name(pg) == name).map(|(i, _)| i).collect();
+    let full: Vec<usize> = prj.pages.iter().enumerate().filter(|(_, pg)| prj.page_full_name(pg) == name || page_full_name(pg) == name).map(|(i, _)| i).collect();
     let several = match full[..] {
         [i] => return Ok(Some(i)),
         [] if named.is_empty() => return Ok(None),
         [] => named,
         _ => full,
     };
-    Err(PageNameError::Ambiguous { name: name.into(), pages: several.iter().map(|&i| page_full_name(&prj.pages[i])).collect() })
+    Err(PageNameError::Ambiguous { name: name.into(), pages: several.iter().map(|&i| prj.page_full_name(&prj.pages[i])).collect() })
 }
 
 /// The full name of page `pi` when it finds that page ([`find_page`]), as a command takes it; none when another page has it too.
 pub fn name_of_page(prj: &Project, pi: usize) -> Option<String> {
-    let name = page_full_name(&prj.pages[pi]);
+    let name = prj.page_full_name(&prj.pages[pi]);
     matches!(find_page(prj, &name), Ok(Some(i)) if i == pi).then_some(name)
 }
 
@@ -838,6 +930,32 @@ pub fn overlapping(page: &Page) -> Vec<(u64, u64)> {
     v
 }
 
+/// What the identifiers of an aspect are sorted by ([`Structures::sort_aspect`]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SortBy {
+    Identifier,
+    /// Those without a description last.
+    Description,
+}
+
+impl SortBy {
+    /// Names of the command line, in the order of [`SortBy::parse`].
+    pub const KEYS: [&'static str; 2] = ["identifier", "description"];
+
+    pub fn parse(key: &str) -> Option<SortBy> {
+        [SortBy::Identifier, SortBy::Description].into_iter().zip(SortBy::KEYS).find(|(_, k)| *k == key).map(|(by, _)| by)
+    }
+
+    /// The order of two identifiers with their descriptions.
+    fn cmp(self, a: (&str, &str), b: (&str, &str)) -> std::cmp::Ordering {
+        let by_id = || natural_cmp(a.0, b.0);
+        match self {
+            SortBy::Identifier => by_id(),
+            SortBy::Description => a.1.is_empty().cmp(&b.1.is_empty()).then_with(|| natural_cmp(&a.1.to_lowercase(), &b.1.to_lowercase())).then_with(by_id),
+        }
+    }
+}
+
 impl Structures {
     pub fn is_default(&self) -> bool {
         *self == Structures::default()
@@ -881,9 +999,15 @@ impl Structures {
                 e.description = description.to_string();
                 e.defined = true;
             }
-            None => self.segments.push(StructureSegment { id: 0, aspect, identifier, description: description.to_string(), defined: true, sort_key: String::new() }),
+            None => self.segments.push(StructureSegment { description: description.to_string(), defined: true, ..StructureSegment::new(0, aspect, identifier) }),
         }
         self.sort();
+    }
+
+    /// The supplementary field of a defined identifier; false: it is not defined.
+    pub fn set_supplement(&mut self, aspect: Aspect, id: &str, text: &str) -> bool {
+        let row = self.segments.iter_mut().find(|e| e.defined && e.aspect == aspect && e.identifier == id);
+        row.map(|e| e.supplement = text.to_string()).is_some()
     }
 
     /// Takes an identifier out of the structure management. A row that has an id stays
@@ -896,6 +1020,7 @@ impl Structures {
         } else {
             self.segments[i].defined = false;
             self.segments[i].description.clear();
+            self.segments[i].supplement.clear();
         }
         true
     }
@@ -950,6 +1075,35 @@ impl Structures {
         self.segments[me].sort_key = sort_key::between(&key_at(at.checked_sub(1)), &key_at(Some(at)));
         self.sort();
         Ok(())
+    }
+
+    /// Puts the identifiers of `aspect`, level by level, in the order of `by`. They stay there
+    /// until they are moved or sorted again: one defined later goes to its place by text or, in a
+    /// level with keys, to the end.
+    pub fn sort_aspect(&mut self, aspect: Aspect, by: SortBy) {
+        let parent = |s: &str| split_level(aspect, s).map(|(up, _, _)| up.to_string());
+        let mut levels: BTreeMap<Option<String>, Vec<usize>> = BTreeMap::new();
+        for (i, s) in self.segments.iter_mut().enumerate().filter(|(_, s)| s.aspect == aspect) {
+            s.sort_key.clear();
+            levels.entry(parent(&s.identifier)).or_default().push(i);
+        }
+        if by == SortBy::Description {
+            for mut level in levels.into_values() {
+                let text = |i: usize| (self.segments[i].identifier.as_str(), self.segments[i].description.as_str());
+                level.sort_by(|&a, &b| by.cmp(text(a), text(b)));
+                for (i, key) in level.iter().zip(sort_key::spread(level.len())) {
+                    self.segments[*i].sort_key = key;
+                }
+            }
+        }
+        self.sort();
+    }
+
+    /// Puts the codes of a page aspect in the order of `by`.
+    pub fn sort_codes(&mut self, key: &str, by: SortBy) {
+        if let Some(p) = self.page_aspects.iter_mut().find(|p| p.key == key) {
+            p.entries.sort_by(|a, b| by.cmp((&a.id, &a.description), (&b.id, &b.description)));
+        }
     }
 
     /// Keys of the aspects and page aspects the pages use, in designation order.
@@ -1051,6 +1205,7 @@ impl Structures {
     pub fn merge(&mut self, other: &Structures) -> usize {
         if !other.aspects.is_empty() {
             self.aspects = other.aspects.clone();
+            self.describing = other.describing.clone();
         }
         if !other.page_tree.is_empty() {
             self.page_tree = other.page_tree.clone();
@@ -1081,6 +1236,7 @@ impl Structures {
         for e in other.entries() {
             if self.entry(e.aspect, &e.identifier).is_none() {
                 self.define(e.aspect, &e.identifier, &e.description);
+                self.set_supplement(e.aspect, &e.identifier, &e.supplement);
                 if !here.contains(&(e.aspect, parent(e.aspect, &e.identifier))) {
                     if let Some(s) = self.segments.iter_mut().find(|s| s.aspect == e.aspect && s.identifier == e.identifier && s.sort_key.is_empty()) {
                         s.sort_key = e.sort_key.clone();
@@ -1150,7 +1306,7 @@ pub struct Template {
 }
 
 use Aspect::{Assignment as FA, Function as F, Installation as I, Location as L, Other as O, Product as P};
-pub use crate::model::structure_levels::renamed;
+pub use crate::model::structure_levels::{at_or_below, renamed};
 pub use crate::model::structure::{Aspect, BoxCorner, BoxLine, Code, Dt, IdentifierOrder, PageAspect, Rank, PageNumbers, StructureBox, StructureSegment, Structures, WorkArea};
 
 pub static TEMPLATES: &[Template] = &[
@@ -1272,7 +1428,7 @@ pub fn template(name: &str) -> Option<&'static Template> {
 pub fn apply_template(s: &mut Structures, t: &Template) -> usize {
     let mut other = Structures {
         aspects: t.aspects.to_vec(),
-        segments: t.entries.iter().map(|(aspect, id, d)| StructureSegment { id: 0, aspect: *aspect, identifier: id.to_string(), description: tr(d).to_string(), defined: true, sort_key: String::new() }).collect(),
+        segments: t.entries.iter().map(|(aspect, id, d)| StructureSegment { description: tr(d).to_string(), defined: true, ..StructureSegment::new(0, *aspect, *id) }).collect(),
         ..Default::default()
     };
     for (key, id, d) in t.codes {
@@ -1327,6 +1483,11 @@ pub fn rename_code(prj: &mut Project, kind: &PageAspectKind, old: &str, new: &st
     if old == new {
         return Ok(0);
     }
+    refuse_pages_alike(prj, &|pg| {
+        if kind.of(pg) == old {
+            pg.designation.insert(kind.key.to_string(), new.to_string());
+        }
+    })?;
     let mut n = 0;
     for pg in prj.whole_pages_mut_if(|p| kind.of(p) == old) {
         pg.designation.insert(kind.key.to_string(), new.to_string());
@@ -1359,6 +1520,10 @@ pub struct Usage {
     pub aspect: Aspect,
     pub id: String,
     pub description: String,
+    /// Free text beside the description.
+    pub supplement: String,
+    /// The designation before the first rename; empty: it has that one.
+    pub original: String,
     pub defined: bool,
     /// Pages and structure boxes with this identifier.
     pub pages: usize,
@@ -1371,13 +1536,14 @@ pub fn overview(prj: &Project) -> Vec<Usage> {
     let mut rows: Vec<Usage> = prj
         .structures
         .entries()
-        .map(|e| Usage { aspect: e.aspect, id: e.identifier.clone(), description: e.description.clone(), defined: true, pages: 0, devices: 0 })
+        .map(|e| Usage { aspect: e.aspect, id: e.identifier.clone(), description: e.description.clone(), supplement: e.supplement.clone(), original: e.former().to_string(), defined: true, pages: 0, devices: 0 })
         .collect();
     let mut row = |a: Aspect, id: &str| -> usize {
         match rows.iter().position(|r| r.aspect == a && r.id == id) {
             Some(i) => i,
             None => {
-                rows.push(Usage { aspect: a, id: id.to_string(), description: String::new(), defined: false, pages: 0, devices: 0 });
+                let original = prj.structures.segment(a, id).map(|s| s.former().to_string()).unwrap_or_default();
+                rows.push(Usage { aspect: a, id: id.to_string(), description: String::new(), supplement: String::new(), original, defined: false, pages: 0, devices: 0 });
                 rows.len() - 1
             }
         }
@@ -1450,36 +1616,136 @@ impl DeviceRenames {
     }
 }
 
-/// What renaming the level `old` of `aspect` to `new` (both clean, see [`clean_aspect`]) does to
-/// the devices, checked: an error when a renamed device tag exists already, nothing changes.
+/// What renaming the level `old` of `aspect` to `new` (both clean, see [`clean_aspect`]) and the levels below it does
+/// to the devices, checked as [`plan_rename_by`] does.
 pub fn plan_rename(prj: &Project, aspect: Aspect, old: &str, new: &str) -> Result<DeviceRenames, String> {
     if old.is_empty() || new.is_empty() {
         return Err(tr("The identifier must not be empty").into());
     }
-    let existing = device_tags(prj);
-    let mut renames = Vec::new();
-    for tag in &existing {
-        let mut dt = Dt::parse(tag);
-        if let Some(id) = renamed(aspect, dt.get(aspect), old, new) {
-            *dt.get_mut(aspect) = id;
-            let to = dt.tag();
-            if existing.contains(&to) {
-                return Err(tr_fmt!("{} exists already", to));
+    plan_rename_by(prj, &|a, id| if a == aspect { renamed(aspect, id, old, new) } else { None })
+}
+
+/// What a rename of identifiers reaches.
+pub struct Reach {
+    /// The device tags that change, with what they become.
+    pub devices: BTreeMap<String, String>,
+    /// The ids of the pages that hold a renamed identifier or a renamed device.
+    pub pages: Vec<u64>,
+    /// How many pages have a renamed identifier in their own structure.
+    pub renamed_pages: usize,
+}
+
+/// What giving every identifier the text `to` has for it (None: it stays) reaches, nothing checked.
+pub fn rename_reach(prj: &Project, to: &dyn Fn(Aspect, &str) -> Option<String>) -> Reach {
+    let rename = |dt: &mut Dt| {
+        let mut changed = false;
+        for a in Aspect::ALL {
+            if let Some(id) = to(a, dt.get(a)).filter(|id| id != dt.get(a)) {
+                *dt.get_mut(a) = id;
+                changed = true;
             }
-            renames.push((tag.clone(), to));
+        }
+        changed
+    };
+    let devices: BTreeMap<String, String> = device_tags(prj)
+        .into_iter()
+        .filter_map(|tag| {
+            let mut dt = Dt::parse(&tag);
+            rename(&mut dt).then(|| (tag, dt.tag()))
+        })
+        .collect();
+    let (mut pages, mut renamed_pages) = (Vec::new(), 0);
+    for pg in &prj.pages {
+        let own = rename(&mut Dt::of_page(pg));
+        renamed_pages += usize::from(own);
+        let cables = pg.wires.iter().map(|w| &w.cable).chain(pg.conn_defs.iter().map(|d| &d.cable)).chain(pg.cable_defs.iter().map(|d| &d.cable));
+        if own || pg.held_structures().any(|dt| rename(&mut dt.clone())) || pg.symbols.iter().map(|s| &s.tag).chain(cables).any(|tag| devices.contains_key(tag)) {
+            pages.push(pg.id);
         }
     }
-    let on_page = |pg: &Page| renamed(aspect, Dt::of_page(pg).get(aspect), old, new).is_some();
-    let count = renames.len() + prj.pages.iter().filter(|pg| on_page(pg)).count();
-    // A released page that holds a renamed identifier or a renamed device changes: the next revision takes the rename.
-    let released = crate::model::released::Refusal::of(prj, prj.pages.iter().filter(|pg| on_page(pg) || pg.symbols.iter().any(|s| renames.iter().any(|(from, _)| *from == s.tag))).map(|pg| pg.id));
+    Reach { devices, pages, renamed_pages }
+}
+
+/// What giving every identifier the text `to` has for it (None: it stays) does to the devices, all at once and checked:
+/// an error when a renamed device tag exists already, when pages would get the same full name or when a released page
+/// changes; nothing changes.
+pub fn plan_rename_by(prj: &Project, to: &dyn Fn(Aspect, &str) -> Option<String>) -> Result<DeviceRenames, String> {
+    let existing = device_tags(prj);
+    let Reach { devices, pages, renamed_pages } = rename_reach(prj, to);
+    let mut taken = BTreeSet::new();
+    for new in devices.values() {
+        if (existing.contains(new) && !devices.contains_key(new)) || !taken.insert(new) {
+            return Err(tr_fmt!("{} exists already", new));
+        }
+    }
+    let renames = free_first(&devices)?;
+    refuse_pages_alike(prj, &|pg| {
+        for a in Aspect::ALL {
+            let id = page_aspect_mut(pg, a);
+            if let Some(new) = to(a, id) {
+                *id = new;
+            }
+        }
+    })?;
+    // A released page that changes keeps the rename from being made: the next revision takes it.
+    let released = crate::model::released::Refusal::of(prj, pages);
     if !released.is_empty() {
         return Err(released.refuse());
     }
+    let count = renames.len() + renamed_pages;
     Ok(DeviceRenames { renames, count })
 }
 
+/// The renames of `devices` one after the other so that each tag is free when its turn comes: `=A1-K1` waits until
+/// `=A11-K1` has become `=A111-K1`.
+fn free_first(devices: &BTreeMap<String, String>) -> Result<Vec<(String, String)>, String> {
+    let mut out = Vec::new();
+    let mut done: BTreeSet<&str> = BTreeSet::new();
+    for start in devices.keys() {
+        let mut chain: Vec<(&String, &String)> = Vec::new();
+        let mut next = devices.get_key_value(start);
+        while let Some((from, to)) = next.filter(|(from, _)| !done.contains(from.as_str())) {
+            if chain.iter().any(|(f, _)| *f == from) {
+                // They change places: no order frees a tag first.
+                return Err(tr_fmt!("{} exists already", from));
+            }
+            chain.push((from, to));
+            next = devices.get_key_value(to);
+        }
+        for (from, to) in chain.into_iter().rev() {
+            done.insert(from);
+            out.push((from.clone(), to.clone()));
+        }
+    }
+    Ok(out)
+}
 
+/// Refuses a change of the designations after which pages that had different full names have the same one. `change`
+/// gets each page with its name and its designation only.
+fn refuse_pages_alike(prj: &Project, change: &dyn Fn(&mut Page)) -> Result<(), String> {
+    const SHOWN: usize = 10;
+    let mut names: HashMap<String, BTreeSet<String>> = HashMap::new();
+    for pg in &prj.pages {
+        let mut page = Page::default();
+        page.name.clone_from(&pg.name);
+        page.designation.clone_from(&pg.designation);
+        for a in Aspect::ALL {
+            crate::model::structure_levels::page_aspect(pg, a).clone_into(page_aspect_mut(&mut page, a));
+        }
+        change(&mut page);
+        names.entry(prj.page_full_name(&page)).or_default().insert(prj.page_full_name(pg));
+    }
+    let mut alike: Vec<String> = names.into_iter().filter(|(_, before)| before.len() > 1).map(|(name, before)| format!("{name} ({})", before.into_iter().collect::<Vec<_>>().join(", "))).collect();
+    if alike.is_empty() {
+        return Ok(());
+    }
+    alike.sort_by(|a, b| natural_cmp(a, b));
+    if alike.len() > SHOWN {
+        alike.truncate(SHOWN);
+        alike.push("…".into());
+    }
+    Err(openecraft_base::error_kind::coded(openecraft_base::error_kind::ErrorKind::NameConflict, tr_fmt!("Several pages would have the same full name: {}. Rename or renumber them first", alike.join(", "))))
+}
 
 /// Identifiers and codes in use that the structure management does not define (only
 /// checked once it defines any of the aspect or page aspect); identifiers with the

@@ -53,6 +53,20 @@ fn preplanning_is_imported_from_csv_and_pages_generated() {
 }
 
 #[test]
+fn monitored_parts_are_imported_added_or_in_place_of_the_list() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let file = temp_dir("monitored").join("parts.csv");
+    std::fs::write(&file, "Part;Allowed;Section;Description\nA.1;4;Paint shop;Drive\nA.2;;;\n").unwrap();
+    let path = file.to_str().unwrap();
+    assert_eq!(one_step(&mut s, "import_monitored_parts", json!({ "path": path })), json!({ "read": 2, "entries": 2 }));
+    assert_eq!(run(&mut s, "import_monitored_parts", json!({ "path": path })).unwrap()["entries"], 4);
+    assert_eq!(run(&mut s, "import_monitored_parts", json!({ "path": path, "replace": true })).unwrap()["entries"], 2);
+    let listed = run(&mut s, "list_monitored_parts", json!({})).unwrap();
+    assert_eq!((&listed["entries"][0]["section"], &listed["entries"][1]["allowed"]), (&json!("Paint shop"), &json!(1)));
+}
+
+#[test]
 fn macro_boxes_are_updated_from_a_library_file() {
     let mut s = session();
     run(&mut s, "new_project", json!({ "demo": true })).unwrap();
@@ -131,9 +145,12 @@ fn macros_are_saved_listed_inserted_and_deleted_in_a_library_file() {
     let path = file.to_str().unwrap();
     let page = s.project().unwrap().pages[1].clone();
     let motor = page.symbols.iter().find(|x| x.tag == "-M1").unwrap().id;
-    let saved = run(&mut s, "save_macro", json!({ "macros": path, "page": page.name, "ids": [motor], "name": "Motor", "category": "Motors" })).unwrap();
+    let saved = run(&mut s, "save_macro", json!({ "macros": path, "page": page.name, "ids": [motor], "name": "Motor", "category": "Motors", "version": "1.0", "reference": "D-17" })).unwrap();
     assert_eq!((saved["kind"].as_str(), saved["variant"].as_str(), saved["new_macro"].as_bool()), (Some("window"), Some("A"), Some(true)));
-    let b = run(&mut s, "save_macro", json!({ "macros": path, "page": page.name, "ids": [motor, page.symbols[0].id], "name": "Motor", "variant": "B" })).unwrap();
+    let b = run(&mut s, "save_macro", json!({ "macros": path, "page": page.name, "ids": [motor, page.symbols[0].id], "name": "Motor", "variant": "B", "version": "1.1" })).unwrap();
+    // They are of the whole macro: what is not given stays.
+    let listed = run(&mut s, "list_macros", json!({ "macros": path })).unwrap();
+    assert!(listed.to_string().contains(r#""reference":"D-17""#) && listed.to_string().contains(r#""version":"1.1""#), "{listed}");
     assert_eq!((b["new_macro"].as_bool(), b["replaced"].as_bool()), (Some(false), Some(false)));
     run(&mut s, "save_macro", json!({ "macros": path, "page": page.name, "name": "Feeder" })).unwrap();
     assert!(run(&mut s, "save_macro", json!({ "macros": path, "page": page.name, "name": "Motor" })).unwrap_err().contains("Motor"));

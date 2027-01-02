@@ -67,7 +67,8 @@ fn examples_are_listed_and_opened() {
         let out = run(&mut s, "check", json!({})).unwrap();
         let open = match name {
             "building_services" => (2, 8),
-            "industrial_main_distribution" => (0, 2),
+            "pv_transformer_metering" => (0, 2),
+            "industrial_main_distribution" => (0, 6),
             _ => (0, 0),
         };
         assert_eq!((&out["errors"], &out["warnings"]), (&json!(open.0), &json!(open.1)), "{name}");
@@ -592,7 +593,11 @@ fn a_file_with_other_column_names_is_imported_with_a_scheme_of_the_project() {
     assert_eq!(s.project().unwrap().devices.get("-K91").unwrap().parts[0].number, "3RT2015");
 
     std::fs::write(&file, "Kennzeichen;Materialnr;Artikel\nK91;100;3RT2015\n").unwrap();
-    let gone = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "dry_run": false })).unwrap();
+    run(&mut s, "set_workflow_bundle", json!({ "name": "Supplier", "schemes": { "import_scheme": "ERP" } })).unwrap();
+    assert!(run(&mut s, "import_into", json!({ "path": path })).is_err(), "no scheme in use yet");
+    run(&mut s, "use_workflow_bundle", json!({ "name": "Supplier" })).unwrap();
+    assert!(run(&mut s, "import_into", json!({ "path": path, "scheme": "" })).is_err(), "none, as asked");
+    let gone = run(&mut s, "import_into", json!({ "path": path, "dry_run": false })).unwrap();
     assert_eq!((gone["to_delete"].as_u64(), gone["deleted"].as_u64()), (Some(1), Some(0)), "a deletion only when named");
     assert!(s.project().unwrap().devices.get("-F91").is_some());
     let named = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "only": "-F91", "dry_run": false })).unwrap();
@@ -1126,4 +1131,25 @@ fn an_eplan_project_gets_the_manufacturers_of_the_parts_database() {
     // The list is no parameter of the user.
     let seen = run(&mut s, "import_project", json!({ "path": file.to_str().unwrap(), "inspect": true })).unwrap();
     assert_eq!(seen["parameters"], json!([]));
+}
+
+/// The bill of materials exported as a workbook and as CSV, with one quantity edited, read by its own import.
+#[test]
+fn an_edited_bill_of_materials_is_read_back_from_its_file() {
+    let dir = temp_dir("bill-quantities");
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let path = |name: &str| dir.join(name).to_str().unwrap().to_string();
+    run(&mut s, "export", json!({ "format": "bill_quantities_xlsx", "path": path("bill.xlsx") })).unwrap();
+    let (_, mut rows) = openecraft_core::xlsx::read(&std::fs::read(path("bill.xlsx")).unwrap()).unwrap().remove(0);
+    let col = |name: &str| rows[0].iter().position(|h| h == name).unwrap();
+    let (quantity, editable) = (col("quantity"), col("editable"));
+    let row = rows.iter_mut().find(|r| r[editable] == "yes").unwrap();
+    row[quantity] = "77".into();
+    std::fs::write(path("bill.xlsx"), openecraft_core::xlsx::write(&[("Sheet1".into(), rows)])).unwrap();
+    let dry = run(&mut s, "import_into", json!({ "path": path("bill.xlsx"), "merger": "bill_quantities" })).unwrap();
+    assert_eq!((&dry["applied"], &dry["changed"], &dry["ambiguous"]), (&json!(false), &json!(1), &json!(0)));
+    one_step(&mut s, "import_into", json!({ "path": path("bill.xlsx"), "merger": "bill_quantities", "dry_run": false }), "import_into");
+    assert_eq!(s.project().unwrap().devices.values().flat_map(|d| &d.parts).filter(|r| r.count == 77).count(), 1);
+    let _ = std::fs::remove_dir_all(&dir);
 }

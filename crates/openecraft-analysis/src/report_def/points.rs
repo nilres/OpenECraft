@@ -4,8 +4,8 @@
 use super::{measured, text_value, DerivedRows, Target};
 use crate::reports::{cable_connections, pin_place, sorted_cables};
 use openecraft_core::format_lang::Value;
-use openecraft_core::model::{natural_cmp, Project};
-use openecraft_core::netlist::{pin_designation, Connection, PinRef};
+use openecraft_core::model::{natural_cmp, Project, StripReport};
+use openecraft_core::netlist::{pin_designation, Connection, Netlist, PinRef};
 use openecraft_core::properties::DerivedKind;
 use openecraft_core::symbols::{Func, PinKind};
 use openecraft_core::units::UnitGroup;
@@ -37,8 +37,8 @@ impl<'a> Points<'a> {
     }
 
     /// The rows of one connection point with the cells `lead`; `sides` are its pins, each with its side if the kind
-    /// has sides.
-    fn push(&mut self, lead: &[Value], sides: &[(PinRef, Option<Side>)]) {
+    /// has sides; `tail` are the last cells, which a point without a connection has too.
+    fn push(&mut self, lead: &[Value], sides: &[(PinRef, Option<Side>)], tail: &[Value]) {
         let prj = self.prj;
         let target = |pin: PinRef| Some((pin.page, prj.pages[pin.page].symbols[pin.sym].id));
         let before = self.rows.len();
@@ -55,12 +55,14 @@ impl<'a> Points<'a> {
                     text_value(&c.cross_section),
                     text_value(&pin_place(prj, *other)),
                 ]);
+                cells.extend_from_slice(tail);
                 self.rows.push((cells, target(*pin)));
             }
         }
         if self.rows.len() == before {
             let mut cells = lead.to_vec();
-            cells.resize(self.kind.names().len(), Value::Empty);
+            cells.resize(self.kind.names().len() - tail.len(), Value::Empty);
+            cells.extend_from_slice(tail);
             self.rows.push((cells, sides.first().and_then(|(p, _)| target(*p))));
         }
     }
@@ -70,12 +72,21 @@ impl<'a> Points<'a> {
     }
 }
 
+/// The PLC address behind the symbol with an id: that of the points on its net.
+fn addresses<'a>(prj: &Project, nl: &'a Netlist) -> impl Fn(u64) -> Value + 'a {
+    let of_net = crate::reports::addresses_by_net(prj, nl);
+    move |id| text_value(nl.pin_net.get(&(id, 0)).and_then(|n| of_net.get(n)).map_or("", String::as_str))
+}
+
 /// The terminals of the strips with the connections on their external and internal side; `page` is that of the target.
-/// A terminal with nothing connected has one row without a side and a target.
-pub(super) fn terminals(prj: &Project, conns: &[Connection]) -> DerivedRows {
+/// A terminal with nothing connected has one row without a side and a target. `listed`: the terminal connection diagram
+/// shows the strip.
+pub(super) fn terminals(prj: &Project, conns: &[Connection], nl: &Netlist) -> DerivedRows {
+    let address = addresses(prj, nl);
     let mut points = Points::new(DerivedKind::Terminal, prj, conns);
     for strip in openecraft_core::strips::strip_tags(prj) {
         let below = prj.strips.get(&strip).is_some_and(|d| d.external_below);
+        let listed = prj.strip_listed(&strip, StripReport::TerminalConnections);
         for term in openecraft_core::strips::terminals(prj, &strip) {
             let def = prj.symbol(&prj.pages[term.page].symbols[term.sym].sym);
             let side = |bottom: bool, side: Side| {
@@ -83,14 +94,15 @@ pub(super) fn terminals(prj: &Project, conns: &[Connection]) -> DerivedRows {
                 pins.into_iter().map(move |pin| (PinRef { page: term.page, sym: term.sym, pin }, Some(side)))
             };
             let sides: Vec<_> = side(below, (tr("External"), "external")).chain(side(!below, (tr("Internal"), "internal"))).collect();
-            points.push(&[text_value(&strip), text_value(&term.key)], &sides);
+            points.push(&[text_value(&strip), text_value(&term.key)], &sides, &[address(term.id), Value::Bool(listed)]);
         }
     }
     points.rows()
 }
 
 /// The pins of the plugs with the connections on their socket and pin side, as [`terminals`] has those of terminals.
-pub(super) fn plug_pins(prj: &Project, conns: &[Connection]) -> DerivedRows {
+pub(super) fn plug_pins(prj: &Project, conns: &[Connection], nl: &Netlist) -> DerivedRows {
+    let address = addresses(prj, nl);
     let plugs = openecraft_core::plugs::plug_tags(prj);
     let mut points = Points::new(DerivedKind::PlugPin, prj, if plugs.is_empty() { &[] } else { conns });
     let (socket, male) = (Some((tr("Socket side"), "socket")), Some((tr("Pin side"), "pin")));
@@ -106,7 +118,8 @@ pub(super) fn plug_pins(prj: &Project, conns: &[Connection]) -> DerivedRows {
                     PinKind::Male => sides.push((pin(0), male)),
                 }
             }
-            points.push(&[text_value(&plug), text_value(&label)], &sides);
+            let id = pins.iter().find(|p| p.label == label).map_or(0, |p| p.id);
+            points.push(&[text_value(&plug), text_value(&label)], &sides, &[address(id)]);
         }
     }
     points.rows()
@@ -136,7 +149,7 @@ pub(super) fn connection_points(prj: &Project, conns: &[Connection]) -> DerivedR
                 let at = PinRef { page, sym, pin };
                 let full = pin_designation(prj, at);
                 let point = full.strip_prefix(tag).map_or(full.as_str(), |p| p.trim_start_matches(':'));
-                points.push(&[text_value(tag), text_value(point), text_value(tr(def.name)), text_value(symbol)], &[(at, None)]);
+                points.push(&[text_value(tag), text_value(point), text_value(tr(def.name)), text_value(symbol)], &[(at, None)], &[]);
             }
         }
     }

@@ -167,6 +167,7 @@ pub fn field_title(f: &str) -> String {
         "part" => tr("Part").into(),
         "tag" => tr("Device tag").into(),
         "id" => tr("ID of the other system").into(),
+        "position" => tr("Position number").into(),
         f => openecraft_core::schema::builtin_by_name(f).map(|d| d.title()).or_else(|| Field::from_code(f).map(|f| f.title().to_string())).unwrap_or_else(|| f.to_string()),
     }
 }
@@ -294,6 +295,10 @@ impl ImportPreviewUi {
     /// import may ask its process), and makes the proposal again when the project changed.
     pub fn refresh(&mut self, session: &Session) {
         let Some(src) = &self.source else { return };
+        if self.read.is_none() && self.scheme.is_empty() && matches!(&src.reader, Reader::Merger(Merger { run: Merge::Records(_), .. })) {
+            // A file just opened: the scheme the project uses.
+            self.scheme = session.prj.scheme_in_use("import_scheme").unwrap_or_default();
+        }
         if self.read.is_none() || (self.dirty && self.texts != self.read_with) {
             self.read = Some(match &src.reader {
                 Reader::Merger(m) => match &m.run {

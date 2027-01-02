@@ -395,3 +395,68 @@ fn an_angle_turned_with_the_selection_keeps_its_second_leg() {
     assert_eq!((d.a, d.b, d.leg), (pt(50.0, 50.0), pt(50.0, 90.0), pt(-40.0, 0.0)));
     assert!((crate::graphics::dim_length(&d) - 90.0).abs() < 1e-3);
 }
+
+#[test]
+fn the_same_type_is_the_symbol_the_form_of_a_shape_or_the_kind() {
+    let mut prj = Project::default();
+    let copy = crate::symlib::from_def(&prj.symbol("no").unwrap(), &prj.symbols);
+    prj.symbols.push(copy.clone());
+    let pg = &mut prj.pages[0];
+    pg.symbols = [(1, "no"), (2, "nc"), (3, "no"), (4, copy.key.as_str())].map(|(id, sym)| SymbolInst { id, sym: sym.into(), tag: format!("-K{id}"), ..Default::default() }).to_vec();
+    pg.wires = [10, 11].map(|id| Wire { id, a: pt(0.0, id as f32), b: pt(50.0, id as f32), ..Default::default() }).to_vec();
+    pg.texts = vec![TextItem { id: 20, text: "a".into(), ..Default::default() }];
+    pg.junctions = [(40, JunctionKind::Tee), (41, JunctionKind::Corner), (42, JunctionKind::Tee)].map(|(id, kind)| Junction { id, kind, ..Default::default() }).to_vec();
+    *pg.graphics_mut().shapes_mut() = [(30, ShapeKind::Rect), (31, ShapeKind::Line), (32, ShapeKind::Rect)].map(|(id, kind)| Shape { id, kind, ..Default::default() }).to_vec();
+    let of = |sel: &[u64]| same_type(&prj, 0, &sel.iter().copied().collect()).into_iter().collect::<Vec<_>>();
+    assert_eq!(of(&[1]), [1, 3, 4], "the copy of the symbol in the project is the same symbol");
+    assert_eq!(of(&[2, 10]), [2, 10, 11]);
+    assert_eq!(of(&[20]), [20]);
+    assert_eq!(of(&[30]), [30, 32]);
+    assert_eq!(of(&[40]), [40, 42]);
+    assert!(of(&[]).is_empty());
+}
+
+#[test]
+fn the_same_type_leaves_out_what_a_hidden_or_locked_layer_holds() {
+    let layer = |name: &str, visible, locked| crate::model::graphics::Layer { name: name.into(), visible, locked, ..Default::default() };
+    let mut prj = Project { layers: vec![layer("Off", false, false), layer("Shut", true, true)], ..Default::default() };
+    prj.pages[0].texts = [(1, ""), (2, "Off"), (3, "Shut"), (4, "")].map(|(id, layer)| TextItem { id, text: "a".into(), layer: layer.into(), ..Default::default() }).to_vec();
+    assert_eq!(same_type(&prj, 0, &BTreeSet::from([1])), BTreeSet::from([1, 4]));
+}
+
+#[test]
+fn the_same_type_in_a_frame_is_what_the_innermost_one_around_the_selection_holds() {
+    use crate::model::region::Region;
+    use crate::structure::StructureBox;
+    let mut prj = Project::default();
+    let pg = &mut prj.pages[0];
+    pg.structure_boxes = vec![StructureBox { id: 50, a: pt(0.0, 0.0), b: pt(100.0, 100.0), ..Default::default() }];
+    pg.regions = vec![Region { id: 70, polygon: vec![pt(200.0, 0.0), pt(300.0, 0.0), pt(200.0, 100.0)], ..Default::default() }];
+    let symbol = |id: u64, sym: &str, x: f32, y: f32| SymbolInst { id, sym: sym.into(), pos: pt(x, y), ..Default::default() };
+    let device = |id: u64, x: f32, y: f32, size: f32| SymbolInst { size: Some(pt(size, size)), ..symbol(id, crate::symbols::DEVICE_BOX, x, y) };
+    pg.symbols = vec![
+        device(60, 10.0, 10.0, 30.0),
+        device(61, 120.0, 120.0, 30.0),
+        device(62, 30.0, 12.0, 5.0),
+        symbol(1, "no", 15.0, 15.0),
+        symbol(2, "no", 35.0, 35.0),
+        symbol(3, "no", 80.0, 80.0),
+        symbol(4, "no", 210.0, 10.0),
+        symbol(5, "no", 290.0, 90.0),
+        symbol(6, "no", 210.0, 50.0),
+        symbol(7, "nc", 20.0, 20.0),
+    ];
+    let wire = |id: u64, y: f32, to: f32| Wire { id, a: pt(15.0, y), b: pt(to, y), ..Default::default() };
+    pg.wires = vec![wire(10, 20.0, 25.0), wire(11, 25.0, 60.0), wire(12, 30.0, 25.0)];
+    let of = |sel: &[u64]| same_type_in_frame(&prj, 0, &sel.iter().copied().collect()).into_iter().collect::<Vec<_>>();
+    assert_eq!(of(&[1]), [1, 2], "the device box, not the structure box around it");
+    assert_eq!(of(&[3]), [1, 2, 3]);
+    assert_eq!(of(&[1, 3]), [1, 2, 3], "the frame that holds both");
+    assert_eq!(of(&[10]), [10, 12], "a wire that leaves the box is not in it");
+    assert_eq!(of(&[4]), [4, 6], "the outline of the region, not its bounds");
+    assert_eq!(of(&[60]), [60, 62], "a box is not its own frame");
+    assert_eq!(of(&[62]), [62], "nor is the frame selected");
+    let none = |sel: &[u64]| frame_around(&prj, &prj.pages[0], &sel.iter().copied().collect()).is_none();
+    assert!(none(&[5]) && none(&[3, 4]) && none(&[]) && none(&[999]));
+    assert_eq!(of(&[5]), [5]);
+}

@@ -10,7 +10,7 @@
 use openecraft_core::panel::EnclosureExt;
 use super::open_ways::{from_ducts, joined, pieces, Part};
 use super::routing_ui::RouteRef;
-use super::{door_swing, door_swing_dir, PanelUi, DOOR_OPEN_ANGLE, OUTER_WALLS, wire_highlight};
+use super::{door_swing, door_swing_dir, Others, PanelUi, DOOR_OPEN_ANGLE, OUTER_WALLS, wire_highlight};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::Project;
 use openecraft_core::panel::roofs::{self, Ceiling, Lin, RoofFaceKind};
@@ -22,6 +22,7 @@ use openecraft_core::production::{self, EndPiece, EndShape};
 use openecraft_core::routing3d::bundles::{self, Channel, Way};
 use openecraft_core::routing3d::RouteKind;
 use egui::Color32;
+use std::collections::BTreeSet;
 use std::hash::{Hash, Hasher};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
@@ -630,6 +631,7 @@ fn way_of(target: &RouteRef) -> Option<WayOf> {
     match target {
         RouteRef::Wire(wi) => Some(WayOf::Wire(*wi)),
         RouteRef::Item(key) => Some(WayOf::Route(key.clone())),
+        RouteRef::Segment(of) => Some(WayOf::Segment(of.clone())),
         RouteRef::None => None,
     }
 }
@@ -916,6 +918,8 @@ pub(super) struct SceneWay {
 pub(super) enum WayOf {
     Wire(usize),
     Route(String),
+    /// A segment of a harness.
+    Segment(super::SegmentRef),
     /// An earth electrode or the lightning protection: the building and what it belongs to.
     Earthing(usize, lightning::Owner),
 }
@@ -945,6 +949,32 @@ pub(super) enum State {
     Dimmed,
 }
 
+/// The equipment that is not the current one in the view of an assistant ([`Others`]),
+/// shown see-through or not at all without a new scene.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub(super) struct Rest {
+    pub others: Others,
+    /// The items that stay solid (their ids).
+    pub kept: BTreeSet<u64>,
+}
+
+impl Rest {
+    /// How the item `id` is shown.
+    pub(super) fn of(&self, id: u64) -> Others {
+        if self.kept.contains(&id) { Others::Solid } else { self.others }
+    }
+
+    /// How a face is shown: what belongs to a wall or a door, the cutouts of the mounting
+    /// plate and what is no equipment stay solid.
+    pub(super) fn face(&self, f: &SceneFace) -> Others {
+        let equipment = f.side().is_none() && (f.obj().is_some() || f.item().is_some() && !f.decal);
+        if self.others == Others::Solid || !equipment {
+            return Others::Solid;
+        }
+        f.item().map_or(self.others, |(_, id)| self.of(id))
+    }
+}
+
 /// What the 3D view highlights without a new scene: the wire selected and the items at
 /// its ends, the cable or tube and the earthing line selected.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -952,9 +982,12 @@ pub(super) struct Highlight {
     pub wire: Option<usize>,
     pub ends: Option<(u64, u64)>,
     pub route: Option<String>,
+    pub segment: Option<super::SegmentRef>,
     pub earthing: Option<(usize, lightning::Owner)>,
     /// The other wires, cables and tubes that follow with the one selected ([`super::Tool::FollowRoute`]).
     pub also: Vec<WayOf>,
+    /// How the equipment that is not the current one is shown.
+    pub rest: Rest,
 }
 
 impl Highlight {
@@ -968,6 +1001,7 @@ impl Highlight {
         let selected = match of {
             WayOf::Wire(wi) => self.wire == Some(*wi),
             WayOf::Route(key) => self.route.as_ref() == Some(key),
+            WayOf::Segment(of) => self.segment.as_ref() == Some(of),
             WayOf::Earthing(b, owner) => self.earthing == Some((*b, *owner)),
         };
         match selected || self.also.contains(of) {
@@ -1098,6 +1132,8 @@ pub(super) struct SceneLabel {
     pub size: f32,
     pub tag: String,
     pub warning: bool,
+    /// The item it names (its id).
+    pub item: Option<u64>,
 }
 
 /// Faces in a run of [`Scene3d::face_runs`].
@@ -1356,7 +1392,7 @@ impl Scene3d {
     /// the highlight without their stripes, their ends in their own colours.
     pub(super) fn top_lines(&self, h: &Highlight) -> Vec<SceneLine> {
         let mut out = Vec::new();
-        if h.wire.is_none() && h.route.is_none() {
+        if h.wire.is_none() && h.route.is_none() && h.segment.is_none() {
             return out;
         }
         for (i, way) in self.ways.iter().enumerate().filter(|(_, w)| w.top.is_some() && h.state(&w.of) == State::Selected) {
@@ -1375,13 +1411,13 @@ impl Scene3d {
     }
 
     /// A new way of `of` looking `looks`, drawn on top as `top` while selected: its index.
-    fn add_way(&mut self, of: WayOf, looks: Looks, top: Option<Top>) -> u32 {
+    pub(super) fn add_way(&mut self, of: WayOf, looks: Looks, top: Option<Top>) -> u32 {
         self.ways.push(SceneWay { of, looks, top });
         self.ways.len() as u32 - 1
     }
 
     /// A new tint of the way `way`.
-    fn way_tint(&mut self, way: u32, piece: Piece) -> u32 {
+    pub(super) fn way_tint(&mut self, way: u32, piece: Piece) -> u32 {
         self.tints.push(Tint::Way(way, piece));
         self.tints.len() as u32 - 1
     }
@@ -2014,16 +2050,28 @@ impl PanelUi {
     /// What the 3D view of `shown` highlights without a new scene: the wire selected (where
     /// it is in an enclosure shown) and its ends, the cable or tube and the earthing line
     /// selected.
-    pub(super) fn highlight_3d(&self, an: &Analysis, shown: &[(usize, SitePose)]) -> Highlight {
+    pub(super) fn highlight_3d(&self, prj: &Project, an: &Analysis, shown: &[(usize, SitePose)]) -> Highlight {
         let wire = self.wire_index(an).filter(|&i| shown.iter().any(|(k, _)| an.wiring[i].in_enclosure(*k)));
-        Highlight { wire, ends: wire.map(|i| an.wiring[i].items), route: self.selected_route.clone(), earthing: self.selected_earthing, also: self.other_followers(an) }
+        let ends = wire.map(|i| an.wiring[i].items);
+        Highlight { wire, ends, route: self.selected_route.clone(), segment: self.selected_segment.clone(), earthing: self.selected_earthing, also: self.other_followers(an).into_iter().chain(wire.map_or_else(Vec::new, |wi| self.segments_of_wire(prj, an, wi))).collect(), rest: self.rest_3d(ends) }
+    }
+
+    /// What the view of an assistant shows besides the items selected and those at the `ends`
+    /// of the wire selected; everything is solid outside of the assistants and while nothing
+    /// is the current one.
+    fn rest_3d(&self, ends: Option<(u64, u64)>) -> Rest {
+        let kept: BTreeSet<u64> = self.selection.iter().copied().chain(ends.into_iter().flat_map(|(a, b)| [a, b])).collect();
+        if !self.look_only || self.others == Others::Solid || kept.is_empty() {
+            return Rest::default();
+        }
+        Rest { others: self.others, kept }
     }
 
     /// The wire selected in `shown` when it is drawn only while it is selected: a link of
     /// one device, a core of a routed cable, or any while the wires are hidden (and it is
     /// not mounted). The scene of it is a new one.
     fn wire_drawn_selected(&self, prj: &Project, an: &Analysis, shown: &[(usize, SitePose)]) -> Option<usize> {
-        let wi = self.highlight_3d(an, shown).wire?;
+        let wi = self.highlight_3d(prj, an, shown).wire?;
         let w = &an.wiring[wi];
         let shown = self.show_wires || self.done_wires.contains(&w.key());
         let in_cable = !w.cable.is_empty() && an.routing.item(&w.cable).is_some_and(|c| c.routed());
@@ -2045,7 +2093,7 @@ impl PanelUi {
     /// selected (not the drives), the PV array and the roof selected, and the wires, cables
     /// and tubes as `h` highlights them.
     pub(super) fn tints_3d(&self, scene: &Scene3d, ei: usize, h: &Highlight) -> Vec<Option<Color32>> {
-        if self.selection.is_empty() && self.linked.is_empty() && self.selected_array.is_none() && self.selected_roof.is_none() && h.wire.is_none() && h.route.is_none() {
+        if self.selection.is_empty() && self.linked.is_empty() && self.selected_array.is_none() && self.selected_roof.is_none() && h.wire.is_none() && h.route.is_none() && h.segment.is_none() {
             return Vec::new();
         }
         let selected = crate::env::selection(Color32::from_rgb(255, 150, 40));
@@ -2091,6 +2139,7 @@ impl PanelUi {
         // selected are not part of the scene (`tints_3d`, [`Highlight`]), but a wire, cable
         // or tube drawn only while it is selected.
         (self.wire_drawn_selected(prj, an, shown), self.route_drawn_selected()).hash(&mut h);
+        self.hide_harnesses.hash(&mut h);
         (self.show_wires, self.show_network, self.hide_ceiling, self.open_ducts, self.door_angle.to_bits(), self.frame_angle.to_bits()).hash(&mut h);
         (self.whole_site(), self.level_3d(), self.show_building, self.show_zones, self.open_walls).hash(&mut h);
         // The PV array and the roof selected only colour their tints too.
@@ -2937,7 +2986,7 @@ impl PanelUi {
                         None => (up(q), [n[0], -n[1], n[2]]),
                     }
                 };
-                s.labels.push(SceneLabel { at: pose.apply(front), normal: pose.turn(normal), size: it.w.min(it.h), tag: it.tag.clone(), warning: false });
+                s.labels.push(SceneLabel { at: pose.apply(front), normal: pose.turn(normal), size: it.w.min(it.h), tag: it.tag.clone(), warning: false, item: Some(it.id) });
             }
         }
         // A wire through the cable passages between the cabinets is one tube, bent there.
@@ -2971,7 +3020,7 @@ impl PanelUi {
             for end in it.ends.iter().filter(|e| e.enclosure.is_some_and(|k| keys.contains(&k))) {
                 if let Some(q) = end.point {
                     let tag = format!("{} {}\n{}", it.kind.title(), it.label, it.status_text());
-                    s.labels.push(SceneLabel { at: to_view(end.enclosure, q), normal: [0.0; 3], size: 60.0, tag, warning: true });
+                    s.labels.push(SceneLabel { at: to_view(end.enclosure, q), normal: [0.0; 3], size: 60.0, tag, warning: true, item: None });
                 }
             }
         }
@@ -3095,6 +3144,7 @@ impl PanelUi {
                 s.picks.extend(points.windows(2).map(|seg| (seg[0], seg[1], t.target.clone())));
             }
         }
+        self.harness_scene(prj, an, shown, &pos, ei, &mut s, &mut equipment_wires);
         let in_view = |q: V3| keys.iter().any(|&k| q[0] >= pos[k][0] && q[0] <= pos[k][0] + prj.layout.enclosures[k].width);
         if self.show_wires {
             s.branches = an.routing.branches.iter().filter(|b| in_view(b.at)).map(|b| to_view(None, b.at)).collect();
@@ -3112,7 +3162,7 @@ impl PanelUi {
                     b.items.iter().any(|&i| match t {
                         RouteRef::Wire(wi) => an.routing.items[i].wire == Some(*wi),
                         RouteRef::Item(key) => an.routing.items[i].wire.is_none() && an.routing.items[i].key == *key,
-                        RouteRef::None => false,
+                        RouteRef::Segment(_) | RouteRef::None => false,
                     })
                 };
                 let tubes: Vec<(&[V3], f32)> = s.tube_paths.iter().filter(|(_, _, t)| of_bundle(t)).map(|(p, r, _)| (p.as_slice(), *r)).collect();

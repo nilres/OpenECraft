@@ -92,9 +92,19 @@ impl Plugin for ReportBlocks {
             vec![
                 param("name", Kind::Str, tr_const!("Name of the scheme")),
                 param("kind", Kind::Str, tr_const!("Report the scheme belongs to")),
-                param("form", Kind::Object, tr_const!("Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}")),
+                param("form", Kind::Object, tr_const!("Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}")),
             ],
             move |c, a| set_report_scheme(c, a, &current(&r)),
+        );
+        let r = self.reports.clone();
+        reg.command_ctx(
+            "set_report_form",
+            tr_const!("Sets the standard form of a report, which its pages and blocks without a scheme use"),
+            vec![
+                param("kind", Kind::Str, tr_const!("Report the form belongs to")),
+                optional("form", Kind::Object, tr_const!("The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again")),
+            ],
+            move |c, a| set_report_form(c, a, &current(&r)),
         );
         Ok(())
     }
@@ -466,15 +476,39 @@ fn set_report_scheme(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value
         }
         Ok(json!({ "name": name, "kind": kind.as_str() }))
     })?;
-    // The names that are no column of the report (with the part data the scheme adds to a bill of materials).
-    let mut an = Analysis::build(ctx.project());
+    warn_unknown_columns(ctx.project(), reports, kind, &form, &mut out);
+    Ok(out)
+}
+
+fn set_report_form(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value, String> {
+    let reports = list.of(ctx.project());
+    let kind = openecraft_core::model::ReportId::new(&report_named(&reports, a.req("kind"))?.name);
+    let given = a.value("form").cloned().filter(|f| !f.is_null()).unwrap_or_else(|| json!({}));
+    let form: ReportForm = serde_json::from_value(given).map_err(|e| tr_fmt!("Invalid form: {}", e))?;
+    let standard = form == ReportForm::default();
+    let mut out = ctx.edit(|prj| {
+        prj.refuse_shadowed("report_form", kind.as_str())?;
+        if standard {
+            prj.forms.reports.remove(&kind);
+        } else {
+            prj.forms.reports.insert(kind, form.clone());
+        }
+        Ok(json!({ "kind": kind.as_str(), "standard": standard }))
+    })?;
+    warn_unknown_columns(ctx.project(), reports, kind, &form, &mut out);
+    Ok(out)
+}
+
+/// Names in the answer the columns of the form that are none of the report (with the part data the form adds to a
+/// bill of materials).
+fn warn_unknown_columns(prj: &Project, reports: Vec<crate::Report>, kind: openecraft_core::model::ReportId, form: &ReportForm, out: &mut Value) {
+    let mut an = Analysis::build(prj);
     an.set_reports(reports);
-    let unknown: Vec<&str> = an.report(ctx.project(), kind).map(|t| forms::unknown_columns(&form, &t)).unwrap_or_default();
+    let unknown: Vec<&str> = an.report(prj, kind).map(|t| forms::unknown_columns(form, &t)).unwrap_or_default();
     if !unknown.is_empty() {
         out["warnings"] = json!([tr_fmt!("The scheme names columns the report does not have: {}", unknown.join(", "))]);
         out["unknown_columns"] = json!(unknown);
     }
-    Ok(out)
 }
 
 fn remove_report_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
