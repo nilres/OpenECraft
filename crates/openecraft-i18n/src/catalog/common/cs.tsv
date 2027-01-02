@@ -715,6 +715,7 @@ Place	Místo
 Placed	Umístěno
 Placement	Umístění
 Placement scheme	Schéma umístění
+Placement schemes	Schémata umístění
 Plate on stand-offs	Deska na distančních sloupcích
 Plate standoff	Distanční sloupek desky
 Plinth	Sokl
@@ -962,6 +963,7 @@ Supplier	Dodavatel
 Supply	Zásobování
 Supply system	Napájecí síť
 Swing frame	Výklopný rám
+Switched off	Vypnuté
 Symbol	Symbol
 Symbol key	Klíč symbolu
 Symbol: {}	Symbol: {}
@@ -1069,6 +1071,7 @@ Unknown command: {}	Neznámý příkaz: {}
 Unknown connector: {}	Neznámý konektor: {}
 Unknown device: {}	Neznámý přístroj: {}
 Unknown enclosure system: {}	Neznámý systém skříní: {}
+Unknown face {}	Neznámá plocha {}
 Unknown face: {}	Neznámá plocha: {}
 Unknown field: {}	Neznámé pole: {}
 Unknown format: {}	Neznámý formát: {}
@@ -1103,6 +1106,7 @@ Upload	Nahrát
 Uploading {}…	Nahrávání {}…
 Use	Využití
 Used	Použito
+Used for	Použito pro
 User	Uživatel
 User name	Uživatelské jméno
 Users	Uživatelé
@@ -1201,6 +1205,7 @@ yes	ano
 {} mm	{} mm
 {} must not be negative	{} nesmí být záporné
 {} on page {}	{} na stránce {}
+{} pages	Stránek: {}
 {} parts	Artikly: {}
 {} projects	Projekty: {}
 {} users	Uživatelé: {}

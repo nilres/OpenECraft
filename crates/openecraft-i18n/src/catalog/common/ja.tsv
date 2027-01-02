@@ -708,6 +708,7 @@ Place	位置
 Placed	配置済み
 Placement	配置
 Placement scheme	配置スキーム
+Placement schemes	配置スキーム
 Plate on stand-offs	スペーサー上の板
 Plate standoff	板用スペーサー
 Plinth	台座
@@ -952,6 +953,7 @@ Supplier	仕入先
 Supply	供給
 Supply system	電源系統
 Swing frame	スイングフレーム
+Switched off	無効
 Symbol	シンボル
 Symbol key	シンボルキー
 Symbol: {}	シンボル: {}
@@ -1054,6 +1056,7 @@ Unknown command: {}	不明なコマンド：{}
 Unknown connector: {}	不明なコネクター: {}
 Unknown device: {}	不明な機器: {}
 Unknown enclosure system: {}	不明なエンクロージャーシステム: {}
+Unknown face {}	不明な面 {}
 Unknown face: {}	不明な面: {}
 Unknown field: {}	不明なフィールド: {}
 Unknown format: {}	不明な形式: {}
@@ -1088,6 +1091,7 @@ Upload	アップロード
 Uploading {}…	{} をアップロードしています…
 Use	用途
 Used	使用済み
+Used for	用途
 User	ユーザー
 User name	ユーザー名
 Users	ユーザー
@@ -1180,6 +1184,7 @@ yes	はい
 {} mm	{} mm
 {} must not be negative	{} に負の値は指定できません
 {} on page {}	ページ {1} 上の {0}
+{} pages	{} ページ
 {} parts	{} 個の部品
 {} projects	{} 件のプロジェクト
 {} users	ユーザー {} 人

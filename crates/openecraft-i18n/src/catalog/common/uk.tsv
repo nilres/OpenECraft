@@ -715,6 +715,7 @@ Place	Місце
 Placed	Розміщено
 Placement	Розміщення
 Placement scheme	Схема розміщення
+Placement schemes	Схеми розміщення
 Plate on stand-offs	Панель на стійках
 Plate standoff	Стійка панелі
 Plinth	Цоколь
@@ -962,6 +963,7 @@ Supplier	Постачальник
 Supply	Постачання
 Supply system	Мережа живлення
 Swing frame	Поворотна рама
+Switched off	Вимкнені
 Symbol	Символ
 Symbol key	Ключ символу
 Symbol: {}	Символ: {}
@@ -1069,6 +1071,7 @@ Unknown command: {}	Невідома команда: {}
 Unknown connector: {}	Невідомий конектор: {}
 Unknown device: {}	Невідомий пристрій: {}
 Unknown enclosure system: {}	Невідома система корпусів: {}
+Unknown face {}	Невідома грань {}
 Unknown face: {}	Невідома грань: {}
 Unknown field: {}	Невідоме поле: {}
 Unknown format: {}	Невідомий формат: {}
@@ -1103,6 +1106,7 @@ Upload	Вивантажити
 Uploading {}…	Вивантаження {}…
 Use	Призначення
 Used	Використовується
+Used for	Використовується для
 User	Користувач
 User name	Ім’я користувача
 Users	Користувачі
@@ -1201,6 +1205,7 @@ yes	так
 {} mm	{} мм
 {} must not be negative	{} не може бути від'ємним
 {} on page {}	{} на сторінці {}
+{} pages	Сторінок: {}
 {} parts	Виробів: {}
 {} projects	Проєктів: {}
 {} users	Користувачів: {}
