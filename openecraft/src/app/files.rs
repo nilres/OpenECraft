@@ -1263,7 +1263,9 @@ impl App {
     pub(super) fn run_exporter(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>) {
         if e.params.iter().any(|p| p.name != "page" && p.name != "file") {
             let page = self.session.prj.pages[self.session.page].name.clone();
-            let harness = self.harness_ui.sel.clone().or_else(|| self.session.prj.harnesses.first().map(|h| h.tag.clone())).unwrap_or_default();
+            // An export that also takes other wires (`source`) is not held to the first harness.
+            let first = || self.session.prj.harnesses.first().filter(|_| e.params.iter().all(|p| p.name != "source")).map(|h| h.tag.clone());
+            let harness = self.harness_ui.sel.clone().or_else(first).unwrap_or_default();
             let texts = e
                 .params
                 .iter()
@@ -1376,7 +1378,7 @@ impl App {
             return;
         }
         let (title, extension) = (title.to_string(), extension.to_string());
-        self.job_of_analysis(ctx, tr_fmt!("Exporting {}", name), move |prj, an| Done::Export { name, title, extension, out: make(prj, an).map(|out| (out, Vec::new())), left_out: Vec::new() });
+        self.job_of_analysis(ctx, tr_fmt!("Exporting {}", name), move |prj, an| Done::Export { name, title, extension, out: make(prj, an).map(|out| (out, Vec::new())), left_out: Vec::new(), lacks: Vec::new() });
     }
 
     /// Runs `work` on another thread with the project and its analysis as they are now.
@@ -1414,25 +1416,26 @@ impl App {
         self.jobs.push(Job::start_with(label, ctx, move |job| {
             // Cancelling takes effect at the steps; one step itself is not interrupted.
             job.progress(0.0, analysing);
-            let out = match lang.as_deref() {
+            let mut out = match lang.as_deref() {
                 Some(l) => {
                     if job.cancelled() {
-                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new() };
+                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new(), lacks: Vec::new() };
                     }
                     export_in(&snapshot.prj, snapshot.reports.of(&snapshot.prj), &e, l, &args)
                 }
                 None => {
                     let an = snapshot.analyse();
                     if job.cancelled() {
-                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new() };
+                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new(), lacks: Vec::new() };
                     }
                     job.progress(0.5, writing);
                     (e.run)(&snapshot.prj, &an, &Args(&args))
                 }
             };
+            let lacks = out.as_mut().map(|o| std::mem::take(&mut o.left_out)).unwrap_or_default();
             match to {
                 Some((folder, name, comment)) => Done::Upload { folder, name, comment, out: out.map(|o| o.content.into_bytes()) },
-                None => Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)), left_out: Vec::new() },
+                None => Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)), left_out: Vec::new(), lacks },
             }
         }));
     }
@@ -1446,6 +1449,14 @@ impl App {
         let detail = changed.iter().map(|c| format!("{} -> {}", c.from, c.to)).collect::<Vec<_>>().join("\n");
         let text = tr_fmt!("Names changed because the target does not accept them: {}", changed.len());
         self.post(ctx, Message { text, detail, level: crate::style::Level::Warning });
+    }
+
+    /// Says what an export left out of its file, after the message of the saved file; listed on hover.
+    fn notify_lacks(&mut self, ctx: &egui::Context, lacks: &[String]) {
+        if let [first, more @ ..] = lacks {
+            let text = if more.is_empty() { first.clone() } else { tr_fmt!("{} (and {} more)", first, more.len()) };
+            self.post(ctx, Message { text, detail: lacks.join("\n"), level: crate::style::Level::Warning });
+        }
     }
 
     /// Says which links of the project folder an archive or a copy lacks, after the message of
@@ -1491,7 +1502,7 @@ impl App {
                 Outcome::Failed(err) => Err(err),
             };
             match done {
-                Ok(Done::Export { name, title, extension, out: Ok((out, changed)), left_out }) => {
+                Ok(Done::Export { name, title, extension, out: Ok((out, changed)), left_out, lacks }) => {
                     if extension == openecraft_core::archive::ARCHIVE_EXT {
                         let m = openecraft_core::archive::manifest(&out).unwrap_or_default();
                         let made = tr_fmt!("Archive {} made: {} files, {} pages", name, m.files.len(), m.pages);
@@ -1500,6 +1511,7 @@ impl App {
                     self.export_bytes(ctx, name, (&title, &extension), &out);
                     self.notify_changed_names(ctx, &changed);
                     self.notify_left_out(ctx, &left_out);
+                    self.notify_lacks(ctx, &lacks);
                 }
                 Ok(Done::Upload { folder, name, comment, out: Ok(out) }) => {
                     if self.may_export(ctx) {
@@ -1882,6 +1894,14 @@ impl App {
         }
     }
 
+    /// Reads a file into the list of monitored parts, added to it or in its place.
+    fn import_monitored_parts(&mut self, ctx: &egui::Context, bytes: &[u8], replace: bool) {
+        match openecraft_panes::app::monitored_ui::import(&mut self.session, bytes, replace) {
+            Ok(read) => self.notify_ok(ctx, tr_fmt!("{} entries read into the list of monitored parts", read)),
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
     fn take_loaded(&mut self, ctx: &egui::Context, loaded: Loaded) {
         match loaded.purpose {
             Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => {
@@ -1992,6 +2012,7 @@ impl App {
             },
             Purpose::PdfComments => self.import_pdf_comments(ctx, &loaded.bytes),
             Purpose::Preplanning => self.import_preplanning(ctx, &loaded.bytes),
+            Purpose::MonitoredParts(replace) => self.import_monitored_parts(ctx, &loaded.bytes, replace),
             Purpose::SettingsScheme => {
                 let left_out = openecraft_core::settings_scheme::left_out(&self.session.prj, &loaded.text());
                 match step(&mut self.session, "import_settings", |prj| openecraft_core::settings_scheme::apply(prj, &loaded.text())) {

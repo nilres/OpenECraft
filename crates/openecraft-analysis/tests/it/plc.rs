@@ -43,6 +43,32 @@ fn symbolic_addresses_used_twice_are_reported() {
     assert!(msgs.iter().any(|m| m == "Symbolic address Start used by 2 points: I0.0, I0.2"), "{msgs:#?}");
 }
 
+/// E-10-039: a symbolic address in a user-defined data type is unique with the name of the type before it.
+#[test]
+fn a_user_defined_data_type_holds_symbolic_addresses() {
+    let mut prj = demo_project();
+    let ids: Vec<u64> = ["I0.0", "I0.2"].iter().map(|a| prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.label == *a).unwrap().id).collect();
+    for (id, udt) in ids.iter().zip(["Motor1", "Motor2"]) {
+        prj.put_function_value(*id, "plc.symbolic", "Start");
+        prj.put_function_value(*id, "plc.udt_name", udt);
+        prj.put_function_value(*id, "plc.udt_type", "MotorData");
+    }
+    let all = points(&prj, &nl(&prj));
+    let full: Vec<String> = ids.iter().map(|id| all.iter().find(|p| p.id == *id).unwrap().full_symbolic()).collect();
+    assert_eq!(full, ["Motor1.Start", "Motor2.Start"]);
+    assert!(duplicate_symbols(&prj, &nl(&prj)).is_empty());
+    let names: Vec<String> = openecraft_core::plc::tags(&prj, &nl(&prj)).into_iter().filter(|(_, p)| ids.contains(&p.id)).map(|(n, _)| n).collect();
+    assert_eq!(names, ["Motor1_Start", "Motor2_Start"]);
+
+    prj.put_function_value(ids[1], "plc.udt_name", "motor1");
+    let twice = duplicate_symbols(&prj, &nl(&prj));
+    assert_eq!((twice.len(), twice[0].0.as_str()), (1, "Motor1.Start"));
+
+    // The name of the type alone is no symbolic address.
+    prj.put_function_value(ids[0], "plc.symbolic", "");
+    assert_eq!(points(&prj, &nl(&prj)).iter().find(|p| p.id == ids[0]).unwrap().full_symbolic(), "");
+}
+
 /// F10.6 (E-10-036 to E-10-038): the symbolic address determined by target tracking, through a terminal to the
 /// device, the last terminal without one, the address as fallback, and the one entered before both.
 #[test]

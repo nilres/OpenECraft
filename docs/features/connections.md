@@ -70,6 +70,11 @@ places them automatically again. Cable overview and
 cable diagram reports, cables in the BOM by length, checks for unknown cables, cores
 used twice or not in the cable.
 
+*Extra length of field cables* in the properties of a device adds its length to every field cable that ends at the device, once per
+end, e.g. for the way inside a machine from the last node to the motor. It comes on top of the reserve and the length inside an enclosure
+that the rules of the *Field wiring* give every cable; the cut length is rounded up afterwards. `field_plan` shows both ends as
+`extra_m`. A negative length is reported and not added. Cables routed in 3D inside an enclosure do not read it.
+
 For a cable with a part, the cable navigator compares the cores with those the part states: a core marked *not in the part*
 is one the part does not have, and a line below the cores names those of the part the cable lacks. When the part is
 unknown or states no cores, the line says that nothing was verified. `list_cable_cores` answers the same with `in_part` at

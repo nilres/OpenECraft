@@ -716,3 +716,15 @@ fn a_new_station_takes_the_address_scheme_of_the_setting() {
     assert_eq!((scheme("New1"), scheme("New2")), (json!("iec"), json!("rockwell")));
     assert!(run(&mut s, "set_setting", json!({ "key": "plc_scheme", "value": "other" })).is_err());
 }
+
+/// E-10-039: the user-defined data type a symbolic address is in.
+#[test]
+fn a_point_takes_a_user_defined_data_type() {
+    let mut s = card_with_templates();
+    run(&mut s, "set_plc_point", json!({ "symbol": 31, "symbolic": "Start", "udt_name": "Motor1", "udt_type": "MotorData" })).unwrap();
+    let p = point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31);
+    assert_eq!((&p["symbolic"], &p["symbolic_full"], &p["udt_type"]), (&json!("Start"), &json!("Motor1.Start"), &json!("MotorData")));
+    assert!(run(&mut s, "set_plc_point", json!({ "symbol": 31, "udt_name": "Motor.1" })).is_err());
+    run(&mut s, "set_plc_point", json!({ "symbol": 31, "udt_name": "" })).unwrap();
+    assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31)["symbolic_full"], "Start");
+}
