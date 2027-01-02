@@ -320,6 +320,7 @@ Changeover switch, cam operated	Omskifter, kamaktiveret
 Changeover switch, cam profile operated	Omskifter, kurveaktiveret
 Changeover switch, manually operated	Omskifter, manuelt aktiveret
 Changeover switch, roller operated	Omskifter, rulleaktiveret
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Listens tegnsæt: utf-8 (standard), utf-8-bom (med BOM) eller windows-1252; et tegn, der mangler i det, er en fejl
 Check schemes	Kontrolskemaer
 Check valve	Kontraventil
 Checked	Kontrolleret
@@ -1418,6 +1419,7 @@ No symbol {} in the project	Intet symbol {} i projektet
 No template of the user is named {}	Ingen af brugerens skabeloner hedder {}
 No terminal {}	Ingen klemme {}
 No window {}	Intet vindue {}
+No wire {} in the list	Ingen ledning {} på listen
 No wires at the pins of {}	Ingen ledere ved benene på {}
 Nominal discharge current	Nominel afledningsstrøm
 Non-return valve	Kontraventil
@@ -1507,6 +1509,7 @@ Only another enclosure can be bayed there	Kun en anden kapsling kan sammenbygges
 Only devices are mounted on a rail	Kun apparater monteres på en skinne
 Only revisions that are not released can be submitted	Kun revisioner, der ikke er frigivet, kan sendes
 Only symbols of the symbol library can be scaled	Kun symboler i symbolbiblioteket kan skaleres
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Kun disse ledninger, adskilt af semikolon, hver med sine to ender (-S1:13|-K1:A1), sit nummer eller sit ID; mellem de samme ender angiver et nummer efter dem én ledning (-S1:13|-K1:A1|12), #2 den anden (standard: alle ledninger i kilden)
 Only {}	Kun {}
 Only {} of {} items were sent: {} cannot be written ({})	Kun {} af {} elementer blev sendt: {} kan ikke skrives ({})
 Open area	Antipanikområde
@@ -2094,6 +2097,7 @@ Sensor	Sensor
 Sensor and measurement	Sensorer og måling
 Sensor, measuring transducer	Sensor, måletransducer
 Sensors	Sensorer
+Separator of the fields: semicolon (default), comma or tab	Feltseparator: semicolon (semikolon, standard), comma (komma) eller tab
 Sequential (1, 2, 3 …)	Fortløbende (1, 2, 3 …)
 Serial number	Serienummer
 Service unit	Behandlingsenhed
@@ -2706,6 +2710,7 @@ Unit of length of imported 3D models that name none	Længdeenhed for importerede
 Unit of measurement	Måleenhed
 Unit price	Stykpris
 Unknown cable {}	Ukendt kabel {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Ukendt tegnsæt {}, brug utf-8, utf-8-bom eller windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Ukendt kopiomfang {}: angiv full, without_reports, header eller interactive
 Unknown function {}	Ukendt funktion {}
 Unknown function {} in the formula	Ukendt funktion {} i formlen
@@ -2719,6 +2724,7 @@ Unknown order of the bookmarks: {}	Ukendt rækkefølge af bogmærkerne: {}
 Unknown placeholder {} in the file name	Ukendt pladsholder {} i filnavnet
 Unknown revision	Ukendt revision
 Unknown scope {}, use all or new	Ukendt omfang {}, brug all eller new
+Unknown separator {}, use semicolon, comma or tab	Ukendt separator {}, brug semicolon, comma eller tab
 Unknown settings level: {}	Ukendt indstillingsniveau: {}
 Unknown source {}, use panel, harness or all	Ukendt kilde {}, brug panel, harness eller all
 Unknown symbol '{}'	Ukendt symbol '{}'
@@ -2803,6 +2809,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	Hve
 Whole drawing	Hele tegningen
 Width (mm)	Bredde (mm)
 Winding connection	Viklingskobling
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 har ikke tegnet {} ({}): gem listen i UTF-8, eller ret teksten
 Wire assigned to unknown cable {}	Ledning tildelt ukendt kabel {}
 Wire colour GNYE is reserved for protective conductors ({})	Ledningsfarven GNYE er forbeholdt beskyttelsesledere ({})
 Wire colours and cross-sections	Ledningsfarver og tværsnit

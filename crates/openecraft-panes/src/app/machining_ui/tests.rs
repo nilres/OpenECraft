@@ -238,3 +238,26 @@ fn only_a_saved_wire_list_counts_as_exported() {
     assert_eq!(out.wires, None, "nothing is new");
     assert_eq!(st.wires.as_ref().unwrap().1, Ok(WireCounts { exported: wires, ..Default::default() }));
 }
+
+#[test]
+fn the_wires_selected_on_the_page_are_saved_alone_and_not_recorded() {
+    let (plugins, ctx, mut st) = (plugins(), context(), MachiningUi::default());
+    let mut session = Session::new(demo_project(), None);
+    analysed(&mut session, &plugins);
+    let single = |c: &&openecraft_core::netlist::Connection| c.a.page == c.b.page && c.cable.is_empty() && c.harness.is_empty() && c.joint.is_empty() && !c.wires.is_empty();
+    let routed = harness::panel_wires(&session.prj, &session.analysis);
+    let c = session.analysis.connections.iter().filter(single).find(|c| routed.iter().any(|(w, key)| *key == c.key && w.length > 0.0)).unwrap();
+    let drawn: BTreeSet<u64> = c.wires.iter().filter(|w| w.0 == c.a.page).map(|w| w.1).collect();
+    let selection = (c.a.page, drawn);
+    // Nothing selected: the button does nothing.
+    let out = no_step(&mut session, |s| click(&ctx, "Save selected wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!(out.export, None);
+    st.selection = selection;
+    let chosen = selected_wires(&session, &st.selection);
+    let out = no_step(&mut session, |s| click(&ctx, "Save selected wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    let (name, file, args) = out.export.expect("an export");
+    assert_eq!((name, file.as_str()), ("harness_processing", "harness_processing.csv"));
+    let list = (plugins.exporter(name).unwrap().run)(&session.prj, &session.analysis, &Args(args.as_object().unwrap())).unwrap();
+    assert!(!chosen.is_empty());
+    assert_eq!(list.text().unwrap().lines().count() - 1, chosen.len());
+}

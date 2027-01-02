@@ -4183,6 +4183,7 @@ Save page as template…	Seite als Vorlage speichern…	Enregistrer la page comm
 Save programs…	Programme speichern…	Enregistrer les programmes…	Guardar programas…
 Save removal list…	Ausbauliste speichern…	Enregistrer la liste de retrait…	Guardar lista de retirada…
 Save scheme	Schema speichern	Enregistrer le schéma	Guardar esquema
+Save selected wires…	Ausgewählte Leitungen speichern…	Enregistrer les fils sélectionnés…	Guardar hilos seleccionados…
 Save selection as macro…	Auswahl als Makro speichern…	Enregistrer la sélection comme macro…	Guardar selección como macro…
 Save shared projects to the project server automatically	Gemeinsame Projekte automatisch auf dem Projektserver speichern	Enregistrer automatiquement les projets partagés sur le serveur de projets	Guardar automáticamente los proyectos compartidos en el servidor de proyectos
 Save the box content as the macro in the library	Inhalt des Kastens als Makro in der Bibliothek speichern	Enregistrer le contenu de la boîte comme macro dans la bibliothèque	Guardar el contenido de la caja como macro en la biblioteca
@@ -5098,6 +5099,7 @@ The list changed since it was shown; nothing was changed.	Die Liste hat sich sei
 The list is not complete.	Die Liste ist nicht vollständig.	La liste n'est pas complète.	La lista no está completa.
 The list of known computers cannot be read: {}	Die Liste der bekannten Computer kann nicht gelesen werden: {}	La liste des ordinateurs connus ne peut pas être lue : {}	No se puede leer la lista de equipos conocidos: {}
 The list of the contacts of a device at its main function, each with the place it is drawn at.	Die Liste der Kontakte eines Betriebsmittels an seiner Hauptfunktion, jeder mit der Stelle, an der er gezeichnet ist.	La liste des contacts d'un appareil à sa fonction principale, chacun avec l'endroit où il est dessiné.	La lista de los contactos de un dispositivo en su función principal, cada uno con el lugar donde está dibujado.
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Die Liste der auf der angezeigten Seite ausgewählten Leitungen, exportiert oder nicht; sie werden nicht als exportiert vermerkt	La liste des fils sélectionnés sur la page affichée, exportés ou non ; ils ne sont pas notés comme exportés	La lista de los hilos seleccionados en la página mostrada, exportados o no; no se registran como exportados
 The list stays in the copy, as the project property \"Replaced values\".	Die Liste bleibt in der Kopie, als Projekteigenschaft „Replaced values“.	La liste reste dans la copie, comme propriété de projet « Replaced values ».	La lista queda en la copia, como propiedad de proyecto «Replaced values».
 The local recovery copy is of {}: your latest changes are not in it yet	Die lokale Wiederherstellungskopie ist von {}: Ihre letzten Änderungen sind noch nicht darin	La copie de récupération locale date de {} : vos dernières modifications n'y figurent pas encore	La copia de recuperación local es de {}: sus últimos cambios aún no están en ella
 The lock was refused	Die Sperre wurde abgelehnt	Le verrou a été refusé	El bloqueo fue rechazado

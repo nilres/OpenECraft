@@ -317,6 +317,7 @@ Changeover switch, cam operated	Перекидной выключатель с �
 Changeover switch, cam profile operated	Перекидной выключатель с приводом от профильного кулачка
 Changeover switch, manually operated	Перекидной выключатель с ручным приводом
 Changeover switch, roller operated	Перекидной выключатель с роликовым приводом
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Кодировка списка: utf-8 (по умолчанию), utf-8-bom (с меткой BOM) или windows-1252; отсутствующий в ней символ — ошибка
 Check schemes	Схемы проверки
 Check valve	Обратный клапан
 Checked	Проверено
@@ -1414,6 +1415,7 @@ No symbol {} in the project	Нет символа {} в проекте
 No template of the user is named {}	Нет пользовательского шаблона с именем {}
 No terminal {}	Нет клеммы {}
 No window {}	Нет окна {}
+No wire {} in the list	В списке нет провода {}
 No wires at the pins of {}	Нет проводов на контактах {}
 Nominal discharge current	Номинальный разрядный ток
 Non-return valve	Обратный клапан
@@ -1504,6 +1506,7 @@ Only another enclosure can be bayed there	Туда можно пристроит
 Only devices are mounted on a rail	На рейку монтируются только устройства
 Only revisions that are not released can be submitted	Отправить можно только невыпущенные ревизии
 Only symbols of the symbol library can be scaled	Масштабировать можно только символы из библиотеки символов
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Только эти провода через точку с запятой, каждый по двум концам (-S1:13|-K1:A1), номеру или ID; между одними и теми же концами номер после них указывает один провод (-S1:13|-K1:A1|12), #2 — второй (по умолчанию: все провода источника)
 Only {}	Только {}
 Only {} of {} items were sent: {} cannot be written ({})	Отправлено только {} из {} элементов: не удаётся записать {} ({})
 Open area	Открытая зона
@@ -2090,6 +2093,7 @@ Sensor	Датчик
 Sensor and measurement	Датчики и измерения
 Sensor, measuring transducer	Датчик, измерительный преобразователь
 Sensors	Датчики
+Separator of the fields: semicolon (default), comma or tab	Разделитель полей: semicolon (точка с запятой, по умолчанию), comma (запятая) или tab (табуляция)
 Sequential (1, 2, 3 …)	Последовательно (1, 2, 3 …)
 Serial number	Серийный номер
 Service unit	Блок подготовки воздуха
@@ -2702,6 +2706,7 @@ Unit of length of imported 3D models that name none	Единица длины и
 Unit of measurement	Единица измерения
 Unit price	Цена за единицу
 Unknown cable {}	Неизвестный кабель {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Неизвестная кодировка {}, используйте utf-8, utf-8-bom или windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Неизвестный объём копирования {}: укажите full, without_reports, header или interactive
 Unknown function {}	Неизвестная функция {}
 Unknown function {} in the formula	Неизвестная функция {} в формуле
@@ -2715,6 +2720,7 @@ Unknown order of the bookmarks: {}	Неизвестный порядок зак�
 Unknown placeholder {} in the file name	Неизвестный заполнитель {} в имени файла
 Unknown revision	Неизвестная ревизия
 Unknown scope {}, use all or new	Неизвестный объём {}, используйте all или new
+Unknown separator {}, use semicolon, comma or tab	Неизвестный разделитель {}, используйте semicolon, comma или tab
 Unknown settings level: {}	Неизвестный уровень настроек: {}
 Unknown source {}, use panel, harness or all	Неизвестный источник {}, используйте panel, harness или all
 Unknown symbol '{}'	Неизвестный символ '{}'
@@ -2799,6 +2805,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	К�
 Whole drawing	Весь чертёж
 Width (mm)	Ширина (мм)
 Winding connection	Схема соединения обмоток
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	В Windows-1252 нет символа {} ({}): сохраните список в UTF-8 или измените текст
 Wire assigned to unknown cable {}	Провод назначен неизвестному кабелю {}
 Wire colour GNYE is reserved for protective conductors ({})	Цвет провода GNYE зарезервирован для защитных проводников ({})
 Wire colours and cross-sections	Цвета проводов и сечения

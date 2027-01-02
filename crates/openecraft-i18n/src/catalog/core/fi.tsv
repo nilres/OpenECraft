@@ -555,6 +555,7 @@ Changeover switch, cam profile operated	Vaihtokytkin, käyränokkaohjattu
 Changeover switch, manually operated	Vaihtokytkin, käsiohjattu
 Changeover switch, roller operated	Vaihtokytkin, rullaohjattu
 Changes of released pages	Julkaistujen sivujen muutokset
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Luettelon merkistö: utf-8 (oletus), utf-8-bom (BOM-merkillä) tai windows-1252; siitä puuttuva merkki on virhe
 Charging point {}	Latauspiste {}
 Check scheme in use	Käytössä oleva tarkistusmalli
 Check scheme {} comes from standard {}, further down the list than {}	Tarkistusmalli {} tulee standardista {}, joka on luettelossa alempana kuin {}
@@ -1990,6 +1991,7 @@ No twin ferrule for {} at {} (wire to {})	Ei kaksoispääteholkkia kohteelle {} 
 No wall near the point	Pisteen lähellä ei ole seinää
 No wall {}	Seinää {} ei ole
 No window {}	Ei ikkunaa {}
+No wire {} in the list	Luettelossa ei ole johtoa {}
 No wires at the pins of {}	Liittimen {} nastoissa ei ole johtimia
 No working section named {}	Työosiota nimeltä {} ei ole
 No {} replacement table {}	Korvaustaulukkoa {1} ei ole tasolla {0}
@@ -2128,6 +2130,7 @@ Only symbols of the symbol library can be scaled	Vain symbolikirjaston symboleja
 Only the command {} changes what is protected	Vain komento {} muuttaa suojattua sisältöä
 Only the last name of {} may have an index	Vain kohteen {} viimeisellä nimellä saa olla indeksi
 Only the pages of this working section (list_working_sections): its pages, or those its devices or cables are drawn on	Vain tämän työosion sivut (list_working_sections): sen omat sivut tai sivut, joille sen laitteet tai kaapelit on piirretty
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Vain nämä johdot puolipisteillä erotettuina, kukin kahdella päällään (-S1:13|-K1:A1), numerollaan tai ID:llään; samojen päiden välillä perässä oleva numero nimeää yhden johdon (-S1:13|-K1:A1|12), #2 toisen (oletus: kaikki lähteen johdot)
 Only {}	Vain {}
 Only {} of {} items were sent: {} cannot be written ({})	Vain {} / {} kohdetta lähetettiin: {} ei ole kirjoitettavissa ({})
 Open area	Avoin alue
@@ -2931,6 +2934,7 @@ Sensor	Anturi
 Sensor and measurement	Anturit ja mittaus
 Sensor, measuring transducer	Anturi, mittausmuunnin
 Sensors	Anturit
+Separator of the fields: semicolon (default), comma or tab	Kenttien erotin: semicolon (puolipiste, oletus), comma (pilkku) tai tab (sarkain)
 Separator {} of {} is the prefix of {}: {} would read as a level of {} or as {}	Erotin {} kohteessa {} on kohteen {} etuliite: {} tulkittaisiin kohteen {} tasoksi tai kohteeksi {}
 Separator {} of {} must not contain letters, digits, blanks, the signs & / : or reserved characters	Erotin {} kohteessa {} ei saa sisältää kirjaimia, numeroita, välilyöntejä, merkkejä & / : tai varattuja merkkejä
 Sequential (1, 2, 3 …)	Juokseva (1, 2, 3 …)
@@ -4038,6 +4042,7 @@ Units {} to {} are outside the rack ({} U)	Yksiköt {}–{} ovat räkin ulkopuol
 Units {} to {} are taken by {}	Yksiköt {}–{} ovat kohteen {} käytössä
 Unknown attribute target: {} (tag, function_text, label, part or device.<property>)	Tuntematon attribuuttikohde: {} (tag, function_text, label, part tai device.<ominaisuus>)
 Unknown cable {}	Tuntematon kaapeli {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Tuntematon merkistö {}, käytä utf-8, utf-8-bom tai windows-1252
 Unknown connection point attribute: {}	Tuntematon liitäntäpisteen attribuutti: {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Tuntematon kopioinnin laajuus {}: anna full, without_reports, header tai interactive
 Unknown field {} in the format	Tuntematon kenttä {} muotoilussa
@@ -4060,6 +4065,7 @@ Unknown property {} in the format	Tuntematon ominaisuus {} muotoilussa
 Unknown replacement table {} in the format	Tuntematon korvaustaulukko {} muotoilussa
 Unknown revision	Tuntematon revisio
 Unknown scope {}, use all or new	Tuntematon laajuus {}, käytä all tai new
+Unknown separator {}, use semicolon, comma or tab	Tuntematon erotin {}, käytä semicolon, comma tai tab
 Unknown settings level: {}	Tuntematon asetustaso: {}
 Unknown source {}, use panel, harness or all	Tuntematon lähde {}, käytä panel, harness tai all
 Unknown symbol	Tuntematon symboli
@@ -4169,6 +4175,7 @@ Width (mm)	Leveys (mm)
 Width of the picture in pixels, 100 to 10000 (default: 2000)	Kuvan leveys pikseleinä, 100–10000 (oletus: 2000)
 Winding connection	Käämityksen kytkentä
 Window or door contact	Ikkuna- tai ovikosketin
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252:ssa ei ole merkkiä {} ({}): tallenna luettelo UTF-8-muodossa tai muuta tekstiä
 Wire assigned to unknown cable {}	Johto määritetty tuntemattomaan kaapeliin {}
 Wire colour GNYE is reserved for protective conductors ({})	Johtoväri GNYE on varattu suojajohtimille ({})
 Wire colours and cross-sections	Johtovärit ja poikkipinta-alat

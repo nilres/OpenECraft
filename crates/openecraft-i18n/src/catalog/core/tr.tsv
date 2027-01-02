@@ -319,6 +319,7 @@ Changeover switch, cam operated	Değiştirici şalter, kam tahrikli
 Changeover switch, cam profile operated	Değiştirici şalter, profil kam tahrikli
 Changeover switch, manually operated	Değiştirici şalter, el ile kumandalı
 Changeover switch, roller operated	Değiştirici şalter, makara tahrikli
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Listenin karakter kümesi: utf-8 (varsayılan), utf-8-bom (BOM işaretiyle) veya windows-1252; kümede bulunmayan karakter hatadır
 Check schemes	Denetim şemaları
 Check valve	Çek valf
 Checked	Kontrol edilen
@@ -1419,6 +1420,7 @@ No symbol {} in the project	Projede {} sembolü yok
 No template of the user is named {}	{} adında bir kullanıcı şablonu yok
 No terminal {}	{} klemensi yok
 No window {}	Pencere {} yok
+No wire {} in the list	Listede {} teli yok
 No wires at the pins of {}	{} pinlerinde tel yok
 Nominal discharge current	Nominal deşarj akımı
 Non-return valve	Çek valf
@@ -1508,6 +1510,7 @@ Only another enclosure can be bayed there	Oraya yalnızca başka bir pano eklene
 Only devices are mounted on a rail	Raya yalnızca cihazlar monte edilir
 Only revisions that are not released can be submitted	Yalnızca yayımlanmamış revizyonlar gönderilebilir
 Only symbols of the symbol library can be scaled	Yalnızca sembol kitaplığındaki semboller ölçeklenebilir
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Yalnızca bu teller, noktalı virgülle ayrılmış, her biri iki ucuyla (-S1:13|-K1:A1), numarasıyla veya ID'siyle; aynı uçlar arasında arkadaki numara tek bir teli belirtir (-S1:13|-K1:A1|12), #2 ikincisini (varsayılan: kaynağın tüm telleri)
 Only {}	Yalnızca {}
 Only {} of {} items were sent: {} cannot be written ({})	{1} öğeden yalnızca {0} tanesi gönderildi: {2} yazılamıyor ({3})
 Open area	Panik önleme alanı
@@ -2097,6 +2100,7 @@ Sensor	Sensör
 Sensor and measurement	Sensör ve ölçüm
 Sensor, measuring transducer	Sensör, ölçüm transdüseri
 Sensors	Sensörler
+Separator of the fields: semicolon (default), comma or tab	Alan ayırıcı: semicolon (noktalı virgül, varsayılan), comma (virgül) veya tab (sekme)
 Sequential (1, 2, 3 …)	Sıralı (1, 2, 3 …)
 Serial number	Seri numarası
 Service unit	Şartlandırıcı
@@ -2714,6 +2718,7 @@ Unit of length of imported 3D models that name none	Birim belirtmeyen içe aktar
 Unit of measurement	Ölçü birimi
 Unit price	Birim fiyat
 Unknown cable {}	Bilinmeyen kablo {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Bilinmeyen karakter kümesi {}, utf-8, utf-8-bom veya windows-1252 kullanın
 Unknown copy scope {}: give full, without_reports, header or interactive	Bilinmeyen kopyalama kapsamı {}: full, without_reports, header veya interactive verin
 Unknown function {}	Bilinmeyen fonksiyon {}
 Unknown function {} in the formula	Formülde bilinmeyen fonksiyon {}
@@ -2727,6 +2732,7 @@ Unknown order of the bookmarks: {}	Bilinmeyen yer imi düzeni: {}
 Unknown placeholder {} in the file name	Dosya adında bilinmeyen yer tutucu {}
 Unknown revision	Bilinmeyen revizyon
 Unknown scope {}, use all or new	Bilinmeyen kapsam {}, all veya new kullanın
+Unknown separator {}, use semicolon, comma or tab	Bilinmeyen ayırıcı {}, semicolon, comma veya tab kullanın
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
 Unknown source {}, use panel, harness or all	Bilinmeyen kaynak {}, panel, harness veya all kullanın
 Unknown symbol '{}'	Bilinmeyen sembol '{}'
@@ -2811,6 +2817,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	Son
 Whole drawing	Tüm çizim
 Width (mm)	Genişlik (mm)
 Winding connection	Sargı bağlantısı
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 içinde {} karakteri yok ({}): listeyi UTF-8 olarak kaydedin veya metni değiştirin
 Wire assigned to unknown cable {}	Tel bilinmeyen bir kabloya atanmış: {}
 Wire colour GNYE is reserved for protective conductors ({})	GNYE tel rengi koruma iletkenlerine ayrılmıştır ({})
 Wire colours and cross-sections	Tel renkleri ve kesitleri

@@ -318,6 +318,7 @@ Changeover switch, cam operated	Comutator inversor, acționat cu camă
 Changeover switch, cam profile operated	Comutator inversor, acționat cu profil de camă
 Changeover switch, manually operated	Comutator inversor, acționat manual
 Changeover switch, roller operated	Comutator inversor, acționat cu rolă
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Setul de caractere al listei: utf-8 (implicit), utf-8-bom (cu marcaj BOM) sau windows-1252; un caracter care îi lipsește este o eroare
 Check schemes	Scheme de verificare
 Check valve	Supapă de reținere
 Checked	Verificat
@@ -1415,6 +1416,7 @@ No symbol {} in the project	Niciun simbol {} în proiect
 No template of the user is named {}	Niciun șablon al utilizatorului nu se numește {}
 No terminal {}	Nicio bornă {}
 No window {}	Nicio fereastră {}
+No wire {} in the list	Niciun conductor {} în listă
 No wires at the pins of {}	Niciun fir la pinii lui {}
 Nominal discharge current	Curent nominal de descărcare
 Non-return valve	Supapă de reținere
@@ -1504,6 +1506,7 @@ Only another enclosure can be bayed there	Acolo se poate alătura doar o altă c
 Only devices are mounted on a rail	Numai aparatele se montează pe o șină
 Only revisions that are not released can be submitted	Pot fi trimise doar reviziile care nu sunt aprobate
 Only symbols of the symbol library can be scaled	Doar simbolurile din biblioteca de simboluri pot fi scalate
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Numai aceste conductoare, separate prin punct și virgulă, fiecare prin cele două capete (-S1:13|-K1:A1), numărul sau ID-ul său; între aceleași capete, un număr după ele indică un conductor (-S1:13|-K1:A1|12), #2 pe al doilea (implicit: toate conductoarele sursei)
 Only {}	Doar {}
 Only {} of {} items were sent: {} cannot be written ({})	S-au trimis doar {} din {} elemente: {} nu poate fi scris ({})
 Open area	Zonă anti-panică
@@ -2091,6 +2094,7 @@ Sensor	Senzor
 Sensor and measurement	Senzori și măsurare
 Sensor, measuring transducer	Senzor, traductor de măsură
 Sensors	Senzori
+Separator of the fields: semicolon (default), comma or tab	Separatorul câmpurilor: semicolon (punct și virgulă, implicit), comma (virgulă) sau tab
 Sequential (1, 2, 3 …)	Secvențial (1, 2, 3 …)
 Serial number	Număr de serie
 Service unit	Unitate de preparare a aerului
@@ -2703,6 +2707,7 @@ Unit of length of imported 3D models that name none	Unitatea de lungime a modele
 Unit of measurement	Unitate de măsură
 Unit price	Preț unitar
 Unknown cable {}	Cablu necunoscut {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Set de caractere necunoscut {}, folosiți utf-8, utf-8-bom sau windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Domeniu de copiere necunoscut {}: indicați full, without_reports, header sau interactive
 Unknown function {}	Funcție necunoscută {}
 Unknown function {} in the formula	Funcție necunoscută {} în formulă
@@ -2716,6 +2721,7 @@ Unknown order of the bookmarks: {}	Ordine necunoscută a marcajelor: {}
 Unknown placeholder {} in the file name	Substituent necunoscut {} în numele fișierului
 Unknown revision	Revizie necunoscută
 Unknown scope {}, use all or new	Domeniu necunoscut {}, folosiți all sau new
+Unknown separator {}, use semicolon, comma or tab	Separator necunoscut {}, folosiți semicolon, comma sau tab
 Unknown settings level: {}	Nivel de setări necunoscut: {}
 Unknown source {}, use panel, harness or all	Sursă necunoscută {}, folosiți panel, harness sau all
 Unknown symbol '{}'	Simbol necunoscut '{}'
@@ -2800,6 +2806,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	Cin
 Whole drawing	Desenul întreg
 Width (mm)	Lățime (mm)
 Winding connection	Conexiunea înfășurării
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 nu are caracterul {} ({}): salvați lista în UTF-8 sau modificați textul
 Wire assigned to unknown cable {}	Conductor atribuit unui cablu necunoscut {}
 Wire colour GNYE is reserved for protective conductors ({})	Culoarea de conductor GNYE este rezervată conductoarelor de protecție ({})
 Wire colours and cross-sections	Culori de conductor și secțiuni

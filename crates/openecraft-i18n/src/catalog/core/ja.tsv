@@ -295,6 +295,7 @@ Changeover switch, cam operated	切替スイッチ (カム操作)
 Changeover switch, cam profile operated	切替スイッチ (カムプロファイル操作)
 Changeover switch, manually operated	切替スイッチ (手動操作)
 Changeover switch, roller operated	切替スイッチ (ローラー操作)
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	リストの文字コード: utf-8 (既定)、utf-8-bom (BOM 付き) または windows-1252。含まれない文字はエラーになります
 Check schemes	チェックスキーム
 Check valve	逆止弁
 Checked	チェック済み
@@ -1358,6 +1359,7 @@ No symbol {} in the project	プロジェクトにシンボル {} がありませ
 No template of the user is named {}	{} という名前のユーザーテンプレートはありません
 No terminal {}	端子 {} はありません
 No window {}	窓 {} はありません
+No wire {} in the list	リストに電線 {} がありません
 No wires at the pins of {}	{} のピンに電線がありません
 Nominal discharge current	公称放電電流
 Non-return valve	逆止弁
@@ -1440,6 +1442,7 @@ Only another enclosure can be bayed there	そこに連結できるのは別の�
 Only devices are mounted on a rail	レールに取り付けられるのは機器だけです
 Only revisions that are not released can be submitted	提出できるのはリリースされていないリビジョンのみです
 Only symbols of the symbol library can be scaled	シンボルライブラリのシンボルだけを拡大縮小できます
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	これらの電線のみ。セミコロン区切りで、それぞれ両端 (-S1:13|-K1:A1)、番号または ID で指定します。両端が同じ場合は後ろの番号で 1 本を指定し (-S1:13|-K1:A1|12)、#2 は 2 番目です (既定: 対象のすべての電線)
 Only {}	{} のみ
 Only {} of {} items were sent: {} cannot be written ({})	{1} 件中 {0} 件の項目のみ送信されました: {2} に書き込めません ({3})
 Open area	開放領域
@@ -2018,6 +2021,7 @@ Sensor	センサー
 Sensor and measurement	センサーと計測
 Sensor, measuring transducer	センサー、変換器
 Sensors	センサー
+Separator of the fields: semicolon (default), comma or tab	フィールドの区切り: semicolon (セミコロン、既定)、comma (コンマ) または tab (タブ)
 Sequential (1, 2, 3 …)	連番 (1、2、3 …)
 Serial number	シリアル番号
 Service unit	エアサービスユニット
@@ -2597,6 +2601,7 @@ Unexpected {}	予期しない {}
 Unit of measurement	測定単位
 Unit price	単価
 Unknown cable {}	不明なケーブル {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	不明な文字コード: {}。utf-8、utf-8-bom または windows-1252 を使用してください
 Unknown copy scope {}: give full, without_reports, header or interactive	不明なコピー範囲 {}: full、without_reports、header、interactive のいずれかを指定してください
 Unknown function {}	不明な関数 {}
 Unknown function {} in the formula	数式に不明な関数 {} があります
@@ -2610,6 +2615,7 @@ Unknown order of the bookmarks: {}	不明なしおりの並び: {}
 Unknown placeholder {} in the file name	ファイル名に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
 Unknown scope {}, use all or new	不明な scope: {}。all または new を使用してください
+Unknown separator {}, use semicolon, comma or tab	不明な区切り: {}。semicolon、comma または tab を使用してください
 Unknown settings level: {}	不明な設定レベル: {}
 Unknown source {}, use panel, harness or all	不明な source: {}。panel、harness、all のいずれかを使用してください
 Unknown symbol '{}'	不明なシンボル '{}'
@@ -2694,6 +2700,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	最
 Whole drawing	図面全体
 Width (mm)	幅 (mm)
 Winding connection	巻線結線
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 に文字 {} はありません ({})。リストを UTF-8 で保存するか、テキストを変更してください
 Wire assigned to unknown cable {}	電線が不明なケーブル {} に割り当てられています
 Wire colour GNYE is reserved for protective conductors ({})	電線色 GNYE は保護導体用に予約されています ({})
 Wire colours and cross-sections	電線色と断面積

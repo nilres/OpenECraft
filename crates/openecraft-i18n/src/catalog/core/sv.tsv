@@ -320,6 +320,7 @@ Changeover switch, cam operated	Omkopplare, kammanövrerad
 Changeover switch, cam profile operated	Omkopplare, kurvmanövrerad
 Changeover switch, manually operated	Omkopplare, handmanövrerad
 Changeover switch, roller operated	Omkopplare, rullmanövrerad
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Listans teckenuppsättning: utf-8 (standard), utf-8-bom (med BOM) eller windows-1252; ett tecken som saknas i den är ett fel
 Check schemes	Kontrollscheman
 Check valve	Backventil
 Checked	Kontrollerad
@@ -1418,6 +1419,7 @@ No symbol {} in the project	Ingen symbol {} i projektet
 No template of the user is named {}	Ingen av användarens mallar heter {}
 No terminal {}	Ingen plint {}
 No window {}	Inget fönster {}
+No wire {} in the list	Ingen ledning {} i listan
 No wires at the pins of {}	Inga ledare vid stiften på {}
 Nominal discharge current	Nominell avledningsström
 Non-return valve	Backventil
@@ -1507,6 +1509,7 @@ Only another enclosure can be bayed there	Där kan bara en annan kapsling byggas
 Only devices are mounted on a rail	Endast apparater monteras på en skena
 Only revisions that are not released can be submitted	Endast revisioner som inte är frisläppta kan skickas
 Only symbols of the symbol library can be scaled	Endast symboler i symbolbiblioteket kan skalas
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Endast dessa ledningar, åtskilda med semikolon, var och en med sina två ändar (-S1:13|-K1:A1), sitt nummer eller sitt ID; mellan samma ändar anger ett nummer efter dem en ledning (-S1:13|-K1:A1|12), #2 den andra (standard: alla ledningar i källan)
 Only {}	Endast {}
 Only {} of {} items were sent: {} cannot be written ({})	Endast {} av {} objekt skickades: det går inte att skriva {} ({})
 Open area	Öppen yta
@@ -2094,6 +2097,7 @@ Sensor	Givare
 Sensor and measurement	Givare och mätning
 Sensor, measuring transducer	Givare, mätomvandlare
 Sensors	Givare
+Separator of the fields: semicolon (default), comma or tab	Fältavgränsare: semicolon (semikolon, standard), comma (komma) eller tab
 Sequential (1, 2, 3 …)	Löpande (1, 2, 3 …)
 Serial number	Serienummer
 Service unit	Luftberedningsaggregat
@@ -2707,6 +2711,7 @@ Unit of length of imported 3D models that name none	Längdenhet för importerade
 Unit of measurement	Måttenhet
 Unit price	Enhetspris
 Unknown cable {}	Okänd kabel {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Okänd teckenuppsättning {}, använd utf-8, utf-8-bom eller windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Okänt kopieringsomfång {}: ange full, without_reports, header eller interactive
 Unknown function {}	Okänd funktion {}
 Unknown function {} in the formula	Okänd funktion {} i formeln
@@ -2720,6 +2725,7 @@ Unknown order of the bookmarks: {}	Okänd ordning för bokmärkena: {}
 Unknown placeholder {} in the file name	Okänd platshållare {} i filnamnet
 Unknown revision	Okänd revision
 Unknown scope {}, use all or new	Okänd omfattning {}, använd all eller new
+Unknown separator {}, use semicolon, comma or tab	Okänd avgränsare {}, använd semicolon, comma eller tab
 Unknown settings level: {}	Okänd inställningsnivå: {}
 Unknown source {}, use panel, harness or all	Okänd källa {}, använd panel, harness eller all
 Unknown symbol '{}'	Okänd symbol '{}'
@@ -2804,6 +2810,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	Vem
 Whole drawing	Hela ritningen
 Width (mm)	Bredd (mm)
 Winding connection	Lindningskoppling
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 saknar tecknet {} ({}): spara listan i UTF-8 eller ändra texten
 Wire assigned to unknown cable {}	Ledning tilldelad okänd kabel {}
 Wire colour GNYE is reserved for protective conductors ({})	Ledarfärgen GNYE är reserverad för skyddsledare ({})
 Wire colours and cross-sections	Ledarfärger och tvärsnitt

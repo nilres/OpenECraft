@@ -292,6 +292,7 @@ Changeover switch, cam operated	转换开关，凸轮操作
 Changeover switch, cam profile operated	转换开关，曲线凸轮操作
 Changeover switch, manually operated	转换开关，手动操作
 Changeover switch, roller operated	转换开关，滚轮操作
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	列表的字符集：utf-8（默认）、utf-8-bom（带 BOM）或 windows-1252；其中没有的字符会报错
 Check schemes	检查方案
 Check valve	止回阀
 Checked	已检查
@@ -1336,6 +1337,7 @@ No symbol {} in the project	项目中没有符号 {}
 No template of the user is named {}	没有名为 {} 的用户模板
 No terminal {}	没有端子 {}
 No window {}	没有窗 {}
+No wire {} in the list	列表中没有导线 {}
 No wires at the pins of {}	{} 的引脚上没有导线
 Nominal discharge current	标称放电电流
 Non-return valve	单向阀
@@ -1418,6 +1420,7 @@ Only another enclosure can be bayed there	那里只能并接另一个机柜
 Only devices are mounted on a rail	只有设备可以安装在导轨上
 Only revisions that are not released can be submitted	只能提交尚未发布的修订
 Only symbols of the symbol library can be scaled	只能缩放符号库中的符号
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	仅这些导线，用分号分隔，每根按其两端 (-S1:13|-K1:A1)、编号或 ID 指定；两端相同时，后面的编号指定一根导线 (-S1:13|-K1:A1|12)，#2 指定第二根（默认：来源的所有导线）
 Only {}	仅 {}
 Only {} of {} items were sent: {} cannot be written ({})	仅发送了 {} 个条目，共 {} 个：无法写入 {} ({})
 Open area	开放区域
@@ -1993,6 +1996,7 @@ Sensor	传感器
 Sensor and measurement	传感与测量
 Sensor, measuring transducer	传感器、测量变送器
 Sensors	传感器
+Separator of the fields: semicolon (default), comma or tab	字段分隔符：semicolon（分号，默认）、comma（逗号）或 tab
 Sequential (1, 2, 3 …)	连续（1、2、3 …）
 Serial number	序列号
 Service unit	气源处理单元
@@ -2569,6 +2573,7 @@ Unexpected {}	意外的 {}
 Unit of measurement	计量单位
 Unit price	单价
 Unknown cable {}	未知电缆 {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	未知字符集 {}，请使用 utf-8、utf-8-bom 或 windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	未知的复制范围 {}：请指定 full、without_reports、header 或 interactive
 Unknown function {}	未知功能 {}
 Unknown function {} in the formula	公式中有未知运算 {}
@@ -2582,6 +2587,7 @@ Unknown order of the bookmarks: {}	未知的书签排列：{}
 Unknown placeholder {} in the file name	文件名中有未知的占位符 {}
 Unknown revision	未知修订
 Unknown scope {}, use all or new	未知范围 {}，请使用 all 或 new
+Unknown separator {}, use semicolon, comma or tab	未知分隔符 {}，请使用 semicolon、comma 或 tab
 Unknown settings level: {}	未知的设置级别：{}
 Unknown source {}, use panel, harness or all	未知来源 {}，请使用 panel、harness 或 all
 Unknown symbol '{}'	未知符号“{}”
@@ -2664,6 +2670,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	最
 Whole drawing	整个图纸
 Width (mm)	宽度 (mm)
 Winding connection	绕组接法
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 没有字符 {} ({})：请以 UTF-8 保存列表或更改文本
 Wire assigned to unknown cable {}	导线分配给了未知电缆 {}
 Wire colour GNYE is reserved for protective conductors ({})	导线颜色 GNYE 专用于保护导体（{}）
 Wire colours and cross-sections	导线颜色和截面积

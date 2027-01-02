@@ -320,6 +320,7 @@ Changeover switch, cam operated	Commutatore, azionato a camma
 Changeover switch, cam profile operated	Commutatore, azionato a profilo di camma
 Changeover switch, manually operated	Commutatore, azionato manualmente
 Changeover switch, roller operated	Commutatore, azionato a rotella
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Set di caratteri della lista: utf-8 (predefinito), utf-8-bom (con byte order mark) o windows-1252; un carattere mancante è un errore
 Check schemes	Schemi di controllo
 Check valve	Valvola di non ritorno
 Checked	Verificato
@@ -1418,6 +1419,7 @@ No symbol {} in the project	Nessun simbolo {} nel progetto
 No template of the user is named {}	Nessun modello dell'utente si chiama {}
 No terminal {}	Nessun morsetto {}
 No window {}	Nessuna finestra {}
+No wire {} in the list	Nessun filo {} nella lista
 No wires at the pins of {}	Nessun filo ai pin di {}
 Nominal discharge current	Corrente nominale di scarica
 Non-return valve	Valvola di non ritorno
@@ -1508,6 +1510,7 @@ Only another enclosure can be bayed there	Lì si può affiancare solo un altro i
 Only devices are mounted on a rail	Solo i dispositivi si montano su una guida
 Only revisions that are not released can be submitted	Possono essere inviate solo le revisioni non rilasciate
 Only symbols of the symbol library can be scaled	Solo i simboli della libreria dei simboli possono essere scalati
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Solo questi fili, separati da punto e virgola, ciascuno con le sue due estremità (-S1:13|-K1:A1), il suo numero o il suo ID; tra le stesse estremità un numero in coda indica un filo (-S1:13|-K1:A1|12), #2 il secondo (predefinito: tutti i fili della sorgente)
 Only {}	Solo {}
 Only {} of {} items were sent: {} cannot be written ({})	Sono stati inviati solo {} elementi su {}: impossibile scrivere {} ({})
 Open area	Area antipanico
@@ -2095,6 +2098,7 @@ Sensor	Sensore
 Sensor and measurement	Sensori e misura
 Sensor, measuring transducer	Sensore, trasduttore di misura
 Sensors	Sensori
+Separator of the fields: semicolon (default), comma or tab	Separatore dei campi: semicolon (punto e virgola, predefinito), comma (virgola) o tab (tabulazione)
 Sequential (1, 2, 3 …)	Sequenziale (1, 2, 3 …)
 Serial number	Numero di serie
 Service unit	Gruppo trattamento aria
@@ -2711,6 +2715,7 @@ Unit of length of imported 3D models that name none	Unità di lunghezza dei mode
 Unit of measurement	Unità di misura
 Unit price	Prezzo unitario
 Unknown cable {}	Cavo sconosciuto {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Set di caratteri sconosciuto {}, usare utf-8, utf-8-bom o windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Ambito di copia {} sconosciuto: indicare full, without_reports, header o interactive
 Unknown function {}	Funzione sconosciuta {}
 Unknown function {} in the formula	Funzione {} sconosciuta nella formula
@@ -2724,6 +2729,7 @@ Unknown order of the bookmarks: {}	Ordine dei segnalibri sconosciuto: {}
 Unknown placeholder {} in the file name	Segnaposto {} sconosciuto nel nome del file
 Unknown revision	Revisione sconosciuta
 Unknown scope {}, use all or new	Ambito sconosciuto {}, usare all o new
+Unknown separator {}, use semicolon, comma or tab	Separatore sconosciuto {}, usare semicolon, comma o tab
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
 Unknown source {}, use panel, harness or all	Sorgente sconosciuta {}, usare panel, harness o all
 Unknown symbol '{}'	Simbolo sconosciuto '{}'
@@ -2808,6 +2814,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	Chi
 Whole drawing	Disegno intero
 Width (mm)	Larghezza (mm)
 Winding connection	Collegamento degli avvolgimenti
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 non ha il carattere {} ({}): salvare la lista in UTF-8 o modificare il testo
 Wire assigned to unknown cable {}	Conduttore assegnato a un cavo sconosciuto {}
 Wire colour GNYE is reserved for protective conductors ({})	Il colore GNYE è riservato ai conduttori di protezione ({})
 Wire colours and cross-sections	Colori e sezioni dei conduttori

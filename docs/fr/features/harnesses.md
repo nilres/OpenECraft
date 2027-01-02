@@ -85,6 +85,13 @@ commence sans ce relevé. *Retirés* (`forget_exported_wires`)
 enlève les supprimés et les modifiés, `wire_export_status` les compte tous. La liste de fils
 de production (`wire_list`) contient toujours chaque fil.
 
+**Seulement les fils sélectionnés :** *Enregistrer les fils sélectionnés…* au même endroit
+enregistre la liste des fils sélectionnés sur la page affichée ; le paramètre `wires` les
+désigne dans les quatre listes. Ils ne sont pas notés comme exportés. La liste générale
+indique aussi le faisceau de chaque fil, la direction dans laquelle il quitte ses extrémités
+ainsi que les goulottes et les chemins de routage qu'il emprunte, et accepte un autre
+séparateur et un autre jeu de caractères (`separator`, `encoding`).
+
 ## Plans de clouage
 
 Planches à l'échelle : le toron sous forme de branches allant d'un noeud commun aux

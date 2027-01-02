@@ -82,6 +82,13 @@ proyecto empieza sin este registro. *Retirados* (`forget_exported_wires`) quita 
 y modificados, `wire_export_status` los cuenta todos. La lista de hilos de producción
 (`wire_list`) contiene siempre todos los hilos.
 
+**Solo los hilos seleccionados:** *Guardar hilos seleccionados…* en el mismo lugar guarda la
+lista de los hilos seleccionados en la página mostrada; el parámetro `wires` los nombra en
+las cuatro listas. No se registran como exportados. La lista general indica además el haz de
+cada hilo, la dirección en la que sale de sus extremos y las canaletas y las rutas de
+tendido por las que pasa, y admite otro separador y otro juego de caracteres (`separator`,
+`encoding`).
+
 ## Planos de clavos
 
 Tableros de montaje a escala: el haz como ramas desde un nodo común hasta los conectores,

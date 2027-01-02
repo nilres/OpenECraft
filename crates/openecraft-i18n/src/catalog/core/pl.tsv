@@ -323,6 +323,7 @@ Changeover switch, cam operated	Przełącznik, sterowany krzywką
 Changeover switch, cam profile operated	Przełącznik, sterowany krzywką profilową
 Changeover switch, manually operated	Przełącznik, sterowany ręcznie
 Changeover switch, roller operated	Przełącznik, sterowany rolką
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Zestaw znaków listy: utf-8 (domyślnie), utf-8-bom (ze znacznikiem BOM) lub windows-1252; znak, którego w nim brak, jest błędem
 Check schemes	Schematy kontroli
 Check valve	Zawór zwrotny
 Checked	Sprawdzone
@@ -1427,6 +1428,7 @@ No symbol {} in the project	Brak symbolu {} w projekcie
 No template of the user is named {}	Żaden szablon użytkownika nie nazywa się {}
 No terminal {}	Brak zacisku {}
 No window {}	Brak okna {}
+No wire {} in the list	Brak przewodu {} na liście
 No wires at the pins of {}	Brak przewodów na pinach {}
 Nominal discharge current	Znamionowy prąd wyładowczy
 Non-return valve	Zawór zwrotny
@@ -1517,6 +1519,7 @@ Only another enclosure can be bayed there	Można tam dołączyć tylko inną obu
 Only devices are mounted on a rail	Na szynie montuje się tylko urządzenia
 Only revisions that are not released can be submitted	Przesłać można tylko rewizje, które nie zostały wydane
 Only symbols of the symbol library can be scaled	Skalować można tylko symbole z biblioteki symboli
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Tylko te przewody, oddzielone średnikami, każdy przez swoje dwa końce (-S1:13|-K1:A1), numer lub ID; między tymi samymi końcami numer za nimi wskazuje jeden przewód (-S1:13|-K1:A1|12), #2 drugi (domyślnie: wszystkie przewody źródła)
 Only {}	Tylko {}
 Only {} of {} items were sent: {} cannot be written ({})	Wysłano tylko {} z {} elementów: nie można zapisać {} ({})
 Open area	Strefa antypaniczna
@@ -2105,6 +2108,7 @@ Sensor	Czujnik
 Sensor and measurement	Czujniki i pomiary
 Sensor, measuring transducer	Czujnik, przetwornik pomiarowy
 Sensors	Czujniki
+Separator of the fields: semicolon (default), comma or tab	Separator pól: semicolon (średnik, domyślnie), comma (przecinek) lub tab (tabulator)
 Sequential (1, 2, 3 …)	Kolejno (1, 2, 3 …)
 Serial number	Numer seryjny
 Service unit	Zespół przygotowania powietrza
@@ -2724,6 +2728,7 @@ Unit of length of imported 3D models that name none	Jednostka długości importo
 Unit of measurement	Jednostka miary
 Unit price	Cena jednostkowa
 Unknown cable {}	Nieznany kabel {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Nieznany zestaw znaków {}, użyj utf-8, utf-8-bom lub windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Nieznany zakres kopii {}: podaj full, without_reports, header lub interactive
 Unknown function {}	Nieznana funkcja {}
 Unknown function {} in the formula	Nieznana funkcja {} w formule
@@ -2737,6 +2742,7 @@ Unknown order of the bookmarks: {}	Nieznany układ zakładek: {}
 Unknown placeholder {} in the file name	Nieznany symbol zastępczy {} w nazwie pliku
 Unknown revision	Nieznana rewizja
 Unknown scope {}, use all or new	Nieznany zakres {}, użyj all lub new
+Unknown separator {}, use semicolon, comma or tab	Nieznany separator {}, użyj semicolon, comma lub tab
 Unknown settings level: {}	Nieznany poziom ustawień: {}
 Unknown source {}, use panel, harness or all	Nieznane źródło {}, użyj panel, harness lub all
 Unknown symbol '{}'	Nieznany symbol '{}'
@@ -2821,6 +2827,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	Kto
 Whole drawing	Cały rysunek
 Width (mm)	Szerokość (mm)
 Winding connection	Układ połączeń uzwojenia
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 nie ma znaku {} ({}): zapisz listę w UTF-8 lub zmień tekst
 Wire assigned to unknown cable {}	Przewód przypisany do nieznanego kabla {}
 Wire colour GNYE is reserved for protective conductors ({})	Kolor przewodu GNYE jest zarezerwowany dla przewodów ochronnych ({})
 Wire colours and cross-sections	Kolory i przekroje przewodów
