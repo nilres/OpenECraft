@@ -935,3 +935,36 @@ fn a_protective_conductor_takes_no_default_colour() {
     let p = props(&prj, w);
     assert_eq!((p.color.as_str(), p.cross_section.as_str()), ("", "0.75 mm²"));
 }
+
+/// F06.12: a consumer between two potentials that do not go together is reported; without stated counter potentials
+/// nothing is, a protective conductor and a named one are right.
+#[test]
+fn a_consumer_between_wrong_potentials_is_reported() {
+    use openecraft_core::potentials::wrong_pairs;
+    let mut prj = Project::new_default();
+    sym(&mut prj, "lamp", 100.0, 100.0, "-P1", "");
+    let def = prj.symbol("lamp").unwrap();
+    for (i, name) in [(0, "L1"), (1, "0V")] {
+        let at = def.pin_world(i, p(100.0, 100.0), 0, false);
+        let pin = prj.symbol("pot").unwrap().pin_world(0, p(0.0, 0.0), 0, false);
+        sym(&mut prj, "pot", at.x - pin.x, at.y - pin.y, "", name);
+    }
+    let found = |prj: &Project| wrong_pairs(prj, &Netlist::build(prj, true)).into_iter().map(|w| (w.tag, w.potential, w.other)).collect::<Vec<_>>();
+    let set = |prj: &mut Project, name: &str, f: &dyn Fn(&mut PotentialDef)| f(prj.potentials.iter_mut().find(|d| d.name == name).unwrap());
+    let wrong = || vec![("-P1".to_string(), "L1".to_string(), "0V".to_string())];
+    assert_eq!(found(&prj), [], "not stated");
+    set(&mut prj, "L1", &|d| d.counters = vec!["N".into(), "L2".into()]);
+    assert_eq!(found(&prj), wrong());
+    let said = openecraft_analysis::checked_analysis(&prj).issues.iter().map(|i| i.message()).filter(|m| m.contains("counter potential")).collect::<Vec<_>>();
+    assert_eq!(said, ["-P1 is connected to L1 and 0V, which is no counter potential of L1"]);
+    set(&mut prj, "0V", &|d| d.counters = vec!["L1".into()]);
+    assert_eq!(found(&prj), [], "one of the two names the other");
+    set(&mut prj, "0V", &|d| d.counters.clear());
+    set(&mut prj, "0V", &|d| d.kind = PotentialKind::Pe);
+    assert_eq!(found(&prj), [], "a protective conductor");
+    openecraft_core::potentials::rename_counters(&mut prj.potentials, "N", "N1");
+    assert_eq!(prj.potential("L1").unwrap().counters, ["N1", "L2"]);
+    let read = Project::read_json(&prj.to_json()).unwrap();
+    assert_eq!(read.potentials, prj.potentials);
+    assert!(!Project::new_default().to_json().contains("counters"));
+}

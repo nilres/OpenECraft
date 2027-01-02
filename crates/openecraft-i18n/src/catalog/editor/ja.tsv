@@ -62,6 +62,7 @@
 3D view in new window	新しいウィンドウで 3D ビュー
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = まだ回路図にありません
+A ? is the place of a number not given yet	? はまだ付けていない番号の位置を表します
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	開いているページに選択した縮尺でグラフィックとして配置する DXF または DWG 図面
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	図面の下に置く他の工種の DXF または DWG：ファイルにリンクし、埋め込みコピーとして保存し、原点で配置
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	WASM プラグインはファイルとネットワークにアクセスせずに動作します。plugin.json とモジュールを含む ZIP ファイルから読み込まれ、次回以降のセッションのために保存されます。
@@ -241,6 +242,7 @@ All own title blocks as library file	自分の表題欄すべてをライブラ�
 All pages	すべてのページ
 All pages in the simulated state (PDF)	シミュレーション状態のすべてのページ (PDF)
 All report pages	すべてのレポートページ
+All rows are numbered; mark rows to number only these.	すべての行に番号を付けます。行をマークすると、その行だけに番号を付けます。
 All states	すべての状態
 All the way down	いっぱいまで下げる
 All user symbols as library file	すべてのユーザーシンボル (ライブラリファイル)
@@ -320,6 +322,7 @@ Assembly {}	アセンブリ {}
 Assembly: {}	アセンブリ: {}
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	接続の割り当て: 回路図で 2 つのデバイス間の電線を選択 › ハーネスに割り当て。
 Assign crossed wires	横切った電線を割り当て
+Assign numbers	番号を割り当てる
 Assign page	ページを割り当て
 Assign selection	選択内容を割り当て
 Assign to cable	ケーブルに割り当て
@@ -546,6 +549,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	ページをクリックして機能をもう一度描画します (例: 単線ページや概要ページ) · {} 回転 · {} 反転 · Esc または右クリックでキャンセル
 Click on a roof of building {}	建物 {} の屋根をクリックしてください
 Click on a wall	壁をクリック
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	電線をクリックするか、複数の電線を横切ってドラッグします: 各ポイントは接続の番号、色、断面積、ケーブル心線を定義します · Esc または右クリックで終了
 Click on a wire to place the connection definition point	電線をクリックして接続定義ポイントを配置します
 Click on the 4 mm grid	4 mm グリッド上をクリックします
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	キャビネットの取付板、壁、天板または底板をクリックします
@@ -858,6 +862,7 @@ Descriptions	説明
 Deselect	選択解除
 Designation side	名称の側
 Designations separated by blanks; empty: those of the symbol	スペース区切りの名称。空欄: シンボルの名称
+Designations with letters	文字を含む名称
 Destination: each end shows the connection point at the other end	接続先表示: 各端部に反対側の接続ポイントを表示
 Device description (GSDML, ESI)	デバイス記述 (GSDML、ESI)
 Device descriptions	デバイス記述
@@ -1165,6 +1170,7 @@ File {}	ファイル {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	他のシステムのファイル (CSV、JSON, KiCad, FreeCAD)
 Fill	入力
 Fill and stroke	フィルとストローク
+Fill gaps	欠番を埋める
 Fill:	フィル:
 Filled	塗りつぶし
 Filled arrow	塗りつぶし矢印
@@ -1631,6 +1637,7 @@ Level of a multi-level terminal: upper levels sit on the block of the terminal b
 Level of this kind of message	この種類のメッセージのレベル
 Level {} added to building {}; new rooms go onto it	建物 {1} に階 {0} を追加しました。新しい部屋はこの階に置かれます
 Level {} of building {}	建物 {1} の階 {0}
+Levels of a block	ブロックの段
 Library	ライブラリ
 Light grey	ライトグレー
 Light grid	明るいグリッド
@@ -1732,6 +1739,8 @@ Mark as not mountable; describe the problem in the note	取付不可としてマ
 Mark as not wirable; describe the problem in the note	配線不可としてマークします。問題を注記に記入してください
 Mark as open	未完了にする
 Mark as wired	配線済みにする
+Mark the row; with Shift all rows from the one marked last	行をマークします。Shift を押すと、最後にマークした行からすべての行をマークします
+Marked rows: {}	マークした行: {}
 Marker material	マーカーの材質
 Marking…	マーキング…
 Marks of items that no longer exist	存在しなくなったアイテムのマーク
@@ -1858,6 +1867,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	名前：letter（識別文字）、n（カウンター）、page、column と row（メイン機能の位置）を & で連結
 Navigators	ナビゲーター
 Negated	否定
+Neutral conductor (N)	中性線 (N)
 Neutral exchange file…	ニュートラル交換ファイル…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	常に計算外: 固定用部品、レールのスペーサー、ブスバーホルダー、ホースとチューブ
 New block	新しいブロック
@@ -1953,6 +1963,7 @@ No cables yet. Draw a cable definition across wires or add a cable.	ケーブル
 No change requests yet.	変更依頼はまだありません。
 No changes since revision {}.	リビジョン {} 以降の変更はありません。
 No data of other systems imported yet.	他のシステムのデータはまだインポートされていません。
+No designation changes.	名称の変更はありません。
 No device has its main function in the box.	主機能がボックス内にあるデバイスはありません。
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	取付データを持つデバイスはまだありません: 寸法のある部品をデバイスに割り当ててください (プロパティ › 部品)。
 No differences to {}.	{} との相違点はありません。
@@ -1999,6 +2010,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	配線ルートが設定された電線がありません: 盤レイアウトにデバイスを配置してください。
 No saved views yet.	保存されたビューはまだありません。
 No saved workspaces yet.	保存されたワークスペースはまだありません。
+No scheme	体系なし
 No segments yet: add one, or import a CSV / Excel file.	セグメントはまだありません。追加するか、CSV / Excel ファイルをインポートしてください。
 No segments yet: draw them in the plant layout.	区間はまだありません。プラントレイアウトで描画してください。
 No shortcut	ショートカットなし
@@ -2064,13 +2076,16 @@ Nothing to show	表示する項目がありません
 Nothing to show.	表示する内容がありません。
 Nothing to show: the other sections are hidden.	表示するものがありません。他のセクションは非表示です。
 Nothing was taken over	何も適用されませんでした
+Number by rule…	ルールで番号付け…
 Number contacts automatically (13/14, 21/22 …)	接点に自動的に番号を付ける (13/14、21/22 …)
 Number cores	心線に番号を付ける
 Number devices	デバイスに番号を付ける
 Number of points	点の数
 Number of recently used entries	最近使用した項目の数
 Number of rungs	ラング数
+Number pins	ピンの番号付け
 Number prefix	番号のプレフィックス
+Number terminals	端子の番号付け
 Number the parts	部品に番号を付ける
 Number wires	電線に番号を付ける
 Numbering	番号付け
@@ -2107,6 +2122,7 @@ One, two and three per edge from	辺ごとに 1、2、3 個となる長さ
 Only a join has separators	区切りがあるのは join だけです
 Only a project folder (.oecproj) has a project ID	プロジェクト ID を持つのはプロジェクトフォルダー（.oecproj）だけです
 Only describe the page	ページの説明のみ
+Only designations with ?	? を含む名称のみ
 Only devices on the current page	現在のページのデバイスのみ
 Only frames no page uses can be deleted	削除できるのはどのページでも使用されていない図枠のみです
 Only in the project	プロジェクトのみ
@@ -2207,6 +2223,7 @@ Origin z	原点 z
 Original designation	元の識別子
 Other service (OpenAI compatible)	その他のサービス (OpenAI 互換)
 Other values ({})	その他の値 ({})
+Otherwise everything keeps its place	それ以外はすべて元の位置のままです
 Otherwise from the plant layout, or next to the other line-ups	それ以外の場合はプラントレイアウトから、または他の列盤の隣に配置
 Out since {} (pages locked)	{} から切り出し中 (ページはロック中)
 Outer diameter (e.g. 8 mm) or DN	外径 (例: 8 mm) または DN
@@ -2489,6 +2506,7 @@ Property placement	プロパティの配置
 Property removed with {} values	プロパティを削除しました (値 {} 件)
 Protection {} added	保護{}を追加しました
 Protections	保護
+Protective conductor (PE)	保護導体 (PE)
 Publish	公開
 Punch of the size, else contour	サイズに合うパンチ、なければ輪郭
 Punching code	パンチングコード
@@ -2582,6 +2600,7 @@ Remove numbers	番号を削除
 Remove part	部品を削除
 Remove profile	プロファイルを削除
 Remove property	プロパティを削除
+Remove scheme	体系を削除
 Remove segment	セグメントを削除
 Remove station	ステーションを削除
 Remove the definition (pages and devices keep the identifier)	定義を削除 (ページとデバイスは識別子を保持します)
@@ -2918,6 +2937,7 @@ Send backward	背面へ移動
 Send back…	送り返す…
 Send to back	最背面へ移動
 Separator	分離器
+Sequence	順序
 Server URL	サーバー URL
 Server address and sign-in	サーバーのアドレスとサインイン
 Server project properties	サーバープロジェクトのプロパティ
@@ -3067,6 +3087,7 @@ Someone at a place who looks one way: the glare of the luminaires is rated there
 Sort	並べ替え
 Sort by designation	名称で並べ替え
 Sort by number	番号順に並べる
+Sort by the new designations	新しい名称で並べ替え
 Sort order	並べ替え順
 Sort pages by designation	ページを識別子順に並べ替え
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	各レベルの識別子を一度並べ替えます。その後も手動で移動できます
@@ -3104,6 +3125,8 @@ Start again when the page structure changes	ページの構造が変わったら
 Start at	開始番号
 Start byte	開始バイト
 Start of a move: Keep connections the other way round	移動の開始時：接続を保持を逆にする
+Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow	開始値、増分、プレフィックス、順序、および文字、N、PE の処理方法。結合した相手側コネクタのピンも追従します
+Start, step, prefix, sequence and what becomes of letters, levels, N and PE	開始値、増分、プレフィックス、順序、および文字、段、N、PE の処理方法
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	プロジェクトのシミュレーションを初期状態から開始します。もう一度実行すると終了します。実行中はページを編集できません
 Stations and racks	ステーションとラック
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	CPU とバスカプラーのステーション、バスシステム、スロット、開始アドレス、ポイントアドレス、IP アドレス、ライントポロジー
@@ -3147,6 +3170,7 @@ Subproject {} inserted: {} pages replaced by {}	サブプロジェクト {} を�
 Subprojects	サブプロジェクト
 Subsystem {}	サブシステム {}
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	例: =A1+CAB1 または =A*（下位レベルを含む）。部品、翻訳、プロパティの配置、ページコードは構造内に位置を持たないため、そのまま残ります。
+Suffix	サフィックス
 Suggested texts	推奨テキスト
 Sum of the prices	価格の合計
 Sums the column in a row below the last row of the report	レポートの最終行の下の行で列を合計します
@@ -3192,6 +3216,7 @@ Table import failed: {}	表のインポートに失敗しました: {}
 Tablet mode	タブレットモード
 Tag field	タグフィールド
 Tag placed by hand	手動で配置したタグ
+Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	開始値から空き番号を使用します。そうしない場合は、番号を付けないものの最大番号の次から続けます
 Take multi-line from the open page	開いているページから多線を取得
 Take off all plastic covers	すべての樹脂カバーを取り外す
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	すべての筐体のフィールドグリッドの全パネルの樹脂カバーを外します。フレーム、レール、その奥の配線が見えます。もう一度押すとすべて取り付けます
@@ -3482,6 +3507,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	階の部屋を並べて表示。もう一度階をクリックすると設備全体
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	求められた照度と均斉度、および達成した値を持つ部屋。クリックすると部屋が表示されます
 The same position number: {}	同じ位置番号: {}
+The scheme has this rule already	この体系にはすでにこのルールがあります
 The second fault is checked at the line-to-earth voltage	二重地絡は対地電圧でチェックされます
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	選択したデバイスをすべてのページで強調表示します: コイルとそのすべての接点、デバイスのその他の機能
 The selected devices side by side on the selected rail, from its left end	選択したデバイスを、選択したレール上に左端から並べて配置します
@@ -3879,6 +3905,7 @@ all, or e.g. K, Q	すべて、または K, Q など
 along z	z 方向
 always	常に
 always last	常に最後
+and {} more	ほか {} 件
 any	任意
 both ends	両端
 built-in	組み込み

@@ -1049,6 +1049,11 @@ meldet `orphan_definition_point`. Dieselbe Verbindung erneut zu planen ändert i
 Punkt; einen geplanten Punkt, dessen Verbindung gezeichnet ist, meldet
 `conflicting_definition_points`. Die automatische Nummerierung vergibt seine Nummer an
 keine andere Verbindung.
+`place_definition_points` (`page`, eine Linie aus zwei `points`, nicht am Raster gefangen) setzt einen Punkt auf jeden Leiter,
+den die Linie kreuzt, und antwortet mit `ids`, `points` (`id`, `line`, `x`, `y`) und `wires_changed`; ein Punkt,
+der dort schon liegt, wird wieder verwendet. `update_definition_points` (`page`, `ids`) ändert nur die angegebenen Werte.
+Mit `number_only` gibt ein Punkt nur die Nummer seiner Verbindung an (`ConnDef.number_only`): Die Befehle, die ihn setzen oder ändern, nehmen ihm
+seine anderen Werte und lehnen neue ab; die Leiter behalten ihre.
 Die Adern eines Kabels führen Verbindungen über deren Schlüssel (Roadmap 2.29): `assign_core`
 (`cable`, `core`, `connection` als `key` aus `list_connections`; ohne ihn wird die Ader
 freigegeben) lehnt eine Verbindung ab, die eine andere Ader führt, `set_core_spare` markiert
@@ -1921,7 +1926,7 @@ Der Befehl `field_edit_segment` (Plugin `field`; `segment` und wahlweise `a`, `b
 Projekts (Artikel, Symbole, Schriftfelder, Plotrahmen, Makros, Auswertungsschemata und die
 übrigen Arten, die ein Projektordner als Dateien von `library/` schreibt), jedes mit
 `standard` (`general` oder die Norm des Projekts, die es enthält), `kind`,
-`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme`; ein
+`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme`, `member_numbering`; ein
 anderer Name ist ein Fehler, der diese aufzählt.
 
 `pin_library_revision` (`kind`, `key`; `unpin` nimmt es zurück) heftet ein Bibliothekselement

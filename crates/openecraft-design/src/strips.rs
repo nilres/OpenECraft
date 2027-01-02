@@ -400,6 +400,18 @@ fn base_of(prj: &Project, list: &[Terminal], i: usize) -> Option<u64> {
     (base != t.id).then_some(base)
 }
 
+/// The index in `list` (the [`terminals`] of a strip) of the terminal at the bottom of the block
+/// each stands on; its own for one that stands on none.
+pub fn block_bases(prj: &Project, list: &[Terminal]) -> Vec<usize> {
+    (0..list.len()).map(|i| base_of(prj, list, i).and_then(|id| list.iter().position(|t| t.id == id)).unwrap_or(i)).collect()
+}
+
+/// Gives the terminals of `list` that have no key one, so that they keep this order whatever
+/// their designations become.
+pub fn keep_order(prj: &mut Project, list: &[Terminal]) {
+    store_order(prj, &list.iter().map(|t| (t.page, t.sym)).collect::<Vec<_>>(), &vec![false; list.len()]);
+}
+
 /// The block symbol `(page, sym)` of `list` goes on when it gets an upper level (0: one of its
 /// own) with designation `label`: the one it stands on, else that of the first other terminal
 /// with that designation, else (`before`, as the terminal strip window sets a level) that of

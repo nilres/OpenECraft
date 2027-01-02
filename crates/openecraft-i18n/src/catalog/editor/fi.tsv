@@ -101,6 +101,7 @@
 8. File › Export and Print: PDF, DXF / DWG, SVG and the production data.	8. Tiedosto › Vienti ja Tulosta: PDF, DXF / DWG, SVG sekä valmistustiedot.
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = ei vielä piirikaaviossa
+A ? is the place of a number not given yet	? varaa paikan numerolle, jota ei ole vielä annettu
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	DXF- tai DWG-piirustus grafiikkana avoimella sivulla, valitussa mittakaavassa
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Toisen alan DXF- tai DWG-tiedosto piirustuksen alla: linkitetty tiedostoonsa, tallennettu upotettuna kopiona, sijoitettu origonsa mukaan
 A PLC on its own clock runs in real time.	Omalla kellollaan toimiva PLC käy reaaliajassa.
@@ -373,6 +374,7 @@ All pages in the simulated state (PDF)	Kaikki sivut simuloidussa tilassa (PDF)
 All properties	Kaikki ominaisuudet
 All recent projects (File › Open project)	Kaikki viimeisimmät projektit (Tiedosto › Avaa projekti)
 All report pages	Kaikki raporttisivut
+All rows are numbered; mark rows to number only these.	Kaikki rivit numeroidaan; merkitse rivejä, jos haluat numeroida vain ne.
 All segments	Kaikki segmentit
 All states	Kaikki tilat
 All tabs	Kaikki välilehdet
@@ -490,6 +492,7 @@ Assembly {}	Kokoonpano {}
 Assembly: {}	Kokoonpano: {}
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Määritä yhteydet: valitse piirikaaviosta kahden laitteen väliset johdot › Määritä johtosarjaan.
 Assign crossed wires	Määritä ristityt johdot
+Assign numbers	Anna numerot
 Assign page	Määritä sivu
 Assign selection	Määritä valinta
 Assign to cable	Määritä kaapeliin
@@ -841,8 +844,8 @@ Click on a wall or the ceiling of the room in the 3D view: the part goes there (
 Click on a wall or the ceiling: place the part · Esc: stop · drag: orbit · wheel: zoom	Napsauta seinää tai kattoa: sijoita osa · Esc: lopeta · veto: kierrä · rulla: zoomaa
 Click on a wall where the door goes; it swings into the room. Size and position in the properties.	Napsauta seinää kohdassa, johon ovi tulee; se aukeaa tilaan päin. Koko ja sijainti ominaisuuksissa.
 Click on a wall where the window goes. Size, position and sill height in the properties.	Napsauta seinää kohdassa, johon ikkuna tulee. Koko, sijainti ja ikkunapenkin korkeus ominaisuuksissa.
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Napsauta johdinta tai vedä usean yli: jokainen piste määrittää yhteytensä numeron, värin, poikkipinta-alan ja kaapelin johtimen · Esc tai oikea napsautus lopettaa
 Click on a wire to place the connection definition point	Napsauta johtoa sijoittaaksesi yhteyden määrityspisteen
-Click on a wire: the point defines number, colour, cross-section and cable core of the connection · Esc or right click to finish	Napsauta johdinta: piste määrittää yhteyden numeron, värin, poikkipinta-alan ja kaapelin johtimen · Esc tai oikea napsautus lopettaa
 Click on an outer wall where the building entry goes; cables and pipes from outside the building come in through it. Size and height in the properties.	Napsauta ulkoseinää kohdassa, johon rakennuksen sisäänvienti tulee; rakennuksen ulkopuolelta tulevat kaapelit ja putket kulkevat sen kautta. Koko ja korkeus ominaisuuksissa.
 Click on an outer wall where the wall penetration goes; cables, tubes and pipes pass through it into the room behind the wall. Size and height in the properties.	Napsauta ulkoseinää kohdassa, johon seinäläpivienti tulee; kaapelit, letkut ja putket kulkevat sen kautta seinän takana olevaan tilaan. Koko ja korkeus ominaisuuksissa.
 Click on the 4 mm grid	Napsauta 4 mm:n ruudukkoon
@@ -1322,6 +1325,7 @@ Descriptions	Kuvaukset
 Deselect	Poista valinta
 Designation side	Merkinnän puoli
 Designations separated by blanks; empty: those of the symbol	Tunnukset välilyönnein erotettuina; tyhjä: symbolin tunnukset
+Designations with letters	Kirjaimia sisältävät nimitykset
 Destination: each end shows the connection point at the other end	Kohde: kumpikin pää näyttää toisen pään liitäntäpisteen
 Detach pages	Irrota sivut
 Determined by target tracking: {}	Määritetty kohdeseurannalla: {}
@@ -1747,6 +1751,7 @@ File…	Tiedosto…
 Fill	Täytä
 Fill and stroke	Täyttö ja viiva
 Fill cable ducts from the floor up	Täytä johtokourut pohjalta ylöspäin
+Fill gaps	Täytä aukot
 Fill the gaps of deleted devices	Täytä poistettujen laitteiden aukot
 Fill:	Täyttö:
 Filled	Täytetty
@@ -2419,6 +2424,7 @@ Level on top	Kerros päälle
 Level {} added to building {}; new rooms go onto it	Kerros {0} lisätty rakennukseen {1}; uudet huoneet tulevat sille
 Level {} of building {}	Rakennuksen {1} kerros {0}
 Levels	Kerrokset
+Levels of a block	Lohkon kerrokset
 Library	Kirjasto
 Library files changed by another program were applied ({}): {}	Toisen ohjelman muuttamat kirjastotiedostot otettiin käyttöön ({}): {}
 Light grey	Vaaleanharmaa
@@ -2553,6 +2559,8 @@ Mark as not mountable; describe the problem in the note	Merkitse ei-asennettavak
 Mark as not wirable; describe the problem in the note	Merkitse ei johdotettavaksi; kuvaa ongelma huomautuksessa
 Mark as open	Merkitse avoimeksi
 Mark as wired	Merkitse johdotetuksi
+Mark the row; with Shift all rows from the one marked last	Merkitse rivi; Vaihto-näppäimen kanssa kaikki rivit viimeksi merkitystä alkaen
+Marked rows: {}	Merkityt rivit: {}
 Marker material	Merkintämateriaali
 Marking…	Merkinnät…
 Marks of items that no longer exist	Merkinnät kohteista, joita ei enää ole
@@ -2718,6 +2726,7 @@ Navigators	Navigaattorit
 Negated	Käänteinen
 Nested in {}	Sisäkkäin laitteessa {}
 Network system	Jakelujärjestelmä
+Neutral conductor (N)	Nollajohdin (N)
 Neutral exchange file…	Neutraali siirtotiedosto…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Ei koskaan lasketa: kiinnitystarvikkeet, kiskojen välikkeet, kokoojakiskon pidikkeet, letkut ja putket
 New and recent projects, the demo and example projects, the tutorial and what is new	Uudet ja viimeisimmät projektit, demo- ja esimerkkiprojektit, opastus sekä uudet ominaisuudet
@@ -2856,6 +2865,7 @@ No computer was met yet.	Yhtään tietokonetta ei ole vielä tunnistettu.
 No conflicts of the operation journal are waiting.	Toimintolokissa ei ole odottavia ristiriitoja.
 No connection	Ei yhteyttä
 No data of other systems imported yet.	Muiden järjestelmien tietoja ei ole vielä tuotu.
+No designation changes.	Yksikään nimitys ei muutu.
 No device has its main function in the box.	Minkään laitteen päätoiminto ei ole laatikossa.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Millään laitteella ei vielä ole asennustietoja: liitä laitteisiin osat, joilla on mitat (Ominaisuudet › Osat).
 No device or object {}	Ei laitetta tai objektia {}
@@ -2935,6 +2945,7 @@ No routed wires: place the devices in the panel layout.	Ei reititettyjä johtoja
 No saved sign-in is available. Sign in with your password.	Tallennettua kirjautumista ei ole. Kirjaudu salasanalla.
 No saved views yet.	Ei vielä tallennettuja näkymiä.
 No saved workspaces yet.	Ei vielä tallennettuja työtiloja.
+No scheme	Ei kaavaa
 No segments yet: add one, or import a CSV / Excel file.	Ei vielä segmenttejä: lisää segmentti tai tuo CSV- / Excel-tiedosto.
 No segments yet: draw them in the plant layout.	Ei vielä osuuksia: piirrä ne laitoksen sijoituskuvaan.
 No shaft yet: cables, tubes and pipes run through shafts from level to level.	Ei vielä kuilua: kaapelit, letkut ja putket kulkevat kuilujen kautta kerroksesta toiseen.
@@ -3033,6 +3044,7 @@ Nothing was committed	Mitään ei commitoitu
 Nothing was committed in {}: open the project to see why	Kohteessa {} ei commitoitu mitään: avaa projekti nähdäksesi syyn
 Nothing was pushed to the remote or fetched from it yet: a wrong address can still be changed	Etävarastoon ei ole vielä lähetetty eikä sieltä noudettu mitään: virheellisen osoitteen voi vielä muuttaa
 Nothing was taken over	Mitään ei otettu käyttöön
+Number by rule…	Numeroi säännön mukaan…
 Number contacts automatically (13/14, 21/22 …)	Numeroi koskettimet automaattisesti (13/14, 21/22 …)
 Number cores	Numeroi johtimet
 Number devices	Numeroi laitteet
@@ -3041,7 +3053,9 @@ Number of objects	Objektien määrä
 Number of points	Pisteiden määrä
 Number of recently used entries	Viimeksi käytettyjen kohteiden määrä
 Number of rungs	Askelmien määrä
+Number pins	Numeroi nastat
 Number prefix	Numeron etuliite
+Number terminals	Numeroi riviliittimet
 Number the parts	Numeroi osat
 Number the rows as rungs	Numeroi rivit askelmina
 Number the slots	Numeroi paikat
@@ -3100,6 +3114,7 @@ Only a project folder (.oecproj) has a project ID	Vain projektikansiolla (.oecpr
 Only a project folder keeps a history of its changes	Vain projektikansio säilyttää muutoshistoriansa
 Only a project saved in a project folder on this computer can be reorganised	Vain tälle tietokoneelle projektikansioon tallennetun projektin voi järjestellä uudelleen
 Only describe the page	Vain kuvaavat sivua
+Only designations with ?	Vain nimitykset, joissa on ?
 Only devices on the current page	Vain nykyisen sivun laitteet
 Only frames no page uses can be deleted	Vain kehykset, joita mikään sivu ei käytä, voi poistaa
 Only in the project	Vain projektissa
@@ -3225,6 +3240,7 @@ Other side	Toinen puoli
 Other values ({})	Muut arvot ({})
 Otherwise along its way from entry to entry	Muuten reittiään pitkin sisäänviennistä sisäänvientiin
 Otherwise characters beyond ASCII are written as codes, which programs read from AutoCAD 2004 on	Muutoin ASCII-merkistön ulkopuoliset merkit kirjoitetaan koodeina, joita ohjelmat lukevat versiosta AutoCAD 2004 alkaen
+Otherwise everything keeps its place	Muuten kaikki pysyy paikallaan
 Otherwise from the plant layout, or next to the other line-ups	Muuten laitoksen sijoituskuvasta tai muiden kaappirivien viereen
 Otherwise the languages are one below the other	Muutoin kielet ovat allekkain
 Out since {} (pages locked)	Irrotettu {} alkaen (sivut lukittu)
@@ -3633,6 +3649,7 @@ Proposed	Ehdotettu
 Protection {} added	Suojaus {} lisätty
 Protections	Suojaukset
 Protections and fixings ({})	Suojaukset ja kiinnitykset ({})
+Protective conductor (PE)	Suojajohdin (PE)
 Protective device up to	Suojalaite enintään
 Publish	Julkaise
 Pull	Pull
@@ -3790,6 +3807,7 @@ Remove part	Poista osa
 Remove profile	Poista profiili
 Remove property	Poista ominaisuus
 Remove resolved check messages	Poista ratkaistut tarkistusviestit
+Remove scheme	Poista kaava
 Remove segment	Poista segmentti
 Remove shield	Poista suojavaippa
 Remove station	Poista asema
@@ -4238,6 +4256,7 @@ Send to back	Vie taakse
 Sends the commits of this branch to the remote. Commits of others there are never replaced	Lähettää tämän haaran commitit etävarastoon. Muiden siellä olevia committeja ei koskaan korvata
 Sends the {} lines without a translation to {}; what it answers is marked as machine-made	Lähettää {} käännöstä vailla olevaa riviä palveluun {}; sen vastaus merkitään konekäännökseksi
 Separator	Erotin
+Sequence	Järjestys
 Server URL	Palvelimen URL
 Server address and sign-in	Palvelimen osoite ja kirjautuminen
 Server project properties	Palvelinprojektin ominaisuudet
@@ -4482,6 +4501,7 @@ Someone at a place who looks one way: the glare of the luminaires is rated there
 Sort	Lajittelu
 Sort by designation	Lajittele nimityksen mukaan
 Sort by number	Järjestä numeron mukaan
+Sort by the new designations	Lajittele uusien nimitysten mukaan
 Sort order	Lajittelujärjestys
 Sort pages by designation	Lajittele sivut tunnuksen mukaan
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	Lajittelee kunkin tason tunnukset kerran; sen jälkeen niitä voi taas siirtää käsin
@@ -4531,6 +4551,8 @@ Start of the branch {}	Haaran {} alku
 Start point	Alkupiste
 Start revision {}	Aloita revisio {}
 Start the program	Käynnistä ohjelma
+Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow	Aloitusarvo, askel, etuliite, järjestys sekä kirjainten, N:n ja PE:n käsittely; kytketyn vastakappaleen nastat seuraavat mukana
+Start, step, prefix, sequence and what becomes of letters, levels, N and PE	Aloitusarvo, askel, etuliite, järjestys sekä kirjainten, kerrosten, N:n ja PE:n käsittely
 Start: {}, target: {}	Alku: {}, kohde: {}
 Starts a new empty parts database in a parts folder of its own, e.g. after importing a huge database; the current one stays in its folder	Aloittaa uuden tyhjän osatietokannan omaan osakansioonsa, esim. suuren tietokannan tuonnin jälkeen; nykyinen jää omaan kansioonsa
 Starts a project in a window of its own beside the open ones; the panes follow the window in front	Aloittaa projektin omassa ikkunassaan avointen projektien rinnalla; ruudut seuraavat etualalla olevaa ikkunaa
@@ -4597,6 +4619,7 @@ Subproject {} inserted: {} pages replaced by {}	Aliprojekti {} liitettiin: {} si
 Subprojects	Aliprojektit
 Subsystem {}	Osajärjestelmä {}
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Esimerkiksi =A1+CAB1 tai =A*, alemmat tasot mukaan lukien. Osilla, käännöksillä, ominaisuusasetteluilla ja sivukoodeilla ei ole paikkaa rakenteessa, joten ne säilyvät.
+Suffix	Jälkiliite
 Suggested texts	Ehdotetut tekstit
 Suggestions ({})	Ehdotukset ({})
 Sum of the prices	Hintojen summa
@@ -4665,6 +4688,7 @@ Tags shown as	Laitetunnukset näytetään muodossa
 Take	Ota käyttöön
 Take a side for each conflict and finish the merge, or take it back. Until then your edits are kept and not written to the files	Valitse puoli jokaiselle ristiriidalle ja viimeistele yhdistäminen tai peruuta se. Siihen asti muokkauksesi säilytetään eikä niitä kirjoiteta tiedostoihin
 Take a side for each conflict and finish the merge, or take it back. Your edits are written to the files as always: after an edit of a file of the merge neither can be done here	Valitse puoli jokaiselle ristiriidalle ja viimeistele yhdistäminen tai peruuta se. Muokkauksesi kirjoitetaan tiedostoihin kuten tavallisesti: yhdistämisen tiedoston muokkaamisen jälkeen kumpaakaan ei voi enää tehdä tästä
+Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Käytä vapaat numerot aloitusarvosta alkaen; muuten jatka numeroimatta jäävien suurimman numeron jälkeen
 Take it	Ota käyttöön
 Take multi-line from the open page	Ota moninapainen avoimelta sivulta
 Take off all plastic covers	Irrota kaikki muovisuojukset
@@ -5193,6 +5217,7 @@ The saved sign-in belongs to a different account. Sign in again.	Tallennettu kir
 The saved sign-in could not be checked. Check the connection or sign in with your password.	Tallennettua kirjautumista ei voitu tarkistaa. Tarkista yhteys tai kirjaudu salasanalla.
 The saved sign-in has expired or was revoked. Sign in again.	Tallennettu kirjautuminen on vanhentunut tai peruttu. Kirjaudu uudelleen.
 The saved sign-in was removed from this device.	Tallennettu kirjautuminen poistettiin tältä laitteelta.
+The scheme has this rule already	Kaavassa on jo tämä sääntö
 The second channel is identical to the first: its devices are installed twice	Toinen kanava on sama kuin ensimmäinen: sen laitteet on asennettu kahteen kertaan
 The second fault is checked at the line-to-earth voltage	Toinen vika tarkistetaan vaihe–maa-jännitteellä
 The selected device in the 3D view of its cabinet or room, seen from close by	Valittu laite keskuskaappinsa tai tilansa 3D-näkymässä lähietäisyydeltä
@@ -5757,6 +5782,7 @@ along z	z:n suuntaan
 also in {} places outside these pages	myös {} paikassa näiden sivujen ulkopuolella
 always	aina
 always last	aina viimeinen
+and {} more	ja {} muuta
 and {} more objects	ja {} muuta kohdetta
 any	mikä tahansa
 both ends	molemmat päät

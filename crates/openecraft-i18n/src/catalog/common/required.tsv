@@ -355,6 +355,7 @@ Forms and frames	Formulare und Rahmen	Formulaires et cadres	Formularios y marcos
 Frame	Rahmen	Cadre	Marco
 Frequency	Frequenz	Fréquence	Frecuencia
 Frequency converter	Frequenzumrichter	Variateur de fréquence	Variador de frecuencia
+Frequency in Hz (0: not set)	Frequenz in Hz (0: nicht gesetzt)	Fréquence en Hz (0 : non définie)	Frecuencia en Hz (0: sin definir)
 From	Von	De	De
 Front	Vorne	Avant	Frente
 Full page name	Vollständiger Seitenname	Nom de page complet	Nombre completo de la página
@@ -1151,10 +1152,12 @@ The history segment {} fails its hash chain or cannot be read; project_history l
 The identifier must not be empty	Das Kennzeichen darf nicht leer sein	L'identificateur ne doit pas être vide	El identificador no debe estar vacío
 The import {} takes no import scheme	Der Import {} verwendet kein Importschema	L'import {} n'utilise pas de schéma d'importation	La importación {} no usa ningún esquema de importación
 The key of this computer cannot be kept, so it is another one in each run: {}	Der Schlüssel dieses Computers kann nicht gespeichert werden und ist daher bei jedem Programmlauf ein anderer: {}	La clé de cet ordinateur ne peut pas être conservée, elle est donc différente à chaque exécution : {}	No se puede guardar la clave de este equipo, por lo que es otra en cada ejecución: {}
+The line crosses no wire	Die Linie kreuzt keine Verbindung	La ligne ne croise aucun fil	La línea no cruza ningún cable
 The long side of the modules along the rows	Die lange Seite der Module entlang der Reihen	Le grand côté des modules le long des rangées	El lado largo de los módulos a lo largo de las filas
 The macro needs a name	Das Makro braucht einen Namen	La macro a besoin d'un nom	La macro necesita un nombre
 The month is 1 to 12 and the day one of that month	Der Monat ist 1 bis 12 und der Tag einer dieses Monats	Le mois va de 1 à 12 et le jour est un jour de ce mois	El mes va de 1 a 12 y el día es uno de ese mes
 The mounting layout shows no enclosure	Der Montageplan zeigt keinen Schaltschrank	L'implantation ne montre aucune armoire	La distribución de montaje no muestra ningún armario
+The numbering scheme needs a name	Das Nummerierungsschema braucht einen Namen	Le schéma de numérotation a besoin d'un nom	El esquema de numeración necesita un nombre
 The operation journal cannot be read: {}	Das Operationsjournal kann nicht gelesen werden: {}	Le journal des transactions ne peut pas être lu : {}	No se puede leer el diario de operaciones: {}
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Gesamtbreite und -höhe bemaßt (die Tiefe in einer Draufsicht; nicht in einer isometrischen Ansicht)	La largeur et la hauteur hors tout cotées (la profondeur dans une vue de dessus ; pas dans une vue isométrique)	El ancho y el alto totales acotados (la profundidad en una vista superior; no en una vista isométrica)
 The parameter {} is there twice	Den Parameter {} gibt es zweimal	Le paramètre {} existe deux fois	El parámetro {} existe dos veces
@@ -1167,6 +1170,7 @@ The project changed: the simulation starts at rest again	Das Projekt wurde geän
 The project has no circuits fed from the mains	Das Projekt hat keine aus dem Netz gespeisten Stromkreise	Le projet n'a aucun circuit alimenté par le réseau	El proyecto no tiene circuitos alimentados desde la red
 The project has no collected file {}	Das Projekt hat keine gesammelte Datei {}	Le projet n'a pas de fichier collecté {}	El proyecto no tiene ningún archivo recopilado {}
 The project has no finding {} now: check it again	Das Projekt hat jetzt keine Meldung {}: Prüfen Sie es erneut	Le projet n'a pas de message {} maintenant : vérifiez-le de nouveau	El proyecto no tiene ahora ningún mensaje {}: compruébelo de nuevo
+The project has no numbering scheme {}	Das Projekt hat kein Nummerierungsschema {}	Le projet n'a pas de schéma de numérotation {}	El proyecto no tiene ningún esquema de numeración {}
 The project holds no number that keeps it from being saved or opened	Das Projekt enthält keine Zahl, die das Speichern oder Öffnen verhindert	Le projet ne contient aucun nombre qui empêche de l'enregistrer ou de l'ouvrir	El proyecto no contiene ningún número que impida guardarlo o abrirlo
 The project is in no commit yet	Das Projekt ist noch in keinem Commit	Le projet n'est encore dans aucun commit	El proyecto aún no está en ningún commit
 The project is not a project folder or split project	Das Projekt ist weder ein Projektordner noch ein geteiltes Projekt	Le projet n'est ni un dossier de projet ni un projet fractionné	El proyecto no es una carpeta de proyecto ni un proyecto dividido
@@ -1316,6 +1320,7 @@ Wire type	Leitertyp	Type de conducteur	Tipo de conductor
 Wired	Verdrahtet	Câblé	Cableado
 Wires	Leitungen	Fils	Hilos
 Wiring	Verdrahtung	Câblage	Cableado
+Wiring order of nets	Verdrahtungsreihenfolge von Netzen	Ordre de câblage des réseaux	Orden de cableado de las redes
 Without a branch there is nothing to pull into or push: switch to a branch with git first	Ohne Zweig ist weder Pull noch Push möglich: Wechseln Sie zuerst mit git auf einen Zweig	Sans branche, ni pull ni push n'est possible : passez d'abord sur une branche avec git	Sin una rama no se puede hacer pull ni push: cambie primero a una rama con git
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Dort wird Arbeit getan, die im Dunkeln gefährlich ist: der Bereich behält im Notbetrieb ein Zehntel seiner Beleuchtungsstärke, mindestens 15 lx	On y fait un travail dangereux dans l'obscurité : la zone garde un dixième de son éclairement, au moins 15 lx, en fonctionnement de secours	Allí se hace un trabajo peligroso a oscuras: el área conserva una décima parte de su iluminancia, al menos 15 lx, en funcionamiento de emergencia
 Workflow bundles	Ablaufpakete	Ensembles de schémas	Conjuntos de esquemas

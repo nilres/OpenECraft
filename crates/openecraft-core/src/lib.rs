@@ -36,6 +36,7 @@ pub use openecraft_design::{
     macro_class,
     macros,
     manufacturing,
+    member_numbers,
     netlist,
     ops,
     panel,

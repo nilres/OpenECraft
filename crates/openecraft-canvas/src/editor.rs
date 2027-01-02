@@ -1477,8 +1477,8 @@ impl Editor {
             Tool::Dimension(DimKind::Radius | DimKind::Diameter) => tr("Click the centre, a point on the circle, then the position of the text · Esc or right click to finish").to_string(),
             Tool::Dimension(DimKind::Angle) => tr("Click the corner, a point on each leg, then the position of the arc · Esc or right click to finish").to_string(),
             Tool::Dimension(_) => tr("Click the two points to measure, then the position of the dimension line · Esc or right click to finish").to_string(),
-            Tool::ConnDef if !self.connection_queue.is_empty() => tr_fmt!("Click on the wire that takes the data of the connection · to place: {} · Esc or right click to finish", self.connection_queue.len()),
-            Tool::ConnDef => tr("Click on a wire: the point defines number, colour, cross-section and cable core of the connection · Esc or right click to finish").to_string(),
+            Tool::ConnDef if !self.connection_queue.is_empty() => tr_fmt!("Click on the wire that takes the data of the connection, or drag across several · to place: {} · Esc or right click to finish", self.connection_queue.len()),
+            Tool::ConnDef => tr("Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish").to_string(),
             Tool::Junction(JunctionKind::Tee) => tr_fmt!(
                 "Click where three wires meet: the T-junction names the device the wires start from and the order of their targets · {} turns it where no wires meet yet · Esc or right click to finish",
                 self.cmd_key(Cmd::Rotate)
@@ -2888,7 +2888,14 @@ impl Editor {
                 }
             }
             Tool::ConnDef => {
-                if let Some(q) = self.wire_point(page, world, sn) {
+                let places: Vec<P> = match self.pts.first() {
+                    Some(&a) => {
+                        g.line(a, sn, render::SYMBOL_W, Ink::Ghost, false);
+                        conndef::crossings(page, &an.open, a, sn).into_iter().map(|c| c.1).collect()
+                    }
+                    None => self.wire_point(page, world, sn).into_iter().collect(),
+                };
+                for q in places {
                     let r = 0.9;
                     g.poly(&[q + p(0.0, -r), q + p(r, 0.0), q + p(0.0, r), q + p(-r, 0.0)], true, render::SYMBOL_W, Ink::Ghost, true);
                 }
@@ -3446,8 +3453,8 @@ impl Editor {
         }
     }
 
-    /// The next clicks on wires place the connections `ids` (a wire of each, or the point of an unplaced one) in their
-    /// order; then the tool returns to Select.
+    /// The next clicks on wires, or a drag across several, place the connections `ids` (a wire of each, or the point of an
+    /// unplaced one) in their order; then the tool returns to Select.
     pub fn place_connections(&mut self, ids: Vec<u64>) {
         if !ids.is_empty() {
             self.set_tool(Tool::ConnDef);
@@ -3455,22 +3462,22 @@ impl Editor {
         }
     }
 
-    /// Places the next connection of the queue at `pos` on the wire `line`.
-    fn place_queued(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, line: u64, pos: P, out: &mut CanvasOutput) {
-        let id = self.connection_queue.remove(0);
-        let open = openecraft_core::netlist::Netlist::build(prj, false);
-        match conndef::place(prj.write(), &open, id, page_i, line, pos) {
-            Ok(id) => {
-                self.selection = BTreeSet::from([id]);
-                out.open_properties = true;
+    /// Places the next connections of the queue at `at` (wire, place on it), one on each.
+    fn place_queued(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, at: &[(u64, P)], out: &mut CanvasOutput) {
+        let mut placed = BTreeSet::new();
+        for &(line, pos) in at.iter().take(self.connection_queue.len()) {
+            let id = self.connection_queue.remove(0);
+            let open = openecraft_core::netlist::Netlist::build(prj, false);
+            match conndef::place(prj.write(), &open, id, page_i, line, pos) {
+                Ok(id) => _ = placed.insert(id),
+                Err(e) => out.message = Some(e),
             }
-            Err(e) => out.message = Some(e),
         }
         if self.connection_queue.is_empty() {
-            let placed = std::mem::take(&mut self.selection);
             self.set_tool(Tool::Select);
-            self.selection = placed;
         }
+        out.open_properties = !placed.is_empty();
+        self.selection = placed;
     }
 
     /// The next click places `item`, a function that is not placed yet.
@@ -3722,7 +3729,7 @@ impl Editor {
             return;
         };
         if !self.connection_queue.is_empty() {
-            return self.place_queued(prj, page_i, line, q, out);
+            return self.place_queued(prj, page_i, &[(line, q)], out);
         }
         let prj = prj.write();
         let mut cd = conndef::adopt(prj, &an.open, page_i, q);
@@ -3730,6 +3737,33 @@ impl Editor {
         let id = cd.id;
         prj.pages[page_i].conn_defs.push(cd);
         self.selection = BTreeSet::from([id]);
+        out.open_properties = true;
+    }
+
+    /// The line of a drag that ended now, its ends on the grid; the start is kept in `pts` until then.
+    fn dragged_line(&mut self, ui: &egui::Ui, resp: &egui::Response, rect: Rect, snapped: Option<P>) -> Option<(P, P)> {
+        if resp.drag_started_by(PointerButton::Primary) {
+            let pressed = ui.input(|i| i.pointer.press_origin()).map(|s| self.s2w(rect, s).snap(self.grid));
+            self.pts = pressed.into_iter().collect();
+        }
+        if !resp.drag_stopped_by(PointerButton::Primary) {
+            return None;
+        }
+        std::mem::take(&mut self.pts).pop().zip(snapped)
+    }
+
+    /// Places a connection definition point on every wire the line `a`–`b` crosses and selects them.
+    fn define_across(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, a: P, b: P, an: &Analysis, out: &mut CanvasOutput) {
+        let at = conndef::crossings(&prj.pages[page_i], &an.open, a, b);
+        if at.is_empty() {
+            out.message = Some(tr("The line crosses no wire").to_string());
+            return;
+        }
+        if !self.connection_queue.is_empty() {
+            return self.place_queued(prj, page_i, &at, out);
+        }
+        let (ids, _) = conndef::place_across(prj.write(), &an.open, page_i, a, b, &conndef::Change::default());
+        self.selection = ids.into_iter().collect();
         out.open_properties = true;
     }
 
@@ -3905,6 +3939,9 @@ impl Editor {
                 }
             }
             Tool::ConnDef => {
+                if let Some((a, b)) = self.dragged_line(ui, resp, rect, snapped) {
+                    self.define_across(prj, page_i, a, b, an, out);
+                }
                 let target = match resp.clicked_by(PointerButton::Primary) {
                     true => world.zip(snapped),
                     false => click.map(|q| (q, q)),

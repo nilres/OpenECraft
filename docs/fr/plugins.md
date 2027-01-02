@@ -1051,6 +1051,11 @@ de raccordement a disparu est signalé par `orphan_definition_point`. Planifier 
 modifie son point ; un point planifié dont la liaison est dessinée est signalé par
 `conflicting_definition_points`. La numérotation automatique ne donne pas son numéro à
 une autre liaison.
+`place_definition_points` (`page`, une ligne de deux `points`, non accrochée à la grille) place un point sur chaque fil
+que la ligne croise et répond `ids`, `points` (`id`, `line`, `x`, `y`) et `wires_changed` ; un point
+déjà présent est réutilisé. `update_definition_points` (`page`, `ids`) ne modifie que les valeurs données.
+Avec `number_only`, un point ne donne que le numéro de sa liaison (`ConnDef.number_only`) : les commandes qui le placent ou le modifient lui retirent
+ses autres valeurs et en refusent de nouvelles ; les fils gardent les leurs.
 Les conducteurs d'un câble portent des liaisons par leur clé (feuille de route 2.29) :
 `assign_core` (`cable`, `core`, `connection` comme la `key` de `list_connections` ; sans elle,
 le conducteur est libéré) refuse une liaison qu'un autre conducteur porte, `set_core_spare`
@@ -1922,7 +1927,7 @@ La commande `field_edit_segment` (plugin `field` ; `segment` et, en option, `a`,
 du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports et les autres
 types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `standard`
 (`general`, ou la norme du projet qui le contient), `kind`, `key`,
-`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme` ; un autre
+`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme`, `member_numbering` ; un autre
 nom est une erreur qui les énumère.
 
 `pin_library_revision` (`kind`, `key` ; `unpin` le retire) épingle un élément de bibliothèque à

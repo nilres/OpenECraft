@@ -802,6 +802,9 @@ fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
         Item::ConnDef(c) => plan(c),
         _ => {}
     });
+    for end in prj.revisions.iter_mut().flat_map(|r| &mut r.wiring).flatten() {
+        end.0 = map.get(&end.0).copied().unwrap_or(end.0);
+    }
     for r in prj.revisions.iter_mut().filter(|r| plans(&r.pages.0)) {
         in_pages(std::sync::Arc::make_mut(&mut r.pages.0));
     }

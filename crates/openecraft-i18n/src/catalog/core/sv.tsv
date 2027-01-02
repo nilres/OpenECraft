@@ -49,6 +49,7 @@ A luminaire turns in steps of 90°	En armatur vrids i steg om 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En sammanslagning, rebase eller cherry-pick pågår: avbryt den först (git merge --abort, git rebase --abort eller git cherry-pick --abort) och kör sedan resolve_client_clash
 A name expected at the end of the program	Ett namn förväntas i slutet av programmet
 A name expected instead of {}	Ett namn förväntas i stället för {}
+A number for every level	Ett nummer för varje våning
 A page named {} already exists	Det finns redan en sida med namnet {}
 A page needs a name	En sida behöver ett namn
 A page of the PDF file has no size or is too large	En sida i PDF-filen har ingen storlek eller är för stor
@@ -251,6 +252,7 @@ Buzzer	Summer
 Buzzer BZ (JIS)	Summer BZ (JIS)
 By cross-section (thickest first)	Efter tvärsnitt (grövsta först)
 By device	Efter apparat
+By external cables	Efter externa kablar
 By position (top left first)	Efter position (överst till vänster först)
 By wire number	Efter ledningsnummer
 CH (Switzerland)	CH (Schweiz)
@@ -1003,6 +1005,7 @@ In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I taket, längs väggarna
 In the floor, along the walls	I golvet, längs väggarna
+In the order shown	I den visade ordningen
 Inches, decimal	Tum, decimala
 Inches, fractions	Tum, bråk
 Incoming supply	Inkommande matning
@@ -1092,6 +1095,7 @@ Junction box with terminals	Kopplingsdosa med plintar
 Junction box with terminals three-phase	Kopplingsdosa med plintar trefas
 Keep a backup of a project file when it is saved	Behåll en säkerhetskopia av projektfilen när den sparas
 Keep free	Håll fritt
+Keep the letters, renew the number	Behåll bokstäverna, förnya numret
 Kelvin	Kelvin
 Key switch NC	Nyckelbrytare, brytande
 Key switch NC, latching	Nyckelbrytare, brytande, låsande
@@ -1132,6 +1136,9 @@ Lead time (days)	Ledtid (dagar)
 Leakage current	Läckström
 Leakage line	Läckledning
 Least height of the texts on the pages	Lägsta höjd på texterna på sidorna
+Leave out	Utelämna
+Leave these designations	Lämna dessa beteckningar
+Leave, but count	Lämna, men räkna med
 Left door leaf	Vänster dörrblad
 Left door leaf (front view)	Vänster dörrblad (frontvy)
 Left out, as they are links to a folder, to nothing or to a file that is not the project's: {}	Utelämnade, eftersom de är länkar till en mapp, till ingenting eller till en fil som inte hör till projektet: {}
@@ -1145,6 +1152,7 @@ Letter codes of the project	Projektets bokstavskoder
 Letter landscape	Letter liggande
 Letters (A, B, C)	Bokstäver (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Bokstäver före IEC 81346: -K1 relä och kontaktor, -H1 signallampa, -V1 diod, -Y1 magnetventil
+Level by level	Våning för våning
 Level sensor	Nivågivare
 Level switch	Nivåvakt
 Library items of the master library could not be put back: their former contents are in {}	Objekt i huvudbiblioteket kunde inte återställas: deras tidigare innehåll finns i {}
@@ -1475,6 +1483,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	Inget skickades: det går inte att skriva {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Inget skickades: {} skickar biblioteksobjekt till detta huvudbibliotek just nu ({}). Försök igen om en stund
 Nothing would be left in the macro box of {}: remove the box instead	Inget skulle bli kvar i makrorutan för {}: ta bort rutan i stället
+Number like the others	Numrera som de övriga
 Number of NC contacts	Antal brytande kontakter
 Number of NO contacts	Antal slutande kontakter
 Number of auxiliary functions	Antal hjälpfunktioner
@@ -1493,6 +1502,7 @@ Number of sheets	Antal blad
 Number of switch positions	Antal kopplingslägen
 Number of symbols	Antal symboler
 Number of undo steps	Antal ångra-steg
+Numbering schemes of terminals and pins	Numreringsscheman för plintar och stift
 Numbering schemes of the library items	Numreringsscheman för biblioteksobjekten
 Numbers (1, 2, 3)	Siffror (1, 2, 3)
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
@@ -1506,7 +1516,9 @@ Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oljebeständig
 On another computer, not looked at	På en annan dator, inte undersökt
+One number per block	Ett nummer per block
 One number per connection (shared by its wires)	Ett nummer per förbindelse (gemensamt för dess ledningar)
+One number per designation	Ett nummer per beteckning
 One number per wire (between two connection points)	Ett nummer per ledning (mellan två anslutningspunkter)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	En schemasida med potentialerna +24V / 0V, tryckknappar, en väljare, lampor och en säkring; artiklar och stycklista.
 One schematic page, the potentials of IEC 60204-1	En schemasida, potentialerna enligt IEC 60204-1
@@ -1628,6 +1640,7 @@ Pack to the left	Skjut ihop åt vänster
 Pack to the right	Skjut ihop åt höger
 Pack upwards	Skjut ihop uppåt
 Page / column (3.4.1)	Sida / kolumn (3.4.1)
+Page by page	Sida för sida
 Page designation	Sidbeteckning
 Page designation (=A1+CAB1&EFS)	Sidbeteckning (=A1+CAB1&EFS)
 Page list	Sidlista
@@ -1934,6 +1947,7 @@ Released pages cannot be deleted	Frisläppta sidor kan inte tas bort
 Remote I/O	Distribuerad I/O
 Remote I/O {} has no controller	Distribuerad I/O {} har ingen styrenhet
 Reopen the last project at start	Öppna det senaste projektet igen vid start
+Replace by the number	Ersätt med numret
 Replace needs the text to find	Ersätt behöver texten som ska sökas
 Replacement part number	Artikelnummer för ersättningsartikel
 Replacement table {} comes from standard {}, further down the list than {}	Ersättningstabellen {} kommer från standarden {}, längre ner i listan än {}
@@ -2490,6 +2504,7 @@ The number of the simulation step is too large: {}	Talet i simuleringssteget är
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Numreringsschemat som valts för revisionsindexet finns inte längre i någon standard i projektet och gäller inte: välj ett annat eller återställ dess fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Numreringsschemat för typen {} kommer från standarden {}, längre ner i listan än {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Numreringsschemat för typen {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Numreringsschemat {} kommer från standarden {}: för att ändra projektets eget, ta bort det ur standarden eller ta bort standarden ur listan
 The operation journal cannot be written ({}): {}	Operationsjournalen kan inte skrivas ({}): {}
 The operation journal stopped: its lines are not written	Operationsjournalen har stoppats: dess rader skrivs inte
 The option needs a name	Alternativet behöver ett namn
@@ -2516,6 +2531,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ritningsramen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstilstabellen kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The position numbers would go beyond {}: choose a smaller start or step	Positionsnumren skulle överskrida {}: välj en mindre start eller ett mindre steg
+The prefix and the suffix cannot contain @, ? or a comma	Prefixet och suffixet får inte innehålla @, ? eller kommatecken
 The program name is longer than {} characters	Programnamnet är längre än {} tecken
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Programnamnet {} är inget nummer som det första programmets: ange siffror som slut (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Programnamnet {} är upptaget, reserverat eller för långt: programmet heter {}
@@ -2576,6 +2592,7 @@ The separator of join stays its first argument	Avgränsaren för join förblir d
 The sides of the outline cross or touch each other	Konturens sidor korsar eller rör varandra
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stannade vid {} s i steget {}: kretsen och PLC-programmet har för mycket att beräkna. Vänta kortare tid eller ge PLC:n en längre cykel
 The slanted walls of {} rooms: they got corners at right angles	De sneda väggarna i {} rum: de har fått räta hörn
+The start is 0 to {}, the step 1 to {}	Startvärdet är 0 till {}, steget 1 till {}
 The subproject needs a name	Delprojektet behöver ett namn
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Symbolen ansluter en kabels skärm, men ingen kabel är vald eller skärmen har tagits bort. Åtgärd: välj kabeln och dess skärm i symbolens egenskaper, eller ta bort symbolen.
 The symbol has no connection points.	Symbolen har inga anslutningspunkter.
@@ -3107,6 +3124,7 @@ yellow	gul
 {} is not a connection point, e.g. -K1:13	{} är ingen anslutningspunkt, t.ex. -K1:13
 {} is not a name	{} är inget namn
 {} is not a property of {}	{} är inte en egenskap för {}
+{} is not a terminal part	{} är ingen plintartikel
 {} is not a time	{} är ingen tid
 {} is not a variable for whole numbers	{} är ingen variabel för heltal
 {} is not an approver of this project	{} är inte godkännare för det här projektet

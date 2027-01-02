@@ -45,6 +45,7 @@ A list of devices outside the pages shows a tag other than the name of its devic
 A luminaire turns in steps of 90°	조명기구는 90° 단위로 회전합니다
 A name expected at the end of the program	프로그램 끝에 이름이 필요합니다
 A name expected instead of {}	{} 대신 이름이 필요합니다
+A number for every level	단마다 번호 하나
 A page named {} already exists	이름이 {}인 페이지가 이미 있습니다
 A page needs a name	페이지에는 이름이 필요합니다
 A page of the PDF file has no size or is too large	PDF 파일의 페이지에 크기가 없거나 너무 큽니다
@@ -231,6 +232,7 @@ Buzzer	부저
 Buzzer BZ (JIS)	부저 BZ(JIS)
 By cross-section (thickest first)	단면적별(굵은 것부터)
 By device	장치별
+By external cables	외부 케이블순
 By position (top left first)	위치별(왼쪽 위부터)
 By wire number	전선 번호별
 CH (Switzerland)	CH(스위스)
@@ -959,6 +961,7 @@ In engineering	설계 중
 In production	생산 중
 In the ceiling, along the walls	천장 안, 벽을 따라
 In the floor, along the walls	바닥 안, 벽을 따라
+In the order shown	표시된 순서대로
 Inches, decimal	인치, 소수
 Inches, fractions	인치, 분수
 Incoming supply	인입 전원
@@ -1039,6 +1042,7 @@ Junction box	정션 박스
 Junction box with terminals	단자가 있는 정션 박스
 Junction box with terminals three-phase	단자가 있는 3상 정션 박스
 Keep free	비워 두기
+Keep the letters, renew the number	문자는 유지하고 번호는 새로 지정
 Key switch NC	키 스위치 b접점
 Key switch NC, latching	키 스위치 b접점, 래칭
 Key switch NO	키 스위치 a접점
@@ -1064,6 +1068,9 @@ Lead time (days)	리드 타임(일)
 Leakage current	누설 전류
 Leakage line	누유 라인
 Least height of the texts on the pages	페이지 텍스트의 하한 높이
+Leave out	제외
+Leave these designations	이 명칭은 그대로 두기
+Leave, but count	그대로 두되 개수에는 포함
 Left door leaf	왼쪽 도어 날개
 Left door leaf (front view)	왼쪽 도어 날개(정면도)
 Left side panel	왼쪽 측면 패널
@@ -1076,6 +1083,7 @@ Letter codes of the project	프로젝트의 문자 코드
 Letter landscape	Letter 가로
 Letters (A, B, C)	문자(A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	IEC 81346 이전의 문자: -K1 릴레이 및 접촉기, -H1 표시등, -V1 다이오드, -Y1 솔레노이드 밸브
+Level by level	단별로
 Level sensor	레벨 센서
 Level switch	레벨 스위치
 Library items of the master library could not be put back: their former contents are in {}	마스터 라이브러리의 항목을 되돌릴 수 없습니다. 이전 내용은 {}에 있습니다
@@ -1393,6 +1401,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	아무것도 보내지 않았습니다: {0}을(를) 쓸 수 없음 ({1})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	아무것도 보내지 않았습니다: {}이(가) 지금 이 마스터 라이브러리에 라이브러리 항목을 보내고 있습니다 ({}). 잠시 후 다시 시도하세요
 Nothing would be left in the macro box of {}: remove the box instead	{}의 매크로 박스에 남는 항목이 없습니다: 대신 박스를 제거하세요
+Number like the others	다른 것처럼 번호 지정
 Number of NC contacts	b접점 수
 Number of NO contacts	a접점 수
 Number of auxiliary functions	보조 기능 수
@@ -1411,6 +1420,7 @@ Number of sheets	시트 수
 Number of switch positions	스위치 위치 수
 Number of symbols	심볼 수
 Number of undo steps	실행 취소 단계 수
+Numbering schemes of terminals and pins	단자와 핀의 번호 체계
 Numbering schemes of the library items	라이브러리 항목의 번호 체계
 Numbers (1, 2, 3)	숫자(1, 2, 3)
 OK, Not OK or Not applicable	OK, 불합격 또는 해당 없음
@@ -1424,7 +1434,9 @@ Ohm	옴
 Ohmmeter	저항계
 Oil resistant	내유성
 On another computer, not looked at	다른 컴퓨터에 있음, 확인하지 않음
+One number per block	블록마다 번호 하나
 One number per connection (shared by its wires)	연결당 번호 하나(전선 공통)
+One number per designation	명칭마다 번호 하나
 One number per wire (between two connection points)	전선당 번호 하나(두 연결 지점 사이)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	+24V / 0V 전위, 푸시 버튼, 선택 스위치, 표시등, 퓨즈가 있는 회로도 한 페이지; 부품과 자재 명세서.
 One schematic page, the potentials of IEC 60204-1	회로도 페이지 한 개, IEC 60204-1의 전위
@@ -1543,6 +1555,7 @@ Pack to the left	왼쪽으로 붙이기
 Pack to the right	오른쪽으로 붙이기
 Pack upwards	위로 붙이기
 Page / column (3.4.1)	페이지 / 열(3.4.1)
+Page by page	페이지별로
 Page designation	페이지 식별자
 Page designation (=A1+CAB1&EFS)	페이지 식별자(=A1+CAB1&EFS)
 Page list	페이지 목록
@@ -1844,6 +1857,7 @@ Released pages cannot be deleted	릴리스된 페이지는 삭제할 수 없습�
 Remote I/O	원격 I/O
 Remote I/O {} has no controller	원격 I/O {}에 컨트롤러가 없습니다
 Reopen the last project at start	시작할 때 마지막 프로젝트 다시 열기
+Replace by the number	번호로 바꾸기
 Replace needs the text to find	바꾸기에는 찾을 텍스트가 필요합니다
 Replacement part number	대체 부품 번호
 Replacement table {} comes from standard {}, further down the list than {}	대체 표 {}은(는) 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
@@ -2369,6 +2383,7 @@ The number of the simulation step is too large: {}	시뮬레이션 단계의 숫
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	개정 인덱스에 선택한 번호 매기기 구성표가 더 이상 프로젝트의 어느 표준에도 없어 적용되지 않습니다. 다른 것을 선택하거나 파일을 복원하십시오
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	종류 {}의 번호 체계는 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	종류 {}의 번호 체계는 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	번호 체계 {}은(는) 표준 {}에서 온 것입니다. 프로젝트 고유의 체계를 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The operation journal cannot be written ({}): {}	작업 저널을 쓸 수 없습니다({}): {}
 The operation journal stopped: its lines are not written	작업 저널이 중지되었습니다: 해당 줄이 기록되지 않았습니다
 The option needs a name	옵션에는 이름이 필요합니다
@@ -2395,6 +2410,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 프레임 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 스타일 테이블은 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The position numbers would go beyond {}: choose a smaller start or step	위치 번호가 {}을(를) 넘게 됩니다. 시작 또는 간격을 더 작게 선택하세요
+The prefix and the suffix cannot contain @, ? or a comma	접두사와 접미사에는 @, ? 또는 쉼표를 쓸 수 없습니다
 The program name is longer than {} characters	프로그램 이름이 {}자를 초과합니다
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	프로그램 이름 {}은(는) 첫 번째 프로그램의 이름과 같은 번호가 아닙니다. 끝을 숫자로 설정하십시오(rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	프로그램 이름 {}은(는) 이미 사용 중이거나 예약되었거나 너무 깁니다. 프로그램 이름은 {}입니다
@@ -2451,6 +2467,7 @@ The separator of join stays its first argument	join의 구분 기호는 첫 번�
 The sides of the outline cross or touch each other	외곽선의 변이 서로 교차하거나 닿습니다
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	시뮬레이션이 {} s에서 단계 {} 중에 중단되었습니다: 회로와 PLC 프로그램이 계산할 것이 너무 많습니다. 더 짧게 기다리거나 PLC 사이클을 늘리세요
 The slanted walls of {} rooms: they got corners at right angles	방 {}개의 경사진 벽: 직각 모서리가 되었습니다
+The start is 0 to {}, the step 1 to {}	시작값은 0~{}, 증분은 1~{}입니다
 The subproject needs a name	하위 프로젝트에는 이름이 필요합니다
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	이 심볼은 케이블의 실드를 연결하지만 케이블이 선택되지 않았거나 실드가 제거되었습니다. 해결: 심볼 속성에서 케이블과 실드를 선택하거나 심볼을 삭제하세요.
 The symbol has no connection points.	심볼에 연결 지점이 없습니다.
@@ -2963,6 +2980,7 @@ yellow	노랑
 {} is not a connection point, e.g. -K1:13	{}은(는) 연결점이 아닙니다. 예: -K1:13
 {} is not a name	{}은(는) 이름이 아닙니다
 {} is not a property of {}	{}은(는) {}의 속성이 아닙니다
+{} is not a terminal part	{}은(는) 단자 부품이 아닙니다
 {} is not a time	{}은(는) 시간이 아닙니다
 {} is not a variable for whole numbers	{}은(는) 정수 변수가 아닙니다
 {} is not an approver of this project	{}은(는) 이 프로젝트의 승인자가 아닙니다
