@@ -5248,9 +5248,9 @@ dependencies = [
 
 [[package]]
 name = "parasolid-core"
-version = "0.3.7"
+version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ff3cbb9817406ac809cd989e47454deee4af89a30b57b436561b676f98af37e"
+checksum = "258d231f95b488ead31d2eb3a48c532b5c1cb8daf3122fcfb67e65e213d0ad8b"
 
 [[package]]
 name = "parking"
