@@ -374,6 +374,31 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   geprüft akzeptierte Meldung bleibt beim nächsten Lauf akzeptiert. Der Artikelbaum der Projektartikel markiert die
   Artikel mit offenen Meldungen, und ein Klick auf die Meldung im Bereich Meldungen öffnet den Artikel.
 
+Der Bereich *Stückliste* listet jeden Artikel mit seiner Menge, wie der Report sie zählt,
+nicht gruppiert oder nach Hersteller, Produktgruppe, Struktur oder Ort der Betriebsmittel. Ein
+Klick auf einen Spaltentitel sortiert sie. Ein Klick auf eine Artikelnummer zeigt ihre
+Betriebsmittel unter der Liste: Dort wird die Menge geändert, der Artikel ersetzt, und ein
+Klick auf das Kennzeichen geht zum Betriebsmittel auf seiner Seite oder im Schaltschrankaufbau.
+Kabel, Gehäuse, Verdrahtungs- und Beschriftungsmaterial sind dort ohne eigene änderbare Menge
+genannt; ein Kabel nach Metern ohne Länge zählt als `?`. Artikelnummern, die sich nur in
+Groß- und Kleinschreibung oder Leerzeichen unterscheiden, nennen einander. Befehl:
+`list_bill_of_materials`.
+
+*Positionsnummern* in diesem Bereich gibt jedem Artikel eine Nummer, die bleibt, wenn Artikel
+hinzukommen oder wegfallen: mit Start, Schrittweite, Reihenfolge und einer Zählung, die je
+Hersteller oder Produktgruppe neu beginnt. Solange es Nummern gibt, ist *Vergebene Nummern
+behalten* angehakt, und nur die Artikel ohne Nummer bekommen die nächste; die Nummer eines nicht
+mehr verwendeten Artikels wird nicht noch einmal vergeben. Eine einzelne Nummer wird unter der
+Tabelle bei ihrem Artikel eingegeben; hat sie schon ein anderer Artikel, steht das dort. Der
+Report zeigt die Nummern als Position. Ein Artikel ohne Nummer hat dort keine Position, und die
+Prüfung `bill_numbers` nennt ihn, ebenso eine an mehrere Artikel vergebene Nummer. Befehle:
+`number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
+
+*Artikel ohne Betriebsmittel* in diesem Bereich zeigt statt der Stückliste die Artikel des
+Projekts, die kein Betriebsmittel, kein Kabel, kein Kabelbaum, kein geplantes Betriebsmittel und
+nichts im Schaltschrankaufbau verwendet. An seiner Nummer auf eine Schaltplanseite gezogen wird
+ein Artikel dort zum Betriebsmittel. Befehle: `list_parts_without_device`, `place_part`.
+
 ## Import und Export
 
 - **CSV** (durch `;` getrennt, Kopfzeilennamen) und **JSON**, Import und Export.

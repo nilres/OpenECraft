@@ -110,6 +110,7 @@ Actuator type	Manöverdonstyp
 Additional page description	Ytterligare sidbeskrivning
 Additional protection by RCDs of at most 30 mA where required	Kompletterande skydd med jordfelsbrytare om högst 30 mA där det krävs
 Address ranges of {} and {} overlap	Adressområdena för {} och {} överlappar
+Address scheme of new PLC stations	Adresschema för nya PLC-stationer
 Address {} is used by {} and {}	Adress {} används av {} och {}
 Adhesive	Lim
 Adjustable output voltage	Justerbar utspänning
@@ -211,6 +212,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Potentialutjämnings
 Bonding conductor {} – {} has no cross-section	Potentialutjämningsledare {} – {} har ingen area
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentialutjämningsledare {} – {} har {} mm², minst {} mm² krävs
 Bonding {}	Potentialutjämning {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Bokmärken efter sidträdet (structure, standard) eller i en grupp per sidtyp (page_type)
 Both ends	Båda ändar
 Bounce time	Studstid
 Brake (electromagnetic)	Broms (elektromagnetisk)
@@ -734,6 +736,7 @@ Fail-safe	Felsäker
 Fan 1-phase	Fläkt 1-fas
 Fan 3-phase	Fläkt 3-fas
 Fan 3-phase, 6 terminals	Fläkt 3-fas, 6 anslutningar
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Snabb webbvisning: ett visningsprogram visar sidorna i en PDF på en webbserver utan att först läsa in hela filen
 Feeder 1	Avgång 1
 Feeder 2	Avgång 2
 Ferrule from	Ändhylsa från
@@ -1183,6 +1186,7 @@ Macro {} has version {} and version {} (page {})	Makrot {} har version {} och ve
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makrot har ändrats sedan rutan placerades. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har inte längre det makro som den här rutan placerades från. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har inte längre det makro som den här rutan placerades från. En uppdatering av rutan ritar i stället det i standarden {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: uppdateringsschemat tar bara några av dess rutor, och projektet behåller ett makro per namn. Uppdatera alla dess rutor
 Macros {} and {} have the same item number {}	Makrona {} och {} har samma objektnummer {}
 Magnetic sensor	Magnetisk givare
 Magnetic trip current	Magnetisk utlösningsström
@@ -1378,7 +1382,6 @@ No connection between {} and {}	Ingen förbindelse mellan {} och {}
 No devices to add to the single-line diagram	Inga apparater att lägga till i enlinjeschemat
 No document embedded - choose a file in the page properties	Inget dokument inbäddat - välj en fil i sidegenskaperna
 No enclosure has a hole or a cutout	Ingen kapsling har ett hål eller ett urtag
-No enclosure in the panel layout yet.	Det finns ännu ingen kapsling i skåplayouten.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Ingen ledig plats för en kabelförskruvning på de sidor kabeln kan gå ut genom: gör plats eller lägg till en kabelinföringsfläns
 No furniture and no task area {}	Ingen möbel och inget synuppgiftsområde {}
 No identifying letter for the device tag.	Ingen kodbokstav för apparatbeteckningen.
@@ -1441,6 +1444,7 @@ Not actuated	Opåverkad
 Not an Excel workbook (.xlsx)	Inte en Excel-arbetsbok (.xlsx)
 Not connected	Inte ansluten
 Not found	Hittades inte
+Not grouped	Inte grupperat
 Not in the single-line diagram	Inte i enlinjeschemat
 Not of the form the reader takes: {}	Inte i den form som läsaren tar emot: {}
 Not reached	Ej uppnådd
@@ -1651,6 +1655,7 @@ Part differs	Artikeln skiljer sig
 Part note	Artikelanmärkning
 Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part {} contains itself: {}	Artikeln {} innehåller sig själv: {}
+Part {} has no position number in the bill of materials	Artikel {} har inget positionsnummer i stycklistan
 Part {} is {} in the PLM system (used by {})	Artikel {} är {} i PLM-systemet (används av {})
 Partial	Delvis
 Partition {}	Skiljevägg {}
@@ -1662,6 +1667,8 @@ Passing NO contact, on actuation	Impulskontakt slutande, vid manövrering
 Passing NO contact, on release	Impulskontakt slutande, vid återgång
 Passive components	Passiva komponenter
 Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Lösenord som läsprogrammet frågar efter innan PDF-filen öppnas, med bokstäver, siffror och tecken från det engelska tangentbordet; filen krypteras med AES-256 (inte med pdfa)
+Per manufacturer	Per tillverkare
+Per product group	Per produktgrupp
 Performance level (PL)	Prestandanivå (PL)
 Permitted (s)	Tillåten (s)
 Phase (L)	Fasledare (L)
@@ -1716,8 +1723,9 @@ Pollution degree	Föroreningsgrad
 Port size	Anslutningsstorlek
 Port {} has more than {} cables	Port {} har fler än {} kablar
 Port {} is connected more than once	Port {} är ansluten mer än en gång
-Pos	Pos
 Position (mm)	Position (mm)
+Position number {} of the bill of materials is given to several parts: {}	Positionsnummer {} i stycklistan är tilldelat flera artiklar: {}
+Position numbers of the bill of materials	Positionsnummer i stycklistan
 Position of the main function	Huvudfunktionens position
 Position switch NC	Gränslägesbrytare brytande
 Position switch NC LS (JIS)	Lägesbrytare, brytande LS (JIS)
@@ -1994,6 +2002,8 @@ Row without a key not taken: {}	Rad utan nyckel togs inte med: {}
 Row {} not found	Raden {} hittades inte
 Row {}: no job	Rad {}: ingen order
 Row {}: unknown status {}	Rad {}: okänd status {}
+Row {}: {}	Rad {}: {}
+Rows {} and {} have the same identifier {}	Raderna {} och {} har samma beteckning {}
 Rule check {}	Regelkontroll {}
 Rule checks	Regelkontroller
 Rule set verification	Kontroll mot regelverk
@@ -2087,6 +2097,7 @@ Setting range	Inställningsområde
 Setting range of the motor protection switch	Motorskyddsbrytarens inställningsområde
 Setting {} takes a single value, not a list or an object: its value is left out	Inställningen {} tar ett enda värde, inte en lista eller ett objekt: dess värde utelämnas
 Setting {} takes a whole number from {} to {}: {} is read as {}	Inställningen {} tar ett heltal från {} till {}: {} läses som {}
+Several pages would have the same full name: {}. Rename or renumber them first	Flera sidor skulle få samma fullständiga namn: {}. Byt namn på dem eller numrera om dem först
 Sheath colour	Mantelfärg
 Sheath material	Mantelmaterial
 Shed roof	Pulpettak
@@ -2296,6 +2307,7 @@ Tank	Tank
 Tanks	Tankar
 Tap	Gängtapp
 Tapped hole	Gängat hål
+Target tracking treats sensors and actuators alike	Målsökningen behandlar givare och ställdon lika
 Task area {}	Synuppgiftsområde {}
 Task areas	Synuppgiftsområden
 Task areas that do not reach their values: {}	Synuppgiftsområden som inte når sina värden: {}
@@ -2478,6 +2490,7 @@ The plot boundary encloses no area	Tomtgränsen omsluter ingen yta
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Tomtgränsen är ingen polygon: den korsar sig själv eller har färre än tre hörn
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ritningsramen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstilstabellen kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
+The position numbers would go beyond {}: choose a smaller start or step	Positionsnumren skulle överskrida {}: välj en mindre start eller ett mindre steg
 The program name is longer than {} characters	Programnamnet är längre än {} tecken
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Programnamnet {} är inget nummer som det första programmets: ange siffror som slut (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Programnamnet {} är upptaget, reserverat eller för långt: programmet heter {}
@@ -2494,6 +2507,7 @@ The project has no report blocks	Projektet har inga rapportblock
 The project has several enclosures: name one	Projektet har flera kapslingar: ange en
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrivet av en nyare version av OpenECraft; den här versionen ({}) öppnar filformat upp till {}. Uppdatera OpenECraft för att öppna det.
 The project is in the older file format {}: upgrade it first	Projektet har det äldre filformatet {}: uppgradera det först
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	Projektet har positionsnummer för stycklistan, men en artikel saknar nummer eller flera artiklar har samma, så en lista som anger artiklar med deras position är tvetydig. Åtgärd: numrera artiklarna utan nummer i panelen Stycklista, eller ändra ett av numren där.
 The project name must not contain these characters: {}	Projektnamnet får inte innehålla dessa tecken: {}
 The project name must not end in a dot or a space	Projektnamnet får inte sluta med en punkt eller ett blanksteg
 The project name must not start with a dot	Projektnamnet får inte börja med en punkt
@@ -2538,10 +2552,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Mallen har inget avsnitt
 The template is longer than {} characters	Mallen är längre än {} tecken
 The template of {} has no section [{}]	Mallen för {} har inget avsnitt [{}]
+The text to find must not be empty	Söktexten får inte vara tom
 The time of day is 0 to 24 hours	Klockslaget är 0 till 24 timmar
 The time zone is -12 to 14 hours from UTC	Tidszonen är -12 till 14 timmar från UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Namnrutan {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The turn or the corner radius is not a number	Vridningen eller hörnradien är inget tal
+The update scheme needs a name	Uppdateringsschemat behöver ett namn
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Uppdateringsschemat {} kommer från standarden {}: för att ändra projektets eget tar du bort det från standarden eller tar standarden ur listan
 The view {} has no input named {}	Vyn {} har ingen inmatning med namnet {}
 The wall zone and the distance of the points cannot be negative	Väggzonen och avståndet mellan punkterna kan inte vara negativa
 The weather file has {} of the 8760 hours of a year	Väderfilen har {} av årets 8760 timmar
@@ -2692,6 +2709,7 @@ Unknown kind of furniture: {}	Okänd typ av möbel: {}
 Unknown letter-code class: {}	Okänd bokstavskodsklass: {}
 Unknown mounting point: {}	Okänd monteringspunkt: {}
 Unknown object: {}	Okänt objekt: {}
+Unknown order of the bookmarks: {}	Okänd ordning för bokmärkena: {}
 Unknown placeholder {} in the file name	Okänd platshållare {} i filnamnet
 Unknown revision	Okänd revision
 Unknown settings level: {}	Okänd inställningsnivå: {}
@@ -2700,6 +2718,7 @@ Unknown tool {}	Okänt verktyg {}
 Unknown type {}	Okänd typ {}
 Unknown use of a room: {}	Okänd användning av ett rum: {}
 Unknown variable {}	Okänd variabel {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Okänd zoom {}: keep, page eller 10 till 1600 procent
 Unused connection points	Oanvända anslutningspunkter
 Upper limit of the setting range	Inställningsområdets övre gräns
 Upstream	Före
@@ -2765,6 +2784,7 @@ Wearing part	Slitdel
 Weld stud	Svetsbult
 Weld studs	Svetsbultar
 Wetted material	Medieberört material
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Vad en länk till en plats på en sida visar: keep (visarens zoom, standard), page (hela sidan) eller en procentsats av ritningens storlek, t.ex. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Vad smutsen lämnar av dagsljuset på glaset är över 0 och högst 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Det som planritningsbladen ritar bredvid sina rum, t.ex. teckenförklaringar och anmärkningar
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Var {} ledningar som slutar på en hänvisning fortsätter: ingen hänvisning på det andra bladet pekar tillbaka

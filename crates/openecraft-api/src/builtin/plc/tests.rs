@@ -703,3 +703,16 @@ fn the_active_point_of_a_safety_pair_is_set_and_listed() {
     assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31)["active"], false);
     assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 30)["fail_safe"], false);
 }
+
+/// F10.9 (E-10-092): a new station gets the address scheme of the project's setting, unless one is given.
+#[test]
+fn a_new_station_takes_the_address_scheme_of_the_setting() {
+    let mut s = demo_session();
+    run(&mut s, "set_setting", json!({ "key": "plc_scheme", "value": "iec" })).unwrap();
+    run(&mut s, "set_station", json!({ "name": "New1" })).unwrap();
+    run(&mut s, "set_station", json!({ "name": "New2", "scheme": "rockwell" })).unwrap();
+    let hw = run(&mut s, "get_plc_hardware", json!({})).unwrap();
+    let scheme = |n: &str| hw["stations"].as_array().unwrap().iter().find(|st| st["name"] == n).unwrap()["scheme"].clone();
+    assert_eq!((scheme("New1"), scheme("New2")), (json!("iec"), json!("rockwell")));
+    assert!(run(&mut s, "set_setting", json!({ "key": "plc_scheme", "value": "other" })).is_err());
+}

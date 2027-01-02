@@ -1,9 +1,10 @@
 //! Device commands: list, rename, delete, assign parts, accessories of their parts.
 
 use crate::builtin::common::{int_in, num_in, page_index};
-use crate::params::{optional, param, Args, Kind};
+use crate::params::{optional, optional_values, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
+use openecraft_analysis::bill::numbers;
 use openecraft_core::allocation::{upgrade, DeviceTags, Reuse, TagFormat};
 use openecraft_core::geom::p;
 use openecraft_core::index::Index;
@@ -38,6 +39,51 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Lists the devices with cross references and assigned parts"),
         params: &[],
         run: |c, a| list_devices(c.project(), a),
+    },
+    CtxSpec {
+        name: "list_bill_of_materials",
+        help: tr_const!("Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it"),
+        params: &[
+            optional_values("group_by", tr_const!("none (default), manufacturer, product_group, structure or location of the devices"), &openecraft_analysis::bill::GroupBy::KEYS),
+            optional("part", Kind::Str, tr_const!("Only the parts with this text in number, type, description or manufacturer")),
+        ],
+        run: |c, a| Ok(list_bill_of_materials(c.project(), a)),
+    },
+    CtxSpec {
+        name: "list_parts_without_device",
+        help: tr_const!("Lists the parts of the project that no device, cable, harness or planned device and nothing in the panel layout uses; place_part places one on a page as a new device"),
+        params: &[optional("part", Kind::Str, tr_const!("Only the parts with this text in number, type, description or manufacturer"))],
+        run: |c, a| Ok(list_parts_without_device(c.project(), a)),
+    },
+    CtxSpec {
+        name: "number_bill_of_materials",
+        help: tr_const!("Gives the parts of the bill of materials position numbers that stay when parts are added or removed; the report shows them as position. Without only_missing every part is numbered anew"),
+        params: &[
+            optional("start", Kind::Int, tr_const!("First number (default 1)")),
+            optional("step", Kind::Int, tr_const!("Distance of two numbers (default 1)")),
+            optional_values("sort_by", tr_const!("What the parts are sorted by before: part_number (default), type_number, manufacturer or description"), &numbers::SortBy::KEYS),
+            optional_values("restart", tr_const!("Where the numbers begin again: never (default), manufacturer or product_group; with only_missing as they were given"), &numbers::RESTART_KEYS),
+            optional("only_missing", Kind::Bool, tr_const!("Keep the numbers given and number only the parts without one")),
+        ],
+        run: number_bill_of_materials,
+    },
+    CtxSpec {
+        name: "set_bill_position",
+        help: tr_const!("Sets or removes the position number of a part in the bill of materials and names the parts that have the same. As soon as one part has a number, the report shows no position for the parts without one"),
+        params: &[param("part", Kind::Str, tr_const!("Part number")), optional("number", Kind::Int, tr_const!("The position number; left out it is removed"))],
+        run: set_bill_position,
+    },
+    CtxSpec {
+        name: "remove_bill_positions",
+        help: tr_const!("Removes all position numbers of the bill of materials; the report counts its lines again"),
+        params: &[],
+        run: |c, _| {
+            let removed = c.project().bill_numbers.numbers.len();
+            c.edit(|prj| {
+                prj.bill_numbers = Default::default();
+                Ok(json!({ "removed": removed }))
+            })
+        },
     },
     CtxSpec {
         name: "list_placements",
@@ -471,6 +517,81 @@ fn add_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let unused:Vec<String>=openecraft_core::strips::unused_terminal_parts(prj,tag).into_iter().map(|(_,part)|part).collect();
     if !unused.is_empty() {answer["unused_parts"]=json!(unused);}
     Ok(answer)
+    })
+}
+
+fn list_bill_of_materials(prj: &Project, a: &Args) -> Value {
+    use openecraft_analysis::bill;
+    let by = a.str("group_by").and_then(bill::GroupBy::from_key).unwrap_or_default();
+    let text = a.str("part").unwrap_or_default();
+    let used = |u: &bill::Use| json!({ "tag": u.tag, "id": Some(u.id).filter(|id| *id > 0), "index": Some(u.index).filter(|i| *i > 0), "quantity": u.quantity, "count": u.count });
+    let line = |l: &bill::Line| {
+        json!({
+            "part": l.part, "position": l.position, "same_position": l.same_position, "quantity": l.quantity, "unknown_length": l.unknown_length, "unit": l.unit, "type_number": l.type_number, "manufacturer": l.manufacturer,
+            "product_group": l.product_group, "description": l.description, "part_data": l.known, "also_written": l.alike, "others": l.others,
+            "devices": l.uses.iter().map(used).collect::<Vec<_>>(),
+            "components": l.components.iter().map(|(part, n)| json!({ "part": part, "quantity": n })).collect::<Vec<_>>(),
+        })
+    };
+    bill::groups(prj, &openecraft_core::analysis::Analysis::build(prj), by)
+        .iter()
+        .map(|g| (g, g.lines.iter().filter(|l| l.matches(text)).map(line).collect::<Vec<_>>()))
+        .filter(|(_, lines)| !lines.is_empty())
+        .map(|(g, lines)| json!({ "group": g.title, "parts": lines }))
+        .collect()
+}
+
+fn list_parts_without_device(prj: &Project, a: &Args) -> Value {
+    use openecraft_analysis::bill;
+    let text = a.str("part").unwrap_or_default();
+    let lines = bill::groups(prj, &openecraft_core::analysis::Analysis::build(prj), bill::GroupBy::None);
+    bill::without_device(prj, &lines)
+        .iter()
+        .filter(|l| l.matches(text))
+        .map(|l| json!({ "part": l.part, "type_number": l.type_number, "manufacturer": l.manufacturer, "product_group": l.product_group, "description": l.description }))
+        .collect()
+}
+
+fn number_bill_of_materials(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_analysis::bill::{groups, GroupBy};
+    let prj = ctx.project();
+    let restart = a.str("restart").and_then(|key| numbers::RESTARTS.into_iter().find(|r| numbers::restart_key(*r) == key));
+    let only_missing = a.flag("only_missing");
+    if only_missing && !prj.bill_numbers.is_empty() && restart.is_some_and(|r| r != prj.bill_numbers.restart) {
+        return Err(tr("The numbers given begin again elsewhere: leave restart out, or number all parts anew").into());
+    }
+    let how = numbers::Numbering {
+        start: int_in(a, "start", 1, numbers::MAX_NUMBER.into())?.unwrap_or(1) as u32,
+        step: int_in(a, "step", 1, numbers::MAX_STEP.into())?.unwrap_or(1) as u32,
+        sort: a.str("sort_by").and_then(numbers::SortBy::from_key).unwrap_or_default(),
+        restart: restart.unwrap_or_default(),
+        only_missing,
+    };
+    let lines = groups(prj, &openecraft_core::analysis::Analysis::build(prj), GroupBy::None).into_iter().flat_map(|g| g.lines).collect();
+    let next = numbers::number(prj, lines, how)?;
+    let before = &prj.bill_numbers.numbers;
+    let changed = next.numbers.iter().filter(|(part, n)| before.get(*part) != Some(n)).count();
+    ctx.edit(|prj| {
+        prj.bill_numbers = next;
+        Ok(json!({ "changed": changed, "numbers": prj.bill_numbers.numbers }))
+    })
+}
+
+fn set_bill_position(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let part = a.req("part").trim();
+    let number = int_in(a, "number", 1, numbers::MAX_NUMBER.into())?.map(|n| n as u32);
+    let prj = ctx.project();
+    let known = prj.bill_numbers.numbers.contains_key(part) || prj.parts.iter().any(|p| p.number == part);
+    // Wiring material and parts without data are known by the bill only.
+    if number.is_some() && !known && !openecraft_analysis::bill::parts(prj, &openecraft_core::analysis::Analysis::build(prj)).iter().any(|p| p == part) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No part {}", part)));
+    }
+    ctx.edit(|prj| {
+        match number {
+            Some(n) => _ = prj.bill_numbers.numbers.insert(part.into(), n),
+            None => _ = prj.bill_numbers.numbers.remove(part),
+        }
+        Ok(json!({ "part": part, "number": number, "same_position": numbers::same_number(prj, part) }))
     })
 }
 

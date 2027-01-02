@@ -210,6 +210,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Kuşaklama iletkeni 
 Bonding conductor {} – {} has no cross-section	Kuşaklama iletkeni {} – {} için kesit yok
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Kuşaklama iletkeni {} – {}: {} mm², en az {} mm² gerekli
 Bonding {}	Eşpotansiyel bağlantı {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Sayfa ağacına göre (structure, varsayılan) veya sayfa türü başına bir grupta (page_type) yer imleri
 Both ends	Her iki uç
 Bounce time	Sıçrama süresi
 Brake (electromagnetic)	Fren (elektromanyetik)
@@ -737,6 +738,7 @@ Fail-safe	Arıza emniyetli
 Fan 1-phase	Fan 1 fazlı
 Fan 3-phase	Fan 3 fazlı
 Fan 3-phase, 6 terminals	Fan 3 fazlı, 6 bağlantı ucu
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Hızlı web görünümü: görüntüleyici, web sunucusundaki bir PDF'in sayfalarını önce tüm dosyayı yüklemeden gösterir
 Feeder 1	Fider 1
 Feeder 2	Fider 2
 Ferrule from	Başlangıçta yüksük
@@ -1185,6 +1187,7 @@ Macro {} has version {} and version {} (page {})	{} makrosunun {} sürümü ve {
 Macro {}: the macro changed since this box was placed. Update the box first	{} makrosu: bu kutu yerleştirildikten sonra makro değişti. Önce kutuyu güncelleyin
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Önce kutuyu güncelleyin
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Kutuyu güncellemek onun yerine {} standardındakini çizer
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: güncelleme şeması kutularının yalnızca bazılarını alıyor ve proje her addan tek makro tutar. Tüm kutularını güncelleyin
 Macros {} and {} have the same item number {}	{} ve {} makroları aynı {} öğe numarasına sahip
 Magnetic sensor	Manyetik sensör
 Magnetic trip current	Manyetik açma akımı
@@ -1380,7 +1383,6 @@ No connection between {} and {}	{} ile {} arasında bağlantı yok
 No devices to add to the single-line diagram	Tek hat şemasına eklenecek cihaz yok
 No document embedded - choose a file in the page properties	Gömülü belge yok - sayfa özelliklerinde bir dosya seçin
 No enclosure has a hole or a cutout	Hiçbir panoda delik veya kesim yok
-No enclosure in the panel layout yet.	Pano yerleşiminde henüz pano yok.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Kablonun çıkabileceği yüzeylerde rakor için boş yer yok: yer açın veya bir kablo giriş flanşı ekleyin
 No furniture and no task area {}	Mobilya ve görev alanı {} yok
 No identifying letter for the device tag.	Cihaz etiketi için tanıtıcı harf yok.
@@ -1443,6 +1445,7 @@ Not actuated	Tahrik edilmemiş
 Not an Excel workbook (.xlsx)	Excel çalışma kitabı (.xlsx) değil
 Not connected	Bağlı değil
 Not found	Bulunamadı
+Not grouped	Gruplandırılmamış
 Not in the single-line diagram	Tek hat şemasında yok
 Not of the form the reader takes: {}	Okuyucunun kabul ettiği biçimde değil: {}
 Not reached	Ulaşılmadı
@@ -1655,6 +1658,7 @@ Part description	Parça açıklaması
 Part differs	Parça farklı
 Part note	Parça notu
 Part numbers that differ only in case	Yalnızca büyük/küçük harfte farklı parça numaraları
+Part {} has no position number in the bill of materials	{} parçasının malzeme listesinde pozisyon numarası yok
 Part {} is {} in the PLM system (used by {})	{0} parçası PLM sisteminde {1} durumunda ({2} tarafından kullanılıyor)
 Partial	Kısmi
 Partition {}	Bölme {}
@@ -1666,6 +1670,8 @@ Passing NO contact, on actuation	Darbeli NA kontak, çalıştırmada
 Passing NO contact, on release	Darbeli NA kontak, bırakmada
 Passive components	Pasif bileşenler
 Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Okuyucunun PDF'yi açmadan önce sorduğu parola, İngilizce klavyenin harf, rakam ve işaretleriyle; dosya AES-256 ile şifrelenir (pdfa ile olmaz)
+Per manufacturer	Üretici başına
+Per product group	Ürün grubu başına
 Performance level (PL)	Performans seviyesi (PL)
 Permitted (s)	İzin verilen (s)
 Phase (L)	Faz (L)
@@ -1720,8 +1726,9 @@ Pollution degree	Kirlilik derecesi
 Port size	Bağlantı boyutu
 Port {} has more than {} cables	Port {} üzerinde {} kablodan fazlası var
 Port {} is connected more than once	Port {} birden fazla kez bağlı
-Pos	Poz
 Position (mm)	Konum (mm)
+Position number {} of the bill of materials is given to several parts: {}	Malzeme listesinin {} pozisyon numarası birden çok parçaya verilmiş: {}
+Position numbers of the bill of materials	Malzeme listesinin pozisyon numaraları
 Position of the main function	Ana fonksiyonun konumu
 Position switch NC	Konum şalteri NK
 Position switch NC LS (JIS)	Konum şalteri NK LS (JIS)
@@ -1998,6 +2005,8 @@ Row without a key not taken: {}	Anahtarsız satır alınmadı: {}
 Row {} not found	{} satırı bulunamadı
 Row {}: no job	Satır {}: iş emri yok
 Row {}: unknown status {}	Satır {}: bilinmeyen durum {}
+Row {}: {}	Satır {}: {}
+Rows {} and {} have the same identifier {}	{} ve {} satırları aynı tanımlayıcıya sahip: {}
 Rule check {}	Kural denetimi {}
 Rule checks	Kural denetimleri
 Rule set verification	Kural seti doğrulaması
@@ -2091,6 +2100,7 @@ Setting range	Ayar aralığı
 Setting range of the motor protection switch	Motor koruma şalterinin ayar aralığı
 Setting {} takes a single value, not a list or an object: its value is left out	{} ayarı tek bir değer alır, liste veya nesne almaz: değeri atlanır
 Setting {} takes a whole number from {} to {}: {} is read as {}	{} ayarı {} ile {} arasında bir tam sayı alır: {}, {} olarak okunur
+Several pages would have the same full name: {}. Rename or renumber them first	Birkaç sayfanın tam adı aynı olurdu: {}. Önce onları yeniden adlandırın veya numaralandırın
 Several routes laid before it are in its way, the first is {} at {} mm in {}.	Önce döşenen birden çok hat yolunu kapatıyor, ilki {}, {} mm konumunda, {} içinde.
 Sheath colour	Kılıf rengi
 Sheath material	Kılıf malzemesi
@@ -2485,6 +2495,7 @@ The plot boundary encloses no area	Arsa sınırı bir alan çevrelemiyor
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Arsa sınırı bir çokgen değil: kendisiyle kesişiyor veya üçten az köşesi var
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim çerçevesi {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim stili tablosu {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
+The position numbers would go beyond {}: choose a smaller start or step	Pozisyon numaraları {} değerini aşardı: daha küçük bir başlangıç veya adım seçin
 The program name is longer than {} characters	Program adı {} karakterden uzun
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	{} program adı, ilk programın adı gibi bir numara değil: sonuna rakam ayarlayın (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	{} program adı kullanılıyor, ayrılmış veya çok uzun: programın adı {}
@@ -2501,6 +2512,7 @@ The project has no report blocks	Projede rapor bloğu yok
 The project has several enclosures: name one	Projede birden fazla pano var: birini belirtin
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Proje {} dosya biçiminde, OpenECraft'ın daha yeni bir sürümüyle yazılmış; bu sürüm ({}) {} dosya biçimine kadar olan dosya biçimlerini açar. Açmak için OpenECraft'ı güncelleyin.
 The project is in the older file format {}: upgrade it first	Proje eski dosya biçimi {} içinde: önce yükseltin
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	Proje malzeme listesi için pozisyon numaraları tutuyor, ancak bir parçanın numarası yok ya da birden çok parçanın numarası aynı; bu yüzden parçaları pozisyonlarıyla anan bir liste belirsiz olur. Çözüm: Malzeme listesi bölmesinde numarasız parçaları numaralandırın veya oradaki numaralardan birini değiştirin.
 The project name must not contain these characters: {}	Proje adı şu karakterleri içeremez: {}
 The project name must not end in a dot or a space	Proje adı nokta veya boşlukla bitemez
 The project name must not start with a dot	Proje adı nokta ile başlayamaz
@@ -2545,10 +2557,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Şablonda hiç bölüm yok
 The template is longer than {} characters	Şablon {} karakterden uzun
 The template of {} has no section [{}]	{} şablonunda [{}] bölümü yok
+The text to find must not be empty	Aranacak metin boş olmamalıdır
 The time of day is 0 to 24 hours	Günün saati 0 ila 24 saattir
 The time zone is -12 to 14 hours from UTC	Saat dilimi UTC'den -12 ila 14 saat farklıdır
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Antet {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The turn or the corner radius is not a number	Dönüş veya köşe yarıçapı bir sayı değil
+The update scheme needs a name	Güncelleme şemasının bir adı olmalıdır
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	{} güncelleme şeması {} standardından geliyor: projenin kendi şemasını değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The view {} has no input named {}	{} görünümünde {} adlı bir giriş yok
 The wall zone and the distance of the points cannot be negative	Duvar bölgesi ve noktaların aralığı negatif olamaz
 The way is narrowest at {} mm in {}.	Yol en dar {} mm konumunda, {} içinde.
@@ -2701,6 +2716,7 @@ Unknown kind of furniture: {}	Bilinmeyen mobilya türü: {}
 Unknown letter-code class: {}	Bilinmeyen harf kodu sınıfı: {}
 Unknown mounting point: {}	Bilinmeyen montaj noktası: {}
 Unknown object: {}	Bilinmeyen nesne: {}
+Unknown order of the bookmarks: {}	Bilinmeyen yer imi düzeni: {}
 Unknown placeholder {} in the file name	Dosya adında bilinmeyen yer tutucu {}
 Unknown revision	Bilinmeyen revizyon
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
@@ -2709,6 +2725,7 @@ Unknown tool {}	Bilinmeyen takım {}
 Unknown type {}	Bilinmeyen tip {}
 Unknown use of a room: {}	Bir odanın bilinmeyen kullanımı: {}
 Unknown variable {}	Bilinmeyen değişken {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Bilinmeyen yakınlaştırma {}: keep, page veya yüzde 10 ile 1600 arası
 Unused connection points	Kullanılmayan bağlantı noktaları
 Upper limit of the setting range	Ayar aralığının üst sınırı
 Upstream	Üst kademe
@@ -2774,6 +2791,7 @@ Wearing part	Aşınan parça
 Weld stud	Kaynak saplaması
 Weld studs	Kaynak saplamaları
 Wetted material	Akışkanla temas eden malzeme
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Sayfadaki bir yere giden bağlantının gösterdiği: keep (görüntüleyicinin yakınlaştırması, varsayılan), page (tüm sayfa) veya çizim boyutunun yüzdesi, ör. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Camdaki kirin gün ışığından bıraktığı pay 0'ın üzerinde ve en çok 1'dir
 What the floor plan sheets draw beside their rooms, such as legends and notes	Kat planı sayfalarının odalarının yanına çizdikleri, örneğin lejantlar ve notlar
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Bir referansta biten {} telin nerede devam ettiği: diğer sayfanın hiçbir referansı geri göstermiyor
