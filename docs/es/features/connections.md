@@ -83,6 +83,11 @@ conexión que pide una. Las conexiones que sirven se quedan; *Reasignar todos lo
 toma de nuevo en el orden del dibujo. Lo que no encaja en ninguno queda donde está y se indica. Los
 conductores de reserva quedan libres.
 
+*Longitud conocida* en el menú contextual de un cable del navegador de cables (`set_cable --cable -W1 --length 12 --fixed_length true`)
+conserva la longitud introducida, p. ej. la de un cable prefabricado: *Adoptar longitudes de corte* del *Cableado de campo*
+(`field_plan --apply true`) y *Escribir longitudes de cable* de la instalación del edificio no la tocan. La comprobación *Cableado de campo* señala una
+longitud conocida menor que el recorrido planificado con sus bajadas y reservas, y un cable marcado así sin longitud.
+
 ## Definiciones de conexión y de cable
 
 Los textos de los conductores de cable se mantienen automáticamente separados de la

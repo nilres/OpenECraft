@@ -82,6 +82,11 @@ conducteur sans section ne répond pas à une liaison qui en demande une. Les li
 restent ; *Réaffecter tous les conducteurs* les reprend dans l'ordre du dessin. Ce à quoi rien ne
 convient reste où il est et est nommé. Les conducteurs de réserve restent libres.
 
+*Longueur connue* dans le menu contextuel d'un câble du navigateur de câbles (`set_cable --cable -W1 --length 12 --fixed_length true`)
+garde la longueur saisie, p. ex. celle d'un câble préconfectionné : *Reprendre les longueurs de coupe* du *Câblage de terrain*
+(`field_plan --apply true`) et *Écrire les longueurs de câble* de l'installation du bâtiment n'y touchent pas. Le contrôle *Câblage de terrain* signale une
+longueur connue inférieure au cheminement planifié avec ses descentes et ses réserves, et un câble ainsi marqué sans longueur.
+
 ## Définitions de liaison et de câble
 
 Les textes des conducteurs de câble se tiennent automatiquement à l'écart de la ligne de

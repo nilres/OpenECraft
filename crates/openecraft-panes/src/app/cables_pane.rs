@@ -240,6 +240,11 @@ impl CablesPane {
                                     ui.close();
                                 }
                             }
+                            let mut known = c.length_known(prj);
+                            if ui.add_enabled(can.cores, egui::Checkbox::new(&mut known, tr("Length known"))).on_hover_text(tr("The length entered stays: planning the routes does not write over it")).clicked() {
+                                out.command = Some(("set_cable", json!({ "cable": c.tag, "fixed_length": known })));
+                                ui.close();
+                            }
                             if ui.add_enabled(line.is_none(), egui::Button::new(tr("Draw cable definition"))).on_disabled_hover_text(line.unwrap_or_default()).clicked() {
                                 out.draw = Some(c.tag.clone());
                             }

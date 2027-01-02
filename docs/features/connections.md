@@ -77,6 +77,11 @@ states it too. A core without a cross-section is no answer to a connection that 
 Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
 core fits stays where it is and is named. Spare cores are left free.
 
+*Length known* in the context menu of a cable in the cable navigator (`set_cable --cable -W1 --length 12 --fixed_length true`) keeps
+the length you entered, e.g. that of a ready-made cable: *Take over cut lengths* of the *Field wiring* (`field_plan --apply true`)
+and *Write cable lengths* of the building installation leave it alone. The check *Field wiring* reports a known length that is
+shorter than the planned route with its drops and reserves, and a cable marked this way without a length.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.

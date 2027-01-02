@@ -4222,3 +4222,5 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 チューブ / 配管リスト
 🔎 Data portal	🔎 データポータル
 🗄 Parts database	🗄 部品データベース
+Length known	長さは既知
+The length entered stays: planning the routes does not write over it	入力した長さは保持されます: 経路の計画では上書きされません

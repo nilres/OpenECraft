@@ -1970,3 +1970,4 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {}: part {} is discontinued	{}: výroba artiklu {} je ukončena
 {}: part {} is discontinued, successor {}	{}: výroba artiklu {} je ukončena, nástupce {}
 {}: the program to run is missing	{}: chybí program ke spuštění
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Délka je známá, např. u hotového kabelu: plánování tras ji nepřepíše

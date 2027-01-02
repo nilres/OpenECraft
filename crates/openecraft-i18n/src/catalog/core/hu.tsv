@@ -3375,3 +3375,6 @@ yellow	sárga
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
 Ø{} has two exceptions	A(z) Ø{} átmérőnek két kivétele van
+Cable {}: its length is marked as known, but none is entered	{} kábel: a hossza ismertként van megjelölve, de nincs megadva
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	{} kábel: az ismert {} m hossz rövidebb, mint a tervezett útvonal {} m hossza
+routed, known length of {} m stays	lefektetve, az ismert {} m hossz megmarad

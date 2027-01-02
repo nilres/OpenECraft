@@ -4351,3 +4351,5 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Список труб / трубок
 🔎 Data portal	🔎 Портал данных
 🗄 Parts database	🗄 База данных изделий
+Length known	Длина известна
+The length entered stays: planning the routes does not write over it	Введённая длина сохраняется: планирование трасс её не перезаписывает

@@ -1970,3 +1970,4 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {}: part {} is discontinued	{}: a peça {} foi descontinuada
 {}: part {} is discontinued, successor {}	{}: a peça {} foi descontinuada, sucessora {}
 {}: the program to run is missing	{}: o programa a executar está ausente
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	O comprimento é conhecido, p. ex. de um cabo pré-montado: o planejamento dos percursos não o sobrescreve

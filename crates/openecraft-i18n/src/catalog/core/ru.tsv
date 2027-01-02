@@ -3376,3 +3376,6 @@ yellow	жёлтый
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
 Ø{} has two exceptions	Для Ø{} задано два исключения
+Cable {}: its length is marked as known, but none is entered	Кабель {}: длина отмечена как известная, но не указана
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Кабель {}: известная длина {} м меньше {} м его запланированной трассы
+routed, known length of {} m stays	проложен, известная длина {} м сохраняется

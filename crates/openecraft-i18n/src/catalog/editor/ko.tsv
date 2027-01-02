@@ -4217,3 +4217,5 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 튜브 / 배관 목록
 🔎 Data portal	🔎 데이터 포털
 🗄 Parts database	🗄 부품 데이터베이스
+Length known	길이 알려짐
+The length entered stays: planning the routes does not write over it	입력한 길이는 유지됩니다: 경로 계획이 덮어쓰지 않습니다

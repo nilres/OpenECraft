@@ -1970,3 +1970,4 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {}: part {} is discontinued	{}: artikel {} is niet meer leverbaar
 {}: part {} is discontinued, successor {}	{}: artikel {} is niet meer leverbaar, opvolger {}
 {}: the program to run is missing	{}: het uit te voeren programma ontbreekt
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	De lengte is bekend, bijv. van een kant-en-klare kabel: het plannen van de routes overschrijft die niet

@@ -1970,3 +1970,4 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {}: part {} is discontinued	{}: artikel {} er udgået
 {}: part {} is discontinued, successor {}	{}: artikel {} er udgået, efterfølger {}
 {}: the program to run is missing	{}: programmet, der skal køres, mangler
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Længden er kendt, f.eks. for et færdigt kabel: planlægningen af vejene overskriver den ikke

@@ -6554,3 +6554,5 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rohr- / Schlauchmaterialliste	📊 Liste des tubes / tuyauteries	📊 Lista de tubos / tuberías
 🔎 Data portal	🔎 Data Portal	🔎 Portail de données	🔎 Portal de datos
 🗄 Parts database	🗄 Artikeldatenbank	🗄 Base d'articles	🗄 Base de datos de artículos
+Length known	Länge bekannt	Longueur connue	Longitud conocida
+The length entered stays: planning the routes does not write over it	Die eingetragene Länge bleibt: die Planung der Wege überschreibt sie nicht	La longueur saisie reste : la planification des cheminements ne l'écrase pas	La longitud introducida se conserva: la planificación de los recorridos no la sobrescribe

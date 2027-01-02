@@ -1969,3 +1969,4 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued	{}: a(z) {} alkatrész megszűnt
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	A hossz ismert, pl. egy készre szerelt kábelé: az útvonalak tervezése nem írja felül

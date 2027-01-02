@@ -3380,3 +3380,6 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 Ø{} has two exceptions	Ø{} má dvě výjimky
+Cable {}: its length is marked as known, but none is entered	Kabel {}: délka je označena jako známá, ale žádná není zadána
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: známá délka {} m je kratší než {} m jeho plánované trasy
+routed, known length of {} m stays	položen, známá délka {} m zůstává

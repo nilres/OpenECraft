@@ -3377,3 +3377,6 @@ yellow	galben
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
 Ø{} has two exceptions	Ø{} are două excepții
+Cable {}: its length is marked as known, but none is entered	Cablul {}: lungimea este marcată ca fiind cunoscută, dar nu este introdusă
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Cablul {}: lungimea cunoscută de {} m este mai mică decât cei {} m ai traseului planificat
+routed, known length of {} m stays	pozat, lungimea cunoscută de {} m rămâne

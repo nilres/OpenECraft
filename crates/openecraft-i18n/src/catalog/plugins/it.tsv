@@ -1970,3 +1970,4 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {}: part {} is discontinued	{}: l'articolo {} è fuori produzione
 {}: part {} is discontinued, successor {}	{}: l'articolo {} è fuori produzione, successore {}
 {}: the program to run is missing	{}: manca il programma da eseguire
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	La lunghezza è nota, ad es. di un cavo preassemblato: la pianificazione dei percorsi non la sovrascrive

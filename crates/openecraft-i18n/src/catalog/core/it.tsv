@@ -3388,3 +3388,6 @@ yellow	giallo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
 Ø{} has two exceptions	Ø{} ha due eccezioni
+Cable {}: its length is marked as known, but none is entered	Cavo {}: la lunghezza è contrassegnata come nota, ma non ne è inserita nessuna
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Cavo {}: la lunghezza nota di {} m è inferiore ai {} m del suo percorso pianificato
+routed, known length of {} m stays	posato, la lunghezza nota di {} m resta

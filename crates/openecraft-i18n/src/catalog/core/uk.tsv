@@ -3375,3 +3375,6 @@ yellow	жовтий
 {}{} is {} mm off its position (tolerance {} mm)	{}{} відхиляється від своєї позиції на {} мм (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ довжину прийнято: жоден провід роз’єму не має довжини
 Ø{} has two exceptions	Для Ø{} задано два винятки
+Cable {}: its length is marked as known, but none is entered	Кабель {}: довжину позначено як відому, але не вказано
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Кабель {}: відома довжина {} м менша за {} м його запланованої траси
+routed, known length of {} m stays	прокладено, відома довжина {} м зберігається

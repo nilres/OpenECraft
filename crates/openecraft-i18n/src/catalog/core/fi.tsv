@@ -5293,3 +5293,6 @@ yellow	keltainen
 Δt0.5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille
+Cable {}: its length is marked as known, but none is entered	Kaapeli {}: pituus on merkitty tunnetuksi, mutta sitä ei ole annettu
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kaapeli {}: tunnettu pituus {} m on lyhyempi kuin suunnitellun reitin {} m
+routed, known length of {} m stays	reititetty, tunnettu pituus {} m säilyy

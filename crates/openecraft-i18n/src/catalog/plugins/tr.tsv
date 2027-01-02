@@ -2060,3 +2060,4 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {}: part {} is discontinued	{}: {} parçasının üretimi durduruldu
 {}: part {} is discontinued, successor {}	{}: {} parçasının üretimi durduruldu, halefi {}
 {}: the program to run is missing	{}: çalıştırılacak program eksik
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Uzunluk biliniyor, örn. hazır bir kabloda: güzergâhların planlanması üzerine yazmaz

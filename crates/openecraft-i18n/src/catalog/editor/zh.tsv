@@ -4215,3 +4215,5 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 管材 / 管道列表
 🔎 Data portal	🔎 数据门户
 🗄 Parts database	🗄 部件数据库
+Length known	长度已知
+The length entered stays: planning the routes does not write over it	保留输入的长度：规划路径时不会覆盖

@@ -3396,3 +3396,6 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 Ø{} has two exceptions	Ø{} için iki istisna var
+Cable {}: its length is marked as known, but none is entered	Kablo {}: uzunluğu biliniyor olarak işaretli, ancak girilmemiş
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kablo {}: bilinen {} m uzunluk, planlanan güzergâhın {} m uzunluğundan kısa
+routed, known length of {} m stays	döşendi, bilinen {} m uzunluk korunur

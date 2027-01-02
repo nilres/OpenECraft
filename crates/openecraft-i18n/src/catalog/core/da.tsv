@@ -3383,3 +3383,6 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
 Ø{} has two exceptions	Ø{} har to undtagelser
+Cable {}: its length is marked as known, but none is entered	Kabel {}: længden er markeret som kendt, men ingen er angivet
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: den kendte længde på {} m er kortere end de {} m af den planlagte vej
+routed, known length of {} m stays	ført, kendt længde på {} m bevares

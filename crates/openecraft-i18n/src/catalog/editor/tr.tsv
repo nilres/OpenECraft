@@ -4492,3 +4492,5 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Tüp / boru listesi
 🔎 Data portal	🔎 Veri portalı
 🗄 Parts database	🗄 Parça veritabanı
+Length known	Uzunluk biliniyor
+The length entered stays: planning the routes does not write over it	Girilen uzunluk korunur: güzergâhların planlanması üzerine yazmaz

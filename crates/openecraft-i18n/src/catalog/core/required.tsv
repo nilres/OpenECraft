@@ -5336,3 +5336,6 @@ yellow	gelb	jaune	amarillo
 Δt0.5 (K)	Δt0,5 (K)	Δt0,5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
+Cable {}: its length is marked as known, but none is entered	Kabel {}: Die Länge ist als bekannt markiert, aber keine eingetragen	Câble {} : sa longueur est marquée comme connue, mais aucune n'est saisie	Cable {}: su longitud está marcada como conocida, pero no se ha introducido ninguna
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: Die bekannte Länge von {} m ist kürzer als die {} m seines geplanten Wegs	Câble {} : la longueur connue de {} m est inférieure aux {} m de son cheminement planifié	Cable {}: la longitud conocida de {} m es menor que los {} m de su recorrido planificado
+routed, known length of {} m stays	verlegt, bekannte Länge von {} m bleibt	routé, la longueur connue de {} m reste	tendido, se conserva la longitud conocida de {} m

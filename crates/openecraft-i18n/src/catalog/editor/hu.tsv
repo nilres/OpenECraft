@@ -4357,3 +4357,5 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Cső- / tömlőanyag-lista
 🔎 Data portal	🔎 Adatportál
 🗄 Parts database	🗄 Alkatrész-adatbázis
+Length known	Hossz ismert
+The length entered stays: planning the routes does not write over it	A megadott hossz megmarad: az útvonalak tervezése nem írja felül
