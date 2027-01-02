@@ -876,6 +876,9 @@ fn loose_material(prj: &Project, idx: &Index, an: &dyn openecraft_core::harness:
         let lines = openecraft_core::harness::material::lines(prj, an, ends, h, &mut taken);
         out.extend(lines.into_iter().filter(|_| material).map(|l| Loose { part: l.part, quantity: l.quantity, open: l.unknown, used: vec![h.tag.clone()] }));
     }
+    // The single wires whose definition points name a part.
+    let wires = openecraft_core::harness::material::wire_material(prj, an.connections(), an.wiring());
+    out.extend(wires.into_iter().map(|(part, m)| Loose { part, quantity: m.quantity, open: m.unknown, used: vec!["wiring".to_string()] }));
     let mut add = |part: &str, quantity: f32, used: &mut dyn Iterator<Item = String>| out.push(Loose { part: part.to_string(), quantity, open: false, used: used.collect() });
     // Metered cable without a length must not become one metre of material.
     for c in prj.cables.iter().filter(|c| !c.part.is_empty()) {
@@ -894,13 +897,6 @@ fn loose_material(prj: &Project, idx: &Index, an: &dyn openecraft_core::harness:
     // Ferrules and terminals of the other wires of the panel.
     for (part, n) in openecraft_core::production::terminal_material_beside(prj, ends, an.wiring(), taken) {
         add(&part, n as f32, &mut std::iter::once("wiring".to_string()));
-    }
-    // The single wires whose definition points name a part.
-    for (part, m) in openecraft_core::harness::material::wire_material(prj, an.connections(), an.wiring()) {
-        add(&part, m.quantity, &mut std::iter::once("wiring".to_string()));
-        if m.unknown {
-            open.insert(part);
-        }
     }
     // Marker material.
     for (part, n) in openecraft_core::marking::material_counts(prj, idx, an.connections()) {
