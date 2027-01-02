@@ -1397,7 +1397,7 @@ longitudes de sus cables son las del tendido 3D.
   salas, los armarios y cuadros situados en las salas (su planta como símbolo de cuadro
   de distribución, con su nombre), los dispositivos con sus símbolos girados hacia su
   muro y sus identificadores,
-  las conexiones de los circuitos y una leyenda de los circuitos en sus colores; un
+  las conexiones de los circuitos a lo largo de sus recorridos 3D y una leyenda de los circuitos en sus colores; un
   símbolo y una línea de la leyenda enlazan con la página de instalación del circuito
   en la exportación PDF. La página lleva las franjas de columnas y filas del marco. Su
   escala (1 : 50, 1 : 100 …) se mantiene, o *Ajustar a la página* elige la mayor que

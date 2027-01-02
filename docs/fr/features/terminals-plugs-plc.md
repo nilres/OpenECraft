@@ -79,7 +79,7 @@ d'entre elles figure donc dans la liste des connexions comme ce pont et n'est ni
 ni coupée, ni repérée, et une chaîne d'appareils ne reçoit pas de second fil vers elles ;
 un conducteur de câble reste un conducteur. Un fil entre deux bornes d'un même bornier (un pont filaire, ou une ligne sans pont) est câblé : il figure avec sa longueur dans la liste de contrôle du câblage, comme liaison interne au bornier qui ne passe pas par les goulottes. Commandes :
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `jumpers_from_drawing`, `set_strip`,
-`move_terminal`, `set_terminals_open`, `swap_terminal_sides`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `optimize_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
+`move_terminal`, `set_terminals_open`, `terminal_sides_by_location`, `swap_terminal_sides`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `optimize_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
 
 **Ponts à partir du dessin** (fenêtre des borniers, *Lignes dessinées entre bornes*) : une ligne dessinée entre deux bornes d'un bornier qui se trouvent côte à côte au même étage et ont le même article devient un pont à cavalier, un pont enfichable ou une barre de cuivre avec *Faire des ponts de ces lignes* (`jumpers_from_drawing`). La fenêtre nomme chaque ligne qui reste un fil et pourquoi : d'autres bornes ou un flasque d'extrémité entre les deux, des étages différents, des articles différents ou une borne qui n'accepte pas ce type de pont. Les lignes restent dans le dessin et sont alors listées comme ce pont.
 
@@ -175,6 +175,10 @@ marquées ; `swap_terminal_sides`) : le côté externe et le côté interne de c
 l'inverse de ce que dit leur bornier, p. ex. pour une borne dont le câble de terrain arrive de
 l'autre côté. Le plan de bornes, le plan de raccordement des bornes et l'ordre par câbles externes
 suivent, et la fenêtre signale une telle borne. Une seconde fois l'annule ; le dessin ne change pas.
+*Côté externe selon l'emplacement* (`terminal_sides_by_location`) le fait une fois pour tout le bornier : le côté dont les appareils
+raccordés directement se trouvent à un autre emplacement que le bornier devient le côté externe. L'emplacement est celui du repère,
+sinon celui de la page. Les bornes où les emplacements ne décident pas (aucun indiqué, ou un autre d'aucun côté ou des deux)
+restent telles quelles ; la commande les liste comme `undecided`.
 
 Les **désignations des points de connexion** d'une borne (p. ex. `a` / `b`, `a` … `d` sur la
 borne à quatre points de connexion) se saisissent dans *Propriétés › Points de connexion*

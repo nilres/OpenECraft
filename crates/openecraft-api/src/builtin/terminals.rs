@@ -19,6 +19,7 @@ use openecraft_core::terminal_gen::{self, Pattern};
 use openecraft_core::terminal_optimize::{self, Class, Optimized, Options};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_core::terminal_join;
+use openecraft_core::terminal_sides;
 use serde_json::{json, Value};
 
 pub struct Terminals;
@@ -325,6 +326,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Swaps the external and internal side of terminals against the setting of their strip (external_side of set_strip); a second time takes it back. The terminal diagram, the terminal connection diagram and the order by external cables follow"),
         params: &[STRIP, param("ids", Kind::Ids, tr_const!("Ids of the terminals (see get_strip)"))],
         run: swap_terminal_sides,
+    },
+    CtxSpec {
+        name: "terminal_sides_by_location",
+        help: tr_const!("Makes the side of each terminal of a strip the external one whose directly connected devices are at another location than the strip; terminals where the locations do not decide stay as they are and are listed"),
+        params: &[STRIP, optional("dry_run", Kind::Bool, tr_const!("Only lists the terminals, nothing is changed"))],
+        run: terminal_sides_by_location,
     },
     CtxSpec {
         name: "number_terminals",
@@ -802,6 +809,26 @@ fn swap_terminal_sides(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         existing(prj, &strip)?;
         strips::swap_sides(prj, &strip, &a.ids("ids"))?;
         get_strip(prj, a)
+    })
+}
+
+fn terminal_sides_by_location(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let strip = strip_tag(prj, a);
+    existing(prj, &strip)?;
+    let found = terminal_sides::by_location(prj, &Analysis::build(prj).connections, &strip);
+    let result = |prj: &Project| -> Result<Value, String> {
+        let mut out = get_strip(prj, a)?;
+        out["swapped"] = json!(found.swap);
+        out["undecided"] = json!(found.open);
+        Ok(out)
+    };
+    if a.flag("dry_run") || found.swap.is_empty() {
+        return result(ctx.project());
+    }
+    edit_unreleased(ctx, |prj| {
+        strips::swap_sides(prj, &strip, &found.swap)?;
+        result(prj)
     })
 }
 

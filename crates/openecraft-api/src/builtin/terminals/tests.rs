@@ -1166,3 +1166,52 @@ fn the_sides_of_marked_terminals_are_swapped() {
     assert_eq!(*s.project().unwrap(), before);
     step(&crate::Plugins::new(Vec::<String>::new()), &before, "swap_terminal_sides", swap, true, &[]);
 }
+
+/// Roadmap F08.3: the side with the devices of another location is the external one; the rest stays and is listed.
+#[test]
+fn the_location_of_the_devices_decides_the_external_side() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.prj.pages[0].location = "CAB".into();
+    // 1: field device below; 2: field device above; 3: both sides in the cabinet; 4: field devices at both sides.
+    let terminals: Vec<u64> = (0..4).map(|i| k.sym("term", 40.0 + 40.0 * i as f32, 100.0, "-X1", &(i + 1).to_string())).collect();
+    let devices = [["-H1", "+FIELD-H2"], ["+FIELD-H3", "-H4"], ["-H5", "-H6"], ["+FIELD-H7", "+HALL-H8"]];
+    for (i, (t, tags)) in terminals.iter().zip(devices).enumerate() {
+        let x = 40.0 + 40.0 * i as f32;
+        let (above, below) = (k.sym("lamp", x, 40.0, tags[0], ""), k.sym("lamp", x, 160.0, tags[1], ""));
+        k.wire_at((above, 1), (*t, 0));
+        k.wire_at((*t, 1), (below, 0));
+    }
+    let mut s = with_project(k.prj);
+    let sides = |s: &mut Session, dry: bool| run(s, "terminal_sides_by_location", json!({ "strip": "-X1", "dry_run": dry })).unwrap();
+    let before = s.project().unwrap().clone();
+    let planned = sides(&mut s, true);
+    assert_eq!((&planned["swapped"], &planned["undecided"]), (&json!([terminals[0]]), &json!(["3", "4"])));
+    assert_eq!(*s.project().unwrap(), before);
+    let done = sides(&mut s, false);
+    let rows = done["terminals"].as_array().unwrap();
+    let external = |name: &str| rows.iter().find(|r| r["terminal"] == name).unwrap()["external"].as_str().unwrap().to_string();
+    assert!(external("1").contains("+FIELD-H2") && external("2").contains("+FIELD-H3"), "{rows:?}");
+    // Once right nothing is left to swap.
+    assert_eq!(sides(&mut s, false)["swapped"], json!([]));
+    // Without a location of the strip nothing is decided.
+    let mut prj = before;
+    prj.pages[0].location.clear();
+    let conns = openecraft_analysis::builtin_analysis(&prj).connections.clone();
+    let found = openecraft_core::terminal_sides::by_location(&prj, &conns, "-X1");
+    assert_eq!((found.swap.len(), found.open.len()), (0, 4));
+}
+
+/// What is connected at a piece of a terminal drawn elsewhere (F08.9) decides its side too.
+#[test]
+fn the_devices_at_a_piece_decide_the_external_side() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.prj.pages[0].location = "CAB".into();
+    let x = k.sym("term", 80.0, 80.0, "-X1", "1");
+    let piece = openecraft_core::placement_ops::place(&mut k.prj, x, 0, "term", openecraft_core::geom::p(160.0, 80.0), 0, false).unwrap().id;
+    let (near, far) = (k.sym("lamp", 80.0, 20.0, "-H1", ""), k.sym("lamp", 160.0, 140.0, "+FIELD-H2", ""));
+    k.wire_at((near, 1), (x, 0));
+    k.wire_at((piece, 1), (far, 0));
+    let conns = openecraft_analysis::builtin_analysis(&k.prj).connections.clone();
+    let found = openecraft_core::terminal_sides::by_location(&k.prj, &conns, "-X1");
+    assert_eq!((found.swap, found.open), (vec![x], Vec::new()));
+}
