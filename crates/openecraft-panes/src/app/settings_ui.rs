@@ -39,6 +39,7 @@ pub enum Node {
     Wires,
     Checks,
     Marking,
+    Plc,
     Scheme,
     ProjectTools,
     Appearance,
@@ -57,7 +58,7 @@ pub enum Node {
 }
 
 impl Node {
-    pub const PROJECT: [Node; 8] = [Node::WireNumbering, Node::DeviceTags, Node::CrossReferences, Node::Wires, Node::Checks, Node::Marking, Node::Scheme, Node::ProjectTools];
+    pub const PROJECT: [Node; 9] = [Node::WireNumbering, Node::DeviceTags, Node::CrossReferences, Node::Wires, Node::Checks, Node::Marking, Node::Plc, Node::Scheme, Node::ProjectTools];
     pub const USER: [Node; 13] = [Node::General, Node::Environment, Node::Paths, Node::PartsFolders, Node::Import, Node::MountingLayout, Node::Appearance, Node::Startup, Node::Shortcuts, Node::Ribbon, Node::Servers, Node::Assistant, Node::Updates];
 
     /// The node shown: the settings of the project wait for one (greyed out while none
@@ -75,6 +76,7 @@ impl Node {
             Node::Wires => "wire_crossings",
             Node::Checks => "checks",
             Node::Marking => "marking",
+            Node::Plc => "plc",
             Node::Scheme => "scheme",
             Node::ProjectTools => "project_tools",
             Node::Appearance => "appearance",
@@ -106,6 +108,7 @@ impl Node {
             Node::Wires => tr("Wire crossings"),
             Node::Checks => tr("Check settings"),
             Node::Marking => tr("Marking"),
+            Node::Plc => tr("PLC"),
             Node::Scheme => tr("Settings scheme"),
             Node::ProjectTools => tr("Further project settings"),
             Node::Appearance => tr("Appearance"),

@@ -77,7 +77,6 @@ Function type {}	Typ funkcji {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funkcje udostępniane przez artykuł. Używane do wyboru urządzenia, obrazu styków (styki rezerwowe), kontroli projektu i nadawania oznaczeń przyłączy. Oznaczenia są podane w kolejności przyłączy symbolu, oddzielone spacjami.
 Further prices	Dalsze ceny
 Generate from function template	Generuj z szablonu funkcji
-Group by	Grupuj według
 Hides this form and takes a screenshot of the window as it is now	Ukrywa ten formularz i robi zrzut ekranu okna w obecnym stanie
 Identifying letter of devices using this part (K, Q, S …)	Litera kodu urządzeń używających tego artykułu (K, Q, S …)
 Import LDT / IES…	Importuj LDT / IES…
