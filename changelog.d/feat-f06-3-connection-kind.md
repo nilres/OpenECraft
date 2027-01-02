@@ -1,0 +1,1 @@
+- **Kind and administration of a connection:** report definitions of connections read `connection.kind` (wire, cable, jumper, saddle_jumper, wire_jumper, busbar, rail) and `connection.administration` (placed, unplaced, jumper, direct) as columns and filters; `list_connections` gives both.

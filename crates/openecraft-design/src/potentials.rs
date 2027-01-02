@@ -8,10 +8,10 @@
 
 use openecraft_i18n::{tr_const, tr_fmt};
 use crate::model::*;
-use crate::netlist::{Net, Netlist};
+use crate::netlist::{Net, Netlist, PinRef};
 use crate::units::parse_voltage;
 use std::collections::{HashMap, HashSet};
-pub use crate::model::potentials::{ColorCode, ConnectionClass, PotentialDef, PotentialKind, Preset, WireDefaults};
+pub use crate::model::potentials::{ColorCode, ConnectionClass, PotentialDef, PotentialKind, Preset, WireDefaults, rename_counters, MAX_FREQUENCY};
 
 /// Wire colour codes of IEC 60757 with a display colour.
 pub const COLORS: [(&str, &str, [u8; 3]); 15] = [
@@ -281,6 +281,51 @@ pub(crate) fn own_potential(prj: &Project, net: &Net) -> bool {
     net.named && (net.labels.iter().any(|l| l.1) || prj.potential(&net.name).is_some() || net_kind(prj, &net.name) != PotentialKind::Other)
 }
 
+/// Two potentials at one consumer that do not go together ([`PotentialDef::counters`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct WrongPair {
+    /// The symbol of the consumer (page index, id) and its device tag.
+    pub at: (usize, u64),
+    pub tag: String,
+    /// The potential that states its counter potentials, and the one it does not name.
+    pub potential: String,
+    pub other: String,
+}
+
+/// The consumers (motors, heaters, coils, valves, brakes, lamps, sockets) between two defined potentials of which one
+/// states its counter potentials and neither names the other. Only the potentials that reach the consumer by name or
+/// through devices that pass them on are known; behind a control contact there is none. A protective conductor goes
+/// with every potential.
+pub fn wrong_pairs(prj: &Project, nl: &Netlist) -> Vec<WrongPair> {
+    if prj.potentials.iter().all(|d| d.counters.is_empty()) {
+        return Vec::new();
+    }
+    let mut names: HashMap<usize, Option<String>> = HashMap::new();
+    let mut out = Vec::new();
+    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
+        for s in pg.symbols.iter().filter(|s| crate::functions::kind_of(prj, s).is_some_and(crate::functions::consumes)) {
+            let nets = (0..s.pins.len()).filter_map(|i| nl.pin_net.get(&(s.id, i)).copied());
+            let mut at: Vec<String> = nets.filter_map(|n| names.entry(n).or_insert_with(|| potential_at(prj, nl, n)).clone()).collect();
+            at.sort_by(|a, b| natural_cmp(a, b));
+            at.dedup();
+            let defs: Vec<_> = at.iter().filter(|n| !is_protective(prj, n)).filter_map(|n| prj.potential(n)).collect();
+            for (i, a) in defs.iter().enumerate() {
+                for b in &defs[i + 1..] {
+                    let names = |x: &PotentialDef, y: &PotentialDef| x.counters.contains(&y.name);
+                    if names(a, b) || names(b, a) {
+                        continue;
+                    }
+                    let (states, other) = if a.counters.is_empty() { (b, a) } else { (a, b) };
+                    if !states.counters.is_empty() {
+                        out.push(WrongPair { at: (pi, s.id), tag: s.tag.clone(), potential: states.name.clone(), other: other.name.clone() });
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
 /// The potential of net `i` of the bridged netlist: its own, else the one passed on to it
 /// ([`passed_potential`]), else the name of its interruption points; none for a net with none of them.
 pub fn potential_at(prj: &Project, nl: &Netlist, i: usize) -> Option<String> {
@@ -375,6 +420,84 @@ pub fn potential_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<us
     pole
 }
 
+/// How far a connection is followed over the project ([`track`]), each extent within the next.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Extent {
+    /// The wires joined with it, over interruption points, up to the connection points of
+    /// devices and terminals.
+    Net,
+    /// On through terminals, plugs and protective devices, up to the contacts that switch it
+    /// and the loads.
+    Signal,
+    /// On through the poles of every device that passes its potential on, switching ones too.
+    Potential,
+}
+
+impl Extent {
+    pub const ALL: [Extent; 3] = [Extent::Net, Extent::Signal, Extent::Potential];
+
+    /// Code for commands (`net`, `signal`, `potential`).
+    pub fn code(self) -> &'static str {
+        match self {
+            Extent::Net => "net",
+            Extent::Signal => "signal",
+            Extent::Potential => "potential",
+        }
+    }
+
+    pub fn from_code(s: &str) -> Option<Extent> {
+        Extent::ALL.into_iter().find(|e| e.code() == s.trim().to_ascii_lowercase())
+    }
+}
+
+/// What [`track`] finds.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Tracked {
+    /// The wires (page index, wire id), by page.
+    pub wires: Vec<(usize, u64)>,
+    /// The connection points reached.
+    pub pins: Vec<PinRef>,
+    /// The potential of the connection: its own, else the one passed on to it.
+    pub potential: String,
+}
+
+/// Follows the connection of the wire `wire` as far as `extent` says. It does not run into a
+/// net that names another potential: behind a breaker, `1L1` is one of its own.
+pub fn track(prj: &Project, nl: &Netlist, open: &Netlist, wire: u64, extent: Extent) -> Option<Tracked> {
+    let (net, &start) = (open.net_of_wire(wire)?, nl.wire_net.get(&wire)?);
+    let own = |n: usize| own_potential(prj, &nl.nets[n]).then(|| nl.nets[n].name.clone());
+    // The name of an interruption point passed on is no potential.
+    let passed = || passed_potential(prj, nl, start).filter(|name| (0..nl.nets.len()).any(|n| own(n).as_ref() == Some(name)));
+    let potential = own(start).or_else(passed);
+    let mut out = Tracked { potential: potential.clone().unwrap_or_default(), ..Default::default() };
+    if extent == Extent::Net {
+        (out.wires, out.pins) = (net.wires.clone(), net.pins.clone());
+    } else {
+        let mut seen = HashSet::from([start]);
+        let mut todo = vec![start];
+        while let Some(n) = todo.pop() {
+            out.wires.extend(&nl.nets[n].wires);
+            out.pins.extend(&nl.nets[n].pins);
+            for pin in &nl.nets[n].pins {
+                // Gone when the symbol was deleted since the netlist was built.
+                let Some(s) = prj.pages.get(pin.page).and_then(|page| page.symbols.get(pin.sym)) else { continue };
+                if extent == Extent::Signal && crate::functions::of_symbol(prj, s).is_none_or(|d| crate::functions::switches(d.kind)) {
+                    continue;
+                }
+                let Some(&m) = potential_partner(prj, s, pin.pin).and_then(|other| nl.pin_net.get(&(s.id, other))) else { continue };
+                if own(m).is_none_or(|name| potential.as_ref().is_none_or(|p| *p == name)) && seen.insert(m) {
+                    todo.push(m);
+                }
+            }
+        }
+    }
+    out.wires.sort_unstable();
+    out.wires.dedup();
+    out.pins.sort_unstable_by_key(|q| (q.page, q.sym, q.pin));
+    out.pins.dedup();
+    Some(out)
+}
+
 /// Colour and cross-section of a whole connection (or run), for the checks and the sizing
 /// that ask about the net: set on one of its wires, else from the connection class of one of
 /// its wires, else from the definition of its potential, else the project default. A
@@ -419,14 +542,81 @@ fn class_props(prj: &Project, w: &Wire, props: &mut WireProps) {
     }
 }
 
-/// The wire type of a connection (run) of `wires`: set on one of them, else that of the
-/// connection class of the first that has one, as colour and cross-section in
-/// [`connection_props`].
-pub fn wire_type_of<'a>(prj: &'a Project, wires: &[&'a Wire]) -> &'a str {
-    if let Some(w) = wires.iter().copied().find(|w| !w.wire_type.is_empty()) {
-        return &w.wire_type;
+/// The wire type and the part of a connection with the place each comes from.
+#[derive(Clone, Debug, PartialEq, Default)]
+pub struct WireData {
+    pub wire_type: String,
+    pub wire_type_source: Source,
+    pub part: String,
+    pub part_source: Source,
+}
+
+impl WireData {
+    /// What is set for a connection (run) of `wires` with the definition points `points`: the wire type on one
+    /// of its wires and the part on one of its points, else those of the connection class of the first wire
+    /// whose class has one.
+    pub fn of(prj: &Project, wires: &[&Wire], points: &[&ConnDef]) -> WireData {
+        let class = |f: fn(&ConnectionClass) -> &String| wires.iter().filter_map(|w| prj.connection_class(&w.class)).find(|c| !f(c).is_empty()).map(|c| (f(c).clone(), Source::Class(c.name.clone())));
+        let own_type = wires.iter().find(|w| !w.wire_type.is_empty()).map(|w| (w.wire_type.clone(), Source::Manual));
+        let own_part = points.iter().find(|c| !c.part.is_empty()).map(|c| (c.part.clone(), Source::Manual));
+        let (wire_type, wire_type_source) = own_type.or_else(|| class(|c| &c.wire_type)).unwrap_or_default();
+        let (part, part_source) = own_part.or_else(|| class(|c| &c.part)).unwrap_or_default();
+        WireData { wire_type, wire_type_source, part, part_source }
     }
-    wires.iter().filter_map(|w| prj.connection_class(&w.class)).map(|c| c.wire_type.as_str()).find(|t| !t.is_empty()).unwrap_or("")
+
+    /// The values not set yet from the definition of the potential `potential`, else the project default
+    /// where it reaches the connection, as colour and cross-section in [`connection_props`].
+    pub fn or_defaults(mut self, prj: &Project, potential: &str) -> WireData {
+        let def = prj.potential(potential);
+        let default = |of: fn(&PotentialDef) -> &String, project: &String| match def {
+            Some(d) if !of(d).is_empty() => (of(d).clone(), Source::Potential(d.name.clone())),
+            _ if !project.is_empty() && default_reaches(prj, def) => (project.clone(), Source::Default),
+            _ => Default::default(),
+        };
+        if self.wire_type.is_empty() {
+            (self.wire_type, self.wire_type_source) = default(|d| &d.wire_type, &prj.wire_defaults.wire_type);
+        }
+        if self.part.is_empty() {
+            (self.part, self.part_source) = default(|d| &d.part, &prj.wire_defaults.part);
+        }
+        self
+    }
+}
+
+/// The wire type and the part of the wire `wire` (by id), as its connection has them; a cable core takes no
+/// default, the cable is its material.
+pub fn data_of_wire(prj: &Project, nl: &Netlist, open: &Netlist, wire: u64) -> WireData {
+    let Some(net) = open.net_of_wire(wire) else { return WireData::default() };
+    let wires = crate::wirenum::wires_of(prj, net);
+    let index = crate::model::connection::Index::new(prj, net.wires.iter().map(|w| w.0));
+    let data = WireData::of(prj, &wires, &crate::wirenum::points_in(prj, &index, net));
+    if wires.iter().any(|w| w.id == wire && !w.cable.is_empty()) {
+        return data;
+    }
+    data.or_defaults(prj, &potential_and_passed(prj, nl, net, &mut HashMap::new()).0)
+}
+
+/// Whether the project default counts for a connection whose potential has the definition `def`: without one,
+/// and with one where the project passes its defaults on ([`WireDefaults::through_potentials`]).
+fn default_reaches(prj: &Project, def: Option<&PotentialDef>) -> bool {
+    def.is_none() || prj.wire_defaults.through_potentials
+}
+
+/// How many connections would have another colour, cross-section, wire type or part with
+/// [`WireDefaults::through_potentials`] switched to `on`.
+pub fn changed_by_defaults(prj: &Project, on: bool) -> usize {
+    if prj.wire_defaults.through_potentials == on {
+        return 0;
+    }
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let values = |prj: &Project| -> Vec<[String; 4]> {
+        let drawn = crate::netlist::connections(prj, &nl, &open);
+        let supply = crate::netlist::supply_connections(prj, &nl, &open, &drawn);
+        drawn.into_iter().chain(supply).map(|c| [c.color, c.cross_section, c.wire_type, c.part]).collect()
+    };
+    let mut switched = prj.clone();
+    switched.wire_defaults.through_potentials = on;
+    values(prj).iter().zip(&values(&switched)).filter(|(a, b)| a != b).count()
 }
 
 /// The values of a connection without its cable cores: those set on a wire that is
@@ -443,7 +633,7 @@ fn connection_props(prj: &Project, nl: &Netlist, net: &Net, wires: &[&Wire], pas
         if let Some(d) = def.filter(|d| !d.color.is_empty()) {
             props.color = d.color.clone();
             props.color_source = Source::Potential(d.name.clone());
-        } else if def.is_none() && !prj.wire_defaults.color.is_empty() && !is_pe_name(&potential) {
+        } else if default_reaches(prj, def) && !prj.wire_defaults.color.is_empty() && !is_protective(prj, &potential) {
             props.color = prj.wire_defaults.color.clone();
             props.color_source = Source::Default;
         }
@@ -452,7 +642,7 @@ fn connection_props(prj: &Project, nl: &Netlist, net: &Net, wires: &[&Wire], pas
         if let Some(d) = def.filter(|d| !d.cross_section.is_empty()) {
             props.cross_section = d.cross_section.clone();
             props.cross_section_source = Source::Potential(d.name.clone());
-        } else if def.is_none() && !prj.wire_defaults.cross_section.is_empty() {
+        } else if default_reaches(prj, def) && !prj.wire_defaults.cross_section.is_empty() {
             props.cross_section = prj.wire_defaults.cross_section.clone();
             props.cross_section_source = Source::Default;
         }

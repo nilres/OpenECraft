@@ -98,6 +98,32 @@ fn multiple_copies_of_a_contact_bring_no_parts() {
     assert_eq!(PartRef::materials(&prj.devices["-K1"].parts), PartRef::materials(&parts));
 }
 
+/// Two horizontal wires of 20 to 100 mm, the third only of 20 to 40 mm, with a point on each.
+fn page_with_points() -> (Project, BTreeSet<u64>) {
+    let mut prj = Project::default();
+    for (i, (y, to, x)) in [(40.0, 100.0, 60.0), (50.0, 100.0, 72.0), (60.0, 40.0, 30.0)].into_iter().enumerate() {
+        let line = i as u64 + 1;
+        prj.pages[0].wires.push(Wire { id: line, a: p(20.0, y), b: p(to, y), ..Default::default() });
+        let mut c = ConnDef { id: line + 10, pos: p(x, y), ..Default::default() };
+        c.bind(&prj.pages[0].wires);
+        prj.pages[0].conn_defs.push(c);
+    }
+    (prj, [11, 12, 13].into())
+}
+
+#[test]
+fn definition_points_are_aligned_along_their_wires() {
+    let (mut prj, sel) = page_with_points();
+    let at = |prj: &Project| prj.pages[0].conn_defs.iter().map(|c| c.pos).collect::<Vec<_>>();
+    assert_eq!(align(&mut prj, 0, &sel, Align::Right), 1, "the short wire does not reach");
+    assert_eq!(at(&prj), [p(72.0, 40.0), p(72.0, 50.0), p(30.0, 60.0)]);
+    assert!((prj.pages[0].conn_defs[0].t - 0.65).abs() < 1e-4);
+    assert_eq!(align(&mut prj, 0, &sel, Align::Left), 2);
+    assert_eq!(at(&prj), [p(30.0, 40.0), p(30.0, 50.0), p(30.0, 60.0)]);
+    assert_eq!(align(&mut prj, 0, &sel, Align::Top), 0, "a point does not leave its wire");
+    assert_eq!(at(&prj), [p(30.0, 40.0), p(30.0, 50.0), p(30.0, 60.0)]);
+}
+
 #[test]
 fn typed_points() {
     assert_eq!(parse_point("40 80", None), Some(p(40.0, 80.0)));
