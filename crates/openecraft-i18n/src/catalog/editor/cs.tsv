@@ -557,6 +557,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Kliknutím na stránku nakreslíte funkci ještě jednou, např. na jednopólové nebo přehledové stránce · {} otočit · {} zrcadlit · Esc nebo pravé tlačítko zruší
 Click on a roof of building {}	Klikněte na střechu budovy {}
 Click on a wall	Klikněte na stěnu
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Klikněte na vodič nebo táhněte přes několik: každý bod určuje číslo, barvu, průřez a žílu kabelu svého spojení · Esc nebo pravé tlačítko ukončí
 Click on a wire to place the connection definition point	Kliknutím na vodič umístíte bod definice spojení
 Click on the 4 mm grid	Klikněte na rastr 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klikněte na montážní desku, stěnu, střechu nebo dno skříně

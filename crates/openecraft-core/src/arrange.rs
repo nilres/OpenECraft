@@ -3,7 +3,7 @@
 //! multiple copy). Wire ends attached to moved items follow them.
 
 use crate::geom::{p, P, R, GRID};
-use crate::model::{Page, Project};
+use crate::model::{ConnDef, Page, Project, Wire};
 use crate::ops;
 use crate::routing;
 use crate::symlib::Symbols;
@@ -42,7 +42,7 @@ impl Align {
 }
 
 /// The items of the selection that are arranged one by one: symbols, texts, shapes,
-/// dimensions, images (wires and definitions follow or stay).
+/// dimensions, images (wires and cable definitions follow or stay; [`points`] slide).
 fn items(symbols: &Symbols, page: &Page, sel: &BTreeSet<u64>) -> Vec<(u64, R)> {
     let ids = page
         .symbols
@@ -53,6 +53,34 @@ fn items(symbols: &Symbols, page: &Page, sel: &BTreeSet<u64>) -> Vec<(u64, R)> {
         .chain(page.graphics().dimensions().iter().map(|d| d.id))
         .chain(page.graphics().images().iter().map(|i| i.id));
     ids.filter(|id| sel.contains(id)).filter_map(|id| ops::item_bounds(symbols, page, id).map(|b| (id, b))).collect()
+}
+
+/// The connection definition points of the selection on a straight wire, each at its place:
+/// they are arranged by sliding along their wire, when nothing else of the selection is arranged
+/// (beside symbols they follow their wires).
+fn points(page: &Page, sel: &BTreeSet<u64>) -> Vec<(u64, R)> {
+    page.conn_defs.iter().filter(|c| !c.hidden && sel.contains(&c.id) && straight_line(page, c).is_some()).map(|c| (c.id, R::from_points(c.pos, c.pos))).collect()
+}
+
+fn straight_line<'a>(page: &'a Page, c: &ConnDef) -> Option<&'a Wire> {
+    page.wires.iter().find(|w| w.id == c.line && w.bend.is_none() && c.lies_on(w))
+}
+
+/// Slides the point `id` along its wire until its x (or y) has changed by that of `d`; it stays
+/// where its wire does not reach that place. Returns whether it moved.
+fn slide(page: &mut Page, id: u64, d: P) -> bool {
+    let Some(i) = page.conn_defs.iter().position(|c| c.id == id) else { return false };
+    let Some(w) = straight_line(page, &page.conn_defs[i]) else { return false };
+    let (at, along) = (page.conn_defs[i].pos, w.b - w.a);
+    let share = if d.x.abs() > 1e-4 { (at.x + d.x - w.a.x) / along.x } else { (at.y + d.y - w.a.y) / along.y };
+    // Not a number or infinite where the wire runs across the direction.
+    if !(0.0..=1.0).contains(&share) {
+        return false;
+    }
+    let pos = w.at_share(share);
+    let c = &mut page.conn_defs[i];
+    (c.pos, c.t) = (pos, share);
+    true
 }
 
 /// Moves one item by `d` (snapped so symbols stay on the grid), its attached wire
@@ -78,7 +106,11 @@ pub fn align(prj: &mut Project, page: usize, sel: &BTreeSet<u64>, how: Align) ->
 }
 
 fn align_items(symbols: &Symbols, page: &mut Page, sel: &BTreeSet<u64>, how: Align) -> usize {
-    let list = items(symbols, page, sel);
+    let mut list = items(symbols, page, sel);
+    let slides = list.is_empty();
+    if slides {
+        list = points(page, sel);
+    }
     if list.len() < 2 {
         return 0;
     }
@@ -99,7 +131,12 @@ fn align_items(symbols: &Symbols, page: &mut Page, sel: &BTreeSet<u64>, how: Ali
     let mut moved = 0;
     for (id, b) in list {
         let d = target(&b);
-        if d.x.abs() > 1e-4 || d.y.abs() > 1e-4 {
+        if d.x.abs() <= 1e-4 && d.y.abs() <= 1e-4 {
+            continue;
+        }
+        if slides {
+            moved += usize::from(slide(page, id, d));
+        } else {
             shift(symbols, page, id, d);
             moved += 1;
         }
@@ -120,6 +157,10 @@ pub fn distribute(prj: &mut Project, page: usize, sel: &BTreeSet<u64>, horizonta
 
 fn distribute_items(symbols: &Symbols, page: &mut Page, sel: &BTreeSet<u64>, horizontal: bool) -> usize {
     let mut list = items(symbols, page, sel);
+    let slides = list.is_empty();
+    if slides {
+        list = points(page, sel);
+    }
     if list.len() < 3 {
         return 0;
     }
@@ -130,8 +171,14 @@ fn distribute_items(symbols: &Symbols, page: &mut Page, sel: &BTreeSet<u64>, hor
     let mut moved = 0;
     for (i, (id, b)) in list.iter().enumerate().skip(1).take(list.len() - 2) {
         let off = first + step * i as f32 - c(b);
-        if off.abs() > 1e-4 {
-            shift(symbols, page, *id, if horizontal { p(off, 0.0) } else { p(0.0, off) });
+        let d = if horizontal { p(off, 0.0) } else { p(0.0, off) };
+        if off.abs() <= 1e-4 {
+            continue;
+        }
+        if slides {
+            moved += usize::from(slide(page, *id, d));
+        } else {
+            shift(symbols, page, *id, d);
             moved += 1;
         }
     }

@@ -549,8 +549,8 @@ pub fn remap(page: &mut Page, new: impl Fn(u64) -> Option<u64>) {
     for s in page.symbols.iter_mut().filter(|s| s.block != 0) {
         s.block = new(s.block).unwrap_or(s.block);
     }
-    for c in page.conn_defs.iter_mut().filter(|c| c.planned().is_some()) {
-        for end in [&mut c.from, &mut c.to].into_iter().flatten() {
+    for c in page.conn_defs.iter_mut().filter(|c| c.planned().is_some() || !c.order.is_empty()) {
+        for end in [&mut c.from, &mut c.to].into_iter().flatten().chain(&mut c.order) {
             end.0 = new(end.0).unwrap_or(end.0);
         }
     }

@@ -1018,7 +1018,7 @@ entfernt eine: Ihre Verbindungen und Definitionspunkte verlieren die Klasse und
 unbekannter Name wird abgelehnt).
 
 Das Merkmal `physical_wire_routes` gibt die kontaktbewusste Leiterverfolgung bekannt.
-`list_connections` enthält `route_traced`, `color_name`, `description` und `wires` (native Seiten-ID und Leiter-ID).
+`list_connections` enthält `route_traced`, `kind`, `administration`, `part`, `length`, `color_name`, `description` und `wires` (native Seiten-ID und Leiter-ID).
 Jede Verbindung hat außerdem einen `key`, ihre beiden Anschlüsse sortiert, geschrieben
 `<Symbol-ID>:<Anschluss>-<Symbol-ID>:<Anschluss>` (Anschlussindex ab 0): Das Tauschen der
 Enden, ein Umbenennen und ein Verschieben behalten ihn, das Umklemmen eines Endes ändert ihn.
@@ -1049,6 +1049,11 @@ meldet `orphan_definition_point`. Dieselbe Verbindung erneut zu planen ändert i
 Punkt; einen geplanten Punkt, dessen Verbindung gezeichnet ist, meldet
 `conflicting_definition_points`. Die automatische Nummerierung vergibt seine Nummer an
 keine andere Verbindung.
+`place_definition_points` (`page`, eine Linie aus zwei `points`, nicht am Raster gefangen) setzt einen Punkt auf jeden Leiter,
+den die Linie kreuzt, und antwortet mit `ids`, `points` (`id`, `line`, `x`, `y`) und `wires_changed`; ein Punkt,
+der dort schon liegt, wird wieder verwendet. `update_definition_points` (`page`, `ids`) ändert nur die angegebenen Werte.
+Mit `number_only` gibt ein Punkt nur die Nummer seiner Verbindung an (`ConnDef.number_only`): Die Befehle, die ihn setzen oder ändern, nehmen ihm
+seine anderen Werte und lehnen neue ab; die Leiter behalten ihre.
 Die Adern eines Kabels führen Verbindungen über deren Schlüssel (Roadmap 2.29): `assign_core`
 (`cable`, `core`, `connection` als `key` aus `list_connections`; ohne ihn wird die Ader
 freigegeben) lehnt eine Verbindung ab, die eine andere Ader führt, `set_core_spare` markiert
@@ -2090,7 +2095,7 @@ Plugin sie nicht aus den Seiten ableiten muss:
       "key": "12:0-34:1",
       "from": { "page": 0, "symbol": 12, "pin": 0, "device": "-K1", "designation": "-K1:A1" },
       "to": { "page": 0, "symbol": 34, "pin": 1, "device": "-X1", "designation": "-X1:3" },
-      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "", "description": "",
+      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "", "part": "", "length": 0.0, "description": "",
       "cable": "", "core": "", "harness": "", "joint": "", "route_traced": true,
       "wires": [{ "page": 0, "id": 56 }] }],
     "nets": [{

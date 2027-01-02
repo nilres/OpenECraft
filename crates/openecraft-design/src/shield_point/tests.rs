@@ -78,6 +78,32 @@ fn the_shield_is_connected_where_it_is_wired_and_takes_no_core() {
     assert!(prj.cables[0].core_rows.is_empty());
 }
 
+/// F06.13: a wiring order joins the connection points of the devices; a shield on the net stays joined to the nearest one.
+#[test]
+fn a_shield_hangs_on_its_net_beside_the_wiring_order() {
+    let (mut prj, points) = drawn();
+    let x1 = p(80.0, 100.0);
+    for (i, tag) in ["-X3", "-X4"].into_iter().enumerate() {
+        let at = x1 + p(0.0, 40.0 * (i + 1) as f32);
+        place(&mut prj, "term_pe", tag, "PE", at);
+        wire(&mut prj, at - p(0.0, 40.0), at);
+    }
+    prj.bind_devices();
+    let open = Netlist::build(&prj, false);
+    let net = &open.nets[open.pin_net[&(points[0], 0)]];
+    let joined = crate::netlist::order::joined(&prj, net);
+    assert_eq!(joined.len(), 3, "without the shield");
+    let named = |t: &str| crate::netlist::order::named(&prj, net, t);
+    assert_eq!(named("-W1:SH"), None);
+    let order = ["-X4:PE", "-X1:PE", "-X3:PE"].map(|t| named(t).unwrap()).to_vec();
+    let line = net.wires[0].1;
+    crate::conndef::set_order(&mut prj, &open, 0, line, order, false, false).unwrap();
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let mut ends: Vec<String> = connections(&prj, &nl, &open).iter().map(|c| [c.a, c.b].map(|e| pin_designation(&prj, e))).filter(|e| !e.contains(&"-X2:PE".to_string())).map(|mut e| { e.sort(); e.join(" ") }).collect();
+    ends.sort();
+    assert_eq!(ends, ["-W1:SH -X1:PE", "-X1:PE -X3:PE", "-X1:PE -X4:PE"]);
+}
+
 #[test]
 fn choosing_takes_the_overall_shield_or_the_one_given_and_refuses_what_does_not_fit() {
     let (mut prj, [id, _]) = drawn();

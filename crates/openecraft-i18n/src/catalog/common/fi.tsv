@@ -55,6 +55,7 @@ Approvers	Hyväksyjät
 Archive	Arkisto
 Archived copy	Arkistoitu kopio
 Area	Alue
+As drawn	Kuten piirretty
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Kuten kaikilla verkkosivustoilla, tämän sivun toimittava palvelin saa laitteesi IP-osoitteen voidakseen vastata.
 Aspect	Aspekti
 Assembly ratings (IEC 61439)	Keskuksen mitoitusarvot (IEC 61439)
@@ -1141,6 +1142,7 @@ The history segment {} fails its hash chain or cannot be read; project_history l
 The identifier must not be empty	Tunnus ei saa olla tyhjä
 The import {} takes no import scheme	Tuonti {} ei käytä tuontimallia
 The key of this computer cannot be kept, so it is another one in each run: {}	Tämän tietokoneen avainta ei voida tallentaa, joten se on eri jokaisella suorituskerralla: {}
+The line crosses no wire	Viiva ei leikkaa yhtään johdinta
 The long side of the modules along the rows	Moduulien pitkä sivu rivien suuntaisesti
 The macro needs a name	Makro tarvitsee nimen
 The month is 1 to 12 and the day one of that month	Kuukausi on 1–12 ja päivä kyseisen kuukauden päivä

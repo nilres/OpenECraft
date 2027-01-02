@@ -41,6 +41,7 @@ Approve	承認
 Approvers	承認者
 Archive	アーカイブ
 Area	領域
+As drawn	描いたとおり
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	すべてのウェブサイトと同様に、このページを配信するサーバーは、応答するためにお使いのデバイスの IP アドレスを受け取ります。
 Aspect	アスペクト
 At rest	初期状態
@@ -968,6 +969,7 @@ The freestanding PV array {} stands outside the plot boundary	野立てPVアレ�
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	グレアは想定した席で評価されます: グリッド上で、座位で、部屋の両軸方向を向いて
 The glare rating UGR {} is above its limit of {}	グレア評価 UGR {} が上限 {} を超えています
 The identifier must not be empty	識別子は空にできません
+The line crosses no wire	線は電線と交差していません
 The long side of the modules along the rows	モジュールの長辺を列に沿わせる
 The macro needs a name	マクロには名前が必要です
 The month is 1 to 12 and the day one of that month	月は1～12で、日はその月の日です
