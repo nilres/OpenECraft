@@ -105,6 +105,7 @@ Circuit breaker	断路器
 Circuits	回路
 Class	类别
 Classes	类别
+Classification	分类
 Clear filters	清除筛选器
 Clearance bottom	底部间距
 Clearance top	顶部间距
@@ -664,6 +665,7 @@ Part data is maintained in the parts management	部件数据在部件管理中�
 Part number	部件编号
 Part number already exists	部件编号已存在
 Part number of the luminaire	灯具的部件号
+Part numbers	部件编号
 Part numbers that differ only in case	仅大小写不同的部件编号
 Part picture	部件图片
 Part {}	部件 {}

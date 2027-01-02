@@ -1680,7 +1680,6 @@ Part accessories	Parça aksesuarları
 Part description	Parça açıklaması
 Part differs	Parça farklı
 Part note	Parça notu
-Part numbers	Parça numaraları
 Part {} has no position number in the bill of materials	{} parçasının malzeme listesinde pozisyon numarası yok
 Part {} is {} in the PLM system (used by {})	{0} parçası PLM sisteminde {1} durumunda ({2} tarafından kullanılıyor)
 Partial	Kısmi
@@ -2837,6 +2836,7 @@ Wattmeter and varmeter, recording	Vatmetre ve varmetre, kaydedici
 Wattmeter, recording	Vatmetre, kaydedici
 Wavemeter	Dalga ölçer
 Wearing part	Aşınan parça
+Weight (kg)	Ağırlık (kg)
 Weld stud	Kaynak saplaması
 Weld studs	Kaynak saplamaları
 Wetted material	Akışkanla temas eden malzeme

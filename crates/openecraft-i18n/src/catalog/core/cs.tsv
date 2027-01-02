@@ -1674,7 +1674,6 @@ Part accessories	Příslušenství dílů
 Part description	Popis artiklu
 Part differs	Artikl se liší
 Part note	Poznámka k artiklu
-Part numbers	Čísla artiklů
 Part {} contains itself: {}	Díl {} obsahuje sám sebe: {}
 Part {} has no position number in the bill of materials	Artikl {} nemá v kusovníku číslo pozice
 Part {} is {} in the PLM system (used by {})	Artikl {} je v systému PLM ve stavu {} (používá {})
@@ -2827,6 +2826,7 @@ Wattmeter and varmeter, recording	Wattmetr a varmetr, zapisovací
 Wattmeter, recording	Wattmetr, zapisovací
 Wavemeter	Vlnoměr
 Wearing part	Rychle opotřebitelný díl
+Weight (kg)	Hmotnost (kg)
 Weld stud	Přivařovací svorník
 Weld studs	Přivařovací svorníky
 Wetted material	Materiál ve styku s médiem

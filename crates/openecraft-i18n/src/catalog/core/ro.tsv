@@ -1673,7 +1673,6 @@ Part accessories	Accesorii ale articolelor
 Part description	Descriere articol
 Part differs	Articol diferit
 Part note	Notă articol
-Part numbers	Numere de articol
 Part {} contains itself: {}	Articolul {} se conține pe el însuși: {}
 Part {} has no position number in the bill of materials	Articolul {} nu are număr de poziție în lista de materiale
 Part {} is {} in the PLM system (used by {})	Articolul {} este {} în sistemul PLM (folosit de {})
@@ -2826,6 +2825,7 @@ Wattmeter and varmeter, recording	Wattmetru și varmetru, înregistrator
 Wattmeter, recording	Wattmetru, înregistrator
 Wavemeter	Undametru
 Wearing part	Piesă de uzură
+Weight (kg)	Greutate (kg)
 Weld stud	Bolț sudat
 Weld studs	Bolțuri sudate
 Wetted material	Material în contact cu mediul

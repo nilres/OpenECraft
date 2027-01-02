@@ -1679,7 +1679,6 @@ Part accessories	Artikeltoebehoren
 Part description	Artikelbeschrijving
 Part differs	Artikel wijkt af
 Part note	Artikelopmerking
-Part numbers	Artikelnummers
 Part {} contains itself: {}	Artikel {} bevat zichzelf: {}
 Part {} has no position number in the bill of materials	Artikel {} heeft geen positienummer in de stuklijst
 Part {} is {} in the PLM system (used by {})	Artikel {} is {} in het PLM-systeem (gebruikt door {})
@@ -2837,6 +2836,7 @@ Wattmeter and varmeter, recording	Watt- en blindvermogensmeter, registrerend
 Wattmeter, recording	Wattmeter, registrerend
 Wavemeter	Golflengtemeter
 Wearing part	Slijtagedeel
+Weight (kg)	Gewicht (kg)
 Weld stud	Lasbout
 Weld studs	Lasbouten
 Wetted material	Materiaal in contact met medium

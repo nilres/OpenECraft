@@ -1583,7 +1583,6 @@ Part accessories	部件附件
 Part description	部件描述
 Part differs	部件不同
 Part note	部件备注
-Part numbers	部件编号
 Part {} has no position number in the bill of materials	部件 {} 在物料清单中没有位置编号
 Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}（被 {} 使用）
 Partial	部分
@@ -2690,6 +2689,7 @@ Wattmeter and varmeter, recording	有功和无功功率记录仪
 Wattmeter, recording	功率记录仪
 Wavemeter	波长计
 Wearing part	易损件
+Weight (kg)	重量 (kg)
 Weld stud	焊接螺柱
 Weld studs	焊接螺柱
 Wetted material	接液材料
