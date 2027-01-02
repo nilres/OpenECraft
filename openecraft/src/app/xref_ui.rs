@@ -115,6 +115,7 @@ impl App {
                     ui.label(RichText::new(tr_fmt!("Example: {}", references::fill(&x.fluid_interruption_text, fluid))).monospace());
                 }
             });
+            openecraft_ui::ui_kit::card(ui, |ui| reference_table(ui, x));
             openecraft_ui::ui_kit::card(ui, |ui| {
                 let mut image = !x.hide_contact_image;
                 if ui.checkbox(&mut image, tr("Contact image of coils and overload relays")).changed() {

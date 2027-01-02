@@ -262,6 +262,10 @@ Further switches write references *In parentheses* (`(/3.4)`), with the *Row bef
 overviews, reports or the panel layout a mark of their own. Command:
 `set_cross_references --parentheses --row_first --omit_same_page --differing_aspects --prefixes`.
 
+*Which representation types refer to each other* is a table of the ways a function is drawn: a cleared box
+switches the cross references of functions drawn as its row (single-line, say) to those drawn as its column
+(multi-line) off, in that direction only. Command: `set_cross_references --no_references single_line>multi_line`.
+
 Coils and thermal overload relays draw their contact image below the symbol, right of
 its connection points, so that it stays clear of the conductors of all poles. *Contact
 image of coils and overload relays* switches it off; *Also for other devices with

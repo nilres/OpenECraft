@@ -295,6 +295,11 @@ Seite von `=A1+CAB1` ist ein Ziel in `=A1+CAB2` dann `+CAB2/3.4`. *Präfix nach 
 Querverweisen auf Übersichten, Auswertungen oder den Schaltschrankaufbau ein eigenes Zeichen. Befehle:
 `set_cross_references --parentheses --row_first --omit_same_page --differing_aspects --prefixes`.
 
+*Welche Darstellungsarten aufeinander verweisen* ist eine Tabelle der Arten, wie eine Funktion gezeichnet ist: Ein
+leeres Kästchen schaltet die Querverweise von Funktionen in der Art seiner Zeile (etwa einpolig) auf solche in der
+Art seiner Spalte (mehrpolig) ab, nur in dieser Richtung. Befehl:
+`set_cross_references --no_references single_line>multi_line`.
+
 Spulen und Motorschutzrelais zeichnen ihren Kontaktspiegel unter dem Symbol, rechts
 seiner Anschlusspunkte, so dass er die Leiter aller Pole frei lässt. *Kontaktspiegel von
 Spulen und Motorschutzrelais* schaltet ihn ab; *Auch für andere Geräte mit

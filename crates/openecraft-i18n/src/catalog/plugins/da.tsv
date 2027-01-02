@@ -1315,6 +1315,7 @@ Report scheme: its filter, sort order and columns	Rapportskema: dets filter, sor
 Report scheme; empty: the form of the report	Rapportskema; tom: rapportens formular
 Report the scheme belongs to	Rapport, som skemaet hører til
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapport, f.eks. terminal_diagram, terminal_lineup, cable_connections (påkrævet for en ny blok)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Repræsentationstyper, der ikke henviser til hinanden: fra>til, adskilt af kommaer (single_line>multi_line, overview>multi_line; tom: alle henviser)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Krævet belysningsstyrke på synsopgaveområdet i lx; 0: den for dets anvendelse eller for rummet
 Required illuminance on the working plane in lx; 0: that of the use	Krævet belysningsstyrke på arbejdsplanet i lx; 0: den for anvendelsen
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Krævet jævnhed (mindste over middelbelysningsstyrke), 0 til 1; 0: den for anvendelsen
@@ -1939,6 +1940,7 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {} is an enclosure already	{} er allerede en kapsling
 {} is no EPLAN variant of part {} and no symbol of the project	{} er hverken en EPLAN-variant af artiklen {} eller et symbol i projektet
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} er ikke et bibliotekselement, der afviger fra hovedbiblioteket (navne er <kind>:<key>, som prøvekørslen viser dem)
+{} is no pair from>to of representation types	{} er ikke et par fra>til af repræsentationstyper
 {} is not a connection point (TAG:PIN)	{} er ikke et tilslutningspunkt (TAG:PIN)
 {} is not a language of the project	{} er ikke et sprog i projektet
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} er ikke en meddelelseskode, som check viser den (f.eks. wires.3f9a1c)

@@ -86,6 +86,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Un dosar cu câte un fișier mic pentru fiecare pagină, dispozitiv și articol în locul unui singur fișier de proiect, pentru controlul versiunilor precum git
 A format that gives true for the objects listed; empty: all of them	Un format care dă adevărat pentru obiectele listate; gol: toate
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Cadru în spatele ușii care se rabatează pe balamale: faceți clic pe dulap în vederea 3D (sau pe fața afișată) pentru a-l monta, apoi glisați mânerele pentru a-l muta
+A function drawn in {} shows its cross references to {}	O funcție desenată în {} își arată referințele încrucișate către {}
 A further view of the model beside the others, at the same scale	O altă vedere a modelului lângă celelalte, la aceeași scară
 A grid size the page keeps as its own; (your grid size): the page uses yours	O dimensiune a grilei pe care pagina o păstrează ca proprie; (dimensiunea grilei dumneavoastră): pagina o folosește pe a dumneavoastră
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Un text mare peste fiecare pagină, de ex. CIORNĂ cât timp se pregătește o revizie; textele acceptă substituenți, gol: fără ștampilă.
@@ -2187,6 +2188,7 @@ Own drawn form	Formular desenat propriu
 Own groups	Grupuri proprii
 Own picture	Imagine proprie
 Own place	Loc propriu
+P&I diagram	Diagramă P&I
 PCT loops (pre-planning)	Bucle AMC (preplanificare)
 PDF with comments	PDF cu comentarii
 PDF {}	PDF {}
@@ -2228,6 +2230,7 @@ Pages of the panel layout and of buildings stay in their project	Paginile amplas
 Pages of the selected block	Paginile blocului selectat
 Pages sorted by designation	Pagini sortate după denumire
 Pages, panel layout and plans	Pagini, amplasare în tablou și planuri
+Pair cross-reference	Referință pereche
 Pair objects by	Asociază obiectele după
 Paired objects: {}	Obiecte asociate: {}
 Pairs in schematic order (1-2, 3-4 …)	Perechi în ordinea schemei (1-2, 3-4 …)
@@ -3702,6 +3705,7 @@ Where the roof was clicked in the 3D view	Unde s-a dat clic pe acoperiș în ved
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	De unde provine structura dispozitivului: aspectele egale cu structura din jurul simbolului sunt moștenite și se schimbă când acesta este mutat într-o casetă de structură sau în afara ei; celelalte aspecte sunt ale dispozitivului și rămân.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Unde începe și se termină conductorul: un punct de conexiune din datele articolului, unul generat din șablonul de funcție sau centrul dispozitivului dacă niciun punct de conexiune nu corespunde
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Dacă coloanele reîncep pe fiecare pagină sau continuă pe paginile proiectului sau ale aceleiași structuri
+Which representation types refer to each other	Ce tipuri de reprezentare se referă unul la altul
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Cât timp un instrument așteaptă un punct: tastați-l în mm ca x y de la punctul de bază, @dx dy sau @lungime<unghi de la ultimul punct, ori !x y pe pagină; acționează ca un clic
 Who created the project on the project server and when; not the drawing author below	Cine a creat proiectul pe serverul de proiecte și când; nu autorul desenului de mai jos
 Who deleted an object is shown once the changes are saved	Cine a șters un obiect se afișează după salvarea modificărilor

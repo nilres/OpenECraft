@@ -296,6 +296,11 @@ Otras opciones escriben las referencias *Entre paréntesis* (`(/3.4)`), con la *
 las referencias a vistas generales, informes o al diseño del armario una marca propia. Comandos:
 `set_cross_references --parentheses --row_first --omit_same_page --differing_aspects --prefixes`.
 
+*Qué tipos de representación se refieren entre sí* es una tabla de las formas de dibujar una función: una casilla
+vacía desactiva las referencias cruzadas de las funciones dibujadas como su fila (unifilar, por ejemplo) a las
+dibujadas como su columna (multifilar), solo en ese sentido. Comando:
+`set_cross_references --no_references single_line>multi_line`.
+
 Las bobinas y los relés térmicos dibujan su imagen de contactos debajo del símbolo, a la
 derecha de sus puntos de conexión, de modo que deja libres los conductores de todos los
 polos. *Imagen de contactos de bobinas y relés térmicos* la desactiva; *También para

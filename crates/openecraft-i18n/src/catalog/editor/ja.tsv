@@ -85,6 +85,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	1 つのプロジェクトファイルの代わりに、ページ、機器、部品ごとに小さなファイルを持つフォルダー。git などのバージョン管理用
 A format that gives true for the objects listed; empty: all of them	一覧に載せるオブジェクトに対して真となる書式。空: すべて
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	扉の後ろでヒンジを軸に開くフレーム: 3D ビューでキャビネット（または表示中の面）をクリックして取り付け、グリップをドラッグして移動します
+A function drawn in {} shows its cross references to {}	{}で描かれた機能は{}への相互参照を表示します
 A further view of the model beside the others, at the same scale	他のビューの横に同じ縮尺でモデルのビューをもう一つ追加
 A grid size the page keeps as its own; (your grid size): the page uses yours	ページが独自に保持するグリッドサイズ。（あなたのグリッドサイズ）：ページはあなたのグリッドサイズを使用します
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	各ページに大きく表示する文字（例: リビジョン準備中の「ドラフト」）。プレースホルダーを使えます。空 = なし。
@@ -2125,6 +2126,7 @@ Own drawn form	独自に描画したフォーム
 Own groups	独自のグループ
 Own picture	独自の画像
 Own place	独自の位置
+P&I diagram	P&I図
 PCT loops (pre-planning)	計装ループ (事前計画)
 PDF with comments	コメント付き PDF
 PDF {}	PDF {}
@@ -2165,6 +2167,7 @@ Pages of the panel layout and of buildings stay in their project	盤レイアウ
 Pages of the selected block	選択したブロックのページ
 Pages sorted by designation	識別子順に並べ替えたページ
 Pages, panel layout and plans	ページ、盤レイアウト、図面
+Pair cross-reference	ペア相互参照
 Pair objects by	オブジェクトの対応付け
 Paired objects: {}	対応付けたオブジェクト: {}
 Pairs in schematic order (1-2, 3-4 …)	回路図の順序でペア (1-2、3-4 …)
@@ -3592,6 +3595,7 @@ Where the roof was clicked in the 3D view	3D ビューで屋根をクリック�
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	デバイスの構造の由来: シンボル周囲の構造と等しいアスペクトは継承され、構造ボックスへの出し入れに追従します。その他のアスペクトはデバイス固有のもので、変わりません。
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	電線の始点と終点: 部品データの接続ポイント、機能テンプレートから生成された接続ポイント、または一致する接続ポイントがない場合はデバイスの中心
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	列をページごとに最初から数えるか、プロジェクトまたは同じ構造のページにわたって続けるか
+Which representation types refer to each other	どの表現タイプが互いに参照するか
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	ツールが点を待っている間：mm で基点からの x y、前の点からの @dx dy または @長さ<角度、ページ上の !x y を入力；クリックと同じ働き
 Who created the project on the project server and when; not the drawing author below	プロジェクトサーバーでプロジェクトを作成したユーザーと日時。下の図面作成者ではありません
 Who deleted an object is shown once the changes are saved	オブジェクトを削除した人は、変更を保存すると表示されます

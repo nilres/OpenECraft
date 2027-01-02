@@ -82,6 +82,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("omit_same_page", Kind::Bool, tr_const!("A target on the same page is named by its place alone: .4 (default false)")),
             optional("differing_aspects", Kind::Bool, tr_const!("With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)")),
             optional("prefixes", Kind::Object, tr_const!("Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix")),
+            optional("no_references", Kind::Str, tr_const!("Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)")),
             optional("first_only", Kind::Bool, tr_const!("Show only the first cross reference to each representation type: the first main function, device box (default false)")),
         ],
         run: set_cross_references,
@@ -1186,6 +1187,9 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 x.format.prefixes.insert(class.clone(), prefix.to_string());
             }
         }
+        if let Some(v) = a.str("no_references") {
+            x.unreferred = unreferred(v)?;
+        }
         if let Some(v) = a.str("contact_image_place") {
             x.contact_image_place = ContactImagePlace::from_code(v.trim()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", v)))?;
         }
@@ -1230,8 +1234,26 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             XrefPage::Full => "full",
             XrefPage::LocalInSection => "local",
         };
-        Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "row_separator": x.effective_row_separator(), "structure": structure, "page": page, "interruptions": x.interruptions.code(), "interruption_text": x.interruption_text, "fluid_interruption_text": x.fluid_interruption_text, "interruption_columns": x.interruption_columns, "interruption_limit": x.interruption_limit, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "first_only": x.first_only, "parentheses": x.format.parentheses, "row_first": x.format.row_first, "omit_same_page": x.format.omit_same_page, "differing_aspects": x.format.differing_aspects, "prefixes": x.format.prefixes }))
+        Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "row_separator": x.effective_row_separator(), "structure": structure, "page": page, "interruptions": x.interruptions.code(), "interruption_text": x.interruption_text, "fluid_interruption_text": x.fluid_interruption_text, "interruption_columns": x.interruption_columns, "interruption_limit": x.interruption_limit, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "first_only": x.first_only, "parentheses": x.format.parentheses, "row_first": x.format.row_first, "omit_same_page": x.format.omit_same_page, "differing_aspects": x.format.differing_aspects, "prefixes": x.format.prefixes, "no_references": x.unreferred.iter().map(|(from, to)| format!("{from}>{to}")).collect::<Vec<_>>().join(",") }))
     })
+}
+
+/// The pairs `from>to` of representation types in a list separated by commas.
+fn unreferred(list: &str) -> Result<Vec<(String, String)>, String> {
+    let known = |key: &str| {
+        let key = key.trim();
+        let ty = openecraft_core::representation::referring_types().find(|t| t.key == key);
+        ty.map(|t| t.key.to_string()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown representation type: {}", key)))
+    };
+    let mut pairs = Vec::new();
+    for pair in list.split(',').map(str::trim).filter(|p| !p.is_empty()) {
+        let (from, to) = pair.split_once('>').ok_or_else(|| tr_fmt!("{} is no pair from>to of representation types", pair))?;
+        let pair = (known(from)?, known(to)?);
+        if !pairs.contains(&pair) {
+            pairs.push(pair);
+        }
+    }
+    Ok(pairs)
 }
 
 fn list_cross_references(prj: &Project, a: &Args) -> Result<Value, String> {

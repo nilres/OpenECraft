@@ -86,6 +86,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Папка з одним невеликим файлом на кожну сторінку, пристрій і виріб замість одного файлу проєкту, для систем керування версіями, як-от git
 A format that gives true for the objects listed; empty: all of them	Формат, що дає істину для перелічених об'єктів; порожньо: усі
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Рама за дверима, що повертається на петлях: клацніть по шафі у 3D-вигляді (або по показаній поверхні), щоб установити її, потім перетягніть маркери, щоб перемістити
+A function drawn in {} shows its cross references to {}	Функція, накреслена в {}, показує свої перехресні посилання на {}
 A further view of the model beside the others, at the same scale	Ще один вигляд моделі поруч з іншими, у тому самому масштабі
 A grid size the page keeps as its own; (your grid size): the page uses yours	Крок сітки, який сторінка залишає за собою; (ваш крок сітки): сторінка використовує ваш
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Великий текст через кожну сторінку, наприклад ЧЕРНЕТКА, поки готується зміна; тексти приймають заповнювачі, порожньо: без штампа.
@@ -2186,6 +2187,7 @@ Own drawn form	Власна накреслена форма
 Own groups	Власні групи
 Own picture	Власне зображення
 Own place	Власне місце
+P&I diagram	Схема P&I
 PCT loops (pre-planning)	Контури КВПіА (попереднє планування)
 PDF with comments	PDF з коментарями
 PDF {}	PDF {}
@@ -2227,6 +2229,7 @@ Pages of the panel layout and of buildings stay in their project	Сторінк�
 Pages of the selected block	Сторінки вибраного блоку
 Pages sorted by designation	Сторінки відсортовані за позначенням
 Pages, panel layout and plans	Сторінки, компонування шафи та плани
+Pair cross-reference	Парне посилання
 Pair objects by	Зіставляти об'єкти за
 Paired objects: {}	Зіставлено об'єктів: {}
 Pairs in schematic order (1-2, 3-4 …)	Пари в порядку схеми (1-2, 3-4 …)
@@ -3702,6 +3705,7 @@ Where the roof was clicked in the 3D view	Де у 3D-вигляді клацну
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Звідки береться структура пристрою: аспекти, що збігаються зі структурою навколо символу, успадковуються і змінюються, коли він переміщується в рамку структури або з неї; інші аспекти належать пристрою і зберігаються.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Де провід починається й закінчується: точка підключення з даних виробу, згенерована із шаблону функцій або центр пристрою, якщо жодна точка підключення не підходить
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Чи починаються стовпці заново на кожній сторінці, чи продовжуються сторінками проєкту або тієї самої структури
+Which representation types refer to each other	Які типи подання посилаються один на одного
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Поки інструмент чекає на точку: введіть її в мм як x y від базової точки, @dx dy або @довжина<кут від останньої точки чи !x y на сторінці; діє як клацання
 Who created the project on the project server and when; not the drawing author below	Хто і коли створив проєкт на сервері проєктів; це не автор креслення нижче
 Who deleted an object is shown once the changes are saved	Хто видалив об'єкт, показується після збереження змін

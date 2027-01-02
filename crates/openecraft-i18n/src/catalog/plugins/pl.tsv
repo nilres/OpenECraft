@@ -1316,6 +1316,7 @@ Report scheme: its filter, sort order and columns	Wzorzec raportu: jego filtr, k
 Report scheme; empty: the form of the report	Wzorzec raportu; puste: formularz raportu
 Report the scheme belongs to	Raport, do którego należy wzorzec
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Raport, np. terminal_diagram, terminal_lineup, cable_connections (wymagany dla nowego bloku)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Rodzaje przedstawienia, które nie odsyłają do siebie: z>do, oddzielone przecinkami (single_line>multi_line, overview>multi_line; puste: wszystkie odsyłają)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Wymagane natężenie oświetlenia na obszarze zadania wzrokowego w lx; 0: wartość dla jego przeznaczenia lub pomieszczenia
 Required illuminance on the working plane in lx; 0: that of the use	Wymagane natężenie oświetlenia na płaszczyźnie roboczej w lx; 0: wartość dla przeznaczenia
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Wymagana równomierność (najmniejsze przez średnie natężenie oświetlenia), od 0 do 1; 0: wartość dla przeznaczenia
@@ -1942,6 +1943,7 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {} is an enclosure already	{} jest już obudową
 {} is no EPLAN variant of part {} and no symbol of the project	{} nie jest wariantem EPLAN artykułu {} ani symbolem projektu
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} nie jest elementem biblioteki różniącym się od biblioteki głównej (nazwy mają postać <kind>:<key>, jak wypisuje je przebieg próbny)
+{} is no pair from>to of representation types	{} nie jest parą z>do rodzajów przedstawienia
 {} is not a connection point (TAG:PIN)	{} nie jest punktem połączenia (OZNACZENIE:PIN)
 {} is not a language of the project	{} nie jest językiem projektu
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} nie jest kodem komunikatu wyświetlanym przez check (np. wires.3f9a1c)

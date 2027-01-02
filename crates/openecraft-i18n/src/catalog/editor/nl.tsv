@@ -86,6 +86,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Een map met één klein bestand per pagina, apparaat en artikel in plaats van één projectbestand, voor versiebeheer zoals git
 A format that gives true for the objects listed; empty: all of them	Een indeling die waar geeft voor de opgesomde objecten; leeg: alle
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Frame achter de deur dat op zijn scharnieren uitzwenkt: klik in de 3D-weergave op de kast (of op het getoonde vlak) om het te plaatsen en sleep daarna de grepen om het te verplaatsen
+A function drawn in {} shows its cross references to {}	Een functie getekend in {} toont haar kruisverwijzingen naar {}
 A further view of the model beside the others, at the same scale	Nog een aanzicht van het model naast de andere, op dezelfde schaal
 A grid size the page keeps as its own; (your grid size): the page uses yours	Een rastergrootte die de pagina als eigen bewaart; (je rastergrootte): de pagina gebruikt die van jou
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Een grote tekst over elke pagina, bijv. CONCEPT terwijl een revisie wordt voorbereid; teksten nemen plaatshouders, leeg: geen stempel.
@@ -2187,6 +2188,7 @@ Own drawn form	Zelf getekend formulier
 Own groups	Eigen groepen
 Own picture	Eigen afbeelding
 Own place	Eigen plaats
+P&I diagram	P&ID-schema
 PCT loops (pre-planning)	PCT-lussen (voorplanning)
 PDF with comments	PDF met opmerkingen
 PDF {}	PDF {}
@@ -2228,6 +2230,7 @@ Pages of the panel layout and of buildings stay in their project	Pagina's van de
 Pages of the selected block	Pagina's van het geselecteerde blok
 Pages sorted by designation	Pagina's gesorteerd op aanduiding
 Pages, panel layout and plans	Pagina's, kastlay-out en plattegronden
+Pair cross-reference	Paarverwijzing
 Pair objects by	Objecten koppelen op
 Paired objects: {}	Gekoppelde objecten: {}
 Pairs in schematic order (1-2, 3-4 …)	Paren in schemavolgorde (1-2, 3-4 …)
@@ -3703,6 +3706,7 @@ Where the roof was clicked in the 3D view	Waar in de 3D-weergave op het dak is g
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Waar de structuur van het apparaat vandaan komt: aspecten die gelijk zijn aan de structuur rond het symbool zijn geërfd en volgen wanneer het in of uit een structuurkader wordt verplaatst; andere aspecten zijn van het apparaat zelf en blijven.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Waar de draad begint en eindigt: een aansluitpunt uit de artikelgegevens, een aansluitpunt gegenereerd uit de functiesjabloon, of het midden van het apparaat als geen aansluitpunt overeenkomt
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Of de kolommen op elke pagina opnieuw beginnen of doorlopen over de pagina's van het project of van dezelfde structuur
+Which representation types refer to each other	Welke weergavetypen naar elkaar verwijzen
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Terwijl een gereedschap op een punt wacht: typ het in mm als x y vanaf het basispunt, @dx dy of @lengte<hoek vanaf het laatste punt, of !x y op de pagina; werkt als een klik
 Who created the project on the project server and when; not the drawing author below	Wie het project op de projectserver heeft aangemaakt en wanneer; niet de auteur van de tekening hieronder
 Who deleted an object is shown once the changes are saved	Wie een object heeft verwijderd, wordt getoond zodra de wijzigingen zijn opgeslagen

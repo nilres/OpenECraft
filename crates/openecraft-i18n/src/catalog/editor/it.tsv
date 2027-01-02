@@ -86,6 +86,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Una cartella con un piccolo file per pagina, dispositivo e articolo invece di un unico file di progetto, per il controllo di versione come git
 A format that gives true for the objects listed; empty: all of them	Un formato che dà vero per gli oggetti elencati; vuoto: tutti
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Telaio dietro la porta che ruota sulle cerniere: fare clic sull'armadio nella vista 3D (o sulla faccia mostrata) per inserirlo, quindi trascinare le maniglie per spostarlo
+A function drawn in {} shows its cross references to {}	Una funzione disegnata in {} mostra i suoi riferimenti incrociati a {}
 A further view of the model beside the others, at the same scale	Un'ulteriore vista del modello accanto alle altre, alla stessa scala
 A grid size the page keeps as its own; (your grid size): the page uses yours	Una dimensione della griglia che la pagina mantiene come propria; (la tua dimensione della griglia): la pagina usa la tua
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Un grande testo su ogni pagina, ad es. BOZZA mentre si prepara una revisione; i testi accettano segnaposto, vuoto: nessun timbro.
@@ -2187,6 +2188,7 @@ Own drawn form	Modulo disegnato personalizzato
 Own groups	Gruppi propri
 Own picture	Immagine propria
 Own place	Posizione propria
+P&I diagram	Schema P&I
 PCT loops (pre-planning)	Loop PCT (preprogettazione)
 PDF with comments	PDF con commenti
 PDF {}	PDF {}
@@ -2228,6 +2230,7 @@ Pages of the panel layout and of buildings stay in their project	Le pagine del l
 Pages of the selected block	Pagine del blocco selezionato
 Pages sorted by designation	Pagine ordinate per designazione
 Pages, panel layout and plans	Pagine, layout del quadro e piante
+Pair cross-reference	Riferimento a coppia
 Pair objects by	Abbina gli oggetti per
 Paired objects: {}	Oggetti abbinati: {}
 Pairs in schematic order (1-2, 3-4 …)	Coppie nell'ordine dello schema (1-2, 3-4 …)
@@ -3703,6 +3706,7 @@ Where the roof was clicked in the 3D view	Dove è stato cliccato il tetto nella 
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Da dove proviene la struttura del dispositivo: gli aspetti uguali alla struttura intorno al simbolo sono ereditati e seguono quando entra o esce da un riquadro di struttura; gli altri aspetti sono propri del dispositivo e restano.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Dove il conduttore inizia e finisce: un punto di connessione dai dati dell'articolo, uno generato dal modello di funzione o il centro del dispositivo se nessun punto di connessione corrisponde
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Se le colonne ricominciano a ogni pagina o proseguono sulle pagine del progetto o della stessa struttura
+Which representation types refer to each other	Quali tipi di rappresentazione si riferiscono l'uno all'altro
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Mentre uno strumento attende un punto: digitarlo in mm come x y dal punto base, @dx dy o @lunghezza<angolo dall'ultimo punto, oppure !x y sulla pagina; agisce come un clic
 Who created the project on the project server and when; not the drawing author below	Chi ha creato il progetto sul server di progetto e quando; non è l'autore del disegno qui sotto
 Who deleted an object is shown once the changes are saved	Chi ha eliminato un oggetto viene mostrato dopo il salvataggio delle modifiche

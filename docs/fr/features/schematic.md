@@ -297,6 +297,11 @@ D'autres options écrivent les renvois *Entre parenthèses* (`(/3.4)`), avec la 
 renvois vers les vues d'ensemble, les rapports ou l'implantation d'armoire leur propre marque. Commandes :
 `set_cross_references --parentheses --row_first --omit_same_page --differing_aspects --prefixes`.
 
+*Quels types de représentation se renvoient l'un à l'autre* est un tableau des façons de dessiner une fonction : une
+case vide désactive les renvois des fonctions dessinées comme sa ligne (unifilaire, par exemple) vers celles
+dessinées comme sa colonne (multifilaire), dans ce sens seulement. Commande :
+`set_cross_references --no_references single_line>multi_line`.
+
 Les bobines et les relais thermiques dessinent leur image de contacts sous le symbole, à
 droite de ses points de connexion, de sorte qu'elle laisse libres les conducteurs de tous
 les pôles. *Image de contacts des bobines et des relais thermiques* la désactive ; *Aussi

@@ -1315,6 +1315,7 @@ Report scheme: its filter, sort order and columns	Esquema de relatório: seu fil
 Report scheme; empty: the form of the report	Esquema de relatório; vazio: o formulário do relatório
 Report the scheme belongs to	Relatório ao qual o esquema pertence
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Relatório, por exemplo, terminal_diagram, terminal_lineup, cable_connections (obrigatório para um novo bloco)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Tipos de representação que não se referem uns aos outros: de>para, separados por vírgulas (single_line>multi_line, overview>multi_line; vazio: todos se referem)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Iluminância exigida na área de tarefa em lx; 0: a de seu uso ou da sala
 Required illuminance on the working plane in lx; 0: that of the use	Iluminância exigida no plano de trabalho em lx; 0: a do uso
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Uniformidade exigida (menor sobre a iluminância média), 0 a 1; 0: a do uso
@@ -1939,6 +1940,7 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {} is an enclosure already	{} já é um gabinete
 {} is no EPLAN variant of part {} and no symbol of the project	{} não é uma variante EPLAN da peça {} nem um símbolo do projeto
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} não é um item de biblioteca que difere da biblioteca mestre (os nomes são <kind>:<key>, como a simulação os lista)
+{} is no pair from>to of representation types	{} não é um par de>para de tipos de representação
 {} is not a connection point (TAG:PIN)	{} não é um ponto de conexão (TAG:PIN)
 {} is not a language of the project	{} não é um idioma do projeto
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} não é um código de mensagem como o mostrado por check (por exemplo, wires.3f9a1c)

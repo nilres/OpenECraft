@@ -1296,6 +1296,7 @@ Report scheme: its filter, sort order and columns	报表方案：其筛选、排
 Report scheme; empty: the form of the report	报表方案；空：报表的表单
 Report the scheme belongs to	方案所属的报表
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	报表，例如 terminal_diagram、terminal_lineup、cable_connections（新块必需）
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	不相互引用的表示类型：从>到，以逗号分隔（single_line>multi_line, overview>multi_line；空：全部引用）
 Required illuminance on the task area in lx; 0: that of its use or of the room	任务区上的要求照度，单位 lx；0：采用其用途或房间的值
 Required illuminance on the working plane in lx; 0: that of the use	工作面上的要求照度，单位 lx；0：采用用途的值
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	要求均匀度（最小与平均照度之比），0 到 1；0：采用用途的值
@@ -1912,6 +1913,7 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {} is an enclosure already	{} 已经是机柜
 {} is no EPLAN variant of part {} and no symbol of the project	{} 既不是部件 {} 的 EPLAN 变体，也不是项目符号
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} 不是与主库不同的库条目（名称为 <kind>:<key>，如试运行所列）
+{} is no pair from>to of representation types	{} 不是表示类型的从>到对
 {} is not a connection point (TAG:PIN)	{} 不是连接点 (TAG:PIN)
 {} is not a language of the project	{} 不是项目语言
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} 不是 check 显示的消息代码（例如 wires.3f9a1c）

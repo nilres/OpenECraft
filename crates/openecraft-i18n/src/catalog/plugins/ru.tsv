@@ -1314,6 +1314,7 @@ Report scheme: its filter, sort order and columns	Схема отчёта: её 
 Report scheme; empty: the form of the report	Схема отчёта; пусто: форма отчёта
 Report the scheme belongs to	Отчёт, к которому относится схема
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Отчёт, например terminal_diagram, terminal_lineup, cable_connections (обязателен для нового блока)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Типы представления, которые не ссылаются друг на друга: от>к, через запятую (single_line>multi_line, overview>multi_line; пусто: ссылаются все)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Требуемая освещённость на рабочей зоне в lx; 0: как у её назначения или помещения
 Required illuminance on the working plane in lx; 0: that of the use	Требуемая освещённость на рабочей плоскости в lx; 0: как у назначения
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Требуемая равномерность (наименьшая к средней освещённости), от 0 до 1; 0: как у назначения
@@ -1938,6 +1939,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} is an enclosure already	{} уже является корпусом
 {} is no EPLAN variant of part {} and no symbol of the project	{} не является ни вариантом EPLAN изделия {}, ни символом проекта
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} не является элементом библиотеки, отличающимся от основной библиотеки (имена имеют вид <kind>:<key>, как их перечисляет пробный запуск)
+{} is no pair from>to of representation types	{} не является парой от>к типов представления
 {} is not a connection point (TAG:PIN)	{} не является точкой подключения (TAG:PIN)
 {} is not a language of the project	{} не является языком проекта
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} не является кодом сообщения, как его показывает check (например wires.3f9a1c)

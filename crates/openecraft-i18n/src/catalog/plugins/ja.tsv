@@ -1296,6 +1296,7 @@ Report scheme: its filter, sort order and columns	レポートスキーム: そ�
 Report scheme; empty: the form of the report	レポートスキーム。空: レポートのフォーム
 Report the scheme belongs to	スキームが属するレポート
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	レポート (例: terminal_diagram、terminal_lineup、cable_connections。新しいブロックには必須)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	互いに参照しない表現タイプ：元>先、コンマ区切り（single_line>multi_line, overview>multi_line；空：すべて参照）
 Required illuminance on the task area in lx; 0: that of its use or of the room	作業領域に必要な照度(lx)。0: その用途または部屋の値
 Required illuminance on the working plane in lx; 0: that of the use	作業面に必要な照度(lx)。0: 用途の値
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	必要均斉度(最小照度/平均照度)、0～1。0: 用途の値
@@ -1912,6 +1913,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} is an enclosure already	{} は既にエンクロージャーです
 {} is no EPLAN variant of part {} and no symbol of the project	{} は部品 {} の EPLAN バリアントでもプロジェクトのシンボルでもありません
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} はマスターライブラリと異なるライブラリ項目ではありません (名前は dry_run が一覧表示する <kind>:<key> です)
+{} is no pair from>to of representation types	{}は表現タイプの元>先の組ではありません
 {} is not a connection point (TAG:PIN)	{} は接続ポイントではありません (TAG:PIN)
 {} is not a language of the project	{} はプロジェクトの言語ではありません
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} は check が表示するメッセージコードではありません (例: wires.3f9a1c)

@@ -1315,6 +1315,7 @@ Report scheme: its filter, sort order and columns	Rapportschema: dess filter, so
 Report scheme; empty: the form of the report	Rapportschema; tomt: rapportens formulär
 Report the scheme belongs to	Rapport som schemat hör till
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapport, t.ex. terminal_diagram, terminal_lineup, cable_connections (krävs för ett nytt block)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Representationstyper som inte hänvisar till varandra: från>till, åtskilda med kommatecken (single_line>multi_line, overview>multi_line; tomt: alla hänvisar)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Krävd belysningsstyrka på synuppgiftsområdet i lx; 0: den för dess användning eller rummet
 Required illuminance on the working plane in lx; 0: that of the use	Krävd belysningsstyrka på arbetsplanet i lx; 0: den för användningen
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Krävd jämnhet (minsta genom medelbelysningsstyrka), 0 till 1; 0: den för användningen
@@ -1939,6 +1940,7 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {} is an enclosure already	{} är redan en kapsling
 {} is no EPLAN variant of part {} and no symbol of the project	{} är varken en EPLAN-variant av artikeln {} eller en symbol i projektet
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} är inget biblioteksobjekt som skiljer sig från huvudbiblioteket (namnen är <kind>:<key>, som provkörningen listar dem)
+{} is no pair from>to of representation types	{} är inget par från>till av representationstyper
 {} is not a connection point (TAG:PIN)	{} är inte en anslutningspunkt (TAG:PIN)
 {} is not a language of the project	{} är inte ett språk i projektet
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} är ingen meddelandekod som check visar (t.ex. wires.3f9a1c)

@@ -104,6 +104,13 @@ fn cross_reference_settings() {
     assert!(run(&mut s, "set_cross_references", json!({ "prefixes": { "cellar": "x" } })).is_err());
     assert!(run(&mut s, "set_cross_references", json!({ "prefixes": { "report": 1 } })).is_err());
     assert_eq!(s.project().unwrap().xref.format.prefixes.len(), 1, "a refused setting changes nothing");
+    // Roadmap F07.1: the representation types that do not refer to each other.
+    let x = run(&mut s, "set_cross_references", json!({ "no_references": "single_line>multi_line, overview > multi_line, single_line>multi_line" })).unwrap();
+    assert_eq!(x["no_references"].as_str(), Some("single_line>multi_line,overview>multi_line"));
+    assert!(run(&mut s, "set_cross_references", json!({ "no_references": "single_line" })).is_err());
+    assert!(run(&mut s, "set_cross_references", json!({ "no_references": "single_line>panel_2d" })).is_err());
+    assert_eq!(s.project().unwrap().xref.unreferred.len(), 2, "a refused list changes nothing");
+    assert_eq!(run(&mut s, "set_cross_references", json!({ "no_references": "" })).unwrap()["no_references"].as_str(), Some(""));
 }
 
 #[test]

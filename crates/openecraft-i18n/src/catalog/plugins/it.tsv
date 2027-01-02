@@ -1315,6 +1315,7 @@ Report scheme: its filter, sort order and columns	Schema di report: filtro, ordi
 Report scheme; empty: the form of the report	Schema di report; vuoto: il modulo del report
 Report the scheme belongs to	Report a cui appartiene lo schema
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Report, ad es. terminal_diagram, terminal_lineup, cable_connections (obbligatorio per un nuovo blocco)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Tipi di rappresentazione che non si riferiscono l'uno all'altro: da>a, separati da virgole (single_line>multi_line, overview>multi_line; vuoto: tutti si riferiscono)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Illuminamento richiesto sull'area del compito visivo in lx; 0: quello del suo uso o del locale
 Required illuminance on the working plane in lx; 0: that of the use	Illuminamento richiesto sul piano di lavoro in lx; 0: quello dell'uso
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Uniformità richiesta (illuminamento minimo su illuminamento medio), da 0 a 1; 0: quella dell'uso
@@ -1939,6 +1940,7 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {} is an enclosure already	{} è già un armadio
 {} is no EPLAN variant of part {} and no symbol of the project	{} non è una variante EPLAN dell'articolo {} né un simbolo del progetto
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} non è un elemento di libreria diverso dalla libreria principale (i nomi sono <kind>:<key>, come li elenca la prova)
+{} is no pair from>to of representation types	{} non è una coppia da>a di tipi di rappresentazione
 {} is not a connection point (TAG:PIN)	{} non è un punto di connessione (SIGLA:PIN)
 {} is not a language of the project	{} non è una lingua del progetto
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} non è un codice messaggio come mostrato da check (ad es. wires.3f9a1c)
