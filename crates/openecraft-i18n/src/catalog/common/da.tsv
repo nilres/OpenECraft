@@ -1067,6 +1067,7 @@ Unknown command: {}	Ukendt kommando: {}
 Unknown connector: {}	Ukendt connector: {}
 Unknown device: {}	Ukendt enhed: {}
 Unknown enclosure system: {}	Ukendt kapslingssystem: {}
+Unknown face {}	Ukendt flade {}
 Unknown face: {}	Ukendt flade: {}
 Unknown field: {}	Ukendt felt: {}
 Unknown format: {}	Ukendt format: {}
@@ -1199,6 +1200,7 @@ yes	ja
 {} mm	{} mm
 {} must not be negative	{} må ikke være negativ
 {} on page {}	{} på side {}
+{} pages	{} sider
 {} parts	{} artikler
 {} projects	{} projekter
 {} users	{} brugere

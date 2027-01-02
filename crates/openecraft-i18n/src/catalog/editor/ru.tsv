@@ -319,6 +319,7 @@ As all sheet metal faces	Как все листовые поверхности
 As defined by the check	Как задано проверкой
 As files beside the drawing	Файлами рядом с чертежом
 As in the project	Как в проекте
+As its surface	Как его поверхность
 As set all year	Как задано, весь год
 As set for the device	Как задано для устройства
 As set for the project	Как задано для проекта
@@ -542,6 +543,7 @@ Choose a part…	Выбрать изделие…
 Choose a revision, a checkpoint or a project file to compare the project with.	Выберите ревизию, контрольную точку или файл проекта для сравнения с проектом.
 Choose a room first: floor-standing parts go on its floor.	Сначала выберите помещение: напольные изделия ставятся на его пол.
 Choose a symbol in the Insert center: it gets the tag {}	Выберите символ в Центре вставки: он получит обозначение {}
+Choose an open project or a project file to copy pages from.	Выберите открытый проект или файл проекта, из которого копировать листы.
 Choose another project	Выбрать другой проект
 Choose file…	Выбрать файл…
 Choose image…	Выбрать изображение…
@@ -591,6 +593,7 @@ Click the corner points; double click, Enter, right click or a click on its firs
 Click the corners of a machine or building, double-click to finish	Щёлкните углы машины или здания, дважды щёлкните для завершения
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Щёлкайте по углам границы участка · по первому, двойной щелчок или Enter: замкнуть · Backspace: назад · Esc: стоп
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Щёлкайте по концам внутренних стен; каждый щелчок начинает следующую, концы у стены притягиваются к ней. Esc, Enter или двойной щелчок завершают цепочку, повторный Esc — инструмент.
+Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Щелкните точку, за которую макрос будет держаться на курсоре · Esc или правая кнопка – отмена
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Щёлкните точки, через которые проходит кривая · двойной щелчок, {} или правый щелчок завершает сплайн · Esc для завершения
 Click to add a node of the route network	Щёлкните, чтобы добавить узел сети трасс
 Click to add to the selected text.	Щёлкните, чтобы добавить к выбранному тексту.
@@ -740,6 +743,8 @@ Copy as a new machine	Копировать как новый станок
 Copy as new	Копировать как новую
 Copy built-in…	Копировать встроенную…
 Copy of	Копия проекта
+Copy pages between projects	Копировать листы между проектами
+Copy pages between projects…	Копировать листы между проектами…
 Copy project	Копировать проект
 Copy project…	Копировать проект…
 Copy selected…	Копировать выбранные…
@@ -1449,6 +1454,8 @@ Holding tabs	Удерживающие перемычки
 Holds the time of the simulation; devices can still be operated	Останавливает время симуляции; устройства по-прежнему можно приводить в действие
 Hole to sheet edge	Отверстие до края листа
 Holes and cutouts by machine	Отверстия и вырезы на станке
+Holes of horizontal rails and ducts counted from	Отверстия горизонтальных реек и каналов отсчитываются от
+Holes of vertical rails and ducts counted from	Отверстия вертикальных реек и каналов отсчитываются от
 Holes without a tool of their size	Отверстия без инструмента их размера
 Home	Главная
 Hook distance	Шаг крюков
@@ -1568,6 +1575,7 @@ Insert with	Вставить с
 Insert {} pages	Вставить листы: {}
 Inserted as	Вставляется как
 Inserted {}	Вставлен {}
+Insertion handle	Точка захвата
 Inserts a point in the middle of the segment	Вставляет точку в середину сегмента
 Inside temperature	Внутренняя температура
 Inside without cooling	Внутри без охлаждения
@@ -1747,9 +1755,11 @@ Linked to this request	Связано с этим запросом
 Links between buildings	Связи между зданиями
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Связывает электромагнитные клапаны с катушкой с тем же номером (-QM3 › -MB3) и копирует тексты функций
 List for	Список для
+List only these pages	Показать в списке только эти листы
 List projects	Список проектов
 Listening on {}	Прослушивание {}
 Lists and turns only the pages of a working section; the page open is always listed	Показывает и листает только листы рабочего раздела; открытый лист всегда в списке
+Lists only the pages of a working section	Показывает только листы рабочего раздела
 Live	Под напряжением
 Load WASM plugin…	Загрузить плагин WASM…
 Load losses	Потери короткого замыкания
@@ -1801,6 +1811,7 @@ Macro boxes ({})	Рамки макросов ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Макрос сохранён только в проекте: он закреплён за General, а в библиотеке макросов есть другой с этим именем
 Macro saved to the library	Макрос сохранён в библиотеке
 Macro {} inserted as page {}	Макрос {} вставлен как лист {}
+Macro {} inserted as {} pages, the first is {}	Макрос {} вставлен, листов: {}, первый: {}
 Macro {} saved	Макрос {} сохранён
 Macro, page or state	Макрос, страница или состояние
 Macros ({})	Макросы ({})
@@ -1808,6 +1819,8 @@ Macros inserted from now on are recorded as macro boxes.	Макросы, вст�
 Macros not read ({})	Непрочитанные макросы ({})
 Macros placed on the pages (not printed)	Макросы, размещённые на листах (не печатаются)
 Macro…	Макрос…
+Made by hand, as the machining strategy says: {}	Делается вручную, как задаёт стратегия обработки: {}
+Made by machine	Делается на станке
 Main earthing busbar	Главная заземляющая шина
 Main part of the device	Основное изделие устройства
 Main working window	Главное рабочее окно
@@ -2214,6 +2227,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	О
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Выкл.: отверстия и вырезы не входят в схему сверления и программы станков, сделаны вручную или уже есть
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Выкл.: за год погоды жалюзи остаются заданными в часы, когда солнце светит на рабочую плоскость, и подняты в остальные. Вкл.: они остаются заданными весь год
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Выкл.: часы идут по часовому поясу, в котором лежит долгота участка. Вкл.: вводится их опережение UTC, с учётом летнего времени
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Выключено: отверстия и вырезы этих поверхностей не входят в схему сверления и программы, если элемент не задаёт иное
 Offer it again	Предлагать снова
 Offset for every group	Смещение для каждой группы
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Смещение от одной строки к следующей: вниз для списков, вбок для строк, расположенных рядом
@@ -2397,6 +2411,7 @@ Page name / number	Имя / номер листа
 Page numbers	Номера страниц
 Page numbers count	Нумерация листов
 Page of the target	Страница цели
+Page preview	Предпросмотр листов
 Page properties…	Свойства листа…
 Page template {} saved	Шаблон листа {} сохранён
 Page templates (JSON) from another project	Шаблоны листов (JSON) из другого проекта
@@ -2588,6 +2603,7 @@ Prefix by the kind of the target page	Префикс по виду целево�
 Press a key…	Нажмите клавишу…
 Pressure: {} bar	Давление: {} bar
 Preview	Предпросмотр
+Preview these pages	Предпросмотр этих листов
 Previous item	Предыдущий элемент
 Previous open pane	Предыдущая открытая панель
 Previous page tab	Предыдущая вкладка листа
@@ -2605,6 +2621,7 @@ Production wire list and bill of materials	Производственный сп
 Profile name	Имя профиля
 Profiles	Профили
 Program format	Формат программы
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Программы только с отверстиями и вырезами элементов, выбранных в компоновке шкафа, в одном файле ZIP
 Project (stays unless chosen)	Проект (остаётся, если не выбрано)
 Project access	Доступ к проекту
 Project and user settings in one dialog	Настройки проекта и пользователя в одном диалоге
@@ -2968,11 +2985,13 @@ Save page as template	Сохранить лист как шаблон
 Save page as template…	Сохранить лист как шаблон…
 Save programs…	Сохранить программы…
 Save removal list…	Сохранить список на удаление…
+Save selected items…	Сохранить выбранные элементы…
 Save selected wires…	Сохранить выбранные провода…
 Save selection as macro…	Сохранить выделенное как макрос…
 Save shared projects to the project server automatically	Автоматически сохранять общие проекты на сервере проектов
 Save the box content as the macro in the library	Сохранить содержимое рамки как макрос в библиотеке
 Save this program	Сохранить эту программу
+Save ticked faces…	Сохранить отмеченные поверхности…
 Save to project server	Сохранить на сервере проектов
 Save to project server: {}	Сохранить на сервере проектов: {}
 Save to project server: {} – the connection is lost, saving tries again	Сохранить на сервере проектов: {} – соединение потеряно, сохранение повторит попытку
@@ -3072,12 +3091,14 @@ Select device	Выбрать устройство
 Select none	Снять выделение
 Select objects on the page first	Сначала выделите объекты на листе
 Select on this page	Выделить на этом листе
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Выберите листы на панели «Листы» щелчком с Ctrl или Shift либо выберите «Предпросмотр этих листов» в меню листа или группы
 Select part…	Выбрать изделие…
 Select same type	Выделить тот же тип
 Select same type in frame	Выделить тот же тип в рамке
 Select the devices to number on the page.	Выберите на листе устройства для нумерации.
 Select wire	Выбрать провод
 Select wires on this page	Выделить провода на этом листе
+Selected pages: {}	Выбрано листов: {}
 Selection ({})	Выделение ({})
 Selection: {}	Выделение: {}
 Selective up to (kA)	Селективно до (kA)
@@ -3102,6 +3123,7 @@ Servers	Серверы
 Service space in front	Зона обслуживания спереди
 Session log	Журнал сеанса
 Set base point	Задать базовую точку
+Set by a click	Задать щелчком
 Set by hand	Задать вручную
 Set length	Заданная длина
 Set the cable lengths to the planned cut lengths	Установить длины кабелей равными запланированным длинам отрезков
@@ -3113,6 +3135,7 @@ Settings scheme (JSON)	Схема настроек (JSON)
 Settings taken over: {}	Приняты настройки: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Настройки, затем раздел строк для каждого шага программы. Имена в фигурных скобках заменяются; прописными буквами записывается и текст.
 Settings…	Настройки…
+Several pages marked in the page list become one macro	Несколько листов, отмеченных в списке листов, становятся одним макросом
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Под указателем находится несколько окон: щёлкните то, в которое нужно перенести объекты, и перетащите их снова.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Под указателем находится несколько окон: щёлкните то, в которое нужно перенести лист, и перетащите лист снова.
 Shade every second row	Затенять каждую вторую строку
@@ -3133,6 +3156,7 @@ Shortest profile	Минимальная длина профиля
 Show	Показать
 Show a row of buttons for the view settings at the top of the 3D view	Показывать ряд кнопок настроек вида вверху 3D-вида
 Show all enclosures side by side at their places in the room	Показать все корпуса рядом на их местах в помещении
+Show all pages	Показать все листы
 Show all sections	Показать все разделы
 Show as list	Показать списком
 Show as tiles	Показать плитками
@@ -3191,6 +3215,7 @@ Shows the observer in the lighting view	Показывает наблюдате�
 Shows the page and the 3D view side by side in this workspace	Показывает страницу и 3D-вид рядом в этой рабочей области
 Shows the page as a second page in a window of its own, to move to another monitor	Показывает лист как второй лист в отдельном окне, которое можно перенести на другой монитор
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Показывает лист в отдельном окне с лентой, которое можно перенести на другой монитор; изменения остаются согласованными с главным окном
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Показывает листы другого открытого проекта или файла проекта рядом с листами этого; выбранные листы копируются со структурой, именами и обозначениями устройств, которые вы им зададите
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Показывает последнюю выбранную щелчком панель (свойства, навигатор, инструмент, …) в отдельном окне, которое можно перенести на другой монитор; перетаскивание её вкладки за пределы окна делает то же самое
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Показывает свойства, сохранённые на сервере проектов; вы изменяете их здесь, если имеете право и никто не заблокировал данные проекта
 Shows the room in the lighting view	Показывает помещение на виде освещения
@@ -3232,6 +3257,7 @@ Slat distance	Расстояние между ламелями
 Slat width	Ширина ламелей
 Slot depth	Глубина штробы
 Slots	Слоты
+Small pictures of the pages selected in the Pages pane; a double click opens one	Небольшие изображения листов, выбранных на панели «Листы»; двойной щелчок открывает лист
 Small points	Мелкие точки
 Smallest	Наименьшее
 Smallest cross-section of control circuits	Наименьшее сечение цепей управления
@@ -3410,6 +3436,7 @@ Taken over: {} mounting plates and planes, {} items changed	Перенято м�
 Takes over the layers of a settings scheme, e.g. exported from another project	Принимает слои из схемы настроек, например экспортированной из другого проекта
 Takes the comments as function texts (matched by address)	Принимает комментарии как тексты функций (сопоставление по адресу)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Принимает обозначения точек подключения всех функций этого устройства из шаблонов функций его изделий
+Takes the item's own setting off: made as the machining strategy says of its surface	Снимает собственную настройку элемента: делается так, как стратегия обработки задаёт для его поверхности
 Takes the point out of the route	Убирает точку из пути
 Takes the rights of the role away, whatever other grants give	Отнимает права роли независимо от того, что дают другие назначения
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Выбирает путь с наименьшим весом: его длина в шагах сетки, 1,2 за изгиб и 1,5 за пересечённый провод. Выкл.: провода растягиваются и сохраняют свои углы.
@@ -3477,6 +3504,7 @@ The connection runs from {} to {} now	Соединение теперь идёт
 The connection was removed at the break point	Соединение в точке разделения удалено
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Соединения рисуются типом и толщиной линии слоя, а его цветом — там, где не показан цвет провода; скрытие слоя их не скрывает
 The coordinates start from the page origin again	Координаты снова отсчитываются от начала страницы
+The copies are inserted after page {}	Копии вставляются после листа {}
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Копия создаётся из состояния, сохранённого на сервере проектов. Изменения, которые другие пользователи ещё не сохранили, в неё не входят. Сеансы, блокировки и права доступа не копируются; оригинал остаётся как есть.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Копия последнего сеанса может содержать изменения, которых нет в исправленной папке: она остаётся открытой, а исправленный проект откроется в отдельном окне.
 The crossed wires get free cores of the cable in order	Пересекаемые провода по порядку получают свободные жилы кабеля
@@ -3631,6 +3659,7 @@ The plugin of wiring is switched off	Плагин монтажа проводо�
 The plugin {} is switched off	Плагин «{}» отключён
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Не удалось прочитать плагины, сохранённые из прежних сеансов. Они остаются как есть; плагины, загруженные сейчас из файла, действуют только в этом сеансе.
 The plugins of the last session are still being read. Try again in a moment.	Плагины последнего сеанса ещё считываются. Повторите попытку чуть позже.
+The point of the page the macro hangs on the cursor by when it is inserted	Точка листа, за которую макрос держится на курсоре при вставке
 The point the handle is on; choosing one moves the item there	Точка, на которой лежит точка захвата; выбор перемещает элемент туда
 The point the item is held by when it is moved or mounted	Точка, за которую элемент держат при перемещении или монтаже
 The point's coordinates in the coordinate reference system	Координаты точки в системе координат
@@ -4214,6 +4243,7 @@ vertical	вертикально
 with bus cables	с шинными кабелями
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y от базовой точки · @dx dy или @длина<угол от последней точки · !x y на странице (всегда мм, также в единицах сетки; градусы против часовой стрелки) · Enter в пустом поле завершает фигуру
+x {} mm, y {} mm	x {} mm, y {} mm
 x {}, z {}	x {}, z {}
 {rung} in the text is the number of the rung.	{rung} в тексте — номер ступени.
 {}   {} m east, {} m north of the reference point	{}   {} м к востоку, {} м к северу от опорной точки
@@ -4552,6 +4582,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ Изображение
 ➕ Insert (click into the page)	➕ Вставить (щёлкните на листе)
 ➕ Insert as new page	➕ Вставить как новый лист
+➕ Insert as new pages	➕ Вставить как новые листы
 ➕ Label	➕ Надпись
 ➕ Line	➕ Линия
 ➕ Place property	➕ Разместить свойство

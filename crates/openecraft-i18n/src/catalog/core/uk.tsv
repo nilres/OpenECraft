@@ -740,6 +740,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Евакуаційний шлях {}: {} lx у найтемнішій точці його середньої смуги в аварійному режимі, потрібно {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Евакуаційний шлях {}: {} m його лежать поза приміщеннями його рівня або в меблях і не розраховуються
 Estimated	Оцінено
+Evenly spaced	Рівномірно
 Every page and all data of the project	Усі сторінки та всі дані проєкту
 Every page but the report pages; the report blocks stay to generate them again	Усі сторінки, крім сторінок звітів; блоки звітів залишаються, щоб згенерувати їх знову
 Every wire of the list was exported already and has not changed since	Кожен провід списку вже експортовано, і відтоді він не змінився
@@ -1219,6 +1220,7 @@ Machine number	Номер машини
 Macro {} comes from standard {}, further down the list than {}	Макрос {} походить зі стандарту {}, нижче у списку, ніж {}
 Macro {} has no variant {}	Макрос {} не має варіанта {}
 Macro {} has version {} and version {} (page {})	Макрос {} має версію {} і версію {} (сторінка {})
+Macro {}: a macro of several pages cannot have parameters or components	Макрос {}: макрос із кількох сторінок не може мати параметрів або компонентів
 Macro {}: the macro changed since this box was placed. Update the box first	Макрос {}: макрос змінився після розміщення цієї рамки. Спочатку оновіть рамку
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Спочатку оновіть рамку
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Оновлення рамки накреслить замість нього макрос стандарту {}
@@ -1531,6 +1533,7 @@ Observer {}	Спостерігач {}
 Octagon	Восьмикутник
 Of the free space	За вільним місцем
 Of the nearest rail or duct	За найближчою рейкою або каналом
+Of the whole face	За всією поверхнею
 Office	Офіс
 Ohm	Ом
 Ohmmeter	Омметр
@@ -2190,6 +2193,7 @@ Short circuit between {} and {}	Коротке замикання між {} і {
 Short circuit between {} and {} through {}	Коротке замикання між {} і {} через {}
 Shut-off valve	Запірний клапан
 Side of the connection point designations	Сторона позначень точок підключення
+Side panel	Бічна стінка
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Сигнал
 Signal and operating devices	Сигнальні пристрої та пристрої керування
@@ -2329,6 +2333,9 @@ Suitable for drag chains	Придатний для кабельних ланцю
 Sum	Сума
 Sun {} h a year, {} h where it shines longest	Сонце {} h на рік, {} h там, де воно світить найдовше
 Supplementary bonding	Додаткове вирівнювання потенціалів
+Supplementary field of the page's document kind (structure management)	Додаткове поле виду документа сторінки (керування структурою)
+Supplementary field of the page's function (structure management)	Додаткове поле функції сторінки (керування структурою)
+Supplementary field of the page's location (structure management)	Додаткове поле розташування сторінки (керування структурою)
 Supplementary fields	Додаткові поля
 Suppliers	Постачальники
 Supply and metering	Живлення та облік
@@ -2532,6 +2539,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Світильник мож�
 The machine cannot be read: {}	Не вдається прочитати верстат: {}
 The macro box has no items left	У рамці макросу не залишилося елементів
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Макрос {} походить зі стандарту {}: щоб змінити макрос проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
+The macro {} holds several pages: it can only be inserted as pages	Макрос {} містить кілька сторінок: його можна вставити лише як сторінки
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Макрос {} виробу має назву іншого макросу у стандарті {}: оновлення рамок макросів замінило б його креслення
 The maintenance factor is above 0 and at most 1	Коефіцієнт обслуговування більший за 0 і не більший за 1
 The matching key {} cannot be computed for {}: {}	Ключ зіставлення {} не вдається обчислити для {}: {}
@@ -2639,6 +2647,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	Розділу [{}] потрібні підстановки {}
 The section needs a name	Розділу потрібна назва
 The segment {} has no length to split there	Сегмент {} не має там довжини для розділення
+The selection has no hole or cutout to make	У вибраному немає отворів і вирізів для виготовлення
 The separator of join stays its first argument	Роздільник join залишається його першим аргументом
 The sides of the outline cross or touch each other	Сторони контуру перетинаються або торкаються одна одної
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Симуляція зупинилася на {} с у кроці {}: схемі та програмі ПЛК потрібно забагато обчислень. Задайте менше очікування або довший цикл ПЛК

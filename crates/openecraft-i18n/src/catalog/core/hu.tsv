@@ -740,6 +740,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Menekülési útvonal {}: {} lx a középső sávjának legsötétebb pontján biztonsági üzemben, előírt {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Menekülési útvonal {}: {} m-e a szintje helyiségein kívül vagy bútorban fekszik, és nincs kiszámítva
 Estimated	Becsült
+Evenly spaced	Egyenletesen elosztva
 Every page and all data of the project	A projekt minden oldala és minden adata
 Every page but the report pages; the report blocks stay to generate them again	Minden oldal a kimutatásoldalak kivételével; a kimutatásblokkok megmaradnak, hogy újra elő lehessen állítani őket
 Every wire of the list was exported already and has not changed since	A lista minden vezetéke már exportálva lett, és azóta nem változott
@@ -1219,6 +1220,7 @@ Machine number	Gépszám
 Macro {} comes from standard {}, further down the list than {}	A(z) {} makró a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Macro {} has no variant {}	A(z) {} makrónak nincs {} változata
 Macro {} has version {} and version {} (page {})	A(z) {} makrónak {} és {} verziója is van ({}. oldal)
+Macro {}: a macro of several pages cannot have parameters or components	{} makró: a több oldalas makrónak nem lehetnek paraméterei vagy összetevői
 Macro {}: the macro changed since this box was placed. Update the box first	{} makró: a makró megváltozott a doboz elhelyezése óta. Előbb frissítse a dobozt
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	{} makró: a projektben már nincs meg az a makró, amelyből ezt a keretet elhelyezték. Először frissítse a keretet
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	{} makró: a projektben már nincs meg az a makró, amelyből ezt a keretet elhelyezték. A keret frissítése helyette a(z) {} szabvány makróját rajzolja meg
@@ -1531,6 +1533,7 @@ Observer {}	Megfigyelő {}
 Octagon	Nyolcszög
 Of the free space	A szabad hely szerint
 Of the nearest rail or duct	A legközelebbi sín vagy csatorna szerint
+Of the whole face	A teljes felület szerint
 Office	Iroda
 Ohm	Ohm
 Ohmmeter	Ellenállásmérő
@@ -2190,6 +2193,7 @@ Short circuit between {} and {}	Rövidzárlat {} és {} között
 Short circuit between {} and {} through {}	Rövidzárlat {} és {} között ezen át: {}
 Shut-off valve	Elzárószelep
 Side of the connection point designations	A csatlakozásmegnevezések oldala
+Side panel	Oldalfal
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Jel
 Signal and operating devices	Jelző- és kezelőkészülékek
@@ -2329,6 +2333,9 @@ Suitable for drag chains	Energialáncba alkalmas
 Sum	Összeg
 Sun {} h a year, {} h where it shines longest	Nap {} óra évente, {} óra ott, ahol a legtovább süt
 Supplementary bonding	Kiegészítő védő-potenciálkiegyenlítés
+Supplementary field of the page's document kind (structure management)	Az oldal dokumentumfajtájának kiegészítő mezője (struktúrakezelés)
+Supplementary field of the page's function (structure management)	Az oldal funkciójának kiegészítő mezője (struktúrakezelés)
+Supplementary field of the page's location (structure management)	Az oldal szerelési helyének kiegészítő mezője (struktúrakezelés)
 Supplementary fields	Kiegészítő mezők
 Suppliers	Szállítók
 Supply and metering	Betáplálás és mérés
@@ -2532,6 +2539,7 @@ The luminaire can hang 0 to {} mm below the ceiling	A lámpatest 0–{} mm-rel l
 The machine cannot be read: {}	A gép nem olvasható: {}
 The macro box has no items left	A makródoboznak nem maradt eleme
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} makró a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The macro {} holds several pages: it can only be inserted as pages	A(z) {} makró több oldalt tartalmaz: csak oldalakként szúrható be
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Az alkatrész {} makrójának neve megegyezik a(z) {} szabvány egy másik makrójáéval: a makrókeretek frissítése lecserélné a rajzát
 The maintenance factor is above 0 and at most 1	A karbantartási tényező 0 fölött van és legfeljebb 1
 The matching key {} cannot be computed for {}: {}	A(z) {} párosítási kulcs nem számítható ki ehhez: {}: {}
@@ -2639,6 +2647,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	A(z) [{}] szakasznak szüksége van ezekre a helyőrzőkre: {}
 The section needs a name	A szakasznak név kell
 The segment {} has no length to split there	A(z) {} szakasznak ott nincs felosztható hossza
+The selection has no hole or cutout to make	A kijelölésnek nincs elkészítendő furata vagy kivágása
 The separator of join stays its first argument	A join elválasztója az első argumentuma marad
 The sides of the outline cross or touch each other	A körvonal oldalai keresztezik vagy érintik egymást
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	A szimuláció {} s-nál megállt a(z) {} lépésben: az áramkörnek és a PLC-programnak túl sok a számítanivalója. Várjon rövidebb ideig, vagy adjon a PLC-nek hosszabb ciklust
