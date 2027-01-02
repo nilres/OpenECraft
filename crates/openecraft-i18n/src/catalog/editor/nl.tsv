@@ -99,6 +99,7 @@ A mounting plane on stand-offs: click the mounting plate or a wall of the cabine
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Een naam die de projectserver kent (de aangemelde gebruiker, of een daarvoor getypte gebruikersnaam) ondertekent opmerkingen, markeringen, goedkeuringen en nieuwe revisies, en is de naam die met de goedkeurders wordt vergeleken. Zonder die wordt de naam hierboven geschreven; zonder deze de accountnaam van deze computer of de maker van het project.
 A new enclosure of the same part, bayed at this frame	Een nieuwe behuizing van hetzelfde artikel, aangebouwd bij dit frame
 A new enclosure standing in this room	Een nieuwe behuizing in deze ruimte
+A new page starts whenever the value of the column differs from that of the row above; sort the rows by it	Een nieuwe pagina begint zodra de waarde van de kolom afwijkt van die van de rij erboven; sorteer de rijen daarop
 A new project	Een nieuw project
 A new release is downloaded in the background and installed when you close OpenECraft.	Een nieuwe versie wordt op de achtergrond gedownload en geïnstalleerd wanneer u OpenECraft sluit.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Een nieuwe versie wordt op de achtergrond gedownload en vervangt deze installatie; ze wordt vanaf de volgende start gebruikt.
@@ -222,6 +223,7 @@ Align	Uitlijnen
 Aligned	Uitgelijnd
 Alignment	Uitlijning
 All	Alle
+All aspects	Alle aspecten
 All bodies	Alle lichamen
 All connections take the values of their connection definition points	Alle verbindingen nemen de waarden van hun verbindingsdefinitiepunten over
 All devices are numbered already.	Alle apparaten zijn al genummerd.
@@ -270,6 +272,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Een open elektrische CAE-editor in de geest van EPLAN Electric P8.
 Another enclosure or room has the same name: rename one of them to save the programs or hand them off	Een andere behuizing of ruimte heeft dezelfde naam: hernoem er een om de programma's op te slaan of over te dragen
 Another gesture for the same function	Nog een gebaar voor dezelfde functie
+Another identifier has this text: both become one	Een andere aanduiding heeft deze tekst: beide worden één
 Another tab of the browser edits this project – read only	Een ander tabblad van de browser bewerkt dit project – alleen-lezen
 Another tab of the browser holds the folder	Een ander tabblad van de browser houdt de map bezet
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Een andere variant van een bestaande macro met deze naam (bijv. B), te kiezen bij het invoegen
@@ -457,6 +460,7 @@ Change project properties of the selected projects	Projecteigenschappen van de g
 Change request	Wijzigingsverzoek
 Change requests	Wijzigingsverzoeken
 Change requests (CSV, JSON)	Wijzigingsverzoeken (CSV, JSON)
+Change the identifiers	Aanduidingen wijzigen
 Changed against the frozen routes:	Gewijzigd ten opzichte van de bevroren routes:
 Changed by another user before you got the lock	Gewijzigd door een andere gebruiker voordat je de vergrendeling kreeg
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Ondertussen gewijzigd door een andere gebruiker: {}. Je versie blijft bewaard in het deelvenster Projectserver.
@@ -808,6 +812,7 @@ Default strategy	Standaardstrategie
 Default values	Standaardwaarden
 Define	Definiëren
 Define all used	Alle gebruikte definiëren
+Define the rows	Rijen definiëren
 Defined potentials	Gedefinieerde potentialen
 Del	Del
 Delete PV array	PV-veld verwijderen
@@ -1056,6 +1061,7 @@ Edge the swing frame is hinged at, seen from the front: its wires cross to the c
 Edit in table	Bewerken in tabel
 Edit in table…	Bewerken in tabel…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Bewerkmodus: sleep de gebouwen naar hun plaats in de situatietekening en draai ze; een klik op een ruimte opent die niet meer
+Edit several identifiers	Meerdere aanduidingen bewerken
 Edit template	Sjabloon bewerken
 Editable copy of this plot frame	Bewerkbare kopie van dit plotkader
 Editable copy of this title block	Bewerkbare kopie van dit titelblok
@@ -1181,6 +1187,7 @@ Find	Zoeken
 Find a command	Een opdracht zoeken
 Find a command ({})	Een opdracht zoeken ({})
 Find a command…	Een opdracht zoeken…
+Find and replace	Zoeken en vervangen
 Find and replace in the whole project	Zoeken en vervangen in het hele project
 Find results	Zoekresultaten
 Find similar enclosures	Vergelijkbare behuizingen zoeken
@@ -1534,7 +1541,9 @@ Its pages and subsections go to the section above	De pagina's en subsecties gaan
 Its pages replace the pages taken out	De pagina's ervan vervangen de afgesplitste pagina's
 Its wires take their values from the potential or the project default again	De draden ervan nemen hun waarden weer over van de potentiaal of de projectstandaard
 Join collinear wires	Draden op één lijn samenvoegen
+Join identifiers that get the same text	Aanduidingen die dezelfde tekst krijgen samenvoegen
 Joins	Verbindt
+Joins the identifier that exists	Wordt samengevoegd met de bestaande aanduiding
 Joins wire pieces in a line where nothing else connects (current page)	Voegt draadstukken op één lijn samen waar verder niets op aansluit (huidige pagina)
 Jumper {}	Brug {}
 Jumps over the other:	Springt over de andere:
@@ -2066,6 +2075,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Hier wordt niets gemeten
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Er wordt niets aangevinkt of automatisch overgenomen totdat de geschiedenis van het project weer volledig leesbaar is: {}
 Nothing left in this list.	Niets meer in deze lijst.
+Nothing to change	Niets te wijzigen
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	Niets te bewerken: geen element van de behuizing heeft een gat of uitsparing nodig.
 Nothing to send: the target has every library item of the project as it is.	Niets te verzenden: het doel heeft elk bibliotheekitem van het project zoals het is.
 Nothing to show	Niets weer te geven
@@ -2087,6 +2097,7 @@ Numbering	Nummering
 Numbers removed from {} wires	Nummers van {} draden verwijderd
 Numeric	Numeriek
 Observer	Waarnemer
+Of an identifier only the text of its own level is searched	Van een aanduiding wordt alleen de tekst van het eigen niveau doorzocht
 Of the outer diameter, as laid fixed	Van de buitendiameter, vast gelegd
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Van de buitendiameter; buizen worden gebogen met bochten van anderhalve diameter
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Uit: over een weerjaar is de zonwering zoals ingesteld in de uren waarin de zon op het werkvlak schijnt, en omhoog in de andere. Aan: ze blijft het hele jaar zoals ingesteld
@@ -2104,6 +2115,7 @@ On half of the working plane	Op de helft van het werkvlak
 On startup	Bij het starten
 On the centre line, straight from the luminaires that shine in emergency operation	Op de hartlijn, rechtstreeks van de armaturen die in noodbedrijf branden
 On the roof, joined to the air-termination conductors; move it to its place	Op het dak, verbonden met de opvanggeleiders; verplaats hem naar zijn plaats
+On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Aan: A1.1 wordt A3.1 als A1 A3 wordt. Uit: A1.1 blijft
 One category a line, shown first in this order	Eén categorie per regel, eerst getoond in deze volgorde
 One counter for different identifying letters (-K1, -KT2, -KA3)	Eén teller voor verschillende kenletters (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Eén indeling per regel: objecten die in alle gelijk zijn, delen een rij
@@ -2321,6 +2333,7 @@ Parts with functions: the device gets the part, its first function is placed.	Ar
 Parts without a device ({})	Artikelen zonder apparaat ({})
 Parts: {}	Artikelen: {}
 Paste	Plakken
+Paste rows	Rijen plakken
 Patches of sunlight	Zonvlekken
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Pad voor kabels, slangen of draden boven de plaat: klik op de hoeken, dubbelklik of druk op Enter om te voltooien
 Path function text	Padfunctietekst
@@ -2626,7 +2639,7 @@ Rename in the whole project	Hernoemen in het hele project
 Rename property	Eigenschap hernoemen
 Renames the code on all pages	Hernoemt de code op alle pagina's
 Renames the devices (all their functions, also on other pages)	Hernoemt de apparaten (al hun functies, ook op andere pagina's)
-Renames the identifier and the levels below it on all pages and in all device tags	Hernoemt de aanduiding en de onderliggende niveaus op alle pagina's en in alle apparaataanduidingen
+Renames the identifier on all pages and in all device tags	Hernoemt de aanduiding op alle pagina's en in alle apparaataanduidingen
 Rename…	Naam wijzigen…
 Renumber 1 … n	Opnieuw nummeren 1 … n
 Renumber contact	Contact opnieuw nummeren
@@ -2759,6 +2772,7 @@ Row distance	Rijafstand
 Row drawing	Rijtekening
 Row labels	Rijlabels
 Rows	Rijen
+Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Uit een spreadsheet gekopieerde rijen: de aanduiding in de eerste kolom, de beschrijving in de tweede
 Rows of tables behind each other	Rijen tafels achter elkaar
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Rijen schuine tafels op palen vóór wat er in de installatie staat, naar voren gericht; verplaats het naar zijn plek
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Rijen op vrijgegeven pagina's kunnen niet worden gewijzigd. Een regeleinde in een tekst wordt geschreven als \\n.
@@ -3685,6 +3699,7 @@ Upload database ({})	Database uploaden ({})
 Upload selected part	Geselecteerd artikel uploaden
 Upload the current project as a new shared project:	Het huidige project uploaden als nieuw gedeeld project:
 Upload to {}	Uploaden naar {}
+Upper case	Hoofdletters
 Upstream part	Voorgeschakeld artikel
 Use as my default	Als mijn standaard gebruiken
 Use as project default	Als projectstandaard gebruiken
@@ -3841,6 +3856,7 @@ With everything below it	Met alles eronder
 With everything below it: =A1 takes the devices of =A1.P2 too	Met alles eronder: =A1 neemt ook de apparaten van =A1.P2
 With its middle where the roof was clicked in the 3D view	Met het midden waar in de 3D-weergave op het dak is geklikt
 With the current pages; the approvals so far become void	Met de huidige pagina's; de goedkeuringen tot nu toe vervallen
+With the levels below	Met de niveaus eronder
 With values only	Alleen met waarden
 Withdraw	Intrekken
 Without a reference point the plant is measured from its origin, north towards the rear.	Zonder referentiepunt wordt de installatie vanuit haar oorsprong gemeten, noorden naar achteren.
@@ -4129,6 +4145,7 @@ x {}, z {}	x {}, z {}
 {} has no page to copy the objects onto.	{} heeft geen pagina om de objecten op te kopiëren.
 {} has tripped at {} A	{} is aangesproken bij {} A
 {} has unsaved changes. Discard them?	{} heeft niet-opgeslagen wijzigingen. Verwerpen?
+{} identifiers changed, on {} pages and devices	{} aanduidingen gewijzigd, op {} pagina's en apparaten
 {} imported into the parts database and added as enclosure {}	{} geïmporteerd in de artikeldatabase en toegevoegd als behuizing {}
 {} imported into the parts database and placed as {}	{} in de artikeldatabase geïmporteerd en geplaatst als {}
 {} in emergency operation	{} in noodbedrijf

@@ -1771,7 +1771,7 @@ Les hôtes qui annoncent `form_customization` acceptent ces champs supplémentai
 - Les formulaires de rapport prennent `totals` (colonnes additionnées sous la dernière
   ligne), `hide_sums` (omet les sommes que le rapport calcule lui-même, les prix de la
   nomenclature par devise ; sinon un formulaire les reprend dans sa ligne de total à la
-  place des lignes de somme du rapport), `shade_rows` et `align` (`{column: "Left" | "Center" | "Right"}`) ; les pages de
+  place des lignes de somme du rapport), `new_page` (colonnes dont la valeur commence une nouvelle page quand elle change), `shade_rows` et `align` (`{column: "Left" | "Center" | "Right"}`) ; les pages de
   rapport figées les gardent dans `totals`, `shade_rows` et `align` de leur tableau.
 
 Commandes : `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`

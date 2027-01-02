@@ -99,6 +99,7 @@ A mounting plane on stand-offs: click the mounting plate or a wall of the cabine
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Ім’я, відоме серверу проєктів (користувач, що увійшов, або введене для нього ім’я користувача), підписує коментарі, позначки, затвердження та нові ревізії і порівнюється зі списком тих, хто затверджує. Без нього записується ім’я вище; без цього — ім’я облікового запису цього комп’ютера або автор проєкту.
 A new enclosure of the same part, bayed at this frame	Нова шафа того самого виробу, прибудована біля цієї рамки
 A new enclosure standing in this room	Новий корпус у цьому приміщенні
+A new page starts whenever the value of the column differs from that of the row above; sort the rows by it	Нова сторінка починається, коли значення стовпця відрізняється від значення в рядку вище; відсортуйте рядки за ним
 A new project	Новий проєкт
 A new release is downloaded in the background and installed when you close OpenECraft.	Нова версія завантажується у фоновому режимі й встановлюється під час закриття OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Нова версія завантажується у фоновому режимі й замінює цю інсталяцію; вона використовується з наступного запуску.
@@ -222,6 +223,7 @@ Align	Вирівняти
 Aligned	Вирівняний
 Alignment	Вирівнювання
 All	Усі
+All aspects	Усі аспекти
 All bodies	Усі тіла
 All connections take the values of their connection definition points	Усі з’єднання беруть значення своїх точок визначення з’єднання
 All devices are numbered already.	Усі пристрої вже пронумеровано.
@@ -270,6 +272,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Відкритий електротехнічний САПР-редактор у дусі EPLAN Electric P8.
 Another enclosure or room has the same name: rename one of them to save the programs or hand them off	Інший корпус або приміщення має таке саме ім'я: перейменуйте один із них, щоб зберегти або передати програми
 Another gesture for the same function	Ще один жест для тієї ж функції
+Another identifier has this text: both become one	Інше позначення має цей текст: обидва стануть одним
 Another tab of the browser edits this project – read only	Цей проєкт редагується в іншій вкладці браузера – лише читання
 Another tab of the browser holds the folder	Папку зайняла інша вкладка браузера
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Інший варіант наявного макросу з цією назвою (напр. B), вибирається під час вставлення
@@ -457,6 +460,7 @@ Change project properties of the selected projects	Змінити властив
 Change request	Запит на зміну
 Change requests	Запити на зміни
 Change requests (CSV, JSON)	Запити на зміни (CSV, JSON)
+Change the identifiers	Змінити позначення
 Changed against the frozen routes:	Змінено відносно зафіксованих трас:
 Changed by another user before you got the lock	Змінено іншим користувачем до того, як ви отримали блокування
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Тим часом змінено іншим користувачем: {}. Вашу версію збережено на панелі «Сервер проєктів».
@@ -807,6 +811,7 @@ Default strategy	Типова стратегія
 Default values	Значення за замовчуванням
 Define	Визначити
 Define all used	Визначити всі використані
+Define the rows	Визначити рядки
 Defined potentials	Визначені потенціали
 Del	Del
 Delete PV array	Видалити фотоелектричне поле
@@ -1055,6 +1060,7 @@ Edge the swing frame is hinged at, seen from the front: its wires cross to the c
 Edit in table	Редагувати в таблиці
 Edit in table…	Редагувати в таблиці…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Режим редагування: перетягуйте будівлі на їхні місця на ситуаційному плані й повертайте їх; клацання по приміщенню більше не відкриває його
+Edit several identifiers	Редагувати кілька позначень
 Edit template	Редагувати шаблон
 Editable copy of this plot frame	Редагована копія цієї рамки аркуша
 Editable copy of this title block	Редагована копія цього основного напису
@@ -1180,6 +1186,7 @@ Find	Знайти
 Find a command	Знайти команду
 Find a command ({})	Знайти команду ({})
 Find a command…	Знайти команду…
+Find and replace	Знайти й замінити
 Find and replace in the whole project	Знайти й замінити в усьому проєкті
 Find results	Результати пошуку
 Find similar enclosures	Знайти схожі корпуси
@@ -1533,7 +1540,9 @@ Its pages and subsections go to the section above	Його сторінки та
 Its pages replace the pages taken out	Його сторінки замінюють винесені сторінки
 Its wires take their values from the potential or the project default again	Його проводи знову беруть значення від потенціалу або значення проєкту за замовчуванням
 Join collinear wires	Об’єднати колінеарні проводи
+Join identifiers that get the same text	Об'єднати позначення, що отримують однаковий текст
 Joins	З'єднує
+Joins the identifier that exists	Об'єднується з наявним позначенням
 Joins wire pieces in a line where nothing else connects (current page)	Об’єднує відрізки проводів на одній лінії, де більше нічого не підключено (поточна сторінка)
 Jumper {}	Перемичка {}
 Jumps over the other:	Перескакує через інший:
@@ -2065,6 +2074,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Тут нічого не вимірюється
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Нічого не позначається й не береться автоматично, доки історію проєкту не вдасться знову прочитати повністю: {}
 Nothing left in this list.	У цьому списку нічого не залишилося.
+Nothing to change	Немає чого змінювати
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	Обробляти нічого: жодному елементу корпусу не потрібні отвір або виріз.
 Nothing to send: the target has every library item of the project as it is.	Немає чого надсилати: цільова папка має кожен елемент бібліотеки проєкту в його поточному вигляді.
 Nothing to show	Нічого показати
@@ -2086,6 +2096,7 @@ Numbering	Нумерація
 Numbers removed from {} wires	Номери вилучено з проводів: {}
 Numeric	Числовий
 Observer	Спостерігач
+Of an identifier only the text of its own level is searched	У позначенні пошук іде лише в тексті його власного рівня
 Of the outer diameter, as laid fixed	Від зовнішнього діаметра, при стаціонарному прокладанні
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Від зовнішнього діаметра; труби згинаються відводами у півтора діаметра
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Вимк.: протягом року погоди сонцезахист у години, коли сонце світить на робочу площину, залишається як задано, а в інші години піднятий. Увімк.: він залишається як задано протягом усього року
@@ -2103,6 +2114,7 @@ On half of the working plane	На половині робочої площини
 On startup	Під час запуску
 On the centre line, straight from the luminaires that shine in emergency operation	На осьовій лінії, безпосередньо від світильників, які світять в аварійному режимі
 On the roof, joined to the air-termination conductors; move it to its place	На даху, з'єднаний з блискавкоприймальними провідниками; перемістіть його на місце
+On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Увімкнено: A1.1 стає A3.1, коли A1 стає A3. Вимкнено: A1.1 залишається
 One category a line, shown first in this order	Одна категорія на рядок, показуються першими в цьому порядку
 One counter for different identifying letters (-K1, -KT2, -KA3)	Один лічильник для різних літерних кодів (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Один формат на рядок: об'єкти, однакові в усіх, ділять рядок
@@ -2320,6 +2332,7 @@ Parts with functions: the device gets the part, its first function is placed.	В
 Parts without a device ({})	Вироби без пристрою ({})
 Parts: {}	Вироби: {}
 Paste	Вставити з буфера
+Paste rows	Вставити рядки
 Patches of sunlight	Плями сонячного світла
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Траса для кабелів, шлангів або проводів над панеллю: клацніть кути, подвійне клацання або Enter – завершити
 Path function text	Текст функції шляху
@@ -2625,7 +2638,7 @@ Rename in the whole project	Перейменувати в усьому проє�
 Rename property	Перейменувати властивість
 Renames the code on all pages	Перейменовує код на всіх сторінках
 Renames the devices (all their functions, also on other pages)	Перейменовує пристрої (усі їхні функції, також на інших сторінках)
-Renames the identifier and the levels below it on all pages and in all device tags	Перейменовує позначення та рівні під ним на всіх сторінках і в усіх позначеннях пристроїв
+Renames the identifier on all pages and in all device tags	Перейменовує позначення на всіх сторінках і в усіх позначеннях пристроїв
 Rename…	Перейменувати…
 Renumber 1 … n	Перенумерувати 1 … n
 Renumber contact	Перенумерувати контакт
@@ -2758,6 +2771,7 @@ Row distance	Відстань між рядами
 Row drawing	Креслення рядка
 Row labels	Позначення рядків
 Rows	Ряди
+Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Рядки, скопійовані з електронної таблиці: позначення в першому стовпці, його опис у другому
 Rows of tables behind each other	Ряди столів один за одним
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Ряди похилих столів на стійках перед тим, що стоїть в установці, звернені вперед; перемістіть поле на його місце
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Рядки на затверджених сторінках не можна змінити. Розрив рядка в тексті записується як \\n.
@@ -3684,6 +3698,7 @@ Upload database ({})	Вивантажити базу даних ({})
 Upload selected part	Вивантажити вибраний виріб
 Upload the current project as a new shared project:	Вивантажити поточний проєкт як новий спільний проєкт:
 Upload to {}	Передати в {}
+Upper case	Великі літери
 Upstream part	Попередній виріб
 Use as my default	Використати як моє типове значення
 Use as project default	Використовувати як стандарт проєкту
@@ -3840,6 +3855,7 @@ With everything below it	З усім, що під ним
 With everything below it: =A1 takes the devices of =A1.P2 too	З усім, що нижче: =A1 охоплює і пристрої =A1.P2
 With its middle where the roof was clicked in the 3D view	Серединою там, де у 3D-вигляді клацнули по даху
 With the current pages; the approvals so far become void	З поточними сторінками; наявні погодження втрачають чинність
+With the levels below	З рівнями нижче
 With values only	Лише зі значеннями
 Withdraw	Відкликати
 Without a reference point the plant is measured from its origin, north towards the rear.	Без опорної точки установка вимірюється від початку координат, північ — назад.
@@ -4128,6 +4144,7 @@ x {}, z {}	x {}, z {}
 {} has no page to copy the objects onto.	У {} немає сторінки, на яку можна скопіювати об’єкти.
 {} has tripped at {} A	{}: спрацювання за {} A
 {} has unsaved changes. Discard them?	У {} є незбережені зміни. Скасувати їх?
+{} identifiers changed, on {} pages and devices	Змінено позначень: {}, на сторінках і пристроях: {}
 {} imported into the parts database and added as enclosure {}	{} імпортовано до бази виробів і додано як корпус {}
 {} imported into the parts database and placed as {}	{} імпортовано до бази даних виробів і розміщено як {}
 {} in emergency operation	{} в аварійному режимі

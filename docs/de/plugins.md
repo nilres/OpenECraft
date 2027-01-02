@@ -1774,7 +1774,7 @@ Hosts, die `form_customization` bekannt geben, nehmen diese weiteren Felder von
 - Auswertungsformulare nehmen `totals` (unter der letzten Zeile summierte Spalten),
   `hide_sums` (lässt die Summen weg, die die Auswertung selbst bildet, die Preise der
   Stückliste je Währung; sonst nimmt ein Formular sie anstelle der eigenen Summenzeilen
-  der Auswertung in seine Summenzeile auf), `shade_rows` und `align` (`{column: "Left" | "Center" | "Right"}`) an; eingefrorene
+  der Auswertung in seine Summenzeile auf), `new_page` (Spalten, deren Wert eine neue Seite beginnt, wenn er sich ändert), `shade_rows` und `align` (`{column: "Left" | "Center" | "Right"}`) an; eingefrorene
   Berichtsseiten behalten sie in `totals`, `shade_rows` und `align` ihrer Tabelle.
 
 Befehle: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`

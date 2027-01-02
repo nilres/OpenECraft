@@ -201,6 +201,11 @@ erste Gruppe kommt und wenn die letzte entfällt; nur ihre Beschreibung wird jed
 
 ## Formulare
 
+**Neue Seite, wenn sich ein Wert ändert**: Jede unter *Neue Seite* gewählte Spalte beginnt eine neue Seite des Berichts, wo
+ihr Wert von dem der Zeile darüber abweicht. Die Zeilen nach der Spalte sortieren, damit
+die Seiten eines Wertes zusammen stehen. In `set_report_scheme`
+und `set_report_form` (Standardformular): `new_page`.
+
 Schriftfelder sind Listen aus Linien, Rechtecken, Texten mit Platzhaltern
 (`{project}`, `{page}`, `{sheet}`, `{page.previous}` / `{page.next}`, `{rev.date}`,
 Revisionstabellen mit `{rev.1.name}`, `{rev.2.name}` …, Benutzereigenschaften

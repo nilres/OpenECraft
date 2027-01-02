@@ -1771,7 +1771,7 @@ Los anfitriones que anuncian `form_customization` aceptan estos campos adicional
 - Los formularios de informe admiten `totals` (columnas sumadas debajo de la última fila),
   `hide_sums` (omite las sumas que el informe calcula por sí mismo, los precios de la
   lista de materiales por moneda; si no, un formulario las incluye en su fila de total en
-  lugar de las filas de suma propias del informe), `shade_rows` y `align` (`{column: "Left" | "Center" | "Right"}`); las páginas de informe
+  lugar de las filas de suma propias del informe), `new_page` (columnas cuyo valor empieza una página nueva cuando cambia), `shade_rows` y `align` (`{column: "Left" | "Center" | "Right"}`); las páginas de informe
   congeladas los mantienen en `totals`, `shade_rows` y `align` de su tabla.
 
 Comandos: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`

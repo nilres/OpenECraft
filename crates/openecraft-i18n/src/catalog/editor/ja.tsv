@@ -98,6 +98,7 @@ A mounting plane on stand-offs: click the mounting plate or a wall of the cabine
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	プロジェクトサーバーが知っている名前 (サインインしたユーザー、またはそのために入力したユーザー名) がコメント、マークアップ、承認、新しいリビジョンに使われ、承認者と照合される名前になります。ない場合は上の名前が書き込まれ、それもない場合はこのコンピューターのアカウント名またはプロジェクトの作成者です。
 A new enclosure of the same part, bayed at this frame	同じ部品の新しい筐体をこのフレームに連結します
 A new enclosure standing in this room	この部屋に置く新しいエンクロージャー
+A new page starts whenever the value of the column differs from that of the row above; sort the rows by it	列の値が上の行と異なるたびに新しいページが始まります。行をその列で並べ替えてください
 A new project	新しいプロジェクト
 A new release is downloaded in the background and installed when you close OpenECraft.	新しいリリースはバックグラウンドでダウンロードされ、OpenECraft を閉じるとインストールされます。
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	新しいリリースはバックグラウンドでダウンロードされ、このインストールを置き換えます。次回の起動から使われます。
@@ -219,6 +220,7 @@ Align	整列
 Aligned	平行
 Alignment	整列
 All	すべて
+All aspects	すべてのアスペクト
 All connections take the values of their connection definition points	すべての接続が接続定義ポイントの値を引き継ぎます
 All devices are numbered already.	すべてのデバイスにはすでに番号が付いています。
 All devices between these heights (11.2.1); 0 … 0 switches the check off	すべてのデバイスをこの高さの範囲内に配置 (11.2.1)。0 … 0 でチェックをオフ
@@ -265,6 +267,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	EPLAN Electric P8 の考え方に基づくオープンな電気 CAE エディター。
 Another enclosure or room has the same name: rename one of them to save the programs or hand them off	別のエンクロージャーまたは部屋が同じ名前です。プログラムを保存または引き渡すには、どちらかの名前を変更してください
 Another gesture for the same function	同じ機能の別のジェスチャー
+Another identifier has this text: both become one	別の識別子がこのテキストです。両方が 1 つになります
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	この名前の既存マクロの別バリアント (例: B)。挿入時に選択します
 Answer the open question first, then drop the project again	先に未回答の質問に答えてから、プロジェクトをもう一度ドロップしてください
 Any project file: its settings, forms, structure, potentials and pages start the new project	任意のプロジェクトファイル: その設定、フォーム、構造、電位、ページが新しいプロジェクトの初期内容になります
@@ -445,6 +448,7 @@ Change project properties of the selected projects	選択したプロジェク�
 Change request	変更依頼
 Change requests	変更依頼
 Change requests (CSV, JSON)	変更依頼 (CSV、JSON)
+Change the identifiers	識別子を変更
 Changed against the frozen routes:	固定されたルートからの変更:
 Changed by another user before you got the lock	ロックを取得する前に別のユーザーが変更しました
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	その間に別のユーザーが変更しました: {}。あなたの版はプロジェクトサーバーのペインに保管されています。
@@ -787,6 +791,7 @@ Default strategy	既定の方針
 Default values	既定値
 Define	定義
 Define all used	使用中のものをすべて定義
+Define the rows	行を定義
 Defined potentials	定義済みの電位
 Del	Del
 Delete PV array	PVアレイを削除
@@ -1030,6 +1035,7 @@ Edge the swing frame is hinged at, seen from the front: its wires cross to the c
 Edit in table	表で編集
 Edit in table…	表で編集…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	編集モード：配置図で建物をその位置へドラッグして回転します。部屋をクリックしても開かなくなります
+Edit several identifiers	複数の識別子を編集
 Edit template	テンプレートを編集
 Editable copy of this plot frame	この図枠の編集可能なコピー
 Editable copy of this title block	この表題欄の編集可能なコピー
@@ -1151,6 +1157,7 @@ Find	検索
 Find a command	コマンドを検索
 Find a command ({})	コマンドを検索 ({})
 Find a command…	コマンドを検索…
+Find and replace	検索と置換
 Find and replace in the whole project	プロジェクト全体で検索と置換
 Find results	検索結果
 Find similar enclosures	近いエンクロージャーを検索
@@ -1496,6 +1503,8 @@ Its pages and subsections go to the section above	そのページとサブセク
 Its pages replace the pages taken out	そのページで切り出されたページが置き換えられます
 Its wires take their values from the potential or the project default again	その電線は再び電位またはプロジェクトの既定値から値を引き継ぎます
 Join collinear wires	一直線上の電線を結合
+Join identifiers that get the same text	同じテキストになる識別子を 1 つにまとめる
+Joins the identifier that exists	既存の識別子と 1 つになります
 Joins wire pieces in a line where nothing else connects (current page)	他に何も接続されていない一直線上の電線部分を結合します (現在のページ)
 Jumper {}	ジャンパー {}
 Jumps over the other:	もう一方を越える:
@@ -2008,6 +2017,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	ここでは何も測定されていません
 Nothing is ticked or followed until the history of the project can be read whole again: {}	プロジェクトの履歴を再びすべて読み取ることができるまで、自動では何も選択も取り込みもされません: {}
 Nothing left in this list.	このリストには何も残っていません。
+Nothing to change	変更するものはありません
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	加工するものはありません: エンクロージャーに穴や切り欠きが必要な要素がありません。
 Nothing to send: the target has every library item of the project as it is.	送信するものはありません: 送信先にはプロジェクトのすべてのライブラリ項目がそのままあります。
 Nothing to show	表示する項目がありません
@@ -2028,6 +2038,7 @@ Numbering	番号付け
 Numbers removed from {} wires	{} 本の電線から番号を削除しました
 Numeric	数値
 Observer	観測者
+Of an identifier only the text of its own level is searched	識別子のうち、自身の階層のテキストだけを検索します
 Of the outer diameter, as laid fixed	外径の倍数、固定敷設時
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	外径の倍数。配管は直径の1.5倍のエルボで曲げられます
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	オフ: 年間気象では、太陽が作業面に当たる時間はブラインドは設定どおりで、それ以外は上げられます。オン: 年間を通して設定どおり
@@ -2045,6 +2056,7 @@ On half of the working plane	作業面の半分で
 On startup	起動時
 On the centre line, straight from the luminaires that shine in emergency operation	中心線上、非常時に点灯する照明器具から直接
 On the roof, joined to the air-termination conductors; move it to its place	屋根の上で受雷導体に接続されます。位置まで移動してください
+On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	オン: A1 が A3 になると A1.1 は A3.1 になります。オフ: A1.1 は変わりません
 One counter for different identifying letters (-K1, -KT2, -KA3)	異なる識別文字に共通のカウンター (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	1 行に 1 つの書式: すべてで等しいオブジェクトは 1 行を共有します
 One leaf	片開き
@@ -2257,6 +2269,7 @@ Parts with functions: the device gets the part, its first function is placed.	�
 Parts without a device ({})	デバイスのない部品 ({})
 Parts: {}	部品: {}
 Paste	貼り付け
+Paste rows	行を貼り付け
 Patches of sunlight	日だまり
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	板上のケーブル、チューブ、電線の経路: コーナーをクリックし、ダブルクリックまたは Enter で終了
 Path function text	パス機能テキスト
@@ -2548,7 +2561,7 @@ Rename in the whole project	プロジェクト全体で名前を変更
 Rename property	プロパティの名前を変更
 Renames the code on all pages	すべてのページでコードの名前を変更します
 Renames the devices (all their functions, also on other pages)	デバイス名を変更します (すべての機能、他のページも含む)
-Renames the identifier and the levels below it on all pages and in all device tags	すべてのページとすべてのデバイスタグで、識別子とその下位の階層の名前を変更します
+Renames the identifier on all pages and in all device tags	すべてのページとすべてのデバイスタグで、識別子の名前を変更します
 Rename…	名前の変更…
 Renumber 1 … n	番号を振り直す 1 … n
 Renumber contact	接点番号を振り直す
@@ -2677,6 +2690,7 @@ Row distance	列間隔
 Row drawing	行図形
 Row labels	行ラベル
 Rows	段
+Rows copied from a spreadsheet: the identifier in the first column, its description in the second	表計算からコピーした行: 1 列目に識別子、2 列目にその説明
 Rows of tables behind each other	前後に並ぶ架台の列
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	施設内にあるものの手前に、杭の上の傾斜した架台を前向きに列に並べます。所定の位置へ移動してください
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	リリース済みのページ上の行は変更できません。テキスト内の改行は \\n と記述します。
@@ -3575,6 +3589,7 @@ Upload database ({})	データベースをアップロード ({})
 Upload selected part	選択した部品をアップロード
 Upload the current project as a new shared project:	現在のプロジェクトを新しい共有プロジェクトとしてアップロード:
 Upload to {}	{} にアップロード
+Upper case	大文字
 Upstream part	上位部品
 Use as my default	自分の既定値として使用
 Use as project default	プロジェクトの既定値として使用
@@ -3729,6 +3744,7 @@ With everything below it	下位のすべてを含む
 With everything below it: =A1 takes the devices of =A1.P2 too	下位のすべてを含む: =A1 は =A1.P2 のデバイスも対象にします
 With its middle where the roof was clicked in the 3D view	中心を 3D ビューで屋根をクリックした位置に置く
 With the current pages; the approvals so far become void	現在のページで再提出します。これまでの承認は無効になります
+With the levels below	下の階層も含める
 With values only	値があるもののみ
 Withdraw	取り下げ
 Without a reference point the plant is measured from its origin, north towards the rear.	基準点がない場合、設備は原点から測定され、北は後方です。
@@ -4006,6 +4022,7 @@ x {}, z {}	x {}, z {}
 {} has no page to copy the objects onto.	{} にはオブジェクトのコピー先となるページがありません。
 {} has tripped at {} A	{} が {} A でトリップしました
 {} has unsaved changes. Discard them?	{} には未保存の変更があります。破棄しますか?
+{} identifiers changed, on {} pages and devices	{} 個の識別子を変更しました（ページとデバイス: {}）
 {} imported into the parts database and added as enclosure {}	{0} を部品データベースにインポートし、エンクロージャー {1} として追加しました
 {} imported into the parts database and placed as {}	{} を部品データベースにインポートし、{} として配置しました
 {} in emergency operation	非常時の {}
