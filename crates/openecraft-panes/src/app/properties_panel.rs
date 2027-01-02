@@ -1512,7 +1512,7 @@ impl PropertiesState<'_> {
         }
         if let Some(connection) = super::drawing_ui::existing_connection(ui, self.session, id) {
             let (page, line, t) = openecraft_core::conndef::data_place(&self.session.prj, &self.session.analysis.open, self.session.page, id);
-            let args = serde_json::json!({ "connection": connection, "page": self.session.prj.pages[page].name, "line": line, "t": t });
+            let args = serde_json::json!({ "connection": connection, "page": self.session.prj.page_full_name(&self.session.prj.pages[page]), "line": line, "t": t });
             out.steps.push(Step::Command { name: "place_connection", args });
         }
         if !conns.is_empty() {
