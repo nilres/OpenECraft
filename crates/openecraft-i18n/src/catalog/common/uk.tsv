@@ -519,6 +519,7 @@ No circuit {}	Немає кола {}
 No circuits found	Кола не знайдено
 No connection point {}	Немає точки підключення {}
 No connection {}	Немає з’єднання {}
+No copper bar {}	Немає мідної шини {}
 No core {} on cable {}	Немає жили {} у кабелі {}
 No device {}	Немає пристрою {}
 No enclosure in the panel layout yet.	У компонуванні шафи ще немає корпусу.
@@ -1095,6 +1096,7 @@ Window	Вікно
 Wire	Провід
 Wire colour code {} is used {} times (wires, potentials, wire default)	Код кольору проводу {} використано {} разів (проводи, потенціали, типовий)
 Wire colours	Кольори проводів
+Wire list	Перелік проводів
 Wire number	Номер проводу
 Wire numbering	Нумерація проводів
 Wired	Змонтовано
@@ -1160,6 +1162,7 @@ yes	так
 {} parts	Виробів: {}
 {} projects	Проєктів: {}
 {} users	Користувачів: {}
+{} wires have no length yet: they are not in the list of new wires	Проводи без довжини: {}; їх немає у списку нових проводів
 {} × {} × {} mm	{} × {} × {} мм
 {}, together with the wire to {}	{}, разом із проводом до {}
 {}: {}	{}: {}

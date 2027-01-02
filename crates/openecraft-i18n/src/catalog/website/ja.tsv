@@ -389,7 +389,6 @@ Which standards do the symbols follow?	シンボルはどの規格に従って�
 Which type the object is, new in the edition of 2022: %3RT2015	オブジェクトのタイプ (2022 年版で新規): %3RT2015
 Why people look at OpenECraft	OpenECraft が注目される理由
 Width × height × depth (mm)	幅 × 高さ × 奥行き (mm)
-Wire list	電線リスト
 Wires, cables, potentials	電線、ケーブル、電位
 Wiring and harnesses	配線とハーネス
 Written in Rust. Clone the repository and run it.	Rust で書かれています。リポジトリをクローンして実行してください。

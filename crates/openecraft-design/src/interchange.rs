@@ -352,11 +352,20 @@ pub fn scheme<'a>(prj: &'a Project, name: &str) -> Result<&'a ImportScheme, Stri
     prj.library_import_scheme(name).ok_or_else(|| openecraft_i18n::tr_fmt!("No import scheme named {}", name))
 }
 
+/// The options of an export profile that say something when they are empty: the built-in revision style, the last released
+/// revision and all pages.
+const EMPTY_COUNTS: [&str; 3] = ["style", "since", "page"];
+
 /// Adds the export profile to the project, or replaces the one of its name; options
-/// without a value are dropped.
+/// without a value are dropped, except those of [`EMPTY_COUNTS`].
 pub fn put_profile(prj: &mut Project, mut profile: ExportProfile) -> Result<(), String> {
     profile.name = profile.name.trim().to_string();
-    profile.options.retain(|_, v| !v.trim().is_empty());
+    profile.options.retain(|k, v| {
+        if v.trim().is_empty() {
+            v.clear();
+        }
+        !v.is_empty() || EMPTY_COUNTS.contains(&k.as_str())
+    });
     if profile.name.is_empty() {
         return Err(openecraft_i18n::tr("An export profile needs a name").to_string());
     }
@@ -406,6 +415,10 @@ pub fn profile_args(profile: &ExportProfile, params: &[Param]) -> Result<Map<Str
     let mut out = Map::new();
     for (k, v) in &profile.options {
         let p = params.iter().find(|p| p.name == k.as_str()).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown parameter: {}", k))?;
+        // All pages: what the export does without the parameter.
+        if k == "page" && v.is_empty() {
+            continue;
+        }
         let value = p.kind.parse(v).ok_or_else(|| openecraft_i18n::tr_fmt!("Parameter {} has the wrong type", k))?;
         out.insert(k.clone(), value);
     }

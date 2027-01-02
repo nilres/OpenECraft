@@ -279,6 +279,10 @@ fn delete(prj: &mut Project, tags: &BTreeSet<String>, mut items: BTreeSet<(usize
             done.items += panel::remove_items(&mut prj.layout.enclosures[ei], &ids);
         }
     }
+    let unplaced: Vec<u64> = prj.unplaced_functions().filter(|s| tags.contains(&s.tag)).map(|s| s.id).collect();
+    for id in unplaced {
+        prj.take_unplaced(id);
+    }
     for tag in tags {
         // A function an inactive option holds needs the data when the option is active again.
         let switched_off = prj.switched_off().flat_map(|item| item.symbols()).any(|s| &s.tag == tag);

@@ -389,7 +389,6 @@ Which standards do the symbols follow?	符号遵循哪些标准？
 Which type the object is, new in the edition of 2022: %3RT2015	对象的类型，2022 版新增：%3RT2015
 Why people look at OpenECraft	人们为何关注 OpenECraft
 Width × height × depth (mm)	宽 × 高 × 深 (mm)
-Wire list	导线列表
 Wires, cables, potentials	导线、电缆、电位
 Wiring and harnesses	接线与线束
 Written in Rust. Clone the repository and run it.	使用 Rust 编写。克隆仓库并运行即可。

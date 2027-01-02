@@ -4,7 +4,7 @@
 use super::{joined, Harness, HarnessWire, Wired};
 use crate::issue::{Issue, Severity};
 use crate::model::harness::Segment;
-use crate::model::routing3d::{same_wire, RouteKind, RouteRule, RouteStep, Take};
+use crate::model::routing3d::{same_wire, RouteKind, RouteRule, RouteStep, RuleTarget, Take};
 use crate::model::Project;
 use crate::panel::network::class_of_net;
 use crate::panel::route_rules::{names, object_name, some, Step};
@@ -47,6 +47,26 @@ fn applies(prj: &Project, r: &RouteRule, w: &HarnessWire) -> bool {
         Some(key) => w.cable.is_empty() && same_wire(key.as_str(), &key_of(w)),
         None => names(r, if w.cable.is_empty() { RouteKind::Wire } else { RouteKind::Cable }, &w.potential, class_of_net(prj, &w.net)),
     }
+}
+
+/// Leads the wire of this key (`from|to`) through the segment `id` or round it: a step of its first rule, or a new rule at
+/// the head of the list. Returns the id of the rule.
+pub fn lead(prj: &mut Project, key: &str, take: Take, id: u64) -> u64 {
+    let own = prj.layout.route_rules.iter().position(|r| r.wire().is_some_and(|k| same_wire(k.as_str(), key)));
+    let n = own.unwrap_or_else(|| {
+        let rule = prj.new_id();
+        prj.layout.route_rules.insert(0, RouteRule { id: rule, applies_to: RuleTarget::Route(key.to_string().into()), ..Default::default() });
+        0
+    });
+    let r = &mut prj.layout.route_rules[n];
+    match r.steps.iter_mut().find_map(|s| match s {
+        RouteStep::Segment { take, segment } if *segment == id => Some(take),
+        _ => None,
+    }) {
+        Some(t) => *t = take,
+        None => r.steps.push(RouteStep::Segment { take, segment: id }),
+    }
+    r.id
 }
 
 /// The steps for each of the `wires` of the harness `h`, none at all when no rule names a segment of it.
