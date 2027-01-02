@@ -422,7 +422,8 @@ fn copy_device_data(stage: &Project, to: &mut Project, copied: &mut Copied) -> B
     let tags = tags_of(&stage.pages);
     // The stations of the stage name their head devices by the new tags already.
     let heads = Heads { copied: tags.iter().cloned().collect(), renamed: BTreeMap::new() };
-    let mut parts = BTreeSet::new();
+    // The parts of the areas of terminal strips stand at their main terminals.
+    let mut parts: BTreeSet<String> = stage.pages.iter().flat_map(|p| &p.symbols).map(|s| s.area_part.clone()).filter(|n| !n.is_empty()).collect();
     let mut stations = Stations::default();
     for t in &tags {
         if let Some(d) = stage.devices.get(t) {
@@ -668,6 +669,10 @@ pub fn copy_pages_adapted(from: &Project, chosen: &[usize], to: &mut Project, at
             let lone: BTreeSet<u64> = page.conn_defs.iter().filter(|c| c.planned().is_some_and(|(a, b)| new(a.0).is_none() || new(b.0).is_none())).map(|c| c.id).collect();
             page.conn_defs.retain(|c| !lone.contains(&c.id));
             copied.objects.retain(|id| !lone.contains(id));
+            // A wiring order names the connection points that came along; one that did not is on no net of the copy.
+            for c in page.conn_defs.iter_mut() {
+                c.order.retain(|k| new(k.0).is_some());
+            }
             // A terminal on the block of one that was not copied stands on none: its old ID names
             // the original (or, in another project, any symbol).
             for s in page.symbols.iter_mut().filter(|s| s.block != 0 && new(s.block).is_none()) {

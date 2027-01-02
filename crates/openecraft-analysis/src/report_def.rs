@@ -10,7 +10,7 @@ use openecraft_core::format_lang::{find_function, Rich, Value};
 use openecraft_core::forms::{Aggregate, ReportColumn, ReportDef, ReportRoot};
 use openecraft_core::index::Index;
 use openecraft_core::marking;
-use openecraft_core::model::{natural_cmp, Project, ReportId};
+use openecraft_core::model::{natural_cmp, Cable, Project, ReportId};
 use openecraft_core::netlist::{Connection, Netlist};
 use openecraft_core::params::Text;
 use openecraft_core::plc_hw;
@@ -49,7 +49,8 @@ pub fn root_areas(root: &ReportRoot) -> &'static [Area] {
         Some(DerivedKind::Hose | DerivedKind::Tubing) => &[Area::Open, Area::Routing],
         Some(DerivedKind::Loop) => &[Area::Index],
         Some(DerivedKind::Marker) => &[Area::Index, Area::Connections],
-        Some(DerivedKind::Connection | DerivedKind::ConnectionPoint | DerivedKind::CableCore) => &[Area::Connections],
+        Some(DerivedKind::Connection) => &[Area::Connections, Area::Ends],
+        Some(DerivedKind::ConnectionPoint | DerivedKind::CableCore) => &[Area::Connections],
         // The PLC address behind them is that of their net.
         Some(DerivedKind::Terminal | DerivedKind::PlugPin) => &[Area::Connections, Area::Netlist],
         Some(DerivedKind::TerminalStrip) => &[Area::Netlist, Area::Open],
@@ -194,8 +195,15 @@ pub fn run_alone(prj: &Project, def: &ReportDef) -> Result<Table, String> {
 /// the objects of the root do not have is refused. `an` is the analysis of `prj`, read by roots that are
 /// [`ReportRoot::analysed`].
 pub fn run(prj: &Project, an: &Analysis, def: &ReportDef) -> Result<Table, String> {
-    let derived = if def.is_step() { None } else { DerivedRows::of(prj, an, &def.root) };
+    let derived = if def.is_step() { None } else { DerivedRows::read(prj, &Reader::plain(prj, an), &def.root, names_ends(def)) };
     run_until(prj, derived.as_ref(), def, &|| false)
+}
+
+/// Whether a definition names a property of the ends of a connection: they are worked out for these alone, as each looks
+/// through the terminations chosen in the layout. Nothing else than the texts of the definition reads the rows.
+fn names_ends(def: &ReportDef) -> bool {
+    let text = format!("{def:?}");
+    def.root == ReportRoot::Connection && ["_termination", "_strip", "_end_part", "_torque"].iter().any(|n| text.contains(n))
 }
 
 /// [`run`] through a reader of the queries: the project as [`PROJECT`] has it and the areas of
@@ -206,7 +214,7 @@ fn run_in(rd: &Reader, def: &ReportDef) -> Result<Table, String> {
     }
     let prj = rd.view(&PROJECT);
     // Found by the address of the project: the scope of the caller is not that of the view.
-    with_column_offsets(&prj, || run_until(&prj, DerivedRows::read(&prj, rd, &def.root).as_ref(), def, &|| false))
+    with_column_offsets(&prj, || run_until(&prj, DerivedRows::read(&prj, rd, &def.root, names_ends(def)).as_ref(), def, &|| false))
 }
 
 /// What checking the targets of the rows of `step` reads: the pages, but nothing for a definition that is only a step
@@ -493,24 +501,28 @@ impl Derived for DerivedRows {
 impl DerivedRows {
     /// The rows of `root` from `an`, the analysis of `prj`; none for a root that reads the project alone.
     pub fn of(prj: &Project, an: &Analysis, root: &ReportRoot) -> Option<Self> {
-        Self::read(prj, &Reader::plain(prj, an), root)
+        Self::read(prj, &Reader::plain(prj, an), root, true)
     }
 
     /// [`DerivedRows::of`] from the areas of the analysis `rd` reads ([`root_areas`]); `prj` is its project or a view of it.
-    fn read(prj: &Project, rd: &Reader, root: &ReportRoot) -> Option<Self> {
+    /// `ends`: whether the rows of connections say how their ends are made ([`names_ends`]).
+    fn read(prj: &Project, rd: &Reader, root: &ReportRoot, ends: bool) -> Option<Self> {
+        // What shows nets sees the terminals drawn open; the calculations below do not.
+        let drawn = |nl| openecraft_core::netlist::as_drawn(prj, nl);
+        let connections = || openecraft_core::netlist::connections_as_drawn(prj, rd.connections());
         Some(match root.derived()? {
-            DerivedKind::Net => Self::nets(prj, rd.netlist()),
-            DerivedKind::PlcChannel => Self::plc(prj, rd.netlist()),
+            DerivedKind::Net => Self::nets(prj, &drawn(rd.netlist())),
+            DerivedKind::PlcChannel => Self::plc(prj, &drawn(rd.netlist())),
             DerivedKind::Hose => Self::hoses(prj, rd.open(), rd.routing()),
             DerivedKind::Tubing => Self::tubing(prj, rd.open(), rd.routing()),
             DerivedKind::Loop => Self::loops(prj, rd.index()),
             DerivedKind::Marker => Self::markers(prj, rd.index(), rd.connections()),
-            DerivedKind::Connection => Self::connections(prj, rd.connections()),
-            DerivedKind::Terminal => points::terminals(prj, rd.connections(), rd.netlist()),
-            DerivedKind::PlugPin => points::plug_pins(prj, rd.connections(), rd.netlist()),
-            DerivedKind::ConnectionPoint => points::connection_points(prj, rd.connections()),
-            DerivedKind::CableCore => points::cores(prj, rd.connections()),
-            DerivedKind::TerminalStrip => strips::strips(prj, rd.netlist(), rd.open()),
+            DerivedKind::Connection => Self::connections(prj, &connections(), ends.then(|| rd.ends())),
+            DerivedKind::Terminal => points::terminals(prj, &connections(), &drawn(rd.netlist())),
+            DerivedKind::PlugPin => points::plug_pins(prj, &connections(), &drawn(rd.netlist())),
+            DerivedKind::ConnectionPoint => points::connection_points(prj, &connections()),
+            DerivedKind::CableCore => points::cores(prj, &connections()),
+            DerivedKind::TerminalStrip => strips::strips(prj, &drawn(rd.netlist()), rd.open()),
             DerivedKind::StripElement => strips::strip_elements(prj),
             DerivedKind::Safety => electrical::safety(prj),
             DerivedKind::RuleCheck => electrical::rule_checks(prj, rd.connections()),
@@ -560,6 +572,8 @@ impl DerivedRows {
                     text_value(&def.cross_section),
                     text_value(&pins),
                     text_value(&pages),
+                    measured(def.frequency, UnitGroup::Frequency, "Hz"),
+                    list_value(&def.counters),
                 ];
                 (values, crate::reports::net_place(prj, net))
             })
@@ -709,11 +723,16 @@ impl DerivedRows {
 
     /// The connections in the order of the connection list, each leading to the symbol at its source end: its cells
     /// there, its key (parallel cores share one), the devices of its ends, where its target end is drawn, its harness,
-    /// whether its wires are drawn from end to end and the devices its conductor runs through.
-    fn connections(prj: &Project, conns: &[Connection]) -> Self {
+    /// whether its wires are drawn from end to end, the devices its conductor runs through, its place among those of its net and with `ends` how its ends are made and the
+    /// tightening torques of the clamps there.
+    fn connections(prj: &Project, conns: &[Connection], ends: Option<&openecraft_core::production::Ends>) -> Self {
+        let mut of_net: std::collections::HashMap<&str, usize> = std::collections::HashMap::new();
+        let cables: HashMap<&str, &Cable> = prj.cables.iter().rev().map(|c| (c.tag.as_str(), c)).collect();
         let rows = conns
             .iter()
             .map(|c| {
+                let index = of_net.entry(&c.net).or_default();
+                *index += 1;
                 let mut values = crate::reports::connection_cells(prj, c).map(|v| text_value(&v)).to_vec();
                 values.extend([
                     text_value(&c.key.to_string()),
@@ -722,8 +741,31 @@ impl DerivedRows {
                     text_value(&crate::reports::pin_place(prj, c.b)),
                     text_value(&c.harness),
                     Value::Bool(c.route_traced),
+                    text_value(cables.get(c.cable.as_str()).map_or("", |cable| cable.pair_of(&c.core))),
                     list_value(&c.feedthroughs),
+                    text_value(&openecraft_core::potentials::Palette::of(prj).name(&c.color)),
+                    text_value(&c.description),
+                    text_value(&c.net),
+                    Value::Num(*index as f64),
+                    text_value(c.kind()),
+                    text_value(c.administration()),
+                    text_value(&c.part),
+                    measured(c.length, UnitGroup::Length, "m"),
                 ]);
+                let made = ends.filter(|_| c.joint.is_empty()).map_or([None, None], |ends| {
+                    let [a, b] = [c.a, c.b].map(|p| openecraft_core::netlist::pin_designation(prj, p));
+                    [(&a, &b), (&b, &a)].map(|(at, to)| ends.end(prj, at, to, &c.cross_section))
+                });
+                values.extend(made.map(|e| text_value(e.map_or("", |e| e.kind.title()))));
+                values.extend(made.map(|e| text_value(e.map_or("", |e| e.kind.key()))));
+                values.extend(made.map(|e| measured(e.map_or(0.0, |e| e.strip), UnitGroup::Length, "mm")));
+                // A twin ferrule is counted at one of its two wires.
+                values.extend(made.map(|e| text_value(&e.filter(|e| !e.shared).map_or(String::new(), |e| e.part()))));
+                let torque = |p| match ends.filter(|_| c.joint.is_empty()) {
+                    Some(ends) => ends.clamp(&openecraft_core::netlist::pin_designation(prj, p)).torque_text(),
+                    None => String::new(),
+                };
+                values.extend([c.a, c.b].map(|p| text_value(&torque(p))));
                 (values, crate::reports::connection_target(prj, c))
             })
             .collect();

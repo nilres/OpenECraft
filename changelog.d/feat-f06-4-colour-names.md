@@ -1,0 +1,1 @@
+- **Names of wire colours:** report formats read `connection.color_name`, the name of the wire colour in the language of the report; the names of the colour codes of the project are translated with its dictionary.

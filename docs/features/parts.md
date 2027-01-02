@@ -153,7 +153,10 @@ used, so a large database opens quickly.
   reports, the bill of materials and exports show; without it each part shows its own. Prices are
   never converted: a part without a price in the chosen currency shows `?`, and so do the sums it
   is part of. CSV column `Prices` (a JSON object by currency). On the command line / MCP
-  `set_part_data` sets the texts, the prices and the variant rule of a part of the project.
+  `set_part_data` sets the texts, the prices and the variant rule of a part of the project,
+  `paste_part_data` puts chosen areas of a part on many others and `compare_parts` sets parts side by side. In the parts management,
+  *Paste data…* and *Compare parts* do the same with the parts checked in the tree. *Copy* asks which variants of
+  the part are copied along (`copy_project_part`).
 - **Typed mounting data** per part (tab *Mounting*): clearances (top, bottom, left,
   right, front, EMC, service space), mounting holes with thread, door, front and face cutouts
   (several per part, each round or rectangular with its centre from the middle of the
@@ -208,8 +211,7 @@ used, so a large database opens quickly.
   project has it, that is after the variant was placed; the change shows on every placement in the project, the part
   itself keeps the imported drawing. The default and the removals stay when the part is imported again or updated from
   the parts server. To get a removed variant back, delete the part from the parts database and import it again, then
-  synchronize the project parts from the database (menu *Extras*), which replaces the project's copies of all parts
-  with the database's. Commands: `list_part_variants`, `set_part_variant_default`, `remove_part_variant`.
+  compare the project parts with the database (menu *Extras*) and take over what differs in this part. Commands: `list_part_variants`, `set_part_variant_default`, `remove_part_variant`.
 - **Connection points** per part (designation, position in the front view, the
   direction the wire leaves); parts without their own get them from the function
   templates by the IEC convention (odd designations at the top, even at the bottom, door
@@ -225,6 +227,10 @@ used, so a large database opens quickly.
   door too. *Opening* is how deep the conductor goes in: the length of the ferrules
   follows it. In the CSV column they stand behind the wire limits:
   `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
+  The *Stripping length* is how far a conductor is stripped for the clamp: a bare end is stripped
+  so, and where the opening is not known a ferrule is as long as it at most. The least and
+  greatest *Tightening torque* of its screw, in Nm, is shown in the wiring assistant. In the CSV
+  column they stand last: `1:5/0/40/up/0/0/0/0/0/0/9/0.5/0.6`.
 
 ## Graphics and 3D models
 
@@ -283,10 +289,13 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
 
 ## Parts in the project
 
-- **Project parts**: parts are copied into the project when assigned; synchronize
-  project ← database, transfer project → database, remove unused project parts.
+- **Project parts**: parts are copied into the project when assigned;
+  *Extras › Compare project parts with the database…* lists what differs field by field and
+  takes over the fields you tick (commands `list_project_part_differences`,
+  `sync_project_parts`); transfer project → database, remove unused project parts.
 - **Part selection** dialog with *device selection* (only parts providing the device's
-  main function); several parts per device with quantity (contactor + aux block).
+  main function); several parts per device with quantity (contactor + aux block). *Compare parts*
+  sets the parts checked in its tree side by side; the one chosen there goes to the device.
 - **Replacing a part:** *Part selection…* in the context menu of a device replaces its
   main part, *Replace part…* beside a part in the Parts tab of the properties that part;
   a list in the dialog switches between replacing a part and adding one. The new part
@@ -339,9 +348,22 @@ The pane *Bill of materials* lists every part with its quantity as the report co
 grouped or by manufacturer, product group, structure or location of the devices. A click on a
 column title sorts it. A click on a part number shows its devices below the list: their
 quantity is changed there, the part replaced, and a click on the tag goes to the device on its
-page or in the panel layout. Cables, enclosures, wiring and marking material are named there
-without a quantity of their own to edit; a metered cable without a length counts as `?`. Part
-numbers that differ only in case or spaces name each other. Command: `list_bill_of_materials`.
+page or in the panel layout. The enclosures, mounting planes, accessories, rails, ducts and
+busbars of the panel layout and the cables that need the part have rows there too: a click goes to
+the place and the part is replaced there. Their quantity follows from the project and is not
+edited; pointing at it tells from what. Parts that follow from the system and the size of an
+enclosure, such as side panels, are changed at the enclosure. Harnesses, wiring and marking material
+are only named; a metered cable without a length counts as `?`. Part numbers that differ only in
+case or spaces name each other. Commands: `list_bill_of_materials`, and for the places
+`set_panel_item`, `set_enclosure`, `set_mounting_plane` and `apply_cable_part`.
+
+*Group by* in that pane makes the list a tree: choose manufacturer, product group, structure or
+location, add further levels with *Then by…* (location, then manufacturer), or take any property
+of the part or the device with *➕ Property*, your own ones too. Each group shows the number of its
+rows and folds with a click. A part that several groups need stands in each with the quantity used
+there; together they are the total. *No value* holds what has none, such as cables and wiring
+material when the devices give the value. The grouping is kept for you, not in the project. In the
+command `group_by` names the levels: `location,manufacturer` or `part.supplier`.
 
 *Position numbers* in that pane gives every part a number that stays when parts are added or
 removed: with start, step, order and a count that begins again per manufacturer or product
@@ -363,8 +385,9 @@ program, such as cables, enclosures and wiring. Exports: `bill_quantities_csv`,
 
 *Parts without a device* in that pane shows, instead of the bill, the parts the project holds that
 no device, cable, harness or planned device and nothing in the panel layout uses. Drag one by its
-number onto a schematic page and it becomes a device there. Commands:
-`list_parts_without_device`, `place_part`.
+number onto a schematic page and it becomes a device there. The menu of a part (right click) shows
+it in the parts management or removes it from the project. Commands:
+`list_parts_without_device`, `place_part`, `delete_project_part`.
 
 **Monitored parts** (tab *Devices*, a pane): the parts the project is meant to use, entered before or while the
 schematic is drawn, each with the number allowed, the part of the plant and a description. A part can have several
@@ -446,12 +469,31 @@ Commands: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`;
   [panel layout](panel-layout.md#restricted-areas)). The macro, the EPLAN project
   (`.zw1`), the STEP file and the PDF documents are stored as attachments.
 - **ZIP archives** as manufacturers offer them for download: without a bill of materials
-  an archive is read by the files in it. All its EDZ files, EPLAN parts XML (of a single
-  part with the macros and pictures beside it), BMEcat, CSV and JSON files are imported at
+  an archive is read by the files in it. All its EDZ files, EPLAN parts XML (with the
+  macros, pictures and data sheets beside it), BMEcat, CSV and JSON files are imported at
   once, their parts merged into the known ones as below; of a part in several of the files
   the first is taken, in this order. An archive with only EPLAN macros is no part: the
   message names them. It may have 10,000 files and unpack to 1 GB, the EDZ files in it
-  included; ZIP archives inside it are not opened.
+  included; ZIP archives inside it are opened in CAD packages alone.
+- **Asset Administration Shells** (`.aasx`, IEC 63278; metamodel 2.0 and 3.0, XML and
+  JSON): the nameplate gives manufacturer, order number, type and designation, every
+  other value becomes a line of the technical data (`Input/Voltage: 18 … 30`), named
+  parts the accessories. Documents, drawings and models in the package are stored as
+  attachments, web addresses as links; a DXF drawing gives the front view, the only
+  STEP model the 3D model.
+- **DXF packages of the EPLAN Data Portal** (ZIP with `commercialdata.csv` and the
+  macros as drawings): the commercial data give the parts; a multi-line drawing becomes
+  a symbol with its connection points for each of its black boxes, and the function
+  template of the part; single-line and overview drawings become symbols without
+  connection points in the netlist, the panel layout the front view and the size.
+- **Packages of WSCAD Universe** (`.wspak`, also several in a ZIP archive): the part
+  with its data and connection points, and its symbol, which can be placed in any
+  project. What a package has without a counterpart in the part is reported.
+- **CAD packages** (ZIP of manufacturers and CAD portals with `<number>_front.dxf`,
+  `<number>_left.dxf`, …, a STEP model or an EDZ file, also in ZIP archives of their
+  own): the views give size and front view, those of an enclosure with
+  `CAD_MPL_…_front.dxf` also `Mounting size`. A size that differs from the one the
+  drawing states is left open. What a package leaves unclear is reported, not guessed.
 - **A part already known:** an EDZ file, an EPLAN parts XML or an enclosure package
   whose part is already in the parts database, on the parts server or in a catalog
   shipped with OpenECraft is merged into that part instead of replacing it (the editor,

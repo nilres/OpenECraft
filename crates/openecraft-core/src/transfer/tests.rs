@@ -181,6 +181,19 @@ fn a_symbol_only_a_standard_of_the_source_holds_comes_with_the_page() {
     assert_eq!(to.symbol(&own.key).unwrap().name, own.name);
 }
 
+/// Roadmap F08.5: the part of an area of a terminal strip is named by its main terminal alone.
+#[test]
+fn the_part_of_an_area_comes_with_the_page() {
+    let mut src = demo_project();
+    let t = crate::strips::terminals(&src, "-X1").remove(1);
+    crate::strips::areas::set_part(&mut src, "-X1", t.id, "GEN.TB-DISC-4").unwrap();
+    let page = src.pages[t.page].id;
+    let mut to = Project::default();
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert!(r.parts.contains(&"GEN.TB-DISC-4".to_string()));
+    assert!(to.parts.iter().any(|p| p.number == "GEN.TB-DISC-4"));
+}
+
 #[test]
 fn a_part_of_the_target_stays_the_targets() {
     let (src, page) = source();
@@ -1239,4 +1252,18 @@ fn a_copied_shield_point_has_the_shield_of_the_copied_cable() {
     let copy = of(&to, r.pages[0]);
     assert_ne!(copy.shield, shield);
     assert!(to.cable(&copy.tag).unwrap().shields.iter().any(|s| s.id == copy.shield), "{}", copy.tag);
+}
+
+/// A wiring order copied with its page names the copies, without the connection points on a page that is not copied.
+#[test]
+fn a_copied_wiring_order_leaves_out_what_is_not_copied() {
+    use crate::model::connection::PinKey;
+    let (mut src, pages) = across_pages();
+    let [a, far] = [0, 1].map(|i| src.pages[i].symbols[0].id);
+    let id = src.new_id();
+    src.pages[0].conn_defs.push(ConnDef { id, order: vec![PinKey(far, 0), PinKey(a, 1)], ..Default::default() });
+    let mut to = Project::new_default();
+    let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    let alone = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
+    assert_eq!(alone.conn_defs[0].order, [PinKey(alone.symbols[0].id, 1)]);
 }

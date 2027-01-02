@@ -59,6 +59,7 @@ Copy symbols into the part	Symbole in den Artikel kopieren	Copier les symboles d
 Could not save the screenshot: {}	Das Bildschirmfoto konnte nicht gespeichert werden: {}	Impossible d'enregistrer la capture d'écran : {}	No se pudo guardar la captura de pantalla: {}
 Create from the 3D model	Aus dem 3D-Modell erzeugen	Créer à partir du modèle 3D	Crear a partir del modelo 3D
 Cut-out	Ausschnitt	Découpe	Recorte
+Data sheet and links	Datenblatt und Links	Fiche technique et liens	Hoja de datos y enlaces
 Datasheet (URL)	Datenblatt (URL)	Fiche technique (URL)	Hoja de datos (URL)
 Delete {}	{} löschen	Supprimer {}	Eliminar {}
 Deleted catalog {}	Katalog {} gelöscht	Catalogue {} supprimé	Catálogo {} eliminado
@@ -67,6 +68,10 @@ Deleted user {}	Benutzer {} gelöscht	Utilisateur {} supprimé	Usuario {} elimin
 Deleting {}…	Lösche {} …	Suppression de {}…	Eliminando {}…
 Describe the problem you saw	Beschreiben Sie das Problem, das Sie gesehen haben	Décrivez le problème que vous avez vu	Describa el problema que ha visto
 Describe what happened before continuing.	Beschreiben Sie, was passiert ist, bevor Sie fortfahren.	Décrivez ce qui s'est passé avant de continuer.	Describa qué ha pasado antes de continuar.
+Description in further languages	Beschreibung in weiteren Sprachen	Description dans d'autres langues	Descripción en otros idiomas
+Designation of the terminal, which the numbering of the strip can give	Bezeichnung der Klemme, die die Nummerierung der Leiste vergeben kann	Désignation de la borne, que la numérotation du bornier peut donner	Designación del borne, que la numeración de la regleta puede dar
+Device type of the drive	Gerätetyp des Antriebs	Type d'appareil de l'entraînement	Tipo de aparato del accionamiento
+Dimensions, weight, clearances, holes and cutouts	Abmessungen, Gewicht, Abstände, Bohrungen und Ausschnitte	Dimensions, poids, distances, perçages et découpes	Dimensiones, peso, distancias, taladros y recortes
 Disclaimer	Haftungsausschluss	Clause de non-responsabilité	Exención de responsabilidad
 Door cutouts	Türausschnitte	Découpes de porte	Recortes de puerta
 Downloaded {} ({} bytes)	{} heruntergeladen ({} Bytes)	{} téléchargé ({} octets)	{} descargado ({} bytes)
@@ -91,11 +96,13 @@ Forget saved token	Gespeichertes Token entfernen	Supprimer le jeton enregistré	
 Front cutout	Frontausschnitt	Découpe frontale	Recorte frontal
 Front cutouts	Frontausschnitte	Découpes frontales	Recortes frontales
 Function type {}	Funktionstyp {}	Type de fonction {}	Tipo de función {}
+Functions and connection points	Funktionen und Anschlusspunkte	Fonctions et points de connexion	Funciones y puntos de conexión
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funktionen, die der Artikel bietet. Verwendet für die Gerätewahl, das Kontaktbild (Reservekontakte), die Projektprüfung und die Vergabe von Anschlussbezeichnungen. Bezeichnungen werden in der Anschlussreihenfolge des Symbols aufgeführt, durch Leerzeichen getrennt.	Fonctions fournies par l'article. Utilisées pour la sélection d'appareil, l'image des contacts (contacts de réserve), le contrôle du projet et l'attribution des désignations de connexion. Les désignations sont listées dans l'ordre des connexions du symbole, séparées par des espaces.	Funciones que ofrece el artículo. Se usan para la selección de dispositivos, la imagen de contactos (contactos de reserva), la comprobación del proyecto y la asignación de designaciones de conexión. Las designaciones se enumeran en el orden de conexión del símbolo, separadas por espacios.
 Further prices	Weitere Preise	Autres prix	Otros precios
 Generate from function template	Aus Funktionsschablone erzeugen	Générer à partir du modèle de fonctions	Generar a partir de la plantilla de funciones
 Hides this form and takes a screenshot of the window as it is now	Blendet dieses Formular aus und nimmt ein Bildschirmfoto des Fensters auf, wie es jetzt ist	Masque ce formulaire et prend une capture d'écran de la fenêtre telle qu'elle est maintenant	Oculta este formulario y toma una captura de pantalla de la ventana tal como está ahora
 How deep the opening for the conductor is from the connection point: a longer ferrule looks out of it (0: not known, taken as 8 mm)	Wie tief der Schacht für den Leiter ab dem Anschlusspunkt ist: Eine längere Aderendhülse schaut heraus (0: nicht bekannt, angenommen werden 8 mm)	Profondeur du logement du conducteur à partir du point de connexion : un embout plus long en dépasse (0 : inconnue, 8 mm supposés)	Profundidad del alojamiento del conductor desde el punto de conexión: una puntera más larga sobresale (0: desconocida, se suponen 8 mm)
+How far a conductor is stripped for the clamp (0: not known)	Wie weit ein Leiter für die Klemmstelle abisoliert wird (0: nicht bekannt)	Longueur de dénudage du conducteur pour la borne (0 : inconnue)	Longitud de pelado del conductor para el borne (0: desconocida)
 How far the wire is tilted to the front (one to the front: to the side it is turned to); negative: to the mounting surface	Wie weit die Leitung nach vorn gekippt ist (bei „nach vorne“: zu der Seite, zu der sie gedreht ist); negativ: zur Montagefläche	De combien le fil est incliné vers l'avant (pour « vers l'avant » : du côté vers lequel il est tourné) ; négatif : vers la surface de montage	Cuánto está inclinado el hilo hacia delante (si sale hacia delante: hacia el lado al que está girado); negativo: hacia la superficie de montaje
 Identifying letter of devices using this part (K, Q, S …)	Kennbuchstabe von Betriebsmitteln mit diesem Artikel (K, Q, S …)	Lettre d'identification des appareils utilisant cet article (K, Q, S …)	Letra identificativa de los dispositivos que usan este artículo (K, Q, S …)
 Import LDT / IES…	LDT / IES importieren…	Importer LDT / IES…	Importar LDT / IES…
@@ -113,7 +120,9 @@ Isometric view, everything shown	Isometrische Ansicht, alles sichtbar	Vue isomé
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Sie verbindet sich nur mit dem Artikelserver, den Sie angeben; er erhält Ihre Anfragen, Ihre Anmeldung und die Artikel, die Sie speichern. Sein Betreiber hat eine eigene Datenschutzerklärung.	Il ne se connecte qu'au serveur d'articles que vous indiquez, qui reçoit vos requêtes, votre connexion et les articles que vous enregistrez. Son exploitant a sa propre déclaration de confidentialité.	Solo se conecta al servidor de artículos que usted indica, que recibe sus solicitudes, su inicio de sesión y los artículos que guarda. Su operador tiene un aviso de privacidad propio.
 It only works attached to one of the parts it fits; the project check reports it on a device without such a part	Es funktioniert nur an einem der Artikel, zu denen es passt; die Projektprüfung meldet es an einem Gerät ohne solchen Artikel	Il ne fonctionne que fixé à l'un des articles auxquels il convient ; la vérification du projet le signale sur un appareil sans tel article	Solo funciona montado en uno de los artículos con los que es compatible; la verificación del proyecto lo indica en un equipo sin dicho artículo
 Largest conductor the clamp takes (0: not known)	Größter Leiter, den die Klemmstelle aufnimmt (0: unbekannt)	Plus gros conducteur accepté par la borne (0 : inconnu)	Conductor más grande que admite el borne (0: desconocido)
+Least and greatest tightening torque of the screw of the clamp (0: not known)	Kleinstes und größtes Anzugsdrehmoment der Schraube der Klemmstelle (0: nicht bekannt)	Plus petit et plus grand couple de serrage de la vis de la borne (0 : inconnu)	Par de apriete mínimo y máximo del tornillo del borne (0: desconocido)
 Leave blank to use the saved token automatically. Saving a replacement requires Remember token.	Leer lassen, um das gespeicherte Token automatisch zu verwenden. Zum Ersetzen muss das Speichern aktiviert sein.	Laisser vide pour utiliser automatiquement le jeton enregistré. Activer la mémorisation pour le remplacer.	Dejar vacío para usar automáticamente el token guardado. Para sustituirlo, activar Recordar token.
+Licence	Lizenz	Licence	Licencia
 Light distribution (LDT, IES)	Lichtverteilung (LDT, IES)	Distribution lumineuse (LDT, IES)	Distribución luminosa (LDT, IES)
 Links of the catalog {}	Links des Katalogs {}	Liens du catalogue {}	Enlaces del catálogo {}
 Loaded the library {}	Bibliothek {} geladen	Bibliothèque {} chargée	Biblioteca {} cargada
@@ -140,6 +149,7 @@ No saved Data Portal token for this endpoint	Kein gespeicherter Data-Portal-Toke
 No screenshot could be taken of this window.	Von diesem Fenster konnte kein Bildschirmfoto aufgenommen werden.	Aucune capture d'écran n'a pu être prise de cette fenêtre.	No se pudo tomar ninguna captura de pantalla de esta ventana.
 None yet: servers with a self-signed certificate are trusted when you compare its code at the first connection.	Noch keine: Servern mit selbstsigniertem Zertifikat wird vertraut, wenn Sie bei der ersten Verbindung seinen Code vergleichen.	Aucun pour l'instant : on fait confiance aux serveurs à certificat auto-signé quand vous comparez son code à la première connexion.	Ninguno aún: se confía en los servidores con certificado autofirmado cuando compara su código en la primera conexión.
 Not kept after the program ends: {}	Gilt nur, bis das Programm endet: {}	Non conservés après la fermeture du programme : {}	No se conservan al cerrar el programa: {}
+Note in further languages	Notiz in weiteren Sprachen	Note dans d'autres langues	Nota en otros idiomas
 Offline, or GitHub does not open? Copy the report and submit it later.	Offline oder GitHub öffnet sich nicht? Kopieren Sie den Bericht und senden Sie ihn später ab.	Hors ligne, ou GitHub ne s'ouvre pas ? Copiez le rapport et envoyez-le plus tard.	¿Sin conexión, o GitHub no se abre? Copie el informe y envíelo más tarde.
 Only floor-standing parts	Nur bodenstehende Artikel	Seulement les articles posés au sol	Solo artículos de pie sobre el suelo
 Only parts for direct wall mounting	Nur Artikel für direkte Wandmontage	Seulement les articles pour montage mural direct	Solo artículos para montaje mural directo
@@ -159,6 +169,7 @@ Parts server: {}	Artikelserver: {}	Serveur d'articles : {}	Servidor de artículo
 Parts this part is assembled from; the bill of materials lists them under it	Artikel, aus denen dieser Artikel zusammengesetzt ist; die Stückliste führt sie darunter auf	Articles dont cet article est composé ; la nomenclature les liste en dessous	Artículos de los que se compone este artículo; la lista de materiales los muestra debajo
 Passwords, tokens and projects cross the network unencrypted to http:// servers. Only for tests and closed lab networks.	Passwörter, Token und Projekte gehen unverschlüsselt über das Netzwerk zu http://-Servern. Nur für Tests und geschlossene Labornetze.	Les mots de passe, jetons et projets traversent le réseau sans chiffrement vers les serveurs http://. Uniquement pour les tests et les réseaux de laboratoire fermés.	Las contraseñas, los tokens y los proyectos cruzan la red sin cifrar hacia servidores http://. Solo para pruebas y redes de laboratorio cerradas.
 Personal access token	Persönliches Zugriffstoken	Jeton d'accès personnel	Token de acceso personal
+Picture and models	Bild und Modelle	Image et modèles	Imagen y modelos
 Place by clicking into the view	Durch Klick in die Ansicht platzieren	Placer en cliquant dans la vue	Colocar haciendo clic en la vista
 Place the part with	Artikel platzieren mit	Placer l'article avec	Colocar el artículo con
 Placing	Platzierung	Placement	Colocación
@@ -214,9 +225,12 @@ Signs in with Cloudflare Access in the web browser and saves the sign-in for thi
 Smallest conductor the clamp takes (0: not known)	Kleinster Leiter, den die Klemmstelle aufnimmt (0: unbekannt)	Plus petit conducteur accepté par la borne (0 : inconnu)	Conductor más pequeño que admite el borne (0: desconocido)
 Stands on the floor of a room	Steht auf dem Boden eines Raums	Posé au sol d'une salle	Se apoya en el suelo de una sala
 Stands on the floor of a room, like pumps, tanks and compressors	Steht auf dem Boden eines Raums, wie Pumpen, Behälter und Kompressoren	Posé au sol d'une salle, comme les pompes, réservoirs et compresseurs	Se apoya en el suelo de una sala, como bombas, depósitos y compresores
+Status and successor	Status und Nachfolger	État et successeur	Estado y sucesor
 Steps to reproduce (optional)	Schritte zum Nachstellen (optional)	Étapes pour reproduire (facultatif)	Pasos para reproducirlo (opcional)
 Strict	Streng	Strict	Estricto
+Stripping length	Abisolierlänge	Longueur de dénudage	Longitud de pelado
 Successor {}	Nachfolger {}	Successeur {}	Sucesor {}
+Supplier, prices and packing	Lieferant, Preise und Verpackung	Fournisseur, prix et conditionnement	Proveedor, precios y embalaje
 Symbol of the part on installation plans (IEC 60617-11); by its kind: socket outlet, switch, light … from its subgroup	Symbol des Artikels auf Installationsplänen (IEC 60617-11); nach seiner Art: Steckdose, Schalter, Leuchte … aus seiner Untergruppe	Symbole de l'article sur les plans d'installation (IEC 60617-11) ; selon son type : prise, interrupteur, luminaire … d'après son sous-groupe	Símbolo del artículo en los planos de instalación (IEC 60617-11); según su tipo: toma, interruptor, luminaria … a partir de su subgrupo
 Symbol variants	Symbolvarianten	Variantes de symbole	Variantes de símbolo
 Symbols already placed stay as they are; another import of the part does not bring the variant back	Bereits platzierte Symbole bleiben, wie sie sind; ein weiterer Import des Artikels bringt die Variante nicht zurück	Les symboles déjà placés restent tels quels ; un nouvel import de l'article ne ramène pas la variante	Los símbolos ya colocados quedan como están; otra importación del artículo no recupera la variante
@@ -287,6 +301,7 @@ Variant of	Variante von	Variante de	Variante de
 Variant rule	Variantenregel	Règle de variante	Regla de variante
 View of the drawing:	Ansicht der Zeichnung:	Vue du dessin :	Vista del dibujo:
 Voltage / current	Spannung / Strom	Tension / courant	Tensión / corriente
+Voltage, current, power, technical data and certificates	Spannung, Strom, Leistung, technische Daten und Zertifikate	Tension, courant, puissance, caractéristiques techniques et certificats	Tensión, corriente, potencia, datos técnicos y certificados
 WALL	WAND	MUR	PARED
 Wall mounting	Wandmontage	Montage mural	Montaje mural
 What did you do just before the problem? A short list is enough	Was haben Sie kurz vor dem Problem getan? Eine kurze Liste genügt	Qu'avez-vous fait juste avant le problème ? Une courte liste suffit	¿Qué hizo justo antes del problema? Basta con una lista breve
@@ -300,6 +315,7 @@ Width / Ø	Breite / Ø	Largeur / Ø	Ancho / Ø
 Wire connection	Leiteranschluss	Raccordement des fils	Conexión de cables
 Wire leaves	Abgang	Départ du fil	Salida del cable
 With git, the server of the repository receives the project you commit and push, with the name and email address of your git settings. In a shared folder, the programs of the users exchange their names, the names of their computers and the changes of the project.	Mit Git erhält der Server des Repositorys das Projekt, das Sie committen und übertragen, mit Name und E-Mail-Adresse aus Ihren Git-Einstellungen. In einem freigegebenen Ordner tauschen die Programme der Benutzer deren Namen, die Namen ihrer Computer und die Änderungen des Projekts aus.	Avec git, le serveur du dépôt reçoit le projet que vous validez et poussez, avec le nom et l'adresse e-mail de vos réglages git. Dans un dossier partagé, les programmes des utilisateurs échangent leurs noms, les noms de leurs ordinateurs et les modifications du projet.	Con git, el servidor del repositorio recibe el proyecto que confirma y envía, con el nombre y el correo electrónico de su configuración de git. En una carpeta compartida, los programas de los usuarios intercambian sus nombres, los nombres de sus equipos y los cambios del proyecto.
+With the symbols the function templates name	Mit den Symbolen, die die Funktionsschablonen nennen	Avec les symboles que nomment les modèles de fonctions	Con los símbolos que nombran las plantillas de función
 Wrap text	Text umbrechen	Renvoyer le texte à la ligne	Ajustar texto
 Your settings and the data to restore your work are kept in your user folder on this computer.	Ihre Einstellungen und die Daten zum Wiederherstellen Ihrer Arbeit liegen in Ihrem Benutzerordner auf diesem Computer.	Vos paramètres et les données de restauration de votre travail sont conservés dans votre dossier utilisateur sur cet ordinateur.	Sus ajustes y los datos para restaurar su trabajo se guardan en su carpeta de usuario en este equipo.
 Zoom only	Nur zoomen	Zoomer seulement	Solo zoom
