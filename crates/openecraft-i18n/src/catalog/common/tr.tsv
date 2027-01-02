@@ -11,6 +11,7 @@
 3D routing	3D yönlendirme
 3D view	3B görünüm
 A connection class needs a name	Bir bağlantı sınıfının adı olmalıdır
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	Kopya, aynı adlı sayfanın yerini alır; o sayfada çizili cihazlar etiketlerini korur
 A cutout needs a width and a height	Kesim için genişlik ve yükseklik gerekir
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Bir armatür yalnızca ışık akısından hesaplanır: parçasına bir ışık dağılımı verin
 A motion named {} already exists	{} adlı bir hareket zaten var
@@ -40,6 +41,7 @@ Approve	Onayla
 Approvers	Onaylayıcılar
 Archive	Arşiv
 Area	Alan
+As drawn	Çizildiği gibi
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Her web sitesinde olduğu gibi, bu sayfayı sunan sunucu yanıt verebilmek için cihazınızın IP adresini alır.
 Aspect	Yön
 At rest	Durağan durumda
@@ -108,6 +110,7 @@ Circuit breaker	Minyatür devre kesici
 Circuits	Devreler
 Class	Sınıf
 Classes	Sınıflar
+Classification	Sınıflandırma
 Clear filters	Filtreleri temizle
 Clearance bottom	Alt mesafe
 Clearance top	Üst mesafe
@@ -648,6 +651,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Ambalaj miktarı
 Page	Sayfa
 Page description	Sayfa açıklaması
+Page name	Sayfa adı
 Page name as shown by list_pages	list_pages tarafından gösterilen sayfa adı
 Page name as shown by list_pages (default: all pages)	list_pages tarafından gösterilen sayfa adı (varsayılan: tüm sayfalar)
 Page name {} is used more than once: cross references are ambiguous	{} sayfa adı birden fazla kez kullanılıyor: çapraz referanslar belirsiz
@@ -673,6 +677,8 @@ Part data is maintained in the parts management	Parça verileri parça yönetimi
 Part number	Parça numarası
 Part number already exists	Parça numarası zaten var
 Part number of the luminaire	Armatürün parça numarası
+Part numbers	Parça numaraları
+Part numbers that differ only in case	Yalnızca büyük/küçük harfte farklı parça numaraları
 Part picture	Parça resmi
 Part {}	Parça {}
 Partition	Ayırma plakası
@@ -707,6 +713,7 @@ Poles	Kutuplar
 Ports	Portlar
 Pos	Poz
 Position	Konum
+Position number	Pozisyon numarası
 Position switch, proximity sensor	Konum şalteri, yaklaşım sensörü
 Position switches	Konum şalterleri
 Potential	Potansiyel
@@ -931,6 +938,7 @@ Subproject name	Alt proje adı
 Subsystem	Alt sistem
 Successor	Halef
 Summary	Özet
+Supplementary field	Ek alan
 Supplier	Tedarikçi
 Supply	Besleme
 Supply system	Besleme şebekesi
@@ -968,6 +976,7 @@ The PLC plugin is switched off	PLC eklentisi kapalı
 The change could not be made an undo step and was not made	Değişiklik bir geri alma adımı yapılamadı ve uygulanmadı
 The changes are listed as files only: {}	Değişiklikler yalnızca dosya olarak listelenir: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Sırasıyla komutlar: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	Kopyalar, yapılarındaki veya bölümlerindeki en yüksek numaradan sonraki numarayı alır
 The door and its devices dashed over the mounting plate	Montaj plakasının üstünde kapak ve cihazları kesik çizgiyle
 The doors shown closed (otherwise they are left out and the inside shows)	Kapılar kapalı gösterilir (aksi halde çıkarılır ve iç kısım görünür)
 The first {} of {} rows	İlk {} satır (toplam {})
@@ -975,6 +984,7 @@ The freestanding PV array {} stands outside the plot boundary	Arazi tipi PV dizi
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Kamaşma varsayılan oturma yerlerinde değerlendirilir: ızgara üzerinde, oturarak, odanın her iki ekseni boyunca bakarak
 The glare rating UGR {} is above its limit of {}	Kamaşma değerlendirmesi UGR {}, {} sınırının üzerinde
 The identifier must not be empty	Tanımlayıcı boş olamaz
+The line crosses no wire	Çizgi hiçbir teli kesmiyor
 The long side of the modules along the rows	Modüllerin uzun kenarı sıralar boyunca
 The macro needs a name	Makronun bir ada ihtiyacı var
 The month is 1 to 12 and the day one of that month	Ay 1 ila 12'dir ve gün o ayın bir günüdür
@@ -1041,6 +1051,7 @@ Unknown face: {}	Bilinmeyen yüzey: {}
 Unknown field: {}	Bilinmeyen alan: {}
 Unknown format: {}	Bilinmeyen biçim: {}
 Unknown function definition: {}	Bilinmeyen fonksiyon tanımı: {}
+Unknown handle: {}	Bilinmeyen tutma noktası: {}
 Unknown kind of library item: {}	Bilinmeyen kütüphane öğesi türü: {}
 Unknown kind of library item: {} (kinds: {})	Bilinmeyen kütüphane öğesi türü: {} (türler: {})
 Unknown language: {}	Bilinmeyen dil: {}
@@ -1152,6 +1163,7 @@ yes	evet
 {} changes of the operation journal were not in the files yet: they were replayed	İşlem günlüğünün dosyalarda henüz olmayan {} değişikliği yeniden uygulandı
 {} circuits	{} devre
 {} does not stand on the floor: choose a part marked for floor mounting	{} zemine konmaz: zemine montaj için işaretlenmiş bir parça seçin
+{} errors, {} warnings	{} hata, {} uyarı
 {} exists already	{} zaten var
 {} exists already: pass overwrite to replace it	{} zaten var: değiştirmek için overwrite verin
 {} is missing at this revision	{} bu revizyonda yok

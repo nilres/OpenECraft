@@ -7,7 +7,7 @@ use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
-use openecraft_core::potentials::{normalize_color, ColorCode, ConnectionClass, PotentialDef, PotentialKind, Preset};
+use openecraft_core::potentials::{normalize_color, ColorCode, ConnectionClass, PotentialDef, PotentialKind, Preset, rename_counters, MAX_FREQUENCY};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -34,14 +34,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "set_potential",
-        help: tr_const!("Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire"),
+        help: tr_const!("Creates or changes a potential definition; its wires take the colour, cross-section, wire type and part unless set on the wire or its connection class"),
         params: &[
             param("name", Kind::Str, tr_const!("Potential name, e.g. L1 or +24V")),
             optional("new_name", Kind::Str, tr_const!("New name")),
             optional("kind", Kind::Str, tr_const!("l, n, pe, dc_plus, dc_minus, signal or other")),
             optional("voltage", Kind::Str, tr_const!("Voltage, e.g. 400 V AC")),
+            optional("frequency", Kind::Num, tr_const!("Frequency in Hz (0: not set)")),
+            optional("counter_potentials", Kind::List, tr_const!("Names of the potentials a consumer on this one may also be connected to, e.g. [\"N\", \"L2\", \"L3\"] for L1 (empty: not stated, nothing is checked)")),
             optional("color", Kind::Str, tr_const!("Wire colour (IEC 60757), e.g. BK")),
             optional("cross_section", Kind::Str, tr_const!("Cross section, e.g. 1.5 mm²")),
+            optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K")),
+            optional("part", Kind::Str, tr_const!("Part number of the wire")),
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: set_potential,
@@ -54,10 +58,14 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "set_wire_defaults",
-        help: tr_const!("Sets the wire colour and cross-section of nets without a defined potential (empty = none)"),
+        help: tr_const!("Sets the wire colour, cross-section, wire type and part of nets without a defined potential (empty = none)"),
         params: &[
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross section, e.g. 0.75 mm²")),
+            optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K")),
+            optional("part", Kind::Str, tr_const!("Part number of the wire")),
+            optional("through_potentials", Kind::Bool, tr_const!("The defaults also reach the connections of a defined potential, for each value the potential does not set; the answer gives as connections_changed how many change")),
+            optional("dry_run", Kind::Bool, tr_const!("Only count the connections through_potentials would change, change nothing")),
         ],
         run: set_wire_defaults,
     },
@@ -104,6 +112,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("color", Kind::Str, tr_const!("Wire colour (IEC 60757), e.g. BK")),
             optional("cross_section", Kind::Str, tr_const!("Cross section, e.g. 1.5 mm²")),
             optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K")),
+            optional("part", Kind::Str, tr_const!("Part number of the wire")),
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: set_connection_class,
@@ -116,7 +125,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
-const KINDS: [(&str, PotentialKind); 7] = [
+pub(super) const KINDS: [(&str, PotentialKind); 7] = [
     ("l", PotentialKind::L),
     ("n", PotentialKind::N),
     ("pe", PotentialKind::Pe),
@@ -126,8 +135,28 @@ const KINDS: [(&str, PotentialKind); 7] = [
     ("other", PotentialKind::Other),
 ];
 
+/// The type of potential of the name `k`.
+pub(super) fn kind_of(k: &str) -> Result<PotentialKind, String> {
+    KINDS.iter().find(|x| x.0 == k.trim().to_ascii_lowercase()).map(|x| x.1).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown potential kind: {}", k)))
+}
+
 fn kind_name(k: PotentialKind) -> &'static str {
     KINDS.iter().find(|x| x.1 == k).map(|x| x.0).unwrap_or("other")
+}
+
+/// The counter potentials `v` lists for the potential `name`: defined ones, each once.
+fn counters(prj: &Project, name: &str, v: &Value) -> Result<Vec<String>, String> {
+    let mut out: Vec<String> = Vec::new();
+    for c in v.as_array().into_iter().flatten() {
+        let c = c.as_str().unwrap_or_default().trim();
+        if c == name || prj.potential(c).is_none() {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No potential definition {}", c)));
+        }
+        if !out.iter().any(|o| o == c) {
+            out.push(c.to_string());
+        }
+    }
+    Ok(out)
 }
 
 fn def_json(d: &PotentialDef) -> Value {
@@ -135,8 +164,12 @@ fn def_json(d: &PotentialDef) -> Value {
         "name": d.name,
         "kind": kind_name(d.kind),
         "voltage": d.voltage,
+        "frequency": d.frequency,
+        "counter_potentials": d.counters,
         "color": d.color,
         "cross_section": d.cross_section,
+        "wire_type": d.wire_type,
+        "part": d.part,
         "description": d.description,
     })
 }
@@ -148,6 +181,7 @@ fn class_json(prj: &Project, c: &ConnectionClass) -> Value {
         "color": c.color,
         "cross_section": c.cross_section,
         "wire_type": c.wire_type,
+        "part": c.part,
         "description": c.description,
         "wires": wires,
     })
@@ -160,7 +194,7 @@ fn classes(prj: &Project) -> Value {
 fn list(prj: &Project) -> Result<Value, String> {
     Ok(json!({
         "potentials": prj.potentials.iter().map(def_json).collect::<Vec<_>>(),
-        "wire_defaults": { "color": prj.wire_defaults.color, "cross_section": prj.wire_defaults.cross_section },
+        "wire_defaults": { "color": prj.wire_defaults.color, "cross_section": prj.wire_defaults.cross_section, "wire_type": prj.wire_defaults.wire_type, "part": prj.wire_defaults.part, "through_potentials": prj.wire_defaults.through_potentials },
         "wire_colors": prj.wire_colors,
         "color_codes": prj.wire_defaults.colors.iter().map(code_json).collect::<Vec<_>>(),
     }))
@@ -182,7 +216,7 @@ fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Err(tr_fmt!("Missing parameter: {}", "name"));
         }
         let kind = match a.str("kind") {
-            Some(k) => Some(KINDS.iter().find(|x| x.0 == k.trim().to_ascii_lowercase()).map(|x| x.1).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown potential kind: {}", k)))?),
+            Some(k) => Some(kind_of(k)?),
             None => None,
         };
         if let Some(new) = a.str("new_name").map(str::trim).filter(|n| *n != name) {
@@ -192,6 +226,11 @@ fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let color = a.str("color").map(|v| wire_color(prj, v)).transpose()?;
         let cross = a.str("cross_section").map(cross_section).transpose()?;
+        let frequency = a.num("frequency");
+        if frequency.is_some_and(|f| !(0.0..=MAX_FREQUENCY).contains(&f)) {
+            return Err(crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("The frequency of a potential is from 0 to {} Hz", MAX_FREQUENCY)));
+        }
+        let counters = a.value("counter_potentials").map(|v| counters(prj, &name, v)).transpose()?;
         let i = match prj.potentials.iter().position(|p| p.name == name) {
             Some(i) => i,
             None => {
@@ -203,7 +242,7 @@ fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(k) = kind {
             d.kind = k;
         }
-        for (field, value) in [("voltage", &mut d.voltage), ("description", &mut d.description)] {
+        for (field, value) in [("voltage", &mut d.voltage), ("wire_type", &mut d.wire_type), ("part", &mut d.part), ("description", &mut d.description)] {
             if let Some(v) = a.str(field) {
                 *value = v.trim().into();
             }
@@ -214,10 +253,17 @@ fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(c) = cross {
             d.cross_section = c;
         }
+        if let Some(f) = frequency {
+            d.frequency = f;
+        }
+        if let Some(c) = counters {
+            d.counters = c;
+        }
         if let Some(new) = a.str("new_name") {
             d.name = new.trim().into();
+            rename_counters(&mut prj.potentials, &name, new.trim());
         }
-        Ok(def_json(d))
+        Ok(def_json(&prj.potentials[i]))
     })
 }
 
@@ -250,7 +296,7 @@ fn set_connection_class(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             }
         };
         let c = &mut prj.connection_classes[i];
-        for (field, value) in [("wire_type", &mut c.wire_type), ("description", &mut c.description)] {
+        for (field, value) in [("wire_type", &mut c.wire_type), ("part", &mut c.part), ("description", &mut c.description)] {
             if let Some(v) = a.str(field) {
                 *value = v.trim().into();
             }
@@ -291,7 +337,13 @@ fn delete_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 }
 
 fn set_wire_defaults(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    ctx.edit(|prj| {
+    let through = a.value("through_potentials").and_then(Value::as_bool);
+    let changed = through.map(|on| openecraft_core::potentials::changed_by_defaults(ctx.project(), on));
+    if a.flag("dry_run") {
+        let Some(changed) = changed else { return Err(tr_fmt!("Missing parameter: {}", "through_potentials")) };
+        return Ok(json!({ "connections_changed": changed, "dry_run": true }));
+    }
+    let mut answer = ctx.edit(|prj| {
         let color = a.str("color").map(|v| wire_color(prj, v)).transpose()?;
         let cross = a.str("cross_section").map(cross_section).transpose()?;
         if let Some(v) = color {
@@ -300,8 +352,20 @@ fn set_wire_defaults(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = cross {
             prj.wire_defaults.cross_section = v;
         }
+        for (field, value) in [("wire_type", &mut prj.wire_defaults.wire_type), ("part", &mut prj.wire_defaults.part)] {
+            if let Some(v) = a.str(field) {
+                *value = v.trim().into();
+            }
+        }
+        if let Some(on) = through {
+            prj.wire_defaults.through_potentials = on;
+        }
         list(prj)
-    })
+    })?;
+    if let Some(changed) = changed {
+        answer["connections_changed"] = json!(changed);
+    }
+    Ok(answer)
 }
 
 fn set_wire_colors(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
