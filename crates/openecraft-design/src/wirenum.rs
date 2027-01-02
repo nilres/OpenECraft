@@ -49,15 +49,19 @@ pub fn through(prj: &Project, units: &[Cow<Net>]) -> Vec<Through> {
     if !prj.strips.values().any(|d| d.same_number) {
         return Vec::new();
     }
-    // (page, symbol) of a feed-through terminal -> the units at each of its connection points.
-    let mut at: HashMap<(usize, usize), HashMap<usize, Vec<usize>>> = HashMap::new();
+    let pieces = prj.pieces();
+    let all = prj.pages.iter().enumerate().filter(|_| !pieces.is_empty()).flat_map(|(pi, pg)| pg.symbols.iter().enumerate().map(move |(si, s)| (s.id, (pi, si))));
+    let distributed: HashMap<u64, (usize, usize)> = all.filter(|(id, _)| pieces.contains_key(id)).collect();
+    // (page, symbol) of a feed-through terminal -> the units at each of its connection points, those of its pieces too.
+    let mut at: HashMap<(usize, usize), HashMap<PinRef, Vec<usize>>> = HashMap::new();
     for (u, unit) in units.iter().enumerate() {
         for p in &unit.pins {
             let Some(s) = prj.pages.get(p.page).and_then(|pg| pg.symbols.get(p.sym)) else { continue };
-            if !prj.strips.get(&s.tag).is_some_and(|d| d.same_number) || !prj.symbol(&s.sym).is_some_and(|d| s.func(&d).is_feedthrough()) {
+            if !prj.strips.get(&s.tag).is_some_and(|d| d.same_number) || !prj.symbol(&s.sym).is_some_and(|d| s.passes_on(&d)) {
                 continue;
             }
-            let pin = at.entry((p.page, p.sym)).or_default().entry(p.pin).or_default();
+            let terminal = distributed.get(&s.function).copied().filter(|_| s.is_piece()).unwrap_or((p.page, p.sym));
+            let pin = at.entry(terminal).or_default().entry(*p).or_default();
             if !pin.contains(&u) {
                 pin.push(u);
             }
@@ -661,6 +665,33 @@ fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_f
         crate::model::connection::remove_overridden(prj, &units[ni].wires, &given, false);
     }
     count
+}
+
+/// The next number after `after` that no connection has, drawn or planned: its last digits
+/// counted on, as wide as they are; without `after` the counted numbers of the numbering from
+/// their start.
+pub fn next_free(prj: &Project, open: &Netlist, after: &str) -> String {
+    let points = crate::model::connection::Index::all(prj);
+    let mut used: HashSet<String> = units(prj, open).iter().map(|u| number_in(prj, &points, u)).collect();
+    used.extend(prj.pages.iter().flat_map(|pg| &pg.conn_defs).filter(|c| c.planned().is_some()).map(|c| c.number.clone()));
+    let settings = &prj.wire_numbering;
+    let after = after.trim();
+    let digits = after.len() - after.bytes().rev().take_while(u8::is_ascii_digit).count();
+    let (head, count) = after.split_at(digits);
+    let step = u64::from(settings.step.max(1));
+    let (head, mut n, width) = match count.parse::<u64>() {
+        _ if after.is_empty() => (settings.prefix.as_str(), u64::from(settings.start), usize::from(settings.digits)),
+        Ok(n) => (head, n.saturating_add(step), count.len()),
+        // No digits at the end, or more than count: a counter of its own behind it.
+        Err(_) => (after, 1, 0),
+    };
+    loop {
+        let number = format!("{head}{n:0width$}");
+        if !used.contains(&number) || n == u64::MAX {
+            return number;
+        }
+        n = n.saturating_add(step);
+    }
 }
 
 /// Sets the number of a connection, by hand when `fixed`: on its definition points, placing

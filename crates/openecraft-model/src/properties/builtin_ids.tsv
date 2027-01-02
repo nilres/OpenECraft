@@ -565,5 +565,6 @@
 565	device.field_cable_extra_length
 566	plc.udt_name
 567	plc.udt_type
-568	function.conductor_passes
-569	function.continuous_points
+568	function.tag_search_direction
+569	function.conductor_passes
+570	function.continuous_points
