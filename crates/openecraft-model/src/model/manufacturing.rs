@@ -127,6 +127,9 @@ pub struct CopperBar {
     pub holes: Vec<BarHole>,
     /// Diameter of a hole at both ends (0: none).
     pub end_holes: f32,
+    /// It takes over the holes of the bars it touches (`crate::panel::copper::inherited`).
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub inherit_holes: bool,
     /// Where the bar is in its enclosure; none: not placed (only made).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub place: Option<BarPlace>,

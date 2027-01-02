@@ -95,6 +95,34 @@ fn copper_bars_are_listed_and_drawn_flat_and_bent() {
     assert!(["300", "80", "400"].iter().all(|v| has(v)), "{text}");
 }
 
+/// A hole taken over from another bar counts in the list and is drawn with the name of that bar.
+#[test]
+fn a_hole_taken_over_is_drawn_with_the_name_of_its_bar() {
+    use openecraft_core::manufacturing::bars::BarPlace;
+    let mut prj = openecraft_core::sample::demo_project();
+    let e = prj.layout.enclosures[0].name.clone();
+    let bar = |id: u64, name: &str, z: f32| CopperBar {
+        id,
+        enclosure: e.clone(),
+        name: name.into(),
+        width: 40.0,
+        thickness: 5.0,
+        count: 1,
+        segments: vec![300.0],
+        place: Some(BarPlace { at: [100.0, 300.0, z], along: [1.0, 0.0, 0.0], across: [0.0, -1.0, 0.0], ..Default::default() }),
+        ..Default::default()
+    };
+    let main = CopperBar { holes: vec![BarHole { segment: 0, at: 50.0, diameter: 11.0, ..Default::default() }], ..bar(1, "MAIN", 2.5) };
+    prj.layout.manufacturing.bars = vec![main, CopperBar { inherit_holes: true, ..bar(2, "TAP", 7.5) }];
+    let page = add_page(&mut prj, "90", "Copper bars", PageKind::Report(ReportKind::CopperBars.into()));
+    let an = builtin_analysis(&prj);
+    let holes: Vec<String> = an.report(&prj, ReportKind::CopperBars).unwrap().rows.iter().map(|r| r[6].clone()).collect();
+    assert_eq!(holes, ["1", "1"]);
+    let text = page_texts(&prj, page);
+    let has = |x: &str| text.lines().any(|l| l == x);
+    assert!(has("Ø11") && has("Ø11 (MAIN)") && has("Holes with the name of a copper bar are taken over from it"), "{text}");
+}
+
 /// The rows per page of a report form do not change the two bars a page of the drawing,
 /// and a page of more rows still keeps every bar inside the frame.
 #[test]

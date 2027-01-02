@@ -234,6 +234,15 @@ los muestran.
   extremo y de los agujeros de su tramo a menos de tres anchuras del extremo, como
   mínimo la anchura de la pletina), ni la pletina frente a las holguras y las distancias
   de clases de aquello a lo que está unida.
+  Con `inherit_holes=true` una pletina adopta los taladros de las pletinas de cobre cuyas
+  caras planas tocan las suyas, mientras se toquen: si se aparta, los pierde. Figuran en
+  su desarrollo, en los programas y en las listas con el nombre de la pletina de la que
+  vienen, y se modifican en ella. Un taladro propio en el mismo lugar tiene prioridad. Un
+  taladro que no está entero sobre la pletina, o demasiado cerca de un borde, de un doblez
+  o de otro taladro, no se adopta y la comprobación lo indica. Solo se transmiten los
+  taladros propios de la otra pletina, y las pletinas iguales de una cantidad reciben
+  todas los mismos taladros. Al principio el ajuste está desactivado; los taladros de los
+  aparatos y de los sistemas de pletinas no se adoptan.
 - Páginas de distribución de montaje (vista de modelo 2D a escala con cotas) para
   impresión / SVG; las canaletas, los carriles de montaje y los sistemas de barras llevan
   una etiqueta con su sección y su longitud de corte (*60 × 100 mm, L = 940 mm*) en el

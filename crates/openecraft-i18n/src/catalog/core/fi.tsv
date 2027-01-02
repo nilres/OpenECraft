@@ -746,9 +746,13 @@ Copper bar {}: hole Ø{} at {} mm is outside the bar	Kuparikisko {}: reikä Ø{}
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Kuparikisko {}: reikä Ø{} kohdassa {} mm on liian lähellä taivutusta {}
 Copper bar {}: hole Ø{} at {} mm, {} mm off the middle, is too close to the edge of the {} mm wide bar	Kuparikisko {}: reikä Ø{} kohdassa {} mm, {} mm keskeltä sivussa, on liian lähellä {} mm leveän kiskon reunaa
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	Kuparikisko {}: reikä Ø{} on liian suuri {} mm leveälle kiskolle
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	Kuparikisko {0}: kuparikiskon {2} reikää Ø{1} ei oteta käyttöön, se ei ole kokonaan kiskolla (osuus {3}, {4} mm)
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	Kuparikisko {0}: kuparikiskon {2} reikää Ø{1} ei oteta käyttöön, se on liian lähellä reunaa, taivutusta tai toista reikää (osuus {3}, {4} mm)
 Copper bar {}: no punch for the slot {} x {} mm on {}, cut it by hand	Kuparikisko {}: urareiälle {} x {} mm ei ole lävistintä kohteessa {}, työstä käsin
 Copper bar {}: no punch Ø{} on {}, drill by hand	Kuparikisko {}: koneessa {1} ei ole lävistintä Ø{0}, poraa käsin
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	Kuparikisko {}: osuus {} on {} mm suora, taivutukseen tarvitaan vähintään {} mm
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	Kuparikisko {0}: kuparikiskon {3} urareikää {1} x {2} mm ei oteta käyttöön, se ei ole kiskon suuntainen (osuus {4}, {5} mm)
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	Kuparikisko {0}: kuparikiskosta {2} otettu reikä Ø{1} on vain {3} kiskossa sen {4} kiskosta, mutta kaikki saavat sen
 Copper bar {}: the holes at {} mm and {} mm are less than {} mm apart	Kuparikisko {}: reiät kohdissa {} mm ja {} mm ovat alle {} mm:n päässä toisistaan
 Copper bar {}: {} mm are longer than the stock length of {} mm	Kuparikisko {}: {} mm on pidempi kuin varastopituus {} mm
 Copper bar {}: {} mm are too thick for {}	Kuparikisko {}: {} mm on liian paksu koneelle {}
@@ -1395,6 +1399,7 @@ Holding power	Pitoteho
 Holds both sides of a merge conflict of git	Sisältää git-yhdistämisristiriidan molemmat puolet
 Holes	Reiät
 Holes and cutouts {}	Reiät ja aukot {}
+Holes with the name of a copper bar are taken over from it	Reiät, joissa on kuparikiskon nimi, on otettu siitä
 Horizontal, above the floor	Vaakasuora, lattian yläpuolella
 Horizontal, below the ceiling	Vaakasuora, katon alapuolella
 Horn (NFPA)	Torvi (NFPA)

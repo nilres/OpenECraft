@@ -1746,6 +1746,7 @@ Text while a revision is in review or was rejected	リビジョンがレビュ�
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	テキスト。{page} や {prop:Name} などのプレースホルダーは描画時に埋め込まれます
 The archive has no {}	アーカイブに {} がありません
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	コーナーの側は縦方向と横方向の各1つです（例：down left）。{} は無効です
+The bar takes over the holes of the copper bars whose flat faces touch its own, for as long as they touch (default: as it was, at first off); given alone, the bar stays where it is	平らな面が接している銅バーの穴を、接している間だけ引き継ぎます (既定: 以前のまま、最初はオフ)。これだけを指定すると、バーの位置は変わりません
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	クラスを取得する分類システムの名前の先頭部分。空: ECLASS、なければ製品の最初のシステム
 The boxes of the macro of this name	この名前のマクロのボックス
 The cabinet to take over from: its name, or its id from similar_enclosures	適用元のエンクロージャー: 名前、または similar_enclosures の id

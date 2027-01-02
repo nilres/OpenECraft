@@ -1767,6 +1767,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Texto;
 The ID this computer has in the project, as its entry in the client table holds it	O ID que este computador tem no projeto, como sua entrada na tabela de clientes o guarda
 The archive has no {}	O arquivo compactado não contém {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Os braços de um canto são uma direção vertical e uma horizontal, p. ex. down left, não {}
+The bar takes over the holes of the copper bars whose flat faces touch its own, for as long as they touch (default: as it was, at first off); given alone, the bar stays where it is	A barra assume os furos das barras de cobre cujas faces planas tocam as suas, enquanto se tocarem (padrão: como estava, inicialmente desligado); indicado sozinho, a barra fica onde está
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	O início do nome do sistema de classificação de onde vem a classe. Vazio: ECLASS, senão o primeiro de um produto
 The boxes of the macro of this name	As caixas da macro com este nome
 The cabinet to take over from: its name, or its id from similar_enclosures	O armário do qual se adota: o seu nome ou o seu id de similar_enclosures

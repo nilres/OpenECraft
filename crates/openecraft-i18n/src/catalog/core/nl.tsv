@@ -472,8 +472,12 @@ Copper bar {}: bend {} has a radius of {} mm, at least {} mm	Koperrail {}: buigi
 Copper bar {}: hole Ø{} at {} mm is outside the bar	Koperrail {}: boring Ø{} bij {} mm ligt buiten de rail
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Koperrail {}: boring Ø{} bij {} mm ligt te dicht bij buiging {}
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	Koperrail {}: boring Ø{} is te groot voor een rail van {} mm breed
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	Koperrail {}: boring Ø{} van koperrail {} wordt niet overgenomen, ze ligt niet geheel op de rail (segment {}, {} mm)
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	Koperrail {}: boring Ø{} van koperrail {} wordt niet overgenomen, ze ligt te dicht bij een rand, een buiging of een andere boring (segment {}, {} mm)
 Copper bar {}: no punch Ø{} on {}, drill by hand	Koperrail {}: geen stempel Ø{} op {}, handmatig boren
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	Koperrail {}: segment {} is {} mm recht, voor het buigen is minimaal {} mm nodig
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	Koperrail {}: sleufgat {} x {} mm van koperrail {} wordt niet overgenomen, het loopt niet in de lengte van de rail (segment {}, {} mm)
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	Koperrail {}: de boring Ø{} overgenomen van koperrail {} ligt op slechts {} van de {} rails, maar ze krijgen die allemaal
 Copper bar {}: {} mm are longer than the stock length of {} mm	Koperrail {}: {} mm is langer dan de voorraadlengte van {} mm
 Copper bar {}: {} mm are too thick for {}	Koperrail {}: {} mm is te dik voor {}
 Copper bar {}: {} segments need {} bends	Koperrail {}: {} segmenten hebben {} buigingen nodig
@@ -981,6 +985,7 @@ Hold-up time	Overbruggingstijd bij netuitval
 Holding power	Houdvermogen
 Holds both sides of a merge conflict of git	Bevat beide kanten van een mergeconflict van git
 Holes	Gaten
+Holes with the name of a copper bar are taken over from it	Boringen met de naam van een koperrail zijn daarvan overgenomen
 Horizontal, above the floor	Horizontaal, boven de vloer
 Horizontal, below the ceiling	Horizontaal, onder het plafond
 Horn (NFPA)	Claxon (NFPA)

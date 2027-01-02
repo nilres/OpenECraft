@@ -472,8 +472,12 @@ Copper bar {}: bend {} has a radius of {} mm, at least {} mm	Kobberskinne {}: bu
 Copper bar {}: hole Ø{} at {} mm is outside the bar	Kobberskinne {}: hul Ø{} ved {} mm ligger uden for skinnen
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Kobberskinne {}: hul Ø{} ved {} mm er for tæt på bukning {}
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	Kobberskinne {}: hul Ø{} er for stort til en {} mm bred skinne
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	Kobberskinne {}: hul Ø{} fra kobberskinne {} overtages ikke, det ligger ikke helt på skinnen (afsnit {}, {} mm)
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	Kobberskinne {}: hul Ø{} fra kobberskinne {} overtages ikke, det er for tæt på en kant, en bukning eller et andet hul (afsnit {}, {} mm)
 Copper bar {}: no punch Ø{} on {}, drill by hand	Kobberskinne {}: intet stempel Ø{} på {}, bor manuelt
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	Kobberskinne {}: afsnit {} er {} mm lige, mindst {} mm er nødvendigt for bukning
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	Kobberskinne {}: aflangt hul {} x {} mm fra kobberskinne {} overtages ikke, det ligger ikke på langs af skinnen (afsnit {}, {} mm)
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	Kobberskinne {}: hullet Ø{} overtaget fra kobberskinne {} ligger kun på {} af dens {} skinner, men de får det alle
 Copper bar {}: {} mm are longer than the stock length of {} mm	Kobberskinne {}: {} mm er længere end lagerlængden på {} mm
 Copper bar {}: {} mm are too thick for {}	Kobberskinne {}: {} mm er for tykt til {}
 Copper bar {}: {} segments need {} bends	Kobberskinne {}: {} afsnit kræver {} bukninger
@@ -981,6 +985,7 @@ Hold-up time	Netudfaldsbrokobling
 Holding power	Holdeeffekt
 Holds both sides of a merge conflict of git	Indeholder begge sider af en flettekonflikt i git
 Holes	Huller
+Holes with the name of a copper bar are taken over from it	Huller med navnet på en kobberskinne er overtaget fra den
 Horizontal, above the floor	Vandret, over gulvet
 Horizontal, below the ceiling	Vandret, under loftet
 Horn (NFPA)	Horn (NFPA)

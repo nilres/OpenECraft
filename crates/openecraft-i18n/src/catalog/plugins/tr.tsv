@@ -1854,6 +1854,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Metin;
 The ID this computer has in the project, as its entry in the client table holds it	Bu bilgisayarın projedeki kimliği, istemci tablosundaki kaydında olduğu gibi
 The archive has no {}	Arşivde {} yok
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Bir köşenin kolları bir dikey ve bir yatay yöndür, örn. down left, {} değil
+The bar takes over the holes of the copper bars whose flat faces touch its own, for as long as they touch (default: as it was, at first off); given alone, the bar stays where it is	Bara, düz yüzleri kendi yüzlerine değen bakır baraların deliklerini, değdikleri sürece devralır (varsayılan: önceki gibi, başta kapalı); tek başına verilirse bara yerinde kalır
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	Sınıfın alındığı sınıflandırma sisteminin adının başı. Boş: ECLASS, yoksa bir ürünün ilk sistemi
 The boxes of the macro of this name	Bu adlı makronun kutuları
 The cabinet to take over from: its name, or its id from similar_enclosures	Devralınacak pano: adı ya da similar_enclosures içindeki id değeri

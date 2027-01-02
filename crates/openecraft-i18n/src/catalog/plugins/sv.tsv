@@ -1767,6 +1767,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Text; 
 The ID this computer has in the project, as its entry in the client table holds it	Det ID den här datorn har i projektet, så som dess post i klienttabellen anger det
 The archive has no {}	Arkivet har ingen {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Ett hörns armar är en lodrät och en vågrät riktning, t.ex. down left, inte {}
+The bar takes over the holes of the copper bars whose flat faces touch its own, for as long as they touch (default: as it was, at first off); given alone, the bar stays where it is	Skenan övertar hålen från de kopparskenor vars plana sidor rör vid dess egna, så länge de rör vid varandra (standard: som förut, först av); angivet ensamt stannar skenan där den är
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	Början av namnet på klassificeringssystemet som klassen tas från. Tomt: ECLASS, annars det första hos en produkt
 The boxes of the macro of this name	Rutorna för makrot med detta namn
 The cabinet to take over from: its name, or its id from similar_enclosures	Skåpet att ta över från: dess namn, eller dess id från similar_enclosures

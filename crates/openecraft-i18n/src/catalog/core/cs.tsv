@@ -471,8 +471,12 @@ Copper bar {}: bend {} has a radius of {} mm, at least {} mm	Měděná přípojn
 Copper bar {}: hole Ø{} at {} mm is outside the bar	Měděná přípojnice {}: otvor Ø{} ve vzdálenosti {} mm leží mimo přípojnici
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Měděná přípojnice {}: otvor Ø{} ve vzdálenosti {} mm je příliš blízko ohybu {}
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	Měděná přípojnice {}: otvor Ø{} je příliš velký pro přípojnici širokou {} mm
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	Měděná přípojnice {}: otvor Ø{} měděné přípojnice {} se nepřebírá, neleží celý na přípojnici (úsek {}, {} mm)
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	Měděná přípojnice {}: otvor Ø{} měděné přípojnice {} se nepřebírá, je příliš blízko okraje, ohybu nebo jiného otvoru (úsek {}, {} mm)
 Copper bar {}: no punch Ø{} on {}, drill by hand	Měděná přípojnice {}: na {1} není razník Ø{0}, vrtat ručně
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	Měděná přípojnice {}: úsek {} je rovný {} mm, pro ohyb je potřeba alespoň {} mm
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	Měděná přípojnice {}: podélný otvor {} x {} mm měděné přípojnice {} se nepřebírá, neleží podél přípojnice (úsek {}, {} mm)
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	Měděná přípojnice {}: otvor Ø{} převzatý z měděné přípojnice {} leží jen na {} z jejích {} přípojnic, ale dostanou ho všechny
 Copper bar {}: {} mm are longer than the stock length of {} mm	Měděná přípojnice {}: {} mm je delší než skladová délka {} mm
 Copper bar {}: {} mm are too thick for {}	Měděná přípojnice {}: {} mm je příliš silná pro {}
 Copper bar {}: {} segments need {} bends	Měděná přípojnice {}: {} úseků vyžaduje {} ohybů
@@ -980,6 +984,7 @@ Hold-up time	Doba přemostění výpadku
 Holding power	Přídržný výkon
 Holds both sides of a merge conflict of git	Obsahuje obě strany konfliktu sloučení gitu
 Holes	Otvory
+Holes with the name of a copper bar are taken over from it	Otvory s názvem měděné přípojnice jsou z ní převzaty
 Horizontal, above the floor	Vodorovně, nad podlahou
 Horizontal, below the ceiling	Vodorovně, pod stropem
 Horn (NFPA)	Houkačka (NFPA)

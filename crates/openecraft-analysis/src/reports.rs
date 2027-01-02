@@ -405,8 +405,10 @@ fn copper_bars(prj: &Project) -> Table {
         (tr_const!("Geometry"), 1.0),
     ]);
     let mf = &prj.layout.manufacturing;
+    let near = openecraft_core::panel::copper::inherited::Neighbours::new(prj, None);
     for b in &mf.bars {
-        let f = b.flat(&mf.bar_rules);
+        let inherited = near.inherited(b);
+        let f = b.flat_with(&mf.bar_rules, &inherited);
         let slots = f.holes.iter().filter(|h| h.slot > h.diameter).count();
         let row = vec![
             b.name.clone(),
@@ -418,7 +420,7 @@ fn copper_bars(prj: &Project) -> Table {
             (f.holes.len() - slots).to_string(),
             slots.to_string(),
             f.problems.join("; "),
-            openecraft_core::manufacturing::bars::geometry_text(b, &mf.bar_rules),
+            openecraft_core::manufacturing::bars::geometry_text(b, &mf.bar_rules, &inherited),
         ];
         t.push(row, None);
     }

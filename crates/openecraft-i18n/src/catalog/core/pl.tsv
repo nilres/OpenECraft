@@ -476,9 +476,13 @@ Copper bar {}: hole Ø{} at {} mm is outside the bar	Szyna miedziana {}: otwór 
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Szyna miedziana {}: otwór Ø{} na {} mm jest zbyt blisko gięcia {}
 Copper bar {}: hole Ø{} at {} mm, {} mm off the middle, is too close to the edge of the {} mm wide bar	Szyna miedziana {}: otwór Ø{} na {} mm, {} mm od środka, jest zbyt blisko krawędzi szyny o szerokości {} mm
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	Szyna miedziana {}: otwór Ø{} jest za duży dla szyny o szerokości {} mm
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	Szyna miedziana {}: otwór Ø{} szyny miedzianej {} nie jest przejmowany, nie leży w całości na szynie (odcinek {}, {} mm)
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	Szyna miedziana {}: otwór Ø{} szyny miedzianej {} nie jest przejmowany, jest zbyt blisko krawędzi, gięcia lub innego otworu (odcinek {}, {} mm)
 Copper bar {}: no punch for the slot {} x {} mm on {}, cut it by hand	Szyna miedziana {}: brak stempla do otworu podłużnego {} x {} mm na {}, wykonać ręcznie
 Copper bar {}: no punch Ø{} on {}, drill by hand	Szyna miedziana {}: brak stempla Ø{} na {}, wiercić ręcznie
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	Szyna miedziana {}: odcinek {} ma {} mm prostej długości, do gięcia potrzeba co najmniej {} mm
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	Szyna miedziana {}: otwór podłużny {} x {} mm szyny miedzianej {} nie jest przejmowany, nie biegnie wzdłuż szyny (odcinek {}, {} mm)
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	Szyna miedziana {}: otwór Ø{} przejęty z szyny miedzianej {} leży tylko na {} z jej {} płaskowników, ale otrzymują go wszystkie
 Copper bar {}: the holes at {} mm and {} mm are less than {} mm apart	Szyna miedziana {}: otwory na {} mm i {} mm są oddalone o mniej niż {} mm
 Copper bar {}: {} mm are longer than the stock length of {} mm	Szyna miedziana {}: {} mm to więcej niż długość handlowa {} mm
 Copper bar {}: {} mm are too thick for {}	Szyna miedziana {}: {} mm to zbyt duża grubość dla {}
@@ -990,6 +994,7 @@ Holding power	Moc trzymania
 Holds both sides of a merge conflict of git	Zawiera obie strony konfliktu scalania git
 Holes	Otwory
 Holes and cutouts {}	Otwory i wycięcia {}
+Holes with the name of a copper bar are taken over from it	Otwory z nazwą szyny miedzianej są z niej przejęte
 Horizontal, above the floor	Poziomo, nad podłogą
 Horizontal, below the ceiling	Poziomo, pod sufitem
 Horn (NFPA)	Syrena (NFPA)

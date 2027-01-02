@@ -3,6 +3,7 @@
 use super::bars::{CopperBar, CopperBarExt};
 use super::{nc_files, num};
 use crate::geom::p;
+use crate::panel::copper::inherited::{inherited_drilling, Inherited, Neighbours};
 use crate::model::manufacturing::NcLayer;
 use crate::model::Project;
 use crate::production::nc_dxf::{circle, file_name_of, layer_name, polyline, Layers};
@@ -16,14 +17,18 @@ const BEND: &str = "BEND";
 /// ([`NcDxf`](crate::production::nc_dxf::NcDxf), `{face}` is `BAR`): a slot is a cutout, and so is a hole over the limit
 /// diameter. A bend line lies in the middle of its bending zone on the layer `BEND`, with the number, the angle (without
 /// springback) and the inner radius of the bend; `EDGE`: edgewise. Millimetres, origin at the lower edge of the start of
-/// the bar. The texts are the same in every language.
+/// the bar. The texts are the same in every language. The holes the bar takes over are made like its own.
 pub fn dxf(prj: &Project, b: &CopperBar) -> Result<String, String> {
+    dxf_with(prj, b, &inherited_drilling(prj, b))
+}
+
+fn dxf_with(prj: &Project, b: &CopperBar, inherited: &Inherited) -> Result<String, String> {
     if b.bends.len() + 1 != b.segments.len() {
         // `flat` leaves out what has no counterpart: the length would be wrong.
         return Err(tr_fmt!("Copper bar {}: {} segments need {} bends", b.name, b.segments.len(), b.segments.len().saturating_sub(1)));
     }
     let m = &prj.layout.manufacturing;
-    let (f, s) = (b.flat(&m.bar_rules), &m.nc_dxf);
+    let (f, s) = (b.flat_with(&m.bar_rules, inherited), &m.nc_dxf);
     let name = |l: &NcLayer, d: f32| layer_name(&l.name, "bar", d, "");
     let outline = name(&s.outline, 0.0);
     let mut layers = Layers::default();
@@ -79,7 +84,8 @@ pub fn find<'a>(prj: &'a Project, bar: Option<&str>) -> Result<&'a CopperBar, St
 /// name of the bar for `{face}`.
 pub fn zip(prj: &Project, enclosure: Option<&str>) -> Result<Vec<u8>, String> {
     let bars = prj.layout.manufacturing.bars.iter().filter(|b| enclosure.is_none_or(|e| e == b.enclosure));
-    let files = bars.map(|b| Ok((file_name_of(prj, &b.enclosure, &b.name), dxf(prj, b)?.into_bytes()))).collect::<Result<Vec<_>, String>>()?;
+    let near = Neighbours::new(prj, enclosure);
+    let files = bars.map(|b| Ok((file_name_of(prj, &b.enclosure, &b.name), dxf_with(prj, b, &near.inherited(b))?.into_bytes()))).collect::<Result<Vec<_>, String>>()?;
     if files.is_empty() {
         return Err(match enclosure {
             Some(e) => tr_fmt!("{} has no copper bars", e),

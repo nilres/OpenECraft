@@ -16,13 +16,13 @@ use crate::parts::vec3::{add, scale, V3};
 use crate::report_blocks::{PageTable, BAR_DRAWINGS_PER_PAGE};
 use crate::symbols::Anchor;
 use crate::text::TextStyle;
-use openecraft_i18n::tr_fmt;
+use openecraft_i18n::{tr, tr_fmt};
 use std::collections::BTreeSet;
 
 /// Text size of the dimensions and labels (mm).
 const TEXT: f32 = 2.2;
 
-/// Column of the rows with the bar and its rules ([`crate::manufacturing::bars::geometry_text`]).
+/// Column of the rows with the bar and its rules and the holes it takes over ([`crate::manufacturing::bars::geometry_text`]).
 const GEOMETRY: usize = 9;
 
 /// Draws the bars of the rows of a report page from the rows alone, so that a page
@@ -34,9 +34,9 @@ pub fn draw(d: &mut dyn Draw, t: &PageTable, frame: &PlotFrame) {
     let top = area.min.y + 16.0;
     let band = (area.max.y - top) / t.rows.len().max(BAR_DRAWINGS_PER_PAGE) as f32;
     for (i, row) in t.rows.iter().enumerate() {
-        let Some((b, rules)) = row.get(GEOMETRY).and_then(|g| from_geometry_text(g)) else { continue };
+        let Some((b, rules, inherited)) = row.get(GEOMETRY).and_then(|g| from_geometry_text(g)) else { continue };
         let y = top + i as f32 * band;
-        draw_bar(d, &b, &b.flat(&rules), R { min: p(x0, y), max: p(x1, y + band - 4.0) });
+        draw_bar(d, &b, &b.flat_with(&rules, &inherited), R { min: p(x0, y), max: p(x1, y + band - 4.0) });
     }
 }
 
@@ -95,6 +95,8 @@ fn draw_bar(d: &mut dyn Draw, b: &CopperBar, f: &Flat, r: R) {
         d.line(p(c.x - half - arm, c.y), p(c.x + half + arm, c.y), 0.13, Ink::Frame, false);
         d.line(p(c.x, c.y - arm), p(c.x, c.y + arm), 0.13, Ink::Frame, false);
         let size = if half > 0.0 { format!("{} x {}", num(h.diameter), num(h.slot)) } else { format!("Ø{}", num(h.diameter)) };
+        // A hole taken over from another bar has the name of that bar.
+        let size = if h.from.is_empty() { size } else { format!("{size} ({})", h.from) };
         d.text(p(c.x + half + rr * 0.7 + 0.3, c.y - rr * 0.7 - 0.3), &size, 1.6, Anchor::Left, VAnchor::Bottom, Ink::Text);
     }
     // Ordinate dimensions from the start of the bar below it (holes, slots and bends),
@@ -135,6 +137,9 @@ fn draw_bar(d: &mut dyn Draw, b: &CopperBar, f: &Flat, r: R) {
     if f.sequence.len() > 1 {
         let order: Vec<String> = f.sequence.iter().map(|&i| format!("B{}", f.bends[i].index + 1)).collect();
         line(d, &tr_fmt!("Bending order: {}", order.join(", ")), Ink::Text);
+    }
+    if f.holes.iter().any(|h| !h.from.is_empty()) {
+        line(d, tr("Holes with the name of a copper bar are taken over from it"), Ink::Text);
     }
     for problem in &f.problems {
         line(d, problem, Ink::Error);

@@ -472,8 +472,12 @@ Copper bar {}: bend {} has a radius of {} mm, at least {} mm	Kopparskena {}: boc
 Copper bar {}: hole Ø{} at {} mm is outside the bar	Kopparskena {}: hålet Ø{} vid {} mm ligger utanför skenan
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Kopparskena {}: hålet Ø{} vid {} mm ligger för nära bockning {}
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	Kopparskena {}: hålet Ø{} är för stort för en {} mm bred skena
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	Kopparskena {}: hålet Ø{} i kopparskena {} övertas inte, det ligger inte helt på skenan (avsnitt {}, {} mm)
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	Kopparskena {}: hålet Ø{} i kopparskena {} övertas inte, det ligger för nära en kant, en bockning eller ett annat hål (avsnitt {}, {} mm)
 Copper bar {}: no punch Ø{} on {}, drill by hand	Kopparskena {}: ingen stans Ø{} på {}, borra för hand
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	Kopparskena {}: avsnitt {} är {} mm rakt, minst {} mm krävs för bockning
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	Kopparskena {}: avlångt hål {} x {} mm i kopparskena {} övertas inte, det ligger inte längs skenan (avsnitt {}, {} mm)
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	Kopparskena {}: hålet Ø{} som övertagits från kopparskena {} ligger bara på {} av dess {} skenor, men alla får det
 Copper bar {}: {} mm are longer than the stock length of {} mm	Kopparskena {}: {} mm är längre än lagerlängden på {} mm
 Copper bar {}: {} mm are too thick for {}	Kopparskena {}: {} mm är för tjockt för {}
 Copper bar {}: {} segments need {} bends	Kopparskena {}: {} avsnitt kräver {} bockningar
@@ -981,6 +985,7 @@ Hold-up time	Hålltid vid nätbortfall
 Holding power	Hålleffekt
 Holds both sides of a merge conflict of git	Innehåller båda sidorna av en sammanslagningskonflikt i git
 Holes	Hål
+Holes with the name of a copper bar are taken over from it	Hål med namnet på en kopparskena är övertagna från den
 Horizontal, above the floor	Horisontell, över golvet
 Horizontal, below the ceiling	Horisontell, under taket
 Horn (NFPA)	Signalhorn (NFPA)

@@ -1768,6 +1768,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Tekst;
 The ID this computer has in the project, as its entry in the client table holds it	Identyfikator tego komputera w projekcie, taki jak w jego wpisie w tabeli klientów
 The archive has no {}	Archiwum nie zawiera {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Ramiona narożnika to jeden kierunek pionowy i jeden poziomy, np. down left, nie {}
+The bar takes over the holes of the copper bars whose flat faces touch its own, for as long as they touch (default: as it was, at first off); given alone, the bar stays where it is	Szyna przejmuje otwory szyn miedzianych, których płaskie powierzchnie stykają się z jej powierzchniami, dopóki się stykają (domyślnie: jak było, początkowo wyłączone); podane samo, szyna pozostaje na swoim miejscu
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	Początek nazwy systemu klasyfikacji, z którego pochodzi klasa. Puste: ECLASS, w przeciwnym razie pierwszy, który ma produkt
 The boxes of the macro of this name	Ramki makra o tej nazwie
 The cabinet to take over from: its name, or its id from similar_enclosures	Szafa, z której się przejmuje: jej nazwa lub id z similar_enclosures

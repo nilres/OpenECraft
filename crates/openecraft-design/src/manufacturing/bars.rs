@@ -9,6 +9,7 @@ use super::num;
 use crate::model::Project;
 use crate::panel::busbars::section_of;
 use crate::panel::ItemKind;
+use crate::panel::copper::inherited::{Inherited, Neighbours};
 use openecraft_i18n::tr_fmt;
 use std::fmt::Write;
 pub use crate::model::manufacturing::{BarHole, BarPlace, BarRules, Bend, CopperBar};
@@ -30,7 +31,7 @@ pub struct FlatBend {
 }
 
 /// A hole or slot on the flat bar.
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct FlatHole {
     /// Centre from the start of the flat bar, mm.
     pub at: f32,
@@ -39,6 +40,8 @@ pub struct FlatHole {
     pub diameter: f32,
     /// Length of a slot along the bar, 0 for a round hole, mm.
     pub slot: f32,
+    /// Name of the bar it is taken over from; empty: a hole of its own.
+    pub from: String,
 }
 
 impl FlatHole {
@@ -80,11 +83,7 @@ pub fn bend_allowance(r: f32, s: f32, deg: f32, k_factor: f32) -> (f32, f32) {
 
 /// Web between two holes or slots of a flat bar (negative where they overlap).
 fn hole_gap(a: &FlatHole, b: &FlatHole) -> f32 {
-    // A slot is its width swept along the bar: the distance of the two swept lines less
-    // the two radii.
-    let dx = ((a.at - b.at).abs() - (a.length() - a.diameter) / 2.0 - (b.length() - b.diameter) / 2.0).max(0.0);
-    let dy = a.across - b.across;
-    (dx * dx + dy * dy).sqrt() - (a.diameter + b.diameter) / 2.0
+    crate::panel::copper::web_between(a.at - b.at, a.across - b.across, [a.diameter, a.slot], [b.diameter, b.slot])
 }
 
 /// Order of the bends: from the bar ends inwards (the long remaining part stays straight
@@ -216,12 +215,13 @@ pub fn program(prj: &Project, m: &Machine, enclosure: Option<&str>) -> (String, 
     if m.kind != MachineKind::Busbar {
         problems.push(tr_fmt!("{} is not a busbar machine", m.name));
     }
+    let near = Neighbours::new(prj, enclosure);
+    let made: Vec<(&CopperBar, Flat)> = mf.bars.iter().filter(|b| mine(&b.enclosure)).map(|b| (b, b.flat_with(&mf.bar_rules, &near.inherited(b)))).collect();
     // `Across`: the place of a hole across the bar, mm from its middle.
-    let with_across = mf.bars.iter().filter(|b| mine(&b.enclosure)).any(|b| b.holes.iter().any(|h| h.across != 0.0));
+    let with_across = made.iter().any(|(b, f)| b.holes.iter().any(|h| h.across != 0.0) || f.holes.iter().any(|h| h.across != 0.0));
     let mut out = String::from("Bar;Enclosure;Profile;Count;Operation;Position;Value;Tool;Edgewise");
     out.push_str(if with_across { ";Across\n" } else { "\n" });
-    for b in mf.bars.iter().filter(|b| mine(&b.enclosure)) {
-        let f = b.flat(&mf.bar_rules);
+    for (b, f) in &made {
         problems.extend(f.problems.iter().cloned());
         if b.thickness > m.max_thickness + 1e-4 {
             problems.push(tr_fmt!("Copper bar {}: {} mm are too thick for {}", b.name, num(b.thickness), m.name));
@@ -284,26 +284,35 @@ const MAX_HITS: f32 = 1000.0;
 /// Problems of all copper bars (project check).
 pub fn problems(prj: &Project) -> Vec<String> {
     let mf = &prj.layout.manufacturing;
-    let mut v: Vec<String> = mf.bars.iter().flat_map(|b| b.flat(&mf.bar_rules).problems).collect();
+    let near = Neighbours::new(prj, None);
+    let mut v: Vec<String> = mf.bars.iter().flat_map(|b| b.flat_with(&mf.bar_rules, &near.inherited(b)).problems).collect();
     let (_, too_long) = cutting(&pieces(prj), &mf.bar_rules);
     v.extend(too_long.iter().map(|p| tr_fmt!("Copper bar {}: {} mm are longer than the stock length of {} mm", p.label, num(p.length), num(mf.bar_rules.stock_length))));
     v.extend(unsized_systems(prj, None));
     v
 }
 
-/// A bar with the rules it is developed by, as one text (JSON): the copper bars report
+/// A bar with the rules it is developed by and the holes it takes over, as one text (JSON): the copper bars report
 /// carries it for its drawing, so that a page output to another project draws the bars
 /// of the project it comes from.
-pub fn geometry_text(bar: &CopperBar, rules: &BarRules) -> String {
-    serde_json::json!({ "bar": bar, "rules": rules }).to_string()
+pub fn geometry_text(bar: &CopperBar, rules: &BarRules, inherited: &Inherited) -> String {
+    let mut v = serde_json::json!({ "bar": bar, "rules": rules });
+    if *inherited != Inherited::default() {
+        v["inherited"] = serde_json::json!(inherited);
+    }
+    v.to_string()
 }
 
-/// The bar and its rules of a [`geometry_text`].
-pub fn from_geometry_text(text: &str) -> Option<(CopperBar, BarRules)> {
+/// The bar, its rules and the holes it takes over of a [`geometry_text`].
+pub fn from_geometry_text(text: &str) -> Option<(CopperBar, BarRules, Inherited)> {
     let mut v: serde_json::Value = serde_json::from_str(text).ok()?;
     let bar = serde_json::from_value(v.get_mut("bar")?.take()).ok()?;
     let rules = serde_json::from_value(v.get_mut("rules")?.take()).ok()?;
-    Some((bar, rules))
+    let inherited = match v.get_mut("inherited") {
+        Some(i) => serde_json::from_value(i.take()).ok()?,
+        None => Inherited::default(),
+    };
+    Some((bar, rules, inherited))
 }
 
 /// Parses segment lengths: `200, 150, 300`.
@@ -368,8 +377,12 @@ pub trait CopperBarExt {
     /// Thickness in the bending plane and inner radius of a bend.
     fn bend_geometry(&self, b: &Bend, rules: &BarRules) -> (f32, f32);
 
-    /// The bar developed flat with its bends, holes and bending order.
+    /// The bar developed flat with its bends, its own holes and the bending order.
     fn flat(&self, rules: &BarRules) -> Flat;
+
+    /// [`CopperBarExt::flat`] with the holes it takes over from the bars it touches ([`Neighbours::inherited`]): what is
+    /// made.
+    fn flat_with(&self, rules: &BarRules, inherited: &Inherited) -> Flat;
 }
 
 impl CopperBarExt for CopperBar {
@@ -378,6 +391,10 @@ impl CopperBarExt for CopperBar {
     }
 
     fn flat(&self, rules: &BarRules) -> Flat {
+        self.flat_with(rules, &Inherited::default())
+    }
+
+    fn flat_with(&self, rules: &BarRules, inherited: &Inherited) -> Flat {
         let mut problems = Vec::new();
         if self.bends.len() + 1 != self.segments.len() {
             problems.push(tr_fmt!("Copper bar {}: {} segments need {} bends", self.name, self.segments.len(), self.segments.len().saturating_sub(1)));
@@ -427,8 +444,10 @@ impl CopperBarExt for CopperBar {
         let mut holes: Vec<FlatHole> = self
             .holes
             .iter()
-            .filter(|h| h.segment < self.segments.len())
-            .map(|h| FlatHole { at: start_of(h.segment) + h.at, across: h.across, diameter: h.diameter, slot: h.slot })
+            .map(|h| (h, ""))
+            .chain(inherited.holes.iter().map(|i| (&i.hole, i.from.as_str())))
+            .filter(|(h, _)| h.segment < self.segments.len())
+            .map(|(h, from)| FlatHole { at: start_of(h.segment) + h.at, across: h.across, diameter: h.diameter, slot: h.slot, from: from.to_string() })
             .collect();
         if self.end_holes > 0.0 {
             let d = crate::panel::copper::end_hole_distance(self, rules).min(length / 2.0);
@@ -437,7 +456,7 @@ impl CopperBarExt for CopperBar {
         }
         holes.sort_by(|a, b| a.at.total_cmp(&b.at).then(a.across.total_cmp(&b.across)));
         // The web to the edges and between the holes ([`BarRules::min_web`]).
-        let web = (rules.min_web * self.thickness).max(1.0);
+        let web = crate::panel::copper::min_web(self, rules);
         for h in &holes {
             let (x, d, half) = (h.at, h.diameter, h.length() / 2.0);
             if x - half < 0.0 || x + half > length {
@@ -463,6 +482,7 @@ impl CopperBarExt for CopperBar {
                 }
             }
         }
+        problems.extend(inherited.problems.iter().cloned());
         let sequence = bend_sequence(&bends, length);
         Flat { length, bends, holes, sequence, problems }
     }

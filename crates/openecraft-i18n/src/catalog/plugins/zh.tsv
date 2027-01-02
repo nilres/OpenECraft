@@ -1746,6 +1746,7 @@ Text while a revision is in review or was rejected	修订审阅中或被拒绝�
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	文本；绘制时将填入占位符，例如 {page} 或 {prop:Name}
 The archive has no {}	存档中没有 {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	拐角的分支是一个垂直方向和一个水平方向，例如 down left，而不是 {}
+The bar takes over the holes of the copper bars whose flat faces touch its own, for as long as they touch (default: as it was, at first off); given alone, the bar stays where it is	铜排采用与其平面接触的其他铜排的孔，仅在接触期间有效（默认：保持不变，初始为关闭）；仅给出此项时，铜排位置不变
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	类别所属分类系统名称的开头。空：ECLASS，否则为产品的第一个系统
 The boxes of the macro of this name	具有此名称的宏的边框
 The cabinet to take over from: its name, or its id from similar_enclosures	要从中接受的机柜：其名称，或 similar_enclosures 给出的 id

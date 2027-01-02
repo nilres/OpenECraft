@@ -472,8 +472,12 @@ Copper bar {}: bend {} has a radius of {} mm, at least {} mm	Barra di rame {}: l
 Copper bar {}: hole Ø{} at {} mm is outside the bar	Barra di rame {}: il foro Ø{} a {} mm è al di fuori della barra
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Barra di rame {}: il foro Ø{} a {} mm è troppo vicino alla piegatura {}
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	Barra di rame {}: il foro Ø{} è troppo grande per una barra larga {} mm
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	Barra di rame {}: il foro Ø{} della barra di rame {} non viene ripreso, non è interamente sulla barra (tratto {}, {} mm)
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	Barra di rame {}: il foro Ø{} della barra di rame {} non viene ripreso, è troppo vicino a un bordo, a una piegatura o a un altro foro (tratto {}, {} mm)
 Copper bar {}: no punch Ø{} on {}, drill by hand	Barra di rame {}: nessun punzone Ø{} su {}, forare a mano
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	Barra di rame {}: il tratto {} è dritto per {} mm, per la piegatura sono necessari almeno {} mm
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	Barra di rame {}: l'asola {} x {} mm della barra di rame {} non viene ripresa, non è nel senso della barra (tratto {}, {} mm)
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	Barra di rame {}: il foro Ø{} ripreso dalla barra di rame {} è solo su {} delle sue {} barre, ma lo ricevono tutte
 Copper bar {}: {} mm are longer than the stock length of {} mm	Barra di rame {}: {} mm sono più lunghi della lunghezza di magazzino di {} mm
 Copper bar {}: {} mm are too thick for {}	Barra di rame {}: {} mm sono troppo spessi per {}
 Copper bar {}: {} segments need {} bends	Barra di rame {}: {} tratti richiedono {} piegature
@@ -981,6 +985,7 @@ Hold-up time	Tempo di tenuta in caso di mancanza rete
 Holding power	Potenza di mantenimento
 Holds both sides of a merge conflict of git	Contiene entrambi i lati di un conflitto di merge di git
 Holes	Fori
+Holes with the name of a copper bar are taken over from it	I fori con il nome di una barra di rame sono ripresi da essa
 Horizontal, above the floor	Orizzontale, sopra il pavimento
 Horizontal, below the ceiling	Orizzontale, sotto il soffitto
 Horn (NFPA)	Avvisatore acustico (NFPA)

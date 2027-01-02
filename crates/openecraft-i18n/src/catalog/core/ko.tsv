@@ -445,8 +445,12 @@ Copper bar {}: bend {} has a radius of {} mm, at least {} mm	동바 {}: 굽힘 {
 Copper bar {}: hole Ø{} at {} mm is outside the bar	동바 {0}: {2} mm 위치의 구멍 Ø{1}이(가) 바 바깥에 있습니다
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	동바 {0}: {2} mm 위치의 구멍 Ø{1}이(가) 굽힘 {3}에 너무 가깝습니다
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	동바 {}: 구멍 Ø{}은(는) 폭 {} mm 바에 비해 너무 큽니다
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	동바 {0}: 동바 {2}의 구멍 Ø{1}은(는) 전체가 바 위에 있지 않으므로 가져오지 않습니다 (구간 {3}, {4} mm)
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	동바 {0}: 동바 {2}의 구멍 Ø{1}은(는) 가장자리, 굽힘 또는 다른 구멍에 너무 가까우므로 가져오지 않습니다 (구간 {3}, {4} mm)
 Copper bar {}: no punch Ø{} on {}, drill by hand	동바 {}: 펀치 Ø{}이(가) {}에 없습니다. 수동으로 드릴 가공하세요
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	동바 {}: 구간 {}의 직선 길이는 {} mm이며, 굽힘에는 최소 {} mm가 필요합니다
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	동바 {0}: 동바 {3}의 긴 구멍 {1} x {2} mm은(는) 바의 길이 방향이 아니므로 가져오지 않습니다 (구간 {4}, {5} mm)
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	동바 {0}: 동바 {2}에서 가져온 구멍 Ø{1}은(는) 바 {4}개 중 {3}개에만 있지만 모든 바에 만들어집니다
 Copper bar {}: {} mm are longer than the stock length of {} mm	동바 {}: {} mm가 재고 길이 {} mm보다 깁니다
 Copper bar {}: {} mm are too thick for {}	동바 {}: {} mm는 {}에 비해 너무 두껍습니다
 Copper bar {}: {} segments need {} bends	동바 {}: 구간 {}개에는 굽힘 {}개가 필요합니다
@@ -935,6 +939,7 @@ Hold-up time	정전 유지 시간
 Holding power	유지 전력
 Holds both sides of a merge conflict of git	git 병합 충돌의 양쪽 내용을 담고 있습니다
 Holes	구멍
+Holes with the name of a copper bar are taken over from it	동바 이름이 있는 구멍은 그 동바에서 가져온 것입니다
 Horizontal, above the floor	수평, 바닥 위
 Horizontal, below the ceiling	수평, 천장 아래
 Horn (NFPA)	경음기(NFPA)
