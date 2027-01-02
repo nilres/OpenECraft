@@ -147,6 +147,8 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The default and the removed symbol variants of a part (`Part::eplan_choices`).
 - The symbol of a function of a part and the mark of its default function (`FunctionTemplate::symbol`, `default`).
 - The copies of symbols a part carries (`Part::symbols`).
+- The class of a part in a classification system (`Part::class`, built-in properties 575 and 576, `part.class`, `part.class_name`, F13.14).
+- The import schemes of parts (`Project::parts_import_schemes`, F13.14), a library kind of their own (folder layout 36, archive version 27).
 
 **Interruption points**
 
@@ -169,6 +171,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - A further placement that is a piece of a distributed terminal (`SymbolInst::piece`, F08.9); 0.1.8 would also take the wires at a piece for open.
 - The numbering schemes of terminals and pins (`Project::member_numberings`, F08.13), a library kind of their own (folder layout 34, archive version 25).
 - The numbering schemes of wires and devices (`Project::designation_schemes`, F25.3), a library kind of their own (folder layout 35, archive version 26), and the filter and the hidden numbers of the wire numbering (`WireNumbering::filter`, whose lists `trades`, `functions` and `conductors` are stored beside `skip_kinds`, and `WireNumbering::hidden`); 0.1.8 drops them, numbers every connection of the other kinds and shows the numbers.
+- The groups of the wire numbering (`WireNumbering::groups`, F25.4), in the project and in its schemes; 0.1.8 drops them and numbers all connections by the settings alone, in the next run.
 - The main terminals of a strip with the parts of their areas (`SymbolInst::area_start`, `area_part`, `StripData::no_main_terminals`, F08.5).
 - The designation a function template of a part gives the terminal that fills it (`FunctionTemplate::designation`, F08.13).
 - The stripping length and the tightening torque of a connection point (`ConnectionPoint::strip`, `min_torque`, `max_torque`, F06.15).
@@ -177,6 +180,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 - The wire type, the part and the length a connection definition point gives (`ConnDef::wire_type`, `part`, `length`, F06.6).
 - A connection definition point can be for the wire number only (`ConnDef::number_only`, F06.5).
+- The grouping a connection definition point gives its connection (`ConnDef::group`, F25.4).
 - The wire type and the part of a potential and of the wire defaults, and the part of a connection class (`PotentialDef::wire_type`, `part`, `WireDefaults::wire_type`, `part`, `ConnectionClass::part`, F06.4).
 - Whether the wire defaults pass on through the potentials (`WireDefaults::through_potentials`, F06.4).
 - The wiring order of a net at a definition point on it (`ConnDef::order`, `star`, F06.13).

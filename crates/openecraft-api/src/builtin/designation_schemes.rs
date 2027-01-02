@@ -4,8 +4,8 @@
 use super::CtxSpec;
 use crate::params::{optional, optional_values, param, Args, Kind};
 use crate::scheme_kinds::{self, SchemeKind};
-use openecraft_core::model::designation_schemes::{self as schemes, ConnectionFilter, DesignationScheme, KIND};
-use openecraft_core::model::Project;
+use openecraft_core::model::designation_schemes::{self as schemes, ConnectionFilter, DesignationScheme, GroupDevice, NumberGroup, KIND};
+use openecraft_core::model::{Project, WireNumbering};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde::de::DeserializeOwned;
 use serde_json::{json, Value};
@@ -83,14 +83,47 @@ pub(super) fn run_filter(prj: &Project, name: &str) -> Result<ConnectionFilter, 
 
 fn list(prj: &Project) -> Value {
     let schemes = schemes::all(prj).into_iter().map(|s| {
-        let named = s.filter.iter().chain(s.wires.as_ref().map(|w| &w.filter)).flat_map(|f| &f.functions);
+        let of_groups = s.wires.iter().flat_map(|w| &w.groups).map(|g| &g.filter);
+        let named = s.filter.iter().chain(s.wires.as_ref().map(|w| &w.filter)).chain(of_groups).flat_map(|f| &f.functions);
         let unknown: std::collections::BTreeSet<&String> = named.filter(|key| openecraft_core::functions::get(prj, key).is_none()).collect();
         json!({
-            "name": s.name, "description": s.description, "wires": s.wires, "devices": s.devices, "filter": s.filter,
-            "in_use": s.in_use(prj), "unknown_functions": unknown, "standard": prj.resolve(KIND, &s.name).map(|r| r.standard)
+            "name": s.name, "description": s.description, "wires": s.wires.as_ref().map(|w| wires_json(prj, w)), "devices": s.devices, "filter": s.filter,
+            "in_use": s.in_use(prj), "unknown_functions": unknown, "groups_without_device": s.wires.as_ref().map(|w| w.without_device(prj)).unwrap_or_default(), "standard": prj.resolve(KIND, &s.name).map(|r| r.standard)
         })
     });
     json!({ "schemes": schemes.collect::<Vec<_>>() })
+}
+
+fn wires_json(prj: &Project, w: &WireNumbering) -> Value {
+    let mut out = json!(w);
+    if !w.groups.is_empty() {
+        out["groups"] = groups_json(prj, &w.groups);
+    }
+    out
+}
+
+/// The groups of a wire numbering, a group by device with the tag it has now (`device_tag`, none: not in this project).
+pub(super) fn groups_json(prj: &Project, groups: &[NumberGroup]) -> Value {
+    let group = |g: &NumberGroup| {
+        let mut out = json!(g);
+        if let Some(device) = &g.device {
+            out["device_tag"] = json!(device.tag(prj));
+        }
+        out
+    };
+    groups.iter().map(group).collect()
+}
+
+/// The groups `given` with the devices named by their tag as the project has them.
+pub(super) fn groups_of(prj: &Project, given: &Value) -> Result<Vec<NumberGroup>, String> {
+    let mut given = given.clone();
+    for group in given.as_array_mut().into_iter().flatten().filter_map(Value::as_object_mut) {
+        if let Some(tag) = group.get("device").and_then(Value::as_str) {
+            let device = GroupDevice::of(prj, tag.trim())?;
+            group.insert("device".into(), json!(device));
+        }
+    }
+    serde_json::from_value(given).map_err(|e| format!("groups: {e}"))
 }
 
 fn set(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -109,7 +142,13 @@ fn set(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(d) = a.str("description") {
         scheme.description = d.trim().into();
     }
-    part(a, "wires", &mut scheme.wires)?;
+    if let Some(given) = a.value("wires") {
+        let mut wires = given.clone();
+        if let Some(groups) = wires.get_mut("groups").filter(|g| !g.is_null()) {
+            *groups = json!(groups_of(prj, groups)?);
+        }
+        scheme.wires = serde_json::from_value(wires).map_err(|e| format!("wires: {e}"))?;
+    }
     part(a, "devices", &mut scheme.devices)?;
     part(a, "filter", &mut scheme.filter)?;
     // As the settings of the project: a blank format is the one they start with.

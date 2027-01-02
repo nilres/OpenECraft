@@ -40,6 +40,7 @@ pub mod released_ui;
 pub mod switched_off_ui;
 pub mod bug_report_ui;
 pub mod parts_import_ui;
+pub mod part_classes_ui;
 pub mod check_ui;
 pub mod command_search;
 pub mod commands_ui;
