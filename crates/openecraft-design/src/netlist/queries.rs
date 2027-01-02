@@ -125,6 +125,7 @@ pub fn rest(prj: &Project) -> Project {
     r.comparison_schemes.clear();
     r.scheme_bundles = Default::default();
     r.member_numberings.clear();
+    r.designation_schemes.clear();
     r.component_classes.clear();
     r.macro_update_schemes.clear();
     r.bill_numbers = Default::default();
@@ -779,6 +780,8 @@ pub struct NetQueries {
     blocks: HashMap<u64, std::collections::BTreeSet<u64>>,
     /// The keys of the pages in project order at the last sync.
     order: Vec<u64>,
+    /// Tag and designation of the functions on no page yet at the last sync: one can be the bottom terminal of a block.
+    unplaced: BlockBases,
     /// The ids of the device rows held as inputs; `None` before the first sync.
     devices: Option<BTreeSet<u64>>,
 }
@@ -881,7 +884,7 @@ impl NetQueries {
             }
             self.blocks.remove(key);
         }
-        self.sync_blocks(&list, &left, &fresh);
+        self.sync_blocks(prj, &list, &left, &fresh);
         self.db.set_input("pages", &(), list, Durability::Low);
     }
 
@@ -915,7 +918,7 @@ impl NetQueries {
     /// ([`block_bases`] restricted to them): the pages that changed or came (`fresh`) and those whose
     /// blocks name a symbol of a page that changed, came or left (`left`: as it was), all of them when
     /// the order of the pages changed.
-    fn sync_blocks(&mut self, list: &Pages, left: &[(u64, Arc<Page>)], fresh: &HashSet<u64>) {
+    fn sync_blocks(&mut self, prj: &Project, list: &Pages, left: &[(u64, Arc<Page>)], fresh: &HashSet<u64>) {
         for key in fresh {
             let refs: std::collections::BTreeSet<u64> = self.pages[key].symbols.iter().filter(|s| on_block(s)).map(|s| s.block).collect();
             if refs.is_empty() {
@@ -929,12 +932,14 @@ impl NetQueries {
         let order: Vec<u64> = list.iter().map(|&(key, _)| key).collect();
         let reordered = order != self.order;
         self.order = order;
+        let unplaced: BlockBases = prj.unplaced_functions().map(|s| (s.id, (s.tag.clone(), s.label.clone()))).collect();
+        let before = std::mem::replace(&mut self.unplaced, unplaced);
         if self.blocks.is_empty() {
             // No page stands on a block: nothing to look up.
             self.holders = None;
             return;
         }
-        let mut touched = HashSet::new();
+        let mut touched: HashSet<u64> = before.keys().chain(self.unplaced.keys()).filter(|id| before.get(id) != self.unplaced.get(id)).copied().collect();
         let all = if let Some(holders) = self.holders.as_mut() {
             for (key, old) in left {
                 note_holders(holders, *key, old, false, &mut touched);
@@ -965,9 +970,12 @@ impl NetQueries {
             let bases: BlockBases = refs
                 .iter()
                 .filter_map(|b| {
-                    let holder = holders.get(b)?.iter().min_by_key(|k| at.get(*k).copied().unwrap_or(usize::MAX))?;
-                    let s = self.pages.get(holder)?.symbols.iter().find(|s| s.id == *b)?;
-                    Some((*b, (s.tag.clone(), s.label.clone())))
+                    let placed = || {
+                        let holder = holders.get(b)?.iter().min_by_key(|k| at.get(*k).copied().unwrap_or(usize::MAX))?;
+                        let s = self.pages.get(holder)?.symbols.iter().find(|s| s.id == *b)?;
+                        Some((s.tag.clone(), s.label.clone()))
+                    };
+                    Some((*b, placed().or_else(|| self.unplaced.get(b).cloned())?))
                 })
                 .collect();
             self.db.set_input("block_bases", key, bases, Durability::Low);

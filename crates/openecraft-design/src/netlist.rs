@@ -254,7 +254,7 @@ pub fn block_bases(prj: &Project) -> BlockBases {
         return BlockBases::new();
     }
     let mut out = BlockBases::new();
-    for b in symbols().filter(|b| blocks.contains(&b.id)) {
+    for b in symbols().chain(prj.unplaced_functions()).filter(|b| blocks.contains(&b.id)) {
         out.entry(b.id).or_insert_with(|| (b.tag.clone(), b.label.clone()));
     }
     out

@@ -575,7 +575,7 @@ Un clic choisit une liaison et la montre, Ctrl en ajoute d'autres et Maj une pla
 liste sont ceux des liaisons choisies et se modifient pour toutes à la fois, sur leurs points de définition ; une liaison sans point en
 reçoit un. Un champ vidé retire la valeur, de sorte que classe, potentiel et projet comptent. Commande : `update_connections`.
 Après la modification d'un numéro de fil à cet endroit, le volet propose de donner le nouveau aux autres liaisons qui ont encore l'ancien (commande
-`carry_over_wire_number`) ; les liaisons sur des pages validées et celles d'un type de potentiel que la numérotation des fils laisse de côté gardent le leur.
+`carry_over_wire_number`) ; les liaisons sur des pages validées et celles que le filtre de la numérotation des fils laisse de côté gardent le leur.
 Les **liaisons non placées** relient deux points de raccordement sans dessin : *Nouvelle liaison non placée* dans le volet, ou
 `add_unplaced_connection`. Le volet les montre en italique, et les listes et rapports les contiennent. La liaison dessinée plus tard entre les deux
 points reprend leurs valeurs, et la liaison non placée disparaît. *Supprimer le placement* dans le menu d'une liaison dessinée retire ses fils et
@@ -613,6 +613,25 @@ fils reçoit un schéma *Format* avec des espaces réservés (`{page}`, `{column
 valeur du reste), le nombre de chiffres du compteur et le pas, et les types de potentiel
 qui ne reçoivent pas de numéro (par exemple PE). Commandes : `renumber_devices`,
 `renumber_pages`, `set_wire_numbering`.
+
+**Les filtres de la numérotation des fils** disent quelles liaisons reçoivent un numéro : aucune de certains types de
+potentiel, seulement celles de certains métiers (électrotechnique, technique des fluides, génie des procédés),
+seulement celles à une fonction ayant une des définitions de fonction choisies, seulement celles portées par des fils
+isolés, des conducteurs de câble ou des fils de faisceaux. Une liaison exclue perd un numéro automatique ; un numéro
+saisi à la main reste. *Ne pas afficher les numéros sur les pages* ne garde les numéros que dans les listes ; les
+étiquettes placées sur un fil les affichent encore. `set_wire_numbering` accepte `skip_kinds`, `trades`, `functions`,
+`conductors` et `hidden`.
+
+**Les schémas de numérotation des fils et des appareils** gardent ces réglages sous un nom : *Enregistrer le schéma*
+dans la numérotation des fils et dans *Repères des appareils…* enregistre ce selon quoi le projet numérote
+actuellement, et la liste voisine reprend un schéma. Le projet numérote selon une copie : un schéma modifié plus tard
+ne change rien tant qu'il n'est pas repris ; les numéros et repères existants restent jusqu'au prochain passage. Un
+schéma contient la numérotation des fils, les repères des nouveaux appareils avec leurs formats par lettre repère, ou
+les deux. Le volet *Schémas* modifie, copie, exporte et importe les schémas ; un schéma importé dans un autre projet
+numérote de la même manière. Ce sont des éléments de bibliothèque : une norme du projet peut les apporter. Un schéma
+peut aussi ne contenir qu'un filtre : choisi à côté de *Numéroter les fils* (`renumber_wires --filter Control`), il
+limite ce passage, et toutes les autres liaisons gardent leurs numéros. Commandes : `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
+`import_designation_scheme`.
 
 La numérotation des appareils prend tous les appareils, ceux de la page courante, ceux sélectionnés sur la
 page ou ceux d'une structure avec tout ce qui est en dessous (`=A1` prend aussi les appareils de

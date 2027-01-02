@@ -443,7 +443,7 @@ pub struct App {
     compare_ui: compare_ui::CompareUi,
     import_preview: import_preview_ui::ImportPreviewUi,
     /// The drawing whose size is asked before it is placed on the page.
-    drawing_insert: Option<drawing_ui::DrawingInsert>,
+    drawing_insert: Option<Box<drawing_ui::DrawingInsert>>,
     /// The conflicts of the replay of the operation journal (plan 3.26).
     replay_ui: replay_ui::ReplayUi,
     library_items: library_items_ui::LibraryItemsUi,
@@ -1773,6 +1773,7 @@ impl App {
         self.device_merge = Default::default();
         self.function_texts = None;
         self.eng.optimize.take_if(|o| o.project.is_none_or(|n| n == self.current));
+        self.eng.generate.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
@@ -1820,6 +1821,7 @@ impl App {
         self.device_merge = Default::default();
         self.function_texts = None;
         self.eng.optimize.take_if(|o| o.project.is_none_or(|n| n == self.current));
+        self.eng.generate.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.numbering_ui.paste = None;
