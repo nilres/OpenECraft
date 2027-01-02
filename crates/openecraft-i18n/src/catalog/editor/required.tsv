@@ -3812,6 +3812,7 @@ Previous page tab	Vorherige Seitenregisterkarte	Onglet de page précédent	Pesta
 Previous pane	Vorheriges Fenster	Panneau précédent	Panel anterior
 Previous tab	Vorherige Registerkarte	Onglet précédent	Pestaña anterior
 Previous wire	Vorheriger Draht	Fil précédent	Cable anterior
+Primary	Primärseite	Primaire	Primario
 Print	Drucken	Imprimer	Imprimir
 Print all pages…	Alle Seiten drucken…	Imprimer toutes les pages…	Imprimir todas las páginas…
 Print current page…	Aktuelle Seite drucken…	Imprimer la page actuelle…	Imprimir la página actual…
@@ -5174,6 +5175,7 @@ The comparison failed: {}	Der Vergleich ist fehlgeschlagen: {}	La comparaison a 
 The comparison scheme {} is not there any more	Das Vergleichsschema {} gibt es nicht mehr	Le schéma de comparaison {} n'existe plus	El esquema de comparación {} ya no existe
 The comparison was stopped.	Der Vergleich wurde abgebrochen.	La comparaison a été interrompue.	La comparación se detuvo.
 The comparison, numbering, import and export schemes of the project: new, copy, edit, delete, import and export	Die Vergleichs-, Nummerierungs-, Import- und Exportschemata des Projekts: neu, kopieren, bearbeiten, löschen, importieren und exportieren	Les schémas de comparaison, de numérotation, d'importation et d'exportation du projet : créer, copier, modifier, supprimer, importer et exporter	Los esquemas de comparación, numeración, importación y exportación del proyecto: crear, copiar, editar, eliminar, importar y exportar
+The conductor runs through the current transformer in one piece: the connection goes from the device before it to the device behind it, and no wire ends at P1 and P2	Der Leiter läuft in einem Stück durch den Stromwandler: Die Verbindung geht vom Betriebsmittel davor zum Betriebsmittel dahinter, und an P1 und P2 endet keine Leitung	Le conducteur traverse le transformateur de courant d'un seul tenant : la liaison va de l'appareil placé avant à celui placé après, et aucun fil ne se termine en P1 et P2	El conductor atraviesa el transformador de corriente de una pieza: la conexión va del aparato anterior al posterior, y ningún hilo termina en P1 y P2
 The conductor that connects touchable metal parts with earth so that a fault is switched off. It is green and yellow in IEC countries.	Der Leiter, der berührbare Metallteile mit Erde verbindet, damit ein Fehler abgeschaltet wird. In IEC-Ländern ist er grün-gelb.	Le conducteur qui relie les parties métalliques accessibles à la terre pour qu'un défaut soit coupé. Il est vert et jaune dans les pays IEC.	El conductor que une las partes metálicas accesibles con tierra para que se desconecte un fallo. Es verde y amarillo en los países IEC.
 The connection runs from {} to {} now	Die Verbindung läuft jetzt von {} nach {}	La liaison va maintenant de {} à {}	La conexión va ahora de {} a {}
 The connection was removed at the break point	Die Verbindung am Trennpunkt wurde entfernt	La liaison a été retirée au point de coupure	La conexión se eliminó en el punto de corte
