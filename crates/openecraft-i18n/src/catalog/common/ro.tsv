@@ -577,6 +577,7 @@ Nominal size	Diametru nominal
 None	Niciuna
 Not OK	Nu este OK
 Not a check scheme: {}	Nu este o schemă de verificare: {}
+Not a cross-section: {} (e.g. 1.5 mm²)	Nu este o secțiune: {} (de ex. 1.5 mm²)
 Not a language code: {}	Nu este un cod de limbă: {}
 Not a macro file: {}	Nu este un fișier de macro-uri: {}
 Not a settings file: {}	Nu este un fișier de setări: {}

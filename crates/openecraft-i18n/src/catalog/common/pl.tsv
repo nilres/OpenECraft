@@ -581,6 +581,7 @@ Nominal size	Średnica nominalna
 None	Brak
 Not OK	Nie OK
 Not a check scheme: {}	To nie jest schemat kontroli: {}
+Not a cross-section: {} (e.g. 1.5 mm²)	To nie jest przekrój: {} (np. 1.5 mm²)
 Not a language code: {}	To nie jest kod języka: {}
 Not a macro file: {}	To nie jest plik makr: {}
 Not a settings file: {}	To nie jest plik ustawień: {}

@@ -342,7 +342,7 @@ pub const TYPED: &[&str] = &[
     // plugs, potentials, single line, languages, templates, check settings, integration, racks, pre-planning, engineering, reports, lifecycle
     "check_settings", "electrical_sizing", "temperature_rise", "integration_status", "list_project_languages", "list_dictionary", "list_do_not_translate", "suggest_translations", "list_plugs", "get_plug", "get_pinout", "list_potentials", "list_potential_places", "list_racks", "list_report_blocks", "list_report_schemes", "run_report_definition", "list_report_definitions", "list_single_line", "get_template",
     "connect_flat_cable", "move_plug_pin", "sort_plug_pins", "couple_plugs", "uncouple_plugs", "define_plug", "add_plug_pins", "remove_plug_pins", "rename_plug_pin", "set_plug_contacts",
-    "set_potential", "delete_potential", "set_wire_defaults", "set_wire_colors", "set_wire_color_code", "delete_wire_color_code", "load_potential_preset", "list_connection_classes", "set_connection_class", "remove_connection_class",
+    "set_potential", "list_cross_sections", "set_cross_sections", "delete_potential", "set_wire_defaults", "set_wire_colors", "set_wire_color_code", "delete_wire_color_code", "load_potential_preset", "list_connection_classes", "set_connection_class", "remove_connection_class",
     "single_line_to_schematic", "schematic_to_single_line", "sync_single_line",
     "set_project_languages", "set_translation", "fill_translations", "machine_translate", "run_translation", "remove_project_language", "collect_texts", "add_do_not_translate", "remove_do_not_translate",
     "set_template", "set_template_parameter", "set_template_formula", "remove_template_parameter", "generate_from_specification",

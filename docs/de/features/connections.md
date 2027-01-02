@@ -129,6 +129,10 @@ nennt, beendet die Suche; ihre Länge ist die daneben, sonst die der Endenbehand
 definierten Potenzials nur, wo das Projekt seine Vorgaben weitergibt. `set_connection_class`, `set_potential` und `set_wire_defaults` nehmen
 `termination` und `stripping_length`.
 
+Der Pfeil neben einem Feld für den **Querschnitt** bietet die Größen zur Auswahl an: die üblichen metrischen, AWG- und kcmil-Größen oder die Liste des
+Projekts (*Querschnitte des Projekts* im Bereich Potenziale, `set_cross_sections`). Jede andere Größe kann weiter eingetippt werden. Der Hinweis
+des Felds zeigt die Größe im anderen Maß: `14 AWG` sind etwa 2.08 mm², 2.5 mm² etwa `14 AWG`. `list_cross_sections` gibt die Liste mit beiden aus.
+
 ## Verbindungsklassen
 
 **Verbindungsklassen** (*Verbindungen › Verbindungsklassen*) geben Verbindungen, die

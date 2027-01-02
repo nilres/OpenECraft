@@ -1002,7 +1002,6 @@ Nodes to pass in this order, comma separated	Noduri de parcurs în această ordi
 Nominal size, e.g. 8 mm or DN25	Diametru nominal, de ex. 8 mm sau DN25
 None of the items is an interruption point	Niciunul dintre elemente nu este un punct de întrerupere
 Not a colour (#RRGGBB): {}	Nu este o culoare (#RRGGBB): {}
-Not a cross-section: {} (e.g. 1.5 mm²)	Nu este o secțiune: {} (de ex. 1.5 mm²)
 Not a name of a standard: {} (letters, digits, _ - . only)	Nu este un nume de standard: {} (doar litere, cifre, _ - .)
 Not a valid safety function: {}	Nu este o funcție de securitate validă: {}
 Note, e.g. what the problem is	Notă, de ex. care este problema

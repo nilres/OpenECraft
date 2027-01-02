@@ -1002,7 +1002,6 @@ Nodes to pass in this order, comma separated	Érintendő csomópontok ebben a so
 Nominal size, e.g. 8 mm or DN25	Névleges méret, pl. 8 mm vagy DN25
 None of the items is an interruption point	Egyik elem sem megszakítási pont
 Not a colour (#RRGGBB): {}	Nem szín (#RRGGBB): {}
-Not a cross-section: {} (e.g. 1.5 mm²)	Nem keresztmetszet: {} (pl. 1.5 mm²)
 Not a name of a standard: {} (letters, digits, _ - . only)	Nem szabványnév: {} (csak betűk, számjegyek, _ - .)
 Not a valid safety function: {}	Nem érvényes biztonsági funkció: {}
 Note, e.g. what the problem is	Megjegyzés, pl. mi a probléma

@@ -688,6 +688,7 @@ Nominal size	Nennweite	Diamètre nominal	Diámetro nominal
 None	Keine	Aucun	Ninguno
 Not OK	Nicht OK	Non conforme	No conforme
 Not a check scheme: {}	Kein Prüfschema: {}	Ce n'est pas un schéma de vérification : {}	No es un esquema de comprobación: {}
+Not a cross-section: {} (e.g. 1.5 mm²)	Kein Querschnitt: {} (z. B. 1.5 mm²)	Pas une section : {} (p. ex. 1.5 mm²)	No es una sección: {} (p. ej. 1.5 mm²)
 Not a language code: {}	Kein Sprachcode: {}	Pas un code de langue : {}	No es un código de idioma: {}
 Not a macro file: {}	Keine Makrodatei: {}	Ce n'est pas un fichier de macros : {}	No es un archivo de macros: {}
 Not a number	Keine Zahl	Pas un nombre	No es un número

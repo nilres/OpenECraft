@@ -1003,7 +1003,6 @@ Nodes to pass in this order, comma separated	Uzly, kterými se má projít v tom
 Nominal size, e.g. 8 mm or DN25	Jmenovitá světlost, např. 8 mm nebo DN25
 None of the items is an interruption point	Žádný z prvků není bod přerušení
 Not a colour (#RRGGBB): {}	Není barva (#RRGGBB): {}
-Not a cross-section: {} (e.g. 1.5 mm²)	Nejde o průřez: {} (např. 1.5 mm²)
 Not a name of a standard: {} (letters, digits, _ - . only)	Není název normy: {} (jen písmena, číslice, _ - .)
 Not a valid safety function: {}	Neplatná bezpečnostní funkce: {}
 Note, e.g. what the problem is	Poznámka, např. v čem je problém

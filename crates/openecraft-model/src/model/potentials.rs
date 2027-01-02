@@ -32,6 +32,9 @@ pub struct WireDefaults {
     /// point names one.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub type_layers: Vec<TypeLayer>,
+    /// The cross-sections to choose from, as they are written at a wire (`1.5 mm²`, `14 AWG`); empty: the usual ones.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub cross_sections: Vec<String>,
     /// Colour codes of the project (`LBU` light blue, `DBU` dark blue), accepted wherever a
     /// wire colour is.
     #[serde(skip_serializing_if = "Vec::is_empty")]

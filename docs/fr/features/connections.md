@@ -130,6 +130,10 @@ nomme une terminaison arrête la recherche ; sa longueur est celle à côté, si
 défini que si le projet transmet ses valeurs par défaut. `set_connection_class`, `set_potential` et `set_wire_defaults` prennent `termination` et
 `stripping_length`.
 
+La flèche à côté d'un champ de **section** propose les tailles au choix : les tailles métriques, AWG et kcmil habituelles, ou la liste du projet
+(*Sections du projet* dans le volet Potentiels, `set_cross_sections`). Toute autre taille peut toujours être saisie. L'info-bulle du champ montre la
+taille dans l'autre mesure : `14 AWG` fait environ 2.08 mm², 2.5 mm² environ `14 AWG`. `list_cross_sections` donne la liste avec les deux.
+
 ## Classes de liaison
 
 Les **classes de liaison** (*Liaisons › Classes de liaison*) donnent aux fils

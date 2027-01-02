@@ -1003,7 +1003,6 @@ Nodes to pass in this order, comma separated	Noder som ska passeras i den här o
 Nominal size, e.g. 8 mm or DN25	Nominell storlek, t.ex. 8 mm eller DN25
 None of the items is an interruption point	Inget av objekten är en avbrottspunkt
 Not a colour (#RRGGBB): {}	Ingen färg (#RRGGBB): {}
-Not a cross-section: {} (e.g. 1.5 mm²)	Inget tvärsnitt: {} (t.ex. 1.5 mm²)
 Not a name of a standard: {} (letters, digits, _ - . only)	Inget namn på en standard: {} (bara bokstäver, siffror, _ - .)
 Not a valid safety function: {}	Inte en giltig säkerhetsfunktion: {}
 Note, e.g. what the problem is	Anteckning, t.ex. vad problemet är

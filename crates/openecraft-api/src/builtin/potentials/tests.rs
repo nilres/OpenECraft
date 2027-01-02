@@ -509,3 +509,20 @@ fn wire_ends_take_the_default_of_class_potential_and_project() {
     run(&mut s, "set_connection_class", json!({ "name": "Bare ends", "termination": "auto", "stripping_length": 0 })).unwrap();
     assert!(s.project().unwrap().connection_class("Bare ends").unwrap().ends.is_unset());
 }
+
+/// F06.4: the cross-sections to choose from with their size in the other measure; an own list is written as at a wire, each
+/// size once, and goes with an empty one; a text that is no size is refused.
+#[test]
+fn the_cross_sections_of_the_project_are_set_by_command() {
+    let mut s = new_session();
+    let usual = run(&mut s, "list_cross_sections", json!({})).unwrap();
+    let row = |v: &serde_json::Value, size: &str| v["cross_sections"].as_array().unwrap().iter().find(|r| r["size"] == size).cloned().unwrap_or_else(|| panic!("{size} in {v}"));
+    assert_eq!(usual["own_list"], false);
+    assert_eq!((&row(&usual, "14 AWG")["other_unit"], &row(&usual, "2.5 mm²")["other_unit"]), (&json!("2.08 mm²"), &json!("14 AWG")));
+    assert!((row(&usual, "250 kcmil")["mm2"].as_f64().unwrap() - 126.7).abs() < 0.1);
+    let own = run(&mut s, "set_cross_sections", json!({ "sizes": ["1,5", "14 AWG", "1.5 mm²"] })).unwrap();
+    assert_eq!(own["cross_sections"].as_array().unwrap().iter().map(|r| r["size"].as_str().unwrap()).collect::<Vec<_>>(), ["1.5 mm²", "14 AWG"]);
+    assert!(run(&mut s, "set_cross_sections", json!({ "sizes": ["thick"] })).is_err());
+    assert_eq!(s.project().unwrap().wire_defaults.cross_sections.len(), 2, "a refused list changes nothing");
+    assert_eq!(run(&mut s, "set_cross_sections", json!({ "sizes": [] })).unwrap(), usual);
+}

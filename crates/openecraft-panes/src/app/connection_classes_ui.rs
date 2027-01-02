@@ -8,7 +8,7 @@ use openecraft_ui::table::{Column, Table};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::session::Session;
 use super::{edit_copy, keep_refusal, show_refusal, stale_list};
-use super::potentials_ui::color_field;
+use super::potentials_ui::{beside_button, color_field, cross_section_field};
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::model::released::{self, Refusal};
 use openecraft_core::model::Project;
@@ -142,8 +142,7 @@ pub fn connection_classes_pane(session: &mut Session, ui: &mut egui::Ui) -> Opti
             });
             row.col(|ui| {
                 ui.push_id(i, |ui| {
-                    let w = ui.available_width().max(40.0);
-                    ui.add(egui::TextEdit::singleline(&mut c.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(w));
+                    ui.horizontal(|ui| cross_section_field(ui, &session.prj, &mut c.cross_section, beside_button(ui)));
                 });
             });
             row.col(|ui| {
