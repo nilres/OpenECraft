@@ -687,15 +687,19 @@ fn a_group_by_wire_leaves_the_edits_of_the_connections_it_does_not_take() {
     assert_eq!(unit_of_wire(&prj, &open, 23).unwrap().wires, [(0, 23)]);
 }
 
+/// A coil by its tag and place.
+type Coil = (&'static str, f32, f32);
+
 /// Coils by their tags and places, each on a wire of its own, on pages of these functions (`=`).
-fn coils(pages: &[(&str, &[(&str, f32, f32)])]) -> Project {
+fn coils(pages: &[(&str, &[Coil])]) -> Project {
     use openecraft_core::geom::p;
     let mut prj = Project::default();
     let empty = prj.pages[0].clone();
     let def = openecraft_core::symbols::builtin("coil").unwrap();
     prj.pages = pages.iter().enumerate().map(|(pi, (function, coils))| {
         let base = 1000 * (pi as u64 + 1);
-        let mut page = Page { id: base, name: (pi + 1).to_string(), function: function.to_string(), ..empty.clone() };
+        let mut page = empty.clone();
+        (page.id, page.name, page.function) = (base, (pi + 1).to_string(), function.to_string());
         for (i, &(tag, x, y)) in coils.iter().enumerate() {
             let (id, at) = (base + 2 * i as u64 + 1, def.pin_world(0, p(x, y), 0, false));
             page.symbols.push(SymbolInst { id, sym: "coil".into(), pos: p(x, y), tag: tag.into(), pins: def.pins.iter().map(|x| x.label.to_string()).collect(), ..Default::default() });
@@ -724,7 +728,7 @@ fn expression(format: &str) -> WireNumbering {
     WireNumbering { scheme: NumberScheme::Expression, format: format.into(), ..Default::default() }
 }
 
-static ROW: [(&str, f32, f32); 3] = [("-K1", 60.0, 100.0), ("-K2", 160.0, 100.0), ("-K3", 260.0, 100.0)];
+static ROW: [Coil; 3] = [("-K1", 60.0, 100.0), ("-K2", 160.0, 100.0), ("-K3", 260.0, 100.0)];
 
 /// F25.6, done when: a format with page, column, row and counter.
 #[test]
@@ -767,7 +771,7 @@ fn the_expression_of_a_format_with_placeholders_gives_the_same_numbers() {
 /// F25.6, done when: a reset range starts the counter again with another structure identifier.
 #[test]
 fn a_counter_starts_again_in_its_range() {
-    let pages: [(&str, &[(&str, f32, f32)]); 4] = [("A1", &ROW[..2]), ("A1", &ROW[..1]), ("B1", &ROW[..2]), ("A1", &ROW[..1])];
+    let pages: [(&str, &[Coil]); 4] = [("A1", &ROW[..2]), ("A1", &ROW[..1]), ("B1", &ROW[..2]), ("A1", &ROW[..1])];
     let mut prj = coils(&pages);
     let with = |reset: ResetRange| WireNumbering { counter: CounterOptions { reset, ..Default::default() }, ..Default::default() };
     assert_eq!(numbers_by(&mut prj, with(ResetRange::Project)), ["1", "2", "3", "4", "5", "6"]);
@@ -804,7 +808,7 @@ fn a_counter_that_starts_again_leaves_the_numbers_of_others() {
 /// F25.6, done when: a counter with the characters A, K, S.
 #[test]
 fn a_counter_counts_in_its_own_characters() {
-    let all: Vec<(&str, f32, f32)> = ["-K1", "-K2", "-K3", "-K4", "-K5"].into_iter().zip([40.0, 80.0, 120.0, 160.0, 200.0]).map(|(t, x)| (t, x, 100.0)).collect();
+    let all: Vec<Coil> = ["-K1", "-K2", "-K3", "-K4", "-K5"].into_iter().zip([40.0, 80.0, 120.0, 160.0, 200.0]).map(|(t, x)| (t, x, 100.0)).collect();
     let mut prj = coils(&[("", &all[..])]);
     assert_eq!(numbers_by(&mut prj, expression("alpha(n, \"AKS\")")), ["A", "K", "S", "AA", "AK"]);
     assert_eq!(numbers_by(&mut prj, WireNumbering { start: 0, ..expression("\"W\" & alpha(n)") }), ["WA", "WB", "WC", "WD", "WE"]);
