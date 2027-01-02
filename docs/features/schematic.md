@@ -525,6 +525,11 @@ all of it. Command: `set_properties` with `objects`.
 further main function of it as an auxiliary one; cables get tags of their own either way.
 Command: `copy_items` with `tags` and `to_page`.
 
+*Paste to number later* gives the pasted devices tags with a question mark (`-K1?`) and uses up
+no number. *Device numbering…* with *Only tags with a question mark* numbers them in one run and
+leaves all other tags. Until then the check `open_tags` names them, and cables with such a tag.
+Commands: `copy_items` with `tags` `later`, `renumber_devices` with `only_open`.
+
 ## Texts
 
 Free texts with rotation (0 … 359°, e.g. reading upwards along a terminal
@@ -550,6 +555,11 @@ connection points can each have a rule of their own. Command: `set_setting --key
 rotated selection; DXF / DWG import keeps text rotation, alignment and width factor. The texts of a symbol
 have a width factor too, set in the properties of the symbol editor. Command line /
 MCP: `add_text`, `update_text`.
+
+*Function texts of the device…* (*Devices*, or the menu of a selected symbol) lists all functions of a device on the
+pages with their function texts. *Use for all* carries one text over to the others, translations included; *Apply*
+enters what was edited as one step. A function on a released page keeps its text. Command line / MCP:
+`list_function_texts`, `set_function_texts`.
 
 ## Schematic graphics
 

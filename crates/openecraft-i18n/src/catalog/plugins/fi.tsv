@@ -267,6 +267,7 @@ Bonding point	Potentiaalintasauksen liitäntäpiste
 Border around the text	Reunus tekstin ympärillä
 Both classes are needed	Molemmat luokat tarvitaan
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Tuo symbolit, tekstit, kuvat ja muodot muiden samanlaisten eteen
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Yhdenmukaistaa laitteen toimintotekstit: antaa kaikille sen sivuilla oleville toiminnoille yhden tekstin tai yksittäisille toiminnoille omansa. Käännökset seuraavat tekstiä
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Rakennus (sijainti, esim. +B1); ilman rakennusta ja kattoa: maa-asennettu kenttä tontilla
 Building (location, e.g. +B1); without it: all buildings	Rakennus (sijainti, esim. +B1); ilman: kaikki rakennukset
 Building of an installation plan page	Asennussuunnitelmasivun rakennus
@@ -652,7 +653,7 @@ Device {} has a bus port {} already	Laitteella {} on jo väyläportti {}
 Device {} has no bus port {}	Laitteella {} ei ole väyläporttia {}
 Device {} is not numbered: it is on a released page or not among the devices to number	Laitetta {} ei numeroida: se on vapautetulla sivulla tai ei kuulu numeroitaviin laitteisiin
 Device {} is the station {}, which has ports of its own	Laite {} on asema {}, jolla on omat porttinsa
-Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Laitteet, jotka ovat jo projektissa: new (oletus; kopiot ovat laitteita, joilla on omat tunnukset) tai keep (kopioidut toiminnot liittyvät laitteeseen, jolla on sama tunnus)
+Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Laitteet, jotka ovat jo projektissa: new (oletus; kopiot ovat laitteita, joilla on omat tunnukset), keep (kopioidut toiminnot liittyvät laitteeseen, jolla on sama tunnus) tai later (omia laitteita, joiden tunnus on esimerkiksi -K1?, komentoa renumber_devices ja parametria only_open varten)
 Devices with parts that are phased out or discontinued, and their change to the successors	Laitteet, joiden osat ovat poistumassa tai poistuneet valikoimasta, ja niiden vaihto seuraajiin
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Laitteet, johdot, potentiaalit, kaapelit, riviliitinrimat, PLC, kaappi, fluidi, sähkölaskelmat, rakenne ja käännökset
 Diameter in mm	Halkaisija millimetreinä
@@ -928,6 +929,7 @@ Give either a page or a segment	Anna joko sivu tai segmentti
 Give either before or steps	Anna joko before tai steps
 Give either ids or pages: a macro of several pages holds them whole	Anna joko ids tai pages: usean sivun makro sisältää ne kokonaan
 Give either instance or macro, name and values	Anna joko instance tai macro, name ja values
+Give either text or texts	Anna joko text tai texts
 Give either view or definition	Anna joko view tai definition
 Give either {} or {}	Anna joko {} tai {}
 Give items to add or to release	Anna lisättävät tai vapautettavat kohteet
@@ -1388,7 +1390,7 @@ Lists the PCT loops of the pre-planning and of the P&ID instruments with their d
 Lists the PLCs the simulation can run with: the built-in program and the PLC gateways of plugins, with their settings	Luettelee PLC:t, joilla simulaatiota voidaan ajaa: sisäänrakennettu ohjelma ja laajennusten PLC-yhdyskäytävät asetuksineen
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Luettelee T-haarat, kulmat, risteykset ja sillat reitityksineen ja niiden liitoksen johtimet
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Luettelee lisävarusteet, jotka sopivat osaan tai laitteen osiin, ja osat, joihin lisävaruste sopii (projektin osat, sisäänrakennetut ja mukana toimitetut luettelot)
-Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Luettelee osaluettelon ryhmittäin: jokainen osa määrineen, sitä käyttävien laitteiden osaviittaukset (tunnus, indeksi komennolle set_device_part_quantity ja id komennolle replace_device_part) ja mikä muu tarvitsee sitä
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it; places: the enclosures, their items and the cables that hold the part, each with the command that gives it another part	Luettelee osaluettelon ryhmittäin: jokainen osa määrineen, sitä käyttävien laitteiden osaviittaukset (tunnus, indeksi komennolle set_device_part_quantity ja id komennolle replace_device_part) ja mikä muu tarvitsee sitä; places: kotelot, niiden elementit ja kaapelit, joilla osa on, kukin komennolla, joka antaa sille toisen osan
 Lists the buildings with their levels, the rooms on them, their shafts and the rooms these join, and the links between buildings	Luettelee rakennukset kerroksineen, niissä olevat huoneet, kuilut ja niiden yhdistämät huoneet sekä rakennusten väliset yhteydet
 Lists the cables of the project with type, cores, cross-section, length, part and the number of wires assigned to them	Luettelee projektin kaapelit tyyppeineen, johtimineen, poikkipinta-aloineen, pituuksineen, osineen sekä niihin liitettyjen johtimien määrineen
 Lists the check schemes of the project with their checks and message levels, and the one the project uses	Luettelee projektin tarkistuskaaviot tarkistuksineen ja ilmoitustasoineen sekä projektin käyttämän kaavion
@@ -1425,6 +1427,7 @@ Lists the fluid devices with solenoids or links and the electrical devices linke
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Luettelee fluidiverkkoluettelon: jokainen letkulinja linjatyyppeineen (paine, työ, paluu, ohjaus …), väliaineineen, kokoineen ja portteineen toimintoineen
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Luettelee toimintomäärittelyt sekä niiden luokan, toimintomallin lajin, tunnuskirjaimen, oletussymbolin ja käytön
 Lists the function templates of a device's parts that no placed function fills, each with its number among the templates of the parts	Luettelee laitteen osien toimintomallit, joita mikään sijoitettu toiminto ei täytä, kunkin järjestyksellään osien mallien joukossa
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Luettelee laitteen sivuilla olevat toiminnot teksteineen: määrittely, esitystyyppi, merkintä, liitäntäpisteet ja sijainti; inherited on polun toimintoteksti, joka näytetään ilman omaa tekstiä, released kertoo, että vapautettu sivu säilyttää tekstin
 Lists the functions of a part of the project in their order: number, kind, connection points, description, the symbol each names and which one is marked as the default; and the copies of project symbols the part carries, with their origin	Listaa projektin osan toiminnot järjestyksessä: numero, laji, liitäntäpisteet, kuvaus, kunkin nimeämä symboli ja mikä niistä on merkitty oletukseksi; sekä projektin symbolien kopiot, jotka osa sisältää, ja niiden alkuperä
 Lists the harnesses with wires, connectors, wire length, bundle diameter and where their 3D topology comes from	Luettelee johtosarjat johtimineen, liittimineen, johdinpituuksineen, nipun halkaisijoineen ja 3D-topologian lähteineen
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Luettelee letkut ja putket (fluidiporttien väliset yhteydet) väliaineineen, nimelliskokoineen, väreineen ja pituuksineen
@@ -3074,6 +3077,9 @@ The folder {} was not made by an installation and is not replaced	Kansiota {} ei
 The format xlsx needs a path	Muoto xlsx vaatii polun
 The format, e.g. join(\" / \", name, device.rated_voltage)	Muotoilu, esim. join(\" / \", name, device.rated_voltage)
 The frame has no ladder rungs: give ladder true	Kehyksessä ei ole tikapuukaavion askelmia: anna ladder true
+The function text of all functions of the device; those on released pages keep theirs	Laitteen kaikkien toimintojen teksti; vapautetuilla sivuilla olevat säilyttävät omansa
+The function texts are objects with id and text	Toimintotekstit ovat objekteja, joissa on id ja text
+The function texts of single functions: objects with id (list_function_texts) and text	Yksittäisten toimintojen tekstit: objektit, joissa on id (list_function_texts) ja text
 The gallery has no property {}	Galleriassa ei ole ominaisuutta {}
 The graphic draws the conductors in the colours of IEC 60445; without, black as printed	Grafiikka piirtää johtimet IEC 60445 -väreillä; ilman tätä mustana tulosteen mukaisesti
 The grid operator profiles the project brings along as JSON, or all of them	Projektin mukana tulevat verkkoyhtiöprofiilit JSON-muodossa tai kaikki profiilit
@@ -3092,6 +3098,7 @@ The kinds of object compared: objects with kind (page, device, function, cable o
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Merkintäskeema {} on valittu merkintöjen vientiin: tämän muutoksen jälkeen millään projektin standardilla ei olisi sitä
 The latest changes that match, at most this many (200 when left out, 0 for all)	Viimeisimmät täsmäävät muutokset, enintään näin monta (200 ilman arvoa, 0 kaikki)
 The layout of an enclosure cannot be built or operated as drawn: items collide or lie outside the mounting area, a clearance for mounting, ventilation or EMC is too small, or a height or temperature is out of its limits. Fix: move the items named apart or into the mounting area, choose a larger enclosure, or correct the size and clearances of the part.	Kotelon asettelua ei voida rakentaa tai käyttää piirretyssä muodossa: kohteet törmäävät tai ovat asennusalueen ulkopuolella, asennus-, jäähdytys- tai EMC-etäisyys on liian pieni tai korkeus tai lämpötila ylittää rajansa. Korjaus: siirrä nimetyt kohteet erilleen tai asennusalueen sisälle, valitse suurempi kotelo tai korjaa osan koko ja suojaetäisyydet.
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Pituus on tunnettu, esim. valmiskaapelin: reittien suunnittelu ei korvaa sitä
 The length must not be negative	Pituus ei saa olla negatiivinen
 The lengths for one, two and three holding tabs must not fall	Yhden, kahden ja kolmen pitokannaksen pituudet eivät saa pienentyä
 The library items of the project with their IDs and content hashes	Projektin kirjaston kohteet tunnisteineen ja sisällön tiivisteineen

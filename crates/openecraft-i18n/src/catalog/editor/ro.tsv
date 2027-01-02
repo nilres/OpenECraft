@@ -473,6 +473,7 @@ Calling {}…	Se apelează {}…
 Cancel / select tool / clear selection	Anulare / selectare instrument / golire selecție
 Cannot be recovered	Nu poate fi recuperat
 Cards without station: {}	Carduri fără stație: {}
+Carries this function text over to all other functions of the device	Preia acest text de funcție la toate celelalte funcții ale dispozitivului
 Cell temperatures of the strings	Temperaturile celulelor șirurilor
 Centre	Centru
 Centre on horizontal axis	Centrează pe axa orizontală
@@ -1338,6 +1339,8 @@ Fullest stretch	Porțiunea cea mai plină
 Function properties	Proprietăți funcție
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Textul de funcție al funcțiilor din această coloană care nu au unul propriu (listă de dispozitive, scheme de borne, de conectori și PLC)
 Function texts	Texte de funcție
+Function texts of the device…	Textele de funcție ale dispozitivului…
+Function texts of {}	Texte de funcție: {}
 Function {}	Funcția {}
 Functions of the parts	Funcțiile articolelor
 Functions of the project data not placed yet	Funcții ale datelor proiectului încă neplasate
@@ -1717,6 +1720,7 @@ Left out when it is empty in every row	Omisă când este goală în fiecare rân
 Legend plates (door devices)	Plăcuțe de identificare (dispozitive de ușă)
 Length from the node to the device	Lungimea de la nod la dispozitiv
 Length inside an enclosure	Lungime în interiorul unei carcase
+Length known	Lungime cunoscută
 Length of a shield pigtail where there is no shield clamp	Lungimea unui pigtail de ecran acolo unde nu există clemă de ecran
 Length of the rod	Lungimea electrodului
 Length of wires that are not routed in the panel layout	Lungimea conductoarelor care nu sunt trasate în amplasarea în tablou
@@ -1764,6 +1768,7 @@ List projects	Listare proiecte
 Listening on {}	Ascultă pe {}
 Lists and turns only the pages of a working section; the page open is always listed	Listează și parcurge doar paginile unei secțiuni de lucru; pagina deschisă este mereu în listă
 Lists only the pages of a working section	Listează doar paginile unei secțiuni de lucru
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Listează textele tuturor funcțiilor de pe pagini ale dispozitivului selectat și preia unul la celelalte
 Live	Sub tensiune
 Load WASM plugin…	Încarcă plugin WASM…
 Load losses	Pierderi în sarcină
@@ -2480,6 +2485,7 @@ Paste and keep tags	Lipire cu păstrarea identificatorilor
 Paste pages adapted	Lipire pagini adaptate
 Paste pages adapted…	Lipire pagini adaptate…
 Paste rows	Lipește rânduri
+Paste to number later	Lipire pentru numerotare ulterioară
 Patches of sunlight	Pete de soare
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Cale pentru cabluri, tuburi sau conductoare deasupra plăcii: faceți clic pe colțuri, dublu clic sau Enter pentru a termina
 Path function text	Text de funcție de cale
@@ -2849,6 +2855,7 @@ Report designer	Designer de rapoarte
 Report name (page heading)	Numele raportului (titlul paginii)
 Report with all harness wires	Raport cu toate conductoarele cablajului
 Representation	Reprezentare
+Representation type	Tip de reprezentare
 Representation type {}	Tip de reprezentare {}
 Representation {} added to macro {}	Reprezentarea {} a fost adăugată la macroul {}
 Representation {} of macro {} replaced	Reprezentarea {} a macroului {} a fost înlocuită
@@ -3142,6 +3149,7 @@ Settings scheme (JSON)	Schemă de setări (JSON)
 Settings taken over: {}	Setări preluate: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Setări, apoi o secțiune de linii pentru fiecare pas al unui program. Numele dintre acolade sunt înlocuite; cu majuscule, și textul devine astfel.
 Settings…	Setări…
+Several are called {}: give each a name of its own first	Mai multe se numesc {}: dați întâi fiecăruia un nume propriu
 Several pages marked in the page list become one macro	Mai multe pagini marcate în lista de pagini devin un singur macro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Sub indicator se află mai multe ferestre: faceți clic pe cea în care să plasați obiectele și trageți-le din nou.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Sub indicator se află mai multe ferestre: faceți clic pe cea în care să plasați pagina și trageți din nou pagina.
@@ -3406,7 +3414,6 @@ Symbols using it keep their placed properties	Simbolurile care o folosesc își 
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Simboluri, macro-uri, dispozitive și funcții neplasate: căutare, favorite, folosite recent
 Synchronize	Sincronizare
 Synchronize function texts	Sincronizare texte de funcție
-Synchronize project parts from database	Sincronizare articole proiect din baza de date
 T-connections	Joncțiuni în T
 Tab	Tabulator
 Table import failed: {}	Importul tabelului nu a reușit: {}
@@ -3488,6 +3495,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	Asistentul folosește serviciul IA pe care îl conectați, cu propria dvs. cheie. Cheile sunt păstrate în depozitul de acreditări al sistemului (Windows, macOS) sau doar pentru această sesiune; niciodată în setări sau în proiect.
 The assistant wants to change the project: {}	Asistentul vrea să modifice proiectul: {}
 The band of 500 mm around the task area, as far as it lies in the room	Banda de 500 mm din jurul zonei de lucru, în măsura în care se află în încăpere
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	Corpul {} rezultă din sistem și mărime: alegeți articolul unui producător sau modificați-le în amplasarea din tablou
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	Browserul nu mai poate salva proiectul și nu se încearcă din nou: modificările sunt doar în memoria acestei pagini. Lăsați-o deschisă și folosiți Salvează, care descarcă proiectul ca fișier.
 The browser keeps no settings file: the environment keeps the program default.	Browserul nu păstrează un fișier de setări: mediul păstrează valoarea implicită a programului.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browserul nu păstrează un fișier de setări: numele și proiectele recente păstrează valoarea implicită a programului; numărul de pași de anulare vine din proiect sau din valoarea implicită a programului.
@@ -3555,6 +3563,7 @@ The folder holds several project folders: choose the folder of one of them.	Dosa
 The form comes from the standard {}: make a new scheme of it to change it	Formularul provine din standardul {}: creați din el o schemă nouă pentru a-l modifica
 The format changed while this dialog was open. Reopen it to edit the format.	Formatul s-a schimbat cât timp această fereastră era deschisă. Redeschideți-o pentru a edita formatul.
 The format is empty: add its first part.	Formatul este gol: adăugați prima lui parte.
+The function is on a released page and keeps its text	Funcția se află pe o pagină aprobată și își păstrează textul
 The glare rating of the luminaires at the seat where they glare most	Indicele de orbire al corpurilor de iluminat la locul unde orbesc cel mai tare
 The history could not be read: {}	Istoricul nu a putut fi citit: {}
 The horizontal wire	Firul orizontal
@@ -3577,6 +3586,7 @@ The key {} cannot be written in a format.	Cheia {} nu poate fi scrisă într-un 
 The labeling scheme comes from the standard {}: copy it to change it	Schema de marcare provine din standardul {}: copiați-o pentru a o modifica
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Cel mai mare contur închis al unui desen DXF sau DWG devine decupajul
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Ultima salvare a eșuat: {}. Modificările dvs. nu sunt salvate pe serverul de proiecte; salvarea automată încearcă din nou.
+The length entered stays: planning the routes does not write over it	Lungimea introdusă rămâne: planificarea traseelor nu o suprascrie
 The level whose rooms the lighting view shows, or all levels beside each other	Nivelul ale cărui încăperi le afișează vizualizarea iluminatului sau toate nivelurile unul lângă altul
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Nivelurile paginilor grupate după structură: navigator, marcaje PDF, cuprins și sortare. Fără niveluri, paginile sunt grupate după denumirea lor completă.
 The library in {} was read. It is shown once the open dialog is closed	Biblioteca din {} a fost citită. Va fi afișată după închiderea dialogului deschis
@@ -3644,6 +3654,7 @@ The part picture is no longer in the symbol	Imaginea articolului nu mai este în
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza de date de articole este partajată de toate proiectele. Articolele se copiază într-un proiect atunci când sunt atribuite unui dispozitiv.
 The parts of {} have no open function to place	Articolele lui {} nu au nicio funcție deschisă de plasat
 The parts take the project symbols their functions name along, for projects that lack them	Articolele iau cu ele simbolurile de proiect pe care le numesc funcțiile lor, pentru proiectele care nu le au
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Dispozitivele lipite primesc identificatori cu semn de întrebare (-K1?); numerotarea dispozitivelor le dă numerele
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Funcțiile lipite își păstrează identificatorii de dispozitiv: se alătură dispozitivului cu același identificator în loc să formeze unul nou
 The plane C0 of its light distribution turns with it	Planul C0 al distribuției sale luminoase se rotește odată cu el
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Capacul din plastic al panoului; fără el se văd rama, șinele și cablajul din spatele lui
@@ -3816,6 +3827,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Această pagină
 This page contains schematic content which is not evaluated on non-schematic pages.	Această pagină conține elemente de schemă care nu sunt evaluate pe paginile care nu sunt de schemă.
 This page in the simulated state (SVG)	Această pagină în starea simulată (SVG)
+This place is no longer in the project	Acest loc nu mai este în proiect
 This plugin is not started before you allow it. What it says about itself is not proven.	Acest plugin nu este pornit înainte să permiteți. Ceea ce spune despre sine nu este dovedit.
 This project folder looks like a copy of {}. Give it a new project ID?	Acest dosar de proiect pare o copie a {}. Îi dați un ID de proiect nou?
 This project has changed since the check	Acest proiect s-a schimbat de la verificare
@@ -3916,7 +3928,6 @@ Update scheme	Schemă de actualizare
 Update {} changed macros	Actualizare {} macro-uri modificate
 Updates	Actualizări
 Updates are looked for at every start of this installation ({})	Actualizările sunt căutate la fiecare pornire a acestei instalări ({})
-Updates the project parts with the current database data	Actualizează articolele proiectului cu datele actuale din baza de date
 Updating the 3D routing	Se actualizează pozarea 3D
 Upgrade	Convertire
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Convertiți {} din formatul de fișier {} în {}? Salvarea suprascrie originalul: nu se păstrează nicio copie de siguranță.
@@ -3930,6 +3941,7 @@ Upper case	Majuscule
 Upstream part	Articol din amonte
 Use as my default	Folosește ca implicit al meu
 Use as project default	Utilizare ca implicit pentru proiect
+Use for all	Folosește pentru toate
 Use for all pages	Utilizare pentru toate paginile
 Use key	Folosește cheia
 Use main terminals	Folosește borne principale

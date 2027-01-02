@@ -474,6 +474,7 @@ Calling {}…	Chiamata di {}…
 Cancel / select tool / clear selection	Annulla / seleziona strumento / cancella selezione
 Cannot be recovered	Non recuperabile
 Cards without station: {}	Schede senza stazione: {}
+Carries this function text over to all other functions of the device	Riporta questo testo funzione su tutte le altre funzioni del dispositivo
 Cell temperatures of the strings	Temperature di cella delle stringhe
 Centre	Centro
 Centre on horizontal axis	Centra sull'asse orizzontale
@@ -1339,6 +1340,8 @@ Fullest stretch	Tratto più pieno
 Function properties	Proprietà della funzione
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Testo di funzione delle funzioni in questa colonna che non ne hanno uno proprio (elenco dispositivi, schemi di morsettiere, connettori e PLC)
 Function texts	Testi di funzione
+Function texts of the device…	Testi di funzione del dispositivo…
+Function texts of {}	Testi di funzione di {}
 Function {}	Funzione {}
 Functions of the parts	Funzioni degli articoli
 Functions of the project data not placed yet	Funzioni dei dati di progetto non ancora posizionate
@@ -1718,6 +1721,7 @@ Left out when it is empty in every row	Omessa quando è vuota in ogni riga
 Legend plates (door devices)	Targhette di identificazione (dispositivi sulla porta)
 Length from the node to the device	Lunghezza dal nodo al dispositivo
 Length inside an enclosure	Lunghezza all'interno di un armadio
+Length known	Lunghezza nota
 Length of a shield pigtail where there is no shield clamp	Lunghezza di un pigtail dello schermo dove non c'è una fascetta di schermatura
 Length of the rod	Lunghezza del picchetto
 Length of wires that are not routed in the panel layout	Lunghezza dei conduttori non instradati nel layout quadro
@@ -1765,6 +1769,7 @@ List projects	Elenca progetti
 Listening on {}	In ascolto su {}
 Lists and turns only the pages of a working section; the page open is always listed	Elenca e sfoglia solo le pagine di una sezione di lavoro; la pagina aperta è sempre in elenco
 Lists only the pages of a working section	Elenca solo le pagine di una sezione di lavoro
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Elenca i testi di tutte le funzioni del dispositivo selezionato sulle pagine e ne riporta uno sulle altre
 Live	In tensione
 Load WASM plugin…	Carica plugin WASM…
 Load losses	Perdite a carico
@@ -2481,6 +2486,7 @@ Paste and keep tags	Incolla e mantieni le sigle
 Paste pages adapted	Incolla pagine adattate
 Paste pages adapted…	Incolla pagine adattate…
 Paste rows	Incolla righe
+Paste to number later	Incolla per numerare dopo
 Patches of sunlight	Macchie di sole
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Percorso per cavi, tubi o conduttori sopra la piastra: fai clic sugli angoli, doppio clic o Enter per terminare
 Path function text	Testo di funzione del percorso
@@ -2850,6 +2856,7 @@ Report designer	Designer di report
 Report name (page heading)	Nome del report (intestazione della pagina)
 Report with all harness wires	Report con tutti i conduttori del cablaggio
 Representation	Rappresentazione
+Representation type	Tipo di rappresentazione
 Representation type {}	Tipo di rappresentazione {}
 Representation {} added to macro {}	Rappresentazione {} aggiunta alla macro {}
 Representation {} of macro {} replaced	Rappresentazione {} della macro {} sostituita
@@ -3143,6 +3150,7 @@ Settings scheme (JSON)	Schema delle impostazioni (JSON)
 Settings taken over: {}	Impostazioni applicate: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Impostazioni, poi una sezione di righe per ogni passo di un programma. I nomi tra parentesi graffe vengono sostituiti; in maiuscolo lo è anche il testo.
 Settings…	Impostazioni…
+Several are called {}: give each a name of its own first	Più elementi si chiamano {}: dare prima a ciascuno un nome proprio
 Several pages marked in the page list become one macro	Più pagine contrassegnate nell'elenco delle pagine diventano una sola macro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Sotto il puntatore si trovano più finestre: fai clic su quella in cui rilasciare gli oggetti e trascinali di nuovo.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Sotto il puntatore si trovano più finestre: fai clic su quella in cui rilasciare la pagina e trascina di nuovo la pagina.
@@ -3410,7 +3418,6 @@ Symbols using it keep their placed properties	I simboli che lo utilizzano manten
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Simboli, macro, dispositivi e funzioni non posizionate: ricerca, preferiti, usati di recente
 Synchronize	Sincronizza
 Synchronize function texts	Sincronizza testi di funzione
-Synchronize project parts from database	Sincronizza articoli del progetto dal database
 T-connections	Giunzioni a T
 Tab	Tabulazione
 Table import failed: {}	Importazione della tabella non riuscita: {}
@@ -3492,6 +3499,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	L'assistente usa il servizio IA che colleghi, con la tua chiave. Le chiavi sono conservate nell'archivio credenziali del sistema (Windows, macOS) o solo per questa sessione; mai nelle impostazioni o nel progetto.
 The assistant wants to change the project: {}	L'assistente vuole modificare il progetto: {}
 The band of 500 mm around the task area, as far as it lies in the room	La fascia di 500 mm attorno all'area del compito visivo, per quanto si trovi nel locale
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	Il corpo di {} deriva dal sistema e dalle dimensioni: scegliere l'articolo di un produttore o modificarli nel layout del quadro
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	Il browser non può più salvare il progetto e non riprova: le modifiche sono solo nella memoria di questa pagina. Lasciarla aperta e usare Salva, che scarica il progetto come file.
 The browser keeps no settings file: the environment keeps the program default.	Il browser non ha un file delle impostazioni: l'ambiente mantiene il valore predefinito del programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Il browser non conserva alcun file di impostazioni: il nome e i progetti recenti mantengono il valore predefinito del programma; il numero di passi di annullamento viene dal progetto o dal valore predefinito del programma.
@@ -3559,6 +3567,7 @@ The folder holds several project folders: choose the folder of one of them.	La c
 The form comes from the standard {}: make a new scheme of it to change it	Il modulo viene dalla norma {}: creane un nuovo schema per modificarlo
 The format changed while this dialog was open. Reopen it to edit the format.	Il formato è cambiato mentre questa finestra era aperta. Riaprila per modificarlo.
 The format is empty: add its first part.	Il formato è vuoto: aggiungi la prima parte.
+The function is on a released page and keeps its text	La funzione si trova su una pagina rilasciata e mantiene il suo testo
 The glare rating of the luminaires at the seat where they glare most	L'indice di abbagliamento degli apparecchi di illuminazione nel posto in cui abbagliano di più
 The history could not be read: {}	Impossibile leggere la cronologia: {}
 The horizontal wire	Il filo orizzontale
@@ -3581,6 +3590,7 @@ The key {} cannot be written in a format.	La chiave {} non può essere scritta i
 The labeling scheme comes from the standard {}: copy it to change it	Lo schema di marcatura viene dalla norma {}: copialo per modificarlo
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Il maggiore contorno chiuso di un disegno DXF o DWG diventa l'apertura
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	L'ultimo salvataggio non è riuscito: {}. Le modifiche non sono salvate sul server di progetto; il salvataggio automatico riprova.
+The length entered stays: planning the routes does not write over it	La lunghezza inserita resta: la pianificazione dei percorsi non la sovrascrive
 The level whose rooms the lighting view shows, or all levels beside each other	Il livello i cui locali sono mostrati nella vista illuminazione, oppure tutti i livelli affiancati
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	I livelli delle pagine raggruppate per struttura: navigatore, segnalibri PDF, sommario e ordinamento. Senza livelli le pagine sono raggruppate per la loro designazione completa.
 The library in {} was read. It is shown once the open dialog is closed	La libreria in {} è stata letta. Verrà mostrata alla chiusura della finestra di dialogo aperta
@@ -3648,6 +3658,7 @@ The part picture is no longer in the symbol	L'immagine dell'articolo non è più
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Il database articoli è condiviso da tutti i progetti. Gli articoli vengono copiati in un progetto quando vengono assegnati a un dispositivo.
 The parts of {} have no open function to place	Gli articoli di {} non hanno funzioni aperte da posizionare
 The parts take the project symbols their functions name along, for projects that lack them	Gli articoli portano i simboli del progetto indicati dalle loro funzioni, per i progetti che non li hanno
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	I dispositivi incollati ricevono sigle con un punto interrogativo (-K1?); la numerazione dei dispositivi assegna loro i numeri
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Le funzioni incollate mantengono le loro sigle dispositivo: si uniscono al dispositivo con la stessa sigla invece di formarne uno nuovo
 The plane C0 of its light distribution turns with it	Il piano C0 della sua distribuzione luminosa ruota con esso
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	La copertura in plastica del pannello; senza di essa si vedono il telaio, le guide e il cablaggio dietro
@@ -3821,6 +3832,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Questa pagina
 This page contains schematic content which is not evaluated on non-schematic pages.	Questa pagina contiene contenuti di schema che non vengono valutati nelle pagine non di schema.
 This page in the simulated state (SVG)	Questa pagina nello stato simulato (SVG)
+This place is no longer in the project	Questo punto non è più nel progetto
 This plugin is not started before you allow it. What it says about itself is not proven.	Questo plugin non viene avviato prima che tu lo consenta. Ciò che dice di sé non è dimostrato.
 This project folder looks like a copy of {}. Give it a new project ID?	Questa cartella di progetto sembra una copia di {}. Assegnarle un nuovo ID progetto?
 This project has changed since the check	Questo progetto è cambiato dopo il controllo
@@ -3921,7 +3933,6 @@ Update scheme	Schema di aggiornamento
 Update {} changed macros	Aggiorna {} macro modificate
 Updates	Aggiornamenti
 Updates are looked for at every start of this installation ({})	Gli aggiornamenti vengono cercati a ogni avvio di questa installazione ({})
-Updates the project parts with the current database data	Aggiorna gli articoli del progetto con i dati attuali del database
 Updating the 3D routing	Aggiornamento dell'instradamento 3D
 Upgrade	Converti
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Convertire {} dal formato di file {} al {}? Il salvataggio sovrascrive l'originale: non viene conservata alcuna copia di sicurezza.
@@ -3935,6 +3946,7 @@ Upper case	Maiuscole
 Upstream part	Articolo a monte
 Use as my default	Usa come mio predefinito
 Use as project default	Usa come predefinito del progetto
+Use for all	Usa per tutte
 Use for all pages	Usa per tutte le pagine
 Use key	Usa chiave
 Use main terminals	Usa morsetti principali

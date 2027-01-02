@@ -131,6 +131,7 @@ Bonding point	联结点
 Border around the text	文本周围的边框
 Both classes are needed	需要两个类别
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	将符号、文本、图片和形状置于同类其他对象之前
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	统一设备的功能文本：为其页面上的所有功能设置同一文本，或为单个功能分别设置。翻译随文本而定
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	建筑物（位置，例如 +B1）；未给出建筑物和屋顶时：场地上的地面阵列
 Building (location, e.g. +B1); without it: all buildings	建筑（位置，例如 +B1）；不指定：所有建筑
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	设施的建筑物，包括楼层、竖井、楼梯和带光伏阵列的屋顶、接地极和防雷、楼层上的房间以及建筑物之间的连接
@@ -349,7 +350,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	成员的设备标识符，按位置顺序，以逗号或空格分隔
 Device {} already exists; with merge, {} joins it	设备 {} 已存在；使用 merge 可将 {} 并入其中
 Device {} is not numbered: it is on a released page or not among the devices to number	设备 {} 不会被编号：它位于已发布的页上，或不在要编号的设备之中
-Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	项目中已有的设备：new（默认；副本是具有自己标识符的设备）或 keep（复制的功能归入具有相同标识符的设备）
+Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	项目中已有的设备：new（默认；副本是具有自己标识符的设备）、keep（复制的功能归入具有相同标识符的设备）或 later（标识符如 -K1? 的独立设备，供 renumber_devices 配合 only_open 编号）
 Devices with parts that are phased out or discontinued, and their change to the successors	使用即将停产或已停产部件的设备，以及其切换为后续部件的情况
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	设备、导线、电位、电缆、端子排、PLC、机柜、流体、电气计算、结构和翻译
 Diameter in mm	直径 (mm)
@@ -527,6 +528,7 @@ Give connections, pages or devices, not several of them	请指定连接、页面
 Give either a page or a building and a level	请指定一个页，或一个建筑和一个楼层
 Give either before or steps	请指定 before 或 steps 之一
 Give either ids or pages: a macro of several pages holds them whole	请指定 ids 或 pages：多页宏包含完整的页
+Give either text or texts	请提供 text 或 texts 之一
 Give either view or definition	请指定 view 或 definition 之一
 Give items to add or to release	请指定要添加或移出的元素
 Give only one of {}	仅提供 {} 中的一个
@@ -764,7 +766,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	列出预规划和 P&ID 仪表的 PCT 回路及其设备和设计状态
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	列出T型节点、拐角、交叉和桥接及其走向和所属连接的导线
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	列出适配某部件或某设备部件的附件，以及某附件适配的部件（项目部件、内置和随附目录）
-Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	分组列出物料清单：每个部件的数量、使用它的设备的部件引用（设备标识、用于 set_device_part_quantity 的索引和用于 replace_device_part 的 id）以及其他使用它的对象
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it; places: the enclosures, their items and the cables that hold the part, each with the command that gives it another part	分组列出物料清单：每个部件的数量、使用它的设备的部件引用（设备标识、用于 set_device_part_quantity 的索引和用于 replace_device_part 的 id）以及其他使用它的对象；places：使用该部件的箱体、其元素和电缆，各带有更换部件的命令
 Lists the checks of the project check (built-in and of plugins) and whether they run	列出项目检查的各项检查（内置和插件的）及其是否运行
 Lists the code steps of plugins a report definition can name (code): name and title	列出报表定义可指定的插件代码步骤 (code)：名称和标题
 Lists the connection classes with the number of wires that refer to each	列出连接类别及引用每个类别的导线数量
@@ -783,6 +785,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	列出带电磁线圈或关联的流体设备以及与其关联的电气设备
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	列出流体网络表：每条软管管路及其管路类型（压力、工作、回流、先导 …）、介质、尺寸以及接口及其功能
 Lists the function definitions with category, function template kind, letter, default symbol and usage	列出功能定义及其类别、功能模板类型、字母代码、默认符号和使用情况
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	列出设备在页面上的功能及其功能文本：定义、表示类型、名称、连接点和位置；inherited 是没有自身文本时显示的路径功能文本，released 表示已发布页保留该文本
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	列出软管和管道（流体接口之间的连接）及其介质、公称尺寸、颜色和长度
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	按安装顺序列出安装板布局的元件，包括位置、尺寸、部件和安装状态
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	列出用于标记程序的标记方案（内置和项目中的）以及所选方案
@@ -1701,12 +1704,16 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	起始页码不能为负数
 The first terminal of a block is on its top level instead of the bottom	端子块的第一个端子位于最上层而不是最下层
 The format xlsx needs a path	xlsx 格式需要路径
+The function text of all functions of the device; those on released pages keep theirs	设备所有功能的功能文本；已发布页上的功能保留各自的文本
+The function texts are objects with id and text	功能文本是带 id 和 text 的对象
+The function texts of single functions: objects with id (list_function_texts) and text	单个功能的功能文本：带 id (list_function_texts) 和 text 的对象
 The group to show: its path from an earlier answer (default: the outermost groups)	要显示的组：先前结果中的 path（默认：最外层的组）
 The items of General are the project's own: edit them where they are	General 的项是项目自己的：请在其所在处编辑
 The items would leave the page	这些元素将移出页面
 The key of the item; to unpin also the ID of the pin, as list_library_items gives it	项的键；取消固定时也可以是固定的 ID，如 list_library_items 所给出
 The kind of the item, e.g. part, symbol or title_block	项的类型，例如 part、symbol 或 title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	标记方案 {} 已选用于导出标记：此更改后项目的任何标准都不再有它
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	长度已知，例如预制电缆：规划路径时不会覆盖
 The length must not be negative	长度不能为负数
 The lengths for one, two and three holding tabs must not fall	一个、两个和三个连接点的长度不能依次减小
 The library items of the project with their IDs and content hashes	项目的库条目及其 ID 和内容散列

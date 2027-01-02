@@ -461,6 +461,7 @@ Calling {}…	{} 호출 중…
 Cancel / select tool / clear selection	취소 / 도구 선택 / 선택 해제
 Cannot be recovered	복원할 수 없음
 Cards without station: {}	스테이션 없는 카드: {}
+Carries this function text over to all other functions of the device	이 기능 텍스트를 장치의 다른 모든 기능에 적용합니다
 Cell temperatures of the strings	스트링의 셀 온도
 Centre	중앙
 Centre on horizontal axis	수평축 중심 맞추기
@@ -1303,6 +1304,8 @@ Fullest stretch	가장 많이 찬 구간
 Function properties	기능 속성
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	이 열에서 자체 기능 텍스트가 없는 기능의 기능 텍스트(장치 목록, 단자, 플러그 및 PLC 다이어그램)
 Function texts	기능 텍스트
+Function texts of the device…	장치의 기능 텍스트…
+Function texts of {}	{}의 기능 텍스트
 Function {}	기능 {}
 Functions of the parts	부품의 기능
 Functions of the project data not placed yet	아직 배치되지 않은 프로젝트 데이터의 기능
@@ -1673,6 +1676,7 @@ Left out when it is empty in every row	모든 행에서 비어 있으면 생략
 Legend plates (door devices)	명판(도어 장치)
 Length from the node to the device	노드에서 장치까지의 길이
 Length inside an enclosure	외함 내부 길이
+Length known	길이 알려짐
 Length of a shield pigtail where there is no shield clamp	차폐 클램프가 없는 곳의 차폐 피그테일 길이
 Length of the rod	접지봉 길이
 Length of wires that are not routed in the panel layout	패널 레이아웃에서 배선 경로가 지정되지 않은 전선의 길이
@@ -1716,6 +1720,7 @@ List projects	프로젝트 나열
 Listening on {}	{}에서 수신 대기 중
 Lists and turns only the pages of a working section; the page open is always listed	작업 구역의 페이지만 표시하고 이동합니다. 열린 페이지는 항상 표시됩니다
 Lists only the pages of a working section	작업 구역의 페이지만 표시합니다
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	선택한 장치의 페이지에 있는 모든 기능의 기능 텍스트를 나열하고 하나를 다른 기능에 적용합니다
 Live	통전 중
 Load WASM plugin…	WASM 플러그인 불러오기…
 Load losses	부하 손실
@@ -2414,6 +2419,7 @@ Paste and keep tags	태그를 유지하여 붙여넣기
 Paste pages adapted	페이지를 조정하여 붙여넣기
 Paste pages adapted…	페이지를 조정하여 붙여넣기…
 Paste rows	행 붙여넣기
+Paste to number later	붙여넣고 나중에 번호 매기기
 Patches of sunlight	햇빛 얼룩
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	플레이트 위 케이블, 튜브 또는 전선의 경로: 모서리를 클릭하고, 두 번 클릭하거나 Enter로 완료
 Path function text	경로 기능 텍스트
@@ -2766,6 +2772,7 @@ Report designer	보고서 디자이너
 Report name (page heading)	보고서 이름(페이지 제목)
 Report with all harness wires	모든 하네스 전선이 포함된 보고서
 Representation	표시
+Representation type	표현 유형
 Representation type {}	표현 유형 {}
 Representation {} added to macro {}	표현 {}이(가) 매크로 {}에 추가됨
 Representation {} of macro {} replaced	매크로 {1}의 표현 {0}을(를) 교체했습니다
@@ -3052,6 +3059,7 @@ Settings scheme (JSON)	설정 스키마(JSON)
 Settings taken over: {}	설정을 적용했습니다: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	설정 다음에 프로그램의 각 단계에 대한 줄 구역이 이어집니다. 중괄호 안의 이름은 바뀌며, 대문자로 쓰면 텍스트도 대문자가 됩니다.
 Settings…	설정…
+Several are called {}: give each a name of its own first	이름이 {}인 항목이 여러 개입니다: 먼저 각각 다른 이름을 지정하세요
 Several pages marked in the page list become one macro	페이지 목록에서 표시한 여러 페이지는 하나의 매크로가 됩니다
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	포인터 아래에 여러 창이 있습니다. 객체를 놓을 창을 클릭한 다음 다시 끌어 놓으십시오.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	포인터 아래에 여러 창이 있습니다. 페이지를 놓을 창을 클릭한 다음 페이지를 다시 끌어 놓으십시오.
@@ -3307,7 +3315,6 @@ Symbols using it keep their placed properties	이를 사용하는 심볼은 배�
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	심볼, 매크로, 장치, 배치되지 않은 기능: 검색, 즐겨찾기, 최근 사용
 Synchronize	동기화
 Synchronize function texts	기능 텍스트 동기화
-Synchronize project parts from database	데이터베이스에서 프로젝트 부품 동기화
 T-connections	T 연결
 Tab	탭
 Table import failed: {}	표 가져오기 실패: {}
@@ -3388,6 +3395,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	어시스턴트는 사용자가 연결한 AI 서비스를 사용자 자신의 키로 사용합니다. 키는 시스템 자격 증명 저장소(Windows, macOS)에 보관되거나 이 세션 동안만 유지되며, 설정이나 프로젝트에는 절대 저장되지 않습니다.
 The assistant wants to change the project: {}	어시스턴트가 프로젝트를 변경하려고 합니다: {}
 The band of 500 mm around the task area, as far as it lies in the room	작업 영역 둘레 500 mm 띠, 방 안에 있는 만큼
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	{}의 본체는 시스템과 크기로 결정됩니다: 제조업체의 부품을 선택하거나 패널 레이아웃에서 변경하세요
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	브라우저가 프로젝트를 더 이상 저장할 수 없으며 다시 시도하지 않습니다. 변경 내용은 이 페이지의 메모리에만 있습니다. 페이지를 열어 두고 저장을 사용하십시오. 프로젝트가 파일로 다운로드됩니다.
 The browser keeps no settings file: the environment keeps the program default.	브라우저에는 설정 파일이 없습니다. 환경은 프로그램 기본값을 유지합니다.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	브라우저는 설정 파일을 보관하지 않습니다: 이름과 최근 프로젝트는 프로그램 기본값을 유지하고, 실행 취소 단계 수는 프로젝트 또는 프로그램 기본값에서 가져옵니다.
@@ -3451,6 +3459,7 @@ The first main function and device box, not a list of all; the auxiliary contact
 The form comes from the standard {}: make a new scheme of it to change it	양식은 표준 {}에서 왔습니다. 변경하려면 새 스키마를 만드십시오
 The format changed while this dialog was open. Reopen it to edit the format.	이 대화 상자가 열려 있는 동안 형식이 변경되었습니다. 형식을 편집하려면 다시 여십시오.
 The format is empty: add its first part.	형식이 비어 있습니다. 첫 부분을 추가하십시오.
+The function is on a released page and keeps its text	기능이 릴리스된 페이지에 있어 텍스트가 유지됩니다
 The glare rating of the luminaires at the seat where they glare most	조명기구가 가장 눈부신 좌석의 눈부심 등급
 The history could not be read: {}	기록을 읽을 수 없습니다: {}
 The horizontal wire	가로 전선
@@ -3473,6 +3482,7 @@ The key {} cannot be written in a format.	키 {}은(는) 형식에 쓸 수 없�
 The labeling scheme comes from the standard {}: copy it to change it	라벨링 스키마는 표준 {}에서 왔습니다. 변경하려면 복사하십시오
 The largest closed outline of a DXF or DWG drawing becomes the cutout	DXF 또는 DWG 도면의 가장 큰 닫힌 외곽선이 컷아웃이 됩니다
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	마지막 저장 실패: {}. 변경 내용이 프로젝트 서버에 저장되지 않았습니다. 자동 저장이 다시 시도합니다.
+The length entered stays: planning the routes does not write over it	입력한 길이는 유지됩니다: 경로 계획이 덮어쓰지 않습니다
 The level whose rooms the lighting view shows, or all levels beside each other	조명 보기가 방을 표시하는 레벨, 또는 모든 레벨을 나란히
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	구조별로 그룹화된 페이지의 레벨: 탐색기, PDF 책갈피, 목차 및 정렬. 레벨이 없으면 페이지는 전체 식별자별로 그룹화됩니다.
 The library in {} was read. It is shown once the open dialog is closed	{}의 라이브러리를 읽었습니다. 열려 있는 대화 상자를 닫으면 표시됩니다
@@ -3539,6 +3549,7 @@ The part picture is no longer in the symbol	부품 이미지가 더 이상 심�
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	부품 데이터베이스는 모든 프로젝트가 공유합니다. 부품은 장치에 지정될 때 프로젝트로 복사됩니다.
 The parts of {} have no open function to place	{}의 부품에는 배치할 열린 기능이 없습니다
 The parts take the project symbols their functions name along, for projects that lack them	부품은 기능이 사용하는 프로젝트 심볼을 해당 심볼이 없는 프로젝트를 위해 포함합니다
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	붙여넣은 장치에 물음표가 있는 태그(-K1?)가 부여됩니다. 번호는 장치 번호 지정에서 매깁니다
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	붙여넣은 기능은 장치 태그를 유지합니다. 새 장치가 되지 않고 같은 태그의 장치에 합쳐집니다
 The plane C0 of its light distribution turns with it	배광의 C0 평면이 함께 회전합니다
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	패널의 플라스틱 커버입니다. 없으면 프레임, 레일과 그 뒤의 배선이 보입니다
@@ -3704,6 +3715,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	이 페이지
 This page contains schematic content which is not evaluated on non-schematic pages.	이 페이지에는 회로도가 아닌 페이지에서는 평가되지 않는 회로도 내용이 있습니다.
 This page in the simulated state (SVG)	시뮬레이션 상태의 이 페이지(SVG)
+This place is no longer in the project	이 위치는 더 이상 프로젝트에 없습니다
 This plugin is not started before you allow it. What it says about itself is not proven.	이 플러그인은 허용하기 전에는 시작되지 않습니다. 플러그인이 자신에 대해 밝힌 내용은 증명되지 않았습니다.
 This project folder looks like a copy of {}. Give it a new project ID?	이 프로젝트 폴더는 {}의 복사본으로 보입니다. 새 프로젝트 ID를 부여할까요?
 This project has changed since the check	검사 이후 이 프로젝트가 변경되었습니다
@@ -3804,7 +3816,6 @@ Update scheme	업데이트 스키마
 Update {} changed macros	변경된 매크로 {}개 업데이트
 Updates	업데이트
 Updates are looked for at every start of this installation ({})	이 설치는 시작할 때마다 업데이트를 확인합니다({})
-Updates the project parts with the current database data	현재 데이터베이스 데이터로 프로젝트 부품을 업데이트합니다
 Upgrade	변환
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{}을(를) 파일 형식 {}에서 {}(으)로 변환하시겠습니까? 저장하면 원본을 덮어씁니다: 백업이 보관되지 않습니다.
 Upgrade {} from file format {} to {}? The original is kept as {}.	{}을(를) 파일 형식 {}에서 {}(으)로 변환하시겠습니까? 원본은 {}(으)로 보관됩니다.
@@ -3817,6 +3828,7 @@ Upper case	대문자
 Upstream part	상위 부품
 Use as my default	내 기본값으로 사용
 Use as project default	프로젝트 기본값으로 사용
+Use for all	모두에 사용
 Use for all pages	모든 페이지에 사용
 Use key	키 사용
 Use main terminals	주 단자 사용

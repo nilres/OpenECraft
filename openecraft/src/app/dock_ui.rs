@@ -978,6 +978,7 @@ impl App {
                 }
             }
             T::Parts => {
+                self.parts_ui.follow_project(self.current);
                 self.parts_ui.kept = self.limits().find_map(|l| l.parts().map(String::from));
                 let (actions, refused) = super::windows::parts_pane(&mut self.session, &mut self.view_copy, &mut self.parts_ui, &mut self.parts_db, self.closed, ui);
                 if let Some(e) = refused {
@@ -1320,7 +1321,7 @@ impl App {
                 ui.separator();
             }
             if self.selected_tag().is_some() {
-                for c in [Cmd::RenameDevice, Cmd::ExchangeDeviceTags, Cmd::PartSelection].into_iter().filter(|c| shown(*c)) {
+                for c in [Cmd::RenameDevice, Cmd::ExchangeDeviceTags, Cmd::FunctionTexts, Cmd::PartSelection].into_iter().filter(|c| shown(*c)) {
                     self.cmd_button(ui, c);
                 }
                 // A device placed in a cabinet or room: there in the layout or in 3D.

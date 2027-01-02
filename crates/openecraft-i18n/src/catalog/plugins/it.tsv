@@ -135,6 +135,7 @@ Bonding point	Punto di collegamento equipotenziale
 Border around the text	Bordo attorno al testo
 Both classes are needed	Sono richieste entrambe le classi
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Porta simboli, testi, immagini e forme davanti agli altri dello stesso tipo
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Uniforma i testi di funzione di un dispositivo: assegna un unico testo a tutte le sue funzioni sulle pagine, oppure uno a ciascuna funzione indicata. Le traduzioni seguono il testo
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Edificio (luogo, ad es. +B1); senza edificio e tetto: un campo a terra sul lotto
 Building (location, e.g. +B1); without it: all buildings	Edificio (ubicazione, ad es. +B1); senza: tutti gli edifici
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Edifici dell'impianto con livelli, cavedi, scale e tetti con campi FV, dispersori e protezione contro i fulmini, locali sui livelli e collegamenti tra edifici
@@ -354,7 +355,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Sigle dispositivo dei membri nell'ordine dei posti, separate da virgole o spazi
 Device {} already exists; with merge, {} joins it	Il dispositivo {} esiste già; con merge, {} viene unito ad esso
 Device {} is not numbered: it is on a released page or not among the devices to number	Il dispositivo {} non viene numerato: è su una pagina rilasciata o non è tra i dispositivi da numerare
-Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Dispositivi che il progetto ha già: new (predefinito; le copie sono dispositivi con sigle proprie) o keep (le funzioni copiate si uniscono al dispositivo con la stessa sigla)
+Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Dispositivi che il progetto ha già: new (predefinito; le copie sono dispositivi con sigle proprie), keep (le funzioni copiate si uniscono al dispositivo con la stessa sigla) o later (dispositivi a sé con una sigla come -K1? per renumber_devices con only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Dispositivi con articoli in dismissione o fuori produzione e la loro conversione ai successori
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Dispositivi, conduttori, potenziali, cavi, morsettiere, PLC, quadro, fluidica, calcoli elettrici, struttura e traduzioni
 Diameter in mm	Diametro in mm
@@ -532,6 +533,7 @@ Give connections, pages or devices, not several of them	Indicare collegamenti, p
 Give either a page or a building and a level	Indica una pagina oppure un edificio e un piano
 Give either before or steps	Indicare before oppure steps
 Give either ids or pages: a macro of several pages holds them whole	Indicare ids oppure pages: una macro di più pagine le contiene intere
+Give either text or texts	Indicare text oppure texts
 Give either view or definition	Indicare view oppure definition
 Give items to add or to release	Indicare elementi da aggiungere o da togliere
 Give only one of {}	Indicare solo uno tra {}
@@ -776,7 +778,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Elenca i loop PCT della preprogettazione e degli strumenti P&ID con i loro dispositivi e lo stato di progettazione
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Elenca i pezzi a T, angoli, incroci e ponti con il loro instradamento e i fili del loro collegamento
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Elenca gli accessori compatibili con un articolo o con gli articoli di un dispositivo e gli articoli con cui è compatibile un accessorio (articoli del progetto, cataloghi integrati e inclusi)
-Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Elenca la distinta base per gruppi: ogni articolo con quantità, i riferimenti di articolo dei dispositivi che lo usano (sigla con l'indice per set_device_part_quantity e l'id per replace_device_part) e che cos'altro lo richiede
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it; places: the enclosures, their items and the cables that hold the part, each with the command that gives it another part	Elenca la distinta base per gruppi: ogni articolo con quantità, i riferimenti di articolo dei dispositivi che lo usano (sigla con l'indice per set_device_part_quantity e l'id per replace_device_part) e che cos'altro lo richiede; places: gli armadi, i loro elementi e i cavi che hanno l'articolo, ciascuno con il comando che gli assegna un altro articolo
 Lists the checks of the project check (built-in and of plugins) and whether they run	Elenca le verifiche della verifica del progetto (predefinite e dei plugin) e se vengono eseguite
 Lists the code steps of plugins a report definition can name (code): name and title	Elenca i passi di codice dei plugin che una definizione di report può nominare (code): nome e titolo
 Lists the connection classes with the number of wires that refer to each	Elenca le classi di collegamento con il numero di conduttori che vi fanno riferimento
@@ -795,6 +797,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Elenca i dispositivi fluidici con bobine o collegamenti e i dispositivi elettrici a essi collegati
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Elenca la netlist fluidica: ogni linea con il suo tipo (pressione, lavoro, ritorno, pilotaggio …), fluido, diametro e gli attacchi con la loro funzione
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Elenca le definizioni di funzione con categoria, tipo di modello di funzione, lettera, simbolo predefinito e utilizzo
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Elenca le funzioni di un dispositivo sulle pagine con i loro testi di funzione: definizione, tipo di rappresentazione, designazione, punti di connessione e posizione; inherited è il testo funzione di percorso mostrato in sua assenza, released indica che una pagina rilasciata mantiene il testo
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Elenca i tubi flessibili e le tubazioni (collegamenti tra attacchi fluidici) con fluido, diametro nominale, colore e lunghezza
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Elenca gli elementi del layout del quadro nell'ordine di montaggio con posizione, dimensioni, articolo e stato di montaggio
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Elenca gli schemi di marcatura per i programmi di marcatura (predefiniti e del progetto) e quello selezionato
@@ -1723,6 +1726,9 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	Il primo numero di pagina non deve essere negativo
 The first terminal of a block is on its top level instead of the bottom	Il primo morsetto di un blocco è sul livello superiore anziché su quello inferiore
 The format xlsx needs a path	Il formato xlsx richiede un percorso
+The function text of all functions of the device; those on released pages keep theirs	Il testo di tutte le funzioni del dispositivo; quelle su pagine rilasciate mantengono il proprio
+The function texts are objects with id and text	I testi di funzione sono oggetti con id e text
+The function texts of single functions: objects with id (list_function_texts) and text	I testi di singole funzioni: oggetti con id (list_function_texts) e text
 The group to show: its path from an earlier answer (default: the outermost groups)	Il gruppo da mostrare: il suo path da una risposta precedente (predefinito: i gruppi più esterni)
 The items of General are the project's own: edit them where they are	Gli elementi di General sono quelli del progetto: modificali dove si trovano
 The items would leave the page	Gli elementi uscirebbero dalla pagina
@@ -1730,6 +1736,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	La chiave del progetto nel registro di questo computer, sotto cui sono annotati i numeri abbandonati (predefinito: il progetto a cui appartiene l'ID del computer)
 The kind of the item, e.g. part, symbol or title_block	Il tipo dell'elemento, ad es. part, symbol o title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Lo schema di marcatura {} è selezionato per l'esportazione della marcatura: dopo questa modifica nessuna norma del progetto lo avrebbe
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	La lunghezza è nota, ad es. di un cavo preassemblato: la pianificazione dei percorsi non la sovrascrive
 The length must not be negative	La lunghezza non deve essere negativa
 The lengths for one, two and three holding tabs must not fall	Le lunghezze per uno, due e tre ponticelli di tenuta non devono diminuire
 The library items of the project with their IDs and content hashes	Gli elementi di libreria del progetto con i loro ID e hash del contenuto

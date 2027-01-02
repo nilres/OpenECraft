@@ -33,6 +33,7 @@ A column of a view has only a header, a format and a width	ビューの列には
 A corner of the region is no finite number	領域の角が有限の数ではありません
 A corner of the region lies more than {} mm from the origin	領域の角が原点から {} mm より離れています
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	昼光率は0～100 %です。0は用途の値になります
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	デバイスまたはケーブルのタグに「?」が付いています。後で番号を付けるために貼り付けられたものです。対処: 「?」の付いたタグに対してデバイスまたはケーブルの番号付けを実行するか、手動でタグを付けてください。
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	機器または付属品が板にねじ止めされているのに部品に取付穴の指定がないか、機器が扉にあるのに部品に切り欠きの指定がありません。その場合、穴あけパターンと機械のプログラムは対角の 2 つの穴、または外形に合わせた切り欠き (操作機器と表示機器は Ø 22.5 mm) を仮定しますが、合わないことがあります。対処: メーカーの図面から部品の取付穴または切り欠きを入力するか、その項目の加工をオフにして手作業で加工します。
 A device tag must not be empty	機器タグは空にできません
 A fabric lets 0 to 1 of the light through, and its openings are at most that	生地は光の0～1を通し、開口部はそれ以下です
@@ -281,6 +282,8 @@ Cable {} has several shields: give the id of one	ケーブル {} には複数の
 Cable {} is a {} cable on a {} connection	ケーブル {} は {} ケーブルですが、{} 接続に使用されています
 Cable {} is used for {} bus connections	ケーブル {} が {} 件のバス接続に使用されています
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	ケーブル {} には曲げ半径 {} mm が必要ですが、ケーブルキャリア {} は {} mm です
+Cable {}: its length is marked as known, but none is entered	ケーブル {}: 長さは既知に設定されていますが、入力されていません
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	ケーブル {}: 既知の長さ {} m は計画された経路の {} m より短いです
 Cables and wire numbers	ケーブルと電線番号
 Calculated with these opened terminals closed: {}	次の開放端子を閉じているとして計算: {}
 Cam profile switch NC	カムプロファイルスイッチ b接点
@@ -634,6 +637,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN シンボルライブラリ (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP 品目マスターと部品表 (CSV)
 ETIM class	ETIM クラス
+Each one in the project counts once	プロジェクト内でそれぞれ1回数えます
 Earth electrode	接地極
 Earth rod	接地棒
 East-west on a flat roof	陸屋根に東西向き
@@ -788,6 +792,9 @@ Fluid power and process	流体技術とプロセス
 Fluid power settings	流体動力の設定
 Flush-mounted in the floor	床内隠ぺい
 Flush-mounted in the wall	壁内隠ぺい
+Follows from the length of the cable	ケーブルの長さで決まります
+Follows from the length of the rail, duct or busbar in the panel layout	盤レイアウトのレール、ダクト、バスバーの長さで決まります
+Follows from the system, the size and the build of the enclosure	エンクロージャのシステム、サイズ、構成で決まります
 Foot switch NC	フットスイッチ b接点
 Foot switch NO	フットスイッチ a接点
 Foot switch NO (NFPA)	フットスイッチ a接点 (NFPA)
@@ -2303,6 +2310,7 @@ T fitting	T 継手
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	ページ {} のT分岐がその接続線と合いません：その方向に1本、横方向に2本の接続線が必要で、その位置に接続点があってはなりません
 Tabloid landscape	Tabloid 横
 Tachometer	回転計
+Tags still to be numbered	まだ番号が付いていないタグ
 Tank	タンク
 Tanks	タンク
 Tap	タップ
@@ -2954,6 +2962,7 @@ rerouted (frozen route no longer possible)	再配線 (固定されたルート�
 resolved	解決済み
 return	戻り
 routed	配線済み
+routed, known length of {} m stays	配線済み、既知の長さ {} m を保持
 section {}	セクション {}
 shield clamp ({} mm away)	シールドクランプ ({} mm 先)
 silver	銀
@@ -3058,6 +3067,7 @@ yellow	黄
 {} is no ID: an ID is a whole number of a client and a counter	{} は ID ではありません: ID はクライアントとカウンターから成る整数です
 {} is no assignment of the form Set.Name=property	{} は Set.Name=プロパティ の形式の割り当てではありません
 {} is no cabinet: only cabinets have mounting planes	{} はエンクロージャーではありません: 取付面があるのはエンクロージャーだけです
+{} is no function of {}	{} は {} の機能ではありません
 {} is no luminaire for the ceiling	{} は天井用の照明器具ではありません
 {} is no structure: enter it as =A1+CAB1	{} は構造ではありません。=A1+CAB1 のように入力してください
 {} is no terminal: only a terminal can be drawn in pieces	{} は端子ではありません: 複数の部分に分けて描画できるのは端子だけです
@@ -3082,6 +3092,7 @@ yellow	黄
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} は {} に対して {} A までしか選択遮断されません (短絡電流 {} A)
 {} is short-circuited	{} が短絡しています
 {} is short-circuited through {}	{} が {} を経て短絡しています
+{} is still to be numbered	{} にはまだ番号が付いていません
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} はプロジェクトフォルダーのアーカイブで、読み取り専用です。プロジェクトを変更するには、プロジェクトフォルダーとしてインポートしてください
 {} is used already	{} は既に使用されています
 {} is used before it is defined	{} は定義される前に使用されています

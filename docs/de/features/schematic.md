@@ -591,6 +591,12 @@ Funktionen gehören zum Betriebsmittel mit demselben Kennzeichen, eine weitere H
 als Hilfsfunktion; Kabel erhalten in beiden Fällen eigene Kennzeichen. Befehl: `copy_items`
 mit `tags` und `to_page`.
 
+*Einfügen, später nummerieren* gibt den eingefügten Betriebsmitteln Kennzeichen mit Fragezeichen
+(`-K1?`) und verbraucht keine Nummer. Die Betriebsmittelnummerierung mit *Nur Kennzeichen mit
+Fragezeichen* nummeriert sie in einem Lauf und lässt alle anderen Kennzeichen. Bis dahin nennt
+sie die Prüfung `open_tags`, ebenso Kabel mit einem solchen Kennzeichen. Befehle: `copy_items`
+mit `tags` `later`, `renumber_devices` mit `only_open`.
+
 ## Texte
 
 Freie Texte mit Drehung (0 … 359°, z. B. aufwärts lesend entlang einer
@@ -620,6 +626,11 @@ Auswahl; der DXF- / DWG-Import behält Drehung, Ausrichtung und Breitenfaktor de
 Texte. Auch die Texte eines Symbols haben einen Breitenfaktor, einzustellen in den
 Eigenschaften des Symboleditors. Befehlszeile /
 MCP: `add_text`, `update_text`.
+
+*Funktionstexte des Betriebsmittels…* (*Betriebsmittel* oder das Menü eines gewählten Symbols) listet alle Funktionen eines
+Betriebsmittels auf den Seiten mit ihren Funktionstexten. *Für alle übernehmen* überträgt einen Text samt
+Übersetzungen auf die anderen; *Übernehmen* trägt das Bearbeitete in einem Schritt ein. Eine Funktion auf einer
+freigegebenen Seite behält ihren Text. Kommandozeile / MCP: `list_function_texts`, `set_function_texts`.
 
 ## Schaltplangrafik
 
