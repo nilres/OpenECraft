@@ -12,9 +12,12 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::Arc;
 pub use crate::model::harness::{sort_ends, End, ExtraPart, Fixing, FixingKind, Harness, PartKind, Place, Protection, ProtectionKind};
 
+pub mod edit;
+pub mod material;
 pub mod queries;
 pub mod routes;
 pub mod rules;
+pub mod shapes;
 pub mod space;
 pub mod topology;
 
@@ -266,6 +269,8 @@ pub struct HarnessWire {
     /// Cable tag and core, if the wire is a cable core.
     pub cable: String,
     pub core: String,
+    /// Outer diameter of that cable (mm); 0: a single wire.
+    pub cable_diameter: f32,
     /// The key of its connection: its two connection points.
     pub key: crate::netlist::ConnectionKey,
 }
@@ -323,6 +328,7 @@ fn listed<'a>(prj: &Project, conns: impl Iterator<Item = &'a crate::netlist::Con
                 potential: c.potential.clone(),
                 cable: c.cable.clone(),
                 core: c.core.clone(),
+                cable_diameter: if c.cable.is_empty() { 0.0 } else { prj.cable(&c.cable).map_or(0.0, crate::routing3d::cable_diameter) },
                 key: c.key,
             }
         })
@@ -344,6 +350,18 @@ fn measured(h: &Harness, steps: &[rules::WireSteps], mut v: Vec<HarnessWire>) ->
         }
     }
     v
+}
+
+/// The single wires routed in the panel layout, each with the key of its connection: no cable
+/// cores and no wires of a harness.
+pub fn panel_wires<'a>(prj: &Project, an: &'a dyn Wired) -> Vec<(&'a crate::panel::RoutedWire, ConnectionKey)> {
+    let single: HashMap<[String; 2], ConnectionKey> = an
+        .connections()
+        .iter()
+        .filter(|c| c.cable.is_empty() && c.harness.is_empty() && c.joint.is_empty())
+        .map(|c| (key(&pin_designation(prj, c.a), &pin_designation(prj, c.b)), c.key))
+        .collect();
+    an.wiring().iter().filter(|w| w.cable.is_empty()).filter_map(|w| Some((w, *single.get(&key(&w.from, &w.to))?))).collect()
 }
 
 /// Device ends of the wires with their pin assignment.
@@ -373,10 +391,20 @@ pub fn outer_diameter(cross_section: &str) -> f32 {
     1.0 + 1.6 * cs.sqrt()
 }
 
-/// Diameter of the bundle (wires packed round, 15 % gaps).
+/// Diameter of the bundle (wires packed round, 15 % gaps). A cable counts once, with its own outer diameter.
 pub fn bundle_diameter(wires: &[HarnessWire]) -> f32 {
-    let sum: f32 = wires.iter().map(|w| outer_diameter(&w.cross_section).powi(2)).sum();
-    sum.sqrt() * 1.15
+    let mut cables: HashSet<&str> = HashSet::new();
+    let (mut sum, mut things) = (0.0f32, 0);
+    for w in wires {
+        let cable = w.cable_diameter > 0.0;
+        if cable && !cables.insert(&w.cable) {
+            continue;
+        }
+        sum += if cable { w.cable_diameter } else { outer_diameter(&w.cross_section) }.powi(2);
+        things += 1;
+    }
+    // A cable alone is round already.
+    sum.sqrt() * if things == 1 && !cables.is_empty() { 1.0 } else { 1.15 }
 }
 
 #[cfg(test)]

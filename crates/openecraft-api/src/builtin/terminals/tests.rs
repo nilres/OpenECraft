@@ -521,6 +521,43 @@ fn a_part_that_is_no_terminal_is_refused_for_a_terminal() {
     assert_eq!(serde_json::to_value(s.project().unwrap()).unwrap(), before);
 }
 
+/// Roadmap F08.2: the type of a terminal as entered, else of its symbol, else of its part, in `get_strip`.
+#[test]
+fn a_terminal_says_its_type() {
+    let mut s = new_session();
+    let place = |s: &mut Session, symbol: &str, x: i32| run(s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": x, "y": 100, "tag": "-X5" })).unwrap()["id"].as_u64().unwrap();
+    let ids: Vec<u64> = ["term", "term_pe", "term_fuse", "term_disc"].iter().zip([40, 80, 120, 160]).map(|(symbol, x)| place(&mut s, symbol, x)).collect();
+    let types = |s: &mut Session| {
+        let strip = run(s, "get_strip", json!({ "strip": "-X5" })).unwrap();
+        let rows = strip["terminals"].as_array().unwrap().clone();
+        ids.iter().map(|id| rows.iter().find(|r| r["id"] == *id).unwrap()["type"].as_str().unwrap().to_string()).collect::<Vec<_>>()
+    };
+    assert_eq!(types(&mut s), ["Feed-through", "PE", "Fuse", "Disconnect"]);
+    // The part of the strip counts where the symbol says nothing.
+    let mut prj = s.project().unwrap().clone();
+    prj.devices.entry("-X5".into()).or_default().parts.push(openecraft_core::parts::PartRef { number: "GEN.TB-N-2.5".into(), ..Default::default() });
+    let of = |prj: &Project, id: u64| strips::terminal_type(prj, prj.pages[0].symbols.iter().find(|x| x.id == id).unwrap());
+    assert_eq!([of(&prj, ids[0]), of(&prj, ids[1])], ["N", "PE"]);
+    run(&mut s, "set_properties", json!({ "object": format!("function:{}", ids[0]), "values": { "terminal.type": "Diode" } })).unwrap();
+    assert_eq!(types(&mut s), ["Diode", "PE", "Fuse", "Disconnect"]);
+}
+
+/// Roadmap F08.2: points that a terminal connects have one potential type; missing ones are no finding.
+#[test]
+fn a_terminal_that_connects_different_potential_types_is_named() {
+    let mut s = demo_session();
+    let t = strips::terminals(s.project().unwrap(), "-X1")[0].clone();
+    let page = s.project().unwrap().pages[t.page].name.clone();
+    let set = |s: &mut Session, point: &str, value: &str| run(s, "set_point_property", json!({ "page": page, "id": t.id, "point": point, "attribute": "potential_type", "value": value })).unwrap();
+    let found = |s: &Session| strips::level_problems(s.project().unwrap(), "-X1").into_iter().filter(|p| p.contains("potential types")).collect::<Vec<_>>();
+    set(&mut s, "#1", "L");
+    assert!(found(&s).is_empty());
+    set(&mut s, "#2", "N");
+    assert_eq!(found(&s), [format!("-X1: terminal {} connects points of different potential types: L, N", t.key)]);
+    set(&mut s, "#2", "L");
+    assert!(found(&s).is_empty());
+}
+
 /// Roadmap F08.9: a terminal drawn once more on a schematic page is a piece of it; the strip has one terminal.
 #[test]
 fn a_terminal_drawn_once_more_is_a_piece_of_it() {
@@ -784,6 +821,39 @@ fn terminals_are_named_by_the_templates_of_their_part() {
     let prj = step(&p, &prj, "set_member_numbering", json!({ "name": "Motor", "by_part": true }), true, &[]);
     let prj = step(&p, &prj, "number_terminals", json!({ "strip": "-X1", "scheme": "Motor" }), true, &[]);
     assert_eq!(strips::terminals(&prj, "-X1").into_iter().map(|t| t.label).collect::<Vec<_>>(), ["U1", "V1", "3", "PE"]);
+}
+
+/// Roadmap F08.1: a strip left out of a report stays out of that one, and only there.
+#[test]
+fn a_strip_is_left_out_of_the_reports_named() {
+    use openecraft_core::model::StripReport;
+    let mut s = demo_session();
+    run(&mut s, "add_strip", json!({ "strip": "-X90" })).unwrap();
+    run(&mut s, "add_spare_terminal", json!({ "strip": "-X90" })).unwrap();
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let shows = |s: &Session, report: StripReport, strip: &str| {
+        let prj = s.project().unwrap();
+        let an = openecraft_analysis::builtin_analysis(prj);
+        let table = (p.report(report.report().name()).unwrap().run)(prj, &an).unwrap();
+        table.rows.iter().any(|r| r[0] == strip)
+    };
+    // A strip of spares has no connections to show: the wired one is the example there.
+    for left_out in StripReport::ALL {
+        let strip = run(&mut s, "set_strip", json!({ "strip": "-X1", "left_out_of": left_out.report().name() })).unwrap();
+        assert_eq!(strip["left_out_of"], json!([left_out.report().name()]));
+        for report in StripReport::ALL {
+            assert_eq!(shows(&s, report, "-X1"), report != left_out, "{report:?} without {left_out:?}");
+        }
+        assert!(shows(&s, StripReport::TerminalDiagram, "-X90"), "the other strip stays");
+    }
+    // It is still a strip with its parts, and saved with the project.
+    assert!(run(&mut s, "list_strips", json!({})).unwrap().as_array().unwrap().iter().any(|x| x["strip"] == "-X1"));
+    let (saved, _) = openecraft_core::storage::join(&openecraft_core::storage::split(s.project().unwrap()).unwrap()).unwrap();
+    assert_eq!(saved.strips["-X1"].left_out, std::collections::BTreeSet::from([StripReport::TerminalLineup]));
+    assert!(run(&mut s, "set_strip", json!({ "strip": "-X1", "left_out_of": "device_list" })).is_err());
+    let strip = run(&mut s, "set_strip", json!({ "strip": "-X1", "left_out_of": "" })).unwrap();
+    assert_eq!(strip["left_out_of"], json!([]));
+    assert!(StripReport::ALL.into_iter().all(|r| shows(&s, r, "-X1")));
 }
 
 /// Roadmap F08.5: the parts that fit an area, and the connection points of the one chosen, in one step.

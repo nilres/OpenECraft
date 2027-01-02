@@ -11,11 +11,13 @@
 3D routing	3D-routering
 3D view	3D-weergave
 A connection class needs a name	Een verbindingsklasse heeft een naam nodig
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	Een kopie vervangt de pagina met dezelfde naam op haar plaats; de op die pagina getekende componenten behouden hun codering
 A cutout needs a width and a height	Een uitsparing heeft een breedte en een hoogte nodig
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Een armatuur wordt alleen uit zijn lichtstroom berekend: geef zijn artikel een lichtverdeling
 A motion named {} already exists	Er bestaat al een beweging met de naam {}
 A routing path needs {} points at least	Een routeringspad heeft minstens {} punten nodig
 A scenario named {} already exists	Er bestaat al een scenario met de naam {}
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Een tweede programma voor elk programma dat bevestigingsbruggen laat staan: het snijdt alleen deze bruggen, als de stukken zijn uitgebroken
 A section cannot be moved into itself	Een sectie kan niet in zichzelf worden verplaatst
 Above	Boven
 Above {} V: no SELV or PELV	Boven {} V: geen SELV of PELV
@@ -39,6 +41,7 @@ Approve	Goedkeuren
 Approvers	Goedkeurders
 Archive	Archief
 Area	Gebied
+As drawn	Zoals getekend
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Zoals bij elke website ontvangt de server die deze pagina levert het IP-adres van uw apparaat om te kunnen antwoorden.
 Aspect	Aspect
 At rest	In rust
@@ -107,6 +110,7 @@ Circuit breaker	Installatieautomaat
 Circuits	Stroomkringen
 Class	Klasse
 Classes	Klassen
+Classification	Classificatie
 Clear filters	Filters wissen
 Clearance bottom	Afstand onder
 Clearance top	Afstand boven
@@ -160,6 +164,7 @@ Core	Ader
 Cores	Aders
 Corner	Hoek
 Corner radius	Hoekradius
+Correction of the time estimate	Correctie van de tijdschatting
 Cost of running closer than the segregation distance	Kosten van een verloop dichter dan de scheidingsafstand
 Count	Aantal
 Counterpart	Tegenstuk
@@ -173,6 +178,7 @@ Currency	Valuta
 Current	Stroom
 Current (A)	Stroom (A)
 Custom	Aangepast
+Cut threads on the machine	Schroefdraad op de machine tappen
 Cutout	Uitsparing
 Cutouts	Uitsparingen
 DCavg (%)	DCavg (%)
@@ -288,6 +294,7 @@ Floor plan	Plattegrond
 Fluid device	Vloeistoftechnisch apparaat
 Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
+Fluid power	Fluïdtechniek
 Format	Indeling
 Forms and frames	Formulieren en kaders
 Frame	Kader
@@ -315,6 +322,7 @@ Glare rating	Verblindingswaarde
 Graphics	Grafiek
 Grid	Raster
 Group	Groep
+Group by	Groeperen op
 Group the pages by structure	De pagina's groeperen op structuur
 Groups	Groepen
 Harness	Kabelboom
@@ -322,6 +330,7 @@ Harness data	Kabelboomgegevens
 Harness tag, e.g. -WH1	Aanduiding van de kabelboom, bijv. -WH1
 Harness {} has no wires	Kabelboom {} heeft geen draden
 Harnesses	Kabelbomen
+Harnesses in the bill of materials	Kabelbomen in de stuklijst
 Heating	Verwarming
 Height	Hoogte
 Height above floor	Hoogte boven vloer
@@ -330,6 +339,7 @@ Highest short-circuit current	Hoogste kortsluitstroom
 History	Geschiedenis
 Hose no.	Slangnr.
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Hoe vaag de tekening wordt getekend, procent richting het papier (0: in zijn eigen kleuren)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Hoe de programma's heten, zonder extensie, met de plaatsaanduidingen {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} en {number}; {number:4} heeft vier cijfers; leeg: {enclosure}_{sheet}
 IT system	IT-stelsel
 Identifier	Identificatie
 Identifying letter	Kenletter
@@ -381,6 +391,9 @@ Label	Label
 Labeling scheme	Markeringsschema
 Language	Taal
 Languages	Talen
+Larger round holes are milled, mm	Grotere ronde gaten worden gefreesd, mm
+Largest difference between hole and tool, mm	Grootste verschil tussen gat en gereedschap, mm
+Largest difference of the next tool from the hole, mm	Grootste verschil tussen het volgende gereedschap en het gat, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Grootste toegestane verblindingswaarde (UGR), 10 tot 40; 0: die van het gebruik
 Largest illuminance	Grootste verlichtingssterkte
 Last change	Laatste wijziging
@@ -396,6 +409,9 @@ Legal notice	Colofon
 Legal notice of the operator, disclaimer and privacy notice	Colofon van de exploitant, disclaimer en privacyverklaring
 Length	Lengte
 Length counted for what runs along it, in mm (0: as drawn)	Lengte in mm die telt voor alles wat erlangs loopt (0: zoals getekend)
+Length from which an edge of a cutout gets one holding tab, mm	Lengte vanaf waar een rand van een uitsparing één bevestigingsbrug krijgt, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Lengte vanaf waar een rand van een uitsparing drie bevestigingsbruggen krijgt, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Lengte vanaf waar een rand van een uitsparing twee bevestigingsbruggen krijgt, mm
 Letter-code class	Lettercodeklasse
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Letters A tot en met Z, verdere toegestane codes na | (QA|FC); leeg: de letters van de symbolen
 Level	Niveau
@@ -430,6 +446,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Lichtstroom
 MTTFd (years)	MTTFd (jaar)
 Machine	Machine
+Machine of the copper bars	Machine van de koperrails
+Machine of the sheet metal faces	Machine van de plaatvlakken
 Macro	Macro
 Macro name	Macronaam
 Macro of the library (default: its only macro)	Macro van de bibliotheek (standaard: de enige macro)
@@ -456,6 +474,7 @@ Messages	Meldingen
 Metal carriers meeting at a node are connected	Metalen kabeldragers die bij een knooppunt samenkomen, zijn verbonden
 Metre	Meter
 Millimetre	Millimeter
+Milling feed, mm/min	Freesvoeding, mm/min
 Minimum digits of the counter (leading zeros)	Minimumaantal cijfers van de teller (voorloopnullen)
 Missing parameter: {}	Ontbrekende parameter: {}
 Missing value for --{}	Ontbrekende waarde voor --{}
@@ -474,6 +493,7 @@ Mounting layout	Montageplan
 Mounting layout {}	Montageplan {}
 Mounting plate	Montageplaat
 Mounting rail	Montagerail
+Multi-line	Meerpolig
 NC contact	Verbreekcontact
 NO contact	Maakcontact
 Name	Naam
@@ -488,6 +508,7 @@ Never	Nooit
 New	Nieuw
 New accessory list	Nieuwe accessoirelijst
 New group	Nieuwe groep
+New identifier	Nieuwe aanduiding
 New installation	Nieuwe installatie
 New name	Nieuwe naam
 New part number	Nieuw artikelnummer
@@ -501,8 +522,10 @@ No circuit {}	Geen stroomkring {}
 No circuits found	Geen stroomkringen gevonden
 No connection point {}	Geen aansluitpunt {}
 No connection {}	Geen verbinding {}
+No copper bar {}	Geen koperrail {}
 No core {} on cable {}	Geen ader {} op kabel {}
 No device {}	Geen apparaat {}
+No enclosure in the panel layout yet.	Er is nog geen behuizing in de paneelindeling.
 No enclosure named {}	Geen behuizing met de naam {}
 No enclosure {}	Geen behuizing {}
 No escape route {}	Geen vluchtroute {}
@@ -551,6 +574,7 @@ No terminal strip {}	Geen klemmenstrook {}
 No terminal {} on strip {}	Geen klem {} op strook {}
 No title block named {}	Geen titelblok met de naam {}
 No title block of the project named {}	Geen titelblok van het project met de naam {}
+No update scheme {}	Geen updateschema {}
 No user defined property {}	Geen door de gebruiker gedefinieerde eigenschap {}
 No wire with id {}	Geen draad met id {}
 No workspace named {}	Geen werkruimte met de naam {}
@@ -587,7 +611,9 @@ Off	Uit
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Oudere versies van OpenECraft, ook die van collega's, kunnen het geconverteerde project niet openen.
 On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
+Only the boxes this update scheme takes	Alleen de kaders die dit updateschema neemt
 Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
+Only {} connected	Alleen {} aangesloten
 Open	Open
 Open link	Koppeling openen
 Open the dialogs again that were open at exit in the reopened project	De dialoogvensters die bij het afsluiten open waren opnieuw openen in het heropende project
@@ -595,6 +621,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft wordt zonder garantie geleverd. De berekeningen en controles ondersteunen het ontwerp; een gekwalificeerd persoon moet de resultaten toetsen aan de geldende normen en voorschriften.
 Opening	Opening
 Operating pressure	Werkdruk
+Operations	Bewerkingen
 Option {}: {} is not one of its choices	Optie {}: {} is geen van de keuzes
 Order number	Bestelnummer
 Orientation	Oriëntatie
@@ -606,6 +633,7 @@ Outline	Contour
 Output	Uitgang
 Output file; without it the content is returned	Uitvoerbestand; zonder dit bestand wordt de inhoud geretourneerd
 Output voltage (V)	Uitgangsspanning (V)
+Overlap of nibbling hits (0 … 0.9)	Overlapping van de nibbelslagen (0 … 0.9)
 Overview	Overzicht
 Own item of the visual inspection	Eigen punt van de visuele inspectie
 PCT loop	PCT-lus
@@ -623,6 +651,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Verpakkingseenheid
 Page	Pagina
 Page description	Paginabeschrijving
+Page name	Paginanaam
 Page name as shown by list_pages	Paginanaam zoals weergegeven door list_pages
 Page name as shown by list_pages (default: all pages)	Paginanaam zoals weergegeven door list_pages (standaard: alle pagina's)
 Page name {} is used more than once: cross references are ambiguous	Paginanaam {} wordt meer dan eens gebruikt: kruisverwijzingen zijn niet eenduidig
@@ -648,11 +677,13 @@ Part data is maintained in the parts management	Artikelgegevens worden in het ar
 Part number	Artikelnummer
 Part number already exists	Artikelnummer bestaat al
 Part number of the luminaire	Artikelnummer van het armatuur
+Part numbers	Artikelnummers
+Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
 Part picture	Artikelafbeelding
 Part {}	Artikel {}
 Partition	Scheidingswand
 Parts	Artikelen
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikelen (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikelen (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Goedgekeurd
 Password	Wachtwoord
 Phase sequence	Fasevolgorde
@@ -680,7 +711,9 @@ Plugs	Stekkers
 Polarity	Polariteit
 Poles	Polen
 Ports	Poorten
+Pos	Pos
 Position	Positie
+Position number	Positienummer
 Position switch, proximity sensor	Positieschakelaar, naderingsschakelaar
 Position switches	Positieschakelaars
 Potential	Potentiaal
@@ -718,6 +751,7 @@ Project management	Projectbeheer
 Project manager	Projectleider
 Project name	Projectnaam
 Project properties	Projecteigenschappen
+Project the macro was made in	Project waarin de macro is gemaakt
 Properties	Eigenschappen
 Property	Eigenschap
 Prospective fault current at the origin (kA)	Prospectieve foutstroom bij de oorsprong (kA)
@@ -736,6 +770,7 @@ RCD trip time at 5 × IΔn (ms)	Aanspreektijd aardlekschakelaar bij 5 × IΔn (m
 Rack	Rack
 Rail	Rail
 Range	Bereik
+Rapid traverse, mm/min	IJlgang, mm/min
 Rated current	Nominale stroom
 Rated diversity factor	Nominale gelijktijdigheidsfactor
 Rated power	Nominaal vermogen
@@ -830,12 +865,12 @@ Search	Zoeken
 Search parts	Artikelen zoeken
 Searching…	Zoeken…
 Section	Sectie
+Section of the option	Sectie van de optie
 Segment	Segment
 Segment {} already exists	Segment {} bestaat al
 Select	Selecteren
 Select a part in the tree or create a new one.	Selecteer een artikel in de structuur of maak een nieuw artikel.
 Selection list	Keuzelijst
-Sensor	Sensor
 Sensors, switches, pushbuttons	Sensoren, schakelaars, drukknoppen
 Separator text	Scheidingstekst
 Server	Server
@@ -843,8 +878,10 @@ Service space	Serviceruimte
 Settings	Instellingen
 Shape	Vorm
 Sheets	Bladen
+Shield	Afscherming
 Short-circuit current	Kortsluitstroom
 Short-circuit voltage	Kortsluitspanning
+Shortest path between the hits of a tool	Kortste weg tussen de slagen van een gereedschap
 Show history	Geschiedenis weergeven
 Show the logos of the catalogs	De logo's van de catalogi weergeven
 Show the page that was open last in the reopened project	De laatst geopende pagina in het heropende project tonen
@@ -867,6 +904,7 @@ Signed in with Cloudflare Access	Aangemeld met Cloudflare Access
 Signed out	Afgemeld
 Signing in…	Aanmelden…
 Simulation	Simulatie
+Single-line	Eenlijnig
 Single-line / multi-line	Eenlijnig / meerlijnig
 Single-line diagram	Eenlijnschema
 Site	Terrein
@@ -877,6 +915,7 @@ Smallest illuminance	Kleinste verlichtingssterkte
 Solenoid not linked	Magneetspoel niet gekoppeld
 Sort by	Sorteren op
 Source	Bron
+Source of the macro, e.g. a drawing number	Bron van de macro, bijv. een tekeningnummer
 Spare	Reserve
 Stairs	Trappen
 Stand-offs	Afstandsbouten
@@ -899,6 +938,7 @@ Subproject name	Naam van het deelproject
 Subsystem	Subsysteem
 Successor	Opvolger
 Summary	Samenvatting
+Supplementary field	Aanvullend veld
 Supplier	Leverancier
 Supply	Voorziening
 Supply system	Voedingsnet
@@ -936,12 +976,15 @@ The PLC plugin is switched off	De PLC-plugin is uitgeschakeld
 The change could not be made an undo step and was not made	De wijziging kon geen stap voor ongedaan maken worden en is niet uitgevoerd
 The changes are listed as files only: {}	De wijzigingen worden alleen als bestanden vermeld: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	De opdrachten in hun volgorde: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	De kopieën krijgen het volgende nummer na het hoogste van hun structuur of sectie
 The doors shown closed (otherwise they are left out and the inside shows)	De deuren gesloten getoond (anders worden ze weggelaten en is de binnenkant te zien)
+The drawing has more than {} objects	De tekening heeft meer dan {} objecten
 The first {} of {} rows	De eerste {} van {} rijen
 The freestanding PV array {} stands outside the plot boundary	Het vrijstaande PV-veld {} staat buiten de perceelgrens
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	De verblinding wordt beoordeeld op aangenomen zitplaatsen: op een raster, zittend, kijkend langs beide assen van de ruimte
 The glare rating UGR {} is above its limit of {}	De verblindingswaarde UGR {} ligt boven zijn limiet van {}
 The identifier must not be empty	De aanduiding mag niet leeg zijn
+The line crosses no wire	De lijn kruist geen draad
 The long side of the modules along the rows	De lange zijde van de modules langs de rijen
 The macro needs a name	De macro heeft een naam nodig
 The month is 1 to 12 and the day one of that month	De maand is 1 tot 12 en de dag een dag van die maand
@@ -972,9 +1015,12 @@ The template has no parameter {}	De sjabloon heeft geen parameter {}
 There is a connection symbol at this point already	Op dit punt is al een verbindingssymbool
 There is no room for the items side by side	Er is geen ruimte voor de elementen naast elkaar
 Thermal	Thermisch
+Thickest sheet or bar, mm	Dikste plaat of rail, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Deze pagina plaatst geen cookies, gebruikt geen tracking en laadt niets van andere servers.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Schroefdraden of buitendiameters van de poorten van een fluïdumartikel, bijv. G1/4 of 8 mm: één voor alle aansluitpunten, of één voor elk in hun volgorde, gescheiden door puntkomma's
 Time	Tijd
+Time per drilling, punching or bending operation, s	Tijd per boor-, pons- of buigbewerking, s
+Time per tool change, s	Tijd per gereedschapswissel, s
 Title block	Titelblok
 Title blocks	Titelblokken
 To	Naar
@@ -1003,6 +1049,7 @@ Unknown face: {}	Onbekend vlak: {}
 Unknown field: {}	Onbekend veld: {}
 Unknown format: {}	Onbekende indeling: {}
 Unknown function definition: {}	Onbekende functiedefinitie: {}
+Unknown handle: {}	Onbekend grijppunt: {}
 Unknown kind of library item: {}	Onbekende soort bibliotheekitem: {}
 Unknown kind of library item: {} (kinds: {})	Onbekende soort bibliotheekitem: {} (soorten: {})
 Unknown language: {}	Onbekende taal: {}
@@ -1027,6 +1074,7 @@ Unknown symbol: {}	Onbekend symbool: {}
 Unknown view: {}	Onbekende weergave: {}
 Unplaced	Niet geplaatst
 Update	Bijwerken
+Update schemes of macros	Updateschema's van macro's
 Upload	Uploaden
 Uploading {}…	{} uploaden…
 Use	Gebruik
@@ -1039,6 +1087,7 @@ Value	Waarde
 Variant	Variant
 Variant of the macro (default: its first)	Variant van de macro (standaard: de eerste)
 Version	Versie
+Version of the macro, e.g. 1.2	Versie van de macro, bijv. 1.2
 View	Beeld
 Viewer	Kijker
 Visual inspection	Visuele inspectie
@@ -1056,10 +1105,12 @@ White	Wit
 Why the message is accepted	Waarom de melding is geaccepteerd
 Width	Breedte
 Width and height must be greater than 0	Breedte en hoogte moeten groter zijn dan 0
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Breedte van de bevestigingsbruggen die het stuk van een gefreesde uitsparing in de plaat houden, mm; 0: geen
 Window	Raam
 Wire	Draad
 Wire colour code {} is used {} times (wires, potentials, wire default)	Draadkleurcode {} wordt {} keer gebruikt (draden, potentialen, standaard)
 Wire colours	Draadkleuren
+Wire list	Draadlijst
 Wire number	Draadnummer
 Wire numbering	Draadnummering
 Wired	Bedraad
@@ -1110,6 +1161,7 @@ yes	ja
 {} changes of the operation journal were not in the files yet: they were replayed	{} wijzigingen van het bewerkingsjournaal stonden nog niet in de bestanden: ze zijn opnieuw toegepast
 {} circuits	{} stroomkringen
 {} does not stand on the floor: choose a part marked for floor mounting	{} staat niet op de vloer: kies een artikel dat voor vloermontage is gemarkeerd
+{} errors, {} warnings	{} fouten, {} waarschuwingen
 {} exists already	{} bestaat al
 {} exists already: pass overwrite to replace it	{} bestaat al: geef overwrite op om het te vervangen
 {} is missing at this revision	{} ontbreekt in deze revisie
@@ -1125,6 +1177,7 @@ yes	ja
 {} parts	{} artikelen
 {} projects	{} projecten
 {} users	{} gebruikers
+{} wires have no length yet: they are not in the list of new wires	{} draden hebben nog geen lengte: ze staan niet in de lijst met nieuwe draden
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, samen met de draad naar {}
 {}: {}	{}: {}

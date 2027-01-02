@@ -57,6 +57,9 @@ fn the_strip_clicks_run_the_commands_of_the_terminal_strips() {
     assert!(session.prj.strips["-X1"].same_number);
     one_step(&mut session, "set_strip", |s| step(s, Step::ExternalBelow { strip: "-X1".into(), on: true })).unwrap();
     assert!(session.prj.strips["-X1"].external_below);
+    let reports = std::collections::BTreeSet::from([StripReport::TerminalDiagram, StripReport::TerminalLineup]);
+    one_step(&mut session, "set_strip", |s| step(s, Step::LeftOut { strip: "-X1".into(), reports: reports.clone() })).unwrap();
+    assert_eq!(session.prj.strips["-X1"].left_out, reports);
     for key in ["1", "2"] {
         strips::set_jumper(&mut session.prj.test_edit(), "-X1", key, 3);
     }
@@ -261,7 +264,7 @@ fn a_box_on_a_protected_page_goes_to_the_library_and_the_page_stays() {
 fn outdated_macro_boxes_are_updated_in_one_step() {
     let (mut session, lib, _) = boxed();
     let mut lib = lib;
-    let message = one_step(&mut session, "update_macro_boxes", |s| engineering_step(s, &plugins(), &PartsDb::default(), &mut lib, Step::UpdateBoxes { name: None, held: Default::default(), outside: None })).unwrap();
+    let message = one_step(&mut session, "update_macro_boxes", |s| engineering_step(s, &plugins(), &PartsDb::default(), &mut lib, Step::UpdateBoxes { name: None, scheme: None, held: Default::default(), outside: None })).unwrap();
     assert!(message.as_deref().unwrap().starts_with("1 macro boxes updated\nPages: "), "{message:?}");
 }
 
@@ -271,7 +274,7 @@ fn macro_boxes_on_pages_held_by_others_are_left_with_a_message() {
     let (mut session, mut lib, at) = boxed();
     let before = project(&session);
     let held = std::collections::BTreeSet::from([at.page_id]);
-    let message = engineering_step(&mut session, &plugins(), &PartsDb::default(), &mut lib, Step::UpdateBoxes { name: Some("Box".into()), held, outside: None }).unwrap();
+    let message = engineering_step(&mut session, &plugins(), &PartsDb::default(), &mut lib, Step::UpdateBoxes { name: Some("Box".into()), scheme: None, held, outside: None }).unwrap();
     assert_eq!(message.as_deref(), Some("0 macro boxes updated\n1 on pages locked by other users were left as they are"));
     assert_eq!(project(&session), before);
 }

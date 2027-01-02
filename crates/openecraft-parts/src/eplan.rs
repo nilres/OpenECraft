@@ -43,6 +43,15 @@ fn is_language(code: &str) -> bool {
 /// `{{…}}` around it. A `//` before a code is skipped. A `;` ends an entry only before the
 /// next language code: texts may contain it. Empty when the value has no language code.
 pub fn language_entries(value: &str) -> Vec<(String, String)> {
+    let entries = written_entries(value);
+    entries.iter()
+        .map(|(l, t)| (l.to_string(), t.trim()))
+        .map(|(l, t)| (l, t.strip_prefix("{{").and_then(|t| t.strip_suffix("}}")).unwrap_or(t).to_string()))
+        .collect()
+}
+
+/// The same with the texts as they are written, with their spaces, line breaks and `{{…}}`.
+pub fn written_entries(value: &str) -> Vec<(&str, String)> {
     if !value.contains('@') {
         return Vec::new();
     }
@@ -62,10 +71,7 @@ pub fn language_entries(value: &str) -> Vec<(String, String)> {
             }
         }
     }
-    raw.iter()
-        .map(|(l, t)| (l.to_string(), t.trim()))
-        .map(|(l, t)| (l, t.strip_prefix("{{").and_then(|t| t.strip_suffix("}}")).unwrap_or(t).to_string()))
-        .collect()
+    raw
 }
 
 /// The text of a multi-language value in the preferred language. Language neutral

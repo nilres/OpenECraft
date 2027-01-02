@@ -10,7 +10,8 @@ use openecraft_core::geom::{p, P};
 use openecraft_core::engine::TypedOp;
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Level};
-use openecraft_core::structure::{self, notation, Aspect, BoxCorner, BoxLine, Dt, PageNumbers, StructureBox, WorkArea};
+use openecraft_core::structure::{self, notation, Aspect, BoxCorner, BoxLine, Dt, PageNumbers, SortBy, StructureBox, WorkArea};
+use openecraft_core::structure_edit::{self, Edit};
 use openecraft_core::{letter_codes, structure_boxes};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -80,6 +81,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             ASPECT,
             param("id", Kind::Str, tr_const!("Identifier, e.g. A1 or CAB1")),
             optional("description", Kind::Str, tr_const!("Description")),
+            optional("supplement", Kind::Str, tr_const!("Supplementary field: a second text beside the description; not for a code of a page aspect")),
             optional("before", Kind::Str, tr_const!("Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end")),
             optional("scheme", Kind::Str, tr_const!("Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)")),
         ],
@@ -98,9 +100,40 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             ASPECT,
             param("id", Kind::Str, tr_const!("Identifier")),
             param("new_id", Kind::Str, tr_const!("New identifier")),
-            optional("merge", Kind::Bool, tr_const!("Allow renaming onto an identifier in use: both become one")),
+            MERGE,
+            optional("levels_below", Kind::Bool, tr_const!("Rename the levels below it too (A1.1 with A1), the default; false: they stay")),
         ],
         run: rename_structure,
+    },
+    CtxSpec {
+        name: "replace_in_structure",
+        help: tr_const!("Replaces a text in the structure identifiers and their descriptions, in the whole project"),
+        params: &[
+            ASPECT_OR_ALL,
+            param("find", Kind::Str, tr_const!("Text to find; of an identifier only the text of its own level is searched")),
+            param("replace", Kind::Str, tr_const!("New text; empty: the text found is removed")),
+            optional("match_case", Kind::Bool, tr_const!("Match case")),
+            optional("in", Kind::Str, tr_const!("identifiers, descriptions or both (default)")),
+            MERGE,
+            DRY_RUN,
+        ],
+        run: replace_in_structure,
+    },
+    CtxSpec {
+        name: "upper_case_structure",
+        help: tr_const!("Turns the structure identifiers into upper case, in the whole project"),
+        params: &[ASPECT_OR_ALL, MERGE, DRY_RUN],
+        run: |c, a| edit_structure(c, a, &Edit::UpperCase(aspect_or_all(a)?)),
+    },
+    CtxSpec {
+        name: "paste_structure",
+        help: tr_const!("Defines structure identifiers from rows copied from a spreadsheet: identifier, tab, description"),
+        params: &[
+            param("aspect", Kind::Str, tr_const!("assignment (==), function (=), installation (++), location (+), other (#) or product (-)")),
+            param("rows", Kind::Str, tr_const!("The rows, one identifier per line; without a second column a known description stays")),
+            DRY_RUN,
+        ],
+        run: |c, a| edit_structure(c, a, &Edit::Paste(aspect(a)?, a.req("rows").to_string())),
     },
     CtxSpec {
         name: "move_structure",
@@ -113,6 +146,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: move_structure,
     },
     CtxSpec {
+        name: "sort_structure",
+        help: tr_const!("Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered"),
+        params: &[ASPECT, optional("by", Kind::Str, tr_const!("identifier (default) or description (those without one last)"))],
+        run: sort_structure,
+    },
+    CtxSpec {
         name: "tidy_structure",
         help: tr_const!("Defines all identifiers in use and / or removes the definitions nobody uses"),
         params: &[
@@ -123,8 +162,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "set_structure_aspects",
-        help: tr_const!("Sets the aspects the pages use"),
-        params: &[param("aspects", Kind::Str, tr_const!("Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)"))],
+        help: tr_const!("Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name"),
+        params: &[param("aspects", Kind::Str, tr_const!("Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)")),
+            optional("describing", Kind::Str, tr_const!("Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)")),
+        ],
         run: set_aspects,
     },
     CtxSpec {
@@ -226,6 +267,9 @@ const BOX_PRODUCT: Param = optional("product", Kind::Str, tr_const!("Product (-)
 const BOX_LABEL: Param = optional("label", Kind::Str, tr_const!("Corner of the identifiers: top_left, top_right, bottom_left or bottom_right"));
 const BOX_LINE: Param = optional("line", Kind::Str, tr_const!("Outline: dash_dot, dashed or solid"));
 
+const MERGE: Param = optional("merge", Kind::Bool, tr_const!("Allow renaming onto an identifier in use: both become one"));
+const DRY_RUN: Param = optional("dry_run", Kind::Bool, tr_const!("Only list what would change"));
+const ASPECT_OR_ALL: Param = optional("aspect", Kind::Str, tr_const!("Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them"));
 const ASPECT: super::Param = param("aspect", Kind::Str, tr_const!("assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)"));
 
 fn aspect(a: &Args) -> Result<Aspect, String> {
@@ -251,20 +295,37 @@ fn work_area_json(w: &WorkArea) -> Value {
     json!({ "name": w.name, "filter": w.filter.structure() })
 }
 
+/// The description and the supplementary field in the target languages of the project, as far as they are translated.
+fn translations(prj: &Project, u: &structure::Usage) -> Value {
+    let langs = &prj.languages;
+    let in_language = |lang: &String| {
+        let texts = [("description", &u.description), ("supplement", &u.supplement)].into_iter().map(|(field, t)| (field, t, langs.translate(t, lang)));
+        let made: serde_json::Map<String, Value> = texts.filter(|(_, t, made)| made != *t).map(|(field, _, made)| (field.to_string(), made.into())).collect();
+        (!made.is_empty()).then(|| (lang.clone(), Value::Object(made)))
+    };
+    Value::Object(langs.targets.iter().filter_map(in_language).collect())
+}
+
 fn list_structure(prj: &Project, _: &Args) -> Result<Value, String> {
     let rows: Vec<Value> = structure::overview(prj)
         .into_iter()
         .map(|u| {
-            json!({
+            let mut row = json!({
                 "aspect": u.aspect.key(),
                 "id": u.id,
                 "identifier": u.aspect.format(&u.id),
                 "level": structure::levels(u.aspect, &u.id).len(),
                 "description": u.description,
+                "supplement": u.supplement,
+                "original": if u.original.is_empty() { String::new() } else { u.aspect.format(&u.original) },
                 "defined": u.defined,
                 "pages": u.pages,
                 "devices": u.devices,
-            })
+            });
+            if !prj.languages.targets.is_empty() {
+                row["translations"] = translations(prj, &u);
+            }
+            row
         })
         .collect();
     let codes: Vec<Value> = structure::code_overview(prj)
@@ -274,6 +335,7 @@ fn list_structure(prj: &Project, _: &Args) -> Result<Value, String> {
     let schemes: serde_json::Map<String, Value> = prj.structures.page_aspects.iter().filter(|p| !p.scheme.is_empty()).map(|p| (p.key.clone(), p.scheme.clone().into())).collect();
     let mut v = json!({
         "aspects": prj.structures.aspect_keys(),
+        "describing": prj.structures.describing,
         "identifiers": rows,
         "work_areas": prj.structures.work_areas.iter().map(work_area_json).collect::<Vec<_>>(),
         "page_tree": page_tree_json(prj),
@@ -337,6 +399,9 @@ fn define_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             if id.is_empty() {
                 return Err(tr("The identifier must not be empty").into());
             }
+            if a.str("supplement").is_some() {
+                return Err(tr("Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect").into());
+            }
             let before = a.str("before").map(|b| structure::existing_code(kind, b)).transpose()?;
             if let Some(b) = before.as_deref().filter(|b| prj.structures.code(kind.key, b).is_none()) {
                 return Err(tr_fmt!("{} is not defined", kind.format(b)));
@@ -359,6 +424,9 @@ fn define_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let description = a.str("description").map(String::from).or_else(|| prj.structures.entry(aspect, &id).map(|e| e.description.clone())).unwrap_or_default();
         prj.structures.define(aspect, &id, &description);
+        if let Some(text) = a.str("supplement") {
+            prj.structures.set_supplement(aspect, &id, text);
+        }
         Ok(json!({ "identifier": aspect.format(&id), "description": description }))
     })
 }
@@ -403,6 +471,26 @@ fn move_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn sort_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let key = a.str("by").unwrap_or(SortBy::KEYS[0]);
+    let by = SortBy::parse(key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", key)))?;
+    let level = level(a)?;
+    ctx.edit(|prj| {
+        let sorted: Vec<String> = match level {
+            Level::Page(kind) => {
+                prj.structures.sort_codes(kind.key, by);
+                prj.structures.page_aspect(kind.key).map_or(&[][..], |p| &p.entries).iter().map(|c| kind.format(&c.id)).collect()
+            }
+            Level::Aspect(aspect) => {
+                prj.sync_structure_ids();
+                prj.structures.sort_aspect(aspect, by);
+                prj.structures.segments.iter().filter(|s| s.aspect == aspect).map(|s| aspect.format(&s.identifier)).collect()
+            }
+        };
+        Ok(json!({ "sorted": sorted }))
+    })
+}
+
 fn rename_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     match level(a)? {
         Level::Page(kind) => ctx.edit(|prj| {
@@ -428,7 +516,11 @@ fn rename_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             if new != old && exists(&new) && !a.flag("merge") {
                 return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("{} exists already: pass merge to make both one identifier", aspect.format(&new))));
             }
-            let n = rename_levels(ctx, aspect, &old, &new)?;
+            let n = if a.value("levels_below").and_then(Value::as_bool).unwrap_or(true) {
+                rename_levels(ctx, aspect, &old, &new)?
+            } else {
+                ctx.edit(|prj| structure_edit::rename_alone(prj, aspect, &old, &new))?
+            };
             Ok(json!({ "renamed": n, "identifier": aspect.format(&new) }))
         }
     }
@@ -455,13 +547,59 @@ fn rename_levels(ctx: &mut Ctx, aspect: Aspect, old: &str, new: &str) -> Result<
     if let Some(id) = row {
         if ctx.apply(TypedOp::RenameSegment { id, before: old.clone(), after: new.clone() }).is_ok() {
             ctx.edit(|prj| {
-                openecraft_core::ops::rename_level_devices(prj, aspect, &old, &new, &plan);
+                openecraft_core::ops::rename_level_devices(prj, &|a, id| if a == aspect { structure::renamed(a, id, &old, &new) } else { None }, &plan);
                 Ok(())
             })?;
             return Ok(plan.count());
         }
     }
     ctx.edit(|prj| openecraft_core::ops::rename_level(prj, aspect, &old, &new))
+}
+
+/// The aspect to edit, none: all of them.
+fn aspect_or_all(a: &Args) -> Result<Option<Aspect>, String> {
+    a.str("aspect").filter(|s| !s.trim().is_empty()).map(|_| aspect(a)).transpose()
+}
+
+fn replace_in_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let (identifiers, descriptions) = match a.str("in").unwrap_or("both") {
+        "both" => (true, true),
+        "identifiers" => (true, false),
+        "descriptions" => (false, true),
+        other => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", other))),
+    };
+    let edit = Edit::Replace { aspect: aspect_or_all(a)?, find: a.req("find").to_string(), with: a.req("replace").to_string(), match_case: a.flag("match_case"), identifiers, descriptions };
+    edit_structure(ctx, a, &edit)
+}
+
+/// Makes `edit` and lists its changes; with `dry_run` only the list.
+fn edit_structure(ctx: &mut Ctx, a: &Args, edit: &Edit) -> Result<Value, String> {
+    let changes = structure_edit::plan(ctx.project(), edit)?;
+    let rows: Vec<Value> = changes.iter().map(change_json).collect();
+    if a.flag("dry_run") {
+        return Ok(json!({ "changes": rows }));
+    }
+    let n = if changes.is_empty() { 0 } else { ctx.edit(|prj| structure_edit::apply(prj, &changes, a.flag("merge")))? };
+    Ok(json!({ "changes": rows, "renamed": n }))
+}
+
+fn change_json(c: &structure_edit::Change) -> Value {
+    let mut row = json!({ "aspect": c.aspect.key(), "identifier": c.aspect.format(&c.from) });
+    if c.to != c.from {
+        row["new_identifier"] = json!(c.aspect.format(&c.to));
+    }
+    if c.new_description != c.description {
+        row["description"] = json!(c.new_description);
+    }
+    for (key, on) in [("new", c.new), ("joins", c.joins)] {
+        if on {
+            row[key] = json!(true);
+        }
+    }
+    if let Some(e) = &c.error {
+        row["error"] = json!(e);
+    }
+    row
 }
 
 fn tidy_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -483,12 +621,24 @@ fn set_aspects(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 _ => {}
             }
         }
+        let alike = prj.pages_named_alike();
         prj.structures.aspects = aspects;
         prj.structures.page_aspects.retain(|p| kinds.iter().any(|k| k.key == p.key) || structure::page_aspect(&p.key).is_none_or(|k| k.key != p.key));
         for kind in kinds {
             prj.structures.page_aspect_mut(kind.key);
         }
-        Ok(json!({ "aspects": prj.structures.aspect_keys() }))
+        if let Some(keys) = a.str("describing") {
+            let keys = crate::builtin::common::words(keys);
+            let used = prj.structures.aspect_keys();
+            if let Some(unknown) = keys.iter().find(|k| !used.contains(k)) {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The pages do not use the aspect {}", unknown)));
+            }
+            prj.structures.describing = used.iter().filter(|u| keys.contains(u)).map(|u| u.to_string()).collect();
+        }
+        let used = prj.structures.aspect_keys();
+        prj.structures.describing.retain(|k| used.iter().any(|u| u == k));
+        prj.refuse_named_alike(&alike)?;
+        Ok(json!({ "aspects": prj.structures.aspect_keys(), "describing": prj.structures.describing }))
     })
 }
 

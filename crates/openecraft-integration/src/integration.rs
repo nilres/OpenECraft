@@ -9,7 +9,7 @@
 use crate::model::{natural_cmp, Project};
 use crate::analysis::Analysis;
 use crate::issue::{Issue, Severity};
-use crate::wiring::{self, Mark};
+use crate::wiring::{self, Mark, Status};
 use openecraft_core::interchange::{Action, FieldChange, Kind, Matched, Proposal, Row};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde::{Deserialize, Serialize};
@@ -454,10 +454,10 @@ pub fn current(prj: &Project, an: &Analysis, target: Target, key: &str, field: F
         Target::Wire => {
             let w = find_wire(an, key)?;
             match field {
-                Field::Status => match wiring::mark_of(prj, w).map(|m| m.mark) {
-                    None => "open",
-                    Some(Mark::Done) => "wired",
-                    Some(Mark::Problem) => "problem",
+                Field::Status => match wiring::status(prj, w) {
+                    Status::Open | Status::OneEnd(_) | Status::OneEndChanged(_) | Status::Locked => "open",
+                    Status::Done | Status::Changed => "wired",
+                    Status::Problem => "problem",
                 }
                 .to_string(),
                 Field::Note => wiring::mark_of(prj, w).map(|m| m.note.clone()).unwrap_or_default(),
@@ -490,7 +490,7 @@ fn keys(prj: &Project, an: &Analysis, target: Target) -> Vec<String> {
         Target::Device => prj.devices.keys().cloned().collect(),
         Target::Placement => prj.layout.enclosures.iter().flat_map(|e| &e.items).filter(|i| i.kind == crate::panel::ItemKind::Device && !i.tag.is_empty()).map(|i| i.tag.clone()).collect(),
         Target::Wire => an.wiring.iter().map(wire_key).collect(),
-        Target::Document | Target::Project => std::iter::once(String::new()).chain(prj.pages.iter().map(crate::structure::page_full_name)).collect(),
+        Target::Document | Target::Project => std::iter::once(String::new()).chain(prj.pages.iter().map(|p| prj.page_full_name(p))).collect(),
     }
 }
 
@@ -507,7 +507,7 @@ impl PageIndex {
         let mut ix = PageIndex { names: HashMap::new(), full: HashMap::new() };
         for (i, p) in prj.pages.iter().enumerate() {
             ix.names.entry(p.name.clone()).or_default().push(i);
-            ix.full.entry(crate::structure::page_full_name(p)).or_default().push(i);
+            ix.full.entry(prj.page_full_name(p)).or_default().push(i);
         }
         ix
     }
@@ -549,7 +549,7 @@ pub fn export(prj: &mut Project, an: &Analysis, c: &Connector, date: &str) -> St
     let mut base = BTreeMap::new();
     let count = if c.target == Target::Document {
         let links = prj.integration.links_of_pages(&prj.pages);
-        let pages = prj.pages.iter().zip(links).map(|(p, l)| (crate::structure::page_full_name(p), Some(p.id), l));
+        let pages = prj.pages.iter().zip(links).map(|(p, l)| (prj.page_full_name(p), Some(p.id), l));
         let docs: Vec<_> = std::iter::once((String::new(), None, Some(&prj.integration.project))).chain(pages).collect();
         for (k, id, link) in &docs {
             let target = document_target(k);
@@ -682,7 +682,7 @@ pub fn import(prj: &Project, an: &Analysis, c: &Connector, text: &str, mapping: 
         let page_by_guid = by_guid.filter(|_| documents).and_then(|id| prj.pages.iter().position(|p| p.id == id));
         let tag_by_guid = by_guid.filter(|_| matches!(c.target, Target::Device | Target::Placement)).and_then(|id| prj.names.tag_of(id)).map(str::to_string);
         let by_key = record_key(prj, an, c.target, r);
-        let Some(key) = by_key.or_else(|| tag_by_guid.clone()).or_else(|| page_by_guid.map(|i| crate::structure::page_full_name(&prj.pages[i]))) else { continue };
+        let Some(key) = by_key.or_else(|| tag_by_guid.clone()).or_else(|| page_by_guid.map(|i| prj.page_full_name(&prj.pages[i]))) else { continue };
         let target = if documents { document_target(&key) } else { c.target };
         // The object the changes are made to: by GUID, else by the key of the file; the baseline
         // keeps the values under the key of the export, which the file names.
@@ -712,7 +712,7 @@ pub fn import(prj: &Project, an: &Analysis, c: &Connector, text: &str, mapping: 
         };
         // Changes name the object as it is called now.
         let changed = match page {
-            Some(i) => crate::structure::page_full_name(&prj.pages[i]),
+            Some(i) => prj.page_full_name(&prj.pages[i]),
             None => object.clone(),
         };
         let mut matched = false;
@@ -822,9 +822,9 @@ fn set(prj: &mut Project, an: &Analysis, ch: &Change, priced: (Option<&str>, boo
             true
         }
         Target::Wire => {
-            let Some(w) = find_wire(an, &ch.key) else { return false };
+            // The state and the reason of a locked wire stay until it is unlocked.
+            let Some(w) = find_wire(an, &ch.key).filter(|w| wiring::status(prj, w) != Status::Locked) else { return false };
             let note = wiring::mark_of(prj, w).map(|m| m.note.clone()).unwrap_or_default();
-            let mark = wiring::mark_of(prj, w).map(|m| m.mark);
             match ch.field {
                 Field::Status => {
                     let mark = match ch.new.as_str() {
@@ -834,10 +834,8 @@ fn set(prj: &mut Project, an: &Analysis, ch: &Change, priced: (Option<&str>, boo
                     };
                     wiring::set_mark(prj, w, mark, &note);
                 }
-                Field::Note => match mark {
-                    Some(m) => wiring::set_mark(prj, w, Some(m), &ch.new),
-                    None => return false,
-                },
+                // How far the wire is and what it was wired with stay.
+                Field::Note => return wiring::set_note(prj, w, &ch.new),
                 _ => return false,
             }
             true
@@ -986,7 +984,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
     }
     // Links of older files by page name that belong to no page.
     for (name, _, why) in prj.integration.unplaced_links(&prj.pages) {
-        let full: Vec<String> = prj.pages.iter().filter(|p| p.name == name).map(crate::structure::page_full_name).collect();
+        let full: Vec<String> = prj.pages.iter().filter(|p| p.name == name).map(|p| prj.page_full_name(p)).collect();
         out.push(match why {
             Unplaced::NoPage => crate::issue!(Severity::Warning, None, "The PDM document link of page {} names no page", name),
             Unplaced::Replaced => crate::issue!(Severity::Warning, None, "Page {} has two PDM document links, the older one by its name is kept apart", full.join(", ")),

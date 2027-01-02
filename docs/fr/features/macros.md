@@ -50,6 +50,38 @@ page)** place une macro de fenêtre à la souris, **➕ Insérer comme nouvelle 
 une macro de page après la page ouverte, et **Supprimer la macro** retire la macro de la
 bibliothèque.
 
+**Objets d'une boîte de macro** : quand quelque chose est sélectionné sur la page ouverte, *Ajouter la sélection* dans la liste
+**Boîtes de macro (n)** le prend dans une boîte, et *Retirer la sélection* l'en libère ; rien ne bouge sur la page. L'objet quitte
+toute autre boîte où il se trouve, sauf une qui entoure celle-ci, et une boîte n'est jamais laissée vide. Un objet retiré d'une macro
+avec des paramètres ne suit plus ses valeurs et n'est pas signalé comme manquant. Ce qu'une boîte contient est ce que *Afficher* sélectionne, ce que son
+enregistrement dans la bibliothèque prend et ce qu'une mise à jour remplace. Le champ au-dessus de la liste la filtre par macro, page
+ou état. Commandes : `set_macro_box_items` (`macro_box`, `add`, `release`) et `remove_macro_boxes` (`macro_box`, `name` ou `all`),
+qui supprime des boîtes et laisse leurs éléments, pour un projet à remettre sans elles.
+
+**Arborescence des boîtes de macro** : la liste **Boîtes de macro (n)** montre les boîtes *Par macro* ou *Par page*, chaque niveau avec
+le nombre de ses boîtes. Les boutons sous le filtre ne montrent que celles d'un état : à jour, modifiée dans la bibliothèque ou absente
+de la bibliothèque. Un texte dans le filtre ouvre les niveaux qui le contiennent.
+
+**Schémas de mise à jour** : un schéma retient quelles boîtes de macro une mise à jour prend : les noms de macros et de pages, un par ligne,
+avec `*` pour des caractères quelconques et `?` pour un seul (majuscules et minuscules sont équivalentes), et *Seulement les macros d'une
+autre version*, qui prend les boîtes dont la macro indique une autre version que la leur. Le schéma choisi dans la liste **Boîtes de macro
+(n)** décide de ce que la mise à jour des macros modifiées prend, et *Toutes les boîtes de macro* met à jour chaque boîte modifiée ; le
+bouton à côté d'une boîte met à jour toutes les boîtes de sa macro, quel que soit le schéma choisi. Ce qu'un schéma laisse de côté reste
+tel quel et garde son état, et les noms que rien n'a dans le projet sont indiqués dessous. Le projet garde une seule macro à paramètres
+par nom : un schéma qui ne prend que certaines de ses boîtes n'en met aucune à jour et le dit. *Nouveau schéma…* et *Modifier le schéma…*
+ouvrent le volet *Schémas*. Les schémas appartiennent au projet et peuvent venir d'une norme. Commandes : `list_macro_update_schemes`,
+`set_macro_update_scheme` (`name`, `macros`, `pages`, `new_version`, `remove`) et `scheme` de `update_macro` et `update_macro_boxes`.
+
+**Données d'une macro** : la carte d'une macro a sa **Version**, son **Projet source** et sa **Source** (un numéro de plan, une fiche technique).
+Une boîte de macro les contient avec la description de sa macro, de sorte qu'elles sont connues aussi sans la bibliothèque ; la liste
+**Boîtes de macro (n)** montre la version. Une boîte dont la macro a une autre version est *modifiée dans la bibliothèque* : la mise à
+jour écrit les nouvelles données et laisse les éléments quand le contenu est le même. Une boîte sans version, comme toutes celles
+placées avant que la macro en ait une, n'est pas signalée pour la seule version et la reçoit quand elle est mise à jour ou enregistrée dans la
+bibliothèque. *Données* dans la liste modifie celles d'une boîte : dans un projet de macros, la macro générée à partir d'elle les reçoit,
+et l'enregistrement de la boîte donne ce qui a été saisi à sa macro. Une mise à jour remplace ce qui a été saisi par ce qu'indique la macro, et le signale. Deux
+boîtes d'une macro avec des versions différentes sont refusées à la génération. Commandes : `set_macro_box_data` (`macro_box`, `version`,
+`source_project`, `reference`, `description`) et les mêmes paramètres de `define_macro_box`, `make_macro`, `define_macro` et `save_macro`.
+
 **Macros 3D** de l'implantation : un ensemble inséré à partir d'une macro 3D la retient.
 Enregistrer de nouveau une macro 3D sous son nom (*Enregistrer comme macro 3D…*) ou une *Synchroniser la bibliothèque* qui la modifie
 (*Mettre à jour les macros 3D placées*) donne à chacun de ses ensembles les nouveaux
@@ -192,6 +224,13 @@ que ses fils empêchent de changer, reste telle quelle et est nommée. Une entr�
 à un symbole se modifie dans la macro, pas dans le symbole. La vérification *Valeurs des macros
 placées* (`macro_values`) liste les macros dont les valeurs ne conviennent plus et celles dont des
 symboles ont été supprimés.
+
+Cela vaut aussi pour les macros qui n'ont que des espaces réservés. Le projet ne garde pas une telle macro ; ses valeurs se
+modifient donc par la macro de la bibliothèque de macros (`macro` de la commande), tant que c'est celle dont la boîte est issue ;
+une macro *modifiée dans la bibliothèque* est d'abord mise à jour. On peut aussi choisir un **jeu de valeurs** (`preset`) : il
+remplace les paramètres donnés, et un espace réservé qu'il laisse vide ou ne nomme pas reste. Seuls sont proposés les jeux de valeurs qui
+conviennent à la variante et aux combinaisons, ici et sous *Insérer avec* ; le pointeur sur *ne conviennent pas* nomme les
+autres avec la raison.
 
 *Propriétés* montre ces valeurs comme champs quand un élément d'une macro placée est sélectionné,
 ou rien sur une page issue d'une macro. Seules les valeurs qui ont une combinaison sont proposées.
@@ -355,12 +394,14 @@ sont dessinés. Le tri modifie la vue, pas les données du projet.
 (repère, texte de fonction, description, article), liaisons (numéro de fil, couleur,
 section, câble, conducteur), bornes (bornier, numéro, texte de fonction) et le rapport de
 vérification (les résultats, une ligne par circuit ; ses données et l'examen visuel, une
-ligne par valeur) sous forme de lignes ; filtrer, modifier les cellules sur place,
+ligne par valeur) sous forme de lignes ; filtrer, modifier les cellules sur place
+(avec les éditeurs que des plugins ont pour la propriété d'une colonne, voir [Éditeurs de propriétés](../plugins.md#éditeurs-de-propriétés)),
 remplir une colonne ou rechercher et remplacer dans les lignes filtrées ; export / import
 CSV pour les modifications dans un tableur (lignes par clé, seules les cellules modifiées
 sont appliquées ;
 les lignes ajoutées sans clé ne sont pas reprises et sont nommées) ; les lignes sur des pages validées restent inchangées. Renommer un
 appareil entraîne ses données de bornier, de connecteur et de carte API.
+Les articles du projet sont un tableau à part : textes, numéros, prix, valeurs électriques, dimensions et poids.
 L'aller-retour fonctionne aussi avec des fichiers **Excel** (`.xlsx` : exporter,
 modifier, importer), et sans l'éditeur : `table_get --table devices --path devices.xlsx`
 écrit un tableau, `table_import` applique le fichier modifié (CSV ou Excel, reconnu à son

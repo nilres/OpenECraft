@@ -11,11 +11,13 @@
 3D routing	3D 布线
 3D view	3D 视图
 A connection class needs a name	连接类别需要名称
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	副本在原位置替换同名的页；该页上绘制的设备保留其标识
 A cutout needs a width and a height	开孔需要宽度和高度
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	灯具仅根据其光通量计算：请为其部件指定配光
 A motion named {} already exists	名为 {} 的运动已存在
 A routing path needs {} points at least	布线路径至少需要 {} 个点
 A scenario named {} already exists	名为 {} 的场景已存在
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	为每个留下连接点的程序生成第二个程序：取出工件后，只切除这些连接点
 A section cannot be moved into itself	分节不能移到其自身中
 Above	上方
 Above {} V: no SELV or PELV	超过 {} V：不是 SELV 或 PELV
@@ -39,6 +41,7 @@ Approve	批准
 Approvers	审批人
 Archive	归档
 Area	区域
+As drawn	按绘制长度
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	与所有网站一样，提供本页面的服务器会收到您设备的 IP 地址以便作出响应。
 Aspect	方面
 At rest	初始状态
@@ -103,6 +106,7 @@ Circuit breaker	断路器
 Circuits	回路
 Class	类别
 Classes	类别
+Classification	分类
 Clear filters	清除筛选器
 Clearance bottom	底部间距
 Clearance top	顶部间距
@@ -155,6 +159,7 @@ Core	芯线
 Cores	芯线
 Corner	角
 Corner radius	圆角半径
+Correction of the time estimate	时间估算修正
 Cost of running closer than the segregation distance	布线距离小于隔离距离时的成本
 Count	数量
 Cover sheet	封面
@@ -167,6 +172,7 @@ Currency	货币
 Current	电流
 Current (A)	电流 (A)
 Custom	自定义
+Cut threads on the machine	在机器上攻丝
 Cutout	开孔
 Cutouts	开孔
 DCavg (%)	DCavg (%)
@@ -281,6 +287,7 @@ Floor plan	平面图
 Fluid device	流体设备
 Fluid device groups	流体设备组
 Fluid netlist	流体网络表
+Fluid power	流体动力
 Format	格式
 Forms and frames	表单和图框
 Frame	外框
@@ -308,6 +315,7 @@ Glare rating	眩光评级
 Graphics	图形
 Grid	栅格
 Group	组
+Group by	分组依据
 Group the pages by structure	按结构对页分组
 Groups	组
 Harness	线束
@@ -315,6 +323,7 @@ Harness data	线束数据
 Harness tag, e.g. -WH1	线束标识符，例如 -WH1
 Harness {} has no wires	线束 {} 没有导线
 Harnesses	线束
+Harnesses in the bill of materials	物料清单中的线束
 Heating	加热
 Height	高度
 Height above floor	离地高度
@@ -323,6 +332,7 @@ Highest short-circuit current	最大短路电流
 History	历史记录
 Hose no.	软管编号
 How faint it is drawn, per cent towards the paper (0: in its own colours)	绘制的淡化程度，朝纸张颜色的百分比（0：保持自身颜色）
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	程序的命名方式（不含扩展名），可用占位符 {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} 和 {number}；{number:4} 为四位数；留空：{enclosure}_{sheet}
 IT system	IT 系统
 Identifier	标识
 Identifying letter	标识字母
@@ -373,6 +383,9 @@ Label	标签
 Labeling scheme	标记方案
 Language	语言
 Languages	语言
+Larger round holes are milled, mm	大于此值的圆孔将被铣削，mm
+Largest difference between hole and tool, mm	孔与刀具之间的最大差值，mm
+Largest difference of the next tool from the hole, mm	下一个刀具与孔之间的最大差值，mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	允许的最大眩光评级 (UGR)，10 到 40；0：采用用途的值
 Largest illuminance	最大照度
 Last change	上次更改
@@ -388,6 +401,9 @@ Legal notice	法定信息
 Legal notice of the operator, disclaimer and privacy notice	运营者的法定信息、免责声明和隐私声明
 Length	长度
 Length counted for what runs along it, in mm (0: as drawn)	沿此路径布设的所有线缆所计的长度，单位 mm（0：按绘制）
+Length from which an edge of a cutout gets one holding tab, mm	开孔的边达到此长度时有一个连接点，mm
+Length from which an edge of a cutout gets three holding tabs, mm	开孔的边达到此长度时有三个连接点，mm
+Length from which an edge of a cutout gets two holding tabs, mm	开孔的边达到此长度时有两个连接点，mm
 Letter-code class	字母代码类别
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	字母 A 到 Z，其他可接受的代码写在 | 之后（QA|FC）；留空：符号的字母
 Level	液位
@@ -422,6 +438,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	光通量
 MTTFd (years)	MTTFd（年）
 Machine	机器
+Machine of the copper bars	铜排的机器
+Machine of the sheet metal faces	钣金面的机器
 Macro	宏
 Macro name	宏名称
 Macro of the library (default: its only macro)	库中的宏（默认：库中仅有的宏）
@@ -448,6 +466,7 @@ Messages	消息
 Metal carriers meeting at a node are connected	在节点处相交的金属电缆桥架相互连接
 Metre	米
 Millimetre	毫米
+Milling feed, mm/min	铣削进给，mm/min
 Minimum digits of the counter (leading zeros)	计数器最小位数（前导零）
 Missing parameter: {}	缺少参数：{}
 Missing value for --{}	缺少 --{} 的值
@@ -466,6 +485,7 @@ Mounting layout	安装布局
 Mounting layout {}	安装布局 {}
 Mounting plate	安装板
 Mounting rail	安装导轨
+Multi-line	多线
 NC contact	常闭触点
 NO contact	常开触点
 Name	名称
@@ -479,6 +499,7 @@ Net	网络
 Never	从不
 New	新建
 New group	新建组
+New identifier	新标识符
 New installation	新安装
 New name	新名称
 New part number	新部件编号
@@ -492,8 +513,10 @@ No circuit {}	没有回路 {}
 No circuits found	未找到回路
 No connection point {}	没有连接点 {}
 No connection {}	没有连接 {}
+No copper bar {}	铜排 {} 不存在
 No core {} on cable {}	电缆 {1} 上不存在芯线 {0}
 No device {}	没有设备 {}
+No enclosure in the panel layout yet.	面板布局中还没有机柜。
 No enclosure named {}	没有名为 {} 的机柜
 No enclosure {}	没有机柜 {}
 No escape route {}	没有疏散路线 {}
@@ -542,6 +565,7 @@ No terminal strip {}	端子排 {} 不存在
 No terminal {} on strip {}	端子排 {1} 上不存在端子 {0}
 No title block named {}	没有名为 {} 的标题栏
 No title block of the project named {}	项目中没有名为 {} 的标题栏
+No update scheme {}	没有更新方案 {}
 No user defined property {}	用户定义属性 {} 不存在
 No wire with id {}	没有 ID 为 {} 的导线
 No workspace named {}	不存在名为 {} 的工作区
@@ -578,7 +602,9 @@ Off	关
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	较早版本的 OpenECraft（包括同事使用的版本）无法打开转换后的项目。
 On	开
 Only rows containing this text	仅包含此文本的行
+Only the boxes this update scheme takes	仅此更新方案选取的边框
 Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
+Only {} connected	仅 {} 已连接
 Open	待完成
 Open link	打开链接
 Open the dialogs again that were open at exit in the reopened project	在重新打开的项目中重新打开退出时打开的对话框
@@ -586,6 +612,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft 不提供任何担保。其计算和检查用于辅助设计；必须由具备资质的人员对照适用的标准和法规核实结果。
 Opening	开口
 Operating pressure	工作压力
+Operations	工序
 Option {}: {} is not one of its choices	选项 {}：{} 不是其选项值之一
 Order number	订货号
 Orientation	方向
@@ -597,6 +624,7 @@ Outline	轮廓
 Output	输出
 Output file; without it the content is returned	输出文件；如果不指定，则返回内容
 Output voltage (V)	输出电压 (V)
+Overlap of nibbling hits (0 … 0.9)	步冲冲程的重叠率 (0 … 0.9)
 Overview	概览
 Own item of the visual inspection	目视检查的自定义项目
 PCT loop	PCT 回路
@@ -614,6 +642,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	包装数量
 Page	页
 Page description	页描述
+Page name	页名
 Page name as shown by list_pages	list_pages 显示的页名
 Page name as shown by list_pages (default: all pages)	list_pages 显示的页名（默认：所有页）
 Page name {} is used more than once: cross references are ambiguous	页名 {} 被多次使用：交叉引用不明确
@@ -639,11 +668,13 @@ Part data is maintained in the parts management	部件数据在部件管理中�
 Part number	部件编号
 Part number already exists	部件编号已存在
 Part number of the luminaire	灯具的部件号
+Part numbers	部件编号
+Part numbers that differ only in case	仅大小写不同的部件编号
 Part picture	部件图片
 Part {}	部件 {}
 Partition	隔板
 Parts	部件
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部件 (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	部件 (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	通过
 Password	密码
 Phase sequence	相序
@@ -671,7 +702,9 @@ Plugs	插头
 Polarity	极性
 Poles	极数
 Ports	端口
+Pos	位
 Position	位置
+Position number	位置编号
 Position switch, proximity sensor	位置开关、接近开关
 Position switches	位置开关
 Potential	电位
@@ -709,6 +742,7 @@ Project management	项目管理
 Project manager	项目经理
 Project name	项目名称
 Project properties	项目属性
+Project the macro was made in	创建宏的项目
 Properties	属性
 Property	属性
 Prospective fault current at the origin (kA)	电源进线处的预期故障电流 (kA)
@@ -727,6 +761,7 @@ RCD trip time at 5 × IΔn (ms)	5 × IΔn 时 RCD 动作时间 (ms)
 Rack	机架
 Rail	导轨
 Range	范围
+Rapid traverse, mm/min	快速移动，mm/min
 Rated current	额定电流
 Rated diversity factor	额定分散系数
 Rated power	额定功率
@@ -819,12 +854,12 @@ Search	搜索
 Search parts	搜索部件
 Searching…	正在搜索…
 Section	分节
+Section of the option	选项的分节
 Segment	布线段
 Segment {} already exists	规划段 {} 已存在
 Select	选择
 Select a part in the tree or create a new one.	在树中选择一个部件或新建一个部件。
 Selection list	选择列表
-Sensor	传感器
 Sensors, switches, pushbuttons	传感器、开关、按钮
 Separator text	分隔文本
 Server	服务器
@@ -832,8 +867,10 @@ Service space	维护空间
 Settings	设置
 Shape	形状
 Sheets	图纸
+Shield	屏蔽
 Short-circuit current	短路电流
 Short-circuit voltage	短路电压
+Shortest path between the hits of a tool	刀具各冲程之间的最短路径
 Show history	显示历史记录
 Show the logos of the catalogs	显示目录的标志
 Show the page that was open last in the reopened project	在重新打开的项目中显示上次打开的页面
@@ -856,6 +893,7 @@ Signed in with Cloudflare Access	已使用 Cloudflare Access 登录
 Signed out	已注销
 Signing in…	正在登录…
 Simulation	仿真
+Single-line	单线
 Single-line / multi-line	单线 / 多线
 Single-line diagram	单线图
 Site	场地
@@ -866,6 +904,7 @@ Smallest illuminance	最小照度
 Solenoid not linked	电磁线圈未关联
 Sort by	排序方式
 Source	来源
+Source of the macro, e.g. a drawing number	宏的来源，例如图纸编号
 Spare	备用
 Stairs	楼梯
 Stand-offs	支座
@@ -887,6 +926,7 @@ Subproject name	子项目名称
 Subsystem	子系统
 Successor	后续产品
 Summary	摘要
+Supplementary field	附加字段
 Supplier	供应商
 Supply	供给
 Supply system	供电系统
@@ -923,12 +963,14 @@ Texts	文本
 The PLC plugin is switched off	PLC 插件已关闭
 The change could not be made an undo step and was not made	无法将此更改记录为撤销步骤，因此未执行
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	按顺序排列的命令：[{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	副本获得其结构或部分中最大编号之后的下一个编号
 The doors shown closed (otherwise they are left out and the inside shows)	显示关闭的门（否则省略门，可看到内部）
 The first {} of {} rows	前 {} 行，共 {} 行
 The freestanding PV array {} stands outside the plot boundary	地面光伏阵列 {} 位于场地边界之外
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	眩光按假定座位评定：在网格上，坐姿，沿房间两轴方向看
 The glare rating UGR {} is above its limit of {}	眩光评级 UGR {} 超出其限值 {}
 The identifier must not be empty	标识符不能为空
+The line crosses no wire	该线未穿过任何导线
 The long side of the modules along the rows	组件长边沿行方向
 The macro needs a name	宏需要名称
 The month is 1 to 12 and the day one of that month	月份为 1 到 12，日期为该月中的一天
@@ -956,10 +998,13 @@ The template has no parameter {}	模板没有参数 {}
 There is a connection symbol at this point already	此处已有连接符号
 There is no room for the items side by side	没有足够空间并排放置这些元素
 Thermal	热
+Thickest sheet or bar, mm	最厚板材或铜排，mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	本页面不设置 Cookie，不使用跟踪，也不从其他服务器加载任何内容。
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部件端口的螺纹或外径，例如 G1/4 或 8 mm：所有连接点共用一个，或按顺序为每个连接点各写一个，用分号分隔
 Thyristor, triac, transistor	晶闸管、双向晶闸管、晶体管
 Time	时间
+Time per drilling, punching or bending operation, s	每次钻孔、冲孔或折弯操作的时间，s
+Time per tool change, s	每次换刀时间，s
 Title block	标题栏
 Title blocks	标题栏
 To	到
@@ -988,6 +1033,7 @@ Unknown face: {}	未知面：{}
 Unknown field: {}	未知字段：{}
 Unknown format: {}	未知格式：{}
 Unknown function definition: {}	未知功能定义：{}
+Unknown handle: {}	未知的固定点：{}
 Unknown kind of library item: {}	未知的库条目类型：{}
 Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown language: {}	未知语言：{}
@@ -1012,6 +1058,7 @@ Unknown symbol: {}	未知符号：{}
 Unknown view: {}	未知视图：{}
 Unplaced	未放置
 Update	更新
+Update schemes of macros	宏更新方案
 Upload	上传
 Uploading {}…	正在上传 {}…
 Use	用途
@@ -1024,6 +1071,7 @@ Value	值
 Variant	变体
 Variant of the macro (default: its first)	宏的变体（默认：第一个）
 Version	版本
+Version of the macro, e.g. 1.2	宏的版本，例如 1.2
 View	视图
 Viewer	查看者
 Visual inspection	目视检查
@@ -1041,10 +1089,12 @@ White	白色
 Why the message is accepted	接受该消息的原因
 Width	宽度
 Width and height must be greater than 0	宽度和高度必须大于 0
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	将铣削开孔的工件固定在板材中的连接点宽度，mm；0：无
 Window	窗
 Wire	导线
 Wire colour code {} is used {} times (wires, potentials, wire default)	导线颜色代码 {} 被使用 {} 次（导线、电位、默认值）
 Wire colours	导线颜色
+Wire list	导线列表
 Wire number	线号
 Wire numbering	导线编号
 Wired	已接线
@@ -1091,6 +1141,7 @@ yes	是
 {} cannot be operated by hand	{} 无法手动操作
 {} circuits	{} 个回路
 {} does not stand on the floor: choose a part marked for floor mounting	{} 不是落地式：请选择标记为落地安装的部件
+{} errors, {} warnings	{} 个错误，{} 个警告
 {} exists already	{} 已存在
 {} exists already: pass overwrite to replace it	{} 已存在：传入 overwrite 以替换
 {} is not a PNG or JPEG image	{} 不是 PNG 或 JPEG 图像
@@ -1105,6 +1156,7 @@ yes	是
 {} parts	{} 个部件
 {} projects	{} 个项目
 {} users	{} 个用户
+{} wires have no length yet: they are not in the list of new wires	{} 根导线还没有长度：不在新导线列表中
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}，与通往 {} 的导线共用
 {}: {}	{}：{}

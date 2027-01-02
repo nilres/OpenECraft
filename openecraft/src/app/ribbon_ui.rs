@@ -94,13 +94,13 @@ impl App {
                     });
                 }
                 if cmd == Cmd::PreviousPage && !self.closed {
-                    let name = self.session.prj.pages.get(self.session.page).map(structure::page_full_name).unwrap_or_default();
+                    let name = self.session.prj.pages.get(self.session.page).map(|pg| self.session.prj.page_full_name(pg)).unwrap_or_default();
                     let r = ui.add(egui::Button::new(RichText::new(name).monospace()).frame(false)).on_hover_text(tr("Pages"));
                     egui::Popup::menu(&r).show(|ui| {
                         egui::ScrollArea::vertical().max_height(400.0).show(ui, |ui| {
                             for i in 0..self.session.prj.pages.len() {
                                 let pg = &self.session.prj.pages[i];
-                                let label = format!("{}  {}", structure::page_full_name(pg), pg.description);
+                                let label = format!("{}  {}", self.session.prj.page_full_name(pg), pg.description);
                                 if ui.selectable_label(i == self.session.page, label).clicked() {
                                     self.goto_page(i, 0);
                                     ui.close();
@@ -208,6 +208,27 @@ impl App {
                 }
                 if icons::button(ui, Icon::Help, tr("Help")).clicked() {
                     self.run(&ui.ctx().clone(), Cmd::Help);
+                }
+                // Without the room they would cover the last tabs; View › Panes has them too.
+                let toggles = 3.0 * (ui.spacing().interact_size.y + ui.spacing().item_spacing.x) + 6.0 + ui.spacing().item_spacing.x;
+                if !self.ribbon_window && ui.available_width() >= toggles {
+                    ui.separator();
+                    for (cmd, on_icon, off_icon) in [
+                        (Cmd::ToggleRightPanel, Icon::PanelRight, Icon::PanelRightOff),
+                        (Cmd::ToggleBottomPanel, Icon::PanelBottom, Icon::PanelBottomOff),
+                        (Cmd::ToggleLeftPanel, Icon::PanelLeft, Icon::PanelLeftOff),
+                    ] {
+                        let def = commands::def(cmd);
+                        let on = self.cmd_checked(cmd).unwrap_or(false);
+                        let enabled = self.cmd_enabled(cmd);
+                        let keys = self.editor.shortcuts.cmd_text(cmd);
+                        let tip = if keys.is_empty() { tr(def.title).to_string() } else { format!("{} ({keys})", tr(def.title)) };
+                        let r = ui.add_enabled_ui(enabled, |ui| icons::button(ui, if on { on_icon } else { off_icon }, &tip)).inner;
+                        if r.clicked() {
+                            r.surrender_focus();
+                            self.run(&ui.ctx().clone(), cmd);
+                        }
+                    }
                 }
             });
         });

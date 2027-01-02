@@ -11,7 +11,7 @@ use openecraft_core::graphics::{self, LineTypeDef};
 use openecraft_core::model::arrangement::PropLanguages;
 use openecraft_core::model::{DimEnd, DimKind, Junction, JunctionKind, LineEnd, TeeDir, VAnchor};
 use openecraft_core::netlist::junctions;
-use openecraft_core::potentials::{Palette, Source, WireProps};
+use openecraft_core::potentials::{Palette, Source, WireData, WireProps};
 use openecraft_core::render;
 use openecraft_core::symbols::{Anchor, BlockAlign, Dash, FieldKind, LabelSide, PictureSource};
 use openecraft_core::translation::Suggestion;
@@ -224,6 +224,8 @@ pub struct PageEnv<'a> {
     pub prj: &'a crate::session::Prj,
     /// What the first wire gets where it has no value of its own.
     pub auto: WireProps,
+    /// Its wire type and part, likewise.
+    pub data: WireData,
     /// Why the function text cannot be changed now.
     pub held: Option<String>,
     /// The line of a dictionary taken for the function text.
@@ -594,12 +596,12 @@ fn value(ui: &mut egui::Ui, attr: &mut Attr, varies: bool, dir: Option<TeeDir>, 
         Attr::StartAngle(v) | Attr::EndAngle(v) => number(ui, v, varies, 0.0..=360.0, |d| d.speed(1.0).suffix(" °")),
         Attr::Radius(r) if env.page.is_some() => number(ui, r, varies, 0.01..=1_000_000.0, |d| d.speed(0.1).suffix(" mm")),
         Attr::Radius(r) => number(ui, r, varies, 0.1..=100.0, |d| d.speed(0.1)),
-        Attr::Text(text) | Attr::WireType(text) => typed(ui, text, varies, "", 160.0).changed(),
+        Attr::Text(text) => typed(ui, text, varies, "", 160.0).changed(),
         Attr::Unit(unit) => typed(ui, unit, varies, "mm", 60.0).changed(),
         Attr::DimText(text) => typed(ui, text, varies, tr("Measured"), 120.0).on_hover_text(tr("Shown instead of the measured value")).changed(),
         Attr::DimPrefix(text) | Attr::DimSuffix(text) => typed(ui, text, varies, "", 120.0).changed(),
         Attr::DimEnds(end) => choice(ui, "dimends", end, varies, DimEnd::ALL, |e| super::mounting_views_ui::line_end_title(*e).to_string()),
-        Attr::FunctionText(_) | Attr::WireColor(_) | Attr::CrossSection(_) | Attr::Class(_) => wire_value(ui, attr, varies, env),
+        Attr::FunctionText(_) | Attr::WireColor(_) | Attr::CrossSection(_) | Attr::WireType(_) | Attr::Class(_) => wire_value(ui, attr, varies, env),
         Attr::DimRound(kind) => choice(ui, "dimround", kind, varies, [DimKind::Radius, DimKind::Diameter], |k| dim_title(*k).to_string()),
         Attr::DimDirection(kind) => choice(ui, "dimkind", kind, varies, [DimKind::Aligned, DimKind::Horizontal, DimKind::Vertical], |k| dim_title(*k).to_string()),
         Attr::Scale(scale) => {
@@ -812,6 +814,11 @@ fn wire_value(ui: &mut egui::Ui, attr: &mut Attr, varies: bool, env: &Env<'_>) -
                 field.on_hover_text(hint);
             }
             chosen
+        }
+        Attr::WireType(wire_type) => {
+            let Some(page) = &env.page else { return false };
+            let hint = automatic(&page.data.wire_type, &page.data.wire_type_source, tr("e.g. H07V-K"), varies);
+            typed(ui, wire_type, varies, &hint, 160.0).changed()
         }
         Attr::Class(class) => {
             let classes = env.page.as_ref().map_or(&[][..], |page| &page.prj.connection_classes);

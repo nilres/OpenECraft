@@ -703,3 +703,28 @@ fn the_active_point_of_a_safety_pair_is_set_and_listed() {
     assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31)["active"], false);
     assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 30)["fail_safe"], false);
 }
+
+/// F10.9 (E-10-092): a new station gets the address scheme of the project's setting, unless one is given.
+#[test]
+fn a_new_station_takes_the_address_scheme_of_the_setting() {
+    let mut s = demo_session();
+    run(&mut s, "set_setting", json!({ "key": "plc_scheme", "value": "iec" })).unwrap();
+    run(&mut s, "set_station", json!({ "name": "New1" })).unwrap();
+    run(&mut s, "set_station", json!({ "name": "New2", "scheme": "rockwell" })).unwrap();
+    let hw = run(&mut s, "get_plc_hardware", json!({})).unwrap();
+    let scheme = |n: &str| hw["stations"].as_array().unwrap().iter().find(|st| st["name"] == n).unwrap()["scheme"].clone();
+    assert_eq!((scheme("New1"), scheme("New2")), (json!("iec"), json!("rockwell")));
+    assert!(run(&mut s, "set_setting", json!({ "key": "plc_scheme", "value": "other" })).is_err());
+}
+
+/// E-10-039: the user-defined data type a symbolic address is in.
+#[test]
+fn a_point_takes_a_user_defined_data_type() {
+    let mut s = card_with_templates();
+    run(&mut s, "set_plc_point", json!({ "symbol": 31, "symbolic": "Start", "udt_name": "Motor1", "udt_type": "MotorData" })).unwrap();
+    let p = point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31);
+    assert_eq!((&p["symbolic"], &p["symbolic_full"], &p["udt_type"]), (&json!("Start"), &json!("Motor1.Start"), &json!("MotorData")));
+    assert!(run(&mut s, "set_plc_point", json!({ "symbol": 31, "udt_name": "Motor.1" })).is_err());
+    run(&mut s, "set_plc_point", json!({ "symbol": 31, "udt_name": "" })).unwrap();
+    assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31)["symbolic_full"], "Start");
+}

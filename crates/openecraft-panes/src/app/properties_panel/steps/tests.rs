@@ -648,7 +648,7 @@ fn what_does_not_follow_the_values_of_a_macro_is_named() {
     let id = prj.pages[1].macro_boxes.last().unwrap().id;
     let mut session = Session::new(prj, None);
     let values = [("first".to_string(), Some("10".to_string()))].into();
-    let note = step(&mut session, Step::MacroValues { macro_box: id, values }).unwrap().expect("a notice");
+    let note = step(&mut session, Step::MacroValues { macro_box: id, values, library: None }).unwrap().expect("a notice");
     assert_eq!(session.prj.pages[1].symbols.last().unwrap().label, kept.label);
     assert!(note.contains(&format!("{}:{}", kept.tag, kept.label)), "{note}");
 }
@@ -680,4 +680,12 @@ fn a_shield_point_gets_its_cable_and_shield_in_one_step() {
     let point = s.prj.pages[at].symbols.iter().find(|x| x.id == id).unwrap();
     assert_eq!((point.tag.as_str(), point.shield, s.history.rev), ("-W1", shield, rev + 1));
     assert!(step(&mut s, Step::ShieldPoint { symbol: id, cable: "-W99".into(), shield: None }).is_err());
+}
+
+#[test]
+fn a_function_adopts_a_tag_by_the_command_and_says_why_it_cannot() {
+    let mut session = session();
+    let (_, id) = symbol_of(&session, "-K1");
+    let e = refused(&mut session, |s| step(s, Step::AdoptTag { symbol: id }));
+    assert!(e.contains("search direction"), "{e}");
 }

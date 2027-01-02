@@ -14,6 +14,12 @@ la longueur (routée dans l'implantation d'armoire ou longueur de terrain du fai
 et le traitement d'extrémité, la fenêtre des faisceaux montre les connecteurs avec
 leur brochage et le diamètre du toron.
 
+Le *Navigateur de faisceaux* (*Liaisons › Navigateur de faisceaux*) liste les faisceaux avec leurs connecteurs, fils,
+protections, fixations et articles. Un clic sur une ligne la sélectionne sur sa page et dans l'implantation de
+l'armoire ; le fil ou le connecteur sélectionné sur la page est marqué dans la liste. *Modifier le faisceau* dans le
+menu contextuel d'un faisceau ouvre sa fenêtre. Les lignes sont celles de la vue `harness_items`, qui peut être copiée
+dans le projet et modifiée.
+
 ## Géométrie 3D du faisceau
 
 Noeuds et segments avec des courbes médianes dérivées des parcours 3D de
@@ -24,6 +30,32 @@ les segments, chaque segment a son diamètre de toron ; ruban, tubes, gaines ann
 gaines et gaines thermorétractables sur (des parties de) segments, clips, colliers,
 passe-fils et supports à des emplacements ; le contrôle signale les topologies
 rompues et les rayons de courbure trop petits ; export du toron en 3D (glTF, JT, SolidCraft).
+
+La vue 3D de l'implantation d'armoire montre les torons des faisceaux dont la topologie est
+enregistrée : leurs segments à l'épaisseur de leur toron, avec leurs protections et
+fixations. Un clic sur un segment montre sa longueur, son diamètre, ce qui s'y trouve et
+ses fils ; un fil choisi marque les segments qu'il parcourt. *Afficher › Masquer les
+faisceaux* omet les torons.
+
+Le segment choisi montre des poignées : un nœud ou un point de sa courbe se déplace à la
+souris, aussi sur les points de montage d'une platine ou d'un élément ; un nœud sur un
+appareil suit l'appareil. Le menu contextuel divise le segment sous le pointeur, en joint
+deux à un nœud, en trace un nouveau depuis un nœud, ajoute une fixation ou une
+protection, ferme ou supprime le segment et y fait passer un fil ou l'en écarte (une
+règle de routage).
+
+Dans un faisceau placé dans une armoire, un câble passe dans le faisceau comme un tout : il
+compte avec son diamètre extérieur, ses conducteurs ont une seule longueur et les exports
+indiquent son blindage.
+
+## Matériel
+
+Le matériel d'un faisceau comprend les contacts, joints et bouchons d'alvéole de ses extrémités, ses protections selon
+la longueur couverte (en mètres si l'article est vendu au mètre), ses fixations et ses autres articles. La nomenclature
+contient l'article d'un faisceau, ou le matériel d'un faisceau sans article ; le choix *Faisceaux dans la nomenclature*
+dans la fenêtre des faisceaux (réglage `project.harness_material`) en fait toujours le matériel, ou les deux. L'embout
+d'un fil du faisceau est compté avec le faisceau et non une seconde fois avec le câblage de l'armoire. La fenêtre des
+faisceaux et la commande `harness_material` listent le matériel.
 
 ## KBL
 
@@ -48,6 +80,37 @@ coupe, longueurs de dénudage, contacts et joints), aussi aux formats de Komax
 topologie, les protections, les fixations, le traitement d'extrémité et les autres
 pièces depuis la ligne de commande et MCP.
 
+Les fils simples d'une armoire entrent aussi dans ces quatre listes : `source` choisit
+`harness`, `panel` (les fils routés dans l'implantation d'armoire qui n'appartiennent à aucun
+faisceau et ne sont pas des conducteurs de câble) ou `all`, `enclosure` une armoire. Sans
+eux, les listes contiennent les faisceaux, et les fils d'armoire dans un projet qui n'en a
+pas. Un fil qui continue dans une autre armoire figure dans la liste de celle où il commence :
+il n'est donc coupé qu'une fois. Les longueurs sont celles du routage, les longueurs de
+dénudage et les embouts ceux des extrémités ; d'un embout double, la liste nomme l'article une
+fois, au premier de ses deux fils qui y figure. Les liaisons que l'implantation n'a pas pu
+router n'ont pas de longueur et n'y figurent pas : vérifiez d'abord les fils ouverts.
+
+**Seulement le nouveau :** le projet peut retenir quels fils la machine a reçus.
+*Enregistrer les nouveaux fils…* dans *Espace de montage › Usinage* enregistre les fils
+nouveaux ou modifiés depuis la dernière liste et les note (paramètre `scope=new` des quatre
+listes, puis `mark_wires_exported`). Un fil est modifié quand son numéro, sa couleur, sa
+section, sa longueur de coupe, ses longueurs de dénudage, ses contacts ou ses joints
+diffèrent, pas quand un appareil est renommé. `wire_removals` liste les fils exportés qui ne
+servent plus : `deleted` (supprimé), `changed` (l'état fabriqué avant) et `not_routed`
+(encore relié, mais maintenant sans chemin ou sans longueur). Un fil seul devenu conducteur
+d'un câble, ou un conducteur devenu fil seul, est modifié lui aussi ; la liste nomme le câble
+et le conducteur d'alors. Un fil sans longueur attend d'en avoir une, et une copie du projet
+commence sans ce relevé. *Retirés* (`forget_exported_wires`)
+enlève les supprimés et les modifiés, `wire_export_status` les compte tous. La liste de fils
+de production (`wire_list`) contient toujours chaque fil.
+
+**Seulement les fils sélectionnés :** *Enregistrer les fils sélectionnés…* au même endroit
+enregistre la liste des fils sélectionnés sur la page affichée ; le paramètre `wires` les
+désigne dans les quatre listes. Ils ne sont pas notés comme exportés. La liste générale
+indique aussi le faisceau de chaque fil, la direction dans laquelle il quitte ses extrémités
+ainsi que les goulottes et les chemins de routage qu'il emprunte, et accepte un autre
+séparateur et un autre jeu de caractères (`separator`, `encoding`).
+
 ## Plans de clouage
 
 Planches à l'échelle : le toron sous forme de branches allant d'un noeud commun aux
@@ -56,3 +119,11 @@ que son toron, avec les clous, les longueurs de branche et le tableau de brochag
 chaque connecteur, sur A3 à la plus petite échelle normalisée qui convient (fenêtre
 des faisceaux › *Plan de clouage (SVG)…*, exporteur `nailboard`, commande
 `harness_nailboard`).
+
+Un faisceau dont la topologie est enregistrée est dessiné avec cette topologie : chaque
+segment à sa longueur réglée et aussi épais que les fils qui y passent, les branches là
+où elles quittent le toron, un clou à chaque noeud, les protections et les fixations à
+leur place et listées dessous avec leurs pièces. Les branches restent écartées, les
+directions sont donc celles de la planche et non celles de l'armoire. Un segment qui
+ferme une boucle est une ligne en tirets, un segment trop court pour l'échelle porte une
+marque de coupure. Un grand toron reçoit une feuille plus grande, jusqu'à A0.

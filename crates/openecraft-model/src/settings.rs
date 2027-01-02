@@ -8,7 +8,7 @@
 use crate::model::properties::{PropDef, Values};
 use crate::model::{DimEnd, Project};
 use crate::properties::{self, Object, Origin};
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
@@ -50,6 +50,13 @@ pub const PLC_SYMBOLIC_AUTOMATIC: &str = "project.plc_symbolic_automatic";
 
 /// A PLC point whose target tracking finds nothing, or that skips it, is determined its address (E-10-038).
 pub const PLC_SYMBOLIC_FALLBACK: &str = "project.plc_symbolic_fallback";
+
+/// Target tracking of a PLC point takes the first device it finds; without it an input passes by actuators and an
+/// output by sensors (F10.9, E-10-092).
+pub const PLC_TARGETS_ALIKE: &str = "project.plc_targets_alike";
+
+/// The address scheme (`Scheme::key`) a new PLC station gets; none: that of Siemens (F10.9).
+pub const PLC_SCHEME: &str = "project.plc_scheme";
 
 /// Environment variable naming the settings file of the company level.
 pub const COMPANY_VAR: &str = "OPENECRAFT_COMPANY_SETTINGS";
@@ -355,6 +362,42 @@ pub const PATH_TEXT_CONTACTS: &str = "project.path_text_contacts";
 pub const PATH_TEXT_TERMINALS: &str = "project.path_text_terminals";
 pub const PATH_TEXT_PLUGS: &str = "project.path_text_plugs";
 pub const PATH_TEXT_PLC: &str = "project.path_text_plc";
+
+/// What the bill of materials has of a harness, a key of [`HarnessMaterial`]; none: its part if it has one, else its material.
+pub const HARNESS_MATERIAL: &str = "project.harness_material";
+
+/// What the bill of materials has of a harness ([`HARNESS_MATERIAL`], roadmap 2.42).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum HarnessMaterial {
+    /// Its part; the material of one without a part.
+    #[default]
+    Part,
+    /// The material, whether it has a part or not.
+    Material,
+    Both,
+}
+
+impl HarnessMaterial {
+    pub const ALL: [HarnessMaterial; 3] = [HarnessMaterial::Part, HarnessMaterial::Material, HarnessMaterial::Both];
+
+    pub const fn key(self) -> &'static str {
+        match self {
+            HarnessMaterial::Part => "part",
+            HarnessMaterial::Material => "material",
+            HarnessMaterial::Both => "both",
+        }
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
+    pub fn title(self) -> &'static str {
+        match self {
+            HarnessMaterial::Part => tr("Its part, without one its material"),
+            HarnessMaterial::Material => tr("Its material"),
+            HarnessMaterial::Both => tr("Its part and its material"),
+        }
+    }
+}
 
 /// What the line of a new dimension ends with, a key of [`DimEnd`]; none: a filled arrow.
 pub const DIMENSION_ENDS: &str = "project.dimension_ends";
@@ -673,6 +716,12 @@ pub fn pin_label_placing(prj: &Project, page_i: usize) -> PinLabelPlacing {
 pub fn dimension_end(prj: &Project) -> DimEnd {
     let key = resolve(prj, DIMENSION_ENDS).0;
     DimEnd::ALL.into_iter().find(|e| e.key() == key.trim()).unwrap_or_default()
+}
+
+/// What the bill of materials has of a harness ([`HARNESS_MATERIAL`]).
+pub fn harness_material(prj: &Project) -> HarnessMaterial {
+    let key = resolve(prj, HARNESS_MATERIAL).0;
+    HarnessMaterial::ALL.into_iter().find(|m| m.key() == key.trim()).unwrap_or_default()
 }
 
 /// The decimal places set for new dimensions ([`DIMENSION_DECIMALS`]), none without a setting.

@@ -7,7 +7,7 @@ use crate::parts::{FnKind, FunctionTemplate, PartRef};
 
 /// Data the parts of the demo, the examples, the templates and the project wizard do not state, so that a
 /// check cannot verify them: nobody invents the values. Everything else a check finds there is a mistake in the project.
-const KNOWN_GAPS: [(&str, &str); 6] = [
+const KNOWN_GAPS: [(&str, &str); 7] = [
     ("short_circuit", "{}: not verified, let-through energy for cable {} missing"),
     // The motors of the templates have no part yet: their current is only computed from the power.
     ("cable_sizing", "{}: not verified, rated current of the motor {} missing: its overload protection"),
@@ -17,6 +17,8 @@ const KNOWN_GAPS: [(&str, &str); 6] = [
     ("short_circuit", "{}: drawn as a protective device, but none of its parts is one with a rated current, the protection calculations leave it out"),
     // Not data: the voltage at the output of an inverter without a potential is not known.
     ("cable_sizing", "{}: voltage drop not verified, {} may be fed over it, the current is not known"),
+    // How these parts are screwed on is not known: the catalog has no data of it.
+    ("drilling_data", "{}: no drilling data, holes or cutouts on the {} are assumed: {}"),
 ];
 
 /// The finding is one of [`KNOWN_GAPS`].
@@ -65,6 +67,18 @@ impl Kit {
     /// Wire between two pins (symbol id, designation), returns its id.
     pub fn wire(&mut self, a: (u64, &str), b: (u64, &str)) -> u64 {
         let (pa, pb) = (self.pin_at(a.0, a.1), self.pin_at(b.0, b.1));
+        let id = self.prj.new_id();
+        self.prj.pages[0].wires.push(Wire { id, a: pa, b: pb, ..Default::default() });
+        id
+    }
+
+    /// Wire between two connection points by their places in the lists of the symbols, returns its id.
+    pub fn wire_at(&mut self, a: (u64, usize), b: (u64, usize)) -> u64 {
+        let at = |(id, pin): (u64, usize)| {
+            let s = self.prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap();
+            self.prj.symbol(&s.sym).unwrap().pin_world(pin, s.pos, s.rot, s.mirror)
+        };
+        let (pa, pb) = (at(a), at(b));
         let id = self.prj.new_id();
         self.prj.pages[0].wires.push(Wire { id, a: pa, b: pb, ..Default::default() });
         id

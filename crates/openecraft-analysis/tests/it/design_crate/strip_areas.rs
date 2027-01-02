@@ -164,6 +164,18 @@ fn pins_take_the_designations_of_the_housing() {
     assert_eq!(openecraft_core::plugs::pins(&prj, "-X10").into_iter().map(|p| p.label).collect::<std::collections::BTreeSet<_>>(), ["A", "B", "3"].map(String::from).into());
 }
 
+/// The part of an area is kept in the project and goes along with a copy of its main terminal.
+#[test]
+fn the_part_of_an_area_goes_with_a_copy() {
+    let (mut prj, ids) = demo();
+    prj.parts.retain(|p| p.number != "GEN.TB-DISC-4");
+    set_part(&mut prj, "-X1", ids[1], "GEN.TB-DISC-4").unwrap();
+    assert!(prj.parts.iter().any(|p| p.number == "GEN.TB-DISC-4"));
+    let page = terminals(&prj, "-X1")[1].page;
+    let clip = openecraft_core::ops::copy_with_data(&prj, page, &[ids[1]].into());
+    assert!(clip.parts.iter().any(|p| p.number == "GEN.TB-DISC-4"));
+}
+
 /// A terminal part for the tests: one function template for each entry of `points`.
 fn terminal_part(number: &str, points: &[&str]) -> openecraft_core::parts::Part {
     use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
@@ -236,4 +248,16 @@ fn a_terminal_in_pieces_takes_the_points_piece_by_piece() {
     assert_eq!(take_points(&mut prj, "-X1", ids[2]).unwrap().len(), 2);
     let of = |id: u64| prj.pages[t.page].symbols.iter().find(|s| s.id == id).unwrap().pins.clone();
     assert_eq!((of(t.id), of(9_000_001)), (vec!["1".to_string(), "2".into()], vec!["3".to_string(), "4".into()]));
+}
+
+/// The terminals without a template are named by the check for a strip without data of its own too.
+#[test]
+fn the_check_names_the_areas_of_a_strip_without_data() {
+    let (mut prj, ids) = demo();
+    prj.strips.remove("-X1");
+    set_part(&mut prj, "-X1", ids[1], "GEN.TB-DISC-4").unwrap();
+    let said = findings(&prj, "-X1");
+    assert_eq!(said.len(), 1);
+    let an = openecraft_analysis::checked_analysis(&prj);
+    assert!(an.issues.iter().any(|i| i.message() == said[0].0 && i.target.is_some_and(|(_, id)| id == ids[2])));
 }

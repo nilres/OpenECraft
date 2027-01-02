@@ -46,6 +46,7 @@ pub mod constraints;
 pub mod dimensions;
 pub mod pairs;
 pub mod part_points;
+pub mod placing;
 pub mod poses;
 pub mod planes;
 pub mod plot;
@@ -54,9 +55,12 @@ pub mod rack;
 pub mod route_rules;
 pub mod crossings;
 pub mod separation;
+pub mod shorten;
+pub mod similar;
 pub mod roofs;
 pub mod solar;
 pub mod rooms;
+pub mod row;
 pub mod stairs;
 pub mod system;
 pub mod thermal;
@@ -64,6 +68,7 @@ pub mod types;
 pub mod weight;
 pub use assembly::{assembly, mounted, Assembly, Piece};
 pub use clipboard::{copy_items, paste_items, PanelClip};
+pub use manufacturing::drilling_problems;
 pub use mounting::{can_mount, carry_mounts, mounted_items, mounting_height, remove_items, support};
 pub use checks::{box_gap, class_collisions, class_title, clearances, data_number, device_class, device_kinds, floor_height, heights, item_class, item_name, validate, CheckKind, ClassRule, Clearances, Finding, PanelRules, CLASSES};
 pub use drives::{drives, Drive, DriveKind, DRIVE, DRIVEN_BY};
@@ -339,14 +344,19 @@ pub fn mounting_origin(text: &str) -> Option<[f32; 3]> {
 
 /// Rail or duct between two points (orientation by the dominant direction).
 pub fn new_profile(prj: &mut Project, kind: ItemKind, part: &str, a: P, b: P) -> PanelItem {
-    let (pw, pd) = profile(prj, kind, part);
+    let size = profile(prj, kind, part);
+    PanelItem { id: prj.new_id(), ..profile_between(kind, part, size, a, b) }
+}
+
+/// [`new_profile`] without an id, of a part with this profile ([`part_profile`]).
+pub fn profile_between(kind: ItemKind, part: &str, (pw, pd): (f32, f32), a: P, b: P) -> PanelItem {
     let horizontal = (b.x - a.x).abs() >= (b.y - a.y).abs();
     let (x, y, w, h) = if horizontal {
         (a.x.min(b.x), a.y - pw / 2.0, (b.x - a.x).abs(), pw)
     } else {
         (a.x - pw / 2.0, a.y.min(b.y), pw, (b.y - a.y).abs())
     };
-    PanelItem { id: prj.new_id(), kind, part: part.into(), x, y, w: w.max(SNAP), h: h.max(SNAP), d: pd, ..Default::default() }
+    PanelItem { kind, part: part.into(), x, y, w: w.max(SNAP), h: h.max(SNAP), d: pd, ..Default::default() }
 }
 
 /// The bars of the busbar system `bar` run along x: a system as wide across its bars
@@ -2519,7 +2529,7 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
         let (pa, la, ka, da, ra, (ta, xa)) = end(ea, ia, sa, c.a.pin, false);
         let (pb, lb, kb, db, rb, (tb, xb)) = end(eb, ib, sb, c.b.pin, true);
         let link = sa.tag == sb.tag && ia.id == ib.id;
-        let bundled = bundles.get(&c.key).filter(|_| c.cable.is_empty() && !link).cloned();
+        let bundled = bundles.get(&c.key).filter(|_| !link).cloned();
         let e = &prj.layout.enclosures[ea];
         let carried = Carried::laid(prj, &c.cable, &c.net);
         let usable = !rules.is_empty() && route_rules::can_be_led(&prj.layout, &c.cable, (ea, eb), (ia.id, ib.id), (ia.face, ib.face));
@@ -2647,7 +2657,10 @@ pub(crate) fn reroute_overfull(prj: &Project, routed: &mut [RoutedWire], ends: &
 /// A duct is filled above the limit by `routed`.
 pub fn overfull(prj: &Project, routed: &[RoutedWire]) -> bool {
     let limit = prj.layout.duct_fill_limit;
-    duct_fill(prj, routed, &[]).iter().any(|f| f.percent > limit)
+    // The cables are not laid yet: here those in bundles count by their cores too, as the others do.
+    let cores = routed.iter().filter(|w| !w.cable.is_empty()).filter_map(|w| w.bundled.as_ref().map(|b| (b, crate::harness::outer_diameter(&w.cross_section))));
+    let cores: Vec<DuctContent> = cores.flat_map(|(b, diameter)| b.runs.iter().map(move |(enclosure, r)| DuctContent { enclosure: *enclosure, runs: vec![*r], diameter })).collect();
+    duct_fill(prj, routed, &cores).iter().any(|f| f.percent > limit)
 }
 
 /// The second pass of [`virtual_wiring`], whether or not a duct is overfull.

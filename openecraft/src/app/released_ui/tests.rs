@@ -54,7 +54,7 @@ fn renaming_a_level_of_released_pages_offers_the_next_revision_and_one_undo_take
     app.replace_project(prj, None);
     let (aspect, old) = used_level(&app.session.prj);
     let before = app.session.prj.clone();
-    app.rename_level(&ctx, aspect, old.clone(), "ZZ9".into());
+    app.structure_action(&ctx, crate::app::structure_ui::Action::Edit(crate::app::structure_ui::Step::Rename(aspect, old.clone(), "ZZ9".into(), false)));
     assert!(app.released.is_some(), "no prompt");
     assert_eq!(app.session.prj, before);
     // Yes: the next revision takes the rename, as one undo step.
@@ -64,6 +64,28 @@ fn renaming_a_level_of_released_pages_offers_the_next_revision_and_one_undo_take
     assert!(app.session.prj.pages.iter().any(|pg| openecraft_core::structure::Dt::of_page(pg).get(aspect) == "ZZ9" && !pg.locked));
     app.session.undo();
     assert_eq!(app.session.prj, before);
+}
+
+#[test]
+fn an_edit_of_many_identifiers_asks_once_for_all_released_pages() {
+    use crate::app::structure_ui::{Action, Step};
+    use openecraft_core::structure_edit::{self, Edit};
+    let (mut app, _) = released_app();
+    let ctx = egui::Context::default();
+    let mut prj = openecraft_core::sample::demo_project();
+    (prj.pages[0].function, prj.pages[1].function) = ("aa".into(), "bb".into());
+    revision::create(&mut prj, "A", "2026-10-01", "T. Tester", "First release", true);
+    app.structure_ui.entry(app.current).or_default().bulk.find = "of the project before".into();
+    app.replace_project(prj, None);
+    assert!(app.structure_ui.is_empty(), "what was typed for the project before is gone");
+    let edit = Edit::UpperCase(Some(openecraft_core::structure::Aspect::Function));
+    let changes = structure_edit::plan(&app.session.prj, &edit).unwrap();
+    app.structure_action(&ctx, Action::Edit(Step::Bulk(openecraft_panes::app::structure_bulk_ui::Bulk { edit, changes, merge: false })));
+    let prompt = app.released.take().expect("a prompt");
+    let ids: Vec<u64> = app.session.prj.pages.iter().take(2).map(|pg| pg.id).collect();
+    assert!(ids.iter().all(|id| prompt.refusal.pages.contains(id)), "{:?}", prompt.refusal);
+    one_step(&mut app.session, "upper_case_structure", |s| start_revision(s, &prompt, "2026-12-03", "T. Tester")).unwrap();
+    assert_eq!([&app.session.prj.pages[0].function, &app.session.prj.pages[1].function], ["AA", "BB"]);
 }
 
 #[test]

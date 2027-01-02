@@ -192,7 +192,8 @@ fn wires(prj: &Project, an: &Analysis) -> Vec<Row> {
             let [ferrule_from, ferrule_to] = s.ends.map(|e| e.filter(|e| !e.shared).map(|e| e.part()).unwrap_or_default());
             let [twin_from, twin_to] = s.twins.clone().map(|t| t.map(|t| t.with).unwrap_or_default());
             let status = match s.status {
-                Status::Open => "open",
+                // Not wired yet; the other system knows no more of it.
+                Status::Open | Status::OneEnd(_) | Status::OneEndChanged(_) | Status::Locked => "open",
                 Status::Done => "wired",
                 Status::Changed => "changed",
                 Status::Problem => "problem",
@@ -228,7 +229,7 @@ fn documents(prj: &Project) -> Vec<Row> {
         .map(|(p, link)| {
             let link = link.cloned().unwrap_or_default();
             vec![
-                (Field::Document, crate::structure::page_full_name(p)),
+                (Field::Document, prj.page_full_name(p)),
                 (Field::Description, p.description.clone()),
                 (Field::State, link.state),
                 (Field::DocumentNumber, link.number),

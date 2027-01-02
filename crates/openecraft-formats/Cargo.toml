@@ -14,6 +14,15 @@ openecraft-aml = { path = "../openecraft-aml" }
 openecraft-dwg = { path = "../openecraft-dwg" }
 openecraft-epr = { path = "../openecraft-epr" }
 openecraft-epj = { path = "../openecraft-epj" }
+openecraft-eplan = { path = "../openecraft-eplan" }
+openecraft-fluidsim = { path = "../openecraft-fluidsim" }
+openecraft-import = { path = "../openecraft-import" }
+openecraft-acade = { path = "../openecraft-acade" }
+openecraft-qet = { path = "../openecraft-qet" }
+openecraft-see = { path = "../openecraft-see" }
+openecraft-splan = { path = "../openecraft-splan" }
+openecraft-tia = { path = "../openecraft-tia" }
+openecraft-wscad = { path = "../openecraft-wscad" }
 openecraft-fonts = { path = "../openecraft-fonts" }
 openecraft-freecad = { path = "../openecraft-freecad" }
 openecraft-harness-formats = { path = "../openecraft-harness-formats" }
@@ -30,6 +39,7 @@ gif = "0.14"
 tiff = { version = "0.11", default-features = false, features = ["lzw"] }
 
 [dev-dependencies]
+openecraft-base = { path = "../openecraft-base" }
 image = { workspace = true, features = ["png", "jpeg", "gif", "bmp", "tiff"] }
 openecraft-pdf = { path = "../openecraft-pdf", features = ["test-support"] }
 openecraft-analysis = { path = "../openecraft-analysis" }

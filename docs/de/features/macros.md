@@ -52,6 +52,38 @@ einen ein. **➕ Einfügen (in die Seite klicken)** platziert ein Fenstermakro m
 **➕ Als neue Seite einfügen** fügt ein Seitenmakro nach der offenen Seite ein, und
 **Makro löschen** entfernt das Makro aus der Bibliothek.
 
+**Objekte eines Makrokastens**: Ist auf der offenen Seite etwas ausgewählt, nimmt *Auswahl aufnehmen* in der Liste **Makrokästen (n)**
+es in einen Kasten auf, und *Auswahl herausnehmen* gibt es frei; auf der Seite bewegt sich nichts. Das Objekt verlässt jeden
+anderen Kasten, in dem es ist, außer einem um diesen Kasten herum, und ein Kasten wird nie leer. Ein herausgenommenes Objekt eines
+Makros mit Parametern folgt dessen Werten nicht mehr und wird nicht als fehlend gemeldet. Was ein Kasten enthält, wählt *Anzeigen* aus, übernimmt das Zurückspeichern und ersetzt eine
+Aktualisierung. Das Feld über der Liste filtert sie nach Makro, Seite oder Zustand. Befehle: `set_macro_box_items` (`macro_box`,
+`add`, `release`) und `remove_macro_boxes` (`macro_box`, `name` oder `all`), das Kästen entfernt und ihre Elemente lässt, für ein
+Projekt, das ohne sie weitergegeben werden soll.
+
+**Baum der Makrokästen**: Die Liste **Makrokästen (n)** zeigt die Kästen *Nach Makro* oder *Nach Seite*, jede Ebene mit der Anzahl
+ihrer Kästen. Die Schaltflächen unter dem Filter zeigen nur die eines Zustands: aktuell, in der Bibliothek geändert oder nicht in der
+Bibliothek. Text im Filter öffnet die Ebenen, die ihn haben.
+
+**Aktualisierungsschemata**: Ein Schema hält fest, welche Makrokästen eine Aktualisierung nimmt: die Namen von Makros und von Seiten, einer
+pro Zeile, mit `*` für beliebige Zeichen und `?` für eines (Groß- und Kleinschreibung sind gleich), und *Nur Makros mit anderer Version*,
+das die Kästen nimmt, deren Makro eine andere Version angibt als sie. Das in der Liste **Makrokästen (n)** gewählte Schema entscheidet,
+was die Aktualisierung der geänderten Makros nimmt, und *Alle Makrokästen* aktualisiert jeden geänderten; die Schaltfläche neben einem
+Kasten aktualisiert alle Kästen seines Makros, welches Schema auch gewählt ist. Was ein Schema auslässt, bleibt, wie es ist, und behält
+seinen Zustand, und Namen, die nichts im Projekt hat, stehen darunter. Das Projekt behält ein Makro mit Parametern je Namen: Ein Schema,
+das nur einige seiner Kästen nimmt, aktualisiert keinen davon und sagt es. *Neues Schema…* und *Schema bearbeiten…* öffnen den Bereich
+*Schemata*. Die Schemata gehören dem Projekt und können aus einer Norm kommen. Befehle: `list_macro_update_schemes`,
+`set_macro_update_scheme` (`name`, `macros`, `pages`, `new_version`, `remove`) und `scheme` von `update_macro` und `update_macro_boxes`.
+
+**Daten eines Makros**: Die Karte eines Makros hat **Version**, **Quellprojekt** und **Quelle** (eine Zeichnungsnummer, ein Datenblatt). Ein
+Makrokasten hält sie mit der Beschreibung seines Makros, sodass sie auch ohne die Bibliothek bekannt sind; die Liste **Makrokästen (n)**
+zeigt die Version. Ein Kasten, dessen Makro eine andere Version hat, ist *in der Bibliothek geändert*: Die Aktualisierung schreibt die
+neuen Daten und lässt die Elemente stehen, wenn der Inhalt derselbe ist. Ein Kasten ohne Version, wie alle, die platziert wurden, bevor das Makro
+eine hatte, wird nicht allein wegen der Version gemeldet und erhält sie beim Aktualisieren oder Zurückspeichern. *Daten* in der Liste ändert
+die eines Kastens: In einem Makroprojekt erhält sie das daraus generierte Makro, und das Zurückspeichern gibt das Eingegebene seinem Makro. Eine
+Aktualisierung ersetzt das Eingegebene durch das, was das Makro angibt, und meldet es. Zwei Kästen eines Makros mit verschiedenen Versionen werden beim
+Generieren abgelehnt. Befehle: `set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) und dieselben
+Parameter von `define_macro_box`, `make_macro`, `define_macro` und `save_macro`.
+
 **3D-Makros** des Aufbauplans: eine aus einem 3D-Makro eingefügte Baugruppe merkt sich
 das Makro. Wird ein 3D-Makro unter seinem Namen erneut gespeichert (*Als 3D-Makro
 speichern…*) oder durch *Bibliothek abgleichen*
@@ -193,6 +225,13 @@ sich das Makro ändert; ein Kasten, dessen Werte das Makro nicht mehr annimmt od
 Drähte im Weg sind, bleibt unverändert und wird genannt. Eine Eingabe, die das Makro einem
 Symbol vorgibt, wird am Makro geändert, nicht am Symbol. Die Prüfung *Werte platzierter Makros*
 (`macro_values`) nennt Makros, deren Werte nicht mehr passen oder deren Symbole gelöscht wurden.
+
+Das geht auch bei Makros, die nur Platzhalter haben. Das Projekt behält ein solches Makro nicht, seine Werte ändern sich
+deshalb mit dem Makro der Makrobibliothek (`macro` des Befehls), solange es das ist, aus dem der Kasten platziert wurde; ein
+*in der Bibliothek geändertes* wird zuerst aktualisiert. Auch ein **Wertesatz** lässt sich wählen (`preset`): Er tritt an die
+Stelle der angegebenen Parameter, und ein Platzhalter, den er leer lässt oder nicht nennt, bleibt. Angeboten werden nur die Wertesätze, die
+zur Variante und zu den Kombinationen passen, hier und unter *Einfügen mit*; der Mauszeiger auf *passen nicht* nennt die
+übrigen mit dem Grund.
 
 *Eigenschaften* zeigt diese Werte als Felder, wenn etwas von einem platzierten Makro ausgewählt
 ist oder auf einer Seite aus einem Makro nichts. Angeboten werden nur Werte, für die es eine
@@ -360,7 +399,8 @@ Beschreibung, Artikel), Verbindungen (Verbindungsnummer, Farbe, Querschnitt, Kab
 Klemmen (Leiste, Nummer, Funktionstext) und das Prüfprotokoll (die
 Ergebnisse, eine Zeile je Stromkreis; seine Daten und die Besichtigung, eine Zeile je
 Wert) als
-Zeilen; filtern, Zellen direkt bearbeiten, eine
+Zeilen; filtern, Zellen direkt bearbeiten (mit den
+Editoren, die Plugins für die Eigenschaft einer Spalte haben, siehe [Eigenschaftseditoren](../plugins.md#eigenschaftseditoren)), eine
 Spalte füllen oder in den gefilterten Zeilen suchen und ersetzen; CSV-Export / -Import
 für Änderungen in einer
 Tabellenkalkulation (Zeilen nach Schlüssel, nur geänderte Zellen werden übernommen;
@@ -368,6 +408,7 @@ hinzugefügte Zeilen ohne Schlüssel werden nicht übernommen und genannt);
 Zeilen auf freigegebenen Seiten
 bleiben unverändert. Das Umbenennen eines Betriebsmittels nimmt seine Leisten-, Stecker-
 und SPS-Kartendaten mit.
+Die Projektartikel sind eine eigene Tabelle: Texte, Nummern, Preis, elektrische Werte, Größe und Gewicht.
 Der Hin- und Rückweg funktioniert auch mit **Excel**-Dateien (`.xlsx`: exportieren,
 ändern, importieren) und ohne den Editor: `table_get --table devices --path devices.xlsx`
 schreibt eine Tabelle, `table_import` übernimmt die geänderte Datei (CSV oder Excel, am

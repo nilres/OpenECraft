@@ -91,7 +91,6 @@ Function type {}	Toimintotyyppi {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Osan tarjoamat toiminnot. Käytetään laitevalintaan, kosketinkuvaan (varakoskettimet), projektin tarkistukseen ja liitäntämerkintöjen määrittämiseen. Merkinnät luetellaan symbolin liitäntäjärjestyksessä välilyönneillä erotettuina.
 Further prices	Muut hinnat
 Generate from function template	Luo toimintomallista
-Group by	Ryhmittelyperuste
 Hides this form and takes a screenshot of the window as it is now	Piilottaa tämän lomakkeen ja ottaa kuvakaappauksen ikkunasta sellaisena kuin se nyt on
 How deep the opening for the conductor is from the connection point: a longer ferrule looks out of it (0: not known, taken as 8 mm)	Kuinka syvä johtimen aukko on liitäntäpisteestä: pidempi pääteholkki jää siitä ulos (0: ei tiedossa, oletetaan 8 mm)
 How far the wire is tilted to the front (one to the front: to the side it is turned to); negative: to the mounting surface	Kuinka paljon johtoa on kallistettu eteenpäin (eteenpäin suuntautuvalla: siihen suuntaan, johon se on käännetty); negatiivinen: kohti asennuspintaa
