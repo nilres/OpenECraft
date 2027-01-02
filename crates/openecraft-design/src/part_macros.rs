@@ -127,5 +127,43 @@ pub fn place_panel_items(prj: &mut Project, enc: usize, id: u64) -> Vec<u64> {
     ids
 }
 
+/// Puts the devices `items` ([`panel::row::row`]) into the enclosure `enc`: one placed before moves there, another one
+/// brings the further items of its 3D macro. Gives the ids of the devices and those of the further items.
+pub fn place_devices(prj: &mut Project, enc: usize, items: Vec<panel::PanelItem>) -> (Vec<u64>, Vec<u64>) {
+    let (mut ids, mut around) = (Vec::new(), Vec::new());
+    for mut it in items {
+        let old = prj.layout.find_device(&it.tag).map(|(e, i)| (e, i.clone()));
+        let id = prj.new_id();
+        it.id = id;
+        ids.push(id);
+        prj.layout.enclosures[enc].items.push(it);
+        match old {
+            Some((oe, was)) => panel::row::take_place(prj, enc, id, oe, was),
+            None => around.extend(place_panel_items(prj, enc, id)),
+        }
+    }
+    (ids, around)
+}
+
+/// Puts the accessories, rails, cable ducts or busbars `items` ([`panel::placing::placed`]) into the enclosure `enc`, an
+/// accessory with the further items of its 3D macro. Gives the ids of the items and those of the further ones.
+pub fn place_items(prj: &mut Project, enc: usize, items: Vec<panel::PanelItem>) -> (Vec<u64>, Vec<u64>) {
+    let (mut ids, mut around) = (Vec::new(), Vec::new());
+    for mut it in items {
+        it.id = prj.new_id();
+        let accessory = it.kind == panel::ItemKind::Accessory;
+        if accessory {
+            // A frame that joins two enclosures goes into the nearest opening made for it.
+            panel::fit::into_opening(prj, enc, &mut it);
+        }
+        let id = panel::fit::add_panel(prj, enc, it);
+        ids.push(id);
+        if accessory {
+            around.extend(place_panel_items(prj, enc, id));
+        }
+    }
+    (ids, around)
+}
+
 #[cfg(test)]
 mod tests;

@@ -600,6 +600,18 @@ fn connections_are_grouped_by_what_they_are() {
     assert_eq!(unit.potential, c.potential);
 }
 
+#[test]
+fn a_page_filter_limits_the_pages_but_not_the_one_open() {
+    let prj = sample::demo_project();
+    let def = view("pages");
+    let all = rows(&prj, &Index::build(&prj), &def).unwrap();
+    let kept = BTreeSet::from([prj.pages[1].id]);
+    let shown = |current: Option<Object>| tree(&prj, &def, &all, &ViewParams { pages: Some(&kept), current, ..Default::default() }).unwrap().count;
+    assert_eq!(shown(None), 1);
+    assert_eq!(shown(Some(Object::Page(prj.pages[0].id))), 2);
+    assert_eq!(shown(Some(Object::Page(prj.pages[1].id))), 1);
+}
+
 /// F06.8: a connection planned and not drawn is listed under its devices.
 #[test]
 fn unplaced_connections_are_listed_too() {
