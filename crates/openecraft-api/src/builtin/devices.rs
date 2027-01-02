@@ -554,6 +554,9 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("step", Kind::Int, tr_const!("Counting step (default 1)")),
             optional("reuse", Kind::Str, tr_const!("never (a freed number is not given again) or fill_gaps (the lowest free number)")),
             optional_values("insertion", tr_const!("The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)"), &["number", "later", "empty"]),
+            optional("keep_prefix", Kind::Bool, tr_const!("A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)")),
+            optional("keep_letters", Kind::Bool, tr_const!("A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)")),
+            optional("signs", Kind::Object, tr_const!("The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -")),
         ],
         run: device_tags,
     },
@@ -578,7 +581,8 @@ fn reuse_code(r: Reuse) -> &'static str {
 }
 
 fn device_tags_json(s: &DeviceTags) -> Value {
-    json!({ "by_format": s.by_format, "format": s.format, "letters": s.letters, "start": s.start, "step": s.step, "reuse": reuse_code(s.reuse), "insertion": s.insertion.key() })
+    json!({ "by_format": s.by_format, "format": s.format, "letters": s.letters, "start": s.start, "step": s.step, "reuse": reuse_code(s.reuse), "insertion": s.insertion.key(),
+        "keep_prefix": s.keep_prefix, "keep_letters": s.keep_letters, "signs": s.signs })
 }
 
 fn device_tags(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -610,6 +614,14 @@ fn device_tags(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     if let Some(v) = a.str("insertion") {
         let v = v.trim().to_ascii_lowercase();
         s.insertion = Insertion::ALL.into_iter().find(|m| m.key() == v).ok_or_else(|| tr_fmt!("Unknown value for insertion: {} (number, later or empty)", v))?;
+    }
+    for (key, to) in [("keep_prefix", &mut s.keep_prefix), ("keep_letters", &mut s.keep_letters)] {
+        if let Some(v) = a.value(key) {
+            *to = v.as_bool().unwrap_or_default();
+        }
+    }
+    if let Some(v) = a.value("signs") {
+        s.signs = serde_json::from_value(v.clone()).map_err(|e| format!("signs: {e}"))?;
     }
     s.check()?;
     let shown = device_tags_json(&s);
@@ -1586,7 +1598,7 @@ fn renumber_devices(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let own = &prj.device_tags;
     let format = a.str("format").map(str::trim).filter(|f| !f.is_empty()).map(str::to_string)
         .unwrap_or_else(|| if own.by_format { own.format.clone() } else { defaults.format.clone() });
-    TagFormat::parse(&format)?;
+    TagFormat::parse(&format)?.check()?;
     let structure = a.str("structure").unwrap_or_default().trim().to_string();
     Dt::filter(&structure)?;
     let mut opts = DeviceNumbering {

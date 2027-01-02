@@ -1,4 +1,5 @@
 # English<TAB>Türkçe – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}', {} için işaret olamaz: en fazla iki karakter, harf, rakam, boşluk veya yapı işareti içermez
 (any)	(herhangi)
 (missing main function)	(ana fonksiyon eksik)
 (no part)	(parça yok)
@@ -35,6 +36,7 @@ A checkpoint needs a name	Kontrol noktasının adı olmalı
 A column of a view has only a header, a format and a width	Bir görünüm sütununun yalnızca başlığı, biçimi ve genişliği vardır
 A corner of the region is no finite number	Bölgenin bir köşesi sonlu bir sayı değil
 A corner of the region lies more than {} mm from the origin	Bölgenin bir köşesi orijinden {} mm'den daha uzakta
+A counter in letters comes after the identifying letters, with a separator between it and other letters	Harfli sayaç, tanım harflerinden sonra gelir ve diğer harflerle arasında bir ayırıcı bulunur
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Gün ışığı faktörü 0 ile 100 % arasındadır; 0 kullanımınkini alır
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Bir cihazın veya kablonun etiketinde soru işareti var ya da bir cihazın etiketi yok: sonra numaralandırılmak üzere yerleştirilmiş veya yapıştırılmış; etiketi olmayan bir cihaz hiçbir raporda listelenmez. Çözüm: bunlar için cihaz numaralandırmayı veya kablo numaralandırmayı çalıştırın ya da etiketi elle verin.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Bir cihaz veya aksesuar saca vidalanmış ama parçası montaj deliklerini belirtmiyor ya da bir cihaz kapıda ama parçası kesimi belirtmiyor. Delik şablonu ve makinelerin programları bu durumda karşılıklı köşelerde iki delik veya dış hattına göre bir kesim (kumanda ve sinyal cihazlarında Ø 22.5 mm) varsayar, bu uymayabilir. Çözüm: parçanın montaj deliklerini veya kesimini üreticinin çiziminden girin ya da öğe için İşleme seçeneğini kapatın ve elle yapın.
@@ -2490,7 +2492,9 @@ The coordinates of the reference point must be numbers	Referans noktasının koo
 The coordinates of the reference point {} are not valid	{} referans noktasının koordinatları geçerli değil
 The corner radius is at most half the short side: {} mm	Köşe yarıçapı en fazla kısa kenarın yarısıdır: {} mm
 The corners of the plot boundary must be numbers	Arsa sınırının köşeleri sayı olmalıdır
+The counter cannot be filled with '{}'	Sayaç '{}' ile doldurulamaz
 The counter has at most 9 digits	Sayaç en fazla 9 basamaklıdır
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	n sayacı en sonda gelir ya da ardından bir ayırıcı gelir: hemen arkasındaki rakamlar numaranın parçası olarak okunurdu
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Arsanın gün ışığı bir ana ayarlanmış ve referans noktasının enlemi ve boylamı yok: güneş konumlandırılamaz
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demo projesi: PLC giriş ve çıkışları, raylar, kablo kanalları ve kapı cihazlarıyla pano yerleşimi, kapı kablo demeti ve motor kablosu.
 The device pages have the property {} twice	Cihaz sayfalarında {} özelliği iki kez var
@@ -2525,6 +2529,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	{0} raporunun formu, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	{} raporunun formu {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The format ended with an error	Biçim bir hatayla sona erdi
+The format has a bracket without its counterpart	Biçimde eşi olmayan bir parantez var
 The formula ends too early	Formül çok erken bitiyor
 The frame takes 0 to less than 1 of a window	Çerçeve bir pencerenin 0 ila 1'den azını kaplar
 The function definition needs a key and a name	Fonksiyon tanımı için bir anahtar ve ad gerekli

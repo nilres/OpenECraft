@@ -672,6 +672,15 @@ leurs emplacements. Un numéro attribué une fois n'est plus réattribué, sauf 
 les trous des appareils supprimés* est choisi ; chaque repère attribué automatiquement
 est marqué dans l'historique. Commandes : `device_tags`, `next_device_tag`.
 
+Le compteur peut être complété par un autre caractère que `0` (`pad(n, 3, "_")`) ou compter en lettres (`alpha(n)` :
+A à Z, puis AA), derrière les lettres repères et un séparateur. Un format qui enfreint une règle est refusé avec la
+raison : il lui faut les lettres repères, le compteur une fois au plus et sans chiffres juste après, et il ne contient ni
+signes de la structure ni parenthèse sans son pendant. Les lettres repères sont celles de la norme de lettres choisie pour
+le projet. *Garder le numéro devant les lettres repères* fait de `-1CR7` un `-1CR1` quand les appareils sont renumérotés,
+et de sa copie un `-1CR8` ; *Garder les lettres derrière le numéro* fait de `-K7a` et `-K7b` des `-K1a` et `-K1b`. *Signe
+devant le nom, par lettre repère* change ce que les pages montrent à la place de `-` (`W1` pour les câbles) ; le projet,
+les navigateurs et les listes gardent le `-`. Commandes : `device_tags` avec `keep_prefix`, `keep_letters` et `signs`.
+
 *Au placement d'un symbole* choisit entre un numéro, un repère à numéroter plus tard (`-K1?`, aucun numéro
 n'est consommé) et aucun repère. Sans repère, un appareil et ses contacts restent sans nom ; bornes, épissures,
 connecteurs, cartes API, boîtes d'appareil et articles placés en reçoivent toujours un, comme un symbole

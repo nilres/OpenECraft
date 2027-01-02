@@ -165,6 +165,7 @@ Control	制御
 Control voltage	制御電圧
 Controller	コントローラー
 Cooling	冷却
+Copies keep it too. A format that writes a number before the letters itself replaces it.	コピーも保持します。形式自体が文字の前に番号を書く場合は置き換えます。
 Copper	銅
 Copper bars	銅バー
 Copy	コピー
@@ -364,6 +365,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	IT 系統
 Identifier	識別子
 Identifying letter	識別文字
+If the format ends with a counter of digits. -K1a and -K1b stay together.	形式が数字のカウンターで終わる場合。-K1a と -K1b は一緒のままです。
 Illuminance of the ceiling	天井の照度
 Illuminance of the walls	壁の照度
 Image	画像
@@ -405,6 +407,8 @@ Its MPP tracker (input), from 1	そのMPPトラッカー（入力）、1から
 Job	ジョブ
 Join the Discord server	Discord サーバーに参加
 Jumper	ジャンパー
+Keep the letters behind the number (-K3a)	番号の後の文字を保持（-K3a）
+Keep the number before the identifying letters (-1CR2)	識別文字の前の番号を保持（-1CR2）
 Key	キー
 Key of the setting, e.g. project.warn_moved or warn_moved	設定のキー（例: project.warn_moved または warn_moved）
 Kind	種類
@@ -935,6 +939,7 @@ Show the logos of the catalogs	カタログのロゴを表示
 Show the page that was open last in the reopened project	再び開いたプロジェクトで前回開いていたページを表示する
 Show the row after the column	列の後に行を表示
 Side	側
+Sign before the name, per identifying letter	名前の前の記号（識別文字ごと）
 Sign in	サインイン
 Sign in with Cloudflare Access	Cloudflare Access でサインイン
 Sign in with Cloudflare Access in the web browser…	Web ブラウザーで Cloudflare Access にサインイン中…

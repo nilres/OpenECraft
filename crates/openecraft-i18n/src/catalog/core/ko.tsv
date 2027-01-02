@@ -1,4 +1,5 @@
 # English<TAB>한국어 – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}'은(는) {}의 기호가 될 수 없습니다. 최대 두 문자이며 문자, 숫자, 공백, 구조의 기호는 사용할 수 없습니다
 (any)	(모두)
 (missing main function)	(주 기능 누락됨)
 (no part)	(부품 없음)
@@ -32,6 +33,7 @@ A checkpoint needs a name	체크포인트에는 이름이 필요합니다
 A column of a view has only a header, a format and a width	보기의 열에는 머리글, 형식 및 너비만 있습니다
 A corner of the region is no finite number	영역의 꼭짓점이 유한한 수가 아닙니다
 A corner of the region lies more than {} mm from the origin	영역의 꼭짓점이 원점에서 {} mm를 넘게 떨어져 있습니다
+A counter in letters comes after the identifying letters, with a separator between it and other letters	문자 카운터는 식별 문자 뒤에 오며, 다른 문자와의 사이에 구분 기호가 있어야 합니다
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	주광률은 0~100 % 사이입니다. 0은 용도의 값을 따릅니다
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	장치나 케이블의 태그에 물음표가 있거나 장치에 태그가 없습니다. 나중에 번호를 매기려고 배치하거나 붙여넣은 것이며, 태그가 없는 장치는 어떤 보고서에도 나열되지 않습니다. 해결: 해당 항목에 장치 번호 지정이나 케이블 번호 지정을 실행하거나 태그를 직접 지정하세요.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	기기 또는 부속품이 판에 나사로 고정되어 있지만 부품에 장착 구멍이 없거나, 기기가 도어에 있지만 부품에 컷아웃이 없습니다. 이때 드릴 패턴과 기계 프로그램은 마주 보는 모서리의 구멍 두 개 또는 외형에 따른 컷아웃(조작 및 신호 기기는 Ø 22.5 mm)을 가정하며, 이는 맞지 않을 수 있습니다. 해결: 제조사 도면에서 부품의 장착 구멍 또는 컷아웃을 입력하거나, 항목의 가공을 끄고 수동으로 만드십시오.
@@ -2371,7 +2373,9 @@ The coordinates of the reference point must be numbers	기준점의 좌표는 �
 The coordinates of the reference point {} are not valid	기준점 {}의 좌표가 유효하지 않습니다
 The corner radius is at most half the short side: {} mm	모서리 반경은 짧은 변의 절반 이하입니다: {} mm
 The corners of the plot boundary must be numbers	부지 경계의 꼭짓점은 숫자여야 합니다
+The counter cannot be filled with '{}'	카운터를 '{}'(으)로 채울 수 없습니다
 The counter has at most 9 digits	카운터는 최대 9자리입니다
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	카운터 n은 마지막에 오거나 뒤에 구분 기호가 와야 합니다. 바로 뒤의 숫자는 번호의 일부로 읽힙니다
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	부지의 주광이 한 시점으로 설정되었지만 기준점에 위도와 경도가 없어 태양의 위치를 정할 수 없습니다
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	데모 프로젝트: PLC 입력 및 출력, 레일, 덕트, 도어 장치가 있는 외함 배치도, 도어 하네스 및 모터 케이블.
 The device pages have the property {} twice	기기 페이지에 속성 {}이(가) 두 번 있습니다
@@ -2400,6 +2404,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	보고서 {}의 양식은 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	보고서 {}의 양식은 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The format ended with an error	형식이 오류로 종료되었습니다
+The format has a bracket without its counterpart	형식에 짝이 없는 괄호가 있습니다
 The formula ends too early	수식이 너무 일찍 끝납니다
 The frame takes 0 to less than 1 of a window	프레임은 창문의 0 이상 1 미만을 차지합니다
 The function definition needs a key and a name	기능 정의에는 키와 이름이 필요합니다

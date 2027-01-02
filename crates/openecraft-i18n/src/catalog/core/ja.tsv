@@ -1,4 +1,5 @@
 # English<TAB>日本語 – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' は {} の記号にできません。2 文字以内で、文字、数字、空白、構造の記号は使えません
 (any)	(任意)
 (missing main function)	(主機能なし)
 (no part)	(部品なし)
@@ -32,6 +33,7 @@ A checkpoint needs a name	チェックポイントには名前が必要です
 A column of a view has only a header, a format and a width	ビューの列には見出し、書式、幅だけを設定できます
 A corner of the region is no finite number	領域の角が有限の数ではありません
 A corner of the region lies more than {} mm from the origin	領域の角が原点から {} mm より離れています
+A counter in letters comes after the identifying letters, with a separator between it and other letters	文字のカウンターは識別文字の後に置き、他の文字との間に区切り文字が必要です
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	昼光率は0～100 %です。0は用途の値になります
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	デバイスまたはケーブルのタグに「?」が付いているか、デバイスにタグがありません。後で番号を付けるために配置または貼り付けられたもので、タグのないデバイスはどのレポートにも表示されません。対処: デバイスまたはケーブルの番号付けを実行するか、手動でタグを付けてください。
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	機器または付属品が板にねじ止めされているのに部品に取付穴の指定がないか、機器が扉にあるのに部品に切り欠きの指定がありません。その場合、穴あけパターンと機械のプログラムは対角の 2 つの穴、または外形に合わせた切り欠き (操作機器と表示機器は Ø 22.5 mm) を仮定しますが、合わないことがあります。対処: メーカーの図面から部品の取付穴または切り欠きを入力するか、その項目の加工をオフにして手作業で加工します。
@@ -2390,7 +2392,9 @@ The coordinates of the reference point must be numbers	基準点の座標は数�
 The coordinates of the reference point {} are not valid	基準点 {} の座標が無効です
 The corner radius is at most half the short side: {} mm	角の半径は短い辺の半分以下です: {} mm
 The corners of the plot boundary must be numbers	敷地境界の頂点は数値でなければなりません
+The counter cannot be filled with '{}'	カウンターを '{}' で埋めることはできません
 The counter has at most 9 digits	カウンターは最大9桁です
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	カウンター n は最後に置くか、後に区切り文字を置きます。直後の数字は番号の一部として読まれます
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	敷地の昼光がある時刻に設定されていますが、その基準点には緯度と経度がありません: 太陽の位置を決められません
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	デモプロジェクト：PLC の入出力、レール、配線ダクト、扉機器を含む盤の配置図、扉ハーネス、モータケーブル。
 The device pages have the property {} twice	機器のページにプロパティ {} が 2 回あります
@@ -2419,6 +2423,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	レポート {} のフォームは規格 {} からのもので、リストで {} より下にあります
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	レポート {} のフォームは規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The format ended with an error	書式がエラーで終了しました
+The format has a bracket without its counterpart	形式に対応する括弧がない括弧があります
 The formula ends too early	数式が不完全です
 The frame takes 0 to less than 1 of a window	枠は窓の0以上1未満を占めます
 The function definition needs a key and a name	機能定義にはキーと名前が必要です

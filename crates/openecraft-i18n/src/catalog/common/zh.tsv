@@ -164,6 +164,7 @@ Control	控制
 Control voltage	控制电压
 Controller	控制器
 Cooling	冷却
+Copies keep it too. A format that writes a number before the letters itself replaces it.	复制的设备也保留它。如果格式本身在字母前写入编号，则替换它。
 Copper	铜
 Copper bars	铜排
 Copy	复制
@@ -363,6 +364,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	IT 系统
 Identifier	标识
 Identifying letter	标识字母
+If the format ends with a counter of digits. -K1a and -K1b stay together.	如果格式以数字计数器结尾。-K1a 和 -K1b 保持在一起。
 Illuminance of the ceiling	天花板照度
 Illuminance of the walls	墙照度
 Image	图像
@@ -404,6 +406,8 @@ Its MPP tracker (input), from 1	其 MPP 跟踪器（输入），从 1 开始
 Job	作业
 Join the Discord server	加入 Discord 服务器
 Jumper	跳线
+Keep the letters behind the number (-K3a)	保留编号后的字母（-K3a）
+Keep the number before the identifying letters (-1CR2)	保留标识字母前的编号（-1CR2）
 Key	键
 Key of the setting, e.g. project.warn_moved or warn_moved	设置的键，例如 project.warn_moved 或 warn_moved
 Kind	类型
@@ -934,6 +938,7 @@ Show the logos of the catalogs	显示目录的标志
 Show the page that was open last in the reopened project	在重新打开的项目中显示上次打开的页面
 Show the row after the column	在列后显示行
 Side	侧
+Sign before the name, per identifying letter	名称前的符号，按标识字母
 Sign in	登录
 Sign in with Cloudflare Access	使用 Cloudflare Access 登录
 Sign in with Cloudflare Access in the web browser…	正在网页浏览器中使用 Cloudflare Access 登录…

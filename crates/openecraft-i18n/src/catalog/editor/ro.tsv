@@ -2478,6 +2478,7 @@ Pages in the structure of their group	Pagini în structura grupului lor
 Pages of revision {}	Paginile reviziei {}
 Pages of the panel layout and of buildings stay in their project	Paginile amplasării în tablou și ale clădirilor rămân în proiectul lor
 Pages of the selected block	Paginile blocului selectat
+Pages show this sign in place of -. Without one a tag that shows a structure keeps the -. The project itself always keeps it.	Paginile arată acest semn în loc de -. Fără semn, o etichetă care arată o structură păstrează -. Proiectul însuși îl păstrează mereu.
 Pages sorted by designation	Pagini sortate după denumire
 Pages, panel layout and plans	Pagini, amplasare în tablou și planuri
 Pair cross-reference	Referință pereche
@@ -4084,6 +4085,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan	Rotiță: zoom · t
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Rotiță: zoom · glisare: mutare · clic pe o încăpere: planul ei · glisați un colț al limitei terenului
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Rotiță: zoom · clic dreapta: anulare · grafica se aliniază la 0,5 mm, punctele de conexiune la grila de 4 mm
 When a symbol is placed	La plasarea unui simbol
+When devices are numbered again	Când dispozitivele sunt renumerotate
 When it differs from the page	Când diferă de pagină
 Where	Poziție
 Where it is on its way; drag to put it there by hand	Unde se află pe cursa ei; trageți pentru a o așeza acolo manual
@@ -4292,6 +4294,7 @@ not translated into {}	netradus în {}
 only here: taking over removes it	doar aici: preluarea îl elimină
 only there: taking over adds it	doar acolo: preluarea îl adaugă
 own class	clasă proprie
+pad(n, 3, \"_\") fills it with another character than 0, and alpha(n) counts in letters (A to Z, then AA) behind a separator: letter & page & \".\" & alpha(n).	pad(n, 3, \"_\") îl completează cu alt caracter decât 0, iar alpha(n) numără în litere (de la A la Z, apoi AA) după un separator: letter & page & \".\" & alpha(n).
 pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) scrie pagina 9 ca 09, pad(n, 3) contorul cu trei cifre.
 part number	număr de articol
 part {} not found	articolul {} nu a fost găsit

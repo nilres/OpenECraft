@@ -1,4 +1,5 @@
 # English<TAB>Українська – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' не може бути знаком {}: не більше двох символів, без літер, цифр, пробілів і знаків структури
 (any)	(будь-який)
 (missing main function)	(відсутня головна функція)
 (no part)	(без виробу)
@@ -35,6 +36,7 @@ A checkpoint needs a name	Контрольній точці потрібна н�
 A column of a view has only a header, a format and a width	Стовпець подання має лише заголовок, формат і ширину
 A corner of the region is no finite number	Кут області не є скінченним числом
 A corner of the region lies more than {} mm from the origin	Кут області лежить далі ніж {} мм від початку координат
+A counter in letters comes after the identifying letters, with a separator between it and other letters	Літерний лічильник стоїть після літерного коду, з роздільником між ним та іншими літерами
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коефіцієнт денного світла лежить між 0 і 100 %; 0 бере значення призначення
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Пристрій або кабель має позначення зі знаком питання, або пристрій не має позначення: його розміщено або вставлено для пізнішої нумерації, і жоден звіт не містить пристроїв без позначення. Рішення: виконайте для них нумерацію пристроїв або нумерацію кабелів чи задайте позначення вручну.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Пристрій або приладдя прикручено до листа, але у виробі не вказано кріпильні отвори, або пристрій стоїть у дверях, а у виробі не вказано виріз. Тоді схема свердління та програми верстатів припускають два отвори в протилежних кутах або виріз за контуром (Ø 22.5 мм для пристроїв керування та сигналізації), що може не підійти. Виправлення: введіть кріпильні отвори або виріз виробу за кресленням виробника або вимкніть для елемента параметр Обробка і зробіть їх вручну.
@@ -2480,7 +2482,9 @@ The coordinates of the reference point must be numbers	Координати оп
 The coordinates of the reference point {} are not valid	Координати опорної точки {} недійсні
 The corner radius is at most half the short side: {} mm	Радіус кута не більший за половину короткої сторони: {} мм
 The corners of the plot boundary must be numbers	Кути межі ділянки мають бути числами
+The counter cannot be filled with '{}'	Лічильник не можна доповнювати символом '{}'
 The counter has at most 9 digits	Лічильник має не більше 9 цифр
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	Лічильник n стоїть останнім, або за ним іде роздільник: цифри одразу за ним читалися б як частина номера
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Денне світло ділянки задано на момент часу, а її опорна точка не має широти та довготи: сонце неможливо розмістити
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстраційний проєкт: входи та виходи ПЛК, компонування шафи з рейками, кабель-каналами та пристроями на дверях, джгут дверей і кабель двигуна.
 The device pages have the property {} twice	Сторінки пристроїв містять властивість {} двічі
@@ -2514,6 +2518,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	Форма звіту {} походить зі стандарту {}, нижче у списку, ніж {}
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Форма звіту {} походить зі стандарту {}: щоб змінити форму проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The format ended with an error	Формат завершився з помилкою
+The format has a bracket without its counterpart	У форматі є дужка без пари
 The formula ends too early	Формула закінчується занадто рано
 The frame takes 0 to less than 1 of a window	Рама займає від 0 до менше 1 вікна
 The function definition needs a key and a name	Визначенню функції потрібні ключ і назва

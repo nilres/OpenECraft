@@ -9,6 +9,8 @@ A connection needs two different connection points	连接需要两个不同的�
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	约束说明柜体中两个元件的相对位置。元件可以移开：不会自动跟随。解决：把元件移回原位，修改约束的值，或删除约束。
 A copper bar needs at least one segment	铜排至少需要一个段
 A device cannot join itself	设备不能与自身合并
+A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)	如果格式以数字计数器结尾，重新编号的设备保留编号后的字母（-K3a）；仅在这些字母上不同的设备保持在一起（默认关闭）
+A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)	重新编号或复制的设备保留标识字母前的编号（-1CR2），除非格式在该处写入编号（默认关闭）
 A mounting plane cannot be parallel to {}	安装平面不能与 {} 平行
 A new formula {} needs its formula	新公式 {} 需要公式内容
 A new page type needs the built-in type it is based on: {}	新的页类型需要它所基于的内置类型：{}
@@ -1821,6 +1823,7 @@ The second program instead, which cuts only the holding tabs that the first one 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	按顺序排列的分段：带有键 key（分段 points 会与条目的连接点比较）、显示名称 name（默认：该键的随附分段的名称）和新编号步长 step（默认 1）的对象
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	窗玻璃上污垢留下的日光占比，大于 0 至 1（默认 0.9）
 The share of the wire's length must be from 0 to 1	导线长度比例必须在 0 到 1 之间
+The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -	页面在设备组名称前显示的符号，代替 -：由标识字母和符号组成的对象（空：无），替换之前的设置。仅当标识不显示结构时才省略符号；项目保留 -
 The standard of the project whose items are sent, to its own master library; default: general	要发送其条目的项目标准，发送到该标准自己的主库；默认：general
 The standard to copy it from (default: the one it resolves from)	从哪个标准复制（默认：其解析来源的标准）
 The standard to copy it into	复制到哪个标准
@@ -2080,6 +2083,7 @@ left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_l
 left, right, above or below in the symbol's own orientation, or auto	符号自身方向上的 left, right, above 或 below, 或 auto
 left, right, above or below on the page, or auto (default)	页面上的 left, right, above 或 below, 或 auto (默认)
 letter = format, one per line, e.g. Q = letter & page & column	字母 = 格式，每行一个，例如 Q = letter & page & column
+letter = sign, one per line, e.g. W = for none; pages show it in place of -	字母 = 符号，每行一个，例如 W = 表示无；页面显示它代替 -
 limit must be at least 1 and offset at least 0	limit 必须至少为 1，offset 必须至少为 0
 main (default), supplementary or functional	main（默认）, supplementary 或 functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm、in（小数英寸）或 fraction（带分数的英寸，精确到 1/16）

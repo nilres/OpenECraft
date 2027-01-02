@@ -45,15 +45,15 @@ impl Project {
             }
             None => format.fill(letter, "", "", ""),
         };
-        let counter = |prefix: String, suffix: String, digits: usize, start: u64| {
-            let mut c = Counter { group: DEVICE.into(), prefix, suffix, digits, start, step: settings.step.max(1).into(), reuse: settings.reuse, key: None };
+        let counter = |prefix: String, suffix: String, count: Count, start: u64| {
+            let mut c = Counter { group: DEVICE.into(), prefix, suffix, count, start: count.first(start), step: settings.step.max(1).into(), reuse: settings.reuse, key: None };
             c.key = scope_by_ids(&self.structures, &c.pattern());
             c
         };
         let head = format!("{structure}-{}", filled.head);
         match filled.counter {
-            Some((digits, suffix)) => TagPlan::Counted(counter(head, suffix, digits, settings.start.into())),
-            None => TagPlan::Fixed(head.clone(), Counter { step: 1, ..counter(format!("{head}."), String::new(), 0, 2) }),
+            Some((count, suffix)) => TagPlan::Counted(counter(head, suffix, count, settings.start.into())),
+            None => TagPlan::Fixed(head.clone(), Counter { step: 1, ..counter(format!("{head}."), String::new(), Count::default(), 2) }),
         }
     }
 

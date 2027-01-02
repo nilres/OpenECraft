@@ -9,6 +9,8 @@ A connection needs two different connection points	Un collegamento richiede due 
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Un vincolo dice come sono posti due elementi di un armadio l'uno rispetto all'altro. Gli elementi si possono spostare: nulla li segue da solo. Rimedio: riportare gli elementi al loro posto, cambiare il valore del vincolo o eliminarlo.
 A copper bar needs at least one segment	Una barra di rame richiede almeno un tratto
 A device cannot join itself	Un dispositivo non può unirsi a se stesso
+A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)	Un dispositivo rinumerato mantiene le lettere dopo il suo numero (-K3a), se il formato termina con un contatore in cifre; i dispositivi che differiscono solo in esse restano insieme (disattivato per impostazione predefinita)
+A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)	Un dispositivo rinumerato o copiato mantiene il numero prima delle sue lettere identificative (-1CR2), a meno che il formato ne scriva uno lì (disattivato per impostazione predefinita)
 A mounting plane cannot be parallel to {}	Un piano di montaggio non può essere parallelo a {}
 A new formula {} needs its formula	Una nuova formula {} richiede la sua formula
 A new page type needs the built-in type it is based on: {}	Un nuovo tipo di pagina richiede il tipo predefinito su cui si basa: {}
@@ -1847,6 +1849,7 @@ The second program instead, which cuts only the holding tabs that the first one 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	I segmenti nel loro ordine: oggetti con una chiave key (un segmento points è confrontato con i punti di connessione dell'elemento), un nome mostrato name (predefinito: quello del segmento fornito con la chiave) e il passo step dei nuovi numeri (predefinito 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	La quota di luce diurna che la sporcizia lascia passare sul vetro delle finestre, superiore a 0 fino a 1 (predefinito 0,9)
 The share of the wire's length must be from 0 to 1	La frazione della lunghezza del conduttore deve essere tra 0 e 1
+The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -	Il segno che le pagine mostrano prima dei nomi di un gruppo di dispositivi al posto di -: un oggetto di lettere identificative e segni (vuoto: nessuno), che sostituisce il precedente. Il segno è omesso solo dove una sigla non mostra alcuna struttura; il progetto mantiene il -
 The standard of the project whose items are sent, to its own master library; default: general	La norma del progetto i cui elementi vengono inviati, alla propria libreria principale; predefinita: general
 The standard to copy it from (default: the one it resolves from)	La norma da cui copiarlo (predefinita: quella da cui viene risolto)
 The standard to copy it into	La norma in cui copiarlo
@@ -2106,6 +2109,7 @@ left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_l
 left, right, above or below in the symbol's own orientation, or auto	left, right, above o below nell'orientamento proprio del simbolo, oppure auto
 left, right, above or below on the page, or auto (default)	left, right, above o below sulla pagina, oppure auto (predefinito)
 letter = format, one per line, e.g. Q = letter & page & column	lettera = formato, uno per riga, ad es. Q = letter & page & column
+letter = sign, one per line, e.g. W = for none; pages show it in place of -	lettera = segno, uno per riga, ad es. W = per nessuno; le pagine lo mostrano al posto di -
 limit must be at least 1 and offset at least 0	limit deve essere almeno 1 e offset almeno 0
 main (default), supplementary or functional	main (predefinito), supplementary o functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (pollici decimali) o fraction (pollici con frazioni fino a 1/16)

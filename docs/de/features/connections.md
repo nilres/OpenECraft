@@ -704,6 +704,16 @@ wieder vergeben, außer *Lücken gelöschter Betriebsmittel füllen* ist gewähl
 automatisch vergebene Kennzeichen wird im Verlauf markiert. Befehle: `device_tags`,
 `next_device_tag`.
 
+Der Zähler kann mit einem anderen Zeichen als `0` aufgefüllt werden (`pad(n, 3, "_")`) oder in Buchstaben zählen
+(`alpha(n)`: A bis Z, dann AA), hinter den Kennbuchstaben und einem Trennzeichen. Ein Format, das eine Regel verletzt,
+wird mit dem Grund abgelehnt: Es braucht die Kennbuchstaben, hat den Zähler höchstens einmal und keine Ziffern direkt
+dahinter und enthält keine Zeichen der Struktur und keine Klammer ohne Gegenstück. Die Kennbuchstaben sind die der
+Kennbuchstaben-Norm, die für das Projekt gewählt ist. Mit *Die Nummer vor den Kennbuchstaben behalten* wird `-1CR7` beim
+neuen Nummerieren zu `-1CR1` und eine Kopie davon zu `-1CR8`; mit *Die Buchstaben hinter der Nummer behalten* werden
+`-K7a` und `-K7b` zu `-K1a` und `-K1b`. *Vorzeichen vor dem Namen, je Kennbuchstabe* ändert, was die Seiten statt `-`
+zeigen (`W1` für Kabel); das Projekt, die Navigatoren und die Listen behalten das `-`. Befehle: `device_tags` mit
+`keep_prefix`, `keep_letters` und `signs`.
+
 *Beim Platzieren eines Symbols* wählt zwischen einer Nummer, einem später zu nummerierenden Kennzeichen
 (`-K1?`, es wird keine Nummer verbraucht) und keinem Kennzeichen. Ohne Kennzeichen bleiben ein
 Betriebsmittel und seine Kontakte unbenannt; Klemmen, Spleiße, Stecker, SPS-Karten, Gerätekästen und platzierte

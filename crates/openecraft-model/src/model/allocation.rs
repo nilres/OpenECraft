@@ -252,8 +252,8 @@ pub struct Counter {
     pub group: String,
     pub prefix: String,
     pub suffix: String,
-    /// Least digits of the number (leading zeros).
-    pub digits: usize,
+    /// How the number is written.
+    pub count: Count,
     pub start: u64,
     pub step: u64,
     pub reuse: Reuse,
@@ -273,17 +273,16 @@ impl Counter {
     }
 
     pub fn value(&self, n: u64) -> String {
-        format!("{}{n:0width$}{}", self.prefix, self.suffix, width = self.digits)
+        format!("{}{}{}", self.prefix, self.count.text(n), self.suffix)
     }
 
     /// The number of `value` when it has the pattern of the counter.
     pub fn number(&self, value: &str) -> Option<u64> {
-        let digits = value.strip_prefix(&self.prefix)?.strip_suffix(&self.suffix)?;
-        (!digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit())).then(|| digits.parse().ok()).flatten()
+        self.count.number(value.strip_prefix(&self.prefix)?.strip_suffix(&self.suffix)?)
     }
 }
 
-pub use openecraft_base::tag_format::{upgrade, Field, Filled, TagFormat};
+pub use openecraft_base::tag_format::{upgrade, Count, Field, Filled, TagFormat};
 
 /// The tag a function gets when its symbol is placed and neither a tag is given nor one adopted (roadmap F25.8).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -330,6 +329,18 @@ pub struct DeviceTags {
     pub reuse: Reuse,
     #[serde(skip_serializing_if = "Insertion::is_default")]
     pub insertion: Insertion,
+    /// The number before the identifying letters stays when a device is numbered again or copied (`-1CR2`), unless the
+    /// format writes something numbered there itself.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub keep_prefix: bool,
+    /// The letters behind the number stay when a device is numbered again (`-K3a`), if the format ends with a counter of
+    /// digits; devices that differ in them only stay together.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub keep_letters: bool,
+    /// The sign pages show before the names of a device group, by its identifying letters, in place of `-`; nothing else
+    /// changes, the project keeps the `-`.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub signs: BTreeMap<String, String>,
 }
 
 /// The settings as stored: formats of the syntax of #952 are converted into expressions when read ([`upgrade`]), in
@@ -344,19 +355,22 @@ struct StoredTags {
     step: u32,
     reuse: Reuse,
     insertion: Insertion,
+    keep_prefix: bool,
+    keep_letters: bool,
+    signs: BTreeMap<String, String>,
 }
 
 impl Default for StoredTags {
     fn default() -> StoredTags {
         let d = DeviceTags::default();
-        StoredTags { by_format: d.by_format, format: d.format, letters: d.letters, start: d.start, step: d.step, reuse: d.reuse, insertion: d.insertion }
+        StoredTags { by_format: d.by_format, format: d.format, letters: d.letters, start: d.start, step: d.step, reuse: d.reuse, insertion: d.insertion, keep_prefix: d.keep_prefix, keep_letters: d.keep_letters, signs: d.signs }
     }
 }
 
 impl From<StoredTags> for DeviceTags {
     fn from(s: StoredTags) -> DeviceTags {
         let up = |f: String| upgrade(&f).unwrap_or(f);
-        DeviceTags { by_format: s.by_format, format: up(s.format), letters: s.letters.into_iter().map(|(l, f)| (l, up(f))).collect(), start: s.start, step: s.step, reuse: s.reuse, insertion: s.insertion }
+        DeviceTags { by_format: s.by_format, format: up(s.format), letters: s.letters.into_iter().map(|(l, f)| (l, up(f))).collect(), start: s.start, step: s.step, reuse: s.reuse, insertion: s.insertion, keep_prefix: s.keep_prefix, keep_letters: s.keep_letters, signs: s.signs }
     }
 }
 
@@ -368,7 +382,7 @@ pub const BY_PLACE: &str = "letter & page & \".\" & column & row";
 
 impl Default for DeviceTags {
     fn default() -> DeviceTags {
-        DeviceTags { by_format: false, format: BY_PLACE.into(), letters: BTreeMap::new(), start: 1, step: 1, reuse: Reuse::Never, insertion: Insertion::Number }
+        DeviceTags { by_format: false, format: BY_PLACE.into(), letters: BTreeMap::new(), start: 1, step: 1, reuse: Reuse::Never, insertion: Insertion::Number, keep_prefix: false, keep_letters: false, signs: BTreeMap::new() }
     }
 }
 
@@ -385,14 +399,28 @@ impl DeviceTags {
         self.letters.iter().find(|(l, _)| l.eq_ignore_ascii_case(letter)).map_or(&self.format, |(_, f)| f)
     }
 
-    /// Whether every format can be read; the first reason when one cannot.
+    /// The sign of the identifying letters `letter` ([`DeviceTags::signs`]).
+    pub fn sign_of(&self, letter: &str) -> Option<&str> {
+        self.signs.iter().find(|(l, _)| l.eq_ignore_ascii_case(letter)).map(|(_, sign)| sign.as_str())
+    }
+
+    /// Whether every format can be read and keeps the rules; the first reason when one does not.
     pub fn check(&self) -> Result<(), String> {
-        TagFormat::parse(&self.format)?;
+        let format = |f: &str| TagFormat::parse(f)?.check();
+        format(&self.format)?;
         for (letter, f) in &self.letters {
             if letter.is_empty() || !letter.chars().all(|c| c.is_alphabetic()) {
                 return Err(tr_fmt!("'{}' is not an identifying letter", letter));
             }
-            TagFormat::parse(f).map_err(|e| tr_fmt!("Format of {}: {}", letter, e))?;
+            format(f).map_err(|e| tr_fmt!("Format of {}: {}", letter, e))?;
+        }
+        for (letter, sign) in &self.signs {
+            if letter.is_empty() || !letter.chars().all(|c| c.is_alphabetic()) {
+                return Err(tr_fmt!("'{}' is not an identifying letter", letter));
+            }
+            if sign.chars().count() > 2 || sign.chars().any(|c| c.is_alphanumeric() || c.is_whitespace() || c.is_control() || "=+#&/:;,|.\\?".contains(c)) {
+                return Err(tr_fmt!("'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure", sign, letter));
+            }
         }
         if self.step == 0 {
             return Err(tr("The step must be 1 or more").into());

@@ -400,3 +400,15 @@ fn a_project_template_passes_its_codes_on() {
     let pb = openecraft_core::ops::new_symbol(&mut prj, 0, &ctx, sym("pb_no").unwrap(), p(80.0, 40.0), 0, false);
     assert_eq!(pb.tag, "-SJ1");
 }
+
+/// F25.7: the identifier of a tag given by a format follows the standard chosen for the project.
+#[test]
+fn the_identifier_of_a_format_follows_the_standard_of_the_project() {
+    for (scheme, want) in [("iec_81346_2009", "-K1.01"), ("iec_81346_2009_two_letters", "-KF1.01"), ("iec_81346_2019", "-KF1.01")] {
+        let mut prj = with(scheme);
+        prj.device_tags.by_format = true;
+        prj.device_tags.format = "letter & page & \".\" & pad(n, 2)".into();
+        let s = openecraft_core::ops::new_symbol(&mut prj, 0, &openecraft_core::ops::PlaceCtx::default(), sym("coil").unwrap(), p(40.0, 40.0), 0, false);
+        assert_eq!(s.tag, want, "{scheme}");
+    }
+}

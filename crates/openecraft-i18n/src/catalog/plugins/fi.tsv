@@ -27,6 +27,8 @@ A constraint relates two different items	Rajoite yhdistää kaksi eri elementti�
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Ehto kertoo, miten kaapin kaksi osaa sijaitsevat toisiinsa nähden. Osia voi siirtää: mikään ei seuraa itsestään. Korjaus: siirrä osat takaisin, muuta ehdon arvoa tai poista ehto.
 A copper bar needs at least one segment	Kuparikisko tarvitsee vähintään yhden osuuden
 A device cannot join itself	Laitetta ei voi yhdistää itseensä
+A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)	Uudelleen numeroitu laite säilyttää numeronsa perässä olevat kirjaimet (-K3a), jos muoto päättyy numeroin laskevaan laskuriin; vain niiltä osin eroavat laitteet pysyvät yhdessä (oletuksena pois)
+A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)	Uudelleen numeroitu tai kopioitu laite säilyttää tunnuskirjaintensa edessä olevan numeron (-1CR2), ellei muoto kirjoita siihen omaansa (oletuksena pois)
 A distance is not negative	Etäisyys ei voi olla negatiivinen
 A frame has at most 60 path areas per direction	Piirustuskehyksessä voi olla enintään 60 virtatiealuetta suuntaa kohden
 A harness needs a tag	Johdinsarja tarvitsee tunnuksen
@@ -3293,6 +3295,7 @@ The share of the wire's length must be from 0 to 1	Johdon pituusosuuden on oltav
 The side of its pins: male, female or both (default: that of its pins, else both)	Sen nastojen puoli: male, female tai both (oletus: nastojen puoli, muuten both)
 The side of pins that have both: male or female; the contacts of the other side stay (default: both)	Puoli nastoille, joilla on molemmat: male tai female; toisen puolen kontaktit säilyvät (oletus: both)
 The side of the pins: male, female or both (default: that of the definition)	Nastojen puoli: male, female tai both (oletus: määrittelyn puoli)
+The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -	Merkki, jonka sivut näyttävät laiteryhmän nimien edessä merkin - sijaan: objekti tunnuskirjaimista ja merkeistä (tyhjä: ei merkkiä), joka korvaa aiemman. Merkki jätetään pois vain, kun tunnus ei näytä rakennetta; projekti säilyttää merkin -
 The signature of the plugin in {} does not match its files: they were changed after it was signed	Lisäosan allekirjoitus kohteessa {} ei vastaa sen tiedostoja: niitä muutettiin allekirjoituksen jälkeen
 The size of the revision marker is 1.5 to 20 mm, or 0 for the default	Revisiomerkin koko on 1,5–20 mm tai 0 oletukselle
 The source holds another plugin: {}	Lähde sisältää toisen lisäosan: {}
@@ -3744,6 +3747,7 @@ left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_l
 left, right, above or below in the symbol's own orientation, or auto	left, right, above tai below symbolin omassa suunnassa, tai auto
 left, right, above or below on the page, or auto (default)	left, right, above tai below sivulla, tai auto (oletus)
 letter = format, one per line, e.g. Q = letter & page & column	kirjain = muoto, yksi rivillä, esim. Q = letter & page & column
+letter = sign, one per line, e.g. W = for none; pages show it in place of -	kirjain = merkki, yksi riviä kohden, esim. W = ei merkkiä; sivut näyttävät sen merkin - sijaan
 limit must be at least 1 and offset at least 0	limit on oltava vähintään 1 ja offset vähintään 0
 main (default), supplementary or functional	main (oletus), supplementary tai functional
 manual (default) or automatic: an automatic change never removes a manual protection	manual (oletus) tai automatic: automaattinen muutos ei koskaan poista manuaalista suojausta

@@ -2479,6 +2479,7 @@ Pages in the structure of their group	Pagine nella struttura del loro gruppo
 Pages of revision {}	Pagine della revisione {}
 Pages of the panel layout and of buildings stay in their project	Le pagine del layout del quadro e degli edifici restano nel loro progetto
 Pages of the selected block	Pagine del blocco selezionato
+Pages show this sign in place of -. Without one a tag that shows a structure keeps the -. The project itself always keeps it.	Le pagine mostrano questo segno al posto di -. Senza segno una sigla che mostra una struttura mantiene il -. Il progetto stesso lo mantiene sempre.
 Pages sorted by designation	Pagine ordinate per designazione
 Pages, panel layout and plans	Pagine, layout del quadro e piante
 Pair cross-reference	Riferimento a coppia
@@ -4089,6 +4090,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan	Rotella: zoom · tr
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Rotellina: zoom · trascina: sposta · clic su un locale: la sua pianta · trascina un vertice del confine del lotto
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Rotellina: zoom · clic destro: annulla · la grafica si aggancia a 0,5 mm, i punti di connessione alla griglia da 4 mm
 When a symbol is placed	Quando si posiziona un simbolo
+When devices are numbered again	Quando i dispositivi vengono rinumerati
 When it differs from the page	Se differisce dalla pagina
 Where	Posizione
 Where it is on its way; drag to put it there by hand	Dove si trova lungo la corsa; trascina per portarlo lì a mano
@@ -4297,6 +4299,7 @@ not translated into {}	non tradotto in {}
 only here: taking over removes it	solo qui: l'acquisizione lo rimuove
 only there: taking over adds it	solo lì: l'acquisizione lo aggiunge
 own class	classe propria
+pad(n, 3, \"_\") fills it with another character than 0, and alpha(n) counts in letters (A to Z, then AA) behind a separator: letter & page & \".\" & alpha(n).	pad(n, 3, \"_\") lo riempie con un carattere diverso da 0, e alpha(n) conta in lettere (da A a Z, poi AA) dopo un separatore: letter & page & \".\" & alpha(n).
 pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) scrive la pagina 9 come 09, pad(n, 3) il contatore con tre cifre.
 part number	codice articolo
 part {} not found	articolo {} non trovato

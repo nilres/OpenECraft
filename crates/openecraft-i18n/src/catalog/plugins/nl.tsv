@@ -9,6 +9,8 @@ A connection needs two different connection points	Een verbinding heeft twee ver
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Een voorwaarde zegt hoe twee elementen van een kast ten opzichte van elkaar liggen. Elementen kunnen ervan weg worden geschoven: niets volgt vanzelf. Oplossing: schuif de elementen terug, wijzig de waarde van de voorwaarde of verwijder haar.
 A copper bar needs at least one segment	Een koperrail heeft minimaal één segment nodig
 A device cannot join itself	Een apparaat kan niet met zichzelf worden samengevoegd
+A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)	Een opnieuw genummerd apparaat behoudt de letters achter zijn nummer (-K3a), als het formaat eindigt met een teller in cijfers; apparaten die alleen daarin verschillen blijven bij elkaar (standaard uit)
+A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)	Een opnieuw genummerd of gekopieerd apparaat behoudt het nummer vóór zijn kenletters (-1CR2), tenzij het formaat daar een nummer schrijft (standaard uit)
 A mounting plane cannot be parallel to {}	Een montagevlak kan niet evenwijdig zijn aan {}
 A new formula {} needs its formula	Een nieuwe formule {} heeft een formule nodig
 A new page type needs the built-in type it is based on: {}	Een nieuw paginatype heeft het ingebouwde type nodig waarop het gebaseerd is: {}
@@ -1847,6 +1849,7 @@ The second program instead, which cuts only the holding tabs that the first one 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	De segmenten in hun volgorde: objecten met een sleutel key (een segment points wordt vergeleken met de aansluitpunten van het item), een getoonde naam name (standaard: die van het meegeleverde segment met de sleutel) en de stap step van nieuwe nummers (standaard 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Het aandeel van het daglicht dat vuil op het glas van de ramen overlaat, boven 0 tot 1 (standaard 0,9)
 The share of the wire's length must be from 0 to 1	Het aandeel van de draadlengte moet tussen 0 en 1 liggen
+The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -	Het teken dat pagina's vóór de namen van een apparaatgroep tonen in plaats van -: een object van kenletters en tekens (leeg: geen), dat het vorige vervangt. Het teken wordt alleen weggelaten waar een code geen structuur toont; het project behoudt de -
 The standard of the project whose items are sent, to its own master library; default: general	De norm van het project waarvan de items worden verzonden, naar haar eigen hoofdbibliotheek; standaard: general
 The standard to copy it from (default: the one it resolves from)	De norm waaruit gekopieerd wordt (standaard: die waaruit het wordt opgelost)
 The standard to copy it into	De norm waarin gekopieerd wordt
@@ -2106,6 +2109,7 @@ left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_l
 left, right, above or below in the symbol's own orientation, or auto	left, right, above of below in de eigen oriëntatie van het symbool, of auto
 left, right, above or below on the page, or auto (default)	left, right, above of below op de pagina, of auto (standaard)
 letter = format, one per line, e.g. Q = letter & page & column	letter = opmaak, één per regel, bijv. Q = letter & page & column
+letter = sign, one per line, e.g. W = for none; pages show it in place of -	letter = teken, één per regel, bijv. W = voor geen; pagina's tonen het in plaats van -
 limit must be at least 1 and offset at least 0	limit moet minstens 1 zijn en offset minstens 0
 main (default), supplementary or functional	main (standaard), supplementary of functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (decimale inches) of fraction (inches met breuken tot 1/16)

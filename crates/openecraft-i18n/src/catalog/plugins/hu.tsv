@@ -9,6 +9,8 @@ A connection needs two different connection points	Egy összeköttetéshez két 
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	A kényszer megmondja, hogyan helyezkedik el egymáshoz képest a szekrény két eleme. Az elemek elmozdíthatók: magától semmi sem követi őket. Megoldás: tolja vissza az elemeket, módosítsa a kényszer értékét, vagy törölje.
 A copper bar needs at least one segment	A rézsínhez legalább egy szakasz szükséges
 A device cannot join itself	Egy készülék nem vonható össze önmagával
+A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)	Az újraszámozott eszköz megtartja a száma utáni betűket (-K3a), ha a formátum számjegyes számlálóval végződik; a csak ezekben eltérő eszközök együtt maradnak (alapértelmezés: ki)
+A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)	Az újraszámozott vagy másolt eszköz megtartja az azonosító betűi előtti számot (-1CR2), hacsak a formátum nem ír oda egyet (alapértelmezés: ki)
 A mounting plane cannot be parallel to {}	Szerelősík nem lehet párhuzamos ezzel: {}
 A new formula {} needs its formula	Az új {} képlethez meg kell adni a képletet
 A new page type needs the built-in type it is based on: {}	Egy új oldaltípushoz kell a beépített típus, amelyre épül: {}
@@ -1846,6 +1848,7 @@ The second program instead, which cuts only the holding tabs that the first one 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	A szegmensek sorrendben: objektumok key kulccsal (a points szegmenst az elem csatlakozási pontjaival veti össze), megjelenített name névvel (alapértelmezés: az adott kulcsú szállított szegmensé) és az új számok step lépésközével (alapértelmezés: 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	A nappali fény hányada, amelyet a szennyeződés az ablakok üvegén meghagy, 0 fölött 1-ig (alapérték 0,9)
 The share of the wire's length must be from 0 to 1	A vezeték hosszarányának 0 és 1 között kell lennie
+The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -	A jel, amelyet az oldalak egy eszközcsoport nevei előtt a - helyett mutatnak: azonosító betűk és jelek objektuma (üres: nincs), amely felváltja az előzőt. A jel csak ott marad el, ahol a jelölés nem mutat struktúrát; a projekt megtartja a - jelet
 The standard of the project whose items are sent, to its own master library; default: general	A projekt azon szabványa, amelynek elemeit elküldi, a saját törzskönyvtárába; alapértelmezés: general
 The standard to copy it from (default: the one it resolves from)	A szabvány, ahonnan másol (alapértelmezés: amelyből feloldódik)
 The standard to copy it into	A szabvány, ahová másol
@@ -2105,6 +2108,7 @@ left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_l
 left, right, above or below in the symbol's own orientation, or auto	left, right, above vagy below a szimbólum saját tájolásában, vagy auto
 left, right, above or below on the page, or auto (default)	left, right, above vagy below a lapon, vagy auto (alapértelmezett)
 letter = format, one per line, e.g. Q = letter & page & column	betű = formátum, soronként egy, pl. Q = letter & page & column
+letter = sign, one per line, e.g. W = for none; pages show it in place of -	betű = jel, soronként egy, pl. W = ha nincs; az oldalak ezt mutatják a - helyett
 limit must be at least 1 and offset at least 0	A limit legalább 1, az offset legalább 0 legyen
 main (default), supplementary or functional	main (alapértelmezett), supplementary vagy functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (tizedes hüvelyk) vagy fraction (hüvelyk törtekkel 1/16-ig)

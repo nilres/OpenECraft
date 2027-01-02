@@ -2410,6 +2410,7 @@ Pages in the structure of their group	页面位于其组的结构中
 Pages of revision {}	修订 {} 的页
 Pages of the panel layout and of buildings stay in their project	安装板布局页和建筑页保留在其项目中
 Pages of the selected block	所选块的页
+Pages show this sign in place of -. Without one a tag that shows a structure keeps the -. The project itself always keeps it.	页面显示此符号代替 -。没有符号时，显示结构的标识保留 -。项目本身始终保留它。
 Pages sorted by designation	已按标识排序的页
 Pages, panel layout and plans	页面、安装板布局和平面图
 Pair cross-reference	成对交叉引用
@@ -3967,6 +3968,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan	滚轮：缩放 · 
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	滚轮：缩放 · 拖动：移动 · 单击房间：其平面图 · 拖动场地边界的角点
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	滚轮：缩放 · 右键单击：取消 · 图形捕捉到 0.5 mm，连接点捕捉到 4 mm 栅格
 When a symbol is placed	放置符号时
+When devices are numbered again	设备重新编号时
 When it differs from the page	与该页不同时
 Where	位置
 Where it is on its way; drag to put it there by hand	它在行程中的位置；拖动可手动将其移到该处
@@ -4168,6 +4170,7 @@ not translated into {}	未翻译为 {}
 only here: taking over removes it	仅此处有：采用后将移除
 only there: taking over adds it	仅对方有：采用后将添加
 own class	自有类别
+pad(n, 3, \"_\") fills it with another character than 0, and alpha(n) counts in letters (A to Z, then AA) behind a separator: letter & page & \".\" & alpha(n).	pad(n, 3, \"_\") 用 0 以外的字符填充，alpha(n) 在分隔符之后用字母计数（A 到 Z，然后 AA）：letter & page & \".\" & alpha(n)。
 pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) 将第 9 页写为 09，pad(n, 3) 将计数器写为三位数字。
 part number	部件编号
 part {} not found	未找到部件 {}

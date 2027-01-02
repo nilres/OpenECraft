@@ -1,4 +1,5 @@
 # English<TAB>Nederlands – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' kan niet het teken van {} zijn: hoogstens twee tekens, geen letters, cijfers, spaties of tekens van de structuur
 (any)	(willekeurig)
 (missing main function)	(hoofdfunctie ontbreekt)
 (no part)	(geen artikel)
@@ -35,6 +36,7 @@ A checkpoint needs a name	Een controlepunt heeft een naam nodig
 A column of a view has only a header, a format and a width	Een kolom van een weergave heeft alleen een kop, een formaat en een breedte
 A corner of the region is no finite number	Een hoek van het gebied is geen eindig getal
 A corner of the region lies more than {} mm from the origin	Een hoek van het gebied ligt meer dan {} mm van de oorsprong
+A counter in letters comes after the identifying letters, with a separator between it and other letters	Een teller in letters komt na de kenletters, met een scheidingsteken tussen de teller en andere letters
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Een daglichtfactor ligt tussen 0 en 100 %; 0 neemt die van het gebruik
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Een apparaat of kabel heeft een aanduiding met een vraagteken, of een apparaat heeft geen aanduiding: het is geplaatst of geplakt om later te nummeren, en geen enkel rapport vermeldt een apparaat zonder aanduiding. Oplossing: voer hiervoor de apparaatnummering of de kabelnummering uit, of geef handmatig een aanduiding.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Een apparaat of accessoire is op een plaat geschroefd, maar het artikel vermeldt geen bevestigingsgaten, of een apparaat zit in de deur en het artikel vermeldt geen uitsparing. Het boorpatroon en de programma's van de machines gaan dan uit van twee gaten in tegenoverliggende hoeken, of van een uitsparing volgens de omtrek (Ø 22.5 mm voor bedienings- en signaleringsapparaten), wat mogelijk niet past. Oplossing: voer de bevestigingsgaten of de uitsparing van het artikel in volgens de tekening van de fabrikant, of schakel Bewerking uit voor het element en maak ze met de hand.
@@ -2493,7 +2495,9 @@ The coordinates of the reference point must be numbers	De coördinaten van het r
 The coordinates of the reference point {} are not valid	De coördinaten van het referentiepunt {} zijn ongeldig
 The corner radius is at most half the short side: {} mm	De hoekradius is hoogstens de helft van de korte zijde: {} mm
 The corners of the plot boundary must be numbers	De hoeken van de perceelgrens moeten getallen zijn
+The counter cannot be filled with '{}'	De teller kan niet met '{}' worden opgevuld
 The counter has at most 9 digits	De teller heeft hoogstens 9 cijfers
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	De teller n komt als laatste, of er volgt een scheidingsteken: cijfers direct erachter zouden als deel van het nummer gelezen worden
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Het daglicht van het perceel is op een moment ingesteld en zijn referentiepunt heeft geen breedtegraad en lengtegraad: de zon kan niet worden geplaatst
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Het demoproject: PLC-in- en uitgangen, opbouwtekening van de kast met rails, kabelgoten en deurapparaten, deurkabelboom en motorkabel.
 The device pages have the property {} twice	De pagina's van de apparaten hebben de eigenschap {} twee keer
@@ -2527,6 +2531,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	Het formulier van rapport {} komt uit norm {}, verder omlaag in de lijst dan {}
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het formulier van rapport {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The format ended with an error	Het formaat eindigde met een fout
+The format has a bracket without its counterpart	Het formaat heeft een haakje zonder tegenhanger
 The formula ends too early	De formule eindigt te vroeg
 The frame takes 0 to less than 1 of a window	Het kozijn neemt 0 tot minder dan 1 van een raam in
 The function definition needs a key and a name	De functiedefinitie heeft een sleutel en een naam nodig

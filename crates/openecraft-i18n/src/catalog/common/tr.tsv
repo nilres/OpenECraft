@@ -169,6 +169,7 @@ Control	Kumanda
 Control voltage	Kumanda gerilimi
 Controller	Kontrolör
 Cooling	Soğutma
+Copies keep it too. A format that writes a number before the letters itself replaces it.	Kopyalar da onu korur. Harflerden önce kendisi numara yazan bir biçim onun yerini alır.
 Copper	Bakır
 Copper bars	Bakır baralar
 Copy	Kopyala
@@ -370,6 +371,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	IT sistemi
 Identifier	Tanımlayıcı
 Identifying letter	Tanıtıcı harf
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Biçim rakamlı bir sayaçla bitiyorsa. -K1a ve -K1b birlikte kalır.
 Illuminance of the ceiling	Tavanın aydınlık şiddeti
 Illuminance of the walls	Duvarların aydınlık şiddeti
 Image	Görüntü
@@ -412,6 +414,8 @@ Its MPP tracker (input), from 1	MPP izleyicisi (giriş), 1'den itibaren
 Job	İş emri
 Join the Discord server	Discord sunucusuna katıl
 Jumper	Köprü
+Keep the letters behind the number (-K3a)	Numaradan sonraki harfleri koru (-K3a)
+Keep the number before the identifying letters (-1CR2)	Tanım harflerinden önceki numarayı koru (-1CR2)
 Key	Anahtar
 Key of the setting, e.g. project.warn_moved or warn_moved	Ayarın anahtarı, ör. project.warn_moved veya warn_moved
 Kind	Tür
@@ -946,6 +950,7 @@ Show the page that was open last in the reopened project	Yeniden açılan projed
 Show the row after the column	Satırı sütundan sonra göster
 Shown instead of the length; empty: the length	Uzunluğun yerine gösterilir; boş: uzunluk
 Side	Taraf
+Sign before the name, per identifying letter	Addan önceki işaret, tanım harfine göre
 Sign in	Oturum aç
 Sign in with Cloudflare Access	Cloudflare Access ile oturum aç
 Sign in with Cloudflare Access in the web browser…	Web tarayıcısında Cloudflare Access ile oturum açılıyor…

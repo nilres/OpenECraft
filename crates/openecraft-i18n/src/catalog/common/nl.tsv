@@ -169,6 +169,7 @@ Control	Besturing
 Control voltage	Stuurspanning
 Controller	Controller
 Cooling	Koeling
+Copies keep it too. A format that writes a number before the letters itself replaces it.	Kopieën behouden het ook. Een formaat dat zelf een nummer vóór de letters schrijft, vervangt het.
 Copper	Koper
 Copper bars	Koperrails
 Copy	Kopiëren
@@ -369,6 +370,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	IT-stelsel
 Identifier	Identificatie
 Identifying letter	Kenletter
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Als het formaat eindigt met een teller in cijfers. -K1a en -K1b blijven bij elkaar.
 Illuminance of the ceiling	Verlichtingssterkte van het plafond
 Illuminance of the walls	Verlichtingssterkte van de wanden
 Image	Afbeelding
@@ -411,6 +413,8 @@ Its MPP tracker (input), from 1	Zijn MPP-tracker (ingang), vanaf 1
 Job	Opdracht
 Join the Discord server	Word lid van de Discord-server
 Jumper	Brug
+Keep the letters behind the number (-K3a)	De letters achter het nummer behouden (-K3a)
+Keep the number before the identifying letters (-1CR2)	Het nummer vóór de kenletters behouden (-1CR2)
 Key	Sleutel
 Key of the setting, e.g. project.warn_moved or warn_moved	Sleutel van de instelling, bijv. project.warn_moved of warn_moved
 Kind	Soort
@@ -944,6 +948,7 @@ Show the logos of the catalogs	De logo's van de catalogi weergeven
 Show the page that was open last in the reopened project	De laatst geopende pagina in het heropende project tonen
 Show the row after the column	De rij na de kolom weergeven
 Side	Zijde
+Sign before the name, per identifying letter	Teken vóór de naam, per kenletter
 Sign in	Aanmelden
 Sign in with Cloudflare Access	Aanmelden met Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Aanmelden met Cloudflare Access in de webbrowser…

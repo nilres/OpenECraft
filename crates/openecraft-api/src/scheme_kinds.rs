@@ -221,6 +221,9 @@ const DEVICES: &[Field] = &[
     field("start", tr_const!("Start at"), "", Edit::Count(1)),
     field("step", tr_const!("Step"), "", Edit::Count(1)),
     field("reuse", tr_const!("Numbers of deleted devices"), "", Edit::Choice(&[("never", tr_const!("A number once given is not given again")), ("fill_gaps", tr_const!("Fill the gaps of deleted devices"))])),
+    field("keep_prefix", tr_const!("Keep the number before the identifying letters (-1CR2)"), tr_const!("Copies keep it too. A format that writes a number before the letters itself replaces it."), Edit::Flag),
+    field("keep_letters", tr_const!("Keep the letters behind the number (-K3a)"), tr_const!("If the format ends with a counter of digits. -K1a and -K1b stay together."), Edit::Flag),
+    field("signs", tr_const!("Sign before the name, per identifying letter"), tr_const!("letter = sign, one per line, e.g. W = for none; pages show it in place of -"), Edit::Map),
 ];
 
 /// The schemes a workflow bundle can name (`workflow_bundle::SCHEMES`).

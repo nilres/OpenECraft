@@ -1,4 +1,5 @@
 # English<TAB>简体中文 – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' 不能作为 {} 的符号：最多两个字符，不能是字母、数字、空格或结构的符号
 (any)	（任意）
 (missing main function)	(缺失主功能)
 (no part)	（无部件）
@@ -32,6 +33,7 @@ A checkpoint needs a name	检查点需要名称
 A column of a view has only a header, a format and a width	视图的列只有标题、格式和宽度
 A corner of the region is no finite number	区域的一个角点不是有限数
 A corner of the region lies more than {} mm from the origin	区域的一个角点距原点超过 {} mm
+A counter in letters comes after the identifying letters, with a separator between it and other letters	字母计数器位于标识字母之后，并用分隔符与其他字母分开
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	采光系数介于 0 和 100 % 之间；0 采用用途的值
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	设备或电缆的标识符带有问号，或者设备没有标识符：它在放置或粘贴时被留待稍后编号，而没有标识符的设备不会列入任何报表。解决方法：为其运行设备编号或电缆编号，或手动指定标识符。
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	设备或附件用螺钉固定在板上，但其部件没有给出安装孔，或者设备在门上而其部件没有给出开孔。此时钻孔图和机器程序假定对角的两个孔，或按其外形的开孔（控制和信号设备为 Ø 22.5 mm），这可能不合适。解决方法：按制造商图纸输入部件的安装孔或开孔，或者关闭该项目的加工并手工制作。
@@ -2364,7 +2366,9 @@ The coordinates of the reference point must be numbers	参考点的坐标必须�
 The coordinates of the reference point {} are not valid	参考点 {} 的坐标无效
 The corner radius is at most half the short side: {} mm	圆角半径最大为短边的一半：{} mm
 The corners of the plot boundary must be numbers	场地边界的角点必须是数字
+The counter cannot be filled with '{}'	计数器不能用 '{}' 填充
 The counter has at most 9 digits	计数器最多9位
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	计数器 n 位于最后，或后面跟一个分隔符：紧跟其后的数字会被读作编号的一部分
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	场地的日光设定为某一时刻，但其参考点没有纬度和经度：无法确定太阳的位置
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	演示项目：PLC 输入和输出、带导轨、线槽和柜门设备的机柜布置、柜门线束和电机电缆。
 The device pages have the property {} twice	设备页中属性 {} 出现两次
@@ -2393,6 +2397,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	报表 {} 的表单来自标准 {}，在列表中位于 {} 之后
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	报表 {} 的表单来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The format ended with an error	格式以错误结束
+The format has a bracket without its counterpart	格式中有不成对的括号
 The formula ends too early	公式提前结束
 The frame takes 0 to less than 1 of a window	框架占窗的 0 到小于 1
 The function definition needs a key and a name	功能定义需要键和名称

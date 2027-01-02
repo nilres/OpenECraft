@@ -206,6 +206,7 @@ Control	Steuerung	Commande	Control
 Control voltage	Steuerspannung	Tension de commande	Tensión de mando
 Controller	Steuerung	Contrôleur	Controlador
 Cooling	Kühlung	Refroidissement	Refrigeración
+Copies keep it too. A format that writes a number before the letters itself replaces it.	Kopien behalten sie auch. Ein Format, das selbst eine Nummer vor die Buchstaben schreibt, ersetzt sie.	Les copies le gardent aussi. Un format qui écrit lui-même un numéro devant les lettres le remplace.	Las copias también lo conservan. Un formato que escribe él mismo un número delante de las letras lo sustituye.
 Copper	Kupfer	Cuivre	Cobre
 Copper bars	Kupferschienen	Barres de cuivre	Pletinas de cobre
 Copy	Kopieren	Copier	Copiar
@@ -441,6 +442,7 @@ ID of the other system	ID des anderen Systems	ID de l'autre système	ID del otro
 IT system	IT-System	Schéma IT	Esquema IT
 Identifier	Kennung	Identifiant	Identificador
 Identifying letter	Kennbuchstabe	Lettre d'identification	Letra identificativa
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Wenn das Format mit einem Zähler aus Ziffern endet. -K1a und -K1b bleiben zusammen.	Si le format finit par un compteur en chiffres. -K1a et -K1b restent ensemble.	Si el formato termina con un contador en cifras. -K1a y -K1b siguen juntos.
 Illuminance of the ceiling	Beleuchtungsstärke der Decke	Éclairement du plafond	Iluminancia del techo
 Illuminance of the walls	Beleuchtungsstärke der Wände	Éclairement des murs	Iluminancia de las paredes
 Image	Bild	Image	Imagen
@@ -495,6 +497,8 @@ Join {} ({}) as reader? Compare the code {} first.	{} ({}) als Leser beitreten? 
 Join {} ({}) as reader? Compare the host's key first: {}	{} ({}) als Leser beitreten? Vergleichen Sie zuerst den Schlüssel des Hosts: {}	Rejoindre {} ({}) comme lecteur ? Comparez d'abord la clé de l'hôte : {}	¿Unirse a {} ({}) como lector? Compare antes la clave del anfitrión: {}
 Jumper	Brücke	Pont	Puente
 Junction	Verbindungsknoten	Jonction	Nodo de conexión
+Keep the letters behind the number (-K3a)	Die Buchstaben hinter der Nummer behalten (-K3a)	Garder les lettres derrière le numéro (-K3a)	Conservar las letras detrás del número (-K3a)
+Keep the number before the identifying letters (-1CR2)	Die Nummer vor den Kennbuchstaben behalten (-1CR2)	Garder le numéro devant les lettres repères (-1CR2)	Conservar el número delante de las letras de código (-1CR2)
 Key	Schlüssel	Clé	Clave
 Key of the setting, e.g. project.warn_moved or warn_moved	Schlüssel der Einstellung, z. B. project.warn_moved oder warn_moved	Clé du réglage, p. ex. project.warn_moved ou warn_moved	Clave del ajuste, p. ej. project.warn_moved o warn_moved
 Kind	Art	Type	Tipo
@@ -1119,6 +1123,7 @@ Show the page that was open last in the reopened project	Im wieder geöffneten P
 Show the row after the column	Zeile nach der Spalte anzeigen	Afficher la ligne après la colonne	Mostrar la fila después de la columna
 Shown instead of the length; empty: the length	Wird statt der Länge gezeigt; leer: die Länge	Affiché à la place de la longueur ; vide : la longueur	Se muestra en lugar de la longitud; vacío: la longitud
 Side	Seite	Côté	Lado
+Sign before the name, per identifying letter	Vorzeichen vor dem Namen, je Kennbuchstabe	Signe devant le nom, par lettre repère	Signo delante del nombre, por letra de código
 Sign in	Anmelden	Se connecter	Iniciar sesión
 Sign in with Cloudflare Access	Mit Cloudflare Access anmelden	Se connecter avec Cloudflare Access	Iniciar sesión con Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Anmeldung mit Cloudflare Access im Webbrowser…	Connexion avec Cloudflare Access dans le navigateur web…	Inicio de sesión con Cloudflare Access en el navegador web…

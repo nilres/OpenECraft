@@ -47,7 +47,7 @@ fn blocked(page: &Page, r: R, occupied: &[R]) -> bool {
 }
 
 fn base(prj: &Project, page: &Page, (w, cable, core): (&Wire, &str, &str), tagged: bool, which: CoreText) -> Option<CoreLabel> {
-    let text = match which { CoreText::Core => core.to_string(), CoreText::Cable if tagged => prj.structures.notation.show(&structure::relative(page, cable)), _ => String::new() };
+    let text = match which { CoreText::Core => core.to_string(), CoreText::Cable if tagged => prj.printed_tag(&structure::relative(page, cable)), _ => String::new() };
     if cable.is_empty() || w.hide_labels || text.is_empty() { return None; }
     let (pos, anchor, v) = wire_text_place(w, crate::cabledef::core_position(page, w, cable), which == CoreText::Core);
     Some(CoreLabel { wire: w.id, which, bounds: bounds(&text, pos, anchor, v), text, pos, anchor, v, offset: P::default(), conflict: false })

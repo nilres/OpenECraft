@@ -10,6 +10,8 @@ A constraint says how two items of an enclosure lie to each other. Items can be 
 A copper bar needs at least one segment	Bir bakır bara için en az bir segment gerekli
 A detail needs its region (region)	Detay için bölge gerekir (region)
 A device cannot join itself	Bir cihaz kendisiyle birleştirilemez
+A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)	Yeniden numaralanan cihaz, numarasından sonraki harfleri korur (-K3a), biçim rakamlı bir sayaçla bitiyorsa; yalnızca bunlarda farklı olan cihazlar birlikte kalır (varsayılan kapalı)
+A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)	Yeniden numaralanan veya kopyalanan cihaz, tanım harflerinden önceki numarayı korur (-1CR2), biçim oraya bir numara yazmıyorsa (varsayılan kapalı)
 A mounting plane cannot be parallel to {}	Bir montaj düzlemi şuna paralel olamaz: {}
 A new formula {} needs its formula	Yeni {} formülünün bir ifadesi olmalıdır
 A new page type needs the built-in type it is based on: {}	Yeni bir sayfa tipi, dayandığı yerleşik tipe ihtiyaç duyar: {}
@@ -1937,6 +1939,7 @@ The second program instead, which cuts only the holding tabs that the first one 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Sırasıyla segmentler: bir key anahtarı (points segmenti öğenin bağlantı noktalarıyla karşılaştırılır), gösterilen name adı (varsayılan: bu anahtarlı birlikte gelen segmentinki) ve yeni numaraların step adımı (varsayılan 1) olan nesneler
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Pencerelerin camındaki kirin bıraktığı gün ışığı payı, 0'ın üzerinde 1'e kadar (varsayılan 0,9)
 The share of the wire's length must be from 0 to 1	Tel uzunluğunun payı 0 ile 1 arasında olmalıdır
+The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -	Sayfaların bir cihaz grubunun adlarından önce - yerine gösterdiği işaret: tanım harfleri ve işaretlerden oluşan bir nesne (boş: yok), öncekinin yerini alır. İşaret yalnızca etiketin yapı göstermediği yerde atlanır; proje - işaretini korur
 The standard of the project whose items are sent, to its own master library; default: general	Öğeleri kendi ana kütüphanesine gönderilen proje standardı; varsayılan: general
 The standard to copy it from (default: the one it resolves from)	Kopyalanacağı standart (varsayılan: çözüldüğü standart)
 The standard to copy it into	Kopyalanacağı hedef standart
@@ -2210,6 +2213,7 @@ left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_l
 left, right, above or below in the symbol's own orientation, or auto	sembolün kendi yönünde left, right, above veya below ya da auto
 left, right, above or below on the page, or auto (default)	sayfada left, right, above veya below ya da auto (varsayılan)
 letter = format, one per line, e.g. Q = letter & page & column	harf = biçim, satır başına bir, örn. Q = letter & page & column
+letter = sign, one per line, e.g. W = for none; pages show it in place of -	harf = işaret, her satırda bir tane, örn. işaretsiz için W =; sayfalar bunu - yerine gösterir
 limit must be at least 1 and offset at least 0	limit en az 1, offset en az 0 olmalıdır
 main (default), supplementary or functional	main (varsayılan), supplementary veya functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (ondalık inç) veya fraction (1/16'ya kadar kesirli inç)

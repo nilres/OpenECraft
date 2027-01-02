@@ -169,6 +169,7 @@ Control	Управление
 Control voltage	Напряжение управления
 Controller	Контроллер
 Cooling	Охлаждение
+Copies keep it too. A format that writes a number before the letters itself replaces it.	Копии его тоже сохраняют. Формат, который сам пишет номер перед буквами, заменяет его.
 Copper	Медь
 Copper bars	Медные шины
 Copy	Копировать
@@ -369,6 +370,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	Система IT
 Identifier	Идентификатор
 Identifying letter	Буквенный код
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Если формат заканчивается цифровым счётчиком. -K1a и -K1b остаются вместе.
 Illuminance of the ceiling	Освещённость потолка
 Illuminance of the walls	Освещённость стен
 Image	Изображение
@@ -411,6 +413,8 @@ Its MPP tracker (input), from 1	Его MPP-трекер (вход), с 1
 Job	Задание
 Join the Discord server	Присоединиться к серверу Discord
 Jumper	Перемычка
+Keep the letters behind the number (-K3a)	Сохранять буквы после номера (-K3a)
+Keep the number before the identifying letters (-1CR2)	Сохранять номер перед буквенным кодом (-1CR2)
 Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ настройки, например project.warn_moved или warn_moved
 Kind	Вид
@@ -944,6 +948,7 @@ Show the logos of the catalogs	Показывать логотипы катал�
 Show the page that was open last in the reopened project	Показывать в снова открытом проекте страницу, открытую последней
 Show the row after the column	Показывать строку после столбца
 Side	Сторона
+Sign before the name, per identifying letter	Знак перед именем, по буквенному коду
 Sign in	Войти
 Sign in with Cloudflare Access	Войти через Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Вход через Cloudflare Access в веб-браузере…

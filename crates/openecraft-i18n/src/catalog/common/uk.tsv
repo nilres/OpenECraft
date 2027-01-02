@@ -169,6 +169,7 @@ Control	Керування
 Control voltage	Напруга керування
 Controller	Контролер
 Cooling	Охолодження
+Copies keep it too. A format that writes a number before the letters itself replaces it.	Копії його теж зберігають. Формат, який сам пише номер перед літерами, замінює його.
 Copper	Мідь
 Copper bars	Мідні шини
 Copy	Копіювати
@@ -369,6 +370,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	Система IT
 Identifier	Ідентифікатор
 Identifying letter	Літерний код
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Якщо формат закінчується цифровим лічильником. -K1a і -K1b залишаються разом.
 Illuminance of the ceiling	Освітленість стелі
 Illuminance of the walls	Освітленість стін
 Image	Зображення
@@ -411,6 +413,8 @@ Its MPP tracker (input), from 1	Його MPP-трекер (вхід), з 1
 Job	Завдання
 Join the Discord server	Приєднатися до сервера Discord
 Jumper	Перемичка
+Keep the letters behind the number (-K3a)	Зберігати літери після номера (-K3a)
+Keep the number before the identifying letters (-1CR2)	Зберігати номер перед літерним кодом (-1CR2)
 Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ налаштування, наприклад project.warn_moved або warn_moved
 Kind	Вид
@@ -944,6 +948,7 @@ Show the logos of the catalogs	Показувати логотипи катал�
 Show the page that was open last in the reopened project	Показувати в знову відкритому проєкті сторінку, відкриту останньою
 Show the row after the column	Показувати рядок після стовпця
 Side	Сторона
+Sign before the name, per identifying letter	Знак перед іменем, за літерним кодом
 Sign in	Увійти
 Sign in with Cloudflare Access	Увійти через Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Вхід через Cloudflare Access у веббраузері…

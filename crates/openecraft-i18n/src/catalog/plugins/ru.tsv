@@ -9,6 +9,8 @@ A connection needs two different connection points	Соединению нужн
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Зависимость задаёт, как два элемента шкафа расположены друг относительно друга. Элементы можно сдвинуть: сами они за ней не следуют. Решение: верните элементы на место, измените значение зависимости или удалите её.
 A copper bar needs at least one segment	Для медной шины требуется хотя бы один участок
 A device cannot join itself	Устройство нельзя объединить с самим собой
+A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)	Перенумерованное устройство сохраняет буквы после номера (-K3a), если формат заканчивается цифровым счётчиком; устройства, которые отличаются только ими, остаются вместе (по умолчанию выключено)
+A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)	Перенумерованное или скопированное устройство сохраняет номер перед буквенным кодом (-1CR2), если формат не пишет там свой (по умолчанию выключено)
 A mounting plane cannot be parallel to {}	Монтажная плоскость не может быть параллельна {}
 A new formula {} needs its formula	Новой формуле {} нужно выражение
 A new page type needs the built-in type it is based on: {}	Новому типу листа нужен встроенный тип, на котором он основан: {}
@@ -1846,6 +1848,7 @@ The second program instead, which cuts only the holding tabs that the first one 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Сегменты по порядку: объекты с ключом key (сегмент points сравнивается с точками подключения элемента), отображаемым именем name (по умолчанию имя поставляемого сегмента с этим ключом) и шагом step новых номеров (по умолчанию 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Доля дневного света, которую загрязнение оставляет на стекле окон, больше 0 до 1 (по умолчанию 0.9)
 The share of the wire's length must be from 0 to 1	Доля длины провода должна быть от 0 до 1
+The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -	Знак, который страницы показывают перед именами группы устройств вместо -: объект из буквенных кодов и знаков (пусто: без знака), который заменяет прежний. Знак опускается только там, где обозначение не показывает структуру; проект сохраняет -
 The standard of the project whose items are sent, to its own master library; default: general	Стандарт проекта, элементы которого отправляются, в его собственную основную библиотеку; по умолчанию: general
 The standard to copy it from (default: the one it resolves from)	Стандарт, из которого копировать (по умолчанию: тот, из которого он находится)
 The standard to copy it into	Стандарт, в который копировать
@@ -2105,6 +2108,7 @@ left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_l
 left, right, above or below in the symbol's own orientation, or auto	left, right, above или below в собственной ориентации символа либо auto
 left, right, above or below on the page, or auto (default)	left, right, above или below на странице либо auto (по умолчанию)
 letter = format, one per line, e.g. Q = letter & page & column	буква = формат, по одному в строке, напр. Q = letter & page & column
+letter = sign, one per line, e.g. W = for none; pages show it in place of -	буква = знак, по одному в строке, например W = для отсутствия знака; страницы показывают его вместо -
 limit must be at least 1 and offset at least 0	limit должен быть не меньше 1, а offset не меньше 0
 main (default), supplementary or functional	main (по умолчанию), supplementary или functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (десятичные дюймы) или fraction (дюймы с дробями до 1/16)

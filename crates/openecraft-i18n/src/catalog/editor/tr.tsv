@@ -2565,6 +2565,7 @@ Pages in the structure of their group	Sayfalar grubunun yapısında
 Pages of revision {}	Revizyon {} sayfaları
 Pages of the panel layout and of buildings stay in their project	Pano yerleşimi ve bina sayfaları kendi projelerinde kalır
 Pages of the selected block	Seçili bloğun sayfaları
+Pages show this sign in place of -. Without one a tag that shows a structure keeps the -. The project itself always keeps it.	Sayfalar - yerine bu işareti gösterir. İşaret yoksa yapı gösteren bir etiket - işaretini korur. Projenin kendisi onu her zaman korur.
 Pages sorted by designation	Tanıma göre sıralanmış sayfalar
 Pages, panel layout and plans	Sayfalar, pano yerleşimi ve planlar
 Pair cross-reference	Çift referansı
@@ -4231,6 +4232,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan	Tekerlek: yakınla�
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Tekerlek: yakınlaştır · sürükle: taşı · odaya tıkla: kat planı · arsa sınırının köşesini sürükle
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Tekerlek: yakınlaştır · sağ tık: iptal · grafikler 0,5 mm'ye, bağlantı noktaları 4 mm ızgaraya yaslanır
 When a symbol is placed	Bir sembol yerleştirildiğinde
+When devices are numbered again	Cihazlar yeniden numaralandığında
 When it differs from the page	Sayfadan farklı olduğunda
 When {} is active	{} aktifken
 Where	Konum
@@ -4446,6 +4448,7 @@ only here: taking over removes it	yalnızca burada: aktarmak onu kaldırır
 only there: taking over adds it	yalnızca orada: aktarmak onu ekler
 outgoing	giden
 own class	kendi sınıfı
+pad(n, 3, \"_\") fills it with another character than 0, and alpha(n) counts in letters (A to Z, then AA) behind a separator: letter & page & \".\" & alpha(n).	pad(n, 3, \"_\") onu 0 dışında bir karakterle doldurur, alpha(n) ise bir ayırıcının ardından harflerle sayar (A ile Z arası, sonra AA): letter & page & \".\" & alpha(n).
 pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) sayfa 9'u 09 olarak, pad(n, 3) sayacı üç basamakla yazar.
 part number	parça numarası
 part {} not found	{} parçası bulunamadı

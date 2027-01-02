@@ -164,6 +164,7 @@ Control	제어
 Control voltage	제어 전압
 Controller	컨트롤러
 Cooling	냉각
+Copies keep it too. A format that writes a number before the letters itself replaces it.	복사본도 유지합니다. 형식 자체가 문자 앞에 번호를 쓰면 바꿉니다.
 Copper	구리
 Copper bars	동바
 Copy	복사
@@ -363,6 +364,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	IT 계통
 Identifier	식별자
 Identifying letter	식별 문자
+If the format ends with a counter of digits. -K1a and -K1b stay together.	형식이 숫자 카운터로 끝나는 경우. -K1a와 -K1b는 함께 유지됩니다.
 Illuminance of the ceiling	천장의 조도
 Illuminance of the walls	벽의 조도
 Image	이미지
@@ -404,6 +406,8 @@ Its MPP tracker (input), from 1	해당 MPP 트래커 (입력), 1부터
 Job	작업
 Join the Discord server	Discord 서버 참여
 Jumper	점퍼
+Keep the letters behind the number (-K3a)	번호 뒤의 문자 유지(-K3a)
+Keep the number before the identifying letters (-1CR2)	식별 문자 앞의 번호 유지(-1CR2)
 Key	키
 Key of the setting, e.g. project.warn_moved or warn_moved	설정의 키(예: project.warn_moved 또는 warn_moved)
 Kind	종류
@@ -934,6 +938,7 @@ Show the logos of the catalogs	카탈로그 로고 표시
 Show the page that was open last in the reopened project	다시 연 프로젝트에서 마지막으로 열려 있던 페이지 표시
 Show the row after the column	열 다음에 행 표시
 Side	측
+Sign before the name, per identifying letter	이름 앞의 기호, 식별 문자별
 Sign in	로그인
 Sign in with Cloudflare Access	Cloudflare Access(으)로 로그인
 Sign in with Cloudflare Access in the web browser…	웹 브라우저에서 Cloudflare Access(으)로 로그인 중…
