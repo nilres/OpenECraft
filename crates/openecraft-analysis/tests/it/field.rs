@@ -98,6 +98,31 @@ fn lengths_are_taken_over_and_material_counted() {
     assert!(bom.rows.iter().any(|r| r[3] == "TRAY-100" && r[1] == "10"));
 }
 
+/// F09.13: a length marked as known is not written over, and one too short for the route is a finding.
+#[test]
+fn a_known_length_stays_and_is_compared_with_the_route() {
+    let (mut prj, _, _) = plant();
+    let about = |prj: &Project| -> Vec<String> { planned(prj).issues.iter().map(|i| i.message()).filter(|m| m.starts_with("Cable -W1: ")).collect() };
+    let set = |prj: &mut Project, length: f32| prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().length = length;
+    set(&mut prj, 5.0);
+    assert!(about(&prj).is_empty(), "a length nobody marked says nothing about the route");
+    prj.put_cable_value("-W1", openecraft_core::model::Cable::FIXED_LENGTH, "true");
+    let plan = planned(&prj);
+    let route = plan.cable("-W1").unwrap().length;
+    assert_eq!(apply_lengths(&mut prj, &plan), 0);
+    assert_eq!(prj.cable("-W1").unwrap().length, 5.0);
+    assert!(plan.cable("-W1").unwrap().status_text().contains("5 m stays"));
+    assert_eq!(about(&prj), [format!("Cable -W1: the known length of 5.0 m is shorter than the {route:.1} m of its planned route")]);
+    // The length the route needs is enough, without the rounding of the cut.
+    set(&mut prj, route);
+    assert!(about(&prj).is_empty());
+    set(&mut prj, 0.0);
+    assert_eq!(about(&prj), ["Cable -W1: its length is marked as known, but none is entered"]);
+    prj.put_cable_value("-W1", openecraft_core::model::Cable::FIXED_LENGTH, "");
+    let plan = planned(&prj);
+    assert_eq!(apply_lengths(&mut prj, &plan), 1);
+}
+
 /// F09.13: carriers are ordered in pieces of the length they are sold in (E-09-080).
 #[test]
 fn carriers_are_ordered_in_pieces_of_their_stock_length() {

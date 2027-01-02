@@ -623,6 +623,7 @@ Object	Objekt
 Off	Av
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Äldre versioner av OpenECraft, även kollegors, kan inte öppna det konverterade projektet.
 On	På
+Only cables with a question mark in their tag get a number	Endast kablar med ett frågetecken i beteckningen får ett nummer
 Only rows containing this text	Endast rader som innehåller den här texten
 Only the boxes this update scheme takes	Endast de rutor som detta uppdateringsschema tar
 Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e-postadresser (http, https, mailto) är länkar
@@ -713,6 +714,7 @@ Place	Plats
 Placed	Placerad
 Placement	Placering
 Placement scheme	Placeringsschema
+Placement schemes	Placeringsscheman
 Plate on stand-offs	Plåt på distanser
 Plate standoff	Plåtdistans
 Plinth	Sockel
@@ -960,6 +962,7 @@ Supplier	Leverantör
 Supply	Försörjning
 Supply system	Matningsnät
 Swing frame	Svängram
+Switched off	Avstängda
 Symbol	Symbol
 Symbol key	Symbolnyckel
 Symbol: {}	Symbol: {}
@@ -1067,6 +1070,7 @@ Unknown command: {}	Okänt kommando: {}
 Unknown connector: {}	Okänd anslutning: {}
 Unknown device: {}	Okänd enhet: {}
 Unknown enclosure system: {}	Okänt kapslingssystem: {}
+Unknown face {}	Okänd yta {}
 Unknown face: {}	Okänd yta: {}
 Unknown field: {}	Okänt fält: {}
 Unknown format: {}	Okänt format: {}
@@ -1101,6 +1105,7 @@ Upload	Ladda upp
 Uploading {}…	Laddar upp {}…
 Use	Användning
 Used	Används
+Used for	Används för
 User	Användare
 User name	Användarnamn
 Users	Användare
@@ -1190,6 +1195,7 @@ yes	ja
 {} exists already: pass overwrite to replace it	{} finns redan: ange overwrite för att ersätta den
 {} is missing at this revision	{} saknas i denna revision
 {} is not a PNG or JPEG image	{} är inte en PNG- eller JPEG-bild
+{} is not a language of the project	{} är inte ett språk i projektet
 {} is not a number	{} är inget tal
 {} is not defined	{} är inte definierad
 {} is used by: {}	{} används av: {}
@@ -1198,6 +1204,7 @@ yes	ja
 {} mm	{} mm
 {} must not be negative	{} får inte vara negativ
 {} on page {}	{} på sida {}
+{} pages	{} sidor
 {} parts	{} artiklar
 {} projects	{} projekt
 {} users	{} användare

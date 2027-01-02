@@ -43,7 +43,8 @@
 //!   route network that hang together, with their cables; `field_part(node)`: one of them,
 //!   by its smallest node; `field_routes(node)`: the routes and the fill in it. An edit of a
 //!   part lays the cables of that part only.
-//! - `field_plan`: those parts joined, with the problems ([`field::plan`]).
+//! - `field_plan`: those parts joined, with the problems ([`field::plan`]) and the lengths marked as known
+//!   (`known_lengths`); the length of any other cable is no input.
 //! - `ends`: [`Ends::new`] from `wire_texts` and `clamps`, what the parts tell of the clamps, which read nothing else while no
 //!   part of the project has one. `pending(revision)`: [`revision::pending_since`]. `field_plan` and `pending` read
 //!   nothing else without a field network or a released revision.
@@ -702,6 +703,10 @@ fn field_plan(db: &Db, (): ()) -> Result<Plan, Error> {
     // The problems read no page.
     let mut prj = project(db, &BTreeSet::new(), Some(&|_| true))?;
     add_cables(db, &mut prj)?;
+    let known = db.input::<(), BTreeMap<String, f32>>("known_lengths", &())?;
+    for c in &mut prj.cables {
+        c.length = known.get(&c.tag).copied().unwrap_or_default();
+    }
     prj.field = (*f).clone();
     for (tag, length) in &*db.input::<(), BTreeMap<String, String>>("extra_lengths", &())? {
         prj.put_device_value(tag, field::EXTRA_LENGTH, length);
@@ -808,6 +813,8 @@ impl PanelQueries {
             self.db.set_input("rest", &(), rest, low);
             self.db.set_input("route_rules", &(), prj.layout.route_rules.clone(), low);
             self.db.set_input("field", &(), prj.field.clone(), low);
+            let known = prj.cables.iter().filter(|c| !prj.field.is_empty() && c.length_known(prj)).map(|c| (c.tag.clone(), c.length));
+            self.db.set_input("known_lengths", &(), known.collect::<BTreeMap<_, _>>(), low);
             // Of two with the same ID or tag (an older file) the last one counts here.
             let designed: Designed = prj.harnesses.iter().filter(|h| bundles::designed(h)).map(|h| (h.tag.clone(), h.id)).collect();
             let gone: Vec<u64> = self.harnesses.difference(&designed.values().copied().collect()).copied().collect();
