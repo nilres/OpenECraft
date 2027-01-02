@@ -1,5 +1,5 @@
-//! Nailboard (formboard) drawing of a harness to scale: the bundle as a star of
-//! branches from a common node to the connectors, each branch as long as the wire
+//! Nailboard (formboard) drawing of a harness to scale: the bundle of a stored topology
+//! with its segments ([`bundle`]), else a star of branches from a common node to the connectors, each branch as long as the wire
 //! lengths require (least squares fit of the wire lengths between connectors), drawn
 //! as thick as its bundle, with nails at the node and the branch ends, the branch
 //! length, and at each connector its pin table (pin, wire, colour, cross-section,
@@ -13,6 +13,8 @@ use crate::model::{natural_cmp, Project};
 use crate::render::{Draw, Ink, VAnchor};
 use crate::symbols::Anchor;
 use openecraft_i18n::{tr, tr_fmt};
+
+pub mod bundle;
 
 pub use crate::harness::topology::{branch_lengths, DEFAULT_BRANCH};
 
@@ -47,17 +49,36 @@ pub struct Nailboard {
     pub wires: usize,
     /// Diameter of the whole bundle at the node, mm.
     pub diameter: f32,
+    /// The connectors, each with its way from the node.
     pub branches: Vec<Branch>,
+    /// The segments of a harness with a stored topology; none: the branches are a star.
+    pub bundle: Option<bundle::Bundle>,
 }
 
 /// The nailboard of a harness; `None` if it has no wires.
 pub fn layout(prj: &Project, an: &Analysis, tag: &str) -> Option<Nailboard> {
     let h = prj.harnesses.iter().find(|h| h.tag == tag)?;
     let wires = an.harness_wires(prj, h);
-    (!wires.is_empty()).then(|| from_wires(tag, &h.description, &h.part, &wires))
+    if wires.is_empty() {
+        return None;
+    }
+    let mut nb = from_wires(tag, &h.description, &h.part, &wires);
+    if !h.nodes.is_empty() {
+        let (bundle, branches) = bundle::of(h, &an.harness_topology(prj, h), &wires);
+        // A topology without a segment has nothing to follow.
+        if !bundle.segments.is_empty() {
+            (nb.bundle, nb.branches) = (Some(bundle), branches);
+        }
+    }
+    Some(nb)
 }
 
 pub fn from_wires(tag: &str, description: &str, part: &str, wires: &[HarnessWire]) -> Nailboard {
+    Nailboard { tag: tag.into(), description: description.into(), part: part.into(), wires: wires.len(), diameter: harness::bundle_diameter(wires), branches: connectors(wires), bundle: None }
+}
+
+/// The connectors as a star around the common node, by their tags.
+fn connectors(wires: &[HarnessWire]) -> Vec<Branch> {
     let mut devices: Vec<String> = wires.iter().flat_map(|w| [w.from.0.clone(), w.to.0.clone()]).collect();
     devices.sort_by(|a, b| natural_cmp(a, b));
     devices.dedup();
@@ -79,7 +100,7 @@ pub fn from_wires(tag: &str, description: &str, part: &str, wires: &[HarnessWire
         }
     }
     let slot = |i: usize| around.iter().position(|x| *x == i).unwrap_or(0);
-    let branches = devices
+    devices
         .iter()
         .enumerate()
         .map(|(i, d)| {
@@ -98,8 +119,7 @@ pub fn from_wires(tag: &str, description: &str, part: &str, wires: &[HarnessWire
             let angle = if n == 2 { if i == 0 { 180.0 } else { 0.0 } } else { 180.0 - 360.0 * slot(i) as f32 / n as f32 };
             Branch { device: d.clone(), length: lengths[i].0, assumed: lengths[i].1, angle, diameter: harness::bundle_diameter(&bundle), pins }
         })
-        .collect();
-    Nailboard { tag: tag.into(), description: description.into(), part: part.into(), wires: wires.len(), diameter: harness::bundle_diameter(wires), branches }
+        .collect()
 }
 
 /// Size of a connector's pin table on the sheet, mm.
@@ -179,6 +199,18 @@ fn extent(nb: &Nailboard, n: f32) -> (P, P) {
 
 /// The smallest standard scale (1 : n) at which the board fits the sheet.
 pub fn scale(nb: &Nailboard) -> f32 {
+    sheet(nb).1
+}
+
+/// The sheet (mm) and the scale (1 : n): a star is on A3, the bundle of a topology on the smallest sheet it fits.
+pub fn sheet(nb: &Nailboard) -> ((f32, f32), f32) {
+    match &nb.bundle {
+        Some(b) => bundle::sheet(b, &nb.branches),
+        None => (SHEET, star_scale(nb)),
+    }
+}
+
+fn star_scale(nb: &Nailboard) -> f32 {
     let (w, h) = (SHEET.0 - 2.0 * MARGIN, SHEET.1 - 2.0 * MARGIN - HEADER);
     SCALES
         .into_iter()
@@ -195,10 +227,24 @@ fn nail(d: &mut dyn Draw, at: P) {
     d.line(p(at.x, at.y - 1.8), p(at.x, at.y + 1.8), 0.18, Ink::Line, false);
 }
 
-/// Draws the nailboard on an A3 sheet; returns the scale (1 : n).
-pub fn draw(d: &mut dyn Draw, nb: &Nailboard) -> f32 {
-    let n = scale(nb);
-    let (w, h) = SHEET;
+/// The connector `b` with its pin table at the top left corner `t`.
+fn draw_table(d: &mut dyn Draw, b: &Branch, t: P) {
+    let (tw, th) = table_size(b);
+    d.rect(t, p(t.x + tw, t.y + th), 0.35, Ink::Line, false);
+    d.text(p(t.x + 2.0, t.y + 3.0), &b.device, 2.8, Anchor::Left, VAnchor::Middle, Ink::Text);
+    d.line(p(t.x, t.y + 6.0), p(t.x + tw, t.y + 6.0), 0.25, Ink::Line, false);
+    let cols = [2.0, 12.0, 24.0, 38.0, 50.0];
+    for (k, pin) in b.pins.iter().enumerate() {
+        let y = t.y + 7.8 + 3.6 * k as f32;
+        for (c, x) in pin.iter().zip(cols) {
+            d.text(p(t.x + x, y), c, 2.0, Anchor::Left, VAnchor::Middle, Ink::Text);
+        }
+    }
+}
+
+/// Draws the nailboard on its sheet ([`sheet`]).
+pub fn draw(d: &mut dyn Draw, nb: &Nailboard) {
+    let ((w, h), n) = sheet(nb);
     d.rect(p(MARGIN / 2.0, MARGIN / 2.0), p(w - MARGIN / 2.0, h - MARGIN / 2.0), 0.5, Ink::Frame, false);
     d.text(p(MARGIN, MARGIN + 4.0), &tr_fmt!("Nailboard {}", nb.tag), 5.0, Anchor::Left, VAnchor::Middle, Ink::Text);
     let mut info = vec![tr_fmt!("{} wires", nb.wires), tr_fmt!("Bundle Ø {} mm", format!("{:.1}", nb.diameter)), tr_fmt!("Scale 1:{}", n)];
@@ -209,6 +255,11 @@ pub fn draw(d: &mut dyn Draw, nb: &Nailboard) -> f32 {
         info.insert(0, nb.description.clone());
     }
     d.text(p(MARGIN, MARGIN + 11.0), &info.join("  ·  "), 2.8, Anchor::Left, VAnchor::Middle, Ink::Text);
+    if let Some(b) = &nb.bundle {
+        d.text(p(MARGIN, MARGIN + 16.0), &bundle::notes(b, &nb.branches, n).join("  ·  "), 2.2, Anchor::Left, VAnchor::Middle, Ink::Error);
+        bundle::draw(d, b, &nb.branches, (w, h), n);
+        return;
+    }
     let mut notes = Vec::new();
     if nb.branches.iter().any(|b| b.assumed) {
         notes.push(tr("~ length assumed: no wire of the connector has a length"));
@@ -252,27 +303,16 @@ pub fn draw(d: &mut dyn Draw, nb: &Nailboard) -> f32 {
             let near = p(end.x.clamp(t.x, t.x + tw), end.y.clamp(t.y, t.y + th));
             d.line(end, near, 0.18, Ink::Line, true);
         }
-        d.rect(t, p(t.x + tw, t.y + th), 0.35, Ink::Line, false);
-        d.text(p(t.x + 2.0, t.y + 3.0), &b.device, 2.8, Anchor::Left, VAnchor::Middle, Ink::Text);
-        d.line(p(t.x, t.y + 6.0), p(t.x + tw, t.y + 6.0), 0.25, Ink::Line, false);
-        let cols = [2.0, 12.0, 24.0, 38.0, 50.0];
-        for (k, pin) in b.pins.iter().enumerate() {
-            let y = t.y + 7.8 + 3.6 * k as f32;
-            for (c, x) in pin.iter().zip(cols) {
-                d.text(p(t.x + x, y), c, 2.0, Anchor::Left, VAnchor::Middle, Ink::Text);
-            }
-        }
+        draw_table(d, b, t);
     }
     nail(d, node);
     d.circle(node, 2.2, 0.35, Ink::Line, false);
-    n
 }
 
-/// The nailboard as an SVG drawing (A3 landscape).
+/// The nailboard as an SVG drawing (landscape).
 pub fn svg(nb: &Nailboard) -> String {
-    crate::svg::drawing_svg(SHEET.0, SHEET.1, |d| {
-        draw(d, nb);
-    })
+    let ((w, h), _) = sheet(nb);
+    crate::svg::drawing_svg(w, h, |d| draw(d, nb))
 }
 
 #[cfg(test)]
