@@ -3,7 +3,7 @@
 
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Group, Level};
-use openecraft_core::{forms, projects, properties, zip};
+use openecraft_core::{forms, frame, projects, properties, zip};
 use openecraft_i18n::tr_fmt;
 use std::collections::{HashMap, HashSet};
 
@@ -43,11 +43,14 @@ impl Naming<'_> {
 /// The files `content` makes of `pages` (indices) in a ZIP archive.
 pub fn zip(prj: &Project, pages: &[usize], ext: &str, naming: Naming, content: impl Fn(usize) -> Result<Vec<u8>, String>) -> Result<Vec<u8>, String> {
     naming.check(prj)?;
-    let mut archive = zip::ZipWriter::new(&prj.info.date);
-    for (name, &page) in names(prj, pages, ext, naming).iter().zip(pages) {
-        archive.add(name, &content(page)?);
-    }
-    Ok(archive.finish())
+    // A pattern and every drawing name columns: counted once for all pages.
+    frame::with_column_offsets(prj, || {
+        let mut archive = zip::ZipWriter::new(&prj.info.date);
+        for (name, &page) in names(prj, pages, ext, naming).iter().zip(pages) {
+            archive.add(name, &content(page)?);
+        }
+        Ok(archive.finish())
+    })
 }
 
 /// A file name per page from its full name (`=A1+CAB1/3` → `=A1+CAB1_3.dxf`) or the pattern, with folders below the
@@ -57,7 +60,7 @@ fn names(prj: &Project, pages: &[usize], ext: &str, naming: Naming) -> Vec<Strin
     if naming.folders {
         place(prj, &page_tree::levels(&prj.structures), &page_tree::tree(prj, pages), "", &mut placed);
     }
-    let mut used = HashSet::new();
+    let (mut used, mut next) = (HashSet::new(), HashMap::new());
     pages
         .iter()
         .map(|&page| {
@@ -68,10 +71,11 @@ fn names(prj: &Project, pages: &[usize], ext: &str, naming: Naming) -> Vec<Strin
                 stem = name.unwrap_or(stem);
             }
             let mut name = format!("{folder}{}", projects::file_name(&stem, ext));
-            let mut n = 2;
+            // The pages before with this name took the numbers up to here.
+            let n = next.entry(name.to_lowercase()).or_insert(2);
             while !used.insert(name.to_lowercase()) {
                 name = format!("{folder}{}", projects::file_name(&format!("{stem} ({n})"), ext));
-                n += 1;
+                *n += 1;
             }
             name
         })

@@ -381,7 +381,7 @@ pub struct App {
     /// The pages marked in the page list with the current one.
     page_marks: navigator::PageMarks,
     /// The pages copied in the page list (Ctrl+C there).
-    page_clip: Option<transfer_ui::PageClip>,
+    page_clip: Option<Box<transfer_ui::PageClip>>,
     /// Section whose properties are shown.
     section_props: Option<u64>,
     message: Option<(Message, f64)>,

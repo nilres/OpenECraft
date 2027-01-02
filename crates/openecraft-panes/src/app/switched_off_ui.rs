@@ -19,7 +19,7 @@ pub struct SwitchedOffUi {
     /// The item clicked and where: the window offers to switch its option on.
     pub offer: Option<(u64, egui::Pos2)>,
     /// The page shown in a window.
-    pub page: Option<OffPage>,
+    pub page: Option<Box<OffPage>>,
     pub rows: PageRows,
 }
 

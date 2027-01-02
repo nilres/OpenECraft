@@ -102,7 +102,7 @@ impl App {
         let text = names.join("\n");
         ctx.copy_text(text.clone());
         let n = pages.len();
-        self.page_clip = Some(PageClip { text, source: self.session.prj.clone(), pages, folder: project_folder(&self.session) });
+        self.page_clip = Some(Box::new(PageClip { text, source: self.session.prj.clone(), pages, folder: project_folder(&self.session) }));
         self.notify(ctx, super::counted(n, tr("1 page copied"), tr_fmt!("{} pages copied", n)));
     }
 
