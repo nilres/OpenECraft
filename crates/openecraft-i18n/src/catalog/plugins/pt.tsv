@@ -8,6 +8,7 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Uma pe
 A connection needs two different connection points	Uma conexão precisa de dois pontos de conexão diferentes
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Uma restrição diz como dois elementos de um armário ficam um em relação ao outro. Os elementos podem ser afastados: nada os segue sozinho. Solução: voltar os elementos ao lugar, mudar o valor da restrição ou excluí-la.
 A copper bar needs at least one segment	Uma barra de cobre precisa de pelo menos um trecho
+A device cannot join itself	Um dispositivo não pode ser unido a si mesmo
 A mounting plane cannot be parallel to {}	Um plano de montagem não pode ser paralelo a {}
 A new formula {} needs its formula	Uma nova fórmula {} precisa de sua fórmula
 A new page type needs the built-in type it is based on: {}	Um novo tipo de página precisa do tipo integrado em que se baseia: {}
@@ -81,6 +82,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Cla
 Allowed values separated by commas (empty: any value)	Valores permitidos separados por vírgulas (vazio: qualquer valor)
 Also create a bus cable for every connection without cable	Criar também um cabo de barramento para cada conexão sem cabo
 Also give the daylight autonomy and the hours of sun at every point of the grid	Fornecer também a autonomia de luz do dia e as horas de sol em cada ponto da grade
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Atribuir também um identificador aos dispositivos que não têm nenhum (às suas funções principais em páginas de esquema), também com only_open
 Also give the illuminance at every point of the grid	Fornecer também a iluminância em cada ponto da grade
 Also properties without a value	Também propriedades sem valor
 Also remove entries the project no longer uses	Remover também as entradas que o projeto não usa mais
@@ -100,9 +102,9 @@ Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<
 Angle in degrees, counter-clockwise	Ângulo em graus, sentido anti-horário
 Another machine id (snake_case) than the one of the file, to have both	Outro id de máquina (snake_case) que não o do arquivo, para ter ambas
 Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Consulta um editor de propriedades sobre um objeto: os valores que oferece, os campos do seu diálogo ou o valor dos campos informados. Não altera nada: set_properties grava o valor
+Aspects and page_type separated by commas, e.g. page_type,function,location,document; empty: one level per page designation	Aspectos e page_type separados por vírgulas, por exemplo, page_type,function,location,document; vazio: um nível por designação de página
 Aspects separated by commas, e.g. function,location	Aspectos separados por vírgulas, por exemplo, function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspectos separados por vírgulas, por exemplo, function,location,document (document: o tipo de documento & da designação da página; omiti-lo remove seus códigos)
-Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspectos separados por vírgulas, por exemplo, function,location,document; vazio: um nível por designação de página
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Atribui uma definição de função a um símbolo posicionado (as designações e o esquema são aplicados)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Atribui uma peça a um dispositivo (do projeto, do catálogo integrado ou do servidor de peças)
 Asynchronous motors add to the short-circuit current	Motores assíncronos contribuem para a corrente de curto-circuito
@@ -557,6 +559,7 @@ Give x and z with the number of one point: the point that is moved or the point 
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dá a um edifício um SPDA ou altera-o: a sua classe, o número de descidas e a peça dos condutores; condutores de captação nas cumeeiras e espigões (uma malha em telhados planos), descidas com conexões de medição até os eletrodos de aterramento; ou remove-o
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	Dá a um armário os planos de montagem, a área da placa de montagem e as configurações de itens (fixação, padrão de furação, classe de colisão, canaletas bloqueadas e preferidas) que outro armário tem e que lhe faltam; nenhum item é adicionado, e o que resta fazer à mão é listado em open
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Dá a uma página um tipo baseado no tipo integrado do seu tipo; um tipo gráfico é recusado para uma página com funções
+Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	Dá a um modelo de página do projeto um tipo de página baseado no tipo integrado do seu tipo, para as páginas criadas com ele; um tipo gráfico é recusado para um modelo com funções
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Dá a uma peça do projeto a distribuição luminosa de seu fabricante a partir do texto de um arquivo EULUMDAT (.ldt) ou IES (.ies), ou a remove; o cálculo de iluminação a usa para toda luminária com essa peça
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Dá a uma janela em uma parede ou a uma janela de teto – ou a todas as janelas de uma sala – uma persiana para a luz do dia em um momento, ou altera a que ela tem: um tecido com a parcela da luz que deixa passar e a parcela que são aberturas, ou lamelas com sua largura, distância, inclinação e refletância, e até onde está abaixada. Uma persiana nova fica totalmente abaixada. A parte de uma janela que sua persiana cobre deixa passar o sol e o céu apenas como a persiana o faz e dispersa na sala o restante do que a persiana deixa passar; o fator de luz do dia é calculado sem persianas
 Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one	Dá à área que começa em um borne uma peça de borne, que conta uma vez e cujos modelos de função são preenchidos pelos bornes da área na ordem da régua, nunca por um da área seguinte; o borne passa a ser um borne principal. get_strip lista as áreas com os modelos ainda livres e os bornes sem modelo
@@ -848,6 +851,7 @@ Lists the translation dictionary of the project texts (source line and translati
 Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Lista os esquemas de atualização de macros: quais caixas de macro update_macro e update_macro_boxes abrangem com um esquema, a quantas caixas seus nomes correspondem, os nomes que nada tem no projeto e a norma de onde vem (general: o do projeto)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Lista os usos que uma sala pode ter para o cálculo de iluminação, com a iluminância (lx), a uniformidade e o limite do índice de ofuscamento (UGR) que cada um exige
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Lista as vistas (navegadores e listas de objetos, integradas, de plugins e do projeto): nome para run_view, título e entradas
+Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing	Lista o que não combina quando um dispositivo se une a outro (rename_device com merge): valores diferentes de uma propriedade, duas peças principais ou funções principais, designações de pontos de conexão presentes em ambos. Não altera nada
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Lista o que o circuito move na simulação: os movimentos do projeto e os criados para os cilindros do esquema de fluidos, com os dispositivos que os movem e suas chaves de posição
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Lista o que o cálculo de iluminação conhece das salas: uso, iluminância exigida (lx), uniformidade, plano de trabalho, refletâncias, e as luminárias com seu lugar na planta baixa da sala (x, z em mm), altura acima do piso, fluxo luminoso (lm), potência (W) e a origem de sua distribuição luminosa (file, flux: só o fluxo luminoso é conhecido, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Lista onde um dispositivo aparece: os seus símbolos nas páginas e os seus itens no layout do painel, cada um com o seu tipo de representação (multi_line, single_line, overview, panel_2d, layout_3d …)
@@ -1203,8 +1207,6 @@ Page of the target: full (default) or local (number within the section if both p
 Page template (list_page_templates) instead of kind	Modelo de página (list_page_templates) em vez de kind
 Page the copies go to (default: the same page)	Página para onde vão as cópias (padrão: a mesma página)
 Page to move it to (default: its page)	Página para a qual movê-lo (padrão: a sua página)
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	A página {} não pode receber o tipo de página {}: não se baseia no tipo do seu tipo ({})
-Page {} holds functions, which a graphic page type does not take: {}	A página {} contém funções, que um tipo de página gráfico não aceita: {}
 Page {} is not among the pages to copy	A página {} não está entre as páginas a copiar
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	As páginas cujo número é usado na nova estrutura recebem lá o próximo livre; sem isto a mudança é recusada (predefinição false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Páginas com sufixo (3.a) continuam subpáginas da página anterior (padrão true)
@@ -1651,6 +1653,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Símb
 T-connections: dot, large_dot or none	Junções em T: dot, large_dot ou none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Peça em T: direção da haste; ponte: lado de onde vem a conexão (left, right, up ou down)
 Tag new devices by the format (default off: letter & n)	Identificar novos dispositivos pelo formato (padrão desligado: letter & n)
+Tag of the device it joins	Identificador do dispositivo ao qual se une
+Tag of the device that joins	Identificador do dispositivo que se une
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Identificador do primeiro dispositivo; seu último número continua a contagem (padrão: o próximo identificador livre com as letras da peça)
 Tag of the other device	Identificador do outro dispositivo
 Tag of the terminal strip, e.g. -X1	Identificador da régua de bornes, por exemplo, -X1
@@ -1824,6 +1828,7 @@ The standard; empty takes the pin back	A norma; vazio retira a fixação
 The straight line of a crossing: vertical or horizontal (default vertical)	A linha reta de um cruzamento: vertical ou horizontal (padrão vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	O símbolo {} é usado pelas páginas {}: após esta alteração nenhuma norma do projeto o teria
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	O símbolo {} da norma {} é fornecido com o programa: copie-o para o projeto (copy_symbol_to_project), altere a cópia e copie-a para a norma com as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	O identificador de um símbolo posicionado sem que um seja informado: number (o próximo, padrão), later (-K1?, a numerar depois) ou empty (nenhum; bornes, plugues, cartões de CLP, caixas de dispositivo e peças posicionadas são numerados mesmo assim)
 The text has no ladder rungs: give rungs	O texto não tem degraus de escada: indique rungs
 The text height must be at least 0.5 mm	A altura do texto deve ser de pelo menos 0,5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	O texto digitado em cada entrada da vista, pelo seu nome, p. ex. {\"text\": \"K1\"}
@@ -1952,6 +1957,7 @@ Unknown termination: {}	Terminação desconhecida: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Campo de texto desconhecido: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable ou cable_definition)
 Unknown units: {} (mm, in or fraction)	Unidades desconhecidas: {} (mm, in ou fraction)
 Unknown usage {}: use used, unused or deprecated	Uso desconhecido {}: use used, unused ou deprecated
+Unknown value for insertion: {} (number, later or empty)	Valor desconhecido para insertion: {} (number, later ou empty)
 Unknown value for per: {} (connection or wire)	Valor desconhecido para per: {} (connection ou wire)
 Unknown vertical anchor: {}	Âncora vertical desconhecida: {}
 Unknown way of opening: {}	Modo de abertura desconhecido: {}
@@ -2013,6 +2019,7 @@ Wires crossing without connection: none, arc, bridge or gap	Fios que se cruzam s
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Fios finos demais para seu dispositivo de proteção e a queda de tensão dos cabos (IEC 60204-1)
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Com line 0: o ponto de conexão ao qual a conexão leva, <id do símbolo>:<índice do pino>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Com line 0: o ponto de conexão de onde a conexão parte, <id do símbolo>:<índice do pino>
+With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one	Com merge: as chaves das propriedades (list_merge_conflicts) cujos valores são tomados do dispositivo que se une, no lugar dos do existente
 With pages for every group: one page without rows while no group has any (default false)	Com páginas para cada grupo: uma página sem linhas enquanto nenhum grupo tiver alguma (padrão false)
 With sort_connected also the PE terminals (default: they stay where they are)	Com sort_connected, também os bornes PE (padrão: ficam onde estão)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Com structure different, somente os aspectos diferentes da página de destino: +CAB2/3.4 (padrão false)
@@ -2091,6 +2098,8 @@ scale, scale_round or keep	scale, scale_round ou keep
 sequential, page_column, potential or format	sequential, page_column, potential ou format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium ou plastic
 source, target or none	source (origem), target (destino) ou none (nenhum)
+take is a list of property keys	take é uma lista de chaves de propriedades
+take needs merge	take requer merge
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link ou quantity (padrão text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt ou it
 too long	longo demais

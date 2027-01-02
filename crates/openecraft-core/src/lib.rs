@@ -21,6 +21,7 @@ pub use openecraft_design::{
     conndef,
     core_rules,
     device_boxes,
+    device_merge,
     drawn_jumpers,
     dxf_header,
     electrical,

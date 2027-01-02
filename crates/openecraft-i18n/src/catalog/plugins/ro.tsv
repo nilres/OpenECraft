@@ -8,6 +8,7 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	O jalu
 A connection needs two different connection points	O conexiune are nevoie de două puncte de conexiune diferite
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	O constrângere spune cum stau două elemente ale unui dulap unul față de altul. Elementele pot fi mutate: nimic nu le urmează singur. Remediu: mutați elementele la loc, schimbați valoarea constrângerii sau ștergeți-o.
 A copper bar needs at least one segment	O bară de cupru necesită cel puțin un segment
+A device cannot join itself	Un dispozitiv nu poate fi unit cu el însuși
 A mounting plane cannot be parallel to {}	Un plan de montaj nu poate fi paralel cu {}
 A new formula {} needs its formula	O formulă nouă {} are nevoie de formula sa
 A new page type needs the built-in type it is based on: {}	Un tip de pagină nou are nevoie de tipul încorporat pe care se bazează: {}
@@ -81,6 +82,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Cla
 Allowed values separated by commas (empty: any value)	Valori permise, separate prin virgule (gol: orice valoare)
 Also create a bus cable for every connection without cable	Creează și un cablu de magistrală pentru fiecare conexiune fără cablu
 Also give the daylight autonomy and the hours of sun at every point of the grid	Furnizează și autonomia în lumină naturală și orele de soare în fiecare punct al grilei
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Atribuie un identificator și dispozitivelor care nu au unul (funcțiilor lor principale de pe paginile de schemă), inclusiv cu only_open
 Also give the illuminance at every point of the grid	Furnizează și iluminarea în fiecare punct al grilei
 Also properties without a value	Inclusiv proprietățile fără valoare
 Also remove entries the project no longer uses	Elimină și intrările pe care proiectul nu le mai folosește
@@ -100,9 +102,9 @@ Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<
 Angle in degrees, counter-clockwise	Unghi în grade, în sens antiorar
 Another machine id (snake_case) than the one of the file, to have both	Alt id de mașină (snake_case) decât cel din fișier, pentru a le avea pe amândouă
 Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Întreabă un editor de proprietăți despre un obiect: valorile pe care le oferă, câmpurile dialogului său sau valoarea câmpurilor date. Nu modifică nimic: set_properties scrie valoarea
+Aspects and page_type separated by commas, e.g. page_type,function,location,document; empty: one level per page designation	Aspecte și page_type separate prin virgule, de ex. page_type,function,location,document; gol: un nivel pentru fiecare denumire de pagină
 Aspects separated by commas, e.g. function,location	Aspecte separate prin virgule, de ex. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspecte separate prin virgule, de ex. function,location,document (document: tipul de document & din denumirea paginii; omiterea lui îi elimină codurile)
-Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspecte separate prin virgule, de ex. function,location,document; gol: un nivel pentru fiecare denumire de pagină
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Atribuie o definiție de funcție unui simbol plasat (denumirile și schema sunt preluate)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Atribuie un articol unui dispozitiv (din proiect, din catalogul integrat sau de pe serverul de articole)
 Asynchronous motors add to the short-circuit current	Motoarele asincrone contribuie la curentul de scurtcircuit
@@ -556,6 +558,7 @@ Give x and z with the number of one point: the point that is moved or the point 
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dă unei clădiri o protecție contra trăsnetului sau o modifică: clasa, numărul conductoarelor de coborâre și articolul conductoarelor; conductoare de captare pe coame și muchii (o rețea pe acoperișurile plate), conductoare de coborâre cu piese de separație până la prizele de pământ; sau o elimină
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	Dă unui dulap planurile de montaj, suprafața plăcii de montaj și setările elementelor (fixare, model de găurire, clasă de coliziune, canale închise și preferate) pe care le are alt dulap și care îi lipsesc; nu se adaugă niciun element, iar ce rămâne de făcut manual este listat în open
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Dă unei pagini un tip bazat pe tipul încorporat al felului ei; un tip grafic este refuzat pentru o pagină cu funcții
+Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	Dă unui șablon de pagină al proiectului un tip de pagină bazat pe tipul încorporat al felului lui, pentru paginile create din el; un tip grafic este refuzat pentru un șablon cu funcții
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Atribuie unui articol al proiectului distribuția luminoasă a producătorului său din textul unui fișier EULUMDAT (.ldt) sau IES (.ies), sau i-o retrage; calculul iluminatului o folosește pentru fiecare corp de iluminat cu acest articol
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Atribuie unei ferestre dintr-un perete sau unei ferestre de acoperiș – sau fiecărei ferestre a unei încăperi – o jaluzea pentru lumina naturală la un moment dat, sau o modifică pe cea existentă: o țesătură cu ponderea luminii pe care o lasă să treacă și ponderea alcătuită din deschideri, sau lamele cu lățimea, distanța, înclinarea și factorul de reflexie, și cât de mult este coborâtă. O jaluzea nouă este complet coborâtă. Partea unei ferestre acoperită de jaluzea lasă să treacă soarele și cerul numai așa cum o face jaluzeaua și împrăștie în încăpere restul a ceea ce lasă jaluzeaua să treacă; factorul de lumină naturală se calculează fără jaluzele
 Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one	Dă zonei care începe la o bornă un articol de bornă, care se numără o singură dată și ale cărui șabloane de funcție sunt ocupate de bornele zonei în ordinea șirului, niciodată de una din zona următoare; borna devine bornă principală. get_strip listează zonele cu șabloanele încă libere și bornele fără șablon
@@ -847,6 +850,7 @@ Lists the translation dictionary of the project texts (source line and translati
 Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Listează schemele de actualizare a macro-urilor: ce casete macro iau update_macro și update_macro_boxes cu o schemă, la câte casete se potrivesc numele ei, numele pe care nimic din proiect nu le are și norma din care provine (general: cea a proiectului)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Listează utilizările pe care le poate avea o încăpere pentru calculul iluminatului, cu iluminarea (lx), uniformitatea și limita indicelui de orbire (UGR) pe care le cere fiecare
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Listează vizualizările (navigatoare și liste de obiecte, integrate, ale pluginurilor și ale proiectului): nume pentru run_view, titlu și intrări
+Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing	Listează ce nu se potrivește când un dispozitiv se alătură altuia (rename_device cu merge): valori diferite ale unei proprietăți, două articole principale sau funcții principale, denumiri de puncte de conexiune prezente la ambele. Nu modifică nimic
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Listează ce mișcă circuitul în simulare: mișcările proiectului și cele create pentru cilindrii schemei fluidice, cu dispozitivele care le mișcă și limitatoarele lor de cursă
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Listează ce știe calculul iluminatului despre încăperi: utilizare, iluminare necesară (lx), uniformitate, plan util, factori de reflexie și corpurile de iluminat cu locul lor în planul încăperii (x, z în mm), înălțimea deasupra podelei, flux luminos (lm), putere (W) și proveniența distribuției lor luminoase (file, flux: se cunoaște doar fluxul luminos, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Listează unde apare un dispozitiv: simbolurile sale pe pagini și elementele sale în dispunerea tabloului, fiecare cu tipul de reprezentare (multi_line, single_line, overview, panel_2d, layout_3d …)
@@ -1202,8 +1206,6 @@ Page of the target: full (default) or local (number within the section if both p
 Page template (list_page_templates) instead of kind	Șablon de pagină (list_page_templates) în locul lui kind
 Page the copies go to (default: the same page)	Pagina pe care ajung copiile (implicit: aceeași pagină)
 Page to move it to (default: its page)	Pagina pe care se mută (implicit: pagina sa)
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} nu poate primi tipul de pagină {}: nu se bazează pe tipul felului ei ({})
-Page {} holds functions, which a graphic page type does not take: {}	Pagina {} conține funcții, pe care un tip de pagină grafic nu le acceptă: {}
 Page {} is not among the pages to copy	Pagina {} nu este printre paginile de copiat
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Paginile al căror număr este folosit în noua structură primesc acolo următorul liber; fără aceasta mutarea este refuzată (implicit false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Paginile cu sufix (3.a) rămân subpagini ale paginii anterioare (implicit true)
@@ -1650,6 +1652,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Simbo
 T-connections: dot, large_dot or none	Joncțiuni în T: dot, large_dot sau none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Piesă T: direcția tijei; punte: latura de pe care vine conexiunea (left, right, up sau down)
 Tag new devices by the format (default off: letter & n)	Marchează dispozitivele noi după format (implicit dezactivat: letter & n)
+Tag of the device it joins	Identificatorul dispozitivului la care se alătură
+Tag of the device that joins	Identificatorul dispozitivului care se alătură
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Identificatorul primului dispozitiv; ultimul său număr este continuat (implicit: următorul identificator liber cu literele articolului)
 Tag of the other device	Identificatorul celuilalt dispozitiv
 Tag of the terminal strip, e.g. -X1	Identificatorul șirului de borne, de ex. -X1
@@ -1823,6 +1827,7 @@ The standard; empty takes the pin back	Standardul; gol anulează fixarea
 The straight line of a crossing: vertical or horizontal (default vertical)	Linia dreaptă a unei încrucișări: vertical sau horizontal (implicit vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Simbolul {} este folosit de paginile {}: după această modificare niciun standard al proiectului nu l-ar avea
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Simbolul {} al standardului {} este livrat cu programul: copiați-l în proiect (copy_symbol_to_project), modificați copia și copiați-o în standard cu as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	Identificatorul unui simbol plasat fără a indica unul: number (următorul, implicit), later (-K1?, de numerotat ulterior) sau empty (niciunul; bornele, conectorii, cardurile PLC, casetele de dispozitiv și articolele plasate sunt numerotate oricum)
 The text has no ladder rungs: give rungs	Textul nu are trepte de scară: indicați rungs
 The text height must be at least 0.5 mm	Înălțimea textului trebuie să fie de cel puțin 0,5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Textul introdus în fiecare intrare a vizualizării, după numele ei, de ex. {\"text\": \"K1\"}
@@ -1951,6 +1956,7 @@ Unknown termination: {}	Terminație necunoscută: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Câmp de text necunoscut: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable sau cable_definition)
 Unknown units: {} (mm, in or fraction)	Unități necunoscute: {} (mm, in sau fraction)
 Unknown usage {}: use used, unused or deprecated	Utilizare necunoscută {}: folosiți used, unused sau deprecated
+Unknown value for insertion: {} (number, later or empty)	Valoare necunoscută pentru insertion: {} (number, later sau empty)
 Unknown value for per: {} (connection or wire)	Valoare necunoscută pentru per: {} (connection sau wire)
 Unknown vertical anchor: {}	Ancoră verticală necunoscută: {}
 Unknown way of opening: {}	Mod de deschidere necunoscut: {}
@@ -2012,6 +2018,7 @@ Wires crossing without connection: none, arc, bridge or gap	Fire care se încruc
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Conductoare prea subțiri pentru dispozitivul lor de protecție și căderea de tensiune a cablurilor (IEC 60204-1)
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Cu line 0: punctul de conexiune spre care duce conexiunea, <id simbol>:<index pin>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Cu line 0: punctul de conexiune din care pornește conexiunea, <id simbol>:<index pin>
+With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one	Cu merge: cheile proprietăților (list_merge_conflicts) ale căror valori se preiau de la dispozitivul care se alătură, în locul celor ale dispozitivului existent
 With pages for every group: one page without rows while no group has any (default false)	Cu pagini pentru fiecare grupă: o pagină fără rânduri cât timp nicio grupă nu are (implicit false)
 With sort_connected also the PE terminals (default: they stay where they are)	Cu sort_connected și bornele PE (implicit: rămân unde sunt)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Cu structure different, doar aspectele diferite ale paginii țintă: +CAB2/3.4 (implicit false)
@@ -2090,6 +2097,8 @@ scale, scale_round or keep	scale, scale_round sau keep
 sequential, page_column, potential or format	sequential, page_column, potential sau format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium sau plastic
 source, target or none	source (sursă), target (destinație) sau none (niciunul)
+take is a list of property keys	take este o listă de chei de proprietăți
+take needs merge	take necesită merge
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link sau quantity (implicit text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt sau it
 too long	prea lung

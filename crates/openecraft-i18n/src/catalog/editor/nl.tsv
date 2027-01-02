@@ -707,6 +707,7 @@ Connection classes	Verbindingsklassen
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Verbindingsdefinitiepunt: bepaalt nummer, kleur, doorsnede en kabelader van een verbinding
 Connection point designations	Aansluitbenamingen
 Connection points 1 and 2 are connected inside	Aansluitpunten 1 en 2 zijn intern verbonden
+Connection points both have: {}	Aansluitpunten die beide hebben: {}
 Connection:	Verbinding:
 Connections ({})	Verbindingen ({})
 Connections / harness	Verbindingen / kabelboom
@@ -748,7 +749,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Kopieert de symbolen van de plug-ins naar de projectbibliotheek, waar het Invoegcentrum ze aanbiedt; het project tekent ze daarna zonder de plug-ins
 Copies to {}	Kopieert naar {}
 Copper busbar system: click start and end point	Koperen stroomrailsysteem: klik op begin- en eindpunt
-Copy	Kopiëren
 Copy / cut / paste (devices get new tags)	Kopiëren / knippen / plakken (apparaten krijgen nieuwe aanduidingen)
 Copy as a new machine	Kopiëren als nieuwe machine
 Copy as new	Als nieuw kopiëren
@@ -936,6 +936,7 @@ Device markers	Apparaatmarkeringen
 Device number	Apparaatnummer
 Device numbering	Apparaatnummering
 Device numbering…	Apparaatnummering…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	Apparaatnummering… geeft deze apparaten later hun aanduidingen. Klemmen, stekkers, PLC-kaarten, apparaatboxen en geplaatste artikelen krijgen altijd een aanduiding.
 Device properties	Apparaateigenschappen
 Device selection	Apparaatselectie
 Device tags ({} of {} change)	Componentcoderingen ({} van {} wijzigen)
@@ -957,6 +958,7 @@ Devices placed: {}, no room here for {}	Apparaten geplaatst: {}, hier geen plaat
 Devices to place	Te plaatsen apparaten
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Apparaten waarvan de hoofdfunctie in het kader ligt, krijgen de hier ingestelde aanduidingen; lege aspecten worden geërfd van de pagina of een omsluitend kader.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Apparaten zonder symbool: met aanduiding, artikel en beschrijving, één of een genummerde reeks, om later vanuit het deelvenster Apparaten te plaatsen
+Devices without a tag too	Ook apparaten zonder aanduiding
 Devices, connections and terminals: filter, fill, find and replace, CSV	Apparaten, verbindingen en klemmen: filteren, vullen, zoeken en vervangen, CSV
 Dew point	Dauwpunt
 Diameter	Diameter
@@ -1011,7 +1013,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Ook afgehandelde
 Done.	Gereed.
 Door (front)	Deur (voorkant)
-Door (inside)	Deur (binnenkant)
 Door NC data (DWG)	NC-gegevens deur (DWG)
 Door NC data (DXF)	NC-gegevens deur (DXF)
 Door clearance	Deurvrijruimte
@@ -1351,7 +1352,6 @@ Full screen	Volledig scherm
 Fullest stretch	Volste gedeelte
 Function properties	Functie-eigenschappen
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Functietekst van de functies in deze kolom die geen eigen functietekst hebben (apparatenlijst, klem-, stekker- en PLC-schema's)
-Function texts	Functieteksten
 Function texts of the device…	Functieteksten van het apparaat…
 Function texts of {}	Functieteksten van {}
 Function {}	Functie {}
@@ -1385,6 +1385,7 @@ Generator junction box	Generatoraansluitkast
 Generic	Generiek
 German zones (DIN 18015-3)	Duitse zones (DIN 18015-3)
 Getting started	Aan de slag
+Give a tag to be numbered later (-K1?)	Een later te nummeren aanduiding geven (-K1?)
 Give new ID	Nieuwe ID geven
 Give these pages the next free numbers	Deze pagina's de volgende vrije nummers geven
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Geeft de apparaten waarvan de letters niet passen de code van hun klasse (al hun functies); een aanduiding die al bezet is, krijgt het volgende nummer
@@ -1727,6 +1728,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	De plafonds van
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	In de 3D-weergave de deksels van alle kabelgoten weglaten: de draden erin zijn zichtbaar
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	De modules van de PV-velden in de 3D-weergave weglaten: rails, dakhaken, montagevoeten, aarding en bekabeling worden zichtbaar
 Leave repeated values of the first column blank	Herhaalde waarden van de eerste kolom leeg laten
+Leave the device without a tag	Het apparaat zonder aanduiding laten
 Left / top edge	Linker- / bovenrand
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Ongewijzigd gelaten ({}): geen ruimte, een kabelgoot eroverheen, of iets wat erop gemonteerd is zou voorbij het uiteinde liggen
 Left button	Linkerknop
@@ -1849,6 +1851,7 @@ Made by hand, as the machining strategy says: {}	Met de hand gemaakt, zoals de b
 Made by machine	Machinaal gemaakt
 Main earthing busbar	Hoofdaardrail
 Main part of the device	Hoofdartikel van het apparaat
+Main part: {} stays, {} becomes a further part	Hoofdartikel: {} blijft, {} wordt een verder artikel
 Main working window	Hoofdwerkvenster
 Make main terminals	Tot hoofdklemmen maken
 Make ordinary terminals	Tot gewone klemmen maken
@@ -2035,6 +2038,7 @@ New page	Nieuwe pagina
 New page after the current one	Nieuwe pagina na de huidige
 New page from template	Nieuwe pagina uit sjabloon
 New page in this section	Nieuwe pagina in deze sectie
+New page of type {}	Nieuwe pagina van type {}
 New pages for every group (strip, plug, cable, device …)	Nieuwe pagina's voor elke groep (klemmenstrook, stekker, kabel, apparaat …)
 New partition	Nieuwe scheidingswand
 New plate on stand-offs	Nieuwe plaat op afstandsbouten
@@ -2171,6 +2175,7 @@ No subprojects were taken out of this project.	Uit dit project zijn geen deelpro
 No symbol found	Geen symbool gevonden
 No symbol found. Change the search or switch a filter off.	Geen symbool gevonden. Wijzig de zoekopdracht of schakel een filter uit.
 No symbol that can be replaced is placed in the project.	Er is geen vervangbaar symbool in het project geplaatst.
+No tag	Geen aanduiding
 No terminal strips: place terminals in a schematic first.	Geen klemmenstroken: plaats eerst klemmen in een schema.
 No user symbols yet. Create one or copy a built-in symbol.	Nog geen gebruikerssymbolen. Maak er een of kopieer een ingebouwd symbool.
 No voltage: no source reaches this wire	Geen spanning: geen bron bereikt deze draad
@@ -2247,6 +2252,7 @@ Number of uses	Aantal keer gebruikt
 Number pins	Pennen nummeren
 Number prefix	Nummervoorvoegsel
 Number terminals	Klemmen nummeren
+Number the device	Het apparaat nummeren
 Number the pages with every generation	Pagina's bij elke generatie nummeren
 Number the parts	Artikelen nummeren
 Number wires	Draden nummeren
@@ -2513,7 +2519,6 @@ Parts store	Artikelbestand
 Parts with functions: the device gets the part, its first function is placed.	Artikelen met functies: het apparaat krijgt het artikel, de eerste functie wordt geplaatst.
 Parts without a device ({})	Artikelen zonder apparaat ({})
 Parts: {}	Artikelen: {}
-Paste	Plakken
 Paste and keep tags	Plakken en aanduidingen behouden
 Paste pages adapted	Pagina's aangepast plakken
 Paste pages adapted…	Pagina's aangepast plakken…
@@ -3576,6 +3581,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	De dagen van links naar rechts, de uren van elk van onder naar boven, in de kleuren van de verlichtingssterkte gemiddeld over het werkvlak; de lijnen markeren de gebruiksuren
 The definition was changed meanwhile: Save replaces that version	De definitie is intussen gewijzigd: Opslaan vervangt die versie
 The description and the values of the existing device stay; only missing ones are filled in.	De omschrijving en waarden van het bestaande apparaat blijven; alleen ontbrekende worden aangevuld.
+The device has {} main functions afterwards	Het apparaat heeft daarna {} hoofdfuncties
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Het apparaat of de aftakdoos van de groep waar de kabel van het volgende apparaat vandaan komt: daar vertakt de groep
 The devices do not fit onto the rail	De apparaten passen niet op de rail
 The devices of a page move along with its structure. An empty name takes the free name shown.	De componenten van een pagina gaan mee met de structuur. Een lege naam krijgt de getoonde vrije naam.
@@ -4015,6 +4021,7 @@ Uses of the properties	Gebruik van de eigenschappen
 Value sets	Waardensets
 Values (KEY=value; …)	Waarden (KEY=waarde; …)
 Values separated by commas	Waarden, gescheiden door komma's
+Values that differ: choose the one that stays	Verschillende waarden: kies welke blijft
 Values without a property definition (free project properties, removed definitions)	Waarden zonder eigenschapsdefinitie (vrije projecteigenschappen, verwijderde definities)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Ventieleilanden, verzorgingseenheden en verdeelblokken: hun vloeistoftechnische apparaten in plaatsvolgorde, gescheiden door spaties.
 Variable	Variabele
@@ -4089,6 +4096,7 @@ Wheel and touch	Wiel en aanraking
 Wheel: zoom · drag: move · click on a room: its floor plan	Wiel: zoomen · slepen: verplaatsen · klik op een ruimte: de plattegrond
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Wiel: zoomen · slepen: verschuiven · klik op een ruimte: de plattegrond · sleep een hoek van de perceelgrens
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Muiswiel: zoomen · rechtsklik: annuleren · grafiek springt naar 0,5 mm, aansluitpunten naar het raster van 4 mm
+When a symbol is placed	Bij het plaatsen van een symbool
 When it differs from the page	Wanneer deze afwijkt van de pagina
 Where	Plaats
 Where it is on its way; drag to put it there by hand	De plaats op de weg; sleep om deze handmatig in te stellen
@@ -4403,6 +4411,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} kan niet ter plaatse worden geconverteerd, omdat het origineel er niet naast kan worden bewaard: {}.
 {} catalog parts added	{} catalogusartikelen toegevoegd
 {} cells changed	{} cellen gewijzigd
+{} cells changed, new: {}	{} cellen gewijzigd, nieuw: {}
+{} cells changed, new: {}, {} problems: {}	{} cellen gewijzigd, nieuw: {}, {} problemen: {}
 {} cells changed, {} problems: {}	{} cellen gewijzigd, {} problemen: {}
 {} change requests added, {} updated	{} wijzigingsverzoeken toegevoegd, {} bijgewerkt
 {} changed since mounted · {} problems	{} gewijzigd sinds montage · {} problemen
