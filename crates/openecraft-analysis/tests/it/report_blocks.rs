@@ -1023,6 +1023,22 @@ fn sums_are_carried_over_and_headings_repeated_on_the_next_page() {
     assert_eq!(rows, report.rows.len() - report.sum_rows, "every row once");
 }
 
+/// Wherever the pages end, also right before the sums of a heading: every page starts below its headings, and the total
+/// stands on the last one alone.
+#[test]
+fn a_page_that_starts_with_subtotals_has_their_headings() {
+    for rows in 2..8 {
+        let form = ReportForm { columns: vec!["Part number".into(), "Qty".into()], totals: vec!["Qty".into()], headings: vec!["Manufacturer".into(), "Unit".into()], subtotals: true, hide_sums: true, rows, ..Default::default() };
+        let pages = tables_of(&with_parts_list(form), "Parts");
+        assert!(pages.len() > 1);
+        for (i, t) in pages.iter().enumerate() {
+            let last = i + 1 == pages.len();
+            assert_eq!(t.marks[0], RowMark { kind: RowKind::Heading, level: 0 }, "{rows} rows, page {i}");
+            assert_eq!((t.totals.is_empty(), t.continued), (!last, !last), "{rows} rows, page {i}");
+        }
+    }
+}
+
 #[test]
 fn a_form_without_headings_and_carry_draws_the_pages_as_before() {
     let prj = with_parts_list(ReportForm { rows: 5, ..Default::default() });

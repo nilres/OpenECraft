@@ -433,6 +433,8 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
     // The rows of the page.
     let shown: Vec<usize> = page_lines.iter().filter_map(|l| if let Line::Row(i) = l { Some(*i) } else { None }).collect();
     let more = all_lines[end..].iter().filter(|l| matches!(l, Line::Row(_))).count();
+    // The next page of the block may have nothing but the sums below the last rows.
+    let goes_on = !part.block.is_empty() && end < all_lines.len();
     // Graphical and drawn forms read the columns in the report's own order.
     let cols: Vec<usize> = if graphic || layout.is_some() {
         (0..table.headers.len()).collect()
@@ -547,9 +549,9 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
         out
     };
     let rows_before = |line: usize| all_lines[..line.min(all_lines.len())].iter().filter(|l| matches!(l, Line::Row(_))).count();
-    let carry = table_form.is_some_and(|f| f.carry);
+    let carry = table_form.is_some_and(|f| f.carry) && !is_plain(kind, form, &part.view);
     let totals = match table_form {
-        Some(_) if more == 0 => sums(&rows, ""),
+        Some(_) if more == 0 && !goes_on => sums(&rows, ""),
         Some(_) if carry => sums(&rows[..rows_before(part.first + page_lines.len())], tr("Carried forward")),
         _ => Vec::new(),
     };
@@ -562,7 +564,9 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
             let mut cells = vec![String::new(); cols.len()];
             if let (Some(cell), Some(&c)) = (cells.first_mut(), heads.get(level as usize)) {
                 let value = table.rows[row].get(c).map(|v| v.trim()).filter(|v| !v.is_empty()).unwrap_or("–");
-                *cell = format!("{}: {value}", table.header_text(c));
+                let mut shown = [vec![value.to_string()]];
+                show_texts(prj, &table, (&[row], &[c]), &mut shown);
+                *cell = format!("{}: {}", table.header_text(c), shown[0][0]);
             }
             cells
         };
@@ -578,13 +582,15 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
             push(sums(&rows[..rows_before(part.first)], tr("Brought forward")), RowKind::Sum, 0, None);
         }
         // The headings the rows of the page before stand under, again.
-        if let Some(Line::Row(i)) = page_lines.first().filter(|_| part.first > 0) {
-            for level in 0..heads.len() as u8 {
-                push(heading(level, *i), RowKind::Heading, level, None);
-            }
-        } else if let Some(Line::Heading(first, i)) = page_lines.first().filter(|_| part.first > 0) {
-            for level in 0..*first {
-                push(heading(level, *i), RowKind::Heading, level, None);
+        let again = match page_lines.first().filter(|_| part.first > 0) {
+            Some(Line::Row(i)) => Some((heads.len() as u8, *i)),
+            Some(Line::Heading(first, i)) => Some((*first, *i)),
+            Some(Line::Sum(level, from, _)) => Some((*level + 1, rows[*from])),
+            None => None,
+        };
+        if let Some((levels, i)) = again {
+            for level in 0..levels {
+                push(heading(level, i), RowKind::Heading, level, None);
             }
         }
         for line in page_lines {
@@ -628,7 +634,7 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
         per_page,
         text_size: form.map(|f| f.text_size).unwrap_or(0.0),
         more,
-        continued: more > 0 && !part.block.is_empty(),
+        continued: goes_on,
         lineup,
         source: String::new(),
         graphic,
