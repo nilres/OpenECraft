@@ -614,6 +614,7 @@ Description of each device	Kunkin laitteen kuvaus
 Description of the check scheme	Tarkistuskaavion kuvaus
 Description; empty removes that of the language	Kuvaus; tyhjä poistaa kyseisen kielen kuvauksen
 Design specification: name, description, company, date and loads [{tag (M1), description, kind (motor, outlet, lighting, valve), starter (direct_on_line, star_delta, reversing), power_kw (motors, up to 15)}]	Suunnittelumäärittely: name, description, company, date ja loads [{tag (M1), description, kind (motor, outlet, lighting, valve), starter (direct_on_line, star_delta, reversing), power_kw (moottorit, enintään 15)}]
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Ensimmäisen liittimen tunnukset pilkuilla erotettuina, alin kerros ensin (1, 1a, 1b, 1PE): niiden ensimmäinen numero kasvaa jokaisella seuraavalla liittimellä; PE-tunnus on suojamaaliitin. Lopussa oleva alue kertoo montako arvon count sijasta (1,1a,1b,1PE,2-4PE tai 1-6)
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Kirjaimia sisältävät nimitykset: skip (ne säilyvät; oletus), keep (vain niiden ensimmäinen numero korvataan; peräkkäiset, joilla on sama numero, saavat yhteisen) tai replace (numero tulee niiden tilalle)
 Detaches the pages of a frozen report block: they become pages of their own that keep their content, and the block has none until it is unfrozen and generated	Irrottaa jäädytetyn raporttilohkon sivut: niistä tulee itsenäisiä sivuja, jotka säilyttävät sisältönsä, eikä lohkolla ole sivuja ennen kuin sen jäädytys poistetaan ja se luodaan
 Determine the symbolic address by sensor / actuator search (false: without search)	Määritä symbolinen osoite anturi-/toimilaitehaulla (false: ilman hakua)
@@ -793,6 +794,7 @@ Enters the automatic function text of the functions without a function text of t
 Escape route: its id as calculate_emergency_lighting shows it	Poistumisreitti: sen tunnus, kuten calculate_emergency_lighting sen näyttää
 Estimate the lengths along the installation zones instead of routing in 3D (faster)	Arvioi pituudet asennusvyöhykkeitä pitkin 3D-reitityksen sijaan (nopeampi)
 Evaluates a format for an object: its value, the steps taken, the properties it read and the errors	Arvioi muotoilun kohteelle: sen arvon, suoritetut vaiheet, luetut ominaisuudet ja virheet
+Every designation is a terminal of its own instead of a level of one terminal	Jokainen tunnus on oma liittimensä eikä yhden liittimen kerros
 Every group (board, strip …) on pages of its own	Jokainen ryhmä (jakokeskus, riviliitinrima …) omille sivuilleen
 Every macro box of the project	Kaikki projektin makrolaatikot
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Vaihtaa liitännän lähteen ja kohteen yhdessä vaiheessa; kunkin pään päätteet ja muut tiedot jäävät sen liitäntäpisteeseen
@@ -919,6 +921,7 @@ General always comes last: {}	General on aina viimeisenä: {}
 Generate a default mounting plate when no explicit plate is placed	Luo oletusarvoinen asennuslevy, kun erillistä levyä ei ole sijoitettu
 Generates a report as table	Luo raportin taulukkona
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Luo yksinapaisen kaavion niistä piirikaavion tehopiirin laitteista, joilla sitä ei vielä ole, uudelle yleiskuvasivulle annetun sivun jälkeen
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Luo liittimiä numerointimallin mukaan sijoittamatta niitä, uuteen riviliittimeen, jos tällä tunnuksella ei ole yhtään; jokainen sijoitetaan myöhemmin komennolla place_unplaced_function tai riviliittimien ja pistokkeiden navigaattorista ja pysyy samana liittimenä
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Luo pinnan CNC-ohjelman sen koneelle (ISO G-koodi, Heidenhain, lävistyskoodi tai CSV)
 Generates the macros of a macro project: every macro box a window macro, every page with a macro name (page property Macro: name) a page macro, boxes of one name its variants and representation types; returns the library and its files	Luo makroprojektin makrot: jokaisesta makrolaatikosta ikkunamakro, jokaisesta makronimellisestä sivusta (sivun ominaisuus Makro: nimi) sivumakro, samannimisistä laatikoista sen muunnelmat ja esitystavat; palauttaa kirjaston ja sen tiedostot
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Luo moninapaisen piirikaavion (tehopiirin symbolit, johtimet, kontaktorien kelat) sivun yksinapaisille symboleille uudelle sivulle sen jälkeen
@@ -1068,6 +1071,7 @@ How far right of the middle of the line the shield is drawn, in mm	Kuinka kauas 
 How lines are laid in rooms: surface, wall (flush-mounted in the walls) or floor	Linjojen asennustapa huoneissa: surface (pinta-asennus), wall (uppoasennus seinissä) tai floor (lattiassa)
 How many are placed (1 by default); those that find no room are left out	Montako sijoitetaan (oletus 1); ne, joille ei ole tilaa, jätetään pois
 How many of the first texts docked to this one are centred on it (0 to 3)	Kuinka monta ensimmäisistä tähän telakoiduista teksteistä keskitetään siihen (0–3)
+How many terminals with these designations (1 without it)	Montako liitintä näillä tunnuksilla (ilman arvoa 1)
 How strongly it is shown, 0 (hidden) to 1	Näkyvyyden voimakkuus, 0 (piilotettu) – 1
 How the pattern lies on an outline: segment (anew at every corner) or continuous	Miten kuvio kulkee ääriviivalla: segment (uudelleen jokaisesta kulmasta) tai continuous (jatkuva)
 Hyperlink (URL)	Hyperlinkki (URL)
@@ -2058,6 +2062,7 @@ Only list what the update would change	Luettelee vain, mitä päivitys muuttaisi
 Only list what would be removed (default: true)	Luettele vain, mitä poistettaisiin (oletus: true)
 Only list what would be sent (default true); false sends it	Luettele vain, mitä lähetettäisiin (oletus true); false lähettää
 Only list what would change	Luettele vain, mikä muuttuisi
+Only lists the designations, nothing is changed	Luettelee vain tunnukset, mitään ei muuteta
 Only lists what would change, nothing is changed	Luettelee vain, mikä muuttuisi; mitään ei muuteta
 Only macros that state another version than the box	Vain makrot, jotka ilmoittavat toisen version kuin laatikko
 Only macros with another version	Vain makrot, joilla on toinen versio

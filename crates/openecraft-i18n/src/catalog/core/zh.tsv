@@ -195,6 +195,7 @@ Beacon, rotating	旋转警示灯
 Bedroom	卧室
 Belongs to	属于
 Bends	弯曲
+Between 1 and {} terminals can be generated at once	一次可生成 1 到 {} 个端子
 Between section and page number: nothing or one character that is no letter, digit, blank or /	分节与页码之间：无，或一个非字母、数字、空格且非 / 的字符
 Bimetal switch NC	双金属开关，常闭
 Bimetal switch NO	双金属开关，常开
@@ -878,6 +879,8 @@ Generic digital module 8 inputs / 8 outputs	通用数字量模块 8 输入 / 8 �
 Generic digital output module 16 channels	通用数字量输出模块 16 通道
 Generic digital output module 8 channels	通用数字量输出模块 8 通道
 Generic function	通用功能
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	请至少输入一个名称，例如 1 或 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	请输入范围或端子数量，二者只能选一
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	不评定眩光：灯具的发光面积大于 1.5 m²，超出评级适用范围
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	不评定眩光：灯具的发光面积小于 0.005 m²，小于评级适用范围
 Glare is not rated: a luminaire lights the room by way of the ceiling	不评定眩光：灯具通过天花板照亮房间
@@ -2443,6 +2446,7 @@ The node {} does not lie between two segments	节点{}不在两个分段之间
 The node {} has connectors: its segments end there	节点{}有连接器：其分段在此结束
 The number of devices must be between 1 and {}	设备数必须在 1 到 {} 之间
 The number of the simulation step is too large: {}	仿真步骤中的数值过大：{}
+The number of {} is too large to count up	{} 中的编号过大，无法递增
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	为修订索引选择的编号方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	类型 {} 的编号方案来自标准 {}，在列表中位于 {} 之后
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	类型 {} 的编号方案来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
@@ -2981,6 +2985,7 @@ yellow	黄色
 {} % on half of the working plane	工作面一半为 {} %
 {} % on half of the working plane: {} lx at {} lx outside	工作面一半为 {} %：室外 {} lx 时为 {} lx
 {} (multi-line)	{}（多线）
+{} (not placed)	{}（未放置）
 {} (rear)	{}（后侧）
 {} (routed)	{}（已布线）
 {} (set on another wire of this connection)	{}（在此连接的另一条导线上设置）
@@ -3029,6 +3034,7 @@ yellow	黄色
 {} has no input or output {}	{} 没有输入或输出 {}
 {} has no input {}	{} 没有输入 {}
 {} has no number at its end to count on	{} 末尾没有可继续计数的编号
+{} has no number to count up	{} 中没有可递增的编号
 {} has no symbol for a function text	{} 没有用于功能文本的符号
 {} has nothing to manufacture	{} 没有要制造的内容
 {} has three phases: it needs a three-phase protective device	{} 为三相：需要三相保护设备
@@ -3300,6 +3306,7 @@ yellow	黄色
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}：端子 {} 位于不在端子排上的端子的端子块上
 {}: terminal {} stands on the block of terminal {}, but in another area	{}：端子 {} 位于端子 {} 的块上，但处于另一个区域
 {}: terminal {} uses {} levels, its part {} has {}	{}：端子 {} 使用 {} 层，其部件 {} 有 {} 层
+{}: terminal {} would be there twice	{}：端子 {} 会出现两次
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}：端子 {} 离地 {} mm，至少需要 {} mm
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地极 {2} 的母线 {1} 不存在
 {}: the class {} has the letter code {} in {}	{}：类别 {} 的字母代码为 {}（{}）
@@ -3326,6 +3333,7 @@ yellow	黄色
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}：无法完整读取项目的历史，项目可能已删除该条目。仅在您选择时才会获取
 {}: the labels of the two symbols differ	{}: 两个符号的标签不同
 {}: the layer has no name	{}：图层没有名称
+{}: the level comes from the place in the pattern, not from the designation	{}：层由在模式中的位置决定，而不是由名称决定
 {}: the lightning protection has no earth electrode	{}：防雷没有接地极
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：防雷没有可沿着敷设的墙：建筑物没有房间或屋顶
 {}: the module {} of PV array {} has no electrical data	{0}：光伏阵列 {2} 的组件 {1} 没有电气数据

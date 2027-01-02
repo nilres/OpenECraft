@@ -214,6 +214,7 @@ Beacon, rotating	Roterande varningsljus
 Bedroom	Sovrum
 Belongs to	Tillhör
 Bends	Böjar
+Between 1 and {} terminals can be generated at once	Mellan 1 och {} plintar kan skapas på en gång
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Mellan avsnitt och sidnummer: inget eller ett tecken som inte är bokstav, siffra, blanksteg eller /
 Bimetal switch NC	Bimetallbrytare, brytande
 Bimetal switch NO	Bimetallbrytare, slutande
@@ -924,6 +925,8 @@ Generic digital module 8 inputs / 8 outputs	Generisk digital modul 8 ingångar /
 Generic digital output module 16 channels	Generisk digital utgångsmodul 16 kanaler
 Generic digital output module 8 channels	Generisk digital utgångsmodul 8 kanaler
 Generic function	Allmän funktion
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Ange minst en beteckning, t.ex. 1 eller 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Ange antingen ett intervall eller antalet plintar
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Bländning värderas inte: en armatur har en ljusyta över 1,5 m², större än värderingen är avsedd för
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Bländning värderas inte: en armatur har en ljusyta under 0,005 m², mindre än värderingen är avsedd för
 Glare is not rated: a luminaire lights the room by way of the ceiling	Bländning värderas inte: en armatur belyser rummet via taket
@@ -2578,6 +2581,7 @@ The node {} does not lie between two segments	Noden {} ligger inte mellan två s
 The node {} has connectors: its segments end there	Noden {} har kontaktdon: dess segment slutar där
 The number of devices must be between 1 and {}	Antalet apparater måste vara mellan 1 och {}
 The number of the simulation step is too large: {}	Talet i simuleringssteget är för stort: {}
+The number of {} is too large to count up	Numret i {} är för stort för att räknas upp
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Numreringsschemat som valts för revisionsindexet finns inte längre i någon standard i projektet och gäller inte: välj ett annat eller återställ dess fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Numreringsschemat för typen {} kommer från standarden {}, längre ner i listan än {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Numreringsschemat för typen {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
@@ -3132,6 +3136,7 @@ yellow	gul
 {} % on half of the working plane	{} % på hälften av arbetsplanet
 {} % on half of the working plane: {} lx at {} lx outside	{} % på hälften av arbetsplanet: {} lx vid {} lx utomhus
 {} (multi-line)	{} (flerlinje)
+{} (not placed)	{} (inte placerad)
 {} (rear)	{} (bak)
 {} (routed)	{} (dragen)
 {} (set on another wire of this connection)	{} (angiven på en annan ledning i den här förbindelsen)
@@ -3183,6 +3188,7 @@ yellow	gul
 {} has no input or output {}	{} har ingen ingång eller utgång {}
 {} has no input {}	{} har ingen ingång {}
 {} has no number at its end to count on	{} har inget nummer i slutet att räkna vidare på
+{} has no number to count up	{} har inget nummer att räkna upp
 {} has no part {}	{} har ingen artikel {}
 {} has no symbol for a function text	{} har ingen symbol för en funktionstext
 {} has nothing to manufacture	{} har inget att tillverka
@@ -3469,6 +3475,7 @@ yellow	gul
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: plint {} står på blocket av en plint som inte finns på plintraden
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: plint {} står på blocket för plint {}, men i ett annat område
 {}: terminal {} uses {} levels, its part {} has {}	{}: plint {} använder {} våningar, dess artikel {} har {}
+{}: terminal {} would be there twice	{}: plint {} skulle finnas två gånger
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: plintarna {} ligger {} mm över golvet, minst {} mm krävs
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-modellen av {} är {} mm, kapslingen {} mm: den används inte, 3D-vyn visar enkla väggar
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: skensystemet med {} skenor förbinder {} ledare ({}): kortslutning
@@ -3498,6 +3505,7 @@ yellow	gul
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: projektets historik kan inte läsas helt, och projektet kan ha tagit bort objektet. Det tas bara när du väljer det
 {}: the labels of the two symbols differ	{}: de två symbolernas etiketter skiljer sig åt
 {}: the layer has no name	{}: lagret har inget namn
+{}: the level comes from the place in the pattern, not from the designation	{}: våningen följer av platsen i mönstret, inte av beteckningen
 {}: the lightning protection has no earth electrode	{}: åskskyddet har inget jordtag
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: åskskyddet har inga väggar att löpa längs: byggnaden har inga rum eller tak
 {}: the module {} of PV array {} has no electrical data	{}: modulen {} i solcellsfält {} har inga elektriska data
