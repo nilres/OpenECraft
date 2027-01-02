@@ -571,3 +571,14 @@ fn the_wire_list_gives_the_torque_of_a_clamp() {
     assert!(own.len() >= 4 && own.iter().all(|t| *t == [Some(0.8), Some(1.2)]), "{own:?}");
     assert!(block.len() >= 4 && block.iter().all(|t| *t == [None, None]), "{block:?}");
 }
+
+#[test]
+fn the_next_wire_number_is_given_and_not_set() {
+    let mut s = new_session();
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[40, 40], [80, 40]] })).unwrap()["ids"][0].clone();
+    run(&mut s, "update_wire", json!({ "page": "1", "id": wire, "number": "101" })).unwrap();
+    let before = serde_json::to_value(s.project().unwrap()).unwrap();
+    assert_eq!(run(&mut s, "next_wire_number", json!({ "after": "101" })).unwrap()["number"], "102");
+    assert_eq!(run(&mut s, "next_wire_number", json!({})).unwrap()["number"], "1");
+    assert_eq!(serde_json::to_value(s.project().unwrap()).unwrap(), before);
+}

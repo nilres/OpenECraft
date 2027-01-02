@@ -152,6 +152,12 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The side of those pins (`PartRef::side`, F08.17).
 - The stripping length and the tightening torque of a connection point (`ConnectionPoint::strip`, `min_torque`, `max_torque`, F06.15).
 
+**Connections and potentials**
+
+- The wire type, the part and the length a connection definition point gives (`ConnDef::wire_type`, `part`, `length`, F06.6).
+- The wire type and the part of a potential and of the wire defaults, and the part of a connection class (`PotentialDef::wire_type`, `part`, `WireDefaults::wire_type`, `part`, `ConnectionClass::part`, F06.4).
+- Whether the wire defaults pass on through the potentials (`WireDefaults::through_potentials`, F06.4).
+
 **Cables and routes**
 
 - The place of the texts of a cable definition line and the properties it shows (`CableDef::text_offset`, `shown`, [#2762](https://github.com/nilres/OpenECraft/issues/2762)).

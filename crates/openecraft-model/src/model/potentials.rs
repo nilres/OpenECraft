@@ -13,6 +13,17 @@ use openecraft_i18n::tr;
 pub struct WireDefaults {
     pub color: String,
     pub cross_section: String,
+    /// Wire type (conductor construction), e.g. `H07V-K`.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub wire_type: String,
+    /// Part number of the wire.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub part: String,
+    /// The defaults also reach the connections of a defined potential, for each value the potential does not
+    /// set (decision D-06-1): on in new projects, off where the file does not have it, so that a project
+    /// from before shows what it did.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub through_potentials: bool,
     /// Colour codes of the project (`LBU` light blue, `DBU` dark blue), accepted wherever a
     /// wire colour is.
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -41,6 +52,12 @@ pub struct PotentialDef {
     pub color: String,
     /// e.g. "2.5 mm²".
     pub cross_section: String,
+    /// Wire type (conductor construction), e.g. `H07V-K`.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub wire_type: String,
+    /// Part number of the wire.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub part: String,
     pub description: String,
 }
 
@@ -60,6 +77,9 @@ pub struct ConnectionClass {
     /// Conductor construction / type, e.g. H07V-K.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub wire_type: String,
+    /// Part number of the wire.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub part: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub description: String,
 }
@@ -136,7 +156,7 @@ impl Preset {
             voltage: voltage.into(),
             color: color.into(),
             cross_section: cs.into(),
-            description: String::new(),
+            ..Default::default()
         };
         vec![
             def("L1", PotentialKind::L, "400 V AC", phases[0], "2.5 mm²"),
@@ -151,7 +171,7 @@ impl Preset {
 
     /// Default for wires without a defined potential (DC control circuits).
     pub fn wire_defaults(self) -> WireDefaults {
-        WireDefaults { color: "BU".into(), cross_section: "0.75 mm²".into(), colors: Vec::new() }
+        WireDefaults { color: "BU".into(), cross_section: "0.75 mm²".into(), ..Default::default() }
     }
 }
 
@@ -216,12 +236,14 @@ impl Project {
     pub fn apply_preset(&mut self, preset: Preset) {
         for d in preset.defs() {
             match self.potentials.iter_mut().find(|p| p.name == d.name) {
-                Some(p) => *p = d,
+                // It names no wire type and no part: those stay.
+                Some(p) => *p = PotentialDef { wire_type: std::mem::take(&mut p.wire_type), part: std::mem::take(&mut p.part), ..d },
                 None => self.potentials.push(d),
             }
         }
-        let colors = std::mem::take(&mut self.wire_defaults.colors);
-        self.wire_defaults = WireDefaults { colors, ..preset.wire_defaults() };
+        // A preset names a colour and a cross-section only.
+        let WireDefaults { color, cross_section, .. } = preset.wire_defaults();
+        self.wire_defaults = WireDefaults { color, cross_section, ..std::mem::take(&mut self.wire_defaults) };
     }
 
     /// A new, empty project with the default potential definitions.
@@ -235,6 +257,7 @@ impl Project {
     pub fn new_with_id() -> Project {
         let mut prj = Project::new_default();
         prj.info.id = crate::uuid::v7();
+        prj.wire_defaults.through_potentials = true;
         prj
     }
 
