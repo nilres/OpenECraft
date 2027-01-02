@@ -6495,11 +6495,11 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {}: drag to move it, a double-click shows the floor	{}: ziehen zum Verschieben, Doppelklick zeigt den Boden	{} : faire glisser pour déplacer, double-clic pour afficher le sol	{}: arrastre para mover, doble clic para mostrar el suelo
 {}: drag to move, R: turn by 90°	{}: ziehen zum Verschieben, R: um 90° drehen	{} : faire glisser pour déplacer, R : tourner de 90°	{}: arrastrar para mover, R: girar 90°
 {}: external	{}: extern	{} : externe	{}: externa
+{}: holding tabs	{}: Haltestege	{} : attaches	{}: puentes de sujeción
+{}: made with a tool of another size: {}	{}: mit einem Werkzeug anderer Größe gefertigt: {}	{} : fait avec un outil d'une autre taille : {}	{}: hecho con una herramienta de otro tamaño: {}
 {}: no core belongs to its pair	{}: keine Ader gehört zu ihrem Paar	{} : aucun conducteur n'appartient à sa paire	{}: ningún conductor pertenece a su par
 {}: no core has its colour	{}: keine Ader hat ihre Farbe	{} : aucun conducteur n'a sa couleur	{}: ningún conductor tiene su color
 {}: no core states a sufficient cross-section	{}: keine Ader gibt einen ausreichenden Querschnitt an	{} : aucun conducteur n'indique une section suffisante	{}: ningún conductor indica una sección suficiente
-{}: holding tabs	{}: Haltestege	{} : attaches	{}: puentes de sujeción
-{}: made with a tool of another size: {}	{}: mit einem Werkzeug anderer Größe gefertigt: {}	{} : fait avec un outil d'une autre taille : {}	{}: hecho con una herramienta de otro tamaño: {}
 {}: no field differs	{}: Kein Feld unterscheidet sich	{} : aucun champ ne diffère	{}: ningún campo difiere
 {}: no program: {}	{}: kein Programm: {}	{} : pas de programme : {}	{}: sin programa: {}
 {}: none	{}: keiner	{} : aucun	{}: ninguno
