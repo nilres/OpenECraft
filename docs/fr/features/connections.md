@@ -66,7 +66,7 @@ qu'elle a déterminé, elle le détermine à nouveau.
 **Règles pour l'ordre de câblage** : *Ordre de câblage des réseaux* dans *Liaisons › Croisements de fils…* (`wiring_rules`) dit comment un réseau sans cibles
 dessinées est câblé. La première règle pour le type et le nom de son potentiel compte : *L'un après l'autre* avec les fils les plus courts, *Tous depuis le
 premier*, ou *Tel que dessiné*, qui laisse le réseau tel quel, par exemple un circuit de sécurité dont l'ordre fait partie de la conception. *Premier appareil*
-nomme l'appareil dont il part, comme la barre de terre de protection `-XPE*` ; *Par armoire* garde ensemble les appareils d'une armoire, pour que peu de fils
+nomme l'appareil dont il part, comme la barre de terre de protection `-XPE*` (avec ou sans sa structure) ; *Par armoire* garde ensemble les appareils d'une armoire, pour que peu de fils
 en sortent. *Selon les règles* dans *Ordre de câblage* les applique à un réseau, `order_wiring` à tous. La vérification *Ordre de câblage des réseaux*
 signale un réseau dont l'ordre ne peut pas être déterminé, par exemple parce qu'un appareil n'est pas placé. Un ordre une fois déterminé reste quand des
 appareils sont déplacés, jusqu'à ce qu'il soit déterminé à nouveau ; sur une page validée il ne change pas.
@@ -169,6 +169,12 @@ conducteurs ; une notation qui ne donne pas de câble (`3x120+70`, `0x1.5`) est 
 l'ordre des conducteurs, sans le conducteur de protection. Saisir les conducteurs comme `2x2x0.5` le fait aussi, de même qu'un article
 de câble dont les données les nomment (`Core pairs: 1 1 2 2`). La propriété *Paires de conducteurs* du câble accepte toute autre
 répartition. Chaque conducteur montre sa paire dans le navigateur, et la vérification `cable_cores` signale une paire d'un seul conducteur.
+
+*Longueur supplémentaire des câbles de terrain* dans les propriétés d'un appareil s'ajoute à chaque câble de terrain qui se termine à
+cet appareil, une fois par extrémité, p. ex. pour le trajet dans une machine du dernier nœud au moteur. Elle vient en plus de la réserve et de la
+longueur dans l'armoire que les règles du *Câblage de terrain* donnent à chaque câble ; la longueur de coupe est arrondie ensuite.
+`field_plan` montre les deux extrémités sous `extra_m`. Une longueur négative est signalée et n'est pas ajoutée. Les câbles posés en 3D
+dans une armoire ne la lisent pas.
 
 **Réaffecter les conducteurs** dans le menu contextuel d'un câble du navigateur des câbles place ses
 liaisons sur des conducteurs qui conviennent : un conducteur de protection sur un conducteur de
@@ -431,6 +437,13 @@ donnée), `add_corner` (bras d'après les fils présents, par exemple `down left
 les points de connexion en face, `update_connection_symbol`,
 `list_connection_symbols` (type, cheminement, liens et les fils de chacun).
 `autoconnect` prend aussi les identifiants de symboles de liaison.
+
+## Couper une section
+
+*Accueil › Couper la section* coupe la sélection en gardant ses liaisons : chaque fil qui quitte la section se termine à un
+point d'interruption portant le prochain numéro libre, et la section emporte un point du même numéro sur un fil court. Collée sur
+une autre page, elle est reliée comme avant, et chaque point renvoie à sa contrepartie. La commande `move_circuit_section` fait les deux en
+une étape, avec un `prefix` pour les numéros.
 
 ## Source et cible
 

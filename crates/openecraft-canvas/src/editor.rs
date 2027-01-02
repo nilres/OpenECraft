@@ -736,12 +736,14 @@ pub(crate) fn fill_mesh(pts: &[P], v: &[Pos2], color: Color32) -> egui::Mesh {
 
 /// A function dragged from a navigator onto the page: symbol, device tag, label and
 /// connection point designations.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct PlacePayload {
     pub symbol: &'static str,
     pub tag: String,
     pub label: String,
     pub pins: Vec<String>,
+    /// The function the project keeps unplaced; 0: a new one.
+    pub stored: u64,
 }
 
 /// The marker of an object snap at `at`, in the shape CAD programs use for its kind.
@@ -889,6 +891,8 @@ pub struct Editor {
     /// Function (or one of its placements) the next symbol placed draws once more, in
     /// another representation (roadmap 2.19); the tool returns to Select afterwards.
     pub place_function: Option<u64>,
+    /// The unplaced function the next click places with its data (roadmap F04.12): the application runs the command.
+    place_stored: Option<u64>,
     /// Part of the next symbol placed (Insert center): goes to its device.
     pub place_part: Option<String>,
     /// The page is locked by another user of a shared project.
@@ -1234,6 +1238,7 @@ impl Default for Editor {
             place_once: None,
             connection_queue: Vec::new(),
             place_function: None,
+            place_stored: None,
             keys_active: true,
             clip: None,
             clip_text: String::new(),
@@ -1307,6 +1312,8 @@ pub struct CanvasOutput {
     /// A function to draw once more (Place in another representation): the application runs
     /// the command `place_function`.
     pub place_function: Option<PlaceFunction>,
+    /// An unplaced function to place with its data: the application runs the command `place_unplaced_function`.
+    pub place_stored: Option<PlaceFunction>,
     /// Multiple copy placed with the mouse.
     pub place_copies: Option<PlaceCopies>,
     /// The canvas with the select tool, for the context menu.
@@ -1433,6 +1440,7 @@ impl Editor {
         self.place_once = None;
         self.connection_queue.clear();
         self.place_function = None;
+        self.place_stored = None;
         self.place_part = None;
         self.insert_copies = None;
         self.pts.clear();
@@ -1852,6 +1860,7 @@ impl Editor {
         to.connection_queue = std::mem::take(&mut self.connection_queue);
         to.place_tag = self.place_tag.take();
         to.place_function = self.place_function.take();
+        to.place_stored = self.place_stored.take();
         to.place_part = self.place_part.take();
         to.linked.clear();
         if to.tool != Tool::Select {
@@ -2829,8 +2838,8 @@ impl Editor {
                         g.painter.rect_filled(r, 2.0, g.pal.ghost.gamma_multiply(0.18));
                         render::draw_symbol(g, interruption::drawn_def(prj, &def, inst), inst, Ink::Ghost);
                     }
-                    // The command `place_function` draws no wires.
-                    if self.place_function.is_none() {
+                    // The commands `place_function` and `place_unplaced_function` draw no wires.
+                    if self.place_function.is_none() && self.place_stored.is_none() {
                         self.autoconnect_hints(g, prj, page, row);
                     }
                 }
@@ -3199,6 +3208,7 @@ impl Editor {
                     routing::move_selection_keeping(prj.write(), page_i, &items, d, self.keep_connections);
                 }
             }
+            openecraft_core::adoption::after_move(prj.write(), page_i, &items);
             // Like a drag: facing connection points of moved symbols are connected.
             let moved_symbols = prj.pages[page_i].symbols.iter().any(|s| self.selection.contains(&s.id))
                 || prj.pages[page_i].junctions.iter().any(|j| self.selection.contains(&j.id));
@@ -3453,7 +3463,7 @@ impl Editor {
     /// names the part to assign to it.
     pub fn place_part_at(&mut self, prj: &mut Project, page_i: usize, symbol: &'static str, pins: Vec<String>, number: &str, at: P) -> CanvasOutput {
         let mut out = CanvasOutput::default();
-        let payload = PlacePayload { symbol, tag: String::new(), label: String::new(), pins };
+        let payload = PlacePayload { symbol, tag: String::new(), label: String::new(), pins, stored: 0 };
         self.drop_at(prj, page_i, &payload, Some(number), at, &mut out);
         out
     }
@@ -3466,6 +3476,7 @@ impl Editor {
         let kept = (self.place_tag.take(), self.place_once.take(), self.place_part.take(), self.place_rot, self.place_mirror);
         // A drop places what is dropped, never the function armed by Place in another representation.
         let armed = self.place_function.take();
+        let stored = std::mem::replace(&mut self.place_stored, (pl.stored != 0).then_some(pl.stored));
         // A symbol without a device (Insert center) gets its tag as when placed by click.
         self.place_tag = (!pl.tag.is_empty()).then(|| pl.tag.clone());
         self.place_once = Some((pl.label.clone(), pl.pins.clone()));
@@ -3475,6 +3486,7 @@ impl Editor {
         self.place_at(prj, page_i, pl.symbol, &[at], out);
         (self.place_tag, self.place_once, self.place_part, self.place_rot, self.place_mirror) = kept;
         self.place_function = armed;
+        self.place_stored = stored;
         self.tool = tool;
         self.selection.clear();
         if self.tool == Tool::Select {
@@ -3552,6 +3564,14 @@ impl Editor {
         out.open_properties = true;
     }
 
+    /// The next click places `item`, a function that is not placed yet.
+    pub fn place_item(&mut self, item: PlacePayload) {
+        self.set_tool(Tool::Place(item.symbol));
+        self.place_tag = Some(item.tag);
+        self.place_once = Some((item.label, item.pins));
+        self.place_stored = (item.stored != 0).then_some(item.stored);
+    }
+
     /// Places the symbol `key` at every point of `at` (a row; its later symbols go on with the tags
     /// and numbers) and joins them. Nothing is placed when one of them meets a symbol there.
     fn place_at(&mut self, prj: &mut Project, page_i: usize, key: &str, at: &[P], out: &mut CanvasOutput) {
@@ -3564,6 +3584,11 @@ impl Editor {
         }
         if let Some(function) = self.place_function {
             return self.place_placement(prj, page_i, function, def.key, first, out);
+        }
+        if let Some(function) = self.place_stored {
+            let rot = self.place_rotation(prj, &prj.pages[page_i], &def, first);
+            out.place_stored = Some(PlaceFunction { function, page: page_i, symbol: def.key.to_string(), at: first, rot, mirror: self.place_mirror });
+            return self.set_tool(Tool::Select);
         }
         let tag = self.place_tag.clone();
         let once = self.place_once.is_some();
@@ -4273,6 +4298,9 @@ impl Editor {
                 }
                 Drag::Move { applied, moving, .. } => {
                     moving.finish(prj.write(), page_i);
+                    if applied.x != 0.0 || applied.y != 0.0 {
+                        openecraft_core::adoption::after_move(prj.write(), page_i, &self.selection);
+                    }
                     let pg = &prj.pages[page_i];
                     let moved_symbols = pg.symbols.iter().any(|s| self.selection.contains(&s.id)) || pg.junctions.iter().any(|j| self.selection.contains(&j.id));
                     if self.autoconnect && moved_symbols && (applied.x != 0.0 || applied.y != 0.0) {

@@ -185,7 +185,8 @@ impl Change {
 /// connections does: on its points placed by hand, all of them but those for the number only, else on a new
 /// one in the middle of the wire that shows its number. A value given empty is taken off the points and the wires, so
 /// that the connection takes the one of its class, its potential or the project again. The
-/// number is that of the numbering unit of the wire. Returns whether anything changed.
+/// number, the length, the core pair and the description are those of the numbering unit of the wire: with
+/// one number per wire a net has several. Returns whether anything changed.
 pub fn set_values(prj: &mut Project, open: &Netlist, line: u64, change: &Change) -> bool {
     let (Some(net), Some(unit)) = (open.net_of_wire(line).cloned(), crate::wirenum::unit_of_wire(prj, open, line)) else { return false };
     let pages: std::collections::BTreeSet<usize> = net.wires.iter().map(|w| w.0).collect();
@@ -196,13 +197,16 @@ pub fn set_values(prj: &mut Project, open: &Netlist, line: u64, change: &Change)
     }
     let change = Change { number: None, ..change.clone() };
     if !change.is_empty() {
-        let mut points: Vec<(usize, u64)> = {
+        let (mut points, mut own): (Vec<(usize, u64)>, HashSet<u64>) = {
             let index = Index::new(prj, net.wires.iter().map(|w| w.0));
-            let ids: HashSet<u64> = definition_points_of(&index, &net.wires).into_iter().filter(|c| !c.hidden && !c.number_only).map(|c| c.id).collect();
-            pages.iter().flat_map(|&pi| prj.pages[pi].conn_defs.iter().filter(|c| ids.contains(&c.id)).map(move |c| (pi, c.id))).collect()
+            let placed = |wires: &[(usize, u64)]| -> HashSet<u64> { definition_points_of(&index, wires).into_iter().filter(|c| !c.hidden && !c.number_only).map(|c| c.id).collect() };
+            let ids = placed(&net.wires);
+            let points = pages.iter().flat_map(|&pi| prj.pages[pi].conn_defs.iter().filter(|c| ids.contains(&c.id)).map(move |c| (pi, c.id))).collect();
+            (points, placed(&unit.wires))
         };
-        let gives = [&change.color, &change.cross_section, &change.class, &change.wire_type, &change.part, &change.layer, &change.pair, &change.description].into_iter().flatten().any(|v| !v.is_empty()) || change.length.is_some_and(|l| l > 0.0);
-        if points.is_empty() && gives {
+        let gives = [&change.color, &change.cross_section, &change.class, &change.wire_type, &change.part, &change.layer].into_iter().flatten().any(|v| !v.is_empty());
+        let says = [&change.pair, &change.description].into_iter().flatten().any(|v| !v.is_empty()) || change.length.is_some_and(|l| l > 0.0);
+        if points.is_empty() && gives || own.is_empty() && says {
             let first = unit.wires.iter().map(|w| w.0).min().unwrap_or_default();
             let at = crate::wirenum::label_wire(&prj.pages[first], first, &unit).map(|w| (w.id, w.at_share(0.5)));
             if let Some((on, pos)) = at {
@@ -213,6 +217,7 @@ pub fn set_values(prj: &mut Project, open: &Netlist, line: u64, change: &Change)
                 adopt_core(prj, open, first, &mut cd);
                 prj.pages[first].conn_defs.push(cd);
                 points.push((first, id));
+                own.insert(id);
             }
         }
         for (value, field) in [
@@ -229,9 +234,11 @@ pub fn set_values(prj: &mut Project, open: &Netlist, line: u64, change: &Change)
                 }
             }
         }
+        let others = Change { description: None, length: None, pair: None, ..change.clone() };
         for &(pi, id) in &points {
             if let Some(cd) = prj.pages[pi].conn_defs.iter_mut().find(|c| c.id == id) {
-                change.put(cd);
+                let given = if own.contains(&id) { &change } else { &others };
+                given.put(cd);
             }
         }
         let mut cores = Vec::new();
@@ -683,8 +690,10 @@ pub fn adopt_plans(prj: &mut Project, pages: Option<&[u64]>) -> usize {
         let on = prj.pages[first].wires.iter().filter(|w| wires.contains(&(first, w.id)) && !w.a.same(w.b)).max_by(|a, b| a.a.dist(a.b).total_cmp(&b.a.dist(b.b)).then(b.id.cmp(&a.id)));
         let Some((line, pos)) = on.map(|w| (w.id, w.at_share(0.5))) else { continue };
         let Some(at) = prj.pages[pi].conn_defs.iter().position(|c| c.id == id) else { continue };
-        let plan = prj.pages[pi].conn_defs.remove(at);
-        prj.pages[first].conn_defs.push(ConnDef { from: None, to: None, line, pos, t: 0.5, ..plan });
+        let mut plan = ConnDef { from: None, to: None, line, pos, t: 0.5, ..prj.pages[pi].conn_defs.remove(at) };
+        // A plan that names no cable leaves the wire its core.
+        adopt_core(prj, &open, first, &mut plan);
+        prj.pages[first].conn_defs.push(plan);
         let mut cores = Vec::new();
         give(prj, &open, first, id, &mut cores);
         crate::line::assign(prj, &cores);
@@ -721,7 +730,8 @@ fn set_on(prj: &Project, net: &Net) -> ConnDef {
 /// Places the connection `id` (a wire of a drawn one, or the point of a planned one) at `pos` on the wire `line`: a new
 /// point there, or the one there already, gives the connection of that wire what is set on the connection. A planned one is drawn then and goes; a
 /// drawn one keeps its number and its length to itself. Nothing changes on a released page. A point for the number
-/// only that stands there takes the other values too then. Returns the point.
+/// only that stands there takes the other values too then, and one that gives more keeps them when a planned one for the
+/// number only is placed on it. Returns the point.
 pub fn place(prj: &mut Project, open: &Netlist, id: u64, page: usize, line: u64, pos: P) -> Result<u64, String> {
     let planned = prj.pages.iter().enumerate().find_map(|(pi, p)| p.conn_defs.iter().find(|c| c.id == id && c.planned().is_some()).map(|c| (pi, c.clone())));
     let there = open.net_of_wire(line).ok_or_else(|| tr_fmt!("No wire with id {}", line))?;
@@ -751,14 +761,22 @@ pub fn place(prj: &mut Project, open: &Netlist, id: u64, page: usize, line: u64,
             field.clone_from(value);
         }
     }
-    cd.number_only = planned.as_ref().is_some_and(|(_, c)| c.number_only);
+    // A point there that gives more keeps it.
+    cd.number_only = planned.as_ref().is_some_and(|(_, c)| c.number_only) && (at.is_none() || cd.number_only);
     if cd.number_only {
         cd.keep_number_only();
     } else {
         adopt_core(prj, open, page, &mut cd);
     }
     if planned.is_some() {
-        cd.length = given.length;
+        // Its core goes with it: the plan is gone after this.
+        if !given.cable.is_empty() {
+            cd.set_cable(given.cable.clone());
+            cd.core.clone_from(&given.core);
+        }
+        if given.length > 0.0 {
+            cd.length = given.length;
+        }
         cd.fixed = !cd.number.is_empty();
     }
     let new = match at {
