@@ -2118,15 +2118,16 @@ fn select_line(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let c = &prj.cables[cable_index(prj, &tag)?];
     let set = &prj.wire_settings.cables;
     let conns = drawn(prj);
+    let carried = cable_selection::Carried::of(prj, &conns);
     let need = match a.value("spares").and_then(Value::as_u64) {
-        Some(n) => cable_selection::need(prj, &conns, c, n as u32, 0),
-        None => cable_selection::need(prj, &conns, c, set.spares, set.spares_from),
+        Some(n) => cable_selection::need(prj, &carried, c, n as u32, 0),
+        None => cable_selection::need(prj, &carried, c, set.spares, set.spares_from),
     };
     let list: Vec<CableChoice> = match a.str("parts").filter(|t| !t.trim().is_empty()) {
         Some(numbers) => numbers.split_whitespace().map(|n| cable_part_named(prj, n).map(|p| CableChoice { part: p.number, ..Default::default() })).collect::<Result<_, _>>()?,
         None => set.list.clone(),
     };
-    let found = cable_selection::find(prj, &need, &list).ok_or_else(|| tr_fmt!("No cable part of the list has {} cores", need.used() + need.spares))?;
+    let found = cable_selection::Choices::of(prj, &list).find(&need).ok_or_else(|| tr_fmt!("No cable part of the list has {} cores", need.used() + need.spares))?;
     let out = choice_json(&tag, &need, Some(&found));
     if a.flag("dry_run") {
         return Ok(out);
