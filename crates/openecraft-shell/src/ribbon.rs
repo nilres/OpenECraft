@@ -189,7 +189,8 @@ pub static TABS: &[Tab] = &[
         context: false,
         groups: &[
             g("navigators", tr_const!("Navigators"), &[S(C::DevicesPane), S(C::StripsPane), S(C::PlcPane)]),
-            g("numbering", tr_const!("Numbering"), &[L(C::DeviceNumbering), S(C::DeviceTags), S(C::RenameDevice)]),
+            g("devices", tr_const!("Devices"), &[L(C::NewDevice)]),
+            g("numbering", tr_const!("Numbering"), &[L(C::DeviceNumbering), S(C::DeviceTags), S(C::RenameDevice), S(C::ExchangeDeviceTags)]),
             g("terminals", tr_const!("Terminals"), &[L(C::TerminalStrips), S(C::NewTerminalStrip)]),
             g("plugs", tr_const!("Plugs"), &[L(C::Plugs)]),
             g("plc", tr_const!("PLC"), &[L(C::PlcOverview), S(C::PlcHardware)]),
@@ -207,9 +208,9 @@ pub static TABS: &[Tab] = &[
         context: false,
         groups: &[
             g("navigators", tr_const!("Navigators"), &[S(C::ConnectionsPane), S(C::CablesPane)]),
-            g("numbering", tr_const!("Numbering"), &[L(C::WireNumbering)]),
+            g("numbering", tr_const!("Numbering"), &[L(C::WireNumbering), S(C::NumberCables)]),
             g("ends", tr_const!("Source and target"), &[L(C::ExchangeConnectionEnds)]),
-            g("cables", tr_const!("Cables"), &[L(C::CableEditor), S(C::RenameCable), S(C::AlignCoreLabels)]),
+            g("cables", tr_const!("Cables"), &[L(C::CableEditor), L(C::GenerateCables), S(C::RenameCable), S(C::AlignCoreLabels)]),
             g("potentials", tr_const!("Potentials"), &[L(C::Potentials), L(C::ConnectionClasses), S(C::TrackNet), S(C::TrackSignal), S(C::TrackPotential)]),
             g("harnesses", tr_const!("Harnesses"), &[L(C::Harnesses), S(C::HarnessesPane)]),
             g("field", tr_const!("Field wiring"), &[L(C::FieldWiring)]),
