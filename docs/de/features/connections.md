@@ -220,6 +220,10 @@ die einen verlangt. Passende Verbindungen bleiben; *Alle Adern neu zuordnen* nim
 Reihenfolge der Zeichnung. Wozu keine Ader passt, bleibt, wo es ist, und wird genannt. Reserveadern
 bleiben frei.
 
+*Aderpaar* in den Eigenschaften eines Verbindungsdefinitionspunkts (`pair` seiner Befehle) nennt das Paar, zu dem seine Verbindung gehört: Adern neu
+zuordnen legt sie nur auf eine Ader dieses Paars, und `cable_cores` meldet eine Ader eines anderen Paars. `2`, `2.1` und `2.2` sind ein Paar: Der Teil
+hinter dem Punkt zählt seine Adern. Bleibt das Feld leer, passt jede Ader.
+
 **Leiter durch einen Stromwandler**: Mit *Der Leiter läuft durch* in den Eigenschaften eines Stromwandlers (`function.conductor_passes`) läuft der Leiter
 seiner Primärseite in einem Stück durch ihn, wie bei einem Aufsteck- oder Schienenstromwandler. Die Verbindung geht dann vom Betriebsmittel davor zum
 Betriebsmittel dahinter, mit einer Nummer, einer Länge und zwei Leitungsenden; P1 und P2 zeigen nur, wo sie durchläuft. Potenziale, Strom und Schutz
@@ -232,6 +236,8 @@ anders als bei einem T-Stück, das nur sagt, wie ein Netz verdrahtet ist. *Durch
 (`function.continuous_points`, z. B. `1:2`, oder `1:2 3:4` bei vier Anschlüssen) nennt die Anschlüsse, zwischen denen ein Leiter ungeschnitten durchläuft,
 wie bei einer Abzweigklemme auf einer Leitung: Das ist eine Verbindung mit einer Nummer und einer Länge, die Listen nennen den Spleiß als einen, durch den
 sie läuft (`feedthroughs`), und der Abzweig endet weiterhin am Spleiß.
+Die Prüfung *Durchgehende Verbindungen von Spleißen* (`continuous_connections`) meldet ein Paar, an dem kein Leiter durchläuft, etwa eines mit
+einem Anschluss, den der Spleiß nicht hat.
 
 Eine von Hand gezeichnete Linie ohne Artikel nummeriert die Adern ihres neuen Kabels. Mit einem *Standardkabel* unter
 *Verbindungen › Leitungskreuzungen…* (`standard_cable --part GEN.CBL-5G2.5`) erhalten die gekreuzten Verbindungen die

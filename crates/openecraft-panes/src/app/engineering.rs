@@ -1169,6 +1169,10 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     if button.on_hover_text(hint).on_disabled_hover_text(kept_state.unwrap_or(&off)).clicked() {
                         out.steps.push(Step::SetOpen { strip: strip.clone(), ids: st.numbering.ids(), open });
                     }
+                    let swap = ui.add_enabled(commands && kept_state.is_none(), egui::Button::new(tr("Swap sides")));
+                    if swap.on_hover_text(tr("Swaps the external and internal side of the marked terminals")).on_disabled_hover_text(kept_state.unwrap_or(&off)).clicked() {
+                        out.steps.push(Step::SwapSides { strip: strip.clone(), ids: st.numbering.ids() });
+                    }
                 }
                 ui.separator();
                 let mut auto = !data.manual_accessories;
@@ -1363,7 +1367,13 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
         let mut table = UiTable::new(ui, "strip_terminals", &cols);
         let levels: Vec<String> = rows.iter().map(|r| if r.terminal.is_some() { r.level.to_string() } else { String::new() }).collect();
         let jumpers: Vec<String> = rows.iter().map(|r| if r.terminal.is_some() { r.jumper.to_string() } else { String::new() }).collect();
-        let ext_texts: Vec<&str> = rows.iter().map(|r| if r.terminal.is_some() { r.external.as_str() } else { tr("spare") }).collect();
+        let external = |r: &strips::Row| match &r.terminal {
+            Some(t) if session.prj.pages[t.page].symbols[t.sym].sides_swapped => format!("{} {}", r.external, tr("(sides swapped)")).trim_start().to_string(),
+            Some(_) => r.external.clone(),
+            None => tr("spare").to_string(),
+        };
+        let external: Vec<String> = rows.iter().map(external).collect();
+        let ext_texts: Vec<&str> = external.iter().map(String::as_str).collect();
         let fn_texts: Vec<&str> = rows.iter().map(|r| r.function_text.as_str()).collect();
         let type_of = |t: &strips::Terminal| {
             let symbol = &session.prj.pages[t.page].symbols[t.sym];
@@ -1517,7 +1527,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     }
                 });
             });
-            row.col(|ui| cell_label(ui, &r.external));
+            row.col(|ui| cell_label(ui, ext_texts[i]));
             row.col(|ui| cell_label(ui, &r.internal));
             row.col(|ui| cell_label(ui, &r.potential));
             row.col(|ui| cell_label(ui, fn_texts[i]));

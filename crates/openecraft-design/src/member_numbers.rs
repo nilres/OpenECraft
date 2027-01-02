@@ -161,7 +161,7 @@ impl Cables {
     fn of(&self, prj: &Project, page: usize, sym: usize) -> Option<(usize, usize)> {
         let s = &prj.pages[page].symbols[sym];
         let def = prj.symbol(&s.sym);
-        let below = prj.strips.get(&s.tag).is_some_and(|d| d.external_below);
+        let below = strips::external_below(prj, s);
         [below, !below].into_iter().find_map(|bottom| {
             let pins = def.as_ref().map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
             pins.into_iter().filter_map(|pin| self.at.get(&PinRef { page, sym, pin }).copied()).min()
