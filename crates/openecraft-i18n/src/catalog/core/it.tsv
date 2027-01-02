@@ -2,6 +2,7 @@
 (any)	(qualsiasi)
 (missing main function)	(funzione principale mancante)
 (no part)	(nessun articolo)
+- - closes a loop, not to scale	- - chiude un anello, non in scala
 // branch not to scale	// diramazione non in scala
 1 · First circuit: push buttons and lamps	1 · Primo circuito: pulsanti e spie
 10 · Pump room	10 · Locale pompe
@@ -26,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Quadri elettrici affiancati
 9 · Electrical room	9 · Locale elettrico
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Un documento PDF/A non ammette né password né uscita in sola lettura
 A blind is lowered by 0 to 1 of its window	Una schermatura solare è abbassata da 0 a 1 della sua finestra
 A checkpoint needs a name	Un punto di controllo richiede un nome
 A column of a view has only a header, a format and a width	Una colonna di una vista ha solo un'intestazione, un formato e una larghezza
@@ -135,6 +137,7 @@ An enclosure cannot be its own template	Un armadio non può essere il modello di
 An enclosure or panel item shows a tag other than the name of its device	Un armadio o elemento del layout mostra una sigla diversa dal nome del suo dispositivo
 An escape route has at least two points	Una via di fuga ha almeno due punti
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Una via di fuga è larga da {} a {} mm; una più larga è un'area antipanico o più vie
+An export profile cannot keep a password: everyone who opens the project could read it	Un profilo di esportazione non può conservare una password: chiunque apra il progetto potrebbe leggerla
 An observer has to stand in the floor plan of {}	Un osservatore deve trovarsi nella pianta di {}
 An option cannot hide all pages	Un'opzione non può nascondere tutte le pagine
 An outline has 3 to {} corners, not {}	Un contorno ha da 3 a {} vertici, non {}
@@ -1351,6 +1354,7 @@ NO contact, on-delay KT (GOST)	Contatto NA, ritardato all'eccitazione KT (GOST)
 NO contact, on-delay TLR (JIS)	Contatto NA, ritardato all'eccitazione TLR (JIS)
 NO contact, timed closing (NFPA)	Contatto NA, chiusura ritardata (NFPA)
 Nailboard {}	Tavola chiodata {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Nome di ogni file con i segnaposto dei cartigli, / tra le cartelle, ad es. {page.function}/{page.name} {page.description}; {prop:…} per qualsiasi proprietà della pagina o del progetto (predefinito: il nome completo della pagina)
 Name written as creator and editor	Nome scritto come autore e redattore
 Names building level {}, which the files do not have	Nomina il piano {}, che i file non hanno
 Names enclosure {}, which the files do not have	Nomina l'armadio {}, che i file non hanno
@@ -1623,6 +1627,7 @@ Page {}: its enclosure no longer exists	Pagina {}: il relativo armadio non esist
 Page {}: mounting layout pages stay in the main project	Pagina {}: le pagine del layout di montaggio restano nel progetto principale
 Page {}: pages of the panel layout and of buildings stay in their project	Pagina {}: le pagine del layout del quadro e degli edifici restano nel loro progetto
 Page {}: unknown symbol {}	Pagina {}: simbolo sconosciuto {}
+Pages as PDF documents (ZIP)	Pagine come documenti PDF (ZIP)
 Pages of subproject {} cannot be taken out again	Le pagine del sottoprogetto {} non possono essere estratte di nuovo
 Panel 1	Quadro 1
 Panel 2	Quadro 2
@@ -1658,6 +1663,7 @@ Passing NO contact, both directions	Contatto NA a impulso, in entrambe le direzi
 Passing NO contact, on actuation	Contatto NA a impulso, all'azionamento
 Passing NO contact, on release	Contatto NA a impulso, al rilascio
 Passive components	Componenti passivi
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Password che il lettore chiede prima di aprire il PDF, con lettere, cifre e segni della tastiera inglese; il file è cifrato con AES-256 (non con pdfa)
 Performance level (PL)	Performance Level (PL)
 Permitted (s)	Ammesso (s)
 Phase (L)	Fase (L)
@@ -2335,6 +2341,7 @@ The DXF file is incomplete: its end is missing	Il file DXF è incompleto: manca 
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Il documento FreeCAD non contiene dispositivi di OpenECraft (oggetti con la proprietà OEC_Tag)
 The ID {} ({}) is used more than once	L'ID {} ({}) è usato più di una volta
 The KiCad symbol library has no symbols	La libreria di simboli KiCad non contiene simboli
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	Il PDF si può leggere, stampare e copiare ma non modificare o commentare; i lettori rispettano questa regola, non è un lucchetto (non con pdfa)
 The PDF has no pages that can be read	Il PDF non ha pagine leggibili
 The PLC has no input or output {}	Il PLC non ha alcun ingresso o uscita {}
 The SolidCraft design has no bodies	Il progetto SolidCraft non contiene corpi
@@ -2469,6 +2476,7 @@ The pages were changed after the submission; submit the revision again	Le pagine
 The pairs the current passes through name connection point {}, which the definition does not have	Le coppie attraversate dalla corrente nominano il punto di connessione {}, che la definizione non ha
 The part numbers {} differ only in case	I codici articolo {} differiscono solo per maiuscole e minuscole
 The part {} belongs in {}	L'articolo {} va in {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	La password di un PDF ha fino a 127 lettere, cifre e segni della tastiera inglese
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Lo schema disegna lo schermo a estremità diverse da quelle indicate dal cavo; la lista dei collegamenti segue lo schema. Rimedio: posizionare un simbolo schermo del cavo a ogni estremità in cui lo schermo è collegato, oppure modificare le estremità dello schermo del cavo.
 The plot boundary crosses itself	Il confine del lotto si interseca
 The plot boundary encloses no area	Il confine del lotto non racchiude alcuna superficie
@@ -2689,6 +2697,7 @@ Unknown kind of furniture: {}	Tipo di arredo sconosciuto: {}
 Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}
 Unknown mounting point: {}	Punto di montaggio sconosciuto: {}
 Unknown object: {}	Oggetto sconosciuto: {}
+Unknown placeholder {} in the file name	Segnaposto {} sconosciuto nel nome del file
 Unknown revision	Revisione sconosciuta
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
 Unknown symbol '{}'	Simbolo sconosciuto '{}'
@@ -2796,6 +2805,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	All'interno di una fila, autoportante
 Within a suite, wall mounted	All'interno di una fila, montaggio a parete
 Within a suite, wall mounted, roof covered	All'interno di una fila, montaggio a parete, tetto coperto
+Without a node: {}	Senza nodo: {}
 Word document	Documento Word
 Working line	Linea di lavoro
 Workshop, fine work	Officina, lavori di precisione
