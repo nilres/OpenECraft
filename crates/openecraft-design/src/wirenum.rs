@@ -14,31 +14,32 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 
 mod counting;
 mod filter;
+mod parts;
 mod plan;
 use counting::Counting;
 pub use filter::Chosen;
+pub use parts::Parts;
 pub use plan::Plan;
 
-/// What carries one number: the connections of `open`, or with `NumberPer::Wire`
-/// or a group by wire ([`WireNumbering::by_wire`]) their wires ([`split`]).
+/// What carries one number: the connections of `open`, or their wires ([`split`]) with `NumberPer::Wire` and where a
+/// group by wire takes the connection ([`Parts`]).
 pub fn units<'a>(prj: &Project, open: &'a Netlist) -> Vec<Cow<'a, Net>> {
-    open.nets.iter().flat_map(|n| units_of(prj, n)).collect()
-}
-
-/// The parts of a connection that carry one number each (see [`units`]); hoses and
-/// pipes stay whole.
-pub fn units_of<'a>(prj: &Project, net: &'a Net) -> Vec<Cow<'a, Net>> {
-    if prj.wire_numbering.by_wire() && !net.fluid {
-        split(prj, net).into_iter().map(Cow::Owned).collect()
-    } else {
-        vec![Cow::Borrowed(net)]
-    }
+    let parts = Parts::of(prj, open);
+    open.nets.iter().flat_map(|n| parts.units_of(prj, n)).collect()
 }
 
 /// The part of its connection that carries the number of wire `id` (see [`units`]).
 pub fn unit_of_wire(prj: &Project, open: &Netlist, id: u64) -> Option<Net> {
     let net = open.net_of_wire(id)?;
-    units_of(prj, net).into_iter().find(|u| u.wires.iter().any(|w| w.1 == id)).map(Cow::into_owned)
+    if net.fluid || !prj.wire_numbering.by_wire() {
+        return Some(net.clone());
+    }
+    let wires = split(prj, net);
+    // A connection of one wire is the same whichever group takes it.
+    if prj.wire_numbering.per != NumberPer::Wire && (wires.len() < 2 || !Parts::of(prj, open).splits(net)) {
+        return Some(net.clone());
+    }
+    wires.into_iter().find(|u| u.wires.iter().any(|w| w.1 == id))
 }
 
 /// Units of [`units`] that carry one number together: those on the sides of a terminal of a strip
@@ -408,8 +409,8 @@ pub fn wire_numbers(prj: &Project, open: &Netlist, page: Option<usize>) -> HashM
         Some(p) => (open.nets_on(p).collect(), open.points_on(prj, p)),
         None => (open.nets.iter().collect(), crate::model::connection::Index::new(prj, open.nets.iter().flat_map(|n| n.wires.iter().map(|w| w.0)))),
     };
-    let mut out = HashMap::new();
-    for unit in nets.into_iter().flat_map(|n| units_of(prj, n)) {
+    let (mut out, parts) = (HashMap::new(), Parts::of(prj, open));
+    for unit in nets.into_iter().flat_map(|n| parts.units_of(prj, n)) {
         let number = number_in(prj, &index, &unit);
         if !number.is_empty() {
             out.extend(unit.wires.iter().filter(|w| page.is_none_or(|p| w.0 == p)).map(|w| (w.1, number.clone())));
@@ -423,7 +424,7 @@ pub fn wire_numbers(prj: &Project, open: &Netlist, page: Option<usize>) -> HashM
 pub fn wire_numbers_by_page(prj: &Project, open: &Netlist) -> Vec<HashMap<u64, String>> {
     let index = crate::model::connection::Index::all(prj);
     let mut out = vec![HashMap::new(); prj.pages.len()];
-    for unit in open.nets.iter().flat_map(|n| units_of(prj, n)) {
+    for unit in units(prj, open) {
         let number = number_in(prj, &index, &unit);
         if !number.is_empty() {
             for &(page, id) in &unit.wires {
@@ -446,7 +447,8 @@ pub fn numbers_drawn(prj: &Project, open: &Netlist, page: usize) -> NumbersDrawn
     let index = open.points_on(prj, page);
     let on = crate::model::lookup::of(prj, page);
     let drawn = |unit: Cow<Net>| Some((longest_wire(page, &unit, |id| on.wire(id))?.id, number_in(prj, &index, &unit)));
-    open.nets_on(page).flat_map(|n| units_of(prj, n)).filter_map(drawn).collect()
+    let parts = Parts::of(prj, open);
+    open.nets_on(page).flat_map(|n| parts.units_of(prj, n)).filter_map(drawn).collect()
 }
 
 /// [`numbers_drawn`] of every page (by page index) with each connection numbered once, not once
@@ -457,7 +459,7 @@ pub fn numbers_drawn_by_page(prj: &Project, open: &Netlist) -> Vec<NumbersDrawn>
         return out;
     }
     let index = crate::model::connection::Index::all(prj);
-    for unit in open.nets.iter().flat_map(|n| units_of(prj, n)) {
+    for unit in units(prj, open) {
         let number = number_in(prj, &index, &unit);
         // The wires of the unit by page: `label_wire` looks at those of its page only.
         let mut on: std::collections::BTreeMap<usize, Net> = std::collections::BTreeMap::new();

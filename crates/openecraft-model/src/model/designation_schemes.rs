@@ -270,6 +270,7 @@ impl SubScope {
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct GroupDevice {
+    /// 0: none, of a scheme exported without its device.
     pub id: u64,
     /// [`super::ProjectInfo::id`] of the project that has the device.
     pub project: String,

@@ -228,7 +228,7 @@ fn numbered_per_wire_a_wire_over_an_interruption_point_keeps_one_number() {
     let (open, bridged) = nets(&prj);
     let net = open.net_of_wire(40).unwrap();
     assert_eq!(open.net_of_wire(23).map(|n| n.wires.len()), Some(net.wires.len()));
-    let parts = units_of(&prj, net);
+    let parts = Parts::of(&prj, &open).units_of(&prj, net);
     assert_eq!(parts.len(), 2, "{parts:?}");
     renumber(&mut prj, &open, &bridged, false);
     assert_eq!(wire_number(&prj, 23), wire_number(&prj, 40));
@@ -614,4 +614,49 @@ fn the_extent_is_that_of_the_group() {
         let parts: HashSet<(&str, &str)> = n.iter().map(|x| x.split_once('.').unwrap()).collect();
         assert!(parts.len() == n.len() && parts.iter().all(|p| p.0 == numbers[potential][0]), "{n:?}");
     }
+}
+
+/// A group by wire that takes nothing here.
+fn by_wire_elsewhere() -> NumberGroup {
+    NumberGroup { by: GroupBy::Plc, extent: Extent::Wire, ..Default::default() }
+}
+
+/// A terminal of a strip that passes its number on, with two looped wires at one of its points: a group by wire that does
+/// not take them leaves one number on both sides.
+#[test]
+fn a_group_by_wire_leaves_the_feed_through_terminals_it_does_not_take() {
+    use openecraft_core::geom::p;
+    let mut prj = looped();
+    let def = openecraft_core::symbols::builtin("term").unwrap();
+    let tip = p(200.0, 96.0);
+    let terminal = prj.pages[0].symbols.iter_mut().find(|s| s.tag == "-K2").unwrap();
+    (terminal.sym, terminal.tag, terminal.label) = ("term".into(), "-X1".into(), "1".into());
+    terminal.pins = def.pins.iter().map(|x| x.label.to_string()).collect();
+    terminal.pos = tip - def.pins[0].pos;
+    let far = def.pin_world(1, terminal.pos, 0, false);
+    prj.pages[0].wires.push(Wire { id: 25, a: far, b: p(far.x, 140.0), ..Default::default() });
+    let pin = openecraft_core::symbols::builtin("coil").unwrap().pins[0].pos;
+    prj.pages[0].symbols.push(SymbolInst { id: 6, sym: "coil".into(), pos: p(far.x, 140.0) - pin, tag: "-K6".into(), ..Default::default() });
+    prj.strips.entry("-X1".into()).or_default().same_number = true;
+    assert_eq!(split(&prj, Netlist::build(&prj, false).net_of_wire(20).unwrap()).len(), 2, "looped at the terminal");
+    assert_eq!(grouped(&mut prj, vec![by_wire_elsewhere()], [20, 23, 25]), ["1", "1", "1"]);
+}
+
+/// What is typed on a wire of a connection no group by wire takes counts for the whole connection.
+#[test]
+fn a_group_by_wire_leaves_the_edits_of_the_connections_it_does_not_take() {
+    use openecraft_core::conndef::{set_values, Change};
+    let mut prj = looped();
+    prj.wire_numbering.groups = vec![by_wire_elsewhere()];
+    let (open, bridged) = nets(&prj);
+    assert_eq!(unit_of_wire(&prj, &open, 23).unwrap().wires.len(), 5);
+    assert!(set_values(&mut prj, &open, 23, &Change { number: Some("7".into()), group: Some("Safety".into()), ..Default::default() }));
+    assert!((20..=24).all(|id| wire_number(&prj, id) == "7"));
+    assert_eq!(groupings(&prj, &open).len(), 5);
+    let listed = openecraft_core::netlist::connections(&prj, &bridged, &open);
+    assert!(!listed.is_empty() && listed.iter().all(|c| c.number == "7"), "the lists read the same");
+
+    // Taken by a group by wire, each wire has its own.
+    prj.wire_numbering.groups = vec![NumberGroup { by: GroupBy::General, ..by_wire_elsewhere() }];
+    assert_eq!(unit_of_wire(&prj, &open, 23).unwrap().wires, [(0, 23)]);
 }

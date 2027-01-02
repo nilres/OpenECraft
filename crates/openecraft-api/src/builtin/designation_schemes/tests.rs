@@ -117,3 +117,26 @@ fn a_group_by_device_of_another_project_is_named_and_numbers_nothing() {
     let listed = run(&mut b, "set_designation_scheme", json!({ "name": "Plant", "wires": wires })).unwrap();
     assert_eq!(listed["schemes"][0]["groups_without_device"], json!([]));
 }
+
+/// Two projects without a project ID: a device goes along with its project when it gets one, not with a file to the other.
+#[test]
+fn a_device_of_a_project_without_an_id_is_left_out_of_the_file() {
+    let (mut a, mut b) = (demo_session(), demo_session());
+    for s in [&mut a, &mut b] {
+        let prj = s.project_mut().unwrap();
+        prj.set_id("one".into());
+        prj.sync_device_ids();
+    }
+    let wires = json!({ "groups": [{ "name": "Breaker", "by": "device", "device": "-Q1", "prefix": "Q" }] });
+    run(&mut a, "set_designation_scheme", json!({ "name": "Plant", "wires": wires })).unwrap();
+    for s in [&mut a, &mut b] {
+        s.project_mut().unwrap().set_id(String::new());
+    }
+    let file = run(&mut a, "export_designation_scheme", json!({ "name": "Plant" })).unwrap();
+    run(&mut b, "import_designation_scheme", json!({ "json": file["json"] })).unwrap();
+    for (s, lost) in [(&mut a, json!([])), (&mut b, json!(["Breaker"]))] {
+        s.project_mut().unwrap().set_id("saved".into());
+        let listed = run(s, "list_designation_schemes", json!({})).unwrap();
+        assert_eq!(listed["schemes"][0]["groups_without_device"], lost);
+    }
+}

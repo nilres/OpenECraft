@@ -350,10 +350,11 @@ pub fn label(cd: &ConnDef) -> String {
 /// cross-sections, connection classes, wire types, parts, layers, groupings or, on one wire, lengths and cable cores (check
 /// `conflicting_definition_points`): the point nearer the source wins
 /// ([`crate::wirenum::points_in`]), the number per part that carries one
-/// ([`crate::wirenum::units_of`]); one issue per connection, on the first point that loses.
+/// ([`crate::wirenum::units`]); one issue per connection, on the first point that loses.
 pub fn conflicts(prj: &Project, open: &Netlist) -> Vec<Issue> {
     let index = Index::all(prj);
     let visible = |net: &Net| -> Vec<&ConnDef> { crate::wirenum::points_in(prj, &index, net).into_iter().filter(|c| !c.hidden).collect() };
+    let parts = crate::wirenum::Parts::of(prj, open);
     let mut v = Vec::new();
     for net in &open.nets {
         let points = visible(net);
@@ -362,7 +363,7 @@ pub fn conflicts(prj: &Project, open: &Netlist) -> Vec<Issue> {
         }
         let win = values_of(&points);
         // The number that wins on each line, and the part that carries it.
-        let units = crate::wirenum::units_of(prj, net);
+        let units = parts.units_of(prj, net);
         let mut number: HashMap<u64, (String, usize)> = HashMap::new();
         for (u, unit) in units.iter().enumerate() {
             let won = values_of(&visible(unit)).number.text;
@@ -416,7 +417,7 @@ pub fn merged(prj: &Project, open: &Netlist, wires: Option<&[u64]>) -> Vec<Merge
         let v = values_of(points);
         [v.number, v.color, v.cross_section, v.class, v.wire_type, v.part, v.layer, v.group].map(|v| v.text)
     };
-    let mut out = Vec::new();
+    let (mut out, parts) = (Vec::new(), crate::wirenum::Parts::of(prj, open));
     for net in nets {
         let counted = crate::wirenum::points_in(prj, &index, net);
         let order = counted.iter().find(|c| !c.order.is_empty()).map(|c| c.id);
@@ -426,7 +427,7 @@ pub fn merged(prj: &Project, open: &Netlist, wires: Option<&[u64]>) -> Vec<Merge
         }
         let single = crate::netlist::chained_pins(prj, net).len() <= 2;
         // Numbered per wire, the parts of the net have their own numbers and share the other values.
-        for unit in crate::wirenum::units_of(prj, net) {
+        for unit in parts.units_of(prj, net) {
             let on: HashSet<u64> = unit.wires.iter().map(|w| w.1).collect();
             let own: Vec<&ConnDef> = all.iter().copied().filter(|c| on.contains(&c.line)).collect();
             let [first, rest @ ..] = &own[..] else { continue };

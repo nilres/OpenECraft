@@ -79,7 +79,7 @@ impl App {
             });
             openecraft_ui::ui_kit::card(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
-                    ui.label(if s.by_wire() { tr_fmt!("{} of {} wires numbered", numbered, total) } else { tr_fmt!("{} of {} connections numbered", numbered, total) });
+                    ui.label(if s.per == NumberPer::Wire { tr_fmt!("{} of {} wires numbered", numbered, total) } else { tr_fmt!("{} of {} connections numbered", numbered, total) });
                     run_filter(ui, &self.session.prj, &mut self.numbering_ui.run_filter);
                     number = ui.add_enabled(can_number, egui::Button::new(tr("Number wires"))).on_disabled_hover_text(tr("The plugin of wiring is switched off")).clicked();
                     remove = ui.button(tr("Remove numbers")).clicked();
@@ -92,7 +92,7 @@ impl App {
         if number {
             match number_wires(&mut self.session, &self.plugins, self.numbering_overwrite, &self.numbering_ui.run_filter) {
                 Ok(n) => {
-                    let text = if self.session.prj.wire_numbering.by_wire() { tr_fmt!("{} wires numbered", n) } else { tr_fmt!("{} connections numbered", n) };
+                    let text = if self.session.prj.wire_numbering.per == NumberPer::Wire { tr_fmt!("{} wires numbered", n) } else { tr_fmt!("{} connections numbered", n) };
                     self.notify(ctx, text);
                 }
                 Err(e) => self.notify(ctx, e),

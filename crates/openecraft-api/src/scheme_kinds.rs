@@ -476,7 +476,23 @@ impl SchemeKind {
 
     /// The file a scheme is exported to.
     pub fn to_file(&self, scheme: &Value) -> String {
+        let mut scheme = scheme.clone();
+        drop_loose_devices(self.fields, &mut scheme);
         serde_json::to_string_pretty(&json!({ "scheme_kind": self.kind, "scheme": scheme })).unwrap_or_default()
+    }
+}
+
+/// Takes the ID off the devices of a project without a project ID: in another one of those it would name whatever device has
+/// that ID there. What is left is a device the project does not have, to be chosen again.
+fn drop_loose_devices(fields: &[Field], v: &mut Value) {
+    for f in fields {
+        let Some(v) = v.get_mut(f.key) else { continue };
+        match f.edit {
+            Edit::Device if v.get("project").and_then(Value::as_str) == Some("") => *v = json!({ "id": 0, "project": "" }),
+            Edit::Group(inner) | Edit::Optional(inner) => drop_loose_devices(inner, v),
+            Edit::List(inner) => v.as_array_mut().into_iter().flatten().for_each(|row| drop_loose_devices(inner, row)),
+            _ => {}
+        }
     }
 }
 

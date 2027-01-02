@@ -358,7 +358,7 @@ fn numbered_per_wire_the_colours_of_a_connection_still_conflict() {
         prj.pages[0].conn_defs.iter_mut().find(|c| c.id == id).unwrap().color = color.into();
     }
     let open = Netlist::build(&prj, false);
-    assert_eq!(wirenum::units_of(&prj, &open.nets[open.wire_net[&the_point(&prj, blue).line]]).len(), 2, "a number per wire");
+    assert_eq!(wirenum::Parts::of(&prj, &open).units_of(&prj, &open.nets[open.wire_net[&the_point(&prj, blue).line]]).len(), 2, "a number per wire");
     assert_eq!(conndef::conflicts(&prj, &open).iter().map(|i| i.target).collect::<Vec<_>>(), [Some((0, red))]);
     // Their numbers may differ.
     prj.pages[0].conn_defs.iter_mut().for_each(|c| (c.color, c.number) = (String::new(), c.id.to_string()));

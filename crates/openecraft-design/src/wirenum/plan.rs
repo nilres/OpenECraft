@@ -1,6 +1,6 @@
 //! Which group of the wire numbering numbers each connection, and which connections carry one number (roadmap F25.4).
 
-use super::{points_in, potential_index, through, Chosen};
+use super::{points_in, potential_index, through, Chosen, Parts, Through};
 use crate::functions;
 use crate::model::connection::{values_of, Index};
 use crate::model::designation_schemes::{Extent, GroupBy, NumberGroup, SubScope};
@@ -48,6 +48,20 @@ fn roots(mut parent: Vec<usize>) -> Vec<usize> {
     (0..parent.len()).map(|u| root(&mut parent, u)).collect()
 }
 
+/// Adds to the connections `mine` that `group` takes those of its extent that are still `free`.
+pub(super) fn spread(mine: &mut HashSet<usize>, group: &NumberGroup, free: &[bool], potential: &[Option<usize>], terminals: &[Through]) {
+    if group.extent == Extent::Potential {
+        let potentials: HashSet<usize> = mine.iter().filter_map(|&u| potential[u]).collect();
+        mine.extend((0..free.len()).filter(|&u| free[u] && potential[u].is_some_and(|p| potentials.contains(&p))));
+    }
+    // The sides of a feed-through terminal carry one number: the first group that takes one of them has them all.
+    for t in terminals {
+        if t.units.iter().any(|u| mine.contains(u)) {
+            mine.extend(t.units.iter().copied().filter(|&u| free[u]));
+        }
+    }
+}
+
 impl Plan {
     /// `units` are those of `open` ([`super::units`]).
     pub fn new(prj: &Project, open: &Netlist, bridged: &Netlist, units: &[Cow<Net>]) -> Plan {
@@ -64,25 +78,19 @@ impl Plan {
         let terminals = through(prj, units);
         let mut group = vec![rest; units.len()];
         if rest > 0 {
-            let index = Index::all(prj);
+            let (index, parts) = (Index::all(prj), Parts::new(prj, open, bridged));
             // Hoses and pipes are counted apart.
             let mut free: Vec<bool> = (0..units.len()).map(|u| kept[u] && !units[u].fluid).collect();
             for (g, by) in settings.groups.iter().enumerate() {
                 let Some(taken) = Taken::new(prj, by, bridged, &index) else { continue };
                 let mut of_net: HashMap<usize, bool> = HashMap::new();
                 let mut takes = |u: usize| match (by.extent, net_of[u]) {
-                    (Extent::Wire, _) | (_, None) => taken.takes(&units[u]),
+                    (_, None) => taken.takes(&units[u]),
+                    (Extent::Wire, Some(n)) => parts.splits(&open.nets[n]) && taken.takes(&units[u]),
                     (_, Some(n)) => *of_net.entry(n).or_insert_with(|| taken.takes(&open.nets[n])),
                 };
                 let mut mine: HashSet<usize> = (0..units.len()).filter(|&u| free[u] && takes(u)).collect();
-                if by.extent == Extent::Potential {
-                    let potentials: HashSet<usize> = mine.iter().filter_map(|&u| potential[u]).collect();
-                    mine.extend((0..units.len()).filter(|&u| free[u] && potential[u].is_some_and(|p| potentials.contains(&p))));
-                }
-                // The sides of a feed-through terminal carry one number: the first group that takes one of them has them all.
-                for t in terminals.iter().filter(|t| t.units.iter().any(|u| mine.contains(u))).collect::<Vec<_>>() {
-                    mine.extend(t.units.iter().copied().filter(|&u| free[u]));
-                }
+                spread(&mut mine, by, &free, &potential, &terminals);
                 for u in mine {
                     (group[u], free[u]) = (g, false);
                 }
@@ -143,7 +151,7 @@ impl Plan {
 }
 
 /// A group with what it reads of the project.
-struct Taken<'a> {
+pub(super) struct Taken<'a> {
     prj: &'a Project,
     by: &'a NumberGroup,
     chosen: Chosen<'a>,
@@ -154,12 +162,12 @@ struct Taken<'a> {
 
 impl<'a> Taken<'a> {
     /// `None` for a group by a device the project does not have: it takes nothing.
-    fn new(prj: &'a Project, by: &'a NumberGroup, bridged: &'a Netlist, index: &'a Index<'a>) -> Option<Taken<'a>> {
+    pub(super) fn new(prj: &'a Project, by: &'a NumberGroup, bridged: &'a Netlist, index: &'a Index<'a>) -> Option<Taken<'a>> {
         let tag = if by.by == GroupBy::Device { by.device.as_ref()?.tag(prj)? } else { "" };
         Some(Taken { prj, by, chosen: Chosen::new(prj, &by.filter, bridged), index, tag })
     }
 
-    fn takes(&self, unit: &Net) -> bool {
+    pub(super) fn takes(&self, unit: &Net) -> bool {
         let by = match self.by.by {
             GroupBy::General => true,
             GroupBy::Plc => self.chosen.symbols(unit).any(|s| is_plc_point(self.prj, s)),

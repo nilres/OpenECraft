@@ -1767,3 +1767,31 @@ fn a_release_keeps_the_wiring_order_of_its_nets() {
     openecraft_core::revision::create(&mut prj, "C", "2026-12-28", "Kim", "", true);
     assert_eq!(pairs(&prj), pairs(&moved));
 }
+
+/// Which nets have a number for each wire follows the device of a group by wire, its project and the group itself.
+#[test]
+fn the_connections_follow_what_a_group_by_wire_takes() {
+    use openecraft_core::model::designation_schemes::{Extent, GroupBy, GroupDevice, NumberGroup};
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.set_id("one".into());
+    prj.sync_device_ids();
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let device = Some(GroupDevice::of(&prj, "-Q1").unwrap());
+    let edits: [(&str, Box<dyn Fn(&mut Project)>); 5] = [
+        ("a group", Box::new(move |prj| prj.wire_numbering.groups = vec![NumberGroup { by: GroupBy::Device, device: device.clone(), extent: Extent::Wire, ..Default::default() }])),
+        ("numbered", Box::new(|prj| {
+            let (open, bridged) = (Netlist::build(prj, false), Netlist::build(prj, true));
+            openecraft_core::wirenum::renumber(prj, &open, &bridged, true);
+        })),
+        ("renamed", Box::new(|prj| openecraft_core::ops::rename_device(prj, "-Q1", "-Q9"))),
+        ("everything", Box::new(|prj| prj.wire_numbering.groups[0].by = GroupBy::General)),
+        ("no group", Box::new(|prj| prj.wire_numbering.groups.clear())),
+    ];
+    for (what, edit) in edits {
+        let mut after = prj.clone();
+        edit(&mut after);
+        becomes_same(&mut prj, after, &mut q, what);
+        assert_eq!(q.entries(), fresh_entries(&prj), "{what}");
+    }
+}
