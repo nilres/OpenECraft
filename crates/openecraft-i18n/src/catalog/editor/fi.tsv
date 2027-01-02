@@ -49,6 +49,7 @@
 0: that of the use or of the room	0: käyttötarkoituksen tai tilan arvo
 0: the length of the centre curve	0: keskilinjan pituus
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: lamellit ovat vaakasuorassa; 90: suljettu, ulkoreuna alas; alle 0: ulkoreuna ylös
+0: the voltage of the part, unlimited without one	0: tuotteen jännite, ilman sitä rajoittamaton
 1 cable duct	1 johtokouru
 1 connection drawn automatically	1 yhteys piirretty automaattisesti
 1 device	1 laite
@@ -244,6 +245,7 @@ Active: a filter that is not active stays in the form and keeps every row	Aktiiv
 Actuators on the door	Oven käyttöelimet
 Add I/O point texts	Lisää I/O-pisteen tekstit
 Add New	Lisää uusi
+Add a cable part…	Lisää kaapelituote…
 Add a command	Lisää komento
 Add a fixing here	Lisää kiinnitys tähän
 Add a level	Lisää taso
@@ -263,6 +265,7 @@ Add filter	Lisää suodatin
 Add folder…	Lisää kansio…
 Add furniture	Lisää kaluste
 Add group	Lisää ryhmä
+Add heading	Lisää otsikko
 Add housing	Lisää kotelo
 Add input	Lisää syöte
 Add letter	Lisää kirjain
@@ -687,6 +690,7 @@ Cannot keep the backup {}: {}	Varmuuskopiota {} ei voida säilyttää: {}
 Cannot open {}: {}	Kohdetta {} ei voi avata: {}
 Cards without station: {}	Kortit ilman asemaa: {}
 Carries this function text over to all other functions of the device	Siirtää tämän toimintotekstin laitteen kaikkiin muihin toimintoihin
+Carry the sums over to the next page	Siirrä summat seuraavalle sivulle
 Case	Tapaus
 Ceiling lights, downlights and wall lights	Kattovalaisimet, upotettavat valaisimet ja seinävalaisimet
 Cell temperatures of the strings	Paneeliketjujen kennolämpötilat
@@ -811,6 +815,7 @@ Choose pages	Valitse sivut
 Choose part…	Valitse osa…
 Choose the building.	Valitse rakennus.
 Choose the folder of the master library	Valitse pääkirjaston kansio
+Choose the part by hand only	Valitse tuote vain käsin
 Choose the symbol to draw instead	Valitse symboli, joka piirretään tilalle
 Choose the symbol to draw instead. A double click replaces at once.	Valitse tilalle piirrettävä symboli. Kaksoisnapsautus korvaa heti.
 Choose the symbol to replace	Valitse korvattava symboli
@@ -836,6 +841,7 @@ Clear the search	Tyhjennä haku
 Clear the value for the project	Poista projektin arvo
 Clearance	Vapaa etäisyys
 Clearance (mm)	Etäisyys (mm)
+Clearances of the part	Osan etäisyydet
 Click	Napsautus
 Click a cable duct or routing path on the mounting plate (Esc: cancel)	Napsauta johtokourua tai reitityspolkua asennuslevyllä (Esc: peruuta)
 Click a text or a cross reference: follow its link	Tekstin tai ristiviittauksen napsautus: seuraa sen linkkiä
@@ -1145,6 +1151,7 @@ Core designations separated by blanks	Johdinmerkinnät välilyönneillä erotett
 Core labels placed by hand	Johdinmerkinnät sijoitettu käsin
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Johtimet 1, 2, 3 … ristityille johdoille sekä GNYE
 Cores against the part: not verified, the part is unknown or states none	Johtimet verrattuna tuotteeseen: ei varmistettu, tuote on tuntematon tai ei ilmoita johtimia
+Cores needed	Tarvittavat johtimet
 Cores of the part the cable does not have: {}	Tuotteen johtimet, joita kaapelissa ei ole: {}
 Corner {}	Kulma {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Kulma: kaksi johdinta suorassa kulmassa; automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen
@@ -1238,6 +1245,7 @@ Dash-dot	Pistekatkoviiva
 Dash-dot-dot	Viiva-piste-piste
 Dashed	Katkoviiva
 Data entered by hand was replaced in {} macro boxes	Käsin syötetyt tiedot korvattiin {} makrolaatikossa
+Data of the cable, its potentials or the part is missing, so this was not compared	Kaapelin, sen potentiaalien tai tuotteen tietoja puuttuu, joten tätä ei verrattu
 Data of the project: {}	Projektin tiedot: {}
 Date format	Päivämäärämuoto
 Day	Päivä
@@ -1383,6 +1391,7 @@ Device tags ({} of {} change)	Laitetunnukset ({}/{} muuttuu)
 Device tags, separated by commas	Laitetunnukset pilkuin erotettuina
 Device tags…	Laitetunnukset…
 Device {} exists: {} joins it with its functions, parts and places.	Laite {} on olemassa: {} yhdistetään siihen toimintoineen, osineen ja paikkoineen.
+Device {} with part {} placed in {}	Laite {}, osa {}, sijoitettu kohteeseen {}
 Device, terminal, wire and cable markers for marking software	Laite-, riviliitin-, johto- ja kaapelimerkit merkintäohjelmistoille
 Device: the box is the device. Extension: more connection points of a device placed elsewhere. Pin view: shows connection points the device already has; wires drawn here connect to them	Laite: laatikko on laite. Laajennus: muualla sijaitsevan laitteen lisäliitäntäpisteet. Liitinnäkymä: näyttää laitteen nykyiset liitäntäpisteet; tähän piirretyt johtimet kytkeytyvät niihin
 Devices ({})	Laitteet ({})
@@ -1580,6 +1589,7 @@ Drop between two rows to move the enclosure there; a bayed one moves within its 
 Drop between two rows to move the room there, onto a level to put it on that level	Pudota kahden rivin väliin siirtääksesi tilan sinne, kerrokseen sijoittaaksesi sen siihen kerrokseen
 Drop here to move to the top level	Pudota tähän siirtääksesi ylimmälle tasolle
 Drop {} here	Pudota {} tähän
+Drop {} here as a new device	Pudota {} tähän uutena laitteena
 Drop {} onto one of the highlighted places	Pudota {} johonkin korostetuista kohdista
 Drop {} onto {} to add it to the device	Pudota {} kohteeseen {} lisätäksesi sen laitteeseen
 Drops every part of the database and restores the example catalog, e.g. after importing a huge database	Poistaa kaikki osat tietokannasta ja palauttaa esimerkkiluettelon, esim. suuren tietokannan tuonnin jälkeen
@@ -1593,6 +1603,7 @@ Dwelling units	Asuinhuoneistot
 Dynamic input	Dynaaminen syöttö
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Esim. yksi moottorille ja yksi sen jarrulle; muuten yksi kaapeli laiteparia kohti
 EPLAN master data: {}	EPLAN-perustiedot: {}
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Kukin kaapeli saa luettelon ensimmäisen tuotteen, jossa on riittävästi johtimia yhteyksille ja varalle, ei koskaan ohuempaa eikä pienemmälle jännitteelle tarkoitettua.
 Each click into the page places the next one; Esc ends it	Jokainen napsautus sivulla sijoittaa seuraavan; Esc lopettaa
 Each cycle of the simulation is one cycle of the PLC: the simulation waits for it	Jokainen simulaation kierto on yksi PLC:n kierto: simulaatio odottaa sitä
 Each device tag of the column links to its device on a report page	Sarakkeen jokainen laitetunnus linkittää laitteeseensa raporttisivulla
@@ -1695,6 +1706,7 @@ Every group on pages of its own	Jokainen ryhmä omille sivuilleen
 Every hole and cutout is made as drawn.	Jokainen reikä ja aukko tehdään piirustuksen mukaan.
 Every item of the scope that meets the conditions must meet the requirement.	Jokaisen alueen kohteen, joka täyttää ehdot, on täytettävä vaatimus.
 Every library item that can be judged is used.	Kaikki arvioitavissa olevat kirjaston kohteet ovat käytössä.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Jokainen sarakkeen uusi arvo on otsikossa riviensä yläpuolella, ensimmäinen sarake uloimpana; rivit lajitellaan niiden mukaan
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Projektin jokainen osa määrineen ja laitteineen valmistajan, tuoteryhmän tai rakenteen mukaan: muuta määriä, vaihda osia
 Every project without a value of its own takes this one	Jokainen projekti ilman omaa arvoa käyttää tätä
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Jokainen käynnistys alkaa ilman projektia: viimeisimmät projektit, esittely- ja esimerkkiprojektit sekä opetusohjelma
@@ -1906,6 +1918,7 @@ Frame of all pages that do not choose one	Kaikkien niiden sivujen kehys, jotka e
 Free air	Vapaa reititys
 Free air factor	Vapaan reitityksen kerroin
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Vapaa tila jokaisen levyllä olevan laitteen edessä oveen asti; osat lisäävät omansa (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Vapaa tila kohteen ympärillä, jota tarkistukset ja viereen sijoitettavat noudattavat: osan arvo tai käsin annettu
 Freestanding	Maa-asennus
 Freestanding PV array {}	Maa-asennettu aurinkopaneelikenttä {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Maa-asennettu aurinkopaneelikenttä {} sijoitettu; napsauta seuraavaa varten · Esc: lopeta
@@ -2051,7 +2064,7 @@ Halfway up the front or right slope; move it to its place	Etu- tai oikean lappee
 Hand off as a job	Luovuta työnä
 Handed off as job {}	Luovutettu työnä {}
 Handle	Tartuntapiste
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Sijoitettavan tartuntapiste, siirtymä, keskitys, toisto ja pituus. Esikatselu näyttää, mitä napsautus tekee.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Sijoitettavan tartuntapiste, siirtymä, etäisyydet, keskitys, toisto ja pituus. Esikatselu näyttää, mitä napsautus tekee.
 Handle: {} · {}: next handle	Tartuntapiste: {} · {}: seuraava piste
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Laitteistokokoonpano ja PLC-muuttujat TIA Portalia ja muita PLC-työkaluja varten
 Harness interface (JSON)…	Johtosarjaliittymä (JSON)…
@@ -2062,6 +2075,7 @@ Hash	Tiiviste
 Head (CPU / coupler)	Pääyksikkö (CPU / väyläliitin)
 Header	Otsikko
 Header row	Otsikkorivi
+Headings	Otsikot
 Heat map	Lämpökartta
 Heated to {} % of what trips it	Lämmennyt {} % laukeamisrajasta
 Heating elements, heating circuit manifolds and control boxes	Lämmityselementit, lattialämmityksen jakotukit ja säätörasiat
@@ -2933,6 +2947,7 @@ No cabinet stands in this room yet.	Tässä tilassa ei ole vielä yhtään kesku
 No cable duct or routing path here	Tässä ei ole johtokourua tai reitityspolkua
 No cable ducts or routing paths	Ei johtokouruja tai reitityspolkuja
 No cable passage to {}: wires to it are not routed	Ei kaapelin läpivientiaukkoa kohteeseen {}: sinne meneviä johtoja ei reititetä
+No cable to choose a part for.	Ei kaapelia, jolle valita tuote.
 No cables defined.	Kaapeleita ei ole määritetty.
 No cables yet – Connections › Cables	Ei vielä kaapeleita – Kytkennät › Kaapelit
 No cables yet. Draw a cable definition across wires or add a cable.	Ei vielä kaapeleita. Piirrä kaapelimääritys johtojen poikki tai lisää kaapeli.
@@ -3000,6 +3015,7 @@ No page pictures yet: the GitHub workflow of the project makes them, which Set u
 No panel items: place the devices in the panel layout.	Ei asennusosia: sijoita laitteet kaappiasennukseen.
 No part	Ei osaa
 No part matches.	Mikään osa ei vastaa.
+No part of the list fits	Mikään luettelon tuote ei sovi
 No part yet: placed with this one, which becomes its part	Ei vielä osaa: sijoitetaan tällä osalla, josta tulee sen osa
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Lattia-asennukseen merkittyjä osia ei vielä ole. Merkitse osa osien hallinnassa: osaeditori › Asennustiedot › Lattia-asennus.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Seinäasennukseen merkittyjä osia ei vielä ole. Merkitse osa osien hallinnassa: osaeditori › Asennustiedot › Seinäasennus.
@@ -4345,6 +4361,9 @@ Select an item in the list or in the 3D view.	Valitse kohde luettelosta tai 3D-n
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Valitse ja vedä elementtejä; valitun kahvat muuttavat sen kokoa, pyöreä kahva kääntää sitä; Del poistaa
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Valitse ja vedä solmuja ja ääriviivoja, valitun ääriviivan kulmia ja sen pyöreää kahvaa; vedä taustaa panoroidaksesi, vieritä zoomataksesi
 Select assembly	Valitse kokoonpano
+Select cable parts	Valitse kaapelituotteet
+Select cable parts leaves this cable alone	Valitse kaapelituotteet ei koske tähän kaapeliin
+Select cable parts…	Valitse kaapelituotteet…
 Select device	Valitse laite
 Select it in the floor plan	Valitse se pohjapiirroksessa
 Select none	Poista valinnat
@@ -4593,6 +4612,7 @@ Single step	Yksi askel
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Yksinapaiset symbolit niille piirikaavion tehopiirin laitteille, joilla niitä ei vielä ole, uudelle yleiskuvasivulle
 Single-phase circuits of a unit	Yksikön yksivaiheiset virtapiirit
 Site plan, building {}	Asemapiirros, rakennus {}
+Size of the part	Osan koko
 Size {} × {} mm	Koko {} × {} mm
 Sizes at the scale of the page, {}	Koot sivun mittakaavassa, {}
 Sizing tables	Mitoitustaulukot
@@ -4647,6 +4667,7 @@ Source: {}	Lähde: {}
 Space	Välilyönti
 Space behind the door that devices must keep free (door-mounted devices, handles)	Oven takana oleva tila, joka laitteiden on pidettävä vapaana (oveen asennettavat laitteet, kahvat)
 Space kept free of routes, or for one class only: click two corners	Tila, joka pidetään vapaana reiteistä tai vain yhdelle luokalle: napsauta kahta kulmaa
+Spare cores	Varajohtimet
 Spare terminal {} added to {}	Varariviliitin {} lisätty rimaan {}
 Spare terminals	Varariviliittimet
 Special text	Erikoisteksti
@@ -4749,6 +4770,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Aliprojekti ta
 Subproject {} inserted: {} pages replaced by {}	Aliprojekti {} liitettiin: {} sivua korvattiin {} sivulla
 Subprojects	Aliprojektit
 Subsystem {}	Osajärjestelmä {}
+Subtotals	Välisummat
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Esimerkiksi =A1+CAB1 tai =A*, alemmat tasot mukaan lukien. Osilla, käännöksillä, ominaisuusasetteluilla ja sivukoodeilla ei ole paikkaa rakenteessa, joten ne säilyvät.
 Suffix	Jälkiliite
 Suggested texts	Ehdotetut tekstit
@@ -5120,6 +5142,7 @@ The linked file is not found; the embedded copy is drawn	Linkitettyä tiedostoa 
 The list changed since it was shown	Luettelo on muuttunut sen näyttämisen jälkeen
 The list changed since it was shown. Try again.	Luettelo on muuttunut näyttämisen jälkeen. Yritä uudelleen.
 The list changed since it was shown; nothing was changed.	Luettelo on muuttunut näyttämisen jälkeen; mitään ei muutettu.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	Luettelo on tyhjä: kaikki kaapelituotteet käyvät, ensin lähin poikkipinta-ala ja sitten vähiten johtimia.
 The list is not complete.	Luettelo ei ole täydellinen.
 The list of known computers cannot be read: {}	Tunnettujen tietokoneiden luetteloa ei voi lukea: {}
 The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Luettelo näytetyllä sivulla valituista johdoista, viedyistä tai ei; niitä ei merkitä viedyiksi
@@ -5411,6 +5434,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Laitteiden tilat ja mittauspisteiden arvot simulaation ajan kuluessa
 The status bar counts the coordinates in steps of the grid instead of mm	Tilarivi laskee koordinaatit ruudukon askelina millimetrien sijaan
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Valintaa tai näppäimistökohdistinta siirtävien nuolinäppäinten askel: ruudukon koko tai oma askel
+The sums of the total row below the rows of every heading	Summarivin summat jokaisen otsikon rivien alla
+The sums so far below the last row of a page that continues and above the first row of the next one	Siihenastiset summat jatkuvan sivun viimeisen rivin alla ja seuraavan sivun ensimmäisen rivin yläpuolella
 The sun does not rise or set on this day	Aurinko ei nouse eikä laske tänä päivänä
 The sun is below the horizon	Aurinko on horisontin alapuolella
 The sun is seen from a seat	Aurinko näkyy istuimelta
@@ -5462,6 +5487,8 @@ The {} marked terminals of {}	Riman {1} {0} merkittyä riviliitintä
 Their places, sizes and busbars are set in the Buildings pane.	Niiden paikat, mitat ja kiskot asetetaan Rakennukset-paneelissa.
 Theme	Teema
 Then by…	Sitten…
+Then choose their parts from the preselection list	Valitse sitten niiden tuotteet esivalintaluettelosta
+Then number the generated cables	Numeroi sitten luodut kaapelit
 There are several planned devices {} in the segment: change the tag of one of them	Segmentissä on useita suunniteltuja laitteita {}: muuta yhden niistä tunnusta
 There are several projects in it. Open one:	Siinä on useita projekteja. Avaa yksi:
 There are several segments {}: rename one of them	Segmenttejä {} on useita: nimeä yksi niistä uudelleen
@@ -5726,6 +5753,7 @@ Visible	Näkyvä
 Voltage (line to line)	Jännite (pääjännite)
 Voltage at maximum power	Jännite maksimiteholla
 Voltage drop: {} V ({} %)	Jännitteenalenema: {} V ({} %)
+Voltage up to	Jännite enintään
 Voltage: {} V AC	Jännite: {} V AC
 Voltage: {} V DC	Jännite: {} V DC
 WASM plugin (ZIP)	WASM-laajennus (ZIP)
@@ -5817,6 +5845,7 @@ Width × depth	Leveys × syvyys
 Width × height	Leveys × korkeus
 Width × height (mm)	Leveys × korkeus (mm)
 Width × height × depth	Leveys × korkeus × syvyys
+Width, height and depth of its part again	Taas osan leveys, korkeus ja syvyys
 Window in a wall of the room: click on the wall in the floor plan or in the view of the wall	Ikkuna tilan seinässä: napsauta seinää pohjapiirroksessa tai seinänäkymässä
 Window {}	Ikkuna {}
 Windows	Ikkunat
@@ -6004,6 +6033,7 @@ from the cross-section	poikkipinta-alasta
 from the definition point on page {}	sivun {} määrityspisteestä
 from the parts	osista
 from the wire	johdosta
+from this many cores in use	tästä käytössä olevien johtimien määrästä alkaen
 gh is not signed in to GitHub. Sign in once in a terminal, then ask again:	gh ei ole kirjautunut GitHubiin. Kirjaudu sisään kerran päätteessä ja yritä sitten uudelleen:
 given	annettu
 gone	puuttuu
@@ -6131,6 +6161,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (kehitteillä)
 {} (locked by {})	{} (lukinnut {})
 {} (missing)	{} (puuttuu)
+{} (new)	{} (uusi)
 {} (no page)	{} (ei sivua)
 {} (no such device)	{} (laitetta ei ole)
 {} (not defined)	{} (ei määritetty)

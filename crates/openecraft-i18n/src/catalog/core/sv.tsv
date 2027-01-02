@@ -247,6 +247,7 @@ Bridge rectifier block	Bryggriktare (block)
 Bridge rectifier, form B	Bryggriktare, form B
 Bridge rectifier, form C	Bryggriktare, form C
 Bridge rectifier, form D	Bryggriktare, form D
+Brought forward	Transport från föregående sida
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Bygg bladens planritningar som en byggnad med våningar och rum i monteringsutrymmet, med deras dörrar och apparater; ett sådant blad blir installationsplansidan för sin våning
 Building (levels and rooms as locations)	Byggnad (våningar och rum som placeringar)
 Building 1	Byggnad 1
@@ -326,6 +327,7 @@ Capacitive sensor, 2-wire	Kapacitiv givare, 2-tråds
 Capacitive sensor, 3-wire	Kapacitiv givare, 3-tråds
 Capacitor	Kondensator
 Capacitor, polarized	Kondensator, polariserad
+Carried forward	Transport
 Category tree of the part browser	Kategoriträd för artikelbläddraren
 Ceiling	Tak
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celltemperaturer: {} °C (U max), {} °C (U medel), {} °C (U min)
@@ -2765,6 +2767,7 @@ Tool {} has no usable size	Verktyg {} har ingen användbar storlek
 Total length (m)	Total längd (m)
 Total length (mm)	Total längd (mm)
 Total price	Totalpris
+Total {}	Summa {}
 Touch sensor, 2-wire	Beröringsgivare, 2-tråds
 Touch sensor, 3-wire	Beröringsgivare, 3-tråds
 Trade	Fackområde
@@ -3254,6 +3257,7 @@ yellow	gul
 {} lx, at most {} : 1	{} lx, högst {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, jämnhet {}, UGR högst {}
 {} lx, uniformity {}, UGR {}	{} lx, jämnhet {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} blir ingen apparat: det är ett tillbehör, eller så säger dess produktgrupp inget om dess funktion
 {} min {} s	{} min {} s
 {} mm above the floor	{} mm över golvet
 {} mounting marks belong to items that no longer exist	{} monteringsmarkeringar hör till objekt som inte längre finns

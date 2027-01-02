@@ -81,7 +81,7 @@ fn symbol(prj: &Project, at: PinRef) -> &SymbolInst {
 
 /// The connection is a protective conductor: by its potential, a point named PE or the colour set on
 /// its wires. The colour it has from the core it is on says nothing: the core can be the wrong one.
-fn protective(prj: &Project, c: &Connection) -> bool {
+pub(crate) fn protective(prj: &Project, c: &Connection) -> bool {
     let named = |at: PinRef| symbol(prj, at).pins.get(at.pin).is_some_and(|l| l == "PE");
     let wire = |&(pi, id): &(usize, u64)| prj.pages.get(pi)?.wires.iter().find(|w| w.id == id);
     let colored = if c.cable.is_empty() { is_protective_core(&c.color) } else { c.wires.iter().filter_map(wire).any(|w| is_protective_core(&w.color)) };

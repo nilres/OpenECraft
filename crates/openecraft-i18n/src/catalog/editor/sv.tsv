@@ -39,6 +39,7 @@
 0: that of the use	0: den för användningen
 0: that of the use or of the room	0: den för användningen eller rummet
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: lamellerna ligger platt; 90: stängda, ytterkanten nedåt; under 0: ytterkanten uppåt
+0: the voltage of the part, unlimited without one	0: artikelns spänning, obegränsad utan en sådan
 1 cable duct	1 kabelkanal
 1 connection drawn automatically	1 förbindelse ritad automatiskt
 1 device	1 enhet
@@ -156,6 +157,7 @@ Across flats	Nyckelvidd
 Active: a filter that is not active stays in the form and keeps every row	Aktivt: ett filter som inte är aktivt finns kvar i formuläret och behåller alla rader
 Actuators on the door	Manöverdon i dörren
 Add I/O point texts	Lägg till texter för en I/O-punkt
+Add a cable part…	Lägg till en kabelartikel…
 Add a command	Lägg till ett kommando
 Add a fixing here	Lägg till ett fäste här
 Add a level	Lägg till nivå
@@ -170,6 +172,7 @@ Add filter	Lägg till filter
 Add folder…	Lägg till mapp…
 Add furniture	Lägg till möbel
 Add group	Lägg till grupp
+Add heading	Lägg till rubrik
 Add missing parts of the example catalog	Lägg till saknade artiklar från exempelkatalogen
 Add observer	Lägg till observatör
 Add pane	Lägg till panel
@@ -477,6 +480,7 @@ Cancel / select tool / clear selection	Avbryt / välj verktyg / rensa markering
 Cannot be recovered	Kan inte återställas
 Cards without station: {}	Kort utan station: {}
 Carries this function text over to all other functions of the device	För över denna funktionstext till alla andra funktioner i apparaten
+Carry the sums over to the next page	Överför summorna till nästa sida
 Cell temperatures of the strings	Celltemperaturer för strängarna
 Centre	Mitten
 Centre on horizontal axis	Centrera på den horisontella axeln
@@ -554,6 +558,7 @@ Choose file…	Välj fil…
 Choose image…	Välj bild…
 Choose pages	Välj sidor
 Choose the building.	Välj byggnaden.
+Choose the part by hand only	Välj artikeln endast för hand
 Choose the symbol to draw instead	Välj symbolen som ritas i stället
 Choose the symbol to replace	Välj symbolen som ska ersättas
 Chooses the pages whose structure starts with this	Väljer de sidor vars struktur börjar med det här
@@ -567,6 +572,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Rensa
 Clear the search	Rensa sökningen
 Clearance	Frigång
+Clearances of the part	Artikelns avstånd
 Click	Klick
 Click a text or a cross reference: follow its link	Klick på en text eller en korsreferens: följ dess länk
 Click an element in the drawing to edit it.	Klicka på ett element i ritningen för att redigera det.
@@ -764,6 +770,7 @@ Core designations separated by blanks	Ledarbeteckningar åtskilda med blanksteg
 Core labels placed by hand	Ledarbeteckningar placerade manuellt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledare 1, 2, 3 … för de korsade ledningarna, plus GNYE
 Cores against the part: not verified, the part is unknown or states none	Ledare mot artikeln: inte verifierat, artikeln är okänd eller anger inga
+Cores needed	Ledare som behövs
 Cores of the part the cable does not have: {}	Artikelns ledare som kabeln saknar: {}
 Corner {}	Hörn {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hörn: två ledare i rät vinkel; med automatisk anslutning på kopplas anslutningspunkter som är vända mot dess armar till det
@@ -835,6 +842,7 @@ Dark grid	Mörkt rutnät
 Dash-dot	Streckprickad
 Dashed	Streckad
 Data entered by hand was replaced in {} macro boxes	Data som angetts för hand ersattes i {} makrorutor
+Data of the cable, its potentials or the part is missing, so this was not compared	Uppgifter om kabeln, dess potentialer eller artikeln saknas, så detta har inte jämförts
 Data of the project: {}	Projektets data: {}
 Day	Dag
 Daylight	Dagsljus
@@ -937,6 +945,7 @@ Device selection	Apparatval
 Device tags ({} of {} change)	Apparatbeteckningar ({} av {} ändras)
 Device tags, separated by commas	Apparatbeteckningar, åtskilda med kommatecken
 Device {} exists: {} joins it with its functions, parts and places.	Apparaten {} finns: {} slås ihop med den med funktioner, artiklar och platser.
+Device {} with part {} placed in {}	Apparat {} med artikel {} placerad i {}
 Device, terminal, wire and cable markers for marking software	Apparat-, plint-, lednings- och kabelmärkningar för märkningsprogram
 Devices ({})	Apparater ({})
 Devices are not copied: a device is placed once.	Apparater kopieras inte: en apparat placeras en gång.
@@ -1087,12 +1096,14 @@ Drop between two buildings to move it there	Släpp mellan två byggnader för at
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Släpp mellan två rader för att flytta kapslingen dit; en sammanbyggd flyttas inom sin skåprad eller med den
 Drop between two rows to move the room there, onto a level to put it on that level	Släpp mellan två rader för att flytta rummet dit, på en våning för att placera det på den våningen
 Drop {} here	Släpp {} här
+Drop {} here as a new device	Släpp {} här som ny apparat
 Drop {} onto one of the highlighted places	Släpp {} på en av de markerade platserna
 Drop {} onto {} to add it to the device	Släpp {} på {} för att lägga till den i enheten
 Duct fill	Kanalfyllnad
 Duct fill limit	Gräns för kanalfyllnad
 Duplicate	Duplicera
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	T.ex. en för motorn och en för dess broms; annars en kabel per apparatpar
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Varje kabel får den första artikeln i listan med tillräckligt många ledare för sina förbindelser och reserver, aldrig en tunnare eller en för lägre spänning.
 Each click into the page places the next one; Esc ends it	Varje klick på sidan placerar nästa; Esc avslutar
 Each device tag of the column links to its device on a report page	Varje enhetsbeteckning i kolumnen länkar till sin enhet på en rapportsida
 Each example builds on the one before and shows more of the features.	Varje exempel bygger på det föregående och visar fler av funktionerna.
@@ -1170,6 +1181,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Varje hål och urtag görs som det är ritat.
 Every item of the scope that meets the conditions must meet the requirement.	Varje objekt i omfattningen som uppfyller villkoren måste uppfylla kravet.
 Every library item that can be judged is used.	Alla biblioteksobjekt som kan bedömas används.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Varje nytt värde i kolumnen står i en rubrik ovanför sina rader, första kolumnen ytterst; raderna sorteras efter dem
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Varje artikel i projektet med antal och apparater, efter tillverkare, produktgrupp eller struktur: ändra antal, byt artiklar
 Every project without a value of its own takes this one	Varje projekt utan eget värde tar detta
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Varje start börjar utan projekt: senaste projekt, demo- och exempelprojekten och självstudien
@@ -1315,6 +1327,7 @@ Frame of all pages that do not choose one	Ram för alla sidor som inte väljer n
 Free air	Fri förläggning
 Free air factor	Faktor för fri förläggning
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Fritt utrymme framför varje apparat på plåten fram till dörren; artiklar lägger till sitt eget (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Fritt utrymme runt objektet som kontrollerna och det som placeras bredvid håller: artikelns eller angivet för hand
 Freestanding	Markmonterat
 Freestanding PV array {}	Markmonterat solcellsfält {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Markmonterat solcellsfält {} placerat; klicka för nästa · Esc: avsluta
@@ -1419,7 +1432,7 @@ Half down	Halvt nere
 Hand off as a job	Lämna över som order
 Handed off as job {}	Överlämnat som order {}
 Handle	Greppunkt
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Greppunkt, förskjutning, centrering, upprepning och längd för det som placeras. Förhandsvisningen visar vad klicket gör.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Greppunkt, förskjutning, avstånd, centrering, upprepning och längd för det som placeras. Förhandsvisningen visar vad klicket gör.
 Handle: {} · {}: next handle	Greppunkt: {} · {}: nästa greppunkt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hårdvarukonfiguration och PLC-variabler för TIA Portal och andra PLC-verktyg
 Harness navigator	Kabelstamsnavigator
@@ -1428,6 +1441,7 @@ Harness {} has blanks around its tag: remove them	Kabelstammen {} har blanksteg 
 Head (CPU / coupler)	Huvudenhet (CPU / kopplare)
 Header	Rubrik
 Header row	Rubrikrad
+Headings	Rubriker
 Heat map	Värmekarta
 Heated to {} % of what trips it	Uppvärmd till {} % av utlösningsgränsen
 Heating elements, heating circuit manifolds and control boxes	Värmeelement, golvvärmefördelare och reglerboxar
@@ -2095,6 +2109,7 @@ No blinds	Inga solskydd
 No bus systems.	Inga bussystem.
 No busbar	Ingen skena
 No cable passage to {}: wires to it are not routed	Ingen kabelgenomföring till {}: ledningar dit dras inte
+No cable to choose a part for.	Ingen kabel att välja artikel för.
 No cables defined.	Inga kablar definierade.
 No cables yet. Draw a cable definition across wires or add a cable.	Inga kablar ännu. Rita en kabeldefinition tvärs över ledningar eller lägg till en kabel.
 No change requests yet.	Inga ändringsbegäranden ännu.
@@ -2133,6 +2148,7 @@ No other cabinet in the project	Inget annat skåp i projektet
 No other symbol fits these placements	Ingen annan symbol passar dessa placeringar
 No panel items: place the devices in the panel layout.	Inga layoutobjekt: placera apparaterna i skåplayouten.
 No part matches.	Ingen artikel matchar.
+No part of the list fits	Ingen artikel i listan passar
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Inga artiklar är märkta för golvmontage ännu. Märk en i artikelhanteringen: artikelredigeraren › Monteringsdata › Golvmontage.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Inga artiklar är märkta för väggmontage ännu. Märk en i artikelhanteringen: artikelredigeraren › Monteringsdata › Väggmontage.
 No parts of the product group Cables in the parts database.	Inga artiklar i produktgruppen Kablar i artikeldatabasen.
@@ -3127,6 +3143,9 @@ Select an item in the list or in the 3D view.	Välj ett objekt i listan eller i 
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Markera och dra element; greppen på det markerade ändrar dess storlek, det runda greppet vrider det; Del tar bort
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Markera och dra noder och konturer, hörnen på en markerad kontur och dess runda grepp; dra i bakgrunden för att panorera, rulla för att zooma
 Select assembly	Välj byggrupp
+Select cable parts	Välj kabelartiklar
+Select cable parts leaves this cable alone	Välj kabelartiklar rör inte den här kabeln
+Select cable parts…	Välj kabelartiklar…
 Select device	Välj apparat
 Select none	Markera ingen
 Select objects on the page first	Markera först objekt på sidan
@@ -3290,6 +3309,7 @@ Simulation: click a push button or a switch to operate it, with Shift a push but
 Single step	Enkelsteg
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Enlinjesymboler för de kraftapparater i kretsschemat som ännu saknar sådana, på en ny översiktssida
 Site plan, building {}	Situationsplan, byggnad {}
+Size of the part	Artikelns storlek
 Size {} × {} mm	Storlek {} × {} mm
 Sizes at the scale of the page, {}	Storlekar i sidans skala, {}
 Skip	Hoppa över
@@ -3326,6 +3346,7 @@ Source project	Källprojekt
 Space	Blanksteg
 Space behind the door that devices must keep free (door-mounted devices, handles)	Utrymme bakom dörren som apparater måste hålla fritt (dörrmonterade apparater, handtag)
 Space kept free of routes, or for one class only: click two corners	Utrymme som hålls fritt från dragningar, eller endast för en klass: klicka på två hörn
+Spare cores	Reservledare
 Spare terminal {} added to {}	Reservplint {} tillagd i {}
 Spare terminals	Reservplintar
 Special text	Specialtext
@@ -3400,6 +3421,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Delprojektet s
 Subproject {} inserted: {} pages replaced by {}	Delprojekt {} infogat: {} sidor ersatta av {}
 Subprojects	Delprojekt
 Subsystem {}	Delsystem {}
+Subtotals	Delsummor
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Till exempel =A1+CAB1 eller =A*, med nivåerna under. Artiklar, översättningar, egenskapsuppställningar och sidkoder har ingen plats i strukturen och blir då kvar.
 Suffix	Suffix
 Suggested texts	Föreslagna texter
@@ -3627,6 +3649,7 @@ The linked file is not found; the embedded copy is drawn	Den länkade filen hitt
 The list changed since it was shown	Listan har ändrats sedan den visades
 The list changed since it was shown. Try again.	Listan har ändrats sedan den visades. Försök igen.
 The list changed since it was shown; nothing was changed.	Listan har ändrats sedan den visades; ingenting ändrades.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	Listan är tom: alla kabelartiklar beaktas, närmaste tvärsnitt och sedan minst antal ledare först.
 The list is not complete.	Listan är inte fullständig.
 The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Listan över ledningarna som är valda på den visade sidan, exporterade eller inte; de registreras inte som exporterade
 The local recovery copy is of {}: your latest changes are not in it yet	Den lokala återställningskopian är från {}: dina senaste ändringar finns inte i den ännu
@@ -3803,6 +3826,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Apparaternas tillstånd och värdena vid mätpunkterna över simuleringens tid
 The status bar counts the coordinates in steps of the grid instead of mm	Statusfältet räknar koordinaterna i rutnätssteg i stället för mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Steget för piltangenterna som flyttar markeringen eller tangentbordsmarkören: rutnätets storlek eller ett eget steg
+The sums of the total row below the rows of every heading	Summaraden för raderna under varje rubrik
+The sums so far below the last row of a page that continues and above the first row of the next one	Summorna hittills under sista raden på en sida som fortsätter och ovanför första raden på nästa
 The sun does not rise or set on this day	Solen går varken upp eller ner den här dagen
 The sun is below the horizon	Solen står under horisonten
 The sun is seen from a seat	Solen syns från en sittplats
@@ -3841,6 +3866,8 @@ The {} marked terminals of {}	De {} markerade plintarna i {}
 Their places, sizes and busbars are set in the Buildings pane.	Deras platser, mått och skenor ställs in i fönstret Byggnader.
 Theme	Tema
 Then by…	Sedan efter…
+Then choose their parts from the preselection list	Välj sedan deras artiklar från förvalslistan
+Then number the generated cables	Numrera sedan de genererade kablarna
 There are several planned devices {} in the segment: change the tag of one of them	Det finns flera planerade apparater {} i segmentet: ändra beteckningen på en av dem
 There are several segments {}: rename one of them	Det finns flera segment {}: byt namn på ett av dem
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Dessa aspekter stannar på sidan och dess apparater ärver dem, men sidans fullständiga namn, korsreferenser och sidnummer utelämnar dem
@@ -4028,6 +4055,7 @@ Visible	Synligt
 Voltage (line to line)	Spänning (huvudspänning)
 Voltage at maximum power	Spänning vid maximal effekt
 Voltage drop: {} V ({} %)	Spänningsfall: {} V ({} %)
+Voltage up to	Spänning upp till
 Voltage: {} V AC	Spänning: {} V AC
 Voltage: {} V DC	Spänning: {} V DC
 WASM plugin (ZIP)	WASM-plugin (ZIP)
@@ -4100,6 +4128,7 @@ Width × depth	Bredd × djup
 Width × height	Bredd × höjd
 Width × height (mm)	Bredd × höjd (mm)
 Width × height × depth	Bredd × höjd × djup
+Width, height and depth of its part again	Artikelns bredd, höjd och djup igen
 Window {}	Fönster {}
 Windows	Fönster
 Windows of the room	Rummets fönster
@@ -4238,6 +4267,7 @@ empty	tom
 from the definition point on page {}	från definitionspunkten på sidan {}
 from the parts	från artiklarna
 from the wire	från ledningen
+from this many cores in use	från så här många använda ledare
 given	angiven
 horizontal	horisontell
 if	om
@@ -4329,6 +4359,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (under utveckling)
 {} (locked by {})	{} (låst av {})
 {} (missing)	{} (saknas)
+{} (new)	{} (ny)
 {} (no such device)	{} (ingen sådan apparat)
 {} (not defined)	{} (ej definierad)
 {} (not placed in the layout)	{} (inte placerad i layouten)

@@ -247,6 +247,7 @@ Bridge rectifier block	Raddrizzatore a ponte (blocco)
 Bridge rectifier, form B	Raddrizzatore a ponte, forma B
 Bridge rectifier, form C	Raddrizzatore a ponte, forma C
 Bridge rectifier, form D	Raddrizzatore a ponte, forma D
+Brought forward	Riporto
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Costruire le piante dei fogli come edificio con livelli e locali nello spazio di montaggio, con le loro porte e i loro apparecchi; un tale foglio diventa la pagina del piano di installazione del suo livello
 Building (levels and rooms as locations)	Edificio (piani e locali come luoghi)
 Building 1	Edificio 1
@@ -326,6 +327,7 @@ Capacitive sensor, 2-wire	Sensore capacitivo, 2 fili
 Capacitive sensor, 3-wire	Sensore capacitivo, 3 fili
 Capacitor	Condensatore
 Capacitor, polarized	Condensatore, polarizzato
+Carried forward	Da riportare
 Category tree of the part browser	Albero delle categorie del browser degli articoli
 Ceiling	Soffitto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperature di cella: {} °C (U max), {} °C (U media), {} °C (U min)
@@ -2769,6 +2771,7 @@ Tool {} has no usable size	L'utensile {} non ha una misura utilizzabile
 Total length (m)	Lunghezza totale (m)
 Total length (mm)	Lunghezza totale (mm)
 Total price	Prezzo totale
+Total {}	Totale {}
 Touch sensor, 2-wire	Sensore a sfioramento, 2 fili
 Touch sensor, 3-wire	Sensore a sfioramento, 3 fili
 Trade	Disciplina
@@ -3258,6 +3261,7 @@ yellow	giallo
 {} lx, at most {} : 1	{} lx, al massimo {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, uniformità {}, UGR al massimo {}
 {} lx, uniformity {}, UGR {}	{} lx, uniformità {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} non dà un dispositivo: è un accessorio, o il suo gruppo di prodotti non dice nulla sulla sua funzione
 {} min {} s	{} min {} s
 {} mm above the floor	{} mm dal pavimento
 {} mounting marks belong to items that no longer exist	{} contrassegni di montaggio appartengono a elementi che non esistono più

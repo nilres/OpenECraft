@@ -229,6 +229,7 @@ Bridge rectifier block	ブリッジ整流器 (ブロック)
 Bridge rectifier, form B	ブリッジ整流器 (形式 B)
 Bridge rectifier, form C	ブリッジ整流器 (形式 C)
 Bridge rectifier, form D	ブリッジ整流器 (形式 D)
+Brought forward	前ページより繰越
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	シートの平面図を、レイアウト空間にレベルと部屋を持つ建物として、ドアと機器とともに作成します。そのシートはそのレベルの設置図ページになります
 Building (levels and rooms as locations)	建物 (階と部屋を取付場所として)
 Building 1	建物 1
@@ -303,6 +304,7 @@ Capacitive sensor, 2-wire	静電容量形センサー (2 線式)
 Capacitive sensor, 3-wire	静電容量形センサー (3 線式)
 Capacitor	コンデンサー
 Capacitor, polarized	有極性コンデンサー
+Carried forward	次ページへ繰越
 Ceiling	天井
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	セル温度：{} °C（U 最大）、{} °C（U 平均）、{} °C（U 最小）
 Centre horizontally	左右中央揃え
@@ -2647,6 +2649,7 @@ Tool {} has no usable size	工具 {} に使用できる寸法がありません
 Total length (m)	全長 (m)
 Total length (mm)	全長 (mm)
 Total price	合計価格
+Total {}	合計 {}
 Touch sensor, 2-wire	タッチセンサー (2 線式)
 Touch sensor, 3-wire	タッチセンサー (3 線式)
 Trade	分野
@@ -3121,6 +3124,7 @@ yellow	黄
 {} lx, at most {} : 1	{} lx、最大 {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx、均斉度 {}、UGR 最大 {}
 {} lx, uniformity {}, UGR {}	{} lx、均斉度 {}、UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} からデバイスは作成できません。付属品であるか、製品グループから機能がわかりません
 {} min {} s	{} 分 {} 秒
 {} mm above the floor	床から {} mm
 {} mounting marks belong to items that no longer exist	取付マーク {} 件は存在しなくなったアイテムのものです
