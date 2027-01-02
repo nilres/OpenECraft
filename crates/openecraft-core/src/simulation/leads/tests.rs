@@ -115,3 +115,34 @@ fn a_relay_behind_too_long_a_cable_does_not_pick_up() {
     run.advance(1.0);
     assert!(run.is_on(coil));
 }
+
+/// The lamp hangs at another point of the busbar than its supply: the cables lose what they lose without the bar.
+#[test]
+fn a_busbar_passes_the_potential_to_its_other_points() {
+    let mut k = Kit::new();
+    let (plus, minus) = (k.sym("pot_24", 20.0, 20.0, "", ""), k.sym("pot_0v", 20.0, 160.0, "", ""));
+    let s1 = k.sym("sel", 60.0, 40.0, "-S1", "");
+    let (fed, off) = (k.sym("busbar_point_2", 60.0, 70.0, "-W9", ""), k.sym("busbar_point", 100.0, 70.0, "-W9", ""));
+    let (p1, f1) = (k.sym("lamp", 100.0, 100.0, "-P1", ""), k.sym("cb1", 60.0, 130.0, "-F1", ""));
+    k.wire((plus, ""), (s1, "13"));
+    k.wire_at((s1, 1), (fed, 0));
+    k.wire_at((off, 0), (p1, 0));
+    let (out, back) = (k.prj.pages[0].wires.last().unwrap().id, k.core((p1, "X2"), (f1, "1"), "-W1", "2"));
+    let core = k.prj.pages[0].wires.iter_mut().find(|w| w.id == out).unwrap();
+    core.set_cable("-W1");
+    core.core = "1".into();
+    k.wire((f1, "2"), (minus, ""));
+    k.cable("-W1", "1 2", "0.5 mm²", 50.0);
+    k.part("-P1", FnKind::Signal, "X1 X2", |p| {
+        p.voltage = "24 V DC".into();
+        p.power = "24 W".into();
+    });
+    assert_ne!(out, back);
+    let (_, run) = started(&k);
+    let c = run.circuit();
+    assert_eq!(c.leads.len(), 2, "{:?}", c.leads);
+    let lamp = c.element(p1).unwrap();
+    let amps = 24.0 / (24.0 + 2.0 * 2.25 + 0.05 + 0.002);
+    assert!(near(run.element_current(lamp), amps), "{}", run.element_current(lamp));
+    assert!((0..2).all(|lead| near(run.lead_drop(lead).0, 2.25 * amps)));
+}

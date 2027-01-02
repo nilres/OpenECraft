@@ -2914,7 +2914,7 @@ pub fn device_role(scope: DeviceScope, def: &SymbolDef, s: &SymbolInst) -> Optio
         Func::Main { .. } => DeviceRole::Main,
         Func::Aux(_) | Func::Auxiliary => DeviceRole::Aux,
         Func::Plc => DeviceRole::Plc,
-        Func::Terminal | Func::Plug(_) | Func::Connection | Func::Splice => DeviceRole::Other,
+        Func::Terminal | Func::Plug(_) | Func::Connection | Func::Splice | Func::Busbar => DeviceRole::Other,
         Func::Overview => DeviceRole::Overview,
         Func::Interruption | Func::Potential | Func::Junction | Func::Graphic => return None,
     })

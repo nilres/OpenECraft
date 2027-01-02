@@ -1,0 +1,1 @@
+- **Cross references of busbars:** the first connection point of a busbar in the schematic refers to the other pages the bar is on, and the points there refer to the first.

@@ -138,6 +138,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 - Whether a conductor runs through a current transformer in one piece (built-in property 569, `function.conductor_passes`, F06.10); 0.1.8 draws two connections.
 - Splices and line connectors, a function of a symbol of their own (`Func::Splice`, F06.10), which 0.1.8 cannot read, and the pairs of their connection points a conductor runs through uncut (built-in property 574, `function.continuous_points`).
+- Connection points of a busbar, a function of a symbol of their own (`Func::Busbar`, F06.10), which 0.1.8 cannot read.
 
 **Parts**
 

@@ -1,0 +1,74 @@
+{
+  "id": "045f43820175f8a0a8ebb5afb455bdcb",
+  "name": "Busbar connection point",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "busbar_point",
+  "item": {
+    "name": "Busbar connection point",
+    "key": "busbar_point",
+    "library": "",
+    "letter": "W",
+    "func": "Busbar",
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": -4, "y": -0.6},
+          "b": {"x": 4, "y": -0.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4, "y": 0.6},
+          "b": {"x": 4, "y": 0.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4, "y": -0.6},
+          "b": {"x": -4, "y": 0.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -0.6},
+          "b": {"x": 4, "y": 0.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 0.6},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Field": {
+          "kind": "Tag",
+          "pos": {"x": -5, "y": 0.8},
+          "size": 2,
+          "anchor": "Right"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": ""
+      }
+    ],
+    "bridges": [],
+    "category": "terminals",
+    "function_kind": "Generic"
+  }
+}

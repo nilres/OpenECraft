@@ -121,6 +121,9 @@ pub enum Func {
     /// potential passes through, but for those a conductor runs through uncut
     /// ([`crate::model::SymbolInst::passages`], roadmap F06.10).
     Splice,
+    /// Connection point of a busbar: every point with the tag of the bar, on any page, is joined with the others; each is a
+    /// connection of its own that the potential passes through (roadmap F06.10).
+    Busbar,
 }
 
 impl Func {
@@ -133,14 +136,14 @@ impl Func {
         matches!(self, Func::Interruption)
     }
 
-    /// Terminals, plug pins and splices: their sides are separate connections that the
+    /// Terminals, plug pins, splices and busbar points: their sides are separate connections that the
     /// potential passes through.
     pub fn is_feedthrough(self) -> bool {
-        matches!(self, Func::Terminal | Func::Plug(_) | Func::Splice)
+        matches!(self, Func::Terminal | Func::Plug(_) | Func::Splice | Func::Busbar)
     }
 
     /// All functions a symbol can have (symbol editor).
-    pub const ALL: [Func; 23] = [
+    pub const ALL: [Func; 24] = [
         Func::Main { mirror: false },
         Func::Main { mirror: true },
         Func::Aux(ContactKind::No),
@@ -164,6 +167,7 @@ impl Func {
         Func::Graphic,
         Func::Connection,
         Func::Splice,
+        Func::Busbar,
     ];
 
     pub fn title(self) -> &'static str {
@@ -191,6 +195,7 @@ impl Func {
             Func::Graphic => tr("Graphic (no electrical function)"),
             Func::Connection => tr("Device connection point"),
             Func::Splice => tr("Splice or line connector"),
+            Func::Busbar => tr("Busbar connection point"),
         }
     }
 }

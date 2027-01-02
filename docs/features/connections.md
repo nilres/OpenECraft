@@ -232,6 +232,13 @@ splice as one it runs through (`feedthroughs`), and the branch still ends at the
 The check *Continuous connections of splices* (`continuous_connections`) reports a pair that lets no conductor through, such as one with a connection point
 the splice lacks.
 
+**Busbars in the schematic** (symbols *Busbar connection point*, with one or two connections) are drawn as single connection points wherever a wire meets the
+bar, on any page. All points with the tag of the bar are one conductor: the potential and the signal at one of them are at the others too, while every wire at
+the bar is a connection of its own with its number and length. The points need no designations; a point placed after another takes the tag of the bar.
+A copy of some points of a bar stays on it. A copy of the whole bar, and a bar from a macro or another project, is a bar of its own with the next free tag
+where its tag is taken, so that it never joins the other one unasked.
+The first point of a bar shows cross references to the other pages the bar is on, and the points there refer to the first.
+
 A line drawn by hand without a part numbers the cores of its new cable. With a *Standard cable* in *Connections ›
 Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it crosses get those cores of that cable that
 fit them, with its cross-section and the twisted pairs; the new cable has only these cores and takes neither the part nor its type. A

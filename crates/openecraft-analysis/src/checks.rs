@@ -793,10 +793,17 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
                         }
                         continue;
                     }
-                    let c = seen.entry(designation.clone()).or_default();
-                    *c += 1 + usize::from(*c == 0 && func == Some(Func::Connection) && function_pins.contains(&&designation));
-                    if *c == 2 {
-                        v.push(openecraft_core::issue!(Severity::Warning, t(l), "{}: designation '{}' used more than once", tag, designation).discriminated(designation.clone()));
+                    // Splices and busbars name their connection points, if at all.
+                    let named = match func {
+                        Some(Func::Splice | Func::Busbar) => s.pins.iter().filter(|p| !p.is_empty()).cloned().collect(),
+                        _ => vec![designation],
+                    };
+                    for designation in named {
+                        let c = seen.entry(designation.clone()).or_default();
+                        *c += 1 + usize::from(*c == 0 && func == Some(Func::Connection) && function_pins.contains(&&designation));
+                        if *c == 2 {
+                            v.push(openecraft_core::issue!(Severity::Warning, t(l), "{}: designation '{}' used more than once", tag, designation).discriminated(designation.clone()));
+                        }
                     }
                 }
             }

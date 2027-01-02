@@ -60,6 +60,7 @@ pub(super) fn scan(prj:&Project,page:&Page,sides:Sides,bases:&BlockBases)->PageS
                 scan.terminals.push(((s.tag.clone(),crate::model::terminal_blocks::key(s,base)),n));
             }
             if matches!(def.func,Func::Plug(_)) && !s.tag.is_empty() {scan.plug_pins.push(((s.tag.clone(),s.label.clone()),n));}
+            if def.func==Func::Busbar && !s.tag.is_empty() {scan.plug_pins.push(((s.tag.clone(),super::BAR.into()),n));}
             match def.func {
                 Func::Potential if !s.label.is_empty()=>scan.named.push((format!("pot:{}",s.label),n)),
                 Func::Interruption if !s.label.is_empty()=>scan.named.push((format!("int:{}",s.interruption_key()),n)),

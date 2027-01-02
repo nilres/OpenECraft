@@ -514,6 +514,7 @@ impl MacroExt for Macro {
 
     fn resolve(&self, values: &BTreeMap<String, String>) -> Clip {
         let mut clip = self.clip.clone();
+        clip.left_bar_points.clear();
         for t in texts_mut(&mut clip) {
             *t = fill(t, values);
         }

@@ -293,7 +293,7 @@ struct PageScan {
     terminals: Vec<((String, String), usize)>,
     /// The connection points of the pieces of distributed terminals: (terminal, pin) -> node
     pieces: Vec<((u64, usize), usize)>,
-    /// (plug, pin designation) -> node
+    /// (plug, pin designation) -> node; the points of a busbar under its tag and [`BAR`]
     plug_pins: Vec<((String, String), usize)>,
     /// `pot:` / `int:` names -> node
     named: Vec<(String, usize)>,
@@ -305,6 +305,9 @@ struct PageScan {
     /// spare traveller of a two-way switch): they are not open.
     unused: Vec<(usize, usize)>,
 }
+
+/// In place of a pin designation: the points of a busbar, which are one conductor.
+const BAR: &str = "\0bar";
 
 /// The connection points a symbol joins inside: the bridges of its definition, those of a terminal or plug pin only where
 /// `sides_join`, and the pairs a conductor runs through ([`crate::model::SymbolInst::passages`]).
@@ -429,6 +432,9 @@ impl PageScan {
             }
             if matches!(def.func, Func::Plug(_)) && !nodes.is_empty() && !s.tag.is_empty() {
                 scan.plug_pins.push(((s.tag.clone(), s.label.clone()), nodes[0]));
+            }
+            if def.func == Func::Busbar && !nodes.is_empty() && !s.tag.is_empty() {
+                scan.plug_pins.push(((s.tag.clone(), BAR.into()), nodes[0]));
             }
             // A user symbol may have no pin at all.
             match (def.func, nodes.first()) {
@@ -744,7 +750,7 @@ impl Netlist {
         let mut offsets = Vec::with_capacity(pages.len());
         // (strip, terminal designation) -> node, for jumpers
         let mut terminals: HashMap<(String, String), usize> = HashMap::new();
-        // (plug, pin designation) -> nodes of its pins (male and female are mated)
+        // (plug, pin designation) -> nodes of its pins (male and female are mated), and those of a busbar
         let mut plug_pins: HashMap<(String, String), Vec<usize>> = HashMap::new();
         for (pi, scan) in pages {
             let first = uf.parent.len();
