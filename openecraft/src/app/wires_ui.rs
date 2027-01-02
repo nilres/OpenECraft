@@ -40,6 +40,10 @@ impl App {
             ui.weak(tr("A connection point set as source or target wins; Exchange source and target on a wire turns one connection round."));
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Wiring order of nets"));
+            wiring_rules(ui, &mut s.wiring_rules);
+        });
+        openecraft_ui::ui_kit::card(ui, |ui| {
             openecraft_ui::ui_kit::card_header(ui, tr("Moving"));
             ui.checkbox(&mut s.reroute, tr("Route the connections of moved items anew"));
             ui.weak(tr("Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners."));
