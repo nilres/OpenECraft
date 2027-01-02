@@ -84,6 +84,7 @@ Cable tag	Позначення кабелю
 Cable tag, e.g. -W20	Позначення кабелю, напр. -W20
 Cable {} has no free core	Кабель {} не має вільної жили
 Cables	Кабелі
+Cables made by hand too	Також кабелі, створені вручну
 Calculate	Обчислити
 Calculating …	Розраховується …
 Cancel	Скасувати
@@ -168,6 +169,7 @@ Controller	Контролер
 Cooling	Охолодження
 Copper	Мідь
 Copper bars	Мідні шини
+Copy	Копіювати
 Core	Жила
 Cores	Жили
 Corner	Кут
@@ -237,6 +239,7 @@ Documentation	Документація
 Documents	Документи
 Done	Виконано
 Door	Двері
+Door (inside)	Двері (зсередини)
 Door cutout	Виріз у дверцятах
 Download	Завантажити
 Download the report as an Excel workbook	Завантажити протокол як книгу Excel
@@ -319,6 +322,7 @@ Function definitions	Визначення функцій
 Function template	Шаблон функцій
 Function test	Перевірка функціонування
 Function text	Текст функції
+Function texts	Тексти функцій
 Functional safety	Функціональна безпека
 Functions	Функції
 Fuse	Запобіжник
@@ -698,11 +702,13 @@ Part numbers	Номери виробів
 Part numbers that differ only in case	Номери виробів, що відрізняються лише регістром
 Part picture	Зображення виробу
 Part {}	Виріб {}
+Part {} exists already	Виріб {} вже існує
 Partition	Розділювальна пластина
 Parts	Вироби
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Вироби (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Пройдено
 Password	Пароль
+Paste	Вставити з буфера
 Phase sequence	Чергування фаз
 Phases	Фази
 Phone	Телефон

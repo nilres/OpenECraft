@@ -36,7 +36,7 @@ A column of a view has only a header, a format and a width	Стовпець по
 A corner of the region is no finite number	Кут області не є скінченним числом
 A corner of the region lies more than {} mm from the origin	Кут області лежить далі ніж {} мм від початку координат
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коефіцієнт денного світла лежить між 0 і 100 %; 0 бере значення призначення
-A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Пристрій або кабель має позначення зі знаком питання: його вставлено для пізнішої нумерації. Рішення: виконайте нумерацію пристроїв або нумерацію кабелів для позначень зі знаком питання чи задайте позначення вручну.
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Пристрій або кабель має позначення зі знаком питання, або пристрій не має позначення: його розміщено або вставлено для пізнішої нумерації, і жоден звіт не містить пристроїв без позначення. Рішення: виконайте для них нумерацію пристроїв або нумерацію кабелів чи задайте позначення вручну.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Пристрій або приладдя прикручено до листа, але у виробі не вказано кріпильні отвори, або пристрій стоїть у дверях, а у виробі не вказано виріз. Тоді схема свердління та програми верстатів припускають два отвори в протилежних кутах або виріз за контуром (Ø 22.5 мм для пристроїв керування та сигналізації), що може не підійти. Виправлення: введіть кріпильні отвори або виріз виробу за кресленням виробника або вимкніть для елемента параметр Обробка і зробіть їх вручну.
 A device tag must not be empty	Позначення пристрою не може бути порожнім
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Тканина пропускає від 0 до 1 світла, а її отвори становлять не більше цього
@@ -53,6 +53,7 @@ A luminaire turns in steps of 90°	Світильник повертається
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Триває злиття, rebase або cherry-pick: спершу перервіть його (git merge --abort, git rebase --abort або git cherry-pick --abort), потім виконайте resolve_client_clash
 A name expected at the end of the program	У кінці програми очікується ім’я
 A name expected instead of {}	Замість {} очікується ім’я
+A new row needs a value in the column {}	Новому рядку потрібне значення у стовпці {}
 A number for every level	Номер для кожного ярусу
 A page named {} already exists	Сторінка з назвою {} вже існує
 A page needs a name	Сторінці потрібна назва
@@ -154,6 +155,7 @@ An option cannot hide all pages	Опція не може приховати вс
 An outline has 3 to {} corners, not {}	Контур має від 3 до {} кутів, а не {}
 Analog input module	Модуль аналогових входів
 Analog output module	Модуль аналогових виходів
+Analysed: its symbols and wires give devices, connections and reports	Аналізується: символи та проводи сторінки дають пристрої, з’єднання та звіти
 Analysis	Аналіз
 Another program changed library items of the master library during the send: the contents before that are in {}	Інша програма змінила елементи головної бібліотеки під час надсилання: попередній вміст міститься в {}
 Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Інша програма, у якій відкрито проєкт, має в журналі операцій зміни, яких ще немає у файлах: їх залишено їй
@@ -242,6 +244,7 @@ Bridge rectifier block	Мостовий випрямляч (блок)
 Bridge rectifier, form B	Мостовий випрямляч, форма B
 Bridge rectifier, form C	Мостовий випрямляч, форма C
 Bridge rectifier, form D	Мостовий випрямляч, форма D
+Brought forward	Перенесено
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Побудувати плани приміщень з аркушів як будівлю з рівнями та приміщеннями в монтажному просторі, з їхніми дверима та пристроями; такий аркуш стає сторінкою плану інсталяції свого рівня
 Building (levels and rooms as locations)	Будівля (поверхи та приміщення як розташування)
 Building 1	Будівля 1
@@ -321,6 +324,7 @@ Capacitive sensor, 2-wire	Ємнісний датчик, 2-провідний
 Capacitive sensor, 3-wire	Ємнісний датчик, 3-провідний
 Capacitor	Конденсатор
 Capacitor, polarized	Конденсатор, полярний
+Carried forward	До перенесення
 Category tree of the part browser	Дерево категорій оглядача виробів
 Ceiling	Стеля
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температури елементів: {} °C (U макс.), {} °C (U середн.), {} °C (U мін.)
@@ -426,6 +430,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	З�
 Connections of the conductors	З'єднання провідників
 Connector pin-outs and flat cables	Розпіновки роз'ємів і плоскі кабелі
 Connector pin-outs: mating faces and pin tables (SVG)	Розпіновки роз'ємів: боки з'єднання і таблиці контактів (SVG)
+Connects automatically: the connections are made from the drawing	З’єднує автоматично: з’єднання беруться з креслення
 Contact material	Матеріал контактів
 Contactor (single-line)	Контактор (однолінійне зображення)
 Contactor at least (AC-3)	Контактор щонайменше (AC-3)
@@ -645,6 +650,7 @@ Downward shift of the connection point designations	Зсув позначень 
 Downwards	Вниз
 Drag chain	Кабельний ланцюг
 Drawing number	Номер креслення
+Drawing only: takes no functions	Лише креслення: не приймає функцій
 Drawn	Креслення
 Drill	Свердло
 Drilling	Свердління
@@ -1235,6 +1241,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Оновлення рамки накреслить замість нього макрос стандарту {}
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Макрос {}: схема оновлення бере лише деякі його рамки, а проєкт зберігає один макрос із кожною назвою. Оновіть усі його рамки
 Macros {} and {} have the same item number {}	Макроси {} і {} мають однаковий номер елемента {}
+Made from a report	Створено зі звіту
 Magnetic sensor	Магнітний датчик
 Magnetic trip current	Струм електромагнітного розчеплення
 Main bonding	Основне вирівнювання потенціалів
@@ -1497,6 +1504,7 @@ Not a valid property library: {}	Недійсна бібліотека влас�
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Не код кольору проводу: {} (від однієї до шести літер, напр. LBU)
 Not actuated	Не задіяно
 Not an Excel workbook (.xlsx)	Не є книгою Excel (.xlsx)
+Not analysed: its symbols and wires give no connections	Не аналізується: символи та проводи сторінки не дають з’єднань
 Not connected	Не підключено
 Not found	Не знайдено
 Not grouped	Без групування
@@ -1684,7 +1692,10 @@ Page order	Порядок сторінок
 Page property of the property database (by key)	Властивість сторінки з бази даних властивостей (за ключем)
 Page structure (=A1+CAB1)	Структура сторінки (=A1+CAB1)
 Page types	Типи сторінок
+Page {} already exists	Сторінка {} вже існує
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Сторінка {} не може прийняти тип сторінки {}: він не ґрунтується на типі її виду ({})
 Page {} has no single-line symbols	Сторінка {} не має однолінійних символів
+Page {} holds functions, which a graphic page type does not take: {}	Сторінка {} містить функції, яких графічний тип сторінки не приймає: {}
 Page {} is locked	Сторінку {} заблоковано
 Page {} is no schematic, overview or graphics page: it takes no objects	Сторінка {} не є сторінкою схеми, огляду чи графіки: на ній не можна розміщувати об'єкти
 Page {} is out in subproject {}: insert or discard the subproject first	Сторінку {} винесено в підпроєкт {}: спочатку вставте підпроєкт назад або відкиньте його
@@ -2761,6 +2772,7 @@ Tool {} has no usable size	Інструмент {} не має придатно�
 Total length (m)	Загальна довжина (м)
 Total length (mm)	Загальна довжина (мм)
 Total price	Загальна ціна
+Total {}	Разом {}
 Touch sensor, 2-wire	Сенсорний датчик, 2-провідний
 Touch sensor, 3-wire	Сенсорний датчик, 3-провідний
 Trade	Розділ
@@ -2992,6 +3004,7 @@ auto: {} (cable {})	авто: {} (кабель {})
 auto: {} (connection class {})	авто: {} (клас з’єднання {})
 auto: {} (potential {})	авто: {} (потенціал {})
 auto: {} (project default)	авто: {} (стандарт проєкту)
+automatic	автоматичний
 back-up {}	резервний захист {}
 bayed (open)	приєднано в ряд (відкрито)
 below	знизу
@@ -3035,6 +3048,7 @@ in {}	у {}
 in-line	прохідний
 incl.	вкл.
 instead of {}	замість {}
+interactive	інтерактивний
 intolerable	нестерпне
 ip (kA)	ip (kA)
 is	дорівнює
@@ -3128,6 +3142,7 @@ yellow	жовтий
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} і {} — клемники, роз'єми або карти ПЛК, їх не можна об'єднати
 {} and {} are not selective	{} і {} не селективні
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} і {} мають результати в протоколі огляду та випробувань; спочатку видаліть результати одного з них
+{} and {} have no different values of {}	{} і {} не мають різних значень: {}
 {} and {} join more than one connection	{} і {} з'єднують більше ніж одне з'єднання
 {} cannot be changed	{} не можна змінити
 {} cannot be removed	{} не можна вилучити
@@ -3163,11 +3178,13 @@ yellow	жовтий
 {} has neither a light distribution nor a luminous flux	{} не має ні світлорозподілу, ні світлового потоку
 {} has no MTTFd, B10d, PL or PFHd	{} не має MTTFd, B10d, PL або PFHd
 {} has no copper bars	{} не має мідних шин
+{} has no device tag	{} не має позначення пристрою
 {} has no door or window {}	{} не має дверей чи вікна {}
 {} has no input or output {}	{} не має входу або виходу {}
 {} has no input {}	{} не має входу {}
 {} has no number at its end to count on	{} не має в кінці номера для продовження лічби
 {} has no part {}	У {} немає виробу {}
+{} has no symbol for a function text	{} не має символу для тексту функції
 {} has nothing to manufacture	{} не має що виготовляти
 {} has three phases: it needs a three-phase protective device	{} має три фази: йому потрібен трифазний захисний пристрій
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} містить конфлікт злиття git: дві робочі копії взяли той самий номер клієнта. Перервіть злиття (git merge --abort), виконайте resolve_client_clash у копії однієї з двох гілок, зробіть коміт і виконайте злиття знову (злиття, а не rebase: git pull --no-rebase); налаштуйте драйвер злиття; вибір однієї версії залишить двічі використані ID
@@ -3241,6 +3258,7 @@ yellow	жовтий
 {} lx, at most {} : 1	{} lx, не більше {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, рівномірність {}, UGR не більше {}
 {} lx, uniformity {}, UGR {}	{} lx, рівномірність {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} не утворює пристрій: це приладдя, або група виробів нічого не каже про його функцію
 {} min {} s	{} хв {} с
 {} mm above the floor	{} mm над підлогою
 {} mounting marks belong to items that no longer exist	Позначок встановлення, що належать елементам, яких більше не існує: {}
@@ -3312,6 +3330,7 @@ yellow	жовтий
 {}: a cable has 1 to {} cores	{}: у кабелі від 1 до {} жил
 {}: a layer name has at most {} characters	{}: назва шару містить не більше {} знаків
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: назва шару містить лише літери від A до Z, цифри та знаки _ - $ .
+{}: a new row cannot make a page of the type {}	{}: новий рядок не може створити сторінку типу {}
 {}: a shield is drawn, but the cable is set to have none	{}: екран намальовано, але для кабелю задано відсутність екрана
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: номер клеми з ярусом задається через set_terminal, таблицю клем або властивості редактора
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: провід {} мм² товщий, ніж приймає точка підключення (не більше {} мм²)

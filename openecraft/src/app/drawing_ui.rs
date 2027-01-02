@@ -365,6 +365,7 @@ impl App {
             if merge && problem.is_none() {
                 ui.colored_label(crate::style::warning(), tr_fmt!("Device {} exists: {} joins it with its functions, parts and places.", new.trim(), old));
                 ui.weak(tr("The description and the values of the existing device stay; only missing ones are filled in."));
+                self.device_merge.show(ui, &self.session.prj, &old, new.trim());
             }
             let enter = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
             let ok = problem.is_none() && can_rename;
@@ -392,15 +393,16 @@ impl App {
             done = self.exchange_device_tags(ctx, &old, new.trim());
         }
         // A rename that fails leaves the dialog open with what was typed.
+        let take = if merge { self.device_merge.taken(&old, new.trim()) } else { Vec::new() };
         if let Some(text) = renamed {
-            if !self.drawing_steps(ctx, vec![if merge { Step::MergeDevice(old.clone(), text) } else { Step::RenameDevice(old.clone(), text) }]).is_empty() {
+            if !self.drawing_steps(ctx, vec![if merge { Step::MergeDevice(old.clone(), text, take.clone()) } else { Step::RenameDevice(old.clone(), text) }]).is_empty() {
                 done = true;
             }
         }
         if let Some((old, new, released)) = asked {
             self.ask_next_revision("rename_device", released, move |prj| {
                 if merge {
-                    placement_ops::merge_device(prj, &old, &new);
+                    openecraft_core::device_merge::merge(prj, &old, &new, &take)?;
                 } else {
                     ops::rename_device(prj, &old, &new);
                 }
