@@ -268,12 +268,12 @@ fn a_scheme_of_its_own_starts_new_pages_where_its_column_changes() {
         kind: ReportKind::CableConnections.into(),
         form: ReportForm { rows: 3, new_page: new_page.iter().map(|c| c.to_string()).collect(), ..Default::default() },
     };
-    prj.forms.schemes = vec![scheme("Short", &[]), scheme("Cores", &["Colour"])];
+    prj.forms.schemes = vec![scheme("Short", &[]), scheme("Cores", &["Core"])];
     prj.report_blocks.push(ReportBlock { scheme: "Short".into(), ..block("Cables", ReportKind::CableConnections) });
     openecraft_core::properties::set(&mut prj, &openecraft_core::properties::Object::Cable("-W1".into()), "cable.report_scheme", "Cores").unwrap();
     let an = openecraft_analysis::checked_analysis(&prj);
     generate(&mut prj, &an, 0).unwrap();
-    // The four cores have a colour each; the scheme of the block would give three rows and one.
+    // Each of the four cores starts a page; the scheme of the block would give three rows and one.
     assert_eq!(schemes_of(&prj, "Cables"), vec![("Cores".to_string(), 1); 4]);
     assert!(!outdated(&prj, &openecraft_analysis::checked_analysis(&prj)));
 }
