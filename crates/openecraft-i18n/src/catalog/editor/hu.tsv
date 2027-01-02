@@ -544,6 +544,7 @@ Choose a part…	Alkatrész választása…
 Choose a revision, a checkpoint or a project file to compare the project with.	Válasszon egy revíziót, ellenőrzőpontot vagy projektfájlt, amellyel a projektet össze kívánja hasonlítani.
 Choose a room first: floor-standing parts go on its floor.	Először válasszon helyiséget: a padlón álló alkatrészek a padlójára kerülnek.
 Choose a symbol in the Insert center: it gets the tag {}	Válasszon szimbólumot a Beszúrási központban: ezt az azonosítót kapja: {}
+Choose an open project or a project file to copy pages from.	Válasszon egy megnyitott projektet vagy projektfájlt, amelyből oldalakat másol.
 Choose another project	Másik projekt választása
 Choose file…	Fájl kiválasztása…
 Choose image…	Kép kiválasztása…
@@ -744,6 +745,8 @@ Copy as a new machine	Másolás új gépként
 Copy as new	Másolás újként
 Copy built-in…	Beépített másolása…
 Copy of	Ennek másolata
+Copy pages between projects	Oldalak másolása projektek között
+Copy pages between projects…	Oldalak másolása projektek között…
 Copy project	Projekt másolása
 Copy project…	Projekt másolása…
 Copy selected…	Kijelöltek másolása…
@@ -1713,6 +1716,7 @@ Left out when it is empty in every row	Kimarad, ha minden sorban üres
 Legend plates (door devices)	Feliratos táblák (ajtókészülékek)
 Length from the node to the device	Hossz a csomóponttól a készülékig
 Length inside an enclosure	Hossz a szekrényen belül
+Length known	Hossz ismert
 Length of a shield pigtail where there is no shield clamp	Az árnyékolás-pigtail hossza ott, ahol nincs árnyékolásbilincs
 Length of the rod	A rúdföldelő hossza
 Length of wires that are not routed in the panel layout	A szekrényelrendezésben nem vezetett vezetékek hossza
@@ -1759,6 +1763,7 @@ List only these pages	Csak ezek az oldalak a listában
 List projects	Projektek listázása
 Listening on {}	Figyel: {}
 Lists and turns only the pages of a working section; the page open is always listed	Csak egy munkaszakasz oldalait listázza és lapozza; a megnyitott oldal mindig szerepel a listában
+Lists only the pages of a working section	Csak egy munkaszakasz oldalait listázza
 Live	Feszültség alatt
 Load WASM plugin…	WASM-bővítmény betöltése…
 Load losses	Rövidzárási veszteségek
@@ -2478,6 +2483,7 @@ Paste and keep tags	Beillesztés az azonosítók megtartásával
 Paste pages adapted	Oldalak beillesztése módosítva
 Paste pages adapted…	Oldalak beillesztése módosítva…
 Paste rows	Sorok beillesztése
+Paste to number later	Beillesztés későbbi számozásra
 Patches of sunlight	Napfoltok
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Út kábelek, csövek vagy vezetékek számára a lap fölött: kattintson a sarokpontokra, a befejezéshez kattintson duplán, vagy nyomja meg az Enter billentyűt
 Path function text	Áramút-funkciószöveg
@@ -3137,6 +3143,7 @@ Settings scheme (JSON)	Beállításséma (JSON)
 Settings taken over: {}	Beállítások átvéve: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Beállítások, majd a program minden lépéséhez egy sorokból álló szakasz. A kapcsos zárójelben lévő neveket a program helyettesíti; nagybetűvel írva a szöveg is nagybetűs lesz.
 Settings…	Beállítások…
+Several are called {}: give each a name of its own first	Többnek is {} a neve: előbb adjon mindegyiknek saját nevet
 Several pages marked in the page list become one macro	Az oldallistában megjelölt több oldalból egy makró lesz
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Több ablak is van a mutató alatt: kattintson arra, amelybe az objektumokat el szeretné helyezni, és húzza át őket újra.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Több ablak is van a mutató alatt: kattintson arra, amelybe az oldalt el szeretné helyezni, és húzza át újra az oldalt.
@@ -3217,6 +3224,7 @@ Shows the observer in the lighting view	Megjeleníti a megfigyelőt a világít�
 Shows the page and the 3D view side by side in this workspace	Ebben a munkaterületben egymás mellett mutatja az oldalt és a 3D nézetet
 Shows the page as a second page in a window of its own, to move to another monitor	Az oldalt második oldalként mutatja saját ablakban, amely másik monitorra helyezhető
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Az oldalt saját ablakban mutatja a menüszalaggal, másik monitorra helyezhető; a szerkesztések összhangban maradnak a főablakkal
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Egy másik megnyitott projekt vagy egy projektfájl oldalait mutatja e projekt oldalai mellett; a kiválasztott oldalak az Ön által megadott struktúrával, nevekkel és készülékjelölésekkel másolódnak
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Az utoljára kattintott panelt (tulajdonságok, navigátor, eszköz, …) saját ablakban mutatja, amely másik monitorra helyezhető; a lapfül kihúzása az ablakból ugyanezt teszi
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	A projektszerveren mentett tulajdonságokat mutatja; itt módosíthatja őket, ha van rá joga, és senki sem zárolta a projektadatokat
 Shows the room in the lighting view	Megjeleníti a helyiséget a világítási nézetben
@@ -3400,7 +3408,6 @@ Symbols using it keep their placed properties	Az azt használó szimbólumok meg
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Szimbólumok, makrók, készülékek és el nem helyezett funkciók: keresés, kedvencek, legutóbb használt
 Synchronize	Szinkronizálás
 Synchronize function texts	Funkciószövegek szinkronizálása
-Synchronize project parts from database	Projektalkatrészek szinkronizálása az adatbázisból
 T-connections	T-csatlakozások
 Tab	Tabulátor
 Table import failed: {}	Sikertelen táblázatimportálás: {}
@@ -3483,6 +3490,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	Az asszisztens az Ön által csatlakoztatott MI-szolgáltatást használja, az Ön saját kulcsával. A kulcsok a rendszer hitelesítőadat-tárolójában (Windows, macOS) vagy csak erre a munkamenetre maradnak meg; soha nem a beállításokban vagy a projektben.
 The assistant wants to change the project: {}	Az asszisztens módosítani szeretné a projektet: {}
 The band of 500 mm around the task area, as far as it lies in the room	Az 500 mm-es sáv a látási feladat területe körül, amennyire a helyiségben fekszik
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	A(z) {} teste a rendszeréből és a méretéből adódik: válassza egy gyártó alkatrészét, vagy módosítsa ezeket a szekrényelrendezésben
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	A böngésző már nem tudja menteni a projektet, és nem próbálja újra: a módosítások csak ennek az oldalnak a memóriájában vannak. Hagyja nyitva, és használja a Mentés parancsot, amely fájlként letölti a projektet.
 The browser keeps no settings file: the environment keeps the program default.	A böngészőnek nincs beállításfájlja: a környezet a program alapértékét tartja meg.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	A böngésző nem tárol beállításfájlt: a név és a legutóbbi projektek a program alapértelmezését tartják meg; a visszavonási lépések száma a projektből vagy a program alapértelmezéséből jön.
@@ -3506,6 +3514,7 @@ The connection runs from {} to {} now	A kapcsolat most innen: {}, ide: {}
 The connection was removed at the break point	A töréspontnál az összeköttetés törölve lett
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Az összeköttetések a réteg vonaltípusával és vonalvastagságával rajzolódnak, és a színével ott, ahol nem mutatnak érszínt; a réteg elrejtése nem rejti el őket
 The coordinates start from the page origin again	A koordináták ismét a lap origójától indulnak
+The copies are inserted after page {}	A másolatok a(z) {} oldal után kerülnek be
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	A másolat a projektszerveren mentett állapotból készül. Azok a módosítások, amelyeket más felhasználók még nem mentettek, nem részei. A munkamenetek, zárolások és hozzáférési jogok nem másolódnak; az eredeti változatlan marad.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Az utolsó munkamenet másolata olyan módosításokat tartalmazhat, amelyek a javított mappából hiányoznak: nyitva marad, a javított projekt pedig saját ablakban nyílik meg.
 The crossed wires get free cores of the cable in order	A keresztezett vezetékek sorban megkapják a kábel szabad ereit
@@ -3571,6 +3580,7 @@ The key {} cannot be written in a format.	A(z) {} kulcs nem írható formátumba
 The labeling scheme comes from the standard {}: copy it to change it	A feliratozási séma a(z) {} szabványból származik: a módosításhoz másolja le
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Egy DXF- vagy DWG-rajz legnagyobb zárt körvonala lesz a kivágás
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Az utolsó mentés sikertelen volt: {}. A módosításai nincsenek mentve a projektszerverre; az automatikus mentés újra megpróbálja.
+The length entered stays: planning the routes does not write over it	A megadott hossz megmarad: az útvonalak tervezése nem írja felül
 The level whose rooms the lighting view shows, or all levels beside each other	A szint, amelynek helyiségeit a világítási nézet mutatja, vagy az összes szint egymás mellett
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	A struktúra szerint csoportosított oldalak szintjei: navigátor, PDF-könyvjelzők, tartalomjegyzék és rendezés. Szintek nélkül az oldalak a teljes jelölésük szerint csoportosulnak.
 The library in {} was read. It is shown once the open dialog is closed	A(z) {} helyen lévő könyvtár beolvasása kész. A nyitott párbeszédablak bezárása után jelenik meg
@@ -3637,6 +3647,7 @@ The part of the placed symbol could not be assigned.	Az elhelyezett szimbólum a
 The part picture is no longer in the symbol	Az alkatrész képe már nincs a szimbólumban
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Az alkatrész-adatbázis minden projekt számára közös. Az alkatrészek akkor kerülnek be egy projektbe, amikor egy készülékhez rendelik őket.
 The parts take the project symbols their functions name along, for projects that lack them	Az alkatrészek magukkal viszik a funkcióik által megnevezett projektszimbólumokat azokba a projektekbe, amelyekből hiányoznak
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	A beillesztett készülékek kérdőjeles azonosítót kapnak (-K1?); a számukat a készülékszámozás adja meg
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	A beillesztett funkciók megtartják a készülékazonosítójukat: az azonos azonosítójú készülékhez kerülnek, és nem alkotnak új készüléket
 The plane C0 of its light distribution turns with it	Fényeloszlásának C0 síkja vele együtt forog
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás
@@ -3809,6 +3820,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Ez az oldal
 This page contains schematic content which is not evaluated on non-schematic pages.	Az oldal kapcsolásirajz-tartalmat tartalmaz, amely nem kapcsolási rajz típusú oldalakon nem kerül kiértékelésre.
 This page in the simulated state (SVG)	Ez az oldal szimulált állapotban (SVG)
+This place is no longer in the project	Ez a hely már nincs a projektben
 This plugin is not started before you allow it. What it says about itself is not proven.	Ez a bővítmény nem indul el, amíg Ön nem engedélyezi. Amit magáról állít, nem bizonyított.
 This project folder looks like a copy of {}. Give it a new project ID?	Ez a projektmappa a következő másolatának tűnik: {}. Kapjon új projektazonosítót?
 This project has changed since the check	Ez a projekt az ellenőrzés óta megváltozott
@@ -3909,7 +3921,6 @@ Update scheme	Frissítési séma
 Update {} changed macros	{} módosult makró frissítése
 Updates	Frissítések
 Updates are looked for at every start of this installation ({})	A frissítéseket e telepítés minden indításakor keresi ({})
-Updates the project parts with the current database data	Frissíti a projektalkatrészeket az adatbázis aktuális adataival
 Updating the 3D routing	3D nyomvonalvezetés frissítése
 Upgrade	Átalakítás
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Átalakítja a(z) {} projektet a(z) {} fájlformátumról {} formátumra? A mentés felülírja az eredetit: nem készül biztonsági másolat.

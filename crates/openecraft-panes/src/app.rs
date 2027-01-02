@@ -59,6 +59,7 @@ pub mod help_pane;
 pub mod layout_panes;
 pub mod insert_center_ui;
 pub mod adapt_ui;
+pub mod copy_between_ui;
 pub mod navigator;
 pub mod plc_pane;
 pub mod member_numbers_ui;
@@ -433,6 +434,8 @@ pub enum Deferred {
     Focus(String, bool),
     /// An item of the panel layout shown there: enclosure, item id, in the 3D view.
     FocusItem(usize, u64, bool),
+    /// An enclosure shown in the panel layout.
+    FocusEnclosure(usize),
     /// A page shown (and an item on it selected) by a reference: where a frozen page sends it.
     Goto(usize, u64),
     /// A page shown in the page pane worked in, frozen or not; `true`: opened, not turned

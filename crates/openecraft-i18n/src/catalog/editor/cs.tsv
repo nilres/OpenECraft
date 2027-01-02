@@ -543,6 +543,7 @@ Choose a part…	Vybrat artikl…
 Choose a revision, a checkpoint or a project file to compare the project with.	Vyberte revizi, kontrolní bod nebo soubor projektu, se kterým se projekt porovná.
 Choose a room first: floor-standing parts go on its floor.	Nejprve zvolte místnost: artikly stojící na podlaze patří na její podlahu.
 Choose a symbol in the Insert center: it gets the tag {}	Vyberte symbol v Centru vkládání: dostane označení {}
+Choose an open project or a project file to copy pages from.	Vyberte otevřený projekt nebo soubor projektu, ze kterého se stránky kopírují.
 Choose another project	Vybrat jiný projekt
 Choose file…	Vybrat soubor…
 Choose image…	Vybrat obrázek…
@@ -743,6 +744,8 @@ Copy as a new machine	Kopírovat jako nový stroj
 Copy as new	Kopírovat jako nové
 Copy built-in…	Kopírovat vestavěné…
 Copy of	Kopie projektu
+Copy pages between projects	Kopírovat stránky mezi projekty
+Copy pages between projects…	Kopírovat stránky mezi projekty…
 Copy project	Kopírovat projekt
 Copy project…	Kopírovat projekt…
 Copy selected…	Kopírovat vybrané…
@@ -1711,6 +1714,7 @@ Left out when it is empty in every row	Vynechán, je-li prázdný v každém ř�
 Legend plates (door devices)	Popisné štítky (přístroje ve dveřích)
 Length from the node to the device	Délka od uzlu k přístroji
 Length inside an enclosure	Délka uvnitř skříně
+Length known	Délka známá
 Length of a shield pigtail where there is no shield clamp	Délka pigtailu stínění tam, kde není svorka stínění
 Length of the rod	Délka zemniče
 Length of wires that are not routed in the panel layout	Délka vodičů, které nejsou vedeny v rozvržení rozváděče
@@ -1757,6 +1761,7 @@ List only these pages	Zobrazit v seznamu jen tyto stránky
 List projects	Vypsat projekty
 Listening on {}	Naslouchá na {}
 Lists and turns only the pages of a working section; the page open is always listed	Zobrazuje a listuje jen stránky pracovní sekce; otevřená stránka je v seznamu vždy
+Lists only the pages of a working section	Zobrazuje jen stránky pracovní sekce
 Live	Pod napětím
 Load WASM plugin…	Načíst plugin WASM…
 Load losses	Ztráty nakrátko
@@ -2474,6 +2479,7 @@ Paste and keep tags	Vložit a ponechat označení
 Paste pages adapted	Vložit stránky s úpravou
 Paste pages adapted…	Vložit stránky s úpravou…
 Paste rows	Vložit řádky
+Paste to number later	Vložit k pozdějšímu očíslování
 Patches of sunlight	Sluneční skvrny
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Trasa pro kabely, trubky nebo vodiče nad deskou: klikněte na rohy, poklikáním nebo Enter ukončíte
 Path function text	Text funkce cesty
@@ -3133,6 +3139,7 @@ Settings scheme (JSON)	Schéma nastavení (JSON)
 Settings taken over: {}	Nastavení převzata: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Nastavení, potom oddíl řádků pro každý krok programu. Názvy ve složených závorkách se nahradí; velkými písmeny se tak zapíše i text.
 Settings…	Nastavení…
+Several are called {}: give each a name of its own first	Více jich má název {}: nejprve dejte každému vlastní název
 Several pages marked in the page list become one macro	Více stránek označených v seznamu stránek se stane jedním makrem
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Pod ukazatelem leží několik oken: klikněte na to, do kterého chcete objekty pustit, a přetáhněte je znovu.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Pod ukazatelem leží několik oken: klikněte na to, do kterého chcete stránku pustit, a přetáhněte stránku znovu.
@@ -3213,6 +3220,7 @@ Shows the observer in the lighting view	Zobrazí pozorovatele v zobrazení osvě
 Shows the page and the 3D view side by side in this workspace	Zobrazí stránku a 3D pohled vedle sebe v tomto pracovním prostoru
 Shows the page as a second page in a window of its own, to move to another monitor	Zobrazí stránku jako druhou stránku ve vlastním okně, které lze přesunout na jiný monitor
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Zobrazí stránku ve vlastním okně s pásem karet, které lze přesunout na jiný monitor; úpravy zůstávají v souladu s hlavním oknem
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Zobrazí stránky jiného otevřeného projektu nebo souboru projektu vedle stránek tohoto projektu; vybrané stránky se zkopírují se strukturou, názvy a označeními přístrojů, které jim dáte
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Zobrazí naposledy kliknutý panel (vlastnosti, navigátor, nástroj, …) ve vlastním okně, které lze přesunout na jiný monitor; přetažení jeho karty z okna udělá totéž
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Zobrazí vlastnosti uložené na projektovém serveru; změníte je zde, pokud smíte a nikdo nezamkl data projektu
 Shows the room in the lighting view	Zobrazí místnost v zobrazení osvětlení
@@ -3396,7 +3404,6 @@ Symbols using it keep their placed properties	Symboly, které ho používají, s
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Symboly, makra, přístroje a neumístěné funkce: hledání, oblíbené, naposledy použité
 Synchronize	Synchronizovat
 Synchronize function texts	Synchronizovat texty funkcí
-Synchronize project parts from database	Synchronizovat artikly projektu z databáze
 T-connections	Spojení T
 Tab	Tabulátor
 Table import failed: {}	Import tabulky se nezdařil: {}
@@ -3478,6 +3485,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	Asistent používá službu AI, kterou připojíte, s vaším vlastním klíčem. Klíče se uchovávají ve správci pověření systému (Windows, macOS) nebo jen pro tuto relaci; nikdy v nastavení ani v projektu.
 The assistant wants to change the project: {}	Asistent chce změnit projekt: {}
 The band of 500 mm around the task area, as far as it lies in the room	Pás 500 mm kolem oblasti zrakového úkolu, pokud leží v místnosti
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	Tělo {} vyplývá ze systému a velikosti: zvolte artikl výrobce, nebo je změňte v rozvržení rozváděče
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	Prohlížeč už nemůže projekt uložit a znovu se o to nepokouší: změny jsou jen v paměti této stránky. Nechte ji otevřenou a použijte Uložit, které projekt stáhne jako soubor.
 The browser keeps no settings file: the environment keeps the program default.	Prohlížeč nemá soubor nastavení: prostředí ponechává výchozí hodnotu programu.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Prohlížeč neuchovává soubor nastavení: jméno a poslední projekty si ponechávají výchozí hodnotu programu; počet kroků zpět pochází z projektu nebo z výchozí hodnoty programu.
@@ -3501,6 +3509,7 @@ The connection runs from {} to {} now	Spojení nyní vede z {} do {}
 The connection was removed at the break point	Spojení v bodě rozpojení bylo odstraněno
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Spojení se kreslí typem a tloušťkou čáry vrstvy a její barvou tam, kde neukazují barvu vodiče; skrytí vrstvy je neskryje
 The coordinates start from the page origin again	Souřadnice opět začínají od počátku stránky
+The copies are inserted after page {}	Kopie se vloží za stránku {}
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopie vzniká ze stavu uloženého na projektovém serveru. Změny, které ostatní uživatelé ještě neuložili, do ní nepatří. Relace, zámky a přístupová práva se nekopírují; originál zůstává, jak je.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Kopie z poslední relace může obsahovat změny, které v opravené složce chybí: zůstane otevřená a opravený projekt se otevře ve vlastním okně.
 The crossed wires get free cores of the cable in order	Překřížené vodiče dostanou postupně volné žíly kabelu
@@ -3566,6 +3575,7 @@ The key {} cannot be written in a format.	Klíč {} nelze zapsat do formátu.
 The labeling scheme comes from the standard {}: copy it to change it	Schéma popisování pochází z normy {}: chcete-li je změnit, zkopírujte je
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Největší uzavřený obrys výkresu DXF nebo DWG se stane výřezem
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Poslední uložení se nezdařilo: {}. Vaše změny nejsou uloženy na projektovém serveru; automatické ukládání to zkusí znovu.
+The length entered stays: planning the routes does not write over it	Zadaná délka zůstává: plánování tras ji nepřepíše
 The level whose rooms the lighting view shows, or all levels beside each other	Podlaží, jehož místnosti zobrazení osvětlení ukazuje, nebo všechna podlaží vedle sebe
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Úrovně stránek seskupených podle struktury: navigátor, záložky PDF, obsah a řazení. Bez úrovní se stránky seskupují podle celého označení.
 The library in {} was read. It is shown once the open dialog is closed	Knihovna v {} byla načtena. Zobrazí se po zavření otevřeného dialogu
@@ -3632,6 +3642,7 @@ The part of the placed symbol could not be assigned.	Artikl umístěného symbol
 The part picture is no longer in the symbol	Obrázek artiklu už není v symbolu
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Databázi artiklů sdílejí všechny projekty. Artikly se zkopírují do projektu, když jsou přiřazeny k přístroji.
 The parts take the project symbols their functions name along, for projects that lack them	Artikly si berou symboly projektu, které jejich funkce uvádějí, pro projekty, které je nemají
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Vložené přístroje dostanou označení s otazníkem (-K1?); čísla jim přidělí číslování přístrojů
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Vložené funkce si ponechají označení přístrojů: připojí se k přístroji se stejným označením, místo aby vytvořily nový
 The plane C0 of its light distribution turns with it	Rovina C0 jeho rozložení svítivosti se otáčí s ním
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Plastový kryt pole; bez něj je vidět rám, lišty a zapojení za ním
@@ -3805,6 +3816,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Tato stránka
 This page contains schematic content which is not evaluated on non-schematic pages.	Tato stránka obsahuje obsah schématu, který se na stránkách jiného typu než schéma nevyhodnocuje.
 This page in the simulated state (SVG)	Tato stránka v simulovaném stavu (SVG)
+This place is no longer in the project	Toto místo už v projektu není
 This plugin is not started before you allow it. What it says about itself is not proven.	Tento plugin se nespustí, dokud to nepovolíte. Co o sobě uvádí, není ověřeno.
 This project folder looks like a copy of {}. Give it a new project ID?	Tato složka projektu vypadá jako kopie {}. Přidělit jí nové ID projektu?
 This project has changed since the check	Tento projekt se od kontroly změnil
@@ -3905,7 +3917,6 @@ Update scheme	Schéma aktualizace
 Update {} changed macros	Aktualizovat změněná makra ({})
 Updates	Aktualizace
 Updates are looked for at every start of this installation ({})	Aktualizace se hledají při každém spuštění této instalace ({})
-Updates the project parts with the current database data	Aktualizuje artikly projektu aktuálními daty z databáze
 Updating the 3D routing	Aktualizace 3D vedení
 Upgrade	Převést
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Převést {} z formátu souboru {} na {}? Uložení přepíše originál: záloha se neuchová.

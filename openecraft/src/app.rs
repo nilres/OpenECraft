@@ -404,6 +404,8 @@ pub struct App {
     page_clip: Option<Box<transfer_ui::PageClip>>,
     /// The dialog that adapts the copied pages while they are pasted, and the project it is asked in.
     adapt_pages: Option<(u32, Box<openecraft_panes::app::adapt_ui::AdaptPages>)>,
+    /// The window that copies pages between two projects.
+    copy_between: Option<Box<openecraft_panes::app::copy_between_ui::CopyBetween>>,
     /// Section whose properties are shown.
     section_props: Option<u64>,
     message: Option<(Message, f64)>,
@@ -561,6 +563,7 @@ impl App {
                 Deferred::Cmd(cmd) => self.run(ctx, cmd),
                 Deferred::Focus(tag, three_d) => self.focus_device(&tag, three_d),
                 Deferred::FocusItem(enclosure, id, three_d) => self.show_layout_item(enclosure, id, three_d),
+                Deferred::FocusEnclosure(enclosure) => self.show_layout_enclosure(enclosure),
                 Deferred::Goto(page, id) => self.goto(page, id),
                 Deferred::GotoPage(page, id, opened) => self.show_page(page, id, opened),
                 Deferred::SecondPage(place, page) => {
@@ -917,6 +920,7 @@ impl App {
             page_marks: Default::default(),
             page_clip: None,
             adapt_pages: None,
+            copy_between: None,
             section_props: None,
             message: None,
             messages: Vec::new(),
@@ -1811,6 +1815,8 @@ impl App {
         self.page_list = Default::default();
         *self.page_preview = Default::default();
         self.adapt_pages.take_if(|(project, _)| *project == self.current);
+        self.copy_between.take_if(|c| c.uses(self.current));
+        self.parts_ui.forget_comparison();
         self.structure_ui.remove(&self.current);
         self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();
@@ -2294,6 +2300,16 @@ impl App {
         if self.in_dock {
             self.deferred.push(Deferred::FocusItem(enclosure, id, three_d));
         } else if self.panel_ui.show_item(&self.session.prj, enclosure, id, three_d) {
+            self.bring_layout_view();
+        }
+    }
+
+    /// Shows an enclosure in the panel layout.
+    pub(super) fn show_layout_enclosure(&mut self, enclosure: usize) {
+        if self.in_dock {
+            self.deferred.push(Deferred::FocusEnclosure(enclosure));
+        } else {
+            self.panel_ui.show_enclosure(&self.session.prj, enclosure);
             self.bring_layout_view();
         }
     }

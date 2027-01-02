@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	Kolumna widoku ma tyl
 A corner of the region is no finite number	Narożnik obszaru nie jest liczbą skończoną
 A corner of the region lies more than {} mm from the origin	Narożnik obszaru leży dalej niż {} mm od początku układu
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Współczynnik światła dziennego mieści się między 0 a 100 %; 0 przyjmuje wartość dla przeznaczenia
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Urządzenie lub kabel ma oznaczenie ze znakiem zapytania: wklejono je do późniejszej numeracji. Rozwiązanie: uruchom numerację urządzeń lub numerację kabli dla oznaczeń ze znakiem zapytania albo nadaj oznaczenie ręcznie.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Aparat lub akcesorium jest przykręcone do blachy, ale jego artykuł nie podaje otworów montażowych, albo aparat jest w drzwiach, a jego artykuł nie podaje wycięcia. Wzór wierceń i programy maszyn zakładają wtedy dwa otwory w przeciwległych narożnikach lub wycięcie według obrysu (Ø 22.5 mm dla aparatów sterowniczych i sygnalizacyjnych), co może nie pasować. Rozwiązanie: wpisz otwory montażowe lub wycięcie artykułu z rysunku producenta albo wyłącz Obróbkę elementu i wykonaj je ręcznie.
 A device tag must not be empty	Oznaczenie urządzenia nie może być puste
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Tkanina przepuszcza od 0 do 1 światła, a jej otwory zajmują co najwyżej tyle
@@ -307,6 +308,8 @@ Cable {} has several shields: give the id of one	Kabel {} ma kilka ekranów: pod
 Cable {} is a {} cable on a {} connection	Kabel {} jest kablem {} na połączeniu {}
 Cable {} is used for {} bus connections	Kabel {} jest używany dla połączeń magistrali: {}
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} wymaga promienia gięcia {} mm, prowadnik kablowy {} ma {} mm
+Cable {}: its length is marked as known, but none is entered	Kabel {}: długość jest oznaczona jako znana, ale żadnej nie podano
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: znana długość {} m jest mniejsza niż {} m jego zaplanowanej trasy
 Cables and wire numbers	Kable i numery przewodów
 Calculated with these opened terminals closed: {}	Obliczono z tymi otwartymi zaciskami przyjętymi jako zamknięte: {}
 Cam profile switch NC	Łącznik z krzywką profilową, rozwierny
@@ -676,6 +679,7 @@ EPLAN symbol library (.esl, .epj)	Biblioteka symboli EPLAN (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	Kartoteka artykułów ERP i zestawienie materiałów (CSV)
 ETIM class	Klasa ETIM
+Each one in the project counts once	Każdy w projekcie liczy się raz
 Earth electrode	Uziom
 Earth rod	Uziom pionowy
 East-west on a flat roof	Wschód-zachód na dachu płaskim
@@ -833,6 +837,9 @@ Fluid power and process	Technika płynowa i procesowa
 Fluid power settings	Ustawienia napędów płynowych
 Flush-mounted in the floor	Podtynkowo w podłodze
 Flush-mounted in the wall	Podtynkowo w ścianie
+Follows from the length of the cable	Wynika z długości kabla
+Follows from the length of the rail, duct or busbar in the panel layout	Wynika z długości szyny, kanału lub szyny zbiorczej w zabudowie szafy
+Follows from the system, the size and the build of the enclosure	Wynika z systemu, rozmiaru i budowy obudowy
 Foot switch NC	Łącznik nożny, rozwierny
 Foot switch NO	Łącznik nożny, zwierny
 Foot switch NO (NFPA)	Łącznik nożny, zwierny (NFPA)
@@ -2412,6 +2419,7 @@ T fitting	Złączka trójnikowa
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Trójnik na stronie {} nie pasuje do swoich przewodów: potrzebuje jednego przewodu w swoim kierunku, dwóch poprzecznych i braku punktu przyłączenia w tym miejscu
 Tabloid landscape	Tabloid poziomo
 Tachometer	Obrotomierz
+Tags still to be numbered	Oznaczenia, które trzeba jeszcze ponumerować
 Tank	Zbiornik
 Tanks	Zbiorniki
 Tap	Gwintownik
@@ -3101,6 +3109,7 @@ rerouted (frozen route no longer possible)	poprowadzony ponownie (zamrożona tra
 resolved	rozwiązany
 return	powrót
 routed	poprowadzony
+routed, known length of {} m stays	ułożony, znana długość {} m pozostaje
 section {}	sekcja {}
 shield clamp ({} mm away)	zacisk ekranu ({} mm dalej)
 silver	srebrny
@@ -3240,6 +3249,7 @@ yellow	żółty
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} jest selektywny względem {} tylko do {} A (prąd zwarciowy {} A)
 {} is short-circuited	{}: zwarcie
 {} is short-circuited through {}	{}: zwarcie przez {}
+{} is still to be numbered	{} wymaga jeszcze numeracji
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} to archiwum folderu projektu i jest tylko odczytywane: zaimportuj je jako folder projektu, aby zmienić projekt
 {} is used already	{} jest już używane
 {} is used before it is defined	{} jest używane przed zdefiniowaniem
