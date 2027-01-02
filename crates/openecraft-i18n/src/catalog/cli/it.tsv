@@ -101,6 +101,7 @@ Folder of the skill, made if it is missing, for example .claude/skills/openecraf
 Folder the copies go into	Cartella in cui vanno le copie
 Folder with project files	Cartella con i file di progetto
 Folder with project files (instead of a database; default: the current folder)	Cartella con i file di progetto (invece di un database; predefinita: la cartella corrente)
+For a BMEcat catalog: name of the parts import scheme of the open project (default: the one for its supplier)	Per un catalogo BMEcat: nome dello schema di importazione articoli del progetto aperto (predefinito: quello del suo fornitore)
 Further parameters of the export as name=value, separated by commas	Altri parametri dell'esportazione come nome=valore, separati da virgole
 GSDML or ESI file	File GSDML o ESI
 Generates a schematic page per planned device that has a macro and is not in the schematic yet	Genera una pagina di schema per ogni dispositivo pianificato che ha una macro e non è ancora nello schema

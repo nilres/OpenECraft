@@ -10,6 +10,7 @@
 (included)	(dahil)
 (no cable highlighted)	(vurgulanan kablo yok)
 (no category)	(kategori yok)
+(not in this project)	(bu projede yok)
 (project default)	(proje varsayılanı)
 (repairable)	(onarılabilir)
 (set, type to replace)	(ayarlı, değiştirmek için yazın)
@@ -64,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = henüz şemada değil
 A ? is the place of a number not given yet	? henüz verilmemiş bir numaranın yeridir
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Sınıflandırma sistemini birlikte getiren bir BMEcat kataloğu veya code, name ve parent ya da level sütunlarını içeren bir CSV listesi
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Açık sayfada grafik olarak bir DXF veya DWG çizimi, seçilen ölçekte
 A DXF or DWG drawing becomes a macro	Bir DXF veya DWG çizimi makro olur
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Çizimin altında başka bir disiplinin DXF veya DWG dosyası: dosyasına bağlı, gömülü kopya olarak saklanır, köken noktasına göre yerleştirilir
@@ -353,6 +355,7 @@ Aspects of the pages	Sayfaların yönleri
 Aspects, identifiers and work areas as a file for other projects	Diğer projeler için dosya olarak yönler, tanımlayıcılar ve çalışma alanları
 Assembly {}	Montaj grubu {}
 Assembly: {}	Montaj grubu: {}
+Assign	Ata
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Bağlantıları ata: şemada iki cihaz arasındaki telleri seçin › Kablo demetine ata.
 Assign crossed wires	Kesişen telleri ata
 Assign numbers	Numaraları ata
@@ -587,7 +590,10 @@ Circle	Daire
 Circuits of a generic manifold	Genel bir kollektörün devreleri
 Circuits of the schematic	Şemanın devreleri
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Yıldırımdan korunma sisteminin sınıfı: iniş iletkenlerinin aralığı, düz çatıların gözü ve koruma açısı
+Class of the parts	Parçaların sınıfı
 Class {}	Sınıf {}
+Class {} assigned to {} parts	{} sınıfı {} parçaya atandı
+Classes (CSV, BMEcat)	Sınıflar (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor ve diğer ajanlar, düzenleyicide açık olan projeyi Model Context Protocol üzerinden kullanabilir. Ona yalnızca bu bilgisayarda belirtece sahip programlar erişir.
 Clear	Temizle
 Clear the search	Aramayı temizle
@@ -631,6 +637,7 @@ Click to add to the selected text.	Seçili metne eklemek için tıklayın.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Sonraki bölümü çizmek için tıklayın · henüz çizilmemiş bağlantı noktaları: {} · Esc bitirir
 Click to insert · Esc cancel	Eklemek için tıklayın · Esc iptal
 Click to place a comment	Yorum yerleştirmek için tıklayın
+Click to place a copy, as often as needed · Esc or right click to finish	Kopya yerleştirmek için gerektiği kadar tıklayın · Bitirmek için Esc veya sağ tıklama
 Click to place the markup text	Düzeltme metnini yerleştirmek için tıklayın
 Click to place the text from the field below	Aşağıdaki alandaki metni yerleştirmek için tıklayın
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	{} yerleştirmek için tıklayın ({}), ardından {} tane daha · {} döndür · {} aynala · Bitirmek için Esc veya sağ tık
@@ -1158,6 +1165,7 @@ Each cable takes the first part of the list with enough cores for its connection
 Each click into the page places the next one; Esc ends it	Sayfaya her tıklama bir sonrakini yerleştirir; Esc bitirir
 Each device tag of the column links to its device on a report page	Sütundaki her cihaz etiketi bir rapor sayfasında cihazına bağlanır
 Each example builds on the one before and shows more of the features.	Her örnek bir öncekinin üzerine kurulur ve özelliklerin daha fazlasını gösterir.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Her grup aldığı bağlantıları kendi biçiminde numaralandırır, kalanını buradaki ayarlar numaralandırır. Grupları değiştirmek için bir şema kaydedin, düzenleyin ve yeniden kullanın
 Each point-to-point connection can belong to a harness	Her noktadan noktaya bağlantı bir kablo demetine ait olabilir
 Each request can still be taken back with one undo or Restore	Her istek yine de tek bir geri alma veya Geri yükle ile geri alınabilir
 Earlier in the order of the pages	Sayfa sırasında daha önce
@@ -1458,6 +1466,7 @@ German zones (DIN 18015-3)	Alman bölgeleri (DIN 18015-3)
 Getting started	Başlarken
 Give new ID	Yeni kimlik ver
 Give these pages the next free numbers	Bu sayfalara sonraki boş numaraları ver
+Gives all imported parts a class and, by the import scheme, its product group	İçe aktarılan tüm parçalara bir sınıf ve içe aktarma şemasına göre ürün gruplarını verir
 Gives all of them the style shown here	Hepsine burada görünen stili verir
 Gives all of them the title, visibility, tags, gaps and overall dimensions shown here	Hepsine burada görünen başlığı, görünürlüğü, etiketleri, boşlukları ve toplam ölçüleri verir
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Harfleri uymayan cihazlara sınıflarının kodunu verir (tüm fonksiyonlarına); kullanılmış bir etiket bir sonraki numarayı alır
@@ -1490,7 +1499,9 @@ Group as assembly	Montaj grubu olarak grupla
 Group column	Gruplama sütunu
 Group in the symbol list, e.g. your company	Sembol listesindeki grup, ör. şirketiniz
 Group the devices by their type (%, the type number of their part)	Cihazları tiplerine göre grupla (%, parçalarının tip numarası)
+Groups by a device that is not in this project, which number nothing: {}	Bu projede olmayan bir cihaza göre gruplar hiçbir şeyi numaralandırmaz: {}
 Groups shown	Gösterilen gruplar
+Groups, in this order: {}	Gruplar, bu sırayla: {}
 Guides (not imported)	Kılavuzlar (içe aktarılmaz)
 HEATER=yes	ISITICI=evet
 Half down	Yarı aşağıda
@@ -1499,6 +1510,7 @@ Handed off as job {}	{} iş emri olarak teslim edildi
 Handle	Tutma noktası
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Yerleştirilen öğenin tutma noktası, kaydırması, mesafeleri, ortalanması, tekrarı ve uzunluğu. Önizleme, tıklamanın ne yapacağını gösterir.
 Handle: {} · {}: next handle	Tutma noktası: {} · {}: sonraki nokta
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Seçimin bir kopyasını imlece asar: her tıklama yeni cihaz etiketleriyle bir kopya yerleştirir, Esc veya sağ tıklamaya kadar; pano olduğu gibi kalır
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal ve diğer PLC araçları için donanım yapılandırması ve PLC değişkenleri
 Harness navigator	Kablo demeti gezgini
 Harness {} cannot be told from another one by its tag: rename it	Kablo demeti {} etiketiyle başka bir demetten ayırt edilemiyor: yeniden adlandırın
@@ -2205,6 +2217,7 @@ No changes since revision {}.	{} revizyonundan bu yana değişiklik yok.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Burada kablosuz bağlantı yok. Konumlar arası bağlantılar için her iki cihazın etiketinde bir konum (+) gerekir.
 No data of other systems imported yet.	Henüz diğer sistemlerden veri içe aktarılmadı.
 No designation changes.	Hiçbir tanım değişmiyor.
+No device	Cihaz yok
 No device has its main function in the box.	Hiçbir cihazın ana fonksiyonu kutuda değil.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Henüz hiçbir cihazın montaj verisi yok: cihazlara boyutları olan parçalar atayın (Özellikler › Parçalar).
 No differences to {}.	{} ile fark yok.
@@ -2423,6 +2436,7 @@ Open arrow	Açık ok
 Open as copy	Kopya olarak aç
 Open as project	Proje olarak aç
 Open cable ducts	Kablo kanallarını aç
+Open classes…	Sınıfları aç…
 Open demo project	Demo projeyi aç
 Open door	Kapıyı aç
 Open in a new page tab	Yeni bir sayfa sekmesinde aç
@@ -2851,7 +2865,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Bundan kısa raylar, 
 Raised	Kaldırılmış
 Rated current of the supply	Beslemenin anma akımı
 Read a file of the other system (CSV or JSON) and review the changes	Diğer sistemin bir dosyasını (CSV veya JSON) oku ve değişiklikleri incele
+Read with the import scheme {}	{} içe aktarma şemasıyla okundu
 Readdress card	Kartı yeniden adresle
+Reading the classes	Sınıflar okunuyor
 Reading the folder…	Klasör okunuyor…
 Reading the parts file	Parça dosyası okunuyor
 Reading the project folder	Proje klasörü okunuyor
@@ -3883,6 +3899,7 @@ The point's coordinates in the coordinate reference system	Noktanın koordinat r
 The post; its accessories are the table beams, rails and clamps	Direk; aksesuarları masa kirişleri, raylar ve kelepçelerdir
 The pre-planning plugin is switched off	Ön planlama eklentisi kapalı
 The profile is not there any more	Profil artık yok
+The program brings no classes: open a file with those of your classification system.	Program sınıf getirmez: kendi sınıflandırma sisteminizin sınıflarını içeren bir dosya açın.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Projeyi açık tutan program bu bilgisayarı henüz içeri almadı: değişiklikleriniz yalnızca bu pencerede ve gönderilmedi. Bu bilgisayar içeri alınana kadar pencereyi açık tutun veya değişiklikleri Farklı kaydet ile başka bir yere kaydedin.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	PLC'nin simülasyonda çalıştırdığı program (Yapılandırılmış Metin) ile izlenecek ve elle ayarlanacak girişleri, çıkışları ve değişkenleri
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Proje artık tarayıcının dosya sisteminde tutulamıyor; bundan sonra tarayıcının veritabanında tutulacak.
@@ -4038,6 +4055,7 @@ This editor has the project open: close it, then try again	Proje bu düzenleyici
 This end is connected; with the other end the wire is wired	Bu uç bağlı; diğer uçla birlikte tel kablolanmış olur
 This format is saved when the property is saved in the property database.	Bu biçim, özellik özellik veritabanında kaydedildiğinde kaydedilir.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Bu grafik sürücüsü, sistemin başlık çubuğu olmayan bir pencereyi fare işaretçisine göre kaydırılmış çizer: OpenECraft başlık çubuğunu korur
+This group numbers nothing: choose its device in this project	Bu grup hiçbir şeyi numaralandırmaz: cihazını bu projede seçin
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Bu kurulum paket yöneticisiyle veya elle güncellenir: OpenECraft yalnızca yeni bir sürümü bildirir.
 This page	Bu sayfa
 This page contains schematic content which is not evaluated on non-schematic pages.	Bu sayfa, şema dışı sayfalarda değerlendirilmeyen şema içeriği barındırıyor.
@@ -4279,7 +4297,6 @@ Whole building	Tüm bina
 Whole line-up	Tüm sıra
 Whole page	Sayfanın tamamı
 Whole page: {}	Sayfanın tamamı: {}
-Whole project	Tüm proje
 Whole words	Tam sözcükler
 Width / going	Genişlik / basamak
 Width / height (mm)	Genişlik / yükseklik (mm)
@@ -4690,6 +4707,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, kaldırıldı
 {} modules	{} modül
 {} modules, {} kWp	{} modül, {} kWp
+{} more: search for a code or a name	{} tane daha: bir kod veya ad arayın
 {} moved	{} taşındı
 {} names were taken there and were given new ones.	{} ad orada zaten kullanılıyordu ve yeni adlar aldı.
 {} new texts in the dictionary	Sözlükte {} yeni metin

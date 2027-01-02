@@ -40,6 +40,7 @@ A device or a cable has a tag with a question mark, or a device has no tag: it w
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Aparat lub akcesorium jest przykręcone do blachy, ale jego artykuł nie podaje otworów montażowych, albo aparat jest w drzwiach, a jego artykuł nie podaje wycięcia. Wzór wierceń i programy maszyn zakładają wtedy dwa otwory w przeciwległych narożnikach lub wycięcie według obrysu (Ø 22.5 mm dla aparatów sterowniczych i sygnalizacyjnych), co może nie pasować. Rozwiązanie: wpisz otwory montażowe lub wycięcie artykułu z rysunku producenta albo wyłącz Obróbkę elementu i wykonaj je ręcznie.
 A device tag must not be empty	Oznaczenie urządzenia nie może być puste
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Tkanina przepuszcza od 0 do 1 światła, a jej otwory zajmują co najwyżej tyle
+A feature cannot go to the property {}	Cecha nie może trafić do właściwości {}
 A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Funkcja przejmuje swoje oznaczenie od sąsiada w kierunku wyszukiwania, ale nikogo tam nie ma albo sąsiad ma teraz inne oznaczenie. Funkcja zachowuje dotychczasowe oznaczenie. Rozwiązanie: przesuń ją obok jej urządzenia, przejmij oznaczenie w jej właściwościach lub wpisz oznaczenie, aby było jej własne.
 A harness goes with the source harness, an enclosure with the source panel	Wiązka należy do źródła harness, obudowa do źródła panel
 A harness or a cable accessory shows a tag other than the name of its device	Wiązka przewodów lub akcesorium kabla pokazuje oznaczenie inne niż nazwa jego urządzenia
@@ -949,6 +950,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Przekaźnik zabezpieczenia sieci i instalacji (napięcie i częstotliwość)
 Ground floor	Parter
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Przewody uziemione muszą być białe lub szare (NFPA 79, 13.2.3)
+Group {}	Grupa {}
 HMI	HMI
 HTML document for printing	Dokument HTML do druku
 Half landing (two flights)	Ze spocznikiem pośrednim (dwa biegi)
@@ -2111,6 +2113,8 @@ Rule check {}	Kontrola reguły {}
 Rule checks	Kontrole reguł
 Rule set verification	Weryfikacja zgodności z zestawami reguł
 Rule sets	Zestawy reguł
+Rule {} of the features needs a feature and a property	Reguła {} cech wymaga cechy i właściwości
+Rule {} of the product groups needs a class and a product group	Reguła {} grup produktów wymaga klasy i grupy produktów
 Rule {}: no macro {}	Reguła {}: brak makra {}
 Rule {}: the macro {} does not hold a whole page	Reguła {}: makro {} nie zawiera całej strony
 Rule {}: {}	Reguła {}: {}
@@ -2372,7 +2376,6 @@ Supplementary field of the page's document kind (structure management)	Pole doda
 Supplementary field of the page's function (structure management)	Pole dodatkowe funkcji strony (zarządzanie strukturą)
 Supplementary field of the page's location (structure management)	Pole dodatkowe miejsca montażu strony (zarządzanie strukturą)
 Supplementary fields	Pola dodatkowe
-Suppliers	Dostawcy
 Supply and metering	Zasilanie i pomiary
 Supply network	Układ sieci
 Supply voltage	Napięcie zasilania
@@ -2627,7 +2630,9 @@ The part is {} terminals, the area has {}	Artykuł to {} zacisków, a obszar ma 
 The part numbers {} differ only in case	Numery artykułów {} różnią się tylko wielkością liter
 The part {} belongs in {}	Artykuł {} należy do {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artykuły podają oznaczenie {} więcej niż raz albo ma je już zacisk, który nie jest numerowany; zaznacz wiersze do ponumerowania
+The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schemat importu artykułów {} pochodzi ze standardu {}: aby zmienić własny schemat projektu, usuń go ze standardu lub wyjmij standard z listy
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Hasło PDF ma do 127 liter, cyfr i znaków angielskiej klawiatury
+The pattern has an unknown placeholder {}	Wzorzec ma nieznany symbol zastępczy {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schemat pokazuje ekran na innych końcach niż podaje kabel; lista połączeń jest zgodna ze schematem. Rozwiązanie: umieść symbol ekranu kabla na każdym końcu, na którym ekran jest podłączony, albo zmień końce ekranu kabla.
 The plot boundary crosses itself	Granica działki przecina samą siebie
 The plot boundary encloses no area	Granica działki nie obejmuje żadnej powierzchni
@@ -2651,6 +2656,7 @@ The project has no copper bars	Projekt nie ma szyn miedzianych
 The project has no device of this tag	Projekt nie ma urządzenia o tym oznaczeniu
 The project has no linked files collected in it	W projekcie nie ma zebranych połączonych plików
 The project has no panel layout	Projekt nie ma zabudowy szafy
+The project has no project ID yet, which a group by device needs: save it as a new project first	Projekt nie ma jeszcze identyfikatora projektu, którego wymaga grupa według urządzenia: najpierw zapisz go jako nowy projekt
 The project has no report blocks	Projekt nie ma bloków raportów
 The project has several copper bars: name one	Projekt ma kilka szyn miedzianych: podaj jedną
 The project has several enclosures: name one	Projekt ma kilka obudów: podaj jedną
@@ -2689,6 +2695,7 @@ The row is for the part {}, the project has {} there	Wiersz dotyczy artykułu {}
 The rows of the part have different position numbers: {}	Wiersze artykułu mają różne numery pozycji: {}
 The scale must be greater than 0	Skala musi być większa od 0
 The scheme has the column {} twice	Schemat zawiera kolumnę {} dwa razy
+The scheme has too many rules or a text that is too long	Schemat ma za dużo reguł lub zbyt długi tekst
 The scheme {} holds no settings of wires or devices, only a filter	Schemat {} nie zawiera ustawień przewodów ani urządzeń, tylko filtr
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sekcja [mill_lift] musi podnieść narzędzie w wierszu przed {x} i {y} oraz opuścić je w wierszu po nich
 The section [{}] needs the placeholders {}	Sekcja [{}] wymaga symboli zastępczych {}
@@ -3358,6 +3365,8 @@ yellow	żółty
 {}: \"{}\" is not one of {}	{}: \"{}\" nie należy do {}
 {}: a TT system needs a residual current device	{}: układ TT wymaga wyłącznika różnicowoprądowego
 {}: a cable has 1 to {} cores	{}: kabel ma od 1 do {} żył
+{}: a group by device needs a device	{}: grupa według urządzenia wymaga urządzenia
+{}: a group by grouping needs its value	{}: grupa według grupowania wymaga jego wartości
 {}: a layer name has at most {} characters	{}: nazwa warstwy ma najwyżej {} znaków
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: nazwa warstwy ma tylko litery od A do Z, cyfry i znaki _ - $ .
 {}: a new row cannot make a page of the type {}	{}: nowy wiersz nie może utworzyć strony typu {}

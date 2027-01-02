@@ -102,6 +102,7 @@ Folder the copies go into	A mappa, amelybe a másolatok kerülnek
 Folder with project files	Projektfájlokat tartalmazó mappa
 Folder with project files (instead of a database; default: the current folder)	Projektfájlokat tartalmazó mappa (adatbázis helyett; alapértelmezés: az aktuális mappa)
 Folders or files of EPLAN symbol library exports (.esl), separated by ;: the definitions of the symbols the macros only name are taken from them	EPLAN szimbólumkönyvtár-exportok (.esl) mappái vagy fájljai ;-vel elválasztva: innen kerülnek be azoknak a szimbólumoknak a definíciói, amelyeket a makrók csak megneveznek
+For a BMEcat catalog: name of the parts import scheme of the open project (default: the one for its supplier)	BMEcat-katalógushoz: a megnyitott projekt cikkimportálási sémájának neve (alapértelmezés: a szállítójához tartozó)
 Further parameters of the export as name=value, separated by commas	Az export további paraméterei név=érték formában, vesszővel elválasztva
 GSDML or ESI file	GSDML- vagy ESI-fájl
 Generates a schematic page per planned device that has a macro and is not in the schematic yet	Makróval rendelkező, a kapcsolási rajzon még nem szereplő tervezett készülékenként generál egy kapcsolásirajz-oldalt

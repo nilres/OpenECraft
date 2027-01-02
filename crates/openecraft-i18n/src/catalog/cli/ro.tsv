@@ -101,6 +101,7 @@ Folder of the skill, made if it is missing, for example .claude/skills/openecraf
 Folder the copies go into	Dosarul în care ajung copiile
 Folder with project files	Folder cu fișiere de proiect
 Folder with project files (instead of a database; default: the current folder)	Folder cu fișiere de proiect (în locul unei baze de date; implicit: folderul curent)
+For a BMEcat catalog: name of the parts import scheme of the open project (default: the one for its supplier)	Pentru un catalog BMEcat: numele schemei de import a articolelor din proiectul deschis (implicit: cea pentru furnizorul său)
 Further parameters of the export as name=value, separated by commas	Alți parametri ai exportului ca nume=valoare, separați prin virgule
 GSDML or ESI file	Fișier GSDML sau ESI
 Generates a schematic page per planned device that has a macro and is not in the schematic yet	Generează o pagină de schemă pentru fiecare dispozitiv planificat care are un macro și nu este încă în schemă

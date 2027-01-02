@@ -40,6 +40,7 @@ A device or a cable has a tag with a question mark, or a device has no tag: it w
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Пристрій або приладдя прикручено до листа, але у виробі не вказано кріпильні отвори, або пристрій стоїть у дверях, а у виробі не вказано виріз. Тоді схема свердління та програми верстатів припускають два отвори в протилежних кутах або виріз за контуром (Ø 22.5 мм для пристроїв керування та сигналізації), що може не підійти. Виправлення: введіть кріпильні отвори або виріз виробу за кресленням виробника або вимкніть для елемента параметр Обробка і зробіть їх вручну.
 A device tag must not be empty	Позначення пристрою не може бути порожнім
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Тканина пропускає від 0 до 1 світла, а її отвори становлять не більше цього
+A feature cannot go to the property {}	Ознаку не можна записати у властивість {}
 A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Функція переймає позначення в сусіда в напрямку пошуку, але там нікого немає, або сусід тепер має інше позначення. Функція зберігає попереднє позначення. Рішення: перемістіть її до її пристрою, перейміть позначення в її властивостях або введіть позначення, щоб воно стало власним.
 A harness goes with the source harness, an enclosure with the source panel	Джгут вказується з джерелом harness, корпус із джерелом panel
 A harness or a cable accessory shows a tag other than the name of its device	Джгут або аксесуар кабелю показує позначення, відмінне від імені свого пристрою
@@ -939,6 +940,7 @@ Greenline	Зелена розмітка
 Grid and system protection relay (voltage and frequency)	Реле захисту мережі та установки (напруга і частота)
 Ground floor	Перший поверх
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Заземлені провідники мають бути білими або сірими (NFPA 79, 13.2.3)
+Group {}	Група {}
 HMI	HMI
 HTML document for printing	Документ HTML для друку
 Half landing (two flights)	З проміжним майданчиком (два марші)
@@ -2093,6 +2095,8 @@ Rule check {}	Перевірка правила {}
 Rule checks	Перевірки правил
 Rule set verification	Перевірка за наборами правил
 Rule sets	Набори правил
+Rule {} of the features needs a feature and a property	Правилу {} ознак потрібні ознака і властивість
+Rule {} of the product groups needs a class and a product group	Правилу {} груп продуктів потрібні клас і група продуктів
 Rule {}: no macro {}	Правило {}: немає макросу {}
 Rule {}: the macro {} does not hold a whole page	Правило {}: макрос {} не містить усієї сторінки
 Rule {}: {}	Правило {}: {}
@@ -2351,7 +2355,6 @@ Supplementary field of the page's document kind (structure management)	Дода�
 Supplementary field of the page's function (structure management)	Додаткове поле функції сторінки (керування структурою)
 Supplementary field of the page's location (structure management)	Додаткове поле розташування сторінки (керування структурою)
 Supplementary fields	Додаткові поля
-Suppliers	Постачальники
 Supply and metering	Живлення та облік
 Supply network	Тип мережі
 Supply voltage	Напруга живлення
@@ -2603,7 +2606,9 @@ The part is {} terminals, the area has {}	Кількість клем у вир�
 The part numbers {} differ only in case	Номери виробів {} відрізняються лише регістром
 The part {} belongs in {}	Виріб {} має бути в {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Вироби дають позначення {} більше одного разу, або його вже має клема, яка не нумерується; позначте рядки, які треба нумерувати
+The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема імпорту виробів {} взята зі стандарту {}: щоб змінити власну схему проєкту, видаліть її зі стандарту або приберіть стандарт зі списку
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Пароль PDF має до 127 літер, цифр і знаків англійської клавіатури
+The pattern has an unknown placeholder {}	У шаблоні невідомий заповнювач {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	На схемі екран показано на інших кінцях, ніж указано для кабелю; список з'єднань відповідає схемі. Рішення: розмістіть символ екрана кабелю на кожному кінці, де екран під'єднано, або змініть кінці екрана кабелю.
 The plot boundary crosses itself	Межа ділянки перетинає сама себе
 The plot boundary encloses no area	Межа ділянки не охоплює площі
@@ -2627,6 +2632,7 @@ The project has no copper bars	У проєкті немає мідних шин
 The project has no device of this tag	У проєкті немає пристрою з цим позначенням
 The project has no linked files collected in it	У проєкті немає зібраних пов'язаних файлів
 The project has no panel layout	Проєкт не має компонування шафи
+The project has no project ID yet, which a group by device needs: save it as a new project first	Проєкт ще не має ідентифікатора, потрібного групі за пристроєм: спершу збережіть його як новий проєкт
 The project has no report blocks	У проєкті немає блоків звітів
 The project has several copper bars: name one	У проєкті кілька мідних шин: вкажіть одну
 The project has several enclosures: name one	У проєкті кілька корпусів: вкажіть один
@@ -2665,6 +2671,7 @@ The row is for the part {}, the project has {} there	Рядок стосуєть
 The rows of the part have different position numbers: {}	У рядках виробу вказано різні номери позицій: {}
 The scale must be greater than 0	Масштаб має бути більшим за 0
 The scheme has the column {} twice	Схема містить стовпець {} двічі
+The scheme has too many rules or a text that is too long	У схемі забагато правил або задовгий текст
 The scheme {} holds no settings of wires or devices, only a filter	Схема {} не містить налаштувань проводів чи пристроїв, лише фільтр
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Розділ [mill_lift] має підняти інструмент у рядку перед {x} і {y} та опустити його в рядку після них
 The section [{}] needs the placeholders {}	Розділу [{}] потрібні підстановки {}
@@ -3330,6 +3337,8 @@ yellow	жовтий
 {}: \"{}\" is not one of {}	{}: «{}» не входить до {}
 {}: a TT system needs a residual current device	{}: система TT потребує пристрою захисного вимкнення
 {}: a cable has 1 to {} cores	{}: у кабелі від 1 до {} жил
+{}: a group by device needs a device	{}: групі за пристроєм потрібен пристрій
+{}: a group by grouping needs its value	{}: групі за групуванням потрібне його значення
 {}: a layer name has at most {} characters	{}: назва шару містить не більше {} знаків
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: назва шару містить лише літери від A до Z, цифри та знаки _ - $ .
 {}: a new row cannot make a page of the type {}	{}: новий рядок не може створити сторінку типу {}

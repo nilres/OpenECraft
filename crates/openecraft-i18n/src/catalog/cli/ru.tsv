@@ -101,6 +101,7 @@ Folder of the skill, made if it is missing, for example .claude/skills/openecraf
 Folder the copies go into	Папка, в которую помещаются копии
 Folder with project files	Папка с файлами проектов
 Folder with project files (instead of a database; default: the current folder)	Папка с файлами проектов (вместо базы данных; по умолчанию: текущая папка)
+For a BMEcat catalog: name of the parts import scheme of the open project (default: the one for its supplier)	Для каталога BMEcat: имя схемы импорта изделий открытого проекта (по умолчанию: схема для его поставщика)
 Further parameters of the export as name=value, separated by commas	Дополнительные параметры экспорта в виде имя=значение через запятую
 GSDML or ESI file	Файл GSDML или ESI
 Generates a schematic page per planned device that has a macro and is not in the schematic yet	Создаёт лист схемы для каждого запланированного устройства, у которого есть макрос и которого ещё нет на схеме

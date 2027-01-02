@@ -10,6 +10,7 @@
 (included)	(incluso)
 (no cable highlighted)	(nessun cavo evidenziato)
 (no category)	(nessuna categoria)
+(not in this project)	(non in questo progetto)
 (project default)	(predefinito del progetto)
 (repairable)	(riparabile)
 (set, type to replace)	(impostata, digita per sostituirla)
@@ -64,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = non ancora nello schema
 A ? is the place of a number not given yet	Un ? indica il posto di un numero non ancora assegnato
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Un catalogo BMEcat che porta il proprio sistema di classificazione, o un elenco CSV con le colonne code, name e parent o level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Un disegno DXF o DWG come grafica nella pagina aperta, nella scala scelta
 A DXF or DWG drawing becomes a macro	Un disegno DXF o DWG diventa una macro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Un DXF o DWG di un altro settore sotto il disegno: collegato al suo file, conservato come copia incorporata, posizionato dalla sua origine
@@ -344,6 +346,7 @@ Aspects of the pages	Aspetti delle pagine
 Aspects, identifiers and work areas as a file for other projects	Aspetti, identificatori e aree di lavoro come file per altri progetti
 Assembly {}	Assieme {}
 Assembly: {}	Assieme: {}
+Assign	Assegna
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Assegna collegamenti: seleziona nello schema i conduttori tra due dispositivi › Assegna a cablaggio.
 Assign crossed wires	Assegna conduttori attraversati
 Assign numbers	Assegna numeri
@@ -570,7 +573,10 @@ Circle	Cerchio
 Circuits of a generic manifold	Circuiti di un collettore generico
 Circuits of the schematic	Circuiti dello schema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Classe del sistema di protezione contro i fulmini: la distanza delle calate, la maglia dei tetti piani e l'angolo di protezione
+Class of the parts	Classe degli articoli
 Class {}	Classe {}
+Class {} assigned to {} parts	Classe {} assegnata a {} articoli
+Classes (CSV, BMEcat)	Classi (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor e altri agenti possono usare il progetto aperto nell'editor tramite il Model Context Protocol. Vi accedono solo i programmi di questo computer che hanno il token.
 Clear	Cancella
 Clear the search	Cancella la ricerca
@@ -614,6 +620,7 @@ Click to add to the selected text.	Fai clic per aggiungere al testo selezionato.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Fare clic per disegnare la parte successiva · punti di connessione non ancora disegnati: {} · Esc per terminare
 Click to insert · Esc cancel	Fai clic per inserire · Esc per annullare
 Click to place a comment	Fai clic per inserire un commento
+Click to place a copy, as often as needed · Esc or right click to finish	Fai clic per posizionare una copia, tutte le volte che serve · Esc o clic destro per terminare
 Click to place the markup text	Fai clic per posizionare il testo dell'annotazione
 Click to place the text from the field below	Fai clic per posizionare il testo del campo sottostante
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Fare clic per posizionare {} di {}, poi altri {} · {} ruota · {} specchia · Esc o clic destro per terminare
@@ -1112,6 +1119,7 @@ Each cable takes the first part of the list with enough cores for its connection
 Each click into the page places the next one; Esc ends it	Ogni clic nella pagina posiziona la successiva; Esc termina
 Each device tag of the column links to its device on a report page	Ogni sigla di dispositivo della colonna rimanda al suo dispositivo su una pagina di report
 Each example builds on the one before and shows more of the features.	Ogni esempio si basa sul precedente e mostra più funzioni.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Ogni gruppo numera a modo suo i collegamenti che prende, le impostazioni qui numerano il resto. Per modificare i gruppi salvare uno schema, modificarlo e usarlo di nuovo
 Each point-to-point connection can belong to a harness	Ogni collegamento punto-punto può appartenere a un cablaggio
 Each request can still be taken back with one undo or Restore	Ogni richiesta si può comunque annullare con un solo annullamento o con Ripristina
 Earlier in the order of the pages	Prima nell'ordine delle pagine
@@ -1402,6 +1410,7 @@ German zones (DIN 18015-3)	Zone tedesche (DIN 18015-3)
 Getting started	Primi passi
 Give new ID	Assegna nuovo ID
 Give these pages the next free numbers	Assegna a queste pagine i prossimi numeri liberi
+Gives all imported parts a class and, by the import scheme, its product group	Dà a tutti gli articoli importati una classe e, secondo lo schema di importazione, il loro gruppo prodotti
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Assegna ai dispositivi le cui lettere non sono conformi il codice della loro classe (tutte le loro funzioni); una sigla già occupata riceve il numero successivo
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Assegna alla cartella di progetto un nuovo ID progetto, ad es. a una cartella copiata a mano che deve diventare un progetto a sé
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Assegna alle finestre del locale scelto una schermatura solare comune, ne abbassa o alza le schermature oppure le rimuove; la luce diurna in un momento è calcolata con esse
@@ -1432,7 +1441,9 @@ Group as assembly	Raggruppa come assieme
 Group column	Colonna di raggruppamento
 Group in the symbol list, e.g. your company	Gruppo nell'elenco dei simboli, ad es. la tua azienda
 Group the devices by their type (%, the type number of their part)	Raggruppa i dispositivi per tipo (%, il codice tipo del loro articolo)
+Groups by a device that is not in this project, which number nothing: {}	Gruppi per un dispositivo che non è in questo progetto e che non numerano nulla: {}
 Groups shown	Gruppi mostrati
+Groups, in this order: {}	Gruppi, in questo ordine: {}
 Guides (not imported)	Guide (non importate)
 HEATER=yes	RISCALDAMENTO=sì
 Half down	A metà abbassata
@@ -1441,6 +1452,7 @@ Handed off as job {}	Consegnato come commessa {}
 Handle	Punto di presa
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Punto di presa, spostamento, distanze, centratura, ripetizione e lunghezza di ciò che viene posizionato. L'anteprima mostra l'effetto del clic.
 Handle: {} · {}: next handle	Punto di presa: {} · {}: punto successivo
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Aggancia al cursore una copia della selezione: ogni clic ne posiziona una con nuove sigle dei dispositivi, fino a Esc o a un clic destro; gli appunti restano invariati
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurazione hardware e variabili PLC per TIA Portal e altri strumenti PLC
 Harness navigator	Navigatore cablaggi
 Harness {} cannot be told from another one by its tag: rename it	Il cablaggio {} non si distingue da un altro per la sua sigla: rinominalo
@@ -2126,6 +2138,7 @@ No changes since revision {}.	Nessuna modifica dalla revisione {}.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Qui non ci sono collegamenti senza cavo. I collegamenti tra ubicazioni richiedono un'ubicazione (+) nella sigla di entrambi i dispositivi.
 No data of other systems imported yet.	Nessun dato di altri sistemi ancora importato.
 No designation changes.	Nessuna designazione cambia.
+No device	Nessun dispositivo
 No device has its main function in the box.	Nessun dispositivo ha la sua funzione principale nel riquadro.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Nessun dispositivo ha ancora dati di montaggio: assegna ai dispositivi articoli con dimensioni (Proprietà › Articoli).
 No differences to {}.	Nessuna differenza rispetto a {}.
@@ -2341,6 +2354,7 @@ Open arrow	Freccia aperta
 Open as copy	Apri come copia
 Open as project	Apri come progetto
 Open cable ducts	Apri canaline
+Open classes…	Apri classi…
 Open demo project	Apri progetto demo
 Open door	Apri porta
 Open in a new page tab	Apri in una nuova scheda pagina
@@ -2760,7 +2774,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Guide, canaline e sba
 Raised	Alzata
 Rated current of the supply	Corrente nominale dell'alimentazione
 Read a file of the other system (CSV or JSON) and review the changes	Leggi un file dell'altro sistema (CSV o JSON) ed esamina le modifiche
+Read with the import scheme {}	Letto con lo schema di importazione {}
 Readdress card	Reindirizza scheda
+Reading the classes	Lettura delle classi
 Reading the folder…	Lettura della cartella…
 Reading the parts file	Lettura del file degli articoli
 Reading the project folder	Lettura della cartella del progetto
@@ -3757,6 +3773,7 @@ The point's coordinates in the coordinate reference system	Le coordinate del pun
 The post; its accessories are the table beams, rails and clamps	Il palo; i suoi accessori sono le travi del tavolo, le guide e i morsetti
 The pre-planning plugin is switched off	Il plugin di preprogettazione è disattivato
 The profile is not there any more	Il profilo non esiste più
+The program brings no classes: open a file with those of your classification system.	Il programma non porta classi: aprire un file con quelle del proprio sistema di classificazione.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Il programma che ha aperto il progetto non ha ancora ammesso questo computer: le modifiche sono solo in questa finestra e non sono state inviate. Tenerla aperta finché questo computer non viene ammesso, oppure salvare le modifiche altrove con Salva come.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Il programma che il PLC esegue nella simulazione (testo strutturato) e i suoi ingressi, uscite e variabili da osservare e impostare a mano
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Il progetto non può più essere conservato nel file system del browser; d'ora in poi viene conservato nel database del browser.
@@ -3903,6 +3920,7 @@ This editor has the project open: close it, then try again	Questo editor ha il p
 This end is connected; with the other end the wire is wired	Questa estremità è collegata; con l'altra il conduttore è cablato
 This format is saved when the property is saved in the property database.	Questo formato viene salvato quando la proprietà viene salvata nel database delle proprietà.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Questo driver grafico disegna una finestra senza la barra del titolo del sistema spostata rispetto al puntatore del mouse: OpenECraft la mantiene
+This group numbers nothing: choose its device in this project	Questo gruppo non numera nulla: scegliere il suo dispositivo in questo progetto
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Questa installazione viene aggiornata dal suo gestore di pacchetti o a mano: OpenECraft segnala solo una nuova versione.
 This page	Questa pagina
 This page contains schematic content which is not evaluated on non-schematic pages.	Questa pagina contiene contenuti di schema che non vengono valutati nelle pagine non di schema.
@@ -4136,7 +4154,6 @@ Whole building	Edificio intero
 Whole line-up	Intera fila
 Whole page	Pagina intera
 Whole page: {}	Pagina intera: {}
-Whole project	Intero progetto
 Whole words	Parole intere
 Width / going	Larghezza / pedata
 Width / height (mm)	Larghezza / altezza (mm)
@@ -4540,6 +4557,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, rimosso
 {} modules	{} moduli
 {} modules, {} kWp	{} moduli, {} kWp
+{} more: search for a code or a name	Altre {}: cercare un codice o un nome
 {} moved	{} spostato
 {} names were taken there and were given new ones.	{} nomi erano già in uso lì e ne hanno ricevuti di nuovi.
 {} new texts in the dictionary	{} nuovi testi nel dizionario

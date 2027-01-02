@@ -80,6 +80,7 @@ A device takes its structure from the box or region around it, and here two of t
 A door crossing is where wires, cables and tubes cross the hinge of a door leaf. It has to lie on a leaf that exists, within its height and beside the other crossings of the leaf. Fix: move, narrow or remove the crossing, or give it another leaf.	Oviläpivienti on kohta, jossa johdot, kaapelit ja putket ylittävät ovilehden saranan. Sen on sijaittava olemassa olevalla ovilehdellä, sen korkeuden sisällä ja ovilehden muiden läpivientien vieressä. Korjaus: siirrä, kavenna tai poista läpivienti tai määritä sille toinen ovilehti.
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Kangas päästää läpi 0–1 valosta, ja sen aukot ovat korkeintaan yhtä suuret
 A fax image of the PDF file cannot be read	PDF-tiedoston faksikuvaa ei voi lukea
+A feature cannot go to the property {}	Piirre ei voi mennä ominaisuuteen {}
 A ferrule keeps at least {} mm of its sleeve	Pääteholkki säilyttää vähintään {} mm metalliholkistaan
 A filler needs a minimum width	Täytemerkki tarvitsee vähimmäisleveyden
 A finding of a safety check is accepted by a person only: accept it in the Messages pane of the editor, or suggest it with suggest_check_change	Turvatarkistuksen havainnon voi hyväksyä vain ihminen: hyväksy se editorin Viestit-paneelissa tai ehdota sitä komennolla suggest_check_change
@@ -1331,6 +1332,7 @@ Grid operator rules	Verkkoyhtiön säännöt
 Grommet	Läpivientiholkki
 Ground floor	1. kerros
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Maadoitettujen johtimien on oltava valkoisia tai harmaita (NFPA 79, 13.2.3)
+Group {}	Ryhmä {}
 HMI	HMI
 HTML document for printing	HTML-asiakirja tulostusta varten
 Half landing (two flights)	Välitasanteelliset (kaksi syöksyä)
@@ -2087,7 +2089,6 @@ Not a valid grid operator profile file: {}	Ei ole kelvollinen verkkoyhtiön prof
 Not a valid project file: {}	Ei kelvollinen projektitiedosto: {}
 Not a valid project file: {}. A copy without the missing number can be saved (Rescue copy, rescue_project)	Ei kelvollinen projektitiedosto: {}. Kopio ilman puuttuvaa lukua voidaan tallentaa (Pelastuskopio, rescue_project)
 Not a valid property library: {}	Ei kelvollinen ominaisuuskirjasto: {}
-Not a voltage in V: {}	Ei ole jännite voltteina (V): {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Ei johtimen värikoodi: {} (yhdestä kuuteen kirjainta, esim. LBU)
 Not actuated	Ei aktivoitu
 Not an EPLAN project export (the root of the file is not of the type Project)	Ei ole EPLAN-projektivienti (tiedoston juurielementti ei ole tyyppiä Project)
@@ -2918,6 +2919,8 @@ Rule checks	Sääntötarkastukset
 Rule set verification	Sääntökokoelmien validointi
 Rule sets	Sääntöjoukot
 Rule sets of IEC and NFPA are both active: the conductors are sized with {}	Sekä IEC- että NFPA-sääntöjoukot ovat käytössä: johtimet mitoitetaan taulukoilla {}
+Rule {} of the features needs a feature and a property	Piirteiden sääntö {} tarvitsee piirteen ja ominaisuuden
+Rule {} of the product groups needs a class and a product group	Tuoteryhmien sääntö {} tarvitsee luokan ja tuoteryhmän
 Rule {}: as a component the macro {} would give another page	Sääntö {}: komponenttina makro {} tuottaisi toisen sivun
 Rule {}: no macro {}	Sääntö {}: ei makroa {}
 Rule {}: the macro {} does not hold a whole page	Sääntö {}: makro {} ei sisällä koko sivua
@@ -3233,7 +3236,6 @@ Supplementary field of the page's document kind (structure management)	Sivun dok
 Supplementary field of the page's function (structure management)	Sivun toiminnon lisäkenttä (rakennetunnusten hallinta)
 Supplementary field of the page's location (structure management)	Sivun sijainnin lisäkenttä (rakennetunnusten hallinta)
 Supplementary fields	Lisäkentät
-Suppliers	Toimittajat
 Supply and metering	Syöttö ja mittaus
 Supply network	Jakelujärjestelmä
 Supply voltage	Syöttöjännite
@@ -3748,10 +3750,12 @@ The part numbers {} differ only in case	Osanumerot {} eroavat vain kirjainkoolta
 The part of a device names an accessory it cannot do without, and the device does not have it, so it is missing in the bill of materials. Fix: add the accessory to the device, or correct the accessories of the part.	Laitteen osa ilmoittaa välttämättömän lisävarusteen, jota laitteella ei ole, joten se puuttuu osaluettelosta. Korjaus: lisää lisävaruste laitteeseen tai korjaa osan lisävarusteet.
 The part {} belongs in {}	Osa {} kuuluu tiedostoon {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Osat antavat nimityksen {} useammin kuin kerran, tai numeroimattomalla liittimellä on se jo; merkitse numeroitavat rivit
+The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Osien tuontimalli {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai ota standardi pois luettelosta
 The parts {} have the same ERP number {}	Osilla {} on sama ERP-numero {}
 The parts {} have the same PDM number {}	Osilla {} on sama PDM-numero {}
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	PDF-tiedoston salasanassa on enintään 127 englantilaisen näppäimistön kirjainta, numeroa ja merkkiä
 The path areas of a plot frame say where its columns and rows are. An area that overlaps another gives a position two designations, one outside the border lies where no path is, and one without width or height holds no position. Fix: correct the edges and sizes of the areas in the plot frame tab, or set the frame back to even columns and rows.	Piirustuskehyksen virtatiealueet määrittävät, missä sen sarakkeet ja rivit sijaitsevat. Toisen alueen kanssa päällekkäinen alue antaa sijainnille kaksi tunnusta, kehyksen ulkopuolella oleva alue sijaitsee paikassa, jossa ei ole virtatietä, ja leveyttä tai korkeutta vailla olevalla alueella ei ole sijaintia. Korjaus: korjaa alueiden reunat ja koot piirustuskehyksen välilehdellä tai palauta kehys tasakokoisiin sarakkeisiin ja riveihin.
+The pattern has an unknown placeholder {}	Kuviossa on tuntematon paikkamerkki {}
 The pattern of a property cannot use the flag x: {}	Ominaisuuden mallissa ei voi käyttää valitsinta x: {}
 The pattern {} is not valid	Malli {} ei ole kelvollinen
 The phases reach U, V and W of the motor in the order of anticlockwise rotation, and no contactor exchanges them. Fix: exchange two of the wires if they are swapped; if the motor is to turn that way, leave them as they are.	Vaiheet tulevat moottorin liittimiin U, V ja W vastapäivään pyörimisen järjestyksessä, eikä yksikään kontaktori vaihda niitä keskenään. Korjaus: vaihda kaksi johtoa keskenään, jos ne ovat ristissä; jos moottorin on tarkoitus pyöriä näin päin, jätä ne ennalleen.
@@ -3805,6 +3809,7 @@ The project has no device of this tag	Projektissa ei ole laitetta tällä tunnuk
 The project has no harnesses	Projektissa ei ole johtosarjoja
 The project has no linked files collected in it	Projektiin ei ole koottu linkitettyjä tiedostoja
 The project has no panel layout	Projektissa ei ole kaappiasennusta
+The project has no project ID yet, which a group by device needs: save it as a new project first	Projektilla ei ole vielä projektitunnusta, jota laitteen mukainen ryhmä tarvitsee: tallenna se ensin uutena projektina
 The project has no report blocks	Projektissa ei ole raporttilohkoja
 The project has several copper bars: name one	Projektissa on useita kuparikiskoja: nimeä yksi
 The project has several enclosures: name one	Projektissa on useita koteloita: nimeä yksi
@@ -3887,6 +3892,7 @@ The same wire number stands for different potentials, so someone who measures at
 The scale must be greater than 0	Mittakaavan on oltava suurempi kuin 0
 The scale of the floor plan must be greater than 0	Pohjapiirroksen mittakaavan on oltava suurempi kuin 0
 The scheme has the column {} twice	Kaaviossa on sarake {} kahdesti
+The scheme has too many rules or a text that is too long	Mallissa on liikaa sääntöjä tai liian pitkä teksti
 The scheme {} holds no settings of wires or devices, only a filter	Kaavassa {} ei ole johtojen tai laitteiden asetuksia, vain suodatin
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Osion [mill_lift] on nostettava työkalu rivillä ennen paikkamerkkejä {x} ja {y} ja laskettava se rivillä niiden jälkeen
 The section [{}] needs the placeholders {}	Osio [{}] tarvitsee paikkamerkit {}
@@ -5009,6 +5015,8 @@ yellow	keltainen
 {}: a busbar system has no part, the size of its bars is not known	{}: virtakiskojärjestelmällä ei ole osaa, sen kiskojen kokoa ei tiedetä
 {}: a cable has 1 to {} cores	{}: kaapelissa on 1–{} johdinta
 {}: a further placement has the connection points of its function; these values would change them	{}: toisella sijoituksella on toimintonsa liitäntäpisteet; nämä arvot muuttaisivat niitä
+{}: a group by device needs a device	{}: ryhmä laitteen mukaan tarvitsee laitteen
+{}: a group by grouping needs its value	{}: ryhmä ryhmittelyn mukaan tarvitsee sen arvon
 {}: a jumper joins no terminals of the strip	{}: silta ei yhdistä yhtään riviliitinriman riviliitintä
 {}: a jumper of terminal {} ends at a terminal that is not on the strip	{}: riviliittimen {} silta päättyy riviliittimeen, joka ei ole riviliitinrimalla
 {}: a layer name has at most {} characters	{}: tason nimessä on enintään {} merkkiä

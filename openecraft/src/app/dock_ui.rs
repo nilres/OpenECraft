@@ -1365,7 +1365,7 @@ impl App {
                 self.cmd_button(ui, Cmd::ExchangeConnectionEnds);
                 ui.separator();
             }
-            for c in [Cmd::Cut, Cmd::Copy, Cmd::Delete, Cmd::Rotate, Cmd::Mirror].into_iter().filter(|c| shown(*c)) {
+            for c in [Cmd::Cut, Cmd::Copy, Cmd::Duplicate, Cmd::Delete, Cmd::Rotate, Cmd::Mirror].into_iter().filter(|c| shown(*c)) {
                 self.cmd_button(ui, c);
             }
             if editable {

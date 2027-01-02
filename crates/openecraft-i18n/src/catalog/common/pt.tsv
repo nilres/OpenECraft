@@ -34,6 +34,7 @@ Add link	Adicionar link
 Add to favorites	Adicionar aos favoritos
 Address	Endereço
 Administrator	Administrador
+All connections of the filter	Todas as conexões do filtro
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Todas as palavras devem ser encontradas; AND, OR e NOT em maiúsculas, textos entre aspas, * e ? como curingas
 Aluminium	Alumínio
 Ambient temperature	Temperatura ambiente
@@ -111,12 +112,15 @@ Check settings	Configurações de verificação
 Check {} failed: {}	A verificação {} falhou: {}
 Checking the project	Verificando o projeto
 Checks	Verificações
+Choose class…	Escolher classe…
 Circuit	Circuito
 Circuit breaker	Minidisjuntor
 Circuits	Circuitos
 Class	Classe
+Class name	Nome da classe
 Classes	Classes
 Classification	Classificação
+Classification system	Sistema de classificação
 Clear filters	Limpar filtros
 Clearance bottom	Distância inferior
 Clearance top	Distância superior
@@ -126,6 +130,7 @@ Close	Fechar
 Closed: nothing is routed along it	Bloqueado: nada é roteado por ele
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	O Cloudflare Access pede login: use Entrar com Cloudflare Access
 Code	Código
+Code of the class	Código da classe
 Coding: {}	Codificação: {}
 Coil voltage	Tensão da bobina
 Collision class	Classe de colisão
@@ -148,6 +153,7 @@ Connect	Conectar
 Connected devices	Dispositivos conectados
 Connected to	Conectado a
 Connecting…	Conectando…
+Connection	Conexão
 Connection class	Classe de conexão
 Connection class {} already exists	A classe de conexão {} já existe
 Connection definition point	Ponto de definição de conexão
@@ -278,6 +284,9 @@ Equipotential bonding	Equipotencialização
 Error	Erro
 Errors	Erros
 Escape route	Rota de fuga
+Every page	Cada página
+Every potential	Cada potencial
+Every wire	Cada fio
 Export	Exportação
 Export as CSV…	Exportar como CSV…
 Export as JSON…	Exportar como JSON…
@@ -346,6 +355,8 @@ Grid	Grade
 Group	Grupo
 Group by	Agrupar por
 Group the pages by structure	Agrupar as páginas por estrutura
+Grouping	Agrupamento
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Agrupamento da conexão (vazio = nenhum): um grupo da numeração de fios pode tomar todas as conexões com um valor
 Groups	Grupos
 Harness	Chicote
 Harness data	Dados do chicote
@@ -371,6 +382,7 @@ Image	Imagem
 Images (PNG, JPEG)	Imagens (PNG, JPEG)
 Import	Importação
 Import schemes	Esquemas de importação
+Import schemes of parts	Esquemas de importação de peças
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importa uma configuração de hardware de CLP do AutomationML (por exemplo, exportada do TIA Portal): estações, módulos, endereços, sub-redes, conexões de portas e comentários de variáveis
 Inch	Polegada
 Incomplete	Incompleto
@@ -692,6 +704,7 @@ PLC address {} used on several cards: {}	Endereço de CLP {} usado em vários ca
 PLC address {} used {} times on card {}	Endereço de CLP {} usado {} vezes no cartão {}
 PLC card	Cartão de CLP
 PLC channels	Canais de CLP
+PLC connection points	Pontos de conexão de CLP
 PV array	Sistema fotovoltaico
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Quantidade por embalagem
@@ -1000,6 +1013,7 @@ Successor	Sucessor
 Summary	Resumo
 Supplementary field	Campo complementar
 Supplier	Fornecedor
+Suppliers	Fornecedores
 Supply	Abastecimento
 Supply system	Rede de alimentação
 Swing frame	Quadro basculante
@@ -1035,8 +1049,10 @@ Text height in mm	Altura do texto em mm
 Text to find	Texto a localizar
 Texts	Textos
 The PLC plugin is switched off	O plug-in CLP está desativado
+The catalog cannot be read: {}	Não é possível ler o catálogo: {}
 The change could not be made an undo step and was not made	A alteração não pôde virar uma etapa de desfazer e não foi feita
 The changes are listed as files only: {}	As alterações são listadas apenas como arquivos: {}
+The classes cannot be read: {}	Não é possível ler as classes: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Os comandos na sua ordem: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	As cópias recebem o número seguinte ao mais alto da sua estrutura ou seção
 The doors shown closed (otherwise they are left out and the inside shows)	As portas mostradas fechadas (caso contrário, são omitidas e o interior aparece)
@@ -1063,6 +1079,7 @@ The project changed: the simulation starts at rest again	O projeto foi alterado:
 The project has no circuits fed from the mains	O projeto não tem circuitos alimentados pela rede
 The project has no collected file {}	O projeto não tem nenhum arquivo coletado {}
 The project has no numbering scheme {}	O projeto não tem o esquema de numeração {}
+The project has no parts import scheme {}	O projeto não tem um esquema de importação de peças {}
 The project is in no commit yet	O projeto ainda não está em nenhum commit
 The project is not a project folder or split project	O projeto não é uma pasta de projeto nem um projeto dividido
 The project name is empty	O nome do projeto está vazio
@@ -1076,6 +1093,7 @@ The short and long names of the manufacturers and suppliers	Os nomes curtos e lo
 The sign-in was cancelled	O login foi cancelado
 The symbol is placed in the project	O símbolo está posicionado no projeto
 The template has no parameter {}	O modelo não tem o parâmetro {}
+The text is no BMEcat catalog	O texto não é um catálogo BMEcat
 There is a connection symbol at this point already	Já existe um símbolo de conexão neste ponto
 There is no room for the items side by side	Não há espaço para os itens lado a lado
 Thermal	Térmica
@@ -1177,6 +1195,7 @@ Weight	Peso
 When a symbol is placed	Ao posicionar um símbolo
 When devices the project has already are pasted	Ao colar dispositivos que o projeto já tem
 White	Branco
+Whole project	Projeto inteiro
 Why the message is accepted	Por que a mensagem foi aceita
 Width	Largura
 Width and height must be greater than 0	Largura e altura devem ser maiores que 0
@@ -1234,6 +1253,7 @@ yes	sim
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} já tem um plano de montagem {}
 {} cannot be operated by hand	{} não pode ser acionado manualmente
+{} cannot be read: {}	Não é possível ler {}: {}
 {} changes of the operation journal were not in the files yet: they were replayed	{} alterações do diário de operações ainda não estavam nos ficheiros: foram aplicadas de novo
 {} circuits	{} circuitos
 {} does not stand on the floor: choose a part marked for floor mounting	{} não fica no piso: escolha uma peça marcada para montagem no piso

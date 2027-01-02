@@ -101,6 +101,7 @@ Folder of the skill, made if it is missing, for example .claude/skills/openecraf
 Folder the copies go into	Složka, do které jdou kopie
 Folder with project files	Složka s projektovými soubory
 Folder with project files (instead of a database; default: the current folder)	Složka s projektovými soubory (místo databáze; výchozí: aktuální složka)
+For a BMEcat catalog: name of the parts import scheme of the open project (default: the one for its supplier)	Pro katalog BMEcat: název schématu importu artiklů otevřeného projektu (výchozí: to pro jeho dodavatele)
 Further parameters of the export as name=value, separated by commas	Další parametry exportu jako název=hodnota, oddělené čárkami
 GSDML or ESI file	Soubor GSDML nebo ESI
 Generates a schematic page per planned device that has a macro and is not in the schematic yet	Vygeneruje stránku schématu pro každý plánovaný přístroj, který má makro a ještě není ve schématu
