@@ -536,6 +536,19 @@ gibt die Seite an den Mauszeiger zurück; F9 zeigt oder verbirgt den Cursor. Die
 bleiben bei einem Textfeld, das die Tastatur hat; sie lassen sich unter *Datei ›
 Einstellungen › Tasten und Gesten* ändern.
 
+Sind mehrere Symbole ausgewählt, listet der Bereich *Eigenschaften* unter den anderen Karten
+die Eigenschaften, die ihre Betriebsmittel und ihre Funktionen gemeinsam haben, jede Liste mit
+einem Filter und *Nur mit Werten*. Ein gemeinsamer Wert wird gezeigt, *(mehrere)* steht, wo sie
+sich unterscheiden, und ein geerbter Wert erscheint blass. Eine Eingabe gilt als ein
+Rückgängig-Schritt für alle oder, wenn eines sie ablehnt, für keines; die Schaltfläche *Wert
+entfernen* neben dem Feld entfernt die Werte bei allen. Ein leeres Feld ändert nichts, wo die
+Werte sich unterscheiden, und Esc verwirft das Getippte. Was ein einzelnes Objekt benennt
+(Bezeichnung, Klemmennummer und Etage, SPS-Adresse und Kanal, Ader), steht nicht in der Liste.
+*Start › Suchen › Gleichen Typ auswählen*, auch im Kontextmenü der Auswahl, nimmt alles vom
+gleichen Typ auf der Seite dazu: gleiche Symbole, Leitungen, Texte, Formen derselben Art;
+Elemente auf einer ausgeblendeten oder gesperrten Ebene bleiben weg. Befehl: `set_properties`
+mit `objects`.
+
 ## Texte
 
 Freie Texte mit Drehung (0 … 359°, z. B. aufwärts lesend entlang einer

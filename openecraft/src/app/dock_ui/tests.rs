@@ -684,6 +684,8 @@ fn has_menu(app: &mut App, ctx: &egui::Context, pane: Pane) -> bool {
     let waits = |app: &App| {
         let s = &app.session;
         !s.analysis_current() || s.checking() || s.analysis.routes_pending || (pane == Pane::Tool(ToolPane::LibraryItems) && app.library_items.listing().is_none())
+            || (pane == Pane::Tool(ToolPane::Machining) && app.machining_ui.sheets.is_none())
+            || (pane == Pane::Tool(ToolPane::BillOfMaterials) && !app.bill_ui.ready(app.current))
     };
     let start = std::time::Instant::now();
     while waits(app) {

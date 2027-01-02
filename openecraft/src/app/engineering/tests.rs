@@ -186,6 +186,39 @@ fn the_strips_pane_gives_back_its_clicks_and_writes_a_number_left_typed() {
     assert!(!click(&ctx, tr("New terminal strip…"), |ui| strips_pane(&mut empty, &plugins, &mut st, false, &[], ui)).new_strip);
 }
 
+/// Roadmap F08.11: the findings of the check about the strip are listed once, and a click goes to the terminal.
+#[test]
+fn the_strips_pane_lists_the_findings_of_its_strip() {
+    use super::super::test_steps::click;
+    let ctx = egui::Context::default();
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::sample::demo_project();
+    let second = &strips::terminals(&prj, "-X1")[1];
+    let (page, sym, id) = (second.page, second.sym, second.id);
+    strips::set_symbol_level(&mut prj, "-X1", page, sym, 3).unwrap();
+    let without_data = prj.clone();
+    prj.strips.entry("-X1".into()).or_default();
+    let mut session = crate::session::Session::new(prj, None);
+    let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
+    // Before the first check nothing is said to be fine.
+    click(&ctx, tr("The findings are those of an earlier state of the project"), |ui| _ = strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    session.wait_opened(&plugins);
+    session.refresh(&plugins, false);
+    assert!(session.issues_current());
+    let (message, ids) = strips::level_findings(&session.prj, "-X1").into_iter().find(|(m, _)| m.contains("uses 3 levels")).unwrap();
+    assert!(ids.contains(&id) && session.analysis.issues.iter().filter(|i| i.message() == message).count() == 1);
+    let out = click(&ctx, &message, |ui| strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    assert!(out.jump.is_some_and(|(_, at)| ids.contains(&at)) && out.steps.is_empty());
+    // The check leaves out a strip without data: the window names the problem, and does not say that nothing was found.
+    let mut session = crate::session::Session::new(without_data, None);
+    session.wait_opened(&plugins);
+    session.refresh(&plugins, false);
+    assert!(session.issues_current() && session.analysis.issues.iter().all(|i| i.message() != message));
+    let ctx = egui::Context::default();
+    let seen = super::super::test_steps::texts_seen(&ctx, |ui| _ = strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    assert!(!seen.iter().any(|t| t == tr("The check found nothing about the terminals of this strip")), "{seen:?}");
+}
+
 #[test]
 fn the_plc_overview_gives_back_its_clicks_and_writes_nothing_itself() {
     use super::super::test_steps::{click, project};
@@ -565,4 +598,44 @@ fn the_macro_boxes_are_a_tree_by_macro_or_page_filtered_by_state() {
     p.app.eng.boxes_state = Some(macro_boxes::State::Current);
     assert_eq!(shown(&mut p), [false, false, false]);
     assert!(!p.frame(Vec::new(), "No macro box fits the filter.").is_empty());
+}
+
+#[test]
+fn an_update_scheme_chooses_what_the_list_of_the_macro_boxes_updates() {
+    use openecraft_core::model::macro_box::MacroUpdateScheme;
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let data = |version: &str| macros::MacroData { version: version.into(), ..Default::default() };
+    let lib = ["Pump", "Drive"].map(|name| macros::Macro { name: name.into(), data: data("2"), ..Default::default() });
+    for (m, item) in lib.iter().zip([0, 1]) {
+        let (id, item) = (prj.new_id(), prj.pages[1].symbols[item].id);
+        prj.pages[1].macro_boxes.push(macro_boxes::MacroBox { id, name: m.name.clone(), items: vec![item], source: macro_boxes::fingerprint(&m.clip), data: data("1"), ..Default::default() });
+    }
+    prj.macro_update_schemes.push(MacroUpdateScheme { name: "Drives".into(), macros: vec!["dr*".into(), "Gone".into()], ..Default::default() });
+    app.macro_lib.macros = lib.to_vec();
+    app.replace_project(prj, None);
+    let mut p = Pane { ctx, app };
+    let versions = |p: &Pane| p.app.session.prj.pages[1].macro_boxes.iter().map(|b| b.data.version.clone()).collect::<Vec<_>>();
+    p.click("Macro boxes (2)");
+    assert!(!p.frame(Vec::new(), "Update 2 changed macros").is_empty());
+    p.click("Drives");
+    assert!(!p.frame(Vec::new(), "Nothing in the project fits: Gone").is_empty());
+    p.click("Update 1 changed macros");
+    assert_eq!(versions(&p), ["1", "2"]);
+    p.app.undo(1);
+    assert_eq!(versions(&p), ["1", "1"]);
+    // A scheme that is gone updates nothing, and not every box.
+    p.app.eng.update_scheme = "Old".into();
+    p.click("Macro boxes (2)");
+    assert!(!p.frame(Vec::new(), "No update scheme Old").is_empty());
+    p.click("Update 0 changed macros");
+    assert_eq!(versions(&p), ["1", "1"]);
+    p.click("All macro boxes");
+    p.click("Update 2 changed macros");
+    assert_eq!(versions(&p), ["2", "2"]);
+    // The schemes are made and changed in their pane.
+    p.click("Macro boxes (2)");
+    p.click("New scheme…");
+    assert!(p.app.pane_shown(crate::dock::Pane::Tool(ToolPane::Schemes)));
 }

@@ -390,19 +390,21 @@ pub fn kept_symbols(prj: &Project, key: &str, limits: &[impl std::ops::Deref<Tar
     out
 }
 
-/// The outdated macro boxes of the macro `name` (of every one without) that an update leaves out for `limits`: their ids, how
+/// The outdated macro boxes of `choice` (of a macro, of an update scheme) that an update leaves out for `limits`: their ids, how
 /// many they are and why the first of them stays. An update draws the content of a box anew, which also changes the cores that end
 /// at its symbols and the harnesses of its wires, or changes it in place, if its macro has parameters: it is tried for each box
 /// the pages leave open. With [`PROJECT`] among the
 /// ids the macros the project keeps may not change either.
-pub fn kept_boxes(prj: &Project, lib: &MacroLibrary, name: Option<&str>, limits: &[impl std::ops::Deref<Target = ReadOnly>]) -> (BTreeSet<u64>, Option<(usize, String)>) {
+pub fn kept_boxes<'a>(prj: &Project, lib: &MacroLibrary, choice: impl Into<macro_boxes::Choice<'a>>, limits: &[impl std::ops::Deref<Target = ReadOnly>]) -> (BTreeSet<u64>, Option<(usize, String)>) {
     if limits.is_empty() {
         return Default::default();
     }
+    let choice = choice.into();
+    let parted = choice.parted(prj, lib);
     let (mut ids, mut told) = (BTreeSet::new(), None);
     for (at, b) in macro_boxes::all(prj) {
         let page = &prj.pages[at];
-        if name.is_some_and(|n| b.name != n) || macro_boxes::state(prj, lib, b) != macro_boxes::State::Outdated || !prj.page_editable(page) {
+        if !choice.takes(prj, lib, page, b) || parted.contains(&b.name) || macro_boxes::state(prj, lib, b) != macro_boxes::State::Outdated || !prj.page_editable(page) {
             continue;
         }
         let in_place = macro_boxes::in_place(prj, lib, b);
@@ -417,7 +419,7 @@ pub fn kept_boxes(prj: &Project, lib: &MacroLibrary, name: Option<&str>, limits:
     }
     // One the standards of the project decide on is not taken from the library.
     let newer = |k: &crate::macros::Macro| {
-        name.is_none_or(|n| k.name == n) && crate::macros::of_standards(prj, &k.name).is_none() && lib.get(&k.name).is_some_and(|m| crate::macros::as_kept(m) != *k)
+        crate::macros::of_standards(prj, &k.name).is_none() && lib.get(&k.name).is_some_and(|m| choice.takes_macro(k, m) && crate::macros::as_kept(m) != *k)
     };
     // An update also brings the macros a configuration can contain and the project lacks.
     let lacks = || prj.configuration.instances.iter().flat_map(|i| instances::missing(prj, i)).any(|n| lib.get(&n).is_some());

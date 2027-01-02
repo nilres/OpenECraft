@@ -476,6 +476,17 @@ pressing the mouse over the page gives the page back to the pointer; F9 shows or
 the cursor. The keys stay with a text field that has the keyboard; they can be changed in
 *File › Settings › Keys and gestures*.
 
+With several symbols selected, the *Properties* pane lists below the other cards the
+properties their devices and their functions have in common, each list with a filter and
+*With values only*. A value they share is shown, *(several)* stands where they differ, and an
+inherited value is shown pale. An entry goes to all of them as one undo step, or to none when
+one refuses it; the button *Remove the value* beside the field removes the values of all. An
+empty field changes nothing where the values differ, and Esc drops what was typed. What names
+a single object (designation, terminal number and level, PLC address and channel, core) is not
+listed. *Home › Find › Select same type*, also in the context menu of the selection, adds
+everything of the same type on the page: the same symbols, wires, texts, shapes of the same
+form; items on a hidden or locked layer are left out. Command: `set_properties` with `objects`.
+
 ## Texts
 
 Free texts with rotation (0 … 359°, e.g. reading upwards along a terminal
