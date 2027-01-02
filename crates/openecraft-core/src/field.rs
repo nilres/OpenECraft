@@ -13,7 +13,7 @@ use crate::netlist::Connection;
 use crate::issue::{Issue, Severity};
 use crate::routing3d::Class;
 use openecraft_i18n::{tr, tr_fmt};
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::sync::Arc;
 
 pub mod accessories;
@@ -49,7 +49,9 @@ pub struct FieldCable {
     pub segments: Vec<u64>,
     /// Length in the network, metres.
     pub network: f32,
-    /// Length with drops, enclosure lengths and reserves, metres.
+    /// What the devices at both ends add ([`extra_length`]), metres.
+    pub extra: [f32; 2],
+    /// Length with drops, enclosure lengths, reserves and the extra lengths of the devices, metres.
     pub length: f32,
     /// Cut length (rounded up), metres.
     pub cut: f32,
@@ -135,6 +137,14 @@ pub fn place_of(prj: &Project, tag: &str) -> Option<(usize, bool)> {
     Some((i, prj.layout.enclosures.iter().any(|e| same_location(&e.name, &location))))
 }
 
+/// Extra length of the field cables at their end at a device ([`extra_length`]).
+pub const EXTRA_LENGTH: &str = "device.field_cable_extra_length";
+
+/// The extra length a device gives the field cables at their end at it, metres; 0 without one.
+pub fn extra_length(prj: &Project, tag: &str) -> f32 {
+    prj.device_own(tag, EXTRA_LENGTH).and_then(|v| v.trim().parse::<f32>().ok()).filter(|m| m.is_finite()).unwrap_or(0.0)
+}
+
 /// Number of connected parts of the network (nodes without segments count alone); a closed
 /// segment connects nothing.
 fn islands(f: &Field) -> usize {
@@ -173,6 +183,7 @@ pub(crate) fn joined(prj: &Project, jobs: &[routes::Job], split: &routes::Split,
             nodes: Vec::new(),
             segments: Vec::new(),
             network: 0.0,
+            extra: job.ends.each_ref().map(|tag| extra_length(prj, tag).max(0.0)),
             length: 0.0,
             cut: 0.0,
             diameter: job.diameter,
@@ -185,7 +196,7 @@ pub(crate) fn joined(prj: &Project, jobs: &[routes::Job], split: &routes::Split,
                 fc.network = segments.iter().filter_map(|&s| f.segment(s)).map(|s| f.segment_length(s)).sum();
                 let drops = f.places[pa].drop + f.places[pb].drop;
                 let cabinets = fc.in_enclosure.iter().filter(|e| **e).count() as f32 * rules.cabinet;
-                fc.length = fc.network + drops + cabinets + 2.0 * rules.reserve;
+                fc.length = fc.network + drops + cabinets + 2.0 * rules.reserve + fc.extra.iter().sum::<f32>();
                 fc.cut = if rules.cut > 0.0 { (fc.length / rules.cut - 1e-4).ceil() * rules.cut } else { fc.length };
                 (fc.nodes, fc.segments, fc.status) = (nodes, segments, Status::Routed);
             }
@@ -233,6 +244,13 @@ fn problems(prj: &Project, plan: &Plan) -> Vec<Issue> {
             Status::Routed => {}
             Status::NotPlaced(tag) => v.push(crate::issue!(Severity::Warning, None, "Field cable {}: {} is not placed in the plant layout", c.cable, tag)),
             Status::NoPath => v.push(crate::issue!(Severity::Error, None, "Field cable {} cannot be routed from {} to {}", c.cable, c.ends[0], c.ends[1])),
+        }
+    }
+    let ends: BTreeSet<&String> = plan.cables.iter().flat_map(|c| &c.ends).collect();
+    for tag in ends {
+        let extra = extra_length(prj, tag);
+        if extra < 0.0 {
+            v.push(crate::issue!(Severity::Warning, None, "{}: the extra length of field cables of {} m is negative and not added", tag, format!("{extra:.2}")));
         }
     }
     for u in &plan.segments {

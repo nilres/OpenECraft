@@ -83,7 +83,7 @@ const PLC: [Column; 9] = [
     col(tr_const!("Symbolic address"), true),
 ];
 const PAGES: [Column; 4] = [col(tr_const!("Page"), true), col(tr_const!("Description"), true), col(tr_const!("Page type"), false), col(tr_const!("Released"), false)];
-const PARTS: [Column; 9] = [
+const PARTS: [Column; 17] = [
     col(tr_const!("Part number"), false),
     col(tr_const!("Description"), true),
     col(tr_const!("Manufacturer"), true),
@@ -93,6 +93,14 @@ const PARTS: [Column; 9] = [
     col(tr_const!("Voltage"), true),
     col(tr_const!("Current"), true),
     col(tr_const!("Devices"), false),
+    col(tr_const!("Type number"), true),
+    col(tr_const!("Power"), true),
+    col(tr_const!("Width (mm)"), true),
+    col(tr_const!("Height (mm)"), true),
+    col(tr_const!("Depth (mm)"), true),
+    col(tr_const!("Weight (kg)"), true),
+    col(tr_const!("ERP number"), true),
+    col(tr_const!("PDM number"), true),
 ];
 /// The editable columns are the fields of the results (`inspection::Field` by title).
 const INSPECTION: [Column; 24] = [
@@ -195,7 +203,7 @@ impl TableKind {
 }
 
 mod registry;
-pub use registry::{class_of, column_count, column_index, filter_rows, object_of, property_cell, property_cell_with, property_columns, rows_in, rows_with, PropColumn, ViewUnits};
+pub use registry::{cell_object, class_of, column_count, column_index, column_property, filter_rows, object_of, property_cell, property_cell_with, property_columns, rows_in, rows_with, PropColumn, ViewUnits};
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Row {
@@ -394,6 +402,7 @@ pub fn rows_of(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[Conne
         TableKind::Parts => {
             for stored in &prj.parts {
                 let part = crate::parts::shown(prj, std::borrow::Cow::Borrowed(stored));
+                let number = |v: f32| if v > 0.0 { v.to_string() } else { String::new() };
                 let used = prj.devices.values().filter(|d| d.parts.iter().any(|r| r.number == part.number)).count();
                 out.push(Row {
                     key: part.number.clone(),
@@ -403,10 +412,18 @@ pub fn rows_of(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[Conne
                         part.manufacturer.clone(),
                         part.supplier.clone(),
                         part.order_number.clone(),
-                        if part.price > 0.0 { format!("{}", part.price) } else { String::new() },
+                        number(part.price),
                         part.voltage.clone(),
                         part.current.clone(),
                         used.to_string(),
+                        part.type_number.clone(),
+                        part.power.clone(),
+                        number(part.width),
+                        number(part.height),
+                        number(part.depth),
+                        number(part.weight),
+                        part.erp_number.clone(),
+                        part.pdm_number.clone(),
                     ],
                     target: None,
                     locked: false,
@@ -487,6 +504,13 @@ fn amount(column: &'static str, value: &str) -> Result<f32, String> {
         return Err(tr_fmt!("{} must not be negative", tr(column)));
     }
     Ok(v.abs())
+}
+
+/// Sets a number field; whether it changed.
+fn set_amount(field: &mut f32, value: f32) -> bool {
+    let changed = (*field - value).abs() > f32::EPSILON;
+    *field = value;
+    changed
 }
 
 /// Sets a text field; whether it changed.
@@ -800,6 +824,14 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
                     crate::sizing::check_rating("part.current", value)?;
                     set_text(&mut part.current, value.trim())
                 }
+                9 => set_text(&mut part.type_number, value),
+                10 => set_text(&mut part.power, value.trim()),
+                11 => set_amount(&mut part.width, amount(name, value)?),
+                12 => set_amount(&mut part.height, amount(name, value)?),
+                13 => set_amount(&mut part.depth, amount(name, value)?),
+                14 => set_amount(&mut part.weight, amount(name, value)?),
+                15 => set_text(&mut part.erp_number, value.trim()),
+                16 => set_text(&mut part.pdm_number, value.trim()),
                 _ => return Err(tr_fmt!("Unknown column: {}", column)),
             });
         }
@@ -895,10 +927,14 @@ fn exported_rows(prj: &Project, kind: TableKind, rows: &[Row]) -> Vec<Vec<String
     std::iter::once(header).chain(rows.iter().map(|r| std::iter::once(&r.key).chain(&r.cells).map(|c| exported(c)).collect())).collect()
 }
 
+/// Rows of cells as CSV, `;` separated.
+pub fn csv(rows: &[Vec<String>]) -> String {
+    rows.iter().map(|r| r.iter().map(|c| crate::parts::csv_escape(c)).collect::<Vec<_>>().join(";") + "\n").collect()
+}
+
 /// The table as CSV, `;` separated.
 pub fn to_csv(prj: &Project, kind: TableKind, rows: &[Row]) -> String {
-    let line = |r: &Vec<String>| r.iter().map(|c| crate::parts::csv_escape(c)).collect::<Vec<_>>().join(";") + "\n";
-    exported_rows(prj, kind, rows).iter().map(line).collect()
+    csv(&exported_rows(prj, kind, rows))
 }
 
 /// The table as an Excel workbook of one sheet.
