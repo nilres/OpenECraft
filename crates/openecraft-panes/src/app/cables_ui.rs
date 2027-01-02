@@ -129,7 +129,9 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, sections: &[Arc<Re
                 Column::new("actions", "").fixed(32.0),
             ];
             let mut table = Table::new(ui, "cables", &cols);
-            let lengths: Vec<String> = cables.iter().map(|c| format!("{} m", c.length)).collect();
+            let unit = prj.wire_settings.cable_length_unit;
+            let suffix = format!(" {}", unit.key());
+            let lengths: Vec<String> = cables.iter().map(|c| format!("{}{suffix}", unit.from_metres(c.length))).collect();
             let used_texts: Vec<String> = cables.iter().map(|c| {
                 let links = bus_links.get(&c.tag).copied().unwrap_or(0);
                 if links > 0 {
@@ -177,7 +179,7 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, sections: &[Arc<Re
                         2 => cables[i].bus.map_or("–", |b| b.title()),
                         3 => cables[i].cores.as_str(),
                         4 => cables[i].cross_section.as_str(),
-                        5 => lengths[i].trim_end_matches(" m"),
+                        5 => lengths[i].trim_end_matches(suffix.as_str()),
                         6 => cables[i].part.as_str(),
                         7 => cables[i].description.as_str(),
                         8 => used_texts[i].as_str(),
@@ -240,7 +242,10 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, sections: &[Arc<Re
                     });
                     row.col(|ui| {
                         ui.push_id(c.id, |ui| {
-                            ui.add(egui::DragValue::new(&mut c.length).speed(0.5).range(0.0..=100000.0).clamp_existing_to_range(false).suffix(" m"));
+                            let mut length = unit.from_metres(c.length);
+                            if super::forms_ui::drag(ui, &mut length, |d| d.speed(0.5).range(0.0..=100000.0).clamp_existing_to_range(false).suffix(&suffix)).changed() {
+                                c.length = unit.to_metres(length);
+                            }
                         });
                     });
                     row.col(|ui| {

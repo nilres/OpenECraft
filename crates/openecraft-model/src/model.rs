@@ -41,6 +41,7 @@ pub mod scripts;
 pub mod bill_numbers;
 pub mod graphics;
 pub mod potentials;
+pub mod cable_size;
 pub mod checks;
 pub mod mounting;
 pub mod preplanning;
@@ -181,7 +182,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// A safety subsystem can be without a category and state an identical second channel ([`safety::Subsystem`]), both
 /// left out where they say nothing: 0.1.8 would read a missing category as category 3. The installation conditions
 /// can name the sizing tables and what those of the NFPA ask for ([`electrical::Conditions::nfpa`]), left out when not
-/// set, which 0.1.8 would drop on a save. 2026.12.22 names the device or cable of a
+/// set, which 0.1.8 would drop on a save, as it would the unit of cable lengths ([`WireSettings::cable_length_unit`]).
+/// 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
 /// and cable definitions, the layout, harnesses, side tables). The builds before would read the ids
 /// as no tag, so they refuse the file; every project is written in it. They would also drop the
@@ -3359,6 +3361,9 @@ pub struct Cable {
 }
 
 impl Cable {
+    /// Property of its second cross-section, in another unit; no calculation reads it.
+    pub const ALTERNATIVE_CROSS_SECTION: &str = "cable.alternative_cross_section";
+
     /// The own text of a property of the cable ([`crate::properties::own`]).
     pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
         crate::properties::own(prj, self.id, &self.values, key)
@@ -3996,6 +4001,9 @@ pub struct WireSettings {
     /// sources) decides: the drawing overrides it (`netlist::ends`).
     #[serde(skip_serializing_if = "is_zero")]
     pub source_by: SourceBy,
+    /// The unit the lengths of cables are entered and reported in; they are stored in metres.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub cable_length_unit: CableLengthUnit,
 }
 
 /// How the source of a connection is chosen.
@@ -4007,6 +4015,42 @@ pub enum SourceBy {
     Placement,
     /// The end whose device tag (with its structure identifiers) comes first.
     TagOrder,
+}
+
+/// The unit the lengths of cables are shown in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum CableLengthUnit {
+    #[default]
+    Metre,
+    Foot,
+}
+
+impl CableLengthUnit {
+    const METRES_PER_FOOT: f64 = 0.3048;
+
+    /// A length in metres in this unit; feet to a thousandth, so that a length entered in feet is shown as it was typed.
+    pub fn from_metres(self, metres: f32) -> f32 {
+        match self {
+            CableLengthUnit::Metre => metres,
+            CableLengthUnit::Foot => ((f64::from(metres) / Self::METRES_PER_FOOT * 1000.0).round() / 1000.0) as f32,
+        }
+    }
+
+    pub fn to_metres(self, length: f32) -> f32 {
+        match self {
+            CableLengthUnit::Metre => length,
+            CableLengthUnit::Foot => (f64::from(length) * Self::METRES_PER_FOOT) as f32,
+        }
+    }
+
+    /// The length of a cable as its reports show it: metres as entered, feet to a tenth; empty without one.
+    pub fn text(self, metres: f32) -> String {
+        match self {
+            _ if metres.is_nan() || metres <= 0.0 => String::new(),
+            CableLengthUnit::Metre => metres.to_string(),
+            CableLengthUnit::Foot => ((self.from_metres(metres) * 10.0).round() / 10.0).to_string(),
+        }
+    }
 }
 
 /// The end of a connection a connection point presets.
@@ -4043,6 +4087,7 @@ keyed!(JumpStyle { None => "none", Arc => "arc", Bridge => "bridge", Gap => "gap
 keyed!(JumpWire { Vertical => "vertical", Horizontal => "horizontal" });
 keyed!(TeeStyle { Dot => "dot", LargeDot => "large_dot", None => "none" });
 keyed!(SourceBy { Placement => "placement", TagOrder => "tag_order" });
+keyed!(CableLengthUnit { Metre => "m", Foot => "ft" });
 keyed!(ConnectionEnd { Source => "source", Target => "target" });
 
 /// Settings of the automatic wire numbering.

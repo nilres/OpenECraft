@@ -74,6 +74,21 @@ câbles et schéma de câbles, câbles dans la nomenclature selon leur longueur,
 vérifications des câbles inconnus, des conducteurs utilisés deux fois ou absents du
 câble.
 
+*Unité des longueurs de câbles* dans *Liaisons › Croisements de fils…* (`cable_length_unit --unit ft`) donne les
+longueurs de la fenêtre *Câbles*, de la vue d'ensemble des câbles, du plan de raccordement des câbles, des totaux
+de câbles et du dimensionnement des câbles en pieds au lieu de mètres. Les câbles gardent leurs longueurs,
+enregistrées en mètres ; un formulaire de rapport trouve la colonne des longueurs dans les deux unités. La
+nomenclature, les tableaux, vos propres définitions de rapport et les commandes restent en mètres.
+
+*Section alternative* dans les propriétés d'un câble contient une seconde valeur dans une autre unité, par exemple `16 AWG` à côté
+de `1.5 mm²`. Elle est saisie à la main ; ni le dimensionnement ni le choix des articles ne la lit. Vos propres définitions de rapport
+et les vues la lisent sous `cable.alternative_cross_section`. Le câble en bref vient de ses données : `cable.size`
+(`4x1.5 mm²`), `cable.type_size` précédé du type sauf si celui-ci nomme déjà la
+taille, et `cable.size_length` et `cable.type_size_length` avec la longueur dans l'unité des longueurs de câbles. Sans conducteurs
+ou sans section, la taille reste vide.
+La vérification *Section alternative des câbles* nomme une paire écartée de plus d'une taille AWG, par exemple `16 AWG` à côté de
+`2.5 mm²` ; une valeur qui n'est pas une taille unique est signalée comme non vérifiée.
+
 **Réaffecter les conducteurs** dans le menu contextuel d'un câble du navigateur des câbles place ses
 liaisons sur des conducteurs qui conviennent : un conducteur de protection sur un conducteur de
 protection, un blindage sur un blindage, et une liaison dont le fil ou le potentiel indique une

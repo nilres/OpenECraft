@@ -593,6 +593,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "orphan_definition_point" => check_orphan_points(prj),
         "cable_cores" => check_cable_cores(prj, &an.open, &an.connections),
         "core_count_mismatch" => check_core_count(prj),
+        "alternative_cross_section" => openecraft_core::second_cross_section::problems(prj),
         "conflicting_definition_points" => [openecraft_core::conndef::conflicts(prj, &an.open), openecraft_core::conndef::drawn_plans(prj, &an.connections)].concat(),
         "fluid_and_process" => check_fluid_and_process(prj, &an.index, &an.open, &an.routing),
         "structure" => {
@@ -658,6 +659,7 @@ fn odd_demo() -> Project {
     openecraft_core::production::set_termination(&mut odd, &at, &to, Some(openecraft_core::production::Termination::TwinFerrule));
     odd.pages.iter_mut().flat_map(|p| p.wires.iter_mut()).for_each(|w| w.cross_section = "0.5 mm²".into());
     odd.cables.iter_mut().for_each(|c| (c.cross_section, c.length) = ("0.5 mm²".into(), 5000.0));
+    odd.cables[0].values.insert(openecraft_core::model::Cable::ALTERNATIVE_CROSS_SECTION.into(), "16 AWG".into());
     odd.structures.define(openecraft_core::model::structure::Aspect::Function, "ZZ", "Defined");
     let mut unknown_class = openecraft_core::model::DeviceData::default();
     unknown_class.values.insert(openecraft_core::letter_codes::DEVICE_CLASS.into(), "no_such_class".into());

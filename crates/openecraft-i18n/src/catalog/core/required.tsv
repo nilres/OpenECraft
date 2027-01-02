@@ -267,6 +267,9 @@ All aspects (with product)	Alle Aspekte (mit Produkt)	Tous les aspects (avec pro
 All devices of page {} are in the schematic already	Alle Geräte der Seite {} sind bereits im Stromlaufplan	Tous les appareils de la page {} sont déjà dans le schéma développé	Todos los equipos de la página {} ya están en el esquema desarrollado
 All harnesses as KBL files (ZIP)	Alle Kabelbäume als KBL-Dateien (ZIP)	Tous les faisceaux en fichiers KBL (ZIP)	Todos los mazos como archivos KBL (ZIP)
 All symbols of the library instead of those the project uses	Alle Symbole der Bibliothek statt der im Projekt verwendeten	Tous les symboles de la bibliothèque au lieu de ceux utilisés par le projet	Todos los símbolos de la biblioteca en lugar de los que usa el proyecto
+Alternative cross-section	Alternativer Querschnitt	Section alternative	Sección alternativa
+Alternative cross-section not verified, it or the cross-section of the cable is no single size: {}	Alternativer Querschnitt nicht geprüft, er oder der Querschnitt des Kabels ist keine einzelne Größe: {}	Section alternative non vérifiée, elle ou la section du câble n'est pas une taille unique : {}	Sección alternativa no verificada, ella o la sección del cable no es un tamaño único: {}
+Alternative cross-section of cables	Alternativer Querschnitt der Kabel	Section alternative des câbles	Sección alternativa de los cables
 American wire gauge	Amerikanische Drahtstärke (AWG)	Calibre américain des fils (AWG)	Calibre de alambre estadounidense (AWG)
 Ammeter	Strommesser	Ampèremètre	Amperímetro
 Ammeter, reactive current	Strommesser, Blindstrom	Ampèremètre, courant réactif	Amperímetro, corriente reactiva
@@ -732,6 +735,7 @@ Cores against the cable part	Adern gegen den Kabelartikel	Conducteurs par rappor
 Cores and cross-section	Adern und Querschnitt	Conducteurs et section	Conductores y sección
 Cores used	Adern belegt	Âmes utilisées	Núcleos usados
 Cores × cross-section	Adern × Querschnitt	Âmes × section	Núcleos × sección
+Cores, cross-section and length	Adern, Querschnitt und Länge	Conducteurs, section et longueur	Conductores, sección y longitud
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Ecke auf Seite {} passt nicht zu ihren Verbindungslinien: sie braucht je eine Linie in ihren beiden Richtungen und keinen Anschlusspunkt dort	Le coin en page {} ne correspond pas à ses fils : il lui faut un fil dans chacune de ses deux directions et aucun point de connexion à cet endroit	La esquina en la página {} no se ajusta a sus cables: necesita un cable en cada una de sus dos direcciones y ningún punto de conexión allí
 Corner radius (mm)	Eckenradius (mm)	Rayon d'angle (mm)	Radio de esquina (mm)
 Corridor	Korridor	Couloir	Pasillo
@@ -953,6 +957,7 @@ Drive type	Antriebsart	Type d'entraînement	Tipo de transmisión
 Driven by	Angetrieben von	Entraîné par	Accionado por
 Driven machine	Angetriebene Maschine	Machine entraînée	Máquina accionada
 Drop-out time	Abfallzeit	Temps de retombée	Tiempo de desconexión
+Drum length (ft)	Trommellänge (ft)	Longueur du touret (ft)	Longitud de la bobina (ft)
 Drum length (m)	Trommellänge (m)	Longueur du touret (m)	Longitud de la bobina (m)
 Drums needed	Benötigte Trommeln	Tourets nécessaires	Bobinas necesarias
 Duct and rail totals (stock bars)	Summen Kabelkanäle und Tragschienen (Stangen)	Totaux des goulottes et rails (barres)	Totales de canaletas y carriles (barras)
@@ -1597,6 +1602,7 @@ Left door leaf (front view)	Linker Türflügel (Frontansicht)	Vantail gauche de 
 Left out, as they are links to a folder, to nothing or to a file that is not the project's: {}	Weggelassen, da es Verknüpfungen zu einem Ordner, ins Leere oder zu einer Datei sind, die nicht zum Projekt gehört: {}	Laissés de côté, car ce sont des liens vers un dossier, vers rien ou vers un fichier qui n'appartient pas au projet : {}	Omitidos por ser enlaces a una carpeta, a nada o a un archivo que no es del proyecto: {}
 Left side panel	Linke Seitenwand	Paroi latérale gauche	Panel lateral izquierdo
 Legend plate text	Schildtext	Texte de l'étiquette	Texto de la placa
+Length (ft)	Länge (ft)	Longueur (ft)	Longitud (ft)
 Length (m)	Länge (m)	Longueur (m)	Longitud (m)
 Length (mm)	Länge (mm)	Longueur (mm)	Longitud (mm)
 Length known (not calculated)	Länge bekannt (nicht berechnet)	Longueur connue (non calculée)	Longitud conocida (no calculada)
@@ -1648,6 +1654,7 @@ Location designation	Ortskennzeichen	Désignation de localisation	Designación d
 Location of the page	Ort der Seite	Emplacement de la page	Ubicación de la página
 Longest RCD trip time at 5 × IΔn (ms)	Längste RCD-Auslösezeit bei 5 × IΔn (ms)	Temps de déclenchement DDR maximal à 5 × IΔn (ms)	Tiempo máximo de disparo del diferencial a 5 × IΔn (ms)
 Longest RCD trip time at IΔn (ms)	Längste RCD-Auslösezeit bei IΔn (ms)	Temps de déclenchement DDR maximal à IΔn (ms)	Tiempo máximo de disparo del diferencial a IΔn (ms)
+Longest cable (ft)	Längstes Kabel (ft)	Câble le plus long (ft)	Cable más largo (ft)
 Longest cable (m)	Längstes Kabel (m)	Câble le plus long (m)	Cable más largo (m)
 Longest trip time of selective RCDs at 5 × IΔn (ms)	Längste Auslösezeit selektiver RCDs bei 5 × IΔn (ms)	Temps de déclenchement maximal des DDR sélectifs à 5 × IΔn (ms)	Tiempo máximo de disparo de diferenciales selectivos a 5 × IΔn (ms)
 Longest trip time of selective RCDs at IΔn (ms)	Längste Auslösezeit selektiver RCDs bei IΔn (ms)	Temps de déclenchement maximal des DDR sélectifs à IΔn (ms)	Tiempo máximo de disparo de diferenciales selectivos a IΔn (ms)
@@ -3320,6 +3327,7 @@ The address has to start with https:// or ssh://, or read user@server:path	Die A
 The address holds a sign-in (the part before the @), which would be kept in the repository: leave it out. Git asks for it with its credential helper	Die Adresse enthält eine Anmeldung (den Teil vor dem @), die im Repository gespeichert würde: Lassen Sie sie weg. Git fragt mit seinem Credential Helper danach	L'adresse contient une identification (la partie avant le @), qui serait conservée dans le dépôt : retirez-la. Git la demande avec son assistant d'identification	La dirección contiene un inicio de sesión (la parte antes de la @), que se guardaría en el repositorio: quítelo. Git lo pide con su asistente de credenciales
 The address {} is out of range	Die Adresse {} liegt außerhalb des Bereichs	L'adresse {} est hors de la plage	La dirección {} está fuera del rango
 The address, the function text and the linked location of each I/O point of a card as texts of their own	Die Adresse, der Funktionstext und der verlinkte Ort jedes E/A-Punkts einer Karte als eigene Texte	L'adresse, le texte de fonction et l'emplacement lié de chaque point E/S d'une carte sous forme de textes séparés	La dirección, el texto de función y la ubicación enlazada de cada punto de E/S de una tarjeta como textos propios
+The alternative cross-section of a cable is more than one AWG size away from its cross-section, so one of the two is wrong. The calculations and the choice of parts take the cross-section. Fix: correct the wrong one, or clear the alternative cross-section.	Der alternative Querschnitt eines Kabels liegt mehr als eine AWG-Größe neben seinem Querschnitt, einer der beiden ist also falsch. Die Berechnungen und die Artikelauswahl nehmen den Querschnitt. Abhilfe: den falschen Wert berichtigen oder den alternativen Querschnitt leeren.	La section alternative d'un câble s'écarte de sa section de plus d'une taille AWG ; l'une des deux est donc fausse. Les calculs et le choix des articles prennent la section. Solution : corriger la valeur fausse, ou vider la section alternative.	La sección alternativa de un cable se aparta más de un tamaño AWG de su sección, así que una de las dos es incorrecta. Los cálculos y la elección de artículos toman la sección. Solución: corregir la incorrecta o vaciar la sección alternativa.
 The answer is OK, Not OK or Not applicable, not {}	Die Antwort ist OK, Nicht OK oder Entfällt, nicht {}	La réponse est OK, Non conforme ou Sans objet, pas {}	La respuesta es OK, No conforme o No aplicable, no {}
 The answer of gh cannot be read. A newer version of gh can help	Die Antwort von gh ist nicht lesbar. Eine neuere Version von gh kann helfen	La réponse de gh est illisible. Une version plus récente de gh peut aider	La respuesta de gh no se puede leer. Una versión más reciente de gh puede ayudar
 The answer of the program that has the project open cannot be read: {}	Die Antwort des Programms, das das Projekt geöffnet hat, kann nicht gelesen werden: {}	La réponse du programme qui a ouvert le projet ne peut pas être lue : {}	No se puede leer la respuesta del programa que tiene abierto el proyecto: {}
@@ -3986,6 +3994,7 @@ Tonne	Tonne	Tonne	Tonelada
 Too warm: {}	Zu warm: {}	Trop chaud : {}	Demasiado caliente: {}
 Tool number {} is used twice	Werkzeugnummer {} ist doppelt vergeben	Le numéro d'outil {} est utilisé deux fois	El número de herramienta {} se usa dos veces
 Tool {} has no usable size	Werkzeug {} hat keine brauchbare Größe	L'outil {} n'a pas de dimension utilisable	La herramienta {} no tiene un tamaño utilizable
+Total length (ft)	Gesamtlänge (ft)	Longueur totale (ft)	Longitud total (ft)
 Total length (m)	Gesamtlänge (m)	Longueur totale (m)	Longitud total (m)
 Total length (mm)	Gesamtlänge (mm)	Longueur totale (mm)	Longitud total (mm)
 Total of {} devices	Summe von {} Geräten	Total de {} appareils	Total de {} dispositivos
@@ -4065,6 +4074,8 @@ Type designation (%)	Typkennzeichen (%)	Désignation de type (%)	Designación de
 Type numbers	Typnummern	Références de type	Números de tipo
 Type of check	Art der Prüfung	Type de vérification	Tipo de comprobación
 Type of the part (%)	Typ des Artikels (%)	Type de l'article (%)	Tipo de la pieza (%)
+Type, cores and cross-section	Typ, Adern und Querschnitt	Type, conducteurs et section	Tipo, conductores y sección
+Type, cores, cross-section and length	Typ, Adern, Querschnitt und Länge	Type, conducteurs, section et longueur	Tipo, conductores, sección y longitud
 U max (V)	U max (V)	U max (V)	U máx. (V)
 U mean (V)	U mittel (V)	U moy. (V)	U media (V)
 U min (V)	U min (V)	U min (V)	U mín. (V)
@@ -4901,6 +4912,7 @@ yellow	gelb	jaune	amarillo
 {}: accessory {} fits none of the device's parts	{}: Zubehör {} passt zu keinem Artikel des Geräts	{} : l'accessoire {} ne convient à aucun article de l'appareil	{}: el accesorio {} no es compatible con ningún artículo del equipo
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: Bedienteil {} liegt {} mm über dem Boden, empfohlen {} … {} mm	{} : l'organe de commande {} est à {} mm au-dessus du sol, recommandé {} … {} mm	{}: el actuador {} está a {} mm sobre el suelo, recomendado {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: Fangstange {} steht neben den Dächern	{} : la tige captrice {} est hors des toits	{}: la punta captadora {} está fuera de los tejados
+{}: alternative cross-section {} does not fit the cross-section {}, which the calculations take	{}: alternativer Querschnitt {} passt nicht zum Querschnitt {}, den die Berechnungen nehmen	{} : la section alternative {} ne correspond pas à la section {}, que prennent les calculs	{}: la sección alternativa {} no corresponde a la sección {}, que toman los cálculos
 {}: auxiliary function(s) without main function	{}: Hilfsfunktion(en) ohne Hauptfunktion	{} : fonction(s) auxiliaire(s) sans fonction principale	{}: función(es) auxiliar(es) sin función principal
 {}: block {} has no terminal on level {}	{}: Block {} hat keine Klemme auf Etage {}	{} : le bloc {} n'a pas de borne à l'étage {}	{}: el bloque {} no tiene borne en el nivel {}
 {}: block {} has two terminals on level {}	{}: Block {} hat zwei Klemmen auf Etage {}	{} : le bloc {} a deux bornes à l'étage {}	{}: el bloque {} tiene dos bornes en el nivel {}

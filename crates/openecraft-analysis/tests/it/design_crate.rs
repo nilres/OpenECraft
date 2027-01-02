@@ -1,5 +1,6 @@
 //! Tests of `openecraft-design` that need the rest of core (the sample project, edits, the analysis).
 
+mod second_cross_section;
 mod climate;
 mod conndef;
 mod core_rules;

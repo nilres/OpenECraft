@@ -77,6 +77,21 @@ platziert sie wieder automatisch. Berichte Kabelübersicht und
 Kabelplan, Kabel in der Stückliste nach Länge, Prüfungen auf unbekannte Kabel, Adern, die
 doppelt verwendet werden oder nicht im Kabel sind.
 
+*Einheit der Kabellängen* in *Verbindungen › Leitungskreuzungen…* (`cable_length_unit --unit ft`) gibt die Längen
+im Fenster *Kabel*, in der Kabelübersicht, im Kabelanschlussplan, in den Kabelsummen und in der
+Kabeldimensionierung in Fuß statt in Metern an. Die Kabel behalten ihre Längen, gespeichert in Metern; ein
+Auswertungsformular findet die Längenspalte in beiden Einheiten. Die Stückliste, die Tabellen, eigene
+Auswertungsdefinitionen und die Befehle bleiben bei Metern.
+
+*Alternativer Querschnitt* in den Eigenschaften eines Kabels enthält einen zweiten Wert in einer anderen Einheit, etwa `16 AWG`
+neben `1.5 mm²`. Er wird eingetippt; weder die Bemessung noch die Auswahl der Artikel liest ihn. Eigene Auswertungsdefinitionen und
+Ansichten lesen ihn als `cable.alternative_cross_section`. Das Kabel in Kurzform ergibt sich aus seinen Daten: `cable.size`
+(`4x1.5 mm²`), `cable.type_size` mit dem Typ davor, sofern der Typ die Größe nicht schon
+nennt, sowie `cable.size_length` und `cable.type_size_length` mit der Länge in der Einheit der Kabellängen. Ohne Adern oder ohne
+Querschnitt bleibt die Größe leer.
+Die Prüfung *Alternativer Querschnitt der Kabel* nennt ein Paar, das mehr als eine AWG-Größe auseinanderliegt, etwa `16 AWG` neben
+`2.5 mm²`; ein Wert, der keine einzelne Größe ist, wird als nicht geprüft gemeldet.
+
 **Adern neu zuordnen** im Kontextmenü eines Kabels im Kabel-Navigator legt seine Verbindungen auf
 passende Adern: einen Schutzleiter auf eine Schutzleiterader, einen Schirm auf einen Schirm und eine
 Verbindung, deren Leitung oder Potenzial einen Querschnitt oder deren Leitung eine Farbe angibt, nur

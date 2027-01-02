@@ -5,7 +5,7 @@ use crate::session::Session;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_i18n::tr;
 use openecraft_core::geom::{p, P};
-use openecraft_core::model::{JumpStyle, JumpWire, Project, SourceBy, TeeStyle, Wire, WireSettings};
+use openecraft_core::model::{CableLengthUnit, JumpStyle, JumpWire, Project, SourceBy, TeeStyle, Wire, WireSettings};
 use openecraft_core::render::jumps;
 
 /// The wire settings `after` instead of the project's, as an edit that stays open while the user clicks: one undo
@@ -40,6 +40,13 @@ pub fn source_by_title(s: SourceBy) -> &'static str {
     match s {
         SourceBy::Placement => tr("By placement: the end placed first"),
         SourceBy::TagOrder => tr("By tag order: the end whose device tag comes first"),
+    }
+}
+
+pub fn cable_length_unit_title(u: CableLengthUnit) -> &'static str {
+    match u {
+        CableLengthUnit::Metre => tr("Metres (m)"),
+        CableLengthUnit::Foot => tr("Feet (ft)"),
     }
 }
 
