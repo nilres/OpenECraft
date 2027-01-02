@@ -112,8 +112,8 @@ pub fn workbook(rows: Vec<Vec<String>>) -> Vec<u8> {
     xlsx::write_exact(&[("Missing words".into(), rows)])
 }
 
-/// The cells of the CSV or the first sheet of the workbook `bytes`.
-fn read(bytes: &[u8]) -> Result<Vec<Vec<Cell>>, String> {
+/// The cells of the CSV ([`csv`]) or the first sheet of the workbook `bytes`, as a spreadsheet saved it.
+pub fn read(bytes: &[u8]) -> Result<Vec<Vec<Cell>>, String> {
     if bytes.starts_with(b"PK") {
         return Ok(xlsx::read_cells(bytes)?.into_iter().next().map(|(_, rows)| rows).unwrap_or_default());
     }

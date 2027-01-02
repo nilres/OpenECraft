@@ -67,6 +67,17 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   rail the first one lies on and ends with it; beside a rail it ends with the face, and across
   its rail it has only one device. Those that find no room stay to be placed with the next
   click. In a room devices are placed one by one. Command: `place_devices_in_row`.
+- *Placement options* above the view say how a device, a row, an accessory, a rail, a cable duct or a
+  busbar system is placed in a cabinet, and the preview shows what the click does. *Handle*: the
+  point that hangs on the pointer, of a row that of its first device. *Offset*: how far from the
+  point clicked it goes. *Centred*: in the middle of the free space, between its neighbours, else on
+  its rail or face: a device along its rail, a row as a whole, a rail or duct along its length. What
+  does not fit in between goes as without the option. *Count* (accessories, rails, ducts, busbars)
+  repeats it in a direction with a gap, as often as there is room. *Length* (rails, ducts, busbars)
+  takes that of the free space, or that of the nearest rail or duct that runs the same way: both ends
+  of one beside it, the length of one in line with it. The options stay set until *Reset*. The
+  commands `place_cabinet_device`, `place_devices_in_row`, `place_accessory` and `place_profile` take
+  the same options.
 - **Handle and mounting point.** An item dragged alone or placed is held by one of its
   points, the *handle* (red): the edges and the middle of the rail clip of a device, the
   corners, edge middles and middle of its back, or the drill holes and handles of its part. `A` takes the next

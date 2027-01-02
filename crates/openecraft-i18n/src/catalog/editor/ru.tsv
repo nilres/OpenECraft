@@ -351,6 +351,7 @@ Automatic (from the potential definition)	Автоматически (из оп�
 Automatic ({})	Автоматически ({})
 Automatic accessories	Автоматические принадлежности
 Automatic configuration	Автоматическая конфигурация
+Automatic page names	Автоматические имена листов
 Automatic placement	Автоматическое размещение
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Автоматически: как решает чертёж; Никогда: без перекрёстных ссылок; Всегда: также те, что показывает соседняя функция того же устройства
 Automatic: {}	Автоматически: {}
@@ -421,6 +422,8 @@ Bus system	Шинная система
 Bus systems	Шинные системы
 Bus topology	Топология шины
 Busbar systems in the duct and rail totals	Системы сборных шин в итогах по каналам и рейкам
+By description	По описанию
+By identifier	По идентификатору
 By macro	По макросам
 By page	По листам
 By placement: the end placed first	По размещению: конец, размещённый первым
@@ -888,6 +891,7 @@ Device numbering	Нумерация устройств
 Device numbering…	Нумерация устройств…
 Device properties	Свойства устройства
 Device selection	Выбор устройства
+Device tags ({} of {} change)	Обозначения устройств (изменяется {} из {})
 Device tags, separated by commas	Обозначения устройств через запятую
 Device {} exists: {} joins it with its functions, parts and places.	Устройство {} существует: {} объединяется с ним вместе с функциями, изделиями и местами.
 Device, terminal, wire and cable markers for marking software	Маркировка устройств, клемм, проводов и кабелей для программ маркировки
@@ -972,6 +976,7 @@ Dot	Точка
 Double door	Двустворчатая
 Double-click	Двойной щелчок
 Double-click on a device, a cable or a wire	Двойной щелчок по устройству, кабелю или проводу
+Double-click to change the value	Дважды щёлкните, чтобы изменить значение
 Down conductors	Токоотводы
 Download into database	Загрузить в базу данных
 Download project	Скачать проект
@@ -1191,6 +1196,7 @@ Fill:	Заливка:
 Filled	С заливкой
 Filled arrow	Залитая стрелка
 Filter by kind, key or standard	Фильтр по виду, ключу или стандарту
+Filter fails	Ошибка фильтра
 Filter…	Фильтр…
 Find	Найти
 Find a command	Найти команду
@@ -1274,6 +1280,7 @@ From the function definition	Из определения функции
 From the left end	От левого конца
 From the light the surfaces of the room reflect to the eyes	От света, который поверхности помещения отражают в глаза
 From the part data	Из данных изделия
+From the point clicked to where it goes, to the right and down	От указанной точки до места размещения, вправо и вниз
 From the standard {}: copy it to change it	Из стандарта {}: скопируйте, чтобы изменить
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	От начала до выхода, в плане здания; на виде освещения они перетаскиваются, двойной щелчок по пути добавляет точку
 From the top left corner of the drawing area	От левого верхнего угла области чертежа
@@ -1351,6 +1358,7 @@ Half down	Наполовину вниз
 Hand off as a job	Передать как задание
 Handed off as job {}	Передано как задание {}
 Handle	Точка захвата
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Точка захвата, смещение, центрирование, повтор и длина размещаемого. Предпросмотр показывает, что сделает щелчок.
 Handle: {} · {}: next handle	Точка захвата: {} · {}: следующая точка
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Аппаратная конфигурация и теги ПЛК для TIA Portal и других средств ПЛК
 Harness navigator	Навигатор жгутов
@@ -1489,6 +1497,7 @@ In strip order; PE and other non-numeric terminals keep their designation	В п�
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	В браузере работают только службы, которые разрешают запросы с веб-страниц (Anthropic разрешает; для Ollama задайте OLLAMA_ORIGINS).
 In the filtered rows	В отфильтрованных строках
 In the middle of the first wire	В середине первого провода
+In the middle of the free space: between its neighbours, else on its rail or face	Посередине свободного места: между соседями, иначе на своей рейке или поверхности
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	В середине передного или правого ската, на плоской крыше с наклоном вперёд; переместите его на место
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	В редакторе страниц, редакторе символов, на плане помещения и в виде поля; никогда не печатается и не экспортируется
 In the project	В проекте
@@ -1503,6 +1512,7 @@ Input bytes	Байты входов
 Input of the PLC	Вход ПЛК
 Inputs	Входы
 Insert	Вставка
+Insert 1 page	Вставить 1 лист
 Insert a group of items (anchored items go to their place, the others where you click)	Вставить группу элементов (привязанные – на своё место, остальные – в точку щелчка)
 Insert as report page	Вставить как лист отчёта
 Insert center	Центр вставки
@@ -1512,6 +1522,8 @@ Insert mounting layout page	Вставить лист монтажного пл�
 Insert page	Вставить лист
 Insert placeholder…	Вставить заполнитель…
 Insert with	Вставить с
+Insert {} pages	Вставить листы: {}
+Inserted as	Вставляется как
 Inserted {}	Вставлен {}
 Inserts a point in the middle of the segment	Вставляет точку в середину сегмента
 Inside temperature	Внутренняя температура
@@ -1685,6 +1697,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Список для
 List projects	Список проектов
 Listening on {}	Прослушивание {}
+Lists and turns only the pages of a working section; the page open is always listed	Показывает и листает только листы рабочего раздела; открытый лист всегда в списке
 Live	Под напряжением
 Load WASM plugin…	Загрузить плагин WASM…
 Load losses	Потери короткого замыкания
@@ -2247,6 +2260,7 @@ Origin of the plant	Начало координат установки
 Origin x	Начало координат x
 Origin y	Начало координат y
 Origin z	Начало координат z
+Original designation	Исходное обозначение
 Other service (OpenAI compatible)	Другая служба (совместимая с OpenAI)
 Other values ({})	Другие значения ({})
 Otherwise from the plant layout, or next to the other line-ups	Иначе по плану установки или рядом с другими рядами корпусов
@@ -2306,6 +2320,7 @@ Page tree	Дерево листов
 Page {} (deleted)	Лист {} (удалён)
 Page {} ({})	Лист {} ({})
 Page {} belongs to option {}, which is switched off.	Лист {} относится к опции {}, которая отключена.
+Page {} cannot be replaced: working sections keep something on it	Лист {} нельзя заменить: рабочие разделы сохраняют на нём часть содержимого
 Page {} cannot be told apart by its name, rename it first	Страницу {} нельзя отличить по имени, сначала переименуйте её
 Page {} is locked by {}: nothing can be copied onto it.	Лист {} заблокирован пользователем {}: на него ничего нельзя скопировать.
 Page {} is now page {}	Лист {} теперь лист {}
@@ -2355,6 +2370,8 @@ Parts with functions: the device gets the part, its first function is placed.	И
 Parts without a device ({})	Изделия без устройства ({})
 Parts: {}	Изделия: {}
 Paste	Вставить из буфера
+Paste pages adapted	Вставить листы с изменениями
+Paste pages adapted…	Вставить листы с изменениями…
 Paste rows	Вставить строки
 Patches of sunlight	Пятна солнечного света
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Путь для кабелей, трубок или проводов над панелью: щёлкайте углы, двойной щелчок или Enter – завершить
@@ -2406,6 +2423,7 @@ Place {} devices in a row	Разместить {} устройств в ряд
 Placed by hand	Размещено вручную
 Placed by hand; choosing a side places them anew.	Размещены вручную; выбор стороны размещает их заново.
 Placed here: {}	Размещено здесь: {}
+Placed {} of {}: no room for more	Размещено {} из {}: больше нет места
 Placed {}× in the project	Размещено в проекте: {}×
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Размещено, не на схеме: защитное устройство не выбрано (выделите его и используйте «Добавить на схему»)
 Placed, not in the schematic: {}	Размещено, не на схеме: {}
@@ -2415,6 +2433,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Заполнит�
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Заполнители, например {MOTOR}, в обозначениях, текстах и текстах функций заполняются при вставке.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Заполнители: {n} счётчик (отдельно для каждого значения остального текста), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Без {n} соединения с одинаковым текстом получают общий номер.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Заполнители: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Параметры размещения
 Placement schemes	Схемы размещения
 Placements: {} of {} checked	Размещения: отмечено {} из {}
 Places	Места
@@ -2456,7 +2475,6 @@ Port B	Порт B
 Portrait	Книжная
 Position X {} mm, Y {} mm	Положение X {} мм, Y {} мм
 Position in the parts list	Позиция в перечне элементов
-Position number	Номер позиции
 Position numbers	Номера позиций
 Position of the cursor	Положение курсора
 Position of the cursor from the base point	Положение курсора от базовой точки
@@ -2575,6 +2593,7 @@ Reading the reference drawing failed: {}	Не удалось прочитать 
 Reading the reference drawings	Чтение опорных чертежей
 Reading {}	Чтение {}
 Reads a new revision from another file and links that file	Читает новую ревизию из другого файла и связывает этот файл
+Reads the edited table and shows what it would change	Считывает изменённую таблицу и показывает, что она изменит
 Reads the linked file again: placement and the layers switched stay	Заново читает связанный файл: размещение и переключённые слои сохраняются
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Заново читает связанные файлы опорных чертежей; размещение и переключённые слои сохраняются
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Читает год погоды места из файла погоды (EPW): солнце и небо каждого из его 8760 часов
@@ -2680,6 +2699,7 @@ Repairing the project folder	Исправление папки проекта
 Repeat	Повторить
 Replace	Заменить
 Replace all	Заменить все
+Replace pages of the same name	Заменять листы с тем же именем
 Replace part…	Заменить изделие…
 Replace text	Заменить текст
 Replace the machine	Заменить станок
@@ -2694,6 +2714,7 @@ Replaces the GEN.* parts in the database with the current example catalog (inclu
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	Заменяет библиотеку компании собственными основными надписями, схемами отчётов и рамками проекта (редакторы сервера изделий)
 Replaces the content of the macro boxes whose macro changed in the library	Заменяет содержимое рамок макросов, макрос которых изменился в библиотеке
 Replaces the current version with yours as a change you can undo; the next save stores it	Заменяет текущую версию вашей как изменение, которое можно отменить; следующее сохранение запишет её
+Replaces the page	Заменяет лист
 Replaces the pages of this block	Заменяет листы этого блока
 Replaces the symbol of many placements throughout the project in one undo step: choose a placed symbol, check its placements and choose the symbol to draw them with.	Заменяет символ многих размещений во всём проекте за один шаг отмены: выберите размещённый символ, отметьте его размещения и выберите символ, которым их рисовать.
 Reply	Ответить
@@ -2854,6 +2875,7 @@ Save page as template	Сохранить лист как шаблон
 Save page as template…	Сохранить лист как шаблон…
 Save programs…	Сохранить программы…
 Save removal list…	Сохранить список на удаление…
+Save selected wires…	Сохранить выбранные провода…
 Save selection as macro…	Сохранить выделенное как макрос…
 Save shared projects to the project server automatically	Автоматически сохранять общие проекты на сервере проектов
 Save the box content as the macro in the library	Сохранить содержимое рамки как макрос в библиотеке
@@ -3082,6 +3104,7 @@ Shows the rooms in emergency operation: the light on their floors straight from 
 Shows the rooms over the year of weather of the plot: at each point of their working planes the hours of the year in which the sun shines on it, the blinds raised	Показывает помещения за год погоды участка: в каждой точке их рабочих плоскостей часы года, в которые на неё светит солнце, жалюзи подняты
 Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance	Показывает помещения за год погоды участка: в каждой точке их рабочих плоскостей долю в процентах часов использования, в которые один дневной свет достигает требуемой освещённости
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	Показывает помещения вместе со светильниками и дневным светом: освещённость на их рабочих плоскостях при освещённости снаружи участка под пасмурным небом
+Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page	Показывает структуру, имена, описания и обозначения устройств скопированных листов, чтобы изменить их до вставки после текущего листа
 Shows the task area in the lighting view	Показывает рабочую зону на виде освещения
 Shows the window in use full screen; F11 again ends it	Показывает используемое окно во весь экран; повторное F11 выключает режим
 Side of the connection point designation that the automatic placement tries first; it turns with the symbol, and other texts or wires there still push the designation aside	Сторона обозначения точки подключения, которую автоматическое размещение пробует первой; она поворачивается вместе с символом, а другие тексты или соединения там по-прежнему сдвигают обозначение
@@ -3129,6 +3152,7 @@ Sort by designation	Сортировать по обозначению
 Sort by number	Сортировать по номеру
 Sort order	Порядок сортировки
 Sort pages by designation	Сортировать листы по обозначению
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Один раз сортирует идентификаторы каждого уровня; затем их снова можно перемещать вручную
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Сортирует листы внутри их разделов по обозначению: уровни дерева листов и порядок видов документов (управление структурой)
 Source and target	Источник и цель
 Source and target of connections	Источник и цель соединений
@@ -3194,8 +3218,10 @@ Structure box: draw a rectangle around an area whose devices take other function
 Structure identifiers (IEC 81346), templates and work areas	Идентификаторы структуры (IEC 81346), шаблоны и рабочие области
 Structure in the box	Структура в рамке
 Structure management	Управление структурой
+Structure of the source	Структура источника
 Structure of the target page	Структура целевого листа
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Структурированный текст (IEC 61131-3): входы и выходы ПЛК по имени или адресу; таймеры, счётчики и детекторы фронтов объявляются между VAR и END_VAR.
+Structures, names, descriptions and tags as in the source again	Структуры, имена, описания и обозначения снова как в источнике
 Style	Стиль
 Sub-segment	Подсегмент
 Submit again	Отправить снова
@@ -3363,6 +3389,7 @@ The definition was changed meanwhile: Save replaces that version	Определ�
 The description and the values of the existing device stay; only missing ones are filled in.	Описание и значения существующего устройства сохраняются; дополняются только недостающие.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Устройство или распределительная коробка цепи, от которой идёт кабель следующего устройства: там цепь разветвляется
 The devices do not fit onto the rail	Устройства не помещаются на рейку
+The devices of a page move along with its structure. An empty name takes the free name shown.	Устройства листа переходят вместе с его структурой. Пустое имя получает показанное свободное имя.
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Устройства симуляции с их состоянием, напряжением и током, а также сценарии проекта
 The dictionary is empty: collect the texts from the project.	Словарь пуст: соберите тексты из проекта.
 The differences changed meanwhile	Различия тем временем изменились
@@ -3422,6 +3449,7 @@ The list changed since it was shown	Список изменился с моме�
 The list changed since it was shown. Try again.	Список изменился с момента показа. Повторите попытку.
 The list changed since it was shown; nothing was changed.	Список изменился с момента показа; ничего не изменено.
 The list is not complete.	Список неполный.
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Список проводов, выбранных на показанной странице, экспортированных или нет; они не отмечаются как экспортированные
 The local recovery copy is of {}: your latest changes are not in it yet	Локальная копия восстановления от {}: ваших последних изменений в ней ещё нет
 The lock was refused	Блокировка отклонена
 The logo is fitted into this area keeping its aspect ratio	Логотип вписывается в эту область с сохранением пропорций
@@ -3534,6 +3562,7 @@ The project's own title blocks and report schemes	Собственные осн�
 The properties of the open project; changing them locks the project data	Свойства открытого проекта; их изменение блокирует данные проекта
 The properties of the selection in a window beside the page	Свойства выделенного в окне рядом с листом
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Тем временем свойства были изменены на сервере проектов. Перезагрузка покажет их; введённое вами будет заменено.
+The quantity of every device as a table to edit in a spreadsheet and import again	Количество для каждого устройства в виде таблицы для изменения в электронной таблице и повторного импорта
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Рейка или монтажное основание; его принадлежности — крюки, зажимы и балласт
 The recalculation keeps frozen routes as long as they are still possible	При пересчёте зафиксированные трассы сохраняются, пока это возможно
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Не удалось открыть копию восстановления последнего сеанса; она сохраняется, пока открытый проект не изменится.
@@ -3824,6 +3853,7 @@ What it may do	Что ему разрешено
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Для чего служат его устройства (IEC 81346-2): даёт им буквы схемы проекта и позволяет проверке сравнивать их обозначения
 What should be checked or changed?	Что нужно проверить или изменить?
 What the copy holds	Что содержит копия
+What the identifier was called before it was renamed for the first time	Как назывался идентификатор до первого переименования
 What the program told since it was started: messages, warnings and errors with their time	Что программа сообщила с момента запуска: сообщения, предупреждения и ошибки с их временем
 What waited for the files of the project was not done: another project or branch is shown there now	То, что ожидало файлов проекта, не выполнено: там теперь показан другой проект или другая ветка
 What waited for the files of the project was not done: the window closes	То, что ожидало файлов проекта, не выполнено: окно закрывается
@@ -3965,6 +3995,7 @@ connection point (generated)	точка подключения (создана)
 current	актуален
 description	описание
 device centre	центр устройства
+different	разные
 different: taking over replaces it	различается: при переносе заменяется
 e.g. 1.5 mm²	например, 1,5 мм²
 e.g. 400 V AC	например, 400 V AC

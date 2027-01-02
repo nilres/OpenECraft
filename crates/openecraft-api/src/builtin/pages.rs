@@ -13,6 +13,8 @@ use openecraft_core::{frame, ops, potentials, sections};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
+pub mod adapt;
+
 pub struct Pages;
 
 impl Plugin for Pages {
@@ -34,7 +36,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "list_pages",
         help: tr_const!("Lists the pages of the project"),
-        params: &[optional("work_area", Kind::Str, tr_const!("Only the pages of this work area (list_structure)"))],
+        params: &[optional("work_area", Kind::Str, tr_const!("Only the pages of this work area (list_structure)")), openecraft_core::exporters::WORKING_SECTION],
         run: |c, a| list_pages(c.project(), a),
     },
     CtxSpec {
@@ -291,6 +293,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             param("pages", Kind::Str, tr_const!("The pages to copy (names separated by commas)")),
             optional("after", Kind::Str, tr_const!("Inserts the copies after this page (default: after the last of the pages copied)")),
+            adapt::ASSIGNMENT, adapt::FUNCTION, adapt::INSTALLATION, adapt::LOCATION, adapt::OTHER, adapt::PRODUCT, adapt::DOCUMENT,
+            adapt::ADAPT, adapt::TAGS, adapt::AUTOMATIC_NAMES,
         ],
         run: duplicate_pages,
     },
@@ -478,7 +482,15 @@ fn list_pages(prj: &Project, a: &Args) -> Result<Value, String> {
         Some(name) => Some(prj.structures.work_area(name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No work area named {}", name)))?),
         None => None,
     };
-    let pages = prj.pages.iter().enumerate().filter(|(_, pg)| area.is_none_or(|w| w.shows_page(pg))).map(|(i, pg)| {
+    let section = match a.str("working_section").map(str::trim).filter(|s| !s.is_empty()) {
+        Some(name) => {
+            let def = openecraft_core::working_sections::find(prj, name).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
+            Some(openecraft_core::working_sections::members(prj, def)?.pages(prj))
+        }
+        None => None,
+    };
+    let shown = |i: usize, pg: &Page| area.is_none_or(|w| w.shows_page(pg)) && section.as_ref().is_none_or(|s| s.binary_search(&i).is_ok());
+    let pages = prj.pages.iter().enumerate().filter(|(i, pg)| shown(*i, pg)).map(|(i, pg)| {
         let mut v = page_json(prj, pg);
         v["section"] = sections::full_number(prj, sections::of_page(prj, i)).into();
         v["symbols"] = pg.symbols.len().into();
@@ -1350,7 +1362,8 @@ fn duplicate_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let mut seen = std::collections::BTreeSet::new();
     pages.retain(|i| seen.insert(*i));
     let at = a.str("after").map(str::trim).filter(|s| !s.is_empty()).map(|after| page_index(prj, after).map(|i| i + 1)).transpose()?;
-    let r = ctx.edit(|p| openecraft_core::transfer::duplicate_pages(p, &pages, at))?;
+    let adapt = adapt::adapt_of(prj, &pages, a, Default::default())?;
+    let r = ctx.edit(|p| openecraft_core::transfer::duplicate_pages_adapted(p, &pages, at, &adapt))?;
     let prj = ctx.project();
     let names: Vec<String> = r.pages.iter().filter_map(|id| prj.pages.iter().find(|pg| pg.id == *id)).map(|pg| prj.page_full_name(pg)).collect();
     let renamed: Vec<Value> = r.renamed.iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();

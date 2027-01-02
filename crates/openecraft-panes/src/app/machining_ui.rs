@@ -10,6 +10,7 @@ use egui::collapsing_header::CollapsingState;
 use egui::{DragValue, RichText};
 use openecraft_api::params::Args;
 use openecraft_api::Plugins;
+use openecraft_core::harness;
 use openecraft_core::manufacturing::handoff::{self, Program};
 use openecraft_core::manufacturing::machines::{self, Dialect, Exception, Machine, MachineKind, Tool, ToolExt, ToolKind};
 use openecraft_core::manufacturing::strategy::{self, NextTool};
@@ -24,6 +25,7 @@ use openecraft_ui::row_menu;
 use openecraft_ui::table::{Column, Table};
 use openecraft_ui::ui_kit;
 use serde_json::{json, Value};
+use std::collections::BTreeSet;
 
 /// What the sheets were planned from: the state of the project (`Prj::generation`), the id of the enclosure and the
 /// language.
@@ -57,6 +59,8 @@ pub struct MachiningUi {
     pub wires: Option<((u64, u64), Result<WireCounts, String>)>,
     /// The row of [`WIRE_LISTS`] saved.
     pub wire_list: usize,
+    /// The page shown and what is selected on it, as the editor has them.
+    pub selection: (usize, BTreeSet<u64>),
 }
 
 /// The lists for wire machines the pane saves (their exporters).
@@ -257,6 +261,22 @@ fn new_wires(session: &Session, plugins: &Plugins, name: &str) -> Result<(String
     Ok((format!("{name}.{}", e.extension), e.extension.clone(), file.content.into_bytes()))
 }
 
+/// The connections (their places in the analysis) whose drawn wires are selected on the page shown, as they are assigned to a
+/// harness; of parallel ones only those whose own way is selected, where the page shows one.
+fn selected_wires(session: &Session, (page, ids): &(usize, BTreeSet<u64>)) -> Vec<usize> {
+    if ids.is_empty() || *page >= session.prj.pages.len() {
+        return Vec::new();
+    }
+    let an = &session.analysis;
+    let mut found = harness::connections_at(&session.prj, an, *page, ids);
+    found.retain(|&i| {
+        let c = &an.connections[i];
+        // Not the jumpers of a terminal strip and the cores of a cable, which no list holds.
+        c.joint.is_empty() && (c.cable.is_empty() || !c.harness.is_empty()) && (!c.route_traced || c.wires.iter().any(|(p, id)| p == page && ids.contains(id)))
+    });
+    found
+}
+
 /// The wires for the wire machines: what is new or changed, and what is to be taken out.
 fn wires_card(ui: &mut egui::Ui, session: &Session, plugins: &Plugins, may: bool, st: &mut MachiningUi, out: &mut MachiningOut, steps: &mut Steps) {
     ui_kit::card_header(ui, tr("Wires for wire machines"));
@@ -302,6 +322,15 @@ fn wires_card(ui: &mut egui::Ui, session: &Session, plugins: &Plugins, may: bool
                     Ok(list) => out.wires = Some(list),
                     Err(e) => out.errors.push(e),
                 }
+            }
+            let selected = if current { selected_wires(session, &st.selection) } else { Vec::new() };
+            let save = ui.add_enabled(!selected.is_empty(), egui::Button::new(tr("Save selected wires…")));
+            let hint = tr("The list of the wires selected on the page shown, exported or not; they are not recorded as exported");
+            if save.on_hover_text(hint).on_disabled_hover_text(hint).clicked() {
+                let name = WIRE_LISTS[st.wire_list];
+                let extension = plugins.exporter(name).map_or("csv", |e| e.extension.as_str());
+                let wires = wire_record::names(&session.prj, &session.analysis, &selected);
+                out.export = Some((name, format!("{name}.{extension}"), json!({ "source": "all", "wires": wires })));
             }
         });
         if n.removals > 0 {

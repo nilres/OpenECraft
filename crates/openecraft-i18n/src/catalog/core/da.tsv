@@ -162,6 +162,7 @@ Approvals	Godkendelser
 Approved by	Godkendt af
 Areas filled with a colour of their own are filled in the colour of their line.	Flader udfyldt med deres egen farve udfyldes med farven på deres linje.
 Arms {} and {}	Arme {} og {}
+As drawn	Som tegnet
 Assemblies that contain themselves	Samlinger, der indeholder sig selv
 Asset number	Aktivnummer
 Assumed	Antaget
@@ -322,6 +323,7 @@ Changeover switch, cam operated	Omskifter, kamaktiveret
 Changeover switch, cam profile operated	Omskifter, kurveaktiveret
 Changeover switch, manually operated	Omskifter, manuelt aktiveret
 Changeover switch, roller operated	Omskifter, rulleaktiveret
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Listens tegnsæt: utf-8 (standard), utf-8-bom (med BOM) eller windows-1252; et tegn, der mangler i det, er en fejl
 Check schemes	Kontrolskemaer
 Check valve	Kontraventil
 Checked	Kontrolleret
@@ -563,6 +565,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Betegnelsen {} m
 Device tag {} must not contain the reserved character {}	Udstyrsbetegnelsen {} må ikke indeholde det reserverede tegn {}
 Device tag {} must start with -, =, + or #	Betegnelsen {} skal begynde med -, =, + eller #
 Device {} does not exist	Enheden {} findes ikke
+Device {} is not on the pages to copy	Apparatet {} er ikke på de sider, der skal kopieres
 Devices and connection points	Enheder og tilslutningspunkter
 Devices by structure	Enheder efter struktur
 Devices by type	Enheder efter type
@@ -1406,6 +1409,7 @@ No luminaires	Ingen armaturer
 No option content is kept without a page under the id {}	Der er intet optionsindhold bevaret uden en side under id'et {}
 No option {}	Ingen option {}
 No page or page item with id {}	Ingen side eller sideelement med id {}
+No part of a device has this ID: it was removed since the export, or the file is of another project	Ingen artikel i en enhed har dette ID: Den er fjernet siden eksporten, eller filen hører til et andet projekt
 No pin {} on plug {}	Intet ben {} på stik {}
 No plugs	Ingen stik
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	Ingen egenskab i filen har samme navn som en egenskab i projektet: definer en med det navn, eller tildel dem med map
@@ -1424,6 +1428,7 @@ No symbol {} in the project	Intet symbol {} i projektet
 No template of the user is named {}	Ingen af brugerens skabeloner hedder {}
 No terminal {}	Ingen klemme {}
 No window {}	Intet vindue {}
+No wire {} in the list	Ingen ledning {} på listen
 No wires at the pins of {}	Ingen ledere ved benene på {}
 Nominal discharge current	Nominel afledningsstrøm
 Non-return valve	Kontraventil
@@ -1495,6 +1500,8 @@ OK, Not OK or Not applicable	OK, Ikke OK eller Ikke relevant
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekter kopieres kun til en diagram-, oversigts- eller grafikside; side {} er ingen af dem
 Observer {}	Observatør {}
 Octagon	Ottekant
+Of the free space	Det frie rums
+Of the nearest rail or duct	Nærmeste skinnes eller kanals
 Office	Kontor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
@@ -1513,6 +1520,7 @@ Only another enclosure can be bayed there	Kun en anden kapsling kan sammenbygges
 Only devices are mounted on a rail	Kun apparater monteres på en skinne
 Only revisions that are not released can be submitted	Kun revisioner, der ikke er frigivet, kan sendes
 Only symbols of the symbol library can be scaled	Kun symboler i symbolbiblioteket kan skaleres
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Kun disse ledninger, adskilt af semikolon, hver med sine to ender (-S1:13|-K1:A1), sit nummer eller sit ID; mellem de samme ender angiver et nummer efter dem én ledning (-S1:13|-K1:A1|12), #2 den anden (standard: alle ledninger i kilden)
 Only {}	Kun {}
 Only {} of {} items were sent: {} cannot be written ({})	Kun {} af {} elementer blev sendt: {} kan ikke skrives ({})
 Open area	Antipanikområde
@@ -1623,7 +1631,7 @@ Pack upwards	Skub sammen opad
 Page / column (3.4.1)	Side / kolonne (3.4.1)
 Page designation	Sidebetegnelse
 Page designation (=A1+CAB1&EFS)	Sidebetegnelse (=A1+CAB1&EFS)
-Page name	Sidenavn
+Page list	Sideliste
 Page number	Sidenummer
 Page numbers used more than once	Sidenumre brugt mere end én gang
 Page order	Siderækkefølge
@@ -2100,6 +2108,7 @@ Sensor	Sensor
 Sensor and measurement	Sensorer og måling
 Sensor, measuring transducer	Sensor, måletransducer
 Sensors	Sensorer
+Separator of the fields: semicolon (default), comma or tab	Feltseparator: semicolon (semikolon, standard), comma (komma) eller tab
 Sequential (1, 2, 3 …)	Fortløbende (1, 2, 3 …)
 Serial number	Serienummer
 Service unit	Behandlingsenhed
@@ -2268,7 +2277,6 @@ Suitable for drag chains	Egnet til slæbekæder
 Sum	Sum
 Sun {} h a year, {} h where it shines longest	Sol {} h om året, {} h, hvor den skinner længst
 Supplementary bonding	Supplerende udligning
-Supplementary field	Ekstra felt
 Supplementary fields	Ekstra felter
 Suppliers	Leverandører
 Supply and metering	Forsyning og måling
@@ -2382,6 +2390,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Tavlefabrikanten skal
 The board has no outline on the layer Edge.Cuts	Printkortet har intet omrids på laget Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Tavlerækken i sit rum: L-formet plan, indervæg, dør og vindue, tavlerækken på sin plads, en skinne med en stikkontakt på en væg, en vægmonteret nødbelysning og en kabelbakke under loftet.
 The cable of {} needs at least {} cores	Kablet til {} skal have mindst {} ledere
+The cell holds a formula without a value: {}	Cellen indeholder en formel uden værdi: {}
 The change would change what {} stands for in another element	Ændringen ville ændre, hvad {} står for i et andet element
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Det valgte kontrolskema findes ikke længere i nogen standard i projektet og gælder ikke: vælg et andet, eller gendan dets fil
 The codes set class by class for this project; a project template passes them on	Koderne angivet klasse for klasse for dette projekt; en projektskabelon giver dem videre
@@ -2413,6 +2422,7 @@ The exception for Ø{} needs a drill, on a punching machine a round punch: T{} i
 The export lacks the linked file {}: it is not collected in the project	Eksporten mangler den linkede fil {}: den er ikke indsamlet i projektet
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Eksportprofilen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	En observatørs øjne er mindst 300 mm over gulvet og under loftet i {} mm højde
+The file has this ID more than once; the first row counts	Filen har dette ID mere end én gang; den første række gælder
 The file holds no symbols: export the symbol library itself in EPLAN	Filen indeholder ingen symboler: eksportér selve symbolbiblioteket i EPLAN
 The file is damaged or not a project of Elektroplanung	Filen er beskadiget eller ikke et projekt fra Elektroplanung
 The file is empty	Filen er tom
@@ -2555,6 +2565,10 @@ The revision is not approved	Revisionen er ikke godkendt
 The revision is not in review	Revisionen er ikke under gennemsyn
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Den valgte revisionsstil findes ikke længere i nogen standard i projektet og gælder ikke: vælg en anden, eller gendan dens fil
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Rummet med sammenbygningen og dens pumper: pumpemotorer forsynet gennem kabelforskruninger i skabenes tage, en pumpe og en tank på gulvet, kugleventiler og et manometer på væggen og vandkredsløbets DN25-rør ført i 3D langs et rørtracé på væggen.
+The row has no ID	Rækken har intet ID
+The row has no quantity	Rækken har intet antal
+The row is for the part {}, the project has {} there	Rækken gælder artiklen {}, projektet har {} der
+The rows of the part have different position numbers: {}	Artiklens rækker har forskellige positionsnumre: {}
 The scale must be greater than 0	Målestokken skal være større end 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sektionen [mill_lift] skal løfte værktøjet på en linje før {x} og {y} og sænke det på en linje efter dem
 The section [{}] needs the placeholders {}	Sektionen [{}] skal have pladsholderne {}
@@ -2614,6 +2628,7 @@ This is no file of a CNC machine	Dette er ikke en fil for en CNC-maskine
 This is subproject {} of {}	Dette er delprojekt {} af {}
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Dette program skærer holdetapperne: et stykke, der stadig sidder i pladen, løsner sig. Bryd stykkerne ud, eller hold dem fast først
 This project is not a subproject	Dette projekt er ikke et delprojekt
+This quantity is counted by the program: change what it counts	Dette antal tælles af programmet: Ret det, der tælles
 Thousand circular mils	Tusind circular mils
 Threads	Gevind
 Through hole	Gennemgående hul
@@ -2724,20 +2739,22 @@ Unit of length of imported 3D models that name none	Længdeenhed for importerede
 Unit of measurement	Måleenhed
 Unit price	Stykpris
 Unknown cable {}	Ukendt kabel {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Ukendt tegnsæt {}, brug utf-8, utf-8-bom eller windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Ukendt kopiomfang {}: angiv full, without_reports, header eller interactive
 Unknown function {}	Ukendt funktion {}
 Unknown function {} in the formula	Ukendt funktion {} i formlen
-Unknown handle: {}	Ukendt grebspunkt: {}
 Unknown job {}	Ukendt ordre {}
 Unknown kind of furniture: {}	Ukendt type møbel: {}
 Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
 Unknown mounting point: {}	Ukendt monteringspunkt: {}
 Unknown object: {}	Ukendt objekt: {}
 Unknown order of the bookmarks: {}	Ukendt rækkefølge af bogmærkerne: {}
+Unknown page aspect: {}	Ukendt sideaspekt: {}
 Unknown placeholder {} in the file name	Ukendt pladsholder {} i filnavnet
 Unknown placeholder {} in the text of the bookmarks	Ukendt pladsholder {} i bogmærkernes tekst
 Unknown revision	Ukendt revision
 Unknown scope {}, use all or new	Ukendt omfang {}, brug all eller new
+Unknown separator {}, use semicolon, comma or tab	Ukendt separator {}, brug semicolon, comma eller tab
 Unknown settings level: {}	Ukendt indstillingsniveau: {}
 Unknown source {}, use panel, harness or all	Ukendt kilde {}, brug panel, harness eller all
 Unknown symbol '{}'	Ukendt symbol '{}'
@@ -2824,6 +2841,7 @@ Who approved the last revision (review); {rev.2.approved_by}: the one before	Hve
 Whole drawing	Hele tegningen
 Width (mm)	Bredde (mm)
 Winding connection	Viklingskobling
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 har ikke tegnet {} ({}): gem listen i UTF-8, eller ret teksten
 Wire assigned to unknown cable {}	Ledning tildelt ukendt kabel {}
 Wire colour GNYE is reserved for protective conductors ({})	Ledningsfarven GNYE er forbeholdt beskyttelsesledere ({})
 Wire colours and cross-sections	Ledningsfarver og tværsnit
