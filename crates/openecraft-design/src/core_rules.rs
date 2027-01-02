@@ -2,20 +2,13 @@
 //! conductor on a protective core, a shield on a shield, and a core that states the colour and
 //! cross-section a connection asks for.
 
+pub use crate::cablegen::{core_kind, kind_of, Kind};
 use crate::model::connection::ConnectionKey;
 use crate::model::*;
-use crate::netlist::{Connection, PinRef};
-use crate::potentials::{is_protective, normalize_color, Palette};
+use crate::netlist::Connection;
+use crate::potentials::{normalize_color, Palette};
 use crate::production::cross_section_mm2;
 use std::collections::{BTreeMap, HashMap, HashSet};
-
-/// What a connection is, and so which cores it may be on: never on one of another kind.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Kind {
-    Conductor,
-    Protective,
-    Shield,
-}
 
 /// Why a connection is on no core that fits.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -46,35 +39,6 @@ impl Place {
     }
 }
 
-/// A core designation of a protective conductor.
-pub fn is_protective_core(name: &str) -> bool {
-    matches!(normalize_color(name).as_str(), "GNYE" | "YEGN" | "PE")
-}
-
-/// The connection is a protective conductor: by its potential, a point named PE or the colour set on
-/// its wires. The colour it has from the core it is on says nothing: the core can be the wrong one.
-fn protective(prj: &Project, c: &Connection) -> bool {
-    let named = |at: PinRef| prj.pages[at.page].symbols[at.sym].pins.get(at.pin).is_some_and(|l| l == "PE");
-    let wire = |&(pi, id): &(usize, u64)| prj.pages.get(pi)?.wires.iter().find(|w| w.id == id);
-    let colored = if c.cable.is_empty() { is_protective_core(&c.color) } else { c.wires.iter().filter_map(wire).any(|w| is_protective_core(&w.color)) };
-    [&c.potential, &c.net].iter().any(|n| is_protective(prj, n)) || colored || named(c.a) || named(c.b)
-}
-
-fn is_shield(name: &str) -> bool {
-    matches!(normalize_color(name).as_str(), "SH" | "SHIELD" | "SCREEN")
-}
-
-/// The kind of a core designation.
-pub fn core_kind(name: &str) -> Kind {
-    if is_protective_core(name) {
-        Kind::Protective
-    } else if is_shield(name) {
-        Kind::Shield
-    } else {
-        Kind::Conductor
-    }
-}
-
 /// What a connection asks of its core: only what its wires or its potential state, not what it
 /// has from the core it is on.
 struct Asks {
@@ -94,16 +58,8 @@ fn asks(prj: &Project, c: &Connection) -> Asks {
     let wires: Vec<&Wire> = c.wires.iter().filter_map(|&(pi, id)| prj.pages.get(pi)?.wires.iter().find(|w| w.id == id)).collect();
     let set = |of: fn(&Wire) -> &String| wires.iter().map(|w| of(w).as_str()).find(|t| !t.is_empty());
     let potential = [&c.potential, &c.net].into_iter().find_map(|n| prj.potential(n));
-    let label = |at: PinRef| prj.pages[at.page].symbols[at.sym].pins.get(at.pin).is_some_and(|l| is_shield(l));
-    let kind = if protective(prj, c) {
-        Kind::Protective
-    } else if is_shield(&c.potential) || is_shield(&c.net) || label(c.a) || label(c.b) {
-        Kind::Shield
-    } else {
-        Kind::Conductor
-    };
     Asks {
-        kind,
+        kind: kind_of(prj, c),
         // The colour of a potential is that of its single wires, not of a cable core.
         color: set(|w| &w.color).map(normalize_color).unwrap_or_default(),
         cross_section: set(|w| &w.cross_section).or(potential.map(|p| p.cross_section.as_str())).and_then(cross_section_mm2),
