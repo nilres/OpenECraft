@@ -57,6 +57,24 @@ fn drawing_writes_nothing_and_plans_the_sheets_once() {
     assert_eq!(st.sheets, planned);
 }
 
+/// F26.1: items without drilling data and items switched off are named, and then not every hole is made as drawn.
+#[test]
+fn assumed_and_switched_off_items_are_named() {
+    let mut prj = demo_project();
+    let texts = |prj: &Project| settled(&context(), &mut Session::new(prj.clone(), None), &mut MachiningUi::default());
+    let has = |texts: &[String], what: &str| texts.iter().any(|t| t.contains(what));
+    let before = texts(&prj);
+    let assumed = sheet_rows(&prj, 0).iter().flat_map(|r| r.programs.as_ref().unwrap()).any(|p| !p.assumed.is_empty());
+    assert_eq!(has(&before, "no drilling data"), assumed);
+    assert!(!has(&before, "switched off"));
+    let e = &mut prj.layout.enclosures[0];
+    e.items.iter_mut().for_each(|it| it.not_machined = true);
+    let name = panel::item_name(e, e.items[0].id);
+    let after = texts(&prj);
+    assert!(after.iter().any(|t| t.contains("switched off") && t.contains(&name)), "{after:?}");
+    assert!(!has(&after, "no drilling data") && !has(&after, "as drawn"), "{after:?}");
+}
+
 /// The hand-off fails as a whole; the pane names the face and still shows the others.
 #[test]
 fn a_machine_that_is_gone_stops_only_its_face() {
@@ -237,4 +255,27 @@ fn only_a_saved_wire_list_counts_as_exported() {
     let out = no_step(&mut session, |s| click(&ctx, "Save new wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
     assert_eq!(out.wires, None, "nothing is new");
     assert_eq!(st.wires.as_ref().unwrap().1, Ok(WireCounts { exported: wires, ..Default::default() }));
+}
+
+#[test]
+fn the_wires_selected_on_the_page_are_saved_alone_and_not_recorded() {
+    let (plugins, ctx, mut st) = (plugins(), context(), MachiningUi::default());
+    let mut session = Session::new(demo_project(), None);
+    analysed(&mut session, &plugins);
+    let single = |c: &&openecraft_core::netlist::Connection| c.a.page == c.b.page && c.cable.is_empty() && c.harness.is_empty() && c.joint.is_empty() && !c.wires.is_empty();
+    let routed = harness::panel_wires(&session.prj, &session.analysis);
+    let c = session.analysis.connections.iter().filter(single).find(|c| routed.iter().any(|(w, key)| *key == c.key && w.length > 0.0)).unwrap();
+    let drawn: BTreeSet<u64> = c.wires.iter().filter(|w| w.0 == c.a.page).map(|w| w.1).collect();
+    let selection = (c.a.page, drawn);
+    // Nothing selected: the button does nothing.
+    let out = no_step(&mut session, |s| click(&ctx, "Save selected wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!(out.export, None);
+    st.selection = selection;
+    let chosen = selected_wires(&session, &st.selection);
+    let out = no_step(&mut session, |s| click(&ctx, "Save selected wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    let (name, file, args) = out.export.expect("an export");
+    assert_eq!((name, file.as_str()), ("harness_processing", "harness_processing.csv"));
+    let list = (plugins.exporter(name).unwrap().run)(&session.prj, &session.analysis, &Args(args.as_object().unwrap())).unwrap();
+    assert!(!chosen.is_empty());
+    assert_eq!(list.text().unwrap().lines().count() - 1, chosen.len());
 }

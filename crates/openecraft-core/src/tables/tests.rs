@@ -340,7 +340,25 @@ fn a_rating_the_sizing_cannot_read_is_refused() {
     assert!(set_cell(&mut prj, &open, TableKind::Parts, "PORTAL.MCB", 7, "", &ViewUnits::new()).unwrap(), "empty removes it");
     assert!(set_cell(&mut prj, &open, TableKind::Parts, "PORTAL.MCB", 5, "12.5", &ViewUnits::new()).unwrap(), "price");
     assert_eq!(prj.parts.iter().find(|p| p.number == "PORTAL.MCB").unwrap().price, 12.5);
-    assert!(set_cell(&mut prj, &open, TableKind::Parts, "PORTAL.MCB", 9, "1", &ViewUnits::new()).is_err(), "no such column");
+    assert!(set_cell(&mut prj, &open, TableKind::Parts, "PORTAL.MCB", 99, "1", &ViewUnits::new()).is_err(), "no such column");
+}
+
+/// Roadmap F13.5: a table from a spreadsheet fills many parts.
+#[test]
+fn size_weight_and_numbers_of_many_parts_come_from_a_csv() {
+    let mut prj = demo_project();
+    prj.parts.extend(["T.A", "T.B"].map(|n| crate::parts::Part { number: n.into(), width: 45.0, ..Default::default() }));
+    let (nl, open) = nets(&prj);
+    let csv = "Key;Width (mm);Weight (kg);Type number;Power;ERP number\nT.A;22,5;0.3;3RT;4 kW;100\nT.B;45;;;;101\n";
+    assert_eq!(apply_csv(&mut prj, &nl, &open, TableKind::Parts, csv).unwrap(), (6, vec![]));
+    let part = |n: &str| prj.parts.iter().find(|p| p.number == n).unwrap();
+    let (a, b) = (part("T.A"), part("T.B"));
+    assert_eq!((a.width, a.weight, a.type_number.as_str(), a.power.as_str(), a.erp_number.as_str()), (22.5, 0.3, "3RT", "4 kW", "100"));
+    assert_eq!((b.width, b.weight, b.erp_number.as_str()), (45.0, 0.0, "101"));
+    let cells = table(&prj, TableKind::Parts).into_iter().find(|r| r.key == "T.A").unwrap().cells;
+    assert_eq!((cells[11].as_str(), cells[14].as_str(), cells[12].as_str()), ("22.5", "0.3", ""));
+    let (changed, problems) = apply_csv(&mut prj, &nl, &open, TableKind::Parts, "Key;Depth (mm)\nT.A;-3\nT.B;deep\n").unwrap();
+    assert_eq!((changed, problems.len()), (0, 2));
 }
 
 #[test]
@@ -1098,4 +1116,31 @@ fn a_cross_section_entered_in_awg_shows_in_mm2_and_back() {
         set_cell(&mut prj, &open, TableKind::Devices, "-K1", n, metric, &view("mm2")).unwrap();
         assert_eq!(rows_in(&prj, &nl, &open, TableKind::Devices, &view("AWG")).into_iter().find(|r| r.key == "-K1").unwrap().cells[n], entered);
     }
+}
+
+#[test]
+fn cells_name_the_property_and_the_object_they_show() {
+    use crate::properties::Object;
+    let prj = with_power();
+    let (nl, open) = nets(&prj);
+    let mut columns = 0;
+    for kind in TableKind::ALL {
+        let cols = property_columns(&prj, kind, &ViewUnits::new());
+        let rows = rows_in(&prj, &nl, &open, kind, &ViewUnits::new());
+        for c in (0..kind.columns().len()).filter(|&c| column_property(&prj, kind, &cols, c).is_some()) {
+            columns += 1;
+            assert!(kind.columns()[c].editable, "{kind:?} {c}");
+            for object in rows.iter().filter_map(|r| cell_object(&prj, kind, r, c)) {
+                assert!(object.exists(&prj), "{kind:?} {c} {object:?}");
+            }
+        }
+    }
+    assert_eq!(columns, 19, "every key is one of the registry");
+    let kind = TableKind::Devices;
+    let cols = property_columns(&prj, kind, &ViewUnits::new());
+    let row = rows_in(&prj, &nl, &open, kind, &ViewUnits::new()).into_iter().find(|r| r.key == "-K1").unwrap();
+    let key = |c: usize| column_property(&prj, kind, &cols, c).map(|d| d.key.as_str());
+    assert_eq!([key(0), key(1), key(2), key(5), key(6)], [None, Some("function.function_text"), Some("device.description"), Some("user.drive_power"), None]);
+    assert_eq!(cell_object(&prj, kind, &row, 1), Some(Object::Function(row.target.unwrap().1)));
+    assert_eq!(cell_object(&prj, kind, &row, 5), Some(Object::Device("-K1".into())));
 }
