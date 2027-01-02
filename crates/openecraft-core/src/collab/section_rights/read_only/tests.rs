@@ -193,6 +193,7 @@ fn values(prj: &Project, kind: TableKind, column: usize) -> Vec<String> {
         (TableKind::Cables, 4) | (TableKind::Parts, 5) => texts(&["7"]),
         (TableKind::Parts, 6) => texts(&["24 V"]),
         (TableKind::Parts, 7) => texts(&["16 A"]),
+        (TableKind::Parts, 11..=14) => texts(&["7", "8"]),
         (TableKind::Inspection, _) => texts(&["7", "OK"]),
         (TableKind::InspectionData, _) => texts(&["7", "TN-S", "2026-01-31", "OK"]),
         _ => texts(&["-Z7"]),

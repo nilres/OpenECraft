@@ -686,6 +686,32 @@ fn pages_are_duplicated_copied_and_pasted_by_their_place() {
     }
 }
 
+/// Issue #2024: a working section limits Previous and Next page, and the pages it hides are no longer marked.
+#[test]
+fn the_page_filter_limits_turning_pages_and_forgets_hidden_marks() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let (first, kept) = (prj.pages[0].name.clone(), prj.pages[2].name.clone());
+    prj.forms.view_defs.push(openecraft_core::forms::ViewDef { name: "some".into(), filter: format!("page.name = \"{kept}\""), working_section: true, ..Default::default() });
+    let (mut app, ctx) = app_with(prj);
+    app.active_doc = Pane::Page;
+    app.session.page = 0;
+    let rows: Vec<usize> = (0..app.session.prj.pages.len()).collect();
+    app.page_marks.click(1, 0, app.page_stamp(), &rows, true, false);
+    app.page_filter = page_filter_ui::PageFilter::new("some".into());
+    for _ in 0..500 {
+        app.page_filter.follow(&app.session, &ctx);
+        if app.page_filter.kept().is_some() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    assert!(!app.page_marks.chosen(0, rows.len(), app.page_stamp()).contains(&1));
+    assert!(!app.cmd_enabled(Cmd::PreviousPage), "{first} has no kept page before it");
+    app.exec(&ctx, Cmd::NextPage);
+    assert_eq!(app.session.page, 2);
+    assert!(!app.cmd_enabled(Cmd::NextPage) && !app.cmd_enabled(Cmd::PreviousPage));
+}
+
 /// Runs the keys of the commands with `events` in one frame; the events left for the page.
 fn keys_left(app: &mut App, ctx: &egui::Context, events: Vec<egui::Event>) -> Vec<egui::Event> {
     let mut left = Vec::new();
@@ -1144,6 +1170,60 @@ fn esc_closes_a_menu_before_the_dialog_under_it() {
     assert!(!app.settings.open, "without a menu it closes the dialog");
 }
 
+/// A frame with the dialog that adapts pasted pages.
+fn adapt_frame(app: &mut App, ctx: &egui::Context) {
+    ctx.run_ui(egui::RawInput::default(), |ui| app.adapt_pages_window(ui.ctx())).textures_delta.clear();
+}
+
+/// F02.4: the copied pages are pasted with another structure through the dialog, as one step.
+#[test]
+fn pages_are_pasted_with_the_structure_given_in_the_dialog() {
+    let (prj, page) = demo_with(|prj| prj.pages.iter_mut().for_each(|pg| pg.function = "PLANT".into()));
+    let (mut app, ctx) = app_with(prj);
+    app.session.page = page;
+    app.exec(&ctx, Cmd::CopyPages);
+    let count = app.session.prj.pages.len();
+    no_step(&mut app, "the dialog", |app| {
+        app.exec(&ctx, Cmd::PastePagesAdapted);
+        adapt_frame(app, &ctx);
+    });
+    let dialog = &mut app.adapt_pages.as_mut().expect("the dialog is open").1;
+    dialog.rows[0].structure.function = "PASTED".into();
+    dialog.rows[0].description = "Adapted".into();
+    // Not before these changes were shown, and not when the project changed since.
+    let (_, dialog) = app.adapt_pages.take().unwrap();
+    changes_nothing(&mut app, "changes that were not shown", |app| assert!(!app.insert_adapted(&ctx, &dialog)));
+    app.adapt_pages = Some((app.current, dialog));
+    adapt_frame(&mut app, &ctx);
+    let (_, mut dialog) = app.adapt_pages.take().unwrap();
+    app.session.edit(openecraft_core::engine::Origin::Editor, "set_page", |prj| prj.pages[page].description = "Since".into());
+    changes_nothing(&mut app, "a project that changed since", |app| assert!(!app.insert_adapted(&ctx, &dialog)));
+    dialog.plan(app.adapt_target(), || None);
+    one_named_step(&mut app, "paste_pages", |app| assert!(app.insert_adapted(&ctx, &dialog)));
+    let made = &app.session.prj.pages[page + 1];
+    assert_eq!((app.session.prj.pages.len(), made.function.as_str(), made.description.as_str()), (count + 1, "PASTED", "Adapted"));
+}
+
+/// F02.4: pages of another project whose structure aspects this one does not use open the dialog by themselves; it
+/// belongs to the window it was opened in.
+#[test]
+fn foreign_pages_with_other_structure_aspects_open_the_dialog() {
+    let (prj, page) = demo_with(|prj| prj.pages.iter_mut().for_each(|pg| pg.function = "PLANT".into()));
+    let (mut app, ctx) = app_with(prj);
+    app.session.page = page;
+    app.exec(&ctx, Cmd::CopyPages);
+    let mut other = openecraft_core::sample::demo_project();
+    other.structures.aspects = vec![openecraft_core::structure::Aspect::Location];
+    other.pages.truncate(1);
+    app.replace_project(other, Some("elsewhere/other.oec".into()));
+    no_step(&mut app, "pasting", |app| app.exec(&ctx, Cmd::PastePages));
+    let (project, dialog) = app.adapt_pages.as_mut().expect("the dialog is open");
+    assert_eq!((dialog.rows[0].structure.function.as_str(), dialog.adapt().is_plain()), ("", false));
+    *project += 1;
+    adapt_frame(&mut app, &ctx);
+    assert!(app.adapt_pages.as_ref().is_some_and(|(_, dialog)| dialog.preview().pages.is_empty()), "it waits for its window");
+}
+
 #[test]
 fn select_same_type_adds_the_same_symbols_of_the_page_and_changes_nothing() {
     use openecraft_core::model::{Page, PageKind, Project, SymbolInst};
@@ -1160,5 +1240,27 @@ fn select_same_type_adds_the_same_symbols_of_the_page_and_changes_nothing() {
     let rev = app.session.history.rev;
     app.run(&ctx, Cmd::SelectSameType);
     assert_eq!(app.editor.selection, [11, 13].into());
+    assert_eq!(app.session.history.rev, rev);
+}
+
+#[test]
+fn select_same_type_in_frame_needs_a_frame_around_the_selection() {
+    use openecraft_core::model::{Page, PageKind, Project, SymbolInst};
+    use openecraft_core::structure::StructureBox;
+    let p = openecraft_core::geom::p;
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut page = Page::new(1, "1", "", PageKind::Schematic);
+    page.symbols = [(11, 20.0), (12, 40.0), (13, 200.0)].map(|(id, x)| SymbolInst { id, sym: "no".into(), pos: p(x, 20.0), ..Default::default() }).to_vec();
+    page.structure_boxes = vec![StructureBox { id: 20, a: p(0.0, 0.0), b: p(100.0, 100.0), ..Default::default() }];
+    app.replace_project(Project { pages: vec![page].into(), ..Default::default() }, None);
+    app.closed = false;
+    for (selected, enabled) in [(vec![], false), (vec![13], false), (vec![11, 13], false), (vec![11], true)] {
+        app.editor.selection = selected.iter().copied().collect();
+        assert_eq!(app.cmd_enabled(Cmd::SelectSameTypeInFrame), enabled, "{selected:?}");
+    }
+    let rev = app.session.history.rev;
+    app.run(&ctx, Cmd::SelectSameTypeInFrame);
+    assert_eq!(app.editor.selection, [11, 12].into());
     assert_eq!(app.session.history.rev, rev);
 }

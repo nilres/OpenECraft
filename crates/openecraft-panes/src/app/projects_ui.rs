@@ -723,7 +723,7 @@ fn subprojects_tab(prj: &Project, plugins: &Plugins, st: &mut ProjectsUi, ui: &m
                     continue;
                 }
                 let mut on = st.sub_pages.contains(&pg.id);
-                let label = format!("{} {}", openecraft_core::structure::page_full_name(pg), pg.description);
+                let label = format!("{} {}", prj.page_full_name(pg), pg.description);
                 if ui.add_enabled(!pg.locked || on, egui::Checkbox::new(&mut on, label)).changed() {
                     if on {
                         st.sub_pages.insert(pg.id);

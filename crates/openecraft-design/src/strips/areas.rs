@@ -198,6 +198,10 @@ pub fn set_part(prj: &mut Project, strip: &str, id: u64, number: &str) -> Result
         set_main(prj, strip, &[id], true)?;
     }
     let t = found(&list, strip, id)?;
+    // One of the catalog is kept in the project, as the parts of the devices are.
+    if !number.is_empty() {
+        crate::parts::ensure_in_project(prj, &crate::parts::PartsDb::default(), &number);
+    }
     prj.pages[t.page].symbols[t.sym].area_part = number;
     Ok(())
 }
