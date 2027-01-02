@@ -463,6 +463,7 @@ Foundation earth electrode: how far inside the outer walls (default 100), ring: 
 Foundation earth electrode: its largest mesh, mm (default 20000)	Eletrodo de fundação: a sua maior malha, mm (padrão 20000)
 Frame to start from when the frame is new (default: A3 landscape)	Moldura de partida quando a moldura é nova (padrão: A3 landscape)
 Free space between two devices in mm (0 by default)	Espaço livre entre dois aparelhos em mm (padrão 0)
+Free space between two of them in mm (0 by default)	Espaço livre entre dois deles em mm (padrão 0)
 Free space in front of every device on the plate	Espaço livre à frente de cada dispositivo na placa
 Freestanding PV arrays stand on posts (mounting ground)	Arranjos FV no solo ficam sobre estacas (montagem ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	No solo: altura da borda inferior dos módulos acima do solo em mm (padrão 800)
@@ -565,6 +566,7 @@ How far below the middle of the line the shield is drawn, in mm	Distância abaix
 How far it hangs below the ceiling in mm (0: on the ceiling)	Quanto ela fica suspensa abaixo do teto em mm (0: no teto)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Quanto está abaixada a partir da borda superior da janela, 0 (levantada) a 1 (totalmente abaixada)
 How far right of the middle of the line the shield is drawn, in mm	Distância à direita do meio da linha em que a blindagem é desenhada, em mm
+How many are placed (1 by default); those that find no room are left out	Quantos são posicionados (padrão 1); os que não encontram espaço são omitidos
 Hyperlink (URL)	Hiperlink (URL)
 ID of the routing path	ID do caminho de roteamento
 IP address or bus address	Endereço IP ou endereço de barramento
@@ -594,6 +596,7 @@ Illuminance outside that half of the daylight hours of a year reach, in lx; 0: n
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Iluminância sob o céu aberto e nublado em lx, acima de 0 (padrão 10000)
 Illuminance under the open, overcast sky in lx; without: that of the plot	Iluminância sob o céu aberto e nublado em lx; sem: a do terreno
 In front of the page name (default /)	Antes do nome da página (padrão /)
+In the middle of the free space there, between its neighbours, else on its rail or face: along the rail, the row or its own length, else from left to right	No meio do espaço livre ali, entre os vizinhos, senão no seu trilho ou face: ao longo do trilho, da fila ou do próprio comprimento, senão da esquerda para a direita
 Inner height in mm (0 = no limit)	Altura interna em mm (0 = sem limite)
 Inner radius as a multiple of the thickness	Raio interno como múltiplo da espessura
 Inner width in mm (0 = no limit)	Largura interna em mm (0 = sem limite)
@@ -866,6 +869,8 @@ Moves pages to another structure, e.g. another function or location, in one step
 Moves symbols, wires and texts; connected wire ends follow	Move símbolos, fios e textos; as extremidades dos fios conectados acompanham
 Moves the page before this page of its section (or of the section given)	Move a página para antes desta página da sua seção (ou da seção indicada)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Move a seção para antes desta seção da seção superior (ou da indicada); ela mantém seu número, a menos que ele já esteja ocupado ali (renumerar com renumber_pages sections)
+Moves what is placed from there down, in mm	Desloca o que é posicionado para baixo, em mm
+Moves what is placed from there to the right, in mm	Desloca o que é posicionado para a direita, em mm
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	Move, gira ou redimensiona uma mobília de uma sala, a levanta do piso (uma prateleira em uma parede) ou altera seu nome ou sua refletância
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	Move, gira ou redimensiona uma área de tarefa de uma sala, ou altera seu nome, sua altura, seu uso ou os valores que ela precisa atingir
 NC data of a sheet (DWG)	Dados NC de uma chapa (DWG)
@@ -1191,6 +1196,7 @@ Plugin {}: unknown event {}	Plug-in {}: evento desconhecido {}
 Plugin {}: unknown kind of change or object {}	Plug-in {}: tipo de alteração ou de objeto desconhecido {}
 Plugin {}: {}	Plug-in {}: {}
 Plugs and their pins	Plugues e seus pinos
+Point of the (first) item that goes to x / y, a handle as mount_panel_item names them; its top left corner by default	Ponto do (primeiro) item que vai para x / y, com os nomes de mount_panel_item; por padrão o canto superior esquerdo
 Point of the item or face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …	Ponto do elemento ou da face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …
 Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Ponto do elemento: origin (seu canto superior esquerdo na superfície de montagem, padrão), start, center ou end do clipe de trilho de um dispositivo ou de um trilho, ou um ponto do verso ou um furo com o nome usado em mount_panel_item
 Points in between: [[x, y], …]	Pontos intermediários: [[x, y], …]
@@ -1686,6 +1692,7 @@ The values are texts in the source language: the dictionary translates them and 
 The view {} has no group {}	A vista {} não tem nenhum grupo {}
 The walls of a room have doors and windows, no cutouts	As paredes de uma sala têm portas e janelas, não recortes
 The way the row goes: right (default), left, top or bottom	Direção da fila: right (padrão), left, top ou bottom
+The way they go: right (default), left, top or bottom	Direção em que se seguem: right (padrão), left, top ou bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	O formulário completo como set_report_scheme o aceita, com layout para um desenhado; sem ele, o relatório volta ao formulário integrado
 The width factor must be from 0.1 to 10	O fator de largura deve estar entre 0,1 e 10
 The wire has no length	A ligação não tem comprimento
@@ -1879,6 +1886,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi ou 
 copper or aluminium	copper ou aluminium
 device (default), position, cross_section or number	device (padrão), position, cross_section ou number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection ou inspection_data
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (padrão): o comprimento indicado; free: o do espaço livre onde está; neighbour: o do trilho, canaleta ou barramento mais próximo na mesma direção, com as duas extremidades se estiver ao lado
 error, warning, info, off, or default to take the change back	error, warning, info, off ou default para desfazer a alteração
 false takes the acceptance back (default true)	false desfaz a aceitação (padrão true)
 foundation, ring or rod	foundation, ring ou rod

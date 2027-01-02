@@ -158,6 +158,7 @@ Approvals	Certifikace
 Approved by	Schválil
 Areas filled with a colour of their own are filled in the colour of their line.	Plochy vyplněné vlastní barvou se vyplní barvou své čáry.
 Arms {} and {}	Ramena {} a {}
+As drawn	Jak nakresleno
 Assemblies that contain themselves	Sestavy, které obsahují samy sebe
 Asset number	Inventární číslo
 Assumed	Předpokládáno
@@ -1483,6 +1484,8 @@ OK, Not OK or Not applicable	OK, Nevyhovuje nebo Nehodí se
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekty se kopírují pouze na stránku schématu, přehledu nebo grafiky; stránka {} není žádnou z nich
 Observer {}	Pozorovatel {}
 Octagon	Osmiúhelník
+Of the free space	Podle volného místa
+Of the nearest rail or duct	Podle nejbližší lišty nebo kanálu
 Office	Kancelář
 Ohm	Ohm
 Ohmmeter	Ohmmetr
@@ -2708,7 +2711,6 @@ Unknown cable {}	Neznámý kabel {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Neznámý rozsah kopie {}: zadejte full, without_reports, header nebo interactive
 Unknown function {}	Neznámá funkce {}
 Unknown function {} in the formula	Neznámá funkce {} ve vzorci
-Unknown handle: {}	Neznámý úchopový bod: {}
 Unknown job {}	Neznámá zakázka {}
 Unknown kind of furniture: {}	Neznámý druh nábytku: {}
 Unknown letter-code class: {}	Neznámá třída písmenného kódu: {}

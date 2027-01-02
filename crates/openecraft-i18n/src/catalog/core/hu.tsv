@@ -157,6 +157,7 @@ Approvals	Engedélyek
 Approved by	Jóváhagyta
 Areas filled with a colour of their own are filled in the colour of their line.	A saját színnel kitöltött területek a vonaluk színével lesznek kitöltve.
 Arms {} and {}	Karok {} és {}
+As drawn	Ahogy rajzolva
 Asset number	Eszköznyilvántartási szám
 Assumed	Feltételezett
 Author of the last revision	Az utolsó revízió szerzője
@@ -1481,6 +1482,8 @@ OK, Not OK or Not applicable	OK, Nem OK vagy Nem alkalmazható
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objektumok csak kapcsolási rajz, áttekintő vagy grafikus oldalra másolhatók; a(z) {} oldal egyik sem ezek közül
 Observer {}	Megfigyelő {}
 Octagon	Nyolcszög
+Of the free space	A szabad hely szerint
+Of the nearest rail or duct	A legközelebbi sín vagy csatorna szerint
 Office	Iroda
 Ohm	Ohm
 Ohmmeter	Ellenállásmérő
@@ -2705,7 +2708,6 @@ Unknown cable {}	Ismeretlen kábel: {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Ismeretlen másolási terjedelem: {}; adja meg a full, without_reports, header vagy interactive értéket
 Unknown function {}	Ismeretlen függvény: {}
 Unknown function {} in the formula	Ismeretlen függvény a képletben: {}
-Unknown handle: {}	Ismeretlen fogópont: {}
 Unknown job {}	Ismeretlen megbízás: {}
 Unknown kind of furniture: {}	A bútor ismeretlen fajtája: {}
 Unknown letter-code class: {}	Ismeretlen betűkód-osztály: {}

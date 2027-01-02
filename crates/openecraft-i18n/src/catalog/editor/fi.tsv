@@ -1873,6 +1873,7 @@ From the left end	Vasemmasta päästä
 From the light the surfaces of the room reflect to the eyes	Valosta, jonka tilan pinnat heijastavat silmiin
 From the lowest level up to the next one; move it to its place in the building's floor plan	Alimmasta kerroksesta seuraavaan; siirrä se paikalleen rakennuksen pohjapiirroksessa
 From the part data	Osan tiedoista
+From the point clicked to where it goes, to the right and down	Napsautetusta pisteestä sijoituspaikkaan, oikealle ja alas
 From the schematic: the devices behind each protective device, their connections and cables; the lengths of the 3D routes.	Kytkentäkaaviosta: kunkin suojalaitteen takana olevat laitteet, niiden kytkennät ja kaapelit sekä 3D-reittien pituudet.
 From the standard {}: copy it to change it	Standardista {}: kopioi muuttaaksesi
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Alusta uloskäynnille rakennuksen pohjapiirroksessa; valaistusnäkymässä niitä vedetään, kaksoisnapsautus reitillä lisää pisteen
@@ -1986,6 +1987,7 @@ Halfway up the front or right slope; move it to its place	Etu- tai oikean lappee
 Hand off as a job	Luovuta työnä
 Handed off as job {}	Luovutettu työnä {}
 Handle	Tartuntapiste
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Sijoitettavan tartuntapiste, siirtymä, keskitys, toisto ja pituus. Esikatselu näyttää, mitä napsautus tekee.
 Handle: {} · {}: next handle	Tartuntapiste: {} · {}: seuraava piste
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Laitteistokokoonpano ja PLC-muuttujat TIA Portalia ja muita PLC-työkaluja varten
 Harness interface (JSON)…	Johtosarjaliittymä (JSON)…
@@ -2159,6 +2161,7 @@ In strip order; PE and other non-numeric terminals keep their designation	Rimaj�
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	Selaimessa toimivat vain palvelut, jotka sallivat pyynnöt verkkosivuilta (Anthropic sallii; Ollamalle aseta OLLAMA_ORIGINS).
 In the filtered rows	Suodatetuissa riveissä
 In the middle of the first wire	Ensimmäisen johdon keskelle
+In the middle of the free space: between its neighbours, else on its rail or face	Vapaan tilan keskelle: naapurien väliin, muuten kiskolleen tai pinnalleen
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Etu- tai oikean lappeen keskelle, tasakatolla eteenpäin kallistettuna; siirrä se paikalleen
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	Sivueditorissa, symbolieditorissa, pohjapiirroksessa ja kenttänäkymässä; ei koskaan tulosteta eikä viedä
 In the project	Projektissa
@@ -3408,6 +3411,7 @@ Place {} devices in a row	Sijoita {} laitetta riviin
 Placed by hand	Sijoitettu käsin
 Placed by hand; choosing a side places them anew.	Sijoitettu käsin; puolen valinta sijoittaa ne uudelleen.
 Placed here: {}	Sijoitettu tähän: {}
+Placed {} of {}: no room for more	Sijoitettu {} / {}: enemmälle ei ole tilaa
 Placed {}× in the project	Sijoitettu {}× projektissa
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Sijoitettu, ei kaaviossa: suojalaitetta ei ole valittu (valitse se ja käytä Lisää kaavioon)
 Placed, not in the schematic: {}	Sijoitettu, ei kaaviossa: {}
@@ -3417,6 +3421,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Paikkamerkit täy
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Paikkamerkit, kuten {MOTOR}, tunnuksissa, teksteissä ja toimintoteksteissä täytetään lisättäessä.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Paikkamerkit: {n} laskuri (lasketaan muun tekstin kunkin arvon mukaan), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Ilman merkkiä {n} saman tekstin yhteydet jakavat saman numeron.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Paikkamerkit: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Sijoitusasetukset
 Placement schemes	Sijoitteluskeemat
 Placements: {} of {} checked	Sijoitukset: {}/{} valittu
 Places	Paikat

@@ -158,6 +158,7 @@ Approvals	Tip onayları
 Approved by	Onaylayan
 Areas filled with a colour of their own are filled in the colour of their line.	Kendi rengiyle doldurulmuş alanlar çizgilerinin rengiyle doldurulur.
 Arms {} and {}	Kollar {} ve {}
+As drawn	Çizildiği gibi
 Asset number	Demirbaş numarası
 Assumed	Varsayım
 Author of the last revision	Son revizyonun yazarı
@@ -1486,6 +1487,8 @@ OK, Not OK or Not applicable	OK, Not OK veya Uygulanamaz
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Nesneler yalnızca şema, genel bakış veya grafik sayfasına kopyalanır; {} sayfası bunlardan hiçbiri değil
 Observer {}	Gözlemci {}
 Octagon	Sekizgen
+Of the free space	Boş alanın
+Of the nearest rail or duct	En yakın rayın veya kanalın
 Office	Ofis
 Ohm	Ohm
 Ohmmeter	Ohmmetre
@@ -2718,7 +2721,6 @@ Unknown cable {}	Bilinmeyen kablo {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Bilinmeyen kopyalama kapsamı {}: full, without_reports, header veya interactive verin
 Unknown function {}	Bilinmeyen fonksiyon {}
 Unknown function {} in the formula	Formülde bilinmeyen fonksiyon {}
-Unknown handle: {}	Bilinmeyen tutma noktası: {}
 Unknown job {}	Bilinmeyen iş emri {}
 Unknown kind of furniture: {}	Bilinmeyen mobilya türü: {}
 Unknown letter-code class: {}	Bilinmeyen harf kodu sınıfı: {}

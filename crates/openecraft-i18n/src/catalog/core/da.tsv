@@ -159,6 +159,7 @@ Approvals	Godkendelser
 Approved by	Godkendt af
 Areas filled with a colour of their own are filled in the colour of their line.	Flader udfyldt med deres egen farve udfyldes med farven på deres linje.
 Arms {} and {}	Arme {} og {}
+As drawn	Som tegnet
 Assemblies that contain themselves	Samlinger, der indeholder sig selv
 Asset number	Aktivnummer
 Assumed	Antaget
@@ -1485,6 +1486,8 @@ OK, Not OK or Not applicable	OK, Ikke OK eller Ikke relevant
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekter kopieres kun til en diagram-, oversigts- eller grafikside; side {} er ingen af dem
 Observer {}	Observatør {}
 Octagon	Ottekant
+Of the free space	Det frie rums
+Of the nearest rail or duct	Nærmeste skinnes eller kanals
 Office	Kontor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
@@ -2710,7 +2713,6 @@ Unknown cable {}	Ukendt kabel {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Ukendt kopiomfang {}: angiv full, without_reports, header eller interactive
 Unknown function {}	Ukendt funktion {}
 Unknown function {} in the formula	Ukendt funktion {} i formlen
-Unknown handle: {}	Ukendt grebspunkt: {}
 Unknown job {}	Ukendt ordre {}
 Unknown kind of furniture: {}	Ukendt type møbel: {}
 Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}

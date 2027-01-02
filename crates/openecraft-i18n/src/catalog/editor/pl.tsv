@@ -1273,6 +1273,7 @@ From the function definition	Z definicji funkcji
 From the left end	Od lewego końca
 From the light the surfaces of the room reflect to the eyes	Ze światła, które powierzchnie pomieszczenia odbijają do oczu
 From the part data	Z danych artykułu
+From the point clicked to where it goes, to the right and down	Od klikniętego punktu do miejsca docelowego, w prawo i w dół
 From the standard {}: copy it to change it	Z normy {}: skopiuj, aby zmienić
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Od początku do wyjścia, na rzucie budynku; w widoku oświetlenia przeciąga się je, dwukrotne kliknięcie na drodze dodaje nowy
 From the top left corner of the drawing area	Od lewego górnego rogu obszaru rysunku
@@ -1350,6 +1351,7 @@ Half down	Do połowy opuszczona
 Hand off as a job	Przekaż jako zlecenie
 Handed off as job {}	Przekazano jako zlecenie {}
 Handle	Punkt chwytu
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Punkt chwytu, przesunięcie, wyśrodkowanie, powtarzanie i długość umieszczanego elementu. Podgląd pokazuje, co zrobi kliknięcie.
 Handle: {} · {}: next handle	Punkt chwytu: {} · {}: następny punkt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfiguracja sprzętowa i zmienne PLC dla TIA Portal i innych narzędzi PLC
 Harness {} cannot be told from another one by its tag: rename it	Wiązki {} nie można odróżnić od innej po oznaczeniu: zmień jej nazwę
@@ -1486,6 +1488,7 @@ In strip order; PE and other non-numeric terminals keep their designation	W kole
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	W przeglądarce działają tylko usługi, które zezwalają na żądania ze stron internetowych (Anthropic tak; dla Ollama ustaw OLLAMA_ORIGINS).
 In the filtered rows	W przefiltrowanych wierszach
 In the middle of the first wire	Na środku pierwszego przewodu
+In the middle of the free space: between its neighbours, else on its rail or face	Pośrodku wolnego miejsca: między sąsiadami, w przeciwnym razie na szynie lub powierzchni
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Na środku przedniej lub prawej połaci, na dachu płaskim nachylony do przodu; przesuń go na miejsce
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	W edytorze stron, edytorze symboli, na rzucie i w widoku pola; nigdy nie jest drukowana ani eksportowana
 In the project	W projekcie
@@ -2396,6 +2399,7 @@ Place {} devices in a row	Umieść {} urządzeń w rzędzie
 Placed by hand	Umieszczone ręcznie
 Placed by hand; choosing a side places them anew.	Umieszczone ręcznie; wybór strony umieszcza je na nowo.
 Placed here: {}	Umieszczone tutaj: {}
+Placed {} of {}: no room for more	Umieszczono {} z {}: brak miejsca na więcej
 Placed {}× in the project	Umieszczono {}× w projekcie
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Umieszczono, nie na schemacie: nie wybrano urządzenia zabezpieczającego (zaznacz je i użyj Dodaj do schematu)
 Placed, not in the schematic: {}	Umieszczono, nie na schemacie: {}
@@ -2405,6 +2409,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Symbole zastępcz
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Symbole zastępcze, takie jak {MOTOR}, w oznaczeniach, tekstach i tekstach funkcji są wypełniane podczas wstawiania.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Symbole zastępcze: {n} licznik (liczony osobno dla każdej wartości reszty), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Bez {n} połączenia o tym samym tekście mają wspólny numer.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Symbole zastępcze: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Opcje umieszczania
 Placement schemes	Schematy rozmieszczenia
 Placements: {} of {} checked	Umieszczenia: zaznaczono {} z {}
 Places	Miejsca

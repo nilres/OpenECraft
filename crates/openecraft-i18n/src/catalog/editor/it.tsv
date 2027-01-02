@@ -1273,6 +1273,7 @@ From the function definition	Dalla definizione di funzione
 From the left end	Dall'estremità sinistra
 From the light the surfaces of the room reflect to the eyes	In base alla luce che le superfici del locale riflettono verso gli occhi
 From the part data	Dai dati articolo
+From the point clicked to where it goes, to the right and down	Dal punto cliccato alla posizione finale, verso destra e verso il basso
 From the standard {}: copy it to change it	Dalla norma {}: copiala per modificarla
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Dalla partenza all'uscita, nella pianta dell'edificio; nella vista illuminazione si trascinano, un doppio clic sul percorso ne aggiunge uno
 From the top left corner of the drawing area	Dall'angolo superiore sinistro dell'area di disegno
@@ -1350,6 +1351,7 @@ Half down	A metà abbassata
 Hand off as a job	Consegna come commessa
 Handed off as job {}	Consegnato come commessa {}
 Handle	Punto di presa
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Punto di presa, spostamento, centratura, ripetizione e lunghezza di ciò che viene posizionato. L'anteprima mostra l'effetto del clic.
 Handle: {} · {}: next handle	Punto di presa: {} · {}: punto successivo
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurazione hardware e variabili PLC per TIA Portal e altri strumenti PLC
 Harness {} cannot be told from another one by its tag: rename it	Il cablaggio {} non si distingue da un altro per la sua sigla: rinominalo
@@ -1485,6 +1487,7 @@ In strip order; PE and other non-numeric terminals keep their designation	Nell'o
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	Nel browser funzionano solo i servizi che accettano richieste da pagine web (Anthropic sì; per Ollama imposta OLLAMA_ORIGINS).
 In the filtered rows	Nelle righe filtrate
 In the middle of the first wire	Al centro del primo conduttore
+In the middle of the free space: between its neighbours, else on its rail or face	Al centro dello spazio libero: tra i vicini, altrimenti sulla sua guida o faccia
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Al centro della falda anteriore o destra, su un tetto piano inclinato verso il davanti; spostalo al suo posto
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	Nell'editor delle pagine, nell'editor simboli, nella pianta e nella vista del campo; mai stampata né esportata
 In the project	Nel progetto
@@ -2395,6 +2398,7 @@ Place {} devices in a row	Posiziona {} apparecchi in fila
 Placed by hand	Posizionato a mano
 Placed by hand; choosing a side places them anew.	Posizionati manualmente; scegliere un lato li posiziona di nuovo.
 Placed here: {}	Posizionato qui: {}
+Placed {} of {}: no room for more	Posizionati {} di {}: non c'è posto per altri
 Placed {}× in the project	Posizionato {}× nel progetto
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Posizionato, non nello schema: nessun dispositivo di protezione scelto (selezionarlo e usare Metti nello schema)
 Placed, not in the schematic: {}	Posizionato, non nello schema: {}
@@ -2404,6 +2408,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	I segnaposto veng
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	I segnaposto come {MOTOR} in sigle, testi e testi funzione vengono compilati durante l'inserimento.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Segnaposto: {n} contatore (conteggiato per ogni valore del resto), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Senza {n} i collegamenti con lo stesso testo condividono il numero.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Segnaposto: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Opzioni di posizionamento
 Placement schemes	Schemi di posizionamento
 Placements: {} of {} checked	Posizionamenti: {} di {} selezionati
 Places	Posti

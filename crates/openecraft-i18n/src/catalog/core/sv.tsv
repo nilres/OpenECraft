@@ -159,6 +159,7 @@ Approvals	Godkännanden
 Approved by	Godkänd av
 Areas filled with a colour of their own are filled in the colour of their line.	Ytor fyllda med en egen färg fylls med färgen på sin linje.
 Arms {} and {}	Armar {} och {}
+As drawn	Som ritad
 Assemblies that contain themselves	Sammansättningar som innehåller sig själva
 Asset number	Inventarienummer
 Assumed	Antaget
@@ -1485,6 +1486,8 @@ OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekt kopieras endast till en kretsschema-, översikts- eller grafiksida; sida {} är ingen av dem
 Observer {}	Observatör {}
 Octagon	Åttkant
+Of the free space	Det fria utrymmets
+Of the nearest rail or duct	Närmaste skenas eller kanals
 Office	Kontor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
@@ -2711,7 +2714,6 @@ Unknown cable {}	Okänd kabel {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Okänt kopieringsomfång {}: ange full, without_reports, header eller interactive
 Unknown function {}	Okänd funktion {}
 Unknown function {} in the formula	Okänd funktion {} i formeln
-Unknown handle: {}	Okänd greppunkt: {}
 Unknown job {}	Okänd order {}
 Unknown kind of furniture: {}	Okänd typ av möbel: {}
 Unknown letter-code class: {}	Okänd bokstavskodsklass: {}

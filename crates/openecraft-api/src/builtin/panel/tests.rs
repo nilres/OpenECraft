@@ -919,6 +919,41 @@ fn devices_are_placed_in_a_row_on_a_rail() {
 }
 
 #[test]
+fn what_is_placed_takes_the_placement_options() {
+    let mut s = demo();
+    run(&mut s, "add_enclosure", json!({ "name": "+NEW1", "width": 600, "height": 800, "depth": 250 })).unwrap();
+    let near = |v: &Value, want: f64| assert!((v.as_f64().unwrap() - want).abs() < 0.01, "{v} {want}");
+    let rail = run(&mut s, "place_profile", json!({ "enclosure": "+NEW1", "part": panel::RAIL_PART, "x": 50, "y": 200, "length": 400, "count": 2, "direction": "bottom", "gap": 100 })).unwrap();
+    let (second, high) = (rail["further"][0].clone(), rail["h"].as_f64().unwrap());
+    near(&second["y"], 300.0 + high);
+    assert_eq!((&second["x"], &second["w"]), (&rail["x"], &rail["w"]));
+    // Both ends of the one beside it.
+    let third = run(&mut s, "place_profile", json!({ "enclosure": "+NEW1", "part": panel::RAIL_PART, "x": 90, "y": 600, "length": 60, "adopt_length": "neighbour" })).unwrap();
+    assert_eq!((&third["x"], &third["w"]), (&rail["x"], &rail["w"]));
+    let tag = s.project().unwrap().layout.enclosures[0].items.iter().find(|i| i.kind == ItemKind::Device && i.face == Face::Plate && i.terminal.is_empty()).unwrap().tag.clone();
+    let at = |more: Value| {
+        let mut args = json!({ "enclosure": "+NEW1", "tag": tag, "x": 100, "y": 200 + high as i64 / 2, "handle": "middle" });
+        args.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        args
+    };
+    let plain = run(&mut s, "place_cabinet_device", at(json!({}))).unwrap();
+    assert_eq!(plain["mounted_on"], rail["id"]);
+    // Placed again it is not in its own way.
+    let device = run(&mut s, "place_cabinet_device", at(json!({ "offset_x": 2.5 }))).unwrap();
+    near(&device["x"], plain["x"].as_f64().unwrap() + 2.5);
+    let device = run(&mut s, "place_cabinet_device", at(json!({ "centred": true }))).unwrap();
+    near(&device["x"], 250.0 - device["w"].as_f64().unwrap() / 2.0);
+    for wrong in [json!({ "handle": "nowhere" }), json!({ "offset_x": 1e6 })] {
+        assert!(run(&mut s, "place_cabinet_device", at(wrong.clone())).is_err(), "{wrong}");
+    }
+    let gland = |count: i64| json!({ "enclosure": "+NEW1", "part": "GEN.GLAND-M25", "face": "bottom", "x": 100, "y": 100, "count": count, "gap": 10 });
+    let first = run(&mut s, "place_accessory", gland(3)).unwrap();
+    assert_eq!(first["further"].as_array().unwrap().len(), 2);
+    near(&first["further"][1]["x"], first["x"].as_f64().unwrap() + 2.0 * (first["w"].as_f64().unwrap() + 10.0));
+    assert!(run(&mut s, "place_accessory", gland(0)).is_err());
+}
+
+#[test]
 fn a_renamed_enclosure_takes_what_names_it_along() {
     use openecraft_core::model::manufacturing::{CopperBar, Job};
     let mut s = demo();

@@ -1236,6 +1236,7 @@ From the function definition	来自功能定义
 From the left end	距左端
 From the light the surfaces of the room reflect to the eyes	来自房间表面反射到眼睛的光线
 From the part data	来自部件数据
+From the point clicked to where it goes, to the right and down	从单击的点到放置位置，向右和向下
 From the standard {}: copy it to change it	来自标准 {}：复制后再更改
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	从起点到出口，在建筑平面图中；在照明视图中可拖动，双击路线可添加一个点
 From the top left corner of the drawing area	从绘图区域左上角起
@@ -1313,6 +1314,7 @@ Half down	降一半
 Hand off as a job	作为作业移交
 Handed off as job {}	已作为作业 {} 移交
 Handle	固定点
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	所放置对象的固定点、偏移、居中、重复和长度。预览显示单击的结果。
 Handle: {} · {}: next handle	固定点：{} · {}：下一个固定点
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	用于 TIA Portal 和其他 PLC 工具的硬件组态和 PLC 变量
 Harness {} cannot be told from another one by its tag: rename it	线束 {} 无法通过标记与另一个线束区分：请重命名
@@ -1445,6 +1447,7 @@ In strip order; PE and other non-numeric terminals keep their designation	按端
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	在浏览器中，只有允许网页请求的服务才可用（Anthropic 允许；Ollama 需设置 OLLAMA_ORIGINS）。
 In the filtered rows	在已筛选的行中
 In the middle of the first wire	在第一条导线的中间
+In the middle of the free space: between its neighbours, else on its rail or face	在空闲空间的中间：相邻对象之间，否则在其导轨或面上
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	在前坡或右坡中间，平屋顶上向前倾斜；将其移到位置
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	用于页面编辑器、符号编辑器、平面图和现场视图；不会打印或导出
 In the project	项目中
@@ -2323,6 +2326,7 @@ Place {} devices in a row	成排放置 {} 个设备
 Placed by hand	手动放置
 Placed by hand; choosing a side places them anew.	已手动放置；选择一侧会重新放置它们。
 Placed here: {}	放置在此处：{}
+Placed {} of {}: no room for more	已放置 {} / {}：没有更多空间
 Placed {}× in the project	在项目中已放置 {}×
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	已放置，未加入原理图：未选择保护设备（选中它并使用“加入原理图”）
 Placed, not in the schematic: {}	已放置，未加入原理图：{}
@@ -2332,6 +2336,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	会填入占位�
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	标识符、文本和功能文本中的占位符（如 {MOTOR}）将在插入时填充。
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	占位符：{n} 计数器（按其余文本的每个值分别计数）、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}。不含 {n} 时，文本相同的连接共用同一编号。
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	占位符: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	放置选项
 Placement schemes	放置方案
 Places	位置数
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	一次放置列表中的所有设备，每个位于前一个旁边。在列表中 Ctrl+单击或 Shift+单击可选择其中一些。

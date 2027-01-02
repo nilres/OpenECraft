@@ -1239,6 +1239,7 @@ From the function definition	機能定義から
 From the left end	左端から
 From the light the surfaces of the room reflect to the eyes	部屋の表面から目に反射される光から
 From the part data	部品データから
+From the point clicked to where it goes, to the right and down	クリックした点から配置位置まで、右方向と下方向
 From the standard {}: copy it to change it	規格 {} から: 変更するにはコピーしてください
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	始点から出口まで、建物の平面図で。照明ビューではドラッグして動かし、経路上でダブルクリックして点を追加します
 From the top left corner of the drawing area	図面領域の左上隅から
@@ -1316,6 +1317,7 @@ Half down	半分まで下げる
 Hand off as a job	ジョブとして引き渡す
 Handed off as job {}	ジョブ {} として引き渡しました
 Handle	基準点
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	配置するものの基準点、オフセット、中央揃え、繰り返し、長さ。プレビューはクリックの結果を示します。
 Handle: {} · {}: next handle	基準点: {} · {}: 次の基準点
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal やその他の PLC ツール用のハードウェア構成と PLC タグ
 Harness {} cannot be told from another one by its tag: rename it	ハーネス {} はタグでほかのハーネスと区別できません。名前を変更してください
@@ -1448,6 +1450,7 @@ In strip order; PE and other non-numeric terminals keep their designation	端子
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	ブラウザーでは、Web ページからのリクエストを許可するサービスだけが動作します (Anthropic は許可、Ollama には OLLAMA_ORIGINS を設定)。
 In the filtered rows	フィルター処理された行内
 In the middle of the first wire	最初の電線の中央
+In the middle of the free space: between its neighbours, else on its rail or face	空きスペースの中央: 隣の間、なければレールまたは面の上
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	前面または右側の屋根面の中央、陸屋根では前方へ傾斜。所定の位置へ移動してください
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	ページエディター、シンボルエディター、平面図、フィールドの表示に使われます。印刷やエクスポートはされません
 In the project	プロジェクト内
@@ -2328,6 +2331,7 @@ Place {} devices in a row	{} 台の機器を一列に配置
 Placed by hand	手動で配置
 Placed by hand; choosing a side places them anew.	手動で配置済み。側を選ぶと配置し直します。
 Placed here: {}	ここに配置: {}
+Placed {} of {}: no room for more	{} / {} を配置: これ以上の場所がありません
 Placed {}× in the project	プロジェクト内に {}× 配置
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	配置しました（回路図には未登録）：保護機器が選ばれていません（選択して「回路図に入れる」を使用してください）
 Placed, not in the schematic: {}	配置しました（回路図には未登録）：{}
@@ -2337,6 +2341,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	プレースホ�
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	タグ、テキスト、機能テキスト内の {MOTOR} などのプレースホルダーは、挿入時に値が入ります。
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	プレースホルダー: {n} カウンター (残りのテキストの値ごとにカウント)、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}。{n} がない場合、同じテキストの接続は同じ番号を共有します。
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	プレースホルダー: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	配置オプション
 Placement schemes	配置スキーム
 Places	位置数
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	一覧のすべての機器を一度に、それぞれ前の機器の隣に配置します。一覧で Ctrl+クリックまたは Shift+クリックすると一部を選択します。

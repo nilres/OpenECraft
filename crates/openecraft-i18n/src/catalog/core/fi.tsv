@@ -327,6 +327,7 @@ Approvers: {}	Hyväksyjät: {}
 Arc fault detection device	Valokaarisuoja (AFDD)
 Areas filled with a colour of their own are filled in the colour of their line.	Omalla värillään täytetyt alueet täytetään viivansa värillä.
 Arms {} and {}	Haarat {} ja {}
+As drawn	Kuten piirretty
 Assemblies that contain themselves	Kokoonpanot, jotka sisältävät itsensä
 Assembly	Kojeisto
 Asset number	Omaisuusnumero
@@ -2096,6 +2097,8 @@ Objects are copied onto a schematic, overview or graphics page only; page {} is 
 Objects of records	Tietueiden kohteet
 Observer {}	Tarkkailija {}
 Octagon	Kahdeksankulmio
+Of the free space	Vapaan tilan mukaan
+Of the nearest rail or duct	Lähimmän kiskon tai kanavan mukaan
 Office	Toimisto
 Ohm	Ohmi
 Ohmmeter	Resistanssimittari
@@ -4045,7 +4048,6 @@ Unknown field {} in the format	Tuntematon kenttä {} muotoilussa
 Unknown flag {} of a regular expression (use i, m, s or x)	Tuntematon säännöllisen lausekkeen valitsin {} (käytä i, m, s tai x)
 Unknown function {}	Tuntematon funktio {}
 Unknown function {} in the formula	Tuntematon funktio {} kaavassa
-Unknown handle: {}	Tuntematon tartuntapiste: {}
 Unknown job {}	Tuntematon työ {}
 Unknown kind of furniture: {}	Tuntematon kalusteen laji: {}
 Unknown letter-code class: {}	Tuntematon kirjaintunnuksen luokka: {}

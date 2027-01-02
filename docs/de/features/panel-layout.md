@@ -76,6 +76,18 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   und endet mit ihr; neben einer Schiene endet sie mit der Fläche, und quer zu ihrer Schiene
   hat sie nur ein Gerät. Was keinen Platz findet, bleibt für den nächsten Klick. In einem Raum
   werden Geräte einzeln platziert. Befehl: `place_devices_in_row`.
+- Die *Platzierungsoptionen* über der Ansicht sagen, wie ein Gerät, eine Reihe, ein Zubehörteil, eine
+  Schiene, ein Kabelkanal oder ein Sammelschienensystem in einem Schrank platziert wird, und die
+  Vorschau zeigt, was der Klick bewirkt. *Anfasspunkt*: der Punkt, der am Mauszeiger hängt, bei einer
+  Reihe der des ersten Geräts. *Versatz*: wie weit vom angeklickten Punkt es hinkommt. *Zentriert*: in
+  der Mitte des freien Raums, zwischen den Nachbarn, sonst auf seiner Schiene oder Fläche: ein Gerät
+  entlang seiner Schiene, eine Reihe als Ganzes, eine Schiene oder ein Kanal entlang der eigenen Länge.
+  Was nicht dazwischen passt, wird wie ohne die Option platziert. *Anzahl* (Zubehör, Schienen, Kanäle,
+  Sammelschienen) wiederholt es in einer Richtung mit einem Abstand, so oft Platz ist. *Länge*
+  (Schienen, Kanäle, Sammelschienen) übernimmt die des freien Raums oder die der nächsten Schiene oder
+  des nächsten Kanals gleicher Richtung: daneben mit beiden Enden, in einer Linie mit der Länge. Die
+  Optionen bleiben bis *Zurücksetzen* eingestellt. Die Befehle `place_cabinet_device`,
+  `place_devices_in_row`, `place_accessory` und `place_profile` nehmen dieselben Optionen.
 - **Anfasspunkt und Montagepunkt.** Ein einzeln gezogenes oder platziertes Element wird an
   einem seiner Punkte gehalten, dem *Anfasspunkt* (rot): den Kanten und der Mitte der
   Schienenrastung eines Betriebsmittels, den Ecken, Kantenmitten und der Mitte seiner

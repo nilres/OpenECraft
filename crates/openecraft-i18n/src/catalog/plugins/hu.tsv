@@ -462,6 +462,7 @@ Foundation earth electrode: how far inside the outer walls (default 100), ring: 
 Foundation earth electrode: its largest mesh, mm (default 20000)	Alapföldelő: legnagyobb hálója, mm (alapértelmezés 20000)
 Frame to start from when the frame is new (default: A3 landscape)	Kiinduló keret új keret esetén (alapértelmezés: A3 landscape)
 Free space between two devices in mm (0 by default)	Szabad hely két készülék között mm-ben (alapértelmezés: 0)
+Free space between two of them in mm (0 by default)	Szabad hely kettő között mm-ben (alapértelmezés: 0)
 Free space in front of every device on the plate	Szabad hely a lapon lévő minden készülék előtt
 Freestanding PV arrays stand on posts (mounting ground)	A szabadföldi PV-mezők oszlopokon állnak (szerelés ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	Szabadföldi: a modulok alsó élének magassága a talaj felett mm-ben (alapértelmezés 800)
@@ -564,6 +565,7 @@ How far below the middle of the line the shield is drawn, in mm	Milyen messze a 
 How far it hangs below the ceiling in mm (0: on the ceiling)	Milyen messze lóg a mennyezet alatt mm-ben (0: a mennyezeten)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Milyen messze van leengedve az ablak felső szélétől, 0 (fent) – 1 (teljesen lent)
 How far right of the middle of the line the shield is drawn, in mm	Milyen messze jobbra a vonal közepétől rajzolódik az árnyékolás, mm-ben
+How many are placed (1 by default); those that find no room are left out	Hány darab kerül elhelyezésre (alapértelmezés: 1); amelyiknek nincs hely, az kimarad
 Hyperlink (URL)	Hivatkozás (URL)
 ID of the routing path	A fektetési út azonosítója
 IP address or bus address	IP-cím vagy buszcím
@@ -593,6 +595,7 @@ Illuminance outside that half of the daylight hours of a year reach, in lx; 0: n
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Megvilágítás nyílt, borult ég alatt lx-ben, 0 fölött (alapérték 10000)
 Illuminance under the open, overcast sky in lx; without: that of the plot	Megvilágítás nyílt, borult ég alatt lx-ben; megadás nélkül: a teleké
 In front of the page name (default /)	Az oldalnév előtt (alapértelmezés: /)
+In the middle of the free space there, between its neighbours, else on its rail or face: along the rail, the row or its own length, else from left to right	Az ottani szabad hely közepén, a szomszédok között, egyébként a sínjén vagy a felületén: a sín, a sor vagy a saját hossza mentén, egyébként balról jobbra
 Inner height in mm (0 = no limit)	Belső magasság mm-ben (0 = korlátlan)
 Inner radius as a multiple of the thickness	Belső sugár a vastagság többszöröseként
 Inner width in mm (0 = no limit)	Belső szélesség mm-ben (0 = korlátlan)
@@ -865,6 +868,8 @@ Moves pages to another structure, e.g. another function or location, in one step
 Moves symbols, wires and texts; connected wire ends follow	Szimbólumokat, vezetékeket és szövegeket mozgat; a csatlakozó vezetékvégek követik
 Moves the page before this page of its section (or of the section given)	Áthelyezi az oldalt a szakasza (vagy a megadott szakasz) ezen oldala elé
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Áthelyezi a szakaszt a szülője (vagy a megadott szülő) ezen szakasza elé; a szakasz megtartja a számát, hacsak az ott nem foglalt (újraszámozás: renumber_pages sections)
+Moves what is placed from there down, in mm	Lefelé tolja az elhelyezett elemet, mm-ben
+Moves what is placed from there to the right, in mm	Jobbra tolja az elhelyezett elemet, mm-ben
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	Egy helyiség bútorát mozgatja, forgatja vagy átméretezi, felemeli a padlóról (polc a falon), vagy megváltoztatja a nevét vagy a reflexiós tényezőjét
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	Egy helyiség látási feladatának területét mozgatja, forgatja vagy átméretezi, vagy megváltoztatja a nevét, a magasságát, a használatát vagy az értékeket, amelyeket el kell érnie
 NC data of a sheet (DWG)	Egy lemez NC-adatai (DWG)
@@ -1190,6 +1195,7 @@ Plugin {}: unknown event {}	{} bővítmény: ismeretlen esemény: {}
 Plugin {}: unknown kind of change or object {}	{} bővítmény: ismeretlen változás- vagy objektumfajta: {}
 Plugin {}: {}	{} bővítmény: {}
 Plugs and their pins	Csatlakozódugók és érintkezőtűik
+Point of the (first) item that goes to x / y, a handle as mount_panel_item names them; its top left corner by default	Az (első) elem azon pontja, amely az x / y helyre kerül, a mount_panel_item neveivel; alapértelmezés szerint a bal felső sarok
 Point of the item or face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …	Az elem vagy a felület pontja: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …
 Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Az elem pontja: origin (a bal felső sarka a szerelési felületen, alapértelmezett), start, center vagy end egy készülék sínrögzítőjén vagy egy sínen, illetve a hátoldalának egy pontja vagy egy furat, a mount_panel_item szerinti névvel
 Points in between: [[x, y], …]	Közbenső pontok: [[x, y], …]
@@ -1685,6 +1691,7 @@ The values are texts in the source language: the dictionary translates them and 
 The view {} has no group {}	A(z) {} nézetnek nincs {} csoportja
 The walls of a room have doors and windows, no cutouts	A helyiség falain ajtók és ablakok vannak, nem kivágások
 The way the row goes: right (default), left, top or bottom	A sor iránya: right (alapértelmezett), left, top vagy bottom
+The way they go: right (default), left, top or bottom	Az irány, amerre egymást követik: right (alapértelmezett), left, top vagy bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	A teljes űrlap, ahogy a set_report_scheme veszi, rajzolthoz layout megadásával; nélküle a kimutatás visszakapja a beépített űrlapját
 The width factor must be from 0.1 to 10	A szélességi tényező 0,1 és 10 között legyen
 The wire has no length	A kapcsolatnak nincs hossza
@@ -1878,6 +1885,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi vag
 copper or aluminium	copper vagy aluminium
 device (default), position, cross_section or number	device (alapértelmezés), position, cross_section vagy number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection vagy inspection_data
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (alapértelmezett): a megadott hossz; free: annak a szabad helynek a hossza, ahol van; neighbour: a legközelebbi azonos irányú sín, csatorna vagy gyűjtősínrendszer hossza, mellette fekvőnél mindkét végével
 error, warning, info, off, or default to take the change back	error, warning, info, off, vagy default a módosítás visszavonásához
 false takes the acceptance back (default true)	false visszavonja az elfogadást (alapértelmezés: true)
 foundation, ring or rod	foundation, ring vagy rod

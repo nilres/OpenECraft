@@ -157,6 +157,7 @@ Approvals	Omologări
 Approved by	Aprobat de
 Areas filled with a colour of their own are filled in the colour of their line.	Zonele umplute cu o culoare proprie sunt umplute cu culoarea liniei lor.
 Arms {} and {}	Brațe {} și {}
+As drawn	Ca în desen
 Assemblies that contain themselves	Ansambluri care se conțin pe ele însele
 Asset number	Număr de inventar
 Assumed	Presupus
@@ -1482,6 +1483,8 @@ OK, Not OK or Not applicable	OK, Neconform sau Nu se aplică
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Obiectele se copiază doar pe o pagină de schemă, de prezentare generală sau grafică; pagina {} nu este niciuna dintre acestea
 Observer {}	Observator {}
 Octagon	Octogon
+Of the free space	A spațiului liber
+Of the nearest rail or duct	A celei mai apropiate șine sau canal
 Office	Birou
 Ohm	Ohm
 Ohmmeter	Ohmmetru
@@ -2707,7 +2710,6 @@ Unknown cable {}	Cablu necunoscut {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Domeniu de copiere necunoscut {}: indicați full, without_reports, header sau interactive
 Unknown function {}	Funcție necunoscută {}
 Unknown function {} in the formula	Funcție necunoscută {} în formulă
-Unknown handle: {}	Punct de prindere necunoscut: {}
 Unknown job {}	Comandă de lucru necunoscută {}
 Unknown kind of furniture: {}	Tip de mobilier necunoscut: {}
 Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}

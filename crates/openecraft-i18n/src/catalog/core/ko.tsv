@@ -145,6 +145,7 @@ Approvals	인증
 Approved by	승인자
 Areas filled with a colour of their own are filled in the colour of their line.	자체 색으로 채워진 영역은 선의 색으로 채워집니다.
 Arms {} and {}	가지 {}과(와) {}
+As drawn	그린 대로
 Asset number	자산 번호
 Assumed	가정됨
 Author of the last revision	마지막 개정 작성자
@@ -1404,6 +1405,8 @@ OK, Not OK or Not applicable	OK, 불합격 또는 해당 없음
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	개체는 회로도, 개요 또는 그래픽 페이지에만 복사됩니다. 페이지 {}은(는) 그중 어느 것도 아닙니다
 Observer {}	관찰자 {}
 Octagon	8각형
+Of the free space	빈 공간에 맞춤
+Of the nearest rail or duct	가장 가까운 레일 또는 덕트에 맞춤
 Office	사무실
 Ohm	옴
 Ohmmeter	저항계
@@ -2582,7 +2585,6 @@ Unknown cable {}	알 수 없는 케이블 {}
 Unknown copy scope {}: give full, without_reports, header or interactive	알 수 없는 복사 범위 {}: full, without_reports, header 또는 interactive를 지정하세요
 Unknown function {}	알 수 없는 함수 {}
 Unknown function {} in the formula	수식에 알 수 없는 함수 {}이(가) 있습니다
-Unknown handle: {}	알 수 없는 기준점: {}
 Unknown job {}	알 수 없는 작업 {}
 Unknown kind of furniture: {}	알 수 없는 가구 종류: {}
 Unknown letter-code class: {}	알 수 없는 문자 코드 클래스: {}

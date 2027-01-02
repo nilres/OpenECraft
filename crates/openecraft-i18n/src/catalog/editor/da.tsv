@@ -1273,6 +1273,7 @@ From the function definition	Fra funktionsdefinitionen
 From the left end	Fra venstre ende
 From the light the surfaces of the room reflect to the eyes	Ud fra det lys, rummets flader reflekterer til øjnene
 From the part data	Fra artikeldata
+From the point clicked to where it goes, to the right and down	Fra det klikkede punkt til stedet, hvor det kommer hen, til højre og nedad
 From the standard {}: copy it to change it	Fra standarden {}: kopiér den for at ændre den
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Fra start til udgang, i bygningens plantegning; i belysningsvisningen trækkes de, et dobbeltklik på vejen tilføjer et
 From the top left corner of the drawing area	Fra tegneområdets øverste venstre hjørne
@@ -1350,6 +1351,7 @@ Half down	Halvt nede
 Hand off as a job	Overdrag som ordre
 Handed off as job {}	Overdraget som ordre {}
 Handle	Grebspunkt
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Grebspunkt, forskydning, centrering, gentagelse og længde af det, der placeres. Forhåndsvisningen viser, hvad klikket gør.
 Handle: {} · {}: next handle	Grebspunkt: {} · {}: næste grebspunkt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarekonfiguration og PLC-variabler til TIA Portal og andre PLC-værktøjer
 Harness {} cannot be told from another one by its tag: rename it	Ledningsnettet {} kan ikke kendes fra et andet på sin mærkning: omdøb det
@@ -1485,6 +1487,7 @@ In strip order; PE and other non-numeric terminals keep their designation	I klem
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	I browseren virker kun tjenester, der tillader anmodninger fra websider (Anthropic gør; for Ollama skal OLLAMA_ORIGINS sættes).
 In the filtered rows	I de filtrerede rækker
 In the middle of the first wire	Midt på den første ledning
+In the middle of the free space: between its neighbours, else on its rail or face	Midt i det frie rum: mellem naboerne, ellers på sin skinne eller flade
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Midt på den forreste eller højre tagflade, på fladt tag hældt fremad; flyt det til sin plads
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	I sideeditoren, symboleditoren, plantegningen og feltvisningen; udskrives eller eksporteres aldrig
 In the project	I projektet
@@ -2395,6 +2398,7 @@ Place {} devices in a row	Placer {} apparater på række
 Placed by hand	Placeret manuelt
 Placed by hand; choosing a side places them anew.	Placeret manuelt; valg af en side placerer dem igen.
 Placed here: {}	Placeret her: {}
+Placed {} of {}: no room for more	{} af {} placeret: ikke plads til flere
 Placed {}× in the project	Placeret {}× i projektet
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Placeret, ikke i diagrammet: ingen beskyttelsesenhed valgt (markér den og brug Sæt i diagrammet)
 Placed, not in the schematic: {}	Placeret, ikke i diagrammet: {}
@@ -2404,6 +2408,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Pladsholdere udfy
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Pladsholdere som {MOTOR} i mærkninger, tekster og funktionstekster udfyldes ved indsættelse.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Pladsholdere: {n} tæller (tælles pr. værdi af resten), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Uden {n} deler forbindelser med samme tekst nummeret.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Pladsholdere: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Placeringsindstillinger
 Placement schemes	Placeringsskemaer
 Placements: {} of {} checked	Placeringer: {} af {} markeret
 Places	Pladser

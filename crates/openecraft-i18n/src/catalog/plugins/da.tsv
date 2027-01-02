@@ -463,6 +463,7 @@ Foundation earth electrode: how far inside the outer walls (default 100), ring: 
 Foundation earth electrode: its largest mesh, mm (default 20000)	Fundamentjord: dens største maske, mm (standard 20000)
 Frame to start from when the frame is new (default: A3 landscape)	Ramme, der tages udgangspunkt i, når rammen er ny (standard: A3 landscape)
 Free space between two devices in mm (0 by default)	Fri plads mellem to apparater i mm (standard 0)
+Free space between two of them in mm (0 by default)	Fri plads mellem to af dem i mm (standard 0)
 Free space in front of every device on the plate	Fri plads foran hver enhed på pladen
 Freestanding PV arrays stand on posts (mounting ground)	Jordmonterede solcellefelter står på stolper (montering ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	Jordmonteret: højde af modulernes underkant over jorden i mm (standard 800)
@@ -565,6 +566,7 @@ How far below the middle of the line the shield is drawn, in mm	Hvor langt under
 How far it hangs below the ceiling in mm (0: on the ceiling)	Hvor langt den hænger under loftet i mm (0: på loftet)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hvor langt den er sænket fra vinduets overkant, 0 (oppe) til 1 (helt nede)
 How far right of the middle of the line the shield is drawn, in mm	Hvor langt til højre for linjens midte skærmen tegnes, i mm
+How many are placed (1 by default); those that find no room are left out	Hvor mange der placeres (standard 1); dem uden plads udelades
 Hyperlink (URL)	Hyperlink (URL)
 ID of the routing path	Føringsvejens ID
 IP address or bus address	IP-adresse eller busadresse
@@ -594,6 +596,7 @@ Illuminance outside that half of the daylight hours of a year reach, in lx; 0: n
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Belysningsstyrke under åben, overskyet himmel i lx, over 0 (standard 10000)
 Illuminance under the open, overcast sky in lx; without: that of the plot	Belysningsstyrke under åben, overskyet himmel i lx; uden: grundens
 In front of the page name (default /)	Foran sidenavnet (standard /)
+In the middle of the free space there, between its neighbours, else on its rail or face: along the rail, the row or its own length, else from left to right	Midt i det frie rum dér, mellem naboerne, ellers på sin skinne eller flade: langs skinnen, rækken eller sin egen længde, ellers fra venstre til højre
 Inner height in mm (0 = no limit)	Indvendig højde i mm (0 = ingen grænse)
 Inner radius as a multiple of the thickness	Indvendig radius som et multiplum af tykkelsen
 Inner width in mm (0 = no limit)	Indvendig bredde i mm (0 = ingen grænse)
@@ -866,6 +869,8 @@ Moves pages to another structure, e.g. another function or location, in one step
 Moves symbols, wires and texts; connected wire ends follow	Flytter symboler, ledninger og tekster; tilsluttede ledningsender følger med
 Moves the page before this page of its section (or of the section given)	Flytter siden foran denne side i dens afsnit (eller i det angivne afsnit)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Flytter afsnittet foran dette afsnit i dets overordnede afsnit (eller i det angivne); det beholder sit nummer, medmindre nummeret er optaget der (omnummerér med renumber_pages sections)
+Moves what is placed from there down, in mm	Flytter det, der placeres, nedad, i mm
+Moves what is placed from there to the right, in mm	Flytter det, der placeres, til højre, i mm
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	Flytter, drejer eller ændrer størrelsen på et møbel i et rum, løfter det fra gulvet (en hylde på en væg) eller ændrer dets navn eller reflektans
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	Flytter, drejer eller ændrer størrelsen på et synsopgaveområde i et rum, eller ændrer dets navn, højde, anvendelse eller de værdier, det skal nå
 NC data of a sheet (DWG)	NC-data for en plade (DWG)
@@ -1191,6 +1196,7 @@ Plugin {}: unknown event {}	Plugin {}: ukendt hændelse {}
 Plugin {}: unknown kind of change or object {}	Plugin {}: ukendt type ændring eller objekt {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Stik og deres ben
+Point of the (first) item that goes to x / y, a handle as mount_panel_item names them; its top left corner by default	Punkt på det (første) element, der kommer til x / y, med navnene i mount_panel_item; som standard øverste venstre hjørne
 Point of the item or face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …	Punkt på elementet eller fladen: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …
 Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Elementets punkt: origin (dets øverste venstre hjørne på monteringsfladen, standard), start, center eller end på et apparats skinneclips eller på en skinne, eller et punkt på bagsiden eller et borehul med navn som i mount_panel_item
 Points in between: [[x, y], …]	Mellemliggende punkter: [[x, y], …]
@@ -1686,6 +1692,7 @@ The values are texts in the source language: the dictionary translates them and 
 The view {} has no group {}	Visningen {} har ingen gruppe {}
 The walls of a room have doors and windows, no cutouts	Et rums vægge har døre og vinduer, ingen udskæringer
 The way the row goes: right (default), left, top or bottom	Rækkens retning: right (standard), left, top eller bottom
+The way they go: right (default), left, top or bottom	Retningen, de følger hinanden i: right (standard), left, top eller bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Hele formularen, som set_report_scheme tager den, med layout for en tegnet; uden den får rapporten sin indbyggede formular igen
 The width factor must be from 0.1 to 10	Breddefaktoren skal være fra 0,1 til 10
 The wire has no length	Forbindelsen har ingen længde
@@ -1879,6 +1886,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi ell
 copper or aluminium	copper eller aluminium
 device (default), position, cross_section or number	device (standard), position, cross_section eller number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection eller inspection_data
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (standard): den angivne længde; free: længden af det frie rum, det ligger i; neighbour: længden af den nærmeste skinne, kanal eller samleskinnesystem i samme retning, med begge ender, hvis det ligger ved siden af
 error, warning, info, off, or default to take the change back	error, warning, info, off eller default for at fortryde ændringen
 false takes the acceptance back (default true)	false trækker accepten tilbage (standard true)
 foundation, ring or rod	foundation, ring eller rod

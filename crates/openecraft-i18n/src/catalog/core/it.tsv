@@ -159,6 +159,7 @@ Approvals	Omologazioni
 Approved by	Approvato da
 Areas filled with a colour of their own are filled in the colour of their line.	Le aree riempite con un colore proprio vengono riempite con il colore della loro linea.
 Arms {} and {}	Bracci {} e {}
+As drawn	Come disegnata
 Assemblies that contain themselves	Assiemi che contengono se stessi
 Asset number	Numero cespite
 Assumed	Ipotizzato
@@ -1486,6 +1487,8 @@ OK, Not OK or Not applicable	OK, Non conforme o Non applicabile
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Gli oggetti vengono copiati solo su una pagina di schema, panoramica o grafica; la pagina {} non è nessuna di queste
 Observer {}	Osservatore {}
 Octagon	Ottagono
+Of the free space	Dello spazio libero
+Of the nearest rail or duct	Della guida o canalina più vicina
 Office	Ufficio
 Ohm	Ohm
 Ohmmeter	Ohmmetro
@@ -2715,7 +2718,6 @@ Unknown cable {}	Cavo sconosciuto {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Ambito di copia {} sconosciuto: indicare full, without_reports, header o interactive
 Unknown function {}	Funzione sconosciuta {}
 Unknown function {} in the formula	Funzione {} sconosciuta nella formula
-Unknown handle: {}	Punto di presa sconosciuto: {}
 Unknown job {}	Commessa sconosciuta {}
 Unknown kind of furniture: {}	Tipo di arredo sconosciuto: {}
 Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}

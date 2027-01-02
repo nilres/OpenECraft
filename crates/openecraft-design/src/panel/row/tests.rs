@@ -1,5 +1,5 @@
 use super::*;
-use crate::geom::p;
+use crate::panel::placement::End;
 use crate::model::DeviceData;
 use crate::panel::{collisions, devices_to_place, outside};
 use crate::part_macros::place_devices;
@@ -20,7 +20,7 @@ fn project(devices: usize) -> (Project, Vec<String>) {
 
 /// Places the devices with the first one at `at`: the ids and what is left.
 fn place(prj: &mut Project, tags: &[String], at: (f32, f32), to: End, gap: f32) -> (Vec<u64>, Vec<String>) {
-    let Row { items, left } = row(prj, 0, tags, p(at.0, at.1), Face::Plate, RowOptions { to, gap });
+    let Row { items, left } = row(prj, 0, tags, p(at.0, at.1), Face::Plate, PlaceOptions { to, gap, ..Default::default() });
     (place_devices(prj, 0, items).0, left)
 }
 

@@ -1272,6 +1272,7 @@ From the function definition	Da definição de função
 From the left end	Da extremidade esquerda
 From the light the surfaces of the room reflect to the eyes	A partir da luz que as superfícies da sala refletem para os olhos
 From the part data	Dos dados da peça
+From the point clicked to where it goes, to the right and down	Do ponto clicado até onde ele vai, para a direita e para baixo
 From the standard {}: copy it to change it	Da norma {}: copie-a para alterá-la
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Do início até a saída, na planta baixa do edifício; na vista de iluminação eles são arrastados, um clique duplo na rota adiciona um
 From the top left corner of the drawing area	A partir do canto superior esquerdo da área de desenho
@@ -1349,6 +1350,7 @@ Half down	Meio abaixada
 Hand off as a job	Entregar como ordem
 Handed off as job {}	Entregue como ordem {}
 Handle	Ponto de fixação
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Ponto de fixação, deslocamento, centralização, repetição e comprimento do que é posicionado. A prévia mostra o que o clique faz.
 Handle: {} · {}: next handle	Ponto de fixação: {} · {}: próximo ponto
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configuração de hardware e variáveis de CLP para o TIA Portal e outras ferramentas de CLP
 Harness {} cannot be told from another one by its tag: rename it	O chicote {} não se distingue de outro pela sua etiqueta: renomeie-o
@@ -1484,6 +1486,7 @@ In strip order; PE and other non-numeric terminals keep their designation	Na ord
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	No navegador, só funcionam serviços que aceitam solicitações de páginas web (a Anthropic aceita; para o Ollama, defina OLLAMA_ORIGINS).
 In the filtered rows	Nas linhas filtradas
 In the middle of the first wire	No meio do primeiro fio
+In the middle of the free space: between its neighbours, else on its rail or face	No meio do espaço livre: entre os vizinhos, senão no seu trilho ou face
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	No meio da água frontal ou direita, num telhado plano inclinado para a frente; mova-o para o seu lugar
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	No editor de páginas, no editor de símbolos, na planta baixa e na vista de campo; nunca é impressa nem exportada
 In the project	No projeto
@@ -2394,6 +2397,7 @@ Place {} devices in a row	Posicionar {} aparelhos em fila
 Placed by hand	Posicionado manualmente
 Placed by hand; choosing a side places them anew.	Posicionados manualmente; escolher um lado os posiciona de novo.
 Placed here: {}	Posicionado aqui: {}
+Placed {} of {}: no room for more	{} de {} posicionados: sem espaço para mais
 Placed {}× in the project	Posicionado {}× no projeto
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Colocado, não está no esquema: nenhum dispositivo de proteção escolhido (selecione-o e use Colocar no esquema)
 Placed, not in the schematic: {}	Colocado, não está no esquema: {}
@@ -2403,6 +2407,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Os marcadores sã
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Espaços reservados como {MOTOR} em identificadores, textos e textos de função são preenchidos ao inserir.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Espaços reservados: {n} contador (contado por valor do restante), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Sem {n}, conexões com o mesmo texto compartilham o número.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Espaços reservados: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Opções de posicionamento
 Placement schemes	Esquemas de posicionamento
 Placements: {} of {} checked	Colocações: {} de {} marcadas
 Places	Posições

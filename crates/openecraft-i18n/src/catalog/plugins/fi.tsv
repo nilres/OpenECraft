@@ -835,6 +835,7 @@ Frame around the text	Kehys tekstin ympärillä
 Frame drawing primitives in paper millimetres in an items array	Piirustuskehyksen piirtoselementit paperimillimetreinä items-taulukossa
 Frame to start from when the frame is new (default: A3 landscape)	Kehys, josta aloitetaan, kun kehys on uusi (oletus: A3 landscape)
 Free space between two devices in mm (0 by default)	Vapaa tila kahden laitteen välillä, mm (oletus 0)
+Free space between two of them in mm (0 by default)	Vapaa tila kahden välillä, mm (oletus 0)
 Free space in front of every device on the plate	Vapaa tila jokaisen levyllä olevan laitteen edessä
 Freely drawn device boxes with individually placed device connection points	Vapaasti piirretyt laitelaatikot yksitellen sijoitettuine laitteen liitäntäpisteineen
 Freestanding PV arrays stand on posts (mounting ground)	Maa-asennetut aurinkopaneelikentät seisovat paaluilla (asennus ground)
@@ -1007,6 +1008,7 @@ How far it hangs below the ceiling in mm (0: on the ceiling)	Kuinka alas se riip
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Kuinka alas kaihdin on laskettu ikkunan yläreunasta, 0 (ylhäällä) – 1 (aivan alhaalla)
 How far right of the middle of the line the shield is drawn, in mm	Kuinka kauas viivan keskikohdan oikealle puolelle suojavaippa piirretään, mm
 How lines are laid in rooms: surface, wall (flush-mounted in the walls) or floor	Linjojen asennustapa huoneissa: surface (pinta-asennus), wall (uppoasennus seinissä) tai floor (lattiassa)
+How many are placed (1 by default); those that find no room are left out	Montako sijoitetaan (oletus 1); ne, joille ei ole tilaa, jätetään pois
 How many of the first texts docked to this one are centred on it (0 to 3)	Kuinka monta ensimmäisistä tähän telakoiduista teksteistä keskitetään siihen (0–3)
 How strongly it is shown, 0 (hidden) to 1	Näkyvyyden voimakkuus, 0 (piilotettu) – 1
 How the pattern lies on an outline: segment (anew at every corner) or continuous	Miten kuvio kulkee ääriviivalla: segment (uudelleen jokaisesta kulmasta) tai continuous (jatkuva)
@@ -1069,6 +1071,7 @@ Illuminance under the open, overcast sky in lx; without: that of the plot	Avoime
 Imports 2D EPLAN window macro variants into the project symbol library	Tuo 2D-EPLAN-ikkunamakrovariantit projektin symbolikirjastoon
 In emergency operation an escape route, an open area or a high-risk task area gets too little or too uneven light, or an exit, a bend or a door of the route has no emergency luminaire near it. Fix: add or move emergency luminaires, choose brighter ones, or lead the route through the rooms of its level.	Hätäkäytössä poistumisreitti, avoin tila tai erityisen riskin työalue saa liian vähän tai liian epätasaista valoa, tai reitin uloskäynnin, kulman tai oven läheltä puuttuu turvavalaisin. Korjaus: lisää tai siirrä turvavalaisimia, valitse kirkkaammat tai johda reitti kerroksensa huoneiden kautta.
 In front of the page name (default /)	Sivun nimen edessä (oletus /)
+In the middle of the free space there, between its neighbours, else on its rail or face: along the rail, the row or its own length, else from left to right	Siellä olevan vapaan tilan keskelle, naapurien väliin, muuten kiskolleen tai pinnalleen: kiskon, rivin tai oman pituuden suunnassa, muuten vasemmalta oikealle
 Include every graphical representation of each logical PLC channel	Sisällytä jokaisen loogisen PLC-kanavan kaikki graafiset esitykset
 Include internal terminal bridges	Sisällytä sisäiset riviliitinsillat
 Increment (default 1)	Askelväli (oletus 1)
@@ -1592,6 +1595,8 @@ Moves the page before this page of its section (or of the section given)	Siirtä
 Moves the page into this section (list_sections; empty = top level); its name gets the section number	Siirtää sivun tähän osioon (list_sections; tyhjä = ylätaso); sen nimi saa osion numeron
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Siirtää osion yläosionsa (tai annetun) tämän osion eteen; osio säilyttää numeronsa, ellei numero ole siellä jo käytössä (numeroi uudelleen komennolla renumber_pages sections)
 Moves the section into this one (empty = top level)	Siirtää osion tämän osion alle (tyhjä = ylätaso)
+Moves what is placed from there down, in mm	Siirtää sijoitettavaa alas, mm
+Moves what is placed from there to the right, in mm	Siirtää sijoitettavaa oikealle, mm
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	Siirtää, kääntää tai muuttaa tilan kalusteen kokoa, nostaa sen irti lattiasta (hylly seinällä) tai muuttaa sen nimeä tai heijastuskerrointa
 Moves, turns or resizes a stair, changes its kind or the levels it joins, renames or removes it	Siirtää, kääntää tai muuttaa portaiden kokoa, vaihtaa niiden tyypin tai yhdistämät kerrokset, nimeää ne uudelleen tai poistaa ne
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	Siirtää, kääntää tai muuttaa tilan tehtäväalueen kokoa tai muuttaa sen nimeä, korkeutta, käyttötarkoitusta tai saavutettavia arvoja
@@ -2206,6 +2211,7 @@ Plugin {}: unknown event {}	Laajennus {}: tuntematon tapahtuma {}
 Plugin {}: unknown kind of change or object {}	Laajennus {}: tuntematon muutoksen tai objektin laji {}
 Plugin {}: {}	Laajennus {}: {}
 Plugs and their pins	Pistoliittimet ja niiden nastat
+Point of the (first) item that goes to x / y, a handle as mount_panel_item names them; its top left corner by default	(Ensimmäisen) kohteen piste, joka tulee kohtaan x / y, nimet kuten komennossa mount_panel_item; oletuksena vasen yläkulma
 Point of the item or face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …	Kohteen tai pinnan piste: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …
 Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Osan piste: origin (sen vasen yläkulma asennuspinnalla, oletus), start, center tai end laitteen kiskokiinnikkeessä tai kiskolla, tai sen takapuolen piste tai porausreikä nimettynä kuten komennossa mount_panel_item
 Point {}: {}	Piste {}: {}
@@ -3135,6 +3141,7 @@ The values to set by the name of the field; null removes a value, the others sta
 The view {} has no group {}	Näkymässä {} ei ole ryhmää {}
 The walls of a room have doors and windows, no cutouts	Huoneen seinissä on ovia ja ikkunoita, ei aukkoja
 The way the row goes: right (default), left, top or bottom	Rivin suunta: right (oletus), left, top tai bottom
+The way they go: right (default), left, top or bottom	Suunta, jossa ne seuraavat toisiaan: right (oletus), left, top tai bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Koko lomake muodossa, jonka set_report_scheme ottaa, piirretylle layout; ilman sitä raportti saa taas sisäisen lomakkeensa
 The width factor must be from 0.1 to 10	Leveyskertoimen on oltava 0,1–10
 The wire has no length	Yhteydellä ei ole pituutta
@@ -3487,6 +3494,7 @@ copper or aluminium	copper tai aluminium
 device (default), position, cross_section or number	device (oletus), position, cross_section tai number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection tai inspection_data
 door, window, penetration or entry	door (ovi), window (ikkuna), penetration (seinäläpivienti) tai entry (rakennusläpivienti)
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (oletus): annettu pituus; free: sen vapaan tilan pituus, jossa se on; neighbour: lähimmän samansuuntaisen kiskon, kanavan tai kokoojakiskoston pituus, vieressä olevan molemmat päät
 each point is an object with x and y	jokainen piste on objekti, jossa on x ja y
 error or warning: the command fails when a message of this severity or a higher one is open, with the result as JSON on the last line (for scripts and CI)	error tai warning: komento epäonnistuu, kun tämän tai korkeamman vakavuusasteen ilmoitus on avoinna, ja tulos tulostetaan JSON-muodossa viimeiselle riville (skripteille ja CI:lle)
 error, warning, info, off, or default to take the change back	error, warning, info, off tai default muutoksen perumiseksi

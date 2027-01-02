@@ -157,6 +157,7 @@ Approvals	Допуски
 Approved by	Затвердив
 Areas filled with a colour of their own are filled in the colour of their line.	Області, залиті власним кольором, заливаються кольором своєї лінії.
 Arms {} and {}	Плечі {} і {}
+As drawn	Як накреслено
 Asset number	Інвентарний номер
 Assumed	Прийнято
 Author of the last revision	Автор останньої ревізії
@@ -1481,6 +1482,8 @@ OK, Not OK or Not applicable	OK, Не OK або Не застосовуєтьс�
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Об’єкти копіюються лише на сторінку схеми, огляду або графіки; сторінка {} не є жодною з них
 Observer {}	Спостерігач {}
 Octagon	Восьмикутник
+Of the free space	За вільним місцем
+Of the nearest rail or duct	За найближчою рейкою або каналом
 Office	Офіс
 Ohm	Ом
 Ohmmeter	Омметр
@@ -2705,7 +2708,6 @@ Unknown cable {}	Невідомий кабель {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Невідомий обсяг копіювання {}: вкажіть full, without_reports, header або interactive
 Unknown function {}	Невідома функція {}
 Unknown function {} in the formula	Невідома функція {} у формулі
-Unknown handle: {}	Невідома точка захоплення: {}
 Unknown job {}	Невідоме завдання {}
 Unknown kind of furniture: {}	Невідомий вид меблів: {}
 Unknown letter-code class: {}	Невідомий клас літерного коду: {}

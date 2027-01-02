@@ -159,6 +159,7 @@ Approvals	Keuringen
 Approved by	Goedgekeurd door
 Areas filled with a colour of their own are filled in the colour of their line.	Vlakken met een eigen vulkleur worden gevuld in de kleur van hun lijn.
 Arms {} and {}	Armen {} en {}
+As drawn	Zoals getekend
 Assemblies that contain themselves	Samenstellingen die zichzelf bevatten
 Asset number	Assetnummer
 Assumed	Aangenomen
@@ -1487,6 +1488,8 @@ OK, Not OK or Not applicable	OK, Niet OK of Niet van toepassing
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objecten worden alleen op een schema-, overzichts- of grafiekpagina gekopieerd; pagina {} is geen van deze
 Observer {}	Waarnemer {}
 Octagon	Achthoek
+Of the free space	Van de vrije ruimte
+Of the nearest rail or duct	Van de dichtstbijzijnde rail of goot
 Office	Kantoor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
@@ -2716,7 +2719,6 @@ Unknown cable {}	Onbekende kabel {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Onbekend kopieerbereik {}: geef full, without_reports, header of interactive op
 Unknown function {}	Onbekende functie {}
 Unknown function {} in the formula	Onbekende functie {} in de formule
-Unknown handle: {}	Onbekend grijppunt: {}
 Unknown job {}	Onbekende opdracht {}
 Unknown kind of furniture: {}	Onbekend soort meubel: {}
 Unknown letter-code class: {}	Onbekende lettercodeklasse: {}

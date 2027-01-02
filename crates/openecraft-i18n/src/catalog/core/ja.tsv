@@ -145,6 +145,7 @@ Approvals	認証
 Approved by	承認者
 Areas filled with a colour of their own are filled in the colour of their line.	独自の色で塗りつぶされた領域は、線の色で塗りつぶされます。
 Arms {} and {}	側{}と{}
+As drawn	描いたとおり
 Asset number	資産番号
 Assumed	推定
 Author of the last revision	最終リビジョンの作成者
@@ -1418,6 +1419,8 @@ OK, Not OK or Not applicable	OK、不合格、該当なし
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	オブジェクトは回路図、概要、図形のいずれかのページにのみコピーされます。ページ {} はそのいずれでもありません
 Observer {}	観測者 {}
 Octagon	8角形
+Of the free space	空きスペースに合わせる
+Of the nearest rail or duct	最も近いレールまたはダクトに合わせる
 Office	オフィス
 Ohm	オーム
 Ohmmeter	抵抗計
@@ -2601,7 +2604,6 @@ Unknown cable {}	不明なケーブル {}
 Unknown copy scope {}: give full, without_reports, header or interactive	不明なコピー範囲 {}: full、without_reports、header、interactive のいずれかを指定してください
 Unknown function {}	不明な関数 {}
 Unknown function {} in the formula	数式に不明な関数 {} があります
-Unknown handle: {}	不明な基準点: {}
 Unknown job {}	不明なジョブ {}
 Unknown kind of furniture: {}	不明な家具の種類: {}
 Unknown letter-code class: {}	不明な英字コードのクラス: {}

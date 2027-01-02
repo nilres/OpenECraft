@@ -144,6 +144,7 @@ Approvals	认证
 Approved by	批准人
 Areas filled with a colour of their own are filled in the colour of their line.	以自身颜色填充的区域将以其线条颜色填充。
 Arms {} and {}	分支{}和{}
+As drawn	按绘制长度
 Asset number	资产编号
 Assumed	假定
 Author of the last revision	最新修订的作者
@@ -1396,6 +1397,8 @@ OK, Not OK or Not applicable	OK、不合格或不适用
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	对象只能复制到原理图页、概览页或图形页；页 {} 不属于其中任何一种
 Observer {}	观察者 {}
 Octagon	8边形
+Of the free space	按空闲空间
+Of the nearest rail or duct	按最近的导轨或线槽
 Office	办公室
 Ohm	欧姆
 Ohmmeter	欧姆表
@@ -2573,7 +2576,6 @@ Unknown cable {}	未知电缆 {}
 Unknown copy scope {}: give full, without_reports, header or interactive	未知的复制范围 {}：请指定 full、without_reports、header 或 interactive
 Unknown function {}	未知功能 {}
 Unknown function {} in the formula	公式中有未知运算 {}
-Unknown handle: {}	未知的固定点：{}
 Unknown job {}	未知作业 {}
 Unknown kind of furniture: {}	未知的家具类型：{}
 Unknown letter-code class: {}	未知的字母代码类别：{}

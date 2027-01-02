@@ -462,6 +462,7 @@ Foundation earth electrode: how far inside the outer walls (default 100), ring: 
 Foundation earth electrode: its largest mesh, mm (default 20000)	Priză de fundație: cel mai mare ochi al ei, mm (implicit 20000)
 Frame to start from when the frame is new (default: A3 landscape)	Chenarul de pornire când chenarul este nou (implicit: A3 landscape)
 Free space between two devices in mm (0 by default)	Spațiu liber între două aparate în mm (implicit 0)
+Free space between two of them in mm (0 by default)	Spațiu liber între două dintre ele în mm (implicit 0)
 Free space in front of every device on the plate	Spațiu liber în fața fiecărui dispozitiv de pe placă
 Freestanding PV arrays stand on posts (mounting ground)	Câmpurile PV la sol stau pe stâlpi (montaj ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	La sol: înălțimea marginii inferioare a modulelor deasupra solului în mm (implicit 800)
@@ -564,6 +565,7 @@ How far below the middle of the line the shield is drawn, in mm	Cât de departe 
 How far it hangs below the ceiling in mm (0: on the ceiling)	Cât de jos este suspendat sub tavan, în mm (0: pe tavan)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Cât de mult este coborâtă de la muchia superioară a ferestrei, de la 0 (sus) la 1 (complet coborâtă)
 How far right of the middle of the line the shield is drawn, in mm	Cât de departe la dreapta mijlocului liniei se desenează ecranul, în mm
+How many are placed (1 by default); those that find no room are left out	Câte se plasează (implicit 1); cele care nu au loc sunt omise
 Hyperlink (URL)	Hyperlink (URL)
 ID of the routing path	ID-ul căii de pozare
 IP address or bus address	Adresă IP sau adresă de magistrală
@@ -593,6 +595,7 @@ Illuminance outside that half of the daylight hours of a year reach, in lx; 0: n
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Iluminarea sub cerul liber și înnorat în lx, peste 0 (implicit 10000)
 Illuminance under the open, overcast sky in lx; without: that of the plot	Iluminarea sub cerul liber și înnorat în lx; fără: cea a terenului
 In front of the page name (default /)	În fața numelui paginii (implicit /)
+In the middle of the free space there, between its neighbours, else on its rail or face: along the rail, the row or its own length, else from left to right	În mijlocul spațiului liber de acolo, între vecini, altfel pe șina sau fața sa: de-a lungul șinei, al rândului sau al propriei lungimi, altfel de la stânga la dreapta
 Inner height in mm (0 = no limit)	Înălțime interioară în mm (0 = fără limită)
 Inner radius as a multiple of the thickness	Raza interioară ca multiplu al grosimii
 Inner width in mm (0 = no limit)	Lățime interioară în mm (0 = fără limită)
@@ -865,6 +868,8 @@ Moves pages to another structure, e.g. another function or location, in one step
 Moves symbols, wires and texts; connected wire ends follow	Mută simboluri, conductoare și texte; capetele conductoarelor conectate le urmează
 Moves the page before this page of its section (or of the section given)	Mută pagina înaintea acestei pagini din secțiunea ei (sau din secțiunea dată)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Mută secțiunea înaintea acestei secțiuni a părintelui ei (sau a părintelui dat); își păstrează numărul, cu excepția cazului în care acesta este ocupat acolo (renumerotare cu renumber_pages sections)
+Moves what is placed from there down, in mm	Mută elementul plasat în jos, în mm
+Moves what is placed from there to the right, in mm	Mută elementul plasat spre dreapta, în mm
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	Mută, rotește sau redimensionează o piesă de mobilier a unei încăperi, o ridică de pe podea (un raft pe perete) sau îi schimbă numele ori factorul de reflexie
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	Mută, rotește sau redimensionează o zonă de lucru a unei încăperi sau îi schimbă numele, înălțimea, utilizarea ori valorile pe care trebuie să le atingă
 NC data of a sheet (DWG)	Datele NC ale unei table (DWG)
@@ -1190,6 +1195,7 @@ Plugin {}: unknown event {}	Plugin {}: eveniment necunoscut {}
 Plugin {}: unknown kind of change or object {}	Plugin {}: tip de modificare sau de obiect necunoscut {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Conectori și pinii lor
+Point of the (first) item that goes to x / y, a handle as mount_panel_item names them; its top left corner by default	Punctul (primului) element care ajunge la x / y, cu numele din mount_panel_item; implicit colțul din stânga sus
 Point of the item or face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …	Punctul elementului sau al feței: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …
 Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Punctul elementului: origin (colțul său stânga sus pe suprafața de montaj, implicit), start, center sau end al clemei de șină a unui aparat sau al unei șine, ori un punct al spatelui sau o gaură, numite ca în mount_panel_item
 Points in between: [[x, y], …]	Puncte intermediare: [[x, y], …]
@@ -1685,6 +1691,7 @@ The values are texts in the source language: the dictionary translates them and 
 The view {} has no group {}	Vizualizarea {} nu are niciun grup {}
 The walls of a room have doors and windows, no cutouts	Pereții unei încăperi au uși și ferestre, nu decupaje
 The way the row goes: right (default), left, top or bottom	Direcția rândului: right (implicit), left, top sau bottom
+The way they go: right (default), left, top or bottom	Direcția în care urmează: right (implicit), left, top sau bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Formularul întreg, așa cum îl ia set_report_scheme, cu layout pentru unul desenat; fără el raportul revine la formularul integrat
 The width factor must be from 0.1 to 10	Factorul de lățime trebuie să fie între 0,1 și 10
 The wire has no length	Conexiunea nu are lungime
@@ -1878,6 +1885,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi sau
 copper or aluminium	copper sau aluminium
 device (default), position, cross_section or number	device (implicit), position, cross_section sau number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection sau inspection_data
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (implicit): lungimea dată; free: cea a spațiului liber în care se află; neighbour: cea a celei mai apropiate șine, canal sau sistem de bare în aceeași direcție, cu ambele capete dacă este alături
 error, warning, info, off, or default to take the change back	error, warning, info, off sau default pentru a anula modificarea
 false takes the acceptance back (default true)	false anulează acceptarea (implicit true)
 foundation, ring or rod	foundation, ring sau rod

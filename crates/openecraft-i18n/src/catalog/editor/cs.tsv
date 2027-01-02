@@ -1272,6 +1272,7 @@ From the function definition	Z definice funkce
 From the left end	Od levého konce
 From the light the surfaces of the room reflect to the eyes	Ze světla, které plochy místnosti odrážejí do očí
 From the part data	Z dat artiklu
+From the point clicked to where it goes, to the right and down	Od kliknutého bodu k místu umístění, doprava a dolů
 From the standard {}: copy it to change it	Z normy {}: pro změnu jej zkopírujte
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Od začátku k východu, v půdorysu budovy; v zobrazení osvětlení se přetahují, dvojité kliknutí na cestu přidá jeden
 From the top left corner of the drawing area	Od levého horního rohu kreslicí plochy
@@ -1349,6 +1350,7 @@ Half down	Napůl dole
 Hand off as a job	Předat jako zakázku
 Handed off as job {}	Předáno jako zakázka {}
 Handle	Úchopový bod
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Úchopový bod, posunutí, vystředění, opakování a délka umísťovaného prvku. Náhled ukazuje, co kliknutí udělá.
 Handle: {} · {}: next handle	Úchopový bod: {} · {}: další bod
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfigurace hardwaru a proměnné PLC pro TIA Portal a další nástroje PLC
 Harness {} cannot be told from another one by its tag: rename it	Svazek {} nelze podle značky rozlišit od jiného: přejmenujte ho
@@ -1484,6 +1486,7 @@ In strip order; PE and other non-numeric terminals keep their designation	V poř
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	V prohlížeči fungují jen služby, které povolují požadavky z webových stránek (Anthropic ano; pro Ollama nastavte OLLAMA_ORIGINS).
 In the filtered rows	Ve filtrovaných řádcích
 In the middle of the first wire	Uprostřed prvního vodiče
+In the middle of the free space: between its neighbours, else on its rail or face	Uprostřed volného místa: mezi sousedy, jinak na své liště nebo ploše
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Uprostřed přední nebo pravé střešní plochy, na ploché střeše skloněné dopředu; přesuňte jej na místo
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	V editoru stránek, editoru symbolů, půdorysu a pohledu na pole; nikdy se netiskne ani neexportuje
 In the project	V projektu
@@ -2394,6 +2397,7 @@ Place {} devices in a row	Umístit {} přístrojů v řadě
 Placed by hand	Umístěno ručně
 Placed by hand; choosing a side places them anew.	Umístěno ručně; volba strany je umístí znovu.
 Placed here: {}	Zde umístěno: {}
+Placed {} of {}: no room for more	Umístěno {} z {}: pro další není místo
 Placed {}× in the project	V projektu umístěno {}×
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Umístěno, není ve schématu: nebyl zvolen ochranný přístroj (vyberte jej a použijte Vložit do schématu)
 Placed, not in the schematic: {}	Umístěno, není ve schématu: {}
@@ -2403,6 +2407,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Zástupné symbol
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Zástupné symboly jako {MOTOR} v označeních, textech a textech funkcí se vyplní při vkládání.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Zástupné symboly: {n} čítač (počítá se pro každou hodnotu zbytku), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Bez {n} sdílejí spojení se stejným textem stejné číslo.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Zástupné symboly: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Možnosti umístění
 Placement schemes	Schémata umístění
 Placements: {} of {} checked	Umístění: zaškrtnuto {} z {}
 Places	Místa

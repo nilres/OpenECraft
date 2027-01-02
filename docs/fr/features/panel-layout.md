@@ -76,6 +76,18 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   la face, et en travers de son rail elle n'a qu'un appareil. Ceux qui ne trouvent pas de
   place restent à placer au clic suivant. Dans une salle, les appareils se placent un par un.
   Commande : `place_devices_in_row`.
+- Les *Options de placement* au-dessus de la vue disent comment un appareil, une rangée, un accessoire,
+  un rail, une goulotte ou un jeu de barres est placé dans une armoire, et l'aperçu montre ce que fait
+  le clic. *Point d'accroche* : le point qui pend au pointeur, pour une rangée celui de son premier
+  appareil. *Décalage* : à quelle distance du point cliqué il va. *Centré* : au milieu de l'espace
+  libre, entre ses voisins, sinon sur son rail ou sa face : un appareil le long de son rail, une rangée
+  entière, un rail ou une goulotte le long de sa longueur. Ce qui ne tient pas entre eux va comme sans
+  l'option. *Nombre* (accessoires, rails, goulottes, barres) le répète dans une direction avec un écart,
+  autant de fois qu'il y a de place. *Longueur* (rails, goulottes, barres) prend celle de l'espace libre
+  ou celle du rail ou de la goulotte la plus proche de même direction : les deux extrémités de celui
+  d'à côté, la longueur de celui en ligne. Les options restent réglées jusqu'à *Réinitialiser*. Les
+  commandes `place_cabinet_device`, `place_devices_in_row`, `place_accessory` et `place_profile`
+  prennent les mêmes options.
 - **Point d'accroche et point de montage.** Un élément glissé seul ou placé est tenu par l'un
   de ses points, le *point d'accroche* (rouge) : les bords et le milieu du clip de rail d'un
   appareil, les coins, les milieux des bords et le milieu de son dos, ou les perçages et les points d'accroche de son

@@ -46,6 +46,7 @@ pub mod constraints;
 pub mod dimensions;
 pub mod pairs;
 pub mod part_points;
+pub mod placing;
 pub mod poses;
 pub mod planes;
 pub mod plot;
@@ -341,14 +342,19 @@ pub fn mounting_origin(text: &str) -> Option<[f32; 3]> {
 
 /// Rail or duct between two points (orientation by the dominant direction).
 pub fn new_profile(prj: &mut Project, kind: ItemKind, part: &str, a: P, b: P) -> PanelItem {
-    let (pw, pd) = profile(prj, kind, part);
+    let size = profile(prj, kind, part);
+    PanelItem { id: prj.new_id(), ..profile_between(kind, part, size, a, b) }
+}
+
+/// [`new_profile`] without an id, of a part with this profile ([`part_profile`]).
+pub fn profile_between(kind: ItemKind, part: &str, (pw, pd): (f32, f32), a: P, b: P) -> PanelItem {
     let horizontal = (b.x - a.x).abs() >= (b.y - a.y).abs();
     let (x, y, w, h) = if horizontal {
         (a.x.min(b.x), a.y - pw / 2.0, (b.x - a.x).abs(), pw)
     } else {
         (a.x - pw / 2.0, a.y.min(b.y), pw, (b.y - a.y).abs())
     };
-    PanelItem { id: prj.new_id(), kind, part: part.into(), x, y, w: w.max(SNAP), h: h.max(SNAP), d: pd, ..Default::default() }
+    PanelItem { kind, part: part.into(), x, y, w: w.max(SNAP), h: h.max(SNAP), d: pd, ..Default::default() }
 }
 
 /// The bars of the busbar system `bar` run along x: a system as wide across its bars

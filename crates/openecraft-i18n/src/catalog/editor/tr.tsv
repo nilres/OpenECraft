@@ -1322,6 +1322,7 @@ From the function definition	Fonksiyon tanımından
 From the left end	Sol uçtan
 From the light the surfaces of the room reflect to the eyes	Odanın yüzeylerinin gözlere yansıttığı ışıktan
 From the part data	Parça verilerinden
+From the point clicked to where it goes, to the right and down	Tıklanan noktadan yerleşeceği yere, sağa ve aşağı
 From the standard {}: copy it to change it	{} standardından: değiştirmek için kopyalayın
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Başlangıçtan çıkışa, binanın kat planında; aydınlatma görünümünde sürüklenirler, yola çift tıklamak bir nokta ekler
 From the top left corner of the drawing area	Çizim alanının sol üst köşesinden
@@ -1402,6 +1403,7 @@ Half down	Yarı aşağıda
 Hand off as a job	İş emri olarak teslim et
 Handed off as job {}	{} iş emri olarak teslim edildi
 Handle	Tutma noktası
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Yerleştirilen öğenin tutma noktası, kaydırması, ortalanması, tekrarı ve uzunluğu. Önizleme, tıklamanın ne yapacağını gösterir.
 Handle: {} · {}: next handle	Tutma noktası: {} · {}: sonraki nokta
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal ve diğer PLC araçları için donanım yapılandırması ve PLC değişkenleri
 Harness {} cannot be told from another one by its tag: rename it	Kablo demeti {} etiketiyle başka bir demetten ayırt edilemiyor: yeniden adlandırın
@@ -1541,6 +1543,7 @@ In strip order; PE and other non-numeric terminals keep their designation	Şerit
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	Tarayıcıda yalnızca web sayfalarından gelen isteklere izin veren hizmetler çalışır (Anthropic izin verir; Ollama için OLLAMA_ORIGINS ayarlayın).
 In the filtered rows	Filtrelenmiş satırlarda
 In the middle of the first wire	İlk telin ortasına
+In the middle of the free space: between its neighbours, else on its rail or face	Boş alanın ortasında: komşularının arasında, yoksa rayının veya yüzünün üzerinde
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Ön veya sağ çatı yüzeyinin ortasında, düz çatıda öne eğimli; yerine taşıyın
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	Sayfa düzenleyicide, sembol düzenleyicide, kat planında ve saha görünümünde; asla yazdırılmaz veya dışa aktarılmaz
 In the project	Projede
@@ -2470,6 +2473,7 @@ Place {} devices in a row	{} cihazı sıra halinde yerleştir
 Placed by hand	Elle yerleştirildi
 Placed by hand; choosing a side places them anew.	Elle yerleştirildi; bir taraf seçmek onları yeniden yerleştirir.
 Placed here: {}	Buraya yerleştirildi: {}
+Placed {} of {}: no room for more	{} / {} yerleştirildi: daha fazlası için yer yok
 Placed {}× in the project	Projede {}× yerleştirildi
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Yerleştirildi, şemada değil: koruma cihazı seçilmedi (seçip Şemaya ekle'yi kullanın)
 Placed, not in the schematic: {}	Yerleştirildi, şemada değil: {}
@@ -2479,6 +2483,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Yer tutucular dol
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Etiketlerdeki, metinlerdeki ve fonksiyon metinlerindeki {MOTOR} gibi yer tutucular ekleme sırasında doldurulur.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Yer tutucular: {n} sayaç (metnin geri kalanının her değeri için ayrı sayılır), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n} olmadan aynı metne sahip bağlantılar aynı numarayı paylaşır.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Yer tutucular: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Yerleştirme seçenekleri
 Placement schemes	Yerleştirme şemaları
 Placements: {} of {} checked	Yerleşimler: {} / {} işaretli
 Places	Yerler

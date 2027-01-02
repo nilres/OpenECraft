@@ -1274,6 +1274,7 @@ From the function definition	A funkciódefinícióból
 From the left end	A bal végtől
 From the light the surfaces of the room reflect to the eyes	A fényből, amelyet a helyiség felületei a szemekhez visszavernek
 From the part data	Az alkatrészadatokból
+From the point clicked to where it goes, to the right and down	A kattintott ponttól az elhelyezés helyéig, jobbra és lefelé
 From the standard {}: copy it to change it	A(z) {} szabványból: a módosításhoz másolja le
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Az elejétől a kijáratig, az épület alaprajzán; a világítási nézetben húzhatók, az útvonalra kettőt kattintva újabb adódik hozzá
 From the top left corner of the drawing area	A rajzterület bal felső sarkától
@@ -1351,6 +1352,7 @@ Half down	Félig lent
 Hand off as a job	Átadás megbízásként
 Handed off as job {}	Átadva {} megbízásként
 Handle	Fogópont
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Az elhelyezett elem fogópontja, eltolása, középre igazítása, ismétlése és hossza. Az előnézet mutatja, mit tesz a kattintás.
 Handle: {} · {}: next handle	Fogópont: {} · {}: következő fogópont
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardverkonfiguráció és PLC-változók a TIA Portalhoz és más PLC-eszközökhöz
 Harness {} cannot be told from another one by its tag: rename it	A(z) {} kábelköteg a jelölése alapján nem különböztethető meg egy másiktól: nevezze át
@@ -1486,6 +1488,7 @@ In strip order; PE and other non-numeric terminals keep their designation	Lécso
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	A böngészőben csak azok a szolgáltatások működnek, amelyek engedélyezik a weboldalakról érkező kéréseket (az Anthropic igen; Ollamához állítsa be az OLLAMA_ORIGINS változót).
 In the filtered rows	A szűrt sorokban
 In the middle of the first wire	Az első vezeték közepén
+In the middle of the free space: between its neighbours, else on its rail or face	A szabad hely közepén: a szomszédok között, egyébként a sínjén vagy a felületén
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Az első vagy jobb tetősík közepén, lapostetőn előre döntve; mozgassa a helyére
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	Az oldalszerkesztőben, a szimbólumszerkesztőben, az alaprajzon és a terepi nézetben; soha nem kerül nyomtatásra vagy exportálásra
 In the project	A projektben
@@ -2398,6 +2401,7 @@ Place {} devices in a row	{} készülék elhelyezése egy sorban
 Placed by hand	Kézzel elhelyezve
 Placed by hand; choosing a side places them anew.	Kézzel elhelyezve; egy oldal választása újra elhelyezi őket.
 Placed here: {}	Itt elhelyezve: {}
+Placed {} of {}: no room for more	Elhelyezve: {} / {}, többnek nincs hely
 Placed {}× in the project	{}× elhelyezve a projektben
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Elhelyezve, nincs a kapcsolási rajzon: nincs kiválasztott védőkészülék (jelölje ki, és használja a Kapcsolási rajzra parancsot)
 Placed, not in the schematic: {}	Elhelyezve, nincs a kapcsolási rajzon: {}
@@ -2407,6 +2411,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	A helyőrzők kit
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Az azonosítókban, szövegekben és funkciószövegekben lévő helyőrzők, például {MOTOR}, beszúráskor töltődnek ki.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Helyőrzők: {n} számláló (a szöveg többi részének értékenként számolva), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n} nélkül az azonos szövegű összeköttetések ugyanazt a számot kapják.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Helyőrzők: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Elhelyezési beállítások
 Placement schemes	Elhelyezési sémák
 Placements: {} of {} checked	Elhelyezések: {} / {} bejelölve
 Places	Helyek

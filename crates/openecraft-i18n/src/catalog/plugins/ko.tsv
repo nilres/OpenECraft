@@ -458,6 +458,7 @@ Foundation earth electrode: how far inside the outer walls (default 100), ring: 
 Foundation earth electrode: its largest mesh, mm (default 20000)	기초 접지극: 최대 메시, mm (기본값 20000)
 Frame to start from when the frame is new (default: A3 landscape)	프레임이 새것일 때 시작할 프레임(기본값: A3 landscape)
 Free space between two devices in mm (0 by default)	두 장치 사이의 빈 공간(mm, 기본값 0)
+Free space between two of them in mm (0 by default)	둘 사이의 빈 공간(mm, 기본값 0)
 Free space in front of every device on the plate	플레이트의 각 장치 앞 여유 공간
 Freestanding PV arrays stand on posts (mounting ground)	지상형 태양광 어레이는 말뚝 위에 섭니다 (설치 ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	지상형: 지면에서 모듈 아래쪽 가장자리까지의 높이 (mm) (기본값 800)
@@ -559,6 +560,7 @@ How far below the middle of the line the shield is drawn, in mm	차폐를 선의
 How far it hangs below the ceiling in mm (0: on the ceiling)	천장 아래로 매달린 정도(mm) (0: 천장에 붙음)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	창문 위쪽 가장자리에서 내려간 정도, 0(위) ~ 1(끝까지 아래)
 How far right of the middle of the line the shield is drawn, in mm	차폐를 선의 중앙에서 오른쪽으로 얼마나 떨어져 그릴지 (mm)
+How many are placed (1 by default); those that find no room are left out	배치할 개수(기본값 1). 자리가 없는 것은 생략
 Hyperlink (URL)	하이퍼링크(URL)
 ID of the routing path	배선 경로의 ID
 IP address or bus address	IP 주소 또는 버스 주소
@@ -588,6 +590,7 @@ Illuminance outside that half of the daylight hours of a year reach, in lx; 0: n
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	탁 트인 흐린 하늘 아래의 조도(lx), 0 초과 (기본값 10000)
 Illuminance under the open, overcast sky in lx; without: that of the plot	탁 트인 흐린 하늘 아래의 조도(lx); 없으면: 부지의 값
 In front of the page name (default /)	페이지 이름 앞(기본값 /)
+In the middle of the free space there, between its neighbours, else on its rail or face: along the rail, the row or its own length, else from left to right	그곳 빈 공간의 가운데, 이웃 사이, 없으면 레일 또는 면 위: 레일, 줄 또는 자체 길이를 따라, 그 외에는 왼쪽에서 오른쪽으로
 Inner height in mm (0 = no limit)	내부 높이(mm, 0 = 제한 없음)
 Inner radius as a multiple of the thickness	두께의 배수로 나타낸 내측 반경
 Inner width in mm (0 = no limit)	내부 폭(mm, 0 = 제한 없음)
@@ -854,6 +857,8 @@ Moves pages to another structure, e.g. another function or location, in one step
 Moves symbols, wires and texts; connected wire ends follow	심볼, 전선 및 텍스트를 이동합니다. 연결된 전선 끝이 따라갑니다
 Moves the page before this page of its section (or of the section given)	페이지를 해당 구역(또는 지정한 구역)의 이 페이지 앞으로 이동합니다
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	구역을 상위 구역(또는 지정한 상위 구역)의 이 구역 앞으로 이동합니다. 번호는 그곳에서 이미 사용 중이 아니면 그대로 유지됩니다(번호 다시 매기기: renumber_pages sections)
+Moves what is placed from there down, in mm	배치하는 항목을 아래쪽으로 이동(mm)
+Moves what is placed from there to the right, in mm	배치하는 항목을 오른쪽으로 이동(mm)
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	방의 가구를 이동, 회전, 크기 변경하거나, 바닥에서 띄우거나(벽의 선반), 이름 또는 반사율을 변경합니다
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	방의 작업 영역을 이동, 회전, 크기 변경하거나, 이름, 높이, 용도, 도달해야 하는 값을 변경합니다
 NC data of a sheet (DWG)	판의 NC 데이터 (DWG)
@@ -1173,6 +1178,7 @@ Plugin {}: the symbol key '{}' must start with user: and be its own	플러그인
 Plugin {}: unknown event {}	플러그인 {}: 알 수 없는 알림 {}
 Plugin {}: {}	플러그인 {}: {}
 Plugs and their pins	플러그 및 해당 핀
+Point of the (first) item that goes to x / y, a handle as mount_panel_item names them; its top left corner by default	x / y에 놓이는 (첫 번째) 항목의 점, 이름은 mount_panel_item과 같음. 기본값은 왼쪽 위 모서리
 Point of the item or face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …	요소 또는 면의 점: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …
 Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	항목의 점: origin (장착면에서의 왼쪽 위 모서리, 기본값), 기기의 레일 장착부 또는 레일의 start, center 또는 end, 또는 mount_panel_item과 같은 이름의 후면의 점이나 구멍
 Points in between: [[x, y], …]	중간 점: [[x, y], …]
@@ -1660,6 +1666,7 @@ The values are texts in the source language: the dictionary translates them and 
 The view {} has no group {}	보기 {}에 그룹 {}이(가) 없습니다
 The walls of a room have doors and windows, no cutouts	방의 벽에는 문과 창문이 있고 컷아웃은 없습니다
 The way the row goes: right (default), left, top or bottom	줄의 방향: right(기본값), left, top 또는 bottom
+The way they go: right (default), left, top or bottom	이어지는 방향: right(기본값), left, top 또는 bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	set_report_scheme가 받는 형식의 전체 양식, 그린 양식에는 layout 포함. 없으면 보고서가 기본 제공 양식으로 돌아갑니다
 The width factor must be from 0.1 to 10	폭 계수는 0.1에서 10 사이여야 합니다
 The wire has no length	연결의 길이가 없습니다
@@ -1853,6 +1860,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi 또
 copper or aluminium	copper 또는 aluminium
 device (default), position, cross_section or number	device(기본값), position, cross_section 또는 number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection 또는 inspection_data
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn(기본값): 지정한 길이. free: 놓인 빈 공간의 길이. neighbour: 같은 방향으로 가장 가까운 레일, 덕트 또는 부스바 시스템의 길이, 옆에 있으면 양쪽 끝도 같음
 error, warning, info, off, or default to take the change back	error, warning, info, off 또는 변경을 되돌리려면 default
 false takes the acceptance back (default true)	false이면 승인을 취소합니다(기본값 true)
 foundation, ring or rod	foundation, ring 또는 rod
