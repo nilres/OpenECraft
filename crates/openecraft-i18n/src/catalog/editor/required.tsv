@@ -1117,6 +1117,7 @@ Compartments: {}	Abteile: {}	Compartiments : {}	Compartimentos: {}
 Complete harness data for machines and tools	Vollständige Kabelbaumdaten für Maschinen und Werkzeuge	Données complètes du faisceau pour machines et outils	Datos completos del mazo para máquinas y herramientas
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Vollständiges Kennzeichen: {}\nFehlende Aspekte werden von der Seite (=Funktion +Ort) oder dem Strukturkasten übernommen, in dem das Symbol liegt.	Repère complet : {}\nLes aspects manquants sont repris de la page (=fonction +emplacement) ou du cadre de structure dans lequel se trouve le symbole.	Designación completa: {}\nLos aspectos que faltan se toman de la página (=función +ubicación) o del recuadro de estructura en el que está el símbolo.
 Completed planning data ({})	Abgeschlossene Planungsdaten ({})	Données de planification achevées ({})	Datos de planificación terminados ({})
+Component	Einzelteil	Pièce détachée	Componente
 Compress project	Projekt komprimieren	Compresser le projet	Comprimir proyecto
 Computer, as it says:	Computer, nach eigener Angabe:	Ordinateur, selon ses dires :	Equipo, según dice:
 Concrete base	Betonsockel	Socle béton	Base de hormigón
@@ -2581,6 +2582,7 @@ Kept in the settings file of the user and used by every project.	In der Einstell
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	In der Einstellungsdatei des Benutzers gespeichert. Ein Projekt kann eine eigene Anzahl der Rückgängig-Schritte setzen; der Name und die zuletzt verwendeten Projekte sind Einstellungen dieses Computers.	Conservés dans le fichier de paramètres de l'utilisateur. Un projet peut définir son propre nombre d'étapes d'annulation ; le nom et les projets récents sont des paramètres de cet ordinateur.	Se guardan en el archivo de ajustes del usuario. Un proyecto puede fijar su propio número de pasos de deshacer; el nombre y los proyectos recientes son ajustes de este equipo.
 Kept plugins that do not load	Behaltene Plugins, die sich nicht laden lassen	Plugins conservés qui ne se chargent pas	Plugins conservados que no se cargan
 Kept with their data	Mit ihren Daten aufbewahrt	Conservées avec leurs données	Conservadas con sus datos
+Key or gesture	Taste oder Geste	Touche ou geste	Tecla o gesto
 Key tips of the ribbon	Zugriffstasten des Menübands	Touches d'accès du ruban	Teclas de acceso de la cinta
 Key: {}	Schlüssel: {}	Clé : {}	Clave: {}
 Keyboard cursor	Tastaturcursor	Curseur clavier	Cursor de teclado
