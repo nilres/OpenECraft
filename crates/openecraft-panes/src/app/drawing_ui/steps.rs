@@ -73,6 +73,8 @@ pub enum Step {
     InterruptionName(usize, Vec<(usize, u64)>, String),
     /// A command and its arguments: how a net is wired ([`super::wiring_order`]), its points joined in one.
     Run(&'static str, serde_json::Value),
+    /// The termination, the ferrule or the stripping length of a wire end, by its command.
+    WireEnd(crate::panel_ui::terminations::EndChange),
     /// The placement scheme (ID or name) placed again at the symbol with the id.
     ApplyScheme(u64, String),
     /// The properties placed at the symbol with the id saved as a scheme of the name.
@@ -374,6 +376,11 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             let ids = symbol_ids(&session.prj, page, &rows)?;
             let direction = if direction.is_empty() { "arrow" } else { &direction };
             run_named(session, plugins, "set_interruption_direction", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "direction": direction }))?;
+            Ok(Done::Nothing)
+        }
+        Step::WireEnd(change) => {
+            let (name, args) = change.as_command();
+            run_named(session, plugins, name, args)?;
             Ok(Done::Nothing)
         }
         Step::UseConnection { connection, page, line, t } => {

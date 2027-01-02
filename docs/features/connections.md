@@ -111,6 +111,11 @@ also where no potential symbol stands at an end. A click places one with the nam
 wires places one on each. The connection between the devices stays one. The properties of the point, and of every potential symbol, define
 the potential: signal, type, voltage, frequency, counter potentials, colour, cross-section, wire type, part and layer, for the whole potential.
 
+**Wire ends** in the properties of a wire and of a connection definition point choose, for both ends of its connection, the termination (bare,
+ferrule, crimped terminal), the length of the ferrule and the stripping length, as the panel layout does; the wiring list, the wire machine
+files and the bill of materials take them. A stripping length set by hand, in whole millimetres, stays until *Reset* or another termination.
+Commands: `set_termination`, `set_ferrule_length`, `set_stripping_length`.
+
 Where nothing is chosen at an end, its connection point or its device, the **defaults** count: *Wire ends* of the connection class, then of the
 potential (a signal takes those of its potential), then of the project, with a termination and a stripping length. A level that names a termination ends
 the search; its length is the one beside it, else that of the termination. Without any default the layout decides (*Wire ends with ferrules*).

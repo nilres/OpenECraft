@@ -56,7 +56,7 @@ mod section3d;
 mod similar_ui;
 pub mod site_plan;
 mod site_tools;
-mod terminations;
+pub mod terminations;
 mod views_ui;
 pub use menu_write::MenuWrite;
 pub use new_enclosure::PartDrop;

@@ -423,7 +423,7 @@ pub const TYPED: &[&str] = &[
     "set_default_property_scheme", "place_property", "place_list_property", "remove_placed_property", "reset_placed_property",
     // structure, tables, wiring
     "list_structure", "list_structure_boxes", "list_type_designations", "list_letter_classes", "list_letter_codes", "trace_wire_routes", "list_connections", "list_nets", "track_connection", "find_shorts", "find", "wiring_list", "find_by_code", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
-    "rename_structure", "replace_in_structure", "upper_case_structure", "paste_structure", "set_letter_code", "add_structure_box", "update_structure_box", "replace_text", "table_set", "table_replace", "set_termination", "set_ferrule_length", "set_ferrules",
+    "rename_structure", "replace_in_structure", "upper_case_structure", "paste_structure", "set_letter_code", "add_structure_box", "update_structure_box", "replace_text", "table_set", "table_replace", "set_termination", "set_ferrule_length", "set_stripping_length", "set_ferrules",
     "exchange_connection_ends", "set_connection_point_end",
     // views
     "define_view", "delete_view",

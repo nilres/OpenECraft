@@ -732,7 +732,7 @@ fn the_harness_data_shows_what_the_harness_sets_and_otherwise_what_the_panel_wir
     let ring = |strip: &str| format!("strip {strip} mm, Ring terminal red / ");
     let end = |terminal: &str, strip: f32| End { device: "-S1".into(), terminal: terminal.into(), strip, ..Default::default() };
     // A termination chosen for this wire alone, and what the harness sets for its device, each value on its own.
-    let chosen = WireTermination { at: at.as_str().into(), to: to.as_str().into(), kind: Termination::Ring, sleeve: 0.0, cut: 0.0 };
+    let chosen = WireTermination { at: at.as_str().into(), to: to.as_str().into(), kind: Termination::Ring, sleeve: 0.0, cut: 0.0, strip: 0.0 };
     prj.layout.terminations.retain(|t| !(t.at == chosen.at && t.to == chosen.to));
     prj.layout.terminations.push(chosen);
     let mut shown = |prj: &Project| {

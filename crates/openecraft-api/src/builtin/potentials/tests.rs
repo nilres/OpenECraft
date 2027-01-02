@@ -496,6 +496,9 @@ fn wire_ends_take_the_default_of_class_potential_and_project() {
         prj.pages[*page].wires.iter_mut().find(|w| w.id == *wire).unwrap().class = "Bare ends".into();
     }
     assert_eq!(end(&s), (Termination::Bare, 6.0, Source::Class("Bare ends".into())));
+    // A length set by hand wins over the default and keeps the termination the default gave.
+    run(&mut s, "set_stripping_length", json!({ "at": at, "to": to, "length": 13 })).unwrap();
+    assert_eq!((end(&s).0, end(&s).1), (Termination::Bare, 13.0));
     run(&mut s, "set_termination", json!({ "at": at, "to": to, "kind": "fork" })).unwrap();
     let chosen = end(&s);
     assert_eq!(chosen.0, Termination::Fork);

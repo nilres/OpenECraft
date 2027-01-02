@@ -101,6 +101,115 @@ fn default_at(prj: &Project, at: &str) -> Termination {
     production::termination_of(prj, at, "").unwrap_or(if prj.layout.ferrules { Termination::Ferrule } else { Termination::Bare })
 }
 
+/// A change of the end `at` of the wire to `to`, picked in [`wire_ends`].
+#[derive(Clone, Debug, PartialEq)]
+pub struct EndChange {
+    pub at: String,
+    pub to: String,
+    pub what: EndChoice,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum EndChoice {
+    /// The termination, none: the default ([`production::choose_termination`]).
+    Termination(Option<Termination>),
+    /// The length of the ferrule as sold and what it is shortened to, mm ([`production::set_sleeve`]).
+    Ferrule(f32, f32),
+    /// The stripping length, mm, 0: that of the termination ([`production::set_strip`]).
+    Strip(f32),
+}
+
+impl EndChange {
+    pub fn make(&self, prj: &mut Project, ends: &production::Ends) -> Result<(), String> {
+        match self.what {
+            EndChoice::Termination(kind) => production::choose_termination(prj, ends, &self.at, &self.to, kind),
+            EndChoice::Ferrule(sleeve, cut) => {
+                let cross_section = ends.wires_at(&self.at).iter().find(|(o, _)| *o == self.to).map_or(String::new(), |(_, cs)| cs.clone());
+                production::set_sleeve(prj, ends, &self.at, &self.to, &cross_section, sleeve, cut)?;
+            }
+            EndChoice::Strip(strip) => production::set_strip(prj, ends, &self.at, &self.to, strip)?,
+        }
+        Ok(())
+    }
+
+    /// The command that makes the change, with its arguments.
+    pub fn as_command(&self) -> (&'static str, serde_json::Value) {
+        let (at, to) = (&self.at, &self.to);
+        match self.what {
+            EndChoice::Termination(kind) => ("set_termination", serde_json::json!({ "at": at, "to": to, "kind": kind.map_or("auto", |k| k.key()) })),
+            EndChoice::Ferrule(sleeve, cut) => ("set_ferrule_length", serde_json::json!({ "at": at, "to": to, "length": sleeve, "shorten_to": cut })),
+            EndChoice::Strip(strip) => ("set_stripping_length", serde_json::json!({ "at": at, "to": to, "length": strip })),
+        }
+    }
+}
+
+/// The two ends of a wire of `cross_section` from `from` to `to`, each with the choice of its termination, its ferrule and
+/// its stripping length and with what it gets; a twin ferrule is chosen for both wires at the connection point.
+pub fn wire_ends(ui: &mut egui::Ui, prj: &Project, ends: &production::Ends, from: &str, to: &str, cross_section: &str) -> Vec<EndChange> {
+    let mut out = Vec::new();
+    egui::Grid::new(("pwireends", from, to)).num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        for (at, other) in [(from, to), (to, from)] {
+            let mut changed = |what| out.push(EndChange { at: at.into(), to: other.into(), what });
+            ui.label(RichText::new(at).monospace());
+            let own = prj.layout.terminations.iter().find(|t| t.at == at && t.to == other);
+            let current = own.map(|t| t.kind);
+            let default = ends.default_kind(prj, at, other);
+            let shown = current.map_or_else(|| tr_fmt!("Default ({})", default.title()), |k| k.title().to_string());
+            let twin = ends.wires_at(at).len() == 2;
+            if let Some(kind) = choose(ui, ("wire_end", at, other), Some(current), default, shown, twin) {
+                changed(EndChoice::Termination(kind));
+            }
+            ui.end_row();
+            let given = ends.given(at, other);
+            if current.is_none() && production::termination_of(prj, at, "").is_none() && !given.given.is_unset() {
+                ui.label("");
+                ui.label(RichText::new(WireProps::hint(default.title(), &given.source)).weak());
+                ui.end_row();
+            }
+            ui.label("");
+            ui.label(RichText::new(gets(prj, ends, at, other, cross_section)).weak());
+            ui.end_row();
+            let Some(now) = ends.end(prj, at, other, cross_section) else { continue };
+            if let Some(f) = now.ferrule {
+                ui.label("");
+                let end = EndOf { at: at.into(), to: other.into(), cross_section: cross_section.into() };
+                let mut picked = None;
+                egui::ComboBox::from_id_salt(("ferrule_length", at, other)).selected_text(tr_fmt!("Ferrule {} mm", f.length)).width(150.0).show_ui(ui, |ui| picked = sleeves(ui, prj, ends, &end));
+                if let Some((sleeve, cut)) = picked {
+                    changed(EndChoice::Ferrule(sleeve, cut));
+                }
+                ui.end_row();
+            }
+            ui.label("");
+            ui.horizontal(|ui| {
+                let by_hand = own.is_some_and(|t| t.strip > 0.0);
+                if let Some(strip) = strip_field(ui, (at, other), now.strip) {
+                    changed(EndChoice::Strip(strip));
+                }
+                if by_hand && ui.small_button(tr("Reset")).on_hover_text(tr("The stripping length of the termination again")).clicked() {
+                    changed(EndChoice::Strip(0.0));
+                }
+            });
+            ui.end_row();
+        }
+    });
+    out
+}
+
+/// The field of a stripping length: gives a new one when it is left.
+fn strip_field(ui: &mut egui::Ui, id: (&str, &str), now: f32) -> Option<f32> {
+    let key = egui::Id::unique(("strip_length", id));
+    ui.label(tr("Stripping length"));
+    let mut value = ui.data(|d| d.get_temp::<f32>(key)).unwrap_or(now);
+    let r = ui.add(egui::DragValue::new(&mut value).speed(0.2).range(production::SHORTEST_STRIP..=production::LONGEST_STRIP).clamp_existing_to_range(false).max_decimals(0).suffix(" mm"));
+    if r.has_focus() || r.dragged() {
+        ui.data_mut(|d| d.insert_temp(key, value));
+        return None;
+    }
+    ui.data_mut(|d| d.remove::<f32>(key));
+    (value.round() != now.round()).then_some(value.round())
+}
+
 impl PanelUi {
     /// The menu entries of a ferrule right-clicked in the 3D view: another length, shorten
     /// it to the depth of its terminal.
@@ -140,45 +249,14 @@ impl PanelUi {
         seen.filter(|(d, _)| *d <= PICK).min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, end)| end.clone())
     }
 
-    /// The two ends of a wire of `cross_section` from `from` to `to`, each with the
-    /// choice of its termination and what it gets; a twin ferrule is chosen for both
-    /// wires at the connection point ([`production::choose_termination`]).
+    /// The two ends of a wire of `cross_section` from `from` to `to` ([`wire_ends`]), their changes made.
     pub(super) fn wire_ends(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, from: &str, to: &str, cross_section: &str) {
         ui.label(RichText::new(tr("Wire ends")).strong());
-        egui::Grid::new("pwireends").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
-            for (at, other) in [(from, to), (to, from)] {
-                ui.label(RichText::new(at).monospace());
-                let current = prj.layout.terminations.iter().find(|t| t.at == at && t.to == other).map(|t| t.kind);
-                let default = an.ends.default_kind(prj, at, other);
-                let shown = current.map_or_else(|| tr_fmt!("Default ({})", default.title()), |k| k.title().to_string());
-                let twin = an.ends.wires_at(at).len() == 2;
-                if let Some(kind) = choose(ui, ("wire_end", at, other), Some(current), default, shown, twin) {
-                    production::choose_termination(prj, &an.ends, at, other, kind);
-                }
-                ui.end_row();
-                let given = an.ends.given(at, other);
-                if current.is_none() && production::termination_of(prj, at, "").is_none() && !given.given.is_unset() {
-                    ui.label("");
-                    ui.label(RichText::new(WireProps::hint(default.title(), &given.source)).weak());
-                    ui.end_row();
-                }
-                ui.label("");
-                ui.label(RichText::new(gets(prj, &an.ends, at, other, cross_section)).weak());
-                ui.end_row();
-                let end = EndOf { at: at.into(), to: other.into(), cross_section: cross_section.into() };
-                if let Some(f) = an.ends.end(prj, at, other, cross_section).and_then(|e| e.ferrule) {
-                    ui.label("");
-                    let mut picked = None;
-                    egui::ComboBox::from_id_salt(("ferrule_length", at, other)).selected_text(tr_fmt!("Ferrule {} mm", f.length)).width(150.0).show_ui(ui, |ui| picked = sleeves(ui, prj, &an.ends, &end));
-                    if let Some((sleeve, cut)) = picked {
-                        if let Err(error) = production::set_sleeve(prj, &an.ends, at, other, cross_section, sleeve, cut) {
-                            self.status = error;
-                        }
-                    }
-                    ui.end_row();
-                }
+        for change in wire_ends(ui, prj, &an.ends, from, to, cross_section) {
+            if let Err(error) = change.make(prj, &an.ends) {
+                self.status = error;
             }
-        });
+        }
     }
 
     /// The ends of a cable at its devices: one choice sets the termination of all its

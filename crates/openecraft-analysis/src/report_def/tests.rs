@@ -2587,7 +2587,7 @@ fn a_connection_gives_its_wire_ends_and_its_place_in_the_net() {
     let an = Analysis::build(&prj);
     let (i, c) = an.connections.iter().enumerate().find(|(_, c)| c.joint.is_empty() && c.cable.is_empty() && openecraft_core::production::cross_section_mm2(&c.cross_section) == Some(2.5)).unwrap();
     let [from, to] = [c.a, c.b].map(|p| pin_designation(&prj, p));
-    prj.layout.terminations.push(openecraft_core::production::WireTermination { at: from.as_str().into(), to: to.as_str().into(), kind: openecraft_core::production::Termination::Ring, sleeve: 0.0, cut: 0.0 });
+    prj.layout.terminations.push(openecraft_core::production::WireTermination { at: from.as_str().into(), to: to.as_str().into(), kind: openecraft_core::production::Termination::Ring, sleeve: 0.0, cut: 0.0, strip: 0.0 });
     let an = Analysis::build(&prj);
     let strip = an.ends.end(&prj, &from, &to, "2.5 mm²").unwrap().strip;
     let strip = format!("{strip} mm");

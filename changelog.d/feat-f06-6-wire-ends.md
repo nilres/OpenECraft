@@ -1,0 +1,1 @@
+- **Wire ends in the schematic:** the properties of a wire and of a connection definition point choose the termination, the ferrule length and the stripping length of both ends of the connection; a stripping length can be set by hand (`set_stripping_length`).
