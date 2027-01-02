@@ -703,6 +703,7 @@ Connection classes	Classes de conexão
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Ponto de definição de conexão: define o número, a cor, a seção transversal e a veia de cabo de uma conexão
 Connection point designations	Designações dos pontos de conexão
 Connection points 1 and 2 are connected inside	Os pontos de conexão 1 e 2 estão interligados internamente
+Connection points both have: {}	Pontos de conexão presentes em ambos: {}
 Connection:	Conexão:
 Connections ({})	Conexões ({})
 Connections / harness	Conexões / chicote
@@ -930,6 +931,7 @@ Device markers	Marcadores de dispositivo
 Device number	Número do dispositivo
 Device numbering	Numeração de dispositivos
 Device numbering…	Numeração de dispositivos…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	Numeração de dispositivos… atribui depois os identificadores a esses dispositivos. Bornes, plugues, cartões de CLP, caixas de dispositivo e peças posicionadas sempre recebem um identificador.
 Device properties	Propriedades do dispositivo
 Device selection	Seleção de dispositivo
 Device tags ({} of {} change)	Identificações dos dispositivos ({} de {} mudam)
@@ -951,6 +953,7 @@ Devices placed: {}, no room here for {}	Aparelhos posicionados: {}, sem espaço 
 Devices to place	Dispositivos a posicionar
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Os dispositivos cuja função principal está na caixa recebem os identificadores definidos aqui; aspectos vazios são herdados da página ou de uma caixa envolvente.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Dispositivos sem símbolo: com identificador, peça e descrição, um só ou uma série numerada, para posicionar depois a partir do painel Dispositivos
+Devices without a tag too	Também dispositivos sem identificador
 Devices, connections and terminals: filter, fill, find and replace, CSV	Dispositivos, conexões e bornes: filtrar, preencher, localizar e substituir, CSV
 Dew point	Ponto de orvalho
 Diameter	Diâmetro
@@ -1378,6 +1381,7 @@ Generator junction box	Caixa de junção do gerador
 Generic	Genérico
 German zones (DIN 18015-3)	Zonas alemãs (DIN 18015-3)
 Getting started	Primeiros passos
+Give a tag to be numbered later (-K1?)	Atribuir um identificador a numerar depois (-K1?)
 Give new ID	Dar novo ID
 Give these pages the next free numbers	Dar a estas páginas os próximos números livres
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Dá aos dispositivos cujas letras não estão de acordo o código da sua classe (todas as suas funções); um identificador já ocupado recebe o próximo número
@@ -1719,6 +1723,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Omitir os tetos
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Na vista 3D, omitir as tampas de todas as canaletas: os fios nelas ficam visíveis
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omitir os módulos dos arranjos FV na vista 3D: veem-se os trilhos, ganchos de telhado, suportes, o aterramento e o cabeamento
 Leave repeated values of the first column blank	Deixar em branco os valores repetidos da primeira coluna
+Leave the device without a tag	Deixar o dispositivo sem identificador
 Left / top edge	Borda esquerda / superior
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Mantidos como estão ({}): não há espaço, uma canaleta os cruza ou algo montado neles ficaria além da extremidade
 Left button	Botão esquerdo
@@ -1841,6 +1846,7 @@ Made by hand, as the machining strategy says: {}	Feito à mão, como diz a estra
 Made by machine	Feito à máquina
 Main earthing busbar	Barramento de equipotencialização principal
 Main part of the device	Peça principal do equipamento
+Main part: {} stays, {} becomes a further part	Peça principal: {} permanece, {} passa a ser uma peça adicional
 Main working window	Janela de trabalho principal
 Make main terminals	Tornar bornes principais
 Make ordinary terminals	Tornar bornes comuns
@@ -2161,6 +2167,7 @@ No subprojects were taken out of this project.	Nenhum subprojeto foi retirado de
 No symbol found	Nenhum símbolo encontrado
 No symbol found. Change the search or switch a filter off.	Nenhum símbolo encontrado. Altere a pesquisa ou desative um filtro.
 No symbol that can be replaced is placed in the project.	Nenhum símbolo substituível está colocado no projeto.
+No tag	Sem identificador
 No terminal strips: place terminals in a schematic first.	Nenhuma régua de bornes: posicione primeiro bornes em um esquema elétrico.
 No user symbols yet. Create one or copy a built-in symbol.	Ainda não há símbolos do usuário. Crie um ou copie um símbolo integrado.
 No voltage: no source reaches this wire	Sem tensão: nenhuma fonte chega a este fio
@@ -2237,6 +2244,7 @@ Number of uses	Número de usos
 Number pins	Numerar pinos
 Number prefix	Prefixo de número
 Number terminals	Numerar bornes
+Number the device	Numerar o dispositivo
 Number the pages with every generation	Numerar as páginas a cada geração
 Number the parts	Numerar as peças
 Number wires	Numerar fios
@@ -3558,6 +3566,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Os dias da esquerda para a direita, as horas de cada um de baixo para cima, nas cores da iluminância média sobre o plano de trabalho; as linhas marcam as horas de uso
 The definition was changed meanwhile: Save replaces that version	A definição mudou entretanto: Salvar substitui essa versão
 The description and the values of the existing device stay; only missing ones are filled in.	A descrição e os valores do dispositivo existente permanecem; só os que faltam são preenchidos.
+The device has {} main functions afterwards	O dispositivo terá depois {} funções principais
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	O equipamento ou a caixa de derivação do circuito de onde vem o cabo do próximo equipamento: o circuito se ramifica ali
 The devices do not fit onto the rail	Os dispositivos não cabem no trilho
 The devices of a page move along with its structure. An empty name takes the free name shown.	Os dispositivos de uma página acompanham a sua estrutura. Um nome vazio recebe o nome livre mostrado.
@@ -3988,6 +3997,7 @@ Uses of the properties	Usos das propriedades
 Value sets	Conjuntos de valores
 Values (KEY=value; …)	Valores (KEY=valor; …)
 Values separated by commas	Valores separados por vírgulas
+Values that differ: choose the one that stays	Valores diferentes: escolha o que permanece
 Values without a property definition (free project properties, removed definitions)	Valores sem definição de propriedade (propriedades livres do projeto, definições removidas)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Terminais de válvulas, unidades de conservação e blocos distribuidores: seus dispositivos de fluido na ordem das posições, separados por espaços.
 Variable	Variável
@@ -4061,6 +4071,7 @@ Wheel and touch	Roda e toque
 Wheel: zoom · drag: move · click on a room: its floor plan	Roda: zoom · arrastar: mover · clique num ambiente: a sua planta
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Roda: zoom · arrastar: mover · clique numa sala: sua planta · arrastar um vértice do limite do terreno
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Roda: zoom · clique com o botão direito: cancelar · os gráficos se ajustam a 0,5 mm, os pontos de conexão à grade de 4 mm
+When a symbol is placed	Ao posicionar um símbolo
 When it differs from the page	Quando difere da página
 Where	Posição
 Where it is on its way; drag to put it there by hand	Onde ele está em seu curso; arraste para colocá-lo ali manualmente
@@ -4373,6 +4384,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} não pode ser convertido no local, pois o original não pode ser mantido ao lado: {}.
 {} catalog parts added	{} peças de catálogo adicionadas
 {} cells changed	{} células alteradas
+{} cells changed, new: {}	{} células alteradas, novos: {}
+{} cells changed, new: {}, {} problems: {}	{} células alteradas, novos: {}, {} problemas: {}
 {} cells changed, {} problems: {}	{} células alteradas, {} problemas: {}
 {} change requests added, {} updated	{} solicitações de alteração adicionadas, {} atualizadas
 {} changed since mounted · {} problems	{} alterados desde a montagem · {} problemas

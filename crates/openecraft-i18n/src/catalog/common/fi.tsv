@@ -822,6 +822,7 @@ Part numbers that differ only in case	Osanumerot, jotka eroavat vain kirjainkool
 Part picture	Osan kuva
 Part quantity exceeds the supported range	Osamäärä ylittää tuetun alueen
 Part {}	Osa {}
+Part {} exists already	Osa {} on jo olemassa
 Partition	Väliseinä
 Parts	Osat
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Osat (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)

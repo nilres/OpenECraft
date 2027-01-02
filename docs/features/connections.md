@@ -556,3 +556,10 @@ numbering…* starts from the same format and brings the tags in line with their
 again. Numbers once given are not given again unless *Fill the gaps of deleted devices*
 is chosen; every tag given automatically is marked in the history. Commands:
 `device_tags`, `next_device_tag`.
+
+*When a symbol is placed* chooses between a number, a tag to be numbered later (`-K1?`, no number is used
+up) and no tag. Without a tag a device and its contacts stay unnamed; terminals, plugs, PLC cards, device
+boxes and placed parts always get one, and so does a symbol whose tag was typed. *Device numbering…* with
+*Devices without a tag too* numbers the main functions without a tag on the schematic pages; contacts
+without one keep none, as their device is not known. Until then the check `open_tags` names these
+devices. Commands: `device_tags` with `insertion`, `renumber_devices` with `untagged`.

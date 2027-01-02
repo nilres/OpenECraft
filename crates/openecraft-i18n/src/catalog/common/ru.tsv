@@ -697,6 +697,7 @@ Part numbers	Номера изделий
 Part numbers that differ only in case	Номера изделий, различающиеся только регистром
 Part picture	Изображение изделия
 Part {}	Изделие {}
+Part {} exists already	Изделие {} уже существует
 Partition	Разделительная пластина
 Parts	Изделия
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Изделия (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)

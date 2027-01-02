@@ -703,6 +703,7 @@ Connection classes	Clase de conexiune
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Punct de definire a conexiunii: definește numărul, culoarea, secțiunea și firul de cablu al unei conexiuni
 Connection point designations	Denumiri puncte de conexiune
 Connection points 1 and 2 are connected inside	Punctele de conexiune 1 și 2 sunt conectate intern
+Connection points both have: {}	Puncte de conexiune prezente la ambele: {}
 Connection:	Conexiune:
 Connections ({})	Conexiuni ({})
 Connections / harness	Conexiuni / cablaj
@@ -930,6 +931,7 @@ Device markers	Etichete de dispozitiv
 Device number	Număr dispozitiv
 Device numbering	Numerotarea dispozitivelor
 Device numbering…	Numerotare dispozitive…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	Numerotare dispozitive… atribuie ulterior identificatorii acestor dispozitive. Bornele, conectorii, cardurile PLC, casetele de dispozitiv și articolele plasate primesc întotdeauna un identificator.
 Device properties	Proprietăți dispozitiv
 Device selection	Selecție dispozitiv
 Device tags ({} of {} change)	Identificatorii aparatelor (se modifică {} din {})
@@ -951,6 +953,7 @@ Devices placed: {}, no room here for {}	Aparate plasate: {}, aici nu este loc pe
 Devices to place	Dispozitive de plasat
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Dispozitivele a căror funcție principală se află în casetă primesc identificatorii stabiliți aici; aspectele goale se moștenesc de la pagină sau de la o casetă care o cuprinde.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Dispozitive fără simbol: cu identificator, articol și descriere, unul sau o serie numerotată, de plasat ulterior din panoul Dispozitive
+Devices without a tag too	Și dispozitivele fără identificator
 Devices, connections and terminals: filter, fill, find and replace, CSV	Dispozitive, conexiuni și borne: filtrare, completare, căutare și înlocuire, CSV
 Dew point	Punct de rouă
 Diameter	Diametru
@@ -1378,6 +1381,7 @@ Generator junction box	Cutie de joncțiune a generatorului
 Generic	Generic
 German zones (DIN 18015-3)	Zone germane (DIN 18015-3)
 Getting started	Primii pași
+Give a tag to be numbered later (-K1?)	Atribuie un identificator de numerotat ulterior (-K1?)
 Give new ID	Dă ID nou
 Give these pages the next free numbers	Dă acestor pagini următoarele numere libere
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Atribuie dispozitivelor ale căror litere nu corespund codul clasei lor (tuturor funcțiilor lor); un identificator deja folosit primește următorul număr
@@ -1719,6 +1723,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Omiteți tavane
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	În vizualizarea 3D omite capacele tuturor canalelor de cabluri: firele din ele se văd
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omite modulele câmpurilor PV în vizualizarea 3D: se văd șinele, cârligele de acoperiș, suporturile, împământarea și cablarea
 Leave repeated values of the first column blank	Lăsare necompletate a valorilor repetate din prima coloană
+Leave the device without a tag	Lasă dispozitivul fără identificator
 Left / top edge	Marginea stângă / de sus
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Lăsate neschimbate ({}): nu este loc, un canal de cablu le traversează sau ceva montat pe ele ar fi dincolo de capăt
 Left button	Butonul stâng
@@ -1841,6 +1846,7 @@ Made by hand, as the machining strategy says: {}	Făcut manual, cum spune strate
 Made by machine	Făcut de mașină
 Main earthing busbar	Bara principală de împământare
 Main part of the device	Articolul principal al echipamentului
+Main part: {} stays, {} becomes a further part	Articol principal: {} rămâne, {} devine articol suplimentar
 Main working window	Fereastra de lucru principală
 Make main terminals	Transformă în borne principale
 Make ordinary terminals	Transformă în borne obișnuite
@@ -2161,6 +2167,7 @@ No subprojects were taken out of this project.	Din acest proiect nu a fost extra
 No symbol found	Nu a fost găsit niciun simbol
 No symbol found. Change the search or switch a filter off.	Nu s-a găsit niciun simbol. Modificați căutarea sau dezactivați un filtru.
 No symbol that can be replaced is placed in the project.	În proiect nu este amplasat niciun simbol care poate fi înlocuit.
+No tag	Fără identificator
 No terminal strips: place terminals in a schematic first.	Fără șiruri de borne: plasați mai întâi borne într-o schemă.
 No user symbols yet. Create one or copy a built-in symbol.	Încă nu există simboluri ale utilizatorului. Creați unul sau copiați un simbol integrat.
 No voltage: no source reaches this wire	Fără tensiune: nicio sursă nu ajunge la acest conductor
@@ -2237,6 +2244,7 @@ Number of uses	Număr de utilizări
 Number pins	Numerotare pini
 Number prefix	Prefix număr
 Number terminals	Numerotare borne
+Number the device	Numerotează dispozitivul
 Number the pages with every generation	Numerotează paginile la fiecare generare
 Number the parts	Numerotează articolele
 Number wires	Numerotare conductoare
@@ -3558,6 +3566,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Zilele de la stânga la dreapta, orele fiecăreia de jos în sus, în culorile iluminării medii pe planul util; liniile marchează orele de utilizare
 The definition was changed meanwhile: Save replaces that version	Definiția s-a schimbat între timp: Salvare înlocuiește acea versiune
 The description and the values of the existing device stay; only missing ones are filled in.	Descrierea și valorile dispozitivului existent rămân; se completează doar cele lipsă.
+The device has {} main functions afterwards	Dispozitivul va avea apoi {} funcții principale
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Aparatul sau doza de derivație a circuitului de la care vine cablul următorului aparat: acolo circuitul se ramifică
 The devices do not fit onto the rail	Dispozitivele nu încap pe șină
 The devices of a page move along with its structure. An empty name takes the free name shown.	Aparatele unei pagini urmează structura acesteia. Un nume gol preia numele liber afișat.
@@ -3987,6 +3996,7 @@ Uses of the properties	Utilizările proprietăților
 Value sets	Seturi de valori
 Values (KEY=value; …)	Valori (KEY=valoare; …)
 Values separated by commas	Valori separate prin virgule
+Values that differ: choose the one that stays	Valori diferite: alegeți-o pe cea care rămâne
 Values without a property definition (free project properties, removed definitions)	Valori fără definiție de proprietate (proprietăți libere ale proiectului, definiții eliminate)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Insule de ventile, unități de preparare a aerului și blocuri distribuitoare: dispozitivele lor de fluid în ordinea locurilor, separate prin spații.
 Variable	Variabilă
@@ -4060,6 +4070,7 @@ Wheel and touch	Rotiță și atingere
 Wheel: zoom · drag: move · click on a room: its floor plan	Rotiță: zoom · tragere: mutare · clic pe o încăpere: planul ei
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Rotiță: zoom · glisare: mutare · clic pe o încăpere: planul ei · glisați un colț al limitei terenului
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Rotiță: zoom · clic dreapta: anulare · grafica se aliniază la 0,5 mm, punctele de conexiune la grila de 4 mm
+When a symbol is placed	La plasarea unui simbol
 When it differs from the page	Când diferă de pagină
 Where	Poziție
 Where it is on its way; drag to put it there by hand	Unde se află pe cursa ei; trageți pentru a o așeza acolo manual
@@ -4372,6 +4383,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} nu poate fi convertit pe loc, deoarece originalul nu poate fi păstrat alături: {}.
 {} catalog parts added	S-au adăugat {} articole de catalog
 {} cells changed	{} celule modificate
+{} cells changed, new: {}	{} celule modificate, noi: {}
+{} cells changed, new: {}, {} problems: {}	{} celule modificate, noi: {}, {} probleme: {}
 {} cells changed, {} problems: {}	{} celule modificate, {} probleme: {}
 {} change requests added, {} updated	{} cereri de modificare adăugate, {} actualizate
 {} changed since mounted · {} problems	{} modificate de la montare · {} probleme

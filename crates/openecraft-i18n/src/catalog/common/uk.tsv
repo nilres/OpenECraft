@@ -697,6 +697,7 @@ Part numbers	Номери виробів
 Part numbers that differ only in case	Номери виробів, що відрізняються лише регістром
 Part picture	Зображення виробу
 Part {}	Виріб {}
+Part {} exists already	Виріб {} вже існує
 Partition	Розділювальна пластина
 Parts	Вироби
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Вироби (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)

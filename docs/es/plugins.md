@@ -1683,6 +1683,10 @@ regleteros, conectores, tarjetas PLC o cabezas de estación PLC, ni dos equipos 
 resultados en el informe de inspección y ensayo. Sin `merge` se rechaza un identificador
 existente.
 
+`list_merge_conflicts` (`tag`, `into`) dice de antemano lo que no encaja: `problem` (por qué no se pueden combinar) y
+`conflicts` de los tipos `value`, `main_part`, `main_functions` y `connection_points`. `take` de `rename_device` nombra las
+propiedades cuyo valor viene del dispositivo que se une.
+
 `exchange_device_tags` intercambia los identificadores de dos dispositivos (`tag`, `other`) en un paso: cada uno
 conserva su id, funciones, artículos, datos, lugares y conexiones. Se rechazan los cables y mazos, y los
 dispositivos con funciones en páginas liberadas.

@@ -627,6 +627,10 @@ Texte. Auch die Texte eines Symbols haben einen Breitenfaktor, einzustellen in d
 Eigenschaften des Symboleditors. Befehlszeile /
 MCP: `add_text`, `update_text`.
 
+*Betriebsmittel umbenennen…* auf ein vergebenes Kennzeichen bietet an, die beiden Betriebsmittel zusammenzuführen, und listet, was
+nicht zusammenpasst: verschiedene Werte, mit der Wahl dessen, der bleibt, zwei Hauptartikel oder Hauptfunktionen und
+Anschlusspunkte, die beide haben. Kommandozeile / MCP: `list_merge_conflicts`, `rename_device` mit `merge` und `take`.
+
 *Funktionstexte des Betriebsmittels…* (*Betriebsmittel* oder das Menü eines gewählten Symbols) listet alle Funktionen eines
 Betriebsmittels auf den Seiten mit ihren Funktionstexten. *Für alle übernehmen* überträgt einen Text samt
 Übersetzungen auf die anderen; *Übernehmen* trägt das Bearbeitete in einem Schritt ein. Eine Funktion auf einer
