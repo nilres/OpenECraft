@@ -140,7 +140,7 @@ impl<'a> Special<'a> {
             // The wires of a run have the wire type one of them or its connection class states.
             let on: BTreeSet<usize> = rated.iter().flat_map(|b| &b.nets).flat_map(|&n| &nl.nets[n].wires).filter_map(|w| open.wire_net.get(&w.1).copied()).collect();
             let runs = on.iter().flat_map(|&n| crate::potentials::runs(prj, &open.nets[n]));
-            let typed: HashSet<u64> = runs.filter(|run| !crate::potentials::wire_type_of(prj, &crate::wirenum::wires_of(prj, run)).trim().is_empty()).flat_map(|run| run.wires).map(|w| w.1).collect();
+            let typed: HashSet<u64> = runs.filter(|run| !crate::potentials::WireData::of(prj, &crate::wirenum::wires_of(prj, run), &[]).wire_type.trim().is_empty()).flat_map(|run| run.wires).map(|w| w.1).collect();
             for bar in rated {
                 for wire in bar.nets.iter().flat_map(|&n| &nl.nets[n].wires).filter(|w| !cores.contains_key(w) && !typed.contains(&w.1)) {
                     bars.entry(*wire).or_default().push(bar);

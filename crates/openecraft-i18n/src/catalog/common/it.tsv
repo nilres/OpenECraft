@@ -11,6 +11,7 @@
 3D routing	Instradamento 3D
 3D view	Vista 3D
 A connection class needs a name	Una classe di collegamento deve avere un nome
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	Una copia sostituisce al suo posto la pagina con lo stesso nome; i dispositivi disegnati su quella pagina mantengono le loro sigle
 A cutout needs a width and a height	Un'apertura richiede una larghezza e un'altezza
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Un apparecchio di illuminazione è calcolato solo in base al suo flusso luminoso: assegnare una distribuzione luminosa al suo articolo
 A motion named {} already exists	Esiste già un movimento denominato {}
@@ -40,6 +41,7 @@ Approve	Approva
 Approvers	Approvatori
 Archive	Archivio
 Area	Area
+As drawn	Come disegnata
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Come per ogni sito web, il server che fornisce questa pagina riceve l'indirizzo IP del vostro dispositivo per poter rispondere.
 Aspect	Aspetto
 At rest	A riposo
@@ -108,6 +110,7 @@ Circuit breaker	Interruttore automatico
 Circuits	Circuiti
 Class	Classe
 Classes	Classi
+Classification	Classificazione
 Clear filters	Cancella filtri
 Clearance bottom	Distanza in basso
 Clearance top	Distanza in alto
@@ -490,6 +493,7 @@ Mounting layout	Layout di montaggio
 Mounting layout {}	Layout di montaggio {}
 Mounting plate	Piastra di montaggio
 Mounting rail	Guida di montaggio
+Multi-line	Multifilare
 NC contact	Contatto NC
 NO contact	Contatto NA
 Name	Nome
@@ -600,6 +604,7 @@ Number of cables	Numero di cavi
 Number of down conductors (0: as many as the class needs for the walls)	Numero di calate (0: quante ne richiede la classe per i muri)
 Number the sections 1, 2, 3 … on every level first	Numerare prima le sezioni 1, 2, 3 … a ogni livello
 Numbering schemes of the revision index	Schemi di numerazione dell'indice di revisione
+Numbers the slots of the cards of a rack in the order of its table	Numera gli slot delle schede di un rack nell’ordine della sua tabella
 OK	OK
 Object	Oggetto
 Off	Disattivato
@@ -646,6 +651,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Unità di imballaggio
 Page	Pagina
 Page description	Descrizione pagina
+Page name	Nome della pagina
 Page name as shown by list_pages	Nome pagina come mostrato da list_pages
 Page name as shown by list_pages (default: all pages)	Nome della pagina come mostrato da list_pages (predefinito: tutte le pagine)
 Page name {} is used more than once: cross references are ambiguous	Il nome di pagina {} è usato più volte: i riferimenti incrociati sono ambigui
@@ -671,11 +677,13 @@ Part data is maintained in the parts management	I dati degli articoli vengono ge
 Part number	Codice articolo
 Part number already exists	Il codice articolo esiste già
 Part number of the luminaire	Numero articolo dell'apparecchio di illuminazione
+Part numbers	Codici articolo
+Part numbers that differ only in case	Codici articolo che differiscono solo per maiuscole e minuscole
 Part picture	Immagine dell'articolo
 Part {}	Articolo {}
 Partition	Parete divisoria
 Parts	Articoli
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Articoli (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Articoli (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Superato
 Password	Password
 Phase sequence	Senso ciclico delle fasi
@@ -705,6 +713,7 @@ Poles	Poli
 Ports	Porte
 Pos	Pos.
 Position	Posizione
+Position number	Numero di posizione
 Position switch, proximity sensor	Interruttore di posizione, sensore di prossimità
 Position switches	Interruttori di posizione
 Potential	Potenziale
@@ -895,6 +904,7 @@ Signed in with Cloudflare Access	Accesso eseguito con Cloudflare Access
 Signed out	Disconnesso
 Signing in…	Accesso in corso…
 Simulation	Simulazione
+Single-line	Unifilare
 Single-line / multi-line	Unifilare / multifilare
 Single-line diagram	Schema unifilare
 Site	Lotto
@@ -928,6 +938,7 @@ Subproject name	Nome del sottoprogetto
 Subsystem	Sottosistema
 Successor	Successore
 Summary	Riepilogo
+Supplementary field	Campo aggiuntivo
 Supplier	Fornitore
 Supply	Approvvigionamento
 Supply system	Sistema di alimentazione
@@ -965,15 +976,19 @@ The PLC plugin is switched off	Il plugin PLC è disattivato
 The change could not be made an undo step and was not made	La modifica non ha potuto diventare un passo di annullamento e non è stata fatta
 The changes are listed as files only: {}	Le modifiche sono elencate solo come file: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	I comandi nel loro ordine: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	Le copie ricevono il numero successivo al più alto della loro struttura o sezione
 The doors shown closed (otherwise they are left out and the inside shows)	Le porte mostrate chiuse (altrimenti sono omesse e si vede l'interno)
+The drawing has more than {} objects	Il disegno ha più di {} oggetti
 The first {} of {} rows	Le prime {} di {} righe
 The freestanding PV array {} stands outside the plot boundary	Il campo FV a terra {} è fuori dal confine del lotto
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	L'abbagliamento viene valutato in posti a sedere ipotizzati: su una griglia, da seduti, guardando lungo entrambi gli assi del locale
 The glare rating UGR {} is above its limit of {}	L'indice di abbagliamento UGR {} supera il suo limite di {}
 The identifier must not be empty	L'identificatore non può essere vuoto
+The line crosses no wire	La linea non incrocia alcun conduttore
 The long side of the modules along the rows	Il lato lungo dei moduli lungo le file
 The macro needs a name	La macro necessita di un nome
 The month is 1 to 12 and the day one of that month	Il mese va da 1 a 12 e il giorno è uno di quel mese
+The numbering scheme needs a name	Lo schema di numerazione richiede un nome
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Larghezza e altezza d'ingombro quotate (la profondità in una vista dall'alto; non in una vista isometrica)
 The part number must not be empty	Il codice articolo non può essere vuoto
 The plugin Project management is switched off	Il plugin Gestione progetti è disattivato
@@ -983,6 +998,7 @@ The price refers to this many units	Il prezzo si riferisce a questo numero di un
 The project changed: the simulation starts at rest again	Il progetto è cambiato: la simulazione riparte a riposo
 The project has no circuits fed from the mains	Il progetto non ha circuiti alimentati dalla rete
 The project has no collected file {}	Il progetto non ha alcun file raccolto {}
+The project has no numbering scheme {}	Il progetto non ha uno schema di numerazione {}
 The project is in no commit yet	Il progetto non è ancora in nessun commit
 The project is not a project folder or split project	Il progetto non è né una cartella di progetto né un progetto suddiviso
 The project name is empty	Il nome del progetto è vuoto
@@ -1003,6 +1019,7 @@ Thickest sheet or bar, mm	Lamiera o barra più spessa, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Questa pagina non imposta cookie, non usa tracciamento e non carica nulla da altri server.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Filettature o diametri esterni degli attacchi di un articolo per fluidi, ad es. G1/4 o 8 mm: uno per tutti i punti di connessione, oppure uno per ciascuno nel loro ordine, separati da punto e virgola
 Thyristor, triac, transistor	Tiristore, triac, transistor
+Tightening torque	Coppia di serraggio
 Time	Tempo
 Time per drilling, punching or bending operation, s	Tempo per operazione di foratura, punzonatura o piegatura, s
 Time per tool change, s	Tempo per cambio utensile, s
@@ -1034,6 +1051,7 @@ Unknown face: {}	Faccia sconosciuta: {}
 Unknown field: {}	Campo sconosciuto: {}
 Unknown format: {}	Formato sconosciuto: {}
 Unknown function definition: {}	Definizione di funzione sconosciuta: {}
+Unknown handle: {}	Punto di presa sconosciuto: {}
 Unknown kind of library item: {}	Tipo di elemento di libreria sconosciuto: {}
 Unknown kind of library item: {} (kinds: {})	Tipo di elemento di libreria sconosciuto: {} (tipi: {})
 Unknown language: {}	Lingua sconosciuta: {}
@@ -1145,6 +1163,7 @@ yes	sì
 {} changes of the operation journal were not in the files yet: they were replayed	{} modifiche del giornale delle operazioni non erano ancora nei file: sono state riapplicate
 {} circuits	{} circuiti
 {} does not stand on the floor: choose a part marked for floor mounting	{} non poggia sul pavimento: scegli un articolo contrassegnato per il montaggio a pavimento
+{} errors, {} warnings	{} errori, {} avvisi
 {} exists already	{} esiste già
 {} exists already: pass overwrite to replace it	{} esiste già: passare overwrite per sostituirlo
 {} is missing at this revision	{} manca in questa revisione

@@ -111,6 +111,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 **Pages and graphics**
 
+- The structure aspects and the document kind that only describe a page (`Structures::describing`, [#1957](https://github.com/nilres/OpenECraft/issues/1957), F03.1); 0.1.8 shows them in the full names of the pages again.
 - The line types of symbol graphics by name (`Dash`, [#1594](https://github.com/nilres/OpenECraft/issues/1594)); 0.1.8 cannot read them.
 - What new dimensions take (built-in properties 553 to 555, `project.dimension_ends`, `project.dimension_decimals`, `project.dimension_spacing`, F02.11).
 - A dimension of a page can be of a radius, a diameter or an angle (`DimKind`), which 0.1.8 cannot read, with the second leg of an angle (`Dimension::leg`), and have a prefix, a suffix and line ends.
@@ -118,10 +119,12 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The width of the row strip of a plot frame (`PlotFrame::row_strip`, [#2766](https://github.com/nilres/OpenECraft/issues/2766)).
 - The rungs a free text numbers as a ladder (`TextItem::rungs`, [#2766](https://github.com/nilres/OpenECraft/issues/2766)).
 - The display languages of a project and the languages a free text shows (`Languages::display`, `separator`, `TextItem::languages`, roadmap F22.3).
+- The supplementary field of a structure identifier and what it was called before its first rename (`StructureSegment::supplement`, `original`, [#2019](https://github.com/nilres/OpenECraft/issues/2019), F03.4).
 
 **Devices and symbols**
 
 - The outline of a device box that is no rectangle and its texts in the scale of the page (`SymbolInst::outline`, `scale_texts`, F04.5).
+- The mark of a symbol whose tag was adopted from its neighbour (`SymbolInst::adopted`, F04.4); without it the tag counts as typed.
 - A retired symbol (`UserSymbol::retired`, F05.4).
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 
@@ -145,7 +148,25 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 **Terminals and plugs**
 
 - The definition of a plug and the plug pins a part of a device is on (`PlugData::definition`, `PartRef::pins`, F08.15).
+- The reports a terminal strip is left out of (`StripData::left_out`, F08.1).
 - The side of those pins (`PartRef::side`, F08.17).
+- The terminals drawn open (`SymbolInst::opened`, F08.8).
+- A further placement that is a piece of a distributed terminal (`SymbolInst::piece`, F08.9); 0.1.8 would also take the wires at a piece for open.
+- The numbering schemes of terminals and pins (`Project::member_numberings`, F08.13), a library kind of their own (folder layout 34, archive version 25).
+- The main terminals of a strip with the parts of their areas (`SymbolInst::area_start`, `area_part`, `StripData::no_main_terminals`, F08.5).
+- The designation a function template of a part gives the terminal that fills it (`FunctionTemplate::designation`, F08.13).
+- The stripping length and the tightening torque of a connection point (`ConnectionPoint::strip`, `min_torque`, `max_torque`, F06.15).
+
+**Connections and potentials**
+
+- The wire type, the part and the length a connection definition point gives (`ConnDef::wire_type`, `part`, `length`, F06.6).
+- A connection definition point can be for the wire number only (`ConnDef::number_only`, F06.5).
+- The wire type and the part of a potential and of the wire defaults, and the part of a connection class (`PotentialDef::wire_type`, `part`, `WireDefaults::wire_type`, `part`, `ConnectionClass::part`, F06.4).
+- Whether the wire defaults pass on through the potentials (`WireDefaults::through_potentials`, F06.4).
+- The wiring order of a net at a definition point on it (`ConnDef::order`, `star`, F06.13).
+- The rules for the wiring order of the nets (`WireSettings::wiring_rules`, F06.13) and whether an order was worked out by them (`ConnDef::worked_out`, F06.13).
+- The wiring order of every net a release keeps (`Revision::wiring`, F06.13).
+- The frequency of a potential and its counter potentials (`PotentialDef::frequency`, `counters`, F06.12).
 
 **Cables and routes**
 
@@ -213,6 +234,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - A harness can be laid out in an enclosure (`Harness::space`, its ID), and its nodes and curves are then coordinates of that enclosure; a node can be mounted on an item of the panel layout (`Node::item`, its ID, with the place the item had then, `Node::mounted`).
 - A segment template can hold the values of new segments (`SegmentTemplate::presets`).
 - What the bill of materials has of a harness (built-in property 562, `project.harness_material`, roadmap 2.42).
+- A view definition can list the harnesses (root `harness_item` of `ViewDef`, roadmap 2.42); 0.1.8 keeps the definition as it was read, as one of a kind it does not know.
 
 **Panel layout**
 
@@ -220,6 +242,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The saved views of the 3D view (`Layout::views`).
 - A saved view can name the setting that leaves the harnesses out (`layout_hide_harnesses` in `LayoutView::shown`, roadmap 2.42), which a build that does not know it passes over.
 - A cutout can be a slotted hole, a hexagon or an octagon, have a corner radius and be turned (`PanelItem::cutout`, F16.10), left out for a rectangle along the axes and a round one, or have the outline of its own corners (`PanelItem::outline`), left out for every other shape; 0.1.8 would cut a rectangle and drop it on a save.
+- An item whose holes and cutouts the machine does not make (`PanelItem::not_machined`, F26.1); 0.1.8 would make them and drop it on a save.
 
 **Manufacturing and wiring**
 

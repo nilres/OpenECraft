@@ -172,7 +172,10 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   seinen eigenen. Preise werden nie umgerechnet: Ein Artikel ohne Preis in der gewählten Währung
   zeigt `?`, ebenso die Summen, zu denen er gehört. CSV-Spalte `Prices` (ein JSON-Objekt nach
   Währung). Auf der Kommandozeile / MCP setzt `set_part_data` die Texte, die Preise und die
-  Variantenregel eines Projektartikels.
+  Variantenregel eines Projektartikels, `paste_part_data` überträgt gewählte Bereiche eines Artikels auf
+  viele andere, und `compare_parts` stellt Artikel nebeneinander. In der Artikelverwaltung tun
+  *Daten übertragen…* und *Artikel vergleichen* dasselbe mit den im Baum angehakten Artikeln. *Kopieren* fragt, welche
+  Varianten des Artikels mitkopiert werden (`copy_project_part`).
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
   links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab
@@ -252,6 +255,10 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   *Öffnung* ist, wie tief der Leiter hineingeht: Danach richtet sich die Länge der
   Aderendhülsen. In der CSV-Spalte stehen sie hinter den Grenzen der Drähte:
   `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
+  Die *Abisolierlänge* ist, wie weit ein Leiter für die Klemmstelle abisoliert wird: Ein blankes Ende
+  wird so abisoliert, und wo die Öffnung nicht bekannt ist, ist eine Aderendhülse höchstens so lang. Das
+  kleinste und größte *Anzugsdrehmoment* der Schraube, in Nm, zeigt der Verdrahtungsassistent. In der
+  CSV-Spalte stehen sie zuletzt: `1:5/0/40/up/0/0/0/0/0/0/9/0.5/0.6`.
 
 ## Grafik und 3D-Modelle
 
@@ -321,7 +328,8 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   Projektartikel entfernen.
 - Dialog **Artikelauswahl** mit *Gerätewahl* (nur Artikel, die die Hauptfunktion des
   Betriebsmittels bereitstellen); mehrere Artikel je Betriebsmittel mit Menge (Schütz +
-  Hilfsschalterblock).
+  Hilfsschalterblock). *Artikel vergleichen* stellt die in seinem Baum angehakten Artikel
+  nebeneinander; der dort gewählte geht an das Betriebsmittel.
 - **Artikel ersetzen:** *Artikelauswahl…* im Kontextmenü eines Betriebsmittels ersetzt
   seinen Hauptartikel, *Artikel ersetzen…* neben einem Artikel im Register Artikel der
   Eigenschaften diesen Artikel; eine Liste im Dialog wechselt zwischen Ersetzen und
@@ -382,6 +390,15 @@ genannt; ein Kabel nach Metern ohne Länge zählt als `?`. Artikelnummern, die s
 Groß- und Kleinschreibung oder Leerzeichen unterscheiden, nennen einander. Befehl:
 `list_bill_of_materials`.
 
+*Gruppieren nach* in diesem Bereich macht aus der Liste einen Baum: Wählen Sie Hersteller,
+Produktgruppe, Struktur oder Ort, mit *Dann nach…* weitere Ebenen (Ort, dann Hersteller) oder mit
+*➕ Eigenschaft* eine beliebige Eigenschaft des Artikels oder des Betriebsmittels, auch eigene.
+Jede Gruppe zeigt die Anzahl ihrer Zeilen und klappt mit einem Klick zu. Ein Artikel, den mehrere
+Gruppen brauchen, steht in jeder mit der dort verwendeten Menge; zusammen ergeben sie die
+Gesamtmenge. *Kein Wert* enthält, was keinen hat, etwa Kabel und Verdrahtungsmaterial, wenn die
+Betriebsmittel den Wert geben. Die Gruppierung bleibt für Sie erhalten, nicht im Projekt. Im
+Befehl nennt `group_by` die Ebenen: `location,manufacturer` oder `part.supplier`.
+
 *Positionsnummern* in diesem Bereich gibt jedem Artikel eine Nummer, die bleibt, wenn Artikel
 hinzukommen oder wegfallen: mit Start, Schrittweite, Reihenfolge und einer Zählung, die je
 Hersteller oder Produktgruppe neu beginnt. Solange es Nummern gibt, ist *Vergebene Nummern
@@ -391,6 +408,16 @@ Tabelle bei ihrem Artikel eingegeben; hat sie schon ein anderer Artikel, steht d
 Report zeigt die Nummern als Position. Ein Artikel ohne Nummer hat dort keine Position, und die
 Prüfung `bill_numbers` nennt ihn, ebenso eine an mehrere Artikel vergebene Nummer. Befehle:
 `number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
+
+*CSV exportieren…* und *Excel exportieren…* in diesem Bereich schreiben die Mengen als Tabelle zum
+Bearbeiten: eine Zeile je Artikel jedes Betriebsmittels mit einer ID, die ihn wiederfindet.
+*CSV / Excel importieren…* liest die bearbeitete Tabelle und zeigt zuerst, was sie ändern würde;
+Zeilen, die nicht übernommen werden können, werden mit dem Grund gelistet. Was übernommen wird, ist
+ein Rückgängig-Schritt. Zurückgelesen werden die Spalten `quantity` und `position`, und die
+Positionsnummer gilt für den Artikel in allen seinen Zeilen. Spalten dürfen verschoben oder ergänzt
+werden; eine fehlende Zeile und eine leere Position ändern nichts. Zeilen mit `no` unter `editable`
+zählt das Programm, etwa Kabel, Gehäuse und Verdrahtung. Exporte: `bill_quantities_csv`,
+`bill_quantities_xlsx`; Befehl: `import_bill_quantities`.
 
 *Artikel ohne Betriebsmittel* in diesem Bereich zeigt statt der Stückliste die Artikel des
 Projekts, die kein Betriebsmittel, kein Kabel, kein Kabelbaum, kein geplantes Betriebsmittel und
@@ -408,6 +435,8 @@ platziert ein Betriebsmittel mit ihm. Ein verwendeter Artikel, der nicht auf der
 Seite ziehen. *CSV / Excel importieren* liest Einträge aus einer CSV-Datei oder einer Excel-Arbeitsmappe mit den Spalten
 `Part`, `Allowed`, `Section` und `Description`, zusätzlich zur Liste oder an ihrer Stelle; der Export schreibt sie mit den
 verwendeten und übrigen Mengen. Eine Zeile, die sich nicht lesen lässt, weist die Datei zurück.
+*Nach Produktgruppe* listet die Artikel, auch die verwendeten außerhalb der Liste, nach Hauptgruppe und Produktgruppe in der
+Reihenfolge ihrer Artikelnummern; sonst stehen sie in der Reihenfolge ihrer Eingabe.
 Befehle: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; der Kommandozeile
 `import_monitored_parts`; Exporte `monitored_parts_csv` und `monitored_parts_xlsx`.
 
@@ -496,13 +525,34 @@ Befehle: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; 
   [Schaltschrankaufbau](panel-layout.md#sperrflächen)). Das Makro, das EPLAN-Projekt
   (`.zw1`), die STEP-Datei und die PDF-Dokumente werden als Anhänge gespeichert.
 - **ZIP-Archive**, wie Hersteller sie zum Herunterladen anbieten: Ohne Stückliste wird ein
-  Archiv nach den Dateien darin gelesen. Alle EDZ-Dateien, EPLAN-Artikel-XML (bei einem
-  einzelnen Artikel mit den Makros und Bildern daneben), BMEcat-, CSV- und JSON-Dateien
+  Archiv nach den Dateien darin gelesen. Alle EDZ-Dateien, EPLAN-Artikel-XML (mit den
+  Makros, Bildern und Datenblättern daneben), BMEcat-, CSV- und JSON-Dateien
   werden auf einmal importiert, ihre Artikel wie unten mit den bekannten zusammengeführt;
   von einem Artikel in mehreren der Dateien gilt der erste, in dieser Reihenfolge. Ein
   Archiv nur mit EPLAN-Makros ist kein Artikel: Die Meldung nennt sie. Es darf 10.000
   Dateien haben und entpackt 1 GB groß sein, die EDZ-Dateien darin eingeschlossen;
-  ZIP-Archive darin werden nicht geöffnet.
+  ZIP-Archive darin werden nur bei CAD-Paketen geöffnet.
+- **Verwaltungsschalen** (`.aasx`, IEC 63278; Metamodell 2.0 und 3.0, XML und JSON): Das
+  Typenschild gibt Hersteller, Bestellnummer, Typ und Bezeichnung, jeder andere Wert
+  wird eine Zeile der technischen Daten (`Input/Voltage: 18 … 30`), genannte Teile
+  werden Zubehör. Dokumente, Zeichnungen und Modelle im Paket werden als Anhänge
+  gespeichert, Webadressen als Links; eine DXF-Zeichnung gibt die Frontansicht, das
+  einzige STEP-Modell das 3D-Modell.
+- **DXF-Pakete des EPLAN Data Portal** (ZIP mit `commercialdata.csv` und den Makros als
+  Zeichnungen): Die kaufmännischen Daten geben die Artikel; eine mehrpolige Zeichnung
+  wird je Black Box ein Symbol mit ihren Anschlüssen und die Funktionsschablone des
+  Artikels; einpolige und Übersichtszeichnungen werden Symbole ohne Anschlüsse in der
+  Netzliste, der Schaltschrankaufbau die Frontansicht und das Maß.
+- **Pakete aus WSCAD Universe** (`.wspak`, auch mehrere in einem ZIP-Archiv): der
+  Artikel mit seinen Daten und Anschlüssen und sein Symbol, das in jedem Projekt
+  platziert werden kann. Was ein Paket ohne Gegenstück im Artikel enthält, wird
+  gemeldet.
+- **CAD-Pakete** (ZIP von Herstellern und CAD-Portalen mit `<Nummer>_front.dxf`,
+  `<Nummer>_left.dxf`, …, einem STEP-Modell oder einer EDZ-Datei, auch in eigenen
+  ZIP-Archiven): Die Ansichten geben Maße und Frontansicht, die eines Gehäuses mit
+  `CAD_MPL_…_front.dxf` auch `Mounting size`. Ein Maß, das von dem in der Zeichnung
+  genannten abweicht, bleibt offen. Was ein Paket offen lässt, wird gemeldet, nicht
+  geraten.
 - **Ein schon bekannter Artikel:** eine EDZ-Datei, ein EPLAN-Artikel-XML oder ein
   Gehäusepaket, dessen Artikel schon in der Artikeldatenbank, auf dem Artikelserver
   oder in einem mit OpenECraft gelieferten Katalog ist, wird mit diesem Artikel

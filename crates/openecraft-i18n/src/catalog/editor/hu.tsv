@@ -62,6 +62,7 @@
 3D view in new window	3D nézet új ablakban
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = még nincs a kapcsolási rajzon
+A ? is the place of a number not given yet	A ? egy még ki nem adott szám helyét jelöli
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	DXF- vagy DWG-rajz grafikaként a megnyitott oldalon, a választott méretarányban
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Más szakág DXF- vagy DWG-fájlja a rajz alatt: a fájljához kapcsolva, beágyazott másolatként tárolva, az eredeténél fogva elhelyezve
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	A WASM-bővítmény a fájlokhoz és a hálózathoz való hozzáférés nélkül fut. Egy ZIP-fájlból töltődik be, amelyben a plugin.json és a modulja van, és a következő munkamenetekre is megmarad.
@@ -95,6 +96,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	Egy szint a legfelső fölé
 A local file opens locally, a server project is opened on the project server again	A helyi fájl helyben nyílik meg, a kiszolgálóprojekt újra a projektkiszolgálón nyílik meg
 A local file or a project on the project server	Helyi fájl vagy projekt a projektkiszolgálón
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	A fő sorkapocs a léc egy tartományát kezdi, amely a következőig tart: a sínen lévő készülék, amelynek saját alkatrésze lehet
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	A mozgás az, amit az áramkör mozgat: a henger kijár, amíg a szelepe be van kapcsolva, a munkadarab halad, amíg a motor jár. A helyzetkapcsolók az út egy szakaszán vannak működtetve.
 A mounting plane is made on the machine of the sheet metal faces	A szerelősík a lemezfelületek gépén készül
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Szerelősík távtartókon: kattintson a 3D nézetben a szerelőlapra vagy a szekrény egyik falára (vagy a megjelenített felületre), hogy elé kerüljön, majd a fogantyúk húzásával mozgassa
@@ -207,6 +209,7 @@ Adds the mounting planes, the area of the mounting plate and the settings of ite
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Hozzáadja a makró tervezett eszközeit a szegmenshez; a szegmensben már meglévő jelölés kimarad
 Adds the project files and archives of a folder and its subfolders	Hozzáadja egy mappa és almappái projektfájljait és archívumait
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Hozzáadja egy ezen vagy másik számítógépen exportált fájl munkaterületeit; a foglalt név számot kap
+Adds to the selection everything of the same type in the smallest structure box, region or device box around it	Hozzáadja a kijelöléshez a körülötte lévő legkisebb struktúrakeret, tartomány vagy eszközdoboz minden azonos típusú elemét
 Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Hozzáadja a kijelöléshez az oldal minden azonos típusú elemét: azonos szimbólumok, vezetékek, szövegek, alakzatok …
 Adds up the prices per currency in the total row below the last row of the report	Pénznemenként összeadja az árakat az összesítő sorban a jelentés utolsó sora alatt
 Adds user defined properties, function definitions and schemes of a property library file	Egy tulajdonságkönyvtár-fájl felhasználói tulajdonságait, funkciódefinícióit és sémáit adja hozzá
@@ -245,6 +248,7 @@ All own title blocks as library file	Az összes saját szövegmező könyvtárf�
 All pages	Összes oldal
 All pages in the simulated state (PDF)	Összes oldal szimulált állapotban (PDF)
 All report pages	Összes kimutatásoldal
+All rows are numbered; mark rows to number only these.	Minden sor számozásra kerül; jelöljön ki sorokat, ha csak azokat szeretné számozni.
 All states	Minden állapot
 All the way down	Teljesen lent
 All user symbols as library file	Az összes felhasználói szimbólum könyvtárfájlként
@@ -302,6 +306,8 @@ Approving needs an approver; you are \"{}\".	Jóváhagyni csak jóváhagyó tud;
 Arc	Ív
 Archive and version	Archívum és verzió
 Archive project…	Projekt archiválása…
+Area {}	{} tartomány
+Area {} to {}	Tartomány: {}–{}
 Arrange	Elrendezés
 Array	Mező
 Arrow at the end	Nyíl a végén
@@ -327,11 +333,13 @@ Assembly {}	{} szerelvény
 Assembly: {}	Szerelvény: {}
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Összeköttetések hozzárendelése: jelölje ki a kapcsolási rajzon a két készülék közötti vezetékeket › Hozzárendelés kábelköteghez.
 Assign crossed wires	Keresztezett vezetékek hozzárendelése
+Assign numbers	Számok kiosztása
 Assign page	Oldal hozzárendelése
 Assign selection	Kijelölés hozzárendelése
 Assign to cable	Hozzárendelés kábelhez
 Assign to existing device	Hozzárendelés meglévő készülékhez
 Assign to harness	Hozzárendelés kábelköteghez
+Assign to the area	Hozzárendelés a területhez
 Assign wires: select them in the schematic › Assign to cable.	Vezetékek hozzárendelése: jelölje ki őket a kapcsolási rajzon › Hozzárendelés kábelhez.
 Assigned objects and pages go into this section of the option; empty: those in a section stay there	A hozzárendelt objektumok és oldalak az opciónak ebbe a szakaszába kerülnek; üres: a már szakaszban lévők ott maradnak
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	A hálózatra kapcsolt aszinkronmotorok növelik a legnagyobb zárlati áramot (IEC 60909-0)
@@ -352,6 +360,7 @@ Automatic (from the potential definition)	Automatikus (a potenciáldefiníciób�
 Automatic ({})	Automatikus ({})
 Automatic accessories	Automatikus tartozékok
 Automatic configuration	Automatikus konfiguráció
+Automatic page names	Automatikus oldalnevek
 Automatic placement	Automatikus elhelyezés
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automatikus: ahogy a rajz dönt; Soha: nincs kereszthivatkozás; Mindig: azok is, amelyeket ugyanazon eszköz szomszédos funkciója mutat
 Automatic: {}	Automatikus: {}
@@ -422,6 +431,8 @@ Bus system	Buszrendszer
 Bus systems	Buszrendszerek
 Bus topology	Busztopológia
 Busbar systems in the duct and rail totals	Gyűjtősínrendszerek a csatornák és sínek összesítőjében
+By description	Leírás szerint
+By identifier	Azonosító szerint
 By macro	Makró szerint
 By page	Oldal szerint
 By placement: the end placed first	Elhelyezés szerint: az elsőként elhelyezett vég
@@ -521,6 +532,7 @@ Choose	Kiválasztás
 Choose a cabinet first: mounting planes divide its inside.	Előbb válasszon szekrényt: a szerelősíkok a belsejét osztják fel.
 Choose a fill first: a shape without a fill needs its outline	Először válasszon kitöltést: a kitöltés nélküli alakzatnak szüksége van a körvonalára
 Choose a model of the service	Válassza ki a szolgáltatás egy modelljét
+Choose a part…	Alkatrész választása…
 Choose a revision, a checkpoint or a project file to compare the project with.	Válasszon egy revíziót, ellenőrzőpontot vagy projektfájlt, amellyel a projektet össze kívánja hasonlítani.
 Choose a room first: floor-standing parts go on its floor.	Először válasszon helyiséget: a padlón álló alkatrészek a padlójára kerülnek.
 Choose another project	Másik projekt választása
@@ -537,7 +549,6 @@ Circuits of a generic manifold	Általános osztó körei
 Circuits of the schematic	A kapcsolási rajz áramkörei
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	A villámvédelem osztálya: a levezetők távolsága, a lapostetők hálója és a védőszög
 Class {}	{}. osztály
-Classification	Osztályozás
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	A Claude Code, a Claude Desktop, a VS Code, a Cursor és más ügynökök a Model Context Protocolon keresztül használhatják a szerkesztőben megnyitott projektet. Csak az ezen a számítógépen futó, tokennel rendelkező programok érik el.
 Clear	Törlés
 Clear the search	Keresés törlése
@@ -555,6 +566,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Kattintson egy oldalra a funkció újbóli megrajzolásához, pl. egyvonalas vagy áttekintő oldalon · {} forgatás · {} tükrözés · Esc vagy jobb kattintás: mégse
 Click on a roof of building {}	Kattintson a(z) {} épület egyik tetejére
 Click on a wall	Kattintson egy falra
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Kattintson egy vezetékre, vagy húzza végig többön: minden pont meghatározza az összeköttetése számát, színét, keresztmetszetét és kábelerét · Esc vagy jobb kattintás a befejezéshez
 Click on a wire to place the connection definition point	Kattintson egy vezetékre az összeköttetés-definíciós pont elhelyezéséhez
 Click on the 4 mm grid	Kattintson a 4 mm-es rácsra
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Kattintson a szerelőlapra, egy falra, a tetőre vagy a szekrény fenekére
@@ -573,6 +585,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kattintson a pontokra, amelyeken a görbe áthalad · dupla kattintás, {} vagy jobb kattintás lezárja a spline-t · Esc a befejezéshez
 Click to add a node of the route network	Kattintson a nyomvonalhálózat egy csomópontjának hozzáadásához
 Click to add to the selected text.	Kattintson a kijelölt szöveghez való hozzáadáshoz.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Kattintson a következő rész megrajzolásához · még meg nem rajzolt csatlakozási pontok: {} · Esc: befejezés
 Click to insert · Esc cancel	Kattintás: beszúrás · Esc: mégse
 Click to place a comment	Kattintson egy megjegyzés elhelyezéséhez
 Click to place the markup text	Kattintson a korrektúraszöveg elhelyezéséhez
@@ -611,6 +624,7 @@ Close door	Ajtó bezárása
 Close page tab	Oldallap bezárása
 Close project	Projekt bezárása
 Close shared project	Megosztott projekt bezárása
+Close terminals	Sorkapcsok zárása
 Closed arrow	Zárt nyíl
 Closed curve	Zárt görbe
 Closed segment	Lezárt szakasz
@@ -876,7 +890,9 @@ Description {}	Leírás {}
 Descriptions	Leírások
 Deselect	Kijelölés megszüntetése
 Designation side	Megnevezés oldala
+Designations of the parts	Az alkatrészek megnevezései
 Designations separated by blanks; empty: those of the symbol	Szóközzel elválasztott megnevezések; üres: a szimbólum megnevezései
+Designations with letters	Betűs megnevezések
 Destination: each end shows the connection point at the other end	Cél: mindkét vég a másik végen lévő csatlakozási pontot mutatja
 Device box with corners	Eszközdoboz sarkokkal
 Device description (GSDML, ESI)	Eszközleírás (GSDML, ESI)
@@ -890,6 +906,7 @@ Device numbering	Készülékszámozás
 Device numbering…	Készülékszámozás…
 Device properties	Készüléktulajdonságok
 Device selection	Készülékválasztás
+Device tags ({} of {} change)	Készülékjelölések ({} / {} változik)
 Device tags, separated by commas	Készülékazonosítók vesszővel elválasztva
 Device {} exists: {} joins it with its functions, parts and places.	A(z) {} készülék létezik: {} a funkcióival, cikkeivel és helyeivel együtt összevonódik vele.
 Device, terminal, wire and cable markers for marking software	Készülék-, sorkapocs-, vezeték- és kábeljelölők feliratozó szoftverekhez
@@ -974,6 +991,7 @@ Dot	Pont
 Double door	Kétszárnyú ajtó
 Double-click	Dupla kattintás
 Double-click on a device, a cable or a wire	Dupla kattintás egy készülékre, kábelre vagy vezetékre
+Double-click to change the value	Kattintson duplán az érték módosításához
 Down conductors	Levezetők
 Download into database	Letöltés az adatbázisba
 Download project	Projekt letöltése
@@ -1065,6 +1083,7 @@ Eaves	Eresz
 Edge length of the routing grid: smaller is finer and slower	A nyomvonalrács élhossza: a kisebb finomabb és lassabb
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Az él, amelyen az ajtó zsanérjai vannak, elölről nézve: a 3D nézet ott nyitja az ajtót, és az ajtó vezetékei azon futnak át
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Az él, amelyen a lengőkeret zsanérozva van, elölről nézve: vezetékei ott lépnek át a szekrénybe
+Edit harness	Kábelköteg szerkesztése
 Edit in table	Szerkesztés táblázatban
 Edit in table…	Szerkesztés táblázatban…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Szerkesztő mód: húzza az épületeket a helyükre a helyszínrajzon, és forgassa el őket; egy helyiségre kattintás már nem nyitja meg
@@ -1189,10 +1208,12 @@ File {}	{} fájl
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Más rendszerek fájljai (CSV, JSON, KiCad, FreeCAD)
 Fill	Kitöltés
 Fill and stroke	Kitöltés és körvonal
+Fill gaps	Hézagok kitöltése
 Fill:	Kitöltés:
 Filled	Kitöltött
 Filled arrow	Kitöltött nyíl
 Filter by kind, key or standard	Szűrés fajta, kulcs vagy szabvány szerint
+Filter fails	A szűrő hibás
 Filter…	Szűrés…
 Find	Keresés
 Find a command	Parancs keresése
@@ -1212,6 +1233,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	A lista első eleme
 First row	Első sor
 First rung	Első létrafok
+First terminal on the top level	Az első sorkapocs a legfelső szinten
 First value	Első érték
 Fit all plastic covers	Az összes műanyag burkolat felhelyezése
 Fit in	Beillesztés közé
@@ -1222,6 +1244,7 @@ Fits {}	Illeszkedik ehhez: {}
 Fitted	Felszerelve
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	A téglalapba illesztve, a méretarány megtartásával (PNG, JPEG)
 Fixing {} added	{} rögzítés hozzáadva
+Fixings	Rögzítések
 Float	Leválasztás
 Floor	Fenéklemez
 Floor above ground	Padló a terep felett
@@ -1275,6 +1298,7 @@ From the function definition	A funkciódefinícióból
 From the left end	A bal végtől
 From the light the surfaces of the room reflect to the eyes	A fényből, amelyet a helyiség felületei a szemekhez visszavernek
 From the part data	Az alkatrészadatokból
+From the point clicked to where it goes, to the right and down	A kattintott ponttól az elhelyezés helyéig, jobbra és lefelé
 From the standard {}: copy it to change it	A(z) {} szabványból: a módosításhoz másolja le
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Az elejétől a kijáratig, az épület alaprajzán; a világítási nézetben húzhatók, az útvonalra kettőt kattintva újabb adódik hozzá
 From the top left corner of the drawing area	A rajzterület bal felső sarkától
@@ -1352,8 +1376,10 @@ Half down	Félig lent
 Hand off as a job	Átadás megbízásként
 Handed off as job {}	Átadva {} megbízásként
 Handle	Fogópont
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Az elhelyezett elem fogópontja, eltolása, középre igazítása, ismétlése és hossza. Az előnézet mutatja, mit tesz a kattintás.
 Handle: {} · {}: next handle	Fogópont: {} · {}: következő fogópont
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardverkonfiguráció és PLC-változók a TIA Portalhoz és más PLC-eszközökhöz
+Harness navigator	Kábelköteg-navigátor
 Harness {} cannot be told from another one by its tag: rename it	A(z) {} kábelköteg a jelölése alapján nem különböztethető meg egy másiktól: nevezze át
 Harness {} has blanks around its tag: remove them	A(z) {} kábelköteg jelölése körül szóközök vannak: távolítsa el őket
 Head (CPU / coupler)	Fejegység (CPU / csatoló)
@@ -1396,6 +1422,7 @@ Holders on the walls	Tartók a falakon
 Holding tabs	Tartóhidak
 Holds the time of the simulation; devices can still be operated	Megállítja a szimuláció idejét; a készülékek továbbra is működtethetők
 Hole to sheet edge	Furat a lemezszéltől
+Holes and cutouts by machine	Furatok és kivágások géppel
 Holes without a tool of their size	Furatok a méretüknek megfelelő szerszám nélkül
 Home	Kezdőlap
 Hook distance	Kampótávolság
@@ -1488,6 +1515,7 @@ In strip order; PE and other non-numeric terminals keep their designation	Lécso
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	A böngészőben csak azok a szolgáltatások működnek, amelyek engedélyezik a weboldalakról érkező kéréseket (az Anthropic igen; Ollamához állítsa be az OLLAMA_ORIGINS változót).
 In the filtered rows	A szűrt sorokban
 In the middle of the first wire	Az első vezeték közepén
+In the middle of the free space: between its neighbours, else on its rail or face	A szabad hely közepén: a szomszédok között, egyébként a sínjén vagy a felületén
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Az első vagy jobb tetősík közepén, lapostetőn előre döntve; mozgassa a helyére
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	Az oldalszerkesztőben, a szimbólumszerkesztőben, az alaprajzon és a terepi nézetben; soha nem kerül nyomtatásra vagy exportálásra
 In the project	A projektben
@@ -1502,6 +1530,7 @@ Input bytes	Bemeneti bájtok
 Input of the PLC	A PLC bemenete
 Inputs	Bemenetek
 Insert	Beszúrás
+Insert 1 page	1 oldal beszúrása
 Insert a group of items (anchored items go to their place, the others where you click)	Elemcsoport beszúrása (a horgonyzott elemek a helyükre, a többi a kattintás helyére kerül)
 Insert as report page	Beszúrás kimutatásoldalként
 Insert center	Beszúrási központ
@@ -1511,6 +1540,8 @@ Insert mounting layout page	Szerelésiterv-oldal beszúrása
 Insert page	Oldal beszúrása
 Insert placeholder…	Helyőrző beszúrása…
 Insert with	Beszúrás ezzel
+Insert {} pages	{} oldal beszúrása
+Inserted as	Beszúrva mint
 Inserted {}	Beillesztve: {}
 Inserts a point in the middle of the segment	Pontot szúr be a szakasz közepére
 Inside temperature	Belső hőmérséklet
@@ -1555,6 +1586,8 @@ Its pages replace the pages taken out	Oldalai felváltják a kiemelt oldalakat
 Its wires take their values from the potential or the project default again	Vezetékei értékeiket ismét a potenciáltól vagy a projekt alapértékétől veszik át
 Join collinear wires	Egy vonalba eső vezetékek egyesítése
 Join identifiers that get the same text	Az azonos szöveget kapó azonosítók összevonása
+Join the marked rows in groups of {}	Megjelölt sorok egyesítése {} elemű csoportokban
+Join the marked rows into one terminal	Megjelölt sorok egyesítése egy sorkapoccsá
 Join the segments here	Szakaszok összekapcsolása itt
 Joins	Összeköt
 Joins the identifier that exists	Összeolvad a meglévő azonosítóval
@@ -1659,6 +1692,7 @@ Level on top	Szint felül
 Level {} added to building {}; new rooms go onto it	A(z) {0} szint hozzáadva a(z) {1} épülethez; az új helyiségek erre kerülnek
 Level {} of building {}	{1} épület {0} szintje
 Levels	Szintek
+Levels of a block	Egy blokk szintjei
 Library	Könyvtár
 Library files changed by another program were applied ({}): {}	Egy másik program által módosított könyvtárfájlok alkalmazva ({}): {}
 Light grey	Világosszürke
@@ -1684,6 +1718,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lista ehhez:
 List projects	Projektek listázása
 Listening on {}	Figyel: {}
+Lists and turns only the pages of a working section; the page open is always listed	Csak egy munkaszakasz oldalait listázza és lapozza; a megnyitott oldal mindig szerepel a listában
 Live	Feszültség alatt
 Load WASM plugin…	WASM-bővítmény betöltése…
 Load losses	Rövidzárási veszteségek
@@ -1729,6 +1764,7 @@ Machined faces	Megmunkált felületek
 Machines and tools	Gépek és szerszámok
 Machining	Megmunkálás
 Machining strategy	Megmunkálási stratégia
+Machining switched off: {}	Megmunkálás kikapcsolva: {}
 Macro boxes	Makródobozok
 Macro boxes ({})	Makródobozok ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	A makró csak a projektbe lett mentve: a General szabványhoz van rögzítve, és a makrókönyvtárban másik ilyen nevű makró van
@@ -1744,6 +1780,8 @@ Macro…	Makró…
 Main earthing busbar	Fő földelősín
 Main part of the device	Az eszköz fő alkatrésze
 Main working window	Fő munkaablak
+Make main terminals	Átalakítás fő sorkapcsokká
+Make ordinary terminals	Átalakítás közönséges sorkapcsokká
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Saját kimutatások készítése formátumokból: az objektumok, szűrő, csoportok, rendezések és oszlopok, előnézettel
 Make the selected elements of this project equal to the compared ones	A projekt kijelölt elemeinek az összehasonlítottakhoz igazítása
 Maker	Gyártó
@@ -1760,6 +1798,10 @@ Mark as not mountable; describe the problem in the note	Megjelölés nem szerelh
 Mark as not wirable; describe the problem in the note	Megjelölés nem beköthetőként; írja le a problémát a megjegyzésben
 Mark as open	Megjelölés nyitottként
 Mark as wired	Megjelölés bekötöttként
+Mark the row; with Shift all rows from the one marked last	Sor kijelölése; Shift billentyűvel az utoljára kijelölttől minden sor
+Marked rows to the end	Megjelölt sorok a végére
+Marked rows to the start	Megjelölt sorok az elejére
+Marked rows: {}	Kijelölt sorok: {}
 Marker material	Jelölőanyag
 Marking…	Jelölés…
 Marks of items that no longer exist	Már nem létező elemek jelölései
@@ -1860,7 +1902,6 @@ Moves to the top level as page {}	A legfelső szintre kerül {} oldalként
 Moves to {}	Ide kerül: {}
 Moves to {} as page {}	{} szakaszba kerül {} oldalként
 Moving	Áthelyezés
-Multi-line	Többvonalas
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Többvonalas erősáramú szimbólumok és vezetők az aktuális oldal egyvonalas szimbólumaihoz, új oldalon
 Multiple copy	Többszörös másolás
 Multiple copy…	Többszörös másolás…
@@ -1887,6 +1928,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigátorok
 Negated	Negált
 Nested in {}	Beágyazva ebbe: {}
+Neutral conductor (N)	Nullavezető (N)
 Neutral exchange file…	Semleges cserefájl…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Soha nincs beleszámolva: rögzítőanyag, síntávtartók, gyűjtősíntartók, tömlők és csövek
 New barrier	Új védőburkolat
@@ -1987,6 +2029,7 @@ No cables yet. Draw a cable definition across wires or add a cable.	Még nincsen
 No change requests yet.	Még nincsenek módosítási kérelmek.
 No changes since revision {}.	Nincs változás a(z) {} revízió óta.
 No data of other systems imported yet.	Még nincsenek más rendszerekből importált adatok.
+No designation changes.	Egy megnevezés sem változik.
 No device has its main function in the box.	Egyetlen készülék főfunkciója sincs a keretben.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Még egyik készüléknek sincsenek szerelési adatai: rendeljen a készülékekhez méretekkel rendelkező alkatrészeket (Tulajdonságok › Alkatrészek).
 No differences to {}.	Nincs különbség ehhez képest: {}.
@@ -2035,6 +2078,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Nincsenek fektetett vezetékek: helyezze el a készülékeket a szekrényelrendezésben.
 No saved views yet.	Még nincsenek mentett nézetek.
 No saved workspaces yet.	Még nincsenek mentett munkaterületek.
+No scheme	Nincs séma
 No segments yet: add one, or import a CSV / Excel file.	Még nincsenek szegmensek: adjon hozzá egyet, vagy importáljon egy CSV- / Excel-fájlt.
 No segments yet: draw them in the plant layout.	Még nincsenek szakaszok: rajzolja meg őket a létesítmény-elrendezésben.
 No shortcut	Nincs billentyűparancs
@@ -2103,13 +2147,16 @@ Nothing to show	Nincs megjeleníthető elem
 Nothing to show.	Nincs megjeleníthető elem.
 Nothing to show: the other sections are hidden.	Nincs mit megjeleníteni: a többi szakasz rejtett.
 Nothing was taken over	Semmi sem lett átvéve
+Number by rule…	Számozás szabály szerint…
 Number contacts automatically (13/14, 21/22 …)	Érintkezők automatikus számozása (13/14, 21/22 …)
 Number cores	Erek számozása
 Number devices	Készülékek számozása
 Number of points	Pontok száma
 Number of recently used entries	Legutóbb használt bejegyzések száma
 Number of rungs	Létrafokok száma
+Number pins	Érintkezőtűk számozása
 Number prefix	Számelőtag
+Number terminals	Sorkapcsok számozása
 Number the parts	Alkatrészek számozása
 Number wires	Vezetékek számozása
 Number within the section if the target is in the same section	Szakaszon belüli szám, ha a cél ugyanabban a szakaszban van
@@ -2120,6 +2167,7 @@ Observer	Megfigyelő
 Of an identifier only the text of its own level is searched	Egy azonosítónak csak a saját szintje szövegében keres
 Of the outer diameter, as laid fixed	A külső átmérő többszöröse, fix fektetésnél
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	A külső átmérő többszöröse; a csöveket másfél átmérőjű ívekkel hajlítják
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Ki: a furatai és kivágásai kimaradnak a furatképből és a gépek programjaiból, kézzel készülnek vagy már megvannak
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Ki: egy időjárási évben az árnyékolók azokban az órákban, amelyekben a nap a munkasíkra süt, a beállítás szerint vannak, a többiben felhúzva. Be: egész évben a beállítás szerint maradnak
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Ki: az órák abban az időzónában járnak, amelyben a telek hosszúsága fekszik. Be: azt írják be, mennyivel járnak az UTC előtt, a nyári időszámítást beleértve
 Offer it again	Újbóli felajánlás
@@ -2146,6 +2194,8 @@ One row per label	Címkénként egy sor
 One, two and three per edge from	Egy, kettő és három élenként ettől
 Only a join has separators	Csak a join tartalmaz elválasztót
 Only a project folder (.oecproj) has a project ID	Csak projektmappának (.oecproj) van projektazonosítója
+Only describe the page	Csak leírják az oldalt
+Only designations with ?	Csak a ? jelet tartalmazó megnevezések
 Only devices on the current page	Csak az aktuális oldalon lévő készülékek
 Only frames no page uses can be deleted	Csak az egyetlen oldal által sem használt keretek törölhetők
 Only in the project	Csak a projektben
@@ -2157,6 +2207,7 @@ Only parts whose function template provides the device's main function	Csak olya
 Only plain holes: a thread keeps its tap drill, a cutout its size	Csak sima furatok: a menet megtartja a magfuratát, a kivágás a méretét
 Only rows that pass all filters are shown	Csak az összes szűrőnek megfelelő sorok jelennek meg
 Only tags with a question mark (pasted to number later)	Csak a kérdőjeles azonosítók (későbbi számozásra beillesztve)
+Only terminal parts whose function templates fit the terminals of the area	Csak azok a sorkapocs-alkatrészek, amelyek funkciósablonjai illenek a terület sorkapcsaihoz
 Only the devices of a structure	Csak egy struktúra készülékei
 Only the differing aspects of another page	Csak egy másik oldal eltérő aspektusai
 Only the largest body	Csak a legnagyobb test
@@ -2182,6 +2233,7 @@ Open project	Projekt megnyitása
 Open project in new window…	Projekt megnyitása új ablakban…
 Open project server	Projektkiszolgáló megnyitása
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Projektek és fájlok megnyitása az Autodesk Vaultból, a projekt, exportok és 3D-modellek elhelyezése a vaultban
+Open terminals	Sorkapcsok nyitása
 Open the disk image	Lemezkép megnyitása
 Open the project	A projekt megnyitása
 Open the selection: its properties, in the floor plan its face	A kijelölés megnyitása: tulajdonságai, az alaprajzon a nézete
@@ -2237,6 +2289,7 @@ Option	Opció
 Option {}	Opció {}
 Optional	Választható
 Options	Opciók
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Vagy erek és keresztmetszet: 4x1.5, 4G1.5 (védővezetővel), 2x2x0.5 (érpárok)
 Orbit direction	Forgatási irány
 Orbit the 3D view	A 3D nézet forgatása
 Order	Sorrend
@@ -2245,8 +2298,10 @@ Origin of the plant	A létesítmény origója
 Origin x	Eredet x
 Origin y	Eredet y
 Origin z	Eredet z
+Original designation	Eredeti jelölés
 Other service (OpenAI compatible)	Más szolgáltatás (OpenAI-kompatibilis)
 Other values ({})	Egyéb értékek ({})
+Otherwise everything keeps its place	Egyébként minden a helyén marad
 Otherwise from the plant layout, or next to the other line-ups	Különben a létesítmény-elrendezésből, vagy a többi szekrénysor mellett
 Out since {} (pages locked)	Kiemelve {} óta (oldalak zárolva)
 Outer diameter (e.g. 8 mm) or DN	Külső átmérő (pl. 8 mm) vagy DN
@@ -2304,6 +2359,7 @@ Page tree	Oldalfa
 Page {} (deleted)	{}. oldal (törölve)
 Page {} ({})	{}. oldal ({})
 Page {} belongs to option {}, which is switched off.	A(z) {} oldal a(z) {} opcióhoz tartozik, amely ki van kapcsolva.
+Page {} cannot be replaced: working sections keep something on it	A(z) {} oldal nem cserélhető le: munkaszakaszok megtartanak rajta valamit
 Page {} cannot be told apart by its name, rename it first	A(z) {} oldal nem különböztethető meg a nevéről, nevezze át előbb
 Page {} is locked by {}: nothing can be copied onto it.	A(z) {} oldalt {} zárolta: semmi sem másolható rá.
 Page {} is now page {}	A(z) {} oldal most a(z) {} oldal
@@ -2333,6 +2389,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Az eszköz alkatrésze pozíció szerint
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Csak az oldaljelölés része (=A1+CAB1&EFS/3): a készülékek nem öröklik. Kikapcsolása eltávolítja a kódjait
 Part of the profile: generic types or parts from the parts store	A profil alkatrésze: általános típusok vagy alkatrészek az alkatrész-törzsadatbázisból
+Part of the strip	A léc alkatrésze
 Part of this function	Ennek a funkciónak az alkatrésze
 Part prices	Cikkárak
 Part selection from the parts database	Alkatrész kiválasztása az alkatrész-adatbázisból
@@ -2353,6 +2410,9 @@ Parts with functions: the device gets the part, its first function is placed.	Fu
 Parts without a device ({})	Alkatrészek készülék nélkül ({})
 Parts: {}	Alkatrészek: {}
 Paste	Beillesztés
+Paste and keep tags	Beillesztés az azonosítók megtartásával
+Paste pages adapted	Oldalak beillesztése módosítva
+Paste pages adapted…	Oldalak beillesztése módosítva…
 Paste rows	Sorok beillesztése
 Patches of sunlight	Napfoltok
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Út kábelek, csövek vagy vezetékek számára a lap fölött: kattintson a sarokpontokra, a befejezéshez kattintson duplán, vagy nyomja meg az Enter billentyűt
@@ -2404,6 +2464,7 @@ Place {} devices in a row	{} készülék elhelyezése egy sorban
 Placed by hand	Kézzel elhelyezve
 Placed by hand; choosing a side places them anew.	Kézzel elhelyezve; egy oldal választása újra elhelyezi őket.
 Placed here: {}	Itt elhelyezve: {}
+Placed {} of {}: no room for more	Elhelyezve: {} / {}, többnek nincs hely
 Placed {}× in the project	{}× elhelyezve a projektben
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Elhelyezve, nincs a kapcsolási rajzon: nincs kiválasztott védőkészülék (jelölje ki, és használja a Kapcsolási rajzra parancsot)
 Placed, not in the schematic: {}	Elhelyezve, nincs a kapcsolási rajzon: {}
@@ -2413,6 +2474,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	A helyőrzők kit
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Az azonosítókban, szövegekben és funkciószövegekben lévő helyőrzők, például {MOTOR}, beszúráskor töltődnek ki.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Helyőrzők: {n} számláló (a szöveg többi részének értékenként számolva), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n} nélkül az azonos szövegű összeköttetések ugyanazt a számot kapják.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Helyőrzők: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Elhelyezési beállítások
 Placement schemes	Elhelyezési sémák
 Placements: {} of {} checked	Elhelyezések: {} / {} bejelölve
 Places	Helyek
@@ -2454,7 +2516,6 @@ Port B	B port
 Portrait	Álló
 Position X {} mm, Y {} mm	Pozíció: X {} mm, Y {} mm
 Position in the parts list	Pozíció az alkatrészlistában
-Position number	Pozíciószám
 Position numbers	Pozíciószámok
 Position of the cursor	A kurzor helyzete
 Position of the cursor from the base point	A kurzor helyzete a bázisponttól
@@ -2532,6 +2593,8 @@ Property groups	Tulajdonságcsoportok
 Property placement	Tulajdonságok elhelyezése
 Property removed with {} values	Tulajdonság eltávolítva {} értékkel
 Protection {} added	{} védelem hozzáadva
+Protections	Védelmek
+Protective conductor (PE)	Védővezető (PE)
 Publish	Közzététel
 Punch of the size, else contour	Méretnek megfelelő lyukasztó, különben kontúr
 Punching code	Lyukasztókód
@@ -2572,6 +2635,7 @@ Reading the reference drawing failed: {}	A referenciarajz beolvasása nem siker�
 Reading the reference drawings	Referenciarajzok beolvasása
 Reading {}	{} beolvasása
 Reads a new revision from another file and links that file	Új változatot olvas be egy másik fájlból, és ezt a fájlt kapcsolja
+Reads the edited table and shows what it would change	Beolvassa a szerkesztett táblázatot, és megmutatja, mit módosítana
 Reads the linked file again: placement and the layers switched stay	Újra beolvassa a kapcsolt fájlt: az elhelyezés és az átkapcsolt rétegek megmaradnak
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Újra beolvassa a referenciarajzok kapcsolt fájljait; az elhelyezés és az átkapcsolt rétegek megmaradnak
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Egy hely időjárási évét olvassa be egy időjárási fájlból (EPW): a nap és az ég a 8760 óra mindegyikében
@@ -2630,6 +2694,7 @@ Remove numbers	Számok eltávolítása
 Remove part	Alkatrész eltávolítása
 Remove profile	Profil eltávolítása
 Remove property	Tulajdonság eltávolítása
+Remove scheme	Séma eltávolítása
 Remove segment	Szegmens eltávolítása
 Remove station	Állomás eltávolítása
 Remove the definition (pages and devices keep the identifier)	A definíció eltávolítása (az oldalak és a készülékek megtartják az azonosítót)
@@ -2677,6 +2742,7 @@ Repairing the project folder	A projektmappa javítása folyamatban
 Repeat	Ismétlés
 Replace	Csere
 Replace all	Az összes cseréje
+Replace pages of the same name	Azonos nevű oldalak cseréje
 Replace part…	Alkatrész cseréje…
 Replace text	Szöveg cseréje
 Replace the machine	Gép cseréje
@@ -2691,6 +2757,7 @@ Replaces the GEN.* parts in the database with the current example catalog (inclu
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	A céges könyvtárat a projekt saját szövegmezőire, jelentéssémáira és rajzkereteire cseréli (az alkatrészkiszolgáló szerkesztői)
 Replaces the content of the macro boxes whose macro changed in the library	Lecseréli azoknak a makródobozoknak a tartalmát, amelyek makrója megváltozott a könyvtárban
 Replaces the current version with yours as a change you can undo; the next save stores it	A jelenlegi változatot az Önével cseréli le visszavonható módosításként; a következő mentés eltárolja
+Replaces the page	Lecseréli az oldalt
 Replaces the pages of this block	Lecseréli a blokk oldalait
 Replaces the symbol of many placements throughout the project in one undo step: choose a placed symbol, check its placements and choose the symbol to draw them with.	Sok elhelyezés szimbólumát cseréli a teljes projektben egyetlen visszavonási lépésben: válasszon egy elhelyezett szimbólumot, jelölje be az elhelyezéseit, és válassza ki a szimbólumot, amellyel megrajzolja őket.
 Reply	Válasz
@@ -2851,6 +2918,7 @@ Save page as template	Oldal mentése sablonként
 Save page as template…	Oldal mentése sablonként…
 Save programs…	Programok mentése…
 Save removal list…	Eltávolítási lista mentése…
+Save selected wires…	Kijelölt vezetékek mentése…
 Save selection as macro…	Kijelölés mentése makróként…
 Save shared projects to the project server automatically	Megosztott projektek automatikus mentése a projektszerverre
 Save the box content as the macro in the library	A doboz tartalmának mentése makróként a könyvtárba
@@ -2935,6 +3003,7 @@ Select a file to import it	Válasszon ki egy fájlt az importáláshoz
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Válasszon ki egy funkciódefiníciót. A projektdefiníciók (félkövér) módosíthatók, és a tulajdonságkönyvtárakban tárolódnak.
 Select a macro.	Válasszon egy makrót.
 Select a part. Double click adds it to the device.	Válasszon egy alkatrészt. Dupla kattintással hozzáadja a készülékhez.
+Select a part. Double click assigns it to the area.	Jelöljön ki egy alkatrészt. Dupla kattintás rendeli a területhez.
 Select a part. Double click puts it in place of {}.	Válasszon egy alkatrészt. Dupla kattintással a(z) {} helyére kerül.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Válasszon ki egy elhelyezési sémát. A séma tulajdonságokat helyez el a szimbólumok mellett; az azt használó szimbólumok frissülnek, ha a séma megváltozik.
 Select a project in the list	Válasszon egy projektet a listából
@@ -2954,6 +3023,7 @@ Select none	Kijelölés megszüntetése
 Select objects on the page first	Először jelöljön ki objektumokat az oldalon
 Select on this page	Kijelölés ezen az oldalon
 Select same type	Azonos típus kijelölése
+Select same type in frame	Azonos típus kijelölése a keretben
 Select the devices to number on the page.	Jelölje ki az oldalon a számozandó készülékeket.
 Select wire	Vezeték kiválasztása
 Select wires on this page	Vezetékek kijelölése ezen az oldalon
@@ -2972,6 +3042,7 @@ Send backward	Hátrébb küldés
 Send back…	Visszaküldés…
 Send to back	Háttérbe küldés
 Separator	Leválasztó
+Sequence	Sorrend
 Server URL	Szerver URL-címe
 Server address and sign-in	Kiszolgáló címe és bejelentkezés
 Server project properties	A szerverprojekt tulajdonságai
@@ -3079,6 +3150,7 @@ Shows the rooms in emergency operation: the light on their floors straight from 
 Shows the rooms over the year of weather of the plot: at each point of their working planes the hours of the year in which the sun shines on it, the blinds raised	A helyiségeket a telek időjárási évében mutatja: munkasíkjaik minden pontján az év óráit, amelyekben a nap süt rá, felhúzott árnyékolókkal
 Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance	A helyiségeket a telek időjárási évében mutatja: munkasíkjaik minden pontján a használati órák százalékos hányadát, amelyekben a nappali fény egyedül eléri az előírt megvilágítást
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	A helyiségeket a lámpatesteikkel és a nappali fénnyel együtt mutatja: a megvilágítást a munkasíkjaikon a telek kinti megvilágításánál borult ég alatt
+Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page	Megmutatja a másolt oldalak struktúráját, neveit, leírásait és készülékjelöléseit, hogy módosíthatók legyenek, mielőtt az aktuális oldal után bekerülnek
 Shows the task area in the lighting view	Megjeleníti a látási feladat területét a világítási nézetben
 Shows the window in use full screen; F11 again ends it	A használt ablakot teljes képernyőn mutatja; újabb F11 kilép belőle
 Side of the connection point designation that the automatic placement tries first; it turns with the symbol, and other texts or wires there still push the designation aside	A csatlakozásmegnevezés oldala, amelyet az automatikus elhelyezés először kipróbál; a szimbólummal együtt fordul, és az ott lévő más szövegek vagy összeköttetések továbbra is félretolják a megnevezést
@@ -3098,7 +3170,6 @@ Simulation control	Szimulációvezérlés
 Simulation speed	Szimulációs sebesség
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Szimuláció: kattintson egy nyomógombra vagy kapcsolóra a működtetéséhez; a Shift billentyűvel a nyomógomb lenyomva marad
 Single step	Egy lépés
-Single-line	Egyvonalas
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Egyvonalas szimbólumok a kapcsolási rajz azon erősáramú készülékeihez, amelyeknek még nincs, új áttekintő oldalon
 Site plan, building {}	Helyszínrajz, {} épület
 Size {} × {} mm	Méret: {} × {} mm
@@ -3122,10 +3193,11 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Egyes vezetékeknek nincs hossza: helyezze el a készülékeiket a szekrényelrendezésben, vagy adja meg a mezőhosszt.
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Valaki egy helyen, aki egy irányba néz: a lámpatestek káprázását ott értékelik, és nem többé feltételezett üléseknél
 Sort	Rendezés
-Sort by designation	Rendezés megnevezés szerint
 Sort by number	Rendezés szám szerint
+Sort by the new designations	Rendezés az új megnevezések szerint
 Sort order	Rendezés
 Sort pages by designation	Oldalak rendezése jelölés szerint
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Egyszer rendezi az egyes szintek azonosítóit; utána kézzel újra áthelyezhetők
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Rendezi az oldalakat a szakaszaikon belül a jelölésük szerint: az oldalfa szintjei és a dokumentumfajták sorrendje (struktúrakezelés)
 Source and target	Forrás és cél
 Source and target of connections	Kapcsolatok forrása és célja
@@ -3142,6 +3214,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Fordulatszám: {} %
 Spline	Spline
 Split down	Felosztás lefelé
+Split into single terminals	Szétválasztás egyszerű sorkapcsokra
 Split project	Felosztott projekt
 Split right	Felosztás jobbra
 Split the segment here	Szakasz felosztása itt
@@ -3162,6 +3235,8 @@ Start byte	Kezdőbájt
 Start of a move: Keep connections the other way round	Mozgatás kezdete: Kapcsolatok megtartása fordítva
 Start of the arc	Az ív kezdete
 Start point	Kezdőpont
+Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow	Kezdőérték, lépésköz, előtag, sorrend, valamint a betűk, az N és a PE kezelése; a csatolt ellendarab érintkezőtűi követik
+Start, step, prefix, sequence and what becomes of letters, levels, N and PE	Kezdőérték, lépésköz, előtag, sorrend, valamint a betűk, a szintek, az N és a PE kezelése
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Nyugalmi állapotból elindítja a projekt szimulációját, ismételten pedig befejezi; amíg fut, az oldalak nem szerkeszthetők
 Stations and racks	Állomások és modultartók
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Állomások a CPU-khoz és buszcsatolókhoz, buszrendszerek, slotok, kezdőcímek, pontcímek, IP-címek és vonali topológia
@@ -3191,8 +3266,10 @@ Structure box: draw a rectangle around an area whose devices take other function
 Structure identifiers (IEC 81346), templates and work areas	Struktúraazonosítók (IEC 81346), sablonok és munkaterületek
 Structure in the box	Struktúra a keretben
 Structure management	Struktúrakezelés
+Structure of the source	A forrás struktúrája
 Structure of the target page	A céloldal struktúrája
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Strukturált szöveg (IEC 61131-3): a PLC be- és kimenetei névvel vagy címmel; az időzítők, számlálók és élfigyelők a VAR és az END_VAR között deklarálandók.
+Structures, names, descriptions and tags as in the source again	A struktúrák, nevek, leírások és jelölések ismét a forrás szerint
 Style	Stílus
 Sub-segment	Alszegmens
 Submit again	Újbóli beküldés
@@ -3203,6 +3280,7 @@ Subproject {} inserted: {} pages replaced by {}	A(z) {} alprojekt beillesztve: {
 Subprojects	Alprojektek
 Subsystem {}	{} alrendszer
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Például =A1+CAB1 vagy =A*, az alsóbb szintekkel együtt. Az alkatrészeknek, fordításoknak, tulajdonság-elrendezéseknek és oldalkódoknak nincs helyük a struktúrában, ezért megmaradnak.
+Suffix	Utótag
 Suggested texts	Javasolt szövegek
 Sum of the prices	Árak összege
 Sums the column in a row below the last row of the report	Összegzi az oszlopot a jelentés utolsó sora alatti sorban
@@ -3250,6 +3328,7 @@ Table import failed: {}	Sikertelen táblázatimportálás: {}
 Tablet mode	Táblagép mód
 Tag field	Azonosítómező
 Tag placed by hand	Kézzel elhelyezett azonosító
+Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Szabad számok kiosztása a kezdőértéktől; egyébként folytatás a nem számozottak legnagyobb száma után
 Take multi-line from the open page	Többvonalas átvétele a megnyitott oldalról
 Take off all plastic covers	Az összes műanyag burkolat levétele
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	Minden szekrény mezőrasztere összes mezőjének műanyag burkolatát leveszi: láthatóvá válnak a keretek, a sínek és a mögöttük lévő huzalozás; újra, hogy mindet visszategye
@@ -3261,6 +3340,7 @@ Take over	Átvétel
 Take over again	Újra átvétel
 Take over cut lengths	Vágási hosszak átvétele
 Take over selected ({})	Kijelöltek átvétele ({})
+Take over the connection point designations	Csatlakozásmegnevezések átvétele
 Take over {} changes	{} változás átvétele
 Take page out of its option	Oldal kivétele az opciójából
 Take pre-planning from the selected segment	Előtervezés átvétele a kijelölt szegmensből
@@ -3361,6 +3441,7 @@ The definition was changed meanwhile: Save replaces that version	A definíció i
 The description and the values of the existing device stay; only missing ones are filled in.	A meglévő készülék leírása és értékei megmaradnak; csak a hiányzók egészülnek ki.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Az áramkör készüléke vagy kötődoboza, ahonnan a következő készülék kábele jön: ott ágazik el az áramkör
 The devices do not fit onto the rail	A készülékek nem férnek el a sínen
+The devices of a page move along with its structure. An empty name takes the free name shown.	Az oldal készülékei követik a struktúráját. Az üres név a megjelenített szabad nevet kapja.
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	A szimuláció készülékei állapotukkal, feszültségükkel és áramukkal, valamint a projekt forgatókönyvei
 The dictionary is empty: collect the texts from the project.	A szótár üres: gyűjtse össze a szövegeket a projektből.
 The differences changed meanwhile	A különbségek időközben megváltoztak
@@ -3420,6 +3501,7 @@ The list changed since it was shown	A lista megváltozott a megjelenítése óta
 The list changed since it was shown. Try again.	A lista megváltozott a megjelenítés óta. Próbálja újra.
 The list changed since it was shown; nothing was changed.	A lista megváltozott a megjelenítés óta; semmi sem változott.
 The list is not complete.	A lista nem teljes.
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	A megjelenített oldalon kijelölt vezetékek listája, akár exportálva voltak, akár nem; nem kerülnek exportáltként rögzítésre
 The local recovery copy is of {}: your latest changes are not in it yet	A helyi helyreállítási másolat {} időpontú: a legutóbbi módosításai még nincsenek benne
 The lock was refused	A zárolást elutasították
 The logo is fitted into this area keeping its aspect ratio	A logó a méretarány megtartásával illeszkedik erre a területre
@@ -3431,6 +3513,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	A makró felülírt kézzel módosított értékeket: {}
 The macro {} does not hold a whole page	A(z) {} makró nem tartalmaz teljes oldalt
 The main project is closed: nothing can be copied into it.	A fő projekt be van zárva: semmi sem másolható bele.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	A fő sorkapcsok saját alkatrészekkel rendelkező tartományokra osztják a lécet; enélkül a léc egyetlen készülék a saját alkatrészeivel
 The merge or update of a branch of {} needs your answer in the Project branches pane	A(z) {} egyik ágának egyesítése vagy frissítése válaszra vár a Project branches panelen
 The messages are those of an earlier state: check the project again before exporting them	Az üzenetek egy korábbi állapotra vonatkoznak: exportálás előtt ellenőrizze újra a projektet
 The messages of the project check go along with the request	A projektellenőrzés üzenetei a kéréssel együtt mennek
@@ -3471,6 +3554,7 @@ The part of the placed symbol could not be assigned.	Az elhelyezett szimbólum a
 The part picture is no longer in the symbol	Az alkatrész képe már nincs a szimbólumban
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Az alkatrész-adatbázis minden projekt számára közös. Az alkatrészek akkor kerülnek be egy projektbe, amikor egy készülékhez rendelik őket.
 The parts take the project symbols their functions name along, for projects that lack them	Az alkatrészek magukkal viszik a funkcióik által megnevezett projektszimbólumokat azokba a projektekbe, amelyekből hiányoznak
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	A beillesztett funkciók megtartják a készülékazonosítójukat: az azonos azonosítójú készülékhez kerülnek, és nem alkotnak új készüléket
 The plane C0 of its light distribution turns with it	Fényeloszlásának C0 síkja vele együtt forog
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás
 The plastic covers of all panels of the field grid of this enclosure	A szekrény mezőrácsa összes mezőjének műanyag burkolata
@@ -3531,6 +3615,7 @@ The project's own title blocks and report schemes	A projekt saját szövegmezői
 The properties of the open project; changing them locks the project data	A megnyitott projekt tulajdonságai; módosításuk zárolja a projektadatokat
 The properties of the selection in a window beside the page	A kijelölés tulajdonságai az oldal melletti ablakban
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	A tulajdonságokat időközben módosították a projektszerveren. Az újratöltés megmutatja őket; a beírt adatok lecserélődnek.
+The quantity of every device as a table to edit in a spreadsheet and import again	Minden készülék mennyisége táblázatként, amely táblázatkezelőben szerkeszthető és újra importálható
 The rail or mounting base; its accessories are the hooks, clamps and ballast	A sín vagy szerelőtalp; tartozékai a kampók, szorítók és ballaszt
 The recalculation keeps frozen routes as long as they are still possible	Az újraszámítás megtartja a rögzített nyomvonalakat, amíg lehetséges
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Az előző munkamenet helyreállítási másolata nem nyitható meg; megmarad, amíg a megnyitott projekt meg nem változik.
@@ -3548,6 +3633,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	A szint helyiségei egymás mellett; kattintson ismét a szintre a teljes létesítményhez
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	A helyiségek az előírt és elért megvilágítással és egyenletességgel; egy kattintás megmutatja a helyiséget
 The same position number: {}	Azonos pozíciószám: {}
+The scheme has this rule already	A sémában már szerepel ez a szabály
 The second fault is checked at the line-to-earth voltage	A második hibát a fázis–föld feszültséggel ellenőrzi
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	A kijelölt készülék minden oldalon ki van emelve: a tekercs az összes érintkezőjével, a készülék többi funkciója
 The selected devices side by side on the selected rail, from its left end	A kijelölt készülékek egymás mellett a kijelölt sínen, annak bal végétől
@@ -3575,6 +3661,7 @@ The share of the light the slats reflect	A fény hányada, amelyet a lamellák v
 The share of the opening its frame and bars take	A nyílás hányada, amelyet a kerete és a bordái elfoglalnak
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	A munkasík hányada, ahol a nappali fény egyedül a használati órák legalább felében elég
 The side of {} is open	{} oldala nyitott
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	A nyitott sorkapocs oldalai a rajzban és a listákban külön hálózatok; a védelem, a kábelméretezés, a terhelések és a rövidzárlat zárt sorkapoccsal számolódnak
 The standard {} has a macro of this name: that one is inserted.	A(z) {} szabványnak van ilyen nevű makrója: az kerül beszúrásra.
 The standard {} has a template of this name: choose another name	A(z) {} szabványban van ilyen nevű sablon: válasszon másik nevet
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	A mentés állapota az állapotsorban és a Projektszerver panelen látható: mentve, még nincs mentve, mentés folyamatban, várakozás a szerverre, sikertelen vagy részben mentve. A helyi helyreállítási másolat emellett készül; az nem mentés a projektszerverre.
@@ -3590,6 +3677,8 @@ The tables the plugins show of the open project, up to date after every change	A
 The target languages changed meanwhile	A célnyelvek időközben megváltoztak
 The target's state is never overwritten: synchronize the item first	A cél állapota soha nem íródik felül: előbb szinkronizálja az elemet
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	A sorkapocs-alkatrészek nem adnak meg végbakot vagy zárófedelet (End bracket, End plate műszaki adat).
+The terminal parts that fit the terminals of the area	A terület sorkapcsaihoz illő sorkapocs-alkatrészek
+The terminals of the area get the connection point designations of the function templates they fill	A terület sorkapcsai az általuk kitöltött funkciósablonok csatlakozásmegnevezéseit kapják
 The text has an error: correct it on the Text tab to edit its elements.	A szöveg hibás: javítsa a Szöveg lapon az elemei szerkesztéséhez.
 The time on the clocks of the place: drag it through the day	A hely óráin mért idő: húzza végig a napon
 The timing diagram follows this value now	Az idődiagram mostantól ezt az értéket követi
@@ -3614,8 +3703,10 @@ The year of the room is calculated sky patch by sky patch	A helyiség évét ég
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	A telek időjárási éve: időjárási fájlból (EPW) beolvasva, a helyére jellemző napokból összeállítva, vagy ismét eltávolítva
 Their places, sizes and busbars are set in the Buildings pane.	Helyük, méreteik és sínjeik az Épületek panelen állíthatók be.
 Theme	Téma
+Then by…	Majd e szerint…
 There are several planned devices {} in the segment: change the tag of one of them	A szegmensben több {} tervezett készülék van: módosítsa az egyik azonosítóját
 There are several segments {}: rename one of them	Több {} szegmens van: nevezze át az egyiket
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Ezek az aspektusok az oldalon maradnak, és az eszközei öröklik őket, de az oldal teljes neve, a kereszthivatkozások és az oldalszámok elhagyják őket
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Ezek a beállítások a konfigurátorfeltételük nélkül kerültek át, mert a cél nem rendelkezik vele, vagy nem teljesíti: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	A projekt következő alkatrészei hivatkoznak a szimbólumra. Nélküle a fajta beépített szimbóluma lép a helyére:
 These settings are edited in their panes:	Ezek a beállítások a saját paneljükön szerkeszthetők:
@@ -3642,9 +3733,11 @@ This representation has no drawing to place	Ennek az ábrázolásnak nincs elhel
 This value is no longer followed	Ennek az értéknek a követése megszűnt
 This value is set by hand	Ez az érték kézzel van beállítva
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Ez az ablak több projekt paneljeit mutatja: húzza a projektet a főablakra vagy egy projekt ablakára
+Those the function templates of the parts name; a row without one stays as it is	Azok, amelyeket az alkatrészek funkciósablonjai megadnak; az ilyen nélküli sor változatlan marad
 Three fingers	Három ujj
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Itt három vezetéknek kell találkoznia: egynek az irányában és kettőnek keresztben. Addig a kapcsolat a kapcsolási rajz sorrendjében fűződik.
 Three-phase short-circuit current at the supply point	Háromfázisú zárlati áram a betáplálási pontnál
+Tighten with {} Nm	Húzza meg {} Nm nyomatékkal
 Tilt	Dőlésszög
 Time for the way	Az út ideje
 Time span	Időtartam
@@ -3742,6 +3835,7 @@ Use as my default	Használat saját alapértékként
 Use as project default	Használat projekt-alapértelmezésként
 Use for all pages	Használat az összes oldalhoz
 Use key	Kulcs használata
+Use main terminals	Fő sorkapcsok használata
 Use schemes	Sémák használata
 Use the project's list	A projekt listájának használata
 Use the title bar of the system	A rendszer címsorának használata
@@ -3820,6 +3914,7 @@ What it may do	Mit tehet
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Mire szolgálnak a készülékei (IEC 81346-2): megadja nekik a projekt sémájának betűit, és az ellenőrzés összevetheti az azonosítóikat
 What should be checked or changed?	Mit kell ellenőrizni vagy módosítani?
 What the copy holds	Mit tartalmaz a másolat
+What the identifier was called before it was renamed for the first time	Mi volt az azonosító, mielőtt először átnevezték
 What the program told since it was started: messages, warnings and errors with their time	Amit a program az indítása óta jelzett: üzenetek, figyelmeztetések és hibák az idejükkel
 What waited for the files of the project was not done: another project or branch is shown there now	Ami a projekt fájljaira várt, nem történt meg: ott most másik projekt vagy másik ág látható
 What waited for the files of the project was not done: the window closes	Ami a projekt fájljaira várt, nem történt meg: az ablak bezárul
@@ -3950,6 +4045,7 @@ all, or e.g. K, Q	mind, vagy pl. K, Q
 along z	z mentén
 always	mindig
 always last	mindig az utolsó
+and {} more	és még {}
 any	bármennyi
 both ends	mindkét vég
 built-in	beépített
@@ -3961,6 +4057,7 @@ connection point (generated)	csatlakozási pont (generált)
 current	aktuális
 description	leírás
 device centre	készülék közepe
+different	eltérő
 different: taking over replaces it	eltérő: az átvétel lecseréli
 e.g. 1.5 mm²	pl. 1.5 mm²
 e.g. 400 V AC	pl. 400 V AC
@@ -4078,6 +4175,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (hiányzik)
 {} (no such device)	{} (nincs ilyen eszköz)
 {} (not placed in the layout)	{} (nincs elhelyezve az elrendezésben)
+{} (open)	{} (nyitott)
 {} (own list)	{} (saját lista)
 {} (pinned to {}, which does not have it)	{} (rögzítve ehhez: {}, amelyben nincs meg)
 {} (pinned)	{} (rögzítve)
@@ -4162,7 +4260,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} levezető mérési csatlakozókkal, {} m vezető
 {} entries in {}	{} bejegyzés itt: {}
 {} errors	Hibák: {}
-{} errors, {} warnings	{} hiba, {} figyelmeztetés
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} hiba, {} figyelmeztetés, {} megjegyzés a projektadatokban; mérnöki ellenőrzés: {} hiba, {} figyelmeztetés
 {} example catalog parts refreshed	{} példakatalógus-alkatrész frissítve
 {} exported wires were deleted or changed	{} exportált vezeték törölve vagy módosítva
@@ -4261,6 +4358,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	{} a kiadott oldalakon változatlan maradt
 {} on {}	{} – {}
 {} on {}: {}	{} ezen: {}: {}
+{} open templates	{} nyitott sablon
 {} options switched	{} opció átkapcsolva
 {} pages copied to {}	{} oldal átmásolva ide: {}
 {} pages copied to {}, with 1 definition it lacked	{} oldal átmásolva ide: {}, 1 ott hiányzó definícióval együtt
@@ -4354,12 +4452,14 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: húzás az áthelyezéshez, R: forgatás 90°-kal
 {}: holding tabs	{}: tartóhidak
 {}: made with a tool of another size: {}	{}: más méretű szerszámmal készül: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: nincs fúrási adat, a furatok vagy kivágások feltételezettek: {}
 {}: no program: {}	{}: nincs program: {}
 {}: nothing to change	{}: nincs mit módosítani
 {}: pin {}	{}: láb {}
 {}: strip {} mm, {}	{}: csupaszítás {} mm, {}
 {}: the daylight of every hour of the year	{}: a nappali fény az év minden órájára
 {}: the year of {}	{}: {} éve
+{}: tighten with {} Nm	{}: húzza meg {} Nm nyomatékkal
 {}: {} %, {} of {} items alike	{}: {} %, hasonló elemek: {} / {}
 {}: {} addresses changed	{}: {} cím módosítva
 {}: {} changes in the open project (not saved yet)	{}: {} módosítás a megnyitott projektben (még nincs mentve)

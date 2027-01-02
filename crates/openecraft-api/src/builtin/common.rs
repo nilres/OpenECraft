@@ -2,7 +2,7 @@
 //! name, JSON of pages and symbols, reports by name.
 
 use crate::params::{param, Args, Kind, Param};
-use crate::Plugins;
+use crate::{Ctx, Plugins};
 use openecraft_core::geom::P;
 use openecraft_core::model::*;
 use openecraft_core::structure;
@@ -162,6 +162,17 @@ pub fn generated(prj: &Project, i: usize) -> String {
     crate::coded(crate::ErrorKind::Locked, prj.built_in_cover_hint(page).unwrap_or_else(|| tr_fmt!("Page {} is generated and cannot be edited", page.name)))
 }
 
+/// [`Ctx::edit`] for a command that goes through the whole project: one that would change released pages is refused with
+/// those, so that `start_revision` can start the next revision for them.
+pub fn edit_unreleased<R>(ctx: &mut Ctx, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<R, String> {
+    let released: Vec<_> = ctx.project().pages.as_arcs().iter().filter(|pg| pg.locked).cloned().collect();
+    ctx.edit(|prj| {
+        let out = f(prj)?;
+        let changed: Vec<u64> = prj.pages.as_arcs().iter().filter(|pg| released.iter().any(|old| old.id == pg.id && !std::sync::Arc::ptr_eq(old, pg) && old != *pg)).map(|pg| pg.id).collect();
+        if changed.is_empty() { Ok(out) } else { Err(openecraft_core::model::released::Refusal::of(prj, changed).refuse()) }
+    })
+}
+
 /// A colour written `#RRGGBB` (the `#` may be left out).
 pub fn hex_color(s: &str) -> Result<[u8; 3], String> {
     let h = s.trim().trim_start_matches('#');
@@ -210,6 +221,9 @@ pub fn symbol_json(prj: &Project, symbols: &Symbols, s: &SymbolInst) -> Value {
         "scale": openecraft_core::symlib::scale_of(&s.sym).1,
         "pins": pins,
     });
+    if s.adopted {
+        v["tag_adopted"] = true.into();
+    }
     if s.is_placement() {
         v["placement_of"] = s.function.into();
     }
@@ -223,13 +237,13 @@ pub fn symbol_json(prj: &Project, symbols: &Symbols, s: &SymbolInst) -> Value {
     v
 }
 
-pub fn page_json(pg: &Page) -> Value {
+pub fn page_json(prj: &Project, pg: &Page) -> Value {
     let mut v = json!({
         "name": pg.name,
         "description": pg.description,
         "kind": kind_name(pg.kind),
         "structure": structure::page_structure(pg),
-        "full_name": structure::page_full_name(pg),
+        "full_name": prj.page_full_name(pg),
         "function": pg.function,
         "installation": pg.installation,
         "location": pg.location,

@@ -68,6 +68,24 @@ fn cable_definition(session: &mut Session) -> (usize, u64, String) {
     (page, answer["id"].as_u64().unwrap(), tag)
 }
 
+/// F06.7: the values typed in the Connections pane are one step for all connections chosen.
+#[test]
+fn the_values_of_several_connections_are_one_step() {
+    use openecraft_core::geom::p;
+    let mut prj = Project::new_default();
+    for (i, y) in [40.0, 60.0].into_iter().enumerate() {
+        prj.pages[0].wires.push(Wire { id: 900 + i as u64, a: p(40.0, y), b: p(80.0, y), ..Default::default() });
+    }
+    prj.next_id = prj.next_id.max(1000);
+    let mut session = Session::new(prj, None);
+    let change = conndef::Change { color: Some("RD".into()), ..Default::default() };
+    drawing_step(&mut session, &Plugins::new(Vec::<String>::new()), Step::Connections(vec![900, 901], change)).unwrap();
+    let colors = |s: &Session| s.prj.pages[0].wires.iter().map(|w| w.color.clone()).collect::<Vec<_>>();
+    assert_eq!((colors(&session), session.prj.pages[0].conn_defs.len()), (vec!["RD".to_string(); 2], 2));
+    session.undo();
+    assert_eq!((colors(&session), session.prj.pages[0].conn_defs.len()), (vec![String::new(); 2], 0));
+}
+
 #[test]
 fn a_click_replaces_an_object_as_one_step_of_its_name() {
     let mut session = session();
