@@ -1797,8 +1797,9 @@ impl PropertiesState<'_> {
         egui::Grid::new("cdprops").num_columns(2).show(ui, |ui| {
             ui.label(tr("Wire number"));
             ui.horizontal(|ui| {
-                ui.add(egui::TextEdit::singleline(&mut cd.number).hint_text(tr("not numbered")).desired_width(90.0));
+                let r = ui.add(egui::TextEdit::singleline(&mut cd.number).hint_text(tr("not numbered")).desired_width(90.0));
                 super::properties_panel::next_number_button(ui, &self.session.prj, &self.session.analysis.open, &mut cd.number);
+                super::carry_over::follow(ui, id, &before.number, &cd.number, &r);
             });
             ui.end_row();
             ui.label("");
@@ -1857,6 +1858,7 @@ impl PropertiesState<'_> {
             ui.text_edit_singleline(&mut cd.group).on_hover_text(tr("Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value"));
             ui.end_row();
         });
+        let carry = super::carry_over::offer(ui, self.session, id, &before.number);
         let taken = on_wire.and_then(|w| Some((existing_connection(ui, self.session, w)?, w)));
         let order = on_wire.and_then(|w| wiring_order(ui, self.session, w));
         let several = on_wire.filter(|w| points_to_merge(ui, self.session, *w));
@@ -1866,7 +1868,7 @@ impl PropertiesState<'_> {
         if let Some((connection, line)) = taken {
             steps.push(Step::UseConnection { connection, page: pi, line, t: before.t });
         }
-        steps.extend(order.map(|(name, args)| Step::Run(name, args)));
+        steps.extend(order.into_iter().chain(carry).map(|(name, args)| Step::Run(name, args)));
         steps.extend(merge.map(|w| Step::Run("merge_definition_points", serde_json::json!({ "wires": [w] }))));
         if !same(&cd, &before) {
             steps.push(Step::OpenConnDef { page: pi, before: Box::new(before), after: Box::new(cd) });
