@@ -883,21 +883,6 @@ fn the_part_of_an_area_is_chosen_from_those_that_fit() {
     assert_eq!(out["replaced"].as_array().unwrap().len(), 2);
 }
 
-/// Roadmap F08.9: the pieces of a terminal in a row, as one step; off the paper nothing is drawn.
-#[test]
-fn a_terminal_is_distributed_in_one_step() {
-    use crate::builtin::step_testing::{refused, step};
-    let (p, prj) = (crate::Plugins::new(Vec::<String>::new()), openecraft_core::sample::demo_project());
-    let t = strips::terminals(&prj, "-X1").remove(0);
-    let page = &prj.pages[t.page];
-    let args = |count: Value, x: i32| json!({ "id": t.id, "page": page.name, "x": x, "y": 20, "count": count });
-    let after = step(&p, &prj, "distribute_terminal", args(json!(3), 20), true, &[page.id]);
-    assert_eq!(after.pieces()[&t.id].len(), 3);
-    // The part of the demo names no connection points, so the number has to be given.
-    refused(&p, &prj, "distribute_terminal", args(Value::Null, 20));
-    refused(&p, &prj, "distribute_terminal", args(json!(90), 20));
-}
-
 /// Roadmap F08.8: an opened terminal parts the nets shown, while the calculations reckon with it closed and say so.
 #[test]
 fn an_opened_terminal_parts_the_nets_shown_and_not_the_calculations() {
@@ -935,4 +920,19 @@ fn an_opened_terminal_parts_the_nets_shown_and_not_the_calculations() {
     assert_eq!(*s.project().unwrap(), closed);
     let p = crate::Plugins::new(Vec::<String>::new());
     crate::builtin::step_testing::step(&p, &closed, "set_terminals_open", json!({ "strip": "-X1", "ids": [t.id], "open": true }), true, &[]);
+}
+
+/// Roadmap F08.9: the pieces of a terminal in a row, as one step; off the paper nothing is drawn.
+#[test]
+fn a_terminal_is_distributed_in_one_step() {
+    use crate::builtin::step_testing::{refused, step};
+    let (p, prj) = (crate::Plugins::new(Vec::<String>::new()), openecraft_core::sample::demo_project());
+    let t = strips::terminals(&prj, "-X1").remove(0);
+    let page = &prj.pages[t.page];
+    let args = |count: Value, x: i32| json!({ "id": t.id, "page": page.name, "x": x, "y": 20, "count": count });
+    let after = step(&p, &prj, "distribute_terminal", args(json!(3), 20), true, &[page.id]);
+    assert_eq!(after.pieces()[&t.id].len(), 3);
+    // The part of the demo names no connection points, so the number has to be given.
+    refused(&p, &prj, "distribute_terminal", args(Value::Null, 20));
+    refused(&p, &prj, "distribute_terminal", args(json!(90), 20));
 }
