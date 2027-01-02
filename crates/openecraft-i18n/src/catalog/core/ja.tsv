@@ -442,8 +442,12 @@ Copper bar {}: bend {} has a radius of {} mm, at least {} mm	銅バー {}: 曲�
 Copper bar {}: hole Ø{} at {} mm is outside the bar	銅バー {}: Ø{} の穴 ({} mm の位置) がバーの外側にあります
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	銅バー {}: Ø{} の穴 ({} mm の位置) が曲げ {} に近すぎます
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	銅バー {}: Ø{} の穴は幅 {} mm のバーには大きすぎます
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	銅バー {0}: 銅バー {2} の穴 Ø{1} は、全体がバーの上にないため引き継がれません (区間 {3}、{4} mm)
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	銅バー {0}: 銅バー {2} の穴 Ø{1} は、端、曲げ、または他の穴に近すぎるため引き継がれません (区間 {3}、{4} mm)
 Copper bar {}: no punch Ø{} on {}, drill by hand	銅バー {0}: {2} に Ø{1} のパンチがありません。手作業で穴あけしてください
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	銅バー {}: 区間 {} の直線部は {} mm です。曲げには {} mm 以上必要です
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	銅バー {0}: 銅バー {3} の長穴 {1} x {2} mm は、バーの長さ方向ではないため引き継がれません (区間 {4}、{5} mm)
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	銅バー {0}: 銅バー {2} から引き継いだ穴 Ø{1} は {4} 本のうち {3} 本にしかありませんが、すべてのバーに付きます
 Copper bar {}: {} mm are longer than the stock length of {} mm	銅バー {}: {} mm は定尺長 {} mm より長いです
 Copper bar {}: {} mm are too thick for {}	銅バー {}: {} mm は {} には厚すぎます
 Copper bar {}: {} segments need {} bends	銅バー {}: {} 区間には {} 箇所の曲げが必要です
@@ -936,6 +940,7 @@ Hold-up time	停電保持時間
 Holding power	保持電力
 Holds both sides of a merge conflict of git	git のマージ競合の両側を含んでいます
 Holes	穴
+Holes with the name of a copper bar are taken over from it	銅バーの名前が付いた穴は、その銅バーから引き継いだものです
 Horizontal, above the floor	水平、床上
 Horizontal, below the ceiling	水平、天井下
 Horn (NFPA)	ホーン (NFPA)

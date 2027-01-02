@@ -9,7 +9,8 @@
 //! included. Every item counts, also those left out of the bill of materials: they weigh
 //! all the same. A part without a weight (0) or not found counts as 0 and is listed, so
 //! is an item without a part and an enclosure whose body has no part. The bars made for the
-//! enclosure count as copper with their volume ([`copper::volume`]), the cables with their
+//! enclosure count as copper with their volume ([`copper::volume`]) without the holes, also those a bar takes over
+//! ([`copper::inherited`]), the cables with their
 //! length in it, and its single wires are counted as missing (`routing3d::weight::add`).
 //! Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes;
 //! a device placed in several enclosures counts in full in each.
@@ -124,8 +125,11 @@ pub fn enclosure_weight(prj: &Project, e: &Enclosure) -> Weight {
         }
     }
     let made = &prj.layout.manufacturing;
+    let near = copper::inherited::Neighbours::new(prj, Some(&e.name));
     for b in made.bars.iter().filter(|b| b.enclosure == e.name) {
-        let kg = copper::volume(b, &made.bar_rules) * COPPER * b.count.max(1) as f32;
+        let mut drilled = b.clone();
+        drilled.holes.extend(near.inherited(b).holes.into_iter().map(|h| h.hole));
+        let kg = copper::volume(&drilled, &made.bar_rules) * COPPER * b.count.max(1) as f32;
         if kg > 0.0 && kg.is_finite() {
             w.bars += kg;
         } else {

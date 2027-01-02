@@ -2,7 +2,9 @@
 //! profile swept along the straight segments and the bends as a solid, and the checks of
 //! the place: collisions with the items and the other bars, the distances of the
 //! collision classes (the bars are of class `busbar`), the ventilation clearances and the
-//! service space of the devices.
+//! service space of the devices. [`inherited`]: the holes a bar takes over from the bars it touches.
+
+pub mod inherited;
 
 use crate::panel::EnclosureExt;
 use super::checks::{box_gap, class_title, device_kinds, item_class, item_clearances, item_name, service_zone, ventilation_zones, CheckKind};
@@ -45,6 +47,20 @@ pub fn bend_shape(bar: &CopperBar, b: &Bend, rules: &BarRules) -> (f32, f32) {
 /// inner radius `r`, thickness in the bending plane `s` and angle `deg`.
 pub fn setback(r: f32, s: f32, deg: f32) -> f32 {
     (r + s) * (deg.abs().min(179.0).to_radians() / 2.0).tan()
+}
+
+/// Smallest web from a hole to the edges of a bar and between two holes, mm.
+pub fn min_web(bar: &CopperBar, rules: &BarRules) -> f32 {
+    (rules.min_web * bar.thickness).max(1.0)
+}
+
+/// Web between two holes `dx` along and `dy` across the bar apart, each as its diameter and the length of its slot (0: a
+/// round hole); negative where they overlap.
+pub fn web_between(dx: f32, dy: f32, a: [f32; 2], b: [f32; 2]) -> f32 {
+    // A slot is its width swept along the bar: the distance of the two swept lines less
+    // the two radii.
+    let run = |[diameter, slot]: [f32; 2]| (slot - diameter).max(0.0) / 2.0;
+    (dx.abs() - run(a) - run(b)).max(0.0).hypot(dy) - (a[0] + b[0]) / 2.0
 }
 
 /// The volume of one bar, mm³: its section along the line through the middle of its bends, without the holes; 0 for a bar

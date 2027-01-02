@@ -467,8 +467,12 @@ Copper bar {}: bend {} has a radius of {} mm, at least {} mm	Медная шин
 Copper bar {}: hole Ø{} at {} mm is outside the bar	Медная шина {}: отверстие Ø{} на {} мм находится за пределами шины
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Медная шина {}: отверстие Ø{} на {} мм слишком близко к гибу {}
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	Медная шина {}: отверстие Ø{} слишком велико для шины шириной {} мм
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	Медная шина {}: отверстие Ø{} медной шины {} не перенимается, оно не целиком лежит на шине (участок {}, {} мм)
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	Медная шина {}: отверстие Ø{} медной шины {} не перенимается, оно слишком близко к краю, гибу или другому отверстию (участок {}, {} мм)
 Copper bar {}: no punch Ø{} on {}, drill by hand	Медная шина {}: нет пуансона Ø{} на {}, сверлить вручную
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	Медная шина {}: прямой участок {} длиной {} мм, для гибки требуется не менее {} мм
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	Медная шина {}: продолговатое отверстие {} x {} мм медной шины {} не перенимается, оно не направлено вдоль шины (участок {}, {} мм)
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	Медная шина {}: отверстие Ø{}, перенятое от медной шины {}, есть только на {} из {} её шин, но его получают все
 Copper bar {}: {} mm are longer than the stock length of {} mm	Медная шина {}: длина {} мм больше складской длины {} мм
 Copper bar {}: {} mm are too thick for {}	Медная шина {}: толщина {} мм слишком велика для {}
 Copper bar {}: {} segments need {} bends	Медная шина {}: для участков ({}) требуется гибов: {}
@@ -976,6 +980,7 @@ Hold-up time	Время удержания при пропадании сети
 Holding power	Мощность удержания
 Holds both sides of a merge conflict of git	Содержит обе стороны конфликта слияния git
 Holes	Отверстия
+Holes with the name of a copper bar are taken over from it	Отверстия с именем медной шины переняты от неё
 Horizontal, above the floor	Горизонтальная, над полом
 Horizontal, below the ceiling	Горизонтальная, под потолком
 Horn (NFPA)	Гудок (NFPA)

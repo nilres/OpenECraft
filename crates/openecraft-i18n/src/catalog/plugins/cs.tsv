@@ -1721,6 +1721,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Text; 
 The ID this computer has in the project, as its entry in the client table holds it	ID tohoto počítače v projektu, jak je uvádí jeho záznam v tabulce klientů
 The archive has no {}	Archiv neobsahuje {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Ramena rohu jsou jeden svislý a jeden vodorovný směr, např. down left, nikoli {}
+The bar takes over the holes of the copper bars whose flat faces touch its own, for as long as they touch (default: as it was, at first off); given alone, the bar stays where it is	Přípojnice přebírá otvory měděných přípojnic, jejichž ploché strany se dotýkají jejích, dokud se dotýkají (výchozí: jako dosud, zpočátku vypnuto); zadáno samostatně, přípojnice zůstane na svém místě
 The boxes of the macro of this name	Rámečky makra s tímto názvem
 The cabinet to take over from: its name, or its id from similar_enclosures	Rozváděč, ze kterého se přebírá: jeho název nebo jeho id ze similar_enclosures
 The cable definition line crosses no wire	Čára definice kabelu nekříží žádný vodič

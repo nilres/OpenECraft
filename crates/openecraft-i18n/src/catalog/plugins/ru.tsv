@@ -1720,6 +1720,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Тек
 The ID this computer has in the project, as its entry in the client table holds it	ID этого компьютера в проекте, как его хранит запись в таблице клиентов
 The archive has no {}	В архиве нет {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Плечи угла – одно вертикальное и одно горизонтальное направление, например down left, а не {}
+The bar takes over the holes of the copper bars whose flat faces touch its own, for as long as they touch (default: as it was, at first off); given alone, the bar stays where it is	Шина перенимает отверстия медных шин, плоские стороны которых касаются её сторон, пока они касаются (по умолчанию: как было, сначала выключено); если задано только это, шина остаётся на месте
 The boxes of the macro of this name	Рамки макроса с этим именем
 The cabinet to take over from: its name, or its id from similar_enclosures	Шкаф, у которого перенимают: его имя или его id из similar_enclosures
 The cable definition line crosses no wire	Линия определения кабеля не пересекает ни одного провода

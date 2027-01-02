@@ -469,8 +469,12 @@ Copper bar {}: bend {} has a radius of {} mm, at least {} mm	Barra de cobre {}: 
 Copper bar {}: hole Ø{} at {} mm is outside the bar	Barra de cobre {}: o furo Ø{} em {} mm está fora da barra
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Barra de cobre {}: o furo Ø{} em {} mm está muito próximo da dobra {}
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	Barra de cobre {}: o furo Ø{} é grande demais para uma barra de {} mm de largura
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	Barra de cobre {}: o furo Ø{} da barra de cobre {} não é assumido, não está inteiro sobre a barra (trecho {}, {} mm)
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	Barra de cobre {}: o furo Ø{} da barra de cobre {} não é assumido, está muito próximo de uma borda, de uma dobra ou de outro furo (trecho {}, {} mm)
 Copper bar {}: no punch Ø{} on {}, drill by hand	Barra de cobre {}: nenhum punção Ø{} em {}, furar manualmente
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	Barra de cobre {}: o trecho {} tem {} mm retos, são necessários pelo menos {} mm para dobrar
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	Barra de cobre {}: o furo oblongo {} x {} mm da barra de cobre {} não é assumido, não segue o comprimento da barra (trecho {}, {} mm)
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	Barra de cobre {}: o furo Ø{} assumido da barra de cobre {} está em apenas {} das suas {} barras, mas todas o recebem
 Copper bar {}: {} mm are longer than the stock length of {} mm	Barra de cobre {}: {} mm é mais longo que o comprimento em estoque de {} mm
 Copper bar {}: {} mm are too thick for {}	Barra de cobre {}: {} mm é espesso demais para {}
 Copper bar {}: {} segments need {} bends	Barra de cobre {}: {} trechos precisam de {} dobras
@@ -978,6 +982,7 @@ Hold-up time	Tempo de retenção
 Holding power	Potência de retenção
 Holds both sides of a merge conflict of git	Contém os dois lados de um conflito de mesclagem do git
 Holes	Furos
+Holes with the name of a copper bar are taken over from it	Os furos com o nome de uma barra de cobre são assumidos dela
 Horizontal, above the floor	Horizontal, acima do piso
 Horizontal, below the ceiling	Horizontal, abaixo do teto
 Horn (NFPA)	Buzina (NFPA)

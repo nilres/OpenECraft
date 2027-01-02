@@ -239,6 +239,15 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   de son segment à moins de trois largeurs de l'extrémité, au moins la largeur de la
   barre), ni la barre par rapport aux dégagements et aux distances de classes de ce à
   quoi elle est raccordée.
+  Avec `inherit_holes=true`, une barre reprend les trous des barres de cuivre dont les
+  faces plates touchent les siennes, tant qu'elles se touchent : éloignée, elle les perd.
+  Ils figurent dans son développé, les programmes et les listes avec le nom de la barre
+  dont ils viennent, et se modifient sur celle-ci. Un trou propre au même endroit
+  l'emporte. Un trou qui n'est pas entièrement sur la barre, ou trop près d'un bord, d'un
+  pliage ou d'un autre trou, n'est pas repris et le contrôle le signale. Seuls les trous
+  propres de l'autre barre sont transmis, et les barres égales d'un nombre reçoivent
+  toutes les mêmes trous. Le réglage est d'abord désactivé ; les trous des appareils et
+  des systèmes de barres ne sont pas repris.
 - Pages d'implantation (vue de modèle 2D à l'échelle avec cotes) pour l'impression /
   SVG ; les goulottes, rails de montage et jeux de barres portent une étiquette avec
   leur section et leur longueur de coupe (*60 × 100 mm, L = 940 mm*) sur le plus long

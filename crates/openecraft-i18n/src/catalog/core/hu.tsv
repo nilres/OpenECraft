@@ -467,8 +467,12 @@ Copper bar {}: bend {} has a radius of {} mm, at least {} mm	{} rézsín: a(z) {
 Copper bar {}: hole Ø{} at {} mm is outside the bar	{0} rézsín: a(z) {2} mm-nél lévő Ø{1} furat kívül esik a sínen
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	{0} rézsín: a(z) {2} mm-nél lévő Ø{1} furat túl közel van a(z) {3} hajlításhoz
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	{} rézsín: a Ø{} furat túl nagy egy {} mm széles sínhez
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	{0} rézsín: a(z) {2} rézsín Ø{1} furata nem kerül átvételre, nem fekszik teljesen a sínen ({3}. szakasz, {4} mm)
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	{0} rézsín: a(z) {2} rézsín Ø{1} furata nem kerül átvételre, túl közel van egy szélhez, hajlításhoz vagy másik furathoz ({3}. szakasz, {4} mm)
 Copper bar {}: no punch Ø{} on {}, drill by hand	{} rézsín: nincs Ø{} lyukasztó ezen: {}, kézzel kell fúrni
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	{} rézsín: a(z) {} szakasz {} mm hosszan egyenes, a hajlításhoz legalább {} mm szükséges
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	{0} rézsín: a(z) {3} rézsín {1} x {2} mm-es hosszúkás furata nem kerül átvételre, nem a sín hosszában fekszik ({4}. szakasz, {5} mm)
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	{0} rézsín: a(z) {2} rézsínről átvett Ø{1} furat a {4} sínből csak {3} sínen van, de mindegyik megkapja
 Copper bar {}: {} mm are longer than the stock length of {} mm	{} rézsín: {} mm hosszabb a(z) {} mm-es szálhossznál
 Copper bar {}: {} mm are too thick for {}	{} rézsín: {} mm túl vastag ehhez: {}
 Copper bar {}: {} segments need {} bends	{} rézsín: {} szakaszhoz {} hajlítás szükséges
@@ -976,6 +980,7 @@ Hold-up time	Áthidalási idő
 Holding power	Tartóteljesítmény
 Holds both sides of a merge conflict of git	Egy git-egyesítési ütközés mindkét oldalát tartalmazza
 Holes	Furatok
+Holes with the name of a copper bar are taken over from it	A rézsín nevét viselő furatok arról a sínről vannak átvéve
 Horizontal, above the floor	Vízszintes, a padló felett
 Horizontal, below the ceiling	Vízszintes, a mennyezet alatt
 Horn (NFPA)	Kürt (NFPA)

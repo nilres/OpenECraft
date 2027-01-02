@@ -1720,6 +1720,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Szöve
 The ID this computer has in the project, as its entry in the client table holds it	A számítógép azonosítója a projektben, ahogy a klienstábla bejegyzése tartalmazza
 The archive has no {}	Az archívumban nincs {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	A sarok karjai egy függőleges és egy vízszintes irány, pl. down left, nem {}
+The bar takes over the holes of the copper bars whose flat faces touch its own, for as long as they touch (default: as it was, at first off); given alone, the bar stays where it is	A sín átveszi azoknak a rézsíneknek a furatait, amelyek lapos oldala az övéhez ér, amíg összeérnek (alapértelmezés: ahogy volt, kezdetben ki); egyedül megadva a sín a helyén marad
 The boxes of the macro of this name	Az ilyen nevű makró dobozai
 The cabinet to take over from: its name, or its id from similar_enclosures	A szekrény, amelyből az átvétel történik: a neve vagy a similar_enclosures szerinti id
 The cable definition line crosses no wire	A kábeldefiníciós vonal nem keresztez vezetéket

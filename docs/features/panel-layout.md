@@ -207,6 +207,14 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   over its joint (to the far edge of its end holes and of the holes of its segment
   within three widths of the end, at least the bar's width), nor is the bar checked
   against the clearances and the class distances of what it is joined to.
+  With `inherit_holes=true` a bar takes over the holes of the copper bars whose flat faces
+  touch its own, for as long as they touch: moved away, it loses them. They are in its
+  flat pattern, the programs and lists, with the name of the bar they come from, and are
+  changed there. An own hole at the same place wins. A hole that does not lie whole on
+  the bar, or is too close to an edge, a bend or another hole, is not taken over and the
+  check says so. Only own holes of the other bar are passed on, and the equal bars of a
+  count all get the same holes. The setting is off at first; the holes of devices and
+  busbar systems are not taken over.
 - Mounting layout pages (scaled 2D model view with dimensions) for printing / SVG;
   cable ducts, mounting rails and busbar systems carry a label with their
   cross-section and cut length (*60 × 100 mm, L = 940 mm*) on the longest stretch no

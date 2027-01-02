@@ -180,6 +180,7 @@ fn the_manufacturing_commands_make_typed_steps_that_undo() {
     c.step("copper_bar_rules", json!({ "stock_length": 300 }));
     let id = c.prj.layout.manufacturing.bars[0].id;
     c.step("place_copper_bar", json!({ "id": id, "x": 100, "y": 50, "along": "-y" }));
+    c.step("place_copper_bar", json!({ "id": id, "inherit_holes": true }));
     let cfg = c.prepare("export_enclosure_configuration", json!({ "enclosure": "+CAB1" })).to_string().replace("+CAB1", "+CAB7");
     c.step("import_enclosure_configuration", json!({ "text": cfg }));
     c.step("configure_enclosure", json!({ "enclosure": "+CAB1", "system": "compact" }));
@@ -301,6 +302,35 @@ fn copper_bars_are_placed_in_their_enclosure() {
     assert_eq!((&snapped["place"]["face"], &snapped["place"]["at"], &snapped["place"]["start_joint"]), (&json!(face), &json!(q.pos), &json!(tag)));
     let cleared = run(&p, &mut prj, "place_copper_bar", json!({ "id": id, "clear": true })).unwrap();
     assert!(cleared["place"].is_null());
+}
+
+#[test]
+fn a_copper_bar_takes_over_the_holes_of_the_bar_it_lies_on() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    prj.layout.manufacturing.bars.clear();
+    let add = |prj: &mut Project, name: &str, holes: &str| run(&p, prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": name, "segments": "300", "width": 40, "holes": holes })).unwrap()["id"].clone();
+    let (main, tap) = (add(&mut prj, "MAIN", "0:50:11"), add(&mut prj, "TAP", ""));
+    run(&p, &mut prj, "place_copper_bar", json!({ "id": main, "x": 100, "y": 300 })).unwrap();
+    let placed = run(&p, &mut prj, "place_copper_bar", json!({ "id": tap, "x": 120, "y": 300, "z": 7.5 })).unwrap();
+    assert_eq!((&placed["inherit_holes"], &placed["holes"]), (&json!(false), &json!([])), "off at first");
+    // Given alone, the setting leaves the bar where it is.
+    let on = run(&p, &mut prj, "place_copper_bar", json!({ "id": tap, "inherit_holes": true })).unwrap();
+    assert_eq!(on["place"], placed["place"]);
+    assert_eq!(on["holes"], json!([{ "at": 30.0, "across": 0.0, "diameter": 11.0, "slot": 0.0, "inherited_from": "MAIN" }]));
+    let list = run(&p, &mut prj, "copper_bars", json!({})).unwrap();
+    assert_eq!(list["bars"][1]["holes"], on["holes"]);
+    assert!(list["bars"][0]["holes"][0].get("inherited_from").is_none());
+    let program = run(&p, &mut prj, "copper_bar_program", json!({ "enclosure": "+CAB1" })).unwrap();
+    assert!(program.to_string().contains("TAP;+CAB1;40x5;1;punch;30;11;"), "{program}");
+    // Made anew or moved along, the bar keeps the setting; moved away, it loses the hole; switched off, too.
+    add(&mut prj, "TAP", "");
+    let moved = run(&p, &mut prj, "place_copper_bar", json!({ "id": tap, "x": 110, "y": 300, "z": 7.5 })).unwrap();
+    assert_eq!(moved["holes"][0]["at"], json!(40.0));
+    let away = run(&p, &mut prj, "place_copper_bar", json!({ "id": tap, "x": 110, "y": 500, "z": 7.5 })).unwrap();
+    assert_eq!((&away["inherit_holes"], &away["holes"]), (&json!(true), &json!([])));
+    let off = run(&p, &mut prj, "place_copper_bar", json!({ "id": tap, "x": 110, "y": 300, "z": 7.5, "inherit_holes": false })).unwrap();
+    assert_eq!(off["holes"], json!([]));
 }
 
 /// The demo with a copper bar cut three times, one longer than the stock and a busbar system, whose bars take their

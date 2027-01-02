@@ -300,11 +300,17 @@ fn standard_hole_patterns_keep_their_webs() {
 }
 
 #[test]
-fn geometry_text_keeps_the_bar_and_its_rules() {
+fn geometry_text_keeps_the_bar_its_rules_and_what_it_takes_over() {
     let mut bar = l_bar();
     bar.holes = vec![BarHole { segment: 1, at: 40.0, diameter: 11.0, across: 5.0, slot: 20.0 }];
     let rules = BarRules { k_factor: 0.4, radius: 2.0, ..Default::default() };
-    assert_eq!(from_geometry_text(&geometry_text(&bar, &rules)), Some((bar, rules)));
+    let none = Inherited::default();
+    let text = geometry_text(&bar, &rules, &none);
+    assert!(!text.contains("inherited"), "{text}");
+    assert_eq!(from_geometry_text(&text), Some((bar.clone(), rules.clone(), none)));
+    let hole = crate::panel::copper::inherited::InheritedHole { hole: bar.holes[0].clone(), from: "MAIN".into() };
+    let taken = Inherited { holes: vec![hole], problems: vec!["not whole on it".into()] };
+    assert_eq!(from_geometry_text(&geometry_text(&bar, &rules, &taken)), Some((bar, rules, taken)));
     assert_eq!(from_geometry_text("L1"), None);
     assert_eq!(from_geometry_text("{}"), None);
 }

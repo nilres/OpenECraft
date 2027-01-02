@@ -1700,6 +1700,7 @@ Text while a revision is in review or was rejected	개정이 검토 중이거나
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	텍스트. {page} 또는 {prop:Name} 같은 자리 표시자는 그릴 때 채워집니다
 The archive has no {}	아카이브에 {}이(가) 없습니다
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	모서리의 가지은 세로 방향 하나와 가로 방향 하나입니다, 예: down left. {}은(는) 아닙니다
+The bar takes over the holes of the copper bars whose flat faces touch its own, for as long as they touch (default: as it was, at first off); given alone, the bar stays where it is	평평한 면이 이 바에 닿는 동바의 구멍을 닿아 있는 동안 가져옵니다 (기본값: 이전과 같음, 처음에는 꺼짐). 이것만 지정하면 바의 위치는 그대로입니다
 The boxes of the macro of this name	이 이름의 매크로 박스
 The cabinet to take over from: its name, or its id from similar_enclosures	적용할 원본 외함: 이름 또는 similar_enclosures의 id
 The cable definition line crosses no wire	케이블 정의 선이 어떤 전선과도 교차하지 않습니다

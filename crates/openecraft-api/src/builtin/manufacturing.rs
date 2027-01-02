@@ -5,6 +5,7 @@
 use openecraft_analysis::checks::unfixed;
 use openecraft_core::manufacturing::machines::ToolExt;
 use openecraft_core::manufacturing::bars::CopperBarExt;
+use openecraft_core::panel::copper::inherited::{inherited_drilling, Inherited, Neighbours};
 use openecraft_core::panel::EnclosureExt;
 use openecraft_core::production::SheetExt;
 use crate::builtin::common::{int_in, num_in, NO_MAX};
@@ -257,6 +258,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("pitch", Kind::Str, tr_const!("Offset of each further bar of the count on the face: three numbers, mm (default: side by side across the bar, the busbar distance of the class rules apart, otherwise the bar's width; at most 16 bars are placed)")),
             optional("start_joint", Kind::Str, tr_const!("What the start of the bar is joined to: a device tag or another copper bar's name; its joint is not checked against it (default: the device of to)")),
             optional("end_joint", Kind::Str, tr_const!("What the end of the bar is joined to: a device tag or another copper bar's name")),
+            optional("inherit_holes", Kind::Bool, tr_const!("The bar takes over the holes of the copper bars whose flat faces touch its own, for as long as they touch (default: as it was, at first off); given alone, the bar stays where it is")),
             optional("clear", Kind::Bool, tr_const!("Removes the place: the bar is only made")),
         ],
         run: |ctx, a| ctx.edit(|prj| place_bar(prj, a)),
@@ -805,14 +807,17 @@ fn add_bar_in(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Some(i) => prj.layout.manufacturing.bars[i].id,
         None => prj.new_id(),
     };
-    // A bar made anew stays where it was placed.
-    b.place = existing.and_then(|i| prj.layout.manufacturing.bars[i].place.clone());
-    let out = bar_json(prj, &b);
-    match existing {
-        Some(i) => prj.layout.manufacturing.bars[i] = b,
-        None => prj.layout.manufacturing.bars.push(b),
+    // A bar made anew stays where it was placed and takes over holes as before.
+    if let Some(old) = existing.map(|i| &prj.layout.manufacturing.bars[i]) {
+        (b.place, b.inherit_holes) = (old.place.clone(), old.inherit_holes);
     }
-    Ok(out)
+    let bars = &mut prj.layout.manufacturing.bars;
+    let i = existing.unwrap_or(bars.len());
+    match existing {
+        Some(i) => bars[i] = b,
+        None => bars.push(b),
+    }
+    Ok(one_bar_json(prj, i))
 }
 
 /// A direction (or offset) on the command line: `x`, `-y`, `z`, … or three numbers.
@@ -837,9 +842,16 @@ fn direction(s: &str, zero: bool) -> Result<[f32; 3], String> {
 fn place_bar(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = a.int("id").unwrap_or(0) as u64;
     let bi = prj.layout.manufacturing.bars.iter().position(|b| b.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No copper bar {}", id)))?;
+    if a.value("inherit_holes").is_some() {
+        prj.layout.manufacturing.bars[bi].inherit_holes = a.flag("inherit_holes");
+    }
     if a.flag("clear") {
         prj.layout.manufacturing.bars[bi].place = None;
-        return Ok(bar_json(prj, &prj.layout.manufacturing.bars[bi]));
+        return Ok(one_bar_json(prj, bi));
+    }
+    let places = ["face", "x", "y", "z", "to", "along", "across", "pitch", "start_joint", "end_joint"];
+    if a.value("inherit_holes").is_some() && places.iter().all(|k| a.value(k).is_none()) {
+        return Ok(one_bar_json(prj, bi));
     }
     let bar = &prj.layout.manufacturing.bars[bi];
     let e = &prj.layout.enclosures[mf::enclosure_index(prj, &bar.enclosure).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", bar.enclosure)))?];
@@ -883,11 +895,16 @@ fn place_bar(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let (start_joint, end_joint) = (joint("start_joint", start_joint), joint("end_joint", String::new()));
     let bar = &mut prj.layout.manufacturing.bars[bi];
     bar.place = Some(BarPlace { face, at, along, across, pitch, start_joint: start_joint.into(), end_joint: end_joint.into() });
-    Ok(bar_json(prj, &prj.layout.manufacturing.bars[bi]))
+    Ok(one_bar_json(prj, bi))
 }
 
-fn bar_json(prj: &Project, b: &CopperBar) -> Value {
-    let f = b.flat(&prj.layout.manufacturing.bar_rules);
+fn one_bar_json(prj: &Project, i: usize) -> Value {
+    let b = &prj.layout.manufacturing.bars[i];
+    bar_json(prj, b, &inherited_drilling(prj, b))
+}
+
+fn bar_json(prj: &Project, b: &CopperBar, inherited: &Inherited) -> Value {
+    let f = b.flat_with(&prj.layout.manufacturing.bar_rules, inherited);
     let place = b.place.as_ref().map(|pl| {
         let face = mf::enclosure_index(prj, &b.enclosure).map_or_else(|| pl.face.key().to_string(), |i| prj.layout.enclosures[i].face_key(pl.face));
         json!({ "face": face, "at": pl.at, "along": pl.along, "across": pl.across, "pitch": pl.pitch, "start_joint": pl.start_joint, "end_joint": pl.end_joint })
@@ -903,7 +920,14 @@ fn bar_json(prj: &Project, b: &CopperBar) -> Value {
             let x = &f.bends[i];
             json!({ "bend": x.index + 1, "at": r1(x.at), "angle": x.angle, "set_angle": r1(x.set_angle), "radius": r1(x.radius), "edgewise": x.edgewise })
         }).collect::<Vec<_>>(),
-        "holes": f.holes.iter().map(|h| json!({ "at": r1(h.at), "across": r1(h.across), "diameter": h.diameter, "slot": r1(h.slot) })).collect::<Vec<_>>(),
+        "holes": f.holes.iter().map(|h| {
+            let mut v = json!({ "at": r1(h.at), "across": r1(h.across), "diameter": h.diameter, "slot": r1(h.slot) });
+            if !h.from.is_empty() {
+                v["inherited_from"] = h.from.as_str().into();
+            }
+            v
+        }).collect::<Vec<_>>(),
+        "inherit_holes": b.inherit_holes,
         "problems": f.problems,
         "place": place,
     })
@@ -913,8 +937,9 @@ fn bars_json(prj: &Project) -> Value {
     let m = &prj.layout.manufacturing;
     let pieces = bars::pieces(prj);
     let (stock, too_long) = bars::cutting(&pieces, &m.bar_rules);
+    let near = Neighbours::new(prj, None);
     json!({
-        "bars": m.bars.iter().map(|b| bar_json(prj, b)).collect::<Vec<_>>(),
+        "bars": m.bars.iter().map(|b| bar_json(prj, b, &near.inherited(b))).collect::<Vec<_>>(),
         "stock_bars": stock.iter().map(|s| json!({
             "profile": format!("{}x{}", mf::num(s.width), mf::num(s.thickness)),
             "pieces": s.pieces.iter().map(|p| json!({ "bar": p.label, "length": r1(p.length) })).collect::<Vec<_>>(),

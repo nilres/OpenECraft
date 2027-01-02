@@ -1721,6 +1721,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Testo;
 The ID this computer has in the project, as its entry in the client table holds it	L'ID che questo computer ha nel progetto, come lo contiene la sua voce nella tabella dei client
 The archive has no {}	L'archivio non contiene {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	I bracci di un angolo sono una direzione verticale e una orizzontale, ad es. down left, non {}
+The bar takes over the holes of the copper bars whose flat faces touch its own, for as long as they touch (default: as it was, at first off); given alone, the bar stays where it is	La barra riprende i fori delle barre di rame le cui facce piane toccano le sue, finché si toccano (predefinito: come prima, inizialmente disattivato); indicato da solo, la barra resta dove si trova
 The boxes of the macro of this name	I riquadri della macro con questo nome
 The cabinet to take over from: its name, or its id from similar_enclosures	L'armadio da cui riprendere: il suo nome o il suo id da similar_enclosures
 The cable definition line crosses no wire	La linea di definizione cavo non incrocia alcun conduttore

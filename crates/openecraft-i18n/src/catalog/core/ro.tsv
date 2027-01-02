@@ -468,8 +468,12 @@ Copper bar {}: bend {} has a radius of {} mm, at least {} mm	Bara de cupru {}: �
 Copper bar {}: hole Ø{} at {} mm is outside the bar	Bara de cupru {}: gaura Ø{} la {} mm se află în afara barei
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Bara de cupru {}: gaura Ø{} la {} mm este prea aproape de îndoirea {}
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	Bara de cupru {}: gaura Ø{} este prea mare pentru o bară lată de {} mm
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	Bara de cupru {}: gaura Ø{} a barei de cupru {} nu este preluată, nu se află în întregime pe bară (segmentul {}, {} mm)
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	Bara de cupru {}: gaura Ø{} a barei de cupru {} nu este preluată, este prea aproape de o margine, de o îndoire sau de altă gaură (segmentul {}, {} mm)
 Copper bar {}: no punch Ø{} on {}, drill by hand	Bara de cupru {}: niciun poanson Ø{} pe {}, găuriți manual
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	Bara de cupru {}: segmentul {} este drept pe {} mm, pentru îndoire sunt necesari cel puțin {} mm
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	Bara de cupru {}: gaura alungită {} x {} mm a barei de cupru {} nu este preluată, nu este de-a lungul barei (segmentul {}, {} mm)
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	Bara de cupru {}: gaura Ø{} preluată de la bara de cupru {} se află doar pe {} din cele {} bare ale sale, dar toate o primesc
 Copper bar {}: {} mm are longer than the stock length of {} mm	Bara de cupru {}: {} mm depășește lungimea de stoc de {} mm
 Copper bar {}: {} mm are too thick for {}	Bara de cupru {}: {} mm este prea gros pentru {}
 Copper bar {}: {} segments need {} bends	Bara de cupru {}: {} segmente necesită {} îndoiri
@@ -977,6 +981,7 @@ Hold-up time	Timp de menținere la căderea rețelei
 Holding power	Putere de menținere
 Holds both sides of a merge conflict of git	Conține ambele părți ale unui conflict de îmbinare git
 Holes	Găuri
+Holes with the name of a copper bar are taken over from it	Găurile cu numele unei bare de cupru sunt preluate de la aceasta
 Horizontal, above the floor	Orizontală, deasupra pardoselii
 Horizontal, below the ceiling	Orizontală, sub tavan
 Horn (NFPA)	Claxon (NFPA)

@@ -439,8 +439,12 @@ Copper bar {}: bend {} has a radius of {} mm, at least {} mm	铜排 {}：折弯 
 Copper bar {}: hole Ø{} at {} mm is outside the bar	铜排 {0}：{2} mm 处的孔 Ø{1} 超出铜排范围
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	铜排 {0}：{2} mm 处的孔 Ø{1} 距折弯 {3} 太近
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	铜排 {}：孔 Ø{} 对于 {} mm 宽的铜排过大
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	铜排 {0}：不采用铜排 {2} 的孔 Ø{1}，它没有完全位于铜排上（段 {3}，{4} mm）
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	铜排 {0}：不采用铜排 {2} 的孔 Ø{1}，它距边缘、折弯或其他孔太近（段 {3}，{4} mm）
 Copper bar {}: no punch Ø{} on {}, drill by hand	铜排 {0}：{2} 上没有 Ø{1} 冲头，请手动钻孔
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	铜排 {}：段 {} 的直线长度为 {} mm，折弯至少需要 {} mm
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	铜排 {0}：不采用铜排 {3} 的长孔 {1} x {2} mm，它不沿铜排方向（段 {4}，{5} mm）
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	铜排 {0}：从铜排 {2} 采用的孔 Ø{1} 仅位于 {4} 根中的 {3} 根上，但所有铜排都会有此孔
 Copper bar {}: {} mm are longer than the stock length of {} mm	铜排 {}：{} mm 超过 {} mm 的库存长度
 Copper bar {}: {} mm are too thick for {}	铜排 {}：{} mm 对于 {} 来说太厚
 Copper bar {}: {} segments need {} bends	铜排 {}：{} 个段需要 {} 个折弯
@@ -930,6 +934,7 @@ Hold-up time	掉电保持时间
 Holding power	保持功率
 Holds both sides of a merge conflict of git	包含 git 合并冲突的两侧内容
 Holes	孔
+Holes with the name of a copper bar are taken over from it	带有铜排名称的孔采用自该铜排
 Horizontal, above the floor	水平，地面以上
 Horizontal, below the ceiling	水平，顶棚以下
 Horn (NFPA)	报警喇叭 (NFPA)

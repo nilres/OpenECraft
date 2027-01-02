@@ -467,8 +467,12 @@ Copper bar {}: bend {} has a radius of {} mm, at least {} mm	Мідна шина
 Copper bar {}: hole Ø{} at {} mm is outside the bar	Мідна шина {}: отвір Ø{} на {} мм знаходиться поза шиною
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Мідна шина {}: отвір Ø{} на {} мм надто близько до згину {}
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	Мідна шина {}: отвір Ø{} завеликий для шини шириною {} мм
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	Мідна шина {}: отвір Ø{} мідної шини {} не переймається, він не повністю лежить на шині (ділянка {}, {} мм)
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	Мідна шина {}: отвір Ø{} мідної шини {} не переймається, він надто близько до краю, згину або іншого отвору (ділянка {}, {} мм)
 Copper bar {}: no punch Ø{} on {}, drill by hand	Мідна шина {}: немає пуансона Ø{} на {}, свердлити вручну
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	Мідна шина {}: пряма ділянка {} має довжину {} мм, для згинання потрібно щонайменше {} мм
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	Мідна шина {}: довгастий отвір {} x {} мм мідної шини {} не переймається, він не спрямований уздовж шини (ділянка {}, {} мм)
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	Мідна шина {}: отвір Ø{}, перейнятий від мідної шини {}, є лише на {} з {} її шин, але його отримують усі
 Copper bar {}: {} mm are longer than the stock length of {} mm	Мідна шина {}: {} мм довше за складську довжину {} мм
 Copper bar {}: {} mm are too thick for {}	Мідна шина {}: {} мм – надто товста для {}
 Copper bar {}: {} segments need {} bends	Мідна шина {}: для {} ділянок потрібно {} згинів
@@ -976,6 +980,7 @@ Hold-up time	Час утримання при збої мережі
 Holding power	Потужність утримання
 Holds both sides of a merge conflict of git	Містить обидві сторони конфлікту злиття git
 Holes	Отвори
+Holes with the name of a copper bar are taken over from it	Отвори з назвою мідної шини перейняті від неї
 Horizontal, above the floor	Горизонтальна, над підлогою
 Horizontal, below the ceiling	Горизонтальна, під стелею
 Horn (NFPA)	Сирена (NFPA)

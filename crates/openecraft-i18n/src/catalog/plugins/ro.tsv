@@ -1720,6 +1720,7 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Text; 
 The ID this computer has in the project, as its entry in the client table holds it	ID-ul acestui calculator în proiect, așa cum îl conține intrarea sa din tabelul de clienți
 The archive has no {}	Arhiva nu conține {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Brațele unui colț sunt o direcție verticală și una orizontală, de ex. down left, nu {}
+The bar takes over the holes of the copper bars whose flat faces touch its own, for as long as they touch (default: as it was, at first off); given alone, the bar stays where it is	Bara preia găurile barelor de cupru ale căror fețe plate le ating pe ale sale, cât timp se ating (implicit: cum era, inițial dezactivat); dat singur, bara rămâne unde este
 The boxes of the macro of this name	Casetele macro-ului cu acest nume
 The cabinet to take over from: its name, or its id from similar_enclosures	Dulapul din care se preia: numele lui sau id-ul lui din similar_enclosures
 The cable definition line crosses no wire	Linia de definire a cablului nu intersectează niciun conductor

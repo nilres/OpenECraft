@@ -243,6 +243,16 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   der Bohrungen seines Abschnitts innerhalb von drei Breiten vom Ende, mindestens die
   Breite der Schiene) nicht gegen das geprüft, womit es verbunden ist, und die Schiene
   nicht gegen die Freiräume und die Klassenabstände dessen, womit sie verbunden ist.
+  Mit `inherit_holes=true` übernimmt eine Schiene die Bohrungen der Kupferschienen, deren
+  flache Seiten ihre eigenen berühren, solange sie sich berühren: Weggeschoben verliert
+  sie sie. Sie stehen in ihrer Abwicklung, den Programmen und Listen mit dem Namen der
+  Schiene, von der sie kommen, und werden dort geändert. Eine eigene Bohrung am selben
+  Platz hat Vorrang. Eine Bohrung, die nicht ganz auf der Schiene liegt oder zu nah an
+  einem Rand, einer Biegung oder einer anderen Bohrung, wird nicht übernommen, und die
+  Prüfung meldet es. Nur eigene Bohrungen der anderen Schiene werden weitergegeben, und
+  die gleichen Schienen einer Anzahl erhalten alle dieselben Bohrungen. Anfangs ist die
+  Einstellung aus; die Bohrungen von Geräten und Sammelschienensystemen werden nicht
+  übernommen.
 - Montageplan-Seiten (maßstäbliche 2D-Modellansicht mit Bemaßungen) zum Drucken / für
   SVG; Kabelkanäle, Tragschienen und Sammelschienensysteme tragen eine Beschriftung mit
   ihrem Querschnitt und ihrer Zuschnittlänge (*60 × 100 mm, L = 940 mm*) auf dem

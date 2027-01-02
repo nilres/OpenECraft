@@ -3042,6 +3042,7 @@ The address holds a user name or password, which would be stored: let git's cred
 The archive has no {}	Arkistossa ei ole tiedostoa {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Kulman haarat ovat yksi pysty- ja yksi vaakasuunta, esim. down left, ei {}
 The automatic routing lays the stretch from the last point to the end, through the cable ducts where it takes them	Automaattinen reititys vetää osuuden viimeisestä pisteestä loppuun johtokourujen kautta, missä se niitä käyttää
+The bar takes over the holes of the copper bars whose flat faces touch its own, for as long as they touch (default: as it was, at first off); given alone, the bar stays where it is	Kisko ottaa käyttöön niiden kuparikiskojen reiät, joiden tasaiset pinnat koskettavat sen pintoja, niin kauan kuin ne koskettavat (oletus: kuten ennen, aluksi pois); yksin annettuna kisko pysyy paikallaan
 The bars of a count need a pitch	Virtakiskoryhmä tarvitsee kiskovälin
 The block is not generated again and its pages keep the content they show now; false: they follow the report again	Lohkoa ei luoda uudelleen ja sen sivut säilyttävät nykyisen sisältönsä; false: ne seuraavat jälleen raporttia
 The boxes of the macro of this name	Tämännimisen makron laatikot

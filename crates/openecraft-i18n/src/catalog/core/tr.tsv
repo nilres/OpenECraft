@@ -469,8 +469,12 @@ Copper bar {}: bend {} has a radius of {} mm, at least {} mm	Bakır bara {}: {} 
 Copper bar {}: hole Ø{} at {} mm is outside the bar	Bakır bara {0}: {2} mm'deki Ø{1} delik baranın dışında
 Copper bar {}: hole Ø{} at {} mm is too close to bend {}	Bakır bara {0}: {2} mm'deki Ø{1} delik {3} bükümüne çok yakın
 Copper bar {}: hole Ø{} is too large for a {} mm wide bar	Bakır bara {0}: Ø{1} delik {2} mm genişliğindeki bir bara için çok büyük
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it does not lie whole on the bar (segment {}, {} mm)	Bakır bara {0}: bakır bara {2} üzerindeki Ø{1} delik devralınmaz, tamamı baranın üzerinde değil (segment {3}, {4} mm)
+Copper bar {}: hole Ø{} of copper bar {} is not taken over, it is too close to an edge, a bend or another hole (segment {}, {} mm)	Bakır bara {0}: bakır bara {2} üzerindeki Ø{1} delik devralınmaz, bir kenara, büküme veya başka bir deliğe çok yakın (segment {3}, {4} mm)
 Copper bar {}: no punch Ø{} on {}, drill by hand	Bakır bara {0}: {2} üzerinde Ø{1} zımba yok, elle delin
 Copper bar {}: segment {} is {} mm straight, at least {} mm are needed for bending	Bakır bara {}: {} segmenti {} mm düz, büküm için en az {} mm gerekli
+Copper bar {}: slot {} x {} mm of copper bar {} is not taken over, it does not run along the bar (segment {}, {} mm)	Bakır bara {0}: bakır bara {3} üzerindeki {1} x {2} mm uzun delik devralınmaz, bara boyunca uzanmıyor (segment {4}, {5} mm)
+Copper bar {}: the hole Ø{} taken over from copper bar {} lies on only {} of its {} bars, but all of them get it	Bakır bara {0}: bakır bara {2} üzerinden devralınan Ø{1} delik, {4} baranın yalnızca {3} tanesinde bulunuyor, ancak hepsine açılır
 Copper bar {}: {} mm are longer than the stock length of {} mm	Bakır bara {}: {} mm, {} mm stok uzunluğundan uzun
 Copper bar {}: {} mm are too thick for {}	Bakır bara {}: {} mm, {} için çok kalın
 Copper bar {}: {} segments need {} bends	Bakır bara {}: {} segment için {} büküm gerekli
@@ -981,6 +985,7 @@ Hold-up time	Şebeke kesintisi köprüleme süresi
 Holding power	Tutma gücü
 Holds both sides of a merge conflict of git	Bir git birleştirme çakışmasının iki tarafını da içeriyor
 Holes	Delikler
+Holes with the name of a copper bar are taken over from it	Bir bakır baranın adını taşıyan delikler ondan devralınmıştır
 Horizontal, above the floor	Yatay, zeminin üstünde
 Horizontal, below the ceiling	Yatay, tavanın altında
 Horn (NFPA)	Korna (NFPA)
