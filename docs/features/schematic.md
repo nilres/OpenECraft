@@ -164,6 +164,15 @@ nothing is renumbered, and an identifier added later to a reordered level goes t
 use these aspects or letter codes are written in the file format 3. Templates start the structure of a machine, a process plant,
 a manufacturing line, a power supply system or a building with example identifiers.
 
+**Several identifiers at once.** `rename_structure --levels_below false` renames an
+identifier and leaves the levels below it. `replace_in_structure` replaces a text in
+the identifiers and their descriptions, `upper_case_structure` turns identifiers into
+upper case, and `paste_structure` defines rows copied from a spreadsheet (identifier,
+description); `--dry_run` only lists the changes. Pages, structure boxes, devices, cables,
+work areas and report blocks follow, in one undo step. A character that is not allowed is refused, and identifiers
+that get the same text become one only with `--merge`. A rename that would give several
+pages the same full name is refused and names them.
+
 **Letter codes.** *Structure management › Letter codes* chooses how the letters of
 the device tags are written: IEC 81346-2:2009 with one letter (`-K1` relay, `-Q1`
 contactor) or two letters (`-KF1`, `-QA1`), IEC 81346-2:2019 (`-SJ1` push button) or
@@ -466,6 +475,17 @@ base point, and the view follows the cursor when it leaves the page pane. Moving
 pressing the mouse over the page gives the page back to the pointer; F9 shows or hides
 the cursor. The keys stay with a text field that has the keyboard; they can be changed in
 *File › Settings › Keys and gestures*.
+
+With several symbols selected, the *Properties* pane lists below the other cards the
+properties their devices and their functions have in common, each list with a filter and
+*With values only*. A value they share is shown, *(several)* stands where they differ, and an
+inherited value is shown pale. An entry goes to all of them as one undo step, or to none when
+one refuses it; the button *Remove the value* beside the field removes the values of all. An
+empty field changes nothing where the values differ, and Esc drops what was typed. What names
+a single object (designation, terminal number and level, PLC address and channel, core) is not
+listed. *Home › Find › Select same type*, also in the context menu of the selection, adds
+everything of the same type on the page: the same symbols, wires, texts, shapes of the same
+form; items on a hidden or locked layer are left out. Command: `set_properties` with `objects`.
 
 ## Texts
 
