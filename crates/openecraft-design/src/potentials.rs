@@ -88,6 +88,21 @@ impl<'a> Palette<'a> {
             .unwrap_or_default()
     }
 
+    /// The name of a wire colour code, one of IEC 60757 in the language set, one of the project as it is written there; of
+    /// two codes both (`white/blue`). Empty for unknown codes and one of the project without a name.
+    pub fn name(&self, code: &str) -> String {
+        let code = normalize_color(code);
+        let of = |code: &str| {
+            let iec = COLORS.iter().find(|c| c.0 == code).map(|c| openecraft_i18n::tr(c.1).to_string());
+            iec.or_else(|| self.own.iter().find(|c| !c.code.is_empty() && normalize_color(&c.code) == code).map(|c| c.name.trim().to_string()))
+        };
+        if let Some(name) = of(&code) {
+            return name;
+        }
+        let single = |part: &str| of(part).filter(|n| part != "GNYE" && !n.is_empty());
+        (1..code.len()).filter(|&i| code.is_char_boundary(i)).find_map(|i| Some(format!("{}/{}", single(&code[..i])?, single(&code[i..])?))).unwrap_or_default()
+    }
+
     /// A wire colour: a code of the palette or two of them (`WH/BU`).
     pub fn knows(&self, code: &str) -> bool {
         !self.parts(code).is_empty()

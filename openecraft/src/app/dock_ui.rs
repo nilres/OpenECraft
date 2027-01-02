@@ -408,7 +408,7 @@ impl App {
             }
             T::Tables => {
                 let sections = self.sections();
-                let out = super::tables_ui::tables_pane(&mut self.session, &mut self.tables_ui, &sections, ui);
+                let out = super::tables_ui::tables_pane(&mut self.session, &self.plugins, &mut self.tables_ui, &sections, ui);
                 let ctx = ui.ctx().clone();
                 if let Some((name, csv)) = out.csv {
                     self.export(&ctx, name, ("CSV", "csv"), csv);
@@ -1346,7 +1346,7 @@ impl App {
                 });
                 icons::before_text(ui, &menu.response, Icon::ToFront, false);
             }
-            for c in [Cmd::SelectSameType, Cmd::MoveBy, Cmd::MultipleCopy, Cmd::AutoConnectSelection, Cmd::SaveSelectionAsMacro].into_iter().filter(|c| shown(*c)) {
+            for c in [Cmd::SelectSameType, Cmd::SelectSameTypeInFrame, Cmd::MoveBy, Cmd::MultipleCopy, Cmd::AutoConnectSelection, Cmd::SaveSelectionAsMacro].into_iter().filter(|c| shown(*c)) {
                 self.cmd_button(ui, c);
             }
             ui.separator();

@@ -306,7 +306,7 @@ impl Shown<'_> {
 /// The header of a node in `rect`, drawn like a collapsing header: a click opens or closes it, and
 /// it answers the keys of a tree ([`openecraft_ui::tree::row_keys`]). Gives `Some` when it was
 /// opened or closed, `Some(Some(id))` by `*`.
-fn header(ui: &mut egui::Ui, rect: Rect, id: Id, open: bool, default_open: bool, text: egui::WidgetText) -> (Response, Option<Option<Id>>) {
+pub(super) fn header(ui: &mut egui::Ui, rect: Rect, id: Id, open: bool, default_open: bool, text: egui::WidgetText) -> (Response, Option<Option<Id>>) {
     let mut response = ui.interact(rect, id, Sense::click());
     let mut state = CollapsingState::load_with_default_open(ui.ctx(), id, default_open);
     if response.clicked() {
