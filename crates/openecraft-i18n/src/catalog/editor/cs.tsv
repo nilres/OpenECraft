@@ -410,6 +410,7 @@ Bottom right	Vpravo dole
 Bottom right corner	Pravý dolní roh
 Boundary	Hranice
 Boxes	Krabice
+Break point: automatic connections do not run across it; a connection drawn there is removed	Bod rozpojení: automatická spojení přes něj nevedou; spojení tam nakreslené se odstraní
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Vypínací schopnost vůči zkratovému proudu u každého ochranného přístroje sítě, odpojení při nejnižším poruchovém proudu na konci jeho obvodu, zkratová odolnost kabelů a selektivita s předřazeným přístrojem.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Most: čtyři vodiče; spojení přichází z jedné strany a jde ke třem ostatním, nejprve k protilehlé
 Bring forward	Posunout dopředu
@@ -555,6 +556,7 @@ Clearance	Odstup
 Click	Klepnutí
 Click a text or a cross reference: follow its link	Klepnutí na text nebo křížový odkaz: přejít na jeho odkaz
 Click an element in the drawing to edit it.	Klikněte na prvek ve výkresu, chcete-li jej upravit.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Klikněte mezi dva přípojné body: přes bod rozpojení nevede žádné automatické spojení, tam nakreslené se odstraní · Esc nebo pravé tlačítko ukončí
 Click both ends of the diameter, then the side of the semicircle	Klikněte na oba konce průměru a potom na stranu půlkruhu
 Click centre, then a point on the circle	Klikněte na střed, pak na bod kružnice
 Click in a room to place {}	Klikněte do místnosti pro umístění {}
@@ -1567,6 +1569,7 @@ Invert the direction of panning by scrolling	Obrátit směr posouvání pohledu
 Invert vertically	Obrátit svisle
 Inverter or charge controller (devices with PV input data)	Střídač nebo regulátor nabíjení (zařízení s daty FV vstupu)
 Isolines	Izolinie
+It lies on a wire: the connection is not interrupted.	Leží na vodiči: spojení není přerušeno.
 It stands through the working plane: the points in it are no part of the plane	Prochází pracovní rovinou: body v něm nejsou součástí roviny
 It takes the place of the bundled template of this name.	Nahradí dodávanou šablonu tohoto názvu.
 Items copied: {}	Zkopírované prvky: {}
@@ -3422,6 +3425,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Komentář nebo značka už v projektu není
 The comparison scheme {} is not there any more	Schéma porovnání {} už neexistuje
 The connection runs from {} to {} now	Spojení nyní vede z {} do {}
+The connection was removed at the break point	Spojení v bodě rozpojení bylo odstraněno
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Spojení se kreslí typem a tloušťkou čáry vrstvy a její barvou tam, kde neukazují barvu vodiče; skrytí vrstvy je neskryje
 The coordinates start from the page origin again	Souřadnice opět začínají od počátku stránky
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopie vzniká ze stavu uloženého na projektovém serveru. Změny, které ostatní uživatelé ještě neuložili, do ní nepatří. Relace, zámky a přístupová práva se nekopírují; originál zůstává, jak je.

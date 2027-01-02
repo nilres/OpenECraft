@@ -425,6 +425,7 @@ Bottom right	Sağ alt
 Bottom right corner	Sağ alt köşe
 Boundary	Sınır
 Boxes	Kutular
+Break point: automatic connections do not run across it; a connection drawn there is removed	Kesme noktası: otomatik bağlantılar üzerinden geçmez; orada çizilmiş bağlantı kaldırılır
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Şebekenin her koruma cihazında kısa devre akımına karşı kesme kapasitesi, devresinin sonundaki en düşük arıza akımında açma, kabloların kısa devre dayanımı ve üst kademedeki cihazla seçicilik.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Köprü: dört tel; bağlantı bir taraftan gelir ve diğer üçüne gider, önce karşı tarafa
 Bring forward	Bir öne getir
@@ -572,6 +573,7 @@ Clearance	Açıklık mesafesi
 Click	Tıklama
 Click a text or a cross reference: follow its link	Bir metne veya çapraz referansa tıklama: bağlantısını izle
 Click an element in the drawing to edit it.	Düzenlemek için çizimdeki bir öğeye tıklayın.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	İki bağlantı noktasının arasına tıklayın: kesme noktasının üzerinden otomatik bağlantı geçmez, orada çizilmiş olan kaldırılır · Bitirmek için Esc veya sağ tıklama
 Click both ends of the diameter, then the side of the semicircle	Çapın iki ucuna, ardından yarım dairenin tarafına tıklayın
 Click centre, then a point on the circle	Merkeze, ardından dairenin üzerindeki bir noktaya tıklayın
 Click in a room to place {}	{} yerleştirmek için bir odaya tıklayın
@@ -1625,6 +1627,7 @@ Invert the direction of panning by scrolling	Kaydırmayla görünüm kaydırma y
 Invert vertically	Dikey olarak ters çevir
 Inverter or charge controller (devices with PV input data)	İnvertör veya şarj kontrol cihazı (PV giriş verisi olan cihazlar)
 Isolines	İzoçizgiler
+It lies on a wire: the connection is not interrupted.	Bir telin üzerinde: bağlantı kesilmemiş.
 It stands through the working plane: the points in it are no part of the plane	Çalışma düzleminden geçer: içindeki noktalar düzlemin parçası değildir
 It takes the place of the bundled template of this name.	Bu adlı birlikte gelen şablonun yerini alır.
 Items copied: {}	Kopyalanan öğeler: {}
@@ -3530,6 +3533,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Yorum veya işaret artık projede yok
 The comparison scheme {} is not there any more	{} karşılaştırma şeması artık yok
 The connection runs from {} to {} now	Bağlantı artık {} noktasından {} noktasına gidiyor
+The connection was removed at the break point	Kesme noktasındaki bağlantı kaldırıldı
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Bağlantılar katmanın çizgi tipi ve çizgi kalınlığıyla, tel rengi göstermedikleri yerlerde de katmanın rengiyle çizilir; katmanı gizlemek onları gizlemez
 The coordinates start from the page origin again	Koordinatlar yeniden sayfanın başlangıç noktasından başlar
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopya, proje sunucusunda kayıtlı durumdan oluşturulur. Diğer kullanıcıların henüz kaydetmediği değişiklikler kopyaya dahil değildir. Oturumlar, kilitler ve erişim hakları kopyalanmaz; aslı olduğu gibi kalır.

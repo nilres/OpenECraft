@@ -410,6 +410,7 @@ Bottom right	Справа снизу
 Bottom right corner	Правый нижний угол
 Boundary	Граница
 Boxes	Коробки
+Break point: automatic connections do not run across it; a connection drawn there is removed	Точка разделения: автоматические соединения через неё не проходят; нарисованное там соединение удаляется
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Отключающая способность по отношению к току короткого замыкания на каждом защитном устройстве сети, отключение при наименьшем токе замыкания в конце его цепи, стойкость кабелей к короткому замыканию и селективность с вышестоящим устройством.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Мост: четыре провода; соединение приходит с одной стороны и идёт к трём другим, сначала к противоположной
 Bring forward	Переместить вперёд
@@ -555,6 +556,7 @@ Clearance	Зазор
 Click	Щелчок
 Click a text or a cross reference: follow its link	Щелчок по тексту или перекрёстной ссылке: перейти по его ссылке
 Click an element in the drawing to edit it.	Щёлкните элемент на чертеже, чтобы изменить его.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Щёлкните между двумя точками подключения: автоматическое соединение не проходит через точку разделения, нарисованное там удаляется · Esc или щелчок правой кнопкой завершает
 Click both ends of the diameter, then the side of the semicircle	Щёлкните оба конца диаметра, затем сторону полуокружности
 Click centre, then a point on the circle	Щёлкните центр, затем точку на окружности
 Click in a room to place {}	Щёлкните в помещении, чтобы разместить {}
@@ -1566,6 +1568,7 @@ Invert the direction of panning by scrolling	Обратить направлен
 Invert vertically	Инвертировать по вертикали
 Inverter or charge controller (devices with PV input data)	Инвертор или контроллер заряда (устройства с данными входа ФЭ)
 Isolines	Изолинии
+It lies on a wire: the connection is not interrupted.	Она лежит на проводе: соединение не разорвано.
 It stands through the working plane: the points in it are no part of the plane	Он стоит сквозь рабочую плоскость: точки в нём не входят в плоскость
 It takes the place of the bundled template of this name.	Он заменяет поставляемый шаблон с этим именем.
 Items copied: {}	Скопировано элементов: {}
@@ -3421,6 +3424,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Комментария или пометки больше нет в проекте
 The comparison scheme {} is not there any more	Схемы сравнения {} больше нет
 The connection runs from {} to {} now	Соединение теперь идёт от {} к {}
+The connection was removed at the break point	Соединение в точке разделения удалено
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Соединения рисуются типом и толщиной линии слоя, а его цветом — там, где не показан цвет провода; скрытие слоя их не скрывает
 The coordinates start from the page origin again	Координаты снова отсчитываются от начала страницы
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Копия создаётся из состояния, сохранённого на сервере проектов. Изменения, которые другие пользователи ещё не сохранили, в неё не входят. Сеансы, блокировки и права доступа не копируются; оригинал остаётся как есть.

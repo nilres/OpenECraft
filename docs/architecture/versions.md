@@ -116,6 +116,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The layer the connections of a potential or of a connection definition point are drawn as (`PotentialDef::layer`, `ConnDef::layer`, F06.6).
 - What new dimensions take (built-in properties 553 to 555, `project.dimension_ends`, `project.dimension_decimals`, `project.dimension_spacing`, F02.11).
 - A dimension of a page can be of a radius, a diameter or an angle (`DimKind`), which 0.1.8 cannot read, with the second leg of an angle (`Dimension::leg`), and have a prefix, a suffix and line ends.
+- A page can have break points (`JunctionKind::Break`, F06.1), a kind of connection symbol; 0.1.8 cannot read it.
 - The rules of path function texts (built-in properties 556 to 560, `project.path_text` and those of the kinds of functions, F02.13).
 - The width of the row strip of a plot frame (`PlotFrame::row_strip`, [#2766](https://github.com/nilres/OpenECraft/issues/2766)).
 - The rungs a free text numbers as a ladder (`TextItem::rungs`, [#2766](https://github.com/nilres/OpenECraft/issues/2766)).

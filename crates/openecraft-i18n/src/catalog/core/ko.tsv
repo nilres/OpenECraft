@@ -161,6 +161,7 @@ Asset number	자산 번호
 Assumed	가정됨
 At most {} pieces can be drawn at once	한 번에 그릴 수 있는 조각은 최대 {}개입니다
 Author of the last revision	마지막 개정 작성자
+Automatic connections do not run across it	자동 연결이 이 점을 지나지 않습니다
 Autotransformer 1-phase	단상 단권 변압기
 Autotransformer 1-phase, adjustable	단상 단권 변압기, 조정 가능
 Autotransformer 3-phase	3상 단권 변압기
@@ -217,6 +218,7 @@ Brake voltage	브레이크 전압
 Braking chopper	제동 초퍼
 Braking resistor	제동 저항기
 Branches	분기
+Break point on page {} lies on a wire: the connection is not interrupted	페이지 {}의 분리점이 전선 위에 있습니다: 연결이 분리되지 않았습니다
 Breaking capacity (kA)	차단 용량(kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	페이지 {}의 브리지가 연결선과 맞지 않습니다: 네 방향 모두에 연결선이 필요하며 그 지점에 접속점이 없어야 합니다
 Bridge rectifier	브리지 정류기

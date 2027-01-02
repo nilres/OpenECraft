@@ -409,7 +409,7 @@ pub fn merged(prj: &Project, open: &Netlist, wires: Option<&[u64]>) -> Vec<Merge
     let index = Index::new(prj, pages.iter().copied());
     let texts = |points: &[&ConnDef]| {
         let v = values_of(points);
-        [v.number, v.color, v.cross_section, v.class, v.wire_type, v.part].map(|v| v.text)
+        [v.number, v.color, v.cross_section, v.class, v.wire_type, v.part, v.layer].map(|v| v.text)
     };
     let mut out = Vec::new();
     for net in nets {
@@ -441,7 +441,7 @@ pub fn merged(prj: &Project, open: &Netlist, wires: Option<&[u64]>) -> Vec<Merge
                 }
                 for (to, from) in [
                     (&mut point.number, &c.number), (&mut point.color, &c.color), (&mut point.cross_section, &c.cross_section), (&mut point.class, &c.class),
-                    (&mut point.wire_type, &c.wire_type), (&mut point.part, &c.part),
+                    (&mut point.wire_type, &c.wire_type), (&mut point.part, &c.part), (&mut point.layer, &c.layer),
                 ] {
                     if to.is_empty() {
                         to.clone_from(from);

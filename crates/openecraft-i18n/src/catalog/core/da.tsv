@@ -176,6 +176,7 @@ Asset number	Aktivnummer
 Assumed	Antaget
 At most {} pieces can be drawn at once	Højst {} dele kan tegnes på én gang
 Author of the last revision	Forfatter til den seneste revision
+Automatic connections do not run across it	Automatiske forbindelser løber ikke hen over det
 Autotransformer 1-phase	Autotransformer 1-faset
 Autotransformer 1-phase, adjustable	Autotransformer 1-faset, justerbar
 Autotransformer 3-phase	Autotransformer 3-faset
@@ -235,6 +236,7 @@ Brake voltage	Bremsespænding
 Braking chopper	Bremsechopper
 Braking resistor	Bremsemodstand
 Branches	Forgreninger
+Break point on page {} lies on a wire: the connection is not interrupted	Brudpunktet på side {} ligger på en ledning: forbindelsen er ikke afbrudt
 Breaking capacity (kA)	Brydeevne (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Broen på side {} passer ikke til sine ledere: den kræver en leder i alle fire retninger og intet tilslutningspunkt der
 Bridge rectifier	Broensretter

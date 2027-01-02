@@ -348,6 +348,7 @@ Assumed	Oletettu
 At most {} pieces can be drawn at once	Kerralla voidaan piirtää enintään {} palaa
 Attribute mapping needs NAME=target, got {}	Attribuuttikuvaus vaatii muodon NIMI=kohde, saatiin {}
 Author of the last revision	Viimeisimmän revision tekijä
+Automatic connections do not run across it	Automaattiset yhteydet eivät kulje sen yli
 Automatic function text	Automaattinen toimintoteksti
 Autotransformer 1-phase	Säästömuuntaja, 1-vaiheinen
 Autotransformer 1-phase, adjustable	Säästömuuntaja, 1-vaiheinen, säädettävä
@@ -421,6 +422,7 @@ Brake voltage	Jarrun jännite
 Braking chopper	Jarrukatkoja
 Braking resistor	Jarruvastus
 Branches	Haarat
+Break point on page {} lies on a wire: the connection is not interrupted	Katkaisupiste sivulla {} on johtimen päällä: yhteys ei ole katkaistu
 Breaking capacity (kA)	Katkaisukyky (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Sivun {} silta ei sovi johtimiinsa: se tarvitsee johtimen kaikkiin neljään suuntaan eikä liitäntäpistettä siinä
 Bridge rectifier	Siltatasasuuntaaja

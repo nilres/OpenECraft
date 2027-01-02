@@ -176,6 +176,7 @@ Asset number	Numer inwentarzowy
 Assumed	Przyjęte
 At most {} pieces can be drawn at once	Liczba części rysowanych naraz: najwyżej {}
 Author of the last revision	Autor ostatniej rewizji
+Automatic connections do not run across it	Połączenia automatyczne przez niego nie przechodzą
 Autotransformer 1-phase	Autotransformator 1-fazowy
 Autotransformer 1-phase, adjustable	Autotransformator 1-fazowy, regulowany
 Autotransformer 3-phase	Autotransformator 3-fazowy
@@ -236,6 +237,7 @@ Brake voltage	Napięcie hamulca
 Braking chopper	Czoper hamowania
 Braking resistor	Rezystor hamowania
 Branches	Odgałęzienia
+Break point on page {} lies on a wire: the connection is not interrupted	Punkt rozdzielenia na stronie {} leży na przewodzie: połączenie nie jest przerwane
 Breaking capacity (kA)	Zdolność wyłączania (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Mostek na stronie {} nie pasuje do swoich przewodów: potrzebuje przewodu we wszystkich czterech kierunkach i braku punktu przyłączenia w tym miejscu
 Bridge rectifier	Prostownik mostkowy

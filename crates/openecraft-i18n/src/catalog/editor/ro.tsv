@@ -410,6 +410,7 @@ Bottom right	Dreapta jos
 Bottom right corner	Colțul din dreapta jos
 Boundary	Limită
 Boxes	Doze
+Break point: automatic connections do not run across it; a connection drawn there is removed	Punct de separare: conexiunile automate nu trec peste el; o conexiune desenată acolo este eliminată
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Capacitatea de rupere față de curentul de scurtcircuit la fiecare dispozitiv de protecție al rețelei, deconectarea la cel mai mic curent de defect la capătul circuitului său, rezistența la scurtcircuit a cablurilor și selectivitatea față de dispozitivul din amonte.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Punte: patru fire; conexiunea intră pe o latură și merge spre celelalte trei, întâi spre latura opusă
 Bring forward	Adu mai în față
@@ -555,6 +556,7 @@ Clearance	Distanță
 Click	Clic
 Click a text or a cross reference: follow its link	Clic pe un text sau o referință încrucișată: urmarea legăturii lui
 Click an element in the drawing to edit it.	Faceți clic pe un element din desen pentru a-l edita.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Faceți clic între două puncte de conectare: nicio conexiune automată nu trece peste punctul de separare, cea desenată acolo este eliminată · Esc sau clic dreapta pentru a termina
 Click both ends of the diameter, then the side of the semicircle	Faceți clic pe ambele capete ale diametrului, apoi pe partea semicercului
 Click centre, then a point on the circle	Faceți clic pe centru, apoi pe un punct al cercului
 Click in a room to place {}	Faceți clic într-o încăpere pentru a plasa {}
@@ -1567,6 +1569,7 @@ Invert the direction of panning by scrolling	Inversează direcția deplasării p
 Invert vertically	Inversează pe verticală
 Inverter or charge controller (devices with PV input data)	Invertor sau regulator de încărcare (dispozitive cu date de intrare fotovoltaică)
 Isolines	Izolinii
+It lies on a wire: the connection is not interrupted.	Se află pe un conductor: conexiunea nu este întreruptă.
 It stands through the working plane: the points in it are no part of the plane	Trece prin planul util: punctele din interiorul lui nu fac parte din plan
 It takes the place of the bundled template of this name.	Ia locul șablonului integrat cu acest nume.
 Items copied: {}	Elemente copiate: {}
@@ -3422,6 +3425,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Comentariul sau marcajul nu mai este în proiect
 The comparison scheme {} is not there any more	Schema de comparare {} nu mai există
 The connection runs from {} to {} now	Conexiunea merge acum de la {} la {}
+The connection was removed at the break point	Conexiunea din punctul de separare a fost eliminată
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Conexiunile sunt desenate cu tipul și grosimea de linie ale stratului și cu culoarea lui acolo unde nu arată o culoare de conductor; ascunderea stratului nu le ascunde
 The coordinates start from the page origin again	Coordonatele pornesc din nou de la originea paginii
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Copia este creată din starea salvată pe serverul de proiecte. Modificările pe care alți utilizatori nu le-au salvat încă nu fac parte din ea. Sesiunile, blocările și drepturile de acces nu se copiază; originalul rămâne așa cum este.

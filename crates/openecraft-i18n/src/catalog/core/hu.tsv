@@ -173,6 +173,7 @@ Asset number	Eszköznyilvántartási szám
 Assumed	Feltételezett
 At most {} pieces can be drawn at once	Egyszerre legfeljebb {} rész rajzolható meg
 Author of the last revision	Az utolsó revízió szerzője
+Automatic connections do not run across it	Az automatikus összeköttetések nem haladnak át rajta
 Autotransformer 1-phase	Takarékkapcsolású transzformátor, egyfázisú
 Autotransformer 1-phase, adjustable	Takarékkapcsolású transzformátor, egyfázisú, állítható
 Autotransformer 3-phase	Takarékkapcsolású transzformátor, háromfázisú
@@ -232,6 +233,7 @@ Brake voltage	Fékfeszültség
 Braking chopper	Fékchopper
 Braking resistor	Fékellenállás
 Branches	Elágazások
+Break point on page {} lies on a wire: the connection is not interrupted	A(z) {} oldalon a töréspont egy vezetéken van: az összeköttetés nincs megszakítva
 Breaking capacity (kA)	Megszakítóképesség (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	A(z) {}. lapon lévő híd nem illik a vezetékeihez: mind a négy irányban vezeték kell, és nem lehet ott csatlakozási pont
 Bridge rectifier	Hídegyenirányító

@@ -173,6 +173,7 @@ Asset number	Инвентарный номер
 Assumed	Принято
 At most {} pieces can be drawn at once	За один раз можно начертить не более {} частей
 Author of the last revision	Автор последней ревизии
+Automatic connections do not run across it	Автоматические соединения через неё не проходят
 Autotransformer 1-phase	Автотрансформатор однофазный
 Autotransformer 1-phase, adjustable	Автотрансформатор однофазный, регулируемый
 Autotransformer 3-phase	Автотрансформатор трёхфазный
@@ -232,6 +233,7 @@ Brake voltage	Напряжение тормоза
 Braking chopper	Тормозной прерыватель
 Braking resistor	Тормозной резистор
 Branches	Ответвления
+Break point on page {} lies on a wire: the connection is not interrupted	Точка разделения на листе {} лежит на проводе: соединение не разорвано
 Breaking capacity (kA)	Отключающая способность (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Мост на странице {} не соответствует своим проводам: нужен провод во всех четырёх направлениях и никакой точки подключения там
 Bridge rectifier	Мостовой выпрямитель

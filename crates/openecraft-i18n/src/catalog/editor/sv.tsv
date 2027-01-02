@@ -411,6 +411,7 @@ Bottom right	Nedre höger
 Bottom right corner	Nedre högra hörnet
 Boundary	Gräns
 Boxes	Dosor
+Break point: automatic connections do not run across it; a connection drawn there is removed	Brytpunkt: automatiska förbindelser går inte över den; en förbindelse ritad där tas bort
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Brytförmåga mot kortslutningsströmmen vid varje skyddsdon i nätet, frånkoppling vid den lägsta felströmmen i slutet av dess krets, kablarnas kortslutningshållfasthet och selektivitet mot skyddsdonet före.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Brygga: fyra ledare; förbindelsen kommer in på en sida och går till de tre andra, den motsatta sidan först
 Bring forward	Flytta framåt
@@ -556,6 +557,7 @@ Clearance	Frigång
 Click	Klick
 Click a text or a cross reference: follow its link	Klick på en text eller en korsreferens: följ dess länk
 Click an element in the drawing to edit it.	Klicka på ett element i ritningen för att redigera det.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Klicka mellan två anslutningspunkter: ingen automatisk förbindelse går över brytpunkten, en ritad där tas bort · Esc eller högerklick avslutar
 Click both ends of the diameter, then the side of the semicircle	Klicka på diameterns båda ändar och sedan på halvcirkelns sida
 Click centre, then a point on the circle	Klicka på mittpunkten och sedan på en punkt på cirkeln
 Click in a room to place {}	Klicka i ett rum för att placera {}
@@ -1568,6 +1570,7 @@ Invert the direction of panning by scrolling	Vänd riktningen för panorering me
 Invert vertically	Invertera lodrätt
 Inverter or charge controller (devices with PV input data)	Växelriktare eller laddregulator (enheter med PV-ingångsdata)
 Isolines	Isolinjer
+It lies on a wire: the connection is not interrupted.	Den ligger på en ledning: förbindelsen är inte bruten.
 It stands through the working plane: the points in it are no part of the plane	Den står genom arbetsplanet: punkterna i den ingår inte i planet
 It takes the place of the bundled template of this name.	Den ersätter den medföljande mallen med detta namn.
 Items copied: {}	Kopierade element: {}
@@ -3426,6 +3429,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Kommentaren eller markeringen finns inte längre i projektet
 The comparison scheme {} is not there any more	Jämförelseschemat {} finns inte längre
 The connection runs from {} to {} now	Förbindelsen går nu från {} till {}
+The connection was removed at the break point	Förbindelsen vid brytpunkten togs bort
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Förbindelserna ritas med lagrets linjetyp och linjetjocklek och med dess färg där de inte visar någon ledarfärg; att dölja lagret döljer dem inte
 The coordinates start from the page origin again	Koordinaterna utgår åter från sidans origo
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopian skapas från det läge som är sparat på projektservern. Ändringar som andra användare ännu inte har sparat ingår inte. Sessioner, lås och åtkomsträttigheter kopieras inte; originalet förblir som det är.

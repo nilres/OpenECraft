@@ -160,6 +160,7 @@ Asset number	资产编号
 Assumed	假定
 At most {} pieces can be drawn at once	一次最多可以绘制 {} 个部分
 Author of the last revision	最新修订的作者
+Automatic connections do not run across it	自动连接不会穿过它
 Autotransformer 1-phase	单相自耦变压器
 Autotransformer 1-phase, adjustable	单相自耦变压器，可调
 Autotransformer 3-phase	三相自耦变压器
@@ -215,6 +216,7 @@ Brake voltage	制动电压
 Braking chopper	制动斩波器
 Braking resistor	制动电阻
 Branches	分支
+Break point on page {} lies on a wire: the connection is not interrupted	页 {} 上的断开点位于导线上：连接未断开
 Breaking capacity (kA)	分断能力 (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	第 {} 页上的桥接与其连接线不匹配：需要四个方向都有连接线，且该处不能有连接点
 Bridge rectifier	桥式整流器

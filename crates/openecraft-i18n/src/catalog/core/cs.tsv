@@ -175,6 +175,7 @@ Asset number	Inventární číslo
 Assumed	Předpokládáno
 At most {} pieces can be drawn at once	Najednou lze nakreslit nejvýše tolik částí: {}
 Author of the last revision	Autor poslední revize
+Automatic connections do not run across it	Automatická spojení přes něj nevedou
 Autotransformer 1-phase	Autotransformátor 1fázový
 Autotransformer 1-phase, adjustable	Autotransformátor 1fázový, nastavitelný
 Autotransformer 3-phase	Autotransformátor 3fázový
@@ -234,6 +235,7 @@ Brake voltage	Napětí brzdy
 Braking chopper	Brzdný chopper
 Braking resistor	Brzdný rezistor
 Branches	Odbočky
+Break point on page {} lies on a wire: the connection is not interrupted	Bod rozpojení na stránce {} leží na vodiči: spojení není přerušeno
 Breaking capacity (kA)	Vypínací schopnost (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Most na straně {} neodpovídá svým vodičům: potřebuje vodič ve všech čtyřech směrech a žádný připojovací bod v místě
 Bridge rectifier	Můstkový usměrňovač

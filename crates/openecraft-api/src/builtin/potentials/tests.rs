@@ -402,4 +402,7 @@ fn a_layer_is_given_to_the_connections_by_command() {
     assert_eq!(given(&s), [""]);
     run(&mut s, "place_definition_point", json!({ "page": "1", "line": wire, "t": 0.2, "line_layer": "Power" })).unwrap();
     assert_eq!(given(&s), ["", "Power"]);
+    // Joined in one point, the layer stays.
+    run(&mut s, "merge_definition_points", json!({ "wires": [wire] })).unwrap();
+    assert_eq!(given(&s), ["Power"]);
 }
