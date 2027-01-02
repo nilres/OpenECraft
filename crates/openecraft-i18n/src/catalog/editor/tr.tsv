@@ -326,6 +326,7 @@ As all sheet metal faces	Tüm sac yüzeyler gibi
 As defined by the check	Kontrolün tanımladığı gibi
 As files beside the drawing	Çizimin yanında dosyalar olarak
 As in the project	Projedeki gibi
+As its surface	Yüzeyi gibi
 As placed	Yerleştirildiği gibi
 As set all year	Yıl boyunca ayarlandığı gibi
 As set for the device	Cihaz için ayarlandığı gibi
@@ -559,6 +560,7 @@ Choose a part…	Parça seç…
 Choose a revision, a checkpoint or a project file to compare the project with.	Projeyi karşılaştırmak için bir revizyon, bir kontrol noktası veya bir proje dosyası seçin.
 Choose a room first: floor-standing parts go on its floor.	Önce bir oda seçin: zemine konan parçalar onun zeminine yerleştirilir.
 Choose a symbol in the Insert center: it gets the tag {}	Ekleme merkezinden bir sembol seçin: {} etiketini alır
+Choose an open project or a project file to copy pages from.	Sayfaların kopyalanacağı açık bir proje veya proje dosyası seçin.
 Choose another project	Başka bir proje seç
 Choose file…	Dosya seç…
 Choose image…	Görüntü seç…
@@ -608,6 +610,7 @@ Click the corner points; double click, Enter, right click or a click on its firs
 Click the corners of a machine or building, double-click to finish	Bir makinenin veya binanın köşelerine tıklayın, bitirmek için çift tıklayın
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Arsa sınırının köşelerine tıklayın · ilkine tıklama, çift tıklama veya Enter: kapat · Geri: geri al · Esc: dur
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	İç duvarların uçlarına tıklayın; her tıklama bir sonrakini başlatır, duvara yakın uçlar duvara yapışır. Esc, Enter veya çift tıklama zinciri, ikinci Esc aracı bitirir.
+Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Makronun imlece takılacağı noktaya tıklayın · Esc veya sağ tıklama iptal eder
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Eğrinin geçtiği noktalara tıklayın · çift tıklama, {} veya sağ tıklama spline'ı bitirir · Esc ile çıkın
 Click to add a node of the route network	Güzergâh ağına düğüm eklemek için tıklayın
 Click to add to the selected text.	Seçili metne eklemek için tıklayın.
@@ -761,6 +764,8 @@ Copy as new	Yeni olarak kopyala
 Copy built-in…	Yerleşik olanı kopyala…
 Copy into project and edit all {} placements	Projeye kopyala ve {} yerleşimin tümünü düzenle
 Copy of	Şunun kopyası
+Copy pages between projects	Projeler arasında sayfa kopyala
+Copy pages between projects…	Projeler arasında sayfa kopyala…
 Copy project	Projeyi kopyala
 Copy project…	Projeyi kopyala…
 Copy selected…	Seçilenleri kopyala…
@@ -1505,6 +1510,8 @@ Holding tabs	Tutma köprüleri
 Holds the time of the simulation; devices can still be operated	Simülasyonun zamanını durdurur; cihazlara yine de kumanda edilebilir
 Hole to sheet edge	Delikten sac kenarına
 Holes and cutouts by machine	Delikler ve kesimler makineyle
+Holes of horizontal rails and ducts counted from	Yatay ray ve kanal deliklerinin sayıldığı taraf
+Holes of vertical rails and ducts counted from	Dikey ray ve kanal deliklerinin sayıldığı taraf
 Holes without a tool of their size	Boyutunda takımı olmayan delikler
 Home	Giriş
 Hook distance	Kanca aralığı
@@ -1626,6 +1633,7 @@ Insert with	Şununla ekle
 Insert {} pages	{} sayfa ekle
 Inserted as	Eklenen ad
 Inserted {}	Eklendi {}
+Insertion handle	Ekleme tutamacı
 Inserts a point in the middle of the segment	Segmentin ortasına bir nokta ekler
 Inside temperature	İç sıcaklık
 Inside without cooling	Soğutmasız iç sıcaklık
@@ -1812,9 +1820,11 @@ Linked to this request	Bu taleple bağlantılı
 Links between buildings	Binalar arası bağlantılar
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Solenoid valfleri aynı numaralı bobinle (-QM3 › -MB3) ilişkilendirir ve fonksiyon metinlerini kopyalar
 List for	Liste:
+List only these pages	Yalnızca bu sayfaları listele
 List projects	Projeleri listele
 Listening on {}	{} üzerinde dinleniyor
 Lists and turns only the pages of a working section; the page open is always listed	Yalnızca bir çalışma bölümünün sayfalarını listeler ve gezer; açık sayfa her zaman listelenir
+Lists only the pages of a working section	Yalnızca bir çalışma bölümünün sayfalarını listeler
 Live	Gerilim altında
 Load WASM plugin…	WASM eklentisi yükle…
 Load losses	Yük kayıpları
@@ -1866,6 +1876,7 @@ Macro boxes ({})	Makro kutuları ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro yalnızca projeye kaydedildi: General'a sabitlenmiş ve makro kütüphanesinde bu adda başka bir makro var
 Macro saved to the library	Makro kütüphaneye kaydedildi
 Macro {} inserted as page {}	{} makrosu {} sayfası olarak eklendi
+Macro {} inserted as {} pages, the first is {}	{} makrosu {} sayfa olarak eklendi, ilki {}
 Macro {} saved	{} makrosu kaydedildi
 Macro, page or state	Makro, sayfa veya durum
 Macros ({})	Makrolar ({})
@@ -1873,6 +1884,8 @@ Macros inserted from now on are recorded as macro boxes.	Bundan sonra eklenen ma
 Macros not read ({})	Okunamayan makrolar ({})
 Macros placed on the pages (not printed)	Sayfalara yerleştirilen makrolar (yazdırılmaz)
 Macro…	Makro…
+Made by hand, as the machining strategy says: {}	İşleme stratejisine göre elle yapılır: {}
+Made by machine	Makineyle yapılır
 Main earthing busbar	Ana topraklama barası
 Main part of the device	Cihazın ana parçası
 Main working window	Ana çalışma penceresi
@@ -2286,6 +2299,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	D�
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Kapalı: delikleri ve kesimleri delik şablonuna ve makinelerin programlarına alınmaz, elle yapılır veya zaten vardır
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Kapalı: bir hava durumu yılı boyunca güneşlikler, güneşin çalışma düzlemine vurduğu saatlerde ayarlandığı gibi, diğerlerinde kaldırılmış olur. Açık: tüm yıl ayarlandığı gibi kalırlar
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Kapalı: saatler arsanın boylamının içinde bulunduğu saat diliminde işler. Açık: UTC'den ne kadar ileride oldukları yazılır, yaz saati dahil
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Kapalı: bir öğe aksini söylemedikçe bu yüzeylerin delikleri ve kesimleri delme şablonuna ve programlara alınmaz
 Offer it again	Yeniden öner
 Offset for every group	Her grup için öteleme
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Bir satırdan sonrakine kaydırma: listeler için aşağı doğru, yan yana satırlar için yana doğru
@@ -2473,6 +2487,7 @@ Page name / number	Sayfa adı / numarası
 Page numbers	Sayfa numaraları
 Page numbers count	Sayfa numaralandırma
 Page of the target	Hedefin sayfası
+Page preview	Sayfa önizlemesi
 Page properties…	Sayfa özellikleri…
 Page template {} saved	Sayfa şablonu {} kaydedildi
 Page templates (JSON) from another project	Başka bir projeden sayfa şablonları (JSON)
@@ -2666,6 +2681,7 @@ Prefix by the kind of the target page	Hedef sayfanın türüne göre önek
 Press a key…	Bir tuşa basın…
 Pressure: {} bar	Basınç: {} bar
 Preview	Önizleme
+Preview these pages	Bu sayfaları önizle
 Previous item	Önceki öğe
 Previous open pane	Önceki açık panel
 Previous page tab	Önceki sayfa sekmesi
@@ -2684,6 +2700,7 @@ Profile name	Profil adı
 Profiles	Profiller
 Program default ({})	Program varsayılanı ({})
 Program format	Program formatı
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Yalnızca pano yerleşiminde seçilen öğelerin deliklerini ve kesimlerini içeren programlar, tek bir ZIP dosyasında
 Project (stays unless chosen)	Proje (seçilmezse kalır)
 Project access	Proje erişimi
 Project and user settings in one dialog	Proje ve kullanıcı ayarları tek iletişim kutusunda
@@ -3054,11 +3071,13 @@ Save page as template	Sayfayı şablon olarak kaydet
 Save page as template…	Sayfayı şablon olarak kaydet…
 Save programs…	Programları kaydet…
 Save removal list…	Çıkarma listesini kaydet…
+Save selected items…	Seçili öğeleri kaydet…
 Save selected wires…	Seçili telleri kaydet…
 Save selection as macro…	Seçimi makro olarak kaydet…
 Save shared projects to the project server automatically	Paylaşılan projeleri proje sunucusuna otomatik olarak kaydet
 Save the box content as the macro in the library	Kutu içeriğini kütüphanede makro olarak kaydet
 Save this program	Bu programı kaydet
+Save ticked faces…	İşaretli yüzeyleri kaydet…
 Save to project server	Proje sunucusuna kaydet
 Save to project server: {}	Proje sunucusuna kaydet: {}
 Save to project server: {} – the connection is lost, saving tries again	Proje sunucusuna kaydet: {} – bağlantı kesildi, kaydetme yeniden dener
@@ -3158,12 +3177,14 @@ Select device	Cihaz seç
 Select none	Hiçbirini seçme
 Select objects on the page first	Önce sayfada nesneleri seçin
 Select on this page	Bu sayfada seç
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Sayfalar bölmesinde Ctrl+tıklama veya Shift+tıklama ile sayfa seçin ya da bir sayfanın veya grubun menüsünde Bu sayfaları önizle seçeneğini seçin
 Select part…	Parça seç…
 Select same type	Aynı türü seç
 Select same type in frame	Çerçevede aynı türü seç
 Select the devices to number on the page.	Numaralandırılacak cihazları sayfada seçin.
 Select wire	Teli seç
 Select wires on this page	Bu sayfadaki telleri seç
+Selected pages: {}	Seçilen sayfalar: {}
 Selection ({})	Seçim ({})
 Selection: {}	Seçim: {}
 Selective up to (kA)	Seçicilik sınırı (kA)
@@ -3188,6 +3209,7 @@ Servers	Sunucular
 Service space in front	Öndeki servis alanı
 Session log	Oturum günlüğü
 Set base point	Temel noktayı ayarla
+Set by a click	Tıklayarak ayarla
 Set by hand	Elle ayarla
 Set length	Belirlenen uzunluk
 Set the cable lengths to the planned cut lengths	Kablo uzunluklarını planlanan kesim uzunluklarına ayarla
@@ -3200,6 +3222,7 @@ Settings scheme (JSON)	Ayar şeması (JSON)
 Settings taken over: {}	Devralınan ayarlar: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Ayarlar, ardından programın her adımı için satırlardan oluşan bir bölüm. Süslü parantez içindeki adlar değiştirilir; büyük harfle yazılırsa metin de büyük harf olur.
 Settings…	Ayarlar…
+Several pages marked in the page list become one macro	Sayfa listesinde işaretlenen birden çok sayfa tek bir makro olur
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	İşaretçinin altında birden çok pencere var: nesnelerin bırakılacağı pencereye tıklayın ve onları yeniden sürükleyin.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	İşaretçinin altında birden çok pencere var: sayfanın bırakılacağı pencereye tıklayın ve sayfayı yeniden sürükleyin.
 Shade every second row	Her ikinci satırı gölgelendir
@@ -3220,6 +3243,7 @@ Shortest profile	En kısa profil
 Show	Göster
 Show a row of buttons for the view settings at the top of the 3D view	3B görünümün üstünde görünüm ayarları için bir düğme satırı göster
 Show all enclosures side by side at their places in the room	Tüm panoları odadaki yerlerinde yan yana göster
+Show all pages	Tüm sayfaları göster
 Show all sections	Tüm bölümleri göster
 Show as list	Liste olarak göster
 Show as tiles	Döşeme olarak göster
@@ -3284,6 +3308,7 @@ Shows the one clicked last; a change applies to all of them	Son tıklananı gös
 Shows the page and the 3D view side by side in this workspace	Bu çalışma alanında sayfayı ve 3B görünümü yan yana gösterir
 Shows the page as a second page in a window of its own, to move to another monitor	Sayfayı başka bir monitöre taşınabilen ayrı bir pencerede ikinci sayfa olarak gösterir
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Sayfayı şeritle birlikte ayrı bir pencerede gösterir, başka bir monitöre taşınabilir; düzenlemeler ana pencereyle uyumlu kalır
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Açık olan başka bir projenin veya bir proje dosyasının sayfalarını bu projeninkilerin yanında gösterir; seçilen sayfalar, verdiğiniz yapı, adlar ve cihaz etiketleriyle kopyalanır
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Son tıklanan paneli (özellikler, bir gezgin, bir araç, …) başka bir monitöre taşınabilen ayrı bir pencerede gösterir; sekmesini pencerenin dışına sürüklemek de aynısını yapar
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Proje sunucusunda kayıtlı özellikleri gösterir; yetkiniz varsa ve kimse proje verilerini kilitlememişse bunları burada değiştirirsiniz
 Shows the room in the lighting view	Odayı aydınlatma görünümünde gösterir
@@ -3327,6 +3352,7 @@ Slat distance	Lamel aralığı
 Slat width	Lamel genişliği
 Slot depth	Kanal derinliği
 Slots	Slotlar
+Small pictures of the pages selected in the Pages pane; a double click opens one	Sayfalar bölmesinde seçilen sayfaların küçük resimleri; çift tıklama sayfayı açar
 Small points	Küçük noktalar
 Smallest	En küçük
 Smallest cross-section of control circuits	Kumanda devrelerinin en küçük kesiti
@@ -3510,6 +3536,7 @@ Takes over the layers of a settings scheme, e.g. exported from another project	B
 Takes the comments as function texts (matched by address)	Açıklamaları fonksiyon metni olarak alır (adrese göre eşleştirilir)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Bu cihazın tüm fonksiyonlarının bağlantı noktası tanımlarını parçalarının fonksiyon şablonlarından alır
 Takes the defaults of new mounting layout pages from Settings › Mounting layout	Yeni montaj planı sayfalarının varsayılanlarını Ayarlar › Montaj planı bölümünden alır
+Takes the item's own setting off: made as the machining strategy says of its surface	Öğenin kendi ayarını kaldırır: işleme stratejisi yüzeyi için ne diyorsa öyle yapılır
 Takes the point out of the route	Noktayı yoldan çıkarır
 Takes the rights of the role away, whatever other grants give	Diğer atamalar ne verirse versin rolün haklarını geri alır
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	En düşük ağırlıklı yolu seçer: ızgara adımı cinsinden uzunluğu, büküm başına 1,2 ve kesişilen tel başına 1,5. Kapalı: teller uzar ve köşelerini korur.
@@ -3585,6 +3612,7 @@ The connection runs from {} to {} now	Bağlantı artık {} noktasından {} nokta
 The connection was removed at the break point	Kesme noktasındaki bağlantı kaldırıldı
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Bağlantılar katmanın çizgi tipi ve çizgi kalınlığıyla, tel rengi göstermedikleri yerlerde de katmanın rengiyle çizilir; katmanı gizlemek onları gizlemez
 The coordinates start from the page origin again	Koordinatlar yeniden sayfanın başlangıç noktasından başlar
+The copies are inserted after page {}	Kopyalar {} sayfasından sonra eklenir
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopya, proje sunucusunda kayıtlı durumdan oluşturulur. Diğer kullanıcıların henüz kaydetmediği değişiklikler kopyaya dahil değildir. Oturumlar, kilitler ve erişim hakları kopyalanmaz; aslı olduğu gibi kalır.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Son oturumun kopyası, onarılan klasörde eksik olan değişiklikler içerebilir: açık kalır ve onarılan proje kendi penceresinde açılır.
 The crossed wires get free cores of the cable in order	Kesişen teller kablonun boş damarlarını sırayla alır
@@ -3749,6 +3777,7 @@ The plugin of wiring is switched off	Kablolama eklentisi kapalı
 The plugin {} is switched off	{} eklentisi kapalı
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Önceki oturumlardan saklanan eklentiler okunamadı. Oldukları gibi bırakılırlar; şimdi dosyadan yüklenen eklentiler yalnızca bu oturum içindir.
 The plugins of the last session are still being read. Try again in a moment.	Son oturumun eklentileri hâlâ okunuyor. Biraz sonra yeniden deneyin.
+The point of the page the macro hangs on the cursor by when it is inserted	Makronun eklenirken imlece takıldığı sayfa noktası
 The point the handle is on; choosing one moves the item there	Tutma noktasının üzerinde bulunduğu nokta; birini seçmek öğeyi oraya taşır
 The point the item is held by when it is moved or mounted	Öğenin taşınırken veya monte edilirken tutulduğu nokta
 The point's coordinates in the coordinate reference system	Noktanın koordinat referans sistemindeki koordinatları
@@ -4351,6 +4380,7 @@ vertical	dikey
 with bus cables	bus kablolarıyla
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	temel noktadan x y · son noktadan @dx dy veya @uzunluk<açı · sayfada !x y (her zaman mm, ızgara biriminde de; saat yönünün tersine derece) · Boş alanda Enter şekli bitirir
+x {} mm, y {} mm	x {} mm, y {} mm
 x {}, z {}	x {}, z {}
 {rung} in the text is the number of the rung.	Metindeki {rung} basamağın numarasıdır.
 {}   {} m east, {} m north of the reference point	{}   referans noktasının {} m doğusu, {} m kuzeyi
@@ -4691,6 +4721,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ Görüntü
 ➕ Insert (click into the page)	➕ Ekle (sayfaya tıklayın)
 ➕ Insert as new page	➕ Yeni sayfa olarak ekle
+➕ Insert as new pages	➕ Yeni sayfalar olarak ekle
 ➕ Label	➕ Yazı
 ➕ Line	➕ Çizgi
 ➕ Place property	➕ Özellik yerleştir

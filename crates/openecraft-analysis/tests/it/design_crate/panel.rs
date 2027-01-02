@@ -805,9 +805,9 @@ fn accessories_from_parts() {
     let gland = openecraft_core::parts::catalog().iter().find(|p| p.number == "GEN.GLAND-M25").unwrap();
     assert_eq!(allowed_faces(gland), vec![Face::Bottom, Face::Roof, Face::Left, Face::Right, Face::Rear]);
     // Its cutout is in the NC data of the bottom, it is clamped (no holes) and in the BOM.
-    let o = openecraft_core::production::openings(e, &prj.parts, Face::Bottom);
+    let o = openecraft_core::production::openings(e, &prj, Face::Bottom);
     assert!(o.iter().any(|o| o.item == id && o.round && (o.w - 25.5).abs() < 0.01));
-    assert!(openecraft_core::production::holes_on(e, &prj.parts, Face::Bottom).is_empty());
+    assert!(openecraft_core::production::holes_on(e, &prj, Face::Bottom).is_empty());
     // (with the demo's own gland for its motor cable)
     assert!(layout_material(&prj).iter().any(|m| m.0 == "GEN.GLAND-M25" && m.1 == 2.0));
     // Drawn with the model of its part, in its box and along the axis out of the face:
@@ -911,7 +911,7 @@ fn rails_have_their_profile_and_slots_along_their_length() {
         // The rail in its own colour, the heads of its screws in theirs.
         let tris: Vec<Tri> = painted.iter().filter(|(_, c)| c.is_none()).map(|(t, _)| *t).collect();
         let heads: Vec<Tri> = painted.iter().filter(|(_, c)| c.is_some()).map(|(t, _)| *t).collect();
-        let screws = openecraft_core::production::rail_fixings(it, &prj.parts).len();
+        let screws = openecraft_core::production::rail_fixings(it, &prj).len();
         assert!(screws >= 2 && heads.len() >= 32 * screws, "{} triangles of {screws} screw heads", heads.len());
         let pts: Vec<V3> = tris.iter().flatten().copied().collect();
         let lo = [0, 1, 2].map(|k| pts.iter().map(|p| p[k]).fold(f32::MAX, f32::min));
