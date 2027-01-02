@@ -1417,6 +1417,20 @@ fn a_line_takes_the_first_part_with_enough_cores_and_keeps_its_connections() {
     assert!(run(&mut s, "select_line", json!({ "cable": "-W77", "parts": "NOPE" })).unwrap_err().contains("No part"));
 }
 
+/// The refusal names what no part of the list has, not always the cores.
+#[test]
+fn a_line_without_a_part_says_what_is_missing() {
+    let mut s = demo();
+    let (key, _) = two_keys(&mut s);
+    s.project_mut().unwrap().parts.push(openecraft_core::parts::Part { number: "THIN".into(), group: "Cables".into(), voltage: "24 V".into(), tech_data: "Cores: 1 2 3\nCross-section: 1.5 mm²".into(), ..Default::default() });
+    let id = s.project_mut().unwrap().new_id();
+    s.project_mut().unwrap().cables.push(Cable { id, tag: "-W79".into(), cores: "1 2 3".into(), cross_section: "2.5 mm²".into(), ..Default::default() });
+    run(&mut s, "assign_core", json!({ "cable": "-W79", "core": "1", "connection": key })).unwrap();
+    let refused = |s: &mut Session, spares: u32| run(s, "select_line", json!({ "cable": "-W79", "parts": "THIN", "spares": spares })).unwrap_err();
+    assert_eq!(refused(&mut s, 1), "No cable part of the list with 2 cores has at least 2.5 mm²");
+    assert_eq!(refused(&mut s, 8), "No cable part of the list has 9 cores");
+}
+
 /// Without a list no thinner cable than the planned one is taken, and blank parameters count as missing.
 #[test]
 fn a_line_selected_without_a_list_keeps_the_cross_section() {

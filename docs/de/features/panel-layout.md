@@ -99,6 +99,11 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   (Geräte und Zubehör) gibt ihm von Hand Freiraum auf jeder Seite. Die
   Optionen bleiben bis *Zurücksetzen* eingestellt. Die Befehle `place_cabinet_device`, `place_part_device`,
   `place_devices_in_row`, `place_accessory` und `place_profile` nehmen dieselben Optionen.
+- **Verbindungsvorschau.** Mit Layoutbereich › Anzeigen › *Verbindungsvorschau* hat ein
+  Betriebsmittel, das verschoben oder platziert wird, dünne Linien zu den Betriebsmitteln im
+  Gehäuse, mit denen es verbunden ist, damit es in ihre Nähe gesetzt werden kann. Die Frontansicht
+  zeigt die auf derselben Seite, die 3D-Ansicht die auf allen Seiten. Eine gespeicherte Ansicht
+  behält die Einstellung.
 - **Anfasspunkt und Montagepunkt.** Ein einzeln gezogenes oder platziertes Element wird an
   einem seiner Punkte gehalten, dem *Anfasspunkt* (rot): den Kanten und der Mitte der
   Schienenrastung eines Betriebsmittels, den Ecken, Kantenmitten und der Mitte seiner

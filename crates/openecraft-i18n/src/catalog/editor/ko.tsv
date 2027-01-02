@@ -692,6 +692,7 @@ Connection definition point: defines number, colour, cross-section and cable cor
 Connection point designations	연결 지점 명칭
 Connection points 1 and 2 are connected inside	연결 지점 1과 2는 내부에서 연결되어 있습니다
 Connection points both have: {}	둘 다 가진 연결점: {}
+Connection preview	연결 미리 보기
 Connection:	연결:
 Connections ({})	연결({})
 Connections / harness	연결 / 하네스
@@ -728,11 +729,9 @@ Copies the saved workspaces, describes them, exports them one by one or puts a b
 Copies the selected projects into a folder, each stored as its original	선택한 프로젝트를 폴더에 복사하며, 각각 원본과 같은 형식으로 저장합니다
 Copies the selection for the following I/O points of the card	카드의 다음 I/O 포인트용으로 선택 항목을 복사합니다
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	페이지의 선택 항목(선택 항목이 없으면 현재 페이지)을 새 ID로 다른 열린 프로젝트에 복사하고 해당 프로젝트의 표준으로 그립니다. 선택 항목은 다른 프로젝트의 창에 표시된 페이지(회로도, 개요 또는 그래픽 페이지)의 원래 페이지와 같은 위치에 놓입니다. 페이지 목록에서 페이지를 다른 프로젝트의 창으로 끌어 놓을 수도 있습니다. 두 번째 프로젝트를 별도의 창에서 열어 두어야 합니다(보기 › 창 › 새 창에서 프로젝트 열기…)
-Copies the selection several times; devices get new tags, terminals new numbers.	선택 항목을 여러 번 복사합니다. 장치에는 새 태그가, 단자에는 새 번호가 지정됩니다.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	플러그인의 심볼을 프로젝트 라이브러리에 복사하여 삽입 센터에서 제공합니다. 이후 프로젝트는 플러그인 없이 그립니다
 Copies to {}	{}(으)로 복사합니다
 Copper busbar system: click start and end point	구리 부스바 시스템: 시작점과 끝점을 클릭하세요
-Copy / cut / paste (devices get new tags)	복사 / 잘라내기 / 붙여넣기(장치에 새 태그가 지정됨)
 Copy as a new machine	새 기계로 복사
 Copy as new	새로 복사
 Copy built-in…	기본 제공 항목 복사…
@@ -918,6 +917,7 @@ Device properties	장치 속성
 Device selection	장치 선택
 Device tags ({} of {} change)	장치 태그 ({} / {} 변경)
 Device tags, separated by commas	쉼표로 구분된 장치 태그
+Device tags…	장치 태그…
 Device {} exists: {} joins it with its functions, parts and places.	장치 {}이(가) 있습니다: {}이(가) 기능, 부품 및 위치와 함께 결합됩니다.
 Device {} with part {} placed in {}	장치 {0}(부품 {1})을(를) {2}에 배치함
 Device, terminal, wire and cable markers for marking software	마킹 소프트웨어용 장치, 단자, 전선 및 케이블 마커
@@ -1633,6 +1633,7 @@ Keep the identifying letters of each cable	각 케이블의 식별 문자 유지
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	키를 시스템 자격 증명 저장소에 보관(그렇지 않으면 편집기를 닫을 때까지 유효)
 Keep the luminaires on the ceiling	천장의 조명기구를 유지
 Keep the numbers given	지정된 번호 유지
+Keep the tags	태그 유지
 Keep the terminal designations	단자 명칭 유지
 Keep the values	값 유지
 Keep their part	해당 부품 유지
@@ -2025,6 +2026,7 @@ New sub-page	새 하위 페이지
 New subsection	새 하위 구역
 New swing frame	회전 프레임 새로 만들기
 New tag for {}	{}의 새 태그
+New tags	새 태그
 New terminal strip	새 단자대
 New terminal strip…	새 단자대…
 New title block	새 표제란
@@ -2465,6 +2467,8 @@ Paste pages adapted	페이지를 조정하여 붙여넣기
 Paste pages adapted…	페이지를 조정하여 붙여넣기…
 Paste rows	행 붙여넣기
 Paste to number later	붙여넣고 나중에 번호 매기기
+Paste with new tags	새 태그로 붙여넣기
+Pasted devices the project has already get new tags, or what Device tags… sets for pasting	프로젝트에 이미 있는 장치를 붙여넣으면 새 태그가 부여되거나 "장치 태그…"의 붙여넣기 설정이 적용됩니다
 Patches of sunlight	햇빛 얼룩
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	플레이트 위 케이블, 튜브 또는 전선의 경로: 모서리를 클릭하고, 두 번 클릭하거나 Enter로 완료
 Path function text	경로 기능 텍스트
@@ -3373,6 +3377,7 @@ Table import failed: {}	표 가져오기 실패: {}
 Tablet mode	태블릿 모드
 Tag field	태그 필드
 Tag placed by hand	수동으로 배치된 태그
+Tags to be numbered later (-K1?)	나중에 번호를 매길 태그 (-K1?)
 Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	시작값부터 빈 번호를 사용합니다. 그렇지 않으면 번호를 지정하지 않는 항목의 가장 큰 번호 다음부터 이어집니다
 Take multi-line from the open page	열린 페이지에서 다선 가져오기
 Take off all plastic covers	모든 플라스틱 커버 분리
@@ -3595,6 +3600,7 @@ The open project keeps its own number of undo steps: {}	열린 프로젝트에�
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	프로젝트의 작업 저널을 쓸 수 없으며 프로젝트 파일은 대기 중입니다. 최신 파일 형식에 대한 답변을 기다리거나 폴더에서 작업 또는 병합이 끝나기를 기다립니다. 그때까지 변경 내용은 이 프로그램의 메모리에만 있습니다. 프로그램을 열어 두십시오. 저장을 사용하면 파일이 무엇을 기다리는지 표시됩니다.
 The order of the terminals on the strip changes	단자대의 단자 순서가 변경됩니다
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	프로젝트의 라이브러리 항목을 찾는 순서 있는 표준, 종류별 목록, 그리고 각 항목의 표준과 고정
+The other paste commands go before this setting.	다른 붙여넣기 명령이 이 설정보다 우선합니다.
 The other way round than the rules for cables say; the reports of the cable follow	케이블 규칙과 반대 방향이며 케이블 보고서도 이를 따릅니다
 The page belongs to a switched-off option – read only	이 페이지는 비활성 옵션에 속합니다 – 읽기 전용
 The page has changed	페이지가 변경되었습니다
@@ -3611,6 +3617,7 @@ The part picture is no longer in the symbol	부품 이미지가 더 이상 심�
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	부품 데이터베이스는 모든 프로젝트가 공유합니다. 부품은 장치에 지정될 때 프로젝트로 복사됩니다.
 The parts of {} have no open function to place	{}의 부품에는 배치할 열린 기능이 없습니다
 The parts take the project symbols their functions name along, for projects that lack them	부품은 기능이 사용하는 프로젝트 심볼을 해당 심볼이 없는 프로젝트를 위해 포함합니다
+The pasted devices are new ones with the next free tags, whatever the project sets for pasting	프로젝트의 붙여넣기 설정과 관계없이, 붙여넣은 장치는 다음 빈 태그를 가진 새 장치가 됩니다
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	붙여넣은 장치에 물음표가 있는 태그(-K1?)가 부여됩니다. 번호는 장치 번호 지정에서 매깁니다
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	붙여넣은 기능은 장치 태그를 유지합니다. 새 장치가 되지 않고 같은 태그의 장치에 합쳐집니다
 The plane C0 of its light distribution turns with it	배광의 C0 평면이 함께 회전합니다
@@ -3990,6 +3997,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan	휠: 확대/축소 
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	휠: 확대/축소 · 드래그: 이동 · 실 클릭: 평면도 · 부지 경계의 꼭짓점 드래그
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	휠: 확대/축소 · 오른쪽 클릭: 취소 · 그래픽은 0.5mm, 연결 지점은 4mm 그리드에 맞춰짐
 When a symbol is placed	심볼을 배치할 때
+When devices the project has already are pasted	프로젝트에 이미 있는 장치를 붙여넣을 때
 When it differs from the page	페이지와 다를 때
 Where	위치
 Where it is on its way; drag to put it there by hand	이동 경로상의 현재 위치. 끌어서 수동으로 해당 위치에 놓을 수 있습니다
@@ -4003,6 +4011,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Where {} is used	{}의 사용 위치
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	열을 페이지마다 다시 시작할지, 프로젝트 또는 같은 구조의 페이지에 걸쳐 이어갈지 여부
 Which representation types refer to each other	서로 참조하는 표현 유형
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	장치를 이동하거나 배치하는 동안 외함에서 연결된 장치까지 가는 선을 표시합니다
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	도구가 점을 기다리는 동안: mm 로 기준점에서 x y, 마지막 점에서 @dx dy 또는 @길이<각도, 페이지에서 !x y 를 입력; 클릭처럼 작동
 Who created the project on the project server and when; not the drawing author below	프로젝트 서버에서 프로젝트를 만든 사람과 시간입니다. 아래의 도면 작성자가 아닙니다
 Who deleted an object is shown once the changes are saved	변경 사항을 저장하면 개체를 삭제한 사람이 표시됩니다
