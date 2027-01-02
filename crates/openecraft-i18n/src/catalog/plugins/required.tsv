@@ -2314,9 +2314,6 @@ Page the copies go to (default: the same page)	Seite, auf die die Kopien kommen 
 Page the section goes to	Seite, auf die der Ausschnitt kommt	Page où va la section	Página a la que va la sección
 Page to move it to (default: its page)	Seite, auf die es verschoben wird (Standard: seine Seite)	Page vers laquelle le déplacer (par défaut : sa page)	Página a la que se mueve (por defecto: su página)
 Page with the items (multi_line, single_line: a page; panel_2d: a mounting layout)	Seite mit den Elementen (multi_line, single_line: eine Seite; panel_2d: ein Montageplan)	Page avec les éléments (multi_line, single_line : une page ; panel_2d : une implantation)	Página con los elementos (multi_line, single_line: una página; panel_2d: una distribución de montaje)
-Page {} is no drawing	Seite {} ist keine Zeichnung	La page {} n'est pas un dessin	La página {} no es un dibujo
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Seite {} kann den Seitentyp {} nicht annehmen: Er basiert nicht auf dem Typ ihrer Art ({})	La page {} ne peut pas prendre le type de page {} : il n'est pas basé sur le type de son genre ({})	La página {} no puede tomar el tipo de página {}: no se basa en el tipo de su clase ({})
-Page {} holds functions, which a graphic page type does not take: {}	Seite {} enthält Funktionen, die ein Grafik-Seitentyp nicht aufnimmt: {}	La page {} contient des fonctions, qu'un type de page graphique n'accepte pas : {}	La página {} contiene funciones, que un tipo de página gráfico no admite: {}
 Page {} is no installation plan	Seite {} ist kein Installationsplan	La page {} n'est pas un plan d'installation	La página {} no es un plano de instalación
 Page {} is no model view	Seite {} ist keine Modellansicht	La page {} n'est pas une vue du modèle	La página {} no es una vista del modelo
 Page {} is no mounting layout	Seite {} ist kein Aufbauplan	La page {} n'est pas une implantation	La página {} no es un plano de montaje

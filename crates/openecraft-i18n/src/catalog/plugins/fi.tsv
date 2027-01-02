@@ -2150,9 +2150,6 @@ Page template (list_page_templates) instead of kind	Sivumalli (list_page_templat
 Page the copies go to (default: the same page)	Sivu, jolle kopiot tulevat (oletus: sama sivu)
 Page to move it to (default: its page)	Sivu, jolle symboli siirretään (oletus: sen oma sivu)
 Page with the items (multi_line, single_line: a page; panel_2d: a mounting layout)	Sivu, jolla kohteet ovat (multi_line, single_line: sivu; panel_2d: asennuspiirustus)
-Page {} is no drawing	Sivu {} ei ole piirustus
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Sivu {} ei voi ottaa sivutyyppiä {}: se ei perustu sivun lajin tyyppiin ({})
-Page {} holds functions, which a graphic page type does not take: {}	Sivulla {} on toimintoja, joita graafinen sivutyyppi ei ota: {}
 Page {} is no installation plan	Sivu {} ei ole asennussuunnitelma
 Page {} is no model view	Sivu {} ei ole mallinäkymä
 Page {} is no mounting layout	Sivu {} ei ole asennuskuva
