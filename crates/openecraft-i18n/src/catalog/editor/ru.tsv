@@ -95,6 +95,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	Этаж над самым верхним
 A local file opens locally, a server project is opened on the project server again	Локальный файл открывается локально, проект с сервера снова открывается на сервере проектов
 A local file or a project on the project server	Локальный файл или проект на сервере проектов
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	Главная клемма начинает область колодки, которая доходит до следующей главной клеммы: аппарат на рейке, у которого может быть собственное изделие
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Движение — это то, что перемещает схема: цилиндр выдвигается, пока включён его клапан, деталь перемещается, пока работает двигатель. Позиционные выключатели задействованы на участке пути.
 A mounting plane is made on the machine of the sheet metal faces	Монтажная плоскость изготавливается на станке для листовых поверхностей
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Монтажная плоскость на стойках: щёлкните в 3D-виде по монтажной панели или стенке шкафа (или по показанной поверхности), чтобы разместить её перед ней, затем перетащите маркеры, чтобы переместить
@@ -304,6 +305,8 @@ Approving needs an approver; you are \"{}\".	Утверждать может т�
 Arc	Дуга
 Archive and version	Архив и версия
 Archive project…	Архивировать проект…
+Area {}	Область {}
+Area {} to {}	Область от {} до {}
 Arrange	Расставить
 Array	Поле
 Arrow at the end	Стрелка в конце
@@ -1766,6 +1769,8 @@ Macro…	Макрос…
 Main earthing busbar	Главная заземляющая шина
 Main part of the device	Основное изделие устройства
 Main working window	Главное рабочее окно
+Make main terminals	Сделать главными клеммами
+Make ordinary terminals	Сделать обычными клеммами
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Создавайте собственные отчёты из форматов: объекты, фильтр, группы, сортировки и столбцы, с предпросмотром
 Make the selected elements of this project equal to the compared ones	Сделать выбранные элементы этого проекта такими же, как сравниваемые
 Maker	Производитель
@@ -1884,7 +1889,6 @@ Moves to the top level as page {}	Переходит на верхний уро�
 Moves to {}	Переходит в {}
 Moves to {} as page {}	Переходит в {} как лист {}
 Moving	Перемещение
-Multi-line	Многолинейная
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Многолинейные силовые символы и проводники для однолинейных символов текущего листа на новом листе
 Multiple copy	Многократное копирование
 Multiple copy…	Многократное копирование…
@@ -2367,6 +2371,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Изделие устройства по позиции
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Только часть обозначения листа (=A1+CAB1&EFS/3): устройства его не наследуют. Отключение удаляет его коды
 Part of the profile: generic types or parts from the parts store	Изделие профиля: универсальные типы или изделия из базы изделий
+Part of the strip	Изделие колодки
 Part of this function	Изделие этой функции
 Part prices	Цены изделий
 Part selection from the parts database	Выбор изделия из базы данных изделий
@@ -3146,7 +3151,6 @@ Simulation control	Управление симуляцией
 Simulation speed	Скорость симуляции
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Симуляция: щёлкните кнопку или выключатель, чтобы привести в действие; с Shift кнопка остаётся нажатой
 Single step	Один шаг
-Single-line	Однолинейный
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Однолинейные символы для силовых устройств схемы, у которых их ещё нет, на новом обзорном листе
 Site plan, building {}	Ситуационный план, здание {}
 Size {} × {} mm	Размер {} × {} мм
@@ -3488,6 +3492,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Макрос перезаписал значения, изменённые вручную: {}
 The macro {} does not hold a whole page	Макрос {} не содержит весь лист
 The main project is closed: nothing can be copied into it.	Основной проект закрыт: в него ничего нельзя скопировать.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	Главные клеммы делят колодку на области с собственными изделиями; без этого колодка — один аппарат со своими изделиями
 The merge or update of a branch of {} needs your answer in the Project branches pane	Слияние или обновление ветки проекта {} требует вашего ответа на панели Project branches
 The messages are those of an earlier state: check the project again before exporting them	Сообщения относятся к более раннему состоянию: перед экспортом проверьте проект снова
 The messages of the project check go along with the request	Сообщения проверки проекта прилагаются к запросу
@@ -3805,6 +3810,7 @@ Use as my default	Использовать как моё значение по �
 Use as project default	Использовать по умолчанию для проекта
 Use for all pages	Использовать для всех листов
 Use key	Использовать ключ
+Use main terminals	Использовать главные клеммы
 Use schemes	Использовать схемы
 Use the project's list	Использовать список проекта
 Use the title bar of the system	Использовать заголовок окна системы
@@ -4326,6 +4332,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	На выпущенных листах оставлено без изменений: {}
 {} on {}	{} на {}
 {} on {}: {}	{} на {}: {}
+{} open templates	Свободных шаблонов: {}
 {} options switched	Переключено опций: {}
 {} pages copied to {}	Листы ({}) скопированы в {}
 {} pages copied to {}, with 1 definition it lacked	Листы ({}) скопированы в {} вместе с 1 определением, которого там не было

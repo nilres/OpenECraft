@@ -161,6 +161,7 @@ A local file opens locally, a server project is opened on the project server aga
 A local file or a project on the project server	Eine lokale Datei oder ein Projekt auf dem Projektserver	Un fichier local ou un projet du serveur de projets	Un archivo local o un proyecto del servidor de proyectos
 A machine translation is already running	Eine maschinelle Übersetzung läuft bereits	Une traduction automatique est déjà en cours	Ya hay una traducción automática en curso
 A made-up value here could let a check pass that must not	Ein erfundener Wert könnte hier eine Prüfung bestehen lassen, die nicht bestehen darf	Une valeur inventée pourrait ici faire réussir un contrôle qui ne le doit pas	Un valor inventado aquí podría hacer que se supere una comprobación que no debe superarse
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	Eine Hauptklemme beginnt einen Bereich der Leiste, der bis zur nächsten reicht: ein Gerät auf der Schiene, das einen eigenen Artikel haben kann	Une borne principale commence une zone du bornier qui va jusqu'à la suivante : un appareil sur le rail qui peut avoir son propre article	Un borne principal empieza una zona de la regleta que llega hasta el siguiente: un aparato en el carril que puede tener su propio artículo
 A manufacturer for each role, from the catalogs with matching parts. A role it cannot fill takes a generic part, listed in the summary.	Ein Hersteller je Aufgabe, aus den Katalogen mit passenden Artikeln. Eine Aufgabe, die er nicht erfüllen kann, übernimmt ein generischer Artikel, in der Zusammenfassung aufgeführt.	Un fabricant par rôle, parmi les catalogues aux articles adaptés. Un rôle qu'il ne peut pas remplir prend un article générique, indiqué dans le résumé.	Un fabricante por función, de los catálogos con artículos adecuados. Una función que no pueda cubrir la toma un artículo genérico, indicado en el resumen.
 A merge is under way	Ein Merge ist im Gang	Une fusion est en cours	Hay una fusión en curso
 A merge of git waits in the folder of the project: finish it or take it back in the Git pane. Your changes are kept and written afterwards	Im Ordner des Projekts wartet ein Merge von git: Schließen Sie ihn im Git-Fenster ab, oder nehmen Sie ihn zurück. Ihre Änderungen werden aufbewahrt und danach geschrieben	Une fusion de git attend dans le dossier du projet : terminez-la ou annulez-la dans le volet Git. Vos modifications sont gardées et écrites ensuite	Una fusión de git espera en la carpeta del proyecto: termínela o deshágala en el panel Git. Sus cambios se conservan y se escriben después
@@ -488,6 +489,8 @@ Arc	Bogen	Arc	Arco
 Archive and version	Archiv und Version	Archive et version	Archivo y versión
 Archive project…	Projekt archivieren…	Archiver le projet…	Archivar proyecto…
 Archive {} made: {} files, {} pages	Archiv {} erstellt: {} Dateien, {} Seiten	Archive {} créée : {} fichiers, {} pages	Archivo comprimido {} creado: {} archivos, {} páginas
+Area {}	Bereich {}	Zone {}	Zona {}
+Area {} to {}	Bereich {} bis {}	Zone {} à {}	Zona {} a {}
 Arrange	Anordnen	Disposer	Distribuir
 Arrangement of {}	Anordnung von {}	Disposition de {}	Disposición de {}
 Array	Feld	Champ	Campo
@@ -2685,6 +2688,8 @@ Main part of the device	Hauptartikel des Betriebsmittels	Article principal du ma
 Main working window	Hauptarbeitsfenster	Fenêtre de travail principale	Ventana de trabajo principal
 Make an empty repository at GitHub or another server first, and enter its address here. Nothing is sent yet	Legen Sie zuerst ein leeres Repository bei GitHub oder auf einem anderen Server an und geben Sie hier seine Adresse ein. Es wird noch nichts gesendet	Créez d'abord un dépôt vide sur GitHub ou un autre serveur et saisissez ici son adresse. Rien n'est encore envoyé	Cree primero un repositorio vacío en GitHub u otro servidor e introduzca aquí su dirección. Todavía no se envía nada
 Make it mine	Zu meinem machen	Me l'approprier	Hacerlo mío
+Make main terminals	Zu Hauptklemmen machen	En faire des bornes principales	Convertir en bornes principales
+Make ordinary terminals	Zu gewöhnlichen Klemmen machen	En faire des bornes ordinaires	Convertir en bornes ordinarios
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Eigene Auswertungen aus Formaten erstellen: Objekte, Filter, Gruppen, Sortierungen und Spalten, mit Vorschau	Créer vos propres rapports à partir de formats : objets, filtre, groupes, tris et colonnes, avec un aperçu	Crear informes propios a partir de formatos: objetos, filtro, grupos, ordenaciones y columnas, con vista previa
 Make rooms	Räume anlegen	Créer les pièces	Crear salas
 Make the pull request	Pull Request erstellen	Créer la pull request	Crear el pull request
@@ -2848,7 +2853,6 @@ Moving	Verschieben	Déplacement	Mover
 Moving a device leaves its lines where they are; the check "Lines left by a move" lists each one that still ends open.	Beim Verschieben eines Geräts bleiben seine Linien stehen; die Prüfung "Durch Verschieben zurückgelassene Linien" listet jede, die noch offen endet.	Déplacer un appareil laisse ses lignes en place ; la vérification "Lignes laissées par un déplacement" liste chacune qui se termine encore ouverte.	Al mover un aparato sus líneas se quedan donde estaban; la comprobación "Líneas dejadas por un movimiento" lista cada una que aún termina abierta.
 Moving a device never changes its tag: Device numbering brings the tags in line with their places again.	Das Verschieben eines Betriebsmittels ändert nie sein Kennzeichen: Betriebsmittel nummerieren bringt die Kennzeichen wieder in Einklang mit ihren Plätzen.	Déplacer un appareil ne change jamais son repère : la numérotation des appareils remet les repères en accord avec leurs emplacements.	Mover un dispositivo nunca cambia su designación: la numeración de dispositivos vuelve a ajustar las designaciones a sus lugares.
 Moving {}…	{} wird verschoben…	Déplacement de {}…	Moviendo {}…
-Multi-line	Mehrpolig	Multifilaire	Multifilar
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Allpolige Leistungssymbole und Leiter für die einpoligen Symbole der aktuellen Seite, auf einer neuen Seite	Symboles de puissance multifilaires et conducteurs pour les symboles unifilaires de la page courante, sur une nouvelle page	Símbolos de potencia multifilares y conductores para los símbolos unifilares de la página actual, en una página nueva
 Multiple copy	Mehrfach kopieren	Copie multiple	Copia múltiple
 Multiple copy…	Mehrfach kopieren…	Copie multiple…	Copia múltiple…
@@ -3540,6 +3544,7 @@ Part of the device by position	Artikel des Betriebsmittels nach Position	Article
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Nur Teil der Seitenkennzeichnung (=A1+CAB1&EFS/3): Betriebsmittel erben sie nicht. Ausschalten entfernt ihre Codes	Seulement partie de la désignation de page (=A1+CAB1&EFS/3) : les appareils n'en héritent pas. Le désactiver supprime ses codes	Solo parte de la designación de página (=A1+CAB1&EFS/3): los dispositivos no lo heredan. Desactivarlo elimina sus códigos
 Part of the plant	Anlagenteil	Partie de l'installation	Parte de la instalación
 Part of the profile: generic types or parts from the parts store	Artikel des Profils: generische Typen oder Artikel aus dem Artikelstamm	Article du profilé : types génériques ou articles de la base d'articles	Artículo del perfil: tipos genéricos o artículos de la base de artículos
+Part of the strip	Artikel der Leiste	Article du bornier	Artículo de la regleta
 Part of this function	Artikel dieser Funktion	Article de cette fonction	Artículo de esta función
 Part prices	Artikelpreise	Prix des articles	Precios de los artículos
 Part row {}	Artikelzeile {}	Ligne d'article {}	Fila de artículo {}
@@ -4694,7 +4699,6 @@ Simulation with the PLC {}	Simulation mit der SPS {}	Simulation avec l'automate 
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Simulation: Taster oder Schalter anklicken, um ihn zu betätigen; mit Umschalt bleibt ein Taster gedrückt	Simulation : cliquez sur un bouton-poussoir ou un interrupteur pour l'actionner ; avec Maj, un bouton-poussoir reste enfoncé	Simulación: haga clic en un pulsador o un interruptor para accionarlo; con Mayús, un pulsador queda pulsado
 Single conductors in free air	Einzelne Leiter frei in Luft	Conducteurs isolés à l'air libre	Conductores individuales al aire libre
 Single step	Einzelschritt	Pas à pas	Paso a paso
-Single-line	Einpolig	Unifilaire	Unifilar
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Einpolige Symbole für die Leistungsgeräte des Stromlaufplans, die noch keine haben, auf einer neuen Übersichtsseite	Symboles unifilaires pour les appareils de puissance du schéma développé qui n'en ont pas encore, sur une nouvelle page de synoptique	Símbolos unifilares para los equipos de potencia del esquema desarrollado que aún no los tienen, en una nueva página de vista general
 Single-phase circuits of a unit	Einphasige Stromkreise einer Einheit	Circuits monophasés d'un logement	Circuitos monofásicos de una unidad
 Site plan, building {}	Lageplan, Gebäude {}	Plan de masse, bâtiment {}	Plano de situación, edificio {}
@@ -5282,6 +5286,7 @@ The macro {} does not hold a whole page	Das Makro {} enthält keine ganze Seite	
 The macro {} uses {} property definitions the project does not have:	Das Makro {} verwendet {} Eigenschaftsdefinitionen, die das Projekt nicht hat:	La macro {} utilise {} définitions de propriétés que le projet n'a pas :	La macro {} usa {} definiciones de propiedades que el proyecto no tiene:
 The macro's own drawing: save the selection or the page as a macro of the same name to replace it	Die eigene Zeichnung des Makros: Speichern Sie die Auswahl oder die Seite als Makro mit demselben Namen, um sie zu ersetzen	Le dessin propre à la macro : enregistrez la sélection ou la page comme macro du même nom pour le remplacer	El dibujo propio de la macro: guarde la selección o la página como macro con el mismo nombre para reemplazarlo
 The main project is closed: nothing can be copied into it.	Das Hauptprojekt ist geschlossen: Es kann nichts hineinkopiert werden.	Le projet principal est fermé : rien ne peut y être copié.	El proyecto principal está cerrado: no se puede copiar nada en él.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	Die Hauptklemmen teilen die Leiste in Bereiche mit eigenen Artikeln; ohne sie ist die Leiste ein Gerät mit ihren eigenen Artikeln	Les bornes principales divisent le bornier en zones avec leurs propres articles ; sans cela, le bornier est un seul appareil avec ses propres articles	Los bornes principales dividen la regleta en zonas con artículos propios; sin ello, la regleta es un solo aparato con sus propios artículos
 The manual is shown in English.	Das Handbuch wird auf Englisch angezeigt.	Le manuel est affiché en anglais.	El manual se muestra en inglés.
 The master library could not be read: {}	Die Stammbibliothek konnte nicht gelesen werden: {}	La bibliothèque maître n'a pas pu être lue : {}	No se pudo leer la biblioteca maestra: {}
 The master library has newer library items: check them before you synchronize	Die Stammbibliothek hat neuere Bibliothekselemente: Prüfen Sie sie, bevor Sie abgleichen	La bibliothèque maître a des éléments de bibliothèque plus récents : vérifiez-les avant de synchroniser	La biblioteca maestra tiene elementos de biblioteca más recientes: revíselos antes de sincronizar
@@ -5816,6 +5821,7 @@ Use for the whole strip	Für die ganze Leiste verwenden	Utiliser pour le bornier
 Use for this terminal	Für diese Klemme verwenden	Utiliser pour cette borne	Usar para este borne
 Use for {} terminals	Für {} Klemmen verwenden	Utiliser pour {} bornes	Usar para {} bornes
 Use key	Schlüssel verwenden	Utiliser la clé	Usar la clave
+Use main terminals	Hauptklemmen verwenden	Utiliser les bornes principales	Usar bornes principales
 Use plugin default	Plugin-Standard verwenden	Utiliser la valeur par défaut du plugin	Usar el valor predeterminado del plugin
 Use saved sign-in	Gespeicherte Anmeldung verwenden	Utiliser la connexion enregistrée	Usar la sesión guardada
 Use schemes	Schemata verwenden	Utiliser les schémas	Usar esquemas
@@ -6565,6 +6571,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} on released pages were left as they are	{} auf freigegebenen Seiten blieben unverändert	{} sur des pages libérées sont restées inchangées	{} en páginas liberadas se dejaron como estaban
 {} on {}	{} auf {}	{} sur {}	{} en {}
 {} on {}: {}	{} auf {}: {}	{} sur {} : {}	{} en {}: {}
+{} open templates	{} offene Vorlagen	{} modèles libres	{} plantillas libres
 {} options switched	{} Optionen geschaltet	{} options commutées	{} opciones conmutadas
 {} pages copied	{} Seiten kopiert	{} pages copiées	{} páginas copiadas
 {} pages copied to {}	{} Seiten nach {} kopiert	{} pages copiées dans {}	{} páginas copiadas a {}

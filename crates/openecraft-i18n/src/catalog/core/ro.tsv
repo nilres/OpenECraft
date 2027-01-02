@@ -2257,6 +2257,7 @@ Strip (mm)	Dezizolare (mm)
 Strip element {}	Element al șirului de borne {}
 Strip elements	Elemente ale șirului de borne
 Strip {} already has {} spare terminals	Șirul de borne {} are deja {} borne de rezervă
+Strip {} does not use main terminals: its parts are those of the whole strip	Șirul {} nu folosește borne principale: articolele sale sunt cele ale întregului șir
 Stripping from (mm)	Dezizolare de la (mm)
 Stripping to (mm)	Dezizolare la (mm)
 Stroke	Cursă
@@ -2365,6 +2366,7 @@ Terminal strip overview	Prezentare șiruri de borne
 Terminal strip {}	Șir de borne {}
 Terminal strips and PLC addresses	Șiruri de borne și adrese PLC
 Terminal {}	Bornă {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Borna {} a șirului {} are articolul {} al zonei sale: schimbați articolul zonei la borna ei principală
 Terminal, square (CH)	Bornă, pătrată (CH)
 Termination (from)	Terminație (de la)
 Termination (to)	Terminație (la)
@@ -2417,7 +2419,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Proiectul demonstrativ: intrări și ieșiri PLC, amplasarea în dulap cu șine, canale de cablu și aparate pe ușă, fasciculul ușii și cablul motorului.
 The drawing has more than one symbol (block OEC_SYMBOL)	Desenul are mai mult de un simbol (blocul OEC_SYMBOL)
 The drawing has more than {} MB	Desenul are mai mult de {} MB
-The drawing has more than {} objects	Desenul are mai mult de {} obiecte
 The drawing has more than {} points	Desenul are mai mult de {} puncte
 The drawing has no closed outline	Desenul nu are niciun contur închis
 The drawing of page {} cannot be read: {}	Desenul paginii {} nu poate fi citit: {}
@@ -3295,6 +3296,8 @@ yellow	galben
 {}: operations per year needed for the B10d of {}	{}: sunt necesare manevrele pe an pentru B10d al lui {}
 {}: part {} is not in the project parts	{}: articolul {} nu se află în articolele proiectului
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: articolul {} nu se află în articolele proiectului (Gestionare articole › sincronizare)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: articolul {} al bornei principale {} nu are un șablon de funcție pentru bornele {}, acestea nu au articol
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: articolul {} al bornei principale {} nu este cunoscut, bornele {} nu au articol
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: curent de vârf de scurtcircuit {} kA la sistemul de bare {} peste curentul său nominal de vârf admisibil {} kA
 {}: pin {} is not a pin of the part {}	{}: pinul {} nu este un pin al piesei {}
 {}: pin {} placed {} times	{}: pinul {} este plasat de {} ori
@@ -3330,7 +3333,9 @@ yellow	galben
 {}: terminal {} does not stand next to its block {}	{}: borna {} nu stă lângă blocul său {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: borna {} există deja; un al doilea simbol pe acel nivel ar fi aceeași bornă
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: borna {} are în fișierul proiectului un nivel care nu este de la 1 la 9; contează ca niciun nivel
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: borna {} este pe același bloc cu borna {} dinaintea ei, doar prima bornă a unui bloc poate fi bornă principală
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: borna {} stă pe blocul unei borne care nu este pe șir
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: borna {} este pe blocul bornei {}, dar în altă zonă
 {}: terminal {} uses {} levels, its part {} has {}	{}: borna {} folosește {} niveluri, articolul său {} are {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: bornele {} sunt la {} mm deasupra podelei, sunt necesari cel puțin {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: modelul 3D al {} are {} mm, carcasa {} mm: nu este folosit, vederea 3D arată pereți simpli

@@ -95,6 +95,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	En üsttekinin üzerine bir kat
 A local file opens locally, a server project is opened on the project server again	Yerel bir dosya yerel olarak açılır, sunucu projesi proje sunucusunda yeniden açılır
 A local file or a project on the project server	Yerel bir dosya veya proje sunucusundaki bir proje
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	Ana klemens, şeridin bir sonraki ana klemense kadar uzanan bir alanını başlatır: ray üzerinde kendi parçası olabilen bir cihaz
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Hareket, devrenin hareket ettirdiği şeydir: bir silindir valfi açıkken dışarı çıkar, bir iş parçası motor çalışırken ilerler. Konum şalterleri yolun bir bölümünde tahrik edilir.
 A mounting plane is made on the machine of the sheet metal faces	Montaj düzlemi, sac yüzeylerin makinesinde yapılır
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Mesafe parçaları üzerinde montaj düzlemi: önüne yerleştirmek için 3B görünümde montaj plakasına veya panonun bir duvarına (ya da gösterilen yüze) tıklayın, sonra taşımak için tutamaçlarını sürükleyin
@@ -311,6 +312,8 @@ Approving needs an approver; you are \"{}\".	Onaylamak için onaylayıcı olman�
 Arc	Yay
 Archive and version	Arşiv ve sürüm
 Archive project…	Projeyi arşivle…
+Area {}	Alan {}
+Area {} to {}	{} – {} alanı
 Arrange	Düzenle
 Array	Dizi
 Arrow at the end	Sonda ok
@@ -1832,6 +1835,8 @@ Macro…	Makro…
 Main earthing busbar	Ana topraklama barası
 Main part of the device	Cihazın ana parçası
 Main working window	Ana çalışma penceresi
+Make main terminals	Ana klemens yap
+Make ordinary terminals	Normal klemens yap
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Formatlardan kendi raporlarınızı oluşturun: nesneler, filtre, gruplar, sıralamalar ve sütunlar, önizlemeyle
 Make the selected elements of this project equal to the compared ones	Bu projenin seçili öğelerini karşılaştırılanlarla aynı yap
 Maker	Üretici
@@ -1952,7 +1957,6 @@ Moves to the top level as page {}	En üst düzeye {} sayfası olarak geçer
 Moves to {}	{} içine taşınır
 Moves to {} as page {}	{} bölümüne {} sayfası olarak geçer
 Moving	Taşıma
-Multi-line	Çok hatlı
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Geçerli sayfanın tek hatlı sembolleri için yeni bir sayfada çok hatlı güç sembolleri ve iletkenler
 Multiple copy	Çoklu kopyala
 Multiple copy…	Çoklu kopyala…
@@ -2444,6 +2448,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Konuma göre cihaz parçası
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Yalnızca sayfa tanımının parçası (=A1+CAB1&EFS/3): cihazlar onu devralmaz. Kapatmak kodlarını kaldırır
 Part of the profile: generic types or parts from the parts store	Profilin parçası: genel tipler veya parça deposundaki parçalar
+Part of the strip	Şeridin parçası
 Part of this function	Bu fonksiyonun parçası
 Part prices	Parça fiyatları
 Part selection from the parts database	Parça veritabanından parça seçimi
@@ -3242,7 +3247,6 @@ Simulation control	Simülasyon kumandası
 Simulation speed	Simülasyon hızı
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Simülasyon: kumanda etmek için bir butona veya şaltere tıklayın; Shift ile buton basılı kalır
 Single step	Tek adım
-Single-line	Tek hatlı
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Şemada henüz tek hatlı sembolü olmayan güç cihazları için yeni bir genel bakış sayfasında tek hatlı semboller
 Site plan, building {}	Vaziyet planı, bina {}
 Size {} × {} mm	Boyut {} × {} mm
@@ -3603,6 +3607,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Makro, elle değiştirilen değerlerin üzerine yazdı: {}
 The macro {} does not hold a whole page	{} makrosu sayfanın tamamını içermiyor
 The main project is closed: nothing can be copied into it.	Ana proje kapalı: içine hiçbir şey kopyalanamaz.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	Ana klemensler şeridi kendi parçaları olan alanlara böler; bu olmadan şerit, kendi parçaları olan tek bir cihazdır
 The merge or update of a branch of {} needs your answer in the Project branches pane	{} projesindeki bir dalın birleştirilmesi veya güncellenmesi Project branches panelinde yanıtınızı bekliyor
 The messages are those of an earlier state: check the project again before exporting them	İletiler önceki bir duruma ait: dışa aktarmadan önce projeyi yeniden kontrol edin
 The messages of the project check go along with the request	Proje kontrolünün mesajları istekle birlikte gönderilir
@@ -3933,6 +3938,7 @@ Use as page default	Sayfa varsayılanı yap
 Use as project default	Proje varsayılanı olarak kullan
 Use for all pages	Tüm sayfalar için kullan
 Use key	Anahtarı kullan
+Use main terminals	Ana klemensleri kullan
 Use schemes	Şemaları kullan
 Use the project's list	Projenin listesini kullan
 Use the title bar of the system	Sistemin başlık çubuğunu kullan
@@ -4466,6 +4472,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	Yayımlanmış sayfalardaki {} tanesi olduğu gibi bırakıldı
 {} on {}	{} ({})
 {} on {}: {}	{}, {} üzerinde: {}
+{} open templates	{} boş şablon
 {} options switched	{} seçenek değiştirildi
 {} pages copied to {}	{} sayfa {} projesine kopyalandı
 {} pages copied to {}, with 1 definition it lacked	{} sayfa {} projesine kopyalandı; eksik olan 1 tanım da eklendi

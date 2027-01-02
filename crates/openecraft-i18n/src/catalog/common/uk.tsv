@@ -493,6 +493,7 @@ Mounting layout	План монтажу
 Mounting layout {}	План монтажу {}
 Mounting plate	Монтажна панель
 Mounting rail	Монтажна рейка
+Multi-line	Багатолінійна
 NC contact	Розмикальний контакт
 NO contact	Замикальний контакт
 Name	Назва
@@ -682,7 +683,7 @@ Part picture	Зображення виробу
 Part {}	Виріб {}
 Partition	Розділювальна пластина
 Parts	Вироби
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Вироби (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Вироби (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Пройдено
 Password	Пароль
 Phase sequence	Чергування фаз
@@ -903,6 +904,7 @@ Signed in with Cloudflare Access	Виконано вхід через Cloudflare
 Signed out	Ви вийшли
 Signing in…	Вхід…
 Simulation	Симуляція
+Single-line	Однолінійна
 Single-line / multi-line	Однолінійна / багатолінійна
 Single-line diagram	Однолінійна схема
 Site	Ділянка
@@ -976,6 +978,7 @@ The changes are listed as files only: {}	Зміни показано лише я
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Команди в їхньому порядку: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Копії отримують наступний номер після найбільшого у своїй структурі або розділі
 The doors shown closed (otherwise they are left out and the inside shows)	Двері показано зачиненими (інакше їх пропущено і видно внутрішність)
+The drawing has more than {} objects	У кресленні понад {} об'єктів
 The first {} of {} rows	Перші {} з {} рядків
 The freestanding PV array {} stands outside the plot boundary	Наземне фотоелектричне поле {} стоїть за межею ділянки
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Засліплення оцінюється на припущених місцях: у сітці, сидячи, дивлячись уздовж обох осей приміщення

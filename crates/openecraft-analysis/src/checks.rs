@@ -1810,6 +1810,8 @@ fn check_clamp_wires(prj: &Project, conns: &[openecraft_core::netlist::Connectio
     /// The point, the symbol showing it and the cross-sections of its wires.
     type Clamp = (openecraft_parts::ConnectionPoint, (usize, u64), Vec<String>);
     let pieces = prj.pieces();
+    let tags = openecraft_core::strips::strip_tags(prj);
+    let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     let mut points: BTreeMap<String, Clamp> = BTreeMap::new();
     for c in conns.iter().filter(|c| c.joint.is_empty()) {
         for end in [c.a, c.b].map(|end| at_terminal(prj, &pieces, end)) {
@@ -1849,6 +1851,8 @@ fn check_clamp_wires(prj: &Project, conns: &[openecraft_core::netlist::Connectio
 /// T at the terminal where the wires are joined elsewhere). Two wires sharing a twin
 /// ferrule are fine.
 fn check_terminal_clamps(prj: &Project, conns: &[openecraft_core::netlist::Connection], ends: &openecraft_core::production::Ends) -> Vec<Issue> {
+    let tags = openecraft_core::strips::strip_tags(prj);
+    let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     // The far ends of the wires at each clamp.
     let mut wires: BTreeMap<(usize, usize, usize), Vec<String>> = BTreeMap::new();
     let pieces = prj.pieces();
