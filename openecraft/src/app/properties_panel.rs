@@ -86,6 +86,7 @@ impl App {
             editor: &mut self.editor,
             tab: &mut self.props_tab,
             grids: &mut self.properties_ui,
+            project: self.current,
             tab_step: self.tab_step.filter(|step| step.0 == super::commands_ui::Tabbed::Properties).map(|step| step.1),
             limits: PageLimits { shared: self.remote.shared.as_ref().filter(|_| self.current == crate::projects::MAIN), sections },
             outside,
