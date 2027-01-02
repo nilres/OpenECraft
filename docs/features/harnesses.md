@@ -23,6 +23,9 @@ tubes, sleeves and heat shrink on (parts of) segments, clips, cable ties, gromme
 brackets at locations; the check reports broken topologies and too small bend radii;
 export of the bundle in 3D (glTF, JT, SolidCraft).
 
+In a harness laid out in an enclosure a cable runs in the bundle as a whole: it counts
+with its own outer diameter, its cores have one length, and the exports name its shield.
+
 ## Material
 
 The material of a harness is the terminals, seals and cavity plugs of its ends, its protections by the length they
@@ -60,3 +63,10 @@ as long as the wire lengths require and as thick as its bundle, with nails, bran
 lengths and the pin table of every connector, on A3 at the smallest standard scale that
 fits (harness window › *Nailboard (SVG)…*, exporter `nailboard`, command
 `harness_nailboard`).
+
+A harness whose topology is stored is drawn with that topology: every segment in its set
+length and as thick as the wires through it, the branches where they leave the bundle, a
+nail at every node, protections and fixings at their place and listed with their parts
+below. Branches keep apart, so directions are those of the board and not of the
+cabinet. A segment that closes a loop is a dashed line, one too short for the scale has
+a break mark. A large bundle gets a larger sheet, up to A0.
