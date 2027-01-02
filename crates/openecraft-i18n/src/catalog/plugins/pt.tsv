@@ -344,6 +344,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Identificadores de dispositivo dos membros na ordem das posições, separados por vírgulas ou espaços
 Device {} already exists; with merge, {} joins it	O dispositivo {} já existe; com merge, {} é unido a ele
 Device {} is not numbered: it is on a released page or not among the devices to number	O dispositivo {} não é numerado: está em uma página liberada ou não está entre os dispositivos a numerar
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Dispositivos que o projeto já tem: new (padrão; as cópias são dispositivos com identificadores próprios) ou keep (as funções copiadas passam a fazer parte do dispositivo com o mesmo identificador)
 Devices with parts that are phased out or discontinued, and their change to the successors	Dispositivos com peças em descontinuação ou descontinuadas e sua mudança para as sucessoras
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Dispositivos, fios, potenciais, cabos, réguas de bornes, CLP, painel, fluidos, cálculos elétricos, estrutura e traduções
 Diameter in mm	Diâmetro em mm
@@ -1127,6 +1128,7 @@ Page name (default: all pages)	Nome da página (padrão: todas as páginas)
 Page name (default: next number)	Nome da página (padrão: próximo número)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Página do destino: full (padrão) ou local (número na seção se ambas as páginas estiverem na mesma seção)
 Page template (list_page_templates) instead of kind	Modelo de página (list_page_templates) em vez de kind
+Page the copies go to (default: the same page)	Página para onde vão as cópias (padrão: a mesma página)
 Page to move it to (default: its page)	Página para a qual movê-lo (padrão: a sua página)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	A página {} não pode receber o tipo de página {}: não se baseia no tipo do seu tipo ({})
 Page {} holds functions, which a graphic page type does not take: {}	A página {} contém funções, que um tipo de página gráfico não aceita: {}

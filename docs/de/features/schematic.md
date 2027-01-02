@@ -578,6 +578,12 @@ gleichen Typ auf der Seite dazu: gleiche Symbole, Leitungen, Texte, Formen derse
 Elemente auf einer ausgeblendeten oder gesperrten Ebene bleiben weg. Befehl: `set_properties`
 mit `objects`.
 
+*Einfügen* macht aus den kopierten Betriebsmitteln neue mit den nächsten freien Kennzeichen.
+*Einfügen und Kennzeichen behalten* (`Umschalt+V`) lässt die Kennzeichen, wie sie sind: Die
+Funktionen gehören zum Betriebsmittel mit demselben Kennzeichen, eine weitere Hauptfunktion
+als Hilfsfunktion; Kabel erhalten in beiden Fällen eigene Kennzeichen. Befehl: `copy_items`
+mit `tags` und `to_page`.
+
 ## Texte
 
 Freie Texte mit Drehung (0 … 359°, z. B. aufwärts lesend entlang einer

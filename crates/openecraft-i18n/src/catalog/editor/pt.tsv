@@ -539,7 +539,6 @@ Circuits of a generic manifold	Circuitos de um coletor genérico
 Circuits of the schematic	Circuitos do esquema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Classe do SPDA: a distância das descidas, a malha dos telhados planos e o ângulo de proteção
 Class {}	Classe {}
-Classification	Classificação
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor e outros agentes podem usar o projeto aberto no editor por meio do Model Context Protocol. Somente programas deste computador que têm o token o alcançam.
 Clear	Limpar
 Clear the search	Limpar a pesquisa
@@ -2371,6 +2370,7 @@ Parts with functions: the device gets the part, its first function is placed.	Pe
 Parts without a device ({})	Peças sem dispositivo ({})
 Parts: {}	Peças: {}
 Paste	Colar
+Paste and keep tags	Colar e manter identificadores
 Paste pages adapted	Colar páginas adaptadas
 Paste pages adapted…	Colar páginas adaptadas…
 Paste rows	Colar linhas
@@ -3502,6 +3502,7 @@ The part of the placed symbol could not be assigned.	Não foi possível atribuir
 The part picture is no longer in the symbol	A imagem da peça não está mais no símbolo
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	O banco de dados de peças é compartilhado por todos os projetos. As peças são copiadas para um projeto quando são atribuídas a um dispositivo.
 The parts take the project symbols their functions name along, for projects that lack them	As peças levam os símbolos do projeto que as suas funções nomeiam, para projetos que não os têm
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	As funções coladas mantêm seus identificadores de dispositivo: passam a fazer parte do dispositivo com o mesmo identificador em vez de formar um novo
 The plane C0 of its light distribution turns with it	O plano C0 de sua distribuição luminosa gira junto
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A tampa plástica do painel; sem ela veem-se o quadro, os trilhos e a fiação atrás dela
 The plastic covers of all panels of the field grid of this enclosure	As tampas plásticas de todos os campos da grade de campos deste gabinete

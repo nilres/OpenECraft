@@ -525,7 +525,6 @@ Circuits of a generic manifold	일반 분배기의 회로 수
 Circuits of the schematic	회로도의 회로
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	피뢰 시스템 등급: 인하 도선 간격, 평지붕 메시 및 보호각
 Class {}	등급 {}
-Classification	분류
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor 및 기타 에이전트는 Model Context Protocol을 통해 편집기에 열린 프로젝트를 사용할 수 있습니다. 토큰이 있는 이 컴퓨터의 프로그램만 접근할 수 있습니다.
 Clear	지우기
 Clear the search	검색 지우기
@@ -2305,6 +2304,7 @@ Parts with functions: the device gets the part, its first function is placed.	�
 Parts without a device ({})	장치가 없는 부품 ({})
 Parts: {}	부품: {}
 Paste	붙여넣기
+Paste and keep tags	태그를 유지하여 붙여넣기
 Paste pages adapted	페이지를 조정하여 붙여넣기
 Paste pages adapted…	페이지를 조정하여 붙여넣기…
 Paste rows	행 붙여넣기
@@ -3397,6 +3397,7 @@ The part of the placed symbol could not be assigned.	배치한 기호의 부품�
 The part picture is no longer in the symbol	부품 이미지가 더 이상 심볼에 없습니다
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	부품 데이터베이스는 모든 프로젝트가 공유합니다. 부품은 장치에 지정될 때 프로젝트로 복사됩니다.
 The parts take the project symbols their functions name along, for projects that lack them	부품은 기능이 사용하는 프로젝트 심볼을 해당 심볼이 없는 프로젝트를 위해 포함합니다
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	붙여넣은 기능은 장치 태그를 유지합니다. 새 장치가 되지 않고 같은 태그의 장치에 합쳐집니다
 The plane C0 of its light distribution turns with it	배광의 C0 평면이 함께 회전합니다
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	패널의 플라스틱 커버입니다. 없으면 프레임, 레일과 그 뒤의 배선이 보입니다
 The plastic covers of all panels of the field grid of this enclosure	이 외함의 필드 그리드에 있는 모든 패널의 플라스틱 커버

@@ -1650,6 +1650,26 @@ pub fn paste(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u
     paste_mapped(prj, page_i, clip, at).items
 }
 
+/// The tags of pasted devices the target has already.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum PasteTags {
+    /// They are devices of their own with the next free tags.
+    #[default]
+    New,
+    /// They keep their tags: the functions join the device of the target, whose main function, parts
+    /// and data stay; a pasted main function of it is an auxiliary one. Cables get tags of their own
+    /// all the same, as a core is there only once.
+    Keep,
+}
+
+impl PasteTags {
+    pub const KEYS: [&'static str; 2] = ["new", "keep"];
+
+    pub fn from_key(key: &str) -> Option<PasteTags> {
+        [PasteTags::New, PasteTags::Keep].into_iter().zip(PasteTags::KEYS).find(|(_, k)| *k == key).map(|(t, _)| t)
+    }
+}
+
 /// What [`paste_mapped`] added: the new items, their ids by the ids of the clip, and the device,
 /// plug and cable tags the target used already, in the structure of the target page,
 /// with the tags the copies got.
@@ -1672,16 +1692,22 @@ fn paste_shield(prj: &Project, clip: &Clip, clip_tag: &str, s: &mut SymbolInst) 
 
 /// [`paste`], telling which item became which and which tags changed.
 pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pasted {
-    paste_with(prj, page_i, clip, at, false)
+    paste_as(prj, page_i, clip, at, PasteTags::New)
+}
+
+/// [`paste_mapped`] with the tags of the devices the target has already as `tags` says.
+pub fn paste_as(prj: &mut Project, page_i: usize, clip: &Clip, at: P, tags: PasteTags) -> Pasted {
+    paste_with(prj, page_i, clip, at, false, tags)
 }
 
 /// Pastes items moved from another page of the project, as [`paste`] but with their tags, terminal numbers and PLC
 /// addresses kept: the functions of a device that stays elsewhere go on belonging to it.
 pub fn paste_moved(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u64> {
-    paste_with(prj, page_i, clip, at, true).items
+    paste_with(prj, page_i, clip, at, true, PasteTags::New).items
 }
 
-fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool) -> Pasted {
+#[allow(clippy::too_many_lines)]
+fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool, tags: PasteTags) -> Pasted {
     // A moved device is no copy: its main function may be among what stays.
     let own = if moved { std::borrow::Cow::Borrowed(clip) } else { with_main_functions(prj, clip) };
     let clip = &*own;
@@ -1739,7 +1765,9 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool)
     let placed_tag = |s: &SymbolInst| target.complete(&source.relative(&s.tag));
     let numbered: BTreeSet<String> = clip.symbols.iter().filter(own_function).map(placed_tag).filter(|t| !moved && existing.contains(t) && !continuing.contains(t)).collect();
     let devices: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.tag.is_empty() && !s.is_shield_point()).map(placed_tag).filter(|t| !continuing.contains(t)).collect();
-    renumber_nested(prj, &devices, |t| numbered.contains(t), &existing, &mut reserved, &mut rename);
+    if tags == PasteTags::New {
+        renumber_nested(prj, &devices, |t| numbered.contains(t), &existing, &mut reserved, &mut rename);
+    }
     // The new ids by the ids of the clip (those of a clip from elsewhere may repeat).
     let mut new_ids: Vec<(u64, u64)> = Vec::new();
     // Structure boxes first: the symbols take the structure of the place they land.
@@ -1761,6 +1789,11 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool)
         prj.pages[page_i].regions.push(x);
     }
     let joins = joined_plugs(prj, clip, &source, &target);
+    // The devices that have a main function: with their tags kept, a pasted one joins them as an auxiliary one.
+    let mut led: BTreeSet<String> = match tags {
+        PasteTags::New => BTreeSet::new(),
+        PasteTags::Keep => prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| !s.auxiliary && crate::placements::draws_main(prj, s)).map(|s| s.tag.clone()).collect(),
+    };
     let mut symbols_out = Vec::new();
     let mut terminal_numbers = PastedTerminals::default();
     // A plug is there with a placed pin or with a definition.
@@ -1785,8 +1818,11 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool)
         }
         if s.is_shield_point() { paste_shield(prj, clip, &clip_tag, &mut s); }
         if let Some(def) = prj.symbol(&s.sym) {
+            if tags == PasteTags::Keep && !s.tag.is_empty() && !s.is_placement() && s.box_role.is_device() && matches!(def.func, Func::Main { .. }) && !led.insert(s.tag.clone()) {
+                s.auxiliary = true;
+            }
             match s.func(&def) {
-                Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection if !moved && !s.is_shield_point() && existing.contains(&s.tag) && !continuing.contains(&s.tag) => {
+                Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection if !moved && tags == PasteTags::New && !s.is_shield_point() && existing.contains(&s.tag) && !continuing.contains(&s.tag) => {
                     if let Some(n) = rename.get(&s.tag) {
                         s.set_tag(n.clone());
                     } else {
@@ -1804,7 +1840,7 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool)
                 }
                 Func::Plug(kind) if !moved => {
                     // A plug is one device: a plug the target has already gets a new tag.
-                    if placed.contains(&s.tag) && !joins.contains(&s.tag) && !continuing.contains(&s.tag) && !rename.contains_key(&s.tag) {
+                    if tags == PasteTags::New && placed.contains(&s.tag) && !joins.contains(&s.tag) && !continuing.contains(&s.tag) && !rename.contains_key(&s.tag) {
                         let n = new_tag(prj, &s.tag, def.letter, &mut reserved);
                         rename.insert(s.tag.clone(), n.clone());
                         s.set_tag(n);
@@ -1814,8 +1850,9 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool)
                         s.label = next_plug_pin(prj, &s.tag, kind);
                     }
                 }
-                // Points on a card the target has already take its next free addresses.
+                // Points on a card the target has already take its next free addresses; kept, only where theirs is taken.
                 Func::Plc if !moved && existing.contains(&s.tag) && def.plc_channel.is_none() && def.plc_channels.is_empty()
+                    && (tags != PasteTags::Keep || prj.pages.iter().flat_map(|p| &p.symbols).any(|x| x.tag == s.tag && x.label == s.label))
                     && (crate::plc_hw::parse_address(&s.label).is_some() || plc_hw::parse_word_address(&s.label).is_some()) => {
                     s.label = next_plc_address(prj, &def, &s.tag);
                 }
@@ -2700,7 +2737,7 @@ pub fn move_pages(prj: &mut Project, m: &PageMove) -> Result<PagesMoved, String>
 }
 
 pub mod emit;
-pub use emit::{delete_ops, emit, move_ops, paste_ops, place_symbol_ops, rotate_ops};
+pub use emit::{delete_ops, emit, move_ops, paste_ops, paste_ops_as, place_symbol_ops, rotate_ops};
 
 /// Inserts a document page with the file after page `after`. Returns its index.
 pub fn add_document_page(prj: &mut Project, after: usize, name: &str, bytes: &[u8]) -> usize {

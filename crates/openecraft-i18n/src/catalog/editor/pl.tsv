@@ -540,7 +540,6 @@ Circuits of a generic manifold	Obiegi rozdzielacza ogólnego
 Circuits of the schematic	Obwody schematu
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Klasa ochrony odgromowej: odstęp przewodów odprowadzających, oczko dachów płaskich i kąt ochronny
 Class {}	Klasa {}
-Classification	Klasyfikacja
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor i inni agenci mogą korzystać z projektu otwartego w edytorze przez Model Context Protocol. Dostęp mają tylko programy na tym komputerze, które mają token.
 Clear	Wyczyść
 Clear the search	Wyczyść wyszukiwanie
@@ -2373,6 +2372,7 @@ Parts with functions: the device gets the part, its first function is placed.	Ar
 Parts without a device ({})	Artykuły bez urządzenia ({})
 Parts: {}	Artykuły: {}
 Paste	Wklej
+Paste and keep tags	Wklej i zachowaj oznaczenia
 Paste pages adapted	Wklej strony z dostosowaniem
 Paste pages adapted…	Wklej strony z dostosowaniem…
 Paste rows	Wklej wiersze
@@ -3507,6 +3507,7 @@ The part of the placed symbol could not be assigned.	Nie można przypisać artyk
 The part picture is no longer in the symbol	Obrazu artykułu nie ma już w symbolu
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza danych artykułów jest wspólna dla wszystkich projektów. Artykuły są kopiowane do projektu, gdy zostaną przypisane do urządzenia.
 The parts take the project symbols their functions name along, for projects that lack them	Artykuły zabierają symbole projektu, które wskazują ich funkcje, dla projektów, które ich nie mają
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Wklejone funkcje zachowują oznaczenia urządzeń: dołączają do urządzenia o tym samym oznaczeniu, zamiast tworzyć nowe
 The plane C0 of its light distribution turns with it	Płaszczyzna C0 jej rozsyłu światła obraca się razem z nią
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Osłona pola z tworzywa; bez niej widać ramę, szyny i okablowanie za nią
 The plastic covers of all panels of the field grid of this enclosure	Osłony z tworzywa wszystkich pól siatki pól tej obudowy
