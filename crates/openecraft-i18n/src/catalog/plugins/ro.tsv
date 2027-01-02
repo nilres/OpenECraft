@@ -223,6 +223,7 @@ Connection point designation or number (1, 2, …)	Denumirea punctului de conexi
 Connection point designations separated by commas or blanks	Denumiri ale punctelor de conexiune separate prin virgule sau spații
 Connection point designations, comma separated, e.g. 13,14	Denumiri ale punctelor de conexiune, separate prin virgulă, de ex. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Punct de conectare, de ex. -K1:13, sau un echipament, de ex. -K1 (toate punctele sale de conectare)
+Connection {} is on a cable or does not run between the devices of cable {}	Conexiunea {} este pe un cablu sau nu leagă aparatele cablului {}
 Connector id (required unless removing)	ID conector (obligatoriu, cu excepția eliminării)
 Connects two connection points with wires routed around symbols and other wires	Conectează două puncte de conexiune cu conductoare care ocolesc simbolurile și alte conductoare
 Constraints of the panel layout	Constrângerile dispunerii dulapului
@@ -434,6 +435,7 @@ Files cannot be written here: leave out the path to get the content	Aici nu se p
 Files: dxf (default), dwg or csv	Fișiere: dxf (implicit), dwg sau csv
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Caută și înlocuiește text într-o coloană a tuturor rândurilor (filtrate); fără text de căutat, coloana se completează cu textul de înlocuire
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Caută text în întregul proiect: pagini, identificatori de dispozitiv, texte de funcție, texte libere, numere de conductor, borne, cabluri, articole, descrieri și valorile proprietăților definite
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Găsește conexiunile fără cablu dintre aceleași aparate ca și conexiunile desenate ale unui cablu și pune fiecare pe un conductor liber potrivit după regulile reassign_cores. Conexiunile cablului rămân pe conductoarele lor. Indică conexiunile pentru care niciun conductor liber nu se potrivește, care rămân fire simple
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Găsește cel mai mic câmp regulat de corpuri de iluminat ale unui articol pe tavanul unei încăperi care atinge iluminarea cerută, calculând câmpuri de rânduri și coloane: numărul de corpuri de iluminat, coloanele, rândurile și distanța dintre ele (mm), locurile în planul încăperii (x, z în mm) și ce obține încăperea cu ele: iluminarea menținută în medie și în cel mai întunecat punct (lx), uniformitatea, dacă iluminarea și uniformitatea sunt atinse, ponderea fluxului luminos care ajunge pe planul util și puterea (W, W/m²). Corpurile de iluminat de pe pereți rămân și se iau în calcul. Nu modifică nimic
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Găsește cea mai mică mărime standard a unui sistem de carcase care cuprinde amplasarea și o aplică
 Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Găsește ce înseamnă un cod de pe o etichetă sau listă din atelier: conductoare trasate după număr, punct de conexiune, aparat sau ID din listele pentru mașini de conductoare și elemente ale tabloului după eticheta de aparat sau numărul de articol
@@ -1038,6 +1040,7 @@ Only doors and windows open	Doar ușile și ferestrele se deschid
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Doar pentru paginile de acest tip: schematic, cover, report, mounting, overview, graphic sau document
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Doar pentru acest tip de element de bibliotecă (de ex. plot_frame): general singur îi dă doar General, o ordine goală îl readuce la lista proiectului
 Only lines without a translation into this language	Doar rândurile fără traducere în această limbă
+Only list the connections and their cores, change nothing	Doar listează conexiunile și conductoarele lor, nu modifică nimic
 Only list the new tags, change nothing	Numai listează noii identificatori, nu modifică nimic
 Only list what would be sent (default true); false sends it	Doar listează ce s-ar trimite (implicit true); false trimite
 Only list what would change	Doar listează ce s-ar schimba
@@ -1065,6 +1068,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Numai aceste tipuri, separate prin virgule: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Numai aceste tipuri, separate prin virgule: page, function_text, text, description
 Only these objects (ids of page items)	Doar aceste obiecte (ID-uri ale elementelor de pagină)
+Only these of the connections found, keys separated by spaces; without it all of them	Doar acestea dintre conexiunile găsite, chei separate prin spații; fără indicare, toate
 Only these pages (names separated by commas)	Numai aceste pagini (nume separate prin virgule)
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Doar acest aspect: assignment (==), function (=), installation (++), location (+), other (#) sau product (-); implicit: toate
 Only this block	Doar acest bloc
@@ -1965,13 +1969,9 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {} segments need {} bends	{} segmente necesită {} îndoiri
 {} takes one of {}, not {}	{} acceptă una dintre {}, nu {}
 {} would stand outside the room {}	{} ar sta în afara încăperii {}
+{}: none of its connections is drawn yet, so its devices are not known	{}: niciuna dintre conexiunile sale nu este desenată încă, deci aparatele sale nu sunt cunoscute
 {}: part {} is being phased out	{}: articolul {} este în curs de retragere
 {}: part {} is being phased out, successor {}	{}: articolul {} este în curs de retragere, succesor {}
 {}: part {} is discontinued	{}: articolul {} este scos din fabricație
 {}: part {} is discontinued, successor {}	{}: articolul {} este scos din fabricație, succesor {}
 {}: the program to run is missing	{}: lipsește programul de executat
-Connection {} is on a cable or does not run between the devices of cable {}	Conexiunea {} este pe un cablu sau nu leagă aparatele cablului {}
-Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Găsește conexiunile fără cablu dintre aceleași aparate ca și conexiunile desenate ale unui cablu și pune fiecare pe un conductor liber potrivit după regulile reassign_cores. Conexiunile cablului rămân pe conductoarele lor. Indică conexiunile pentru care niciun conductor liber nu se potrivește, care rămân fire simple
-Only list the connections and their cores, change nothing	Doar listează conexiunile și conductoarele lor, nu modifică nimic
-Only these of the connections found, keys separated by spaces; without it all of them	Doar acestea dintre conexiunile găsite, chei separate prin spații; fără indicare, toate
-{}: none of its connections is drawn yet, so its devices are not known	{}: niciuna dintre conexiunile sale nu este desenată încă, deci aparatele sale nu sunt cunoscute

@@ -623,6 +623,7 @@ Code step	Passo di codice
 Codes of the classes	Codici delle classi
 Codes of the structure management	Codici della gestione strutture
 Collaboration	Collaborazione
+Collect connections	Raccogli collegamenti
 Collect texts from the project	Raccogli testi dal progetto
 Collision classes	Classi di collisione
 Colour / cross-section	Colore / sezione
@@ -676,6 +677,7 @@ Connection points 1 and 2 are connected inside	I punti di connessione 1 e 2 sono
 Connection:	Collegamento:
 Connections ({})	Collegamenti ({})
 Connections / harness	Collegamenti / cablaggio
+Connections added to the cable: {}.	Collegamenti aggiunti al cavo: {}.
 Connections of four or more wires always have a dot.	Le giunzioni di quattro o più fili hanno sempre un punto.
 Connections whose two ends are both on selected wires	Collegamenti con entrambe le estremità su conduttori selezionati
 Connections without a defined potential	Collegamenti senza potenziale definito
@@ -1972,6 +1974,7 @@ No cables defined.	Nessun cavo definito.
 No cables yet. Draw a cable definition across wires or add a cable.	Ancora nessun cavo. Traccia una definizione cavo attraverso i conduttori o aggiungi un cavo.
 No change requests yet.	Ancora nessuna richiesta di modifica.
 No changes since revision {}.	Nessuna modifica dalla revisione {}.
+No connection fits a free core of the cable.	Nessun collegamento è adatto a un conduttore libero del cavo.
 No data of other systems imported yet.	Nessun dato di altri sistemi ancora importato.
 No device has its main function in the box.	Nessun dispositivo ha la sua funzione principale nel riquadro.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Nessun dispositivo ha ancora dati di montaggio: assegna ai dispositivi articoli con dimensioni (Proprietà › Articoli).
@@ -3588,6 +3591,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Posizioni, misure
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Nel segmento ci sono più dispositivi pianificati {}: cambia la sigla di uno di essi
 There are several segments {}: rename one of them	Ci sono più segmenti {}: rinominane uno
+There is no other connection between the devices of the cable.	Non ci sono altri collegamenti tra i dispositivi del cavo.
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Queste opzioni sono state copiate senza la loro condizione del configuratore, che la destinazione non ha o non soddisfa: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Questi articoli del progetto indicano il simbolo. Senza di esso subentra il simbolo integrato del tipo:
 These settings are edited in their panes:	Queste impostazioni si modificano nei rispettivi riquadri:
@@ -3854,6 +3858,7 @@ Wires crossing without connection	Fili che si incrociano senza collegamento
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Da qui devono partire conduttori in tutte e quattro le direzioni. Fino ad allora il collegamento è concatenato nell'ordine dello schema.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	I conduttori di una classe ne assumono colore, sezione e tipo di conduttore se non impostati sul conduttore o sul suo punto di definizione collegamento; la classe non li collega mai.
 Wires of the connection	Fili del collegamento
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	I fili senza cavo tra gli stessi dispositivi di questo cavo ricevono i suoi conduttori liberi, ciascuno quello adatto
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Anche i conduttori seguono i percorsi 3D che tengono conto degli ostacoli, invece delle sole canaline sulla piastra
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	I conduttori senza colore o sezione propri li prendono dal potenziale del loro collegamento; le anime dei cavi mantengono i valori del cavo.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Fili, canaline aperte, pareti davanti e le altre impostazioni di Spazio di montaggio › Mostra con un clic
@@ -4362,8 +4367,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista tubi / tubazioni
 🔎 Data portal	🔎 Data Portal
 🗄 Parts database	🗄 Database articoli
-Collect connections	Raccogli collegamenti
-Connections added to the cable: {}.	Collegamenti aggiunti al cavo: {}.
-No connection fits a free core of the cable.	Nessun collegamento è adatto a un conduttore libero del cavo.
-There is no other connection between the devices of the cable.	Non ci sono altri collegamenti tra i dispositivi del cavo.
-Wires on no cable between the same devices as this cable get its free cores, each one that fits	I fili senza cavo tra gli stessi dispositivi di questo cavo ricevono i suoi conduttori liberi, ciascuno quello adatto

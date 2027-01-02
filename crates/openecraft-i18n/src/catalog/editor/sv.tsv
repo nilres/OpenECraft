@@ -623,6 +623,7 @@ Code step	Kodsteg
 Codes of the classes	Klassernas koder
 Codes of the structure management	Strukturhanteringens koder
 Collaboration	Samarbete
+Collect connections	Samla förbindningar
 Collect texts from the project	Samla in texter från projektet
 Collision classes	Kollisionsklasser
 Colour / cross-section	Färg / tvärsnitt
@@ -676,6 +677,7 @@ Connection points 1 and 2 are connected inside	Anslutningspunkt 1 och 2 är inte
 Connection:	Förbindelse:
 Connections ({})	Förbindelser ({})
 Connections / harness	Förbindelser / kabelstam
+Connections added to the cable: {}.	Förbindningar som lagts till kabeln: {}.
 Connections of four or more wires always have a dot.	Förbindelser mellan fyra eller fler ledningar har alltid en punkt.
 Connections whose two ends are both on selected wires	Förbindelser vars båda ändar ligger på markerade ledningar
 Connections without a defined potential	Förbindelser utan definierad potential
@@ -1972,6 +1974,7 @@ No cables defined.	Inga kablar definierade.
 No cables yet. Draw a cable definition across wires or add a cable.	Inga kablar ännu. Rita en kabeldefinition tvärs över ledningar eller lägg till en kabel.
 No change requests yet.	Inga ändringsbegäranden ännu.
 No changes since revision {}.	Inga ändringar sedan revision {}.
+No connection fits a free core of the cable.	Ingen förbindning passar en ledig ledare i kabeln.
 No data of other systems imported yet.	Inga data från andra system har importerats ännu.
 No device has its main function in the box.	Ingen apparat har sin huvudfunktion i rutan.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Ingen apparat har monteringsdata ännu: tilldela apparaterna artiklar med mått (Egenskaper › Artiklar).
@@ -3588,6 +3591,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Deras platser, m�
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Det finns flera planerade apparater {} i segmentet: ändra beteckningen på en av dem
 There are several segments {}: rename one of them	Det finns flera segment {}: byt namn på ett av dem
+There is no other connection between the devices of the cable.	Det finns ingen annan förbindning mellan kabelns apparater.
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Dessa alternativ kom med utan sitt konfiguratorvillkor, som målet inte har eller inte uppfyller: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Dessa artiklar i projektet anger symbolen. Utan den träder den inbyggda symbolen för slaget in:
 These settings are edited in their panes:	Dessa inställningar redigeras i sina paneler:
@@ -3854,6 +3858,7 @@ Wires crossing without connection	Ledningar som korsar utan förbindelse
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Ledare måste utgå härifrån i alla fyra riktningar. Till dess kedjas förbindelsen i schemats ordning.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Ledningar i en klass får dess färg, tvärsnitt och ledningstyp om de inte är satta på ledningen eller dess förbindelsedefinitionspunkt; klassen förbinder dem aldrig.
 Wires of the connection	Förbindelsens ledare
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Trådar utan kabel mellan samma apparater som denna kabel får dess lediga ledare, var och en en som passar
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Ledningar tar också de 3D-vägar som tar hänsyn till hinder, i stället för bara kabelkanalerna på plåten
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Ledningar utan egen färg eller eget tvärsnitt hämtar dem från potentialen för sin förbindelse; kabelledare behåller kabelns värden.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Ledare, öppna kabelkanaler, väggar framför och de andra inställningarna i Monteringsutrymme › Visa med ett klick
@@ -4362,8 +4367,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rör- / slanglista
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabas
-Collect connections	Samla förbindningar
-Connections added to the cable: {}.	Förbindningar som lagts till kabeln: {}.
-No connection fits a free core of the cable.	Ingen förbindning passar en ledig ledare i kabeln.
-There is no other connection between the devices of the cable.	Det finns ingen annan förbindning mellan kabelns apparater.
-Wires on no cable between the same devices as this cable get its free cores, each one that fits	Trådar utan kabel mellan samma apparater som denna kabel får dess lediga ledare, var och en en som passar

@@ -604,6 +604,7 @@ Code step	代码步骤
 Codes of the classes	各类别的代码
 Codes of the structure management	结构标识符管理的代码
 Collaboration	协作
+Collect connections	收集连接
 Collect texts from the project	从项目中收集文本
 Collision classes	碰撞类别
 Colour / cross-section	颜色 / 截面积
@@ -656,6 +657,7 @@ Connection points 1 and 2 are connected inside	连接点 1 和 2 在内部相连
 Connection:	连接：
 Connections ({})	连接（{}）
 Connections / harness	连接 / 线束
+Connections added to the cable: {}.	已添加到电缆的连接：{}。
 Connections of four or more wires always have a dot.	四根及以上导线的连接始终带有圆点。
 Connections whose two ends are both on selected wires	两端都位于所选导线上的连接
 Connections without a defined potential	没有定义电位的连接
@@ -1916,6 +1918,7 @@ No cables defined.	未定义电缆。
 No cables yet. Draw a cable definition across wires or add a cable.	尚无电缆。在导线上绘制电缆定义或添加电缆。
 No change requests yet.	尚无变更请求。
 No changes since revision {}.	自修订 {} 以来没有更改。
+No connection fits a free core of the cable.	没有连接适合该电缆的空闲线芯。
 No data of other systems imported yet.	尚未导入其他系统的数据。
 No device has its main function in the box.	没有设备的主功能位于框内。
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	尚无设备具有安装数据：请为设备分配带尺寸的部件（属性 › 部件）。
@@ -3469,6 +3472,7 @@ Their places, sizes and busbars are set in the Buildings pane.	其位置、尺�
 Theme	主题
 There are several planned devices {} in the segment: change the tag of one of them	规划段中有多个已规划设备 {}：请更改其中一个的位号
 There are several segments {}: rename one of them	有多个规划段 {}：请重命名其中一个
+There is no other connection between the devices of the cable.	该电缆的设备之间没有其他连接。
 These options came along without their configurator condition, which the target does not have or does not meet: {}	这些选项已复制，但不带配置器条件，因为目标没有该条件或不满足该条件：{}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	项目的以下部件指定了此符号。没有该符号时，将使用该类型的内置符号代替:
 These settings are edited in their panes:	这些设置在各自的窗格中编辑：
@@ -3731,6 +3735,7 @@ Wires crossing without connection	无连接交叉的导线
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	此处必须有连接线通往四个方向。在此之前连接按原理图顺序串接。
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	除非在导线或其连接定义点上已设置，否则类别的导线采用其颜色、截面积和导线类型；类别从不连接它们。
 Wires of the connection	连接的导线
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	与此电缆位于相同设备之间且不属于电缆的导线获得其空闲线芯，各取合适的一根
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	导线也采用避障的 3D 路径，而不是仅使用安装板上的线槽
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	没有自身颜色或截面积的导线从其连接的电位获取；电缆芯线保留电缆的值。
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	一键切换导线、打开的线槽、前方的墙以及 布局空间 › 显示 中的其他设置
@@ -4221,8 +4226,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 管材 / 管道列表
 🔎 Data portal	🔎 数据门户
 🗄 Parts database	🗄 部件数据库
-Collect connections	收集连接
-Connections added to the cable: {}.	已添加到电缆的连接：{}。
-No connection fits a free core of the cable.	没有连接适合该电缆的空闲线芯。
-There is no other connection between the devices of the cable.	该电缆的设备之间没有其他连接。
-Wires on no cable between the same devices as this cable get its free cores, each one that fits	与此电缆位于相同设备之间且不属于电缆的导线获得其空闲线芯，各取合适的一根

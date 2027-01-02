@@ -223,6 +223,7 @@ Connection point designation or number (1, 2, …)	Označení přípojného bodu
 Connection point designations separated by commas or blanks	Označení přípojných bodů oddělená čárkami nebo mezerami
 Connection point designations, comma separated, e.g. 13,14	Označení přípojných bodů oddělená čárkou, např. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Připojovací bod, např. -K1:13, nebo zařízení, např. -K1 (všechny jeho připojovací body)
+Connection {} is on a cable or does not run between the devices of cable {}	Spojení {} je na kabelu nebo nevede mezi přístroji kabelu {}
 Connector id (required unless removing)	ID konektoru (povinné, pokud se neodebírá)
 Connects two connection points with wires routed around symbols and other wires	Propojí dva přípojné body vodiči vedenými kolem symbolů a jiných vodičů
 Constraints of the panel layout	Vazby rozložení rozvaděče
@@ -435,6 +436,7 @@ Files cannot be written here: leave out the path to get the content	Sem nelze za
 Files: dxf (default), dwg or csv	Soubory: dxf (výchozí), dwg nebo csv
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Najde a nahradí text ve sloupci všech (filtrovaných) řádků; bez hledaného textu se sloupec vyplní náhradou
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Vyhledá text v celém projektu: stránky, označení přístrojů, texty funkcí, volné texty, čísla vodičů, svorky, kabely, artikly, popisy a hodnoty definovaných vlastností
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Najde spojení bez kabelu, která vedou mezi stejnými přístroji jako nakreslená spojení kabelu, a každé umístí na vhodnou volnou žílu podle pravidel reassign_cores. Spojení kabelu zůstávají na svých žílách. Uvede spojení, pro která se nehodí žádná volná žíla; zůstávají jednotlivými vodiči
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Najde nejmenší pravidelné pole svítidel artiklu na stropě místnosti, které dosáhne požadované osvětlenosti, výpočtem polí z řad a sloupců: počet svítidel, sloupce, řady a jejich rozteč (mm), místa v půdorysu místnosti (x, z v mm) a co místnost s nimi získá: udržovanou osvětlenost v průměru a v nejtmavším bodě (lx), rovnoměrnost, zda je osvětlenost a rovnoměrnost dosažena, podíl světelného toku, který dopadá na pracovní rovinu, a příkon (W, W/m²). Svítidla na stěnách zůstávají a započítávají se. Nic nemění
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Najde nejmenší standardní velikost systému skříní, která pojme rozvržení, a použije ji
 Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Najde, co znamená kód na štítku nebo seznamu v dílně: položené vodiče podle čísla, připojovacího bodu, přístroje nebo ID ze seznamů pro stroje na vodiče a prvky rozváděče podle označení přístroje nebo čísla artiklu
@@ -1039,6 +1041,7 @@ Only doors and windows open	Otevírají se jen dveře a okna
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Jen pro stránky tohoto typu: schematic, cover, report, mounting, overview, graphic nebo document
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Jen pro tento druh položky knihovny (např. plot_frame): samotné general mu dá jen General, prázdné pořadí jej vrátí k seznamu projektu
 Only lines without a translation into this language	Jen řádky bez překladu do tohoto jazyka
+Only list the connections and their cores, change nothing	Pouze vypsat spojení a jejich žíly, nic neměnit
 Only list the new tags, change nothing	Pouze vypsat nová označení, nic neměnit
 Only list what would be sent (default true); false sends it	Jen vypsat, co by se odeslalo (výchozí true); false to odešle
 Only list what would change	Jen vypsat, co by se změnilo
@@ -1066,6 +1069,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Pouze tyto druhy, oddělené čárkami: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Pouze tyto druhy, oddělené čárkami: page, function_text, text, description
 Only these objects (ids of page items)	Jen tyto objekty (ID prvků stránky)
+Only these of the connections found, keys separated by spaces; without it all of them	Pouze tato z nalezených spojení, klíče oddělené mezerami; bez zadání všechna
 Only these pages (names separated by commas)	Pouze tyto stránky (názvy oddělené čárkami)
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Jen tento aspekt: assignment (==), function (=), installation (++), location (+), other (#) nebo product (-); výchozí: všechny
 Only this block	Jen tento blok
@@ -1966,13 +1970,9 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {} segments need {} bends	{} úseků vyžaduje {} ohybů
 {} takes one of {}, not {}	{} přijímá jednu z hodnot {}, ne {}
 {} would stand outside the room {}	{} by stála mimo místnost {}
+{}: none of its connections is drawn yet, so its devices are not known	{}: žádné z jeho spojení zatím není nakresleno, jeho přístroje proto nejsou známy
 {}: part {} is being phased out	{}: artikl {} dobíhá
 {}: part {} is being phased out, successor {}	{}: artikl {} dobíhá, nástupce {}
 {}: part {} is discontinued	{}: výroba artiklu {} je ukončena
 {}: part {} is discontinued, successor {}	{}: výroba artiklu {} je ukončena, nástupce {}
 {}: the program to run is missing	{}: chybí program ke spuštění
-Connection {} is on a cable or does not run between the devices of cable {}	Spojení {} je na kabelu nebo nevede mezi přístroji kabelu {}
-Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Najde spojení bez kabelu, která vedou mezi stejnými přístroji jako nakreslená spojení kabelu, a každé umístí na vhodnou volnou žílu podle pravidel reassign_cores. Spojení kabelu zůstávají na svých žílách. Uvede spojení, pro která se nehodí žádná volná žíla; zůstávají jednotlivými vodiči
-Only list the connections and their cores, change nothing	Pouze vypsat spojení a jejich žíly, nic neměnit
-Only these of the connections found, keys separated by spaces; without it all of them	Pouze tato z nalezených spojení, klíče oddělené mezerami; bez zadání všechna
-{}: none of its connections is drawn yet, so its devices are not known	{}: žádné z jeho spojení zatím není nakresleno, jeho přístroje proto nejsou známy
