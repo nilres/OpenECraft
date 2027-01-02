@@ -70,6 +70,7 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             param("macros", Kind::Str, tr_const!("Macro library file (JSON, exported by the editor)")),
             optional("name", Kind::Str, tr_const!("Only the boxes of this macro (default: of every macro)")),
+            optional("scheme", Kind::Str, tr_const!("Only the boxes this update scheme takes")),
         ],
         needs_project: true,
         run: update_macro_boxes,
@@ -85,6 +86,9 @@ pub static TOOLS: &[Tool] = &[
             optional("variant", Kind::Str, tr_const!("Variant (default A): another variant of a macro of this name")),
             optional("category", Kind::Str, tr_const!("Category; \" / \" separates its levels, e.g. Motors / Star-delta")),
             optional("description", Kind::Str, tr_const!("Description (for a whole page: default the page description)")),
+            optional("version", Kind::Str, tr_const!("Version of the macro, e.g. 1.2")),
+            optional("source_project", Kind::Str, tr_const!("Project the macro was made in")),
+            optional("reference", Kind::Str, tr_const!("Source of the macro, e.g. a drawing number")),
         ],
         needs_project: true,
         run: save_macro,
@@ -154,6 +158,13 @@ pub static TOOLS: &[Tool] = &[
         params: &[param("path", Kind::Str, tr_const!("CSV or Excel file"))],
         needs_project: true,
         run: import_preplanning,
+    },
+    Tool {
+        name: "import_monitored_parts",
+        help: tr_const!("Imports the list of monitored parts from CSV or Excel (columns Part, Allowed, Section, Description); its entries are added to the list"),
+        params: &[param("path", Kind::Str, tr_const!("CSV or Excel file")), optional("replace", Kind::Bool, tr_const!("The entries take the place of the list instead"))],
+        needs_project: true,
+        run: import_monitored_parts,
     },
     Tool {
         name: "generate_preplanning_pages",
@@ -241,12 +252,17 @@ fn update_macro_boxes(s: &mut Session, a: &Args) -> Result<Value, String> {
     if let Some(name) = name.filter(|n| macros::find(prj, &lib, n).is_none()) {
         return Err(tr_fmt!("No macro named {}", name));
     }
+    let scheme = match a.str("scheme").map(str::trim).filter(|s| !s.is_empty()) {
+        Some(scheme) => Some(openecraft_core::macro_boxes::schemes::scheme(prj, scheme)?.clone()),
+        None => None,
+    };
+    let choice = openecraft_core::macro_boxes::Choice { name, scheme: scheme.as_ref() };
     let (r, left) = edit_copy(s, "update_macro_boxes", |prj| {
         let limits = openecraft_core::collab::held::read_only(prj);
-        let (kept, left) = openecraft_core::collab::kept_boxes(prj, &lib, name, &[&limits]);
-        Ok((openecraft_core::macro_boxes::update_except(prj, &lib, name, &kept), left))
+        let (kept, left) = openecraft_core::collab::kept_boxes(prj, &lib, choice, &[&limits]);
+        Ok((openecraft_core::macro_boxes::update_except(prj, &lib, choice, &kept), left))
     })?;
-    let mut told = json!({ "updated": r.updated, "locked": r.locked, "macros_not_found": r.missing, "refused": r.refused, "pages": r.pages, "kept_by_working_sections": r.held });
+    let mut told = json!({ "updated": r.updated, "locked": r.locked, "macros_not_found": r.missing, "refused": r.refused, "pages": r.pages, "kept_by_working_sections": r.held, "data_replaced": r.data_replaced });
     if let Some((_, why)) = left {
         told["kept_because"] = why.into();
     }
@@ -289,6 +305,12 @@ fn save_macro(s: &mut Session, a: &Args) -> Result<Value, String> {
     let (kind, placeholders) = (kind_name(&m), m.placeholders());
     let existed = lib.get(name).is_some();
     let replaced = lib.upsert_variant(m, &variant);
+    // They are of the macro, not of the variant: what is not given stays.
+    for (key, field) in lib.macros.iter_mut().filter(|m| m.name == name).flat_map(|m| m.data.fields_mut()) {
+        if let Some(given) = a.str(key) {
+            *field = given.trim().to_string();
+        }
+    }
     write_library(path, &lib)?;
     let variant = if variant.is_empty() { FIRST_VARIANT.to_string() } else { variant };
     Ok(json!({ "macro": name, "variant": variant, "kind": kind, "new_macro": !existed, "replaced": replaced, "placeholders": placeholders }))
@@ -305,6 +327,9 @@ fn list_macros(_: &mut Session, a: &Args) -> Result<Value, String> {
                 "category": m.category,
                 "number": openecraft_core::item_numbers::number_of_macro(m).map(|n| n.to_string()),
                 "description": m.description,
+                "version": m.data.version,
+                "source_project": m.data.source_project,
+                "reference": m.data.reference,
                 "kind": kind_name(m),
                 "variants": m.variant_names(),
                 "representations": m.representation_keys(),
@@ -366,6 +391,20 @@ fn import_preplanning(s: &mut Session, a: &Args) -> Result<Value, String> {
     };
     let (segments, added, updated) = edit_copy(s, "import_preplanning", |prj| preplanning::import_rows(prj, &rows))?;
     Ok(json!({ "segments_created": segments, "devices_added": added, "devices_updated": updated }))
+}
+
+fn import_monitored_parts(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let path = a.req("path");
+    let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
+    let entries = openecraft_analysis::monitored::read(&bytes)?;
+    let (read, replace) = (entries.len(), a.flag("replace"));
+    edit_copy(s, "import_monitored_parts", |prj| {
+        if replace {
+            prj.monitored_parts.clear();
+        }
+        prj.monitored_parts.extend(entries);
+        Ok(json!({ "read": read, "entries": prj.monitored_parts.len() }))
+    })
 }
 
 fn generate_preplanning_pages(s: &mut Session, a: &Args) -> Result<Value, String> {

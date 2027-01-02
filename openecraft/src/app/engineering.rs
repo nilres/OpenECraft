@@ -203,11 +203,15 @@ impl App {
         }
         match out.action {
             Some(MacroAction::Insert(i)) => self.insert_listed_macro(ctx, i),
-            Some(MacroAction::UpdateBoxes(name)) => {
+            Some(MacroAction::UpdateBoxes { name, scheme }) => {
                 let sections = self.sections();
-                let (boxes, outside) = kept_boxes(&self.session.prj, &self.macro_lib, name.as_deref(), &sections);
+                let (boxes, outside) = kept_boxes(&self.session.prj, &self.macro_lib, macro_boxes::Choice { name: name.as_deref(), scheme: scheme.as_ref() }, &sections);
                 let held = self.pages_held_by_others().into_iter().chain(boxes).collect();
-                self.engineering_step(ctx, Step::UpdateBoxes { name, held, outside: outside.map(|(count, why)| Outside { count, why }) });
+                self.engineering_step(ctx, Step::UpdateBoxes { name, scheme, held, outside: outside.map(|(count, why)| Outside { count, why }) });
+            }
+            Some(MacroAction::EditScheme(name)) => {
+                self.schemes_ui.show(&self.session.prj, openecraft_core::model::macro_box::UPDATE_SCHEME, &name);
+                self.show_pane(Pane::Tool(ToolPane::Schemes));
             }
             Some(MacroAction::GotoBox(pi, id)) => {
                 if pi != self.session.page {
@@ -218,6 +222,17 @@ impl App {
                 }
             }
             Some(MacroAction::SaveBox(at)) => self.engineering_step(ctx, Step::SaveBox(at)),
+            Some(MacroAction::BoxItems { id, release }) => {
+                let ids: Vec<u64> = self.editor.selection.iter().copied().collect();
+                self.named_step(ctx, "set_macro_box_items", serde_json::json!({ "macro_box": id, if release { "release" } else { "add" }: ids }));
+            }
+            Some(MacroAction::BoxData { id, data, description }) => {
+                let args = serde_json::json!({ "macro_box": id, "version": data.version, "source_project": data.source_project, "reference": data.reference, "description": description });
+                // Refused, as on a released page, the form keeps what was typed.
+                if self.named_step(ctx, "set_macro_box_data", args).is_some() {
+                    self.eng.box_data = None;
+                }
+            }
             Some(MacroAction::RemoveBox(at)) => self.engineering_step(ctx, Step::RemoveBox(at)),
             Some(MacroAction::Export) => {
                 let json = serde_json::to_string_pretty(&self.macro_lib).unwrap_or_default();

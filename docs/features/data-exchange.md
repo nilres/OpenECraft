@@ -10,15 +10,22 @@ print dialog of the system, in the browser in its print dialog) with bookmarks p
 references and report rows (links to pages left out are dropped); texts beyond Latin-1 such as Polish, Czech, Turkish,
 Greek or Cyrillic are written with an embedded subset of the Ubuntu font, searchable
 and copyable, on request scaled to a paper format with a margin (export options `paper` and `margin`, e.g. an A3
-project on A4; comments made on it are read back at their place), **DXF** and **DWG** (AutoCAD 2004 in
+project on A4; comments made on it are read back at their place), links that open with a zoom of your choice
+(`zoom`: `page` or a percentage) and bookmarks by the page tree or per page type (`bookmarks`) with a text of your choice
+(`bookmark_text`, e.g. `{sheet} {page.description}`), on request read-only (`read_only`: readers refuse changes
+and comments, a rule and no lock) or with a password to open it (`password`: encrypted with AES-256; a saved export profile
+never keeps it) or for fast web view (`fast_web_view`: a viewer shows the pages of a file on a web server before it has
+loaded all of it), **DXF** and **DWG** (AutoCAD 2004 in
 millimetres, the same drawing: layers by kind, solid and dashed line types, the text
 style `OEC` in Arial) per page or all pages side by side, or as sheets (export option
 *Sheets*, `sheets`): a paper space layout per page, named after the page, with its
 paper size, in a DXF or DWG of AutoCAD 2004, or the chosen pages as a file each in a ZIP archive
 (`dxf_zip`, `dwg_zip`), named after the page, on request in a folder per structure
-identifier of the page tree (`folders`); every symbol is a block reference with its device
+identifier of the page tree (`folders`) or with names of your choice
+(`file_name`, in every archive of pages: the placeholders of title blocks, `/` between folders, e.g.
+`{page.function}/{page.name} {page.description}`); every symbol is a block reference with its device
 tag, function text and connection point designations as attributes (export option
-*Explode*, `explode`: single lines and texts instead), SVG per page (`svg_zip`: the chosen pages as a file each in a ZIP archive), pages as pictures (**PNG**, **JPG**, **BMP**, **GIF** or **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` one page, `png_zip` a file per page named after it, of the file type `type`; 100 to 10000
+*Explode*, `explode`: single lines and texts instead), SVG or PDF per page (`svg_zip`, `pdf_zip`: the chosen pages as a file each in a ZIP archive), pages as pictures (**PNG**, **JPG**, **BMP**, **GIF** or **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` one page, `png_zip` a file per page named after it, of the file type `type`; 100 to 10000
 pixels wide, in colour, grey or black and white; `depth`: 24 bit colour, 8 bit grey or 1 bit, `quality` of a JPG), the pages as a **Visio** drawing (`vsdx`, a page of the drawing per page, every symbol a group named after its device, repeated ones placed from a shared master; `explode`: single shapes; *File › Import* reads `.vsdx` and `.vdx` drawings with their masters (stencils) as schematic pages, `visio`), printable HTML, production wire list (CSV with wire numbers,
 ends, colour, cross-section, routed length, stripping length and termination of
 both ends (ferrule per DIN 46228-4, twin ferrule, ring, fork, pin, flat plug or
@@ -56,6 +63,17 @@ OpenECraft brings its elements back to the layers of the project they came from.
 with the pure Rust [acadrust](https://crates.io/crates/acadrust) crate, also in the
 browser. EDZ files of the EPLAN Data Portal are read as parts (see [parts management](parts.md)); their 2D window macros become symbols and their 3D macros the 3D
 models of the parts.
+
+**Export profiles**: the row *Export profile* of the export window keeps its settings in the project under a name
+(*Save*), takes them back from the list and deletes them. *File › Export* lists the profiles under *Export profiles of
+the project* and the command line runs one with `export --profile Customer --path plan.pdf`. A profile names a page only
+when another one than the page open is entered; a page left empty means all pages. A password is never kept.
+
+The files the links of the project name go along with the export *PDF document with its linked documents (ZIP)*
+(`pdf_documents`): the PDF and beside it a folder `documents` with the files collected into the project
+(`collect_referenced_files`), which the links of texts lead to; the files on the disk are not read. When linked files are not collected,
+the export names them and makes no file; with `skip_missing` it leaves them out and says which. A password protects the PDF,
+not the documents beside it.
 
 **A drawing on the open page** (*Insert › Graphics › DXF / DWG…*): a DXF or DWG file is
 placed like a picture, at the next click. A dialog shows its size first and takes the scale,
@@ -197,6 +215,23 @@ openecraft-cli -p plant.oec export --format kicad_symbols --path plant.kicad_sym
 openecraft-cli -p plant.oec integration_export --connector freecad --path plant.FCMacro
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
+
+## Properties of an IFC file
+
+The property sets of an IFC file (`.ifc`, IFC2x3 to IFC4.3), such as a building model of another
+discipline, are read onto the devices of the open project: *File › Import › Import into open project*, on the
+command line and over MCP `import_into --merger ifc_properties`. The import preview shows every change
+first; it is applied as one undo step.
+
+- **Which device:** an element is found by its GlobalId, that of an export of OpenECraft or the one a former
+  import kept, so a device renamed since is found again. Only an unknown ID is matched by the tag or the name of
+  the element (or by the property the parameter `tag` names), and its ID is kept then. No device is created:
+  an element with a tag the project does not have is listed, others are only counted.
+- **Which property:** one of the file fills the property defined in the project with the same name. The
+  parameter `map` assigns others: `Pset_Motor.Efficiency=user.class`, several separated by semicolons.
+- **Values:** single values of the element and of its type, with their units. A number whose unit the file does not
+  state, or that is no SI unit, and a value the property does not accept are listed and not taken. Lists,
+  tables and quantity sets are not read, neither are geometry, spaces and cable routes.
 
 ## Projects of Elektroplanung
 

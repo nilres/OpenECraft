@@ -3,19 +3,14 @@
 //! released job keeps the checksums of its programs, so that changes of the layout
 //! after the hand-off are found.
 
-use super::{bars, checksum, machines, post, strategy, template};
+use super::{bars, checksum, machines, nc_files, post, program_names, strategy, template};
 use crate::model::Project;
 use crate::panel::Sheet;
-use openecraft_i18n::tr_fmt;
+use crate::production::SheetExt;
+use crate::zip::ZipWriter;
+use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{json, Value};
 pub use crate::model::manufacturing::{Job, Program, ProgramRef};
-
-/// The sheets of an enclosure with machining.
-fn cut_sheets(prj: &Project, enc: usize) -> impl Iterator<Item = Sheet> + '_ {
-    let e = &prj.layout.enclosures[enc];
-    let cut = |s: &Sheet| !crate::production::sheet_holes(e, &prj.parts, *s).is_empty() || !crate::production::sheet_openings(e, &prj.parts, *s).is_empty();
-    crate::production::sheets(e).into_iter().filter(cut)
-}
 
 fn has_bars(prj: &Project, enc: usize) -> bool {
     bars::pieces(prj).iter().any(|p| p.enclosure == prj.layout.enclosures[enc].name)
@@ -23,35 +18,56 @@ fn has_bars(prj: &Project, enc: usize) -> bool {
 
 /// The enclosure has [`programs`].
 pub(super) fn is_machined(prj: &Project, enc: usize) -> bool {
-    !prj.layout.enclosures[enc].is_room() && (cut_sheets(prj, enc).next().is_some() || has_bars(prj, enc))
+    !prj.layout.enclosures[enc].is_room() && (!nc_files::drilled_sheets(prj, enc).is_empty() || has_bars(prj, enc))
 }
 
 /// The programs of an enclosure: one per sheet with machining (a face, each leaf of a
-/// door of several leaves), and one for its copper bars and busbar systems; none for a
+/// door of several leaves), a second one behind it for the holding tabs it leaves where the
+/// strategy asks for that, and one for its copper bars and busbar systems; none for a
 /// room (rooms are not machined).
 pub fn programs(prj: &Project, enc: usize) -> Result<Vec<Program>, String> {
-    let mf = &prj.layout.manufacturing;
-    let e = &prj.layout.enclosures[enc];
     let mut v = Vec::new();
-    if e.is_room() {
+    if prj.layout.enclosures[enc].is_room() {
         return Ok(v);
     }
-    for sheet in cut_sheets(prj, enc) {
-        let m = machines::get(prj, mf.machine_of(sheet.face))?;
-        template::check(&m)?;
-        let plan = strategy::plan(prj, enc, sheet, &m, &mf.strategy);
-        let content = post::program(&plan, &m);
-        v.push(Program { name: post::file_name(&plan, &m), machine: m.id.clone(), face: Some(sheet.face), leaf: sheet.leaf, sheet: plan.sheet.clone(), operations: plan.ops.len(), time: plan.time, factor: m.time_factor, problems: plan.problems, other_size: plan.other_size, content });
+    for sheet in nc_files::drilled_sheets(prj, enc) {
+        v.extend(sheet_programs(prj, enc, sheet)?);
     }
-    if has_bars(prj, enc) {
-        let m = machines::get(prj, &mf.bar_machine)?;
-        let (content, problems) = bars::program(prj, &m, Some(&e.name));
-        let operations = content.lines().count().saturating_sub(1);
-        let time = operations as f32 * m.hit_time * m.time_factor.max(0.01);
-        let name = format!("{}_bars.{}", super::program_stem(prj, enc), m.dialect.extension());
-        v.push(Program { name, machine: m.id.clone(), face: None, leaf: None, sheet: "bars".into(), operations, time, factor: m.time_factor, problems, other_size: Vec::new(), content });
-    }
+    v.extend(bar_program(prj, enc)?);
     Ok(v)
+}
+
+/// The program of a sheet on the machine of its face, and behind it the one for the holding tabs it leaves.
+pub fn sheet_programs(prj: &Project, enc: usize, sheet: Sheet) -> Result<Vec<Program>, String> {
+    let mf = &prj.layout.manufacturing;
+    let e = &prj.layout.enclosures[enc];
+    let m = machines::get(prj, mf.machine_of(sheet.face))?;
+    template::check(&m)?;
+    program_names::check(&m)?;
+    let plan = strategy::plan(prj, enc, sheet, &m, &mf.strategy);
+    // Where the machine cannot have one, the plan says why.
+    let rework = if mf.strategy.rework { plan.rework(prj, &m).ok().flatten() } else { None };
+    let all = std::iter::once(plan).chain(rework).map(|plan| {
+        let content = post::program(&plan, &m);
+        Program { name: post::file_name(&plan, &m), machine: m.id.clone(), face: Some(sheet.face), leaf: sheet.leaf, sheet: sheet.key(e), rework: plan.is_rework(), operations: plan.ops.len(), tabs: plan.tabs(), tool_changes: plan.tool_changes, time: plan.time, factor: m.time_factor, problems: plan.problems, other_size: plan.other_size, content }
+    });
+    Ok(all.collect())
+}
+
+/// The program of the copper bars and busbar systems of an enclosure; none without any.
+pub fn bar_program(prj: &Project, enc: usize) -> Result<Option<Program>, String> {
+    if !has_bars(prj, enc) {
+        return Ok(None);
+    }
+    let m = machines::get(prj, &prj.layout.manufacturing.bar_machine)?;
+    program_names::check(&m)?;
+    let (content, mut problems) = bars::program(prj, &m, Some(&prj.layout.enclosures[enc].name));
+    let operations = content.lines().count().saturating_sub(1);
+    let time = operations as f32 * m.hit_time * m.time_factor.max(0.01);
+    let (name, renamed) = program_names::name(prj, enc, None, &m);
+    let name = format!("{name}.{}", m.dialect.extension());
+    problems.extend(renamed);
+    Ok(Some(Program { name, machine: m.id.clone(), face: None, leaf: None, sheet: "bars".into(), rework: false, operations, tabs: 0, tool_changes: 0, time, factor: m.time_factor, problems, other_size: Vec::new(), content }))
 }
 
 fn reference(p: &Program) -> ProgramRef {
@@ -83,7 +99,12 @@ pub fn package(prj: &Project, job: Option<&Job>, list: &[Program]) -> Value {
         "revision": prj.info.revision,
         "programs": list.iter().map(|p| {
             let r = reference(p);
-            json!({ "file": p.name, "machine": p.machine, "face": r.face, "operations": p.operations, "time_s": p.time.round(), "checksum": r.checksum, "problems": p.problems, "other_size": p.other_size, "content": p.content })
+            let mut v = json!({ "file": p.name, "machine": p.machine, "face": r.face, "operations": p.operations, "time_s": p.time.round(), "checksum": r.checksum, "problems": p.problems, "other_size": p.other_size, "content": p.content });
+            if p.rework {
+                v["rework"] = true.into();
+                v["warning"] = tr(strategy::REWORK_WARNING).into();
+            }
+            v
         }).collect::<Vec<_>>(),
     });
     // A package handed off as a job names it; the plain export has no job.
@@ -94,13 +115,35 @@ pub fn package(prj: &Project, job: Option<&Job>, list: &[Program]) -> Value {
     v
 }
 
-/// Package of all enclosures (not released as a job); rooms are not machined.
+/// The programs of all enclosures; rooms have none.
+fn all_programs(prj: &Project) -> Result<Vec<Program>, String> {
+    let each = (0..prj.layout.enclosures.len()).map(|enc| programs(prj, enc));
+    Ok(each.collect::<Result<Vec<_>, _>>()?.into_iter().flatten().collect())
+}
+
+/// Package of all enclosures (not released as a job).
 pub fn package_all(prj: &Project) -> Result<Value, String> {
-    let mut list = Vec::new();
-    for enc in (0..prj.layout.enclosures.len()).filter(|&i| !prj.layout.enclosures[i].is_room()) {
-        list.extend(programs(prj, enc)?);
+    Ok(package(prj, None, &all_programs(prj)?))
+}
+
+/// The programs of one enclosure, or of all, as they are handed off, in a ZIP file.
+pub fn zip(prj: &Project, enclosure: Option<&str>) -> Result<Vec<u8>, String> {
+    let list = match enclosure {
+        Some(_) => programs(prj, nc_files::enclosure(prj, enclosure)?)?,
+        None => all_programs(prj)?,
+    };
+    if list.is_empty() {
+        return Err(match enclosure {
+            Some(name) => tr_fmt!("{} has nothing to manufacture", name),
+            None => tr("No enclosure has a hole or a cutout").to_string(),
+        });
     }
-    Ok(package(prj, None, &list))
+    // Without a date: the same programs give the same file.
+    let mut zip = ZipWriter::new("");
+    for p in &list {
+        zip.add(&p.name, p.content.as_bytes());
+    }
+    Ok(zip.finish())
 }
 
 /// Latest job of each enclosure whose programs differ from the current layout: (job,

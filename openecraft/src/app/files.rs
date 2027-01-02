@@ -1,3 +1,4 @@
+use openecraft_panes::app::export_profile_ui::{marks_revisions, profile_rows, profile_step, ExportForm, CHOSEN};
 use super::*;
 use crate::jobs::{Job, Outcome};
 use openecraft_ui::part_editor as pe;
@@ -1262,7 +1263,9 @@ impl App {
     pub(super) fn run_exporter(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>) {
         if e.params.iter().any(|p| p.name != "page" && p.name != "file") {
             let page = self.session.prj.pages[self.session.page].name.clone();
-            let harness = self.harness_ui.sel.clone().or_else(|| self.session.prj.harnesses.first().map(|h| h.tag.clone())).unwrap_or_default();
+            // An export that also takes other wires (`source`) is not held to the first harness.
+            let first = || self.session.prj.harnesses.first().filter(|_| e.params.iter().all(|p| p.name != "source")).map(|h| h.tag.clone());
+            let harness = self.harness_ui.sel.clone().or_else(first).unwrap_or_default();
             let texts = e
                 .params
                 .iter()
@@ -1272,7 +1275,7 @@ impl App {
                     _ => String::new(),
                 })
                 .collect();
-            self.export_form = Some((e.clone(), lang.map(String::from), texts));
+            self.export_form = Some(ExportForm { exporter: e.clone(), lang: lang.map(String::from), texts, name: String::new(), charset: None });
             return;
         }
         self.run_exporter_with(ctx, e, lang, Map::new());
@@ -1280,16 +1283,19 @@ impl App {
 
     /// The window with the parameters of an export.
     pub(super) fn export_form_window(&mut self, ctx: &egui::Context) {
-        let Some((e, lang, mut texts)) = self.export_form.take() else { return };
+        let Some(mut form) = self.export_form.take() else { return };
+        let e = form.exporter.clone();
         let marking = marking_choices(&self.session.prj);
         let (window, esc) = self.dialogs.window(ctx, text(&e.title).to_string(), "export_parameters", None);
         let mut open = !esc;
         let mut run = false;
         let mut cancel = false;
         let mut section_chosen = false;
+        let mut ask = None;
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             egui::Grid::new("export_params").num_columns(2).show(ui, |ui| {
-                for (p, t) in e.params.iter().zip(texts.iter_mut()).filter(|(p, _)| p.name != "file") {
+                ask = profile_rows(ui, &self.session.prj, &mut form);
+                for (p, t) in e.params.iter().zip(form.texts.iter_mut()).filter(|(p, _)| p.name != "file") {
                     if let Some((label, choices)) = marking_param(&e, &p.name, &marking) {
                         ui.label(label).on_hover_text(text(&p.help));
                         marking_combo(ui, &p.name, choices, t);
@@ -1313,7 +1319,7 @@ impl App {
                             *t = on.to_string();
                         }
                     } else {
-                        ui.add(egui::TextEdit::singleline(t).hint_text(text(&p.help)).desired_width(320.0));
+                        ui.add(egui::TextEdit::singleline(t).password(p.name == "password").hint_text(text(&p.help)).desired_width(320.0));
                     }
                     ui.end_row();
                 }
@@ -1324,19 +1330,30 @@ impl App {
             });
         });
         if section_chosen {
-            clear_page(&e, &mut texts);
+            clear_page(&e, &mut form.texts);
+        }
+        if let Some(ask) = ask {
+            let page = self.session.prj.pages[self.session.page].name.clone();
+            match profile_step(&mut self.session, &mut form, &page, ask) {
+                Ok(Some(done)) => self.notify(ctx, done),
+                Ok(None) => {}
+                Err(err) => self.notify_error(ctx, err),
+            }
         }
         if run {
-            match self.export_form_args(&e, lang.as_deref(), &texts) {
-                Ok((name, args)) => {
-                    self.start_export(ctx, &e, lang.as_deref(), name, args, None);
+            match self.export_form_args(&e, form.lang.as_deref(), &form.texts) {
+                Ok((name, mut args)) => {
+                    if let Some(c) = form.charset.as_ref().filter(|_| e.accepts.is_some()) {
+                        args.insert(openecraft_core::interchange::CHARSET.into(), serde_json::json!(c));
+                    }
+                    self.start_export(ctx, &e, form.lang.as_deref(), name, args, None);
                     return;
                 }
                 Err(err) => self.notify_error(ctx, err),
             }
         }
         if open && !cancel {
-            self.export_form = Some((e, lang, texts));
+            self.export_form = Some(form);
         }
     }
 
@@ -1361,7 +1378,7 @@ impl App {
             return;
         }
         let (title, extension) = (title.to_string(), extension.to_string());
-        self.job_of_analysis(ctx, tr_fmt!("Exporting {}", name), move |prj, an| Done::Export { name, title, extension, out: make(prj, an).map(|out| (out, Vec::new())), left_out: Vec::new() });
+        self.job_of_analysis(ctx, tr_fmt!("Exporting {}", name), move |prj, an| Done::Export { name, title, extension, out: make(prj, an).map(|out| (out, Vec::new())), left_out: Vec::new(), lacks: Vec::new() });
     }
 
     /// Runs `work` on another thread with the project and its analysis as they are now.
@@ -1386,7 +1403,8 @@ impl App {
         Ok(self.export_args(e, lang, args, false))
     }
 
-    fn start_export(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>, name: String, args: Map<String, serde_json::Value>, to: Option<(String, String, String)>) {
+    /// Runs an export whose file is called `name`, checked against the rights.
+    pub(super) fn start_export(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>, name: String, args: Map<String, serde_json::Value>, to: Option<(String, String, String)>) {
         if !self.may_export(ctx) {
             return;
         }
@@ -1398,25 +1416,26 @@ impl App {
         self.jobs.push(Job::start_with(label, ctx, move |job| {
             // Cancelling takes effect at the steps; one step itself is not interrupted.
             job.progress(0.0, analysing);
-            let out = match lang.as_deref() {
+            let mut out = match lang.as_deref() {
                 Some(l) => {
                     if job.cancelled() {
-                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new() };
+                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new(), lacks: Vec::new() };
                     }
                     export_in(&snapshot.prj, snapshot.reports.of(&snapshot.prj), &e, l, &args)
                 }
                 None => {
                     let an = snapshot.analyse();
                     if job.cancelled() {
-                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new() };
+                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new(), lacks: Vec::new() };
                     }
                     job.progress(0.5, writing);
                     (e.run)(&snapshot.prj, &an, &Args(&args))
                 }
             };
+            let lacks = out.as_mut().map(|o| std::mem::take(&mut o.left_out)).unwrap_or_default();
             match to {
                 Some((folder, name, comment)) => Done::Upload { folder, name, comment, out: out.map(|o| o.content.into_bytes()) },
-                None => Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)), left_out: Vec::new() },
+                None => Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)), left_out: Vec::new(), lacks },
             }
         }));
     }
@@ -1430,6 +1449,14 @@ impl App {
         let detail = changed.iter().map(|c| format!("{} -> {}", c.from, c.to)).collect::<Vec<_>>().join("\n");
         let text = tr_fmt!("Names changed because the target does not accept them: {}", changed.len());
         self.post(ctx, Message { text, detail, level: crate::style::Level::Warning });
+    }
+
+    /// Says what an export left out of its file, after the message of the saved file; listed on hover.
+    fn notify_lacks(&mut self, ctx: &egui::Context, lacks: &[String]) {
+        if let [first, more @ ..] = lacks {
+            let text = if more.is_empty() { first.clone() } else { tr_fmt!("{} (and {} more)", first, more.len()) };
+            self.post(ctx, Message { text, detail: lacks.join("\n"), level: crate::style::Level::Warning });
+        }
     }
 
     /// Says which links of the project folder an archive or a copy lacks, after the message of
@@ -1475,7 +1502,7 @@ impl App {
                 Outcome::Failed(err) => Err(err),
             };
             match done {
-                Ok(Done::Export { name, title, extension, out: Ok((out, changed)), left_out }) => {
+                Ok(Done::Export { name, title, extension, out: Ok((out, changed)), left_out, lacks }) => {
                     if extension == openecraft_core::archive::ARCHIVE_EXT {
                         let m = openecraft_core::archive::manifest(&out).unwrap_or_default();
                         let made = tr_fmt!("Archive {} made: {} files, {} pages", name, m.files.len(), m.pages);
@@ -1484,6 +1511,7 @@ impl App {
                     self.export_bytes(ctx, name, (&title, &extension), &out);
                     self.notify_changed_names(ctx, &changed);
                     self.notify_left_out(ctx, &left_out);
+                    self.notify_lacks(ctx, &lacks);
                 }
                 Ok(Done::Upload { folder, name, comment, out: Ok(out) }) => {
                     if self.may_export(ctx) {
@@ -1556,7 +1584,7 @@ impl App {
 
     /// File name and arguments of an export; exporters that take a page get the current
     /// one when `current_page` and none is given. The file name names the page exported.
-    fn export_args(&self, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>, current_page: bool) -> (String, Map<String, serde_json::Value>) {
+    pub(super) fn export_args(&self, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>, current_page: bool) -> (String, Map<String, serde_json::Value>) {
         let takes = |n: &str| e.params.iter().any(|p| p.name == n);
         let mut args = extra;
         let section = args.get("working_section").and_then(|v| v.as_str()).is_some_and(|s| !s.trim().is_empty());
@@ -1866,6 +1894,14 @@ impl App {
         }
     }
 
+    /// Reads a file into the list of monitored parts, added to it or in its place.
+    fn import_monitored_parts(&mut self, ctx: &egui::Context, bytes: &[u8], replace: bool) {
+        match openecraft_panes::app::monitored_ui::import(&mut self.session, bytes, replace) {
+            Ok(read) => self.notify_ok(ctx, tr_fmt!("{} entries read into the list of monitored parts", read)),
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
     fn take_loaded(&mut self, ctx: &egui::Context, loaded: Loaded) {
         match loaded.purpose {
             Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => {
@@ -1943,6 +1979,7 @@ impl App {
             Purpose::OutputTarget => self.output_reports(ctx, loaded),
             Purpose::Aml | Purpose::DeviceDescription => self.plc_file_loaded(ctx, loaded.purpose, &loaded.name, &loaded.text()),
             Purpose::Weather => self.weather_file_loaded(ctx, &loaded.name, &loaded.text()),
+            Purpose::CncMachine => self.machine_loaded(ctx, &loaded.text()),
             Purpose::StructureTemplate => match structure::Structures::from_json(&loaded.text()) {
                 Ok(file) => match super::structure_ui::structure_step(&mut self.session, &self.plugins, super::structure_ui::Step::MergeTemplate(Box::new(file))) {
                     Ok(text) => self.notify(ctx, text.unwrap_or_default()),
@@ -1975,6 +2012,7 @@ impl App {
             },
             Purpose::PdfComments => self.import_pdf_comments(ctx, &loaded.bytes),
             Purpose::Preplanning => self.import_preplanning(ctx, &loaded.bytes),
+            Purpose::MonitoredParts(replace) => self.import_monitored_parts(ctx, &loaded.bytes, replace),
             Purpose::SettingsScheme => {
                 let left_out = openecraft_core::settings_scheme::left_out(&self.session.prj, &loaded.text());
                 match step(&mut self.session, "import_settings", |prj| openecraft_core::settings_scheme::apply(prj, &loaded.text())) {
@@ -2667,10 +2705,6 @@ impl App {
     }
 }
 
-/// Marks the text of a revision marking chosen in the export form ([`marking_combo`]); without it the export follows the
-/// project.
-const CHOSEN: &str = "=";
-
 /// Whether a file is a DXF or DWG drawing.
 fn is_drawing(loaded: &Loaded) -> bool {
     let name = loaded.name.to_ascii_lowercase();
@@ -2703,11 +2737,6 @@ fn clear_page(e: &openecraft_api::Exporter, texts: &mut [String]) {
     for (_, t) in e.params.iter().zip(texts).filter(|(p, _)| p.name == "page") {
         t.clear();
     }
-}
-
-/// Whether the export `e` takes a revision marking of its own (`style` and `since`).
-fn marks_revisions(e: &openecraft_api::Exporter) -> bool {
-    e.params.iter().any(|p| p.name == "style") && e.params.iter().any(|p| p.name == "since")
 }
 
 /// A revision marking of an export: as in the project (empty text), the default (`CHOSEN` alone) or a name.

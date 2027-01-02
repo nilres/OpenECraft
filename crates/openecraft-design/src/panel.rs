@@ -54,9 +54,11 @@ pub mod rack;
 pub mod route_rules;
 pub mod crossings;
 pub mod separation;
+pub mod similar;
 pub mod roofs;
 pub mod solar;
 pub mod rooms;
+pub mod row;
 pub mod stairs;
 pub mod system;
 pub mod thermal;
@@ -2519,7 +2521,7 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
         let (pa, la, ka, da, ra, (ta, xa)) = end(ea, ia, sa, c.a.pin, false);
         let (pb, lb, kb, db, rb, (tb, xb)) = end(eb, ib, sb, c.b.pin, true);
         let link = sa.tag == sb.tag && ia.id == ib.id;
-        let bundled = bundles.get(&c.key).filter(|_| c.cable.is_empty() && !link).cloned();
+        let bundled = bundles.get(&c.key).filter(|_| !link).cloned();
         let e = &prj.layout.enclosures[ea];
         let carried = Carried::laid(prj, &c.cable, &c.net);
         let usable = !rules.is_empty() && route_rules::can_be_led(&prj.layout, &c.cable, (ea, eb), (ia.id, ib.id), (ia.face, ib.face));
@@ -2647,7 +2649,10 @@ pub(crate) fn reroute_overfull(prj: &Project, routed: &mut [RoutedWire], ends: &
 /// A duct is filled above the limit by `routed`.
 pub fn overfull(prj: &Project, routed: &[RoutedWire]) -> bool {
     let limit = prj.layout.duct_fill_limit;
-    duct_fill(prj, routed, &[]).iter().any(|f| f.percent > limit)
+    // The cables are not laid yet: here those in bundles count by their cores too, as the others do.
+    let cores = routed.iter().filter(|w| !w.cable.is_empty()).filter_map(|w| w.bundled.as_ref().map(|b| (b, crate::harness::outer_diameter(&w.cross_section))));
+    let cores: Vec<DuctContent> = cores.flat_map(|(b, diameter)| b.runs.iter().map(move |(enclosure, r)| DuctContent { enclosure: *enclosure, runs: vec![*r], diameter })).collect();
+    duct_fill(prj, routed, &cores).iter().any(|f| f.percent > limit)
 }
 
 /// The second pass of [`virtual_wiring`], whether or not a duct is overfull.

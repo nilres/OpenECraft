@@ -60,6 +60,13 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   "devices to place" list with their real dimensions from the parts data (contactor +
   auxiliary block add up in depth, terminal strips are as long as their terminals and
   spares) and snapped onto rails; rotate, delete.
+- Several devices in one go: Ctrl+click or Shift+click chooses them in the list, *Place …
+  devices in a row* takes all it shows (the filter narrows it). One click puts the first one
+  down and each other one beside the one before it: in the direction and with the *Gap* set
+  above the view (`R` turns the direction), past what stands in the way. A row goes along the
+  rail the first one lies on and ends with it; beside a rail it ends with the face, and across
+  its rail it has only one device. Those that find no room stay to be placed with the next
+  click. In a room devices are placed one by one. Command: `place_devices_in_row`.
 - **Handle and mounting point.** An item dragged alone or placed is held by one of its
   points, the *handle* (red): the edges and the middle of the rail clip of a device, the
   corners, edge middles and middle of its back, or the drill holes and handles of its part. `A` takes the next
@@ -452,6 +459,15 @@ hold, because it is too narrow, falls into parts or has tabs on one edge only: i
 tabs. Programs for punching machines have none, and the CSV list only counts them: a machine that
 reads it has to leave the tabs itself.
 
+With `machining_strategy rework=true` every program that leaves tabs comes with a second one, which cuts
+only these tabs, so that no rest of them has to be filed off (`cnc_program rework=true` shows it).
+**A piece that is still in the sheet comes loose: break out or hold the pieces first.** The program
+stops for that before it starts (`M0`, in Heidenhain `STOP M0`). Leave the sheet clamped in its place
+between the two programs. From tab to tab the tool goes 50 mm above the sheet: nothing that holds a
+piece may be higher or lie where the tabs are. The name ends with `_rework`, or as `rework_suffix`
+says: digits for a control that takes only numbers. The program is made in ISO, in Heidenhain and by a
+template with a section `[rework]`; for other formats there is none, and the plan names it.
+
 For a machine that takes a drawing, the command `nc_dxf_settings` sets how the NC data of the
 sheets is written as DXF and DWG (in the editor: *Plugins › Plugin commands*): the layer and
 the colour of the outline, the holes, the threads, the weld studs and the cutouts
@@ -488,8 +504,8 @@ section are comments; in a section every line is written to the program.
 
 | Sections | Placeholders |
 | --- | --- |
-| all | `{enclosure}`, `{sheet}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm below the sheet) |
-| `[header]`, `[footer]` | |
+| all | `{enclosure}`, `{sheet}`, `{program}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm below the sheet) |
+| `[header]`, `[rework]`, `[footer]` | |
 | `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
 | `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | those of `[tool]`, and `{x}`, `{y}`, `{item}`, `{seq}` |
 | `[tap]`, `[tap_next]` | those of `[drill]`, and `{thread}`, `{pitch}`, `{tap_feed}` |
@@ -497,10 +513,37 @@ section are comments; in a section every line is written to the program.
 | `[manual]` | `{x}`, `{y}`, `{item}`, `{seq}`, `{text}`: work that is done by hand |
 
 `[mill_lift]` leads the tool over a holding tab; without it the cut ends and starts again behind the tab.
+`[rework]` is written behind the header of the program that cuts the holding tabs and has to stop the
+machine, as `M0` does. Without a line in it that is more than a comment there is no such program. That
+program goes from tab to tab with `[mill_end]` and `[mill_start]`, so `[mill_end]` has to lift the tool
+above all that holds the pieces.
 A placeholder in capitals writes its value in capitals, and `{{` is a brace. What a template has no
 section for is left to the hand, and the plan names it. A template with an unknown setting, section or
 placeholder, a move without its place or an arc without its centre is refused. Nothing checks whether the
 machine understands the lines: try a new template without a workpiece first.
+
+The export `cnc_machine` writes a machine with its tools, exceptions and program format as a file, and
+`import_cnc_machine` takes it into another project. If the project has another machine of the same id,
+it is replaced only with `replace=true`; `id=…` keeps both. A file with wrong or missing data is
+refused. Settings that this version does not know are left out and named in `unknown`.
+
+`program_name` says how the programs of a machine are named, for a control that takes only short names
+or numbers: `set_cnc_machine program_name="{enclosure_number}{number:3}"` makes `1001.nc`. The
+placeholders are `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` (the place
+of the enclosure in the project) and `{number}` (the place of the sheet in its enclosure, the copper
+bars last); `{number:3}` has three digits. Beside them a name takes letters from A to Z, digits, `-` and
+`_`, and it has to tell enclosures and sheets apart. If two programs of the project would still get the
+same name, or Windows reserves it, a checksum is added and the plan names it. A number changes when an
+enclosure or a sheet before it is added or removed. A Heidenhain program holds the same name inside,
+and a template has it as `{program}`.
+
+*Layout space › Machining* opens the machining of an enclosure: every machined face, mounting plane
+and the copper bars with their machine, operations, time and CNC program, and below the table what is
+not made as drawn, with the reason. The machine of a face is chosen in the table. *Machining strategy*
+has the settings of `machining_strategy`, and *Machines and tools* the machines with their tools,
+exceptions, program format and names; a changed machine is stored with *Apply*, as one undo step. The
+icon of a row saves its program, *Save programs…* all of them in one ZIP file (the export
+`cnc_programs`), and *Hand off as a job* records them as a job of the production.
 
 ## Virtual wiring and duct fill levels
 
@@ -1400,6 +1443,26 @@ none. A project with mounting planes is written in the newest file format, which
 versions before them cannot read. The example
 *Cabinet with a plate on stand-offs* shows a relay on a plate in front of the mounting
 plate with the wires between the two levels.
+
+## Take over from a similar enclosure
+
+*Similar enclosures* in the properties of a cabinet compares it with the other cabinets of the
+project and lists the ten most similar, the best first, with a percentage. A quarter of it is the
+size of the cabinet, the rest its items: an item counts with its size, its place on its face and its
+part, or the words of the part's description where that is another one. An item without a
+counterpart counts nothing.
+
+*Take over* gives the cabinet what the other one has and it lacks: mounting planes, the area of the
+mounting plate, and the fastening, drilling pattern, collision class and duct settings (closed,
+preferred) of the items with a counterpart. A plane keeps its distances to the edges of the face it is
+parallel to, a partition or a barrier those to the walls, a swing frame that to the door; a sheet that
+changes its size loses its part. What the cabinet or the part of an item states stays. No item is added,
+and an item keeps its place on its face unless it is anchored to an edge that moved. The door and the
+line-up stay as they are.
+
+*To be set by hand* lists what does not fit, the sheets that need a part and the items without a
+counterpart; a click selects the items. It is one undo step. Commands: `similar_enclosures`,
+`take_over_enclosure`.
 
 ## Internal separation (IEC 61439-2)
 

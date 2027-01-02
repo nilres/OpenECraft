@@ -39,6 +39,7 @@ gif = "0.14"
 tiff = { version = "0.11", default-features = false, features = ["lzw"] }
 
 [dev-dependencies]
+openecraft-base = { path = "../openecraft-base" }
 image = { workspace = true, features = ["png", "jpeg", "gif", "bmp", "tiff"] }
 openecraft-pdf = { path = "../openecraft-pdf", features = ["test-support"] }
 openecraft-analysis = { path = "../openecraft-analysis" }

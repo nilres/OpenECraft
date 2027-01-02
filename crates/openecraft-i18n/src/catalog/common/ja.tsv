@@ -16,6 +16,7 @@ A luminaire is calculated from its luminous flux alone: give its part a light di
 A motion named {} already exists	{} という名前のモーションは既に存在します
 A routing path needs {} points at least	配線経路には少なくとも {} 個の点が必要です
 A scenario named {} already exists	{} という名前のシナリオは既に存在します
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	保持タブを残す各プログラムの 2 つ目のプログラム。部品を取り外した後、このタブだけを切り取ります
 A section cannot be moved into itself	セクションをそれ自身の中に移動することはできません
 Above	上
 Above {} V: no SELV or PELV	{} V を超える：SELV でも PELV でもない
@@ -156,6 +157,7 @@ Core	心線
 Cores	心線
 Corner	コーナー
 Corner radius	角の半径
+Correction of the time estimate	時間見積もりの補正
 Cost of running closer than the segregation distance	離隔距離より近くを通る場合のコスト
 Count	個数
 Cover sheet	表紙
@@ -168,6 +170,7 @@ Currency	通貨
 Current	電流
 Current (A)	電流 (A)
 Custom	カスタム
+Cut threads on the machine	ねじ加工を機械で行う
 Cutout	切り欠き
 Cutouts	切り欠き
 DCavg (%)	DCavg (%)
@@ -282,6 +285,7 @@ Floor plan	平面図
 Fluid device	流体デバイス
 Fluid device groups	流体デバイスグループ
 Fluid netlist	流体ネットリスト
+Fluid power	流体技術
 Format	書式
 Forms and frames	フォームと図枠
 Frame	枠
@@ -309,6 +313,7 @@ Glare rating	グレア評価
 Graphics	図形
 Grid	グリッド
 Group	グループ
+Group by	グループ化
 Group the pages by structure	ページを構造でグループ化
 Groups	グループ
 Harness	ハーネス
@@ -316,6 +321,7 @@ Harness data	ハーネスデータ
 Harness tag, e.g. -WH1	ハーネスのタグ (例: -WH1)
 Harness {} has no wires	ハーネス {} には電線がありません
 Harnesses	ハーネス
+Harnesses in the bill of materials	部品表のハーネス
 Heating	ヒーター
 Height	高さ
 Height above floor	床面からの高さ
@@ -324,6 +330,7 @@ Highest short-circuit current	最大短絡電流
 History	履歴
 Hose no.	ホース番号
 How faint it is drawn, per cent towards the paper (0: in its own colours)	描画の薄さ、用紙の色に向けたパーセント（0：本来の色）
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	プログラムの名前 (拡張子なし)。プレースホルダー: {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} と {number}。{number:4} は 4 桁。空の場合: {enclosure}_{sheet}
 IT system	IT 系統
 Identifier	識別子
 Identifying letter	識別文字
@@ -371,8 +378,12 @@ Key	キー
 Key of the setting, e.g. project.warn_moved or warn_moved	設定のキー（例: project.warn_moved または warn_moved）
 Kind	種類
 Label	ラベル
+Labeling scheme	ラベリングスキーム
 Language	言語
 Languages	言語
+Larger round holes are milled, mm	これより大きい丸穴はフライス加工 (mm)
+Largest difference between hole and tool, mm	穴と工具の最大差 (mm)
+Largest difference of the next tool from the hole, mm	次の工具と穴の最大差 (mm)
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	許容される最大のグレア評価(UGR)、10～40。0: 用途の値
 Largest illuminance	最大照度
 Last change	最終変更
@@ -388,6 +399,9 @@ Legal notice	法的表示
 Legal notice of the operator, disclaimer and privacy notice	運営者の法的表示、免責事項、およびプライバシーに関する通知
 Length	長さ
 Length counted for what runs along it, in mm (0: as drawn)	ここを通るすべてのものに数える長さ (mm、0: 作図どおり)
+Length from which an edge of a cutout gets one holding tab, mm	切り欠きの辺に保持タブを 1 つ付ける長さ (mm)
+Length from which an edge of a cutout gets three holding tabs, mm	切り欠きの辺に保持タブを 3 つ付ける長さ (mm)
+Length from which an edge of a cutout gets two holding tabs, mm	切り欠きの辺に保持タブを 2 つ付ける長さ (mm)
 Letter-code class	英字コードのクラス
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A から Z の文字。ほかに認めるコードは | の後に (QA|FC)。空: シンボルの文字
 Level	レベル
@@ -422,6 +436,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	光束
 MTTFd (years)	MTTFd (年)
 Machine	機械
+Machine of the copper bars	銅バーの機械
+Machine of the sheet metal faces	板金面の機械
 Macro	マクロ
 Macro name	マクロ名
 Macro of the library (default: its only macro)	ライブラリのマクロ (既定: ライブラリ内の 1 つだけのマクロ)
@@ -448,6 +464,7 @@ Messages	メッセージ
 Metal carriers meeting at a node are connected	ノードで接する金属製支持材は接続されているとみなす
 Metre	メートル
 Millimetre	ミリメートル
+Milling feed, mm/min	フライス送り速度 (mm/min)
 Minimum digits of the counter (leading zeros)	カウンターの最小桁数 (先頭のゼロ)
 Missing parameter: {}	パラメーターがありません: {}
 Missing value for --{}	--{} の値がありません
@@ -480,6 +497,7 @@ Net	ネット
 Never	表示しない
 New	新規
 New group	新しいグループ
+New identifier	新しい識別子
 New installation	新設
 New name	新しい名前
 New part number	新しい部品番号
@@ -493,8 +511,10 @@ No circuit {}	回路 {} がありません
 No circuits found	回路が見つかりません
 No connection point {}	接続点 {} がありません
 No connection {}	接続 {} はありません
+No copper bar {}	銅バー {} がありません
 No core {} on cable {}	ケーブル {1} に心線 {0} がありません
 No device {}	デバイス {} はありません
+No enclosure in the panel layout yet.	盤レイアウトにエンクロージャーがまだありません。
 No enclosure named {}	{} という名前のエンクロージャーはありません
 No enclosure {}	エンクロージャー {} はありません
 No escape route {}	避難経路 {} はありません
@@ -543,6 +563,7 @@ No terminal strip {}	端子台 {} がありません
 No terminal {} on strip {}	端子台 {1} に端子 {0} がありません
 No title block named {}	{} という名前の表題欄はありません
 No title block of the project named {}	プロジェクトに {} という名前の表題欄はありません
+No update scheme {}	更新スキーム {} はありません
 No user defined property {}	ユーザー定義プロパティ {} がありません
 No wire with id {}	ID {} の電線はありません
 No workspace named {}	{} という名前のワークスペースはありません
@@ -578,7 +599,9 @@ Off	オフ
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	以前のバージョンの OpenECraft では、チームの他のメンバーが使用しているものも含め、変換後のプロジェクトを開けません。
 On	オン
 Only rows containing this text	このテキストを含む行のみ
+Only the boxes this update scheme takes	この更新スキームの対象となるボックスのみ
 Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
+Only {} connected	{} のみ接続済み
 Open	未完了
 Open link	リンクを開く
 Open the dialogs again that were open at exit in the reopened project	再び開いたプロジェクトで終了時に開いていたダイアログを再び開く
@@ -586,6 +609,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft は無保証で提供されます。計算とチェックは設計を支援するものであり、結果は有資格者が適用される規格と規制に照らして確認する必要があります。
 Opening	開口部
 Operating pressure	使用圧力
+Operations	工程
 Option {}: {} is not one of its choices	オプション {}: {} は選択肢にありません
 Order number	注文番号
 Orientation	向き
@@ -597,6 +621,7 @@ Outline	輪郭
 Output	出力
 Output file; without it the content is returned	出力ファイル。指定しない場合は内容が返されます
 Output voltage (V)	出力電圧 (V)
+Overlap of nibbling hits (0 … 0.9)	ニブリングのヒットの重なり (0 … 0.9)
 Overview	概要
 Own item of the visual inspection	目視点検の独自項目
 PCT loop	計装ループ
@@ -671,6 +696,7 @@ Plugs	プラグ
 Polarity	極性
 Poles	極数
 Ports	ポート
+Pos	位置
 Position	位置
 Position switch, proximity sensor	位置スイッチ、近接センサー
 Position switches	位置スイッチ
@@ -709,6 +735,7 @@ Project management	プロジェクト管理
 Project manager	プロジェクトマネージャー
 Project name	プロジェクト名
 Project properties	プロジェクトプロパティ
+Project the macro was made in	マクロを作成したプロジェクト
 Properties	プロパティ
 Property	プロパティ
 Prospective fault current at the origin (kA)	引込口の推定故障電流 (kA)
@@ -727,6 +754,7 @@ RCD trip time at 5 × IΔn (ms)	5 × IΔn での RCD 動作時間 (ms)
 Rack	ラック
 Rail	レール
 Range	範囲
+Rapid traverse, mm/min	早送り (mm/min)
 Rated current	定格電流
 Rated diversity factor	定格分散係数
 Rated power	定格出力
@@ -782,6 +810,7 @@ Restore	復元
 Result	結果
 Reviewer	レビュー担当者
 Revision	リビジョン
+Revision style	リビジョンスタイル
 Revision {}	リビジョン {}
 Rework	手直し
 Right	右
@@ -818,12 +847,12 @@ Search	検索
 Search parts	部品を検索
 Searching…	検索しています…
 Section	セクション
+Section of the option	オプションのセクション
 Segment	区間
 Segment {} already exists	セグメント {} はすでに存在します
 Select	選択
 Select a part in the tree or create a new one.	ツリーで部品を選択するか、新しい部品を作成してください。
 Selection list	選択リスト
-Sensor	センサー
 Sensors, switches, pushbuttons	センサー、スイッチ、押しボタン
 Separator text	区切りテキスト
 Server	サーバー
@@ -831,8 +860,10 @@ Service space	サービススペース
 Settings	設定
 Shape	形状
 Sheets	シート
+Shield	シールド
 Short-circuit current	短絡電流
 Short-circuit voltage	短絡インピーダンス電圧
+Shortest path between the hits of a tool	工具のヒット間の最短経路
 Show history	履歴を表示
 Show the logos of the catalogs	カタログのロゴを表示
 Show the page that was open last in the reopened project	再び開いたプロジェクトで前回開いていたページを表示する
@@ -866,6 +897,7 @@ Smallest illuminance	最小照度
 Solenoid not linked	ソレノイド未リンク
 Sort by	並べ替え
 Source	ソース
+Source of the macro, e.g. a drawing number	マクロのソース (例: 図面番号)
 Spare	予備
 Stairs	階段
 Stand-offs	スペーサー
@@ -954,10 +986,13 @@ The template has no parameter {}	テンプレートにパラメーター {} は�
 There is a connection symbol at this point already	この点にはすでに接続シンボルがあります
 There is no room for the items side by side	アイテムを並べて配置する場所がありません
 Thermal	熱
+Thickest sheet or bar, mm	最大の板厚またはバー厚 (mm)
 This page sets no cookies, uses no tracking and loads nothing from other servers.	このページは Cookie を設定せず、トラッキングを使わず、他のサーバーから何も読み込みません。
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部品のポートのねじまたは外径、例: G1/4 または 8 mm。すべての接続点に 1 つ、または順番に 1 つずつセミコロンで区切って指定します
 Thyristor, triac, transistor	サイリスター、トライアック、トランジスター
 Time	時間
+Time per drilling, punching or bending operation, s	穴あけ、パンチング、曲げ 1 回あたりの時間 (s)
+Time per tool change, s	工具交換 1 回あたりの時間 (s)
 Title block	表題欄
 Title blocks	表題欄
 To	接続先
@@ -1010,6 +1045,7 @@ Unknown symbol: {}	不明なシンボル: {}
 Unknown view: {}	不明なビュー: {}
 Unplaced	未配置
 Update	更新
+Update schemes of macros	マクロの更新スキーム
 Upload	アップロード
 Uploading {}…	{} をアップロードしています…
 Use	用途
@@ -1022,6 +1058,7 @@ Value	値
 Variant	バリアント
 Variant of the macro (default: its first)	マクロのバリアント (既定: 最初のバリアント)
 Version	バージョン
+Version of the macro, e.g. 1.2	マクロのバージョン (例: 1.2)
 View	表示
 Viewer	ビューアー
 Visual inspection	目視点検
@@ -1039,15 +1076,18 @@ White	白
 Why the message is accepted	メッセージを承認する理由
 Width	幅
 Width and height must be greater than 0	幅と高さは 0 より大きくなければなりません
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	フライス加工した切り欠きの部品を板に保持するタブの幅 (mm)、0: なし
 Wire	電線
 Wire colour code {} is used {} times (wires, potentials, wire default)	電線色コード {} は {} 回使われています (電線、電位、既定値)
 Wire colours	電線色
+Wire list	電線リスト
 Wire number	電線番号
 Wire numbering	電線番号付け
 Wired	配線済み
 Wires	電線
 Wiring	配線作業
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	暗い場所で危険な作業が行われます: 非常時、この領域はその照度の10分の1、少なくとも 15 lx を保ちます
+Workflow bundles	スキームセット
 Working plane	作業面
 X position in mm (not for a whole page)	X 位置 (mm、ページ全体には使用しません)
 Y position in mm, downwards (not for a whole page)	Y 位置 (mm、下向き、ページ全体には使用しません)
@@ -1101,6 +1141,7 @@ yes	はい
 {} parts	{} 個の部品
 {} projects	{} 件のプロジェクト
 {} users	ユーザー {} 人
+{} wires have no length yet: they are not in the list of new wires	{} 本の電線にはまだ長さがありません: 新しい電線の一覧に含まれません
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}、{} への電線と共用
 {}: {}	{}: {}

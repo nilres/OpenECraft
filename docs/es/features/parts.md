@@ -382,6 +382,45 @@ una sala.
   nivel, y un mensaje aceptado como comprobado sigue aceptado en la siguiente ejecución. El árbol de artículos del
   proyecto marca los que tienen mensajes abiertos, y un clic en el mensaje del panel Mensajes abre el artículo.
 
+El panel *Lista de materiales* lista cada artículo con su cantidad tal como la cuenta el
+informe, sin agrupar o por fabricante, grupo de productos, estructura o ubicación de los
+dispositivos. Un clic en el título de una columna la ordena. Un clic en un número de artículo
+muestra sus dispositivos debajo de la lista: allí se cambia la cantidad, se reemplaza el
+artículo y un clic en el identificador lleva al dispositivo en su página o en la disposición
+del armario. Los cables, las envolventes y el material de cableado y de marcado se nombran allí
+sin cantidad propia que editar; un cable por metros sin longitud cuenta como `?`. Los números
+de artículo que solo difieren en mayúsculas o espacios se nombran entre sí. Comando:
+`list_bill_of_materials`.
+
+*Números de posición* en ese panel da a cada artículo un número que se mantiene cuando se añaden
+o quitan artículos: con inicio, paso, orden y una cuenta que se reinicia por fabricante o grupo
+de productos. Mientras haya números, *Conservar los números asignados* está marcado y solo los
+artículos sin número reciben el siguiente; el número de un artículo que ya no se usa no se asigna
+otra vez. Un número suelto se escribe en su artículo, debajo de la tabla, y allí se indica si otro
+artículo ya lo tiene. El informe muestra los números como posición. Un artículo sin número no
+tiene posición allí, y la comprobación `bill_numbers` lo nombra, igual que un número asignado a
+varios artículos. Comandos: `number_bill_of_materials`, `set_bill_position`,
+`remove_bill_positions`.
+
+*Artículos sin dispositivo* en ese panel muestra, en lugar de la lista de materiales, los
+artículos del proyecto que no usa ningún dispositivo, cable, mazo ni dispositivo planificado ni
+nada en la disposición del armario. Arrastrado por su número a una página de esquema, un artículo
+se convierte allí en un dispositivo. Comandos: `list_parts_without_device`, `place_part`.
+
+**Artículos supervisados** (pestaña *Dispositivos*, un panel): los artículos que el proyecto debe usar, introducidos antes
+o durante el dibujo del esquema, cada uno con la cantidad permitida, la parte de la instalación y una descripción. Un
+artículo puede tener varias entradas; sus cantidades se suman. El panel muestra cuántos se usan y cuántos quedan, contados
+como en la lista de materiales, y muestra los artículos usados que no están en la lista. La comprobación
+`monitored_parts` avisa de un artículo usado más veces de lo permitido y señala lo que queda por usar. La lista no cambia
+ni los dispositivos ni la lista de materiales.
+*Colocar dispositivo* en una entrada cuelga el artículo del puntero: el siguiente clic en una página coloca un dispositivo
+con él. Un artículo usado que no está en la lista también se puede arrastrar a una página. *Importar CSV / Excel* lee
+entradas de un archivo CSV o un libro de Excel con las columnas `Part`, `Allowed`, `Section` y `Description`, añadidas a la
+lista o en su lugar; la exportación las escribe con las cantidades usadas y restantes. Una fila que no se puede leer hace
+rechazar el archivo.
+Comandos: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; de la línea de comandos
+`import_monitored_parts`; exportaciones `monitored_parts_csv` y `monitored_parts_xlsx`.
+
 ## Importación y exportación
 
 - **CSV** (separado por `;`, nombres de encabezado) y **JSON**, importación y
