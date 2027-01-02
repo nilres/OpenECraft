@@ -428,6 +428,14 @@ pattern and the programs, for what is made by hand or is there already (`left_ou
 the item). Its screws stay in the bill of materials, the mounting layout still shows its
 holes and cutouts, and the checks still count their distances.
 
+The surface presets the switch: *Made by machine* under *Machining strategy* of the *Machining*
+pane (`machining_strategy by_hand=side_panel,bottom`) has the mounting plate, door, side panel,
+rear wall, roof, bottom, partition, swing frame and barrier, all made by machine at first. The
+item's own switch wins over it, and *As its surface* (`machining_preset=true`) takes the item's
+setting off. The holes of mounting rails and cable ducts are spaced evenly between both ends.
+Counted from one side of the project instead (`horizontal_from=left` or `right`,
+`vertical_from=top` or `bottom`), they keep the full spacing from that end.
+
 A mounting rail is always screwed or riveted (*Fastening* in its properties: tapped
 hole, through hole with nut, rivet nut, blind rivet or weld stud;
 `set_panel_item fastening=rivet`): its fixing points lie in the slots of a perforated
@@ -504,6 +512,10 @@ then on the layer of the threads (`thread_circle`). `file_name` takes `{project}
 `csv`), which writes every sheet with a hole or a cutout into one ZIP file. Rounded corners of
 cutouts and the ends of slots are arcs in the DXF and DWG.
 
+`nc_zip` and the programs (`cnc_programs`) also take a selection: `faces=door,left` for some
+sheets and `items=-K1,-K2` (tags or ids) for the holes and cutouts of some items only, from one
+enclosure or the whole project. The copper bars are no part of a selection.
+
 A hole without a drill or punch of its size is milled or nibbled, or left to the hand. The
 strategy can take the next smaller or the next bigger tool instead
 (`machining_strategy next_tool=bigger next_limit=0.3`), but not for the tap drill of a thread and
@@ -566,7 +578,9 @@ not made as drawn, with the reason. The machine of a face is chosen in the table
 has the settings of `machining_strategy`, and *Machines and tools* the machines with their tools,
 exceptions, program format and names; a changed machine is stored with *Apply*, as one undo step. The
 icon of a row saves its program, *Save programs…* all of them in one ZIP file (the export
-`cnc_programs`), and *Hand off as a job* records them as a job of the production.
+`cnc_programs`), *Save ticked faces…* those of the rows that are ticked, *Save selected items…*
+programs with only the items selected in the panel layout, and *Hand off as a job* records all of them
+as a job of the production.
 
 ## Virtual wiring and duct fill levels
 

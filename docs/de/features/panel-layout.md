@@ -491,6 +491,15 @@ Hand gemacht wird oder schon da ist (`left_out` nennt das Element). Seine Schrau
 bleiben in der Stückliste, der Montageaufbau zeigt seine Bohrungen und Ausschnitte weiter,
 und die Prüfungen rechnen weiter mit ihren Abständen.
 
+Die Oberfläche gibt den Schalter vor: *Von der Maschine gemacht* unter *Bearbeitungsstrategie*
+im Fenster *Bearbeitung* (`machining_strategy by_hand=side_panel,bottom`) hat Montageplatte,
+Tür, Seitenwand, Rückwand, Dach, Boden, Trennwand, Schwenkrahmen und Abdeckung, zuerst alle
+von der Maschine gemacht. Der eigene Schalter des Elements geht vor, und *Wie die Oberfläche*
+(`machining_preset=true`) nimmt die Einstellung des Elements zurück. Die Bohrungen von
+Tragschienen und Kabelkanälen sind gleichmäßig zwischen beiden Enden verteilt. Von einer Seite
+des Projekts gezählt (`horizontal_from=left` oder `right`, `vertical_from=top` oder `bottom`),
+behalten sie von diesem Ende an den vollen Abstand.
+
 Eine Tragschiene wird immer geschraubt oder genietet (*Befestigung* in ihren
 Eigenschaften: Gewindebohrung, Durchgangsbohrung mit Mutter, Einnietmutter, Blindniet
 oder Schweißbolzen; `set_panel_item fastening=rivet`): ihre Befestigungspunkte liegen in
@@ -574,6 +583,11 @@ speichert. Die Exporte sind `nc_dxf`, `nc_dwg` und `nc_csv` (`enclosure`, `face`
 eine ZIP-Datei schreibt. Abgerundete Ecken von Ausschnitten und die Enden von Langlöchern
 sind in DXF und DWG Bögen.
 
+`nc_zip` und die Programme (`cnc_programs`) nehmen auch eine Auswahl: `faces=door,left` für
+einige Bleche und `items=-K1,-K2` (Kennzeichen oder IDs) nur für die Bohrungen und Ausschnitte
+einiger Elemente, aus einem Schaltschrank oder dem ganzen Projekt. Die Kupferschienen gehören
+zu keiner Auswahl.
+
 Eine Bohrung ohne Bohrer oder Stempel ihrer Größe wird gefräst oder genibbelt oder bleibt
 Handarbeit. Die Strategie kann stattdessen das nächstkleinere oder nächstgrößere Werkzeug nehmen
 (`machining_strategy next_tool=bigger next_limit=0.3`), aber nicht für das Kernloch eines
@@ -640,7 +654,9 @@ Tabelle gewählt. *Bearbeitungsstrategie* hat die Einstellungen von `machining_s
 Werkzeuge* die Maschinen mit ihren Werkzeugen, Ausnahmen, ihrem Programmformat und ihren Namen; eine
 geänderte Maschine wird mit *Übernehmen* gespeichert, als ein Schritt zum Rückgängigmachen. Das Symbol
 einer Zeile speichert ihr Programm, *Programme speichern…* alle in einer ZIP-Datei (der Export
-`cnc_programs`), und *Als Auftrag übergeben* hält sie als Auftrag der Fertigung fest.
+`cnc_programs`), *Angehakte Flächen speichern…* die der angehakten Zeilen, *Ausgewählte Elemente
+speichern…* Programme nur mit den im Schaltschrankaufbau ausgewählten Elementen, und *Als Auftrag
+übergeben* hält alle als Auftrag der Fertigung fest.
 
 ## Virtuelle Verdrahtung und Füllgrade der Kabelkanäle
 
