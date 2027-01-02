@@ -249,3 +249,15 @@ fn a_terminal_in_pieces_takes_the_points_piece_by_piece() {
     let of = |id: u64| prj.pages[t.page].symbols.iter().find(|s| s.id == id).unwrap().pins.clone();
     assert_eq!((of(t.id), of(9_000_001)), (vec!["1".to_string(), "2".into()], vec!["3".to_string(), "4".into()]));
 }
+
+/// The terminals without a template are named by the check for a strip without data of its own too.
+#[test]
+fn the_check_names_the_areas_of_a_strip_without_data() {
+    let (mut prj, ids) = demo();
+    prj.strips.remove("-X1");
+    set_part(&mut prj, "-X1", ids[1], "GEN.TB-DISC-4").unwrap();
+    let said = findings(&prj, "-X1");
+    assert_eq!(said.len(), 1);
+    let an = openecraft_analysis::checked_analysis(&prj);
+    assert!(an.issues.iter().any(|i| i.message() == said[0].0 && i.target.is_some_and(|(_, id)| id == ids[2])));
+}

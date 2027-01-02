@@ -249,7 +249,7 @@ fn a_new_piece_takes_the_free_connection_points_of_the_part() {
         prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().pins.clone()
     };
     assert_eq!([place(20.0), place(60.0), place(100.0)], [["c", "d"], ["e", ""], ["", ""]]);
-    assert!(strips::distributed::findings(&prj, "-X1", &prj.pieces()).is_empty());
+    assert!(strips::distributed::findings(&prj, "-X1").is_empty());
     let (plain, _, piece) = distributed();
     let s = plain.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == piece).unwrap();
     assert!(s.pins.iter().all(String::is_empty), "{:?}", s.pins);
@@ -261,7 +261,7 @@ fn a_point_drawn_twice_and_one_the_part_lacks_are_named() {
     let piece = placement_ops::place(&mut prj, x1, 0, "term", p(20.0, 200.0), 0, false).unwrap().id;
     let mut found = |pins: [&str; 2]| {
         prj.pages[0].symbols.iter_mut().find(|s| s.id == piece).unwrap().pins = pins.map(String::from).to_vec();
-        strips::distributed::findings(&prj, "-X1", &prj.pieces())
+        strips::distributed::findings(&prj, "-X1")
     };
     assert!(found(["c", "d"]).is_empty());
     let twice = found(["b", "c"]);

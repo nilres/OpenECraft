@@ -55,14 +55,15 @@ pub fn open_points(prj: &Project, id: u64) -> Vec<String> {
 }
 
 /// What is wrong with the distributed terminals of `strip`, with the ids of their symbols: a connection point that two
-/// drawings show, and one the part does not have. `of`: [`Project::pieces`].
-pub fn findings(prj: &Project, strip: &str, of: &std::collections::HashMap<u64, Vec<(usize, usize)>>) -> Vec<(String, Vec<u64>)> {
+/// drawings show, and one the part does not have.
+pub fn findings(prj: &Project, strip: &str) -> Vec<(String, Vec<u64>)> {
+    let of = prj.pieces();
     let mut out = Vec::new();
     if of.is_empty() {
         return out;
     }
     for t in terminals(prj, strip).iter().filter(|t| of.contains_key(&t.id)) {
-        let drawn = drawings(prj, t, of);
+        let drawn = drawings(prj, t, &of);
         let mut points: Vec<&str> = drawn.iter().flat_map(|s| &s.pins).map(String::as_str).filter(|p| !p.is_empty()).collect();
         points.sort_by(|a, b| crate::model::natural_cmp(a, b));
         points.dedup();

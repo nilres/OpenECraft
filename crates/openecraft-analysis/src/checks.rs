@@ -1520,9 +1520,6 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
         let place = ids.first().and_then(|id| Some((*pages.get(id)?, *id)));
         Issue::plain(severity, message, place).about(ids)
     };
-    // Once for all strips.
-    let (tags, pieces) = (openecraft_core::strips::strip_tags(prj), prj.pieces());
-    let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     for strip in prj.strips.keys() {
         let chains = openecraft_core::strips::chains(prj, strip);
         for p in openecraft_core::strips::link_problems(prj, strip) {
@@ -1538,16 +1535,18 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
             let severity = if j.problem == Some(openecraft_core::strips::JumperProblem::NoPart) { Severity::Info } else { Severity::Warning };
             v.push(at_terminals(severity, message, chains.iter().find(|c| c.number == j.number).map(|c| c.ids.clone()).unwrap_or_default()));
         }
-        v.extend(openecraft_core::strips::level_findings_with(prj, strip, &pieces).into_iter().map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
+        v.extend(openecraft_core::strips::level_findings(prj, strip).into_iter().map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
+    }
+    // A strip without data of its own can have areas with a part and distributed terminals too.
+    let drawn: BTreeSet<&str> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| (s.area_start || s.is_piece()) && !prj.strips.contains_key(&s.tag)).map(|s| s.tag.as_str()).collect();
+    for strip in drawn {
+        let of_areas = openecraft_core::strips::areas::findings(prj, strip);
+        let of_pieces = openecraft_core::strips::distributed::findings(prj, strip);
+        v.extend(of_areas.into_iter().chain(of_pieces).map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
     }
     for (page, s) in openecraft_core::netlist::opened_terminals(prj) {
         let name = format!("{}:{}", s.tag, prj.terminal_key(s));
         v.push(openecraft_core::issue!(Severity::Info, Some((page, s.id)), "Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed", name).discriminated("opened"));
-    }
-    // A strip without data of its own can have distributed terminals too.
-    let drawn: BTreeSet<&str> = pieces.values().flatten().map(|&(page, sym)| prj.pages[page].symbols[sym].tag.as_str()).filter(|t| !prj.strips.contains_key(*t)).collect();
-    for strip in drawn {
-        v.extend(openecraft_core::strips::distributed::findings(prj, strip, &pieces).into_iter().map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
     }
     for tag in prj.devices.keys() {
         for (id, part) in openecraft_core::strips::unused_terminal_parts(prj, tag) {
