@@ -703,3 +703,17 @@ fn an_update_scheme_chooses_what_the_list_of_the_macro_boxes_updates() {
     p.click("New scheme…");
     assert!(p.app.pane_shown(crate::dock::Pane::Tool(ToolPane::Schemes)));
 }
+
+/// The marked terminals of the Optimize dialog are ids of its project: with another one it is closed.
+#[test]
+fn the_optimize_dialog_closes_with_its_project() {
+    use openecraft_panes::app::terminal_optimize_ui::OptimizeUi;
+    let (mut app, _ctx) = super::super::tests::demo_app();
+    let opened = |project: u32| Some(OptimizeUi { project: Some(project), ..OptimizeUi::new(&openecraft_core::sample::demo_project(), "-X1", vec![1]) });
+    app.eng.optimize = opened(app.current + 1);
+    app.replace_project(Project::new_default(), None);
+    assert!(app.eng.optimize.is_some(), "that of another open project stays");
+    app.eng.optimize = opened(app.current);
+    app.replace_project(Project::new_default(), None);
+    assert!(app.eng.optimize.is_none());
+}
