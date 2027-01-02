@@ -284,6 +284,8 @@ Cable {} has several shields: give the id of one	케이블 {}에 실드가 여�
 Cable {} is a {} cable on a {} connection	케이블 {0}은(는) {2} 연결에 사용된 {1} 케이블입니다
 Cable {} is used for {} bus connections	케이블 {0}이(가) 버스 연결 {1}개에 사용됨
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	케이블 {}에는 {} mm의 굽힘 반경이 필요하지만 케이블 체인 {}은(는) {} mm입니다
+Cable {}: its length is marked as known, but none is entered	케이블 {}: 길이가 알려진 것으로 표시되었지만 입력되지 않았습니다
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	케이블 {}: 알려진 길이 {} m가 계획된 경로의 {} m보다 짧습니다
 Cables and wire numbers	케이블 및 전선 번호
 Calculated with these opened terminals closed: {}	열린 다음 단자를 닫힌 것으로 계산: {}
 Cam profile switch NC	캠 프로파일 스위치 b접점
@@ -1635,6 +1637,8 @@ Part differs	부품이 다름
 Part note	부품 메모
 Part {} has no position number in the bill of materials	부품 {}에 자재 명세서의 위치 번호가 없습니다
 Part {} is {} in the PLM system (used by {})	부품 {}은(는) PLM 시스템에서 {} 상태입니다({}에서 사용)
+Part {} names no connection points of a single terminal	부품 {}에 단일 단자의 연결 지점이 지정되어 있지 않습니다
+Part {} names the designation of its terminal; all terminals that get it would be one	부품 {}이(가) 단자의 명칭을 지정합니다. 이 부품을 받는 모든 단자가 하나의 단자가 됩니다
 Partial	부분
 Partition {}	격벽 {}
 Partly cloudy sky	부분적으로 흐린 하늘
@@ -2730,6 +2734,7 @@ User symbols	사용자 심볼
 Utilisation (%)	사용률(%)
 Utilization category	사용 범주
 Vacuum	진공
+Values set for the whole project	전체 프로젝트에 설정된 값
 Valve function	밸브 기능
 Valve terminal	밸브 터미널
 Valve, solenoid valve	밸브, 솔레노이드 밸브
@@ -2907,6 +2912,12 @@ is none of	다음 중 어느 것도 아님
 is not	같지 않음
 is not empty	비어 있지 않음
 is one of	다음 중 하나임
+it has the part of its area	해당 영역의 부품을 사용합니다
+it is a level of a multi-level terminal	다단 단자의 한 단입니다
+it is open	열린 상태입니다
+it is placed by itself in the panel layout	패널 레이아웃에 단독으로 배치되어 있습니다
+its page is not evaluated	해당 페이지는 평가되지 않습니다
+its part names no connection points; give a part or their number	부품에 연결 지점이 지정되어 있지 않습니다. 부품 또는 연결 지점 수를 지정하십시오
 leakage	누유
 low	낮음
 measuring	측정
@@ -2925,6 +2936,7 @@ on page {}	페이지 {}에서
 on the door	도어 위
 on the left	왼쪽
 on the right	오른쪽
+one drawing has {} connected connection points, the part has {}	한 도형에 연결된 연결 지점이 {}개 있지만 부품에는 {}개 있습니다
 orange	주황
 over the door hinge, direct	도어 힌지 경유, 직접
 over the door hinge, via cable ducts	도어 힌지 경유, 케이블 덕트 경유
@@ -2942,6 +2954,7 @@ rerouted (frozen route no longer possible)	경로 재지정됨(고정된 경로�
 resolved	해결됨
 return	리턴
 routed	배선 경로 지정됨
+routed, known length of {} m stays	배선됨, 알려진 길이 {} m 유지
 section {}	구역 {}
 shield clamp ({} mm away)	차폐 클램프({} mm 떨어짐)
 silver	은색
@@ -2989,6 +3002,7 @@ yellow	노랑
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{}을(를) 보낼 수 없습니다: 마스터 라이브러리의 다른 항목에 이 키가 있습니다 (그 항목도 보내거나 이 항목의 이름을 바꾸세요)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{}을(를) 보낼 수 없습니다: 프로젝트가 자체 파일에 보관하지 않습니다 (키 또는 파일 이름이 고유하지 않음)
 {} cannot exchange its tag with itself	{}은(는) 자기 자신과 태그를 교환할 수 없습니다
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	연결 지점 {}개가 연결되어 있지만 부품에는 {}개 있습니다. 명칭을 새로 지정할 때만 분리됩니다
 {} differences taken over	차이점 {}개 가져옴
 {} does not take these values	{}은(는) 이러한 값을 받지 않습니다
 {} does not take {} and {}	{}은(는) {} 및 {}을(를) 받지 않습니다
@@ -3047,6 +3061,7 @@ yellow	노랑
 {} is no ID: an ID is a whole number of a client and a counter	{}은(는) ID가 아닙니다: ID는 클라이언트와 카운터로 이루어진 정수입니다
 {} is no assignment of the form Set.Name=property	{}은(는) Set.Name=속성 형식의 할당이 아닙니다
 {} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음
+{} is no function of {}	{}은(는) {}의 기능이 아닙니다
 {} is no luminaire for the ceiling	{}은(는) 천장용 조명기구가 아닙니다
 {} is no structure: enter it as =A1+CAB1	{}은(는) 구조가 아닙니다. =A1+CAB1 형식으로 입력하십시오
 {} is no terminal: only a terminal can be drawn in pieces	{}은(는) 단자가 아닙니다: 단자만 여러 조각으로 그릴 수 있습니다
@@ -3233,6 +3248,8 @@ yellow	노랑
 {}: no service space of {} mm in front of {} (the door is too close)	{}: {} mm의 서비스 공간이 {} 앞에 없습니다(도어가 너무 가까움)
 {}: none for this cross-section	{}: 이 단면적용 없음
 {}: not in the single-line diagram	{}: 단선도에 없습니다
+{}: not optimized, nothing is changed: a potential would be parted	{}: 최적화되지 않았으며 변경된 것이 없습니다: 전위가 분리됩니다
+{}: not optimized, nothing is changed: two potentials would be connected	{}: 최적화되지 않았으며 변경된 것이 없습니다: 두 전위가 연결됩니다
 {}: not placed in the panel layout	{}: 패널 레이아웃에 배치되지 않음
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: 검증되지 않음, 뒤쪽 부스바 {}의 부품 데이터에 정격 전류 또는 바 크기가 없습니다
 {}: only a single-line or overview symbol can be a further placement	{}: 단선 심볼 또는 개요 심볼만 추가 배치가 될 수 있습니다

@@ -625,6 +625,11 @@ l'alignement et le facteur de largeur des textes. Les textes d'un symbole ont eu
 facteur de largeur, réglé dans les propriétés de l'éditeur de symboles. Ligne de commande /
 MCP : `add_text`, `update_text`.
 
+*Textes de fonction de l'appareil…* (*Appareils*, ou le menu d'un symbole sélectionné) liste toutes les fonctions d'un
+appareil sur les pages avec leurs textes de fonction. *Utiliser pour toutes* reporte un texte sur les autres,
+traductions comprises ; *Appliquer* inscrit les modifications en une étape. Une fonction d'une page libérée garde son
+texte. Ligne de commande / MCP : `list_function_texts`, `set_function_texts`.
+
 ## Graphiques de schéma
 
 Lignes, rectangles, cercles, ellipses, arcs, secteurs (*Insertion › Graphiques › Secteur* :
@@ -936,6 +941,12 @@ L'onglet *Appareils* liste aussi les appareils sans symbole, marqués *(sans sym
 description, un seul ou une série dont le dernier numéro est incrémenté (`-K08`, `-K09`, `-K10`). Leur menu contextuel
 place l'appareil avec la fonction conservée avec ses données, sinon avec le symbole de son article, sélectionne un article ou supprime l'appareil avec
 ses données. Commandes : `create_devices`, `list_unplaced_devices`, `delete_device`.
+
+*Placer toutes les fonctions ouvertes à la suite* (menu contextuel d'un appareil) et *Tout placer à la
+suite* (sur un appareil de l'onglet *Non placés*, aussi pour les canaux libres d'une carte API)
+placent une fonction à chaque clic, d'abord celles conservées avec leurs données, avec son repère et ses désignations ; Échap y met fin et le reste
+demeure non placé. Avec *Placer toutes les fonctions d'un appareil* dans le menu du Centre d'insertion,
+un appareil placé depuis celui-ci continue avec ses autres fonctions.
 
 *Retirer de la page* (menu contextuel d'un symbole) conserve une fonction d'un appareil dans l'onglet
 *Non placés*, sous *Conservées avec leurs données* : repère, texte de fonction, points de connexion,

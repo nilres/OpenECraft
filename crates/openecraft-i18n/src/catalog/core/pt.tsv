@@ -305,6 +305,8 @@ Cable {} has several shields: give the id of one	O cabo {} tem várias blindagen
 Cable {} is a {} cable on a {} connection	O cabo {} é um cabo {} em uma conexão {}
 Cable {} is used for {} bus connections	O cabo {} é usado para {} conexões de barramento
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	O cabo {} precisa de um raio de curvatura de {} mm, a esteira porta-cabos {} tem {} mm
+Cable {}: its length is marked as known, but none is entered	Cabo {}: o comprimento está marcado como conhecido, mas nenhum foi informado
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Cabo {}: o comprimento conhecido de {} m é menor que os {} m do seu percurso planejado
 Cables and wire numbers	Cabos e números de fio
 Calculated with these opened terminals closed: {}	Calculado com estes bornes abertos considerados fechados: {}
 Cam profile switch NC	Chave de came de perfil NF
@@ -1724,6 +1726,8 @@ Part note	Observação da peça
 Part {} contains itself: {}	A peça {} contém a si mesma: {}
 Part {} has no position number in the bill of materials	A peça {} não tem número de posição na lista de materiais
 Part {} is {} in the PLM system (used by {})	A peça {} está {} no sistema PLM (usada por {})
+Part {} names no connection points of a single terminal	A peça {} não indica pontos de conexão de um único borne
+Part {} names the designation of its terminal; all terminals that get it would be one	A peça {} indica a designação do seu borne; todos os bornes que a recebem seriam um só
 Partial	Parcial
 Partition {}	Divisória {}
 Partly cloudy sky	Céu parcialmente nublado
@@ -2869,6 +2873,7 @@ User symbols	Símbolos do usuário
 Utilisation (%)	Utilização (%)
 Utilization category	Categoria de utilização
 Vacuum	Vácuo
+Values set for the whole project	Valores definidos para todo o projeto
 Valve function	Função da válvula
 Valve terminal	Terminal de válvulas
 Valve, solenoid valve	Válvula, válvula solenoide
@@ -3046,6 +3051,12 @@ is none of	não é nenhum de
 is not	não é
 is not empty	não está vazio
 is one of	é um de
+it has the part of its area	tem a peça da sua área
+it is a level of a multi-level terminal	é um nível de um borne de vários níveis
+it is open	está aberto
+it is placed by itself in the panel layout	está posicionado individualmente no layout do painel
+its page is not evaluated	a sua página não é avaliada
+its part names no connection points; give a part or their number	a sua peça não indica pontos de conexão; indique uma peça ou o número deles
 leakage	dreno
 low	baixa
 measuring	medição
@@ -3065,6 +3076,7 @@ on page {}	na página {}
 on the door	na porta
 on the left	à esquerda
 on the right	à direita
+one drawing has {} connected connection points, the part has {}	uma representação tem {} pontos de conexão conectados, a peça tem {}
 orange	laranja
 over the door hinge, direct	pela dobradiça da porta, direto
 over the door hinge, via cable ducts	pela dobradiça da porta, pelas canaletas
@@ -3082,6 +3094,7 @@ rerouted (frozen route no longer possible)	roteado novamente (a rota congelada n
 resolved	resolvido
 return	retorno
 routed	roteado
+routed, known length of {} m stays	roteado, o comprimento conhecido de {} m é mantido
 section {}	seção {}
 shield clamp ({} mm away)	braçadeira de blindagem (a {} mm)
 silver	prateado
@@ -3132,6 +3145,7 @@ yellow	amarelo
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} alterações do diário de operações entram em conflito com alterações feitas entretanto aos ficheiros: os ficheiros mantêm os seus valores
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} alterações do diário de operações ainda não estavam nos ficheiros: foram aplicadas de novo sobre os ficheiros que outro programa alterou entretanto
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} alterações de campos inteiros no diário de operações não podem ser aplicadas de novo: o diário não guarda os seus valores
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	{} pontos de conexão estão conectados, a peça tem {}; só é dividido quando as designações são atribuídas de novo
 {} differences taken over	{} diferenças aplicadas
 {} does not take these values	{} não aceita esses valores
 {} does not take {} and {}	{} não aceita {} e {}
@@ -3195,6 +3209,7 @@ yellow	amarelo
 {} is no ID: an ID is a whole number of a client and a counter	{} não é um ID: um ID é um número inteiro formado por um cliente e um contador
 {} is no assignment of the form Set.Name=property	{} não é uma atribuição da forma Conjunto.Nome=propriedade
 {} is no cabinet: only cabinets have mounting planes	{} não é um armário: só os armários têm planos de montagem
+{} is no function of {}	{} não é uma função de {}
 {} is no input of the symbol	{} não é uma entrada do símbolo
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} não está mais lá, outro programa o renomeou, moveu ou removeu: nada foi gravado
 {} is no luminaire for the ceiling	{} não é uma luminária para o teto
@@ -3389,6 +3404,8 @@ yellow	amarelo
 {}: no service space of {} mm in front of {} (the door is too close)	{}: não há espaço de serviço de {} mm à frente de {} (a porta está muito próxima)
 {}: none for this cross-section	{}: nenhum para esta seção
 {}: not in the single-line diagram	{}: fora do diagrama unifilar
+{}: not optimized, nothing is changed: a potential would be parted	{}: não otimizado, nada foi alterado: um potencial seria separado
+{}: not optimized, nothing is changed: two potentials would be connected	{}: não otimizado, nada foi alterado: dois potenciais seriam conectados
 {}: not placed in the panel layout	{}: não posicionado no layout do painel
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: não verificado, nos dados da peça do barramento {} a jusante falta a corrente nominal ou a dimensão das barras
 {}: only a single-line or overview symbol can be a further placement	{}: só um símbolo unifilar ou de visão geral pode ser um posicionamento adicional

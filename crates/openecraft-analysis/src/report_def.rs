@@ -10,7 +10,7 @@ use openecraft_core::format_lang::{find_function, Rich, Value};
 use openecraft_core::forms::{Aggregate, ReportColumn, ReportDef, ReportRoot};
 use openecraft_core::index::Index;
 use openecraft_core::marking;
-use openecraft_core::model::{natural_cmp, Project, ReportId};
+use openecraft_core::model::{natural_cmp, Cable, Project, ReportId};
 use openecraft_core::netlist::{Connection, Netlist};
 use openecraft_core::params::Text;
 use openecraft_core::plc_hw;
@@ -727,6 +727,7 @@ impl DerivedRows {
     /// tightening torques of the clamps there.
     fn connections(prj: &Project, conns: &[Connection], ends: Option<&openecraft_core::production::Ends>) -> Self {
         let mut of_net: std::collections::HashMap<&str, usize> = std::collections::HashMap::new();
+        let cables: HashMap<&str, &Cable> = prj.cables.iter().rev().map(|c| (c.tag.as_str(), c)).collect();
         let rows = conns
             .iter()
             .map(|c| {
@@ -740,6 +741,7 @@ impl DerivedRows {
                     text_value(&crate::reports::pin_place(prj, c.b)),
                     text_value(&c.harness),
                     Value::Bool(c.route_traced),
+                    text_value(cables.get(c.cable.as_str()).map_or("", |cable| cable.pair_of(&c.core))),
                     list_value(&c.feedthroughs),
                     text_value(&openecraft_core::potentials::Palette::of(prj).name(&c.color)),
                     text_value(&c.description),
