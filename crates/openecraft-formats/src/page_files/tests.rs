@@ -70,3 +70,30 @@ fn a_pattern_names_the_files_and_their_folders() {
         assert!(run(unknown).unwrap_err().contains(unknown), "{unknown}");
     }
 }
+
+#[test]
+fn many_pages_of_one_name_are_numbered_at_once() {
+    let mut prj = project(&["="], &PAGES[..1]);
+    prj.info.name = "Pump".into();
+    prj.pages = vec![prj.pages[0].clone(); 5000].into();
+    let start = std::time::Instant::now();
+    let names = names(&prj, &(0..5000).collect::<Vec<_>>(), "pdf", Naming { folders: false, pattern: "{project}" });
+    assert!(start.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(1)), "{:?}", start.elapsed());
+    assert_eq!((names[0].as_str(), names[4999].as_str()), ("Pump.pdf", "Pump (5000).pdf"));
+}
+
+#[test]
+fn a_file_is_named_after_the_columns_of_its_page() {
+    let mut prj = project(&["="], &PAGES);
+    let mut frame = openecraft_core::frame::of_page(&prj, 0);
+    (frame.name, frame.column_numbering) = ("Counted on".into(), openecraft_core::frame::ColumnNumbering::Project);
+    for page in &mut prj.pages {
+        (page.kind, page.frame) = (openecraft_core::model::PageKind::Schematic, frame.name.clone());
+    }
+    openecraft_core::frame::set(&mut prj, frame).unwrap();
+    let pattern = "{frame.column.first}-{frame.column.last}";
+    let named = || names(&prj, &[0, 1, 2, 3], "pdf", Naming { folders: false, pattern });
+    let each = named();
+    assert_eq!(each.iter().collect::<HashSet<_>>().len(), 4, "{each:?}");
+    assert_eq!(frame::with_column_offsets(&prj, named), each);
+}
