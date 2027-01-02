@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	У столбца п�
 A corner of the region is no finite number	Угол области не является конечным числом
 A corner of the region lies more than {} mm from the origin	Угол области лежит дальше {} мм от начала координат
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коэффициент естественной освещённости лежит между 0 и 100 %; 0 берёт значение назначения
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	У устройства или кабеля обозначение с вопросительным знаком: оно вставлено для последующей нумерации. Решение: выполните нумерацию устройств или нумерацию кабелей для обозначений с вопросительным знаком либо задайте обозначение вручную.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Устройство или принадлежность прикручены к листу, но в изделии не указаны крепежные отверстия, или устройство стоит в двери, а в изделии не указан вырез. Тогда схема сверления и программы станков предполагают два отверстия в противоположных углах или вырез по контуру (Ø 22.5 мм для устройств управления и сигнализации), что может не подойти. Исправление: введите крепежные отверстия или вырез изделия по чертежу производителя либо выключите для элемента параметр Обработка и сделайте их вручную.
 A device tag must not be empty	Обозначение устройства не может быть пустым
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Ткань пропускает от 0 до 1 света, а её отверстия составляют не больше этой доли
@@ -302,6 +303,8 @@ Cable {} has several shields: give the id of one	У кабеля {} нескол
 Cable {} is a {} cable on a {} connection	Кабель {} – кабель {} на соединении {}
 Cable {} is used for {} bus connections	Кабель {} используется для нескольких шинных соединений ({})
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Кабелю {} требуется радиус изгиба {} мм, у кабельной цепи {} – {} мм
+Cable {}: its length is marked as known, but none is entered	Кабель {}: длина отмечена как известная, но не указана
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Кабель {}: известная длина {} м меньше {} м его запланированной трассы
 Cables and wire numbers	Кабели и номера проводов
 Calculated with these opened terminals closed: {}	Расчёт выполнен так, как если бы эти разомкнутые клеммы были замкнуты: {}
 Cam profile switch NC	Выключатель с профильным кулачком, размыкающий контакт
@@ -664,6 +667,7 @@ EPLAN symbol library (.esl, .epj)	Библиотека символов EPLAN (.
 ERP	ERP
 ERP item master and bill of materials (CSV)	Основные данные позиций ERP и спецификация (CSV)
 ETIM class	Класс ETIM
+Each one in the project counts once	Каждый в проекте считается один раз
 Earth electrode	Заземлитель
 Earth rod	Вертикальный заземлитель
 East-west on a flat roof	Восток-запад на плоской крыше
@@ -821,6 +825,9 @@ Fluid power and process	Гидропневматика и технологиче
 Fluid power settings	Настройки гидропневматики
 Flush-mounted in the floor	Скрытая в полу
 Flush-mounted in the wall	Скрытая в стене
+Follows from the length of the cable	Следует из длины кабеля
+Follows from the length of the rail, duct or busbar in the panel layout	Следует из длины рейки, канала или шины в компоновке шкафа
+Follows from the system, the size and the build of the enclosure	Следует из системы, размера и исполнения корпуса
 Foot switch NC	Ножной выключатель, размыкающий контакт
 Foot switch NO	Ножной выключатель, замыкающий контакт
 Foot switch NO (NFPA)	Ножной выключатель, замыкающий контакт (NFPA)
@@ -1716,6 +1723,8 @@ Part differs	Изделие отличается
 Part note	Примечание к изделию
 Part {} has no position number in the bill of materials	У изделия {} нет номера позиции в спецификации
 Part {} is {} in the PLM system (used by {})	Изделие {} в системе PLM имеет состояние {} (используется: {})
+Part {} names no connection points of a single terminal	Изделие {} не называет точек подключения отдельной клеммы
+Part {} names the designation of its terminal; all terminals that get it would be one	Изделие {} называет обозначение своей клеммы; все клеммы, которые его получат, стали бы одной
 Partial	Частично
 Partition {}	Перегородка {}
 Partly cloudy sky	Переменно облачное небо
@@ -2388,6 +2397,7 @@ T fitting	Тройник
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Т-образный узел на странице {} не соответствует своим проводам: нужен один провод в его направлении, два поперёк и никакой точки подключения там
 Tabloid landscape	Tabloid альбомная
 Tachometer	Тахометр
+Tags still to be numbered	Обозначения, которые ещё нужно пронумеровать
 Tank	Бак
 Tanks	Ёмкости
 Tap	Метчик
@@ -2858,6 +2868,7 @@ User symbols	Пользовательские символы
 Utilisation (%)	Загрузка (%)
 Utilization category	Категория применения
 Vacuum	Вакуум
+Values set for the whole project	Значения, заданные для всего проекта
 Valve function	Функция клапана
 Valve terminal	Пневмоостров
 Valve, solenoid valve	Клапан, электромагнитный клапан
@@ -3035,6 +3046,12 @@ is none of	ни одно из
 is not	не равно
 is not empty	не пусто
 is one of	одно из
+it has the part of its area	у неё изделие её области
+it is a level of a multi-level terminal	это ярус многоярусной клеммы
+it is open	она открыта
+it is placed by itself in the panel layout	она размещена в компоновке шкафа отдельно
+its page is not evaluated	её лист не обрабатывается
+its part names no connection points; give a part or their number	её изделие не называет точек подключения; укажите изделие или их количество
 leakage	утечка
 low	низкий
 measuring	измерение
@@ -3054,6 +3071,7 @@ on page {}	на листе {}
 on the door	на двери
 on the left	слева
 on the right	справа
+one drawing has {} connected connection points, the part has {}	у одного изображения подключено точек: {}, у изделия их {}
 orange	оранжевый
 over the door hinge, direct	через петлю двери, напрямую
 over the door hinge, via cable ducts	через петлю двери, по кабельным каналам
@@ -3071,6 +3089,7 @@ rerouted (frozen route no longer possible)	проложено заново (за
 resolved	решено
 return	возврат
 routed	проложено
+routed, known length of {} m stays	проложен, известная длина {} м сохраняется
 section {}	раздел {}
 shield clamp ({} mm away)	экранный зажим ({} мм)
 silver	серебристый
@@ -3122,6 +3141,7 @@ yellow	жёлтый
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Изменения журнала операций, противоречащие изменениям, внесённым тем временем в файлы: {}; файлы сохраняют свои значения
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Изменения журнала операций, которых ещё не было в файлах, применены повторно к файлам, которые тем временем изменила другая программа: {}
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Изменения целых полей в журнале операций нельзя применить повторно, журнал не содержит их значений: {}
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	подключено точек: {}, у изделия их {}; она разделяется, только если обозначения присваиваются заново
 {} differences taken over	Перенесено различий: {}
 {} does not take these values	{} не принимает такие значения
 {} does not take {} and {}	{} не принимает {} и {}
@@ -3183,6 +3203,7 @@ yellow	жёлтый
 {} is no ID: an ID is a whole number of a client and a counter	{} не является ID: ID — целое число из клиента и счётчика
 {} is no assignment of the form Set.Name=property	{} не является назначением вида Набор.Имя=свойство
 {} is no cabinet: only cabinets have mounting planes	{} не является шкафом: монтажные плоскости есть только у шкафов
+{} is no function of {}	{} не является функцией устройства {}
 {} is no input of the symbol	{} не является входом символа
 {} is no luminaire for the ceiling	{} не является светильником для потолка
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} не является именем входа: строчные латинские буквы, цифры и _, не слово языка форматов
@@ -3210,6 +3231,7 @@ yellow	жёлтый
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} селективен по отношению к {} только до {} A (ток короткого замыкания {} A)
 {} is short-circuited	{}: короткое замыкание
 {} is short-circuited through {}	{}: короткое замыкание через {}
+{} is still to be numbered	{}: ещё нужно пронумеровать
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} — архив папки проекта, он только читается: чтобы изменить проект, импортируйте его как папку проекта
 {} is used already	{} уже используется
 {} is used before it is defined	{} используется до определения
@@ -3375,6 +3397,8 @@ yellow	жёлтый
 {}: no service space of {} mm in front of {} (the door is too close)	{}: нет зоны обслуживания {} мм перед {} (дверь слишком близко)
 {}: none for this cross-section	{}: нет для этого сечения
 {}: not in the single-line diagram	{}: нет на однолинейной схеме
+{}: not optimized, nothing is changed: a potential would be parted	{}: не оптимизировано, ничего не изменено: потенциал был бы разделён
+{}: not optimized, nothing is changed: two potentials would be connected	{}: не оптимизировано, ничего не изменено: два потенциала были бы соединены
 {}: not placed in the panel layout	{}: не размещено в компоновке шкафа
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: не проверено, в данных изделия сборной шины {} за ним нет номинального тока или размера шин
 {}: only a single-line or overview symbol can be a further placement	{}: дополнительным размещением может быть только однолинейный или обзорный символ
