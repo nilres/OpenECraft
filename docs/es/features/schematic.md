@@ -584,6 +584,12 @@ se unen al dispositivo del mismo identificador, una función principal más como
 auxiliar; los cables reciben en ambos casos identificadores propios. Comando: `copy_items` con
 `tags` y `to_page`.
 
+*Pegar y numerar después* da a los dispositivos pegados identificadores con un signo de
+interrogación (`-K1?`) y no gasta ningún número. La numeración de dispositivos con *Solo
+identificadores con signo de interrogación* los numera de una vez y deja todos los demás. Hasta
+entonces los nombra la comprobación `open_tags`, igual que los cables con un identificador así.
+Comandos: `copy_items` con `tags` `later`, `renumber_devices` con `only_open`.
+
 ## Textos
 
 Textos libres con giro (0 … 359°, p. ej. para leer hacia arriba a lo largo de una
@@ -612,6 +618,11 @@ giran con una selección girada; la importación DXF / DWG conserva el giro, la
 alineación y el factor de anchura de los textos. Los textos de un símbolo también tienen
 un factor de anchura, que se ajusta en las propiedades del editor de símbolos. Línea de comandos /
 MCP: `add_text`, `update_text`.
+
+*Textos de función del dispositivo…* (*Dispositivos*, o el menú de un símbolo seleccionado) muestra todas las funciones de un
+dispositivo en las páginas con sus textos de función. *Usar para todas* traslada un texto a las demás, traducciones
+incluidas; *Aplicar* introduce lo editado en un paso. Una función de una página liberada conserva su texto. Línea de
+comandos / MCP: `list_function_texts`, `set_function_texts`.
 
 ## Gráficos del esquema
 
@@ -924,6 +935,12 @@ previstos de antemano y aquellos cuyos símbolos se eliminaron mientras sus dato
 artículo y descripción, uno o una serie cuyo último número se sigue contando (`-K08`, `-K09`, `-K10`). Su menú contextual
 coloca el dispositivo con la función conservada con sus datos o, si no la hay, con el símbolo de su artículo, selecciona un artículo o elimina el dispositivo con
 sus datos. Comandos: `create_devices`, `list_unplaced_devices`, `delete_device`.
+
+*Colocar todas las funciones abiertas en secuencia* (menú contextual de un dispositivo) y *Colocar todos en
+secuencia* (en un dispositivo de la pestaña *No colocados*, también para los canales libres de una tarjeta
+de PLC) colocan una función con cada clic, primero las conservadas con sus datos, con su identificador y sus designaciones; Esc lo termina y el
+resto queda sin colocar. Con *Colocar todas las funciones de un dispositivo* en el menú del Centro de
+inserción, un dispositivo colocado desde allí continúa con sus demás funciones.
 
 *Quitar de la página* (menú contextual de un símbolo) conserva una función de un dispositivo en la
 pestaña *No colocados*, en *Conservadas con sus datos*: identificador, texto de función, puntos de

@@ -1091,6 +1091,23 @@ fn undo_the_rest_can_be_chosen_once_another_user_changed_a_part_of_the_last_step
 }
 
 #[test]
+fn devices_pasted_to_number_later_have_a_question_mark_until_the_run() {
+    let (ctx, mut app) = crate::app::tests::opened_demo();
+    let (page, id) = app.session.prj.pages.iter().enumerate().find_map(|(i, p)| Some((i, p.symbols.iter().find(|s| s.tag == "-Q1")?.id))).unwrap();
+    app.active_doc = Pane::Page;
+    app.session.page = page;
+    app.editor.selection = std::collections::BTreeSet::from([id]);
+    app.exec(&ctx, Cmd::Copy);
+    let (rev, before) = (app.session.history.rev, app.session.prj.all_tags().len());
+    app.exec(&ctx, Cmd::PasteNumberLater);
+    let open = |app: &App| app.session.prj.all_tags().into_iter().filter(|t| openecraft_core::structure::is_open_tag(t)).count();
+    assert_eq!((app.session.history.rev, open(&app), app.session.prj.all_tags().len()), (rev + 1, 1, before + 1), "one undo step");
+    let how = openecraft_core::numbering::DeviceNumbering { only_open: true, ..Default::default() };
+    assert_eq!(openecraft_panes::app::numbering_ui::number_devices(&mut app.session, &app.plugins, &how), Ok(1));
+    assert_eq!((app.session.history.rev, open(&app)), (rev + 2, 0));
+}
+
+#[test]
 fn a_mounting_layout_page_offers_the_commands_of_texts_and_graphics() {
     let mut prj = openecraft_core::sample::demo_project();
     let page = prj.pages.iter().position(|p| matches!(p.kind, PageKind::Mounting(_))).unwrap();
