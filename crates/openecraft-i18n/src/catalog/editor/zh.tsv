@@ -1842,7 +1842,6 @@ Moves to the top level as page {}	移到最上层，成为页 {}
 Moves to {}	移动到 {}
 Moves to {} as page {}	移到 {}，成为页 {}
 Moving	移动
-Multi-line	多线
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	为当前页的单线符号生成多线动力符号和导线，放在新页上
 Multiple copy	多重复制
 Multiple copy…	多重复制…
@@ -3057,7 +3056,6 @@ Simulation control	仿真控制
 Simulation speed	仿真速度
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	仿真：单击按钮或开关以操作它；按住 Shift 时按钮保持按下
 Single step	单步
-Single-line	单线
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	为原理图中尚无单线符号的动力设备生成单线符号，放在新概览页上
 Site plan, building {}	总平面图，建筑物 {}
 Size {} × {} mm	尺寸 {} × {} mm

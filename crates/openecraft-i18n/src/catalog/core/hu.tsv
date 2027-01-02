@@ -2417,7 +2417,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	A bemutató projekt: PLC be- és kimenetek, a szekrény elrendezése sínekkel, kábelcsatornákkal és ajtókészülékekkel, ajtókábelköteg és motorkábel.
 The drawing has more than one symbol (block OEC_SYMBOL)	A rajzban egynél több szimbólum van (OEC_SYMBOL blokk)
 The drawing has more than {} MB	A rajz nagyobb, mint {} MB
-The drawing has more than {} objects	A rajzban több mint {} objektum van
 The drawing has more than {} points	A rajz több mint {} pontot tartalmaz
 The drawing has no closed outline	A rajzon nincs zárt körvonal
 The drawing of page {} cannot be read: {}	A(z) {} oldal rajza nem olvasható: {}

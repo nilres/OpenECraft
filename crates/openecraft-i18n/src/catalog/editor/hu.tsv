@@ -1893,7 +1893,6 @@ Moves to the top level as page {}	A legfelső szintre kerül {} oldalként
 Moves to {}	Ide kerül: {}
 Moves to {} as page {}	{} szakaszba kerül {} oldalként
 Moving	Áthelyezés
-Multi-line	Többvonalas
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Többvonalas erősáramú szimbólumok és vezetők az aktuális oldal egyvonalas szimbólumaihoz, új oldalon
 Multiple copy	Többszörös másolás
 Multiple copy…	Többszörös másolás…
@@ -3158,7 +3157,6 @@ Simulation control	Szimulációvezérlés
 Simulation speed	Szimulációs sebesség
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Szimuláció: kattintson egy nyomógombra vagy kapcsolóra a működtetéséhez; a Shift billentyűvel a nyomógomb lenyomva marad
 Single step	Egy lépés
-Single-line	Egyvonalas
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Egyvonalas szimbólumok a kapcsolási rajz azon erősáramú készülékeihez, amelyeknek még nincs, új áttekintő oldalon
 Site plan, building {}	Helyszínrajz, {} épület
 Size {} × {} mm	Méret: {} × {} mm

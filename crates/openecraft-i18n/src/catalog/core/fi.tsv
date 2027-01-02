@@ -3445,7 +3445,6 @@ The distribution cabinet of an apartment building with an 88 kWp PV system, buil
 The drawing and the data of the devices do not fit: a contact without its coil, a main function placed twice, a connection point designation used twice, a symbol without a device tag, a part missing in the project, an interruption point without a counterpart or an open connection point. A short circuit between potentials is reported here too. Fix: correct the tag, the symbol or the part of the device named, or connect the open point; for a short circuit separate the wires that join the potentials.	Piirustus ja laitteiden tiedot eivät täsmää: kosketin ilman kelaa, kahdesti sijoitettu päätoiminto, kahdesti käytetty liitäntäpisteen merkintä, symboli ilman laitetunnusta, projektista puuttuva osa, katkospiste ilman vastinparia tai avoin liitäntäpiste. Myös potentiaalien välinen oikosulku ilmoitetaan tässä. Korjaus: korjaa mainitun laitteen tunnus, symboli tai osa tai kytke avoin piste; oikosulussa erota potentiaalit yhdistävät johdot.
 The drawing has more than one symbol (block OEC_SYMBOL)	Piirustuksessa on useampi kuin yksi symboli (lohko OEC_SYMBOL)
 The drawing has more than {} MB	Piirustus on suurempi kuin {} Mt
-The drawing has more than {} objects	Piirustuksessa on yli {} objektia
 The drawing has more than {} points	Piirustuksessa on yli {} pistettä
 The drawing has no block named {}	Piirustuksessa ei ole lohkoa nimeltä {}
 The drawing has no closed outline	Piirustuksessa ei ole suljettua ääriviivaa

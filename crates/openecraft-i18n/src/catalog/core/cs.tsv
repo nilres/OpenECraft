@@ -2420,7 +2420,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Ukázkový projekt: vstupy a výstupy PLC, rozmístění skříně s lištami, kabelovými žlaby a přístroji ve dveřích, svazek dveří a kabel motoru.
 The drawing has more than one symbol (block OEC_SYMBOL)	Výkres má více než jeden symbol (blok OEC_SYMBOL)
 The drawing has more than {} MB	Výkres má více než {} MB
-The drawing has more than {} objects	Výkres má více než {} objektů
 The drawing has more than {} points	Výkres má více než {} bodů
 The drawing has no closed outline	Výkres nemá žádný uzavřený obrys
 The drawing of page {} cannot be read: {}	Výkres stránky {} nelze přečíst: {}

@@ -1891,7 +1891,6 @@ Moves to the top level as page {}	Přejde na nejvyšší úroveň jako stránka 
 Moves to {}	Přejde do {}
 Moves to {} as page {}	Přejde do {} jako stránka {}
 Moving	Přesouvání
-Multi-line	Vícepólové
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Vícepólové silové symboly a vodiče pro jednopólové symboly aktuální stránky na nové stránce
 Multiple copy	Vícenásobná kopie
 Multiple copy…	Vícenásobná kopie…
@@ -3154,7 +3153,6 @@ Simulation control	Řízení simulace
 Simulation speed	Rychlost simulace
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Simulace: kliknutím tlačítko nebo spínač ovládáte, s klávesou Shift zůstane tlačítko stisknuté
 Single step	Jednotlivý krok
-Single-line	Jednopólové
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Jednopólové symboly pro silové přístroje schématu zapojení, které je ještě nemají, na nové přehledové stránce
 Site plan, building {}	Situační plán, budova {}
 Size {} × {} mm	Velikost {} × {} mm

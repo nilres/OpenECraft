@@ -1893,7 +1893,6 @@ Moves to the top level as page {}	Przechodzi na najwyższy poziom jako strona {}
 Moves to {}	Przechodzi do {}
 Moves to {} as page {}	Przechodzi do {} jako strona {}
 Moving	Przesuwanie
-Multi-line	Wielokreskowy
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Wielokreskowe symbole mocy i przewody dla symboli jednokreskowych bieżącej strony, na nowej stronie
 Multiple copy	Kopiuj wielokrotnie
 Multiple copy…	Kopiuj wielokrotnie…
@@ -3156,7 +3155,6 @@ Simulation control	Sterowanie symulacją
 Simulation speed	Prędkość symulacji
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Symulacja: kliknij przycisk lub łącznik, aby go przełączyć; z klawiszem Shift przycisk pozostaje wciśnięty
 Single step	Pojedynczy krok
-Single-line	Jednokreskowy
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Symbole jednokreskowe dla urządzeń mocy schematu elektrycznego, które jeszcze ich nie mają, na nowej stronie przeglądowej
 Site plan, building {}	Plan sytuacyjny, budynek {}
 Size {} × {} mm	Rozmiar {} × {} mm

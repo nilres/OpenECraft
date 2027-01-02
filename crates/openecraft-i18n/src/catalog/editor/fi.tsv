@@ -2695,7 +2695,6 @@ Moving	Siirtäminen
 Moving a device leaves its lines where they are; the check "Lines left by a move" lists each one that still ends open.	Laitteen siirtäminen jättää sen viivat paikoilleen; tarkistus "Siirron jättämät viivat" luettelee jokaisen edelleen avoimeksi jäävän.
 Moving a device never changes its tag: Device numbering brings the tags in line with their places again.	Laitteen siirtäminen ei koskaan muuta sen laitetunnusta: Laitteiden numerointi saattaa tunnukset jälleen vastaamaan niiden sijaintia.
 Moving {}…	Siirretään kohdetta {}…
-Multi-line	Moninapainen
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Moninapaiset tehopiirin symbolit ja johtimet nykyisen sivun yksinapaisille symboleille uudelle sivulle
 Multiple copy	Monikopiointi
 Multiple copy…	Monikopiointi…
@@ -4460,7 +4459,6 @@ Simulation with the PLC {}	Simulaatio PLC:llä {}
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Simulaatio: käytä painiketta tai kytkintä napsauttamalla sitä; Vaihto pohjassa painike jää painetuksi
 Single conductors in free air	Yksittäiset johtimet vapaassa ilmassa
 Single step	Yksi askel
-Single-line	Yksinapainen
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Yksinapaiset symbolit niille piirikaavion tehopiirin laitteille, joilla niitä ei vielä ole, uudelle yleiskuvasivulle
 Single-phase circuits of a unit	Yksikön yksivaiheiset virtapiirit
 Site plan, building {}	Asemapiirros, rakennus {}

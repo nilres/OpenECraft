@@ -2428,7 +2428,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Il progetto dimostrativo: ingressi e uscite del PLC, layout del quadro con guide, canaline e apparecchi sulla porta, cablaggio della porta e cavo motore.
 The drawing has more than one symbol (block OEC_SYMBOL)	Il disegno ha più di un simbolo (blocco OEC_SYMBOL)
 The drawing has more than {} MB	Il disegno supera {} MB
-The drawing has more than {} objects	Il disegno ha più di {} oggetti
 The drawing has more than {} points	Il disegno ha più di {} punti
 The drawing has no closed outline	Il disegno non ha un contorno chiuso
 The drawing of page {} cannot be read: {}	Impossibile leggere il disegno della pagina {}: {}

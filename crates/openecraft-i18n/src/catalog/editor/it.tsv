@@ -1892,7 +1892,6 @@ Moves to the top level as page {}	Passa al livello superiore come pagina {}
 Moves to {}	Passa a {}
 Moves to {} as page {}	Passa in {} come pagina {}
 Moving	Spostamento
-Multi-line	Multifilare
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Simboli di potenza e conduttori multifilari per i simboli unifilari della pagina corrente, su una nuova pagina
 Multiple copy	Copia multipla
 Multiple copy…	Copia multipla…
@@ -3155,7 +3154,6 @@ Simulation control	Controllo della simulazione
 Simulation speed	Velocità della simulazione
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Simulazione: fai clic su un pulsante o un interruttore per azionarlo; con Maiusc un pulsante resta premuto
 Single step	Passo singolo
-Single-line	Unifilare
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Simboli unifilari per i dispositivi di potenza dello schema che non ne hanno ancora, su una nuova pagina panoramica
 Site plan, building {}	Planimetria, edificio {}
 Size {} × {} mm	Dimensioni {} × {} mm

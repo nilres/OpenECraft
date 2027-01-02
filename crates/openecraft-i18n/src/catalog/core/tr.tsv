@@ -2427,7 +2427,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demo projesi: PLC giriş ve çıkışları, raylar, kablo kanalları ve kapı cihazlarıyla pano yerleşimi, kapı kablo demeti ve motor kablosu.
 The drawing has more than one symbol (block OEC_SYMBOL)	Çizimde birden fazla sembol var (OEC_SYMBOL bloğu)
 The drawing has more than {} MB	Çizim {} MB'den büyük
-The drawing has more than {} objects	Çizimde {} nesneden fazlası var
 The drawing has more than {} points	Çizimde {} noktadan fazlası var
 The drawing has no closed outline	Çizimde kapalı dış hat yok
 The drawing of page {} cannot be read: {}	{} sayfasının çizimi okunamıyor: {}

@@ -2424,7 +2424,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-in- och utgångar, skåplayout med skenor, kabelkanaler och dörrapparater, dörrkabelstam och motorkabel.
 The drawing has more than one symbol (block OEC_SYMBOL)	Ritningen har mer än en symbol (block OEC_SYMBOL)
 The drawing has more than {} MB	Ritningen är större än {} MB
-The drawing has more than {} objects	Ritningen har fler än {} objekt
 The drawing has more than {} points	Ritningen har fler än {} punkter
 The drawing has no closed outline	Ritningen har ingen sluten kontur
 The drawing of page {} cannot be read: {}	Ritningen på sidan {} kan inte läsas: {}
