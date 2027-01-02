@@ -452,3 +452,33 @@ fn a_column_starts_with_the_room_its_controls_need() {
     assert_eq!(fit_to_width(&cols, 400.0), [200.0, 300.0]);
     assert_eq!(fit_to_width(&cols, 800.0), [400.0, 400.0]);
 }
+
+#[test]
+fn a_table_at_the_bottom_of_a_scrolled_pane_shows_its_rows_and_not_one() {
+    let drawn = |scrolled: bool, row_count: usize| {
+        let (mut rows, mut height) = (0, 0.0);
+        let columns = columns();
+        egui::Context::default().run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(600.0, 300.0))), ..Default::default() }, |ui| {
+            egui::ScrollArea::vertical().show(ui, |ui| {
+                ui.add_space(250.0);
+                let top = ui.cursor().top();
+                let table = Table::new(ui, "scrolled_table", &columns).max_height(200.0);
+                let table = if scrolled { table.scrolled() } else { table };
+                table.show(ui, row_count, |_, _| {}, |_, mut row| {
+                    rows += 1;
+                    row.col(|ui| { ui.label("x"); });
+                });
+                height = ui.cursor().top() - top;
+            });
+        }).drop_without_applying_deltas();
+        (rows, height)
+    };
+    let (rows, height) = drawn(true, 6);
+    // The rows below the visible part are not drawn, but they have their place.
+    assert!(rows > 0 && height > 6.0 * 18.0, "{rows} rows, {height} high");
+    assert!(height > drawn(false, 6).1 + 30.0);
+    // No higher than its rows, and never higher than allowed (with its header).
+    assert!(drawn(true, 1).1 < 80.0);
+    let (rows, height) = drawn(true, 1000);
+    assert!(rows < 20 && height < 250.0, "{rows} rows, {height} high");
+}

@@ -110,6 +110,7 @@ Actuator type	Type bedieningselement
 Additional page description	Aanvullende paginabeschrijving
 Additional protection by RCDs of at most 30 mA where required	Aanvullende bescherming door aardlekschakelaars van ten hoogste 30 mA waar vereist
 Address ranges of {} and {} overlap	Adresbereiken van {} en {} overlappen
+Address scheme of new PLC stations	Adresschema van nieuwe PLC-stations
 Address {} is used by {} and {}	Adres {} wordt gebruikt door {} en {}
 Adhesive	Lijm
 Adjustable output voltage	Instelbare uitgangsspanning
@@ -1187,6 +1188,7 @@ Macro {} has version {} and version {} (page {})	Macro {} heeft versie {} en ver
 Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: de macro is gewijzigd sinds dit kader is geplaatst. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Bijwerken van het kader tekent in plaats daarvan die van norm {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Macro {}: het updateschema neemt maar enkele van de kaders, en het project bewaart één macro per naam. Werk alle kaders ervan bij
 Macros {} and {} have the same item number {}	Macro's {} en {} hebben hetzelfde itemnummer {}
 Magnetic sensor	Magnetische sensor
 Magnetic trip current	Magnetische uitschakelstroom
@@ -1381,7 +1383,6 @@ No connection between {} and {}	Geen verbinding tussen {} en {}
 No devices to add to the single-line diagram	Geen apparaten om aan het eenlijnschema toe te voegen
 No document embedded - choose a file in the page properties	Geen document ingesloten - kies een bestand in de pagina-eigenschappen
 No enclosure has a hole or a cutout	Geen enkele behuizing heeft een gat of een uitsparing
-No enclosure in the panel layout yet.	Er is nog geen behuizing in de paneelindeling.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Geen vrije plaats voor een kabelwartel op de vlakken waar de kabel uit kan: maak ruimte of voeg een kabelinvoerflens toe
 No furniture and no task area {}	Geen meubilair en geen taakgebied {}
 No identifying letter for the device tag.	Geen kenletter voor de apparaataanduiding.
@@ -1446,6 +1447,7 @@ Not actuated	Niet bediend
 Not an Excel workbook (.xlsx)	Geen Excel-werkmap (.xlsx)
 Not connected	Niet aangesloten
 Not found	Niet gevonden
+Not grouped	Niet gegroepeerd
 Not in the single-line diagram	Niet in het eenlijnschema
 Not of the form the reader takes: {}	Niet in de vorm die de lezer aanneemt: {}
 Not reached	Niet gehaald
@@ -1659,6 +1661,7 @@ Part note	Artikelopmerking
 Part numbers	Artikelnummers
 Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
 Part {} contains itself: {}	Artikel {} bevat zichzelf: {}
+Part {} has no position number in the bill of materials	Artikel {} heeft geen positienummer in de stuklijst
 Part {} is {} in the PLM system (used by {})	Artikel {} is {} in het PLM-systeem (gebruikt door {})
 Partial	Gedeeltelijk
 Partition {}	Scheidingswand {}
@@ -1670,6 +1673,8 @@ Passing NO contact, on actuation	Impulsmaakcontact, bij bediening
 Passing NO contact, on release	Impulsmaakcontact, bij terugvallen
 Passive components	Passieve componenten
 Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Wachtwoord waar een leesprogramma om vraagt voordat het de PDF opent, met letters, cijfers en tekens van het Engelse toetsenbord; het bestand wordt met AES-256 versleuteld (niet met pdfa)
+Per manufacturer	Per fabrikant
+Per product group	Per productgroep
 Performance level (PL)	Performance level (PL)
 Permitted (s)	Toegestaan (s)
 Phase (L)	Fasegeleider (L)
@@ -1724,8 +1729,9 @@ Pollution degree	Vervuilingsgraad
 Port size	Aansluitmaat
 Port {} has more than {} cables	Poort {} heeft meer dan {} kabels
 Port {} is connected more than once	Poort {} is meer dan eens verbonden
-Pos	Pos
 Position (mm)	Positie (mm)
+Position number {} of the bill of materials is given to several parts: {}	Positienummer {} van de stuklijst is aan meerdere artikelen toegekend: {}
+Position numbers of the bill of materials	Positienummers van de stuklijst
 Position of the main function	Positie van de hoofdfunctie
 Position switch NC	Positieschakelaar verbreekcontact
 Position switch NC LS (JIS)	Positieschakelaar verbreekcontact LS (JIS)
@@ -2002,6 +2008,8 @@ Row without a key not taken: {}	Rij zonder sleutel niet overgenomen: {}
 Row {} not found	Rij {} niet gevonden
 Row {}: no job	Rij {}: geen opdracht
 Row {}: unknown status {}	Rij {}: onbekende status {}
+Row {}: {}	Rij {}: {}
+Rows {} and {} have the same identifier {}	De rijen {} en {} hebben dezelfde aanduiding {}
 Rule check {}	Regelcontrole {}
 Rule checks	Regelcontroles
 Rule set verification	Verificatie volgens regelsets
@@ -2095,6 +2103,7 @@ Setting range	Instelbereik
 Setting range of the motor protection switch	Instelbereik van de motorbeveiligingsschakelaar
 Setting {} takes a single value, not a list or an object: its value is left out	Instelling {} neemt één waarde, geen lijst of object: de waarde wordt weggelaten
 Setting {} takes a whole number from {} to {}: {} is read as {}	Instelling {} neemt een geheel getal van {} tot {}: {} wordt gelezen als {}
+Several pages would have the same full name: {}. Rename or renumber them first	Meerdere pagina's zouden dezelfde volledige naam krijgen: {}. Hernoem of hernummer ze eerst
 Sheath colour	Kleur mantel
 Sheath material	Materiaal mantel
 Shed roof	Lessenaarsdak
@@ -2304,6 +2313,7 @@ Tank	Tank
 Tanks	Tanks
 Tap	Draadtap
 Tapped hole	Tapgat
+Target tracking treats sensors and actuators alike	Doelopsporing behandelt sensoren en actuatoren gelijk
 Task area {}	Taakgebied {}
 Task areas	Taakgebieden
 Task areas that do not reach their values: {}	Taakgebieden die hun waarden niet halen: {}
@@ -2491,6 +2501,7 @@ The plot boundary encloses no area	De perceelgrens omsluit geen oppervlak
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	De perceelgrens is geen veelhoek: ze snijdt zichzelf of heeft minder dan drie hoeken
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotkader {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De plotstijltabel komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
+The position numbers would go beyond {}: choose a smaller start or step	De positienummers zouden boven {} komen: kies een kleiner begin of een kleinere stap
 The program name is longer than {} characters	De programmanaam is langer dan {} tekens
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	De programmanaam {} is geen nummer zoals die van het eerste programma: stel cijfers in als einde (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	De programmanaam {} is bezet, gereserveerd of te lang: het programma heet {}
@@ -2508,6 +2519,7 @@ The project has no report blocks	Het project heeft geen rapportblokken
 The project has several enclosures: name one	Het project heeft meerdere behuizingen: noem er een
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Het project heeft bestandsformaat {}, geschreven door een nieuwere versie van OpenECraft; deze versie ({}) opent bestandsformaten tot en met {}. Werk OpenECraft bij om het te openen.
 The project is in the older file format {}: upgrade it first	Het project heeft het oudere bestandsformaat {}: converteer het eerst
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	Het project houdt positienummers voor de stuklijst bij, maar een artikel heeft er geen of meerdere artikelen hebben hetzelfde, zodat een lijst die artikelen met hun positie noemt niet eenduidig is. Oplossing: nummer de artikelen zonder nummer in het paneel Stuklijst, of wijzig daar een van de nummers.
 The project name must not contain these characters: {}	De projectnaam mag deze tekens niet bevatten: {}
 The project name must not end in a dot or a space	De projectnaam mag niet eindigen op een punt of een spatie
 The project name must not start with a dot	De projectnaam mag niet met een punt beginnen
@@ -2552,10 +2564,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Het sjabloon heeft geen sectie
 The template is longer than {} characters	Het sjabloon is langer dan {} tekens
 The template of {} has no section [{}]	Het sjabloon van {} heeft geen sectie [{}]
+The text to find must not be empty	De te zoeken tekst mag niet leeg zijn
 The time of day is 0 to 24 hours	De tijd van de dag is 0 tot 24 uur
 The time zone is -12 to 14 hours from UTC	De tijdzone is -12 tot 14 uur ten opzichte van UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Titelblok {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The turn or the corner radius is not a number	De draaiing of de hoekradius is geen getal
+The update scheme needs a name	Het updateschema heeft een naam nodig
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het updateschema {} komt uit de norm {}: om dat van het project te wijzigen, verwijdert u het uit de norm of haalt u de norm uit de lijst
 The view {} has no input named {}	De weergave {} heeft geen invoer met de naam {}
 The wall zone and the distance of the points cannot be negative	De wandstrook en de afstand van de punten kunnen niet negatief zijn
 The weather file has {} of the 8760 hours of a year	Het weerbestand heeft {} van de 8760 uren van een jaar

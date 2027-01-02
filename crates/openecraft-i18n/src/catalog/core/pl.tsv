@@ -110,6 +110,7 @@ Actuator type	Typ elementu uruchamiającego
 Additional page description	Dodatkowy opis strony
 Additional protection by RCDs of at most 30 mA where required	Ochrona uzupełniająca wyłącznikami RCD o prądzie najwyżej 30 mA tam, gdzie jest wymagana
 Address ranges of {} and {} overlap	Zakresy adresów {} i {} nakładają się
+Address scheme of new PLC stations	Schemat adresów nowych stacji PLC
 Address {} is used by {} and {}	Adres {} jest używany przez {} i {}
 Adhesive	Klejenie
 Adjustable output voltage	Regulowane napięcie wyjściowe
@@ -1195,6 +1196,7 @@ Macro {} has version {} and version {} (page {})	Makro {} ma wersję {} i wersj�
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makro zmieniło się od wstawienia tej ramki. Najpierw zaktualizuj ramkę
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projekt nie ma już makra, z którego umieszczono tę ramkę. Najpierw zaktualizuj ramkę
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projekt nie ma już makra, z którego umieszczono tę ramkę. Aktualizacja ramki narysuje zamiast niego makro normy {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: schemat aktualizacji obejmuje tylko niektóre z jego ramek, a projekt przechowuje jedno makro o danej nazwie. Zaktualizuj wszystkie jego ramki
 Macros {} and {} have the same item number {}	Makra {} i {} mają ten sam numer elementu {}
 Magnetic sensor	Czujnik magnetyczny
 Magnetic trip current	Prąd wyzwalania elektromagnetycznego
@@ -1390,7 +1392,6 @@ No connection between {} and {}	Brak połączenia między {} a {}
 No devices to add to the single-line diagram	Brak urządzeń do dodania do schematu jednokreskowego
 No document embedded - choose a file in the page properties	Brak osadzonego dokumentu - wybierz plik we właściwościach strony
 No enclosure has a hole or a cutout	Żadna obudowa nie ma otworu ani wycięcia
-No enclosure in the panel layout yet.	W układzie szafy nie ma jeszcze obudowy.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Brak wolnego miejsca na dławnicę na ścianach, przez które kabel może wyjść: zrób miejsce lub dodaj kołnierz wprowadzenia kabli
 No furniture and no task area {}	Brak mebla ani obszaru zadania wzrokowego {}
 No holes or cutouts in this enclosure	Brak otworów i wycięć w tej obudowie
@@ -1454,6 +1455,7 @@ Not actuated	Nieprzełączony
 Not an Excel workbook (.xlsx)	To nie jest skoroszyt programu Excel (.xlsx)
 Not connected	Niepodłączony
 Not found	Nie znaleziono
+Not grouped	Bez grupowania
 Not in the single-line diagram	Brak na schemacie jednokreskowym
 Not of the form the reader takes: {}	Nie ma postaci, którą przyjmuje czytnik: {}
 Not reached	Nieosiągnięte
@@ -1668,6 +1670,7 @@ Part note	Uwaga do artykułu
 Part numbers	Numery artykułów
 Part numbers that differ only in case	Numery artykułów różniące się tylko wielkością liter
 Part {} contains itself: {}	Artykuł {} zawiera sam siebie: {}
+Part {} has no position number in the bill of materials	Artykuł {} nie ma numeru pozycji w zestawieniu materiałów
 Part {} is {} in the PLM system (used by {})	Artykuł {} ma w systemie PLM stan {} (używany przez {})
 Partial	Częściowa
 Partition {}	Przegroda {}
@@ -1679,6 +1682,8 @@ Passing NO contact, on actuation	Styk zwierny przelotowy, przy zadziałaniu
 Passing NO contact, on release	Styk zwierny przelotowy, przy powrocie
 Passive components	Elementy pasywne
 Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Hasło, o które program do odczytu pyta przed otwarciem PDF, z liter, cyfr i znaków angielskiej klawiatury; plik jest szyfrowany AES-256 (nie z pdfa)
+Per manufacturer	Dla każdego producenta
+Per product group	Dla każdej grupy produktów
 Performance level (PL)	Poziom zapewnienia bezpieczeństwa (PL)
 Permitted (s)	Dopuszczalny (s)
 Phase (L)	Przewód fazowy (L)
@@ -1733,8 +1738,9 @@ Pollution degree	Stopień zanieczyszczenia
 Port size	Wielkość przyłącza
 Port {} has more than {} cables	Port {} ma więcej niż {} kabli
 Port {} is connected more than once	Port {} jest połączony więcej niż raz
-Pos	Poz.
 Position (mm)	Pozycja (mm)
+Position number {} of the bill of materials is given to several parts: {}	Numer pozycji {} w zestawieniu materiałów ma kilka artykułów: {}
+Position numbers of the bill of materials	Numery pozycji zestawienia materiałów
 Position of the main function	Pozycja funkcji głównej
 Position switch NC	Łącznik pozycyjny NC
 Position switch NC LS (JIS)	Łącznik pozycyjny rozwierny LS (JIS)
@@ -2011,6 +2017,8 @@ Row without a key not taken: {}	Nie przejęto wiersza bez klucza: {}
 Row {} not found	Nie znaleziono wiersza {}
 Row {}: no job	Wiersz {}: brak zlecenia
 Row {}: unknown status {}	Wiersz {}: nieznany status {}
+Row {}: {}	Wiersz {}: {}
+Rows {} and {} have the same identifier {}	Wiersze {} i {} mają ten sam identyfikator {}
 Rule check {}	Kontrola reguły {}
 Rule checks	Kontrole reguł
 Rule set verification	Weryfikacja zgodności z zestawami reguł
@@ -2106,6 +2114,7 @@ Setting {} takes a single value, not a list or an object: its value is left out	
 Setting {} takes a whole number from {} to {}: {} is read as {}	Ustawienie {} przyjmuje liczbę całkowitą od {} do {}: {} jest odczytywane jako {}
 Several pages are named {}, give the full name: {}	Kilka stron ma nazwę {}, podaj pełną nazwę: {}
 Several pages are named {}, rename one of them	Kilka stron ma nazwę {}, zmień nazwę jednej z nich
+Several pages would have the same full name: {}. Rename or renumber them first	Kilka stron miałoby tę samą pełną nazwę: {}. Najpierw zmień ich nazwy lub numery
 Sheath colour	Kolor powłoki
 Sheath material	Materiał powłoki
 Shed roof	Dach jednospadowy
@@ -2316,6 +2325,7 @@ Tank	Zbiornik
 Tanks	Zbiorniki
 Tap	Gwintownik
 Tapped hole	Otwór gwintowany
+Target tracking treats sensors and actuators alike	Śledzenie celu traktuje czujniki i elementy wykonawcze jednakowo
 Task area {}	Obszar zadania wzrokowego {}
 Task areas	Obszary zadania wzrokowego
 Task areas that do not reach their values: {}	Obszary zadania wzrokowego, które nie osiągają swoich wartości: {}
@@ -2502,6 +2512,7 @@ The plot boundary encloses no area	Granica działki nie obejmuje żadnej powierz
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Granica działki nie jest wielokątem: przecina samą siebie lub ma mniej niż trzy narożniki
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ramka rysunku {} pochodzi z normy {}: aby zmienić ramkę projektu, usuń ją z normy lub usuń normę z listy
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabela stylów wydruku pochodzi z normy {}: aby zmienić tabelę projektu, usuń ją z normy lub usuń normę z listy
+The position numbers would go beyond {}: choose a smaller start or step	Numery pozycji przekroczyłyby {}: wybierz mniejszy początek lub krok
 The program name is longer than {} characters	Nazwa programu jest dłuższa niż {} znaków
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Nazwa programu {} nie jest numerem jak nazwa pierwszego programu: ustaw cyfry jako jej koniec (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Nazwa programu {} jest zajęta, zastrzeżona lub za długa: program nazywa się {}
@@ -2519,6 +2530,7 @@ The project has no report blocks	Projekt nie ma bloków raportów
 The project has several enclosures: name one	Projekt ma kilka obudów: podaj jedną
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekt jest w formacie pliku {}, zapisanym przez nowszą wersję OpenECraft; ta wersja ({}) otwiera formaty plików do {}. Zaktualizuj OpenECraft, aby go otworzyć.
 The project is in the older file format {}: upgrade it first	Projekt ma starszy format pliku {}: najpierw go przekonwertuj
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	Projekt prowadzi numery pozycji zestawienia materiałów, ale jakiś artykuł go nie ma lub kilka artykułów ma ten sam, więc lista wymieniająca artykuły według pozycji jest niejednoznaczna. Rozwiązanie: ponumeruj artykuły bez numeru w panelu Zestawienie materiałów lub zmień tam jeden z numerów.
 The project name must not contain these characters: {}	Nazwa projektu nie może zawierać tych znaków: {}
 The project name must not end in a dot or a space	Nazwa projektu nie może kończyć się kropką ani spacją
 The project name must not start with a dot	Nazwa projektu nie może zaczynać się od kropki
@@ -2563,10 +2575,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Szablon nie ma żadnej sekcji
 The template is longer than {} characters	Szablon jest dłuższy niż {} znaków
 The template of {} has no section [{}]	Szablon maszyny {} nie ma sekcji [{}]
+The text to find must not be empty	Szukany tekst nie może być pusty
 The time of day is 0 to 24 hours	Godzina doby to 0 do 24 godzin
 The time zone is -12 to 14 hours from UTC	Strefa czasowa to -12 do 14 godzin względem UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabliczka rysunkowa {} pochodzi z normy {}: aby zmienić tabliczkę projektu, usuń ją z normy lub usuń normę z listy
 The turn or the corner radius is not a number	Obrót lub promień narożnika nie jest liczbą
+The update scheme needs a name	Schemat aktualizacji musi mieć nazwę
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schemat aktualizacji {} pochodzi z normy {}: aby zmienić własny schemat projektu, usuń go z normy lub wyjmij normę z listy
 The view {} has no input named {}	Widok {} nie ma pola o nazwie {}
 The wall zone and the distance of the points cannot be negative	Strefa przyścienna i odstęp między punktami nie mogą być ujemne
 The weather file has {} of the 8760 hours of a year	Plik pogodowy ma {} z 8760 godzin roku

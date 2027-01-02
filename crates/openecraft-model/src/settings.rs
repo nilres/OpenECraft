@@ -51,6 +51,13 @@ pub const PLC_SYMBOLIC_AUTOMATIC: &str = "project.plc_symbolic_automatic";
 /// A PLC point whose target tracking finds nothing, or that skips it, is determined its address (E-10-038).
 pub const PLC_SYMBOLIC_FALLBACK: &str = "project.plc_symbolic_fallback";
 
+/// Target tracking of a PLC point takes the first device it finds; without it an input passes by actuators and an
+/// output by sensors (F10.9, E-10-092).
+pub const PLC_TARGETS_ALIKE: &str = "project.plc_targets_alike";
+
+/// The address scheme (`Scheme::key`) a new PLC station gets; none: that of Siemens (F10.9).
+pub const PLC_SCHEME: &str = "project.plc_scheme";
+
 /// Environment variable naming the settings file of the company level.
 pub const COMPANY_VAR: &str = "OPENECRAFT_COMPANY_SETTINGS";
 
