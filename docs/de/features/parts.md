@@ -392,10 +392,36 @@ Report zeigt die Nummern als Position. Ein Artikel ohne Nummer hat dort keine Po
 Prüfung `bill_numbers` nennt ihn, ebenso eine an mehrere Artikel vergebene Nummer. Befehle:
 `number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
 
+*CSV exportieren…* und *Excel exportieren…* in diesem Bereich schreiben die Mengen als Tabelle zum
+Bearbeiten: eine Zeile je Artikel jedes Betriebsmittels mit einer ID, die ihn wiederfindet.
+*CSV / Excel importieren…* liest die bearbeitete Tabelle und zeigt zuerst, was sie ändern würde;
+Zeilen, die nicht übernommen werden können, werden mit dem Grund gelistet. Was übernommen wird, ist
+ein Rückgängig-Schritt. Zurückgelesen werden die Spalten `quantity` und `position`, und die
+Positionsnummer gilt für den Artikel in allen seinen Zeilen. Spalten dürfen verschoben oder ergänzt
+werden; eine fehlende Zeile und eine leere Position ändern nichts. Zeilen mit `no` unter `editable`
+zählt das Programm, etwa Kabel, Gehäuse und Verdrahtung. Exporte: `bill_quantities_csv`,
+`bill_quantities_xlsx`; Befehl: `import_bill_quantities`.
+
 *Artikel ohne Betriebsmittel* in diesem Bereich zeigt statt der Stückliste die Artikel des
 Projekts, die kein Betriebsmittel, kein Kabel, kein Kabelbaum, kein geplantes Betriebsmittel und
 nichts im Schaltschrankaufbau verwendet. An seiner Nummer auf eine Schaltplanseite gezogen wird
 ein Artikel dort zum Betriebsmittel. Befehle: `list_parts_without_device`, `place_part`.
+
+**Überwachte Artikel** (Register *Betriebsmittel*, ein Bereich): die Artikel, die das Projekt verwenden soll, eingetragen
+bevor oder während der Schaltplan entsteht, jeder mit erlaubter Anzahl, Anlagenteil und Beschreibung. Ein Artikel kann
+mehrere Einträge haben; ihre Anzahlen werden addiert. Der Bereich zeigt, wie viele verwendet und wie viele übrig sind,
+gezählt wie in der Stückliste, und listet verwendete Artikel, die nicht auf der Liste stehen. Die Prüfung
+`monitored_parts` warnt bei einem Artikel, der öfter als erlaubt verwendet wird, und weist auf das hin, was noch zu
+verwenden ist. Die Liste ändert weder Betriebsmittel noch Stückliste.
+*Betriebsmittel platzieren* bei einem Eintrag hängt den Artikel an den Mauszeiger: der nächste Klick auf eine Seite
+platziert ein Betriebsmittel mit ihm. Ein verwendeter Artikel, der nicht auf der Liste steht, lässt sich auch auf eine
+Seite ziehen. *CSV / Excel importieren* liest Einträge aus einer CSV-Datei oder einer Excel-Arbeitsmappe mit den Spalten
+`Part`, `Allowed`, `Section` und `Description`, zusätzlich zur Liste oder an ihrer Stelle; der Export schreibt sie mit den
+verwendeten und übrigen Mengen. Eine Zeile, die sich nicht lesen lässt, weist die Datei zurück.
+*Nach Produktgruppe* listet die Artikel, auch die verwendeten außerhalb der Liste, nach Hauptgruppe und Produktgruppe in der
+Reihenfolge ihrer Artikelnummern; sonst stehen sie in der Reihenfolge ihrer Eingabe.
+Befehle: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; der Kommandozeile
+`import_monitored_parts`; Exporte `monitored_parts_csv` und `monitored_parts_xlsx`.
 
 ## Import und Export
 

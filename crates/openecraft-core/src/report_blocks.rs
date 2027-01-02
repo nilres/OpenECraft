@@ -1026,10 +1026,10 @@ fn number_pages(prj: &mut Project, pages: &[usize], n: BlockNumbering) {
     let mut head: Option<(Option<String>, String, u32)> = None;
     for &i in pages {
         let group = prj.pages[i].report.as_ref().and_then(|r| r.group.clone());
-        let alike = |a: usize| sections::of_page(prj, a) == sections::of_page(prj, i) && (!per || sections::same_designation(&prj.pages[a], &prj.pages[i]));
+        let alike = |a: usize| sections::of_page(prj, a) == sections::of_page(prj, i) && (!per || sections::same_designation(prj, &prj.pages[a], &prj.pages[i]));
         let taken = |name: &str| {
-            let others = prj.pages.iter().enumerate().filter(|(j, _)| !pages.contains(j)).any(|(j, p)| p.name == name && (!per || sections::same_designation(&prj.pages[j], &prj.pages[i])));
-            others || pages.iter().zip(&names).any(|(&j, own)| own == name && (!per || sections::same_designation(&prj.pages[j], &prj.pages[i])))
+            let others = prj.pages.iter().enumerate().filter(|(j, _)| !pages.contains(j)).any(|(j, p)| p.name == name && (!per || sections::same_designation(prj, &prj.pages[j], &prj.pages[i])));
+            others || pages.iter().zip(&names).any(|(&j, own)| own == name && (!per || sections::same_designation(prj, &prj.pages[j], &prj.pages[i])))
         };
         let further = head.as_ref().is_some_and(|h| h.0 == group);
         if let Some((_, base, k)) = head.as_mut().filter(|_| further && n.subpages) {

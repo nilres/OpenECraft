@@ -244,12 +244,12 @@ fn origin_text_names_the_level() {
 }
 
 #[test]
-fn drawing_the_project_tools_twice_writes_nothing() {
-    for plugin_on in [true, false] {
+fn drawing_the_project_tools_or_the_plc_settings_twice_writes_nothing() {
+    for (node, plugin_on) in [(Node::ProjectTools, true), (Node::ProjectTools, false), (Node::Plc, true)] {
         let ctx = Context::default();
         let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
         app.plugins.set_enabled("management", plugin_on);
-        app.settings.open_at(Node::ProjectTools);
+        app.settings.open_at(node);
         let (rev, writes, before) = (app.session.history.rev, app.session.prj.writes(), project(&app.session));
         for n in 0..2 {
             let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, egui::vec2(1280.0, 900.0))), time: Some(f64::from(n) * 0.1), ..Default::default() };

@@ -11,6 +11,7 @@
 3D routing	3D 配線ルート
 3D view	3D ビュー
 A connection class needs a name	接続クラスには名前が必要です
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	コピーは同じ名前のページをその位置で置き換えます。そのページに描かれた機器はタグを保持します
 A cutout needs a width and a height	切り欠きには幅と高さが必要です
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	照明器具は光束だけから計算されます。その部品に配光を指定してください
 A motion named {} already exists	{} という名前のモーションは既に存在します
@@ -511,6 +512,7 @@ No circuit {}	回路 {} がありません
 No circuits found	回路が見つかりません
 No connection point {}	接続点 {} がありません
 No connection {}	接続 {} はありません
+No copper bar {}	銅バー {} がありません
 No core {} on cable {}	ケーブル {1} に心線 {0} がありません
 No device {}	デバイス {} はありません
 No enclosure in the panel layout yet.	盤レイアウトにエンクロージャーがまだありません。
@@ -640,6 +642,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	梱包数量
 Page	ページ
 Page description	ページの説明
+Page name	ページ名
 Page name as shown by list_pages	list_pages で表示されるページ名
 Page name as shown by list_pages (default: all pages)	list_pages で表示されるページ名 (既定: すべてのページ)
 Page name {} is used more than once: cross references are ambiguous	ページ名 {} が複数回使用されています。相互参照があいまいです
@@ -665,6 +668,7 @@ Part data is maintained in the parts management	部品データは部品管理�
 Part number	部品番号
 Part number already exists	部品番号は既に存在します
 Part number of the luminaire	照明器具の部品番号
+Part numbers that differ only in case	大文字と小文字だけが異なる部品番号
 Part picture	部品画像
 Part {}	部品 {}
 Partition	仕切り板
@@ -699,6 +703,7 @@ Poles	極数
 Ports	ポート
 Pos	位置
 Position	位置
+Position number	位置番号
 Position switch, proximity sensor	位置スイッチ、近接センサー
 Position switches	位置スイッチ
 Potential	電位
@@ -920,6 +925,7 @@ Subproject name	サブプロジェクト名
 Subsystem	サブシステム
 Successor	後継品
 Summary	概要
+Supplementary field	補足フィールド
 Supplier	仕入先
 Supply	供給
 Supply system	電源系統
@@ -956,6 +962,7 @@ Texts	テキスト
 The PLC plugin is switched off	PLCのプラグインがオフになっています
 The change could not be made an undo step and was not made	この変更は元に戻すステップにできなかったため、実行されませんでした
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	順番に並べたコマンド: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	コピーは、その構造またはセクションの最大番号の次の番号になります
 The doors shown closed (otherwise they are left out and the inside shows)	扉を閉じた状態で表示（そうでない場合は省略され内部が見えます）
 The first {} of {} rows	最初の {} 行（全 {} 行）
 The freestanding PV array {} stands outside the plot boundary	野立てPVアレイ {} は敷地境界の外にあります
@@ -1023,6 +1030,7 @@ Unknown face: {}	不明な面: {}
 Unknown field: {}	不明なフィールド: {}
 Unknown format: {}	不明な形式: {}
 Unknown function definition: {}	不明な機能定義: {}
+Unknown handle: {}	不明な基準点: {}
 Unknown kind of library item: {}	不明なライブラリ項目の種類: {}
 Unknown kind of library item: {} (kinds: {})	不明なライブラリ項目の種類: {}（種類: {}）
 Unknown language: {}	不明な言語: {}
@@ -1084,6 +1092,7 @@ Width of the holding tabs that keep the piece of a milled cutout in the sheet, m
 Wire	電線
 Wire colour code {} is used {} times (wires, potentials, wire default)	電線色コード {} は {} 回使われています (電線、電位、既定値)
 Wire colours	電線色
+Wire list	電線リスト
 Wire number	電線番号
 Wire numbering	電線番号付け
 Wired	配線済み
@@ -1130,6 +1139,7 @@ yes	はい
 {} cannot be operated by hand	{} は手動で操作できません
 {} circuits	{} 回路
 {} does not stand on the floor: choose a part marked for floor mounting	{} は床置きではありません: 床置きとしてマークされた部品を選択してください
+{} errors, {} warnings	エラー {} 件、警告 {} 件
 {} exists already	{} は既に存在します
 {} exists already: pass overwrite to replace it	{} は既に存在します。置き換えるには overwrite を指定してください
 {} is not a PNG or JPEG image	{} は PNG または JPEG 画像ではありません
@@ -1144,6 +1154,7 @@ yes	はい
 {} parts	{} 個の部品
 {} projects	{} 件のプロジェクト
 {} users	ユーザー {} 人
+{} wires have no length yet: they are not in the list of new wires	{} 本の電線にはまだ長さがありません: 新しい電線の一覧に含まれません
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}、{} への電線と共用
 {}: {}	{}: {}

@@ -11,6 +11,7 @@
 3D routing	Prowadzenie 3D
 3D view	Widok 3D
 A connection class needs a name	Klasa połączenia musi mieć nazwę
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	Kopia zastępuje stronę o tej samej nazwie w jej miejscu; urządzenia narysowane na tej stronie zachowują oznaczenia
 A cutout needs a width and a height	Wycięcie wymaga szerokości i wysokości
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Oprawa jest obliczana tylko na podstawie swojego strumienia świetlnego: podaj rozsył światła dla jej artykułu
 A motion named {} already exists	Ruch o nazwie {} już istnieje
@@ -523,6 +524,7 @@ No circuit {}	Brak obwodu {}
 No circuits found	Nie znaleziono obwodów
 No connection point {}	Brak punktu przyłączeniowego {}
 No connection {}	Brak połączenia {}
+No copper bar {}	Brak szyny miedzianej {}
 No core {} on cable {}	Brak żyły {} w kablu {}
 No device {}	Brak urządzenia {}
 No enclosure in the panel layout yet.	W układzie szafy nie ma jeszcze obudowy.
@@ -652,6 +654,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Ilość w opakowaniu
 Page	Strona
 Page description	Opis strony
+Page name	Nazwa strony
 Page name as shown by list_pages	Nazwa strony w postaci wyświetlanej przez list_pages
 Page name as shown by list_pages (default: all pages)	Nazwa strony wyświetlana przez list_pages (domyślnie: wszystkie strony)
 Page name {} is used more than once: cross references are ambiguous	Nazwa strony {} jest używana więcej niż raz: odsyłacze są niejednoznaczne
@@ -677,6 +680,7 @@ Part data is maintained in the parts management	Dane artykułów są utrzymywane
 Part number	Numer artykułu
 Part number already exists	Numer artykułu już istnieje
 Part number of the luminaire	Numer artykułu oprawy
+Part numbers that differ only in case	Numery artykułów różniące się tylko wielkością liter
 Part picture	Obraz artykułu
 Part {}	Artykuł {}
 Partition	Przegroda
@@ -711,6 +715,7 @@ Poles	Bieguny
 Ports	Porty
 Pos	Poz.
 Position	Pozycja
+Position number	Numer pozycji
 Position switch, proximity sensor	Łącznik pozycyjny, czujnik zbliżeniowy
 Position switches	Łączniki pozycyjne
 Potential	Potencjał
@@ -935,6 +940,7 @@ Subproject name	Nazwa podprojektu
 Subsystem	Podsystem
 Successor	Następca
 Summary	Podsumowanie
+Supplementary field	Pole dodatkowe
 Supplier	Dostawca
 Supply	Zasilanie mediami
 Supply system	Sieć zasilająca
@@ -972,6 +978,7 @@ The PLC plugin is switched off	Wtyczka PLC jest wyłączona
 The change could not be made an undo step and was not made	Zmiana nie mogła zostać krokiem cofania i nie została wykonana
 The changes are listed as files only: {}	Zmiany są wymienione tylko jako pliki: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Polecenia w kolejności: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	Kopie otrzymują numer następny po najwyższym w swojej strukturze lub sekcji
 The doors shown closed (otherwise they are left out and the inside shows)	Drzwi pokazane jako zamknięte (w przeciwnym razie są pomijane i widać wnętrze)
 The first {} of {} rows	Pierwsze {} z {} wierszy
 The freestanding PV array {} stands outside the plot boundary	Naziemne pole PV {} stoi poza granicą działki
@@ -1042,6 +1049,7 @@ Unknown face: {}	Nieznana ściana: {}
 Unknown field: {}	Nieznane pole: {}
 Unknown format: {}	Nieznany format: {}
 Unknown function definition: {}	Nieznana definicja funkcji: {}
+Unknown handle: {}	Nieznany punkt chwytu: {}
 Unknown kind of library item: {}	Nieznany rodzaj elementu biblioteki: {}
 Unknown kind of library item: {} (kinds: {})	Nieznany rodzaj elementu biblioteki: {} (rodzaje: {})
 Unknown language: {}	Nieznany język: {}
@@ -1104,6 +1112,7 @@ Window	Okno
 Wire	Przewód
 Wire colour code {} is used {} times (wires, potentials, wire default)	Kod koloru przewodu {} jest użyty {} razy (przewody, potencjały, domyślny)
 Wire colours	Kolory przewodów
+Wire list	Lista przewodów
 Wire number	Numer przewodu
 Wire numbering	Numeracja przewodów
 Wired	Podłączone
@@ -1154,6 +1163,7 @@ yes	tak
 {} changes of the operation journal were not in the files yet: they were replayed	Zmiany dziennika operacji, których nie było jeszcze w plikach, zostały zastosowane ponownie: {}
 {} circuits	Obwody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nie stoi na podłodze: wybierz artykuł oznaczony do montażu na podłodze
+{} errors, {} warnings	Błędy: {}, ostrzeżenia: {}
 {} exists already	{} już istnieje
 {} exists already: pass overwrite to replace it	{} już istnieje: podaj overwrite, aby go zastąpić
 {} is missing at this revision	Brak {} w tej rewizji
@@ -1169,6 +1179,7 @@ yes	tak
 {} parts	Artykuły: {}
 {} projects	Projekty: {}
 {} users	Użytkownicy: {}
+{} wires have no length yet: they are not in the list of new wires	Przewody bez długości: {}; nie ma ich na liście nowych przewodów
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, razem z przewodem do {}
 {}: {}	{}: {}

@@ -127,6 +127,7 @@ Keep the pictures in the drawing with a box in place of each instead of writing 
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	서버 종류: OpenECraft(부품 서버) 또는 Eplan(EPLAN Data Portal: 검색 및 읽기 전용, 토큰은 EPLAN 계정의 개인 액세스 토큰)
 LDT or IES file	LDT 또는 IES 파일
 Language of the export (a project language)	내보내기 언어(프로젝트 언어)
+Leaves out the structure aspects the pages of this project do not use	이 프로젝트의 페이지가 사용하지 않는 구조 측면을 생략합니다
 Library file	라이브러리 파일
 Lifecycle: Active, PhaseOut or Discontinued	수명 주기: Active, PhaseOut 또는 Discontinued
 Lists the built-in structure templates	기본 제공 구조 템플릿을 나열합니다

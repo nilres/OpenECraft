@@ -944,7 +944,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   un número de pedido o de tipo ausente, un prefijo de fabricante que no es el código
   conocido y un número de artículo que no es ese prefijo, un punto y el número de pedido
   son avisos, para que los artículos propios puedan quedar incompletos. `--check` muestra
-  solo los hallazgos de una comprobación. Una licencia, un número de pedido o un número
+  solo los hallazgos de una comprobación, `--without` omite las comprobaciones nombradas,
+  separadas por comas. `--library true` indica que la carpeta o el archivo es una biblioteca
+  de artículos completa: entonces también son avisos los accesorios, componentes, sustitutos
+  y artículos base de variantes nombrados pero ausentes (`reference`), los números ERP y PDM
+  que comparten varios artículos (`system_number`) y los artículos descatalogados sin un
+  sustituto que aún se fabrique (`lifecycle`). Una licencia, un número de pedido o un número
   de tipo ausente solo es un error con `--shared true`, para artículos destinados a los
   artículos compartidos de OpenECraft.
 - `new_project --path` no sustituye un archivo existente salvo que se indique `overwrite`.
