@@ -3,6 +3,7 @@
 (missing main function)	(funzione principale mancante)
 (no part)	(nessun articolo)
 (open)	(aperto)
+(part not in project – synchronize parts)	(articolo non nel progetto – sincronizzare gli articoli)
 - - closes a loop, not to scale	- - chiude un anello, non in scala
 // branch not to scale	// diramazione non in scala
 1 · First circuit: push buttons and lamps	1 · Primo circuito: pulsanti e spie
@@ -169,6 +170,8 @@ Approved by	Approvato da
 Areas filled with a colour of their own are filled in the colour of their line.	Le aree riempite con un colore proprio vengono riempite con il colore della loro linea.
 Arms {} and {}	Bracci {} e {}
 Assemblies that contain themselves	Assiemi che contengono se stessi
+Assembly overview	Panoramica assiemi
+Assembly part	Articolo dell'assieme
 Asset number	Numero cespite
 Assumed	Ipotizzato
 At most {} pieces can be drawn at once	Si possono disegnare al massimo {} parti alla volta
@@ -1035,6 +1038,7 @@ Inner wall {}, side {}	Parete interna {}, lato {}
 Input delay	Ritardo d'ingresso
 Input voltage	Tensione d'ingresso
 Inputs from	Ingressi da
+Inputs used	Ingressi usati
 Inrush current	Corrente di spunto
 Inside (°C)	Interna (°C)
 Inside a square: a QR code with this content	In un quadrato: un codice QR con questo contenuto
@@ -1402,6 +1406,7 @@ Names structure identifier row {}, which the files do not have	Nomina la riga {}
 Names {}, which the files do not have	Nomina {}, che i file non hanno
 Needs the right {}	Richiede il diritto {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Non è né una cartella di lavoro Excel (.xlsx) né un file CSV in UTF-8
+Nesting level	Livello di annidamento
 Net {}	Rete {}
 Nets	Reti
 Network (m)	Rete (m)
@@ -1582,6 +1587,7 @@ Output power	Potenza di uscita
 Output signal	Segnale di uscita
 Output voltage	Tensione di uscita
 Outputs to	Uscite verso
+Outputs used	Uscite usate
 Outside	All'esterno
 Outside of wall {}	Lato esterno della parete {}
 Outside the folder that may be used	Fuori dalla cartella consentita
@@ -1628,6 +1634,7 @@ PLC assignment list	Lista di assegnazione PLC
 PLC card 8 digital inputs	Scheda PLC 8 ingressi digitali
 PLC card 8 digital outputs	Scheda PLC 8 uscite digitali
 PLC card data of {} without PLC points	Dati della scheda PLC di {} senza punti PLC
+PLC card overview	Panoramica schede PLC
 PLC card {} is not assigned to a station	La scheda PLC {} non è assegnata a una stazione
 PLC card {}: station {} does not exist	Scheda PLC {}: la stazione {} non esiste
 PLC channel {}	Canale PLC {}
@@ -1740,6 +1747,7 @@ Pin {} of plug {} has only the other side	Il pin {} del connettore {} ha solo l'
 Pipe	Tubazione
 Piston diameter	Diametro del pistone
 Piston rod diameter	Diametro dello stelo
+Placed macros	Macro posizionate
 Planned	Pianificato
 Plant	Impianto
 Plant number	Numero impianto
@@ -1902,6 +1910,7 @@ Pushbutton NO	Pulsante NA
 Pyramid roof	Tetto a piramide
 QR code	Codice QR
 Qty	Qtà
+Qty per assembly	Qtà per assieme
 RCD {} mA	RCD {} mA
 Radian	Radiante
 Radiation	Radiazione
@@ -2700,6 +2709,7 @@ Timer relay coil, off-delay	Bobina relè temporizzato, ritardata alla diseccitaz
 Timer relay coil, on-delay	Bobina relè temporizzato, ritardata all'eccitazione
 Title block {} comes from standard {}, further down the list than {}	Il cartiglio {} viene dalla norma {}, più in basso nell'elenco di {}
 Title blocks and report forms	Cartigli e moduli di report
+Title page	Frontespizio
 To order	Da ordinare
 To the left	Verso sinistra
 To the right	Verso destra

@@ -3,6 +3,7 @@
 (missing main function)	(主機能なし)
 (no part)	(部品なし)
 (open)	(開放)
+(part not in project – synchronize parts)	（部品がプロジェクトにありません – 部品を同期）
 - - closes a loop, not to scale	- - ループを閉じる、縮尺外
 // branch not to scale	// 分岐は縮尺どおりではありません
 1 · First circuit: push buttons and lamps	1 · 最初の回路：押しボタンと表示灯
@@ -154,6 +155,8 @@ Approvals	認証
 Approved by	承認者
 Areas filled with a colour of their own are filled in the colour of their line.	独自の色で塗りつぶされた領域は、線の色で塗りつぶされます。
 Arms {} and {}	側{}と{}
+Assembly overview	アセンブリ概要
+Assembly part	アセンブリの部品
 Asset number	資産番号
 Assumed	推定
 At most {} pieces can be drawn at once	一度に描画できる部分は最大 {} 個です
@@ -993,6 +996,7 @@ Inner wall {}, side {}	内壁 {}、{} 側
 Input delay	入力遅延
 Input voltage	入力電圧
 Inputs from	入力元
+Inputs used	使用済み入力
 Inrush current	突入電流
 Inside (°C)	内部 (°C)
 Inside a square: a QR code with this content	正方形の中: この内容の QR コード
@@ -1342,6 +1346,7 @@ Names structure identifier row {}, which the files do not have	ファイルに�
 Names {}, which the files do not have	ファイルにない {} を参照しています
 Needs the right {}	権限 {} が必要です
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Excel ブック (.xlsx) でも UTF-8 の CSV ファイルでもありません
+Nesting level	入れ子レベル
 Net {}	ネット {}
 Nets	ネット
 Network (m)	ネットワーク (m)
@@ -1512,6 +1517,7 @@ Output power	出力
 Output signal	出力信号
 Output voltage	出力電圧
 Outputs to	出力先
+Outputs used	使用済み出力
 Outside	外側
 Outside the folder that may be used	使用できるフォルダーの外
 Outside the project folder	プロジェクトフォルダーの外
@@ -1556,6 +1562,7 @@ PLC assignment list	PLC 割り当てリスト
 PLC card 8 digital inputs	PLC カード デジタル入力 8 点
 PLC card 8 digital outputs	PLC カード デジタル出力 8 点
 PLC card data of {} without PLC points	PLC ポイントのない {} の PLC カードデータ
+PLC card overview	PLC カード概要
 PLC card {} is not assigned to a station	PLC カード {} がステーションに割り当てられていません
 PLC card {}: station {} does not exist	PLC カード {}: ステーション {} が存在しません
 PLC channel {}	PLC チャンネル {}
@@ -1666,6 +1673,7 @@ Pin {} of plug {} has only the other side	プラグ {1} のピン {0} には反�
 Pipe	配管
 Piston diameter	ピストン径
 Piston rod diameter	ピストンロッド径
+Placed macros	配置済みマクロ
 Planned	計画済み
 Plant	プラント
 Plant number	プラント番号
@@ -1827,6 +1835,7 @@ Pushbutton NO	押しボタン a接点
 Pyramid roof	方形屋根
 QR code	QR コード
 Qty	数量
+Qty per assembly	アセンブリあたりの数量
 RCD {} mA	RCD {} mA
 Radian	ラジアン
 Radiation	放射線
@@ -2587,6 +2596,7 @@ Timer relay coil, off-delay	タイマーリレーコイル (オフディレー)
 Timer relay coil, on-delay	タイマーリレーコイル (オンディレー)
 Title block {} comes from standard {}, further down the list than {}	表題欄 {} は規格 {} からのもので、リストで {} より下にあります
 Title blocks and report forms	表題欄とレポートフォーム
+Title page	タイトルページ
 To order	発注数
 To the left	左へ
 To the right	右へ

@@ -3,6 +3,7 @@
 (missing main function)	(주 기능 누락됨)
 (no part)	(부품 없음)
 (open)	(열림)
+(part not in project – synchronize parts)	(프로젝트에 없는 부품 – 부품 동기화)
 - - closes a loop, not to scale	- - 루프를 닫음, 축척 아님
 // branch not to scale	// 분기가 실척이 아님
 1 · First circuit: push buttons and lamps	1 · 첫 번째 회로: 푸시 버튼과 표시등
@@ -154,6 +155,8 @@ Approvals	인증
 Approved by	승인자
 Areas filled with a colour of their own are filled in the colour of their line.	자체 색으로 채워진 영역은 선의 색으로 채워집니다.
 Arms {} and {}	가지 {}과(와) {}
+Assembly overview	어셈블리 개요
+Assembly part	어셈블리 부품
 Asset number	자산 번호
 Assumed	가정됨
 At most {} pieces can be drawn at once	한 번에 그릴 수 있는 조각은 최대 {}개입니다
@@ -991,6 +994,7 @@ Inner wall {}, side {}	내벽 {}, {} 면
 Input delay	입력 지연
 Input voltage	입력 전압
 Inputs from	입력 출처
+Inputs used	사용된 입력
 Inrush current	돌입 전류
 Inside (°C)	내부(°C)
 Inside a square: a QR code with this content	정사각형 안: 이 내용의 QR 코드
@@ -1328,6 +1332,7 @@ Names structure identifier row {}, which the files do not have	파일에 없는 
 Names {}, which the files do not have	파일에 없는 {}을(를) 가리킵니다
 Needs the right {}	권한 {} 필요
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Excel 통합 문서(.xlsx)도 UTF-8 CSV 파일도 아닙니다
+Nesting level	중첩 수준
 Net {}	네트 {}
 Nets	네트
 Network (m)	네트워크(m)
@@ -1498,6 +1503,7 @@ Output power	출력 전력
 Output signal	출력 신호
 Output voltage	출력 전압
 Outputs to	출력 대상
+Outputs used	사용된 출력
 Outside	외부
 Outside the folder that may be used	사용할 수 있는 폴더 밖
 Outside the project folder	프로젝트 폴더 밖
@@ -1542,6 +1548,7 @@ PLC assignment list	PLC 할당 목록
 PLC card 8 digital inputs	PLC 카드 디지털 입력 8점
 PLC card 8 digital outputs	PLC 카드 디지털 출력 8점
 PLC card data of {} without PLC points	PLC 포인트가 없는 {}의 PLC 카드 데이터
+PLC card overview	PLC 카드 개요
 PLC card {} is not assigned to a station	PLC 카드 {}이(가) 스테이션에 지정되지 않았습니다
 PLC card {}: station {} does not exist	PLC 카드 {0}: 스테이션 {1}이(가) 없습니다
 PLC channel {}	PLC 채널 {}
@@ -1651,6 +1658,7 @@ Pin {} of plug {} has only the other side	플러그 {1}의 핀 {0}에는 반대�
 Pipe	배관
 Piston diameter	피스톤 직경
 Piston rod diameter	피스톤 로드 직경
+Placed macros	배치된 매크로
 Planned	계획됨
 Plant	플랜트
 Plant number	플랜트 번호
@@ -1811,6 +1819,7 @@ Pushbutton NO	푸시 버튼 a접점
 Pyramid roof	피라미드 지붕
 QR code	QR 코드
 Qty	수량
+Qty per assembly	어셈블리당 수량
 RCD {} mA	RCD {} mA
 Radian	라디안
 Radiation	방사선
@@ -2568,6 +2577,7 @@ Timer relay coil, off-delay	타이머 릴레이 코일, 오프 딜레이
 Timer relay coil, on-delay	타이머 릴레이 코일, 온 딜레이
 Title block {} comes from standard {}, further down the list than {}	표제란 {}은(는) 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 Title blocks and report forms	표제란 및 보고서 양식
+Title page	제목 페이지
 To order	주문 필요
 To the left	왼쪽으로
 To the right	오른쪽으로

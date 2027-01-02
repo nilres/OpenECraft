@@ -3,6 +3,7 @@
 (missing main function)	(lipsește funcția principală)
 (no part)	(fără articol)
 (open)	(deschisă)
+(part not in project – synchronize parts)	(articolul nu este în proiect – sincronizați articolele)
 - - closes a loop, not to scale	- - închide o buclă, nu la scară
 // branch not to scale	// ramificație nu este la scară
 1 · First circuit: push buttons and lamps	1 · Primul circuit: butoane și lămpi
@@ -167,6 +168,8 @@ Approved by	Aprobat de
 Areas filled with a colour of their own are filled in the colour of their line.	Zonele umplute cu o culoare proprie sunt umplute cu culoarea liniei lor.
 Arms {} and {}	Brațe {} și {}
 Assemblies that contain themselves	Ansambluri care se conțin pe ele însele
+Assembly overview	Prezentarea ansamblurilor
+Assembly part	Articolul ansamblului
 Asset number	Număr de inventar
 Assumed	Presupus
 At most {} pieces can be drawn at once	Se pot desena cel mult {} părți odată
@@ -1033,6 +1036,7 @@ Inner wall {}, side {}	Perete interior {}, partea {}
 Input delay	Întârziere la intrare
 Input voltage	Tensiune de intrare
 Inputs from	Intrări de la
+Inputs used	Intrări utilizate
 Inrush current	Curent de pornire
 Inside (°C)	Interior (°C)
 Inside a square: a QR code with this content	Într-un pătrat: un cod QR cu acest conținut
@@ -1398,6 +1402,7 @@ Names structure identifier row {}, which the files do not have	Numește rândul 
 Names {}, which the files do not have	Numește {}, pe care fișierele nu îl au
 Needs the right {}	Necesită dreptul {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Nu este nici un registru de lucru Excel (.xlsx), nici un fișier CSV în UTF-8
+Nesting level	Nivel de imbricare
 Net {}	Rețeaua {}
 Nets	Rețele
 Network (m)	Rețea (m)
@@ -1577,6 +1582,7 @@ Output power	Putere de ieșire
 Output signal	Semnal de ieșire
 Output voltage	Tensiune de ieșire
 Outputs to	Ieșiri către
+Outputs used	Ieșiri utilizate
 Outside	În afară
 Outside of wall {}	Exteriorul peretelui {}
 Outside the folder that may be used	În afara dosarului permis
@@ -1623,6 +1629,7 @@ PLC assignment list	Listă de alocare PLC
 PLC card 8 digital inputs	Card PLC 8 intrări digitale
 PLC card 8 digital outputs	Card PLC 8 ieșiri digitale
 PLC card data of {} without PLC points	Date de card PLC pentru {} fără puncte PLC
+PLC card overview	Prezentarea cardurilor PLC
 PLC card {} is not assigned to a station	Cardul PLC {} nu este atribuit unei stații
 PLC card {}: station {} does not exist	Cardul PLC {}: stația {} nu există
 PLC channel {}	Canalul PLC {}
@@ -1735,6 +1742,7 @@ Pin {} of plug {} has only the other side	Pinul {} al conectorului {} are doar c
 Pipe	Conductă
 Piston diameter	Diametrul pistonului
 Piston rod diameter	Diametrul tijei pistonului
+Placed macros	Macro-uri plasate
 Planned	Planificat
 Plant	Instalație
 Plant number	Număr instalație
@@ -1897,6 +1905,7 @@ Pushbutton NO	Buton ND
 Pyramid roof	Acoperiș piramidal
 QR code	Cod QR
 Qty	Cant.
+Qty per assembly	Cant. pe ansamblu
 RCD {} mA	RCD {} mA
 Radian	Radian
 Radiation	Radiație
@@ -2691,6 +2700,7 @@ Timer relay coil, off-delay	Bobină releu de timp, temporizare la revenire
 Timer relay coil, on-delay	Bobină releu de timp, temporizare la anclanșare
 Title block {} comes from standard {}, further down the list than {}	Cartușul {} provine din standardul {}, mai jos în listă decât {}
 Title blocks and report forms	Cartușe și formulare de raport
+Title page	Pagină de titlu
 To order	De comandat
 To the left	Spre stânga
 To the right	Spre dreapta

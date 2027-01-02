@@ -55,6 +55,15 @@ Verbindung liegt auf genau einem Weg. Wo ein Weg sich verzweigt, geht der erste 
 eigener Weg; eine Schleife endet, wo sie sich schließt. Ein Filter des Berichtsformulars auf *Verbindungsweg* oder *Potential* zeigt
 einen davon.
 
+**Baugruppen- und SPS-Kartenübersicht**: Die *Baugruppenübersicht* (`assembly_overview`) listet die verwendeten
+Baugruppen mit ihren Bestandteilen in jeder Tiefe: wie viele eine Baugruppe hat und wie viele das Projekt braucht. Die
+*SPS-Kartenübersicht* (`plc_card_overview`) listet die Karten nach Station, Baugruppenträger und Steckplatz mit
+Artikel, gezeichneten Ein- und Ausgängen und den Bytes, die sie im Prozessabbild belegen. Das *Titelblatt* (`title_page`) listet die Daten
+des Projekts selbst: seine Eigenschaften mit einem Wert (Name, Kunde, Anlage, Netz, Seitenzahl …) und die eigenen, keine
+Einstellungen. Das gezeichnete Deckblatt bleibt ein eigener Seitentyp. *Platzierte Makros* (`placed_macros`) listet die Fenstermakros auf den Seiten mit ihrer
+Variante und den Werten ihrer Platzhalter; Beschreibung und Wertesatz stehen nur bei Makros, die das Projekt aufbewahrt
+(denen mit Parametern), bei den anderen bleiben beide leer.
+
 **Kupferschienen**: Die Auswertung *Kupferschienen* (`copper_bars`) listet die gebogenen
 und gebohrten Kupferschienen des Aufbaus (`add_copper_bar`) mit Profil, Anzahl,
 gestreckter Länge, der Zahl der Biegungen, Bohrungen und Langlöcher und ihren Problemen.

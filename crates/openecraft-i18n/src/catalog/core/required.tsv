@@ -3,6 +3,7 @@
 (missing main function)	(Hauptfunktion fehlt)	(fonction principale manquante)	(falta la función principal)
 (no part)	(kein Artikel)	(pas d'article)	(sin pieza)
 (open)	(offen)	(ouvert)	(abierto)
+(part not in project – synchronize parts)	(Artikel nicht im Projekt – Artikel abgleichen)	(article absent du projet – synchroniser les articles)	(artículo no incluido en el proyecto: sincronizar artículos)
 - - closes a loop, not to scale	- - schließt eine Schleife, nicht maßstäblich	- - ferme une boucle, pas à l'échelle	- - cierra un bucle, no a escala
 // branch not to scale	// Abzweig nicht maßstäblich	// branche pas à l'échelle	// rama no a escala
 1 · First circuit: push buttons and lamps	1 · Erster Stromkreis: Taster und Leuchten	1 · Premier circuit : boutons-poussoirs et voyants	1 · Primer circuito: pulsadores y pilotos
@@ -352,6 +353,8 @@ Areas filled with a colour of their own are filled in the colour of their line.	
 Arms {} and {}	Arme {} und {}	Bras {} et {}	Brazos {} y {}
 Assemblies that contain themselves	Baugruppen, die sich selbst enthalten	Ensembles qui se contiennent eux-mêmes	Conjuntos que se contienen a sí mismos
 Assembly	Schaltgerätekombination	Ensemble	Conjunto
+Assembly overview	Baugruppenübersicht	Vue d'ensemble des ensembles	Resumen de conjuntos
+Assembly part	Baugruppen-Artikel	Article de l'ensemble	Artículo del conjunto
 Asset number	Anlagennummer	Numéro d'inventaire	Número de activo
 Assigned part position	Position des zugeordneten Artikels	Position de la pièce affectée	Posición de la pieza asignada
 Assigned part position {} does not exist on this device	Die Position {} des zugeordneten Artikels ist an diesem Gerät nicht vorhanden	La position {} de pièce affectée n’existe pas sur cet appareil	La posición {} de pieza asignada no existe en este dispositivo
@@ -1507,6 +1510,7 @@ Input delay	Eingangsverzögerung	Retard d'entrée	Retardo de entrada
 Input voltage	Eingangsspannung	Tension d'entrée	Tensión de entrada
 Inputs from	Eingänge von	Entrées de	Entradas de
 Inputs of symbols	Eingaben von Symbolen	Entrées des symboles	Entradas de símbolos
+Inputs used	Benutzte Eingänge	Entrées utilisées	Entradas usadas
 Inrush current	Einschaltstrom	Courant d'appel	Corriente de arranque
 Inside (°C)	Innen (°C)	Intérieur (°C)	Interior (°C)
 Inside a square: a QR code with this content	In einem Quadrat: ein QR-Code mit diesem Inhalt	Dans un carré : un code QR avec ce contenu	Dentro de un cuadrado: un código QR con este contenido
@@ -1978,6 +1982,7 @@ Nearest above in the column	Nächster darüber in der Spalte	Le plus proche au-d
 Nearest below in the column	Nächster darunter in der Spalte	Le plus proche au-dessous dans la colonne	El más cercano por debajo en la columna
 Needs the right {}	Benötigt das Recht {}	Nécessite le droit {}	Requiere el derecho {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Weder eine Excel-Arbeitsmappe (.xlsx) noch eine CSV-Datei in UTF-8	Ni un classeur Excel (.xlsx) ni un fichier CSV en UTF-8	Ni un libro de Excel (.xlsx) ni un archivo CSV en UTF-8
+Nesting level	Verschachtelung	Niveau d'imbrication	Nivel de anidamiento
 Net {}	Netz {}	Réseau {}	Red {}
 Net {} changed since its release: {} connection points are gone, {} are new	Das Netz {} hat sich seit seiner Freigabe geändert: {} Anschlüsse fehlen, {} sind neu	Le réseau {} a changé depuis sa validation : {} points de raccordement ont disparu, {} sont nouveaux	La red {} ha cambiado desde su liberación: faltan {} puntos de conexión, {} son nuevos
 Net {} has more than one wiring order: this one does not count	Das Netz {} hat mehr als eine Verdrahtungsreihenfolge: diese zählt nicht	Le réseau {} a plus d'un ordre de câblage : celui-ci ne compte pas	La red {} tiene más de un orden de cableado: este no cuenta
@@ -2274,6 +2279,7 @@ Output power	Ausgangsleistung	Puissance de sortie	Potencia de salida
 Output signal	Ausgangssignal	Signal de sortie	Señal de salida
 Output voltage	Ausgangsspannung	Tension de sortie	Tensión de salida
 Outputs to	Ausgänge an	Sorties vers	Salidas a
+Outputs used	Benutzte Ausgänge	Sorties utilisées	Salidas usadas
 Outside	Außerhalb	À l'extérieur	Fuera
 Outside lighting	Außenbeleuchtung	Éclairage extérieur	Iluminación exterior
 Outside of wall {}	Außenseite Wand {}	Face extérieure du mur {}	Exterior del muro {}
@@ -2331,6 +2337,7 @@ PLC card 8 digital inputs	SPS-Karte 8 digitale Eingänge	Carte API 8 entrées nu
 PLC card 8 digital outputs	SPS-Karte 8 digitale Ausgänge	Carte API 8 sorties numériques	Tarjeta PLC 8 salidas digitales
 PLC card data of {} without PLC points	SPS-Kartendaten von {} ohne SPS-Anschlüsse	Données de la carte API {} sans points API	Datos de la tarjeta PLC {} sin puntos PLC
 PLC card list	SPS-Kartenliste	Liste des cartes API	Lista de tarjetas PLC
+PLC card overview	SPS-Kartenübersicht	Vue d'ensemble des cartes API	Resumen de tarjetas PLC
 PLC card without an address in the source	SPS-Karte ohne Adresse in der Quelle	carte API sans adresse dans la source	tarjeta PLC sin dirección en el origen
 PLC card {} is a CPU without a CPU name	SPS-Karte {} ist eine CPU ohne CPU-Namen	La carte API {} est une CPU sans nom de CPU	La tarjeta PLC {} es una CPU sin nombre de CPU
 PLC card {} is not assigned to a station	SPS-Karte {} ist keiner Station zugeordnet	La carte automate {} n'est affectée à aucune station	La tarjeta PLC {} no está asignada a ninguna estación
@@ -2563,6 +2570,7 @@ Pipe connection (in / out)	Rohranschluss (Zu- / Ablauf)	Raccordement de tuyauter
 Pipe runs go on the walls, the ceiling or the floor inside the room	Rohrtrassen liegen an Wänden, Decke oder Boden im Raum	Les chemins de tuyauterie se posent sur les murs, le plafond ou le sol à l'intérieur de la pièce	Los recorridos de tubería van en las paredes, el techo o el suelo dentro de la sala
 Piston diameter	Kolbendurchmesser	Diamètre du piston	Diámetro del pistón
 Piston rod diameter	Kolbenstangendurchmesser	Diamètre de la tige de piston	Diámetro del vástago
+Placed macros	Platzierte Makros	Macros placées	Macros colocadas
 Placeholder object	Platzhalterobjekt	Objet de substitution	Objeto comodín
 Planned	Geplant	Planifiée	Planificado
 Planning container	Planungscontainer	Conteneur de planification	Contenedor de planificación
@@ -2761,6 +2769,7 @@ Pyramid roof	Zeltdach	Toit en pavillon	Cubierta piramidal
 QElectroTech project or element (.qet, .qetz, .elmt)	QElectroTech-Projekt oder -Bauteil (.qet, .qetz, .elmt)	Projet ou élément QElectroTech (.qet, .qetz, .elmt)	Proyecto o elemento de QElectroTech (.qet, .qetz, .elmt)
 QR code	QR-Code	Code QR	Código QR
 Qty	Menge	Qté	Cant.
+Qty per assembly	Menge je Baugruppe	Qté par ensemble	Cant. por conjunto
 Quality of a JPG, 1 to 100 (default: 90)	Qualität eines JPG, 1 bis 100 (Standard: 90)	Qualité d'un JPG, de 1 à 100 (par défaut : 90)	Calidad de un JPG, de 1 a 100 (por defecto: 90)
 Quantity with unit	Größe mit Einheit	Grandeur avec unité	Magnitud con unidad
 Quick coupling (outlet)	Schnellkupplung (Entnahmestelle)	Raccord rapide (prise)	Acoplamiento rápido (toma)
@@ -4133,6 +4142,7 @@ Timer relay coil, off-delay	Spule Zeitrelais, rückfallverzögert	Bobine de rela
 Timer relay coil, on-delay	Spule Zeitrelais, anzugsverzögert	Bobine de relais temporisé, retardé à l'appel	Bobina de relé temporizado, retardo a la conexión
 Title block {} comes from standard {}, further down the list than {}	Schriftfeld {} kommt aus der Norm {}, weiter unten in der Liste als {}	Le cartouche {} vient de la norme {}, plus bas dans la liste que {}	El cajetín {} viene de la norma {}, más abajo en la lista que {}
 Title blocks and report forms	Schriftfelder und Auswertungsformulare	Cartouches et formulaires de rapports	Cajetines y formularios de informes
+Title page	Titelblatt	Page de titre	Página de título
 To order	Zu bestellen	À commander	A pedir
 To the left	Nach links	Vers la gauche	Hacia la izquierda
 To the right	Nach rechts	Vers la droite	Hacia la derecha

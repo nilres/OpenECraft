@@ -1527,7 +1527,6 @@ Index	Índice
 Indices	Índices
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Verificação inicial (IEC 60364-6, DIN VDE 0100-600): preenchida a partir do esquema, os resultados inseridos aqui
 Inner walls	Paredes internas
-Input bytes	Bytes de entrada
 Input of the PLC	Entrada do CLP
 Inputs	Entradas
 Insert	Inserir
@@ -2070,6 +2069,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Sem disposição dos pinos nos dados técnicos da peça: os pinos são mostrados em uma linha (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Nenhuma colocação a substituir está marcada
 No plugin adds a pane.	Nenhum plug-in adiciona um painel.
+No potential symbol is placed yet	Nenhum símbolo de potencial posicionado ainda
 No problems found	Nenhum problema encontrado
 No program: the outputs are what is set by hand.	Sem programa: as saídas são o que for definido manualmente.
 No projects. Add a folder with project files.	Nenhum projeto. Adicione uma pasta com arquivos de projeto.
@@ -2309,7 +2309,6 @@ Outer walls	Paredes externas
 Outlets	Tomadas
 Outlets, switches, heating	Tomadas, interruptores, aquecimento
 Outlines	Contornos
-Output bytes	Bytes de saída
 Output failed: {}	Falha na emissão: {}
 Output of the PLC	Saída do CLP
 Output to another project	Emitir para outro projeto
@@ -2479,6 +2478,7 @@ Placement schemes	Esquemas de posicionamento
 Placements: {} of {} checked	Colocações: {} de {} marcadas
 Places	Posições
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Posiciona de uma vez todos os aparelhos da lista, cada um ao lado do anterior. Ctrl+clique ou Shift+clique na lista escolhe alguns deles.
+Places in the drawing	Locais no desenho
 Placing symbols	Posicionar símbolos
 Placing {}	Posicionando {}
 Placing {} devices in a row	Posicionando {} aparelhos em fila
@@ -3849,9 +3849,7 @@ User / group	Usuário / grupo
 User defined property	Propriedade definida pelo usuário
 User names, separated by commas	Nomes de usuário, separados por vírgulas
 User setting: the page of the target in projects created with New project	Configuração do usuário: a página do destino em projetos criados com Novo projeto
-Value set	Conjunto de valores
 Value sets	Conjuntos de valores
-Values	Valores
 Values (KEY=value; …)	Valores (KEY=valor; …)
 Values separated by commas	Valores separados por vírgulas
 Values without a property definition (free project properties, removed definitions)	Valores sem definição de propriedade (propriedades livres do projeto, definições removidas)
@@ -4178,6 +4176,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (bloqueado por {})
 {} (missing)	{} (ausente)
 {} (no such device)	{} (dispositivo inexistente)
+{} (not defined)	{} (não definido)
 {} (not placed in the layout)	{} (não colocado no layout)
 {} (open)	{} (aberto)
 {} (own list)	{} (lista própria)

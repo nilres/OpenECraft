@@ -2343,7 +2343,6 @@ Indices	Indizes	Indices	Índices
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Erstprüfung (IEC 60364-6, DIN VDE 0100-600): aus dem Schaltplan ausgefüllt, die Ergebnisse hier eingetragen	Vérification initiale (IEC 60364-6, DIN VDE 0100-600) : remplie à partir du schéma, les résultats saisis ici	Verificación inicial (IEC 60364-6, DIN VDE 0100-600): rellenada a partir del esquema, los resultados introducidos aquí
 Inner walls	Innenwände	Murs intérieurs	Paredes interiores
 Input bits	Eingangsbits	Bits d'entrée	Bits de entrada
-Input bytes	Eingangsbytes	Octets d'entrée	Bytes de entrada
 Input of the PLC	Eingang der SPS	Entrée de l'automate	Entrada del PLC
 Inputs	Eingänge	Entrées	Entradas
 Inputs ({})	Eingaben ({})	Entrées ({})	Entradas ({})
@@ -3118,6 +3117,7 @@ No plugins besides those of the program.	Keine Plugins außer denen des Programm
 No plugs: define one here or place plug pins (symbol group Plugs) in a schematic.	Keine Stecker: hier einen definieren oder Steckerstifte (Symbolgruppe Stecker) in einen Schaltplan setzen.	Aucun connecteur : définissez-en un ici ou placez des broches (groupe de symboles Connecteurs) dans un schéma.	No hay conectores: defina uno aquí o coloque pines (grupo de símbolos Conectores) en un esquema.
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Keine Stecker: zuerst Steckerstifte (Symbolgruppe Stecker) in einen Schaltplan setzen.	Aucun connecteur : placez d'abord des broches (groupe de symboles Connecteurs) dans un schéma.	No hay conectores: coloque primero pines (grupo de símbolos Conectores) en un esquema.
 No points without symbol: a card keeps one made with the command set_plc_card_point.	Keine Anschlüsse ohne Symbol: Eine Karte behält einen, der mit dem Befehl set_plc_card_point angelegt wurde.	Aucun point sans symbole : une carte garde celui créé avec la commande set_plc_card_point.	Ningún punto sin símbolo: una tarjeta conserva el creado con el comando set_plc_card_point.
+No potential symbol is placed yet	Es ist noch kein Potenzialsymbol platziert	Aucun symbole de potentiel n'est encore placé	Todavía no hay ningún símbolo de potencial colocado
 No problems found	Keine Probleme gefunden	Aucun problème trouvé	No se encontraron problemas
 No program: the outputs are what is set by hand.	Kein Programm: Die Ausgänge sind, was von Hand gesetzt wird.	Pas de programme : les sorties sont ce qui est réglé à la main.	Sin programa: las salidas son lo que se fija a mano.
 No project is open	Kein Projekt geöffnet	Aucun projet n'est ouvert	No hay ningún proyecto abierto
@@ -3456,7 +3456,6 @@ Outlets	Dosen	Prises	Tomas
 Outlets, switches, heating	Dosen, Schalter, Heizung	Prises, interrupteurs, chauffage	Tomas, interruptores, calefacción
 Outlines	Konturen	Contours	Contornos
 Output bits	Ausgangsbits	Bits de sortie	Bits de salida
-Output bytes	Ausgangsbytes	Octets de sortie	Bytes de salida
 Output failed: {}	Ausgabe fehlgeschlagen: {}	Échec de la sortie : {}	La emisión ha fallado: {}
 Output of the PLC	Ausgang der SPS	Sortie de l'automate	Salida del PLC
 Output to another project	Ausgabe in ein anderes Projekt	Sortie dans un autre projet	Emitir a otro proyecto
@@ -3691,6 +3690,7 @@ Placement schemes	Platzierungsschemata	Schémas de placement	Esquemas de colocac
 Placements: {} of {} checked	Platzierungen: {} von {} angehakt	Placements : {} sur {} cochés	Colocaciones: {} de {} marcadas
 Places	Plätze	Emplacements	Posiciones
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Platziert alle aufgeführten Geräte auf einmal, jedes neben dem vorigen. Strg+Klick oder Umschalt+Klick in der Liste wählt einige davon.	Place en une fois tous les appareils de la liste, chacun à côté du précédent. Ctrl+clic ou Maj+clic dans la liste en choisit quelques-uns.	Coloca de una vez todos los aparatos de la lista, cada uno junto al anterior. Ctrl+clic o Mayús+clic en la lista elige algunos de ellos.
+Places in the drawing	Stellen im Schaltplan	Emplacements dans le schéma	Lugares en el esquema
 Places the devices not placed yet one after the other: a click in the site plan below for each	Platziert die noch nicht platzierten Betriebsmittel nacheinander: ein Klick in den Lageplan unten für jedes	Place les appareils pas encore placés l'un après l'autre : un clic dans le plan de masse ci-dessous pour chacun	Coloca uno tras otro los dispositivos aún no colocados: un clic en el plano de situación de abajo para cada uno
 Places the texts of every entry of the list, one row per entry; texts placed already stay where they are	Platziert die Texte jedes Eintrags der Liste, eine Zeile je Eintrag; bereits platzierte Texte bleiben, wo sie sind	Place les textes de chaque entrée de la liste, une ligne par entrée ; les textes déjà placés restent où ils sont	Coloca los textos de cada entrada de la lista, una fila por entrada; los textos ya colocados se quedan donde están
 Placing symbols	Symbole platzieren	Placer des symboles	Colocar símbolos
@@ -5745,7 +5745,6 @@ Top level	Oberste Ebene	Premier niveau	Nivel superior
 Top right	Oben rechts	En haut à droite	Arriba a la derecha
 Top right corner	Rechte obere Ecke	Coin supérieur droit	Esquina superior derecha
 Topology	Topologie	Topologie	Topología
-Total quantity	Gesamtmenge	Quantité totale	Cantidad total
 Total row	Summenzeile	Ligne de total	Fila de total
 Total selectivity	Vollselektivität	Sélectivité totale	Selectividad total
 Touch screen	Touchscreen	Écran tactile	Pantalla táctil
@@ -5870,9 +5869,7 @@ User, as it says:	Benutzer, nach eigener Angabe:	Utilisateur, selon ses dires :	
 Value and unit	Wert und Einheit	Valeur et unité	Valor y unidad
 Value of the journal	Wert des Journals	Valeur du journal	Valor del diario
 Value of the project	Wert des Projekts	Valeur du projet	Valor del proyecto
-Value set	Wertesatz	Jeu de valeurs	Conjunto de valores
 Value sets	Wertesätze	Jeux de valeurs	Conjuntos de valores
-Values	Werte	Valeurs	Valores
 Values (KEY=value; …)	Werte (KEY=Wert; …)	Valeurs (KEY=valeur ; …)	Valores (KEY=valor; …)
 Values may be set for	Werte dürfen gesetzt werden für	Valeurs modifiables pour	Valores que se pueden fijar para
 Values of new segments made from this template	Werte neuer Segmente aus dieser Vorlage	Valeurs des nouveaux segments créés à partir de ce modèle	Valores de los segmentos nuevos creados a partir de esta plantilla
@@ -6346,6 +6343,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} (missing)	{} (fehlt)	{} (manquant)	{} (falta)
 {} (no page)	{} (keine Seite)	{} (aucune page)	{} (ninguna página)
 {} (no such device)	{} (Gerät existiert nicht)	{} (appareil inexistant)	{} (el equipo no existe)
+{} (not defined)	{} (nicht definiert)	{} (non défini)	{} (no definido)
 {} (not placed in the layout)	{} (nicht im Aufbau platziert)	{} (non placé dans l'implantation)	{} (no colocado en el montaje)
 {} (older link)	{} (älterer Link)	{} (lien plus ancien)	{} (vínculo anterior)
 {} (open)	{} (offen)	{} (ouvert)	{} (abierto)

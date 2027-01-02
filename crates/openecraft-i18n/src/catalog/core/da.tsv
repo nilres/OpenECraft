@@ -3,6 +3,7 @@
 (missing main function)	(hovedfunktion mangler)
 (no part)	(ingen artikel)
 (open)	(åben)
+(part not in project – synchronize parts)	(artiklen er ikke i projektet – synkroniser artikler)
 - - closes a loop, not to scale	- - lukker en sløjfe, ikke i mål
 // branch not to scale	// gren ikke i målestok
 1 · First circuit: push buttons and lamps	1 · Første kreds: trykknapper og lamper
@@ -169,6 +170,8 @@ Approved by	Godkendt af
 Areas filled with a colour of their own are filled in the colour of their line.	Flader udfyldt med deres egen farve udfyldes med farven på deres linje.
 Arms {} and {}	Arme {} og {}
 Assemblies that contain themselves	Samlinger, der indeholder sig selv
+Assembly overview	Samlingsoversigt
+Assembly part	Samlingens artikel
 Asset number	Aktivnummer
 Assumed	Antaget
 At most {} pieces can be drawn at once	Højst {} dele kan tegnes på én gang
@@ -1035,6 +1038,7 @@ Inner wall {}, side {}	Indervæg {}, side {}
 Input delay	Indgangsforsinkelse
 Input voltage	Indgangsspænding
 Inputs from	Indgange fra
+Inputs used	Brugte indgange
 Inrush current	Indkoblingsstrøm
 Inside (°C)	Indvendig (°C)
 Inside a square: a QR code with this content	I et kvadrat: en QR-kode med dette indhold
@@ -1402,6 +1406,7 @@ Names structure identifier row {}, which the files do not have	Nævner række {}
 Names {}, which the files do not have	Nævner {}, som filerne ikke har
 Needs the right {}	Kræver rettigheden {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Hverken en Excel-projektmappe (.xlsx) eller en CSV-fil i UTF-8
+Nesting level	Indlejringsniveau
 Net {}	Net {}
 Nets	Net
 Network (m)	Net (m)
@@ -1581,6 +1586,7 @@ Output power	Udgangseffekt
 Output signal	Udgangssignal
 Output voltage	Udgangsspænding
 Outputs to	Udgange til
+Outputs used	Brugte udgange
 Outside	Udenfor
 Outside of wall {}	Ydersiden af væg {}
 Outside the folder that may be used	Uden for den mappe, der må bruges
@@ -1627,6 +1633,7 @@ PLC assignment list	PLC-tildelingsliste
 PLC card 8 digital inputs	PLC-kort 8 digitale indgange
 PLC card 8 digital outputs	PLC-kort 8 digitale udgange
 PLC card data of {} without PLC points	PLC-kortdata for {} uden PLC-punkter
+PLC card overview	Oversigt over PLC-kort
 PLC card {} is not assigned to a station	PLC-kortet {} er ikke tildelt en station
 PLC card {}: station {} does not exist	PLC-kort {}: Stationen {} findes ikke
 PLC channel {}	PLC-kanal {}
@@ -1739,6 +1746,7 @@ Pin {} of plug {} has only the other side	Ben {} på stikket {} har kun den ande
 Pipe	Rørledning
 Piston diameter	Stempeldiameter
 Piston rod diameter	Stempelstangsdiameter
+Placed macros	Placerede makroer
 Planned	Planlagt
 Plant	Anlæg
 Plant number	Anlægsnummer
@@ -1901,6 +1909,7 @@ Pushbutton NO	Trykknap sluttekontakt
 Pyramid roof	Pyramidetag
 QR code	QR-kode
 Qty	Antal
+Qty per assembly	Antal pr. samling
 RCD {} mA	RCD {} mA
 Radian	Radian
 Radiation	Stråling
@@ -2696,6 +2705,7 @@ Timer relay coil, off-delay	Spole til tidsrelæ, frafaldsforsinket
 Timer relay coil, on-delay	Spole til tidsrelæ, tiltrækningsforsinket
 Title block {} comes from standard {}, further down the list than {}	Tegningshovedet {} kommer fra standarden {}, længere nede i listen end {}
 Title blocks and report forms	Tegningshoveder og rapportformularer
+Title page	Titelside
 To order	Skal bestilles
 To the left	Til venstre
 To the right	Til højre

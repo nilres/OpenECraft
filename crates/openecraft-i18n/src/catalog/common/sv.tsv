@@ -355,6 +355,7 @@ Inch	Tum
 Incomplete	Ofullständig
 Info	Information
 Input	Ingång
+Input bytes	Ingångsbyte
 Insert after this page (default: at the end)	Infoga efter den här sidan (standard: i slutet)
 Inspection and test report	Besiktnings- och provningsprotokoll
 Inspector	Besiktningsman
@@ -633,6 +634,7 @@ Other aspect	Annan aspekt
 Outer diameter	Ytterdiameter
 Outline	Kontur
 Output	Utgång
+Output bytes	Utgångsbyte
 Output file; without it the content is returned	Utdatafil; utan den returneras innehållet
 Output voltage (V)	Utspänning (V)
 Overlap of nibbling hits (0 … 0.9)	Överlappning för nibblingsslagen (0 … 0.9)
@@ -913,6 +915,7 @@ Site	Tomt
 Site plan	Situationsplan
 Size	Storlek
 Slot	Kortplats
+Slot number	Kortplatsnummer
 Smallest illuminance	Minsta belysningsstyrka
 Solenoid not linked	Magnetspole inte länkad
 Sort by	Sortera efter
@@ -1032,6 +1035,7 @@ To check	Att kontrollera
 Tools	Verktyg
 Top	Överkant
 Total	Totalt
+Total quantity	Totalt antal
 Total weight	Total vikt
 Transformer	Transformator
 Tutorial	Handledning
@@ -1088,6 +1092,8 @@ User name	Användarnamn
 Users	Användare
 VAT ID	Momsregistreringsnummer
 Value	Värde
+Value set	Värdeuppsättning
+Values	Värden
 Variant	Variant
 Variant of the macro (default: its first)	Makrots variant (standard: den första)
 Version	Version
