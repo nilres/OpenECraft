@@ -159,6 +159,12 @@ mayor es un error. La falta de datos nunca se da por buena: sin tensión nominal
 ninguna, o con varias fases de 230 V entre las que puede haber 400 V, la respuesta es no verificado.
 `list_cable_voltages` lista la comparación.
 
+*Sección alternativa* en las propiedades de un cable contiene un segundo valor en otra unidad, por ejemplo `16 AWG` junto a
+`1.5 mm²`. Se escribe a mano; ni el dimensionado ni la elección de artículos la lee. Las definiciones de informe propias y las
+vistas la leen como `cable.alternative_cross_section`. El cable en breve sale de sus datos: `cable.size` (`4x1.5 mm²`), `cable.type_size` con el tipo delante salvo que este ya nombre el tamaño, y
+`cable.size_length` y `cable.type_size_length` con la longitud en la unidad de las longitudes de cables. Sin conductores o sin
+sección el tamaño queda vacío.
+
 El campo de filtro del navegador de cables conserva los cables cuyo identificador, tipo, artículo o
 descripción contiene el texto. *Elegir vista* en el menú del panel (`⋯`) ofrece *Cables por estructura*,
 *Cables por tipo* y *Cables por artículo*; `run_view` muestra las mismas vistas, con el texto como entrada `text`.

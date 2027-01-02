@@ -149,6 +149,11 @@ above it is an error. Nothing is taken as good for want of data: without a rated
 states none, or with several phases of 230 V that may have 400 V between them, the answer is not verified.
 `list_cable_voltages` lists the comparison.
 
+*Alternative cross-section* in the properties of a cable holds a second value in another unit, such as `16 AWG` beside
+`1.5 mm²`. It is typed in, and neither the sizing nor the choice of parts reads it. Report definitions of your own and views read it as
+`cable.alternative_cross_section`. The cable in short comes from its data: `cable.size` (`4x1.5 mm²`), `cable.type_size` with the type before it unless the type names the size already, and `cable.size_length` and
+`cable.type_size_length` with the length in the unit of cable lengths. Without cores or a cross-section the size stays empty.
+
 The filter box of the cable navigator keeps the cables whose tag, type, part or description contains
 the text. *Choose view* in the pane menu (`⋯`) offers *Cables by structure*, *Cables by type* and *Cables by part*;
 the same views run with `run_view`, with the text as its input `text`.

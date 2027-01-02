@@ -368,6 +368,16 @@ fn device_and_cable_rows_lead_to_their_main_function_and_definition_line_and_col
     assert!(cables.targets.contains(&Some((last, id))));
 }
 
+/// F09.10: a report definition names the cables in short.
+#[test]
+fn a_cable_row_shows_the_cable_in_short() {
+    let mut prj = openecraft_core::model::Project::new_default();
+    let id = prj.new_id();
+    prj.cables.push(openecraft_core::model::Cable { id, tag: "-W1".into(), cable_type: "NYM-J".into(), cores: "BN BU GNYE".into(), cross_section: "2.5 mm²".into(), length: 12.0, ..Default::default() });
+    let def = ReportDef { root: ReportRoot::Cable, columns: vec![col("Size", "cable.size", 1.0), col("Cable", "cable.type_size_length", 1.0)], ..ReportDef::default() };
+    assert_eq!(run_alone(&prj, &def).unwrap().rows, vec![vec!["3x2.5 mm²".to_string(), "NYM-J 3x2.5 mm² 12 m".into()]]);
+}
+
 #[test]
 fn a_device_row_leads_where_the_row_of_the_device_list_leads() {
     let def = ReportDef { root: ReportRoot::Device, columns: vec![col("Device", "device.tag", 1.0)], ..ReportDef::default() };

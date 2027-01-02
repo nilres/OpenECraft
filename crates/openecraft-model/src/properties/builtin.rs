@@ -699,4 +699,9 @@ pub(super) const ROWS: &[Row] = &[
     // The class of a part in a classification system (F13.14).
     r("part.class", tr_const!("Class"), Part, Commercial, Text, "").ro(),
     r("part.class_name", tr_const!("Class name"), Part, Commercial, Text, "").ro(),
+    // A second cross-section in another unit, typed in beside the first, and the cable in short (F09.1, F09.10).
+    r("cable.alternative_cross_section", tr_const!("Alternative cross-section"), Cable, General, Text, ""),
+    r("cable.type_size", tr_const!("Type, cores and cross-section"), Cable, General, Text, "").ro(),
+    r("cable.size_length", tr_const!("Cores, cross-section and length"), Cable, General, Text, "").ro(),
+    r("cable.type_size_length", tr_const!("Type, cores, cross-section and length"), Cable, General, Text, "").ro(),
 ];

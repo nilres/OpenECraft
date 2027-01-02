@@ -574,3 +574,7 @@
 574	function.continuous_points
 575	part.class
 576	part.class_name
+577	cable.alternative_cross_section
+578	cable.type_size
+579	cable.size_length
+580	cable.type_size_length

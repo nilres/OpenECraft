@@ -1,0 +1,1 @@
+- **Second cross-section and short names of cables:** a cable has the property *Alternative cross-section* for a value in another unit, such as `16 AWG` beside `1.5 mm²`. Report definitions of your own and views can also name a cable in short: cores and cross-section (`4x1.5 mm²`), with the type before it and the length behind it
