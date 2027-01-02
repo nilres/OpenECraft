@@ -85,7 +85,7 @@ impl<'a> Ways<'a> {
         let tied = route.or_else(|| self.cables.get(w.cable.as_str())).and_then(|i| self.bundles.get(i));
         let bundles: Vec<String> = tied.into_iter().flatten().map(|b| format!("B{}", b + 1)).collect();
         let mut ends = [self.leaves(w.enclosure, w.items.0, w.ends.0, w.axes.0), self.leaves(w.last_enclosure(), w.items.1, w.ends.1, w.axes.1)];
-        let mut track = self.track(w, route.map(|&i| &self.an.routing.items[i])).unwrap_or_default();
+        let mut track = self.runs_through(w, route.map(|&i| &self.an.routing.items[i])).unwrap_or_default();
         if turned {
             ends.reverse();
             track.reverse();
@@ -108,7 +108,7 @@ impl<'a> Ways<'a> {
 
     /// The cable ducts and routing paths the wire runs through, from its first to its second end; none where it is not
     /// known whether these are all of them.
-    fn track(&self, w: &RoutedWire, route: Option<&RoutedItem>) -> Option<Vec<String>> {
+    fn runs_through(&self, w: &RoutedWire, route: Option<&RoutedItem>) -> Option<Vec<String>> {
         let (first, last) = (&w.door_routes.0, &w.door_routes.1);
         if first.iter().chain(last).any(|r| !r.space.is_empty()) {
             // Along a routing path on the door, which the route does not name.
@@ -127,7 +127,7 @@ impl<'a> Ways<'a> {
         Some(names)
     }
 
-    /// [`Ways::track`] without the stretches on the doors.
+    /// [`Ways::runs_through`] without the stretches on the doors.
     fn inside(&self, w: &RoutedWire, route: Option<&RoutedItem>) -> Option<Vec<String>> {
         let (points, runs): (Vec<V3>, Vec<(usize, DuctRun)>) = match (&w.bundled, route) {
             (Some(b), _) => (b.points.clone(), b.runs.clone()),
