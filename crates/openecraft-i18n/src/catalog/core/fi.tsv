@@ -936,6 +936,7 @@ Doors and windows go into walls	Ovet ja ikkunat sijoitetaan seiniin
 Double socket outlet with PE	Maadoitettu 2-osainen pistorasia
 Downstream	Jälkeinen
 Downward shift of the connection point designations	Liitäntäpisteiden merkintöjen siirto alaspäin
+Downwards	Alaspäin
 Drag chain	Kaapelinvetoketju
 Drawing number	Piirustusnumero
 Drill	Pora
@@ -3908,6 +3909,8 @@ Timer relay coil, on-delay	Aikareleen kela, vetoviive
 Title block {} comes from standard {}, further down the list than {}	Nimiö {} tulee standardista {}, listassa alempana kuin {}
 Title blocks and report forms	Nimiöt ja raporttilomakkeet
 To order	Tilattava
+To the left	Vasemmalle
+To the right	Oikealle
 Tonne	Tonni
 Too warm: {}	Liian lämmin: {}
 Tool number {} is used twice	Työkalunumero {} on käytössä kahdesti
@@ -4044,6 +4047,7 @@ Unterminated symbol record	Päättämätön symbolitietue
 Unused connection points	Käyttämättömät liitäntäpisteet
 Upper limit of the setting range	Asettelualueen yläraja
 Upstream	Edeltävä
+Upwards	Ylöspäin
 Use drawn wire targets	Käytä piirrettyjä johdinkohteita
 Use the PLC address when the symbolic address search finds nothing	Käytä PLC-osoitetta, kun symbolisen osoitteen haku ei löydä mitään
 User defined	Käyttäjän määrittämä

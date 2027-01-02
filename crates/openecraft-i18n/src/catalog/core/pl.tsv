@@ -620,6 +620,7 @@ Door leaf {} (front view)	Skrzydło drzwi {} (widok z przodu)
 Double socket outlet with PE	Gniazdo podwójne z uziemieniem
 Downstream	Za
 Downward shift of the connection point designations	Przesunięcie oznaczeń punktów połączeń w dół
+Downwards	W dół
 Drag chain	Prowadnik kablowy
 Drawing number	Numer rysunku
 Drill	Wiertło
@@ -2618,6 +2619,8 @@ Timer relay coil, on-delay	Cewka przekaźnika czasowego, opóźnione zadziałani
 Title block {} comes from standard {}, further down the list than {}	Tabliczka rysunkowa {} pochodzi z normy {}, niżej na liście niż {}
 Title blocks and report forms	Tabliczki rysunkowe i formularze raportów
 To order	Do zamówienia
+To the left	W lewo
+To the right	W prawo
 Tonne	Tona
 Tool number {} is used twice	Numer narzędzia {} jest użyty dwa razy
 Tool {} has no usable size	Narzędzie {} nie ma użytecznego wymiaru
@@ -2713,6 +2716,7 @@ Unknown variable {}	Nieznana zmienna {}
 Unused connection points	Nieużywane punkty przyłączeniowe
 Upper limit of the setting range	Górna granica zakresu nastawy
 Upstream	Przed
+Upwards	W górę
 User defined	Zdefiniowane przez użytkownika
 User symbols	Symbole użytkownika
 Utilisation (%)	Wykorzystanie (%)

@@ -1309,7 +1309,6 @@ Device numbering…	Laitteiden numerointi…
 Device of the system not in the file	Järjestelmän laite puuttuu tiedostosta
 Device properties	Laitteen ominaisuudet
 Device selection	Laitevalinta
-Device tags	Laitetunnukset
 Device tags, separated by commas	Laitetunnukset pilkuin erotettuina
 Device tags…	Laitetunnukset…
 Device {} exists: {} joins it with its functions, parts and places.	Laite {} on olemassa: {} yhdistetään siihen toimintoineen, osineen ja paikkoineen.
@@ -1328,6 +1327,8 @@ Devices of the second channel	Toisen kanavan laitteet
 Devices of {}	Laitteet: {}
 Devices on a wall sit on a mounting rail; parts marked for wall mounting go directly on the wall (Layout space › Insert › Wall-mounted part).	Seinällä olevat laitteet sijaitsevat asennuskiskolla; seinäasennukseen merkityt osat asennetaan suoraan seinälle (Asennustila › Lisää › Seinäasenteinen osa).
 Devices placed on the page get its structure; their tags are shown without it.	Sivulle sijoitetut laitteet saavat sen rakenteen; niiden tunnukset näytetään ilman sitä.
+Devices placed: {}	Sijoitettuja laitteita: {}
+Devices placed: {}, no room here for {}	Sijoitettuja laitteita: {}, tässä ei ole tilaa: {}
 Devices that stay, as their data was changed by hand: {}	Laitteet, jotka säilyvät käsin muokattujen tietojensa vuoksi: {}
 Devices to place	Sijoitettavat laitteet
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Laitteet, joiden päätoiminto on laatikossa, saavat tässä asetetut tunnukset; tyhjät aspektit peritään sivulta tai ympäröivästä laatikosta.
@@ -3324,6 +3325,7 @@ Place the georeferenced point of the plant in the site plan; its coordinates go 
 Place the imported symbol	Sijoita tuotu symboli
 Place the part	Sijoita osa
 Place with the mouse	Sijoita hiirellä
+Place {} devices in a row	Sijoita {} laitetta riviin
 Placed by hand	Sijoitettu käsin
 Placed by hand; choosing a side places them anew.	Sijoitettu käsin; puolen valinta sijoittaa ne uudelleen.
 Placed here: {}	Sijoitettu tähän: {}
@@ -3339,10 +3341,12 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Sijoitteluskeemat
 Placements: {} of {} checked	Sijoitukset: {}/{} valittu
 Places	Paikat
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Sijoittaa kaikki luettelon laitteet kerralla, kunkin edellisen viereen. Ctrl+napsautus tai Vaihto+napsautus luettelossa valitsee osan niistä.
 Places the devices not placed yet one after the other: a click in the site plan below for each	Sijoittaa vielä sijoittamattomat laitteet yksi kerrallaan: yksi napsautus alla olevaan asemapiirrokseen kullekin
 Places the texts of every entry of the list, one row per entry; texts placed already stay where they are	Sijoittaa luettelon jokaisen tietueen tekstit, yhden rivin tietuetta kohden; jo sijoitetut tekstit pysyvät paikoillaan
 Placing symbols	Symbolien sijoittaminen
 Placing {}	Sijoitetaan {}
+Placing {} devices in a row	Sijoitetaan {} laitetta riviin
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Suunnittele laitteet yksinapaisessa kaaviossa, luo piirikaavio ja pidä molemmat synkronoituina
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Suunnitellut laitteet, jotka on tarkennettu niiden arvot sisältäväksi laitteeksi, sekä säiliöt ja segmentit, joissa ei ole muuta. Laitteet säilyvät; myös suunniteltu teho ja jännite poistuvat.
 Planning object	Suunnitteluobjekti

@@ -873,6 +873,8 @@ Devices in the box: {}	Enheder i boksen: {}
 Devices of a channel	Enheder i en kanal
 Devices of {}	Enheder for {}
 Devices placed on the page get its structure; their tags are shown without it.	Enheder, der placeres på siden, får dens struktur; deres mærkninger vises uden den.
+Devices placed: {}	Placerede apparater: {}
+Devices placed: {}, no room here for {}	Placerede apparater: {}, ingen plads her til {}
 Devices to place	Enheder, der skal placeres
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Enheder, hvis hovedfunktion ligger i boksen, får de betegnelser, der angives her; tomme aspekter arves fra siden eller en omgivende boks.
 Devices, connections and terminals: filter, fill, find and replace, CSV	Enheder, forbindelser og klemmer: filtrer, udfyld, søg og erstat, CSV
@@ -2309,6 +2311,7 @@ Place the georeferenced point everything is measured from	Placér det georeferer
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Placér anlæggets georefererede punkt i situationsplanen; dets koordinater indtastes i ruden Bygninger, hvert punkt måles derefter fra det
 Place the imported symbol	Placer det importerede symbol
 Place with the mouse	Placér med musen
+Place {} devices in a row	Placer {} apparater på række
 Placed by hand	Placeret manuelt
 Placed by hand; choosing a side places them anew.	Placeret manuelt; valg af en side placerer dem igen.
 Placed here: {}	Placeret her: {}
@@ -2324,8 +2327,10 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Placeringsskemaer
 Placements: {} of {} checked	Placeringer: {} af {} markeret
 Places	Pladser
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Placerer alle apparater på listen på én gang, hvert ved siden af det forrige. Ctrl+klik eller Shift+klik på listen vælger nogle af dem.
 Placing symbols	Placering af symboler
 Placing {}	Placerer {}
+Placing {} devices in a row	Placerer {} apparater på række
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planlæg enheder i enstregsdiagrammet, generer diagrammet, og hold begge synkroniseret
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Planlagte enheder, der er forfinet til en enhed med deres værdier, og de containere og segmenter, som ikke indeholder andet. Enhederne bliver; den planlagte effekt og spænding forsvinder også.
 Plant layout	Anlægslayout

@@ -363,7 +363,7 @@ pub const TYPED: &[&str] = &[
     "add_shaft", "set_shaft", "add_stair", "set_stair", "add_roof", "set_roof", "add_roof_window", "set_roof_window", "add_pv_array", "set_pv_array",
     "add_pv_string", "set_pv_string", "pv_strings", "add_site_link", "set_site_link", "set_plot", "set_reference_point", "add_earth_electrode",
     "set_earth_electrode", "set_lightning_protection", "add_air_rod", "set_air_rod",
-    "place_panel_device", "place_cabinet_device", "set_auto_glands", "add_cable_glands", "add_enclosure", "set_enclosure", "bay_enclosure", "move_enclosure",
+    "place_panel_device", "place_cabinet_device", "place_devices_in_row", "set_auto_glands", "add_cable_glands", "add_enclosure", "set_enclosure", "bay_enclosure", "move_enclosure",
     "attach_enclosure", "set_covers", "add_cable_passage", "place_accessory", "place_cutout", "place_mounting_plate", "add_mounting_plane", "set_mounting_plane", "remove_mounting_plane", "take_over_enclosure", "place_profile", "delete_panel_items", "rename_enclosure", "set_panel_item", "mount_panel_item", "add_constraint", "edit_constraint", "delete_constraint", "add_panel_dimension", "edit_panel_dimension", "delete_panel_dimension", "save_layout_view", "set_layout_view", "delete_layout_view", "set_layout_units", "arrange_panel_items",
     "copy_panel_items", "group_panel_items", "save_panel_macro", "update_panel_macro", "insert_panel_macro", "enclosure_weight",
     "get_panel_points", "list_enclosures", "list_compartments", "fitting_places", "list_panel_macros", "similar_enclosures", "list_mounting_planes", "list_mounting_points", "list_constraints", "list_panel_dimensions", "list_layout_views",

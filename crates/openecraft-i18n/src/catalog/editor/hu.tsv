@@ -874,6 +874,8 @@ Devices in the box: {}	Készülékek a keretben: {}
 Devices of a channel	Egy csatorna készülékei
 Devices of {}	{} eszközei
 Devices placed on the page get its structure; their tags are shown without it.	Az oldalon elhelyezett készülékek megkapják annak struktúráját; azonosítóik nélküle jelennek meg.
+Devices placed: {}	Elhelyezett készülékek: {}
+Devices placed: {}, no room here for {}	Elhelyezett készülékek: {}, itt nincs hely ennyinek: {}
 Devices to place	Elhelyezendő készülékek
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Azok a készülékek, amelyek főfunkciója a keretben van, az itt megadott azonosítókat kapják; az üres aspektusok az oldaltól vagy egy befoglaló kerettől öröklődnek.
 Devices, connections and terminals: filter, fill, find and replace, CSV	Készülékek, összeköttetések és sorkapcsok: szűrés, kitöltés, keresés és csere, CSV
@@ -2313,6 +2315,7 @@ Place the georeferenced point everything is measured from	A georeferált pont el
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	A létesítmény georeferált pontjának elhelyezése a helyszínrajzon; koordinátái az Épületek panelre kerülnek, minden pontot tőle mérnek
 Place the imported symbol	Importált szimbólum elhelyezése
 Place with the mouse	Elhelyezés egérrel
+Place {} devices in a row	{} készülék elhelyezése egy sorban
 Placed by hand	Kézzel elhelyezve
 Placed by hand; choosing a side places them anew.	Kézzel elhelyezve; egy oldal választása újra elhelyezi őket.
 Placed here: {}	Itt elhelyezve: {}
@@ -2328,8 +2331,10 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Elhelyezési sémák
 Placements: {} of {} checked	Elhelyezések: {} / {} bejelölve
 Places	Helyek
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Egyszerre helyezi el a lista összes készülékét, mindegyiket az előző mellé. Ctrl+kattintás vagy Shift+kattintás a listában néhányat választ ki.
 Placing symbols	Szimbólumok elhelyezése
 Placing {}	{} elhelyezése
+Placing {} devices in a row	{} készülék elhelyezése sorban
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Készülékek tervezése az egyvonalas rajzon, a kapcsolási rajz generálása és a kettő szinkronban tartása
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Tervezett készülékek, amelyekből az értékeiket tartalmazó készülék lett, valamint a tárolók és szegmensek, amelyekben nincs más. A készülékek megmaradnak; a tervezett teljesítmény és feszültség is törlődik.
 Plant layout	Létesítmény-elrendezés

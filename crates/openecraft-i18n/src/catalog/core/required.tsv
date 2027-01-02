@@ -939,6 +939,7 @@ Doors and windows go into walls	Türen und Fenster kommen in Wände	Les portes e
 Double socket outlet with PE	Doppelsteckdose mit Schutzkontakt	Prise double avec terre	Toma doble con tierra
 Downstream	Nachgeschaltet	Aval	Aguas abajo
 Downward shift of the connection point designations	Abwärtsverschiebung der Anschlussbezeichnungen	Décalage vers le bas des désignations de connexion	Desplazamiento hacia abajo de las designaciones de conexión
+Downwards	Nach unten	Vers le bas	Hacia abajo
 Drag chain	Energiekette	Chaîne porte-câbles	Cadena portacables
 Drawing number	Zeichnungsnummer	Numéro de plan	Número de plano
 Drill	Bohrer	Foret	Broca
@@ -3941,6 +3942,8 @@ Timer relay coil, on-delay	Spule Zeitrelais, anzugsverzögert	Bobine de relais t
 Title block {} comes from standard {}, further down the list than {}	Schriftfeld {} kommt aus der Norm {}, weiter unten in der Liste als {}	Le cartouche {} vient de la norme {}, plus bas dans la liste que {}	El cajetín {} viene de la norma {}, más abajo en la lista que {}
 Title blocks and report forms	Schriftfelder und Auswertungsformulare	Cartouches et formulaires de rapports	Cajetines y formularios de informes
 To order	Zu bestellen	À commander	A pedir
+To the left	Nach links	Vers la gauche	Hacia la izquierda
+To the right	Nach rechts	Vers la droite	Hacia la derecha
 Tonne	Tonne	Tonne	Tonelada
 Too warm: {}	Zu warm: {}	Trop chaud : {}	Demasiado caliente: {}
 Tool number {} is used twice	Werkzeugnummer {} ist doppelt vergeben	Le numéro d'outil {} est utilisé deux fois	El número de herramienta {} se usa dos veces
@@ -4077,6 +4080,7 @@ Unterminated symbol record	Unvollständiger Symboldatensatz	Enregistrement de sy
 Unused connection points	Nicht belegte Anschlusspunkte	Points de connexion non utilisés	Puntos de conexión no utilizados
 Upper limit of the setting range	Obergrenze des Einstellbereichs	Limite supérieure de la plage de réglage	Límite superior del rango de ajuste
 Upstream	Vorgeschaltet	Amont	Aguas arriba
+Upwards	Nach oben	Vers le haut	Hacia arriba
 Use drawn wire targets	Gezeichnete Drahtziele verwenden	Utiliser les destinations des fils dessinés	Usar los destinos de los hilos dibujados
 Use the PLC address when the symbolic address search finds nothing	SPS-Adresse verwenden, wenn die Suche nach der symbolischen Adresse nichts findet	Utiliser l'adresse API quand la recherche de l'adresse symbolique ne trouve rien	Usar la dirección PLC cuando la búsqueda de la dirección simbólica no encuentra nada
 User defined	Benutzerdefiniert	Défini par l'utilisateur	Definido por el usuario

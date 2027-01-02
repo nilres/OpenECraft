@@ -831,6 +831,7 @@ Foundation earth electrode: its largest mesh, mm (default 20000)	Perustusmaadoit
 Frame around the text	Kehys tekstin ympärillä
 Frame drawing primitives in paper millimetres in an items array	Piirustuskehyksen piirtoselementit paperimillimetreinä items-taulukossa
 Frame to start from when the frame is new (default: A3 landscape)	Kehys, josta aloitetaan, kun kehys on uusi (oletus: A3 landscape)
+Free space between two devices in mm (0 by default)	Vapaa tila kahden laitteen välillä, mm (oletus 0)
 Free space in front of every device on the plate	Vapaa tila jokaisen levyllä olevan laitteen edessä
 Freely drawn device boxes with individually placed device connection points	Vapaasti piirretyt laitelaatikot yksitellen sijoitettuine laitteen liitäntäpisteineen
 Freestanding PV arrays stand on posts (mounting ground)	Maa-asennetut aurinkopaneelikentät seisovat paaluilla (asennus ground)
@@ -2289,6 +2290,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts connections into a harness, or takes them out of theirs. A connection a line carries takes its whole line along	Liittää kytkennät johtosarjaan tai poistaa ne johtosarjastaan. Linjan kuljettama kytkentä ottaa koko linjansa mukaan
 Puts contacts on pins of the definition of a plug, in the place of those there: parts of the plug counted once per pin	Asettaa kontaktit pistokkeen määrittelyn nastoihin entisten tilalle: pistokkeen osat lasketaan kerran nastaa kohti
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Sijoittaa projektivaihtoehtojen sisällön, joka on säilytetty ilman sivua (check_project_data nimeää sen), sivulle ja säilytetyn sivun sen jälkeen; ei-aktiivisen vaihtoehdon sisältö pysyy siellä poiskytkettynä
+Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	Sijoittaa useita kaavion laitteita koteloon kerralla tags-järjestyksessä, kunkin edellisen viereen: pitkin kiskoa, jolla ensimmäinen on, muuten pinnalle. Tiellä olevat ohitetaan, aiemmin sijoitetut laitteet siirtyvät, ja ne, joille ei ole tilaa, jäävät ennalleen ja luetellaan kohdassa left
 Puts the built-in layout of a cover sheet on the page as texts and a box to edit, move or delete like any other (their values special texts that follow the project) and switches the built-in layout off (page property page.cover_layout)	Lisää kansilehden sisäänrakennetun asettelun sivulle teksteinä ja kehyksenä, joita voi muokata, siirtää ja poistaa kuten muitakin (niiden arvot projektia seuraavina erikoisteksteinä), ja kytkee sisäänrakennetun asettelun pois päältä (sivun ominaisuus page.cover_layout)
 Puts the display languages of a text on one line with this text between them, e.g. \" / \"; empty: one below the other	Asettaa tekstin näyttökielet samalle riville tämä teksti välissään, esim. \" / \"; tyhjä: allekkain
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Sijoittaa tilan katolle osan pienimmän säännöllisen valaisinkentän, joka saavuttaa vaaditun valaistusvoimakkuuden (katso estimate_luminaires), siellä roikkuvien valaisimien tilalle; antaa kentän ja sijoitetut nimikkeet
@@ -3121,6 +3123,7 @@ The values are texts in the source language: the dictionary translates them and 
 The values to set by the name of the field; null removes a value, the others stay	Asetettavat arvot kentän nimen mukaan; null poistaa arvon, muut säilyvät
 The view {} has no group {}	Näkymässä {} ei ole ryhmää {}
 The walls of a room have doors and windows, no cutouts	Huoneen seinissä on ovia ja ikkunoita, ei aukkoja
+The way the row goes: right (default), left, top or bottom	Rivin suunta: right (oletus), left, top tai bottom
 The width factor must be from 0.1 to 10	Leveyskertoimen on oltava 0,1–10
 The wire has no length	Yhteydellä ei ole pituutta
 The wire that jumps: vertical or horizontal	Hyppäävä johdin: vertical tai horizontal

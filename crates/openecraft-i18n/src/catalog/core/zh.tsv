@@ -577,6 +577,7 @@ Door leaf {} (front view)	门扇 {}（正视图）
 Double socket outlet with PE	带 PE 的双联插座
 Downstream	下级
 Downward shift of the connection point designations	连接点标识向下偏移
+Downwards	向下
 Drag chain	拖链
 Drawing number	图号
 Drill	钻头
@@ -2467,6 +2468,8 @@ Timer relay coil, on-delay	时间继电器线圈，通电延时
 Title block {} comes from standard {}, further down the list than {}	标题栏 {} 来自标准 {}，在列表中位于 {} 之后
 Title blocks and report forms	标题栏和报表表单
 To order	待订购
+To the left	向左
+To the right	向右
 Tool number {} is used twice	刀具编号 {} 使用了两次
 Tool {} has no usable size	刀具 {} 没有可用的尺寸
 Total length (m)	总长度 (m)
@@ -2560,6 +2563,7 @@ Unknown variable {}	未知变量 {}
 Unused connection points	未使用的连接点
 Upper limit of the setting range	设定范围上限
 Upstream	上级
+Upwards	向上
 User defined	用户定义
 User symbols	用户符号
 Utilisation (%)	利用率 (%)

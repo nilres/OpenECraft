@@ -613,6 +613,7 @@ Door leaf {} (front view)	Křídlo dveří {} (čelní pohled)
 Double socket outlet with PE	Dvojitá zásuvka s ochranným kolíkem
 Downstream	Následný
 Downward shift of the connection point designations	Posun označení přípojných bodů dolů
+Downwards	Dolů
 Drag chain	Energetický řetěz
 Drawing number	Číslo výkresu
 Drill	Vrták
@@ -2600,6 +2601,8 @@ Timer relay coil, on-delay	Cívka časového relé, zpožděný přítah
 Title block {} comes from standard {}, further down the list than {}	Rohové razítko {} pochází z normy {}, níže v seznamu než {}
 Title blocks and report forms	Rohová razítka a formuláře výkazů
 To order	K objednání
+To the left	Doleva
+To the right	Doprava
 Tonne	Tuna
 Tool number {} is used twice	Číslo nástroje {} je použito dvakrát
 Tool {} has no usable size	Nástroj {} nemá použitelný rozměr
@@ -2695,6 +2698,7 @@ Unknown variable {}	Neznámá proměnná {}
 Unused connection points	Nepoužité připojovací body
 Upper limit of the setting range	Horní mez rozsahu nastavení
 Upstream	Předřazený
+Upwards	Nahoru
 User defined	Uživatelsky definováno
 User symbols	Uživatelské symboly
 Utilisation (%)	Využití (%)

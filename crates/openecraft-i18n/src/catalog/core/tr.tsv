@@ -616,6 +616,7 @@ Door leaf {} (front view)	Kapı kanadı {} (ön görünüm)
 Double socket outlet with PE	Topraklı çift priz
 Downstream	Alt kademe
 Downward shift of the connection point designations	Bağlantı noktası tanımlarının aşağı kaydırılması
+Downwards	Aşağıya
 Drag chain	Enerji zinciri
 Drawing number	Çizim numarası
 Drill	Matkap
@@ -2610,6 +2611,8 @@ Timer relay coil, on-delay	Zaman rölesi bobini, çekmede gecikmeli
 Title block {} comes from standard {}, further down the list than {}	Antet {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Title blocks and report forms	Antetler ve rapor formları
 To order	Sipariş edilecek
+To the left	Sola
+To the right	Sağa
 Tonne	Ton
 Tool number {} is used twice	{} takım numarası iki kez kullanılıyor
 Tool {} has no usable size	{} takımının kullanılabilir bir boyutu yok
@@ -2705,6 +2708,7 @@ Unknown variable {}	Bilinmeyen değişken {}
 Unused connection points	Kullanılmayan bağlantı noktaları
 Upper limit of the setting range	Ayar aralığının üst sınırı
 Upstream	Üst kademe
+Upwards	Yukarıya
 User defined	Kullanıcı tanımlı
 User symbols	Kullanıcı sembolleri
 Utilisation (%)	Kullanım oranı (%)

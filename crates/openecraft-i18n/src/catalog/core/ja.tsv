@@ -582,6 +582,7 @@ Door leaf {} (front view)	扉 {} (正面図)
 Double socket outlet with PE	接地極付き 2 口コンセント
 Downstream	下位
 Downward shift of the connection point designations	接続ポイントの名称の下への移動
+Downwards	下へ
 Drag chain	ケーブルキャリア
 Drawing number	図面番号
 Drill	ドリル
@@ -2494,6 +2495,8 @@ Timer relay coil, on-delay	タイマーリレーコイル (オンディレー)
 Title block {} comes from standard {}, further down the list than {}	表題欄 {} は規格 {} からのもので、リストで {} より下にあります
 Title blocks and report forms	表題欄とレポートフォーム
 To order	発注数
+To the left	左へ
+To the right	右へ
 Tonne	トン
 Tool number {} is used twice	工具番号 {} が 2 回使われています
 Tool {} has no usable size	工具 {} に使用できる寸法がありません
@@ -2588,6 +2591,7 @@ Unknown variable {}	不明な変数 {}
 Unused connection points	未使用の接続ポイント
 Upper limit of the setting range	設定範囲の上限
 Upstream	上位
+Upwards	上へ
 User defined	ユーザー定義
 User symbols	ユーザーシンボル
 Utilisation (%)	使用率 (%)

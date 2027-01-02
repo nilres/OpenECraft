@@ -67,6 +67,13 @@ los muestran.
   colocar" con sus dimensiones reales tomadas de los datos de artículos (contactor +
   bloque auxiliar se suman en profundidad, los regleteros son tan largos como sus bornes
   y reservas) y se ajustan a los carriles; girar, eliminar.
+- Varios aparatos de una vez: Ctrl+clic o Mayús+clic los elige en la lista, *Colocar …
+  aparatos en fila* toma todos los que muestra (el filtro la reduce). Un clic coloca el
+  primero y cada uno de los demás junto al anterior: en la dirección y con la *Separación*
+  ajustadas sobre la vista (`R` gira la dirección), saltando lo que estorba. Una fila sigue
+  el carril donde está el primero y termina con él; junto a un carril termina con la cara, y
+  atravesada a su carril solo tiene un aparato. Los que no caben quedan para el siguiente
+  clic. En una sala los aparatos se colocan uno a uno. Comando: `place_devices_in_row`.
 - **Punto de agarre y punto de montaje.** Un elemento arrastrado solo o colocado se sujeta por
   uno de sus puntos, el *punto de agarre* (rojo): los bordes y el centro del clip de carril de
   un dispositivo, las esquinas, los centros de los bordes y el centro de su parte trasera, o
