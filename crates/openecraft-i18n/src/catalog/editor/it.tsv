@@ -1152,6 +1152,10 @@ Export library…	Esporta libreria…
 Export macros (JSON)…	Esporta macro (JSON)…
 Export marking (CSV)…	Esporta marcatura (CSV)…
 Export marking (Excel)…	Esporta marcatura (Excel)…
+Export profile	Profilo di esportazione
+Export profile {} deleted	Profilo di esportazione {} eliminato
+Export profile {} saved	Profilo di esportazione {} salvato
+Export profile {} saved, without the password	Profilo di esportazione {} salvato, senza la password
 Export settings…	Esporta impostazioni…
 Export symbol table (CSV)…	Esporta tabella dei simboli (CSV)…
 Export the messages as CSV	Esporta i messaggi come CSV
@@ -1569,6 +1573,7 @@ Keep the values	Mantieni i valori
 Keep this route when recalculating, as long as it is still possible	Mantieni questo percorso durante il ricalcolo, finché è ancora possibile
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantiene la pagina dov'è: i riferimenti incrociati e i salti dai navigatori aprono la destinazione in una seconda pagina
 Keeps the rows that do not match the filter	Mantiene le righe che non corrispondono al filtro
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Salva le impostazioni con questo nome, al posto di quelle del profilo con questo nome; una password non viene mai salvata
 Kept changes	Modifiche conservate
 Kept in the settings file of the user and used by every project.	Salvato nel file delle impostazioni dell'utente e usato da ogni progetto.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Salvate nel file delle impostazioni dell'utente. Un progetto può impostare un proprio numero di passi di annullamento; il nome e i progetti recenti sono impostazioni di questo computer.
@@ -3364,6 +3369,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	L'armadio è posizionato con il lato sinistro contro il lato destro di quello scelto; i conduttori passano tra di essi attraverso passaggi cavi
 The enclosures bayed with this one beside it, as they stand in the line-up	Gli armadi accostati a questo al suo fianco, come stanno nella fila
 The endpoint cannot start: {}	L'endpoint non può avviarsi: {}
+The export profile {} belongs to another export: choose another name	Il profilo di esportazione {} appartiene a un'altra esportazione: scegliere un altro nome
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	La faccia dell'armadio a cui la lamiera è parallela: la sua posizione e la sua distanza si misurano su quella faccia e a partire da essa
 The file could not be imported as parts.	Non è stato possibile importare il file come articoli.
 The file has settings this version does not know, they are left out: {}	Il file ha impostazioni che questa versione non conosce, vengono omesse: {}
@@ -3551,6 +3557,7 @@ The service answered with an error: {}	Il servizio ha risposto con un errore: {}
 The service cannot be reached: {}	Il servizio non è raggiungibile: {}
 The service is busy or the limit of the account is reached ({}): {}	Il servizio è occupato o è stato raggiunto il limite dell'account ({}): {}
 The service refused the key ({}): {}	Il servizio ha rifiutato la chiave ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Le impostazioni di questa finestra, salvate nel progetto con un nome; File › Esportazione e la riga di comando eseguono l'esportazione con esse
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	La quota di luce diurna che la sporcizia lascia passare sul vetro delle finestre: 0,9 per finestre pulite regolarmente, 1 per vetro pulito
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	La quota del tessuto costituita da aperture: lì la luce prosegue dritta, e con essa il sole
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	La quota delle ore di utilizzo in cui la sola luce diurna raggiunge l'illuminamento richiesto, in media sul piano di lavoro

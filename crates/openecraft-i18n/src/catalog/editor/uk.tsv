@@ -1150,6 +1150,10 @@ Export library…	Експортувати бібліотеку…
 Export macros (JSON)…	Експортувати макроси (JSON)…
 Export marking (CSV)…	Експортувати маркування (CSV)…
 Export marking (Excel)…	Експортувати маркування (Excel)…
+Export profile	Профіль експорту
+Export profile {} deleted	Профіль експорту {} видалено
+Export profile {} saved	Профіль експорту {} збережено
+Export profile {} saved, without the password	Профіль експорту {} збережено, без пароля
 Export settings…	Експортувати параметри…
 Export symbol table (CSV)…	Експортувати таблицю символів (CSV)…
 Export the messages as CSV	Експортувати повідомлення як CSV
@@ -1567,6 +1571,7 @@ Keep the values	Залишити значення
 Keep this route when recalculating, as long as it is still possible	Зберігати цю трасу під час перерахунку, доки це можливо
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Залишає сторінку на місці: перехресні посилання та переходи з навігаторів відкривають ціль на другій сторінці
 Keeps the rows that do not match the filter	Зберігає рядки, які не відповідають фільтру
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Зберігає налаштування під цією назвою замість налаштувань профілю з цією назвою; пароль ніколи не зберігається
 Kept changes	Збережені зміни
 Kept in the settings file of the user and used by every project.	Зберігається у файлі налаштувань користувача й використовується всіма проєктами.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Зберігаються у файлі налаштувань користувача. Проєкт може задати власну кількість кроків скасування; ім’я та нещодавні проєкти є налаштуваннями цього комп’ютера.
@@ -3359,6 +3364,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Корпус стоїть лівою стороною впритул до правої сторони вибраного; проводи проходять між ними через кабельні проходи
 The enclosures bayed with this one beside it, as they stand in the line-up	Шафи, приєднані до цієї, поруч із нею, як вони стоять у ряду
 The endpoint cannot start: {}	Кінцева точка не може запуститися: {}
+The export profile {} belongs to another export: choose another name	Профіль експорту {} належить до іншого експорту: виберіть іншу назву
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Поверхня шафи, до якої паралельний лист: його положення та відстань вимірюються на цій поверхні й від неї
 The file could not be imported as parts.	Не вдалося імпортувати файл як вироби.
 The file has settings this version does not know, they are left out: {}	У файлі є налаштування, невідомі цій версії, їх пропущено: {}
@@ -3546,6 +3552,7 @@ The service answered with an error: {}	Служба відповіла поми�
 The service cannot be reached: {}	Служба недоступна: {}
 The service is busy or the limit of the account is reached ({}): {}	Служба зайнята або досягнуто ліміту облікового запису ({}): {}
 The service refused the key ({}): {}	Служба відхилила ключ ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Налаштування цього вікна, збережені в проєкті під назвою; Файл › Експорт і командний рядок виконують експорт із ними
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Частка денного світла, яку забруднення залишає на склі вікон: 0,9 для вікон, які миють, 1 для чистого скла
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Частка тканини, що є отворами: там світло йде прямо, а разом із ним і сонце
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Частка годин використання, у які одне денне світло досягає потрібної освітленості, у середньому по робочій площині
