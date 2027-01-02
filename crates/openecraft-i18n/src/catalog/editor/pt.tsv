@@ -173,6 +173,7 @@ Add filter	Adicionar filtro
 Add folder…	Adicionar pasta…
 Add furniture	Adicionar mobília
 Add group	Adicionar grupo
+Add heading	Adicionar cabeçalho
 Add missing parts of the example catalog	Adicionar peças ausentes do catálogo de exemplo
 Add observer	Adicionar observador
 Add pane	Adicionar painel
@@ -479,6 +480,7 @@ Cancel / select tool / clear selection	Cancelar / selecionar ferramenta / limpar
 Cannot be recovered	Não pode ser recuperado
 Cards without station: {}	Cartões sem estação: {}
 Carries this function text over to all other functions of the device	Leva este texto de função para todas as outras funções do dispositivo
+Carry the sums over to the next page	Transportar as somas para a página seguinte
 Cell temperatures of the strings	Temperaturas de célula das strings
 Centre	Centro
 Centre on horizontal axis	Centralizar no eixo horizontal
@@ -570,6 +572,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Limpar
 Clear the search	Limpar a pesquisa
 Clearance	Folga
+Clearances of the part	Distâncias da peça
 Click	Clique
 Click a text or a cross reference: follow its link	Clique em um texto ou uma referência cruzada: seguir seu link
 Click an element in the drawing to edit it.	Clique em um elemento do desenho para editá-lo.
@@ -708,6 +711,7 @@ Connection definition point: defines number, colour, cross-section and cable cor
 Connection point designations	Designações dos pontos de conexão
 Connection points 1 and 2 are connected inside	Os pontos de conexão 1 e 2 estão interligados internamente
 Connection points both have: {}	Pontos de conexão presentes em ambos: {}
+Connection preview	Pré-visualização de conexões
 Connection:	Conexão:
 Connections ({})	Conexões ({})
 Connections / harness	Conexões / chicote
@@ -745,11 +749,9 @@ Copies the saved workspaces, describes them, exports them one by one or puts a b
 Copies the selected projects into a folder, each stored as its original	Copia os projetos selecionados para uma pasta, cada um armazenado como o seu original
 Copies the selection for the following I/O points of the card	Copia a seleção para os pontos de E/S seguintes do cartão
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Copia a seleção da página, ou sem seleção a página atual, para outro projeto aberto com novos IDs, desenhada no padrão desse projeto; a seleção vai para a página exibida na janela do outro projeto (uma página de esquema elétrico, visão geral ou gráficos), no mesmo lugar em que estava em sua página; uma página também pode ser arrastada da lista de páginas para a janela do outro projeto. Requer um segundo projeto em uma janela própria (Exibir › Janelas › Abrir projeto em nova janela…)
-Copies the selection several times; devices get new tags, terminals new numbers.	Copia a seleção várias vezes; os dispositivos recebem novos identificadores, os bornes, novos números.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Copia os símbolos dos plug-ins para a biblioteca do projeto, onde a Central de inserção os oferece; o projeto passa a desenhá-los sem os plug-ins
 Copies to {}	Copia para {}
 Copper busbar system: click start and end point	Sistema de barramentos de cobre: clique no ponto inicial e no ponto final
-Copy / cut / paste (devices get new tags)	Copiar / recortar / colar (os dispositivos recebem novos identificadores)
 Copy as a new machine	Copiar como nova máquina
 Copy as new	Copiar como novo
 Copy built-in…	Copiar integrado…
@@ -941,7 +943,9 @@ Device properties	Propriedades do dispositivo
 Device selection	Seleção de dispositivo
 Device tags ({} of {} change)	Identificações dos dispositivos ({} de {} mudam)
 Device tags, separated by commas	Identificadores de dispositivo, separados por vírgulas
+Device tags…	Identificadores de dispositivo…
 Device {} exists: {} joins it with its functions, parts and places.	O dispositivo {} existe: {} é unido a ele com suas funções, peças e posições.
+Device {} with part {} placed in {}	Dispositivo {} com a peça {} posicionado em {}
 Device, terminal, wire and cable markers for marking software	Marcadores de dispositivo, borne, fio e cabo para software de marcação
 Devices ({})	Dispositivos ({})
 Devices are not copied: a device is placed once.	Os dispositivos não são copiados: um dispositivo é posicionado uma única vez.
@@ -1092,6 +1096,7 @@ Drop between two buildings to move it there	Solte entre dois edifícios para mov
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Solte entre duas linhas para mover o gabinete para lá; um acoplado move-se dentro da sua fileira ou com ela
 Drop between two rows to move the room there, onto a level to put it on that level	Solte entre duas linhas para mover a sala para lá, sobre um pavimento para colocá-la nesse pavimento
 Drop {} here	Soltar {} aqui
+Drop {} here as a new device	Soltar {} aqui como novo dispositivo
 Drop {} onto one of the highlighted places	Solte {} em um dos locais destacados
 Drop {} onto {} to add it to the device	Solte {} sobre {} para adicioná-lo ao dispositivo
 Duct fill	Ocupação da canaleta
@@ -1177,6 +1182,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Cada furo e cada recorte é feito como desenhado.
 Every item of the scope that meets the conditions must meet the requirement.	Todo item do escopo que atende às condições deve atender ao requisito.
 Every library item that can be judged is used.	Todos os itens de biblioteca que podem ser avaliados são usados.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Cada novo valor da coluna fica num cabeçalho acima das suas linhas, a primeira coluna como a exterior; as linhas são ordenadas por elas
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Cada peça do projeto com a quantidade e os dispositivos, por fabricante, grupo de produtos ou estrutura: alterar quantidades, substituir peças
 Every project without a value of its own takes this one	Todo projeto sem valor próprio usa este
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Cada início começa sem projeto: projetos recentes, os projetos de demonstração e de exemplo e o tutorial
@@ -1322,6 +1328,7 @@ Frame of all pages that do not choose one	Moldura de todas as páginas que não 
 Free air	Ao ar livre
 Free air factor	Fator ao ar livre
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Espaço livre à frente de cada dispositivo na placa até a porta; as peças acrescentam o seu (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Espaço livre ao redor do item, respeitado pelas verificações e pelo que é posicionado ao lado: o da peça ou informado à mão
 Freestanding	No solo
 Freestanding PV array {}	Arranjo FV no solo {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Arranjo FV no solo {} colocado; clique para o próximo · Esc: parar
@@ -1428,7 +1435,7 @@ Half down	Meio abaixada
 Hand off as a job	Entregar como ordem
 Handed off as job {}	Entregue como ordem {}
 Handle	Ponto de fixação
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Ponto de fixação, deslocamento, centralização, repetição e comprimento do que é posicionado. A prévia mostra o que o clique faz.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Ponto de fixação, deslocamento, distâncias, centralização, repetição e comprimento do que é posicionado. A prévia mostra o que o clique faz.
 Handle: {} · {}: next handle	Ponto de fixação: {} · {}: próximo ponto
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configuração de hardware e variáveis de CLP para o TIA Portal e outras ferramentas de CLP
 Harness navigator	Navegador de chicotes
@@ -1437,6 +1444,7 @@ Harness {} has blanks around its tag: remove them	O chicote {} tem espaços em v
 Head (CPU / coupler)	Cabeçote (CPU / acoplador)
 Header	Cabeçalho
 Header row	Linha de cabeçalho
+Headings	Cabeçalhos
 Heat map	Mapa de calor
 Heated to {} % of what trips it	Aquecido a {} % do disparo
 Heating elements, heating circuit manifolds and control boxes	Elementos de aquecimento, coletores de aquecimento e caixas de regulação
@@ -1669,6 +1677,7 @@ Keep the identifying letters of each cable	Manter as letras de identificação d
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Manter a chave no armazenamento de credenciais do sistema; caso contrário, ela vale até o editor fechar
 Keep the luminaires on the ceiling	Manter as luminárias no teto
 Keep the numbers given	Manter os números atribuídos
+Keep the tags	Manter os identificadores
 Keep the terminal designations	Manter as designações dos bornes
 Keep the values	Manter os valores
 Keep their part	Manter a peça deles
@@ -2072,6 +2081,7 @@ New subsection	Nova subseção
 New swing frame	Novo quadro basculante
 New symbol	Novo símbolo
 New tag for {}	Novo identificador para {}
+New tags	Novos identificadores
 New terminal strip	Nova régua de bornes
 New terminal strip…	Nova régua de bornes…
 New title block	Nova legenda
@@ -2526,6 +2536,8 @@ Paste pages adapted	Colar páginas adaptadas
 Paste pages adapted…	Colar páginas adaptadas…
 Paste rows	Colar linhas
 Paste to number later	Colar para numerar depois
+Paste with new tags	Colar com novos identificadores
+Pasted devices the project has already get new tags, or what Device tags… sets for pasting	Os dispositivos colados que o projeto já tem recebem novos identificadores, ou o que Identificadores de dispositivo… define para colar
 Patches of sunlight	Manchas de sol
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Caminho para cabos, tubos ou fios sobre a placa: clique nos cantos, clique duplo ou Enter para concluir
 Path function text	Texto de função do caminho
@@ -3306,6 +3318,7 @@ Simulation: click a push button or a switch to operate it, with Shift a push but
 Single step	Passo único
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Símbolos unifilares para os dispositivos de potência do esquema elétrico que ainda não têm nenhum, em uma nova página de visão geral
 Site plan, building {}	Planta de situação, edifício {}
+Size of the part	Tamanho da peça
 Size {} × {} mm	Tamanho {} × {} mm
 Sizes at the scale of the page, {}	Tamanhos na escala da página, {}
 Skip	Pular
@@ -3415,6 +3428,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Subprojeto sal
 Subproject {} inserted: {} pages replaced by {}	Subprojeto {} inserido: {} páginas substituídas por {}
 Subprojects	Subprojetos
 Subsystem {}	Subsistema {}
+Subtotals	Subtotais
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Por exemplo =A1+CAB1 ou =A*, com os níveis abaixo. Os artigos, traduções, disposições de propriedades e códigos de página não têm lugar na estrutura e então permanecem.
 Suffix	Sufixo
 Suggested texts	Textos sugeridos
@@ -3462,6 +3476,7 @@ Table import failed: {}	Falha na importação da tabela: {}
 Tablet mode	Modo tablet
 Tag field	Campo de identificador
 Tag placed by hand	Identificador posicionado manualmente
+Tags to be numbered later (-K1?)	Identificadores a numerar depois (-K1?)
 Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Usar os números livres a partir do valor inicial; caso contrário, continuar após o maior número do que não é numerado
 Take multi-line from the open page	Usar multifilar da página aberta
 Take off all plastic covers	Retirar todas as tampas plásticas
@@ -3685,6 +3700,7 @@ The open symbol has objects: import the drawing as a new symbol or append it to 
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Não é possível gravar o diário de operações do projeto, e os arquivos do projeto aguardam: a sua resposta sobre o formato de arquivo mais recente, ou o fim de uma tarefa ou de uma mesclagem na pasta. Até lá, as alterações estão apenas na memória deste programa. Mantenha-o aberto; Salvar informa o que os arquivos aguardam.
 The order of the terminals on the strip changes	A ordem dos bornes na régua muda
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	As normas ordenadas em que os itens de biblioteca do projeto são procurados, as listas de tipos individuais e cada item com sua norma e fixação
+The other paste commands go before this setting.	Os outros comandos de colar têm prioridade sobre esta configuração.
 The page belongs to a switched-off option – read only	A página pertence a uma opção desativada – somente leitura
 The page has changed	A página foi alterada
 The page keeps this grid size; the other pages use yours	A página mantém este tamanho de grade; as outras páginas usam o seu tamanho de grade geral
@@ -3700,6 +3716,7 @@ The part picture is no longer in the symbol	A imagem da peça não está mais no
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	O banco de dados de peças é compartilhado por todos os projetos. As peças são copiadas para um projeto quando são atribuídas a um dispositivo.
 The parts of {} have no open function to place	As peças de {} não têm função aberta para posicionar
 The parts take the project symbols their functions name along, for projects that lack them	As peças levam os símbolos do projeto que as suas funções nomeiam, para projetos que não os têm
+The pasted devices are new ones with the next free tags, whatever the project sets for pasting	Os dispositivos colados são novos, com os próximos identificadores livres, independentemente do que o projeto define para colar
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Os dispositivos colados recebem identificadores com ponto de interrogação (-K1?); a numeração de dispositivos lhes dá seus números
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	As funções coladas mantêm seus identificadores de dispositivo: passam a fazer parte do dispositivo com o mesmo identificador em vez de formar um novo
 The plane C0 of its light distribution turns with it	O plano C0 de sua distribuição luminosa gira junto
@@ -3818,6 +3835,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Os estados dos dispositivos e os valores nos pontos de medição ao longo do tempo da simulação
 The status bar counts the coordinates in steps of the grid instead of mm	A barra de status conta as coordenadas em passos da grade em vez de mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	O passo das teclas de seta que movem a seleção ou o cursor do teclado: o tamanho da grade ou um passo próprio
+The sums of the total row below the rows of every heading	As somas da linha de total abaixo das linhas de cada cabeçalho
+The sums so far below the last row of a page that continues and above the first row of the next one	As somas até ali abaixo da última linha de uma página que continua e acima da primeira linha da seguinte
 The sun does not rise or set on this day	O sol não nasce nem se põe neste dia
 The sun is below the horizon	O sol está abaixo do horizonte
 The sun is seen from a seat	O sol é visto de um assento
@@ -4087,6 +4106,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Roda: zoom · clique com o botão direito: cancelar · os gráficos se ajustam a 0,5 mm, os pontos de conexão à grade de 4 mm
 When a symbol is placed	Ao posicionar um símbolo
 When devices are numbered again	Quando os dispositivos são renumerados
+When devices the project has already are pasted	Ao colar dispositivos que o projeto já tem
 When it differs from the page	Quando difere da página
 Where	Posição
 Where it is on its way; drag to put it there by hand	Onde ele está em seu curso; arraste para colocá-lo ali manualmente
@@ -4100,6 +4120,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Where {} is used	Onde {} é usada
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Se as colunas recomeçam em cada página ou continuam pelas páginas do projeto ou da mesma estrutura
 Which representation types refer to each other	Quais tipos de representação se referem uns aos outros
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	Enquanto um dispositivo é movido ou posicionado, linhas finas até os dispositivos do painel aos quais está conectado
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Enquanto uma ferramenta espera um ponto: digite-o em mm como x y a partir do ponto base, @dx dy ou @comprimento<ângulo a partir do último ponto, ou !x y na página; atua como um clique
 Who created the project on the project server and when; not the drawing author below	Quem criou o projeto no servidor de projetos e quando; não é o autor do desenho abaixo
 Who deleted an object is shown once the changes are saved	Quem eliminou um objeto é mostrado assim que as alterações são guardadas
@@ -4119,6 +4140,7 @@ Width × depth	Largura × profundidade
 Width × height	Largura × altura
 Width × height (mm)	Largura × altura (mm)
 Width × height × depth	Largura × altura × profundidade
+Width, height and depth of its part again	De novo a largura, a altura e a profundidade da peça
 Window {}	Janela {}
 Windows	Janelas
 Windows of the room	Janelas da sala

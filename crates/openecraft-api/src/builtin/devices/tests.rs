@@ -1183,6 +1183,28 @@ fn a_device_placed_without_a_tag_is_numbered_later() {
     assert_eq!(prj.pages[0].symbols[0].tag, "-K1");
 }
 
+/// F25.8: copies without a choice of their own follow the project, one given goes before it.
+#[test]
+fn copies_follow_the_paste_setting_of_the_project() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, _) = setup();
+    let prj = Project::new_default();
+    let page = prj.pages[0].id;
+    let mut prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 80, "y": 40 }), true, &[page]);
+    let id = prj.pages[0].symbols[0].id;
+    refused(&p, &prj, "device_tags", json!({ "paste": "other" }));
+    assert!(!serde_json::to_string(&prj.device_tags).unwrap().contains("paste"), "the default is not stored");
+    let copy = json!({ "page": "1", "ids": [id], "dx": 0, "dy": 40 });
+    let last = |prj: &Project| prj.pages[0].symbols.last().unwrap().tag.clone();
+    for (paste, tag) in [("keep", "-K1"), ("later", "-K1?"), ("new", "-K2")] {
+        prj = step(&p, &prj, "device_tags", json!({ "paste": paste }), true, &[]);
+        assert_eq!(last(&step(&p, &prj, "copy_items", copy.clone(), true, &[page])), tag);
+        let mut given = copy.clone();
+        given["tags"] = json!("new");
+        assert_eq!(last(&step(&p, &prj, "copy_items", given, true, &[page])), "-K2", "{paste}: the choice given goes first");
+    }
+}
+
 #[test]
 fn a_part_brings_its_schematic_and_3d_macros_and_snaps_by_its_mounting_points() {
     use crate::builtin::step_testing::{setup, step};

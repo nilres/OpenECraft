@@ -31,6 +31,9 @@ et le PE dans d'autres couleurs, les valeurs manuelles qui diffèrent de la déf
 les potentiels sans définition. *Affichage › Couleurs des fils* (enregistré avec le
 projet) dessine les fils dans leur couleur sur le schéma et dans l'export PDF / SVG ; les
 fils bicolores tels que GNYE sont dessinés en pointillé dans leur seconde couleur.
+Les conducteurs des câbles sont dessinés dans la couleur du conducteur. *Couleur des conducteurs des câbles* dans *Liaisons ›
+Croisements de fils…* (`set_wire_colors --cores potential`) les dessine dans la couleur de leur potentiel ; une couleur
+définie sur le fil lui-même l'emporte, et les rapports gardent la couleur du conducteur.
 Les *codes de couleur du projet* (dans la même fenêtre, ou `set_wire_color_code`)
 complètent ceux de l'IEC 60757, chacun avec son nom et la couleur dans laquelle il est
 dessiné, par exemple `LBU` bleu clair pour le neutre et `DBU` bleu foncé pour les circuits
@@ -144,6 +147,10 @@ câbles et schéma de câbles, câbles dans la nomenclature selon leur longueur,
 vérifications des câbles inconnus, des conducteurs utilisés deux fois ou absents du
 câble.
 
+Le champ de filtre du navigateur des câbles garde les câbles dont le repère, le type, l'article ou la
+description contient le texte. *Choisir la vue* dans le menu du volet (`⋯`) propose *Câbles par structure*,
+*Câbles par type* et *Câbles par article* ; `run_view` affiche les mêmes vues, avec le texte comme entrée `text`.
+
 Pour un câble avec article, le navigateur de câbles compare les conducteurs à ceux que l'article indique : un conducteur
 marqué *absent de l'article* n'existe pas dans l'article, et une ligne sous les conducteurs nomme ceux de l'article qui
 manquent au câble. Si l'article est inconnu ou n'indique aucun conducteur, la ligne dit que rien n'a été vérifié.
@@ -213,6 +220,10 @@ conducteur sans section ne répond pas à une liaison qui en demande une. Les li
 restent ; *Réaffecter tous les conducteurs* les reprend dans l'ordre du dessin. Ce à quoi rien ne
 convient reste où il est et est nommé. Les conducteurs de réserve restent libres.
 
+*Paire de conducteurs* dans les propriétés d'un point de définition de liaison (`pair` de ses commandes) nomme la paire à laquelle appartient sa liaison :
+Réaffecter les conducteurs ne la met que sur un conducteur de cette paire, et `cable_cores` signale un conducteur d'une autre paire. `2`, `2.1` et `2.2`
+sont une seule paire : la partie après le point compte ses conducteurs. Si le champ est vide, tout conducteur convient.
+
 **Conducteur à travers un transformateur de courant** : avec *Le conducteur passe à travers* dans les propriétés d'un transformateur de courant
 (`function.conductor_passes`), le conducteur de son primaire le traverse d'un seul tenant, comme dans un transformateur torique ou à barre. La liaison va
 alors de l'appareil placé avant à celui placé après, avec un numéro, une longueur et deux extrémités de fil ; P1 et P2 montrent seulement où elle passe.
@@ -225,7 +236,8 @@ repère et des articles. Chaque fil s'y termine et forme une liaison à lui, tan
 comment un réseau est câblé. *Liaisons continues* dans les propriétés d'une épissure (`function.continuous_points`, p. ex. `1:2`, ou `1:2 3:4` pour quatre
 raccordements) nomme les points de raccordement entre lesquels un conducteur passe sans être coupé, comme avec une dérivation serrée sur un fil : c'est une
 seule liaison avec un numéro et une longueur, les listes nomment l'épissure parmi celles qu'elle traverse (`feedthroughs`), et la dérivation se termine
-toujours à l'épissure.
+toujours à l'épissure. La vérification *Liaisons continues des épissures* (`continuous_connections`) signale une paire où aucun conducteur ne passe, par
+exemple avec un point de raccordement que l'épissure n'a pas.
 
 Une ligne tracée à la main sans article numérote les conducteurs de son nouveau câble. Avec un *Câble standard* dans
 *Liaisons › Croisements de fils…* (`standard_cable --part GEN.CBL-5G2.5`), les liaisons croisées reçoivent les conducteurs de ce câble

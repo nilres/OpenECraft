@@ -247,6 +247,7 @@ Bridge rectifier block	Köprü doğrultucu (blok)
 Bridge rectifier, form B	Köprü doğrultucu, form B
 Bridge rectifier, form C	Köprü doğrultucu, form C
 Bridge rectifier, form D	Köprü doğrultucu, form D
+Brought forward	Önceki sayfadan nakil
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Sayfaların kat planlarını montaj alanında katları ve odaları olan bir bina olarak, kapıları ve cihazlarıyla kur; böyle bir sayfa kendi katının tesisat planı sayfası olur
 Building (levels and rooms as locations)	Bina (konum olarak katlar ve odalar)
 Building 1	Bina 1
@@ -327,6 +328,7 @@ Capacitive sensor, 2-wire	Kapasitif sensör, 2 telli
 Capacitive sensor, 3-wire	Kapasitif sensör, 3 telli
 Capacitor	Kondansatör
 Capacitor, polarized	Kondansatör, polarize
+Carried forward	Nakli yekûn
 Category tree of the part browser	Parça tarayıcısının kategori ağacı
 Ceiling	Tavan
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Hücre sıcaklıkları: {} °C (U maks.), {} °C (U ort.), {} °C (U min.)
@@ -2777,6 +2779,7 @@ Tool {} has no usable size	{} takımının kullanılabilir bir boyutu yok
 Total length (m)	Toplam uzunluk (m)
 Total length (mm)	Toplam uzunluk (mm)
 Total price	Toplam fiyat
+Total {}	Toplam {}
 Touch sensor, 2-wire	Dokunmatik sensör, 2 telli
 Touch sensor, 3-wire	Dokunmatik sensör, 3 telli
 Trade	Disiplin
@@ -3267,6 +3270,7 @@ yellow	sarı
 {} lx, at most {} : 1	{} lx, en fazla {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, düzgünlük {}, UGR en fazla {}
 {} lx, uniformity {}, UGR {}	{} lx, düzgünlük {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} bir cihaz oluşturmaz: bir aksesuardır ya da ürün grubu işlevi hakkında bir şey söylemez
 {} min {} s	{} dk {} sn
 {} mm above the floor	Tabandan {} mm yukarıda
 {} mounting marks belong to items that no longer exist	{} montaj işareti artık mevcut olmayan öğelere ait

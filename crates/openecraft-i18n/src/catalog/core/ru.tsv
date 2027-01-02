@@ -246,6 +246,7 @@ Bridge rectifier block	Мостовой выпрямитель (блок)
 Bridge rectifier, form B	Мостовой выпрямитель, форма B
 Bridge rectifier, form C	Мостовой выпрямитель, форма C
 Bridge rectifier, form D	Мостовой выпрямитель, форма D
+Brought forward	Перенос
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Построить планы помещений с листов как здание с уровнями и помещениями в монтажном пространстве, с их дверями и устройствами; такой лист становится страницей плана инсталляции своего уровня
 Building (levels and rooms as locations)	Здание (этажи и помещения как места установки)
 Building 1	Здание 1
@@ -325,6 +326,7 @@ Capacitive sensor, 2-wire	Ёмкостный датчик, 2-проводный
 Capacitive sensor, 3-wire	Ёмкостный датчик, 3-проводный
 Capacitor	Конденсатор
 Capacitor, polarized	Конденсатор, полярный
+Carried forward	К переносу
 Category tree of the part browser	Дерево категорий обозревателя изделий
 Ceiling	Потолок
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температуры элементов: {} °C (U макс.), {} °C (U средн.), {} °C (U мин.)
@@ -2765,6 +2767,7 @@ Tool {} has no usable size	У инструмента {} нет пригодно�
 Total length (m)	Общая длина (м)
 Total length (mm)	Общая длина (мм)
 Total price	Общая стоимость
+Total {}	Итого {}
 Touch sensor, 2-wire	Датчик касания, 2-проводный
 Touch sensor, 3-wire	Датчик касания, 3-проводный
 Trade	Раздел
@@ -3250,6 +3253,7 @@ yellow	жёлтый
 {} lx, at most {} : 1	{} lx, не более {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, равномерность {}, UGR не более {}
 {} lx, uniformity {}, UGR {}	{} lx, равномерность {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} не образует устройство: это принадлежность, или группа изделий ничего не говорит о его функции
 {} min {} s	{} min {} s
 {} mm above the floor	{} mm над полом
 {} mounting marks belong to items that no longer exist	Отметок монтажа, относящихся к элементам, которых больше нет: {}

@@ -135,11 +135,12 @@ fn list_connections(prj: &Project, _: &Args) -> Result<Value, String> {
     // The first point of a connection counts.
     let planned: HashMap<connection::ConnectionKey, &str> =
         prj.pages.iter().flat_map(|pg| &pg.conn_defs).rev().filter_map(|c| c.planned().map(|(a, b)| (connection::ConnectionKey::new(a.into(), b.into()), c.group.as_str()))).collect();
+    let pairs = openecraft_core::core_rules::PairsAsked::new(prj);
     let cables: HashMap<&str, &Cable> = prj.cables.iter().rev().map(|c| (c.tag.as_str(), c)).collect();
     Ok(Value::Array(openecraft_core::netlist::connections_as_drawn(prj, &openecraft_core::netlist::connections(prj, &potentials, &open)).iter().map(|c| {
         let group = c.wires.first().map_or_else(|| planned.get(&c.key).copied(), |w| groupings.get(&w.1).map(String::as_str)).unwrap_or_default();
         json!({"key":c.key.to_string(),"from":endpoint(c.a),"to":endpoint(c.b),"potential":c.potential,"number":c.number,
-               "color":c.color,"color_name":openecraft_core::potentials::Palette::of(prj).name(&c.color),"cross_section":c.cross_section,"wire_type":c.wire_type,"feedthroughs":c.feedthroughs,"part":c.part,"length":c.length,"description":c.description,"group":group,"cable":c.cable,"core":c.core,"pair":cables.get(c.cable.as_str()).map_or("", |cable| cable.pair_of(&c.core)),"route_traced":c.route_traced,"kind":c.kind(),"administration":c.administration(),"wires":c.wires.iter().map(|(page,id)|json!({"page":prj.pages[*page].id,"id":id})).collect::<Vec<_>>()})
+               "color":c.color,"color_name":openecraft_core::potentials::Palette::of(prj).name(&c.color),"cross_section":c.cross_section,"wire_type":c.wire_type,"feedthroughs":c.feedthroughs,"part":c.part,"length":c.length,"description":c.description,"group":group,"cable":c.cable,"core":c.core,"pair":cables.get(c.cable.as_str()).map_or("", |cable| cable.pair_of(&c.core)),"pair_asked":pairs.of(c),"route_traced":c.route_traced,"kind":c.kind(),"administration":c.administration(),"wires":c.wires.iter().map(|(page,id)|json!({"page":prj.pages[*page].id,"id":id})).collect::<Vec<_>>()})
     }).collect()))
 }
 

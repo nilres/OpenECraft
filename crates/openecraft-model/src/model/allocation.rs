@@ -314,6 +314,43 @@ impl Insertion {
     }
 }
 
+/// The tags of pasted devices that the target has already (roadmap F25.8).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PasteTags {
+    /// They are devices of their own with the next free tags.
+    #[default]
+    New,
+    /// They keep their tags: the functions join the device of the target, whose main function, parts
+    /// and data stay; a pasted main function of it is an auxiliary one. Cables get tags of their own
+    /// all the same, as a core is there only once.
+    Keep,
+    /// They are devices of their own with a tag to be numbered later: a free number and `?`
+    /// (`-K1?`, [`crate::structure::is_open_tag`]). No counter moves on.
+    Later,
+}
+
+impl PasteTags {
+    pub const ALL: [PasteTags; 3] = [PasteTags::New, PasteTags::Keep, PasteTags::Later];
+    pub const KEYS: [&'static str; 3] = ["new", "keep", "later"];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            PasteTags::New => "new",
+            PasteTags::Keep => "keep",
+            PasteTags::Later => "later",
+        }
+    }
+
+    pub fn from_key(key: &str) -> Option<PasteTags> {
+        PasteTags::ALL.into_iter().find(|t| t.key() == key)
+    }
+
+    fn is_default(&self) -> bool {
+        *self == PasteTags::default()
+    }
+}
+
 /// How the tags of new devices are made (roadmap F25.7 and F25.8).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(from = "StoredTags")]
@@ -329,6 +366,9 @@ pub struct DeviceTags {
     pub reuse: Reuse,
     #[serde(skip_serializing_if = "Insertion::is_default")]
     pub insertion: Insertion,
+    /// The tags of pasted devices when neither the user nor the command says it.
+    #[serde(skip_serializing_if = "PasteTags::is_default")]
+    pub paste: PasteTags,
     /// The number before the identifying letters stays when a device is numbered again or copied (`-1CR2`), unless the
     /// format writes something numbered there itself.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -355,6 +395,7 @@ struct StoredTags {
     step: u32,
     reuse: Reuse,
     insertion: Insertion,
+    paste: PasteTags,
     keep_prefix: bool,
     keep_letters: bool,
     signs: BTreeMap<String, String>,
@@ -363,14 +404,14 @@ struct StoredTags {
 impl Default for StoredTags {
     fn default() -> StoredTags {
         let d = DeviceTags::default();
-        StoredTags { by_format: d.by_format, format: d.format, letters: d.letters, start: d.start, step: d.step, reuse: d.reuse, insertion: d.insertion, keep_prefix: d.keep_prefix, keep_letters: d.keep_letters, signs: d.signs }
+        StoredTags { by_format: d.by_format, format: d.format, letters: d.letters, start: d.start, step: d.step, reuse: d.reuse, insertion: d.insertion, paste: d.paste, keep_prefix: d.keep_prefix, keep_letters: d.keep_letters, signs: d.signs }
     }
 }
 
 impl From<StoredTags> for DeviceTags {
     fn from(s: StoredTags) -> DeviceTags {
         let up = |f: String| upgrade(&f).unwrap_or(f);
-        DeviceTags { by_format: s.by_format, format: up(s.format), letters: s.letters.into_iter().map(|(l, f)| (l, up(f))).collect(), start: s.start, step: s.step, reuse: s.reuse, insertion: s.insertion, keep_prefix: s.keep_prefix, keep_letters: s.keep_letters, signs: s.signs }
+        DeviceTags { by_format: s.by_format, format: up(s.format), letters: s.letters.into_iter().map(|(l, f)| (l, up(f))).collect(), start: s.start, step: s.step, reuse: s.reuse, insertion: s.insertion, paste: s.paste, keep_prefix: s.keep_prefix, keep_letters: s.keep_letters, signs: s.signs }
     }
 }
 
@@ -382,7 +423,7 @@ pub const BY_PLACE: &str = "letter & page & \".\" & column & row";
 
 impl Default for DeviceTags {
     fn default() -> DeviceTags {
-        DeviceTags { by_format: false, format: BY_PLACE.into(), letters: BTreeMap::new(), start: 1, step: 1, reuse: Reuse::Never, insertion: Insertion::Number, keep_prefix: false, keep_letters: false, signs: BTreeMap::new() }
+        DeviceTags { by_format: false, format: BY_PLACE.into(), letters: BTreeMap::new(), start: 1, step: 1, reuse: Reuse::Never, insertion: Insertion::Number, paste: PasteTags::New, keep_prefix: false, keep_letters: false, signs: BTreeMap::new() }
     }
 }
 
