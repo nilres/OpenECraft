@@ -265,6 +265,10 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   aussi. *Ouverture* est la profondeur où entre le conducteur : la longueur des embouts la
   suit. Dans la colonne CSV, ces valeurs sont derrière les limites des fils :
   `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
+  La *Longueur de dénudage* est celle du conducteur pour la borne : une extrémité nue est dénudée
+  ainsi, et là où l'ouverture n'est pas connue, un embout est au plus aussi long. Le plus petit et le
+  plus grand *Couple de serrage* de sa vis, en Nm, sont affichés par l'assistant de câblage. Dans la
+  colonne CSV, ils sont en dernier : `1:5/0/40/up/0/0/0/0/0/0/9/0.5/0.6`.
 
 ## Graphiques et modèles 3D
 

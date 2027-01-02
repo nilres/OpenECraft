@@ -890,9 +890,11 @@ impl PropertiesState<'_> {
                             }
                             ui.end_row();
                         }
-                        if ops::search_direction(&self.session.prj, pi).is_some() && !linked && openecraft_core::adoption::can_adopt(&self.session.prj, pi, &s) {
+                        if (ops::search_direction(&self.session.prj, pi).is_some() || ops::SearchMode::of(&self.session.prj, &s) == ops::SearchMode::BoxesOnly) && !linked && openecraft_core::adoption::can_adopt(&self.session.prj, pi, &s) {
                             ui.label("");
-                            if s.adopted {
+                            if openecraft_core::adoption::finds_none(&self.session.prj, pi, &s) {
+                                ui.colored_label(crate::style::warning(), tr("No neighbour to adopt the tag from; it keeps the one it had"));
+                            } else if s.adopted {
                                 ui.weak(tr("Adopted from the neighbour")).on_hover_text(tr("The tag of the nearest function in the search direction; moved, it adopts again. A typed tag is its own and stays."));
                             } else if ui.small_button(tr("Adopt tag")).on_hover_text(tr("Takes the tag of the nearest function in the search direction, now and whenever it is moved")).clicked() {
                                 out.steps.push(Step::AdoptTag { symbol: s.id });
@@ -1322,7 +1324,8 @@ impl PropertiesState<'_> {
                     for i in 0..def.pins.len() {
                         let pin = PinRef { page: pi, sym: si, pin: i };
                         ui.label(RichText::new(pin_designation(&self.session.prj, pin)).monospace());
-                        let net = self.session.analysis.netlist.pin_net.get(&(s.id, i)).map(|&n| potentials::name_at(&self.session.prj, &self.session.analysis.netlist, n));
+                        let nets = self.session.analysis.drawn(&self.session.prj);
+                        let net = nets.pin_net.get(&(s.id, i)).map(|&n| potentials::name_at(&self.session.prj, nets, n));
                         let unconnected = self.session.analysis.netlist.unconnected.iter().any(|&(_, id, p)| id == s.id && p == i);
                         if unconnected {
                             ui.label(RichText::new(tr("open")).color(crate::style::lock()));
@@ -1349,7 +1352,7 @@ impl PropertiesState<'_> {
     /// The wire `wi` of page `pi` with the id `id`: its potential, its fields and the harnesses of its connections.
     #[allow(clippy::too_many_lines)]
     pub fn wire_properties(&mut self, ui: &mut egui::Ui, pi: usize, wi: usize, id: u64, out: &mut Edits) {
-        let nl = &self.session.analysis.netlist;
+        let nl = self.session.analysis.drawn(&self.session.prj);
         if let Some(&n) = nl.wire_net.get(&id) {
             let net = &nl.nets[n];
             ui_kit::card(ui, |ui| {
