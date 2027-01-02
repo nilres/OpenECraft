@@ -38,6 +38,10 @@ Knoten, zeichnet ein neues von einem Knoten aus, fügt eine Befestigung oder ein
 hinzu, schließt oder löscht das Segment und führt eine Leitung hindurch oder hält sie
 fern (eine Verlegungsregel).
 
+In einem Kabelbaum, der in einem Schrank liegt, läuft ein Kabel als Ganzes im Bündel: es
+zählt mit seinem Außendurchmesser, seine Adern haben eine Länge, und die Exporte nennen
+seinen Schirm.
+
 ## Material
 
 Das Material eines Kabelbaums sind die Kontakte, Dichtungen und Blindstopfen seiner Enden, sein Schutz nach der
@@ -76,3 +80,12 @@ Steckverbindern, jeder so lang, wie es die Leitungslängen erfordern, und so dic
 sein Bündel, mit Nägeln, Astlängen und der Pintabelle jedes Steckverbinders, auf A3 im
 kleinsten Normmaßstab, der passt (Kabelbaumfenster › *Nagelbrett (SVG)…*, Exporter
 `nailboard`, Befehl `harness_nailboard`).
+
+Ein Kabelbaum mit gespeicherter Topologie wird mit dieser Topologie gezeichnet: jedes
+Segment in seiner eingestellten Länge und so dick wie die Leitungen darin, die Abzweige
+dort, wo sie das Bündel verlassen, ein Nagel an jedem Knoten, Schutzelemente und
+Befestigungen an ihrer Stelle und darunter mit ihren Teilen aufgelistet. Die Abzweige
+halten Abstand, die Richtungen sind also die des Bretts und nicht die im Schrank. Ein
+Segment, das eine Schleife schließt, ist eine gestrichelte Linie, eines, das für den
+Maßstab zu kurz ist, hat ein Bruchzeichen. Ein großes Bündel bekommt ein größeres Blatt,
+bis A0.

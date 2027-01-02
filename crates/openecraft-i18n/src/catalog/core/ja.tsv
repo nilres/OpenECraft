@@ -2,6 +2,7 @@
 (any)	(任意)
 (missing main function)	(主機能なし)
 (no part)	(部品なし)
+- - closes a loop, not to scale	- - ループを閉じる、縮尺外
 // branch not to scale	// 分岐は縮尺どおりではありません
 1 · First circuit: push buttons and lamps	1 · 最初の回路：押しボタンと表示灯
 10 · Pump room	10 · ポンプ室
@@ -2687,6 +2688,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	列盤の中間、自立型
 Within a suite, wall mounted	列盤の中間、壁掛け型
 Within a suite, wall mounted, roof covered	列盤の中間、壁掛け型、天井覆い付き
+Without a node: {}	ノードなし：{}
 Word document	Word 文書
 Working line	作動ライン
 Workshop, fine work	作業場、精密作業

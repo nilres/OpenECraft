@@ -40,6 +40,30 @@ fn a_designed_harness_is_drawn_with_its_segments_and_can_be_hidden() {
 }
 
 #[test]
+fn a_cable_in_the_bundle_is_drawn_where_that_runs() {
+    use openecraft_core::model::{line::Core, Cable};
+    let (mut prj, an) = designed();
+    // Two wires between the same two devices become the cores of a cable of the harness.
+    let wires = an.harness_wires(&prj, &prj.harnesses[0]);
+    let ends = |w: &HarnessWire| (w.from.0.clone().min(w.to.0.clone()), w.from.0.clone().max(w.to.0.clone()));
+    let keys = wires.iter().filter(|w| w.bundled).map(|w| wires.iter().filter(|o| o.bundled && ends(o) == ends(w)).map(|o| o.key).take(2).collect::<Vec<_>>()).find(|k| k.len() == 2).expect("two wires side by side");
+    let id = prj.new_id();
+    let core_rows = keys.iter().enumerate().map(|(n, key)| Core { id: prj.new_id(), name: (n + 1).to_string(), connection: Some(*key), ..Default::default() }).collect();
+    prj.cables.push(Cable { id, tag: "-W77".into(), cores: "1 2".into(), cross_section: "0.75".into(), core_rows, ..Default::default() });
+    openecraft_core::harness::assign_line(&mut prj, id, "-WH1");
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi::default();
+    let as_is = |ui: &PanelUi| {
+        let lines = ui.routing_lines_3d(&prj, &an, &[0], &|_, q| q, None, Some("-W77"));
+        lines.iter().filter(|l| matches!(&l.target, RouteRef::Item(key) if key == "-W77")).map(|l| l.as_is).collect::<Vec<_>>()
+    };
+    let drawn = as_is(&ui);
+    assert!(!drawn.is_empty() && drawn.iter().all(|a| *a), "{drawn:?}");
+    ui.hide_harnesses = true;
+    assert!(as_is(&ui).iter().all(|a| !*a));
+}
+
+#[test]
 fn a_harness_without_a_topology_of_its_own_has_no_bundle() {
     let prj = openecraft_core::sample::demo_project();
     let an = Analysis::build(&prj);

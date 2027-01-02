@@ -2,6 +2,7 @@
 (any)	（任意）
 (missing main function)	(缺失主功能)
 (no part)	（无部件）
+- - closes a loop, not to scale	- - 闭合回路，不按比例
 // branch not to scale	// 分支未按比例
 1 · First circuit: push buttons and lamps	1 · 第一个电路：按钮和指示灯
 10 · Pump room	10 · 泵房
@@ -2657,6 +2658,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	柜列中间，落地式
 Within a suite, wall mounted	柜列中间，壁挂式
 Within a suite, wall mounted, roof covered	柜列中间，壁挂式，顶部遮盖
+Without a node: {}	无节点：{}
 Word document	Word 文档
 Working line	工作管路
 Workshop, fine work	车间，精细工作
