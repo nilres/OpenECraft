@@ -167,6 +167,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The configurations of the project (`Configuration::instances`) and the components of a macro (`Macro::components`), both roadmap 2.24.
 - A macro can have a version, a source project and a source (`Macro::data`), and a macro box holds them with the description of its macro and the names of what was entered at the box (`MacroBox::data`, `description`, `data_typed`, F12.4).
 - A project option can be a choice of a group (`ModelOption::group`, F12.6) and have sections (`ModelOption::sections`, F12.6).
+- The update schemes of macros (`Project::macro_update_schemes`, F12.5), a library kind of their own (folder layout 33, archive version 24).
 
 **Reports and schemes**
 
@@ -176,6 +177,12 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - A page can show the reports *Assembly overview* and *PLC card overview* (`ReportKind::AssemblyOverview`, `PlcCardOverview`, F14.1); 0.1.8 cannot read it.
 - A page can show the report *Title page* (`ReportKind::TitlePage`, F14.1); 0.1.8 cannot read it.
 - A page can show the report *Connection tracking* (`ReportKind::ConnectionTracking`, F14.2); 0.1.8 cannot read it.
+- The position numbers of the bill of materials (`Project::bill_numbers`, F13.13).
+
+**Exports**
+
+- An export profile can name exports and parameters that came after 0.1.8 (`ExportProfile::exporter`, `options`); 0.1.8 keeps them on a save, but refuses to run such a profile, as it does not know them: the export `pdf_zip`, the parameter `file_name` of the exports with a file per page, and `folders` where it is new (F21.7).
+- The parameter `read_only` of the PDF exports in an export profile (F21.7); 0.1.8 treats it in the same way.
 
 **Checks, safety and sizing**
 
