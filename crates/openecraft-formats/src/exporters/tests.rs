@@ -81,7 +81,7 @@ fn the_whole_list_keeps_the_order_of_file_export() {
     let names: Vec<String> = builtin().into_iter().map(|e| e.name).collect();
     let at = |n: &str| names.iter().position(|x| x == n).unwrap_or_else(|| panic!("{n}"));
     assert_eq!(names.len(), openecraft_core::exporters::builtin().len() + PLACES.len());
-    assert_eq!(&names[..14], ["svg", "png", "jpg", "bmp", "gif", "tiff", "png_zip", "svg_zip", "html", "pdf", "dxf", "dxf_zip", "dwg", "dwg_zip"]);
+    assert_eq!(&names[..15], ["svg", "png", "jpg", "bmp", "gif", "tiff", "png_zip", "svg_zip", "html", "pdf", "pdf_zip", "dxf", "dxf_zip", "dwg", "dwg_zip"]);
     assert_eq!(at("harness_jt"), at("harness_gltf") + 1);
     assert_eq!(at("lighting_report_pdf"), at("lighting_report") + 1);
     assert_eq!((at("lighting_stf"), at("lighting_ifc")), (at("lighting_report") + 2, at("lighting_report") + 3));
@@ -317,6 +317,28 @@ fn a_pdf_is_scaled_to_a_paper_format_on_request() {
 }
 
 #[test]
+fn a_pdf_is_protected_and_so_is_each_of_an_archive() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let run = |name: &str, a: Value| {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a)?;
+        (e.run)(&prj, &an, &Args(&a)).map(|x| x.content.into_bytes())
+    };
+    let encrypted = |pdf: &[u8]| pdf.starts_with(b"%PDF-") && String::from_utf8_lossy(pdf).contains("/Encrypt ");
+    for arguments in [json!({ "pages": "1", "read_only": true }), json!({ "pages": "1", "password": "a" })] {
+        assert!(encrypted(&run("pdf", arguments.clone()).unwrap()));
+        let files = openecraft_core::zip::read_zip(&run("pdf_zip", arguments).unwrap()).unwrap();
+        assert!(files.len() == 1 && files.iter().all(|(_, pdf)| encrypted(pdf)));
+    }
+    assert!(!encrypted(&run("pdf", json!({ "pages": "1", "read_only": false, "password": "" })).unwrap()));
+    for refused in [json!({ "pdfa": true, "read_only": true }), json!({ "password": "ü" })] {
+        assert!(run("pdf", refused.clone()).is_err() && run("pdf_zip", refused).is_err());
+    }
+}
+
+#[test]
 fn the_dxf_export_takes_the_style_of_the_file() {
     let demo = demo_project();
     let an = openecraft_analysis::builtin_analysis(&demo);
@@ -337,4 +359,70 @@ fn the_dxf_export_takes_the_style_of_the_file() {
         let drawing = dxf("no_line_weights", sheets);
         assert!(!has(&drawing[drawing.find("ENTITIES").unwrap()..drawing.find("OBJECTS").unwrap_or(drawing.len())], "370"));
     }
+}
+
+#[test]
+fn every_archive_of_pages_takes_the_names_of_its_files() {
+    let mut prj = demo_project();
+    prj.pages.iter_mut().for_each(|page| page.function = "A1".into());
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let run = |name: &str, a: Value| {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a).unwrap();
+        (e.run)(&prj, &an, &Args(&a)).map(|x| x.content.into_bytes())
+    };
+    for (name, ext) in [("png_zip", "png"), ("svg_zip", "svg"), ("pdf_zip", "pdf"), ("dxf_zip", "dxf"), ("dwg_zip", "dwg")] {
+        let files = openecraft_core::zip::read_zip(&run(name, json!({ "pages": "1-2", "file_name": "{page.function}/Sheet {sheet}" })).unwrap()).unwrap();
+        assert_eq!(files.iter().map(|f| f.0.clone()).collect::<Vec<_>>(), [format!("A1/Sheet 1.{ext}"), format!("A1/Sheet 2.{ext}")]);
+        assert!(run(name, json!({ "file_name": "{nothing}" })).unwrap_err().contains("{nothing}"));
+    }
+    // Each document has its page alone and is the one the export of that page gives.
+    let files = openecraft_core::zip::read_zip(&run("pdf_zip", json!({ "pages": "1-3", "paper": "A4" })).unwrap()).unwrap();
+    for (i, (name, pdf)) in files.iter().enumerate() {
+        assert!(*pdf == run("pdf", json!({ "pages": (i + 1).to_string(), "paper": "A4" })).unwrap(), "{name}");
+        assert_eq!(String::from_utf8_lossy(pdf).matches("/Type /Page ").count(), 1);
+    }
+}
+
+#[test]
+fn a_pdf_for_fast_web_view_keeps_what_it_shows() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let run = |name: &str, a: Value| {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a).unwrap();
+        (e.run)(&prj, &an, &Args(&a)).map(|out| out.into_bytes())
+    };
+    let web = |pdf: &[u8]| String::from_utf8_lossy(&pdf[..200]).contains("/Linearized 1");
+    let plain = run("pdf", json!({ "pages": "1-3" })).unwrap();
+    let fast = run("pdf", json!({ "pages": "1-3", "fast_web_view": true })).unwrap();
+    assert!(web(&fast) && !web(&plain));
+    for more in ["read_only", "pdfa"] {
+        assert!(web(&run("pdf", json!({ "pages": "1-3", "fast_web_view": true, more: true })).unwrap()), "{more}");
+    }
+    assert!(run("pdf", json!({ "fast_web_view": true, "pdfa": true, "read_only": true })).is_err());
+    let (a, b) = (openecraft_pdf::pdf_comments::read(&plain).unwrap(), openecraft_pdf::pdf_comments::read(&fast).unwrap());
+    assert_eq!(format!("{a:?}"), format!("{b:?}"));
+}
+
+#[test]
+fn a_pdf_takes_the_zoom_of_links_and_the_order_of_bookmarks() {
+    let prj = demo_project();
+    // With the reports: their rows link to places on the pages.
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let e = builtin().into_iter().find(|e| e.name == "pdf").unwrap();
+    let run = |a: Value| {
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a)?;
+        (e.run)(&prj, &an, &Args(&a)).map(|x| x.text().unwrap())
+    };
+    assert!(run(json!({ "zoom": "150" })).unwrap().contains(" 1.5000] >>"));
+    let top = |pdf: &str| pdf.matches("/Parent 4 0 R").count();
+    assert!(top(&run(json!({ "bookmarks": "page_type" })).unwrap()) < top(&run(json!({})).unwrap()));
+    assert!(run(json!({ "zoom": "huge" })).is_err());
+    assert!(run(json!({ "bookmarks": "colour" })).is_err());
+    assert!(run(json!({ "bookmark_text": "Sheet {sheet}" })).unwrap().contains("/Title (Sheet 2)"));
+    assert!(run(json!({ "bookmark_text": "{nothing}" })).unwrap_err().contains("{nothing}"));
 }

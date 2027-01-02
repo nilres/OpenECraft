@@ -528,3 +528,60 @@ fn an_identifier_with_a_sign_of_the_notation_is_refused() {
     assert!(run(&mut work, "CAB@1").unwrap_err().contains('@'));
     assert!(run(&mut work, "CAB1").is_ok());
 }
+
+/// The answer of a command run on a copy of `prj` and the copy after it.
+fn run_on(p: &crate::Plugins, prj: &Project, name: &str, args: serde_json::Value) -> (Result<serde_json::Value, String>, Project) {
+    let (answer, after, _) = crate::builtin::step_testing::attempt(p, prj, name, args);
+    (answer, after)
+}
+
+#[test]
+fn replacing_in_the_structure_lists_the_changes_first_and_is_one_step() {
+    let (p, _) = setup();
+    let mut prj = with_structure();
+    prj.pages[0].function = "Pump1".into();
+    prj.normalize();
+    let args = json!({ "aspect": "function", "find": "pump", "replace": "P", "in": "identifiers" });
+    let after = step(&p, &prj, "replace_in_structure", args, true, &[prj.pages[0].id]);
+    assert_eq!(after.pages[0].function, "P1");
+    let (answer, same) = run_on(&p, &prj, "replace_in_structure", json!({ "find": "Pump1", "replace": "ZZ", "dry_run": true }));
+    assert_eq!(answer.unwrap(), json!({ "changes": [{ "aspect": "function", "identifier": "=Pump1", "new_identifier": "=ZZ", "joins": true }] }));
+    assert!(same == prj);
+    let (refused, same) = run_on(&p, &prj, "replace_in_structure", json!({ "find": "Pump1", "replace": "ZZ" }));
+    assert!(refused.unwrap_err().contains("=ZZ exists already") && same == prj);
+    let (joined, after) = run_on(&p, &prj, "replace_in_structure", json!({ "find": "Pump1", "replace": "ZZ", "merge": true }));
+    assert_eq!(joined.unwrap()["renamed"], 1);
+    assert_eq!(after.pages[0].function, "ZZ");
+    let (described, after) = run_on(&p, &prj, "replace_in_structure", json!({ "find": "Zed", "replace": "Last", "in": "descriptions", "match_case": true }));
+    assert_eq!(described.unwrap()["changes"][0]["description"], "Last");
+    assert_eq!(after.structures.entry(Aspect::Function, "ZZ").unwrap().description, "Last");
+    for bad in [json!({ "find": "", "replace": "ZZ" }), json!({ "find": "a", "replace": "b", "in": "pages" }), json!({ "aspect": "volume", "find": "a", "replace": "b" })] {
+        assert!(run_on(&p, &prj, "replace_in_structure", bad.clone()).0.is_err(), "{bad}");
+    }
+}
+
+#[test]
+fn upper_case_and_pasted_rows_are_one_step_each() {
+    let (p, _) = setup();
+    let mut prj = with_structure();
+    prj.pages[0].function = "pump1".into();
+    prj.normalize();
+    let after = step(&p, &prj, "upper_case_structure", json!({ "aspect": "function" }), true, &[prj.pages[0].id]);
+    assert_eq!(after.pages[0].function, "PUMP1");
+    let args = json!({ "aspect": "location", "rows": "N1\tNorth\nN2" });
+    let after = step(&p, &prj, "paste_structure", args.clone(), true, &[]);
+    assert_eq!(after.structures.entry(Aspect::Location, "N1").unwrap().description, "North");
+    let (answer, _) = run_on(&p, &after, "paste_structure", args);
+    assert_eq!(answer.unwrap(), json!({ "changes": [], "renamed": 0 }), "the rows are defined already");
+    assert!(run_on(&p, &prj, "paste_structure", json!({ "aspect": "location", "rows": "N1\nN 2" })).0.unwrap_err().contains("Row 2"));
+}
+
+#[test]
+fn a_rename_can_leave_the_levels_below() {
+    let (p, _) = setup();
+    let mut prj = with_structure();
+    (prj.pages[0].function, prj.pages[1].function) = ("QQ".into(), "QQ.1".into());
+    prj.normalize();
+    let after = step(&p, &prj, "rename_structure", json!({ "aspect": "function", "id": "QQ", "new_id": "YY", "levels_below": false }), true, &[prj.pages[0].id]);
+    assert_eq!((after.pages[0].function.as_str(), after.pages[1].function.as_str()), ("YY", "QQ.1"));
+}

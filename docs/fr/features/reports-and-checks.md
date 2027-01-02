@@ -30,7 +30,9 @@ description et le nombre de pages et d'appareils qui le portent, les niveaux de
 l'arborescence des pages d'abord : la légende en tête de la documentation. *Totaux des
 câbles par type* additionne les longueurs de câble par article (les câbles sans article
 par type, âmes et section) avec une ligne de total ; les câbles sans longueur ajoutent
-`+ ?`. *Totaux des goulottes et rails (barres)* additionne les longueurs de coupe des
+`+ ?`. Il nomme le câble le plus long et, pour un article avec `Stock length: 70 m` dans ses
+données, les tourets à commander : aucun câble n'est fait de deux morceaux, trois câbles de 40 m
+demandent donc trois tourets de 70 m. *Totaux des goulottes et rails (barres)* additionne les longueurs de coupe des
 goulottes et des rails de montage de toutes les enveloppes par article et donne les
 barres à commander : de la longueur dans les données de l'article
 `Stock length: 2000 mm`, sinon de la longueur d'un article vendu à la pièce, sinon de la
@@ -183,6 +185,11 @@ son nom et sa place quand le premier groupe arrive et quand le dernier disparaî
 description est écrite à nouveau chaque fois.
 
 ## Formulaires
+
+**Nouvelle page quand une valeur change** : chaque colonne choisie sous *Nouvelle page* commence une nouvelle page du rapport
+là où sa valeur diffère de celle de la ligne au-dessus. Triez les lignes d'après la colonne
+pour que les pages d'une valeur se suivent. Dans
+`set_report_scheme` et `set_report_form` (formulaire standard) : `new_page`.
 
 Les cartouches sont des listes de lignes, de rectangles, de textes avec des espaces
 réservés (`{project}`, `{page}`, `{sheet}`, `{page.previous}` / `{page.next}`,
