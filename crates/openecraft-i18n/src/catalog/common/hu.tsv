@@ -12,6 +12,7 @@
 3D routing	3D nyomvonalvezetés
 3D view	3D nézet
 A connection class needs a name	Az összeköttetési osztálynak név kell
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	A másolat a helyén lecseréli az azonos nevű oldalt; az azon az oldalon rajzolt készülékek megtartják jelölésüket
 A cutout needs a width and a height	A kivágáshoz szélesség és magasság kell
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	A lámpatest csak a fényáramából számítódik: adjon fényeloszlást az alkatrészének
 A motion named {} already exists	Már létezik {} nevű mozgás
@@ -649,6 +650,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Csomagolási egység
 Page	Oldal
 Page description	Oldalleírás
+Page name	Oldalnév
 Page name as shown by list_pages	Oldalnév a list_pages kimenete szerint
 Page name as shown by list_pages (default: all pages)	Oldalnév, ahogy a list_pages megjeleníti (alapértelmezés: minden oldal)
 Page name {} is used more than once: cross references are ambiguous	A(z) {} oldalnév többször szerepel: a kereszthivatkozások nem egyértelműek
@@ -675,6 +677,7 @@ Part number	Cikkszám
 Part number already exists	A cikkszám már létezik
 Part number of the luminaire	A lámpatest cikkszáma
 Part numbers	Cikkszámok
+Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
 Part picture	Alkatrész képe
 Part {}	Alkatrész {}
 Partition	Válaszfal
@@ -709,6 +712,7 @@ Poles	Pólusok
 Ports	Portok
 Pos	Poz.
 Position	Pozíció
+Position number	Pozíciószám
 Position switch, proximity sensor	Helyzetkapcsoló, közelítéskapcsoló
 Position switches	Helyzetkapcsolók
 Potential	Potenciál
@@ -933,6 +937,7 @@ Subproject name	Alprojekt neve
 Subsystem	Alrendszer
 Successor	Utód
 Summary	Összefoglalás
+Supplementary field	Kiegészítő mező
 Supplier	Szállító
 Supply	Ellátás
 Supply system	Tápláló hálózat
@@ -970,6 +975,7 @@ The PLC plugin is switched off	A PLC-bővítmény ki van kapcsolva
 The change could not be made an undo step and was not made	A módosításból nem lehetett visszavonási lépés, ezért nem történt meg
 The changes are listed as files only: {}	A módosítások csak fájlokként szerepelnek: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	A parancsok sorrendben: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	A másolatok a struktúrájuk vagy szakaszuk legnagyobb száma utáni számot kapják
 The doors shown closed (otherwise they are left out and the inside shows)	Az ajtók csukva látszanak (különben kimaradnak, és látszik a belső tér)
 The first {} of {} rows	Az első {} sor a(z) {} sorból
 The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföldi PV-mező a telekhatáron kívül áll
@@ -1039,6 +1045,7 @@ Unknown face: {}	Ismeretlen felület: {}
 Unknown field: {}	Ismeretlen mező: {}
 Unknown format: {}	Ismeretlen formátum: {}
 Unknown function definition: {}	Ismeretlen funkciódefiníció: {}
+Unknown handle: {}	Ismeretlen fogópont: {}
 Unknown kind of library item: {}	Ismeretlen könyvtárelem-fajta: {}
 Unknown kind of library item: {} (kinds: {})	Ismeretlen könyvtárelem-fajta: {} (fajták: {})
 Unknown language: {}	Ismeretlen nyelv: {}
@@ -1150,6 +1157,7 @@ yes	igen
 {} changes of the operation journal were not in the files yet: they were replayed	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva
 {} circuits	{} áramkör
 {} does not stand on the floor: choose a part marked for floor mounting	{} nem a padlón áll: válasszon padlóra szerelésre jelölt alkatrészt
+{} errors, {} warnings	{} hiba, {} figyelmeztetés
 {} exists already	{} már létezik
 {} exists already: pass overwrite to replace it	{} már létezik: a cseréhez adja meg az overwrite paramétert
 {} is missing at this revision	{} hiányzik ebből a revízióból

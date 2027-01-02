@@ -5,12 +5,14 @@ use crate::reports::bom_groups;
 use openecraft_core::harness::Wired;
 use openecraft_core::index::Index;
 use openecraft_core::issue::{Issue, Severity};
+use openecraft_core::item_numbers::part_number;
 use openecraft_core::model::monitored::MonitoredPart;
 use openecraft_core::model::{natural_cmp, Project};
 use openecraft_core::production::Ends;
 use openecraft_core::xlsx;
 use openecraft_i18n::{tr, tr_fmt};
-use std::collections::{BTreeMap, BTreeSet};
+use openecraft_parts::{Part, PartsDb, TopGroup};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// A part of the list with the sums of all its entries.
 #[derive(Clone, Debug, PartialEq)]
@@ -139,6 +141,49 @@ pub fn problems(prj: &Project, idx: &Index, an: &dyn Wired, ends: &Ends) -> Vec<
     }
     out
 }
+
+/// The parts of one product group, for the lists of parts.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PartGroup {
+    /// The top group and the name of the product group as the parts state it (empty: none); `None` for the parts nothing is
+    /// known of.
+    pub group: Option<(TopGroup, String)>,
+    /// Places in the list asked for, in the order of the part numbers.
+    pub places: Vec<usize>,
+}
+
+/// The parts `numbers` by product group, the first two segments of their numbers ([`openecraft_core::item_numbers::part_number`]), within a group by
+/// subgroup and part number. A part without a product group comes after those with one, a part that neither the project, `db`
+/// nor the shipped catalog knows at the end.
+pub fn part_groups(prj: &Project, db: Option<&PartsDb>, numbers: &[&str]) -> Vec<PartGroup> {
+    // The sources are gone through once, the first part of a number in the project, then in the database counts.
+    let sources = openecraft_core::parts::catalog().iter().rev().chain(db.map_or(&[][..], PartsDb::summaries).iter().rev()).chain(prj.parts.iter().rev());
+    let known: HashMap<&str, &Part> = sources.map(|p| (p.number.as_str(), p)).collect();
+    let mut found: Vec<_> = numbers
+        .iter()
+        .enumerate()
+        .map(|(place, n)| {
+            let part = known.get(n).map(|p| openecraft_parts::variant::resolve(p, &|n| known.get(n).copied()));
+            let group = part.as_ref().map(|p| (p.top_group, p.group.trim().to_string()));
+            let id = part.as_ref().map_or(0, |p| openecraft_parts::productgroups::classify(p).group);
+            // A group EPLAN has no number for follows those with one, by its name.
+            let order = group.as_ref().map(|(top, name)| (*top, name.is_empty(), id == 0, id, name.to_lowercase()));
+            (order.is_none(), order, part.as_deref().and_then(part_number), place, group)
+        })
+        .collect();
+    found.sort_by(|a, b| (a.0, &a.1, &a.2, a.3).cmp(&(b.0, &b.1, &b.2, b.3)));
+    let mut out: Vec<(Option<PartOrder>, PartGroup)> = Vec::new();
+    for (_, order, _, place, group) in found {
+        match out.last_mut() {
+            Some((o, g)) if *o == order => g.places.push(place),
+            _ => out.push((order, PartGroup { group, places: vec![place] })),
+        }
+    }
+    out.into_iter().map(|(_, g)| g).collect()
+}
+
+/// The place of a product group: top group, no name, no number of EPLAN, that number, name.
+type PartOrder = (TopGroup, bool, bool, u16, String);
 
 #[cfg(test)]
 mod tests;

@@ -4,11 +4,13 @@ use crate::builtin::common::{int_in, num_in, page_index};
 use crate::params::{optional, optional_values, param, Args, Kind};
 use crate::{Ctx, Export, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
-use openecraft_analysis::bill::numbers;
+use openecraft_analysis::bill::{exchange, numbers};
 use openecraft_analysis::monitored;
 use openecraft_core::allocation::{upgrade, DeviceTags, Reuse, TagFormat};
+use openecraft_core::exporters::missing_words;
 use openecraft_core::geom::p;
 use openecraft_core::index::Index;
+use openecraft_core::interchange::Action;
 use openecraft_core::letter_codes;
 use openecraft_core::model::Project;
 use openecraft_core::numbering::{self, DeviceNumbering};
@@ -32,6 +34,14 @@ impl Plugin for Devices {
         reg.exporter_with("monitored_parts_csv", tr_const!("Monitored parts (CSV)"), "csv", false, vec![], move |prj, an, _| Ok(Export::Text(openecraft_core::tables::csv(&sheet(prj, an)))))
             .exporter_with("monitored_parts_xlsx", tr_const!("Monitored parts (Excel)"), "xlsx", true, vec![], move |prj, an, _| {
                 Ok(Export::Binary(openecraft_core::xlsx::write(&[("Monitored parts".into(), sheet(prj, an))])))
+            })
+            .exporter_with("bill_quantities_csv", tr_const!("Bill of materials to edit (CSV)"), "csv", false, vec![], |prj, an, _| Ok(Export::Text(missing_words::csv(&exchange::rows(prj, an)))))
+            .exporter_with("bill_quantities_xlsx", tr_const!("Bill of materials to edit (Excel)"), "xlsx", true, vec![], |prj, an, _| {
+                Ok(Export::Binary(openecraft_core::xlsx::write_exact(&[("Bill of materials".into(), exchange::rows(prj, an))])))
+            })
+            .own_merger("bill_quantities", tr_const!("Quantities of the bill of materials (.csv, .xlsx)"), &["csv", "xlsx"], vec![], |prj, an, bytes, _| exchange::propose(prj, an, bytes), |prj, _, proposal, _| {
+                exchange::apply(prj, proposal);
+                Ok(())
             });
         add_ctx_commands(reg, CTX_COMMANDS)
     }
@@ -60,6 +70,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Lists the parts of the project that no device, cable, harness or planned device and nothing in the panel layout uses; place_part places one on a page as a new device"),
         params: &[optional("part", Kind::Str, tr_const!("Only the parts with this text in number, type, description or manufacturer"))],
         run: |c, a| Ok(list_parts_without_device(c.project(), a)),
+    },
+    CtxSpec {
+        name: "import_bill_quantities",
+        help: tr_const!("Reads the edited table of the export bill_quantities_csv back: lists the quantities and position numbers it changes and the rows it cannot take with the reason; with dry_run false it makes the changes as one undo step. import_into reads the file itself, also as an Excel workbook"),
+        params: &[
+            param("text", Kind::Str, tr_const!("The content of the CSV file with the columns id, part_number, quantity and, to change them too, position")).no_file(),
+            optional("dry_run", Kind::Bool, tr_const!("Only list what the import would change (default: true)")),
+        ],
+        run: import_bill_quantities,
     },
     CtxSpec {
         name: "number_bill_of_materials",
@@ -127,7 +146,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "list_monitored_parts",
-        help: tr_const!("Lists the monitored parts of the project with the number allowed, used and left, and the parts used that are not on the list"),
+        help: tr_const!("Lists the monitored parts of the project with the number allowed, used and left, the parts used that are not on the list, and under groups the entries by product group"),
         params: &[],
         run: |c, _| list_monitored_parts(c.project()),
     },
@@ -536,7 +555,13 @@ fn list_monitored_parts(prj: &Project) -> Result<Value, String> {
         json!({ "index": i + 1, "part": e.part, "allowed": e.allowed, "section": e.section, "description": e.description, "total_allowed": sum.map(|b| b.allowed), "used": sum.map(|b| b.used), "spare": sum.map(|b| b.spare()) })
     };
     let unlisted: Vec<Value> = found.unlisted.iter().map(|(part, used)| json!({ "part": part, "used": used })).collect();
-    Ok(json!({ "entries": prj.monitored_parts.iter().enumerate().map(entry).collect::<Vec<_>>(), "unlisted": unlisted }))
+    let numbers: Vec<&str> = prj.monitored_parts.iter().map(|e| e.part.as_str()).collect();
+    let group = |g: monitored::PartGroup| {
+        let (top, name) = g.group.unzip();
+        json!({ "top_group": top.map(|t| t.title()), "product_group": name, "entries": g.places.iter().map(|i| i + 1).collect::<Vec<_>>() })
+    };
+    let groups: Vec<Value> = monitored::part_groups(prj, None, &numbers).into_iter().map(group).collect();
+    Ok(json!({ "entries": prj.monitored_parts.iter().enumerate().map(entry).collect::<Vec<_>>(), "unlisted": unlisted, "groups": groups }))
 }
 
 /// The place in the list the parameter `index` names, from 1.
@@ -628,6 +653,23 @@ fn list_parts_without_device(prj: &Project, a: &Args) -> Value {
         .filter(|l| l.matches(text))
         .map(|l| json!({ "part": l.part, "type_number": l.type_number, "manufacturer": l.manufacturer, "product_group": l.product_group, "description": l.description }))
         .collect()
+}
+
+fn import_bill_quantities(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let proposal = exchange::propose(prj, &openecraft_core::analysis::Analysis::build(prj), a.req("text").as_bytes())?;
+    let applied = a.value("dry_run").and_then(Value::as_bool) == Some(false) && proposal.changes_anything();
+    if applied {
+        ctx.edit(|prj| {
+            exchange::apply(prj, &proposal);
+            Ok(())
+        })?;
+    }
+    // Named as `import_into` answers.
+    Ok(json!({
+        "applied": applied, "changed": proposal.count(Action::Change), "unchanged": proposal.count(Action::Unchanged), "ambiguous": proposal.count(Action::Ambiguous),
+        "rows": proposal.rows, "ignored_fields": proposal.ignored,
+    }))
 }
 
 fn number_bill_of_materials(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
