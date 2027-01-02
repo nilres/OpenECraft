@@ -204,7 +204,11 @@ pub struct Numbering {
     pub fill_gaps: bool,
     /// The strip or plug is sorted by its new designations; else everything keeps its place.
     pub sort: bool,
-    /// The designations the function templates of the parts name for what fills them, instead of numbers.
+    /// The designations themselves: the first goes to the first that is numbered, and what comes after the last stays.
+    /// Start, step, prefix, suffix, letters and gaps say nothing then. Empty: numbers.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub designations: Vec<String>,
+    /// The designations the function templates of the parts name for what fills them, before the list and the numbers.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub by_part: bool,
 }
@@ -224,6 +228,7 @@ impl Default for Numbering {
             open_only: false,
             fill_gaps: true,
             sort: false,
+            designations: Vec::new(),
             by_part: false,
         }
     }
@@ -239,7 +244,19 @@ impl Numbering {
             return Some(tr_fmt!("The start is 0 to {}, the step 1 to {}", MAX_NUMBER, MAX_NUMBER));
         }
         // `@` begins the level of a terminal key, `?` marks a designation without a number.
+        if let Some(d) = self.designations.iter().find(|d| d.trim().is_empty() || d.contains(['@', '?', ','])) {
+            return Some(tr_fmt!("\"{}\" cannot be a designation of the list: it is empty or has a @, ? or comma", d));
+        }
+        let mut seen = std::collections::HashSet::new();
+        if let Some(d) = self.designations.iter().find(|d| !seen.insert(d.as_str())) {
+            return Some(tr_fmt!("The designation {} is in the list twice", d));
+        }
         [&self.prefix, &self.suffix].iter().any(|t| t.contains(['@', '?', ','])).then(|| tr("The prefix and the suffix cannot contain @, ? or a comma").to_string())
+    }
+
+    /// The designations of a list as text: a line each, or separated by tabs, commas or semicolons.
+    pub fn read_designations(text: &str) -> Vec<String> {
+        text.split(['\n', '\r', '\t', ',', ';']).map(str::trim).filter(|d| !d.is_empty()).map(String::from).collect()
     }
 
     pub fn designation(&self, number: u64, before: &str, after: &str) -> String {

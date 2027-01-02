@@ -1,0 +1,1 @@
+- **Terminals and pins numbered from a list:** *Number by rule…* takes a list of designations instead of numbers (*Designations from a list*, one per line, also pasted from a spreadsheet). The first goes to the first terminal or pin numbered; a numbering scheme can keep the list. Commands: `designations` of `number_terminals`, `number_plug_pins` and `set_member_numbering`.

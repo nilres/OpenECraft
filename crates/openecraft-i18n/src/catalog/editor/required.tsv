@@ -1422,6 +1422,7 @@ Description {}	Beschreibung {}	Description {}	Descripción {}
 Descriptions	Beschreibungen	Descriptions	Descripciones
 Deselect	Abwählen	Désélectionner	Deseleccionar
 Designation side	Seite der Bezeichnung	Côté de la désignation	Lado de la designación
+Designations from a list	Bezeichnungen aus einer Liste	Désignations d'une liste	Designaciones de una lista
 Designations of the parts	Bezeichnungen der Artikel	Désignations des articles	Designaciones de los artículos
 Designations separated by blanks; empty: those of the symbol	Bezeichnungen durch Leerzeichen getrennt; leer: die des Symbols	Désignations séparées par des espaces ; vide : celles du symbole	Designaciones separadas por espacios; vacío: las del símbolo
 Designations with letters	Bezeichnungen mit Buchstaben	Désignations avec lettres	Designaciones con letras
@@ -3318,6 +3319,7 @@ One after the other, with the shortest wires between the devices as they are pla
 One category a line, shown first in this order	Eine Kategorie pro Zeile, in dieser Reihenfolge zuerst gezeigt	Une catégorie par ligne, affichées en premier dans cet ordre	Una categoría por línea, mostradas primero en este orden
 One connection point in common	Ein gemeinsamer Anschluss	Un point de raccordement en commun	Un punto de conexión en común
 One counter for different identifying letters (-K1, -KT2, -KA3)	Ein Zähler für verschiedene Kennbuchstaben (-K1, -KT2, -KA3)	Un seul compteur pour différentes lettres d'identification (-K1, -KT2, -KA3)	Un solo contador para letras identificativas distintas (-K1, -KT2, -KA3)
+One designation per line	Eine Bezeichnung je Zeile	Une désignation par ligne	Una designación por línea
 One format per line: objects equal in all of them share a row	Ein Format je Zeile: Objekte, die in allen gleich sind, teilen sich eine Zeile	Un format par ligne : les objets égaux dans tous partagent une ligne	Un formato por línea: los objetos iguales en todos comparten una fila
 One leaf	Ein Flügel	Un vantail	Una hoja
 One length for the rails, ducts and busbars selected	Eine Länge für die gewählten Schienen, Kanäle und Sammelschienen	Une seule longueur pour les rails, goulottes et jeux de barres sélectionnés	Una sola longitud para los carriles, canaletas y barras seleccionados
@@ -5242,6 +5244,7 @@ The finding is not among the messages shown: check the project again	Die Meldung
 The findings are those of an earlier state of the project	Die Befunde sind die eines früheren Stands des Projekts	Les constats sont ceux d’un état antérieur du projet	Los hallazgos son los de un estado anterior del proyecto
 The first hour	Die erste Stunde	La première heure	La primera hora
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Die erste Hauptfunktion und Gerätebox, keine Liste aller; die Hilfskontakte einer Hauptfunktion werden immer aufgeführt	La première fonction principale et boîte d'appareil, pas une liste de toutes ; les contacts auxiliaires d'une fonction principale sont toujours listés	La primera función principal y caja de dispositivo, no una lista de todas; los contactos auxiliares de una función principal se listan siempre
+The first one goes to the first row that is numbered; rows after the last one stay as they are	Die erste geht an die erste nummerierte Zeile; Zeilen nach der letzten bleiben, wie sie sind	La première va à la première ligne numérotée ; les lignes après la dernière restent telles quelles	La primera va a la primera fila numerada; las filas después de la última quedan como están
 The first rule for a net says how its order is worked out; without one it gets the shortest wires in the panel layout. Drawn targets and an order set by hand win.	Die erste Regel für ein Netz sagt, wie seine Reihenfolge ermittelt wird; ohne eine bekommt es die kürzesten Leitungen im Schaltschrankaufbau. Gezeichnete Ziele und eine von Hand gesetzte Reihenfolge gehen vor.	La première règle pour un réseau dit comment son ordre est déterminé ; sans règle, il reçoit les fils les plus courts dans l'implantation. Les cibles dessinées et un ordre fixé à la main l'emportent.	La primera regla para una red dice cómo se determina su orden; sin ninguna recibe los hilos más cortos en la disposición del armario. Los destinos dibujados y un orden fijado a mano prevalecen.
 The folder and its files stay where they are	Der Ordner und seine Dateien bleiben, wo sie sind	Le dossier et ses fichiers restent où ils sont	La carpeta y sus archivos se quedan donde están
 The folder holds no project folder (.oecproj file).	Der Ordner enthält keinen Projektordner (.oecproj-Datei).	Le dossier ne contient aucun dossier de projet (fichier .oecproj).	La carpeta no contiene ninguna carpeta de proyecto (archivo .oecproj).

@@ -24,6 +24,8 @@ pub struct NumberingUi {
     scheme: String,
     /// The name the rule is saved by.
     name: String,
+    /// The list of designations as it is typed; none: numbers are given.
+    list: Option<String>,
     /// Ids of the symbols of the marked rows; none: all are numbered.
     pub marked: BTreeSet<u64>,
     /// The row marked last, from which a click with Shift marks.
@@ -75,7 +77,8 @@ pub enum CardOut {
 fn rule_args(rule: &Numbering) -> Value {
     json!({
         "start": rule.start, "step": rule.step, "prefix": rule.prefix, "suffix": rule.suffix, "sequence": rule.sequence.key(), "letters": rule.letters.key(),
-        "n": rule.n.key(), "pe": rule.pe.key(), "open_only": rule.open_only, "fill_gaps": rule.fill_gaps, "sort": rule.sort, "by_part": rule.by_part
+        "n": rule.n.key(), "pe": rule.pe.key(), "open_only": rule.open_only, "fill_gaps": rule.fill_gaps, "sort": rule.sort, "by_part": rule.by_part,
+        "designations": rule.designations.join(",")
     })
 }
 
@@ -180,6 +183,7 @@ fn schemes_row(ui: &mut egui::Ui, prj: &Project, st: &mut NumberingUi, off: Opti
         if let Some(scheme) = chosen {
             let scheme = scheme.cloned().unwrap_or_default();
             (st.scheme, st.name, st.rule) = (scheme.name.clone(), scheme.name, scheme.rule);
+            st.list = (!st.rule.designations.is_empty()).then(|| st.rule.designations.join("\n"));
         }
         ui.label(tr("Name"));
         ui.add(egui::TextEdit::singleline(&mut st.name).desired_width(120.0));
@@ -200,6 +204,20 @@ fn schemes_row(ui: &mut egui::Ui, prj: &Project, st: &mut NumberingUi, off: Opti
     out
 }
 
+/// The box that gives the designations of a list instead of numbers, and the list.
+fn list_row(ui: &mut egui::Ui, st: &mut NumberingUi) {
+    let mut on = st.list.is_some();
+    if ui.checkbox(&mut on, tr("Designations from a list")).on_hover_text(tr("The first one goes to the first row that is numbered; rows after the last one stay as they are")).changed() {
+        st.list = on.then(String::new);
+        st.rule.designations.clear();
+    }
+    if let Some(text) = &mut st.list {
+        if ui.add(egui::TextEdit::multiline(text).desired_rows(4).desired_width(160.0).hint_text(tr("One designation per line"))).changed() {
+            st.rule.designations = Numbering::read_designations(text);
+        }
+    }
+}
+
 /// The card with the rule and the changes `plan` finds for it; what is to be done.
 /// `terminals`: of a strip, which has levels; `off`: why the command is unavailable.
 pub fn numbering_card(ui: &mut egui::Ui, prj: &Project, st: &mut NumberingUi, terminals: bool, off: Option<&str>, plan: impl FnOnce(&[u64], &Numbering) -> Result<Vec<Change>, String>) -> Option<CardOut> {
@@ -207,9 +225,11 @@ pub fn numbering_card(ui: &mut egui::Ui, prj: &Project, st: &mut NumberingUi, te
     openecraft_ui::ui_kit::card(ui, |ui| {
         openecraft_ui::ui_kit::card_header(ui, if terminals { tr("Number terminals") } else { tr("Number pins") });
         out = schemes_row(ui, prj, st, off);
+        ui.checkbox(&mut st.rule.by_part, tr("Designations of the parts")).on_hover_text(tr("Those the function templates of the parts name; a row without one stays as it is"));
+        let named = st.rule.by_part;
+        ui.add_enabled_ui(!named, |ui| list_row(ui, st));
+        let numbers = !named && st.list.is_none();
         let rule = &mut st.rule;
-        ui.checkbox(&mut rule.by_part, tr("Designations of the parts")).on_hover_text(tr("Those the function templates of the parts name; a row without one stays as it is"));
-        let numbers = !rule.by_part;
         ui.add_enabled_ui(numbers, |ui| ui.horizontal_wrapped(|ui| {
             ui.label(tr("Start value"));
             ui.add(egui::DragValue::new(&mut rule.start).range(0..=MAX_NUMBER).clamp_existing_to_range(true));
@@ -223,7 +243,7 @@ pub fn numbering_card(ui: &mut egui::Ui, prj: &Project, st: &mut NumberingUi, te
         egui::Grid::new("numbering_rule").num_columns(4).spacing([10.0, 4.0]).show(ui, |ui| {
             ui.label(tr("Sequence"));
             let all: Vec<Sequence> = Sequence::ALL.into_iter().filter(|s| terminals || *s != Sequence::Level).collect();
-            ui.add_enabled_ui(numbers, |ui| choice(ui, "numbering_sequence", &mut rule.sequence, &all, Sequence::title));
+            ui.add_enabled_ui(!named, |ui| choice(ui, "numbering_sequence", &mut rule.sequence, &all, Sequence::title));
             ui.label(tr("Designations with letters"));
             ui.add_enabled_ui(numbers, |ui| choice(ui, "numbering_letters", &mut rule.letters, &Letters::ALL, Letters::title));
             ui.end_row();
@@ -234,7 +254,7 @@ pub fn numbering_card(ui: &mut egui::Ui, prj: &Project, st: &mut NumberingUi, te
             ui.end_row();
             if terminals {
                 ui.label(tr("Levels of a block"));
-                ui.add_enabled_ui(numbers, |ui| choice(ui, "numbering_levels", &mut rule.levels, &Levels::ALL, Levels::title));
+                ui.add_enabled_ui(!named, |ui| choice(ui, "numbering_levels", &mut rule.levels, &Levels::ALL, Levels::title));
                 ui.end_row();
             }
         });

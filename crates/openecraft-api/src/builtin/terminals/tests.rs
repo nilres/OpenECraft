@@ -714,9 +714,18 @@ fn a_numbering_scheme_of_the_library_gives_the_rule() {
         ("set_member_numbering", json!({ "name": " " }), "no name"),
         ("set_member_numbering", json!({ "name": "Bad", "prefix": "a?" }), "a sign no designation has"),
         ("set_member_numbering", json!({ "name": "Gone", "remove": true }), "no such scheme"),
+        ("set_member_numbering", json!({ "name": "Bad", "designations": "U1,V1,U1" }), "a designation twice"),
     ] {
         assert!(run(&mut s, name, args).is_err(), "{why}");
     }
+    // A list of designations, and numbers again.
+    let made = run(&mut s, "set_member_numbering", json!({ "name": "Motor", "designations": "U1,V1,W1" })).unwrap();
+    assert_eq!(made["schemes"][0]["designations"], json!(["U1", "V1", "W1"]));
+    let out = run(&mut s, "number_terminals", json!({ "strip": "-X1", "scheme": "Motor" })).unwrap();
+    assert_eq!(labels(&out), ["U1", "V1", "W1", "PE"]);
+    let out = run(&mut s, "number_terminals", json!({ "strip": "-X1", "scheme": "Motor", "designations": "", "letters": "replace" })).unwrap();
+    assert_eq!(labels(&out), ["1", "2", "3", "4"]);
+    run(&mut s, "set_member_numbering", json!({ "name": "Motor", "remove": true })).unwrap();
     // Each is one typed step that undo takes back.
     let (p, prj) = (crate::Plugins::new(Vec::<String>::new()), s.project().unwrap().clone());
     let prj = step(&p, &prj, "set_member_numbering", json!({ "name": "Tens", "sort": true }), true, &[]);

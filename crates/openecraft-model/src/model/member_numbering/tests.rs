@@ -23,4 +23,8 @@ fn a_rule_is_written_with_the_keys_of_its_choices() {
     assert_eq!([&value["sequence"], &value["letters"], &value["levels"], &value["n"], &value["pe"]], [rule.sequence.key(), rule.letters.key(), rule.levels.key(), rule.n.key(), rule.pe.key()]);
     assert_eq!(serde_json::from_value::<Numbering>(value).unwrap(), rule);
     assert_eq!(serde_json::from_str::<Numbering>("{}").unwrap(), Numbering::default());
+    // The list is written only where there is one.
+    assert!(serde_json::to_value(Numbering::default()).unwrap().get("designations").is_none());
+    let listed = Numbering { designations: vec!["U1".into(), "V1".into()], ..Default::default() };
+    assert_eq!(serde_json::from_value::<Numbering>(serde_json::to_value(&listed).unwrap()).unwrap(), listed);
 }
