@@ -228,7 +228,7 @@ impl App {
                 Some((f, beside)) => f.archive_beside(&prj, opts, reports, beside),
                 None => archive::archive_with(&prj, opts, reports),
             });
-            openecraft_panes::app::files::Done::Export { name, title, extension, out: out.map(|bytes| (bytes, Vec::new())), left_out }
+            openecraft_panes::app::files::Done::Export { name, title, extension, out: out.map(|bytes| (bytes, Vec::new())), left_out, lacks: Vec::new() }
         }));
     }
 }

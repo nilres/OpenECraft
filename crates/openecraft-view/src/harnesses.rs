@@ -143,14 +143,14 @@ pub fn harness_items(prj: &Project, idx: &Index, an: &Analysis) -> Vec<HarnessIt
     if prj.harnesses.is_empty() {
         return Vec::new();
     }
-    // The drawn wires of a connection; of one without, the symbols of its ends.
-    let drawn: HashMap<ConnectionKey, Vec<(usize, u64)>> = an
+    // The drawn wires of a connection; of one without, the symbols of its ends. Parallel cores share the key.
+    let drawn: HashMap<(ConnectionKey, String, String), Vec<(usize, u64)>> = an
         .connections
         .iter()
         .filter(|c| !c.harness.is_empty())
         .map(|c| {
             let ends = || [c.a, c.b].into_iter().filter_map(|p| Some((p.page, prj.pages.get(p.page)?.symbols.get(p.sym)?.id))).collect();
-            (c.key, if c.wires.is_empty() { ends() } else { c.wires.to_vec() })
+            ((c.key, c.cable.clone(), c.core.clone()), if c.wires.is_empty() { ends() } else { c.wires.to_vec() })
         })
         .collect();
     let symbols = |tag: &str| -> Vec<(usize, u64)> {
@@ -162,7 +162,7 @@ pub fn harness_items(prj: &Project, idx: &Index, an: &Analysis) -> Vec<HarnessIt
     for h in sorted {
         let (wires, topology) = (an.harness_wires(prj, h), an.harness_topology(prj, h));
         let places = |of: &[usize]| -> Vec<(usize, u64)> {
-            let all: BTreeSet<(usize, u64)> = of.iter().filter_map(|&i| drawn.get(&wires.get(i)?.key)).flatten().copied().collect();
+            let all: BTreeSet<(usize, u64)> = of.iter().filter_map(|&i| wires.get(i)).filter_map(|w| drawn.get(&(w.key, w.cable.clone(), w.core.clone()))).flatten().copied().collect();
             all.into_iter().collect()
         };
         let along = |segments: Vec<usize>| places(&segments.into_iter().flat_map(|s| topology.segments[s].wires.iter().copied()).collect::<Vec<_>>());

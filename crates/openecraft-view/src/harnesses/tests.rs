@@ -83,6 +83,23 @@ fn the_rows_lead_to_the_pages() {
     assert_eq!(target(&idx, &crate::CableWires::new(), first), first.harness_item().unwrap().places.first().copied());
 }
 
+/// Two cores between the same connection points have one key, but each its own wires.
+#[test]
+fn parallel_cores_lead_to_their_own_wires() {
+    let prj = demo_project();
+    let mut an = Analysis::build(&prj);
+    let mut connections = an.connections.to_vec();
+    let i = connections.iter().position(|c| c.harness == prj.harnesses[0].tag).unwrap();
+    let mut second = connections[i].clone();
+    (connections[i].cable, connections[i].core, connections[i].wires) = ("-W99".into(), "1".into(), vec![(0, 9001)].into());
+    (second.cable, second.core, second.wires) = ("-W99".into(), "2".into(), vec![(0, 9002)].into());
+    connections.push(second);
+    an.connections = std::sync::Arc::new(connections);
+    let items = harness_items(&prj, &Index::build(&prj), &an);
+    let places = |core: &str| items.iter().find(|h| h.kind == HarnessKind::Wire && h.text == core).unwrap().places.clone();
+    assert_eq!((places("-W99:1"), places("-W99:2")), (vec![(0, 9001)], vec![(0, 9002)]));
+}
+
 #[test]
 fn a_project_without_harnesses_has_no_row_and_the_view_needs_the_analysis() {
     let mut prj = demo_project();
