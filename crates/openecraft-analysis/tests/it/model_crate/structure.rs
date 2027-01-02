@@ -774,3 +774,20 @@ fn a_move_in_a_level_with_a_new_identifier_keeps_the_other_keys() {
     changed.sort();
     assert_eq!(changed, ["C", "E"], "the moved row and the new one");
 }
+
+/// Roadmap F07.4: a reference can show only the aspects its page does not have.
+#[test]
+fn a_designation_is_shortened_to_the_aspects_that_differ() {
+    for (there, here, shown) in [
+        ("=A1+CAB2&EFS", "=A1+CAB1&EFS", "+CAB2"),
+        ("=A1+CAB1&EPB", "=A1+CAB1&EFS", "&EPB"),
+        ("==P1=A2+CAB2", "==P1=A1+CAB1", "=A2+CAB2"),
+        ("=A1+CAB2", "", "=A1+CAB2"),
+        ("", "=A1+CAB1", ""),
+        // The function of the page would be read into `+CAB2` alone.
+        ("+CAB2", "=A1+CAB1", "+CAB2"),
+        ("=A2+CAB1", "=A1+CAB1&EFS", "=A2+CAB1"),
+    ] {
+        assert_eq!(differing_designation(there, here), shown, "{there} on a page of {here}");
+    }
+}

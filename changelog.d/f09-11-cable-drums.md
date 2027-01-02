@@ -1,0 +1,1 @@
+- **Cable drums to order:** the report *Cable totals per type* names the longest cable and, for a part sold in a fixed length (part data `Stock length: 70 m`), the drums to order. No cable is cut from two drums: three cables of 40 m need three drums of 70 m. A cable without a length shows as `+ ?`, one that is longer than the drum is named (#2003).

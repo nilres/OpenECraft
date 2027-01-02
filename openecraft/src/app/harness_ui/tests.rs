@@ -413,6 +413,27 @@ fn of_two_members_with_the_same_text_the_menu_removes_the_one_clicked() {
     assert_eq!(choose(&ctx, tr("Remove from the harness"), &mut pane).last(), Some(&vec![lines[0]]));
 }
 
+/// A row of the Harness navigator is selected on its page and in the panel layout; *Edit harness* opens its window.
+#[test]
+fn a_row_of_the_navigator_is_selected_on_the_page_and_in_the_layout() {
+    use openecraft_panes::app::harnesses_pane::{harness_items, HarnessKind};
+    let (mut app, _ctx) = crate::app::tests::demo_app();
+    app.session.wait_opened(&app.plugins);
+    let items = harness_items(&app.session.prj, &app.session.index, &app.session.analysis);
+    let wire = items.iter().find(|h| h.kind == HarnessKind::Wire && !h.places.is_empty()).expect("a wire");
+    app.harnesses_asked(HarnessesOut { select: Some(wire.places.clone()), edit: None });
+    let here: std::collections::BTreeSet<u64> = wire.places.iter().filter(|p| p.0 == app.session.page).map(|p| p.1).collect();
+    assert!(!here.is_empty());
+    assert_eq!(app.editor.selection, here);
+    let pick = cross_select::in_layout(&app.session.prj, &app.session.analysis, app.session.page, &here);
+    assert_eq!(app.panel_ui.pick().is_empty(), pick.is_empty());
+
+    let connector = items.iter().find(|h| h.kind == HarnessKind::Connector && openecraft_core::panel::locate(&app.session.prj, &h.name).is_some()).expect("a placed connector");
+    app.harnesses_asked(HarnessesOut { select: Some(connector.places.clone()), edit: Some(connector.harness.clone()) });
+    assert!(!app.panel_ui.selection.is_empty());
+    assert_eq!(app.harness_ui.sel.as_ref(), Some(&connector.harness));
+}
+
 #[test]
 fn what_the_bill_of_materials_has_of_the_harnesses_is_one_step_and_the_material_is_drawn() {
     use openecraft_core::settings::{harness_material, HarnessMaterial};

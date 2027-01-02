@@ -36,6 +36,7 @@ A corner of the region lies more than {} mm from the origin	Un vertice della reg
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un fattore di luce diurna è compreso tra 0 e 100 %; 0 prende quello dell'uso
 A device tag must not be empty	La sigla del dispositivo non deve essere vuota
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Un tessuto lascia passare da 0 a 1 della luce e le sue aperture sono al massimo pari a tale valore
+A harness goes with the source harness, an enclosure with the source panel	Un cablaggio va con la sorgente harness, un armadio con la sorgente panel
 A harness or a cable accessory shows a tag other than the name of its device	Un cablaggio o un accessorio di cavo mostra una sigla diversa dal nome del suo dispositivo
 A let line is a variable, not an element	Una riga let è una variabile, non un elemento
 A letter code has the letters A to Z only: {}	Un codice letterale contiene solo le lettere dalla A alla Z: {}
@@ -110,6 +111,7 @@ Actuator type	Tipo di attuatore
 Additional page description	Descrizione pagina aggiuntiva
 Additional protection by RCDs of at most 30 mA where required	Protezione addizionale con differenziali di al massimo 30 mA dove richiesta
 Address ranges of {} and {} overlap	Gli intervalli di indirizzi di {} e {} si sovrappongono
+Address scheme of new PLC stations	Schema degli indirizzi delle nuove stazioni PLC
 Address {} is used by {} and {}	L'indirizzo {} è usato da {} e {}
 Adhesive	Adesivo
 Adjustable output voltage	Tensione di uscita regolabile
@@ -125,6 +127,7 @@ Align top	Allinea in alto
 All aspects (with product)	Tutti gli aspetti (con prodotto)
 All devices of page {} are in the schematic already	Tutti i dispositivi della pagina {} sono già nello schema
 All symbols of the library instead of those the project uses	Tutti i simboli della libreria invece di quelli usati dal progetto
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Anche se dei file collegati non sono raccolti nel progetto: vengono tralasciati (predefinito: l'esportazione viene rifiutata)
 American wire gauge	Calibro americano dei fili (AWG)
 Ammeter	Amperometro
 Ammeter, reactive current	Amperometro, corrente reattiva
@@ -211,6 +214,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Il conduttore equipo
 Bonding conductor {} – {} has no cross-section	Il conduttore equipotenziale {} – {} non ha sezione
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Il conduttore equipotenziale {} – {} ha {} mm², sono richiesti almeno {} mm²
 Bonding {}	Collegamento equipotenziale {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Segnalibri secondo l'albero delle pagine (structure, predefinito) o in un gruppo per tipo di pagina (page_type)
 Both ends	Entrambe le estremità
 Bounce time	Tempo di rimbalzo
 Brake (electromagnetic)	Freno (elettromagnetico)
@@ -615,6 +619,7 @@ Door leaf {} (front view)	Anta {} (vista frontale)
 Double socket outlet with PE	Presa doppia con contatto di terra
 Downstream	A valle
 Downward shift of the connection point designations	Spostamento delle designazioni dei punti di connessione verso il basso
+Downwards	Verso il basso
 Drag chain	Catena portacavi
 Drawing number	Numero disegno
 Drill	Punta
@@ -680,6 +685,7 @@ Enclosure body	Corpo dell'armadio
 Enclosure climate	Climatizzazione armadio
 Enclosure light	Lampada per armadio
 Enclosure not found - choose another one in the page properties	Armadio non trovato - scegline un altro nelle proprietà della pagina
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	Armadio i cui fili singoli vengono elencati, ad es. +CAB1 (predefinito: tutti)
 Enclosures and panel items bound to the device of their tag	Armadi ed elementi del layout collegati al dispositivo della loro sigla
 Encoder	Encoder
 End bracket	Supporto terminale
@@ -716,9 +722,11 @@ Escape route {}: {} m of it lie outside the rooms of its level or in furniture a
 Estimated	Stimata
 Every page and all data of the project	Tutte le pagine e tutti i dati del progetto
 Every page but the report pages; the report blocks stay to generate them again	Tutte le pagine tranne le pagine di report; i blocchi di report restano per generarle di nuovo
+Every wire of the list was exported already and has not changed since	Ogni filo dell'elenco è già stato esportato e da allora non è cambiato
 Excel workbook	Cartella di lavoro Excel
 Exhaust {} open to the atmosphere (no silencer)	Scarico {} aperto verso l'atmosfera (senza silenziatore)
 Explosion protection marking	Marcatura Ex
+Exported wires that were deleted or changed (CSV)	Fili esportati eliminati o modificati (CSV)
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Esporta la distinta base con i dati anagrafici degli articoli; importa numeri ERP, prezzi, giacenze e tempi di consegna
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	Esporta i dispositivi e i collegamenti punto-punto per la progettazione PCB; importa le assegnazioni degli articoli e le descrizioni dei componenti
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Esporta i dispositivi e i potenziali come netlist KiCad per l'editor PCB; importa codici articolo e descrizioni da una netlist o da una distinta base KiCad (CSV)
@@ -734,6 +742,7 @@ Fail-safe	Fail-safe
 Fan 1-phase	Ventilatore monofase
 Fan 3-phase	Ventilatore trifase
 Fan 3-phase, 6 terminals	Ventilatore trifase, 6 morsetti
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Visualizzazione web rapida: un lettore mostra le pagine di un PDF su un server web senza caricare prima l'intero file
 Feeder 1	Partenza 1
 Feeder 2	Partenza 2
 Ferrule from	Puntalino da
@@ -1147,6 +1156,7 @@ Limit switch NO (NFPA)	Finecorsa NA (NFPA)
 Line reactor	Reattanza di rete
 Linear motor 3-phase	Motore lineare trifase
 Lines of the type {} are drawn dashed.	Le linee del tipo {} vengono disegnate tratteggiate.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	File collegati che non sono raccolti nel progetto: {}. Raccoglierli prima o esportare senza di essi (skip_missing)
 List of values	Elenco di valori
 Lists of devices outside the pages bound to the device of their tag	Elenchi di dispositivi fuori dalle pagine collegati al dispositivo della loro sigla
 Literal braces	Parentesi graffe letterali
@@ -1356,6 +1366,7 @@ NO contact, on-delay TLR (JIS)	Contatto NA, ritardato all'eccitazione TLR (JIS)
 NO contact, timed closing (NFPA)	Contatto NA, chiusura ritardata (NFPA)
 Nailboard {}	Tavola chiodata {}
 Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Nome di ogni file con i segnaposto dei cartigli, / tra le cartelle, ad es. {page.function}/{page.name} {page.description}; {prop:…} per qualsiasi proprietà della pagina o del progetto (predefinito: il nome completo della pagina)
+Name of the user-defined data type	Nome del tipo di dati definito dall'utente
 Name written as creator and editor	Nome scritto come autore e redattore
 Names building level {}, which the files do not have	Nomina il piano {}, che i file non hanno
 Names enclosure {}, which the files do not have	Nomina l'armadio {}, che i file non hanno
@@ -1402,6 +1413,7 @@ No revision style with the ID {}	Nessuno stile di revisione con ID {}
 No revision style {}	Nessuno stile di revisione {}
 No room has luminaires or asks for light	Nessun locale ha apparecchi di illuminazione o richiede luce
 No segment template named {}	Nessun modello di segmento denominato {}
+No single wire is routed in the panel layout: place the devices and check the open wires	Nessun filo singolo è instradato nel layout del quadro: posizionare i dispositivi e controllare i fili aperti
 No subproject {}	Nessun sottoprogetto {}
 No such page or level	Pagina o piano inesistente
 No such reference drawing on the page	Nessun disegno di riferimento di questo tipo nella pagina
@@ -1567,6 +1579,7 @@ PCT loop {}: devices not in the schematic yet: {}	Loop PCT {}: dispositivi non a
 PCT loops	Loop PCT
 PDF document	Documento PDF
 PDF document (bookmarks, linked cross references)	Documento PDF (segnalibri, riferimenti incrociati collegati)
+PDF document with its linked documents (ZIP)	Documento PDF con i suoi documenti collegati (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	Documenti e metadati PDM (JSON)
 PE	PE
@@ -2096,6 +2109,7 @@ Setting range	Campo di regolazione
 Setting range of the motor protection switch	Campo di regolazione del salvamotore
 Setting {} takes a single value, not a list or an object: its value is left out	L'impostazione {} accetta un solo valore, non un elenco né un oggetto: il valore viene omesso
 Setting {} takes a whole number from {} to {}: {} is read as {}	L'impostazione {} accetta un numero intero da {} a {}: {} viene letto come {}
+Several copper bars are named {}: use the id	Più barre di rame si chiamano {}: usare l'ID
 Several pages would have the same full name: {}. Rename or renumber them first	Più pagine avrebbero lo stesso nome completo: {}. Prima rinominarle o rinumerarle
 Sheath colour	Colore della guaina
 Sheath material	Materiale della guaina
@@ -2306,6 +2320,7 @@ Tank	Serbatoio
 Tanks	Serbatoi
 Tap	Maschio
 Tapped hole	Foro filettato
+Target tracking treats sensors and actuators alike	La ricerca del destinatario tratta allo stesso modo sensori e attuatori
 Task area {}	Area del compito visivo {}
 Task areas	Aree del compito visivo
 Task areas that do not reach their values: {}	Aree del compito visivo che non raggiungono i propri valori: {}
@@ -2340,6 +2355,7 @@ Termination (from)	Terminazione (da)
 Termination (to)	Terminazione (a)
 Tessellation quality of imported 3D models	Qualità di tassellazione dei modelli 3D importati
 Text file	File di testo
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Testo del segnalibro di ogni pagina con i segnaposto dei cartigli, ad es. {sheet} {page.description}; {prop:…} per qualsiasi proprietà della pagina o del progetto (predefinito: il nome completo della pagina e la descrizione)
 Text sizes are heights of the capitals (ISO 3098)	Le dimensioni dei testi sono altezze delle maiuscole (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Testi di ulteriori posizionamenti eliminati, perché le loro funzioni ne hanno altri: {}
 Texts of symbols that show a parameter of the placed symbol	Testi di simboli che mostrano un parametro del simbolo posizionato
@@ -2397,6 +2413,7 @@ The drawing refers to the block {}, which it does not define	Il disegno rimanda 
 The embedded copy of the reference drawing is damaged	La copia incorporata del disegno di riferimento è danneggiata
 The embedded document {} is damaged	Il documento incorporato {} è danneggiato
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	L'eccezione per Ø{} richiede una punta, su una punzonatrice un punzone tondo: T{} non lo è
+The export lacks the linked file {}: it is not collected in the project	Nell'esportazione manca il file collegato {}: non è raccolto nel progetto
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Il profilo di esportazione {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Gli occhi di un osservatore si trovano ad almeno 300 mm dal pavimento e sotto il soffitto a {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	Il file non contiene simboli: esporta in EPLAN la libreria di simboli stessa
@@ -2462,6 +2479,8 @@ The mounting plate of {} does not fit into {}	La piastra di montaggio di {} non 
 The netlist has no component {} with connected pins	La netlist non ha alcun componente {} con pin collegati
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	La netlist non ha connettori (riferimenti J, P, X, CN, TB): indicare i componenti i cui pin sono le connessioni della scheda
 The next free id is already in use	Il prossimo ID libero è già in uso
+The node {} does not lie between two segments	Il nodo {} non si trova tra due segmenti
+The node {} has connectors: its segments end there	Il nodo {} ha connettori: i suoi segmenti terminano lì
 The number of the simulation step is too large: {}	Il numero del passo di simulazione è troppo grande: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Lo schema di numerazione scelto per l'indice di revisione non è più in nessuna norma del progetto e non si applica: scegline un altro o ripristina il suo file
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lo schema di numerazione del tipo {} viene dalla norma {}, più in basso nell'elenco di {}
@@ -2502,9 +2521,13 @@ The project does not open: {}	Il progetto non si apre: {}
 The project file {} is missing	Il file di progetto {} è mancante
 The project folder holds a backup of {}: {}	La cartella del progetto contiene un backup del {}: {}
 The project folder is too large for the daily backup (more than {} MB)	La cartella del progetto è troppo grande per il backup giornaliero (più di {} MB)
+The project has no ID yet, by which its wires are recognised: save it first	Il progetto non ha ancora un ID con cui riconoscere i suoi fili: salvarlo prima
+The project has no copper bars	Il progetto non ha barre di rame
 The project has no device of this tag	Il progetto non ha alcun dispositivo con questa sigla
+The project has no linked files collected in it	Il progetto non contiene file collegati raccolti
 The project has no panel layout	Il progetto non ha un layout del quadro
 The project has no report blocks	Il progetto non ha blocchi di report
+The project has several copper bars: name one	Il progetto ha più barre di rame: indicarne una
 The project has several enclosures: name one	Il progetto ha più armadi: indicarne uno
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Il progetto è nel formato di file {}, scritto da una versione più recente di OpenECraft; questa versione ({}) apre i formati di file fino a {}. Aggiorna OpenECraft per aprirlo.
 The project is in the older file format {}: upgrade it first	Il progetto è nel vecchio formato di file {}: convertilo prima
@@ -2539,6 +2562,7 @@ The scale must be greater than 0	La scala deve essere maggiore di 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	La sezione [mill_lift] deve sollevare l'utensile in una riga prima di {x} e {y} e abbassarlo in una riga dopo
 The section [{}] needs the placeholders {}	La sezione [{}] richiede i segnaposto {}
 The section needs a name	La sezione ha bisogno di un nome
+The segment {} has no length to split there	Il segmento {} non ha lunghezza da dividere in quel punto
 The separator of join stays its first argument	Il separatore di join resta il suo primo argomento
 The sides of the outline cross or touch each other	I lati del contorno si incrociano o si toccano
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	La simulazione si è fermata a {} s nel passo {}: il circuito e il programma del PLC hanno troppo da calcolare. Attendere meno tempo o dare al PLC un ciclo più lungo
@@ -2625,6 +2649,8 @@ Timer relay coil, on-delay	Bobina relè temporizzato, ritardata all'eccitazione
 Title block {} comes from standard {}, further down the list than {}	Il cartiglio {} viene dalla norma {}, più in basso nell'elenco di {}
 Title blocks and report forms	Cartigli e moduli di report
 To order	Da ordinare
+To the left	Verso sinistra
+To the right	Verso destra
 Tonne	Tonnellata
 Tool number {} is used twice	Il numero utensile {} è usato due volte
 Tool {} has no usable size	L'utensile {} non ha una misura utilizzabile
@@ -2710,19 +2736,26 @@ Unknown kind of furniture: {}	Tipo di arredo sconosciuto: {}
 Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}
 Unknown mounting point: {}	Punto di montaggio sconosciuto: {}
 Unknown object: {}	Oggetto sconosciuto: {}
+Unknown order of the bookmarks: {}	Ordine dei segnalibri sconosciuto: {}
 Unknown placeholder {} in the file name	Segnaposto {} sconosciuto nel nome del file
+Unknown placeholder {} in the text of the bookmarks	Segnaposto {} sconosciuto nel testo dei segnalibri
 Unknown revision	Revisione sconosciuta
+Unknown scope {}, use all or new	Ambito sconosciuto {}, usare all o new
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
+Unknown source {}, use panel, harness or all	Sorgente sconosciuta {}, usare panel, harness o all
 Unknown symbol '{}'	Simbolo sconosciuto '{}'
 Unknown tool {}	Utensile sconosciuto {}
 Unknown type {}	Tipo sconosciuto {}
 Unknown use of a room: {}	Uso di un locale sconosciuto: {}
 Unknown variable {}	Variabile sconosciuta {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Zoom sconosciuto {}: keep, page o da 10 a 1600 percento
 Unused connection points	Punti di connessione non utilizzati
 Upper limit of the setting range	Limite superiore del campo di regolazione
 Upstream	A monte
+Upwards	Verso l'alto
 User defined	Definito dall'utente
 User symbols	Simboli utente
+User-defined data type	Tipo di dati definito dall'utente
 Utilisation (%)	Utilizzo (%)
 Utilization category	Categoria di utilizzo
 Vacuum	Vuoto
@@ -2783,11 +2816,13 @@ Wearing part	Parte soggetta a usura
 Weld stud	Perno a saldare
 Weld studs	Perni a saldare
 Wetted material	Materiale a contatto con il fluido
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Cosa mostra un collegamento a un punto di una pagina: keep (lo zoom del visualizzatore, predefinito), page (l'intera pagina) o una percentuale della dimensione del disegno, ad es. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Ciò che la sporcizia lascia passare della luce diurna sul vetro è superiore a 0 e al massimo 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Ciò che i fogli delle piante disegnano accanto ai loro locali, come legende e note
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Dove continuano {} conduttori che terminano su un rimando: nessun rimando dell'altro foglio punta indietro
 Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Quale proprietà del file riempie quale proprietà del progetto: Set.Nome=chiave della proprietà, separate da punto e virgola (predefinito: le proprietà con lo stesso nome definite nel progetto)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Quale rimando continua un conduttore sull'altro foglio: {} coppie di rimandi sono state unite nel loro ordine
+Which wires: all (default) or new, those no machine got yet or got otherwise (mark_wires_exported)	Quali fili: all (tutti, predefinito) o new, quelli che nessuna macchina ha ancora ricevuto o ha ricevuto diversi (mark_wires_exported)
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Chi ha approvato l'ultima revisione (revisione); {rev.2.approved_by}: quella precedente
 Whole drawing	Disegno intero
 Width (mm)	Larghezza (mm)
@@ -2807,6 +2842,7 @@ Wire refers to unknown connection class {}	Il collegamento fa riferimento alla c
 Wire {} – {} changed after it was wired	Il conduttore {} – {} è stato modificato dopo la cablatura
 Wire {} – {} changed after one end of it was connected	Il conduttore {} – {} è stato modificato dopo il collegamento di una sua estremità
 Wires at connection points	Conduttori ai punti di connessione
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	Fili nell'elenco: harness, panel (fili singoli del layout del quadro) o all (predefinito: harness, panel in un progetto senza cablaggi)
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Conduttori, simboli di cavo, definizioni di collegamento, definizioni di cavo, collegamenti bus e cavi di campo collegati al cavo della loro sigla
 Wires, cables and tubes	Conduttori, cavi e tubi
 Wiring machine	Macchina per la lavorazione dei conduttori
@@ -3004,6 +3040,7 @@ yellow	giallo
 {} has an unknown placeholder. Known are: {}	{} ha un segnaposto sconosciuto. Quelli noti sono: {}
 {} has neither a light distribution nor a luminous flux	{} non ha né distribuzione luminosa né flusso luminoso
 {} has no MTTFd, B10d, PL or PFHd	{} non ha né MTTFd, né B10d, né PL, né PFHd
+{} has no copper bars	{} non ha barre di rame
 {} has no door or window {}	{} non ha porta né finestra {}
 {} has no input or output {}	{} non ha alcun ingresso o uscita {}
 {} has no input {}	{} non ha alcun ingresso {}
