@@ -82,6 +82,7 @@ mod buildings_ui;
 mod harness_ui;
 mod integration_ui;
 mod languages_ui;
+mod machining_ui;
 mod config_ui;
 mod templates_ui;
 mod transfer_ui;
@@ -371,6 +372,7 @@ pub struct App {
     inspection_ui: inspection_ui::InspectionUi,
     singleline_ui: singleline_ui::SingleLineUi,
     languages_ui: languages_ui::LanguagesUi,
+    machining_ui: machining_ui::MachiningUi,
     tables_ui: tables_ui::TablesUi,
     config_ui: config_ui::ConfigUi,
     templates_ui: templates_ui::TemplatesUi,
@@ -876,6 +878,7 @@ impl App {
             inspection_ui: Default::default(),
             singleline_ui: Default::default(),
             languages_ui: Default::default(),
+            machining_ui: Default::default(),
             tables_ui: Default::default(),
             config_ui: Default::default(),
             templates_ui: templates_ui::TemplatesUi { recent: recent_templates, ..templates_ui::TemplatesUi::new(stored_templates) },
@@ -1728,6 +1731,7 @@ impl App {
         self.working_sections_ui.forget_project(self.current);
         self.review_ui.forget_project();
         self.languages_ui.forget_project();
+        self.machining_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
         self.find_ui.clear_results();
@@ -1765,6 +1769,7 @@ impl App {
         self.working_sections_ui.forget_project(self.current);
         self.review_ui.forget_project();
         self.languages_ui.forget_project();
+        self.machining_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
         // The server, the vault and the reconnect offer belong to the main project.
@@ -2411,6 +2416,7 @@ impl App {
             (&mut self.harness_ui.open, Pane::Tool(T::Harnesses)),
             (&mut self.field_ui.open, Pane::Tool(T::FieldWiring)),
             (&mut self.buildings_ui.open, Pane::Tool(T::Buildings)),
+            (&mut self.machining_ui.open, Pane::Tool(T::Machining)),
             (&mut self.plugs_ui.open, Pane::Tool(T::Plugs)),
             (&mut self.plc_ui.open, Pane::Tool(T::PlcHardware)),
             (&mut self.integration_ui.open, Pane::Tool(T::Integration)),
