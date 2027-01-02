@@ -52,9 +52,7 @@ impl App {
             }
         }
         if dialog.database {
-            for number in &dialog.parts {
-                self.parts_db.change(number, assign);
-            }
+            in_database(&mut self.parts_db, &dialog.parts, assign);
         }
         self.notify(ctx, tr_fmt!("Class {} assigned to {} parts", class.code, dialog.parts.len()));
     }

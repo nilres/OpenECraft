@@ -28,6 +28,13 @@ impl ClassDialog {
     }
 }
 
+/// Gives the `parts` of the database their class.
+pub fn in_database(db: &mut parts::PartsDb, parts: &[String], assign: impl Fn(&mut parts::Part)) {
+    for number in parts {
+        db.change(number, &assign);
+    }
+}
+
 /// What the user did in the dialog.
 #[derive(Clone, Debug, PartialEq)]
 pub enum ClassOut {
