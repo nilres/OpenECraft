@@ -243,6 +243,8 @@ fn the_commands_with_the_project_management_plugin_switched_off_are_refused_and_
         Step::Unassign(vec![page]),
         Step::Remove("PLC".into()),
         Step::RemoveContent("PLC".into()),
+        Step::AssignSection("PLC".into(), "Inputs".into(), vec![page]),
+        Step::Section("PLC".into(), "Inputs".into(), None),
         Step::ApplyConditions,
         Step::Repair,
     ];
@@ -502,4 +504,83 @@ fn a_group_typed_is_taken_when_its_field_is_left() {
     frame(&mut app, Vec::new());
     assert!(app.projects_ui.option_group.is_none());
     assert_eq!((app.session.prj.model_options.options[0].group.as_str(), app.session.history.rev), ("Control", rev));
+}
+
+#[test]
+fn the_options_are_listed_by_group_and_filtered() {
+    let mut prj = Project::new_default();
+    for (name, group) in [("690 V", "Voltage"), ("Heater", ""), ("Star-delta", "Start"), ("400 V", "Voltage")] {
+        options::define(&mut prj, name, "", "").unwrap();
+        options::set_group(&mut prj, name, group).unwrap();
+    }
+    options::set_active(&mut prj, "690 V", false).unwrap();
+    let rows = |text: &str, state| option_rows(&prj, text, state).into_iter().map(|(g, rows)| (g, rows.iter().map(|i| prj.model_options.options[*i].name.as_str()).collect::<Vec<_>>())).collect::<Vec<_>>();
+    let (start, voltage) = ("Start".to_string(), "Voltage".to_string());
+    assert_eq!(rows("", None), [(String::new(), vec!["Heater"]), (start.clone(), vec!["Star-delta"]), (voltage.clone(), vec!["690 V", "400 V"])]);
+    assert_eq!(rows(" volt", Some(true)), [(voltage.clone(), vec!["400 V"])]);
+    assert_eq!(rows("star", None), [(start, vec!["Star-delta"])]);
+    assert_eq!(rows("", Some(false)), [(voltage, vec!["690 V"])]);
+    assert!(rows("pump", None).is_empty());
+}
+
+#[test]
+fn drawing_folded_and_filtered_options_writes_nothing() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = with_options_and_subproject();
+    for name in ["230 V", "400 V"] {
+        options::define(&mut prj, name, "", "").unwrap();
+        options::set_group(&mut prj, name, "Voltage").unwrap();
+    }
+    app.replace_project(prj, None);
+    app.projects_ui.tab = Tab::Options;
+    let before = project(&app.session);
+    for (filter, state, closed) in [("", None, false), ("", None, true), ("volt", None, true), ("volt", Some(false), false)] {
+        app.projects_ui.option_filter = filter.into();
+        app.projects_ui.option_state = state;
+        app.projects_ui.closed_groups = if closed { ["Voltage".to_string()].into() } else { Default::default() };
+        for _ in 0..2 {
+            ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200., 900.))), ..Default::default() }, |ui| pane(&mut app, ui)).drop_without_applying_deltas();
+        }
+    }
+    app.session.commit(true);
+    assert!(project(&app.session) == before);
+}
+
+#[test]
+fn every_click_on_a_section_is_one_named_step() {
+    let mut session = session();
+    let page = page_ids(&session)[1];
+    step(&mut session, Step::Define("PLC".into())).unwrap();
+    one_step(&mut session, "assign_model_option", |s| step(s, Step::AssignSection("PLC".into(), " Inputs ".into(), vec![page]))).unwrap();
+    let sections = |s: &Session| s.prj.model_options.options[0].sections.keys().cloned().collect::<Vec<_>>();
+    assert_eq!(sections(&session), ["Inputs"]);
+    one_step(&mut session, "set_model_option_section", |s| step(s, Step::Section("PLC".into(), "Inputs".into(), Some(" Outputs ".into())))).unwrap();
+    assert_eq!(sections(&session), ["Outputs"]);
+    refused(&mut session, |s| step(s, Step::Section("PLC".into(), "Inputs".into(), None)));
+    one_step(&mut session, "set_model_option_section", |s| step(s, Step::Section("PLC".into(), "Outputs".into(), None))).unwrap();
+    assert!(sections(&session).is_empty() && session.prj.model_options.options[0].members.contains(&page));
+}
+
+#[test]
+fn a_section_name_typed_is_taken_when_its_field_is_left() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = with_options_and_subproject();
+    let page = prj.pages[1].id;
+    options::assign_to_section(&mut prj, "PLC", "Inputs", &[page]).unwrap();
+    app.replace_project(prj, None);
+    app.projects_ui.tab = Tab::Options;
+    let mut typed = |name: &str| {
+        app.projects_ui.section_name = Some(("PLC".into(), "Inputs".into(), name.into()));
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1600., 1200.))), ..Default::default() };
+        ctx.run_ui(input, |ui| pane(&mut app, ui)).drop_without_applying_deltas();
+        assert!(app.projects_ui.section_name.is_none());
+        (app.session.prj.model_options.options[0].sections.keys().cloned().collect::<Vec<_>>(), app.session.history.rev)
+    };
+    let (kept, rev) = typed("  ");
+    assert_eq!(kept, ["Inputs"], "an empty name keeps the old one");
+    let (named, after) = typed(" Outputs ");
+    assert_eq!(named, ["Outputs"]);
+    assert!(after != rev);
 }
