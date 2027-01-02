@@ -440,8 +440,8 @@ Connection {} is drawn: its planned definition point on page {} is not read	Cone
 Connections of the conductors	Conexiunile conductoarelor
 Connector pin-outs and flat cables	Configurația pinilor conectorilor și cabluri plate
 Connector pin-outs: mating faces and pin tables (SVG)	Configurația pinilor conectorilor: fețe de cuplare și tabele de pini (SVG)
-Contact	Contact
 Connects automatically: the connections are made from the drawing	Conectează automat: conexiunile se obțin din desen
+Contact	Contact
 Contact material	Material de contact
 Contactor (single-line)	Contactor (monofilar)
 Contactor at least (AC-3)	Contactor minim (AC-3)
@@ -3091,7 +3091,6 @@ is at most	este cel mult
 is empty	este gol
 is not	nu este
 is not empty	nu este gol
-is one of	este unul dintre
 it has the part of its area	are articolul zonei sale
 it is a level of a multi-level terminal	este un nivel al unei borne cu mai multe niveluri
 it is open	este deschisă

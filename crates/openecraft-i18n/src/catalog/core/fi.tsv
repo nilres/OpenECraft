@@ -712,8 +712,8 @@ Connection {} is drawn: its planned definition point on page {} is not read	Yhte
 Connections of the conductors	Johtimien liitokset
 Connector pin-outs and flat cables	Liittimien nastajärjestykset ja lattakaapelit
 Connector pin-outs: mating faces and pin tables (SVG)	Liittimien nastajärjestykset: liitinpinnat ja nastataulukot (SVG)
-Contact	Koskettimet
 Connects automatically: the connections are made from the drawing	Yhdistää automaattisesti: yhteydet muodostetaan piirustuksesta
+Contact	Koskettimet
 Contact material	Kosketinmateriaali
 Contactor (single-line)	Kontaktori (yksiviivakaavio)
 Contactor at least (AC-3)	Kontaktori vähintään (AC-3)
@@ -4508,7 +4508,6 @@ is at most	on enintään
 is empty	on tyhjä
 is not	ei ole
 is not empty	ei ole tyhjä
-is one of	on jokin seuraavista
 it has the part of its area	sillä on alueensa osa
 it is a level of a multi-level terminal	se on kerrosriviliittimen kerros
 it is open	se on avoin

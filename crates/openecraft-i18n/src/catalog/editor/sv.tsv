@@ -164,8 +164,8 @@ Across flats	Nyckelvidd
 Active: a filter that is not active stays in the form and keeps every row	Aktivt: ett filter som inte är aktivt finns kvar i formuläret och behåller alla rader
 Actuators on the door	Manöverdon i dörren
 Add I/O point texts	Lägg till texter för en I/O-punkt
-Add a change by a value	Lägg till en ändring med ett värde
 Add a cable part…	Lägg till en kabelartikel…
+Add a change by a value	Lägg till en ändring med ett värde
 Add a command	Lägg till ett kommando
 Add a fixing here	Lägg till ett fäste här
 Add a level	Lägg till nivå
@@ -1258,8 +1258,8 @@ Every part of the project with its quantity and devices, by manufacturer, produc
 Every project without a value of its own takes this one	Varje projekt utan eget värde tar detta
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Varje start börjar utan projekt: senaste projekt, demo- och exempelprojekten och självstudien
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Varje verktyg är en panel: dra dess flik bredvid sidan, till navigatorerna eller ut som ett fönster.
-Every variant	Varje variant
 Every user property is in use	Alla användaregenskaper används
+Every variant	Varje variant
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Varje ledning mellan två anslutningspunkter får ett eget nummer, t.ex. för förkapade ledningar: en förbindelse från A via B till C får två.
 Everything	Allt
 Everything solid	Allt ogenomskinligt
@@ -1836,8 +1836,8 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Utelämna rumme
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Utelämna locken på alla kabelkanaler i 3D-vyn: ledarna i dem syns
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Utelämna solcellsfältens moduler i 3D-vyn: skenor, takkrokar, stativ, jordning och kablage syns
 Leave repeated values of the first column blank	Lämna upprepade värden i den första kolumnen tomma
-Leave the tool (Esc)	Lämna verktyget (Esc)
 Leave the device without a tag	Lämna apparaten utan beteckning
+Leave the tool (Esc)	Lämna verktyget (Esc)
 Left / top edge	Vänster / övre kant
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Lämnade som de är ({}): ingen plats, en kabelkanal tvärs över, eller något monterat på dem skulle hamna utanför änden
 Left button	Vänster knapp
@@ -2274,9 +2274,9 @@ No option fits the filter.	Inget alternativ matchar filtret.
 No other cabinet in the project	Inget annat skåp i projektet
 No other symbol fits these placements	Ingen annan symbol passar dessa placeringar
 No panel items: place the devices in the panel layout.	Inga layoutobjekt: placera apparaterna i skåplayouten.
-No part yet	Ännu ingen artikel
 No part matches.	Ingen artikel matchar.
 No part of the list fits	Ingen artikel i listan passar
+No part yet	Ännu ingen artikel
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Inga artiklar är märkta för golvmontage ännu. Märk en i artikelhanteringen: artikelredigeraren › Monteringsdata › Golvmontage.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Inga artiklar är märkta för väggmontage ännu. Märk en i artikelhanteringen: artikelredigeraren › Monteringsdata › Väggmontage.
 No parts of the product group Cables in the parts database.	Inga artiklar i produktgruppen Kablar i artikeldatabasen.
@@ -2356,8 +2356,8 @@ Not this time	Inte den här gången
 Not to be wired for now; say why in the note	Ska inte kopplas in tills vidare; ange varför i anteckningen
 Not working	Inte i drift
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Inget kan skrivas i projektmappen: ändringarna finns bara i det här programmets minne. Låt det vara öppet och frigör utrymme på enheten, tillåt skrivning i mappen eller återställ anslutningen till den: programmet försöker igen av sig självt. Eller spara projektet på en annan plats med Spara som; om en ritning inte kan läsas för det, låt programmet vara öppet tills mappen är tillbaka.
-Nothing drawn yet.	Inget ritat ännu.
 Nothing changes	Inget ändras
+Nothing drawn yet.	Inget ritat ännu.
 Nothing exchanged yet.	Inget har utbytts ännu.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Ingenting har ändrats ännu. Manövrera en apparat, eller Alt+klicka på en ledning eller en symbol på sidan för att följa dess spänning eller ström.
 Nothing has the code {}	Inget har koden {}
@@ -2535,7 +2535,6 @@ Operations / year	Manövrer / år
 Optimize	Optimera
 Optimize pieces…	Optimera delar…
 Optimize terminals drawn in pieces	Optimera plintar ritade i delar
-Option {}	Alternativ {}
 Optional	Valfri
 Options	Alternativ
 Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Eller ledare och area: 4x1.5, 4G1.5 (med skyddsledare), 2x2x0.5 (par)
@@ -3638,7 +3637,6 @@ Switch the option on	Slå på alternativet
 Switch to Advanced	Växla till Avancerad
 Switch to Basic	Växla till Grundläggande
 Switch ⏷	Växla ⏷
-Switched off	Avstängda
 Switched off for this installation ({})	Avstängt för den här installationen ({})
 Switched off on this computer ({})	Avstängt på den här datorn ({})
 Switched on	Påslagna

@@ -441,8 +441,8 @@ Connection {} is drawn: its planned definition point on page {} is not read	Spoj
 Connections of the conductors	Spoje vodičů
 Connector pin-outs and flat cables	Zapojení konektorů a ploché kabely
 Connector pin-outs: mating faces and pin tables (SVG)	Zapojení konektorů: čelní strany a tabulky pinů (SVG)
-Contact	Kontakt
 Connects automatically: the connections are made from the drawing	Spojuje automaticky: spojení vznikají z výkresu
+Contact	Kontakt
 Contact material	Materiál kontaktů
 Contactor (single-line)	Stykač (jednopólové zobrazení)
 Contactor at least (AC-3)	Stykač nejméně (AC-3)
@@ -3093,7 +3093,6 @@ is at most	je nejvýše
 is empty	je prázdné
 is not	není
 is not empty	není prázdné
-is one of	je jedním z
 it has the part of its area	má artikl své oblasti
 it is a level of a multi-level terminal	je patrem patrové svorky
 it is open	je otevřená

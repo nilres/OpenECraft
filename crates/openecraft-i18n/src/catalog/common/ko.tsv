@@ -732,8 +732,8 @@ Parts	부품
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	부품(CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	합격
 Password	암호
-Per piece	부품당
 Paste	붙여넣기
+Per piece	부품당
 Phase sequence	상순
 Phases	상
 Phone	전화
@@ -746,8 +746,8 @@ Place	자리
 Placed	배치됨
 Placement	배치
 Placement scheme	배치 스키마
-Plan symbol	평면도 기호
 Placement schemes	배치 스키마
+Plan symbol	평면도 기호
 Plate on stand-offs	스페이서 위의 판
 Plate standoff	판 스페이서
 Plinth	받침대

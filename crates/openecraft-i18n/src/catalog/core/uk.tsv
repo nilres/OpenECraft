@@ -439,8 +439,8 @@ Connection {} is drawn: its planned definition point on page {} is not read	З�
 Connections of the conductors	З'єднання провідників
 Connector pin-outs and flat cables	Розпіновки роз'ємів і плоскі кабелі
 Connector pin-outs: mating faces and pin tables (SVG)	Розпіновки роз'ємів: боки з'єднання і таблиці контактів (SVG)
-Contact	Контакт
 Connects automatically: the connections are made from the drawing	З’єднує автоматично: з’єднання беруться з креслення
+Contact	Контакт
 Contact material	Матеріал контактів
 Contactor (single-line)	Контактор (однолінійне зображення)
 Contactor at least (AC-3)	Контактор щонайменше (AC-3)
@@ -3089,7 +3089,6 @@ is at most	не більше
 is empty	порожнє
 is not	не дорівнює
 is not empty	не порожнє
-is one of	є одним із
 it has the part of its area	вона має виріб своєї області
 it is a level of a multi-level terminal	це ярус багатоярусної клеми
 it is open	вона відкрита

@@ -171,8 +171,8 @@ Across flats	Sleutelwijdte
 Active: a filter that is not active stays in the form and keeps every row	Actief: een filter dat niet actief is, blijft in het formulier en behoudt alle rijen
 Actuators on the door	Bedieningselementen in de deur
 Add I/O point texts	Teksten van een I/O-punt toevoegen
-Add a change by a value	Een wijziging door een waarde toevoegen
 Add a cable part…	Kabelartikel toevoegen…
+Add a change by a value	Een wijziging door een waarde toevoegen
 Add a command	Een opdracht toevoegen
 Add a fixing here	Bevestiging hier toevoegen
 Add a level	Niveau toevoegen
@@ -1272,8 +1272,8 @@ Every part of the project with its quantity and devices, by manufacturer, produc
 Every project without a value of its own takes this one	Elk project zonder eigen waarde neemt deze over
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Elke start begint zonder project: recente projecten, de demo- en voorbeeldprojecten en de tutorial
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Elk hulpmiddel is een paneel: sleep het tabblad naast de pagina, naar de navigators of los als venster.
-Every variant	Elke variant
 Every user property is in use	Elke gebruikerseigenschap is in gebruik
+Every variant	Elke variant
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Elke draad tussen twee aansluitpunten krijgt een eigen nummer, bijv. voor voorgesneden draden: een verbinding van A via B naar C krijgt er twee.
 Everything	Alles
 Everything solid	Alles ondoorzichtig
@@ -1853,8 +1853,8 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	De plafonds van
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	In de 3D-weergave de deksels van alle kabelgoten weglaten: de draden erin zijn zichtbaar
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	De modules van de PV-velden in de 3D-weergave weglaten: rails, dakhaken, montagevoeten, aarding en bekabeling worden zichtbaar
 Leave repeated values of the first column blank	Herhaalde waarden van de eerste kolom leeg laten
-Leave the tool (Esc)	Gereedschap verlaten (Esc)
 Leave the device without a tag	Het apparaat zonder aanduiding laten
+Leave the tool (Esc)	Gereedschap verlaten (Esc)
 Left / top edge	Linker- / bovenrand
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Ongewijzigd gelaten ({}): geen ruimte, een kabelgoot eroverheen, of iets wat erop gemonteerd is zou voorbij het uiteinde liggen
 Left button	Linkerknop
@@ -2291,9 +2291,9 @@ No option fits the filter.	Geen optie voldoet aan het filter.
 No other cabinet in the project	Geen andere kast in het project
 No other symbol fits these placements	Geen ander symbool past bij deze plaatsingen
 No panel items: place the devices in the panel layout.	Geen elementen: plaats de apparaten in de kastlay-out.
-No part yet	Nog geen artikel
 No part matches.	Geen artikel komt overeen.
 No part of the list fits	Geen artikel van de lijst past
+No part yet	Nog geen artikel
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Nog geen artikelen gemarkeerd voor vloermontage. Markeer er een in het artikelbeheer: artikeleditor › Montagegegevens › Vloermontage.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Nog geen artikelen gemarkeerd voor wandmontage. Markeer er een in het artikelbeheer: artikeleditor › Montagegegevens › Wandmontage.
 No parts of the product group Cables in the parts database.	Geen artikelen van de productgroep Kabels in de artikeldatabase.
@@ -2373,8 +2373,8 @@ Not this time	Deze keer niet
 Not to be wired for now; say why in the note	Voorlopig niet bedraden; geef de reden in de opmerking
 Not working	Niet in bedrijf
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Er kan niets in de projectmap worden geschreven: de wijzigingen staan alleen in het geheugen van dit programma. Houd het open en maak ruimte vrij op het station, sta schrijven in de map toe of herstel de verbinding ermee: het programma probeert het vanzelf opnieuw. Of sla het project op een andere plaats op met Opslaan als; kan een tekening daarvoor niet worden gelezen, houd het programma dan open tot de map er weer is.
-Nothing drawn yet.	Nog niets getekend.
 Nothing changes	Er verandert niets
+Nothing drawn yet.	Nog niets getekend.
 Nothing exchanged yet.	Nog niets uitgewisseld.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Er is nog niets veranderd. Bedien een apparaat, of Alt+klik op een draad of een symbool op de pagina om de spanning of stroom ervan te volgen.
 Nothing has the code {}	Niets heeft de code {}
@@ -2552,7 +2552,6 @@ Operations / year	Schakelcycli / jaar
 Optimize	Optimaliseren
 Optimize pieces…	Delen optimaliseren…
 Optimize terminals drawn in pieces	In delen getekende klemmen optimaliseren
-Option {}	Optie {}
 Optional	Optioneel
 Options	Opties
 Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Of aders en doorsnede: 4x1.5, 4G1.5 (met beschermingsleiding), 2x2x0.5 (paren)
@@ -3662,7 +3661,6 @@ Switch the option on	Optie inschakelen
 Switch to Advanced	Naar Gevorderd schakelen
 Switch to Basic	Naar Basis schakelen
 Switch ⏷	Omschakelen ⏷
-Switched off	Uitgeschakeld
 Switched off for this installation ({})	Uitgeschakeld voor deze installatie ({})
 Switched off on this computer ({})	Uitgeschakeld op deze computer ({})
 Switched on	Ingeschakeld
@@ -3692,8 +3690,8 @@ Table import failed: {}	Tabel importeren mislukt: {}
 Tablet mode	Tabletmodus
 Tag field	Aanduidingsveld
 Tag placed by hand	Aanduiding handmatig geplaatst
-Take back this change	Alles eigene terugnemen
 Tags to be numbered later (-K1?)	Later te nummeren aanduidingen (-K1?)
+Take back this change	Alles eigene terugnemen
 Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Vrije nummers vanaf de startwaarde gebruiken; anders doorgaan na het hoogste nummer van wat niet wordt genummerd
 Take from the project	Uit het project overnemen
 Take multi-line from the open page	Meerpolig overnemen van de open pagina

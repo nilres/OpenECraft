@@ -442,8 +442,8 @@ Connection {} is drawn: its planned definition point on page {} is not read	Forb
 Connections of the conductors	Ledernes forbindelser
 Connector pin-outs and flat cables	Stikforbindelsers benforbindelse og fladkabler
 Connector pin-outs: mating faces and pin tables (SVG)	Stikforbindelsers benforbindelse: stiksider og bentabeller (SVG)
-Contact	Kontakt
 Connects automatically: the connections are made from the drawing	Forbinder automatisk: forbindelserne dannes ud fra tegningen
+Contact	Kontakt
 Contact material	Kontaktmateriale
 Contactor (single-line)	Kontaktor (enstreget)
 Contactor at least (AC-3)	Kontaktor mindst (AC-3)
@@ -3100,7 +3100,6 @@ is at most	er højst
 is empty	er tom
 is not	er ikke
 is not empty	er ikke tom
-is one of	er en af
 it has the part of its area	den har artiklen for sit område
 it is a level of a multi-level terminal	den er en etage i en etageklemme
 it is open	den er åben

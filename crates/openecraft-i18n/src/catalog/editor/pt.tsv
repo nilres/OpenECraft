@@ -171,8 +171,8 @@ Across flats	Entre faces
 Active: a filter that is not active stays in the form and keeps every row	Ativo: um filtro que não está ativo fica no formulário e mantém todas as linhas
 Actuators on the door	Atuadores na porta
 Add I/O point texts	Adicionar textos de um ponto de E/S
-Add a change by a value	Adicionar uma alteração por um valor
 Add a cable part…	Adicionar uma peça de cabo…
+Add a change by a value	Adicionar uma alteração por um valor
 Add a command	Adicionar um comando
 Add a fixing here	Adicionar uma fixação aqui
 Add a level	Adicionar nível
@@ -1271,8 +1271,8 @@ Every part of the project with its quantity and devices, by manufacturer, produc
 Every project without a value of its own takes this one	Todo projeto sem valor próprio usa este
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Cada início começa sem projeto: projetos recentes, os projetos de demonstração e de exemplo e o tutorial
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Cada ferramenta é um painel: arraste sua guia ao lado da página, para os navegadores ou para fora como janela.
-Every variant	Cada variante
 Every user property is in use	Todas as propriedades do usuário estão em uso
+Every variant	Cada variante
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Cada fio entre dois pontos de conexão recebe o seu próprio número, p. ex. para fios pré-cortados: uma conexão em laço de A por B até C recebe dois.
 Everything	Tudo
 Everything solid	Tudo opaco
@@ -1852,8 +1852,8 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Omitir os tetos
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Na vista 3D, omitir as tampas de todas as canaletas: os fios nelas ficam visíveis
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omitir os módulos dos arranjos FV na vista 3D: veem-se os trilhos, ganchos de telhado, suportes, o aterramento e o cabeamento
 Leave repeated values of the first column blank	Deixar em branco os valores repetidos da primeira coluna
-Leave the tool (Esc)	Sair da ferramenta (Esc)
 Leave the device without a tag	Deixar o dispositivo sem identificador
+Leave the tool (Esc)	Sair da ferramenta (Esc)
 Left / top edge	Borda esquerda / superior
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Mantidos como estão ({}): não há espaço, uma canaleta os cruza ou algo montado neles ficaria além da extremidade
 Left button	Botão esquerdo
@@ -2290,9 +2290,9 @@ No option fits the filter.	Nenhuma opção corresponde ao filtro.
 No other cabinet in the project	Nenhum outro armário no projeto
 No other symbol fits these placements	Nenhum outro símbolo se ajusta a estas colocações
 No panel items: place the devices in the panel layout.	Nenhum item do painel: posicione os dispositivos no layout do painel.
-No part yet	Ainda sem peça
 No part matches.	Nenhuma peça corresponde.
 No part of the list fits	Nenhuma peça da lista serve
+No part yet	Ainda sem peça
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Ainda não há peças marcadas para montagem no piso. Marque uma no gerenciamento de peças: editor de peças › Dados de montagem › Montagem no piso.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Ainda não há peças marcadas para montagem na parede. Marque uma no gerenciamento de peças: editor de peças › Dados de montagem › Montagem na parede.
 No parts of the product group Cables in the parts database.	Nenhuma peça do grupo de produtos Cabos no banco de dados de peças.
@@ -2372,8 +2372,8 @@ Not this time	Agora não
 Not to be wired for now; say why in the note	Não fiar por enquanto; informe o motivo na nota
 Not working	Sem funcionar
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Não é possível gravar nada na pasta do projeto: as alterações estão apenas na memória deste programa. Mantenha-o aberto e libere espaço na unidade, permita a gravação na pasta ou restabeleça a conexão com ela: o programa tenta novamente por conta própria. Ou salve o projeto em outro lugar com Salvar como; se um desenho não puder ser lido para isso, mantenha o programa aberto até a pasta voltar.
-Nothing drawn yet.	Nada desenhado ainda.
 Nothing changes	Nada muda
+Nothing drawn yet.	Nada desenhado ainda.
 Nothing exchanged yet.	Nada foi trocado ainda.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Nada mudou ainda. Acione um dispositivo ou use Alt+clique em um fio ou símbolo da página para acompanhar sua tensão ou corrente.
 Nothing has the code {}	Nada tem o código {}
@@ -2551,7 +2551,6 @@ Operations / year	Manobras / ano
 Optimize	Otimizar
 Optimize pieces…	Otimizar partes…
 Optimize terminals drawn in pieces	Otimizar bornes desenhados em partes
-Option {}	Opção {}
 Optional	Opcional
 Options	Opções
 Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Ou veias e seção: 4x1.5, 4G1.5 (com condutor de proteção), 2x2x0.5 (pares)
@@ -3659,7 +3658,6 @@ Switch the option on	Ativar a opção
 Switch to Advanced	Mudar para Avançado
 Switch to Basic	Mudar para Básico
 Switch ⏷	Alternar ⏷
-Switched off	Desativadas
 Switched off for this installation ({})	Desativado para esta instalação ({})
 Switched off on this computer ({})	Desativado neste computador ({})
 Switched on	Ativadas
@@ -3688,8 +3686,8 @@ Table import failed: {}	Falha na importação da tabela: {}
 Tablet mode	Modo tablet
 Tag field	Campo de identificador
 Tag placed by hand	Identificador posicionado manualmente
-Take back this change	Desfazer tudo o que é próprio
 Tags to be numbered later (-K1?)	Identificadores a numerar depois (-K1?)
+Take back this change	Desfazer tudo o que é próprio
 Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Usar os números livres a partir do valor inicial; caso contrário, continuar após o maior número do que não é numerado
 Take from the project	Adotar do projeto
 Take multi-line from the open page	Usar multifilar da página aberta
@@ -4544,11 +4542,11 @@ from	de
 from the definition point on page {}	do ponto de definição na página {}
 from the parts	das peças
 from the wire	do fio
+from this many cores in use	a partir deste número de condutores em uso
 from three pieces on	a partir de três peças
 from two pieces on	a partir de duas peças
 from {}	de {}
 further pieces	outras peças
-from this many cores in use	a partir deste número de condutores em uso
 given	fixado
 grey: taken over	cinza: herdado
 grows	cresce

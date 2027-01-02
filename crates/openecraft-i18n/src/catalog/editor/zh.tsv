@@ -1208,8 +1208,8 @@ Every part of the project with its quantity and devices, by manufacturer, produc
 Every project without a value of its own takes this one	每个没有自己值的项目都采用此值
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	每次启动时不打开项目：最近的项目、演示和示例项目以及教程
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	每个工具都是一个窗格：将其选项卡拖到页面旁、导航器中或作为窗口拖出。
-Every variant	每个变体
 Every user property is in use	所有用户属性都在使用
+Every variant	每个变体
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	两个连接点之间的每根导线都有自己的编号，例如用于预切导线：从 A 经 B 到 C 的环接连接有两个编号。
 Everything	全部
 Everything solid	全部不透明
@@ -1768,8 +1768,8 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	在三维视图
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	在 3D 视图中省略所有线槽的盖板：可以看到其中的导线
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	在 3D 视图中隐藏光伏阵列的组件：可看到导轨、屋顶挂钩、支架底座、接地和电缆
 Leave repeated values of the first column blank	第一列中重复的值留空
-Leave the tool (Esc)	退出工具（Esc）
 Leave the device without a tag	设备不带标识符
+Leave the tool (Esc)	退出工具（Esc）
 Left / top edge	左 / 上边缘
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	保持不变 ({})：空间不足、有线槽横穿，或安装在其上的元素将超出末端
 Left button	左键
@@ -2195,9 +2195,9 @@ No numbers for	不编号
 No option fits the filter.	没有符合筛选条件的选项。
 No other cabinet in the project	项目中没有其他机柜
 No panel items: place the devices in the panel layout.	没有布局元件：请在安装板布局中放置设备。
-No part yet	尚无物品
 No part matches.	没有匹配的部件。
 No part of the list fits	列表中没有合适的部件
+No part yet	尚无物品
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	尚无标记为落地安装的部件。请在部件管理中标记：部件编辑器 › 安装数据 › 落地安装。
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	尚无标记为墙面安装的部件。请在部件管理中标记：部件编辑器 › 安装数据 › 墙面安装。
 No parts of the product group Cables in the parts database.	部件数据库中没有产品组“电缆”的部件。
@@ -2270,8 +2270,8 @@ Not this time	这次不安装
 Not to be wired for now; say why in the note	目前不接线；请在注释中说明原因
 Not working	未工作
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	无法向项目文件夹写入任何内容：更改仅保存在本程序的内存中。请保持程序打开，并释放驱动器上的空间、允许写入该文件夹或恢复与它的连接：程序会自动重试。或者用“另存为”将项目保存到其他位置；如果为此无法读取某个图纸，请保持程序打开，直到该文件夹恢复可用。
-Nothing drawn yet.	尚未绘制任何内容。
 Nothing changes	没有任何更改
+Nothing drawn yet.	尚未绘制任何内容。
 Nothing exchanged yet.	尚未进行任何交换。
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	尚无任何变化。操作一个设备，或在页上的导线或符号上按 Alt+单击，以跟踪其电压或电流。
 Nothing has the code {}	没有与代码 {} 对应的内容
@@ -2442,7 +2442,6 @@ Operations / year	操作次数 / 年
 Optimize	优化
 Optimize pieces…	优化各部分…
 Optimize terminals drawn in pieces	优化分成多个部分绘制的端子
-Option {}	选项 {}
 Optional	可选
 Options	选项
 Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	或芯线数和截面：4x1.5、4G1.5（含保护导线）、2x2x0.5（线对）
@@ -3497,7 +3496,6 @@ Switch the option on	激活选项
 Switch to Advanced	切换到高级
 Switch to Basic	切换到基础
 Switch ⏷	切换 ⏷
-Switched off	未激活
 Switched off for this installation ({})	已为此安装关闭（{}）
 Switched off on this computer ({})	已在此计算机上关闭（{}）
 Switched on	已激活

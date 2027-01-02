@@ -1765,8 +1765,8 @@ Every project without a value of its own takes this one	Jokainen projekti ilman 
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Jokainen käynnistys alkaa ilman projektia: viimeisimmät projektit, esittely- ja esimerkkiprojektit sekä opetusohjelma
 Every symbol of the project is placed	Jokainen projektin symboli on sijoitettu
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Jokainen työkalu on ruutu: vedä sen välilehti sivun viereen, navigaattoreihin tai ulos ikkunaksi.
-Every variant	Jokainen muunnelma
 Every user property is in use	Kaikki käyttäjän ominaisuudet ovat käytössä
+Every variant	Jokainen muunnelma
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Jokainen kahden liitäntäpisteen välinen johto saa oman numeronsa, esim. valmiiksi katkaistuja johtoja varten: A:sta B:n kautta C:hen kulkeva yhteys saa kaksi.
 Everyone who can see the repository sees it at once	Kaikki, jotka näkevät tietovaraston, näkevät sen heti
 Everything	Kaikki
@@ -2543,8 +2543,8 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Jätä aurinkopaneelikenttien moduulit pois 3D-näkymästä: kiskot, kattokoukut, telineet, maadoitus ja kaapelointi näkyvät
 Leave out the walls between the eye and the inside of the room or enclosure in the 3D view	Jätä katsojan ja tilan tai kotelon sisäosan väliset seinät pois 3D-näkymästä
 Leave repeated values of the first column blank	Jätä ensimmäisen sarakkeen toistuvat arvot tyhjiksi
-Leave the tool (Esc)	Poistu työkalusta (Esc)
 Leave the device without a tag	Jätä laite ilman tunnusta
+Leave the tool (Esc)	Poistu työkalusta (Esc)
 Led by routing rule {}, {}	Reitityssäännön {} ohjaama, {}
 Led by the control points of {}, which is gone	Kohteen {} ohjauspisteiden ohjaama (kohde on poistettu)
 Left / top edge	Vasen / yläreuna
@@ -3118,8 +3118,8 @@ No page pictures yet: the GitHub workflow of the project makes them, which Set u
 No panel items: place the devices in the panel layout.	Ei asennusosia: sijoita laitteet kaappiasennukseen.
 No part	Ei osaa
 No part matches.	Mikään osa ei vastaa.
-No part yet	Ei vielä artikkelia
 No part of the list fits	Mikään luettelon tuote ei sovi
+No part yet	Ei vielä artikkelia
 No part yet: placed with this one, which becomes its part	Ei vielä osaa: sijoitetaan tällä osalla, josta tulee sen osa
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Lattia-asennukseen merkittyjä osia ei vielä ole. Merkitse osa osien hallinnassa: osaeditori › Asennustiedot › Lattia-asennus.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Seinäasennukseen merkittyjä osia ei vielä ole. Merkitse osa osien hallinnassa: osaeditori › Asennustiedot › Seinäasennus.
@@ -3233,8 +3233,8 @@ Not this time	Ei tällä kertaa
 Not to be wired for now; say why in the note	Ei johdoteta toistaiseksi; kerro syy huomautuksessa
 Not working	Ei toiminnassa
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Projektikansioon ei voi kirjoittaa mitään: muutokset ovat vain tämän ohjelman muistissa. Pidä ohjelma auki ja vapauta tilaa asemalta, salli kirjoittaminen kansioon tai palauta yhteys siihen: ohjelma yrittää itse uudelleen. Tai tallenna projekti toiseen paikkaan Tallenna nimellä -toiminnolla; jos jotakin piirustusta ei voi lukea sitä varten, pidä ohjelma auki, kunnes kansio on taas käytettävissä.
-Nothing drawn yet.	Mitään ei ole vielä piirretty.
 Nothing changes	Mikään ei muutu
+Nothing drawn yet.	Mitään ei ole vielä piirretty.
 Nothing exchanged yet.	Mitään ei ole vielä siirretty.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Mikään ei ole vielä muuttunut. Käytä laitetta tai Alt+napsauta sivulla johtoa tai symbolia seurataksesi sen jännitettä tai virtaa.
 Nothing has the code {}	Koodia {} ei ole millään
@@ -3449,7 +3449,6 @@ Operations / year	Kytkentäkerrat / vuosi
 Optimize	Optimoi
 Optimize pieces…	Optimoi palat…
 Optimize terminals drawn in pieces	Optimoi paloina piirretyt riviliittimet
-Option {}	Vaihtoehto {}
 Optional	Valinnainen
 Optional on this computer: the sign-in token is protected by the credential store of the system. Your password is never saved; the server expiry still applies.	Valinnainen tällä tietokoneella: kirjautumistunnusta suojaa järjestelmän tunnistetietojen säilö. Salasanaasi ei koskaan tallenneta; palvelimen voimassaoloaika on silti voimassa.
 Options	Vaihtoehdot
@@ -4950,7 +4949,6 @@ Switch to Advanced	Vaihda tasoon Edistynyt
 Switch to Basic	Vaihda tasoon Perus
 Switch to it	Vaihda siihen
 Switch ⏷	Vaihda ⏷
-Switched off	Pois päältä
 Switched off for this installation ({})	Poistettu käytöstä tässä asennuksessa ({})
 Switched off on this computer ({})	Poistettu käytöstä tässä tietokoneessa ({})
 Switched on	Päällä

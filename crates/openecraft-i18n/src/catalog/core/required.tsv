@@ -777,10 +777,10 @@ Connections by source and target	Verbindungen nach Quelle und Ziel	Liaisons par 
 Connections of the conductors	Verbindungen der Leiter	Connexions des conducteurs	Conexiones de los conductores
 Connector pin-outs and flat cables	Steckerbelegungen und Flachbandkabel	Brochages des connecteurs et câbles plats	Asignación de pines de conectores y cables planos
 Connector pin-outs: mating faces and pin tables (SVG)	Steckerbelegungen: Steckseiten und Pintabellen (SVG)	Brochages des connecteurs : faces d'accouplement et tableaux des broches (SVG)	Asignación de pines: caras de acoplamiento y tablas de pines (SVG)
+Connects automatically: the connections are made from the drawing	Verbindet automatisch: Die Verbindungen entstehen aus der Zeichnung	Connecte automatiquement : les liaisons sont tirées du dessin	Conecta automáticamente: las conexiones se obtienen del dibujo
 Contact	Kontakt	Contact	Contacto
 Contact L	Kontakt L	Contact L	Contacto L
 Contact N	Kontakt N	Contact N	Contacto N
-Connects automatically: the connections are made from the drawing	Verbindet automatisch: Die Verbindungen entstehen aus der Zeichnung	Connecte automatiquement : les liaisons sont tirées du dessin	Conecta automáticamente: las conexiones se obtienen del dibujo
 Contact material	Kontaktmaterial	Matériau des contacts	Material de los contactos
 Contactor (single-line)	Schütz (einpolig dargestellt)	Contacteur (unifilaire)	Contactor (unifilar)
 Contactor at least (AC-3)	Schütz mindestens (AC-3)	Contacteur au moins (AC-3)	Contactor como mínimo (AC-3)
@@ -2036,7 +2036,6 @@ Missing words for a translator (CSV)	Fehlende Wörter für einen Übersetzer (CS
 Missing words for a translator (Excel)	Fehlende Wörter für einen Übersetzer (Excel)	Mots manquants pour un traducteur (Excel)	Palabras que faltan para un traductor (Excel)
 Missing words with their translations (.csv, .xlsx)	Fehlende Wörter mit ihren Übersetzungen (.csv, .xlsx)	Mots manquants avec leurs traductions (.csv, .xlsx)	Palabras que faltan con sus traducciones (.csv, .xlsx)
 Mission time	Gebrauchsdauer	Durée de mission	Tiempo de misión
-Model view	Modellansicht	Vue du modèle	Vista del modelo
 Module front	Modulfront	Face avant du module	Frente del módulo
 Module housing	Modulgehäuse	Boîtier du module	Carcasa del módulo
 Moisture	Feuchte	Humidité	Humedad
@@ -4855,8 +4854,8 @@ auto: {} (cable {})	auto: {} (Kabel {})	auto : {} (câble {})	auto: {} (cable {}
 auto: {} (connection class {})	auto: {} (Verbindungsklasse {})	auto : {} (classe de liaison {})	auto: {} (clase de conexión {})
 auto: {} (potential {})	auto: {} (Potenzial {})	auto : {} (potentiel {})	auto: {} (potencial {})
 auto: {} (project default)	auto: {} (Projektvorgabe)	auto : {} (valeur par défaut du projet)	auto: {} (valor predeterminado del proyecto)
-axis	Achse	axe	eje
 automatic	automatisch	automatique	automático
+axis	Achse	axe	eje
 back-up {}	Back-up {}	protection d'accompagnement {}	respaldo {}
 bayed (open)	angereiht (offen)	juxtaposé (ouvert)	ensamblado (abierto)
 beige	beige	beige	beige

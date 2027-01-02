@@ -442,8 +442,8 @@ Connection {} is drawn: its planned definition point on page {} is not read	För
 Connections of the conductors	Ledarnas anslutningar
 Connector pin-outs and flat cables	Kontakters stiftbeläggning och flatkablar
 Connector pin-outs: mating faces and pin tables (SVG)	Kontakters stiftbeläggning: anslutningssidor och stifttabeller (SVG)
-Contact	Kontakt
 Connects automatically: the connections are made from the drawing	Ansluter automatiskt: förbindelserna skapas från ritningen
+Contact	Kontakt
 Contact material	Kontaktmaterial
 Contactor (single-line)	Kontaktor (enlinje)
 Contactor at least (AC-3)	Kontaktor minst (AC-3)
@@ -3101,7 +3101,6 @@ is at most	är högst
 is empty	är tom
 is not	är inte
 is not empty	är inte tom
-is one of	är en av
 it has the part of its area	den har artikeln för sitt område
 it is a level of a multi-level terminal	den är en våning i en våningsplint
 it is open	den är öppen

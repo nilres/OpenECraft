@@ -164,8 +164,8 @@ Across flats	Nøglevidde
 Active: a filter that is not active stays in the form and keeps every row	Aktiv: et filter, der ikke er aktivt, bliver i formularen og beholder alle rækker
 Actuators on the door	Betjeningselementer på døren
 Add I/O point texts	Tilføj tekster for et I/O-punkt
-Add a change by a value	Tilføj en ændring med en værdi
 Add a cable part…	Tilføj en kabelartikel…
+Add a change by a value	Tilføj en ændring med en værdi
 Add a command	Tilføj en kommando
 Add a fixing here	Tilføj en fastgørelse her
 Add a level	Tilføj niveau
@@ -1257,8 +1257,8 @@ Every part of the project with its quantity and devices, by manufacturer, produc
 Every project without a value of its own takes this one	Hvert projekt uden egen værdi tager denne
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Hver start begynder uden projekt: seneste projekter, demo- og eksempelprojekterne og selvstudiet
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Hvert værktøj er et panel: træk dets fane ved siden af siden, til navigatorerne eller ud som et vindue.
-Every variant	Hver variant
 Every user property is in use	Alle brugeregenskaber er i brug
+Every variant	Hver variant
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Hver ledning mellem to tilslutningspunkter får sit eget nummer, f.eks. til forafkortede ledninger: en forbindelse fra A over B til C får to.
 Everything	Alt
 Everything solid	Alt ugennemsigtigt
@@ -1835,8 +1835,8 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Udelad rummenes
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Udelad lågene på alle kabelkanaler i 3D-visningen: lederne i dem bliver synlige
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Udelad modulerne i solcelleanlæggene i 3D-visningen: skinner, tagkroge, stativer, jording og kabler ses
 Leave repeated values of the first column blank	Lad gentagne værdier i den første kolonne være tomme
-Leave the tool (Esc)	Forlad værktøjet (Esc)
 Leave the device without a tag	Lad enheden være uden betegnelse
+Leave the tool (Esc)	Forlad værktøjet (Esc)
 Left / top edge	Venstre / øverste kant
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Ikke ændret ({}): ingen plads, en kabelkanal på tværs, eller noget monteret på dem ville være uden for enden
 Left button	Venstre knap
@@ -2273,9 +2273,9 @@ No option fits the filter.	Ingen option passer til filteret.
 No other cabinet in the project	Intet andet skab i projektet
 No other symbol fits these placements	Intet andet symbol passer til disse placeringer
 No panel items: place the devices in the panel layout.	Ingen layoutelementer: placer enhederne i tavlelayoutet.
-No part yet	Endnu ingen artikel
 No part matches.	Ingen dele passer.
 No part of the list fits	Ingen artikel på listen passer
+No part yet	Endnu ingen artikel
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Ingen artikler er markeret til gulvmontage endnu. Markér en i artikelstyringen: artikeleditor › Monteringsdata › Gulvmontage.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Ingen artikler er markeret til vægmontage endnu. Markér en i artikelstyringen: artikeleditor › Monteringsdata › Vægmontage.
 No parts of the product group Cables in the parts database.	Ingen artikler fra produktgruppen Kabler i artikeldatabasen.
@@ -2355,8 +2355,8 @@ Not this time	Ikke denne gang
 Not to be wired for now; say why in the note	Skal ikke trækkes foreløbig; skriv hvorfor i bemærkningen
 Not working	Ikke i drift
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Der kan ikke skrives noget i projektmappen: ændringerne findes kun i dette programs hukommelse. Lad det være åbent, og frigør plads på drevet, tillad skrivning i mappen, eller genopret forbindelsen til den: programmet prøver igen af sig selv. Eller gem projektet et andet sted med Gem som; hvis en tegning ikke kan læses til det, så lad programmet være åbent, indtil mappen er tilbage.
-Nothing drawn yet.	Intet tegnet endnu.
 Nothing changes	Intet ændres
+Nothing drawn yet.	Intet tegnet endnu.
 Nothing exchanged yet.	Der er endnu ikke udvekslet noget.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Intet har ændret sig endnu. Betjen en enhed, eller Alt+klik på en ledning eller et symbol på siden for at følge dens spænding eller strøm.
 Nothing has the code {}	Intet har koden {}
@@ -2534,7 +2534,6 @@ Operations / year	Koblinger / år
 Optimize	Optimer
 Optimize pieces…	Optimer dele…
 Optimize terminals drawn in pieces	Optimer klemmer tegnet i dele
-Option {}	Indstilling {}
 Optional	Valgfri
 Options	Indstillinger
 Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Eller ledere og tværsnit: 4x1.5, 4G1.5 (med beskyttelsesleder), 2x2x0.5 (par)
@@ -3637,7 +3636,6 @@ Switch the option on	Tænd optionen
 Switch to Advanced	Skift til Avanceret
 Switch to Basic	Skift til Grundlæggende
 Switch ⏷	Skift ⏷
-Switched off	Slukket
 Switched off for this installation ({})	Slået fra for denne installation ({})
 Switched off on this computer ({})	Slået fra på denne computer ({})
 Switched on	Tændt

@@ -1239,8 +1239,8 @@ Every part of the project with its quantity and devices, by manufacturer, produc
 Every project without a value of its own takes this one	Každý projekt bez vlastní hodnoty převezme tuto
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Každé spuštění začíná bez projektu: poslední projekty, demonstrační a ukázkové projekty a výukový kurz
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Každý nástroj je panel: přetáhněte jeho kartu vedle stránky, k navigátorům nebo ven jako okno.
-Every variant	Každá varianta
 Every user property is in use	Všechny uživatelské vlastnosti se používají
+Every variant	Každá varianta
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Každý vodič mezi dvěma přípojnými body dostane vlastní číslo, např. pro předem nařezané vodiče: spojení z A přes B do C dostane dvě.
 Everything	Vše
 Everything solid	Vše neprůhledné
@@ -1813,8 +1813,8 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Vynechat stropy
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Ve 3D zobrazení vynechá víka všech kabelových kanálů: vodiče v nich jsou vidět
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Vynechat moduly FV polí ve 3D pohledu: jsou vidět lišty, střešní háky, podpěry, uzemnění a kabeláž
 Leave repeated values of the first column blank	Opakované hodnoty prvního sloupce ponechat prázdné
-Leave the tool (Esc)	Opustit nástroj (Esc)
 Leave the device without a tag	Ponechat přístroj bez označení
+Leave the tool (Esc)	Opustit nástroj (Esc)
 Left / top edge	Levý / horní okraj
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Ponecháno beze změny ({}): není místo, vede přes ně kabelový kanál nebo by něco na nich namontovaného bylo za koncem
 Left button	Levé tlačítko
@@ -2250,9 +2250,9 @@ No option fits the filter.	Filtru neodpovídá žádná volba.
 No other cabinet in the project	V projektu není jiný rozváděč
 No other symbol fits these placements	Těmto umístěním nevyhovuje žádný jiný symbol
 No panel items: place the devices in the panel layout.	Žádné prvky rozváděče: umístěte přístroje v rozvržení rozváděče.
-No part yet	Zatím žádný artikl
 No part matches.	Žádný díl neodpovídá.
 No part of the list fits	Žádný artikl ze seznamu nevyhovuje
+No part yet	Zatím žádný artikl
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Zatím žádné artikly označené pro montáž na podlahu. Označte artikl ve správě artiklů: editor artiklů › Montážní data › Montáž na podlahu.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Zatím žádné artikly označené pro montáž na stěnu. Označte artikl ve správě artiklů: editor artiklů › Montážní data › Montáž na stěnu.
 No parts of the product group Cables in the parts database.	V databázi artiklů nejsou žádné artikly skupiny produktů Kabely.
@@ -2331,8 +2331,8 @@ Not this time	Tentokrát ne
 Not to be wired for now; say why in the note	Zatím nezapojovat; důvod uveďte v poznámce
 Not working	Nepracuje
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Do složky projektu nelze nic zapsat: změny jsou jen v paměti tohoto programu. Nechte jej otevřený a uvolněte místo na jednotce, povolte zápis do složky nebo obnovte připojení k ní: program to zkouší znovu sám. Nebo uložte projekt na jiné místo pomocí Uložit jako; pokud k tomu nelze načíst některý výkres, nechte program otevřený, dokud nebude složka opět dostupná.
-Nothing drawn yet.	Zatím nic nenakresleno.
 Nothing changes	Nic se nemění
+Nothing drawn yet.	Zatím nic nenakresleno.
 Nothing exchanged yet.	Zatím nebylo nic vyměněno.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Zatím se nic nezměnilo. Ovládejte přístroj nebo klikněte s klávesou Alt na vodič či symbol na stránce a sledujte jeho napětí nebo proud.
 Nothing has the code {}	Kód {} nic nemá
@@ -2508,7 +2508,6 @@ Operations / year	Operace / rok
 Optimize	Optimalizovat
 Optimize pieces…	Optimalizovat části…
 Optimize terminals drawn in pieces	Optimalizovat svorky nakreslené po částech
-Option {}	Volba {}
 Optional	Volitelný
 Options	Volby
 Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Nebo žíly a průřez: 4x1.5, 4G1.5 (s ochranným vodičem), 2x2x0.5 (páry)
@@ -3596,7 +3595,6 @@ Switch the option on	Zapnout volbu
 Switch to Advanced	Přepnout na Pokročilý
 Switch to Basic	Přepnout na Základní
 Switch ⏷	Přepnout ⏷
-Switched off	Vypnuté
 Switched off for this installation ({})	Vypnuto pro tuto instalaci ({})
 Switched off on this computer ({})	Vypnuto na tomto počítači ({})
 Switched on	Zapnuté

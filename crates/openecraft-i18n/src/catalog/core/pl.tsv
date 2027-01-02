@@ -449,8 +449,8 @@ Connection {} is drawn: its planned definition point on page {} is not read	Poł
 Connections of the conductors	Połączenia przewodów
 Connector pin-outs and flat cables	Rozkłady pinów złączy i kable płaskie
 Connector pin-outs: mating faces and pin tables (SVG)	Rozkłady pinów złączy: strony styku i tabele pinów (SVG)
-Contact	Styk
 Connects automatically: the connections are made from the drawing	Łączy automatycznie: połączenia powstają z rysunku
+Contact	Styk
 Contact material	Materiał styków
 Contactor (single-line)	Stycznik (jednokreskowy)
 Contactor at least (AC-3)	Stycznik co najmniej (AC-3)
@@ -3149,7 +3149,6 @@ is at most	wynosi co najwyżej
 is empty	jest puste
 is not	nie jest
 is not empty	nie jest puste
-is one of	jest jednym z
 it has the part of its area	ma artykuł swojego obszaru
 it is a level of a multi-level terminal	jest piętrem zacisku wielopoziomowego
 it is open	jest otwarty

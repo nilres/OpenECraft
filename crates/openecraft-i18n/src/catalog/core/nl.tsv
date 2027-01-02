@@ -446,8 +446,8 @@ Connection {} is drawn: its planned definition point on page {} is not read	Verb
 Connections of the conductors	Verbindingen van de geleiders
 Connector pin-outs and flat cables	Pinbezettingen van connectoren en platte kabels
 Connector pin-outs: mating faces and pin tables (SVG)	Pinbezettingen: steekzijden en pintabellen (SVG)
-Contact	Contact
 Connects automatically: the connections are made from the drawing	Verbindt automatisch: de verbindingen ontstaan uit de tekening
+Contact	Contact
 Contact material	Contactmateriaal
 Contactor (single-line)	Magneetschakelaar (eenlijnig)
 Contactor at least (AC-3)	Magneetschakelaar minimaal (AC-3)
@@ -3137,7 +3137,6 @@ is at most	is hoogstens
 is empty	is leeg
 is not	is niet
 is not empty	is niet leeg
-is one of	is een van
 it has the part of its area	ze heeft het artikel van haar gebied
 it is a level of a multi-level terminal	ze is een etage van een etageklem
 it is open	ze is open

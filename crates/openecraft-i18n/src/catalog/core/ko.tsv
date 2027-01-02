@@ -415,8 +415,8 @@ Connection {} is drawn: its planned definition point on page {} is not read	연�
 Connections of the conductors	도체의 접속
 Connector pin-outs and flat cables	커넥터 핀 배치와 리본 케이블
 Connector pin-outs: mating faces and pin tables (SVG)	커넥터 핀 배치: 결합면과 핀 표 (SVG)
-Contact	접점
 Connects automatically: the connections are made from the drawing	자동 연결: 도면에서 연결이 만들어집니다
+Contact	접점
 Contact material	접점 재질
 Contactor (single-line)	접촉기(단선)
 Contactor at least (AC-3)	접촉기 최소 정격(AC-3)
@@ -2959,7 +2959,6 @@ is at most	이하
 is empty	비어 있음
 is not	같지 않음
 is not empty	비어 있지 않음
-is one of	다음 중 하나임
 it has the part of its area	해당 영역의 부품을 사용합니다
 it is a level of a multi-level terminal	다단 단자의 한 단입니다
 it is open	열린 상태입니다

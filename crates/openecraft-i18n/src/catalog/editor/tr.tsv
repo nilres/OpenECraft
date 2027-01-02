@@ -1289,8 +1289,8 @@ Every project without a value of its own takes this one	Kendi değeri olmayan he
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Her başlangıç projesiz başlar: son projeler, tanıtım ve örnek projeler ve eğitim
 Every symbol of the project is placed	Projenin tüm sembolleri yerleştirilmiş
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Her araç bir paneldir: sekmesini sayfanın yanına, gezginlere veya dışarı pencere olarak sürükleyin.
-Every variant	Her varyant
 Every user property is in use	Tüm kullanıcı özellikleri kullanımda
+Every variant	Her varyant
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	İki bağlantı noktası arasındaki her tel kendi numarasını alır, ör. önceden kesilmiş teller için: A'dan B üzerinden C'ye giden bir bağlantı iki numara alır.
 Everything	Tümü
 Everything solid	Her şey opak
@@ -1880,8 +1880,8 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	3D görünümde
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3B görünümde tüm kablo kanallarının kapaklarını gösterme: içlerindeki teller görünür
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D görünümde PV dizilerinin modüllerini gösterme: raylar, çatı kancaları, montaj ayakları, topraklama ve kablolama görünür
 Leave repeated values of the first column blank	İlk sütunun yinelenen değerlerini boş bırak
-Leave the tool (Esc)	Araçtan çık (Esc)
 Leave the device without a tag	Cihazı etiketsiz bırak
+Leave the tool (Esc)	Araçtan çık (Esc)
 Left / top edge	Sol / üst kenar
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Olduğu gibi bırakıldı ({}): yer yok, üzerinden bir kablo kanalı geçiyor veya üzerine monte edilen bir öğe ucun dışında kalırdı
 Left button	Sol düğme
@@ -2330,9 +2330,9 @@ No option fits the filter.	Filtreye uyan seçenek yok.
 No other cabinet in the project	Projede başka pano yok
 No other symbol fits these placements	Bu yerleşimlere başka bir sembol uymuyor
 No panel items: place the devices in the panel layout.	Pano öğesi yok: cihazları pano yerleşimine yerleştirin.
-No part yet	Henüz ürün yok
 No part matches.	Eşleşen parça yok.
 No part of the list fits	Listedeki hiçbir parça uymuyor
+No part yet	Henüz ürün yok
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Henüz zemine montaj için işaretlenmiş parça yok. Parça yönetiminde bir parça işaretleyin: parça düzenleyici › Montaj verileri › Zemine montaj.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Henüz duvara montaj için işaretlenmiş parça yok. Parça yönetiminde bir parça işaretleyin: parça düzenleyici › Montaj verileri › Duvara montaj.
 No parts of the product group Cables in the parts database.	Parça veritabanında Kablolar ürün grubuna ait parça yok.
@@ -2413,8 +2413,8 @@ Not this time	Bu sefer değil
 Not to be wired for now; say why in the note	Şimdilik kablolanmayacak; nedenini notta belirtin
 Not working	Çalışmıyor
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Proje klasörüne hiçbir şey yazılamıyor: değişiklikler yalnızca bu programın belleğinde. Programı açık tutun ve sürücüde yer açın, klasöre yazmaya izin verin ya da bağlantıyı yeniden kurun: program kendiliğinden yeniden dener. Veya projeyi Farklı kaydet ile başka bir yere kaydedin; bunun için bir çizim okunamıyorsa klasör yeniden kullanılabilir olana kadar programı açık tutun.
-Nothing drawn yet.	Henüz bir şey çizilmedi.
 Nothing changes	Hiçbir şey değişmiyor
+Nothing drawn yet.	Henüz bir şey çizilmedi.
 Nothing exchanged yet.	Henüz hiçbir şey değiş tokuş edilmedi.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Henüz hiçbir şey değişmedi. Bir cihaza kumanda edin veya gerilimini ya da akımını izlemek için sayfadaki bir tele veya sembole Alt+tıklayın.
 Nothing has the code {}	{} koduna sahip bir şey yok
@@ -2591,7 +2591,6 @@ Operations / year	Çalışma / yıl
 Optimize	Optimize et
 Optimize pieces…	Bölümleri optimize et…
 Optimize terminals drawn in pieces	Bölümler halinde çizilmiş klemensleri optimize et
-Option {}	Seçenek {}
 Optional	İsteğe bağlı
 Options	Seçenekler
 Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Ya da damarlar ve kesit: 4x1.5, 4G1.5 (koruma iletkenli), 2x2x0.5 (çiftler)
@@ -3703,7 +3702,6 @@ Switch the option on	Seçeneği aç
 Switch to Advanced	Gelişmiş düzeyine geç
 Switch to Basic	Temel düzeyine geç
 Switch ⏷	Geçiş yap ⏷
-Switched off	Kapalı
 Switched off for this installation ({})	Bu kurulum için kapatıldı ({})
 Switched off on this computer ({})	Bu bilgisayarda kapatıldı ({})
 Switched on	Açık

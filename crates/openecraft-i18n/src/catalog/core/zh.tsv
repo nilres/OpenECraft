@@ -411,8 +411,8 @@ Connection {} is drawn: its planned definition point on page {} is not read	连�
 Connections of the conductors	导体的连接
 Connector pin-outs and flat cables	连接器引脚分配和扁平电缆
 Connector pin-outs: mating faces and pin tables (SVG)	连接器引脚分配：插合面和引脚表 (SVG)
-Contact	触点
 Connects automatically: the connections are made from the drawing	自动连接：连接根据图纸生成
+Contact	触点
 Contact material	触点材料
 Contactor (single-line)	接触器（单线）
 Contactor at least (AC-3)	接触器最小规格 (AC-3)
@@ -2948,7 +2948,6 @@ is at most	至多为
 is empty	为空
 is not	不等于
 is not empty	不为空
-is one of	属于
 it has the part of its area	它使用其区域的部件
 it is a level of a multi-level terminal	它是多层端子的一层
 it is open	它是开放的
