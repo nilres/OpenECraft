@@ -2369,6 +2369,7 @@ Termination (from)	Terminação (de)
 Termination (to)	Terminação (para)
 Tessellation quality of imported 3D models	Qualidade de tesselação dos modelos 3D importados
 Text file	Arquivo de texto
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Texto do marcador de cada página com os marcadores das legendas, p. ex. {sheet} {page.description}; {prop:…} para qualquer propriedade da página ou do projeto (padrão: o nome completo da página e a descrição)
 Text sizes are heights of the capitals (ISO 3098)	Os tamanhos dos textos são alturas das maiúsculas (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Textos de posicionamentos adicionais descartados, pois suas funções têm outros: {}
 Texts of symbols that show a parameter of the placed symbol	Textos de símbolos que mostram um parâmetro do símbolo colocado
@@ -2491,6 +2492,8 @@ The mounting plate of {} does not fit into {}	A placa de montagem de {} não cab
 The netlist has no component {} with connected pins	A netlist não tem nenhum componente {} com pinos conectados
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A netlist não tem conectores (referências J, P, X, CN, TB): indique os componentes cujos pinos são as conexões da placa
 The next free id is already in use	O próximo ID livre já está em uso
+The node {} does not lie between two segments	O nó {} não fica entre dois segmentos
+The node {} has connectors: its segments end there	O nó {} tem conectores: seus segmentos terminam ali
 The number of the simulation step is too large: {}	O número do passo da simulação é grande demais: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de numeração escolhido para o índice de revisão já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	O esquema de numeração do tipo {} vem da norma {}, mais abaixo na lista que {}
@@ -2573,6 +2576,7 @@ The scale must be greater than 0	A escala deve ser maior que 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	A seção [mill_lift] deve levantar a ferramenta em uma linha antes de {x} e {y} e baixá-la em uma linha depois
 The section [{}] needs the placeholders {}	A seção [{}] precisa dos marcadores {}
 The section needs a name	A seção precisa de um nome
+The segment {} has no length to split there	O segmento {} não tem comprimento para dividir ali
 The separator of join stays its first argument	O separador de join continua sendo seu primeiro argumento
 The sides of the outline cross or touch each other	Os lados do contorno se cruzam ou se tocam
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	A simulação parou em {} s no passo {}: o circuito e o programa do CLP têm coisas demais para calcular. Espere menos tempo ou dê ao CLP um ciclo mais longo
@@ -2748,6 +2752,7 @@ Unknown mounting point: {}	Ponto de montagem desconhecido: {}
 Unknown object: {}	Objeto desconhecido: {}
 Unknown order of the bookmarks: {}	Ordem dos marcadores desconhecida: {}
 Unknown placeholder {} in the file name	Marcador {} desconhecido no nome do arquivo
+Unknown placeholder {} in the text of the bookmarks	Marcador {} desconhecido no texto dos marcadores do PDF
 Unknown revision	Revisão desconhecida
 Unknown settings level: {}	Nível de configuração desconhecido: {}
 Unknown symbol '{}'	Símbolo desconhecido '{}'

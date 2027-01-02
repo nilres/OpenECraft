@@ -53,6 +53,20 @@ fn preplanning_is_imported_from_csv_and_pages_generated() {
 }
 
 #[test]
+fn monitored_parts_are_imported_added_or_in_place_of_the_list() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let file = temp_dir("monitored").join("parts.csv");
+    std::fs::write(&file, "Part;Allowed;Section;Description\nA.1;4;Paint shop;Drive\nA.2;;;\n").unwrap();
+    let path = file.to_str().unwrap();
+    assert_eq!(one_step(&mut s, "import_monitored_parts", json!({ "path": path })), json!({ "read": 2, "entries": 2 }));
+    assert_eq!(run(&mut s, "import_monitored_parts", json!({ "path": path })).unwrap()["entries"], 4);
+    assert_eq!(run(&mut s, "import_monitored_parts", json!({ "path": path, "replace": true })).unwrap()["entries"], 2);
+    let listed = run(&mut s, "list_monitored_parts", json!({})).unwrap();
+    assert_eq!((&listed["entries"][0]["section"], &listed["entries"][1]["allowed"]), (&json!("Paint shop"), &json!(1)));
+}
+
+#[test]
 fn macro_boxes_are_updated_from_a_library_file() {
     let mut s = session();
     run(&mut s, "new_project", json!({ "demo": true })).unwrap();
