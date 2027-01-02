@@ -1083,6 +1083,7 @@ Window	창문
 Wire	전선
 Wire colour code {} is used {} times (wires, potentials, wire default)	전선 색상 코드 {}이(가) {}번 사용됨 (전선, 전위, 기본값)
 Wire colours	전선 색상
+Wire list	전선 목록
 Wire number	전선 번호
 Wire numbering	전선 번호 지정
 Wired	배선 완료
@@ -1143,6 +1144,7 @@ yes	예
 {} parts	부품 {}개
 {} projects	프로젝트 {}개
 {} users	사용자 {}개
+{} wires have no length yet: they are not in the list of new wires	전선 {}개에 아직 길이가 없습니다: 새 전선 목록에 포함되지 않습니다
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, {}(으)로 가는 전선과 함께
 {}: {}	{}: {}
