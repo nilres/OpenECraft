@@ -44,6 +44,15 @@ fn the_levels_of_a_block_stay_together() {
     assert!(strips::level_problems(&prj, "-X1").iter().all(two_levels), "{:?}", strips::level_problems(&prj, "-X1"));
 }
 
+/// By designation 1PE stands before 1a, on the rail the levels count.
+#[test]
+fn a_block_names_its_levels_from_the_bottom() {
+    let mut prj = Project::default();
+    generate(&mut prj, "-X1", &Pattern::read("1, 1a, 1b, 1PE", 2, false).unwrap()).unwrap();
+    let blocks: Vec<Vec<String>> = strips::strip_layout(&prj, "-X1").iter().filter(|e| matches!(e.kind, strips::ElementKind::Spare(_))).map(|e| e.designations().into_iter().map(String::from).collect()).collect();
+    assert_eq!(blocks, [["1", "1a", "1b", "1PE"], ["2", "2a", "2b", "2PE"]]);
+}
+
 /// The one-line form with a range, and the same with a count.
 #[test]
 fn a_range_says_how_many_terminals() {
