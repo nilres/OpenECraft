@@ -76,6 +76,12 @@ auf (*Speichern*), übernimmt sie wieder aus der Liste und löscht sie. *Datei �
 Ein Profil nennt eine Seite nur, wenn eine andere als die geöffnete eingetragen ist; eine leer gelassene Seite bedeutet
 alle Seiten. Ein Passwort wird nie aufbewahrt.
 
+Die Dateien, die die Links des Projekts nennen, gehen mit dem Export *PDF-Dokument mit seinen verlinkten Dokumenten (ZIP)*
+(`pdf_documents`) mit: das PDF und daneben ein Ordner `documents` mit den ins Projekt gesammelten Dateien
+(`collect_referenced_files`), zu denen die Links der Texte führen; die Dateien auf dem Datenträger werden nicht gelesen. Sind
+verlinkte Dateien nicht gesammelt, nennt der Export sie und erzeugt keine Datei; mit `skip_missing` lässt er sie weg und sagt,
+welche. Ein Passwort schützt das PDF, nicht die Dokumente daneben.
+
 **Eine Zeichnung auf der offenen Seite** (*Einfügen › Grafik › DXF / DWG…*): Eine DXF- oder
 DWG-Datei wird wie ein Bild mit dem nächsten Klick platziert. Ein Dialog zeigt zuerst ihre
 Größe und nimmt den Maßstab, die Breite oder die Höhe an; sie wird nie ungefragt verkleinert,
