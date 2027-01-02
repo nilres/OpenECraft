@@ -68,6 +68,14 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   placer » avec leurs dimensions réelles issues des données d'articles (contacteur +
   bloc auxiliaire s'additionnent en profondeur, les borniers sont aussi longs que
   leurs bornes et leurs réserves) et accrochés sur les rails ; rotation, suppression.
+- Plusieurs appareils en une fois : Ctrl+clic ou Maj+clic les choisit dans la liste, *Placer
+  … appareils en rangée* prend tous ceux qu'elle montre (le filtre la réduit). Un clic pose
+  le premier et chaque autre à côté du précédent : dans la direction et avec l'*Écart*
+  réglés au-dessus de la vue (`R` tourne la direction), au-delà de ce qui gêne. Une rangée
+  suit le rail où se trouve le premier et finit avec lui ; à côté d'un rail elle finit avec
+  la face, et en travers de son rail elle n'a qu'un appareil. Ceux qui ne trouvent pas de
+  place restent à placer au clic suivant. Dans une salle, les appareils se placent un par un.
+  Commande : `place_devices_in_row`.
 - **Point d'accroche et point de montage.** Un élément glissé seul ou placé est tenu par l'un
   de ses points, le *point d'accroche* (rouge) : les bords et le milieu du clip de rail d'un
   appareil, les coins, les milieux des bords et le milieu de son dos, ou les perçages et les points d'accroche de son

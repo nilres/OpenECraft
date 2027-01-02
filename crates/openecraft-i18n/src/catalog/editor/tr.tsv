@@ -88,6 +88,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Tek bir proje dosyası yerine her sayfa, cihaz ve parça başına küçük bir dosya içeren klasör, git gibi sürüm denetimi için
 A format that gives true for the objects listed; empty: all of them	Listelenen nesneler için doğru veren bir format; boş: hepsi
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Kapının arkasında menteşeleri üzerinde dışa dönen çerçeve: yerleştirmek için 3B görünümde panoya (ya da gösterilen yüze) tıklayın, sonra taşımak için tutamaçlarını sürükleyin
+A function drawn in {} shows its cross references to {}	{} içinde çizilen bir fonksiyon {} için çapraz referanslarını gösterir
 A further view of the model beside the others, at the same scale	Modelin diğerlerinin yanında, aynı ölçekte bir görünüşü daha
 A grid size the page keeps as its own; (your grid size): the page uses yours	Sayfanın kendine ait olarak tuttuğu ızgara boyutu; (ızgara boyutunuz): sayfa sizinkini kullanır
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Her sayfanın üzerinde büyük bir metin, ör. bir revizyon hazırlanırken TASLAK; metinler yer tutucu alır, boş: damga yok.
@@ -944,6 +945,8 @@ Devices in the box: {}	Kutudaki cihazlar: {}
 Devices of a channel	Bir kanalın cihazları
 Devices of {}	{} cihazları
 Devices placed on the page get its structure; their tags are shown without it.	Sayfaya yerleştirilen cihazlar sayfanın yapısını alır; etiketleri bu yapı olmadan gösterilir.
+Devices placed: {}	Yerleştirilen cihazlar: {}
+Devices placed: {}, no room here for {}	Yerleştirilen cihazlar: {}, burada {} cihaz için yer yok
 Devices to place	Yerleştirilecek cihazlar
 Devices too small for their tag show a number, listed in a legend at the right; off: they show the tag itself, made to fit	Etiketi sığmayan küçük cihazlar numara gösterir, numaralar sağdaki lejantta listelenir; kapalıyken cihazın kendi etiketi sığacak boyda yazılır
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Ana fonksiyonu kutuda bulunan cihazlar burada belirlenen tanımlayıcıları alır; boş yönler sayfadan veya çevreleyen bir kutudan devralınır.
@@ -1115,6 +1118,7 @@ Eaves	Saçak
 Edge length of the routing grid: smaller is finer and slower	Yönlendirme ızgarasının kenar uzunluğu: küçük değer daha hassas ve daha yavaştır
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Kapının menteşeli olduğu kenar, önden bakıldığında: 3B görünüm kapıyı orada açar ve kapı kabloları oradan geçer
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Döner çerçevenin menteşelendiği kenar, önden bakışta: telleri orada panoya geçer
+Edit harness	Kablo demetini düzenle
 Edit in table	Tabloda düzenle
 Edit in table…	Tabloda düzenle…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Düzenleme modu: binaları vaziyet planında yerlerine sürükleyin ve döndürün; bir odaya tıklamak artık onu açmaz
@@ -1279,6 +1283,7 @@ Fits {}	{} ile uyumlu
 Fitted	Takılı
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	En boy oranı korunarak dikdörtgene sığdırılır (PNG, JPEG)
 Fixing {} added	Sabitleme {} eklendi
+Fixings	Sabitlemeler
 Float	Ayır
 Floor	Taban
 Floor above ground	Zeminden yükseklik
@@ -1416,6 +1421,7 @@ Handed off as job {}	{} iş emri olarak teslim edildi
 Handle	Tutma noktası
 Handle: {} · {}: next handle	Tutma noktası: {} · {}: sonraki nokta
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal ve diğer PLC araçları için donanım yapılandırması ve PLC değişkenleri
+Harness navigator	Kablo demeti gezgini
 Harness {} cannot be told from another one by its tag: rename it	Kablo demeti {} etiketiyle başka bir demetten ayırt edilemiyor: yeniden adlandırın
 Harness {} has blanks around its tag: remove them	Kablo demeti {} etiketinin çevresinde boşluk var: bunları kaldırın
 Head (CPU / coupler)	Kafa modülü (CPU / kuplör)
@@ -1548,6 +1554,7 @@ In emergency operation	Acil durum işletiminde
 In every section counting starts again after the section number (2.3.1).	Her bölümde sayım, bölüm numarasından sonra yeniden başlar (2.3.1).
 In half of the hours	Saatlerin yarısında
 In one file with placeholders	Yer tutucularla tek dosyada
+In parentheses	Parantez içinde
 In review	İncelemede
 In strip order; PE and other non-numeric terminals keep their designation	Şerit sırasına göre; PE ve sayısal olmayan diğer klemensler tanımlarını korur
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	Tarayıcıda yalnızca web sayfalarından gelen isteklere izin veren hizmetler çalışır (Anthropic izin verir; Ollama için OLLAMA_ORIGINS ayarlayın).
@@ -2253,8 +2260,10 @@ Only rows that pass all filters are shown	Yalnızca tüm filtrelerden geçen sat
 Only tags with a question mark (pasted to number later)	Yalnızca soru işaretli etiketler (sonra numaralandırmak için yapıştırılan)
 Only terminal parts whose function templates fit the terminals of the area	Yalnızca fonksiyon şablonları alanın klemenslerine uyan klemens parçaları
 Only the devices of a structure	Yalnızca bir yapının cihazları
+Only the differing aspects of another page	Başka bir sayfanın yalnızca farklı yönleri
 Only the largest body	Yalnızca en büyük gövde
 Only the selected devices ({})	Yalnızca seçili cihazlar ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Tüm kablo demetleri ve panolardan yalnızca son listeden beri yeni veya değişmiş teller; kaydedildiğinde dışa aktarılmış olarak kaydedilir
 Only when filled	Yalnızca doluysa
 Only while the messages are of an earlier state and the project as it is now is analysed	Yalnızca mesajlar önceki bir duruma aitken ve projenin şimdiki hali analiz edilmişken
 Only within the structure	Yalnızca yapı içinde
@@ -2370,6 +2379,7 @@ Own groups	Kendi gruplar
 Own picture	Kendi görüntüsü
 Own place	Kendi yeri
 Own template	Kendi şablonu
+P&I diagram	P&I diyagramı
 PCT loops (pre-planning)	PCT döngüleri (ön planlama)
 PDF with comments	Yorumlu PDF
 PDF {}	PDF {}
@@ -2412,6 +2422,7 @@ Pages of the panel layout and of buildings stay in their project	Pano yerleşimi
 Pages of the selected block	Seçili bloğun sayfaları
 Pages sorted by designation	Tanıma göre sıralanmış sayfalar
 Pages, panel layout and plans	Sayfalar, pano yerleşimi ve planlar
+Pair cross-reference	Çift referansı
 Pair objects by	Nesneleri eşleştirme ölçütü
 Paired objects: {}	Eşleştirilen nesneler: {}
 Pairs in schematic order (1-2, 3-4 …)	Şema sırasına göre çiftler (1-2, 3-4 …)
@@ -2498,6 +2509,7 @@ Place the georeferenced point everything is measured from	Her şeyin ölçüldü
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Tesisin coğrafi referanslı noktasını vaziyet planına yerleştirin; koordinatları Binalar paneline girilir, her nokta ondan ölçülür
 Place the imported symbol	İçe aktarılan sembolü yerleştir
 Place with the mouse	Fareyle yerleştir
+Place {} devices in a row	{} cihazı sıra halinde yerleştir
 Placed by hand	Elle yerleştirildi
 Placed by hand; choosing a side places them anew.	Elle yerleştirildi; bir taraf seçmek onları yeniden yerleştirir.
 Placed here: {}	Buraya yerleştirildi: {}
@@ -2513,8 +2525,10 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Yerleştirme şemaları
 Placements: {} of {} checked	Yerleşimler: {} / {} işaretli
 Places	Yerler
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Listelenen tüm cihazları bir kerede, her birini öncekinin yanına yerleştirir. Listede Ctrl+tıklama veya Shift+tıklama bazılarını seçer.
 Placing symbols	Sembolleri yerleştirme
 Placing {}	{} yerleştiriliyor
+Placing {} devices in a row	{} cihaz sıra halinde yerleştiriliyor
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Cihazları tek hat şemasında planlayın, şemayı oluşturun ve ikisini senkronize tutun
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Değerlerini taşıyan bir cihaza dönüştürülmüş planlanan cihazlar ile içinde başka bir şey olmayan kapsayıcılar ve bölümler. Cihazlar kalır; planlanan güç ve gerilim de silinir.
 Plant layout	Tesis yerleşimi
@@ -2571,6 +2585,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Parçaların k
 Power: {} W	Güç: {} W
 Pre-planning (CSV, Excel)	Ön planlama (CSV, Excel)
 Prefix	Önek
+Prefix by the kind of the target page	Hedef sayfanın türüne göre önek
 Press a key…	Bir tuşa basın…
 Pressure: {} bar	Basınç: {} bar
 Preview	Önizleme
@@ -2630,6 +2645,7 @@ Property groups	Özellik grupları
 Property placement	Özellik yerleşimi
 Property removed with {} values	Özellik {} değeriyle birlikte kaldırıldı
 Protection {} added	Koruma {} eklendi
+Protections	Korumalar
 Protective conductor (PE)	Koruma iletkeni (PE)
 Publish	Yayımla
 Punch of the size, else contour	Boyuta uygun zımba, yoksa kontur
@@ -2898,6 +2914,7 @@ Routing paths	Yönlendirme yolları
 Routing rule set for the wire {}	{} teli için yönlendirme kuralı ayarlandı
 Routing the cables and wires again… the routes shown are from before the last change	Kablolar ve teller yeniden güzergahlanıyor… gösterilen güzergahlar son değişiklikten öncesine ait
 Row	Satır
+Row before the column	Sütundan önce satır
 Row distance	Sıra aralığı
 Row drawing	Satır çizimi
 Row labels	Satır yazıları
@@ -2949,11 +2966,13 @@ Save locally	Yerel olarak kaydet
 Save locally to {}	Yerel olarak {} dosyasına kaydet
 Save locally; {} on the project server stays unchanged	Yerel olarak kaydet; proje sunucusundaki {} değişmez
 Save machine…	Makineyi kaydet…
+Save new wires…	Yeni telleri kaydet…
 Save or cancel the changes to edit another property.	Başka bir özelliği düzenlemek için değişiklikleri kaydedin veya iptal edin.
 Save page as macro…	Sayfayı makro olarak kaydet…
 Save page as template	Sayfayı şablon olarak kaydet
 Save page as template…	Sayfayı şablon olarak kaydet…
 Save programs…	Programları kaydet…
+Save removal list…	Çıkarma listesini kaydet…
 Save selection as macro…	Seçimi makro olarak kaydet…
 Save shared projects to the project server automatically	Paylaşılan projeleri proje sunucusuna otomatik olarak kaydet
 Save the box content as the macro in the library	Kutu içeriğini kütüphanede makro olarak kaydet
@@ -3397,6 +3416,7 @@ Take the room out of the building; it stays where it stands	Odayı binadan çık
 Take the selection into the macro box; an update of the box replaces it	Seçimi makro kutusuna al; kutunun güncellenmesi onu değiştirir
 Take the selection out of the macro box; its items stay on the page	Seçimi makro kutusundan çıkar; öğeleri sayfada kalır
 Taken into the drawing: drawn faded	Çizime aktarıldı: soluk çizilir
+Taken out	Çıkarıldı
 Taken over: {} mounting plates and planes, {} items changed	Devralınan montaj plakaları ve düzlemleri: {}, değişen öğeler: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	Bir ayar şemasının katmanlarını alır, ör. başka bir projeden dışa aktarılmış
 Takes the comments as function texts (matched by address)	Açıklamaları fonksiyon metni olarak alır (adrese göre eşleştirilir)
@@ -3761,6 +3781,7 @@ The wire tool routes around symbols and other wires	Tel aracı sembollerin ve di
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Kutuplarından sonraki teller (1 ile 2, 3 ile 4, N ile N') önlerindeki potansiyeli rengi ve kesitiyle alır: devre kesiciden sonraki tel yine L1 olur
 The wires get the free cores of the cable in order (left to right)	Teller kablonun boş damarlarını sırayla (soldan sağa) alır
 The wires of the connection take these values again	Bağlantının telleri bu değerleri yeniden alır
+The workshop has taken these wires out: they leave the removal list	Atölye bu telleri çıkardı: çıkarma listesinden ayrılırlar
 The workspace file holds no workspace	Çalışma alanı dosyasında çalışma alanı yok
 The workspace of the command line could not be opened: {}	Komut satırının çalışma alanı açılamadı: {}
 The year of the room is calculated sky patch by sky patch	Odanın yılı gökyüzü parçası parçası hesaplanır
@@ -4001,6 +4022,7 @@ Where the roof was clicked in the 3D view	3B görünümde çatıya tıklanan yer
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Cihazın yapısının kaynağı: sembolün çevresindeki yapıya eşit olan yönler devralınır ve sembol bir yapı kutusuna girdiğinde veya çıktığında değişir; diğer yönler cihazın kendisine aittir ve korunur.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Telin başladığı ve bittiği yer: parça verilerinden bir bağlantı noktası, fonksiyon şablonundan oluşturulan bir nokta veya eşleşen bağlantı noktası yoksa cihaz merkezi
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Sütunların her sayfada yeniden mi başladığı yoksa projenin veya aynı yapının sayfaları boyunca mı devam ettiği
+Which representation types refer to each other	Hangi gösterim türleri birbirine başvurur
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Bir araç nokta beklerken: mm cinsinden temel noktadan x y, son noktadan @dx dy veya @uzunluk<açı ya da sayfada !x y yazın; tıklama gibi davranır
 Who created the project on the project server and when; not the drawing author below	Projeyi proje sunucusunda kimin ne zaman oluşturduğu; aşağıdaki çizim yazarı değildir
 Who deleted an object is shown once the changes are saved	Bir nesneyi kimin sildiği, değişiklikler kaydedildiğinde gösterilir
@@ -4041,6 +4063,7 @@ Wire {} – {}  {} mm	Tel {} – {}  {} mm
 Wires and potentials	Teller ve potansiyeller
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Akışkan gücü ve P&ID sembollerinin bağlantı noktaları arasındaki teller hortum / borudur: kendi ağlarıdır, tel numaralandırmasıyla numaralandırılır ve hortum listesinde listelenir.
 Wires crossing without connection	Bağlantısız kesişen teller
+Wires for wire machines	Tel makineleri için teller
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Buradan dört yöne de tel çıkmalı. O zamana kadar bağlantı şema sırasında zincirlenir.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Bir sınıfın telleri, telde veya bağlantı tanım noktasında ayarlanmamışsa sınıfın rengini, kesitini ve tel tipini alır; sınıf onları asla bağlamaz.
 Wires of the connection	Bağlantının telleri
@@ -4065,6 +4088,7 @@ Without it, a report with no rows has no page. A block without groups always has
 Without line weights	Çizgi kalınlıkları olmadan
 Without picture	Resim yoksa
 Without power loss data: {}	Güç kaybı verisi olmayanlar: {}
+Without the page on the same page	Aynı sayfada sayfa olmadan
 Work area	Çalışma alanı
 Work area {}	Çalışma alanı {}
 Work areas	Çalışma alanları
@@ -4333,6 +4357,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	{} hata, {} uyarı
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	Proje verilerinde {} hata, {} uyarı, {} not; mühendislik kontrolü: {} hata, {} uyarı
 {} example catalog parts refreshed	{} örnek katalog parçası yenilendi
+{} exported wires were deleted or changed	{} dışa aktarılmış tel silindi veya değiştirildi
 {} favorites added	{} favori eklendi
 {} field wiring problems (see Check)	{} saha kablolaması sorunu (bkz. Kontrol)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	Projenin {} dosyası burada son kaydedildiğinden beri değişti (bir birleştirme mi?) ve proje verisi denetimi {} hata buldu: görmek ve onarmak için projeyi doğrulayın
@@ -4399,6 +4424,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} taşındı
 {} names were taken there and were given new ones.	{} ad orada zaten kullanılıyordu ve yeni adlar aldı.
 {} new texts in the dictionary	Sözlükte {} yeni metin
+{} new, {} changed, {} exported and unchanged	{} yeni, {} değişmiş, {} dışa aktarılmış ve değişmemiş
 {} notes	{} not
 {} objects	{} nesne
 {} objects copied to {}	{} nesne {} projesine kopyalandı
@@ -4492,6 +4518,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	{} tel parçası birleştirildi
 {} wires changed	{} tel değiştirildi
 {} wires numbered	{} tel numaralandırıldı
+{} wires recorded as exported	{} tel dışa aktarılmış olarak kaydedildi
 {} wires, {} cables and {} tubes routed	{} tel, {} kablo ve {} tüp yönlendirildi
 {} wires, {} – {} mm	{} tel, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} ara noktalarından geçiyor: {} mm
