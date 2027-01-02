@@ -9,12 +9,14 @@ impl App {
         let sections = self.sections();
         match tab {
             LeftTab::Pages => {
+                self.page_filter.follow(&self.session, ui.ctx());
                 let stamp = self.page_stamp();
                 self.page_marks.follow(stamp);
                 let def = self.shell.pane_views.shown(&self.plugins, &self.session.prj, ReportRoot::Page);
                 self.pages_toolbar(ui, def.name == "pages_by_structure");
                 let env = PagesEnv {
                     area: self.session.prj.structures.work_area(&self.work_area).cloned(),
+                    filter: self.page_filter.kept(),
                     scroll: self.scroll_nav,
                     limits: openecraft_panes::app::remote_ui::PageLimits {
                         shared: self.remote.shared.as_ref().filter(|_| self.current == crate::projects::MAIN),
@@ -69,16 +71,20 @@ impl App {
             }
             LeftTab::Unplaced => {
                 let out = self.unplaced_pane.ui(ui, &self.session, &self.parts_db, &sections);
-                self.places_action(out);
+                self.places_action(&ui.ctx().clone(), out);
             }
             LeftTab::Plc => {
                 let out = self.plc_pane.ui(ui, &self.session, &sections);
-                self.places_action(out);
+                self.places_action(&ui.ctx().clone(), out);
+            }
+            LeftTab::Harnesses => {
+                let out = self.harnesses_pane.ui(ui, &self.session, &self.editor.selection);
+                self.harnesses_asked(out);
             }
             LeftTab::Strips => {
                 let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
                 let out = self.strips_pane.ui(ui, &self.session, can_add, &sections);
-                self.places_action(out.places);
+                self.places_action(&ui.ctx().clone(), out.places);
                 if let Some((def, columns)) = out.columns {
                     match pane_views::set_columns(&mut self.session, &self.plugins, &def, columns) {
                         Ok(name) => self.shell.pane_views.choose(&def.root, &name),
@@ -109,6 +115,11 @@ impl App {
                 self.icon_cmd(ui, Cmd::MovePageUp);
                 self.icon_cmd(ui, Cmd::MovePageDown);
                 self.icon_cmd(ui, Cmd::RenumberPages);
+                if let Some(name) = page_filter_ui::filter_choice(ui, &self.session.prj, &self.page_filter) {
+                    self.shell.page_filter.clone_from(&name);
+                    self.page_filter = page_filter_ui::PageFilter::new(name);
+                    ui.ctx().request_repaint();
+                }
             });
         });
     }
@@ -205,14 +216,15 @@ impl App {
 }
 
 impl App {
-    pub(super) fn places_action(&mut self, out: openecraft_panes::app::plc_pane::PlacesOut) {
+    pub(super) fn places_action(&mut self, ctx: &egui::Context, out: openecraft_panes::app::plc_pane::PlacesOut) {
         if let Some((page, id)) = out.jump {
             self.goto(page, id);
         }
         if let Some(p) = out.place {
-            self.editor.set_tool(Tool::Place(p.symbol));
-            self.editor.place_tag = Some(p.tag);
-            self.editor.place_once = Some((p.label, p.pins));
+            self.editor.place_item(p);
+        }
+        if let Some(id) = out.delete {
+            self.named_step(ctx, "delete_unplaced_function", serde_json::json!({ "id": id }));
         }
     }
 }

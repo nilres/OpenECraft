@@ -57,6 +57,24 @@ fn drawing_writes_nothing_and_plans_the_sheets_once() {
     assert_eq!(st.sheets, planned);
 }
 
+/// F26.1: items without drilling data and items switched off are named, and then not every hole is made as drawn.
+#[test]
+fn assumed_and_switched_off_items_are_named() {
+    let mut prj = demo_project();
+    let texts = |prj: &Project| settled(&context(), &mut Session::new(prj.clone(), None), &mut MachiningUi::default());
+    let has = |texts: &[String], what: &str| texts.iter().any(|t| t.contains(what));
+    let before = texts(&prj);
+    let assumed = sheet_rows(&prj, 0).iter().flat_map(|r| r.programs.as_ref().unwrap()).any(|p| !p.assumed.is_empty());
+    assert_eq!(has(&before, "no drilling data"), assumed);
+    assert!(!has(&before, "switched off"));
+    let e = &mut prj.layout.enclosures[0];
+    e.items.iter_mut().for_each(|it| it.not_machined = true);
+    let name = panel::item_name(e, e.items[0].id);
+    let after = texts(&prj);
+    assert!(after.iter().any(|t| t.contains("switched off") && t.contains(&name)), "{after:?}");
+    assert!(!has(&after, "no drilling data") && !has(&after, "as drawn"), "{after:?}");
+}
+
 /// The hand-off fails as a whole; the pane names the face and still shows the others.
 #[test]
 fn a_machine_that_is_gone_stops_only_its_face() {
@@ -207,4 +225,34 @@ fn without_its_plugin_the_pane_changes_nothing_and_says_why() {
     assert_eq!(out, MachiningOut::default());
     let texts = shown_now(&ctx, &mut |ui| machining_pane(&mut session, &plugins, &mut st, 0, ui));
     assert!(texts.iter().any(|t| t == "The plugin Panel manufacturing is switched off"), "{texts:?}");
+}
+
+/// Refreshes until the project is analysed and its wires are routed, as the window does.
+fn analysed(session: &mut Session, plugins: &Plugins) {
+    session.wait_opened(plugins);
+    while !session.analysis_current() || session.analysis.routes_pending {
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        session.refresh_analysis(plugins);
+    }
+}
+
+#[test]
+fn only_a_saved_wire_list_counts_as_exported() {
+    let mut prj = demo_project();
+    prj.info.id = "0190a8b4-7c1e-7d2a-9f00-123456789abc".into();
+    let (plugins, ctx, mut st) = (plugins(), context(), MachiningUi::default());
+    let mut session = Session::new(prj, None);
+    analysed(&mut session, &plugins);
+    // The click hands the list over; nothing is recorded before it is saved.
+    let out = no_step(&mut session, |s| click(&ctx, "Save new wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert!(out.errors.is_empty(), "{:?}", out.errors);
+    let (name, extension, content) = out.wires.expect("a list");
+    assert_eq!((name.as_str(), extension.as_str()), ("harness_processing.csv", "csv"));
+    let wires = String::from_utf8(content).unwrap().lines().count() - 1;
+    let note = one_step(&mut session, "mark_wires_exported", |s| record_wires(s, &plugins).unwrap());
+    assert_eq!(note, format!("{wires} wires recorded as exported"));
+    analysed(&mut session, &plugins);
+    let out = no_step(&mut session, |s| click(&ctx, "Save new wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!(out.wires, None, "nothing is new");
+    assert_eq!(st.wires.as_ref().unwrap().1, Ok(WireCounts { exported: wires, ..Default::default() }));
 }

@@ -122,3 +122,27 @@ fn a_known_length_stays_and_is_compared_with_the_route() {
     let plan = planned(&prj);
     assert_eq!(apply_lengths(&mut prj, &plan), 1);
 }
+
+#[test]
+fn a_device_adds_its_extra_length_to_the_field_cables_that_end_at_it() {
+    use openecraft_core::field::EXTRA_LENGTH;
+    use openecraft_core::properties::{set, Object};
+    let (mut prj, _, _) = plant();
+    let before = planned(&prj).cable("-W1").unwrap().clone();
+    assert_eq!(before.extra, [0.0; 2]);
+    let motor = Object::Device("-M1".into());
+    set(&mut prj, &motor, EXTRA_LENGTH, "150 cm").unwrap();
+    let after = planned(&prj).cable("-W1").unwrap().clone();
+    let at = after.ends.iter().position(|e| e == "-M1").unwrap();
+    assert_eq!((after.extra[at], after.extra[1 - at]), (1.5, 0.0));
+    assert!((after.length - before.length - 1.5).abs() < 1e-3 && after.cut >= after.length - 1e-3);
+    assert_eq!((after.network, &after.segments), (before.network, &before.segments));
+    // The other end adds its own; a device without a field cable adds nothing.
+    set(&mut prj, &Object::Device(after.ends[1 - at].clone()), EXTRA_LENGTH, "0.5").unwrap();
+    assert!((planned(&prj).cable("-W1").unwrap().length - before.length - 2.0).abs() < 1e-3);
+    // A negative length is reported and shortens nothing.
+    prj.put_device_value("-M1", EXTRA_LENGTH, "-3");
+    let plan = planned(&prj);
+    assert!((plan.cable("-W1").unwrap().length - before.length - 0.5).abs() < 1e-3);
+    assert_eq!(plan.issues.iter().filter(|i| i.message().starts_with("-M1: the extra length")).count(), 1);
+}

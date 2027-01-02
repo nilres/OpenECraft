@@ -68,6 +68,14 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   placer » avec leurs dimensions réelles issues des données d'articles (contacteur +
   bloc auxiliaire s'additionnent en profondeur, les borniers sont aussi longs que
   leurs bornes et leurs réserves) et accrochés sur les rails ; rotation, suppression.
+- Plusieurs appareils en une fois : Ctrl+clic ou Maj+clic les choisit dans la liste, *Placer
+  … appareils en rangée* prend tous ceux qu'elle montre (le filtre la réduit). Un clic pose
+  le premier et chaque autre à côté du précédent : dans la direction et avec l'*Écart*
+  réglés au-dessus de la vue (`R` tourne la direction), au-delà de ce qui gêne. Une rangée
+  suit le rail où se trouve le premier et finit avec lui ; à côté d'un rail elle finit avec
+  la face, et en travers de son rail elle n'a qu'un appareil. Ceux qui ne trouvent pas de
+  place restent à placer au clic suivant. Dans une salle, les appareils se placent un par un.
+  Commande : `place_devices_in_row`.
 - **Point d'accroche et point de montage.** Un élément glissé seul ou placé est tenu par l'un
   de ses points, le *point d'accroche* (rouge) : les bords et le milieu du clip de rail d'un
   appareil, les coins, les milieux des bords et le milieu de son dos, ou les perçages et les points d'accroche de son
@@ -451,6 +459,16 @@ d'article (`Mounting holes: M5: 9,12; 69,72`) ou deux trous par défaut ; **expo
 par armoire et par face en DXF ou DWG (contour, un calque par diamètre de trou,
 découpes, celles qui sont tournées ou arrondies par leur contour) ou CSV (avec la
 rotation et le rayon d'angle de chaque découpe).
+
+Un article sans trous de fixation, ou sans découpe pour la porte, est percé par
+supposition : deux trous dans des coins opposés, une découpe selon son contour (Ø 22,5 mm
+pour les appareils de commande et de signalisation). Le contrôle *Données de perçage*
+nomme ces éléments, et `machining_plan` et `cnc_program` les listent (`assumed`).
+*Usinage* dans les propriétés d'un élément, désactivé (`set_panel_item machining=false`),
+omet ses trous et découpes du plan de perçage et des programmes, pour ce qui est fait à la
+main ou déjà présent (`left_out` liste l'élément). Ses vis restent dans la nomenclature,
+le plan d'implantation montre toujours ses trous et découpes, et les contrôles comptent
+toujours leurs distances.
 
 Un rail de montage est toujours vissé ou riveté (*Fixation* dans ses propriétés : trou
 taraudé, trou de passage avec écrou, écrou à sertir, rivet aveugle ou goujon soudé ;

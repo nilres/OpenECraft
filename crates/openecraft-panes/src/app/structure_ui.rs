@@ -88,6 +88,8 @@ pub enum Step {
     Aspects(Vec<Aspect>),
     /// Switches a page aspect on or off (off removes its codes).
     PageAspect(&'static PageAspectKind, bool),
+    /// The keys of the aspects and page aspects that only describe a page.
+    Describing(Vec<&'static str>),
     /// Defines an identifier with the description, or gives a defined one the description.
     Define(Aspect, String, String),
     /// Removes the definition of an identifier.
@@ -182,6 +184,10 @@ pub fn structure_step(session: &mut Session, plugins: &Plugins, step: Step) -> R
             let keys: Vec<&str> = s.aspects.iter().map(|a| a.key()).chain(pages.map(|k| k.key)).collect();
             set_aspects(session, plugins, keys)
         }
+        Step::Describing(keys) => {
+            let args = json!({ "aspects": session.prj.structures.aspect_keys().join(","), "describing": keys.join(",") });
+            plugins_ui::run_named(session, plugins, "set_structure_aspects", args).map(|_| None)
+        }
         Step::Define(aspect, id, description) => plugins_ui::run_named(session, plugins, "define_structure", json!({ "aspect": aspect.key(), "id": id, "description": description })).map(|_| None),
         Step::Remove(aspect, id) => plugins_ui::run_named(session, plugins, "remove_structure", json!({ "aspect": aspect.key(), "id": id })).map(|_| None),
         Step::Move(aspect, id, before) => plugins_ui::run_named(session, plugins, "move_structure", plugins_ui::move_args(json!({ "aspect": aspect.key(), "id": id }), before)).map(|_| None),
@@ -241,8 +247,9 @@ pub fn structure_step(session: &mut Session, plugins: &Plugins, step: Step) -> R
         }
         Step::MergeTemplate(file) => {
             edit_copy(session, "apply_structure_template", |prj| {
+                let alike = prj.pages_named_alike();
                 n = prj.structures.merge(&file);
-                Ok(())
+                prj.refuse_named_alike(&alike)
             })?;
             Ok(Some(tr_fmt!("{} structure identifiers added", n)))
         }
@@ -629,6 +636,22 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                         let mut on = structures.page_aspect(kind.key).is_some();
                         if ui.checkbox(&mut on, format!("{} {}", kind.title(), kind.prefix)).on_hover_text(tr("Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes")).changed() {
                             action = Some(Action::Edit(Step::PageAspect(kind, on)));
+                        }
+                    }
+                });
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(tr("Only describe the page")).on_hover_text(tr("These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out"));
+                    let used = structures.aspect_keys();
+                    for key in &used {
+                        let title = match (Aspect::ALL.into_iter().find(|a| a.key() == *key), PAGE_ASPECTS.iter().find(|k| k.key == *key)) {
+                            (Some(a), _) => format!("{} {}", a.title(), a.prefix()),
+                            (None, Some(k)) => format!("{} {}", k.title(), k.prefix),
+                            (None, None) => continue,
+                        };
+                        let mut on = structures.describes(key);
+                        if ui.checkbox(&mut on, title).changed() {
+                            let keys = used.iter().copied().filter(|k| if k == key { on } else { structures.describes(k) }).collect();
+                            action = Some(Action::Edit(Step::Describing(keys)));
                         }
                     }
                 });
