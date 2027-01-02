@@ -76,6 +76,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Рабочая зона имеет ширину и глубину не меньше 100 mm
 A task area lies between the floor and the ceiling at {} mm	Рабочая зона лежит между полом и потолком на {} mm
 A template writes programs of sheets, not of copper bars	Шаблон записывает программы для листов, а не для медных шин
+A terminal has at most {} levels	Наибольшее число ярусов клеммы: {}
 A text of {} is closer than {} mm to a text of {}	Текст {} находится ближе {} мм к тексту {}
 A text of {} is {} mm high, less than the least height of {} mm	Высота текста {} равна {} мм, меньше наименьшей высоты {} мм
 A text of {} is {} mm high, less than {} mm	Высота текста {} равна {} мм, меньше {} мм
@@ -1242,6 +1243,8 @@ Manual switch NO	Ручной выключатель, замыкающий ко�
 Manual switch NO, latching	Ручной выключатель, замыкающий контакт, с фиксацией
 Manufacturer's table	Таблица производителя
 Manufacturing line (stations as levels)	Производственная линия (станции как уровни)
+Mark at least two terminals to join	Отметьте не менее двух клемм для объединения
+Mark at least {} terminals for {} levels	Отметьте клемм не менее {} для ярусов: {}
 Marker {}	Маркер {}
 Marking (CSV)	Маркировка (CSV)
 Marking (Excel)	Маркировка (Excel)
@@ -1437,6 +1440,7 @@ No wire {} in the list	В списке нет провода {}
 No wires at the pins of {}	Нет проводов на контактах {}
 Nominal discharge current	Номинальный разрядный ток
 Non-return valve	Обратный клапан
+None of the marked terminals has several levels	Ни у одной из отмеченных клемм нет нескольких ярусов
 Not a DWG file	Не файл DWG
 Not a DXF file	Не файл DXF
 Not a DXF file (binary DXF is not supported)	Не файл DXF (двоичный DXF не поддерживается)
@@ -2368,6 +2372,7 @@ Terminal strip overview	Обзор клеммных колодок
 Terminal strip {}	Клеммная колодка {}
 Terminal strips and PLC addresses	Клеммники и адреса ПЛК
 Terminal {}	Клемма {}
+Terminal {} is drawn with {} connection points, its template has {}	Клемма {} нарисована с числом точек подключения {}, а в её шаблоне функции их {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Клемма {} клеммника {} имеет изделие {} своей области: измените изделие области у её главной клеммы
 Terminal, square (CH)	Клемма, квадратная (CH)
 Termination (from)	Оконцевание (от)
@@ -2519,6 +2524,8 @@ The page {} belongs in {}	Страница {} должна быть в {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Листы, нарисованные вручную, с их устройствами; без листов отчётов, схем сверления и видов модели
 The pages were changed after the submission; submit the revision again	Листы были изменены после отправки; отправьте ревизию снова
 The pairs the current passes through name connection point {}, which the definition does not have	Пары, через которые проходит ток, называют точку подключения {}, которой нет в определении
+The part is a PE terminal, the terminal is not	Изделие — клемма PE, а клемма нет
+The part is {} terminals, the area has {}	Число клемм в изделии: {}, в области: {}
 The part numbers {} differ only in case	Номера изделий {} различаются только регистром
 The part {} belongs in {}	Изделие {} должно быть в {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Изделия дают обозначение {} более одного раза, или его уже имеет клемма, которая не нумеруется; отметьте строки, которые нужно нумеровать
@@ -2602,6 +2609,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	В шаблоне нет ни одного раздела
 The template is longer than {} characters	Шаблон длиннее {} символов
 The template of {} has no section [{}]	В шаблоне станка {} нет раздела [{}]
+The terminal is a PE terminal, the part is not	Клемма — клемма PE, а изделие нет
 The text to find must not be empty	Искомый текст не должен быть пустым
 The time of day is 0 to 24 hours	Время суток от 0 до 24 часов
 The time zone is -12 to 14 hours from UTC	Часовой пояс от -12 до 14 часов относительно UTC
@@ -3386,6 +3394,7 @@ yellow	жёлтый
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: толщина {} – {} мм, {} обрабатывает не более {} мм
 {}: there is no letter-code class {}	{}: класса буквенного кода {} нет
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: это единственное размещение главной функции; передайте роль с помощью set_main_function или удалите устройство с помощью delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: две клеммы получили бы обозначение {}; сначала пронумеруйте их, чтобы каждое обозначение встречалось только один раз
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: падение напряжения проверено при {} A, наибольшем токе по номинальным токам {} и вышестоящего защитного аппарата
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: падение напряжения от ввода питания до {} не проверено: {} %, если нагрузки потребляют наибольший ток, выше {} %
 {}: voltage drop {} V ({} %) above {} %	{}: падение напряжения {} V ({} %) выше {} %

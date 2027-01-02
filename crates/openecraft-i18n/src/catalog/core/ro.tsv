@@ -76,6 +76,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	O zonă de lucru are cel puțin 100 mm lățime și adâncime
 A task area lies between the floor and the ceiling at {} mm	O zonă de lucru se află între podea și tavan, la {} mm
 A template writes programs of sheets, not of copper bars	Un șablon scrie programe pentru table, nu pentru bare de cupru
+A terminal has at most {} levels	O bornă are cel mult {} niveluri
 A text of {} is closer than {} mm to a text of {}	Un text al {} este la mai puțin de {} mm de un text al {}
 A text of {} is {} mm high, less than the least height of {} mm	Un text al {} are înălțimea de {} mm, mai mică decât înălțimea cea mai mică de {} mm
 A text of {} is {} mm high, less than {} mm	Un text al {} are înălțimea de {} mm, mai mică de {} mm
@@ -1243,6 +1244,8 @@ Manual switch NO	Comutator manual ND
 Manual switch NO, latching	Comutator manual ND, cu reținere
 Manufacturer's table	Tabelul producătorului
 Manufacturing line (stations as levels)	Linie de fabricație (stații ca niveluri)
+Mark at least two terminals to join	Marcați cel puțin două borne de unit
+Mark at least {} terminals for {} levels	Marcați cel puțin {} borne pentru {} niveluri
 Marker {}	Marcajul {}
 Marking (CSV)	Marcare (CSV)
 Marking (Excel)	Marcare (Excel)
@@ -1438,6 +1441,7 @@ No wire {} in the list	Niciun conductor {} în listă
 No wires at the pins of {}	Niciun fir la pinii lui {}
 Nominal discharge current	Curent nominal de descărcare
 Non-return valve	Supapă de reținere
+None of the marked terminals has several levels	Niciuna dintre bornele marcate nu are mai multe niveluri
 Not a DWG file	Nu este un fișier DWG
 Not a DXF file	Nu este un fișier DXF
 Not a DXF file (binary DXF is not supported)	Nu este un fișier DXF (DXF binar nu este acceptat)
@@ -2369,6 +2373,7 @@ Terminal strip overview	Prezentare șiruri de borne
 Terminal strip {}	Șir de borne {}
 Terminal strips and PLC addresses	Șiruri de borne și adrese PLC
 Terminal {}	Bornă {}
+Terminal {} is drawn with {} connection points, its template has {}	Borna {} este desenată cu {} puncte de conexiune, șablonul său de funcție are {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Borna {} a șirului {} are articolul {} al zonei sale: schimbați articolul zonei la borna ei principală
 Terminal, square (CH)	Bornă, pătrată (CH)
 Termination (from)	Terminație (de la)
@@ -2520,6 +2525,8 @@ The page {} belongs in {}	Pagina {} trebuie să fie în {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Paginile desenate manual cu dispozitivele lor; fără pagini de raport, modele de găurire sau vederi de model
 The pages were changed after the submission; submit the revision again	Paginile au fost modificate după trimitere; trimiteți din nou revizia
 The pairs the current passes through name connection point {}, which the definition does not have	Perechile prin care trece curentul numesc punctul de conexiune {}, pe care definiția nu îl are
+The part is a PE terminal, the terminal is not	Articolul este o bornă PE, borna nu
+The part is {} terminals, the area has {}	Articolul reprezintă {} borne, zona are {}
 The part numbers {} differ only in case	Numerele de articol {} diferă doar prin majuscule/minuscule
 The part {} belongs in {}	Articolul {} trebuie să fie în {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Articolele dau denumirea {} de mai multe ori sau o are o bornă care nu se numerotează; marcați rândurile de numerotat
@@ -2603,6 +2610,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Șablonul nu are nicio secțiune
 The template is longer than {} characters	Șablonul are peste {} caractere
 The template of {} has no section [{}]	Șablonul pentru {} nu are secțiunea [{}]
+The terminal is a PE terminal, the part is not	Borna este o bornă PE, articolul nu
 The text to find must not be empty	Textul de căutat nu trebuie să fie gol
 The time of day is 0 to 24 hours	Ora zilei este între 0 și 24 de ore
 The time zone is -12 to 14 hours from UTC	Fusul orar este de la -12 la 14 ore față de UTC
@@ -3387,6 +3395,7 @@ yellow	galben
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} are grosimea de {} mm, {} acceptă cel mult {} mm
 {}: there is no letter-code class {}	{}: nu există clasa de cod de litere {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: aceasta este singura plasare a funcției principale; mutați rolul cu set_main_function sau ștergeți dispozitivul cu delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: două borne ar fi {}; numerotați-le mai întâi, pentru ca fiecare denumire să apară o singură dată
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: căderea de tensiune verificată cu {} A, curentul maxim conform curenților nominali ai {} și ai dispozitivului de protecție din amonte
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: căderea de tensiune de la alimentare până la {} neverificată: {} % dacă sarcinile absorb curentul maxim, peste {} %
 {}: voltage drop {} V ({} %) above {} %	{}: cădere de tensiune {} V ({} %) peste {} %

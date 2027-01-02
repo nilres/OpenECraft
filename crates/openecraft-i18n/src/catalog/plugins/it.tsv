@@ -86,6 +86,7 @@ Also renumber terminal strips, plugs and PLC cards	Rinumera anche morsettiere, c
 Also renumber wires with a fixed number	Rinumera anche i conduttori con numero fisso
 Also send every item the master library does not have	Invia anche ogni elemento che la libreria principale non ha
 Also the items of layers that are not printed	Anche gli elementi dei livelli non stampati
+Also the terminal parts that do not fit, with the reason	Anche gli articoli morsetto non adatti, con il motivo
 Also what inactive project options switch off; these hits name their option	Anche ciò che le opzioni di progetto inattive disattivano; questi risultati indicano la loro opzione
 Altitude of the site in m	Altitudine del sito in m
 Ambient temperature of the conductors in °C	Temperatura ambiente dei conduttori in °C
@@ -525,6 +526,7 @@ Give the length	Indicare la lunghezza
 Give the month and the day together	Indicare insieme mese e giorno
 Give the name and the text of the file, or remove	Indicare il nome e il testo del file, oppure remove
 Give the segments or the scheme of a plugin, not both	Indicare i segmenti o lo schema di un plugin, non entrambi
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	Dà ai morsetti dell'area le designazioni dei punti di connessione dei modelli di funzione che occupano; replaced elenca quelle precedenti (predefinito false)
 Give the text of a weather file (epw), synthetic or remove	Indicare il testo di un file meteo (epw), synthetic o remove
 Give the window (id) or the room	Indicare la finestra (id) o il locale
 Give values or a value set	Indicare valori o un set di valori
@@ -608,12 +610,14 @@ Identifier, e.g. A1 or CAB1	Identificatore, ad es. A1 o CAB1
 Ids of interruption points	ID dei punti di interruzione
 Ids of page items	ID degli elementi di pagina
 Ids of symbols and connection symbols (default: all symbols of the page)	Id di simboli e simboli di collegamento (predefinito: tutti i simboli della pagina)
+Ids of terminals of the blocks to split (see get_strip)	Id di morsetti dei blocchi da separare (vedi get_strip)
 Ids of the connection definition points	ID dei punti di definizione collegamento
 Ids of the kept content (default: all of it)	Id del contenuto conservato (predefinito: tutto)
 Ids of the pages to move, instead of or beside their names	ID delle pagine da spostare, al posto dei nomi o in aggiunta
 Ids of the symbols of the pins to move (see get_plug)	Id dei simboli dei pin da spostare (vedi get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id dei simboli dei pin da numerare (vedi get_plug); senza di essi, tutti
 Ids of the terminals (see get_strip)	Id dei morsetti (vedi get_strip)
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id dei morsetti da unire (vedi get_strip); un blocco viene unito con tutti i suoi livelli
 Ids of the terminals to move (see get_strip)	Id dei morsetti da spostare (vedi get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id dei morsetti da numerare (vedi get_strip); senza di essi, tutti
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Illuminamento sul piano di lavoro che il campo deve raggiungere, in lx; senza: quanto richiede il locale
@@ -665,6 +669,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	Il suo colore (indice di colore AutoCAD, da 1 a 255)
 Its name	Il suo nome
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Unisce al dispositivo della nuova sigla, se esiste: funzioni, articoli e dati passano a esso (predefinito: no)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	Unisce i morsetti di una morsettiera in morsetti multilivello, nell'ordine della morsettiera: tutti in uno o in gruppi con il numero di livelli indicato (dieci morsetti a quattro a quattro danno due blocchi e due singoli); designazioni e ponticelli restano
 Jumper number	Numero di ponticello
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Mantiene i collegamenti (predefinito): i conduttori collegati si allungano, i conduttori spostati restano sui punti di connessione e sui conduttori in cui terminano; false li scollega
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Mantieni il grado di protezione: scambiatore di calore o condizionatore invece di ventilatori con filtro
@@ -728,6 +733,7 @@ Length inside an enclosure per end in metres	Lunghezza all'interno di un armadio
 Length of a shield pigtail in mm	Lunghezza di un pigtail dello schermo in mm
 Letter-code class (list_letter_codes), e.g. relay	Classe del codice letterale (list_letter_codes), ad es. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Livelli di un blocco: designation (i livelli con una designazione comune continuano ad averne una; predefinito), block (un numero per il blocco, quindi 7, 8a, 9b con letters=keep diventano 1, 1a, 1b) o each (un numero per ogni livello)
+Levels of each block; without it all terminals form one	Livelli di ogni blocco; senza indicazione tutti i morsetti ne formano uno solo
 Library id or customer rule set name to no longer verify against	ID della libreria o nome del set di regole del cliente rispetto a cui non verificare più
 Library id or customer rule set name to verify against	ID della libreria o nome del set di regole del cliente rispetto a cui verificare
 Library the symbols are listed under (default: KiCad)	Libreria sotto cui sono elencati i simboli (predefinita: KiCad)
@@ -805,6 +811,7 @@ Lists the structure management: aspects of the pages, defined and used identifie
 Lists the subprojects taken out of the project, or the project it was taken from	Elenca i sottoprogetti estratti dal progetto o il progetto da cui è stato estratto
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Elenca i simboli proposti per il posizionamento, con i loro punti di connessione relativi al punto di inserimento; uno ritirato solo se la ricerca è la sua chiave o il suo nome
 Lists the ten cabinets of the project most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure	Elenca i dieci armadi del progetto più simili a uno, con una percentuale data dalla dimensione dell'armadio e da numero, dimensione, posizione e parte dei suoi elementi: modelli per take_over_enclosure
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Elenca gli articoli morsetto del progetto e del catalogo integrato adatti all'area che va da un morsetto al successivo morsetto principale: un modello di funzione per ogni morsetto con abbastanza punti di connessione, PE per un morsetto PE; open è ciò che resta libero. Per set_area_part
 Lists the terminal strips with their number of terminals and length on the rail	Elenca le morsettiere con il numero di morsetti e la lunghezza sulla guida
 Lists the terminations chosen for wire ends and the kinds there are	Elenca le terminazioni scelte per le estremità dei fili e i tipi disponibili
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Elenca i testi dei simboli, dei conduttori e delle linee di definizione cavo di una pagina come li mostra la modalità testo, anche quelli vuoti: il nome del campo, il testo, l'area in mm e le impostazioni
@@ -1548,6 +1555,7 @@ Sorts the pins of a plug once by a criterion; without one by their designations,
 Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Ordina una volta i morsetti di una morsettiera secondo un criterio; i livelli di un blocco restano insieme
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Fonte di una connessione: placement (l'estremità posizionata per prima) o tag_order (l'estremità la cui sigla viene prima)
 Spare terminals at the end of the strip	Morsetti di riserva alla fine della morsettiera
+Splits multi-level terminals of a strip into single terminals side by side	Separa i morsetti multilivello di una morsettiera in morsetti singoli uno accanto all'altro
 Springback in percent of the angle	Ritorno elastico in percentuale dell'angolo
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Norme separate da virgole, vince la prima corrispondenza, ad es. acme, nfpa; vuoto: solo General; i nomi sono scritti in minuscolo e contengono solo lettere, cifre, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Ricomincia a ogni pagina la cui designazione (struttura e tipo di documento) differisce dalla pagina precedente
@@ -1672,6 +1680,7 @@ The feedback (CSV with header or JSON)	Il riscontro (CSV con intestazione o JSON
 The fields of its dialog with their values	I campi della sua finestra di dialogo con i loro valori
 The file the new revision was read from, to link instead (default: the linked file stays)	Il file da cui è stata letta la nuova revisione, da collegare al suo posto (predefinito: il file collegato resta)
 The first page number must not be negative	Il primo numero di pagina non deve essere negativo
+The first terminal of a block is on its top level instead of the bottom	Il primo morsetto di un blocco è sul livello superiore anziché su quello inferiore
 The format xlsx needs a path	Il formato xlsx richiede un percorso
 The group to show: its path from an earlier answer (default: the outermost groups)	Il gruppo da mostrare: il suo path da una risposta precedente (predefinito: i gruppi più esterni)
 The items of General are the project's own: edit them where they are	Gli elementi di General sono quelli del progetto: modificali dove si trovano

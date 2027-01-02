@@ -330,6 +330,7 @@ Assign selection	선택 항목 할당
 Assign to cable	케이블에 지정
 Assign to existing device	기존 장치에 지정
 Assign to harness	하네스에 지정
+Assign to the area	영역에 할당
 Assign wires: select them in the schematic › Assign to cable.	전선 지정: 회로도에서 전선을 선택 › 케이블에 지정.
 Assigned objects and pages go into this section of the option; empty: those in a section stay there	할당한 개체와 페이지는 옵션의 이 구역에 들어갑니다. 비워 두면 이미 구역에 있는 것은 그대로 남습니다
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	전원에 연결된 비동기 모터가 최대 단락 전류를 증가시킵니다(IEC 60909-0)
@@ -517,6 +518,7 @@ Choose	선택
 Choose a cabinet first: mounting planes divide its inside.	먼저 외함을 선택하십시오: 장착면은 그 내부를 구분합니다.
 Choose a fill first: a shape without a fill needs its outline	먼저 채움을 선택하세요: 채움이 없는 도형에는 자획이 필요합니다
 Choose a model of the service	서비스의 모델 선택
+Choose a part…	부품 선택…
 Choose a revision, a checkpoint or a project file to compare the project with.	프로젝트와 비교할 개정, 체크포인트 또는 프로젝트 파일을 선택하세요.
 Choose a room first: floor-standing parts go on its floor.	먼저 방을 선택하십시오: 바닥 설치형 부품은 방 바닥에 설치합니다.
 Choose another project	다른 프로젝트 선택
@@ -1194,6 +1196,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	목록의 첫 번째
 First row	첫 행
 First rung	첫 번째 가로줄
+First terminal on the top level	첫 번째 단자를 가장 위 단에 배치
 First value	첫 번째 값
 Fit all plastic covers	모든 플라스틱 커버 장착
 Fit in	사이에 맞추기
@@ -1539,6 +1542,8 @@ Its pages replace the pages taken out	해당 페이지가 반출된 페이지를
 Its wires take their values from the potential or the project default again	해당 전선은 다시 전위 또는 프로젝트 기본값에서 값을 받습니다
 Join collinear wires	동일 선상의 전선 결합
 Join identifiers that get the same text	같은 텍스트가 되는 식별자 합치기
+Join the marked rows in groups of {}	표시한 행을 {}개 단위로 결합
+Join the marked rows into one terminal	표시한 행을 하나의 단자로 결합
 Join the segments here	여기서 세그먼트 연결
 Joins the identifier that exists	기존 식별자와 합쳐집니다
 Joins wire pieces in a line where nothing else connects (current page)	다른 연결이 없는 곳에서 일직선상의 전선 조각을 결합합니다(현재 페이지)
@@ -2133,6 +2138,7 @@ Only parts whose function template provides the device's main function	기능 �
 Only plain holes: a thread keeps its tap drill, a cutout its size	일반 구멍만: 나사는 밑 구멍을, 컷아웃은 크기를 유지합니다
 Only rows that pass all filters are shown	모든 필터를 통과한 행만 표시됩니다
 Only tags with a question mark (pasted to number later)	물음표가 있는 태그만 (나중에 번호를 매기려고 붙여넣은 것)
+Only terminal parts whose function templates fit the terminals of the area	기능 템플릿이 영역의 단자에 맞는 단자 부품만
 Only the devices of a structure	한 구조의 장치만
 Only the differing aspects of another page	다른 페이지의 다른 측면만
 Only the selected devices ({})	선택한 장치만 ({})
@@ -2901,6 +2907,7 @@ Select a file to import it	가져올 파일을 선택하세요
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	기능 정의를 선택하세요. 프로젝트 정의(굵게)는 변경할 수 있으며 속성 라이브러리에 저장됩니다.
 Select a macro.	매크로를 선택하세요.
 Select a part. Double click adds it to the device.	부품을 선택하세요. 두 번 클릭하면 장치에 추가됩니다.
+Select a part. Double click assigns it to the area.	부품을 선택하세요. 두 번 클릭하면 영역에 할당됩니다.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	배치 스키마를 선택하세요. 스키마는 심볼 옆에 속성을 배치하며, 스키마가 변경되면 이를 사용하는 심볼이 업데이트됩니다.
 Select a project in the list	목록에서 프로젝트를 선택하세요
 Select a report block.	보고서 블록을 선택하세요.
@@ -3105,6 +3112,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	속도: {} %
 Spline	스플라인
 Split down	아래로 분할
+Split into single terminals	단일 단자로 분리
 Split project	분할 프로젝트
 Split right	오른쪽으로 분할
 Split the segment here	여기서 세그먼트 분할
@@ -3225,6 +3233,7 @@ Take over	적용
 Take over again	다시 가져오기
 Take over cut lengths	절단 길이 적용
 Take over selected ({})	선택 항목 가져오기({})
+Take over the connection point designations	연결 지점 명칭 가져오기
 Take over {} changes	변경 내용 {}개 적용
 Take page out of its option	페이지를 옵션에서 제외
 Take pre-planning from the selected segment	선택한 세그먼트에서 사전 계획 가져오기
@@ -3547,6 +3556,8 @@ The tables the plugins show of the open project, up to date after every change	�
 The target languages changed meanwhile	그동안 대상 언어가 변경되었습니다
 The target's state is never overwritten: synchronize the item first	대상의 상태는 덮어쓰지 않습니다: 먼저 항목을 동기화하세요
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	단자 부품에 엔드 브래킷이나 엔드 플레이트가 지정되어 있지 않습니다(기술 데이터 End bracket, End plate).
+The terminal parts that fit the terminals of the area	영역의 단자에 맞는 단자 부품
+The terminals of the area get the connection point designations of the function templates they fill	영역의 단자는 해당하는 기능 템플릿의 연결 지점 명칭을 받습니다
 The text has an error: correct it on the Text tab to edit its elements.	텍스트에 오류가 있습니다. 요소를 편집하려면 텍스트 탭에서 고치십시오.
 The time on the clocks of the place: drag it through the day	그 장소 시계의 시각: 하루 동안 끌어서 이동합니다
 The timing diagram follows this value now	이제 타임 차트에서 이 값을 추적합니다

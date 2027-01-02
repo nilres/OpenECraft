@@ -338,6 +338,7 @@ Assign selection	Призначити вибране
 Assign to cable	Призначити кабелю
 Assign to existing device	Призначити наявному пристрою
 Assign to harness	Призначити джгуту
+Assign to the area	Призначити області
 Assign wires: select them in the schematic › Assign to cable.	Призначення проводів: виберіть їх на схемі › Призначити кабелю.
 Assigned objects and pages go into this section of the option; empty: those in a section stay there	Призначені об’єкти та сторінки потрапляють до цього розділу опції; порожньо: ті, що вже в розділі, залишаються в ньому
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Асинхронні двигуни в мережі збільшують максимальний струм короткого замикання (IEC 60909-0)
@@ -530,6 +531,7 @@ Choose	Вибрати
 Choose a cabinet first: mounting planes divide its inside.	Спочатку виберіть шафу: монтажні площини ділять її внутрішній простір.
 Choose a fill first: a shape without a fill needs its outline	Спочатку виберіть заповнення: фігурі без заповнення потрібен контур
 Choose a model of the service	Виберіть модель служби
+Choose a part…	Вибрати виріб…
 Choose a revision, a checkpoint or a project file to compare the project with.	Виберіть ревізію, контрольну точку або файл проєкту для порівняння з проєктом.
 Choose a room first: floor-standing parts go on its floor.	Спочатку виберіть приміщення: вироби, що стоять на підлозі, ставляться на його підлогу.
 Choose another project	Вибрати інший проєкт
@@ -1226,6 +1228,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	Перший зі списку
 First row	Перший рядок
 First rung	Перший щабель
+First terminal on the top level	Перша клема на верхньому ярусі
 First value	Перше значення
 Fit all plastic covers	Встановити всі пластикові кришки
 Fit in	Вписати між
@@ -1578,6 +1581,8 @@ Its pages replace the pages taken out	Його сторінки замінюют
 Its wires take their values from the potential or the project default again	Його проводи знову беруть значення від потенціалу або значення проєкту за замовчуванням
 Join collinear wires	Об’єднати колінеарні проводи
 Join identifiers that get the same text	Об'єднати позначення, що отримують однаковий текст
+Join the marked rows in groups of {}	Об'єднати позначені рядки в групи по {}
+Join the marked rows into one terminal	Об'єднати позначені рядки в одну клему
 Join the segments here	З’єднати сегменти тут
 Joins	З'єднує
 Joins the identifier that exists	Об'єднується з наявним позначенням
@@ -2195,6 +2200,7 @@ Only parts whose function template provides the device's main function	Лише 
 Only plain holes: a thread keeps its tap drill, a cutout its size	Лише гладкі отвори: різьба зберігає свій отвір під мітчик, виріз – свій розмір
 Only rows that pass all filters are shown	Показано лише рядки, що відповідають усім фільтрам
 Only tags with a question mark (pasted to number later)	Лише позначення зі знаком питання (вставлені для пізнішої нумерації)
+Only terminal parts whose function templates fit the terminals of the area	Лише вироби-клеми, шаблони функцій яких підходять до клем області
 Only the devices of a structure	Лише пристрої однієї структури
 Only the differing aspects of another page	Лише відмінні аспекти іншої сторінки
 Only the largest body	Лише найбільше тіло
@@ -2988,6 +2994,7 @@ Select a file to import it	Виберіть файл, щоб імпортува�
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Виберіть визначення функції. Визначення проєкту (жирним) можна змінювати; вони зберігаються в бібліотеках властивостей.
 Select a macro.	Виберіть макрос.
 Select a part. Double click adds it to the device.	Виберіть виріб. Подвійне клацання додає його до пристрою.
+Select a part. Double click assigns it to the area.	Виберіть виріб. Подвійне клацання призначає його області.
 Select a part. Double click puts it in place of {}.	Виберіть виріб. Подвійне клацання ставить його замість {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Виберіть схему розміщення. Схема розміщує властивості поруч із символами; символи, що її використовують, оновлюються при її зміні.
 Select a project in the list	Виберіть проєкт у списку
@@ -3198,6 +3205,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Швидкість обертання: {} %
 Spline	Сплайн
 Split down	Розділити донизу
+Split into single terminals	Розділити на одиночні клеми
 Split project	Розділений проєкт
 Split right	Розділити праворуч
 Split the segment here	Розділити сегмент тут
@@ -3323,6 +3331,7 @@ Take over	Перейняти
 Take over again	Перейняти знову
 Take over cut lengths	Перенести довжини відрізання
 Take over selected ({})	Перенести вибрані ({})
+Take over the connection point designations	Перейняти позначення точок підключення
 Take over {} changes	Перенести зміни ({})
 Take page out of its option	Вилучити сторінку з її опції
 Take pre-planning from the selected segment	Взяти попереднє планування з вибраного сегмента
@@ -3658,6 +3667,8 @@ The tables the plugins show of the open project, up to date after every change	�
 The target languages changed meanwhile	Цільові мови тим часом змінилися
 The target's state is never overwritten: synchronize the item first	Стан цільової папки ніколи не перезаписується: спершу синхронізуйте елемент
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Вироби клем не вказують кінцевих фіксаторів або кінцевих кришок (технічні дані End bracket, End plate).
+The terminal parts that fit the terminals of the area	Вироби-клеми, що підходять до клем області
+The terminals of the area get the connection point designations of the function templates they fill	Клеми області отримують позначення точок підключення з шаблонів функцій, які вони займають
 The text has an error: correct it on the Text tab to edit its elements.	У тексті помилка: виправте її на вкладці «Текст», щоб змінити його елементи.
 The time on the clocks of the place: drag it through the day	Час за годинниками місця: перетягуйте його протягом дня
 The timing diagram follows this value now	Часова діаграма тепер відстежує це значення

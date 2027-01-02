@@ -339,6 +339,7 @@ Assign selection	Tildel markering
 Assign to cable	Tildel til kabel
 Assign to existing device	Tildel til eksisterende enhed
 Assign to harness	Tildel til ledningsnet
+Assign to the area	Tildel til området
 Assign wires: select them in the schematic › Assign to cable.	Tildel ledninger: Vælg dem i diagrammet › Tildel til kabel.
 Assigned objects and pages go into this section of the option; empty: those in a section stay there	Tildelte objekter og sider kommer i dette afsnit af optionen; tom: de, der er i et afsnit, bliver der
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynkronmotorer på nettet øger den største kortslutningsstrøm (IEC 60909-0)
@@ -531,6 +532,7 @@ Choose	Vælg
 Choose a cabinet first: mounting planes divide its inside.	Vælg først et skab: monteringsplaner opdeler dets indre.
 Choose a fill first: a shape without a fill needs its outline	Vælg først en udfyldning: en form uden udfyldning skal have sin kontur
 Choose a model of the service	Vælg en model fra tjenesten
+Choose a part…	Vælg en artikel…
 Choose a revision, a checkpoint or a project file to compare the project with.	Vælg en revision, et kontrolpunkt eller en projektfil, som projektet skal sammenlignes med.
 Choose a room first: floor-standing parts go on its floor.	Vælg først et rum: gulvstående artikler står på dets gulv.
 Choose another project	Vælg et andet projekt
@@ -1228,6 +1230,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	Første på listen
 First row	Første række
 First rung	Første trin
+First terminal on the top level	Første klemme på den øverste etage
 First value	Første værdi
 Fit all plastic covers	Monter alle plastafdækninger
 Fit in	Tilpas imellem
@@ -1580,6 +1583,8 @@ Its pages replace the pages taken out	Dets sider erstatter de udtagne sider
 Its wires take their values from the potential or the project default again	Dens ledninger overtager igen deres værdier fra potentialet eller projektets standard
 Join collinear wires	Sammenføj kollineære ledninger
 Join identifiers that get the same text	Saml betegnelser, der får samme tekst
+Join the marked rows in groups of {}	Saml de markerede rækker i grupper på {}
+Join the marked rows into one terminal	Saml de markerede rækker til én klemme
 Join the segments here	Forbind segmenterne her
 Joins	Forbinder
 Joins the identifier that exists	Samles med den eksisterende betegnelse
@@ -2197,6 +2202,7 @@ Only parts whose function template provides the device's main function	Kun artik
 Only plain holes: a thread keeps its tap drill, a cutout its size	Kun glatte huller: et gevind beholder sit kernehul, en udskæring sin størrelse
 Only rows that pass all filters are shown	Kun rækker, der opfylder alle filtre, vises
 Only tags with a question mark (pasted to number later)	Kun betegnelser med spørgsmålstegn (indsat til senere nummerering)
+Only terminal parts whose function templates fit the terminals of the area	Kun klemmeartikler, hvis funktionsskabeloner passer til klemmerne i området
 Only the devices of a structure	Kun enhederne i en struktur
 Only the differing aspects of another page	Kun de afvigende aspekter af en anden side
 Only the largest body	Kun det største legeme
@@ -2990,6 +2996,7 @@ Select a file to import it	Vælg en fil for at importere den
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Vælg en funktionsdefinition. Projektdefinitioner (fed) kan ændres og gemmes i egenskabsbiblioteker.
 Select a macro.	Vælg en makro.
 Select a part. Double click adds it to the device.	Vælg en artikel. Dobbeltklik føjer den til enheden.
+Select a part. Double click assigns it to the area.	Markér en artikel. Dobbeltklik tildeler den til området.
 Select a part. Double click puts it in place of {}.	Vælg en artikel. Dobbeltklik sætter den i stedet for {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Vælg et placeringsskema. Et skema placerer egenskaber ved siden af symboler; symboler, der bruger det, opdateres, når det ændres.
 Select a project in the list	Vælg et projekt på listen
@@ -3200,6 +3207,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Hastighed: {} %
 Spline	Spline
 Split down	Del nedad
+Split into single terminals	Opdel i enkelte klemmer
 Split project	Opdelt projekt
 Split right	Del til højre
 Split the segment here	Del segmentet her
@@ -3328,6 +3336,7 @@ Take over	Overtag
 Take over again	Overtag igen
 Take over cut lengths	Overtag afkortningslængder
 Take over selected ({})	Overtag valgte ({})
+Take over the connection point designations	Overtag tilslutningsbetegnelserne
 Take over {} changes	Overtag {} ændringer
 Take page out of its option	Tag siden ud af dens option
 Take pre-planning from the selected segment	Tag forplanlægning fra det valgte segment
@@ -3663,6 +3672,8 @@ The tables the plugins show of the open project, up to date after every change	T
 The target languages changed meanwhile	Målsprogene er ændret i mellemtiden
 The target's state is never overwritten: synchronize the item first	Målets tilstand overskrives aldrig: synkroniser elementet først
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Klemmeartiklerne angiver ingen endeholdere eller endeplader (tekniske data End bracket, End plate).
+The terminal parts that fit the terminals of the area	De klemmeartikler, der passer til klemmerne i området
+The terminals of the area get the connection point designations of the function templates they fill	Klemmerne i området får tilslutningsbetegnelserne fra de funktionsskabeloner, de udfylder
 The text has an error: correct it on the Text tab to edit its elements.	Teksten har en fejl: ret den på fanen Tekst for at redigere dens elementer.
 The time on the clocks of the place: drag it through the day	Klokkeslættet på stedets ure: træk det gennem dagen
 The timing diagram follows this value now	Tidsdiagrammet følger nu denne værdi

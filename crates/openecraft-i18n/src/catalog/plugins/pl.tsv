@@ -86,6 +86,7 @@ Also renumber terminal strips, plugs and PLC cards	Przenumeruj również listwy 
 Also renumber wires with a fixed number	Przenumeruj także przewody ze stałym numerem
 Also send every item the master library does not have	Wyślij także każdy element, którego nie ma biblioteka główna
 Also the items of layers that are not printed	Także elementy warstw, które nie są drukowane
+Also the terminal parts that do not fit, with the reason	Także artykuły zacisków, które nie pasują, z podaniem powodu
 Also what inactive project options switch off; these hits name their option	Także to, co wyłączają nieaktywne opcje projektu; te trafienia podają swoją opcję
 Altitude of the site in m	Wysokość miejsca instalacji w m n.p.m.
 Ambient temperature of the conductors in °C	Temperatura otoczenia przewodów w °C
@@ -525,6 +526,7 @@ Give the length	Podaj długość
 Give the month and the day together	Podaj miesiąc i dzień razem
 Give the name and the text of the file, or remove	Podaj nazwę i tekst pliku lub remove
 Give the segments or the scheme of a plugin, not both	Podaj segmenty albo schemat wtyczki, nie oba
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	Nadaje zaciskom obszaru oznaczenia punktów połączeń z szablonów funkcji, które zajmują; replaced podaje poprzednie (domyślnie false)
 Give the text of a weather file (epw), synthetic or remove	Podaj tekst pliku pogodowego (epw), synthetic lub remove
 Give the window (id) or the room	Podaj okno (id) lub pomieszczenie
 Give values or a value set	Podaj wartości lub zestaw wartości
@@ -609,12 +611,14 @@ Identifier, e.g. A1 or CAB1	Identyfikator, np. A1 lub CAB1
 Ids of interruption points	Identyfikatory punktów przerwania
 Ids of page items	Identyfikatory elementów stron
 Ids of symbols and connection symbols (default: all symbols of the page)	Id symboli i symboli połączeń (domyślnie: wszystkie symbole strony)
+Ids of terminals of the blocks to split (see get_strip)	Id zacisków z bloków do rozdzielenia (zob. get_strip)
 Ids of the connection definition points	Identyfikatory punktów definicji połączenia
 Ids of the kept content (default: all of it)	Identyfikatory zachowanej zawartości (domyślnie: cała)
 Ids of the pages to move, instead of or beside their names	Identyfikatory stron do przeniesienia, zamiast nazw lub obok nich
 Ids of the symbols of the pins to move (see get_plug)	Id symboli pinów do przesunięcia (zob. get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id symboli pinów do ponumerowania (zob. get_plug); bez nich wszystkie
 Ids of the terminals (see get_strip)	Identyfikatory zacisków (zob. get_strip)
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id zacisków do połączenia (zob. get_strip); blok łączy się ze wszystkimi swoimi piętrami
 Ids of the terminals to move (see get_strip)	Id zacisków do przesunięcia (zob. get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id zacisków do ponumerowania (zob. get_strip); bez nich wszystkie
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Natężenie oświetlenia na płaszczyźnie roboczej, które pole ma osiągnąć, w lx; bez: to, czego wymaga pomieszczenie
@@ -666,6 +670,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	Jej kolor (indeks koloru AutoCAD, od 1 do 255)
 Its name	Jego nazwa
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Połącz z urządzeniem o nowym oznaczeniu, jeśli istnieje: funkcje, artykuły i dane przechodzą do niego (domyślnie wyłączone)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	Łączy zaciski listwy w zaciski wielopiętrowe, w kolejności listwy: wszystkie w jeden albo w grupy o podanej liczbie pięter (dziesięć zacisków po cztery daje dwa bloki i dwa pojedyncze); oznaczenia i mostki pozostają
 Jumper number	Numer mostka
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Zachowaj połączenia (domyślnie): dołączone przewody rozciągają się, przesuwane przewody pozostają na punktach połączenia i przewodach, na których się kończą; false je odłącza
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Zachowaj stopień ochrony: wymiennik ciepła lub chłodziarka zamiast wentylatorów z filtrem
@@ -729,6 +734,7 @@ Length inside an enclosure per end in metres	Długość wewnątrz obudowy na kon
 Length of a shield pigtail in mm	Długość pigtailu ekranu w mm
 Letter-code class (list_letter_codes), e.g. relay	Klasa kodu literowego (list_letter_codes), np. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Piętra bloku: designation (piętra o wspólnym oznaczeniu nadal mają wspólne; domyślnie), block (jeden numer dla bloku, więc 7, 8a, 9b z letters=keep stają się 1, 1a, 1b) lub each (numer dla każdego piętra)
+Levels of each block; without it all terminals form one	Piętra każdego bloku; bez podania wszystkie zaciski tworzą jeden
 Library id or customer rule set name to no longer verify against	Identyfikator biblioteki lub nazwa zestawu reguł klienta, względem którego nie ma być już przeprowadzana weryfikacja
 Library id or customer rule set name to verify against	Identyfikator biblioteki lub nazwa zestawu reguł klienta, względem którego ma być przeprowadzana weryfikacja
 Library the symbols are listed under (default: KiCad)	Biblioteka, pod którą wyświetlane są symbole (domyślnie: KiCad)
@@ -806,6 +812,7 @@ Lists the structure management: aspects of the pages, defined and used identifie
 Lists the subprojects taken out of the project, or the project it was taken from	Wyświetla listę podprojektów wydzielonych z projektu lub projekt, z którego został wydzielony
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Wyświetla listę symboli oferowanych do umieszczenia, z ich punktami połączeń względem punktu wstawienia; wycofany tylko wtedy, gdy zapytanie jest jego kluczem lub nazwą
 Lists the ten cabinets of the project most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure	Wyświetla listę dziesięciu szaf projektu najbardziej podobnych do danej, z wartością procentową z rozmiaru szafy oraz liczby, rozmiaru, położenia i części jej elementów: szablony dla take_over_enclosure
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Wyświetla artykuły zacisków z projektu i wbudowanego katalogu pasujące do obszaru od zacisku do następnego zacisku głównego: szablon funkcji dla każdego zacisku z wystarczającą liczbą punktów połączeń, PE dla zacisku PE; open to to, co pozostaje wolne. Dla set_area_part
 Lists the terminal strips with their number of terminals and length on the rail	Wyświetla listę listew zaciskowych z liczbą zacisków i długością na szynie
 Lists the terminations chosen for wire ends and the kinds there are	Wyświetla wybrane zakończenia końców przewodów i dostępne rodzaje
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Podaje teksty symboli, przewodów i linii definicji kabli strony tak, jak pokazuje je tryb tekstu, także puste: nazwę pola, jego tekst, obszar w mm i ustawienia
@@ -1549,6 +1556,7 @@ Sorts the pins of a plug once by a criterion; without one by their designations,
 Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Sortuje jednorazowo zaciski listwy według kryterium; piętra bloku pozostają razem
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Źródło połączenia: placement (koniec umieszczony jako pierwszy) lub tag_order (koniec, którego oznaczenie urządzenia jest pierwsze)
 Spare terminals at the end of the strip	Zaciski rezerwowe na końcu listwy
+Splits multi-level terminals of a strip into single terminals side by side	Rozdziela zaciski wielopiętrowe listwy na pojedyncze zaciski obok siebie
 Springback in percent of the angle	Sprężynowanie w procentach kąta
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Normy oddzielone przecinkami, wygrywa pierwsze trafienie, np. acme, nfpa; puste: tylko General; nazwy są zapisywane małymi literami i zawierają tylko litery, cyfry, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Zacznij od nowa na każdej stronie, której oznaczenie (struktura i rodzaj dokumentu) różni się od poprzedniej strony
@@ -1673,6 +1681,7 @@ The feedback (CSV with header or JSON)	Informacja zwrotna (CSV z nagłówkiem lu
 The fields of its dialog with their values	Pola jego okna dialogowego z wartościami
 The file the new revision was read from, to link instead (default: the linked file stays)	Plik, z którego wczytano nową wersję, do powiązania w jego miejsce (domyślnie: powiązany plik pozostaje)
 The first page number must not be negative	Pierwszy numer strony nie może być ujemny
+The first terminal of a block is on its top level instead of the bottom	Pierwszy zacisk bloku znajduje się na najwyższym piętrze zamiast na najniższym
 The format xlsx needs a path	Format xlsx wymaga ścieżki
 The group to show: its path from an earlier answer (default: the outermost groups)	Grupa do pokazania: jej path z wcześniejszej odpowiedzi (domyślnie: grupy najbardziej zewnętrzne)
 The items of General are the project's own: edit them where they are	Elementy General należą do projektu: edytuj je tam, gdzie są

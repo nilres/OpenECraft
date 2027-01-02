@@ -86,6 +86,7 @@ Also renumber terminal strips, plugs and PLC cards	A sorkapocslécek, csatlakoz�
 Also renumber wires with a fixed number	A rögzített számú vezetékek újraszámozása is
 Also send every item the master library does not have	Minden olyan elem küldése is, amely a törzskönyvtárban nincs meg
 Also the items of layers that are not printed	A nem nyomtatott rétegek elemei is
+Also the terminal parts that do not fit, with the reason	A nem illő sorkapocs-alkatrészek is, az indokkal
 Also what inactive project options switch off; these hits name their option	Az is, amit az inaktív projektopciók kikapcsolnak; ezek a találatok megnevezik az opciójukat
 Altitude of the site in m	A telepítési hely tengerszint feletti magassága m-ben
 Ambient temperature of the conductors in °C	A vezetők környezeti hőmérséklete °C-ban
@@ -524,6 +525,7 @@ Give the length	Adja meg a hosszt
 Give the month and the day together	Adja meg együtt a hónapot és a napot
 Give the name and the text of the file, or remove	Adja meg a fájl nevét és szövegét, vagy remove
 Give the segments or the scheme of a plugin, not both	Adja meg a szegmenseket vagy egy bővítmény sémáját, ne mindkettőt
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	A terület sorkapcsai kapják az általuk kitöltött funkciósablonok csatlakozásmegnevezéseit; a replaced a korábbiakat sorolja fel (alapértelmezés: false)
 Give the text of a weather file (epw), synthetic or remove	Adja meg egy időjárási fájl szövegét (epw), synthetic vagy remove
 Give the window (id) or the room	Adja meg az ablakot (id) vagy a helyiséget
 Give values or a value set	Adjon meg értékeket vagy értékkészletet
@@ -607,12 +609,14 @@ Identifier, e.g. A1 or CAB1	Azonosító, pl. A1 vagy CAB1
 Ids of interruption points	Megszakítási pontok azonosítói
 Ids of page items	Oldalelemek azonosítói
 Ids of symbols and connection symbols (default: all symbols of the page)	Szimbólumok és kapcsolati szimbólumok azonosítói (alapértelmezés: a lap minden szimbóluma)
+Ids of terminals of the blocks to split (see get_strip)	A szétválasztandó blokkok sorkapcsainak azonosítói (lásd get_strip)
 Ids of the connection definition points	Az összeköttetés-definíciós pontok azonosítói
 Ids of the kept content (default: all of it)	A megőrzött tartalom azonosítói (alapértelmezés: az összes)
 Ids of the pages to move, instead of or beside their names	Az áthelyezendő oldalak azonosítói, a nevek helyett vagy mellett
 Ids of the symbols of the pins to move (see get_plug)	Az áthelyezendő érintkezőtűk szimbólumainak azonosítói (lásd get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	A számozandó érintkezőtűk szimbólumainak azonosítói (lásd get_plug); nélkülük mind
 Ids of the terminals (see get_strip)	A kapcsok azonosítói (lásd: get_strip)
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Az egyesítendő sorkapcsok azonosítói (lásd get_strip); egy blokk az összes szintjével együtt kerül be
 Ids of the terminals to move (see get_strip)	Az áthelyezendő sorkapcsok azonosítói (lásd get_strip)
 Ids of the terminals to number (see get_strip); without them all	A számozandó sorkapcsok azonosítói (lásd get_strip); nélkülük mind
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	A mezőnek elérendő megvilágítás a munkasíkon lx-ben; megadás nélkül: amit a helyiség előír
@@ -664,6 +668,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	A színe (AutoCAD-színindex, 1–255)
 Its name	Neve
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Összevonás az új jelölésű készülékkel, ha létezik: a funkciók, cikkek és adatok hozzá kerülnek (alapértelmezés: ki)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	Egy sorkapocsléc sorkapcsait emeletes sorkapcsokká egyesíti a léc sorrendjében: mindet egyetlenné, vagy a megadott számú szintből álló csoportokba (tíz sorkapocs négyesével két blokkot és két egyszerűt ad); a megnevezések és az áthidalások megmaradnak
 Jumper number	Áthidalásszám
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Kapcsolatok megtartása (alapértelmezett): a csatlakozó vezetékek megnyúlnak, az áthelyezett vezetékek azokon a csatlakozási pontokon és vezetékeken maradnak, ahol végződnek; false leválasztja őket
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	A védettségi fokozat megtartása: hőcserélő vagy hűtőkészülék szűrős ventilátorok helyett
@@ -727,6 +732,7 @@ Length inside an enclosure per end in metres	Hossz a szekrényen belül végenk�
 Length of a shield pigtail in mm	Az árnyékolás-pigtail hossza mm-ben
 Letter-code class (list_letter_codes), e.g. relay	Betűkód-osztály (list_letter_codes), pl. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Egy blokk szintjei: designation (a közös megnevezésű szintek továbbra is közöset használnak; alapértelmezett), block (egy szám a blokknak, így a 7, 8a, 9b letters=keep mellett 1, 1a, 1b lesz) vagy each (minden szinthez egy szám)
+Levels of each block; without it all terminals form one	Szintek blokkonként; enélkül az összes sorkapocs egy blokkot alkot
 Library id or customer rule set name to no longer verify against	A könyvtár azonosítója vagy az ügyfél-szabálykészlet neve, amely alapján már nem kell ellenőrizni
 Library id or customer rule set name to verify against	A könyvtár azonosítója vagy az ügyfél-szabálykészlet neve, amely alapján ellenőrizni kell
 Library the symbols are listed under (default: KiCad)	A könyvtár, amely alatt a szimbólumok megjelennek (alapértelmezett: KiCad)
@@ -804,6 +810,7 @@ Lists the structure management: aspects of the pages, defined and used identifie
 Lists the subprojects taken out of the project, or the project it was taken from	Felsorolja a projektből kiemelt alprojekteket, vagy azt a projektet, amelyből kiemelték
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Felsorolja az elhelyezésre felkínált szimbólumokat a beszúrási ponthoz viszonyított csatlakozási pontjaikkal; a kivontat csak akkor, ha a keresés a kulcsa vagy a neve
 Lists the ten cabinets of the project most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure	Felsorolja a projekt tíz szekrényét, amely a legjobban hasonlít egy szekrényre, a szekrény méretéből és elemeinek számából, méretéből, helyéből és alkatrészéből számított százalékkal: sablonok a take_over_enclosure parancshoz
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Felsorolja a projekt és a beépített katalógus azon sorkapocs-alkatrészeit, amelyek illenek az egy sorkapocstól a következő fő sorkapocsig tartó területhez: minden sorkapocshoz egy elegendő csatlakozási ponttal rendelkező funkciósablon, PE-sorkapocshoz PE; az open az, ami szabadon marad. A set_area_part parancshoz
 Lists the terminal strips with their number of terminals and length on the rail	Felsorolja a sorkapocsléceket a sorkapcsok számával és a sínen elfoglalt hosszal
 Lists the terminations chosen for wire ends and the kinds there are	Felsorolja a vezetékvégekhez választott lezárásokat és a meglévő fajtákat
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Felsorolja egy oldal szimbólumainak, vezetékeinek és kábeldefiníciós vonalainak szövegeit úgy, ahogyan a szöveg mód mutatja, az üreseket is: a mező nevét, szövegét, területét mm-ben és beállításait
@@ -1547,6 +1554,7 @@ Sorts the pins of a plug once by a criterion; without one by their designations,
 Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Egyszer rendezi egy sorkapocsléc sorkapcsait egy szempont szerint; egy blokk szintjei együtt maradnak
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Egy kapcsolat forrása: placement (az elsőként elhelyezett vég) vagy tag_order (az a vég, amelynek eszközjelölése előbb következik)
 Spare terminals at the end of the strip	Tartalék sorkapcsok a léc végén
+Splits multi-level terminals of a strip into single terminals side by side	Egy sorkapocsléc emeletes sorkapcsait egymás melletti egyszerű sorkapcsokra választja szét
 Springback in percent of the angle	Visszarugózás a szög százalékában
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Vesszővel elválasztott szabványok, az első találat nyer, pl. acme, nfpa; üres: csak General; a nevek kisbetűsek, és csak betűket, számjegyeket, _ - . jeleket tartalmaznak
 Start again on every page whose designation (structure and document kind) differs from the page before	Újrakezdés minden olyan oldalnál, amelynek jelölése (struktúra és dokumentumfajta) eltér az előző oldalétól
@@ -1671,6 +1679,7 @@ The feedback (CSV with header or JSON)	A visszajelzés (CSV fejléccel vagy JSON
 The fields of its dialog with their values	A párbeszédablakának mezői az értékeikkel
 The file the new revision was read from, to link instead (default: the linked file stays)	A fájl, amelyből az új változatot beolvasták, hogy ezt kapcsolja helyette (alapértelmezés: a kapcsolt fájl marad)
 The first page number must not be negative	Az első oldalszám nem lehet negatív
+The first terminal of a block is on its top level instead of the bottom	A blokk első sorkapcsa az alsó helyett a legfelső szinten van
 The format xlsx needs a path	Az xlsx formátumhoz elérési út szükséges
 The group to show: its path from an earlier answer (default: the outermost groups)	A megjelenítendő csoport: a path értéke egy korábbi válaszból (alapértelmezés: a legkülső csoportok)
 The items of General are the project's own: edit them where they are	A General elemei a projekt sajátjai: ott szerkessze őket, ahol vannak

@@ -86,6 +86,7 @@ Also renumber terminal strips, plugs and PLC cards	Numrera även om plintrader, 
 Also renumber wires with a fixed number	Numrera även om ledningar med fast nummer
 Also send every item the master library does not have	Skicka även varje objekt som huvudbiblioteket inte har
 Also the items of layers that are not printed	Även objekten på lager som inte skrivs ut
+Also the terminal parts that do not fit, with the reason	Även de plintartiklar som inte passar, med orsaken
 Also what inactive project options switch off; these hits name their option	Även det som inaktiva projektalternativ stänger av; dessa träffar anger sitt alternativ
 Altitude of the site in m	Platsens höjd över havet i m
 Ambient temperature of the conductors in °C	Ledarnas omgivningstemperatur i °C
@@ -525,6 +526,7 @@ Give the length	Ange längden
 Give the month and the day together	Ange månad och dag tillsammans
 Give the name and the text of the file, or remove	Ange filens namn och text, eller remove
 Give the segments or the scheme of a plugin, not both	Ange segmenten eller schemat från ett plugin, inte båda
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	Ge plintarna i området anslutningspunktsbeteckningarna från de funktionsmallar de fyller; replaced listar vad de hade (standard false)
 Give the text of a weather file (epw), synthetic or remove	Ange texten i en väderfil (epw), synthetic eller remove
 Give the window (id) or the room	Ange fönstret (id) eller rummet
 Give values or a value set	Ange värden eller en värdeuppsättning
@@ -608,12 +610,14 @@ Identifier, e.g. A1 or CAB1	Beteckning, t.ex. A1 eller CAB1
 Ids of interruption points	ID:n för avbrottspunkter
 Ids of page items	ID:n för sidobjekt
 Ids of symbols and connection symbols (default: all symbols of the page)	Id för symboler och förbindelsesymboler (standard: alla symboler på sidan)
+Ids of terminals of the blocks to split (see get_strip)	Id för plintar i blocken som ska delas upp (se get_strip)
 Ids of the connection definition points	ID:n för förbindelsedefinitionspunkterna
 Ids of the kept content (default: all of it)	Id:n för det bevarade innehållet (standard: allt)
 Ids of the pages to move, instead of or beside their names	ID för sidorna som ska flyttas, i stället för eller utöver namnen
 Ids of the symbols of the pins to move (see get_plug)	Id för symbolerna för stiften som ska flyttas (se get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id för symbolerna för de stift som ska numreras (se get_plug); utan dem alla
 Ids of the terminals (see get_strip)	Plintarnas id:n (se get_strip)
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id för plintarna som ska förenas (se get_strip); ett block förenas med alla sina våningar
 Ids of the terminals to move (see get_strip)	Id för plintarna som ska flyttas (se get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id för de plintar som ska numreras (se get_strip); utan dem alla
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Belysningsstyrka på arbetsplanet som fältet ska nå, i lx; utan: vad rummet kräver
@@ -665,6 +669,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	Dess färg (AutoCAD-färgindex, 1 till 255)
 Its name	Dess namn
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Slå ihop med apparaten med den nya beteckningen om den finns: funktioner, artiklar och data går till den (standard av)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	Förenar plintar i en plintrad till våningsplintar, i plintradens ordning: alla till en eller i grupper med så många våningar som anges (tio plintar fyra och fyra ger två block och två enkla); beteckningar och byglar behålls
 Jumper number	Bygelnummer
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Behåll anslutningarna (standard): anslutna ledningar sträcks, flyttade ledningar stannar kvar på anslutningspunkterna och ledningarna där de slutar; false kopplar loss dem
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Behåll kapslingsklassen: värmeväxlare eller kylaggregat i stället för filterfläktar
@@ -728,6 +733,7 @@ Length inside an enclosure per end in metres	Längd inne i en kapsling per ände
 Length of a shield pigtail in mm	Längd på en skärm-pigtail i mm
 Letter-code class (list_letter_codes), e.g. relay	Bokstavskodsklass (list_letter_codes), t.ex. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Våningar i ett block: designation (våningar med gemensam beteckning behåller en gemensam; standard), block (ett nummer för blocket, så 7, 8a, 9b med letters=keep blir 1, 1a, 1b) eller each (ett nummer för varje våning)
+Levels of each block; without it all terminals form one	Våningar i varje block; utan värde bildar alla plintar ett enda
 Library id or customer rule set name to no longer verify against	Biblioteks-ID eller namn på kundregelverk att inte längre kontrollera mot
 Library id or customer rule set name to verify against	Biblioteks-ID eller namn på kundregelverk att kontrollera mot
 Library the symbols are listed under (default: KiCad)	Bibliotek som symbolerna listas under (standard: KiCad)
@@ -805,6 +811,7 @@ Lists the structure management: aspects of the pages, defined and used identifie
 Lists the subprojects taken out of the project, or the project it was taken from	Listar de delprojekt som lyfts ut ur projektet, eller det projekt som det lyftes ut från
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Listar de symboler som erbjuds för placering, med deras anslutningspunkter relativt insättningspunkten; en utgången endast när sökningen är dess nyckel eller namn
 Lists the ten cabinets of the project most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure	Listar de tio skåp i projektet som mest liknar ett skåp, med en procentsats från skåpets storlek och antal, storlek, plats och del för dess objekt: mallar för take_over_enclosure
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Listar de plintartiklar i projektet och den inbyggda katalogen som passar området från en plint till nästa huvudplint: en funktionsmall för varje plint med tillräckligt många anslutningspunkter, PE för en PE-plint; open är det som förblir ledigt. För set_area_part
 Lists the terminal strips with their number of terminals and length on the rail	Listar plintraderna med deras antal plintar och längd på skenan
 Lists the terminations chosen for wire ends and the kinds there are	Listar valda avslutningar för ledarändar och vilka typer som finns
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Listar texterna för symbolerna, ledningarna och kabeldefinitionslinjerna på en sida så som textläget visar dem, även tomma: fältnamnet, dess text, dess yta i mm och dess inställningar
@@ -1548,6 +1555,7 @@ Sorts the pins of a plug once by a criterion; without one by their designations,
 Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Sorterar plintarna i en plintrad en gång efter ett kriterium; våningarna i ett block hålls ihop
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Källa för en förbindelse: placement (änden som placerades först) eller tag_order (änden vars apparatbeteckning kommer först)
 Spare terminals at the end of the strip	Reservplintar i slutet av plintraden
+Splits multi-level terminals of a strip into single terminals side by side	Delar upp våningsplintar i en plintrad i enkla plintar intill varandra
 Springback in percent of the angle	Återfjädring i procent av vinkeln
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Standarder åtskilda med kommatecken, första träffen vinner, t.ex. acme, nfpa; tomt: bara General; namn skrivs med gemener och innehåller bara bokstäver, siffror, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Börja om på varje sida vars beteckning (struktur och dokumentslag) skiljer sig från föregående sida
@@ -1672,6 +1680,7 @@ The feedback (CSV with header or JSON)	Återkopplingen (CSV med rubrikrad eller 
 The fields of its dialog with their values	Fälten i dess dialogruta med sina värden
 The file the new revision was read from, to link instead (default: the linked file stays)	Filen som den nya revisionen lästes från, att länka i stället (standard: den länkade filen behålls)
 The first page number must not be negative	Första sidnumret får inte vara negativt
+The first terminal of a block is on its top level instead of the bottom	Den första plinten i ett block sitter på den översta våningen i stället för den nedersta
 The format xlsx needs a path	Formatet xlsx kräver en sökväg
 The group to show: its path from an earlier answer (default: the outermost groups)	Gruppen som visas: dess path från ett tidigare svar (standard: de yttersta grupperna)
 The items of General are the project's own: edit them where they are	Objekten i General är projektets egna: redigera dem där de finns

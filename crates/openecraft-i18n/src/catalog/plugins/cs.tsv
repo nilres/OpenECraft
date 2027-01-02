@@ -86,6 +86,7 @@ Also renumber terminal strips, plugs and PLC cards	Přečíslovat také svorkovn
 Also renumber wires with a fixed number	Přečíslovat i vodiče s pevným číslem
 Also send every item the master library does not have	Odeslat i každou položku, kterou hlavní knihovna nemá
 Also the items of layers that are not printed	Také prvky vrstev, které se netisknou
+Also the terminal parts that do not fit, with the reason	Také artikly svorek, které neodpovídají, s důvodem
 Also what inactive project options switch off; these hits name their option	Také to, co vypínají neaktivní projektové volby; tyto nálezy uvádějí svou volbu
 Altitude of the site in m	Nadmořská výška místa v m
 Ambient temperature of the conductors in °C	Okolní teplota vodičů v °C
@@ -525,6 +526,7 @@ Give the length	Zadejte délku
 Give the month and the day together	Zadejte měsíc a den společně
 Give the name and the text of the file, or remove	Zadejte název a text souboru, nebo remove
 Give the segments or the scheme of a plugin, not both	Zadejte segmenty, nebo schéma pluginu, ne obojí
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	Přidělí svorkám oblasti označení přípojných bodů ze šablon funkce, které obsazují; replaced uvádí předchozí (výchozí false)
 Give the text of a weather file (epw), synthetic or remove	Zadejte text souboru počasí (epw), synthetic nebo remove
 Give the window (id) or the room	Zadejte okno (id) nebo místnost
 Give values or a value set	Zadejte hodnoty nebo sadu hodnot
@@ -608,12 +610,14 @@ Identifier, e.g. A1 or CAB1	Identifikátor, např. A1 nebo CAB1
 Ids of interruption points	ID bodů přerušení
 Ids of page items	ID prvků stránky
 Ids of symbols and connection symbols (default: all symbols of the page)	Id symbolů a symbolů spojení (výchozí: všechny symboly strany)
+Ids of terminals of the blocks to split (see get_strip)	Id svorek z bloků k rozdělení (viz get_strip)
 Ids of the connection definition points	ID bodů definice spojení
 Ids of the kept content (default: all of it)	Id uchovaného obsahu (výchozí: veškerý)
 Ids of the pages to move, instead of or beside their names	ID stránek k přesunutí, místo jejich názvů nebo vedle nich
 Ids of the symbols of the pins to move (see get_plug)	Id symbolů kolíků k přesunutí (viz get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id symbolů pinů k očíslování (viz get_plug); bez nich všechny
 Ids of the terminals (see get_strip)	Id svorek (viz get_strip)
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id svorek ke spojení (viz get_strip); blok se spojuje se všemi svými patry
 Ids of the terminals to move (see get_strip)	Id svorek k přesunutí (viz get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id svorek k očíslování (viz get_strip); bez nich všechny
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Osvětlenost na pracovní rovině, kterou má pole dosáhnout, v lx; bez zadání: co místnost požaduje
@@ -665,6 +669,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	Její barva (index barvy AutoCAD, 1 až 255)
 Its name	Její název
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Sloučit s přístrojem nového označení, pokud existuje: funkce, díly a data přejdou na něj (výchozí: vypnuto)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	Spojí svorky svorkovnice do vícepatrových svorek v pořadí svorkovnice: všechny do jedné, nebo do skupin se zadaným počtem pater (deset svorek po čtyřech dá dva bloky a dvě jednotlivé); označení a propojky zůstávají
 Jumper number	Číslo propojky
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Zachovat propojení (výchozí): připojené vodiče se natáhnou, přesouvané vodiče zůstanou na přípojných bodech a vodičích, kde končí; false je odpojí
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Zachovat stupeň krytí: výměník tepla nebo chladicí jednotka místo filtračních ventilátorů
@@ -728,6 +733,7 @@ Length inside an enclosure per end in metres	Délka uvnitř skříně na konec v
 Length of a shield pigtail in mm	Délka pigtailu stínění v mm
 Letter-code class (list_letter_codes), e.g. relay	Třída písmenného kódu (list_letter_codes), např. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Patra bloku: designation (patra se společným označením ho mají společné i nadále; výchozí), block (jedno číslo pro blok, takže 7, 8a, 9b se s letters=keep změní na 1, 1a, 1b) nebo each (číslo pro každé patro)
+Levels of each block; without it all terminals form one	Patra každého bloku; bez zadání tvoří všechny svorky jeden
 Library id or customer rule set name to no longer verify against	ID knihovny nebo název zákaznické sady pravidel, podle které se již nemá ověřovat
 Library id or customer rule set name to verify against	ID knihovny nebo název zákaznické sady pravidel, podle které se má ověřovat
 Library the symbols are listed under (default: KiCad)	Knihovna, pod kterou jsou symboly uvedeny (výchozí: KiCad)
@@ -805,6 +811,7 @@ Lists the structure management: aspects of the pages, defined and used identifie
 Lists the subprojects taken out of the project, or the project it was taken from	Vypíše podprojekty vyčleněné z projektu nebo projekt, ze kterého byl vyčleněn
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Vypíše symboly nabízené k umístění s jejich přípojnými body vzhledem k bodu vložení; vyřazený jen tehdy, když je dotaz jeho klíčem nebo názvem
 Lists the ten cabinets of the project most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure	Vypíše deset rozváděčů projektu nejpodobnějších danému, s procentem z velikosti rozváděče a počtu, velikosti, polohy a dílu jeho prvků: šablony pro take_over_enclosure
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Vypíše artikly svorek z projektu a vestavěného katalogu, které odpovídají oblasti od svorky po další hlavní svorku: šablona funkce pro každou svorku s dostatkem přípojných bodů, PE pro svorku PE; open je to, co zůstane volné. Pro set_area_part
 Lists the terminal strips with their number of terminals and length on the rail	Vypíše svorkovnice s počtem svorek a délkou na liště
 Lists the terminations chosen for wire ends and the kinds there are	Vypíše zvolená zakončení konců vodičů a dostupné druhy
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Vypíše texty symbolů, vodičů a čar definice kabelu na stránce tak, jak je ukazuje textový režim, i prázdné: název pole, jeho text, plochu v mm a nastavení
@@ -1548,6 +1555,7 @@ Sorts the pins of a plug once by a criterion; without one by their designations,
 Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Jednorázově seřadí svorky svorkovnice podle kritéria; patra bloku zůstávají pohromadě
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Zdroj spojení: placement (konec umístěný jako první) nebo tag_order (konec, jehož označení zařízení je první)
 Spare terminals at the end of the strip	Rezervní svorky na konci svorkovnice
+Splits multi-level terminals of a strip into single terminals side by side	Rozdělí vícepatrové svorky svorkovnice na jednotlivé svorky vedle sebe
 Springback in percent of the angle	Odpružení v procentech úhlu
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Normy oddělené čárkami, vyhrává první shoda, např. acme, nfpa; prázdné: jen General; názvy se píší malými písmeny a obsahují jen písmena, číslice, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Začít znovu na každé stránce, jejíž označení (struktura a druh dokumentu) se liší od předchozí stránky
@@ -1672,6 +1680,7 @@ The feedback (CSV with header or JSON)	Zpětné hlášení (CSV se záhlavím ne
 The fields of its dialog with their values	Pole jeho dialogu s jejich hodnotami
 The file the new revision was read from, to link instead (default: the linked file stays)	Soubor, ze kterého byla načtena nová revize, který se má propojit místo původního (výchozí: propojený soubor zůstane)
 The first page number must not be negative	První číslo stránky nesmí být záporné
+The first terminal of a block is on its top level instead of the bottom	První svorka bloku je na horním patře místo na spodním
 The format xlsx needs a path	Formát xlsx vyžaduje cestu
 The group to show: its path from an earlier answer (default: the outermost groups)	Zobrazená skupina: její path z dřívější odpovědi (výchozí: nejvyšší skupiny)
 The items of General are the project's own: edit them where they are	Položky General patří projektu: upravte je tam, kde jsou

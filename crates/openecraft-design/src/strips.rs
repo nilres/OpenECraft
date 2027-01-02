@@ -8,6 +8,7 @@ use crate::netlist::{PinRef, pin_designation, Netlist};
 use crate::parts::FnKind;
 use crate::symbols::Func;
 
+pub mod area_parts;
 pub mod areas;
 pub mod own_parts;
 

@@ -86,6 +86,7 @@ Also renumber terminal strips, plugs and PLC cards	Ook klemmenstroken, stekkers 
 Also renumber wires with a fixed number	Ook draden met een vast nummer opnieuw nummeren
 Also send every item the master library does not have	Ook elk item verzenden dat de hoofdbibliotheek niet heeft
 Also the items of layers that are not printed	Ook de elementen van lagen die niet worden afgedrukt
+Also the terminal parts that do not fit, with the reason	Ook de klemartikelen die niet passen, met de reden
 Also what inactive project options switch off; these hits name their option	Ook wat inactieve projectopties uitschakelen; deze treffers noemen hun optie
 Altitude of the site in m	Hoogte van de opstellingsplaats in m
 Ambient temperature of the conductors in °C	Omgevingstemperatuur van de geleiders in °C
@@ -525,6 +526,7 @@ Give the length	Geef de lengte op
 Give the month and the day together	Geef de maand en de dag samen op
 Give the name and the text of the file, or remove	Geef de naam en de tekst van het bestand op, of verwijder
 Give the segments or the scheme of a plugin, not both	Geef de segmenten of het schema van een plugin op, niet beide
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	Geeft de klemmen van het gebied de aansluitbenamingen van de functiesjablonen die ze bezetten; replaced vermeldt de vorige (standaard false)
 Give the text of a weather file (epw), synthetic or remove	Geef de tekst van een weerbestand (epw), synthetisch of verwijder
 Give the window (id) or the room	Geef het raam (id) of de ruimte op
 Give values or a value set	Geef waarden of een waardenset op
@@ -608,12 +610,14 @@ Identifier, e.g. A1 or CAB1	Aanduiding, bijv. A1 of CAB1
 Ids of interruption points	Id's van onderbrekingspunten
 Ids of page items	ID's van pagina-elementen
 Ids of symbols and connection symbols (default: all symbols of the page)	Ids van symbolen en verbindingssymbolen (standaard: alle symbolen van de pagina)
+Ids of terminals of the blocks to split (see get_strip)	Id's van klemmen van de te splitsen blokken (zie get_strip)
 Ids of the connection definition points	ID's van de verbindingsdefinitiepunten
 Ids of the kept content (default: all of it)	Id's van de bewaarde inhoud (standaard: alles)
 Ids of the pages to move, instead of or beside their names	ID's van de te verplaatsen pagina's, in plaats van of naast hun namen
 Ids of the symbols of the pins to move (see get_plug)	Id's van de symbolen van de te verplaatsen pennen (zie get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id's van de symbolen van de te nummeren pennen (zie get_plug); zonder deze alle
 Ids of the terminals (see get_strip)	Id's van de klemmen (zie get_strip)
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id's van de samen te voegen klemmen (zie get_strip); een blok doet met al zijn etages mee
 Ids of the terminals to move (see get_strip)	Id's van de te verplaatsen klemmen (zie get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id's van de te nummeren klemmen (zie get_strip); zonder deze alle
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Verlichtingssterkte op het werkvlak die het veld moet halen, in lx; zonder: wat de ruimte vraagt
@@ -665,6 +669,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	De kleur ervan (AutoCAD-kleurindex, 1 tot 255)
 Its name	Zijn naam
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Samenvoegen met het apparaat van de nieuwe codering als dat bestaat: functies, artikelen en gegevens gaan daarheen (standaard uit)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	Voegt klemmen van een strook samen tot etageklemmen, in de volgorde van de strook: allemaal tot één of in groepen met het opgegeven aantal etages (tien klemmen per vier geven twee blokken en twee enkele); benamingen en bruggen blijven
 Jumper number	Brugnummer
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Verbindingen behouden (standaard): aangesloten draden rekken mee, verplaatste draden blijven op de aansluitpunten en draden waar ze eindigen; false maakt ze los
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Beschermingsgraad behouden: warmtewisselaar of koelaggregaat in plaats van filterventilatoren
@@ -728,6 +733,7 @@ Length inside an enclosure per end in metres	Lengte in de behuizing per einde in
 Length of a shield pigtail in mm	Lengte van een afschermingspigtail in mm
 Letter-code class (list_letter_codes), e.g. relay	Lettercodeklasse (list_letter_codes), bijv. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Etages van een blok: designation (etages met een gezamenlijke benaming blijven er een delen; standaard), block (één nummer voor het blok, zodat 7, 8a, 9b met letters=keep 1, 1a, 1b worden) of each (een nummer voor elke etage)
+Levels of each block; without it all terminals form one	Etages van elk blok; zonder opgave vormen alle klemmen er één
 Library id or customer rule set name to no longer verify against	Bibliotheek-id of naam van de klantspecifieke regelset waartegen niet meer moet worden geverifieerd
 Library id or customer rule set name to verify against	Bibliotheek-id of naam van de klantspecifieke regelset waartegen moet worden geverifieerd
 Library the symbols are listed under (default: KiCad)	Bibliotheek waaronder de symbolen worden vermeld (standaard: KiCad)
@@ -805,6 +811,7 @@ Lists the structure management: aspects of the pages, defined and used identifie
 Lists the subprojects taken out of the project, or the project it was taken from	Toont de uit het project afgesplitste deelprojecten, of het project waaruit het is afgesplitst
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Geeft een lijst van de symbolen die voor plaatsing worden aangeboden, met hun aansluitpunten ten opzichte van het invoegpunt; een ingetrokken symbool alleen als de zoekopdracht de sleutel of naam ervan is
 Lists the ten cabinets of the project most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure	Geeft een lijst van de tien kasten van het project die het meest op een kast lijken, met een percentage uit de grootte van de kast en het aantal, de grootte, de plaats en het onderdeel van haar elementen: sjablonen voor take_over_enclosure
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Toont de klemartikelen van het project en de ingebouwde catalogus die bij het gebied van een klem tot de volgende hoofdklem passen: een functiesjabloon per klem met genoeg aansluitpunten, PE voor een PE-klem; open is wat vrij blijft. Voor set_area_part
 Lists the terminal strips with their number of terminals and length on the rail	Toont de klemmenstroken met hun aantal klemmen en lengte op de rail
 Lists the terminations chosen for wire ends and the kinds there are	Toont de gekozen afwerkingen van draadeinden en de beschikbare soorten
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Geeft de teksten van de symbolen, draden en kabeldefinitielijnen van een pagina zoals de tekstmodus ze toont, ook lege: de veldnaam, de tekst, het gebied in mm en de instellingen
@@ -1548,6 +1555,7 @@ Sorts the pins of a plug once by a criterion; without one by their designations,
 Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Sorteert de klemmen van een strook eenmalig op een criterium; de etages van een blok blijven bij elkaar
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Bron van een verbinding: placement (het eerst geplaatste uiteinde) of tag_order (het uiteinde waarvan de apparaatcode eerst komt)
 Spare terminals at the end of the strip	Reserveklemmen aan het einde van de strook
+Splits multi-level terminals of a strip into single terminals side by side	Splitst etageklemmen van een strook in enkele klemmen naast elkaar
 Springback in percent of the angle	Terugvering in procent van de hoek
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Normen gescheiden door komma's, de eerste treffer wint, bijv. acme, nfpa; leeg: alleen General; namen worden in kleine letters geschreven en bevatten alleen letters, cijfers, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Opnieuw beginnen bij elke pagina waarvan de aanduiding (structuur en documentsoort) verschilt van de vorige pagina
@@ -1672,6 +1680,7 @@ The feedback (CSV with header or JSON)	De terugmelding (CSV met koprij of JSON)
 The fields of its dialog with their values	De velden van zijn dialoogvenster met hun waarden
 The file the new revision was read from, to link instead (default: the linked file stays)	Het bestand waaruit de nieuwe revisie is gelezen, om in plaats daarvan te koppelen (standaard: het gekoppelde bestand blijft)
 The first page number must not be negative	Het eerste paginanummer mag niet negatief zijn
+The first terminal of a block is on its top level instead of the bottom	De eerste klem van een blok zit op de bovenste in plaats van de onderste etage
 The format xlsx needs a path	De indeling xlsx vereist een pad
 The group to show: its path from an earlier answer (default: the outermost groups)	De te tonen groep: haar path uit een eerder antwoord (standaard: de buitenste groepen)
 The items of General are the project's own: edit them where they are	De items van General zijn die van het project zelf: bewerk ze waar ze staan

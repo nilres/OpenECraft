@@ -67,6 +67,7 @@ A section number must not be empty or contain a dot	分节号不能为空，也�
 A task area is at least 100 mm wide and deep	任务区的宽度和深度至少为 100 mm
 A task area lies between the floor and the ceiling at {} mm	任务区位于地面与天花板之间，高度为 {} mm
 A template writes programs of sheets, not of copper bars	模板为板材编写程序，不用于铜排
+A terminal has at most {} levels	一个端子最多有 {} 层
 A text of {} is closer than {} mm to a text of {}	{} 的文本与另一文本的距离小于 {} mm：{}
 A text of {} is {} mm high, less than the least height of {} mm	{} 的文本高度为 {} mm，小于高度下限 {} mm
 A text of {} is {} mm high, less than {} mm	{} 的文本高度为 {} mm，小于 {} mm
@@ -1173,6 +1174,8 @@ Manual switch NO	手动开关，常开
 Manual switch NO, latching	手动开关，常开，自锁
 Manufacturer's table	制造商表
 Manufacturing line (stations as levels)	生产线（工位作为层级）
+Mark at least two terminals to join	请至少标记两个要合并的端子
+Mark at least {} terminals for {} levels	请至少标记 {} 个端子用于 {} 层
 Marker {}	标记 {}
 Marking (CSV)	标记 (CSV)
 Marking (Excel)	标记 (Excel)
@@ -1359,6 +1362,7 @@ No wire {} in the list	列表中没有导线 {}
 No wires at the pins of {}	{} 的引脚上没有导线
 Nominal discharge current	标称放电电流
 Non-return valve	单向阀
+None of the marked terminals has several levels	已标记的端子中没有多层端子
 Not a DWG file	不是 DWG 文件
 Not a DXF file	不是 DXF 文件
 Not a DXF file (binary DXF is not supported)	不是 DXF 文件（不支持二进制 DXF）
@@ -2267,6 +2271,7 @@ Terminal strip overview	端子排概览
 Terminal strip {}	端子排 {}
 Terminal strips and PLC addresses	端子排和 PLC 地址
 Terminal {}	端子 {}
+Terminal {} is drawn with {} connection points, its template has {}	端子 {} 绘制了 {} 个连接点，其功能模板有 {} 个
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	端子排 {1} 的端子 {0} 使用其区域的部件 {2}：请在其主端子处更改该区域的部件
 Terminal, square (CH)	方形端子 (CH)
 Termination (from)	端接（起点）
@@ -2398,6 +2403,8 @@ The page {} belongs in {}	页面 {} 应位于 {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	手工绘制的页及其设备；无报表页、钻孔图或模型视图
 The pages were changed after the submission; submit the revision again	提交后页已被更改；请重新提交该修订
 The pairs the current passes through name connection point {}, which the definition does not have	电流通过的连接点对中有定义没有的连接点 {}
+The part is a PE terminal, the terminal is not	该部件是 PE 端子，而该端子不是
+The part is {} terminals, the area has {}	该部件为 {} 个端子，该区域有 {} 个
 The part numbers {} differ only in case	部件编号 {} 仅大小写不同
 The part {} belongs in {}	部件 {} 应位于 {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	部件多次给出标识 {}，或某个不参与编号的端子已使用它；请标记要编号的行
@@ -2476,6 +2483,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	模板没有任何段
 The template is longer than {} characters	模板超过 {} 个字符
 The template of {} has no section [{}]	{} 的模板没有段 [{}]
+The terminal is a PE terminal, the part is not	该端子是 PE 端子，而该部件不是
 The text to find must not be empty	要查找的文本不能为空
 The time of day is 0 to 24 hours	一天中的时间为 0 到 24 小时
 The time zone is -12 to 14 hours from UTC	时区为相对 UTC -12 到 14 小时
@@ -3234,6 +3242,7 @@ yellow	黄色
 {}: the {} is {} mm thick, {} takes at most {} mm	{}：{} 厚 {} mm，{} 最大允许 {} mm
 {}: there is no letter-code class {}	{}：不存在字母代码类别 {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}：这是主功能仅有的一个放置；请使用 set_main_function 转移主功能，或使用 delete_device 删除设备
+{}: two terminals would be {}; number them first, so that every designation is there once	{}：将有两个端子为 {}；请先为它们编号，使每个代号只出现一次
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}：已按 {} A 校验电压降，这是根据 {} 及其前级保护电器的额定电流得出的最大电流
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}：从电源到 {1} 的电压降未校验：按最大电流为 {2} %，超过 {3} %
 {}: voltage drop {} V ({} %) above {} %	{}：电压降 {} V（{} %）超过 {} %
