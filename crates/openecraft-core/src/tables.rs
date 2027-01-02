@@ -1138,6 +1138,7 @@ fn apply_rows(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, 
     let (mut done, _) = set_open(prj, open, kind, &edits, &ViewUnits::new(), keeps);
     problems.append(&mut done.problems);
     // The new objects last: they can take a designation a rename has set free.
+    let mut made: HashMap<usize, String> = HashMap::new();
     for at in new {
         let name = own(&data[at]);
         let cell = |c: usize| columns.iter().find(|(_, x)| *x == c).and_then(|(i, _)| data[at].get(*i)).map(shown).unwrap_or_default();
@@ -1150,7 +1151,9 @@ fn apply_rows(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, 
             done.kept.get_or_insert((0, why)).0 += 1;
             continue;
         }
-        let key = match create(prj, kind, &name, &cell, after.as_deref()) {
+        // Several new rows one after the other keep their order.
+        let last = (0..at).rev().find_map(|i| made.get(&i).cloned().or_else(|| data[i].first().map(shown).filter(|k| !k.is_empty())));
+        let key = match create(prj, kind, &name, &cell, last.as_deref()) {
             Ok(key) => key,
             Err(e) => {
                 problems.push(e);
@@ -1169,6 +1172,7 @@ fn apply_rows(prj: &mut Project, nl: &Netlist, open: &Netlist, kind: TableKind, 
                 problems.push(format!("{name}: {e}"));
             }
         }
+        made.insert(at, key);
         done.created.push(name);
     }
     Ok(Imported { problems, ..done })

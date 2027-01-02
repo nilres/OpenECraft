@@ -182,6 +182,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The name of a drawn shield (`CableDef::shield_name`, F09.2).
 - The shield a cable shield symbol connects (`SymbolInst::shield`, [#2749](https://github.com/nilres/OpenECraft/issues/2749)).
 - The function text of a cable and its cores with cross-section (built-in properties 551 and 552, `cable.function_text`, `cable.size`, [#2762](https://github.com/nilres/OpenECraft/issues/2762)).
+- Which cores of a cable are twisted with each other (built-in property 573, `cable.core_pairs`, `Cable::core_pairs`, F06.6).
 - The standard cable whose cores a definition line drawn by hand gives (`WireSettings::standard_cable`, F09.10).
 - How the routes laid by hand lie (`RouteRule::way`).
 - Which cables the cable generation made (`Cable::generated`, F09.7).
@@ -194,6 +195,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - A point without sensor / actuator search and the settings of target tracking of symbolic addresses (built-in properties 546 to 548, `plc.no_target_search`, `project.plc_symbolic_automatic`, `project.plc_symbolic_fallback`, F10.6 PR 1).
 - What target tracking takes as a target and the address scheme of new PLC stations (built-in properties 563 and 564, `project.plc_targets_alike`, `project.plc_scheme`, F10.9 PR 2).
 - The user-defined data type a symbolic address is in (built-in properties 566 and 567, `plc.udt_name`, `plc.udt_type`, F10.6 PR 2).
+- The free symbolic addresses of a PLC card (`PlcCard::free_addresses`, F10.6 PR 3).
 
 **Macros, options and generated pages**
 
