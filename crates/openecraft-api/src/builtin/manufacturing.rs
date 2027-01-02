@@ -60,6 +60,9 @@ impl Plugin for PanelManufacturing {
             .exporter("manufacturing_package", tr_const!("Manufacturing package (CNC programs, JSON)"), "json", |prj| {
                 serde_json::to_string_pretty(&handoff::package_all(prj)?).map_err(|e| e.to_string())
             })
+            .exporter_with("cnc_programs", tr_const!("CNC programs (ZIP)"), "zip", true, vec![optional("enclosure", Kind::Str, tr_const!("Enclosure (location, e.g. +CAB1; default: all)"))], |prj, _, a| {
+                Ok(Export::Binary(handoff::zip(prj, a.str("enclosure"))?))
+            })
             .exporter("copper_bar_program", tr_const!("Busbar machine program (CSV)"), "csv", |prj| {
                 let m = machines::get(prj, &prj.layout.manufacturing.bar_machine)?;
                 Ok(bars::program(prj, &m, None).0)
@@ -412,7 +415,9 @@ fn set_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if a.flag("remove") {
             let m = &prj.layout.manufacturing;
-            if m.sheet_machine == id || m.bar_machine == id || m.face_machines.values().any(|x| *x == id) {
+            // Without its changes a built-in machine is still there for the faces it makes.
+            let built_in = machines::builtin().iter().any(|b| b.id == id);
+            if !built_in && (m.sheet_machine == id || m.bar_machine == id || m.face_machines.values().any(|x| *x == id)) {
                 return Err(tr_fmt!("Machine {} is in use", id));
             }
             let own = &mut prj.layout.manufacturing.machines;

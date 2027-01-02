@@ -578,6 +578,35 @@ fn holding_tabs_are_set_by_the_strategy_and_counted_in_the_plan() {
 }
 
 #[test]
+fn all_programs_are_exported_as_they_are_handed_off() {
+    let p = Plugins::new(Vec::<String>::new());
+    let prj = demo_project();
+    let zip = |prj: &Project, args: Value| (p.exporter("cnc_programs").unwrap().run)(prj, &Analysis::build(prj), &Args(args.as_object().unwrap())).map(|out| out.into_bytes());
+    let made: Vec<(String, Vec<u8>)> = handoff::programs(&prj, 0).unwrap().into_iter().map(|p| (p.name, p.content.into_bytes())).collect();
+    for args in [json!({}), json!({ "enclosure": "+CAB1" })] {
+        assert_eq!(openecraft_core::zip::read_zip(&zip(&prj, args).unwrap()).unwrap(), made);
+    }
+    assert!(zip(&prj, json!({ "enclosure": "+NONE" })).is_err());
+    assert!(zip(&Project::default(), json!({})).is_err(), "no empty file");
+}
+
+/// Without its changes a built-in machine is still there, also for the faces it makes.
+#[test]
+fn a_changed_built_in_machine_in_use_goes_back() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let id = prj.layout.manufacturing.sheet_machine.clone();
+    let before = machines::get(&prj, &id).unwrap();
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": id, "feed": 900 })).unwrap();
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": id, "remove": true })).unwrap();
+    assert_eq!(machines::get(&prj, &id).unwrap(), before);
+    // One only the project has stays while a face is made on it.
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": "own_mill", "tools": "F6 T1" })).unwrap();
+    run(&p, &mut prj, "machining_strategy", json!({ "face": "door", "machine": "own_mill" })).unwrap();
+    assert!(run(&p, &mut prj, "set_cnc_machine", json!({ "id": "own_mill", "remove": true })).unwrap_err().contains("in use"));
+}
+
+#[test]
 fn the_holding_tabs_are_cut_by_a_second_program() {
     let p = Plugins::new(Vec::<String>::new());
     let mut prj = demo_project();
