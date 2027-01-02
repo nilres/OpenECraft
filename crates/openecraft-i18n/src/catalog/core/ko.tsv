@@ -33,6 +33,7 @@ A column of a view has only a header, a format and a width	보기의 열에는 �
 A corner of the region is no finite number	영역의 꼭짓점이 유한한 수가 아닙니다
 A corner of the region lies more than {} mm from the origin	영역의 꼭짓점이 원점에서 {} mm를 넘게 떨어져 있습니다
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	주광률은 0~100 % 사이입니다. 0은 용도의 값을 따릅니다
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	장치나 케이블의 태그에 물음표가 있습니다. 나중에 번호를 매기려고 붙여넣은 것입니다. 해결: 물음표가 있는 태그에 장치 번호 지정이나 케이블 번호 지정을 실행하거나 태그를 직접 지정하세요.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	기기 또는 부속품이 판에 나사로 고정되어 있지만 부품에 장착 구멍이 없거나, 기기가 도어에 있지만 부품에 컷아웃이 없습니다. 이때 드릴 패턴과 기계 프로그램은 마주 보는 모서리의 구멍 두 개 또는 외형에 따른 컷아웃(조작 및 신호 기기는 Ø 22.5 mm)을 가정하며, 이는 맞지 않을 수 있습니다. 해결: 제조사 도면에서 부품의 장착 구멍 또는 컷아웃을 입력하거나, 항목의 가공을 끄고 수동으로 만드십시오.
 A device tag must not be empty	장치 태그는 비워 둘 수 없습니다
 A fabric lets 0 to 1 of the light through, and its openings are at most that	직물은 빛의 0~1을 통과시키며, 개구부는 그 이하입니다
@@ -282,6 +283,8 @@ Cable {} has several shields: give the id of one	케이블 {}에 실드가 여�
 Cable {} is a {} cable on a {} connection	케이블 {0}은(는) {2} 연결에 사용된 {1} 케이블입니다
 Cable {} is used for {} bus connections	케이블 {0}이(가) 버스 연결 {1}개에 사용됨
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	케이블 {}에는 {} mm의 굽힘 반경이 필요하지만 케이블 체인 {}은(는) {} mm입니다
+Cable {}: its length is marked as known, but none is entered	케이블 {}: 길이가 알려진 것으로 표시되었지만 입력되지 않았습니다
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	케이블 {}: 알려진 길이 {} m가 계획된 경로의 {} m보다 짧습니다
 Cables and wire numbers	케이블 및 전선 번호
 Calculated with these opened terminals closed: {}	열린 다음 단자를 닫힌 것으로 계산: {}
 Cam profile switch NC	캠 프로파일 스위치 b접점
@@ -631,6 +634,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN 심볼 라이브러리 (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP 품목 마스터 및 부품 목록(CSV)
 ETIM class	ETIM 클래스
+Each one in the project counts once	프로젝트에서 각각 한 번 계산됩니다
 Earth electrode	접지극
 Earth rod	접지봉
 East-west on a flat roof	평지붕에 동서 방향
@@ -786,6 +790,9 @@ Fluid power and process	유체 동력 및 프로세스
 Fluid power settings	유체 동력 설정
 Flush-mounted in the floor	바닥 매입
 Flush-mounted in the wall	벽 매입
+Follows from the length of the cable	케이블 길이로 결정됩니다
+Follows from the length of the rail, duct or busbar in the panel layout	패널 레이아웃의 레일, 덕트 또는 부스바 길이로 결정됩니다
+Follows from the system, the size and the build of the enclosure	외함의 시스템, 크기 및 구성으로 결정됩니다
 Foot switch NC	풋 스위치 b접점
 Foot switch NO	풋 스위치 a접점
 Foot switch NO (NFPA)	풋 스위치 a접점(NFPA)
@@ -2284,6 +2291,7 @@ T fitting	T 피팅
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	페이지 {}의 T분기점이 연결선과 맞지 않습니다: 그 방향으로 하나, 가로로 둘의 연결선이 필요하며 그 지점에 접속점이 없어야 합니다
 Tabloid landscape	Tabloid 가로
 Tachometer	회전계
+Tags still to be numbered	아직 번호를 매기지 않은 태그
 Tank	탱크
 Tanks	탱크
 Tap	탭
@@ -2935,6 +2943,7 @@ rerouted (frozen route no longer possible)	경로 재지정됨(고정된 경로�
 resolved	해결됨
 return	리턴
 routed	배선 경로 지정됨
+routed, known length of {} m stays	배선됨, 알려진 길이 {} m 유지
 section {}	구역 {}
 shield clamp ({} mm away)	차폐 클램프({} mm 떨어짐)
 silver	은색
@@ -3039,6 +3048,7 @@ yellow	노랑
 {} is no ID: an ID is a whole number of a client and a counter	{}은(는) ID가 아닙니다: ID는 클라이언트와 카운터로 이루어진 정수입니다
 {} is no assignment of the form Set.Name=property	{}은(는) Set.Name=속성 형식의 할당이 아닙니다
 {} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음
+{} is no function of {}	{}은(는) {}의 기능이 아닙니다
 {} is no luminaire for the ceiling	{}은(는) 천장용 조명기구가 아닙니다
 {} is no structure: enter it as =A1+CAB1	{}은(는) 구조가 아닙니다. =A1+CAB1 형식으로 입력하십시오
 {} is no terminal: only a terminal can be drawn in pieces	{}은(는) 단자가 아닙니다: 단자만 여러 조각으로 그릴 수 있습니다
@@ -3063,6 +3073,7 @@ yellow	노랑
 {} is selective to {} only up to {} A (short-circuit current {} A)	{0}은(는) {1}에 대해 {2} A까지만 선택 차단됩니다(단락 전류 {3} A)
 {} is short-circuited	{}이(가) 단락되었습니다
 {} is short-circuited through {}	{}이(가) {}을(를) 통해 단락되었습니다
+{} is still to be numbered	{}에 아직 번호를 매기지 않았습니다
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{}은(는) 프로젝트 폴더의 아카이브이며 읽기만 합니다. 프로젝트를 변경하려면 프로젝트 폴더로 가져오십시오
 {} is used already	{}은(는) 이미 사용 중입니다
 {} is used before it is defined	{}이(가) 정의되기 전에 사용됩니다
