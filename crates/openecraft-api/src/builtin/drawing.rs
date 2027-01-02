@@ -353,7 +353,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "place_function",
-        help: tr_const!("Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout"),
+        help: tr_const!("Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout"),
         params: &[
             param("id", Kind::Int, tr_const!("Item id of the symbol of the function or of one of its placements (list_placements)")),
             optional("page", Kind::Str, tr_const!("Page name as shown by list_pages")),
@@ -367,6 +367,20 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("face", Kind::Str, super::panel::FACE),
         ],
         run: |c, a| c.edit(|p| place_function(p, a)),
+    },
+    CtxSpec {
+        name: "distribute_terminal",
+        help: tr_const!("Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)"),
+        params: &[
+            param("id", Kind::Int, tr_const!("Item id of the terminal or of one of its pieces (get_strip)")),
+            param("page", Kind::Str, tr_const!("Page name as shown by list_pages")),
+            param("x", Kind::Num, tr_const!("X position of the first piece in mm")),
+            param("y", Kind::Num, tr_const!("Y position of the first piece in mm (downwards)")),
+            optional("dx", Kind::Num, tr_const!("Distance to the next piece to the right in mm (default 20)")),
+            optional("dy", Kind::Num, tr_const!("Distance to the next piece downwards in mm (default 0)")),
+            optional("count", Kind::Int, tr_const!("Number of pieces (default: until all connection points of the part are drawn)")).range(1, placement_ops::MAX_PIECES as i64),
+        ],
+        run: |c, a| c.edit(|p| distribute_terminal(p, a)),
     },
     CtxSpec {
         name: "move_placement",
@@ -2019,6 +2033,22 @@ fn place_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         out["function_moved"] = json!({ "from": from, "to": placed.id });
     }
     Ok(out)
+}
+
+fn distribute_terminal(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = placed_id(prj, a)?;
+    let page = editable(prj, a.req("page"))?;
+    let (x, y) = (num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default());
+    let (dx, dy) = (num(a, "dx").unwrap_or(20.0), num(a, "dy").unwrap_or_default());
+    if dx == 0.0 && dy == 0.0 {
+        return Err(tr("The pieces would lie on one another: give dx or dy").into());
+    }
+    let count = int_in(a, "count", 1, placement_ops::MAX_PIECES as i64)?.map(|n| n as usize);
+    let paper = prj.clone();
+    let made = placement_ops::distribute(prj, id, page, count, |i| on_page(&paper, page, x + dx * i as f64, y + dy * i as f64))?;
+    let cut: usize = made.iter().map(|m| m.wires_cut).sum();
+    let pieces = made.iter().map(|m| placement_json(prj, m.id)).collect::<Result<Vec<_>, _>>()?;
+    Ok(json!({ "terminal": prj.function_id(id)?, "pieces": pieces, "wires_cut": cut }))
 }
 
 fn move_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
