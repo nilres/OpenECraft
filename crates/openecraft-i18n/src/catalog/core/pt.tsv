@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	Uma coluna de uma vis
 A corner of the region is no finite number	Um canto da região não é um número finito
 A corner of the region lies more than {} mm from the origin	Um canto da região está a mais de {} mm da origem
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Um fator de luz do dia fica entre 0 e 100 %; 0 adota o do uso
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Um dispositivo ou um cabo tem um identificador com ponto de interrogação, ou um dispositivo não tem identificador: foi posicionado ou colado para ser numerado depois, e nenhum relatório lista um dispositivo sem identificador. Solução: execute para eles a numeração de dispositivos ou a numeração de cabos, ou atribua um identificador manualmente.
 A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Um dispositivo ou um cabo tem um identificador com ponto de interrogação: foi colado para ser numerado depois. Solução: execute a numeração de dispositivos ou a numeração de cabos para os identificadores com ponto de interrogação, ou atribua um identificador manualmente.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Um dispositivo ou acessório está aparafusado a uma chapa, mas seu artigo não indica furos de fixação, ou um dispositivo está na porta e seu artigo não indica recorte. O padrão de furação e os programas das máquinas supõem então dois furos em cantos opostos, ou um recorte conforme o contorno (Ø 22.5 mm para dispositivos de comando e sinalização), que pode não servir. Correção: informe os furos de fixação ou o recorte do artigo conforme o desenho do fabricante, ou desative a Usinagem do item e faça-os à mão.
 A device tag must not be empty	A identificação do dispositivo não pode estar vazia
@@ -3154,6 +3155,7 @@ yellow	amarelo
 {} has neither a light distribution nor a luminous flux	{} não tem distribuição luminosa nem fluxo luminoso
 {} has no MTTFd, B10d, PL or PFHd	{} não tem MTTFd, B10d, PL nem PFHd
 {} has no copper bars	{} não tem barras de cobre
+{} has no device tag	{} não tem identificador de dispositivo
 {} has no door or window {}	{} não tem porta nem janela {}
 {} has no input or output {}	{} não tem nenhuma entrada ou saída {}
 {} has no input {}	{} não tem nenhuma entrada {}

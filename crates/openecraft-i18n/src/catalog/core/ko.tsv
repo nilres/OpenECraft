@@ -33,6 +33,7 @@ A column of a view has only a header, a format and a width	보기의 열에는 �
 A corner of the region is no finite number	영역의 꼭짓점이 유한한 수가 아닙니다
 A corner of the region lies more than {} mm from the origin	영역의 꼭짓점이 원점에서 {} mm를 넘게 떨어져 있습니다
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	주광률은 0~100 % 사이입니다. 0은 용도의 값을 따릅니다
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	장치나 케이블의 태그에 물음표가 있거나 장치에 태그가 없습니다. 나중에 번호를 매기려고 배치하거나 붙여넣은 것이며, 태그가 없는 장치는 어떤 보고서에도 나열되지 않습니다. 해결: 해당 항목에 장치 번호 지정이나 케이블 번호 지정을 실행하거나 태그를 직접 지정하세요.
 A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	장치나 케이블의 태그에 물음표가 있습니다. 나중에 번호를 매기려고 붙여넣은 것입니다. 해결: 물음표가 있는 태그에 장치 번호 지정이나 케이블 번호 지정을 실행하거나 태그를 직접 지정하세요.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	기기 또는 부속품이 판에 나사로 고정되어 있지만 부품에 장착 구멍이 없거나, 기기가 도어에 있지만 부품에 컷아웃이 없습니다. 이때 드릴 패턴과 기계 프로그램은 마주 보는 모서리의 구멍 두 개 또는 외형에 따른 컷아웃(조작 및 신호 기기는 Ø 22.5 mm)을 가정하며, 이는 맞지 않을 수 있습니다. 해결: 제조사 도면에서 부품의 장착 구멍 또는 컷아웃을 입력하거나, 항목의 가공을 끄고 수동으로 만드십시오.
 A device tag must not be empty	장치 태그는 비워 둘 수 없습니다
@@ -3011,6 +3012,7 @@ yellow	노랑
 {} has neither a light distribution nor a luminous flux	{}에 배광도 광속도 없습니다
 {} has no MTTFd, B10d, PL or PFHd	{}에 MTTFd, B10d, PL 또는 PFHd가 없습니다
 {} has no copper bars	{}에는 동바가 없습니다
+{} has no device tag	{}에 장치 태그가 없습니다
 {} has no door or window {}	{0}에 문 또는 창 {1}이(가) 없습니다
 {} has no input or output {}	{}에 입력 또는 출력 {}이(가) 없습니다
 {} has no input {}	{}에 입력 {}이(가) 없습니다

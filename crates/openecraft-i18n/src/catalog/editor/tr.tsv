@@ -954,6 +954,7 @@ Device markers	Cihaz işaretleri
 Device number	Cihaz numarası
 Device numbering	Cihaz numaralandırma
 Device numbering…	Cihaz numaralandırma…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	Cihaz numaralandırma… bu cihazlara etiketlerini sonra verir. Klemensler, fişler, PLC kartları, cihaz kutuları ve yerleştirilen parçalar her zaman etiket alır.
 Device properties	Cihaz özellikleri
 Device selection	Cihaz seçimi
 Device tags ({} of {} change)	Cihaz etiketleri (değişen {} / {})
@@ -976,6 +977,7 @@ Devices to place	Yerleştirilecek cihazlar
 Devices too small for their tag show a number, listed in a legend at the right; off: they show the tag itself, made to fit	Etiketi sığmayan küçük cihazlar numara gösterir, numaralar sağdaki lejantta listelenir; kapalıyken cihazın kendi etiketi sığacak boyda yazılır
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Ana fonksiyonu kutuda bulunan cihazlar burada belirlenen tanımlayıcıları alır; boş yönler sayfadan veya çevreleyen bir kutudan devralınır.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Sembolsüz cihazlar: etiket, parça ve açıklama ile, tek veya numaralı bir dizi, daha sonra Cihazlar panelinden yerleştirilmek üzere
+Devices without a tag too	Etiketi olmayan cihazlar da
 Devices, connections and terminals: filter, fill, find and replace, CSV	Cihazlar, bağlantılar ve klemensler: filtrele, doldur, bul ve değiştir, CSV
 Dew point	Çiğ noktası
 Diameter	Çap
@@ -1417,6 +1419,7 @@ Generator junction box	Jeneratör bağlantı kutusu
 Generic	Genel
 German zones (DIN 18015-3)	Alman bölgeleri (DIN 18015-3)
 Getting started	Başlarken
+Give a tag to be numbered later (-K1?)	Sonra numaralandırılacak bir etiket ver (-K1?)
 Give new ID	Yeni kimlik ver
 Give these pages the next free numbers	Bu sayfalara sonraki boş numaraları ver
 Gives all of them the style shown here	Hepsine burada görünen stili verir
@@ -1763,6 +1766,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	3D görünümde
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3B görünümde tüm kablo kanallarının kapaklarını gösterme: içlerindeki teller görünür
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D görünümde PV dizilerinin modüllerini gösterme: raylar, çatı kancaları, montaj ayakları, topraklama ve kablolama görünür
 Leave repeated values of the first column blank	İlk sütunun yinelenen değerlerini boş bırak
+Leave the device without a tag	Cihazı etiketsiz bırak
 Left / top edge	Sol / üst kenar
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Olduğu gibi bırakıldı ({}): yer yok, üzerinden bir kablo kanalı geçiyor veya üzerine monte edilen bir öğe ucun dışında kalırdı
 Left button	Sol düğme
@@ -2212,6 +2216,7 @@ No symbol found	Sembol bulunamadı
 No symbol found. Change the search or switch a filter off.	Sembol bulunamadı. Aramayı değiştirin veya bir filtreyi kapatın.
 No symbol is placed in the project	Projede yerleştirilmiş sembol yok
 No symbol that can be replaced is placed in the project.	Projede değiştirilebilecek bir sembol yerleştirilmemiş.
+No tag	Etiket yok
 No terminal strips: place terminals in a schematic first.	Klemens şeridi yok: önce bir şemaya klemens yerleştirin.
 No title	Başlık yok
 No unit	Birim yok
@@ -2284,6 +2289,7 @@ Number of rungs	Basamak sayısı
 Number pins	Pinleri numaralandır
 Number prefix	Numara öneki
 Number terminals	Klemensleri numaralandır
+Number the device	Cihazı numaralandır
 Number the pages with every generation	Sayfaları her oluşturmada numaralandır
 Number the parts	Parçaları numaralandır
 Number wires	Telleri numaralandır
@@ -4145,6 +4151,7 @@ Wheel and touch	Tekerlek ve dokunma
 Wheel: zoom · drag: move · click on a room: its floor plan	Tekerlek: yakınlaştır · sürükle: kaydır · odaya tıkla: kat planı
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Tekerlek: yakınlaştır · sürükle: taşı · odaya tıkla: kat planı · arsa sınırının köşesini sürükle
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Tekerlek: yakınlaştır · sağ tık: iptal · grafikler 0,5 mm'ye, bağlantı noktaları 4 mm ızgaraya yaslanır
+When a symbol is placed	Bir sembol yerleştirildiğinde
 When it differs from the page	Sayfadan farklı olduğunda
 When {} is active	{} aktifken
 Where	Konum

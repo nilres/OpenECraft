@@ -924,6 +924,7 @@ Device markers	Oznaczniki urządzeń
 Device number	Numer urządzenia
 Device numbering	Numeracja urządzeń
 Device numbering…	Numeracja urządzeń…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	Numeracja urządzeń… nada tym urządzeniom oznaczenia później. Zaciski, wtyki, karty PLC, skrzynki urządzeń i umieszczone artykuły zawsze otrzymują oznaczenie.
 Device properties	Właściwości urządzenia
 Device selection	Wybór urządzenia
 Device tags ({} of {} change)	Oznaczenia urządzeń (zmienia się {} z {})
@@ -945,6 +946,7 @@ Devices placed: {}, no room here for {}	Umieszczone urządzenia: {}, brak tu mie
 Devices to place	Urządzenia do umieszczenia
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Urządzenia, których funkcja główna leży w ramce, otrzymują ustawione tu identyfikatory; puste aspekty są dziedziczone ze strony lub z otaczającej ramki.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Urządzenia bez symbolu: z oznaczeniem, artykułem i opisem, jedno lub numerowany szereg, do późniejszego umieszczenia z panelu Urządzenia
+Devices without a tag too	Także urządzenia bez oznaczenia
 Devices, connections and terminals: filter, fill, find and replace, CSV	Urządzenia, połączenia i zaciski: filtrowanie, wypełnianie, znajdowanie i zastępowanie, CSV
 Dew point	Punkt rosy
 Diameter	Średnica
@@ -1367,6 +1369,7 @@ Generator junction box	Skrzynka przyłączeniowa generatora
 Generic	Ogólne
 German zones (DIN 18015-3)	Strefy niemieckie (DIN 18015-3)
 Getting started	Pierwsze kroki
+Give a tag to be numbered later (-K1?)	Nadaj oznaczenie do późniejszej numeracji (-K1?)
 Give new ID	Nadaj nowy identyfikator
 Give these pages the next free numbers	Nadaj tym stronom kolejne wolne numery
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Nadaje urządzeniom, których litery nie pasują, kod ich klasy (wszystkim ich funkcjom); zajęte oznaczenie otrzymuje kolejny numer
@@ -1706,6 +1709,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Pomiń sufity p
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	W widoku 3D pomija pokrywy wszystkich korytek kablowych: przewody w nich są widoczne
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Pomiń moduły pól PV w widoku 3D: widać szyny, haki dachowe, wsporniki, uziemienie i okablowanie
 Leave repeated values of the first column blank	Pozostaw puste powtarzające się wartości pierwszej kolumny
+Leave the device without a tag	Pozostaw urządzenie bez oznaczenia
 Left / top edge	Lewa / górna krawędź
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Pozostawiono bez zmian ({}): brak miejsca, kanał kablowy w poprzek lub coś na nich zamontowanego znalazłoby się za końcem
 Left button	Lewy przycisk
@@ -2144,6 +2148,7 @@ No subprojects were taken out of this project.	Z tego projektu nie wydzielono ż
 No symbol found	Nie znaleziono symbolu
 No symbol found. Change the search or switch a filter off.	Nie znaleziono symbolu. Zmień wyszukiwanie lub wyłącz filtr.
 No symbol that can be replaced is placed in the project.	W projekcie nie umieszczono żadnego symbolu, który można zastąpić.
+No tag	Brak oznaczenia
 No terminal strips: place terminals in a schematic first.	Brak listew zaciskowych: najpierw umieść zaciski na schemacie.
 No user symbols yet. Create one or copy a built-in symbol.	Brak symboli użytkownika. Utwórz nowy lub skopiuj symbol wbudowany.
 No voltage: no source reaches this wire	Brak napięcia: żadne źródło nie dociera do tego przewodu
@@ -2215,6 +2220,7 @@ Number of rungs	Liczba szczebli
 Number pins	Numeruj piny
 Number prefix	Prefiks numeru
 Number terminals	Numeruj zaciski
+Number the device	Ponumeruj urządzenie
 Number the pages with every generation	Numeruj strony przy każdym generowaniu
 Number the parts	Ponumeruj artykuły
 Number wires	Numeruj przewody
@@ -4021,6 +4027,7 @@ Wheel and touch	Kółko i dotyk
 Wheel: zoom · drag: move · click on a room: its floor plan	Kółko: powiększenie · przeciągnij: przesuń · kliknij pomieszczenie: jego rzut
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Kółko: zoom · przeciągnij: przesuń · kliknij pomieszczenie: jego rzut · przeciągnij narożnik granicy działki
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Kółko myszy: powiększenie · prawy przycisk: anuluj · grafika przyciąga do 0,5 mm, punkty połączeń do siatki 4 mm
+When a symbol is placed	Przy umieszczaniu symbolu
 When it differs from the page	Gdy różni się od strony
 Where	Położenie
 Where it is on its way; drag to put it there by hand	Gdzie znajduje się na swojej drodze; przeciągnij, aby ustawić go tam ręcznie

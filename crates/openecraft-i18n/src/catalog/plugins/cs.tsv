@@ -80,6 +80,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Pov
 Allowed values separated by commas (empty: any value)	Povolené hodnoty oddělené čárkami (prázdné: libovolná hodnota)
 Also create a bus cable for every connection without cable	Vytvořit také sběrnicový kabel pro každé spojení bez kabelu
 Also give the daylight autonomy and the hours of sun at every point of the grid	Uvést také autonomii denního světla a hodiny slunce v každém bodě mřížky
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Přidělit označení i přístrojům, které žádné nemají (jejich hlavním funkcím na stránkách schémat), také s only_open
 Also give the illuminance at every point of the grid	Uvést také osvětlenost v každém bodě mřížky
 Also properties without a value	I vlastnosti bez hodnoty
 Also remove entries the project no longer uses	Odebrat i položky, které projekt již nepoužívá
@@ -1799,6 +1800,7 @@ The standard; empty takes the pin back	Norma; prázdné zruší připnutí
 The straight line of a crossing: vertical or horizontal (default vertical)	Přímá čára křížení: vertical nebo horizontal (výchozí vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbol {} používají stránky {}: po této změně by jej neměla žádná norma projektu
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symbol {} normy {} se dodává s programem: zkopírujte jej do projektu (copy_symbol_to_project), upravte kopii a zkopírujte ji do normy s as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	Označení symbolu umístěného bez zadaného označení: number (další v pořadí, výchozí), later (-K1?, k pozdějšímu očíslování) nebo empty (žádné; svorky, konektory, karty PLC, boxy zařízení a umístěné artikly se přesto očíslují)
 The text has no ladder rungs: give rungs	Text nemá příčky žebříčku: zadejte rungs
 The text height must be at least 0.5 mm	Výška textu musí být alespoň 0,5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Text zadaný do každého vstupu pohledu podle jeho názvu, např. {\"text\": \"K1\"}
@@ -1924,6 +1926,7 @@ Unknown table: {}	Neznámá tabulka: {}
 Unknown termination: {}	Neznámé zakončení: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Neznámé textové pole: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable nebo cable_definition)
 Unknown units: {} (mm, in or fraction)	Neznámé jednotky: {} (mm, in nebo fraction)
+Unknown value for insertion: {} (number, later or empty)	Neznámá hodnota pro insertion: {} (number, later nebo empty)
 Unknown value for per: {} (connection or wire)	Neznámá hodnota pro per: {} (connection nebo wire)
 Unknown vertical anchor: {}	Neznámé svislé ukotvení: {}
 Unknown way of opening: {}	Neznámý způsob otevírání: {}

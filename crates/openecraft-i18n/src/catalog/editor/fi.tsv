@@ -1369,6 +1369,7 @@ Device markers	Laitekilvet
 Device number	Laitenumero
 Device numbering	Laitteiden numerointi
 Device numbering…	Laitteiden numerointi…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	Laitteiden numerointi… antaa näille laitteille tunnukset myöhemmin. Riviliittimet, pistoliittimet, PLC-kortit, laitelaatikot ja sijoitetut osat saavat aina tunnuksen.
 Device of the system not in the file	Järjestelmän laite puuttuu tiedostosta
 Device properties	Laitteen ominaisuudet
 Device selection	Laitevalinta
@@ -1398,6 +1399,7 @@ Devices to place	Sijoitettavat laitteet
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Laitteet, joiden päätoiminto on laatikossa, saavat tässä asetetut tunnukset; tyhjät aspektit peritään sivulta tai ympäröivästä laatikosta.
 Devices whose main function lies in the region take the identifiers set here; empty aspects are inherited from the page or an enclosing region or box.	Laitteet, joiden päätoiminto on alueella, saavat tässä asetetut tunnisteet; tyhjät osat peritään sivulta tai ympäröivältä alueelta tai laatikolta.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Laitteet ilman symbolia: tunnus, osa ja kuvaus, yksi tai numeroitu sarja, sijoitettavaksi myöhemmin Laitteet-paneelista
+Devices without a tag too	Myös laitteet, joilla ei ole tunnusta
 Devices, connections and terminals: filter, fill, find and replace, CSV	Laitteet, yhteydet ja riviliittimet: suodata, täytä, etsi ja korvaa, CSV
 Dew point	Kastepiste
 Diameter	Halkaisija
@@ -1992,6 +1994,7 @@ Git takes the hooks from another folder than its own (core.hooksPath), where not
 Git works in the desktop editor only	Git toimii vain työpöytäeditorissa
 Git would run programs that this repository names itself when it reads the changes. The state is shown once you allow them:	Git suorittaisi muutoksia lukiessaan ohjelmia, jotka tämä tietovarasto itse nimeää. Tila näytetään, kun sallit ne:
 GitHub's command line program gh is not installed on this computer. With it the pull request is made here, with its checks and page pictures	GitHubin komentoriviohjelma gh ei ole asennettuna tähän tietokoneeseen. Sen avulla pull request luodaan täältä tarkistuksineen ja sivukuvineen
+Give a tag to be numbered later (-K1?)	Anna myöhemmin numeroitava tunnus (-K1?)
 Give new ID	Anna uusi tunnus
 Give the distance of the two points above	Anna yllä olevien kahden pisteen välinen etäisyys
 Give these pages the next free numbers	Anna näille sivuille seuraavat vapaat numerot
@@ -2436,6 +2439,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Jätä aurinkopaneelikenttien moduulit pois 3D-näkymästä: kiskot, kattokoukut, telineet, maadoitus ja kaapelointi näkyvät
 Leave out the walls between the eye and the inside of the room or enclosure in the 3D view	Jätä katsojan ja tilan tai kotelon sisäosan väliset seinät pois 3D-näkymästä
 Leave repeated values of the first column blank	Jätä ensimmäisen sarakkeen toistuvat arvot tyhjiksi
+Leave the device without a tag	Jätä laite ilman tunnusta
 Led by routing rule {}, {}	Reitityssäännön {} ohjaama, {}
 Led by the control points of {}, which is gone	Kohteen {} ohjauspisteiden ohjaama (kohde on poistettu)
 Left / top edge	Vasen / yläreuna
@@ -3030,6 +3034,7 @@ No symbol found	Symbolia ei löytynyt
 No symbol found. Change the search or switch a filter off.	Symbolia ei löytynyt. Muuta hakua tai poista suodatin käytöstä.
 No symbol is placed in the project	Projektiin ei ole sijoitettu yhtään symbolia
 No symbol that can be replaced is placed in the project.	Projektiin ei ole sijoitettu korvattavaa symbolia.
+No tag	Ei tunnusta
 No terminal strips: place terminals in a schematic first.	Ei riviliitinrimoja: sijoita ensin riviliittimiä piirikaavioon.
 No upstream branch	Ei upstream-haaraa
 No user symbols yet. Create one or copy a built-in symbol.	Ei vielä käyttäjän symboleja. Luo symboli tai kopioi sisäinen symboli.
@@ -3125,6 +3130,7 @@ Number of rungs	Askelmien määrä
 Number pins	Numeroi nastat
 Number prefix	Numeron etuliite
 Number terminals	Numeroi riviliittimet
+Number the device	Numeroi laite
 Number the pages with every generation	Numeroi sivut jokaisella luontikerralla
 Number the parts	Numeroi osat
 Number the rows as rungs	Numeroi rivit askelmina
@@ -5732,6 +5738,7 @@ Wheel source	Vierityslähde
 Wheel: zoom · drag: move · click on a room: its floor plan	Rulla: zoomaa · vedä: siirrä · napsauta huonetta: sen pohjapiirros
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Rulla: zoomaus · vedä: siirrä · napsauta tilaa: sen pohjapiirros · vedä tontin rajan kulmaa
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Rulla: zoomaa · hiiren oikea painike: peruuta · grafiikka kohdistuu 0,5 mm:iin, liitäntäpisteet 4 mm:n ruudukkoon
+When a symbol is placed	Kun symboli sijoitetaan
 When another user changed a part of the last step: takes back what nobody else changed	Kun toinen käyttäjä on muuttanut osaa viimeisimmästä vaiheesta: kumoaa sen, mitä kukaan muu ei muuttanut
 When it differs from the page	Kun se poikkeaa sivusta
 Where	Sijainti

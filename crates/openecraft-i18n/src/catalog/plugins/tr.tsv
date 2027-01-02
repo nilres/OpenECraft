@@ -85,6 +85,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	İz
 Allowed values separated by commas (empty: any value)	Virgülle ayrılmış izin verilen değerler (boş: herhangi bir değer)
 Also create a bus cable for every connection without cable	Kablosu olmayan her bağlantı için bir bus kablosu da oluştur
 Also give the daylight autonomy and the hours of sun at every point of the grid	Izgaranın her noktasında gün ışığı özerkliğini ve güneş saatlerini de ver
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Etiketi olmayan cihazlara da (şema sayfalarındaki ana fonksiyonlarına) etiket ver, only_open ile birlikte de
 Also give the illuminance at every point of the grid	Izgaranın her noktasında aydınlık şiddetini de ver
 Also properties without a value	Değeri olmayan özellikler de
 Also remove entries the project no longer uses	Projenin artık kullanmadığı girdileri de kaldır
@@ -1877,6 +1878,7 @@ The standard; empty takes the pin back	Standart; boş, sabitlemeyi geri alır
 The straight line of a crossing: vertical or horizontal (default vertical)	Bir kesişmenin düz çizgisi: vertical veya horizontal (varsayılan vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Sembol {}, {} sayfaları tarafından kullanılıyor: bu değişiklikten sonra projenin hiçbir standardında olmazdı
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Sembol {} ({} standardı) programla birlikte gelir: onu projeye kopyalayın (copy_symbol_to_project), kopyayı değiştirin ve as = {} ile standarda kopyalayın
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	Etiket verilmeden yerleştirilen bir sembolün etiketi: number (sonraki, varsayılan), later (-K1?, sonra numaralandırılır) veya empty (yok; klemensler, fişler, PLC kartları, cihaz kutuları ve yerleştirilen parçalar yine de numaralandırılır)
 The text has no ladder rungs: give rungs	Metnin merdiven basamağı yok: rungs verin
 The text height must be at least 0.5 mm	Metin yüksekliği en az 0,5 mm olmalıdır
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Görünümün her girişine yazılan metin, girişin adına göre, ör. {\"text\": \"K1\"}
@@ -2006,6 +2008,7 @@ Unknown table: {}	Bilinmeyen tablo: {}
 Unknown termination: {}	Bilinmeyen sonlandırma: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Bilinmeyen metin alanı: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable veya cable_definition)
 Unknown units: {} (mm, in or fraction)	Bilinmeyen birimler: {} (mm, in veya fraction)
+Unknown value for insertion: {} (number, later or empty)	insertion için bilinmeyen değer: {} (number, later veya empty)
 Unknown value for per: {} (connection or wire)	per için bilinmeyen değer: {} (connection veya wire)
 Unknown vertical anchor: {}	Bilinmeyen dikey bağlama noktası: {}
 Unknown way of opening: {}	Bilinmeyen açılış şekli: {}

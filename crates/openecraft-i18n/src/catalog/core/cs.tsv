@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	Sloupec pohledu má j
 A corner of the region is no finite number	Roh oblasti není konečné číslo
 A corner of the region lies more than {} mm from the origin	Roh oblasti leží dál než {} mm od počátku
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Činitel denní osvětlenosti leží mezi 0 a 100 %; 0 převezme hodnotu využití
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Přístroj nebo kabel má označení s otazníkem, nebo přístroj nemá žádné označení: byl umístěn nebo vložen k pozdějšímu očíslování a žádný výkaz přístroj bez označení neuvádí. Náprava: spusťte pro ně číslování přístrojů nebo číslování kabelů, nebo označení zadejte ručně.
 A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Přístroj nebo kabel má označení s otazníkem: byl vložen k pozdějšímu očíslování. Náprava: spusťte číslování přístrojů nebo číslování kabelů pro označení s otazníkem, nebo označení zadejte ručně.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Přístroj nebo příslušenství je přišroubováno na plech, ale jeho artikl neuvádí upevňovací otvory, nebo je přístroj ve dveřích a jeho artikl neuvádí výřez. Vrtací obrazec a programy strojů pak předpokládají dva otvory v protilehlých rozích nebo výřez podle jeho obrysu (Ø 22.5 mm u ovládacích a signalizačních přístrojů), což nemusí odpovídat. Oprava: zadejte upevňovací otvory nebo výřez artiklu podle výkresu výrobce, nebo u položky vypněte Obrábění a udělejte je ručně.
 A device tag must not be empty	Označení zařízení nesmí být prázdné
@@ -3149,6 +3150,7 @@ yellow	žlutá
 {} has neither a light distribution nor a luminous flux	{} nemá rozložení svítivosti ani světelný tok
 {} has no MTTFd, B10d, PL or PFHd	{} nemá MTTFd, B10d, PL ani PFHd
 {} has no copper bars	{} nemá žádné měděné přípojnice
+{} has no device tag	{} nemá označení přístroje
 {} has no door or window {}	{} nemá dveře ani okno {}
 {} has no input or output {}	{} nemá vstup ani výstup {}
 {} has no input {}	{} nemá vstup {}

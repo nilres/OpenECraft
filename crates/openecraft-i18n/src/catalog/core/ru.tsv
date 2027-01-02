@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	У столбца п�
 A corner of the region is no finite number	Угол области не является конечным числом
 A corner of the region lies more than {} mm from the origin	Угол области лежит дальше {} мм от начала координат
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коэффициент естественной освещённости лежит между 0 и 100 %; 0 берёт значение назначения
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	У устройства или кабеля обозначение с вопросительным знаком, или у устройства нет обозначения: оно размещено или вставлено для последующей нумерации, и ни один отчёт не содержит устройств без обозначения. Решение: выполните для них нумерацию устройств или нумерацию кабелей либо задайте обозначение вручную.
 A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	У устройства или кабеля обозначение с вопросительным знаком: оно вставлено для последующей нумерации. Решение: выполните нумерацию устройств или нумерацию кабелей для обозначений с вопросительным знаком либо задайте обозначение вручную.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Устройство или принадлежность прикручены к листу, но в изделии не указаны крепежные отверстия, или устройство стоит в двери, а в изделии не указан вырез. Тогда схема сверления и программы станков предполагают два отверстия в противоположных углах или вырез по контуру (Ø 22.5 мм для устройств управления и сигнализации), что может не подойти. Исправление: введите крепежные отверстия или вырез изделия по чертежу производителя либо выключите для элемента параметр Обработка и сделайте их вручную.
 A device tag must not be empty	Обозначение устройства не может быть пустым
@@ -3146,6 +3147,7 @@ yellow	жёлтый
 {} has neither a light distribution nor a luminous flux	У {} нет ни светораспределения, ни светового потока
 {} has no MTTFd, B10d, PL or PFHd	У {} нет MTTFd, B10d, PL или PFHd
 {} has no copper bars	{}: нет медных шин
+{} has no device tag	{}: нет обозначения устройства
 {} has no door or window {}	У {} нет двери или окна {}
 {} has no input or output {}	У {} нет входа или выхода {}
 {} has no input {}	У {} нет входа {}

@@ -1140,6 +1140,21 @@ fn devices_only_their_data_is_left_of_are_listed_until_deleted() {
     assert_eq!(tags(&mut s), before);
 }
 
+/// F25.8: a device placed without a tag gets it from the offline run, each command being one undo step.
+#[test]
+fn a_device_placed_without_a_tag_is_numbered_later() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, _) = setup();
+    let prj = Project::new_default();
+    let page = prj.pages[0].id;
+    refused(&p, &prj, "device_tags", json!({ "insertion": "never" }));
+    let prj = step(&p, &prj, "device_tags", json!({ "insertion": "empty" }), true, &[]);
+    let prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 80, "y": 40 }), true, &[page]);
+    assert_eq!(prj.pages[0].symbols[0].tag, "");
+    let prj = step(&p, &prj, "renumber_devices", json!({ "untagged": true }), true, &[page]);
+    assert_eq!(prj.pages[0].symbols[0].tag, "-K1");
+}
+
 #[test]
 fn a_part_brings_its_schematic_and_3d_macros_and_snaps_by_its_mounting_points() {
     use crate::builtin::step_testing::{setup, step};

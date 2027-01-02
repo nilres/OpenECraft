@@ -897,6 +897,7 @@ Device markers	设备标牌
 Device number	设备编号
 Device numbering	设备编号
 Device numbering…	设备编号…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	“设备编号…”稍后为这些设备分配标识符。端子、插头、PLC 卡件、设备框和放置的部件始终会获得标识符。
 Device properties	设备属性
 Device selection	设备选择
 Device tags ({} of {} change)	设备标识（{} / {} 个更改）
@@ -917,6 +918,7 @@ Devices placed: {}, no room here for {}	已放置设备：{}，此处放不下 {
 Devices to place	待放置的设备
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	主功能位于框内的设备采用此处设置的标识符；空的结构部分继承自页或外围的框。
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	没有符号的设备：带标识符、部件和描述，一个或一组连续编号，以后从“设备”窗格放置
+Devices without a tag too	也包括没有标识符的设备
 Devices, connections and terminals: filter, fill, find and replace, CSV	设备、连接和端子：筛选、填充、查找和替换、CSV
 Dew point	露点
 Diameter	直径
@@ -1330,6 +1332,7 @@ Generator junction box	光伏汇流箱
 Generic	通用
 German zones (DIN 18015-3)	德国安装区（DIN 18015-3）
 Getting started	入门
+Give a tag to be numbered later (-K1?)	分配稍后编号的标识符 (-K1?)
 Give new ID	分配新 ID
 Give these pages the next free numbers	为这些页面分配下一个空闲页码
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	为字母不符合的设备设置其类别的代码（其所有功能）；已被占用的标识符取下一个编号
@@ -1659,6 +1662,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	在三维视图
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	在 3D 视图中省略所有线槽的盖板：可以看到其中的导线
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	在 3D 视图中隐藏光伏阵列的组件：可看到导轨、屋顶挂钩、支架底座、接地和电缆
 Leave repeated values of the first column blank	第一列中重复的值留空
+Leave the device without a tag	设备不带标识符
 Left / top edge	左 / 上边缘
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	保持不变 ({})：空间不足、有线槽横穿，或安装在其上的元素将超出末端
 Left button	左键
@@ -2083,6 +2087,7 @@ No stations: add one or use the automatic configuration.	没有站：请添加�
 No string yet: the modules are not connected.	尚无组串：组件未连接。
 No subprojects were taken out of this project.	尚未从此项目中移出任何子项目。
 No symbol found	未找到符号
+No tag	无标识符
 No terminal strips: place terminals in a schematic first.	无端子排：请先在原理图中放置端子。
 No user symbols yet. Create one or copy a built-in symbol.	尚无用户符号。创建一个符号或复制内置符号。
 No voltage: no source reaches this wire	无电压：没有电源到达此导线
@@ -2151,6 +2156,7 @@ Number of rungs	梯级数
 Number pins	引脚编号
 Number prefix	编号前缀
 Number terminals	端子编号
+Number the device	为设备编号
 Number the pages with every generation	每次生成时对页面编号
 Number the parts	为部件编号
 Number wires	为导线编号
@@ -3897,6 +3903,7 @@ Wheel and touch	滚轮和触摸
 Wheel: zoom · drag: move · click on a room: its floor plan	滚轮：缩放 · 拖动：移动 · 单击房间：其平面图
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	滚轮：缩放 · 拖动：移动 · 单击房间：其平面图 · 拖动场地边界的角点
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	滚轮：缩放 · 右键单击：取消 · 图形捕捉到 0.5 mm，连接点捕捉到 4 mm 栅格
+When a symbol is placed	放置符号时
 When it differs from the page	与该页不同时
 Where	位置
 Where it is on its way; drag to put it there by hand	它在行程中的位置；拖动可手动将其移到该处

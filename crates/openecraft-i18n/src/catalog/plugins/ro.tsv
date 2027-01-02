@@ -80,6 +80,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Cla
 Allowed values separated by commas (empty: any value)	Valori permise, separate prin virgule (gol: orice valoare)
 Also create a bus cable for every connection without cable	Creează și un cablu de magistrală pentru fiecare conexiune fără cablu
 Also give the daylight autonomy and the hours of sun at every point of the grid	Furnizează și autonomia în lumină naturală și orele de soare în fiecare punct al grilei
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Atribuie un identificator și dispozitivelor care nu au unul (funcțiilor lor principale de pe paginile de schemă), inclusiv cu only_open
 Also give the illuminance at every point of the grid	Furnizează și iluminarea în fiecare punct al grilei
 Also properties without a value	Inclusiv proprietățile fără valoare
 Also remove entries the project no longer uses	Elimină și intrările pe care proiectul nu le mai folosește
@@ -1798,6 +1799,7 @@ The standard; empty takes the pin back	Standardul; gol anulează fixarea
 The straight line of a crossing: vertical or horizontal (default vertical)	Linia dreaptă a unei încrucișări: vertical sau horizontal (implicit vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Simbolul {} este folosit de paginile {}: după această modificare niciun standard al proiectului nu l-ar avea
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Simbolul {} al standardului {} este livrat cu programul: copiați-l în proiect (copy_symbol_to_project), modificați copia și copiați-o în standard cu as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	Identificatorul unui simbol plasat fără a indica unul: number (următorul, implicit), later (-K1?, de numerotat ulterior) sau empty (niciunul; bornele, conectorii, cardurile PLC, casetele de dispozitiv și articolele plasate sunt numerotate oricum)
 The text has no ladder rungs: give rungs	Textul nu are trepte de scară: indicați rungs
 The text height must be at least 0.5 mm	Înălțimea textului trebuie să fie de cel puțin 0,5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Textul introdus în fiecare intrare a vizualizării, după numele ei, de ex. {\"text\": \"K1\"}
@@ -1923,6 +1925,7 @@ Unknown table: {}	Tabel necunoscut: {}
 Unknown termination: {}	Terminație necunoscută: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Câmp de text necunoscut: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable sau cable_definition)
 Unknown units: {} (mm, in or fraction)	Unități necunoscute: {} (mm, in sau fraction)
+Unknown value for insertion: {} (number, later or empty)	Valoare necunoscută pentru insertion: {} (number, later sau empty)
 Unknown value for per: {} (connection or wire)	Valoare necunoscută pentru per: {} (connection sau wire)
 Unknown vertical anchor: {}	Ancoră verticală necunoscută: {}
 Unknown way of opening: {}	Mod de deschidere necunoscut: {}

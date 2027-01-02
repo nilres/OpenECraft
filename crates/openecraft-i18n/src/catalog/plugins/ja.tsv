@@ -77,6 +77,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	許
 Allowed values separated by commas (empty: any value)	許可される値 (カンマ区切り、空: 任意の値)
 Also create a bus cable for every connection without cable	ケーブルのない接続ごとにバスケーブルも作成する
 Also give the daylight autonomy and the hours of sun at every point of the grid	グリッドの各点で昼光自律度と日照時間も返す
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	タグのないデバイスにもタグを付けます (回路図ページ上の主機能が対象)。only_open を指定した場合も同様です
 Also give the illuminance at every point of the grid	グリッドの各点で照度も返す
 Also properties without a value	値のないプロパティも含める
 Also remove entries the project no longer uses	プロジェクトで使用されなくなったエントリも削除する
@@ -1773,6 +1774,7 @@ The standard; empty takes the pin back	規格。空なら固定を解除しま�
 The straight line of a crossing: vertical or horizontal (default vertical)	交差の直線：vertical または horizontal（既定 vertical）
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	シンボル {} はページ {} で使われています。この変更後はプロジェクトのどの規格にもなくなります
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	シンボル {}（規格 {}）はプログラムに付属しています。プロジェクトにコピーし (copy_symbol_to_project)、コピーを変更してから as = {} で規格にコピーしてください
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	タグを指定せずに配置したシンボルのタグ: number (次の番号、既定)、later (-K1?、後で番号を付ける) または empty (なし。端子、プラグ、PLC カード、機器ボックス、配置した部品には番号が付く)
 The text has no ladder rungs: give rungs	テキストにラダーのラングがありません: rungs を指定してください
 The text height must be at least 0.5 mm	文字の高さは 0.5 mm 以上である必要があります
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	ビューの各入力のテキスト (入力の名前ごと)、例: {\"text\": \"K1\"}
@@ -1898,6 +1900,7 @@ Unknown table: {}	不明な表: {}
 Unknown termination: {}	不明な端末処理：{}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	不明なテキストフィールド: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable または cable_definition)
 Unknown units: {} (mm, in or fraction)	不明な単位: {}（mm、in または fraction）
+Unknown value for insertion: {} (number, later or empty)	insertion の値が不明です: {} (number、later または empty)
 Unknown value for per: {} (connection or wire)	per の値が不明です: {}（connection または wire）
 Unknown vertical anchor: {}	不明な垂直アンカー: {}
 Unknown way of opening: {}	不明な開き方：{}

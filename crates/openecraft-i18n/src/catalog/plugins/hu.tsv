@@ -80,6 +80,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Meg
 Allowed values separated by commas (empty: any value)	Megengedett értékek vesszővel elválasztva (üres: bármely érték)
 Also create a bus cable for every connection without cable	Buszkábel létrehozása minden kábel nélküli kapcsolathoz is
 Also give the daylight autonomy and the hours of sun at every point of the grid	Adja meg a rács minden pontján a nappali fény autonómiáját és a napsütéses órákat is
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Az azonosító nélküli készülékek is kapjanak azonosítót (a kapcsolásirajz-oldalakon lévő főfunkcióik), only_open esetén is
 Also give the illuminance at every point of the grid	Adja meg a rács minden pontján a megvilágítást is
 Also properties without a value	Az érték nélküli tulajdonságok is
 Also remove entries the project no longer uses	A projekt által már nem használt bejegyzések eltávolítása is
@@ -1798,6 +1799,7 @@ The standard; empty takes the pin back	A szabvány; üres esetén megszűnik a r
 The straight line of a crossing: vertical or horizontal (default vertical)	A kereszteződés egyenes vonala: vertical vagy horizontal (alapértelmezés vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	A(z) {} szimbólumot a(z) {} oldalak használják: e módosítás után a projekt egyik szabványában sem lenne meg
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	A(z) {} szimbólum a(z) {} szabványban a programmal érkezik: másolja a projektbe (copy_symbol_to_project), módosítsa a másolatot, és másolja azt a szabványba ezzel: as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	A megadott azonosító nélkül elhelyezett szimbólum azonosítója: number (a következő, alapértelmezett), later (-K1?, későbbi számozásra) vagy empty (nincs; a sorkapcsok, csatlakozódugók, PLC-kártyák, eszközdobozok és elhelyezett alkatrészek ekkor is kapnak számot)
 The text has no ladder rungs: give rungs	A szövegnek nincsenek létrafokai: adja meg a rungs értékét
 The text height must be at least 0.5 mm	A szövegmagasságnak legalább 0,5 mm-nek kell lennie
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	A nézet egyes beviteleibe írt szöveg a bevitel neve szerint, pl. {\"text\": \"K1\"}
@@ -1923,6 +1925,7 @@ Unknown table: {}	Ismeretlen táblázat: {}
 Unknown termination: {}	Ismeretlen lezárás: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Ismeretlen szövegmező: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable vagy cable_definition)
 Unknown units: {} (mm, in or fraction)	Ismeretlen mértékegység: {} (mm, in vagy fraction)
+Unknown value for insertion: {} (number, later or empty)	Ismeretlen insertion érték: {} (number, later vagy empty)
 Unknown value for per: {} (connection or wire)	Ismeretlen per érték: {} (connection vagy wire)
 Unknown vertical anchor: {}	Ismeretlen függőleges horgony: {}
 Unknown way of opening: {}	Ismeretlen nyitási mód: {}

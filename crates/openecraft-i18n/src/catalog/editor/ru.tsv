@@ -922,6 +922,7 @@ Device markers	Таблички устройств
 Device number	Номер устройства
 Device numbering	Нумерация устройств
 Device numbering…	Нумерация устройств…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	Нумерация устройств… присвоит этим устройствам обозначения позже. Клеммы, штекеры, платы ПЛК, блоки устройств и размещённые изделия всегда получают обозначение.
 Device properties	Свойства устройства
 Device selection	Выбор устройства
 Device tags ({} of {} change)	Обозначения устройств (изменяется {} из {})
@@ -943,6 +944,7 @@ Devices placed: {}, no room here for {}	Размещено устройств: {
 Devices to place	Устройства для размещения
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Устройства, главная функция которых находится в рамке, получают заданные здесь идентификаторы; пустые аспекты наследуются от листа или охватывающей рамки.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Устройства без символа: с обозначением, изделием и описанием, одно или пронумерованный ряд, для последующего размещения из панели «Устройства»
+Devices without a tag too	Также устройства без обозначения
 Devices, connections and terminals: filter, fill, find and replace, CSV	Устройства, соединения и клеммы: фильтр, заполнение, поиск и замена, CSV
 Dew point	Точка росы
 Diameter	Диаметр
@@ -1365,6 +1367,7 @@ Generator junction box	Генераторная соединительная к�
 Generic	Универсальный
 German zones (DIN 18015-3)	Немецкие зоны (DIN 18015-3)
 Getting started	Начало работы
+Give a tag to be numbered later (-K1?)	Присвоить обозначение для последующей нумерации (-K1?)
 Give new ID	Присвоить новый ID
 Give these pages the next free numbers	Дать этим страницам следующие свободные номера
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Присваивает устройствам, буквы которых не соответствуют, код их класса (всем их функциям); занятое обозначение получает следующий номер
@@ -1703,6 +1706,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Скрыть п
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	В 3D-виде не показывать крышки всех кабельных каналов: провода в них становятся видны
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Не показывать модули фотоэлектрических полей в 3D-виде: видны рейки, кровельные крюки, опоры, заземление и кабели
 Leave repeated values of the first column blank	Не повторять одинаковые значения первого столбца
+Leave the device without a tag	Оставить устройство без обозначения
 Left / top edge	Левый / верхний край
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Оставлено без изменений ({}): нет места, поперёк проходит кабельный канал или установленное на них оказалось бы за концом
 Left button	Левая кнопка
@@ -2141,6 +2145,7 @@ No subprojects were taken out of this project.	Из этого проекта н
 No symbol found	Символ не найден
 No symbol found. Change the search or switch a filter off.	Символ не найден. Измените поиск или отключите фильтр.
 No symbol that can be replaced is placed in the project.	В проекте не размещено ни одного заменяемого символа.
+No tag	Без обозначения
 No terminal strips: place terminals in a schematic first.	Нет клеммных колодок: сначала разместите клеммы на схеме.
 No user symbols yet. Create one or copy a built-in symbol.	Пользовательских символов пока нет. Создайте символ или скопируйте встроенный.
 No voltage: no source reaches this wire	Нет напряжения: ни один источник не доходит до этого провода
@@ -2212,6 +2217,7 @@ Number of rungs	Число ступеней
 Number pins	Нумеровать контакты
 Number prefix	Префикс номера
 Number terminals	Нумеровать клеммы
+Number the device	Пронумеровать устройство
 Number the pages with every generation	Нумеровать страницы при каждом создании
 Number the parts	Пронумеровать изделия
 Number wires	Нумеровать провода
@@ -4014,6 +4020,7 @@ Wheel and touch	Колесо и касание
 Wheel: zoom · drag: move · click on a room: its floor plan	Колесо: масштаб · перетаскивание: сдвиг · щелчок по помещению: его план
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Колесо: масштаб · перетаскивание: сдвиг · щелчок по помещению: его план · перетащите угол границы участка
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Колесо: масштаб · правый щелчок: отмена · графика привязывается к 0,5 мм, точки подключения – к сетке 4 мм
+When a symbol is placed	При размещении символа
 When it differs from the page	Если отличается от листа
 Where	Положение
 Where it is on its way; drag to put it there by hand	Положение на пути; перетащите, чтобы задать его вручную

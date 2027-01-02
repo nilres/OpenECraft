@@ -924,6 +924,7 @@ Device markers	Apparatskyltar
 Device number	Enhetsnummer
 Device numbering	Apparatnumrering
 Device numbering…	Apparatnumrering…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	Apparatnumrering… ger dessa apparater deras beteckningar senare. Plintar, kontaktdon, PLC-kort, apparatboxar och placerade artiklar får alltid en beteckning.
 Device properties	Apparategenskaper
 Device selection	Apparatval
 Device tags ({} of {} change)	Apparatbeteckningar ({} av {} ändras)
@@ -945,6 +946,7 @@ Devices placed: {}, no room here for {}	Placerade apparater: {}, ingen plats hä
 Devices to place	Apparater att placera
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Apparater vars huvudfunktion ligger i rutan får beteckningarna som anges här; tomma aspekter ärvs från sidan eller en omgivande ruta.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Apparater utan symbol: med beteckning, artikel och beskrivning, en eller en numrerad rad, att placera senare från panelen Apparater
+Devices without a tag too	Även apparater utan beteckning
 Devices, connections and terminals: filter, fill, find and replace, CSV	Apparater, förbindelser och plintar: filtrera, fyll, sök och ersätt, CSV
 Dew point	Daggpunkt
 Diameter	Diameter
@@ -1367,6 +1369,7 @@ Generator junction box	Generatoranslutningslåda
 Generic	Generisk
 German zones (DIN 18015-3)	Tyska zoner (DIN 18015-3)
 Getting started	Kom igång
+Give a tag to be numbered later (-K1?)	Ge en beteckning som numreras senare (-K1?)
 Give new ID	Ge nytt ID
 Give these pages the next free numbers	Ge dessa sidor nästa lediga nummer
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Ger apparaterna vars bokstäver inte passar koden för sin klass (alla deras funktioner); en beteckning som är upptagen får nästa nummer
@@ -1705,6 +1708,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Utelämna rumme
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Utelämna locken på alla kabelkanaler i 3D-vyn: ledarna i dem syns
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Utelämna solcellsfältens moduler i 3D-vyn: skenor, takkrokar, stativ, jordning och kablage syns
 Leave repeated values of the first column blank	Lämna upprepade värden i den första kolumnen tomma
+Leave the device without a tag	Lämna apparaten utan beteckning
 Left / top edge	Vänster / övre kant
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Lämnade som de är ({}): ingen plats, en kabelkanal tvärs över, eller något monterat på dem skulle hamna utanför änden
 Left button	Vänster knapp
@@ -2143,6 +2147,7 @@ No subprojects were taken out of this project.	Inga delprojekt har lyfts ut ur d
 No symbol found	Ingen symbol hittades
 No symbol found. Change the search or switch a filter off.	Ingen symbol hittades. Ändra sökningen eller stäng av ett filter.
 No symbol that can be replaced is placed in the project.	Ingen symbol som kan ersättas är placerad i projektet.
+No tag	Ingen beteckning
 No terminal strips: place terminals in a schematic first.	Inga plintrader: placera först plintar i ett schema.
 No user symbols yet. Create one or copy a built-in symbol.	Inga användarsymboler ännu. Skapa en eller kopiera en inbyggd symbol.
 No voltage: no source reaches this wire	Ingen spänning: ingen källa når den här ledningen
@@ -2214,6 +2219,7 @@ Number of rungs	Antal stegpinnar
 Number pins	Numrera stift
 Number prefix	Nummerprefix
 Number terminals	Numrera plintar
+Number the device	Numrera apparaten
 Number the pages with every generation	Numrera sidorna vid varje generering
 Number the parts	Numrera artiklarna
 Number wires	Numrera ledningar
@@ -4019,6 +4025,7 @@ Wheel and touch	Hjul och pekskärm
 Wheel: zoom · drag: move · click on a room: its floor plan	Hjul: zoom · dra: flytta · klicka på ett rum: dess planritning
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Hjul: zooma · dra: flytta · klicka på ett rum: dess planritning · dra ett hörn av tomtgränsen
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Hjul: zooma · högerklick: avbryt · grafik fäster mot 0,5 mm, anslutningspunkter mot 4 mm-rutnätet
+When a symbol is placed	När en symbol placeras
 When it differs from the page	När den skiljer sig från sidan
 Where	Läge
 Where it is on its way; drag to put it there by hand	Var den befinner sig på sträckan; dra för att ställa den där manuellt

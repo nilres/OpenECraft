@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	Egy nézet oszlopána
 A corner of the region is no finite number	A tartomány egyik sarka nem véges szám
 A corner of the region lies more than {} mm from the origin	A tartomány egyik sarka több mint {} mm-re van az origótól
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	A nappali fénytényező 0 és 100 % között van; a 0 a használat értékét veszi
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Egy készülék vagy kábel azonosítójában kérdőjel van, vagy egy készüléknek nincs azonosítója: későbbi számozásra helyezték el vagy illesztették be, és egyetlen kimutatás sem sorol fel azonosító nélküli készüléket. Megoldás: futtassa rájuk a készülékszámozást vagy a kábelszámozást, vagy adjon meg azonosítót kézzel.
 A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Egy készülék vagy kábel azonosítójában kérdőjel van: későbbi számozásra illesztették be. Megoldás: futtassa a kérdőjeles azonosítókra a készülékszámozást vagy a kábelszámozást, vagy adjon meg azonosítót kézzel.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Egy készülék vagy tartozék lemezre van csavarozva, de a cikke nem ad meg rögzítőfuratokat, vagy egy készülék az ajtóban van, és a cikke nem ad meg kivágást. A furatkép és a gépek programjai ekkor két furatot tételeznek fel az átellenes sarkokban, vagy a körvonala szerinti kivágást (Ø 22.5 mm a kezelő- és jelzőkészülékeknél), ami nem biztos, hogy illik. Javítás: adja meg a cikk rögzítőfuratait vagy kivágását a gyártó rajza alapján, vagy kapcsolja ki az elemnél a Megmunkálás beállítást, és készítse el kézzel.
 A device tag must not be empty	Az eszközazonosító nem lehet üres
@@ -3145,6 +3146,7 @@ yellow	sárga
 {} has neither a light distribution nor a luminous flux	A(z) {} nem rendelkezik sem fényeloszlással, sem fényárammal
 {} has no MTTFd, B10d, PL or PFHd	{} esetén nincs MTTFd, B10d, PL vagy PFHd
 {} has no copper bars	{} esetén nincsenek rézsínek
+{} has no device tag	{}: nincs készülékazonosítója
 {} has no door or window {}	{0} nem tartalmaz {1} ajtót vagy ablakot
 {} has no input or output {}	{}: nincs {} bemenet vagy kimenet
 {} has no input {}	{}: nincs {} bemenet

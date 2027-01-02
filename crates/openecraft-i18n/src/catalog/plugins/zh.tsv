@@ -77,6 +77,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	允
 Allowed values separated by commas (empty: any value)	允许的值，以逗号分隔（空：任意值）
 Also create a bus cable for every connection without cable	同时为每个没有电缆的连接创建总线电缆
 Also give the daylight autonomy and the hours of sun at every point of the grid	同时给出网格每个点的采光自主度和日照小时数
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	同时为没有标识符的设备分配标识符（原理图页上的主功能），使用 only_open 时也是如此
 Also give the illuminance at every point of the grid	同时给出网格每个点的照度
 Also properties without a value	包括没有值的属性
 Also remove entries the project no longer uses	同时移除项目不再使用的条目
@@ -1773,6 +1774,7 @@ The standard; empty takes the pin back	标准；留空则取消固定
 The straight line of a crossing: vertical or horizontal (default vertical)	交叉的直线：vertical 或 horizontal（默认 vertical）
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	符号 {} 被页 {} 使用：此更改后项目的标准中将不再有它
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	符号 {}（标准 {}）随程序提供：请将其复制到项目中 (copy_symbol_to_project)，更改副本，然后用 as = {} 将其复制到标准中
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	放置符号时未指定标识符的情况下使用的标识符：number（下一个，默认）、later（-K1?，稍后编号）或 empty（无；端子、插头、PLC 卡件、设备框和放置的部件仍会编号）
 The text has no ladder rungs: give rungs	文本没有梯形图梯级：请给出 rungs
 The text height must be at least 0.5 mm	文字高度必须至少为 0.5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	在视图的每个输入中输入的文本，按输入名称，例如 {\"text\": \"K1\"}
@@ -1898,6 +1900,7 @@ Unknown table: {}	未知表格：{}
 Unknown termination: {}	未知的端接方式：{}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	未知文本字段：{} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable 或 cable_definition)
 Unknown units: {} (mm, in or fraction)	未知单位：{}（mm、in 或 fraction）
+Unknown value for insertion: {} (number, later or empty)	insertion 的未知值：{}（number、later 或 empty）
 Unknown value for per: {} (connection or wire)	per 的未知值：{}（connection 或 wire）
 Unknown vertical anchor: {}	未知垂直锚点：{}
 Unknown way of opening: {}	未知的开启方式：{}

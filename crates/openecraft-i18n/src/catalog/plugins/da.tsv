@@ -80,6 +80,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Til
 Allowed values separated by commas (empty: any value)	Tilladte værdier adskilt af kommaer (tom: enhver værdi)
 Also create a bus cable for every connection without cable	Opret også et buskabel til hver forbindelse uden kabel
 Also give the daylight autonomy and the hours of sun at every point of the grid	Angiv også dagslysautonomien og soltimerne i hvert punkt i gitteret
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Giv også enhederne uden betegnelse en betegnelse (deres hovedfunktioner på diagramsider), også med only_open
 Also give the illuminance at every point of the grid	Angiv også belysningsstyrken i hvert punkt i gitteret
 Also properties without a value	Også egenskaber uden en værdi
 Also remove entries the project no longer uses	Fjern også poster, som projektet ikke længere bruger
@@ -1799,6 +1800,7 @@ The standard; empty takes the pin back	Standarden; tom fjerner fastgørelsen
 The straight line of a crossing: vertical or horizontal (default vertical)	En krydsnings lige linje: vertical eller horizontal (standard vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbolet {} bruges af siderne {}: efter denne ændring ville ingen standard i projektet have det
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symbolet {} i standarden {} følger med programmet: kopiér det til projektet (copy_symbol_to_project), ændr kopien, og kopiér den til standarden med as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	Betegnelsen for et symbol, der placeres uden angivet betegnelse: number (den næste, standard), later (-K1?, nummereres senere) eller empty (ingen; klemmer, stik, PLC-kort, enhedsbokse og placerede artikler nummereres alligevel)
 The text has no ladder rungs: give rungs	Teksten har ingen stigetrin: angiv rungs
 The text height must be at least 0.5 mm	Teksthøjden skal være mindst 0,5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Teksten skrevet i hvert input i visningen, efter dets navn, f.eks. {\"text\": \"K1\"}
@@ -1924,6 +1926,7 @@ Unknown table: {}	Ukendt tabel: {}
 Unknown termination: {}	Ukendt afslutning: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Ukendt tekstfelt: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable eller cable_definition)
 Unknown units: {} (mm, in or fraction)	Ukendte enheder: {} (mm, in eller fraction)
+Unknown value for insertion: {} (number, later or empty)	Ukendt værdi for insertion: {} (number, later eller empty)
 Unknown value for per: {} (connection or wire)	Ukendt værdi for per: {} (connection eller wire)
 Unknown vertical anchor: {}	Ukendt lodret anker: {}
 Unknown way of opening: {}	Ukendt måde at åbne på: {}

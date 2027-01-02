@@ -6,7 +6,7 @@ use crate::{Ctx, Export, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_analysis::bill::{exchange, numbers};
 use openecraft_analysis::monitored;
-use openecraft_core::allocation::{upgrade, DeviceTags, Reuse, TagFormat};
+use openecraft_core::allocation::{upgrade, DeviceTags, Insertion, Reuse, TagFormat};
 use openecraft_core::exporters::missing_words;
 use openecraft_core::geom::p;
 use openecraft_core::index::Index;
@@ -498,6 +498,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("devices", Kind::Str, tr_const!("Only these devices (tags separated by commas)")),
             optional("structure", Kind::Str, tr_const!("Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1")),
             optional("only_open", Kind::Bool, tr_const!("Only the devices pasted to be numbered later (-K1?); all others keep their tags")),
+            optional("untagged", Kind::Bool, tr_const!("Also give the devices without a tag one (their main functions on schematic pages), with only_open too")),
             optional("group", Kind::Bool, tr_const!("One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter")),
             optional("tags", Kind::Object, tr_const!("Other tags for single devices than the numbering gives: {\"-K1\": \"-K7\"}; the other devices are counted as without it")),
             optional("dry_run", Kind::Bool, tr_const!("Only list the new tags, change nothing")),
@@ -516,6 +517,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("start", Kind::Int, tr_const!("First counter value (default 1)")),
             optional("step", Kind::Int, tr_const!("Counting step (default 1)")),
             optional("reuse", Kind::Str, tr_const!("never (a freed number is not given again) or fill_gaps (the lowest free number)")),
+            optional_values("insertion", tr_const!("The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)"), &["number", "later", "empty"]),
         ],
         run: device_tags,
     },
@@ -540,7 +542,7 @@ fn reuse_code(r: Reuse) -> &'static str {
 }
 
 fn device_tags_json(s: &DeviceTags) -> Value {
-    json!({ "by_format": s.by_format, "format": s.format, "letters": s.letters, "start": s.start, "step": s.step, "reuse": reuse_code(s.reuse) })
+    json!({ "by_format": s.by_format, "format": s.format, "letters": s.letters, "start": s.start, "step": s.step, "reuse": reuse_code(s.reuse), "insertion": s.insertion.key() })
 }
 
 fn device_tags(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -568,6 +570,10 @@ fn device_tags(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     if let Some(v) = a.str("reuse") {
         let v = v.trim().to_ascii_lowercase();
         s.reuse = [Reuse::Never, Reuse::FillGaps].into_iter().find(|r| reuse_code(*r) == v).ok_or_else(|| tr_fmt!("Unknown value for reuse: {} (never or fill_gaps)", v))?;
+    }
+    if let Some(v) = a.str("insertion") {
+        let v = v.trim().to_ascii_lowercase();
+        s.insertion = Insertion::ALL.into_iter().find(|m| m.key() == v).ok_or_else(|| tr_fmt!("Unknown value for insertion: {} (number, later or empty)", v))?;
     }
     s.check()?;
     let shown = device_tags_json(&s);
@@ -1527,6 +1533,7 @@ fn renumber_devices(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         skip_terminals: !a.flag("terminals"),
         by_rows: a.flag("rows"),
         only_open: a.flag("only_open"),
+        untagged: a.flag("untagged"),
         structure,
         group: a.flag("group"),
         ..defaults
