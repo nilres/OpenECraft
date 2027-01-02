@@ -149,6 +149,7 @@ CNC programs for drilling, milling and punching machines, copper bar bending, en
 Cable tag (default: the next free -W)	Marcajul cablului (implicit: următorul -W liber)
 Cable tag, e.g. -W1	Identificator cablu, de ex. -W1
 Cable type (default: NYM-J for its cores and cross-section)	Tipul cablului (implicit: NYM-J pentru firele și secțiunea sa)
+Cable {} was not generated	Cablul {} nu a fost generat
 Calculates the daylight factor of a room or of every room: the light on the working plane under an overcast sky in percent of the light outside under the open sky, through the windows in outer walls and the roof windows and reflected by ceiling, walls, floor and furniture, the luminaires off. For every room the average, the median (what half of the working plane reaches), the smallest and the largest value, the daylight factor asked for with the share of the working plane that has it, and its windows; with points the value of every point	Calculează factorul de lumină naturală al unei încăperi sau al fiecărei încăperi: lumina pe planul util sub cer înnorat, în procente din lumina de afară sub cerul liber, prin ferestrele din pereții exteriori și ferestrele de acoperiș și reflectată de tavan, pereți, podea și mobilier, cu corpurile de iluminat stinse. Pentru fiecare încăpere media, mediana (ce atinge jumătate din planul util), cea mai mică și cea mai mare valoare, factorul de lumină naturală cerut cu ponderea din planul util care îl are, și ferestrele ei; cu points valoarea fiecărui punct
 Calculates the daylight of a room or of every room at the moment of the plot (set_daylight): the illuminance on the working plane in lx under the sun where it stands then and the sky of that hour, clear, partly cloudy or overcast, through the windows and reflected by the room, the luminaires off. For every room the average, the value half of the working plane reaches, the darkest and the brightest point, how many patches of sunlight lie on its floor and walls and how many hours the sun shines into it on that day, and the glare from the windows at the observers or, without any, at assumed seats: the daylight glare probability (DGP) at the seat with the most and its class, imperceptible, perceptible, disturbing or intolerable. The plot needs the latitude and the longitude of its reference point	Calculează lumina naturală a unei încăperi sau a fiecărei încăperi la momentul terenului (set_daylight): iluminarea pe planul util în lx sub soarele așa cum se află atunci și cerul acelei ore, senin, parțial noros sau înnorat, prin ferestre și reflectată de încăpere, cu corpurile de iluminat stinse. Pentru fiecare încăpere media, valoarea pe care o atinge jumătate din planul util, cel mai întunecat și cel mai luminos punct, câte pete de soare se află pe podea și pe pereți și câte ore luminează soarele înăuntru în acea zi, precum și orbirea provocată de ferestre la observatori sau, în lipsa lor, la locuri presupuse: probabilitatea de orbire prin lumina naturală (DGP) la locul cu valoarea cea mai mare și clasa ei, neperceptibilă, perceptibilă, deranjantă sau intolerabilă. Terenul are nevoie de latitudinea și longitudinea punctului său de referință
 Calculates the daylight of a room or of every room over the year of weather of the plot (set_weather), the luminaires off: the daylight autonomy – the share of the hours of use in which daylight alone gives the illuminance the room asks for – on average over the working plane and the share of the plane where it is at least half, the shares of the hours of use in which the plane is too dark (below 100 lx), lit of use and too bright (above 3000 lx), the hours in which the sun shines on the plane through the bare windows, the hours of use with the blinds lowered, the illuminance on average in the hours of use of each month and the share of the hours of use with disturbing glare from the windows (a daylight glare probability above 0.40) at the observers or at assumed seats. The blinds of a room are lowered as they are set in the hours in which the sun shines on its working plane, or stay so all year (set_room_lighting, blinds_fixed). The hours of use follow the use of the room. A room takes some seconds	Calculează lumina naturală a unei încăperi sau a fiecărei încăperi pe anul meteorologic al terenului (set_weather), cu corpurile de iluminat stinse: autonomia în lumină naturală – ponderea orelor de utilizare în care lumina naturală singură dă iluminarea cerută de încăpere – în medie pe planul util și ponderea planului unde aceasta este cel puțin jumătate, ponderile orelor de utilizare în care planul este prea întunecat (sub 100 lx), iluminat util și prea luminos (peste 3000 lx), orele în care soarele luminează planul prin ferestrele libere, orele de utilizare cu jaluzelele coborâte, iluminarea medie în orele de utilizare ale fiecărei luni și ponderea orelor de utilizare cu orbire deranjantă prin ferestre (o probabilitate de orbire prin lumina naturală peste 0,40) la observatori sau la locuri presupuse. Jaluzelele unei încăperi sunt coborâte așa cum sunt setate în orele în care soarele luminează planul ei util, sau rămân așa tot anul (set_room_lighting, blinds_fixed). Orele de utilizare urmează utilizarea încăperii. O încăpere durează câteva secunde
@@ -214,12 +215,12 @@ Column and row strips	Benzi de coloane și rânduri
 Column mapping {field code: column name}	Maparea coloanelor {cod câmp: nume coloană}
 Column name, e.g. Description	Nume coloană, de ex. Description
 Column to move (its header)	Coloana de mutat (antetul ei)
-Column to move: Material, Category, Text, Count, Enclosure, Group, No	Coloana de mutat: Material, Category, Text, Count, Enclosure, Group, No
+Column to move: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Coloana de mutat: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Column to put it before; without it: at the end	Coloana înaintea căreia să fie plasată; fără: la sfârșit
 Column {} is listed twice	Coloana {} este listată de două ori
 Columns of the pattern	Coloanele modelului
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Coloane pe pagină (page), continuate pe proiect (project) sau pe paginile aceleiași structuri (cheia unui aspect: function, location …)
-Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Coloane, separate prin virgulă: Material, Category, Text, Count, Enclosure, Group, No
+Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Coloane, separate prin virgulă: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Comparison scheme	Schemă de comparare
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Date de planificare finalizate: dispozitive planificate rafinate într-un dispozitiv care are valorile lor, precum și containerele și segmentele în care nu mai este nimic altceva; puterea și tensiunea lor planificate dispar și ele (implicit: false)
 Conductive frame that needs equipotential bonding	Cadru conductor care necesită legătură echipotențială
@@ -254,6 +255,7 @@ Counting step (default 1)	Pas de numărare (implicit 1)
 Covers fitted; false takes them off	Capace montate; false le scoate
 Creates a bus cable for the connection (without cable tag)	Creează un cablu de magistrală pentru conexiune (fără identificator de cablu)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Creează un cablu de tipul magistralei (tip, fire, secțiune) pentru fiecare conexiune de magistrală fără cablu
+Creates devices without a symbol, to be placed later: one or several counted on from a tag, each with a description and a main part (its required accessories come with it); nothing is created when a tag exists already	Creează dispozitive fără simbol, de plasat ulterior: unul sau mai multe numărate de la un identificator, fiecare cu o descriere și un articol principal (cu accesoriile sale obligatorii); nu se creează nimic dacă un identificator există deja
 Creates or changes a PCT loop of the pre-planning	Creează sau modifică o buclă AMC a preplanificării
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Creează sau modifică o stație PLC (controler, I/O descentralizate, acționare, HMI). Schimbarea schemei de adresare convertește adresele punctelor sale
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Creează sau modifică un sistem de magistrală (PROFINET, EtherCAT, …)
@@ -327,6 +329,7 @@ Deletes a work area	Șterge o zonă de lucru
 Deletes symbols, wires, texts and shapes	Șterge simboluri, conductoare, texte și forme
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Șterge blocurile de raport de pe un nivel de structură și de sub el, împreună cu paginile generate de ele; paginile fixe dintr-un alt proiect rămân
 Depth in mm	Adâncime în mm
+Description of each device	Descrierea fiecărui dispozitiv
 Description of the macro	Descrierea macro-ului
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Denumiri cu litere: skip (rămân; implicit), keep (se înlocuiește doar primul lor număr; cele consecutive cu același număr păstrează un singur număr) sau replace (numărul le ia locul)
 Device boxes	Casete de dispozitiv
@@ -435,6 +438,7 @@ Escape route: its id as calculate_emergency_lighting shows it	Cale de evacuare: 
 Every macro box of the project	Toate casetele macro ale proiectului
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Inversează sursa și destinația unei conexiuni într-un singur pas; terminațiile și celelalte date ale fiecărui capăt rămân la punctul său de conexiune
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Înlocuiește simbolul unei plasări cu unul cu același număr de puncte de conexiune; datele și conductoarele rămân. update_symbol acceptă și unul cu alt număr
+Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections	Schimbă între ei identificatorii a două dispozitive într-un singur pas: fiecare își păstrează funcțiile, articolele, datele, locurile și conexiunile
 Explain a page	Explică o pagină
 Explains the circuits and devices of a page	Explică circuitele și dispozitivele unei pagini
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exportă proiectul într-un format din list_exports; formatele binare (dwg, jt) necesită un fișier de ieșire
@@ -520,11 +524,13 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Indicați o identificare de aparat sau un număr de articol
 Give a macro box, the name of a macro or all	Indicați o casetă macro, numele unui macro sau toate
 Give a macro or the name of one the project has	Indicați un macro sau numele unui macro al proiectului
+Give connections, pages or devices, not several of them	Indicați conexiuni, pagini sau aparate, nu mai multe dintre ele
 Give either a page or a building and a level	Indicați o pagină sau o clădire și un nivel
 Give either before or steps	Indicați fie before, fie steps
 Give either view or definition	Indicați fie view, fie definition
 Give items to add or to release	Indicați elemente de adăugat sau de eliberat
 Give only one of {}	Indicați doar unul dintre {}
+Give tag or structure, not both: a tag names its structure itself	Indicați tag sau structure, nu ambele: un identificator își indică singur structura
 Give the corners of the outline or a drawing, not both	Indicați colțurile conturului sau un desen, nu ambele
 Give the latitude and the longitude together	Indicați latitudinea și longitudinea împreună
 Give the latitude and the longitude: the reference point of the plot has none	Indicați latitudinea și longitudinea: punctul de referință al terenului nu are
@@ -647,6 +653,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Punctele de întrerupere fac referire la: all (implicit), star, pairs sau chain
 Invalid answer of the plugin: {}	Răspuns nevalid al pluginului: {}
 Invalid form: {}	Formular nevalid: {}
+Invalid page numbering: {}	Numerotare de pagini nevalidă: {}
 Invalid region type: {}	Tip de regiune nevalid: {}
 Invalid report definition: {}	Definiție de raport nevalidă: {}
 Invalid title block elements: {}	Elemente de cartuș nevalide: {}
@@ -1063,6 +1070,7 @@ Nothing to remove: {} {}	Nimic de eliminat: {} {}
 Number of columns	Număr de coloane
 Number of copies (default 1)	Număr de copii (implicit 1)
 Number of cores of the cable (default: 3, three-phase 5)	Numărul de fire al cablului (implicit: 3, trifazat 5)
+Number of devices (default 1)	Numărul de dispozitive (implicit 1)
 Number of equal bars	Număr de bare identice
 Number of indexed values (0 = a single value)	Număr de valori indexate (0 = o singură valoare)
 Number of objects of the group to skip (default 0)	Numărul de obiecte ale grupului de omis (implicit 0)
@@ -1207,6 +1215,7 @@ Part of the key or name	Parte din cheie sau din nume
 Part of the rod (empty: the one of its material and diameter)	Articolul tijei (gol: cel după materialul și diametrul ei)
 Part {} has no function with a symbol	Articolul {} nu are nicio funcție cu simbol
 Part {} has no symbol variant {} that can be used	Articolul {} nu are o variantă de simbol {} care poate fi folosită
+Part {} states no cores	Articolul {} nu indică niciun conductor
 Parts phased out or discontinued	Articole în curs de retragere sau scoase din fabricație
 Pass ids or pages	Indicați ID-uri sau pagini
 Path function text: function text of the functions in its column that have none	Text de funcție de cale: textul de funcție al funcțiilor din coloana sa care nu au unul
@@ -1592,6 +1601,7 @@ Stores a view definition in the project: a navigator or list of objects, listed 
 Stores the calibrated factors	Salvează factorii calibrați
 Strip along the walls that is no part of the working plane, in mm (default 500)	Fâșie de-a lungul pereților care nu face parte din planul util, în mm (implicit 500)
 Structure identifiers, aspects, work areas and letter codes	Identificatori de structură, aspecte, zone de lucru și coduri de litere
+Structure of a tag given automatically, e.g. =A1+CAB1	Structura unui identificator atribuit automat, de ex. =A1+CAB1
 Structure of the target page: different (default), always or never	Structura paginii țintă: different (implicit), always sau never
 Subprojects, model options and the project data check	Subproiecte, opțiuni de model și verificarea datelor proiectului
 Suggest parts	Sugerează articole
@@ -1612,6 +1622,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Simbo
 T-connections: dot, large_dot or none	Joncțiuni în T: dot, large_dot sau none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Piesă T: direcția tijei; punte: latura de pe care vine conexiunea (left, right, up sau down)
 Tag new devices by the format (default off: letter & n)	Marchează dispozitivele noi după format (implicit dezactivat: letter & n)
+Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Identificatorul primului dispozitiv; ultimul său număr este continuat (implicit: următorul identificator liber cu literele articolului)
+Tag of the other device	Identificatorul celuilalt dispozitiv
 Tag of the terminal strip, e.g. -X1	Identificatorul șirului de borne, de ex. -X1
 Tags of the devices that move it back	Identificatorii dispozitivelor care o mișcă înapoi
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Identificatorii dispozitivelor care o mișcă înainte cât timp sunt activate sau funcționează, separați prin spații; un motor care se rotește în sens invers o mișcă înapoi
@@ -1962,6 +1974,7 @@ With line 0: the connection point the connection starts from, <symbol id>:<pin i
 With pages for every group: one page without rows while no group has any (default false)	Cu pagini pentru fiecare grupă: o pagină fără rânduri cât timp nicio grupă nu are (implicit false)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Cu structure different, doar aspectele diferite ale paginii țintă: +CAB2/3.4 (implicit false)
 With the daylight factor of every point of the grid	Cu factorul de lumină naturală al fiecărui punct al grilei
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Cuvinte din cheie sau nume, toate; și cu AND, OR și NOT între ele și texte între ghilimele
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Cuvinte de căutat în titlurile, numele și termenii de căutare (standarde precum VDE 0100-600) ale rapoartelor
 Working area in x, mm	Zonă de lucru pe x, mm
 Working area in y, mm	Zonă de lucru pe y, mm
@@ -2067,7 +2080,6 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} nu este un element de bibliotecă ce diferă de biblioteca principală (numele sunt <kind>:<key>, așa cum le listează rularea de probă)
 {} is no pair from>to of representation types	{} nu este o pereche de la>la de tipuri de reprezentare
 {} is not a connection point (TAG:PIN)	{} nu este un punct de conexiune (IDENTIFICATOR:PIN)
-{} is not a language of the project	{} nu este o limbă a proiectului
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} nu este un cod de mesaj așa cum îl afișează check (de ex. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} nu este o amprentă de mesaj așa cum o afișează check (code:hash:item)
 {} is not in that section	{} nu se află în acea secțiune

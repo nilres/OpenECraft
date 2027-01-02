@@ -41,7 +41,7 @@ pub(super) fn scan(prj:&Project,page:&Page,sides:Sides,bases:&BlockBases)->PageS
             }
             contacts.push((q,mask,s.id,n));nodes.push(n);
             scan.connection_points.push((s.id,i,n));
-            if def.func!=Func::Junction && !pin.internal {
+            if def.func!=Func::Junction && !pin.internal && !super::passed(s,i) {
                 match device_pin_key(&def,s,i) {
                     Some(key) if view=>scan.shown.push(ShownPin {key,sym:si,id:s.id,pin:i,node:n,wired:attached}),
                     key=>{scan.device_pins.extend(key.map(|key|(key,n)));pins.push((si,s.id,i,n,def.is_fluid(),!attached));}
@@ -52,9 +52,7 @@ pub(super) fn scan(prj:&Project,page:&Page,sides:Sides,bases:&BlockBases)->PageS
             scan.pieces.extend(nodes.iter().enumerate().map(|(i,&n)|((s.function,i),n)));
             continue;
         }
-        if sides.joins(s) || !def.func.is_feedthrough() {
-            for &(a,b) in &def.bridges {bridges.push((nodes[a],nodes[b]));}
-        }
+        bridges.extend(super::inner_links(&def,s,sides.joins(s)).map(|(a,b)|(nodes[a],nodes[b])));
         if let Some(&n)=nodes.first() {
             if def.func==Func::Terminal {
                 let base=bases.get(&s.block).filter(|(tag,_)| s.block!=s.id && *tag==s.tag).map(|(_,label)| label.as_str());

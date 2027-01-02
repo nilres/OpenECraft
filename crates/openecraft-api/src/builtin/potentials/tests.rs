@@ -407,8 +407,6 @@ fn a_layer_is_given_to_the_connections_by_command() {
     assert_eq!(given(&s), ["Power"]);
 }
 
-}
-
 /// F06.12: a signal needs a potential that is none itself, and follows its renaming.
 #[test]
 fn a_potential_is_made_a_signal_of_another() {

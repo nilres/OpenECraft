@@ -24,6 +24,7 @@ Above {} V: no SELV or PELV	Понад {} В: не БННН і не ЗННН
 Access token	Токен доступу
 Accessories	Аксесуари
 Accessory	Аксесуар
+Active	Активна
 Actuated	Задіяно
 Add	Додати
 Add a PDF of all pages	Додати PDF усіх сторінок
@@ -33,6 +34,7 @@ Add link	Додати посилання
 Add to favorites	Додати до вибраного
 Address	Адреса
 Administrator	Адміністратор
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Мають знайтися всі слова; AND, OR і NOT великими літерами, тексти в лапках, * і ? як символи підстановки
 Aluminium	Алюміній
 Ambient temperature	Температура навколишнього середовища
 Angle	Кут
@@ -65,6 +67,7 @@ Breaking capacity of {} below the fault current at the origin	Комутацій
 Bridge	Міст
 Building	Будівля
 Buildings	Будівлі
+Built-in	Вбудована
 Built-in scheme: copy it to change it.	Вбудована схема: скопіюйте її, щоб змінити.
 Bundles	Пучки
 Bus coupler	Шинний з’єднувач
@@ -126,6 +129,8 @@ Coil voltage	Напруга котушки
 Collision class	Клас колізій
 Colour	Колір
 Column	Стовпець
+Column numbering	Нумерація стовпців
+Columns	Стовпці
 Comment	Коментар
 Commercial data	Комерційні дані
 Compacting the database…	Стискання бази даних…
@@ -204,6 +209,7 @@ Depth	Глибина
 Descending	За спаданням
 Description	Опис
 Description (for a whole page: default the page description)	Опис (для всієї сторінки: за замовчуванням опис сторінки)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Опис створених сторінок; {report}, {group}, {from}, {to}, {page}, {pages} та назви стовпців у фігурних дужках замінюються; порожньо: заголовок звіту з групою
 Designation	Позначення
 Device	Пристрій
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Пристрій (фотоелектричний генератор), до якого належать модулі; його вироби тоді враховують їх у специфікації
@@ -419,6 +425,7 @@ Length from which an edge of a cutout gets two holding tabs, mm	Довжина, 
 Letter-code class	Клас літерного коду
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Літери від A до Z, інші допустимі коди після | (QA|FC); порожньо: літери символів
 Level	Рівень
+Library	Бібліотека
 Library items	Елементи бібліотеки
 Lifecycle	Життєвий цикл
 Light	Світла
@@ -607,6 +614,7 @@ Note	Примітка
 Notes	Примітки
 Number	Номер
 Number of cables	Кількість кабелів
+Number of devices	Кількість пристроїв
 Number of down conductors (0: as many as the class needs for the walls)	Кількість струмовідводів (0: стільки, скільки потребує клас для стін)
 Number the sections 1, 2, 3 … on every level first	Спочатку пронумерувати розділи 1, 2, 3 … на кожному рівні
 Numbering schemes of the revision index	Схеми нумерації індексу ревізії
@@ -616,6 +624,7 @@ Object	Об’єкт
 Off	Вимк.
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Старіші версії OpenECraft, зокрема й у колег, не можуть відкрити перетворений проєкт.
 On	Увімк.
+Only cables with a question mark in their tag get a number	Номер отримують лише кабелі зі знаком питання в позначенні
 Only rows containing this text	Лише рядки з цим текстом
 Only the boxes this update scheme takes	Лише рамки, які бере ця схема оновлення
 Only web and e-mail addresses (http, https, mailto) are links	Посиланнями можуть бути лише веб- і поштові адреси (http, https, mailto)
@@ -628,6 +637,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Проріз
 Operating pressure	Робочий тиск
 Operations	Операції
+Option	Параметр
 Option {}: {} is not one of its choices	Параметр {}: {} не є одним із його варіантів вибору
 Order number	Номер для замовлення
 Orientation	Орієнтація
@@ -852,6 +862,7 @@ Route	Обхід
 Routing	Прокладання
 Routing rules	Правила прокладання
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	По рядках (зліва направо, потім униз), а не по стовпцях (згори вниз, потім праворуч)
+Rows	Ряди
 Rows of modules (east-west: rows of pairs)	Ряди модулів (схід-захід: ряди пар)
 Rule	Правило
 Rule set	Набір правил
@@ -999,6 +1010,7 @@ The macro needs a name	Макросу потрібна назва
 The month is 1 to 12 and the day one of that month	Місяць від 1 до 12, а день — один із днів цього місяця
 The numbering scheme needs a name	Схемі нумерації потрібна назва
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Габаритні ширина й висота з розмірами (глибина на вигляді згори; не на ізометричному вигляді)
+The pages of a group take the function and location of its device tag instead of those of the block	Сторінки групи отримують функцію та місце її позначення замість заданих у блоці
 The part number must not be empty	Номер виробу не може бути порожнім
 The plugin Project management is switched off	Плагін «Керування проєктами» вимкнено
 The plugin Sheets is switched off	Плагін «Аркуші» вимкнено
@@ -1032,6 +1044,7 @@ Tightening torque	Момент затягування
 Time	Час
 Time per drilling, punching or bending operation, s	Час на одну операцію свердління, пробивання чи згинання, с
 Time per tool change, s	Час на зміну інструмента, с
+Title	Заголовок
 Title block	Основний напис
 Title blocks	Основні написи
 To	До
@@ -1180,6 +1193,7 @@ yes	так
 {} exists already: pass overwrite to replace it	{} вже існує: вкажіть overwrite, щоб замінити
 {} is missing at this revision	{} відсутній у цій ревізії
 {} is not a PNG or JPEG image	{} не є зображенням PNG або JPEG
+{} is not a language of the project	{} не є мовою проєкту
 {} is not a number	{} не є числом
 {} is not defined	{} не визначено
 {} is used by: {}	{} використовується для: {}
