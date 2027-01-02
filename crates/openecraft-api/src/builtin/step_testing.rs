@@ -175,11 +175,12 @@ pub fn changes(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::V
 }
 
 /// The commands that may change how a released page is drawn, on purpose, and why.
-const REDRAWS: [(&str, &str); 17] = [
+const REDRAWS: [(&str, &str); 18] = [
     ("generate_from_specification", "a new project in the place of the open one"),
     ("generate_meter_cabinet", "a new project in the place of the open one"),
     ("define_page_type", "a definition of the whole project"),
     ("set_cross_references", "a setting of the whole project"),
+    ("set_structure_aspects", "the aspects in the full name of the pages, a setting of the whole project"),
     ("set_stamp", "a setting of the whole project"),
     ("set_default_frame", "a setting of the whole project"),
     ("set_default_title_block", "a setting of the whole project"),
