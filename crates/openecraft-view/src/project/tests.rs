@@ -181,3 +181,15 @@ fn the_view_lists_devices_under_their_further_designations_as_the_editor_does() 
     order(&tree, &mut expected);
     assert_eq!(view.devices.iter().map(|g| g.structure.clone()).collect::<Vec<_>>(), expected);
 }
+
+/// Groups by page type do not say the structure: the pages below them do.
+#[test]
+fn pages_below_a_page_type_are_named_with_their_structure() {
+    let mut prj = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "1", "", PageKind::Schematic)].into(), ..Default::default() };
+    prj.pages[0].location = "CAB1".into();
+    prj.pages[1].location = "CAB2".into();
+    let names = |prj: &Project| project_view(prj, &Index::build(prj), Lang::En).pages.into_iter().map(|p| p.name).collect::<Vec<_>>();
+    assert_eq!(names(&prj), ["1", "1"]);
+    prj.structures.page_tree = vec!["page_type".into()];
+    assert_eq!(names(&prj), ["+CAB1/1", "+CAB2/1"]);
+}
