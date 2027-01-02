@@ -78,6 +78,8 @@ pub struct PropertiesUi {
     pub function_grid: GridState,
     pub cable_grid: GridState,
     pub values_grid: GridState,
+    /// The properties several selected symbols have in common.
+    pub shared: super::properties_panel::shared::SharedGrids,
     pub gallery_filter: String,
     /// The entry of the gallery selected, with the object it is shown at and what it gives there.
     pub gallery: Option<(String, Option<(String, String)>)>,
