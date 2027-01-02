@@ -6681,8 +6681,6 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {}: no core belongs to its pair	{}: keine Ader gehört zu ihrem Paar	{} : aucun conducteur n'appartient à sa paire	{}: ningún conductor pertenece a su par
 {}: no core has its colour	{}: keine Ader hat ihre Farbe	{} : aucun conducteur n'a sa couleur	{}: ningún conductor tiene su color
 {}: no core states a sufficient cross-section	{}: keine Ader gibt einen ausreichenden Querschnitt an	{} : aucun conducteur n'indique une section suffisante	{}: ningún conductor indica una sección suficiente
-{}: no core has its colour	{}: keine Ader hat ihre Farbe	{} : aucun conducteur n'a sa couleur	{}: ningún conductor tiene su color
-{}: no core states a sufficient cross-section	{}: keine Ader gibt einen ausreichenden Querschnitt an	{} : aucun conducteur n'indique une section suffisante	{}: ningún conductor indica una sección suficiente
 {}: no drilling data, holes or cutouts are assumed: {}	{}: keine Bohrdaten, Bohrungen oder Ausschnitte sind angenommen: {}	{} : pas de données de perçage, trous ou découpes supposés : {}	{}: sin datos de taladrado, taladros o recortes supuestos: {}
 {}: no field differs	{}: Kein Feld unterscheidet sich	{} : aucun champ ne diffère	{}: ningún campo difiere
 {}: no program: {}	{}: kein Programm: {}	{} : pas de programme : {}	{}: sin programa: {}
