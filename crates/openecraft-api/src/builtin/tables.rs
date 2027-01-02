@@ -6,14 +6,14 @@ use crate::{Ctx, Info, Plugin, Registry};
 use super::common::page_index;
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::collab::held;
-use openecraft_core::model::Project;
+use openecraft_core::model::{Cable, Project};
 use openecraft_core::netlist::shorts::{self, Joint};
 use openecraft_core::netlist::Netlist;
 use openecraft_core::search::{self, Query};
 use openecraft_core::tables::{self, TableKind};
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 
 pub struct Tables;
 
@@ -131,9 +131,10 @@ fn list_connections(prj: &Project, _: &Args) -> Result<Value, String> {
     let endpoint = |pin: openecraft_core::netlist::PinRef| {
         json!({"symbol":prj.pages[pin.page].symbols[pin.sym].id,"pin":pin.pin})
     };
+    let cables: HashMap<&str, &Cable> = prj.cables.iter().rev().map(|c| (c.tag.as_str(), c)).collect();
     Ok(Value::Array(openecraft_core::netlist::connections_as_drawn(prj, &openecraft_core::netlist::connections(prj, &potentials, &open)).iter().map(|c| {
         json!({"key":c.key.to_string(),"from":endpoint(c.a),"to":endpoint(c.b),"potential":c.potential,"number":c.number,
-               "color":c.color,"color_name":openecraft_core::potentials::Palette::of(prj).name(&c.color),"cross_section":c.cross_section,"wire_type":c.wire_type,"part":c.part,"length":c.length,"description":c.description,"cable":c.cable,"core":c.core,"route_traced":c.route_traced,"kind":c.kind(),"administration":c.administration(),"wires":c.wires.iter().map(|(page,id)|json!({"page":prj.pages[*page].id,"id":id})).collect::<Vec<_>>()})
+               "color":c.color,"color_name":openecraft_core::potentials::Palette::of(prj).name(&c.color),"cross_section":c.cross_section,"wire_type":c.wire_type,"feedthroughs":c.feedthroughs,"part":c.part,"length":c.length,"description":c.description,"cable":c.cable,"core":c.core,"pair":cables.get(c.cable.as_str()).map_or("", |cable| cable.pair_of(&c.core)),"route_traced":c.route_traced,"kind":c.kind(),"administration":c.administration(),"wires":c.wires.iter().map(|(page,id)|json!({"page":prj.pages[*page].id,"id":id})).collect::<Vec<_>>()})
     }).collect()))
 }
 

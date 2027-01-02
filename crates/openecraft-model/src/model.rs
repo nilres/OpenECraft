@@ -853,6 +853,8 @@ pub enum ReportKind {
     TerminalLineup,
     TerminalStripOverview,
     TerminalConnections,
+    /// The terminal diagram with a row for each pair of an external and an internal connection point.
+    TerminalPoints,
     PlugDiagram,
     PinConnections,
     ConnectionList,
@@ -941,7 +943,7 @@ pub enum ReportKind {
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 70] = [
+    pub const ALL: [ReportKind; 71] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -952,6 +954,7 @@ impl ReportKind {
         ReportKind::TerminalLineup,
         ReportKind::TerminalStripOverview,
         ReportKind::TerminalConnections,
+        ReportKind::TerminalPoints,
         ReportKind::PlugDiagram,
         ReportKind::PinConnections,
         ReportKind::PlugOverview,
@@ -1024,6 +1027,7 @@ impl ReportKind {
             ReportKind::TerminalLineup => tr_const!("Terminal line-up"),
             ReportKind::TerminalStripOverview => tr_const!("Terminal strip overview"),
             ReportKind::TerminalConnections => tr_const!("Terminal connection diagram"),
+            ReportKind::TerminalPoints => tr_const!("Terminal diagram by connection point"),
             ReportKind::PlugDiagram => tr_const!("Plug diagram"),
             ReportKind::PinConnections => tr_const!("Pin connection diagram"),
             ReportKind::DeviceConnections => tr_const!("Device connection diagram"),
@@ -1105,6 +1109,7 @@ impl ReportKind {
             ReportKind::TerminalLineup => "terminal_lineup",
             ReportKind::TerminalStripOverview => "terminal_strip_overview",
             ReportKind::TerminalConnections => "terminal_connections",
+            ReportKind::TerminalPoints => "terminal_points",
             ReportKind::PlugDiagram => "plug_diagram",
             ReportKind::PinConnections => "pin_connections",
             ReportKind::ConnectionList => "connection_list",
@@ -3434,6 +3439,10 @@ pub struct Cable {
     /// Core designations separated by blanks, e.g. "BN BK GY GNYE" or "1 2 3 GNYE".
     #[serde(skip_serializing_if = "stored_default")]
     pub cores: String,
+    /// The twisted pair (or triple, or quad) of each core in the order of [`Self::cores`], separated by blanks, `-` for
+    /// a core of none, e.g. "1 1 2 2" ([`Self::pair_of`]).
+    #[serde(skip_serializing_if = "stored_default")]
+    pub core_pairs: String,
     #[serde(skip_serializing_if = "stored_default")]
     pub cross_section: String,
     /// Length in metres.
@@ -3463,15 +3472,27 @@ pub struct Cable {
     /// `shielded` and `shield_ends` of older files were (`Cable::migrate_shield`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub shields: Vec<line::Shield>,
+    /// Made by the automatic cable generation, whose next run may replace it; off for a cable
+    /// made or taken over by hand.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub generated: bool,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
 }
 
 impl Cable {
+    /// Property of a cable whose length is known (measured, given or bought ready-made): no planning writes over it.
+    pub const FIXED_LENGTH: &str = "cable.fixed_length";
+
     /// The own text of a property of the cable ([`crate::properties::own`]).
     pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
         crate::properties::own(prj, self.id, &self.values, key)
+    }
+
+    /// Whether its length is marked as known ([`Cable::FIXED_LENGTH`]).
+    pub fn length_known(&self, prj: &Project) -> bool {
+        self.own(prj, Cable::FIXED_LENGTH).is_some_and(|v| v == "true")
     }
 
     pub fn core_list(&self) -> Vec<String> {
@@ -3821,6 +3842,9 @@ pub struct PlcCard {
     /// Points of the card kept without a placed symbol (F10.2), by designation.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub points: Vec<plc_hw::CardPoint>,
+    /// The free symbolic addresses of the card (F10.6, E-10-040).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub free_addresses: Vec<plc_hw::FreeAddress>,
 }
 
 impl PlcCard {
@@ -5227,6 +5251,9 @@ pub struct CableDef {
     /// type and cores with cross-section ([`CableDef::shown_keys`]).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub shown: Option<Vec<String>>,
+    /// Drawn by the automatic cable generation, whose next run may replace it.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub generated: bool,
 }
 
 device_ref::ref_pairs!(CableDef, |w| [device_ref::pair::cable(w.cable_ref, &w.cable), 0], |w, [id, _]| if id != 0 {

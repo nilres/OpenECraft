@@ -149,6 +149,11 @@ cables y del dimensionado de cables en pies en lugar de metros. Los cables conse
 metros; un formulario de informe encuentra la columna de longitudes en ambas unidades. La lista de materiales, las
 tablas, las definiciones de informe propias y los comandos siguen en metros.
 
+En un cable con artículo, el navegador de cables compara los conductores con los que indica el artículo: un conductor
+marcado *no está en el artículo* no existe en el artículo, y una línea debajo de los conductores nombra los del artículo
+que le faltan al cable. Si el artículo es desconocido o no indica conductores, la línea dice que no se ha verificado nada.
+`list_cable_cores` responde lo mismo con `in_part` en cada conductor y `missing`.
+
 Una línea de definición de cable puede dibujar una *pantalla*. Con un nombre en sus propiedades es la pantalla de ese nombre
 del cable (`show_shield --page 1 --id 42 --name S1`): una nueva cubre los conductores que cruza la línea, y otra línea
 con el mismo nombre, también en otra página, muestra la misma pantalla y añade los conductores que cruza. Otro nombre es otra
@@ -158,14 +163,39 @@ que el cable no tiene pantalla y de un conductor cruzado que la pantalla no cubr
 añade el conductor.
 Los conductores de un cable se introducen como designaciones separadas por espacios (`BN BK GY GNYE`) o en
 notación abreviada: `4x1.5` da los conductores 1 a 4 de 1,5 mm², `4G1.5` tres conductores y el conductor de
-protección GNYE, `2x2x0.5` dos pares, `3x14 AWG` un tamaño en AWG y `4G` solo los conductores. Los hilos
+protección GNYE, `2x2x0.5` dos pares trenzados, `3x14 AWG` un tamaño en AWG y `4G` solo los conductores. Los hilos
 siguen en los conductores de su lugar. Intro o salir del campo toma los conductores; una notación que no da
 un cable (`3x120+70`, `0x1.5`) se rechaza con el motivo. `add_cable` y `set_cable` toman lo mismo en `cores`.
+
+**Pares de conductores** en el menú contextual de un cable del navegador de cables dice qué conductores están trenzados entre sí: por pares o en cuadretes en estrella, en el
+orden de los conductores, sin el conductor de protección. Escribir los conductores como `2x2x0.5` también lo hace, igual que un
+artículo de cable cuyos datos los nombran (`Core pairs: 1 1 2 2`). La propiedad *Pares de conductores* del cable admite cualquier otra
+división. Cada conductor muestra su par en el navegador, y la comprobación `cable_cores` notifica un par de un solo conductor.
 
 *Longitud adicional de los cables de campo* en las propiedades de un aparato se suma a cada cable de campo que termina en él, una vez por
 extremo, p. ej. para el recorrido dentro de una máquina desde el último nodo hasta el motor. Se añade a la reserva y a la longitud dentro del armario
 que las reglas del *Cableado de campo* dan a cada cable; después se redondea la longitud de corte. `field_plan` muestra ambos
 extremos como `extra_m`. Una longitud negativa se señala y no se suma. Los cables tendidos en 3D dentro de un armario no la leen.
+
+**Generar cables…** en *Conexiones › Cables* crea cables para las conexiones que no tienen:
+las que unen dispositivos de ubicaciones distintas (`+`) en todo el proyecto o en la página actual,
+o todas las conexiones de los dispositivos seleccionados. Cada par de dispositivos recibe un cable
+con un conductor por conexión, o cada símbolo de un dispositivo el suyo (el motor y su freno); el
+conductor de protección toma el conductor verde-amarillo. El diálogo muestra los cables antes de
+cambiar nada, y se dibuja una línea de definición de cable sobre los hilos que van uno junto a otro.
+Una sección que ninguna conexión indica queda vacía. Una nueva ejecución, también con otros ajustes,
+sustituye los cables generados antes; un cable que aún lleva una conexión conserva su identificador,
+artículo y longitud. Los cables creados a mano no se cambian nunca: *Conservar como cables manuales*
+convierte en tales los generados, *Eliminar los cables generados* los quita. Los cables que se
+muestran en páginas liberadas quedan como están, y las conexiones que terminan en una página
+liberada se dejan sin cable; el diálogo indica su número.
+
+**Numerar cables…** en *Conexiones › Numeración* da a los cables nuevos identificadores en el orden
+del dibujo, contados por estructura y letras identificativas, primero con una lista de los antiguos
+y los nuevos. *Conservar los identificadores de cable existentes* numera solo los cables con un
+signo de interrogación en su identificador (`-W?`). Cada cable conserva sus letras mientras
+*Conservar las letras identificativas de cada cable* esté activado. Los cables de las páginas liberadas conservan
+el suyo y se nombran.
 
 **Reasignar conductores** en el menú contextual de un cable del navegador de cables pone sus
 conexiones en conductores que sirven: un conductor de protección en un conductor de protección, una
@@ -180,6 +210,17 @@ Una línea trazada a mano sin artículo numera los conductores de su cable nuevo
 que les corresponden, con su sección; el cable nuevo solo tiene esos conductores y no toma ni el artículo ni su tipo. Una
 conexión a la que no corresponde ningún conductor no recibe ninguno, y la comprobación de la línea de definición la
 nombra. Trazada sobre hilos de un cable, la línea es de ese cable y da sus conductores libres a las demás conexiones.
+
+**Conductor a través de un transformador de corriente**: con *El conductor pasa a través* en las propiedades de un transformador de corriente
+(`function.conductor_passes`), el conductor de su primario lo atraviesa de una pieza, como en un transformador toroidal o de barra. La conexión va entonces
+del aparato anterior al posterior, con un número, una longitud y dos extremos de hilo; P1 y P2 solo muestran por dónde pasa. Los potenciales, la corriente
+y la protección pasan como antes. `list_connections` y los formatos de informe nombran los transformadores que atraviesa una conexión (`feedthroughs`), para
+quien cablea según la lista; donde varias conexiones comparten los hilos de una red, no se nombra ninguno. Sin el ajuste, los hilos terminan en P1 y P2.
+
+*Longitud conocida* en el menú contextual de un cable del navegador de cables (`set_cable --cable -W1 --length 12 --fixed_length true`)
+conserva la longitud introducida, p. ej. la de un cable prefabricado: *Adoptar longitudes de corte* del *Cableado de campo*
+(`field_plan --apply true`) y *Escribir longitudes de cable* de la instalación del edificio no la tocan. La comprobación *Cableado de campo* señala una
+longitud conocida menor que el recorrido planificado con sus bajadas y reservas, y un cable marcado así sin longitud.
 
 ## Definiciones de conexión y de cable
 
@@ -423,6 +464,14 @@ izquierdo o superior, después el derecho o inferior. Ambos se pueden dibujar co
 punto, conservan entonces su encaminamiento, y giran con el dibujo. Cada símbolo es una
 lista de vínculos entre sus brazos; donde un hilo llega a otro símbolo, ese símbolo
 transmite los dispositivos de los brazos vinculados con aquel por el que entra el hilo.
+
+Un símbolo de conexión colocado sobre otro **ocupa su lugar**: una pieza en T sobre una esquina conserva los dos hilos, se gira hacia ellos y, con
+*Autoconexión*, se une al punto de conexión frente a su nuevo brazo. Se rechaza un símbolo sin brazo para uno de los hilos, y un punto de corte no sustituye nada. Mientras una herramienta de símbolo está activa, *Punto* en el panel Propiedades dibuja los siguientes símbolos como un punto, para todas las
+herramientas hasta que se desactive; *Ajustes › Entorno 2D y 3D* dice con qué empiezan las herramientas. Comandos: `replace` de `add_t_junction`, `add_corner`, `add_crossing` y `add_bridge`.
+
+Una **conexión diagonal** (*Insertar › Conexiones › Conexión diagonal*) va recta entre los dos puntos en los que se hace clic, también inclinada: dos de
+ellas cambian los lugares de dos fases. Las diagonales que se cruzan no se unen, y en el extremo de una diagonal no va ningún símbolo de conexión.
+Comando: `add_wire` con los dos puntos.
 
 Un **punto de corte** (*Insertar › Conexiones › Punto de corte*) mantiene separados dos puntos de conexión
 enfrentados: las conexiones automáticas no lo atraviesan. Colocado sobre un hilo, elimina la conexión hasta el siguiente

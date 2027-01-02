@@ -69,6 +69,8 @@ fn the_unit_of_cable_lengths_is_one_step() {
     open_wire_settings(&mut session, s.clone()).unwrap();
     session.commit(true);
     assert_eq!((session.history.rev, &session.prj.wire_settings), (rev + 1, &s));
+    session.undo();
+    assert_eq!(project(&session), before);
 }
 
 /// F09.10: choosing a standard cable brings its part along, in one step.

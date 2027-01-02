@@ -118,6 +118,7 @@ pub(crate) fn step_table(prj: &Project, an: &Analysis, kind: ReportKind) -> Tabl
         ReportKind::PlcCardOverview => overviews::plc_card_overview(prj, idx),
         ReportKind::TitlePage => overviews::title_page(prj),
         ReportKind::PlacedMacros => overviews::placed_macros(prj),
+        ReportKind::TerminalPoints => terminals::terminal_points(prj, netlist, open, conns),
         ReportKind::PlcAssignment
         | ReportKind::TubingList
         | ReportKind::PctLoops
@@ -214,6 +215,14 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::KnxDevices => Some((vec![Pages, Rest, Parts], Arc::new(|rd: &Reader| Ok(knx_devices(&rd.view(&[Pages, Rest, Parts])))))),
         ReportKind::Lighting => layout_and_parts(openecraft_core::lighting::report::table),
         ReportKind::TerminalDiagram => Some((vec![PagesRead, Rest, Netlist, Open, Connections], Arc::new(|rd: &Reader| Ok(terminals::terminal_diagram_kept(rd))))),
+        // Its column "Location" counts the columns: a scope of its own, as for the connection list.
+        ReportKind::TerminalPoints => Some((
+            vec![Pages, Rest, Netlist, Open, Connections],
+            Arc::new(move |rd: &Reader| {
+                let prj = rd.view(&project);
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || terminals::terminal_points(&prj, rd.netlist(), rd.open(), rd.connections())))
+            }),
+        )),
         ReportKind::CopperBars => layout_and_parts(copper_bars),
         ReportKind::CableSizing => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_sizing(&rd.view(&project), rd.connections()))))),
         ReportKind::ElectroFluid => Some((vec![Pages, Rest, Index], Arc::new(move |rd: &Reader| Ok(fluid_reports::electro_fluid(&rd.view(&project), rd.index()))))),
@@ -359,6 +368,7 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
         K::FormsOverview => &["Title blocks", "Formulardokumentation"],
         K::FrameOverview => &["Sheet format", "Normblattdokumentation"],
         K::OptionsOverview => &["Variants", "Projektoptionen"],
+        K::TerminalPoints => &["Connection points", "Connection point-specific", "Anschlussbezogen", "Clamps"],
         K::ConnectionTracking => &["Signal path", "Trace", "Wire path", "Verbindungsverfolgung"],
         K::KnxDevices => &["KNX", "ETS", "Physical address", "Bus load", "Line coupler", "Physikalische Adresse", "Busspannungsversorgung"],
         K::DrillingPattern => &["Drilling plan", "Hole pattern", "Bohrbild", "NC"],
@@ -434,7 +444,7 @@ fn drilling_pattern(prj: &Project) -> Table {
     t.other_tag_columns = vec![8];
     for e in &prj.layout.enclosures {
         let page = drilling_page(prj, e);
-        for f in openecraft_core::production::drilling(e, &prj.parts) {
+        for f in openecraft_core::production::drilling(e, prj) {
             let face = panel::Sheet { face: f.face, leaf: f.leaf }.front_title(e);
             for (k, kind) in f.kinds.iter().enumerate() {
                 for x in f.features.iter().filter(|x| x.kind == k) {
@@ -483,7 +493,7 @@ fn cutout_legend(prj: &Project) -> Table {
     let some = |v: f32| if v.abs() < 0.05 { String::new() } else { dim(v) };
     for e in &prj.layout.enclosures {
         let page = drilling_page(prj, e);
-        for f in openecraft_core::production::drilling(e, &prj.parts) {
+        for f in openecraft_core::production::drilling(e, prj) {
             let face = panel::Sheet { face: f.face, leaf: f.leaf }.front_title(e);
             for x in &f.features {
                 let kind = &f.kinds[x.kind];
