@@ -418,6 +418,9 @@ fn draw_shown_text(d: &mut dyn Draw, t: &TextItem, shown: &str, ink: Ink) {
     if openecraft_parts::api::is_web_link(&t.link) {
         let b = text::bounds(t, shown);
         d.link_url(b.min, b.max, &t.link);
+    } else if let Some(name) = openecraft_parts::collected_name(&t.link) {
+        let b = text::bounds(t, shown);
+        d.link_document(b.min, b.max, name);
     }
 }
 
