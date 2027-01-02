@@ -8,7 +8,7 @@ use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::drawn_jumpers;
-use openecraft_core::model::{JumperKind, Project};
+use openecraft_core::model::{JumperKind, Project, StripReport};
 use openecraft_core::panel;
 use openecraft_core::strips::{self, ElementKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -102,6 +102,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("pe_rail", Kind::Bool, tr_const!("The PE terminals contact the mounting rail: connected with each other and with those of the other such strips of the board")),
             optional("same_number", Kind::Bool, tr_const!("Feed-through terminals: the wires on both sides of a terminal get the same wire number when the connections are numbered")),
             optional_values("external_side", tr_const!("Side of the terminals that is external in the terminal diagram and the terminal connections: top (as without a setting) or bottom"), &["top", "bottom"]),
+            optional("left_out_of", Kind::Str, tr_const!("Reports that do not show the strip, separated by commas (empty: all show it): terminal_diagram, terminal_connections, terminal_strip_overview, terminal_lineup")),
         ],
         run: set_strip,
     },
@@ -215,11 +216,12 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
     let list = strips::terminals(prj, strip);
     let key = |id: u64| list.iter().find(|t| t.id == id).map(|t| t.key.as_str());
     let links: Vec<Value> = prj.strips.get(strip).map(|d| d.links.iter().map(|l| json!({ "a": key(l.a.symbol), "b": key(l.b.symbol), "kind": kind_code(l.kind) })).collect()).unwrap_or_default();
+    let left_out: Vec<&str> = prj.strips.get(strip).into_iter().flat_map(|d| &d.left_out).map(|r| r.report().name()).collect();
     let problems = strips::level_problems(prj, strip);
     let pe_rail = prj.strips.get(strip).is_some_and(|d| d.pe_rail);
     let same_number = prj.strips.get(strip).is_some_and(|d| d.same_number);
     let external_below = prj.strips.get(strip).is_some_and(|d| d.external_below);
-    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "blocks": blocks, "jumpers": jumpers, "jumper_links": links, "level_problems": problems, "pe_rail": pe_rail, "same_number": same_number, "external_side": if external_below { "bottom" } else { "top" } }))
+    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "blocks": blocks, "jumpers": jumpers, "jumper_links": links, "level_problems": problems, "pe_rail": pe_rail, "same_number": same_number, "left_out_of": left_out, "external_side": if external_below { "bottom" } else { "top" } }))
 }
 
 fn set_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -322,12 +324,19 @@ fn jumpers_from_drawing(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+/// The reports a list of their names gives.
+fn strip_reports(names: &str) -> Result<std::collections::BTreeSet<StripReport>, String> {
+    let one = |name: &str| StripReport::ALL.into_iter().find(|r| r.report().name() == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown report: {}", name)));
+    names.split(',').map(str::trim).filter(|n| !n.is_empty()).map(one).collect()
+}
+
 fn set_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let strip = strip_tag(prj, a);
         existing(prj, &strip)?;
         let labels: Vec<String> = strips::terminals(prj, &strip).into_iter().map(|t| t.label).collect();
         let spares = int_in(a, "spares", 0, i64::from(strips::MAX_SPARES))?;
+        let left_out = a.str("left_out_of").map(strip_reports).transpose()?;
         let order: Option<Vec<String>> = a.str("order").map(|o| o.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect());
         if let Some(unknown) = order.iter().flatten().find(|o| !labels.contains(o)) {
             return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No terminal {} on strip {}", unknown, a.req("strip"))));
@@ -349,6 +358,9 @@ fn set_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(side) = a.str("external_side") {
             data.external_below = side == "bottom";
+        }
+        if let Some(reports) = left_out {
+            data.left_out = reports;
         }
         if let Some(order) = order {
             panel::refitting(prj, &strip, |prj| strips::set_order(prj, &strip, &order));

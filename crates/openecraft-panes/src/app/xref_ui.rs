@@ -2,9 +2,10 @@
 
 use crate::session::Session;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
-use openecraft_core::model::{ContactImageForm, ContactImagePlace, CrossRefs, InterruptionMode, XrefPage, XrefStructure};
+use openecraft_core::model::{ContactImageForm, ContactImagePlace, CrossRefs, InterruptionMode, ReferenceFormat, XrefPage, XrefStructure};
 use openecraft_core::references;
-use openecraft_i18n::tr;
+use super::go_to_ui::representation_title;
+use openecraft_i18n::{tr, tr_fmt};
 
 /// The cross reference settings `after` instead of the project's, as an edit that stays open while the user types or
 /// clicks: one undo step at the commit after the gesture.
@@ -72,6 +73,87 @@ pub fn display_field(ui: &mut egui::Ui, id: &str, own: &str, inherit: &'static s
     .response
     .on_hover_text(tr("Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows"));
     (chosen != own).then_some(chosen)
+}
+
+/// A reference to the page 3 of the structure `designation`, as the settings write it.
+pub fn sample_reference(x: &CrossRefs, designation: &str, column: &str) -> String {
+    let place = match (x.row, x.format.row_first) {
+        (false, _) => column.to_string(),
+        (true, false) => format!("{column}{}B", x.effective_row_separator()),
+        (true, true) => format!("B{}{column}", x.effective_row_separator()),
+    };
+    let text = format!("{designation}{}3{}{place}", x.prefix, x.separator);
+    if x.format.parentheses { format!("({text})") } else { text }
+}
+
+/// Further settings of how a reference is written.
+pub fn reference_format(ui: &mut egui::Ui, x: &mut CrossRefs) {
+    for (name, field) in ReferenceFormat::FLAGS {
+        let (text, example, applies) = match name {
+            "parentheses" => (tr("In parentheses"), "(/3.4)", true),
+            "row_first" => (tr("Row before the column"), "/3.B.4", x.row),
+            "omit_same_page" => (tr("Without the page on the same page"), ".4", true),
+            _ => (tr("Only the differing aspects of another page"), "+CAB2/3.4", x.structure == XrefStructure::Different),
+        };
+        ui.add_enabled(applies, egui::Checkbox::new(field(&mut x.format), text)).on_hover_text(tr_fmt!("Example: {}", example));
+    }
+    egui::CollapsingHeader::new(tr("Prefix by the kind of the target page")).id_salt("reference_prefixes").default_open(!x.format.prefixes.is_empty()).show(ui, |ui| {
+        egui::Grid::new("reference_prefixes").num_columns(2).spacing([14.0, 6.0]).show(ui, |ui| {
+            for class in ReferenceFormat::CLASSES {
+                let name = match class {
+                    "schematic" => tr("Schematic"),
+                    "overview" => tr("Overview"),
+                    "graphic" => tr("Graphics"),
+                    "report" => tr("Report"),
+                    _ => tr("Panel layout"),
+                };
+                let mut own = x.format.prefixes.contains_key(class);
+                if ui.checkbox(&mut own, name).changed() {
+                    if own {
+                        x.format.prefixes.insert(class.into(), x.prefix.clone());
+                    } else {
+                        x.format.prefixes.remove(class);
+                    }
+                }
+                match x.format.prefixes.get_mut(class) {
+                    Some(prefix) => ui.add(egui::TextEdit::singleline(prefix).desired_width(60.0)),
+                    None => ui.weak(x.prefix.as_str()),
+                };
+                ui.end_row();
+            }
+        });
+    });
+}
+
+/// The table of the representation types: a row per type a function is drawn in, a column per type it refers to.
+pub fn reference_table(ui: &mut egui::Ui, x: &mut CrossRefs) {
+    use openecraft_core::representation::referring_types;
+    egui::CollapsingHeader::new(tr("Which representation types refer to each other")).id_salt("reference_table").default_open(!x.unreferred.is_empty()).show(ui, |ui| {
+        egui::ScrollArea::horizontal().id_salt("reference_table").show(ui, |ui| {
+            egui::Grid::new("reference_table").striped(true).show(ui, |ui| {
+                ui.weak(tr("From / to"));
+                for to in referring_types() {
+                    ui.label(representation_title(to.key));
+                }
+                ui.end_row();
+                for from in referring_types() {
+                    ui.label(representation_title(from.key));
+                    for to in referring_types() {
+                        let at = x.unreferred.iter().position(|(a, b)| a == from.key && b == to.key);
+                        let mut on = at.is_none();
+                        let hint = tr_fmt!("A function drawn in {} shows its cross references to {}", representation_title(from.key), representation_title(to.key));
+                        if ui.checkbox(&mut on, "").on_hover_text(hint).changed() {
+                            match at {
+                                Some(i) => drop(x.unreferred.remove(i)),
+                                None => x.unreferred.push((from.key.into(), to.key.into())),
+                            }
+                        }
+                    }
+                    ui.end_row();
+                }
+            });
+        });
+    });
 }
 
 pub fn contact_image_place_title(p: ContactImagePlace) -> &'static str {

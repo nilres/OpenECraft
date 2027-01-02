@@ -8,6 +8,7 @@ pub use openecraft_base::{
     cancel, charset, child, error_kind, finite, format_lang, formula, fsys, geom, issue, item_number, keywords, limits, parallel, params, phases, qr, raster, sexpr, sort_key, table, text_height, ttf, units, uuid, wallscan, xlsx, xml, zip,
 };
 pub use openecraft_design::{
+    adoption,
     beyond,
     bill,
     cabledef,
@@ -53,6 +54,7 @@ pub use openecraft_design::{
     routing,
     routing3d,
     rules,
+    section_cut,
     shield_point,
     shortcircuit,
     shortest,

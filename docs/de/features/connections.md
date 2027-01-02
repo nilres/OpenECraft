@@ -38,7 +38,8 @@ der IEC 60757, jeder mit seinem Namen und der Farbe, in der er gezeichnet wird, 
 gelten überall, wo eine Aderfarbe angegeben wird (Verbindungen, Potenziale, Vorgabe, zwei
 Farben wie `WH/LBU`), und Verbindungslisten, Verbindungsbeschriftungen und Markierung
 zeigen sie so, wie sie geschrieben sind. Ein Code, den Verbindungen oder Potenziale
-verwenden, kann nicht gelöscht werden.
+verwenden, kann nicht gelöscht werden. Auswertungsformate lesen den Namen der Farbe als `connection.color_name`
+(`list_connections` gibt ihn auch aus): die der IEC 60757 übersetzt das Programm, die des Projekts sein Wörterbuch.
 
 ## Verbindungsklassen
 
@@ -76,6 +77,11 @@ in den Leitungseigenschaften (oder `update_wire` mit leerem `core_offset` /
 platziert sie wieder automatisch. Berichte Kabelübersicht und
 Kabelplan, Kabel in der Stückliste nach Länge, Prüfungen auf unbekannte Kabel, Adern, die
 doppelt verwendet werden oder nicht im Kabel sind.
+
+*Zusatzlänge der Feldkabel* in den Eigenschaften eines Betriebsmittels kommt zu jedem Feldkabel hinzu, das an ihm endet, einmal je
+Ende, z. B. für den Weg in einer Maschine vom letzten Knoten bis zum Motor. Sie gilt zusätzlich zur Reserve und zur Länge im Schaltschrank, die
+die Regeln der *Feldverdrahtung* jedem Kabel geben; danach wird die Schnittlänge aufgerundet. `field_plan` zeigt beide Enden als
+`extra_m`. Eine negative Länge wird gemeldet und nicht addiert. In 3D verlegte Kabel in einem Schaltschrank lesen sie nicht.
 
 **Adern neu zuordnen** im Kontextmenü eines Kabels im Kabel-Navigator legt seine Verbindungen auf
 passende Adern: einen Schutzleiter auf eine Schutzleiterader, einen Schirm auf einen Schirm und eine
@@ -232,7 +238,7 @@ verschiedene Werte, wie nach dem Zusammenfassen zweier Leitungen, gilt der Punkt
 der Quelle der Verbindung; die Prüfung *Widersprüchliche Definitionspunkte*
 (`conflicting_definition_points`) meldet die Verbindung einmal. Die Eigenschaften der
 Leitung zeigen, woher die Nummer und die Werte der
-Punkte kommen. Ein Punkt, den der Befehl `place_definition_point`
+Punkte kommen. Die *Beschreibung* eines Punkts ist eine Bemerkung zu seiner Verbindung, die Auswertungsformate zeigen können. Ein Punkt, den der Befehl `place_definition_point`
 auf keine Linie setzt, plant eine Verbindung zwischen zwei Anschlüssen, bevor sie gezeichnet
 ist; der Befehl `list_connections` führt sie mit den Werten des Punkts. Ist die Verbindung gezeichnet, meldet die Prüfung den
 geplanten Punkt, den sie nicht mehr liest. Die Prüfung meldet
@@ -342,6 +348,13 @@ mit `autoconnect`, um die Leitungen zu zugewandten Anschlusspunkten zu zeichnen,
 `list_connection_symbols` (Art, Verlegung, Verknüpfungen und die Drähte von jedem).
 `autoconnect`
 nimmt auch die IDs von Verbindungssymbolen.
+
+## Einen Ausschnitt trennen
+
+*Start › Ausschnitt trennen* schneidet die Auswahl aus und behält ihre Verbindungen: Jede Leitung, die den Ausschnitt verlässt, endet an einem
+Unterbrechungspunkt mit der nächsten freien Nummer, und der Ausschnitt nimmt einen Punkt derselben Nummer an einer kurzen Leitung mit. Auf einer
+anderen Seite eingefügt ist er verbunden wie zuvor, und jeder Punkt verweist auf sein Gegenstück. Der Befehl `move_circuit_section` erledigt beides in
+einem Schritt, mit einem `prefix` für die Nummern.
 
 ## Quelle und Ziel
 
