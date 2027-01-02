@@ -10,6 +10,7 @@
 (included)	(포함됨)
 (no cable highlighted)	(강조 표시된 케이블 없음)
 (no category)	(범주 없음)
+(not in this project)	(이 프로젝트에 없음)
 (project default)	(프로젝트 기본값)
 (repairable)	(복구 가능)
 (set, type to replace)	(설정됨, 입력하여 바꾸기)
@@ -1053,6 +1054,7 @@ Duplicate	복제
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	예: 모터용 하나와 그 브레이크용 하나, 그렇지 않으면 장치 쌍마다 케이블 하나
 Each device tag of the column links to its device on a report page	열의 각 장치 태그는 보고서 페이지에서 해당 장치로 연결됩니다
 Each example builds on the one before and shows more of the features.	각 예제는 이전 예제를 기반으로 더 많은 기능을 표시합니다.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	각 그룹은 해당 연결에 자체 방식으로 번호를 지정하고 나머지는 여기의 설정으로 지정합니다. 그룹을 변경하려면 스키마를 저장하고 편집한 다음 다시 사용하십시오
 Each point-to-point connection can belong to a harness	각 점대점 연결은 하네스에 속할 수 있습니다
 Each request can still be taken back with one undo or Restore	각 요청은 실행 취소 한 번이나 복원으로 되돌릴 수 있습니다
 Earlier in the order of the pages	페이지 순서에서 앞으로
@@ -1358,7 +1360,9 @@ Group as assembly	어셈블리로 그룹화
 Group column	그룹 열
 Group in the symbol list, e.g. your company	심볼 목록의 그룹(예: 회사 이름)
 Group the devices by their type (%, the type number of their part)	유형별로 장치 그룹화(%, 부품의 형식 번호)
+Groups by a device that is not in this project, which number nothing: {}	이 프로젝트에 없는 장치의 그룹으로 번호를 지정하지 않음: {}
 Groups shown	표시되는 그룹
+Groups, in this order: {}	그룹(이 순서): {}
 Guides (not imported)	안내선(가져오지 않음)
 HEATER=yes	HEATER=yes
 Half down	절반 내림
@@ -2012,6 +2016,7 @@ No changes since revision {}.	리비전 {} 이후 변경 사항 없음.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	여기에는 케이블 없는 연결이 없습니다. 위치 간 연결에는 두 장치의 태그에 모두 위치(+)가 필요합니다.
 No data of other systems imported yet.	아직 가져온 다른 시스템의 데이터가 없습니다.
 No designation changes.	변경되는 명칭이 없습니다.
+No device	장치 없음
 No device has its main function in the box.	주 기능이 박스 안에 있는 장치가 없습니다.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	아직 장착 데이터가 있는 장치가 없습니다: 장치에 치수가 있는 부품을 할당하십시오(속성 › 부품).
 No differences to {}.	{}와(과) 차이점이 없습니다.
@@ -3659,6 +3664,7 @@ This editor has the project open: close it, then try again	이 편집기에 프�
 This end is connected; with the other end the wire is wired	이 끝이 연결되었습니다. 다른 끝도 연결하면 배선이 완료됩니다
 This format is saved when the property is saved in the property database.	이 형식은 속성 데이터베이스에서 속성을 저장할 때 저장됩니다.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	이 그래픽 드라이버는 시스템 제목 표시줄이 없는 창을 마우스 포인터와 다른 위치에 그립니다. OpenECraft는 시스템 제목 표시줄을 유지합니다
+This group numbers nothing: choose its device in this project	이 그룹은 번호를 지정하지 않습니다: 이 프로젝트에서 장치를 선택하십시오
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	이 설치는 패키지 관리자나 수동으로 업데이트됩니다. OpenECraft는 새 릴리스를 알리기만 합니다.
 This page	이 페이지
 This page contains schematic content which is not evaluated on non-schematic pages.	이 페이지에는 회로도가 아닌 페이지에서는 평가되지 않는 회로도 내용이 있습니다.
@@ -3881,7 +3887,6 @@ Whole building	건물 전체
 Whole line-up	전체 열
 Whole page	페이지 전체
 Whole page: {}	페이지 전체: {}
-Whole project	전체 프로젝트
 Whole words	단어 단위로
 Width / going	폭 / 발판
 Width / height (mm)	너비 / 높이(mm)

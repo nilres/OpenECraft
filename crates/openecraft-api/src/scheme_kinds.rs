@@ -34,6 +34,8 @@ pub enum Edit {
     List(&'static [Field]),
     /// A scheme of this library kind by its `id` and `name`, or nothing.
     Scheme(&'static str),
+    /// A device by its `id` and the ID of its `project`, or nothing.
+    Device,
 }
 
 /// A field of a scheme.
@@ -142,29 +144,75 @@ const ONLY_TRADES: Field = field("trades", tr_const!("Only trades"), tr_const!("
 const ONLY_FUNCTIONS: Field = field("functions", tr_const!("Only at function definitions"), tr_const!("The keys of the function definitions, one per line; empty: all"), Edit::Texts);
 const ONLY_CONDUCTORS: Field = field("conductors", tr_const!("Only conductors"), tr_const!("None chosen: all; hoses and pipes stay"), Edit::Choices(CONDUCTORS));
 const FILTER: &[Field] = &[SKIPPED, ONLY_TRADES, ONLY_FUNCTIONS, ONLY_CONDUCTORS];
-const WIRES: &[Field] = &[
-    field("per", tr_const!("Numbers"), "", Edit::Choice(&[("Connection", tr_const!("One number per connection (shared by its wires)")), ("Wire", tr_const!("One number per wire (between two connection points)"))])),
+const DESIGNATION: Field = field(
+    "scheme",
+    tr_const!("Designation"),
+    "",
+    Edit::Choice(&[
+        ("Sequential", tr_const!("Sequential (1, 2, 3 …)")),
+        ("PageColumn", tr_const!("Page / column (3.4.1)")),
+        ("Potential", tr_const!("Potential name (L1, +24V, otherwise counted)")),
+        ("Format", tr_const!("Format (placeholders)")),
+    ]),
+);
+const FORMAT: Field = field("format", tr_const!("Format"), tr_const!("Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}"), Edit::Text);
+const PREFIX: Field = field("prefix", tr_const!("Prefix"), "", Edit::Text);
+const START: Field = field("start", tr_const!("Start at"), "", Edit::Count(1));
+const STEP: Field = field("step", tr_const!("Step"), "", Edit::Count(1));
+const DIGITS: Field = field("digits", tr_const!("Digits"), tr_const!("Minimum digits of the counter (leading zeros)"), Edit::Count(0));
+/// A subcounter of a group (`designation_schemes::SubCounter`).
+const SUB: &[Field] = &[
+    field("scope", tr_const!("Starts again for"), "", Edit::Choice(&[("potential", tr_const!("Every potential")), ("page", tr_const!("Every page")), ("project", tr_const!("Whole project"))])),
+    field("separator", tr_const!("Separator text"), tr_const!("Between the designation and the subcounter; empty: a full stop"), Edit::Text),
+];
+/// A group of the wire numbering (`designation_schemes::NumberGroup`).
+const GROUPS: &[Field] = &[
+    NAME,
     field(
-        "scheme",
-        tr_const!("Designation"),
+        "by",
+        tr_const!("Takes"),
         "",
         Edit::Choice(&[
-            ("Sequential", tr_const!("Sequential (1, 2, 3 …)")),
-            ("PageColumn", tr_const!("Page / column (3.4.1)")),
-            ("Potential", tr_const!("Potential name (L1, +24V, otherwise counted)")),
-            ("Format", tr_const!("Format (placeholders)")),
+            ("general", tr_const!("All connections of the filter")),
+            ("plc", tr_const!("PLC connection points")),
+            ("device", tr_const!("Device")),
+            ("property", tr_const!("Grouping")),
         ]),
     ),
-    field("format", tr_const!("Format"), tr_const!("Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}"), Edit::Text),
-    field("prefix", tr_const!("Prefix"), "", Edit::Text),
-    field("start", tr_const!("Start at"), "", Edit::Count(1)),
-    field("step", tr_const!("Step"), "", Edit::Count(1)),
-    field("digits", tr_const!("Digits"), tr_const!("Minimum digits of the counter (leading zeros)"), Edit::Count(0)),
+    field("device", tr_const!("Device"), tr_const!("The connections at this device, whatever tag it has later. For a scheme from another project choose the device again"), Edit::Device),
+    field("group", tr_const!("Grouping"), tr_const!("The value the connections have at their connection definition point"), Edit::Text),
+    field(
+        "extent",
+        tr_const!("One number for"),
+        "",
+        Edit::Choice(&[("connection", tr_const!("Connection")), ("wire", tr_const!("Every wire")), ("potential", tr_const!("Potential"))]),
+    ),
+    DESIGNATION,
+    FORMAT,
+    PREFIX,
+    START,
+    STEP,
+    DIGITS,
+    field("sub", tr_const!("Subcounter"), tr_const!("Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2"), Edit::Optional(SUB)),
+    SKIPPED,
+    ONLY_TRADES,
+    ONLY_FUNCTIONS,
+    ONLY_CONDUCTORS,
+];
+const WIRES: &[Field] = &[
+    field("per", tr_const!("Numbers"), "", Edit::Choice(&[("Connection", tr_const!("One number per connection (shared by its wires)")), ("Wire", tr_const!("One number per wire (between two connection points)"))])),
+    DESIGNATION,
+    FORMAT,
+    PREFIX,
+    START,
+    STEP,
+    DIGITS,
     field("hidden", tr_const!("Do not show the numbers on the pages"), tr_const!("Labels placed on a wire still show them"), Edit::Flag),
     SKIPPED,
     ONLY_TRADES,
     ONLY_FUNCTIONS,
     ONLY_CONDUCTORS,
+    field("groups", tr_const!("Groups"), tr_const!("The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes"), Edit::List(GROUPS)),
 ];
 const DEVICES: &[Field] = &[
     field("by_format", tr_const!("Tag new devices by format"), tr_const!("Off: identifying letters and a counter per structure (-K1, -K2)."), Edit::Flag),
@@ -304,7 +352,7 @@ pub fn initial(edit: Edit) -> Value {
         Edit::Choices(_) | Edit::Texts | Edit::List(_) => json!([]),
         Edit::Map => json!({}),
         Edit::Group(fields) => object(fields),
-        Edit::Optional(_) | Edit::Scheme(_) => Value::Null,
+        Edit::Optional(_) | Edit::Scheme(_) | Edit::Device => Value::Null,
     }
 }
 
@@ -339,6 +387,7 @@ fn fits(fields: &[Field], v: &Value) -> bool {
             Edit::Group(inner) => fits(inner, v),
             Edit::Optional(inner) => v.is_null() || fits(inner, v),
             Edit::Scheme(_) => v.is_null() || (v["id"].is_string() && v["name"].is_string()),
+            Edit::Device => v.is_null() || (v["id"].is_u64() && v["project"].is_string()),
             Edit::List(inner) => v.as_array().is_some_and(|rows| rows.iter().all(|row| fits(inner, row))),
         }
     })

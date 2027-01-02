@@ -10,6 +10,7 @@
 (included)	(включено)
 (no cable highlighted)	(жоден кабель не виділено)
 (no category)	(без категорії)
+(not in this project)	(немає в цьому проєкті)
 (project default)	(стандарт проєкту)
 (repairable)	(можна виправити)
 (set, type to replace)	(задано, введіть для заміни)
@@ -1080,6 +1081,7 @@ Duplicate	Дублювати
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Напр., один для двигуна й один для його гальма; інакше один кабель на пару пристроїв
 Each device tag of the column links to its device on a report page	Кожне позначення пристрою в стовпці веде до його пристрою на сторінці звіту
 Each example builds on the one before and shows more of the features.	Кожен приклад ґрунтується на попередньому та показує більше функцій.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Кожна група нумерує свої з’єднання по-своєму, налаштування тут нумерують решту. Щоб змінити групи, збережіть схему, відредагуйте її та застосуйте знову
 Each point-to-point connection can belong to a harness	Кожне з’єднання «точка–точка» може належати до джгута
 Each request can still be taken back with one undo or Restore	Кожен запит і надалі можна скасувати одним скасуванням або кнопкою «Відновити»
 Earlier in the order of the pages	Раніше в порядку сторінок
@@ -1392,7 +1394,9 @@ Group as assembly	Згрупувати як збірку
 Group column	Стовпець групування
 Group in the symbol list, e.g. your company	Група в списку символів, наприклад ваша компанія
 Group the devices by their type (%, the type number of their part)	Групувати пристрої за типом (%, номер типу їхнього виробу)
+Groups by a device that is not in this project, which number nothing: {}	Групи за пристроєм, якого немає в цьому проєкті, нічого не нумерують: {}
 Groups shown	Показані групи
+Groups, in this order: {}	Групи в цьому порядку: {}
 Guides (not imported)	Напрямні (не імпортуються)
 HEATER=yes	НАГРІВАЧ=так
 Half down	Наполовину опущено
@@ -2064,6 +2068,7 @@ No changes since revision {}.	Немає змін з ревізії {}.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Тут немає з’єднань без кабелю. Для з’єднань між місцями встановлення потрібне місце (+) у позначеннях обох пристроїв.
 No data of other systems imported yet.	Дані інших систем ще не імпортовано.
 No designation changes.	Жодне позначення не змінюється.
+No device	Немає пристрою
 No device has its main function in the box.	Жоден пристрій не має головної функції в рамці.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Жоден пристрій ще не має даних монтажу: призначте пристроям вироби з розмірами (Властивості › Вироби).
 No differences to {}.	Немає відмінностей від {}.
@@ -3771,6 +3776,7 @@ This editor has the project open: close it, then try again	Проєкт відк
 This end is connected; with the other end the wire is wired	Цей кінець підключено; разом з іншим кінцем провід змонтовано
 This format is saved when the property is saved in the property database.	Цей формат зберігається, коли властивість зберігається в базі даних властивостей.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Цей графічний драйвер малює вікно без системного заголовка зі зміщенням відносно вказівника миші: OpenECraft залишає заголовок
+This group numbers nothing: choose its device in this project	Ця група нічого не нумерує: виберіть її пристрій у цьому проєкті
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Ця інсталяція оновлюється менеджером пакетів або вручну: OpenECraft лише повідомляє про нову версію.
 This page	Ця сторінка
 This page contains schematic content which is not evaluated on non-schematic pages.	Ця сторінка містить вміст схеми, який не обробляється на сторінках, що не є схемами.
@@ -3996,7 +4002,6 @@ Whole building	Уся будівля
 Whole line-up	Увесь ряд
 Whole page	Уся сторінка
 Whole page: {}	Уся сторінка: {}
-Whole project	Увесь проєкт
 Whole words	Цілі слова
 Width / going	Ширина / проступ
 Width / height (mm)	Ширина / висота (мм)

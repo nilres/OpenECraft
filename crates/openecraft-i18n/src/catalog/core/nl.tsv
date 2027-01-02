@@ -923,6 +923,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Net- en installatiebeveiligingsrelais (spanning en frequentie)
 Ground floor	Begane grond
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Geaarde geleiders moeten wit of grijs zijn (NFPA 79, 13.2.3)
+Group {}	Groep {}
 HMI	HMI
 HTML document for printing	HTML-document om af te drukken
 Half landing (two flights)	Met halfbordes (twee trappen)
@@ -2600,6 +2601,7 @@ The project has no copper bars	Het project heeft geen koperrails
 The project has no device of this tag	Het project heeft geen apparaat met deze code
 The project has no linked files collected in it	In het project zijn geen gekoppelde bestanden verzameld
 The project has no panel layout	Het project heeft geen kastlay-out
+The project has no project ID yet, which a group by device needs: save it as a new project first	Het project heeft nog geen project-ID, die een groep op apparaat nodig heeft: sla het eerst op als nieuw project
 The project has no report blocks	Het project heeft geen rapportblokken
 The project has several copper bars: name one	Het project heeft meerdere koperrails: noem er een
 The project has several enclosures: name one	Het project heeft meerdere behuizingen: noem er een
@@ -3282,6 +3284,8 @@ yellow	geel
 {}: \"{}\" is not one of {}	{}: \"{}\" is niet een van {}
 {}: a TT system needs a residual current device	{}: een TT-stelsel heeft een aardlekbeveiliging nodig
 {}: a cable has 1 to {} cores	{}: een kabel heeft 1 tot {} aders
+{}: a group by device needs a device	{}: een groep op apparaat heeft een apparaat nodig
+{}: a group by grouping needs its value	{}: een groep op groepering heeft de waarde ervan nodig
 {}: a layer name has at most {} characters	{}: een laagnaam heeft hoogstens {} tekens
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: een laagnaam heeft alleen letters A tot Z, cijfers en de tekens _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: er is een afscherming getekend, maar de kabel is ingesteld zonder afscherming

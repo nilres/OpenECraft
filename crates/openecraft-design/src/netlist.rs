@@ -1414,7 +1414,7 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
         None => None,
     };
     // Numbered per wire: the number of the wire between the pair as drawn.
-    let parts = (traced.is_none() && prj.wire_numbering.per == crate::model::NumberPer::Wire).then(|| crate::wirenum::split(prj, net));
+    let parts = (traced.is_none() && prj.wire_numbering.by_wire()).then(|| crate::wirenum::split(prj, net));
     // A traced route takes the points of the part that carries its number, as the
     // label, the tables and renumbering read it.
     let numbered = traced.is_some().then(|| crate::wirenum::units_of(prj, net));

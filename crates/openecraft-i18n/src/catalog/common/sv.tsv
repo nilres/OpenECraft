@@ -34,6 +34,7 @@ Add link	Lägg till länk
 Add to favorites	Lägg till i favoriter
 Address	Adress
 Administrator	Administratör
+All connections of the filter	Alla förbindelser i filtret
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Alla ord måste hittas; AND, OR och NOT med versaler, texter inom citattecken, * och ? som jokertecken
 Aluminium	Aluminium
 Ambient temperature	Omgivningstemperatur
@@ -147,6 +148,7 @@ Connect	Anslut
 Connected devices	Anslutna apparater
 Connected to	Ansluten till
 Connecting…	Ansluter…
+Connection	Förbindelse
 Connection class	Förbindelseklass
 Connection class {} already exists	Förbindelseklassen {} finns redan
 Connection definition point	Förbindelsedefinitionspunkt
@@ -273,6 +275,9 @@ Equipotential bonding	Potentialutjämning
 Error	Fel
 Errors	Fel
 Escape route	Utrymningsväg
+Every page	Varje sida
+Every potential	Varje potential
+Every wire	Varje ledning
 Export	Export
 Export as CSV…	Exportera som CSV…
 Export as JSON…	Exportera som JSON…
@@ -339,6 +344,8 @@ Grid	Rutnät
 Group	Grupp
 Group by	Gruppera efter
 Group the pages by structure	Gruppera sidorna efter struktur
+Grouping	Gruppering
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Förbindelsens gruppering (tomt = ingen): en grupp i ledningsnumreringen kan ta alla förbindelser med ett värde
 Groups	Grupper
 Harness	Kabelstam
 Harness data	Kabelstamsdata
@@ -681,6 +688,7 @@ PLC address {} used on several cards: {}	PLC-adress {} används på flera kort: 
 PLC address {} used {} times on card {}	PLC-adress {} används {} gånger på kort {}
 PLC card	PLC-kort
 PLC channels	PLC-kanaler
+PLC connection points	PLC-anslutningspunkter
 PV array	Solcellsfält
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Förpackningsantal
@@ -1155,6 +1163,7 @@ Warnings	Varningar
 Weather file (EPW)	Väderfil (EPW)
 Weight	Vikt
 White	Vit
+Whole project	Hela projektet
 Why the message is accepted	Varför meddelandet godkänns
 Width	Bredd
 Width and height must be greater than 0	Bredd och höjd måste vara större än 0

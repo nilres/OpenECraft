@@ -10,6 +10,7 @@
 (included)	(w zestawie)
 (no cable highlighted)	(nie wyróżniono kabla)
 (no category)	(bez kategorii)
+(not in this project)	(nie w tym projekcie)
 (project default)	(domyślne projektu)
 (repairable)	(do naprawienia)
 (set, type to replace)	(ustawiony, wpisz, aby zastąpić)
@@ -1082,6 +1083,7 @@ Duplicate	Duplikuj
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Np. jeden dla silnika i jeden dla jego hamulca; w przeciwnym razie jeden kabel na parę urządzeń
 Each device tag of the column links to its device on a report page	Każde oznaczenie urządzenia w kolumnie prowadzi do jego urządzenia na stronie raportu
 Each example builds on the one before and shows more of the features.	Każdy przykład opiera się na poprzednim i pokazuje więcej funkcji.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Każda grupa numeruje na swój sposób połączenia, które obejmuje, a ustawienia tutaj numerują resztę. Aby zmienić grupy, zapisz schemat, edytuj go i użyj ponownie
 Each point-to-point connection can belong to a harness	Każde połączenie punkt-punkt może należeć do wiązki
 Each request can still be taken back with one undo or Restore	Każde żądanie można nadal wycofać jednym cofnięciem lub przyciskiem Przywróć
 Earlier in the order of the pages	Wcześniej w kolejności stron
@@ -1394,7 +1396,9 @@ Group as assembly	Grupuj jako zespół
 Group column	Kolumna grupowania
 Group in the symbol list, e.g. your company	Grupa na liście symboli, np. Twoja firma
 Group the devices by their type (%, the type number of their part)	Grupuj urządzenia według typu (%, numer typu ich artykułu)
+Groups by a device that is not in this project, which number nothing: {}	Grupy według urządzenia, którego nie ma w tym projekcie, nic nie numerują: {}
 Groups shown	Wyświetlane grupy
+Groups, in this order: {}	Grupy, w tej kolejności: {}
 Guides (not imported)	Prowadnice (nieimportowane)
 HEATER=yes	GRZALKA=tak
 Half down	Do połowy opuszczona
@@ -2067,6 +2071,7 @@ No changes since revision {}.	Brak zmian od rewizji {}.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Brak tu połączeń bez kabla. Połączenia między lokalizacjami wymagają lokalizacji (+) w oznaczeniach obu urządzeń.
 No data of other systems imported yet.	Nie zaimportowano jeszcze danych innych systemów.
 No designation changes.	Żadne oznaczenie się nie zmienia.
+No device	Brak urządzenia
 No device has its main function in the box.	Żadne urządzenie nie ma funkcji głównej w ramce.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Żadne urządzenie nie ma jeszcze danych montażowych: przypisz urządzeniom artykuły z wymiarami (Właściwości › Artykuły).
 No differences to {}.	Brak różnic w stosunku do {}.
@@ -3777,6 +3782,7 @@ This editor has the project open: close it, then try again	Ten edytor ma otwarty
 This end is connected; with the other end the wire is wired	Ten koniec jest podłączony; z drugim końcem przewód jest gotowy
 This format is saved when the property is saved in the property database.	Ten format jest zapisywany, gdy właściwość zostanie zapisana w bazie danych właściwości.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Ten sterownik graficzny rysuje okno bez paska tytułu systemu przesunięte względem wskaźnika myszy: OpenECraft go zachowuje
+This group numbers nothing: choose its device in this project	Ta grupa nic nie numeruje: wybierz jej urządzenie w tym projekcie
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Ta instalacja jest aktualizowana przez menedżer pakietów lub ręcznie: OpenECraft tylko informuje o nowej wersji.
 This page	Ta strona
 This page contains schematic content which is not evaluated on non-schematic pages.	Ta strona zawiera elementy schematu, które nie są analizowane na stronach innych niż schemat.
@@ -4003,7 +4009,6 @@ Whole building	Cały budynek
 Whole line-up	Cały szereg
 Whole page	Cała strona
 Whole page: {}	Cała strona: {}
-Whole project	Cały projekt
 Whole words	Całe wyrazy
 Width / going	Szerokość / stopień
 Width / height (mm)	Szerokość / wysokość (mm)

@@ -383,6 +383,10 @@ verwendet, und die Listen lassen die Länge leer. Die Befehle, die Definitionspu
 `update_connections` nehmen `wire_type`, `part` und `length`; `list_connections` und die Auswertungsformate
 `connection.wire_type`, `connection.part` und `connection.length` geben sie aus.
 
+Die **Gruppierung** einer Verbindung ist ein freier Text an ihrem Definitionspunkt, z. B. `Safety`. Eine Gruppe der
+Leitungsnummerierung kann alle Verbindungen mit einem Wert nehmen (siehe Leitungsnummerierung). Dieselben Befehle nehmen
+sie als `group`, und `list_connections` gibt sie aus.
+
 ## Verbindungssymbole: T-Stücke, Ecken, Kreuzungen und Brücken
 
 Drei Betriebsmittel auf einem Potenzial können als A–B und A–C oder als A–B und B–C
@@ -608,6 +612,28 @@ importiertes Schema nummeriert genauso. Sie sind Bibliothekselemente: Eine Norm 
 Schema kann auch nur einen Filter enthalten: Neben *Leitungen nummerieren* gewählt (`renumber_wires --filter Control`),
 begrenzt er diesen Lauf, und alle anderen Verbindungen behalten ihre Nummern. Befehle: `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
 `import_designation_scheme`.
+
+**Gruppen der Leitungsnummerierung** nummerieren manche Verbindungen auf ihre eigene Weise. Sie stehen in einer
+Reihenfolge: Die erste Gruppe, die eine Verbindung nimmt, nummeriert sie, keine spätere tut es, und die Einstellungen der
+Nummerierung nummerieren den Rest. Eine Gruppe nimmt alle Verbindungen, die an SPS-Anschlüssen, die an einem
+Betriebsmittel oder die mit einem Wert der Gruppierung, jeweils begrenzt durch den Filter der Nummerierung und einen
+eigenen Filter. Sie hat ihre eigene Bezeichnung, ihr eigenes Präfix und ihren eigenen Zähler und ihren eigenen Umfang:
+eine Nummer für eine Verbindung, für jede Leitung oder für ein Potenzial. Ein **Unterzähler** zählt hinter der
+Bezeichnung, damit sich Verbindungen mit derselben unterscheiden (`24V.1`, `24V.2`); er beginnt für jedes Potenzial oder
+jede Seite neu oder zählt durch das Projekt. Die Gruppen gehören zu einem Schema: Das Fenster *Schemata* bearbeitet sie,
+und die Leitungsnummerierung nennt die verwendeten.
+
+Eine Gruppe nach Betriebsmittel behält die ID des Betriebsmittels und gilt daher auch nach einer Änderung des
+Kennzeichens. In einem anderen Projekt kann dieselbe ID einem anderen Betriebsmittel gehören: Dort nummeriert die Gruppe
+nichts, bis ihr Betriebsmittel neu gewählt ist, und das Fenster, die Leitungsnummerierung und die Befehle nennen sie
+(`groups_without_device`). Nach dem Kennzeichen suchen die Gruppen nie. *Speichern unter* und neue Projekte aus einer
+Vorlage nehmen sie mit. Auf der Kommandozeile nehmen `set_wire_numbering` und `set_designation_scheme` `groups`, mit dem
+Betriebsmittel nach seinem Kennzeichen:
+
+```json
+[{ "name": "Cards", "by": "plc", "prefix": "D" },
+ { "name": "Supply", "by": "device", "device": "-T1", "extent": "wire", "scheme": "Potential", "sub": { "scope": "potential" } }]
+```
 
 Die Betriebsmittelnummerierung nimmt alle Betriebsmittel, die auf der aktuellen Seite, die auf der Seite
 ausgewählten oder die einer Struktur mit allem darunter (`=A1` nimmt auch die Betriebsmittel von

@@ -1313,6 +1313,7 @@ Grid operator rules	Verkkoyhtiön säännöt
 Grommet	Läpivientiholkki
 Ground floor	1. kerros
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Maadoitettujen johtimien on oltava valkoisia tai harmaita (NFPA 79, 13.2.3)
+Group {}	Ryhmä {}
 HMI	HMI
 HTML document for printing	HTML-asiakirja tulostusta varten
 Half landing (two flights)	Välitasanteelliset (kaksi syöksyä)
@@ -3767,6 +3768,7 @@ The project has no device of this tag	Projektissa ei ole laitetta tällä tunnuk
 The project has no harnesses	Projektissa ei ole johtosarjoja
 The project has no linked files collected in it	Projektiin ei ole koottu linkitettyjä tiedostoja
 The project has no panel layout	Projektissa ei ole kaappiasennusta
+The project has no project ID yet, which a group by device needs: save it as a new project first	Projektilla ei ole vielä projektitunnusta, jota laitteen mukainen ryhmä tarvitsee: tallenna se ensin uutena projektina
 The project has no report blocks	Projektissa ei ole raporttilohkoja
 The project has several copper bars: name one	Projektissa on useita kuparikiskoja: nimeä yksi
 The project has several enclosures: name one	Projektissa on useita koteloita: nimeä yksi
@@ -4946,6 +4948,8 @@ yellow	keltainen
 {}: a busbar system has no part, the size of its bars is not known	{}: virtakiskojärjestelmällä ei ole osaa, sen kiskojen kokoa ei tiedetä
 {}: a cable has 1 to {} cores	{}: kaapelissa on 1–{} johdinta
 {}: a further placement has the connection points of its function; these values would change them	{}: toisella sijoituksella on toimintonsa liitäntäpisteet; nämä arvot muuttaisivat niitä
+{}: a group by device needs a device	{}: ryhmä laitteen mukaan tarvitsee laitteen
+{}: a group by grouping needs its value	{}: ryhmä ryhmittelyn mukaan tarvitsee sen arvon
 {}: a jumper joins no terminals of the strip	{}: silta ei yhdistä yhtään riviliitinriman riviliitintä
 {}: a jumper of terminal {} ends at a terminal that is not on the strip	{}: riviliittimen {} silta päättyy riviliittimeen, joka ei ole riviliitinrimalla
 {}: a layer name has at most {} characters	{}: tason nimessä on enintään {} merkkiä

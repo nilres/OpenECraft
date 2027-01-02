@@ -925,6 +925,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Şebeke ve tesis koruma rölesi (gerilim ve frekans)
 Ground floor	Zemin kat
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Topraklanmış iletkenler beyaz veya gri olmalıdır (NFPA 79, 13.2.3)
+Group {}	Grup {}
 HMI	HMI
 HTML document for printing	Yazdırma için HTML belgesi
 Half landing (two flights)	Ara sahanlıklı (iki kol)
@@ -2598,6 +2599,7 @@ The project has no copper bars	Projede bakır bara yok
 The project has no device of this tag	Projede bu etikete sahip cihaz yok
 The project has no linked files collected in it	Projede toplanmış bağlantılı dosya yok
 The project has no panel layout	Projede pano yerleşimi yok
+The project has no project ID yet, which a group by device needs: save it as a new project first	Projenin henüz cihaza göre grubun gerektirdiği proje kimliği yok: önce yeni proje olarak kaydedin
 The project has no report blocks	Projede rapor bloğu yok
 The project has several copper bars: name one	Projede birden fazla bakır bara var: birini belirtin
 The project has several enclosures: name one	Projede birden fazla pano var: birini belirtin
@@ -3283,6 +3285,8 @@ yellow	sarı
 {}: \"{}\" is not one of {}	{}: \"{}\", {} değerlerinden biri değil
 {}: a TT system needs a residual current device	{}: TT sistemi bir kaçak akım koruma cihazı gerektirir
 {}: a cable has 1 to {} cores	{}: bir kabloda 1 ile {} arası damar bulunur
+{}: a group by device needs a device	{}: cihaza göre grup bir cihaz gerektirir
+{}: a group by grouping needs its value	{}: gruplamaya göre grup değerini gerektirir
 {}: a layer name has at most {} characters	{}: katman adı en çok {} karakterdir
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: katman adında yalnızca A ile Z arası harfler, rakamlar ve _ - $ . karakterleri bulunur
 {}: a shield is drawn, but the cable is set to have none	{}: bir ekran çizilmiş, ancak kablo ekransız olarak ayarlı

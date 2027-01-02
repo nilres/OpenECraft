@@ -920,6 +920,7 @@ Greenline	Зелёная правка
 Grid and system protection relay (voltage and frequency)	Реле защиты сети и установки (напряжение и частота)
 Ground floor	Первый этаж
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Заземлённые проводники должны быть белыми или серыми (NFPA 79, 13.2.3)
+Group {}	Группа {}
 HMI	HMI
 HTML document for printing	Документ HTML для печати
 Half landing (two flights)	С промежуточной площадкой (два марша)
@@ -2588,6 +2589,7 @@ The project has no copper bars	В проекте нет медных шин
 The project has no device of this tag	В проекте нет устройства с этим обозначением
 The project has no linked files collected in it	В проекте нет собранных связанных файлов
 The project has no panel layout	В проекте нет компоновки шкафа
+The project has no project ID yet, which a group by device needs: save it as a new project first	У проекта ещё нет идентификатора, который нужен группе по устройству: сначала сохраните его как новый проект
 The project has no report blocks	В проекте нет блоков отчётов
 The project has several copper bars: name one	В проекте несколько медных шин: укажите одну
 The project has several enclosures: name one	В проекте несколько корпусов: укажите один
@@ -3266,6 +3268,8 @@ yellow	жёлтый
 {}: \"{}\" is not one of {}	{}: «{}» не входит в {}
 {}: a TT system needs a residual current device	{}: для системы TT требуется устройство защитного отключения
 {}: a cable has 1 to {} cores	{}: в кабеле от 1 до {} жил
+{}: a group by device needs a device	{}: группе по устройству нужно устройство
+{}: a group by grouping needs its value	{}: группе по группировке нужно её значение
 {}: a layer name has at most {} characters	{}: имя слоя содержит не более {} знаков
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: имя слоя содержит только буквы от A до Z, цифры и знаки _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: экран нарисован, но для кабеля задано отсутствие экрана

@@ -15,6 +15,12 @@ fn sample(k: &SchemeKind) -> Value {
             let filter = json!({ "skip_kinds": ["Pe", "DcPlus"], "trades": ["electrical", "process"], "functions": ["fn.no"], "conductors": ["wire", "bundle"] });
             let mut wires = json!({ "per": "Wire", "scheme": "Format", "format": "{page}.{n}", "prefix": "W", "start": 5, "step": 2, "digits": 3, "hidden": true });
             wires.as_object_mut().unwrap().extend(filter.as_object().unwrap().clone());
+            let mut group = json!({
+                "name": "Cards", "by": "device", "device": { "id": 7, "project": "p" }, "group": "Safety", "extent": "potential", "scheme": "Format",
+                "format": "{page}.{n}", "prefix": "D", "start": 5, "step": 2, "digits": 3, "sub": { "scope": "page", "separator": "-" }
+            });
+            group.as_object_mut().unwrap().extend(filter.as_object().unwrap().clone());
+            wires["groups"] = json!([group]);
             let devices = json!({ "by_format": true, "format": "letter & page & n", "letters": { "Q": "letter & n" }, "start": 3, "step": 2, "reuse": "fill_gaps" });
             json!({ "name": "Plant", "description": "Power", "wires": wires, "devices": devices, "filter": filter })
         }
@@ -113,5 +119,24 @@ fn every_choice_of_a_numbering_scheme_is_taken() {
                 assert_eq!(k.schemes(s.project().unwrap())[0].0, scheme);
             }
         }
+    }
+}
+
+#[test]
+fn every_choice_of_a_group_is_taken() {
+    let k = kind("designation_scheme").unwrap();
+    let choices = |fields: &[Field]| -> Vec<(&'static str, &'static str)> {
+        let all = fields.iter().filter_map(|f| if let Edit::Choice(all) = f.edit { Some((f.key, all)) } else { None });
+        all.flat_map(|(key, all)| all.iter().map(move |(v, _)| (key, *v))).collect()
+    };
+    for (key, v, sub) in choices(GROUPS).into_iter().map(|(k, v)| (k, v, false)).chain(choices(SUB).into_iter().map(|(k, v)| (k, v, true))) {
+        let mut scheme = k.complete(sample(k));
+        let group = &mut scheme["wires"]["groups"][0];
+        let at = if sub { &mut group["sub"] } else { group };
+        at[key] = json!(v);
+        let mut s = new_session();
+        let (command, args) = k.set(&scheme);
+        run(&mut s, command, args).unwrap_or_else(|e| panic!("{key} {v}: {e}"));
+        assert_eq!(k.schemes(s.project().unwrap())[0].0, scheme);
     }
 }

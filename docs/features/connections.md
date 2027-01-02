@@ -339,6 +339,10 @@ lists leave the length empty. The commands that place or change definition point
 `wire_type`, `part` and `length`; `list_connections` and the report formats `connection.wire_type`,
 `connection.part` and `connection.length` give them.
 
+The **grouping** of a connection is a free text at its definition point, e.g. `Safety`. A group of the wire numbering
+can take all connections with one value (see the wire numbering). The same commands take it as `group`, and
+`list_connections` gives it.
+
 ## Connection symbols: T-junctions, corners, crossings and bridges
 
 Three devices on one potential can be wired as A–B and A–C or as A–B and B–C; the
@@ -527,6 +531,26 @@ the same way. They are library items: a standard of the project can bring them. 
 chosen beside *Number wires* (`renumber_wires --filter Control`), it limits that run, and all other connections keep
 their numbers. Commands: `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
 `import_designation_scheme`.
+
+**Groups of the wire numbering** number some connections in their own way. They stand in an order: the first group that
+takes a connection numbers it, no later one does, and the settings of the numbering number the rest. A group takes all
+connections, those at PLC connection points, those at a device or those with a value of the grouping, each limited by
+the filter of the numbering and by a filter of its own. It has its own designation, prefix and counter, and its own
+extent: one number for a connection, for every wire or for a potential. A **subcounter** counts behind the designation,
+so that connections with the same one differ (`24V.1`, `24V.2`); it starts again for every potential or page, or counts
+through the project. The groups belong to a scheme: the pane *Schemes* edits them, and the wire numbering names those
+in use.
+
+A group by device keeps the ID of the device, so it holds after the tag is changed. In another project the same ID can
+be of another device: there the group numbers nothing until its device is chosen again, and the pane, the wire numbering
+and the commands name it (`groups_without_device`). The groups never match by the tag. *Save as* and new projects from a
+template carry them along. On the command line, `set_wire_numbering` and `set_designation_scheme` take `groups`, with the
+device by its tag:
+
+```json
+[{ "name": "Cards", "by": "plc", "prefix": "D" },
+ { "name": "Supply", "by": "device", "device": "-T1", "extent": "wire", "scheme": "Potential", "sub": { "scope": "potential" } }]
+```
 
 The device numbering takes all devices, those on the current page, the devices selected on the page or
 those of a structure with everything below it (`=A1` also takes the devices of `=A1.P2`). *Only tags with

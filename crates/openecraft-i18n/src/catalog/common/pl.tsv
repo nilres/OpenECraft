@@ -34,6 +34,7 @@ Add link	Dodaj link
 Add to favorites	Dodaj do ulubionych
 Address	Adres
 Administrator	Administrator
+All connections of the filter	Wszystkie połączenia filtra
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Wszystkie słowa muszą wystąpić; AND, OR i NOT wielkimi literami, teksty w cudzysłowie, * i ? jako symbole wieloznaczne
 Aluminium	Aluminium
 Ambient temperature	Temperatura otoczenia
@@ -147,6 +148,7 @@ Connect	Połącz
 Connected devices	Podłączone urządzenia
 Connected to	Połączono z
 Connecting…	Łączenie…
+Connection	Połączenie
 Connection class	Klasa połączenia
 Connection class {} already exists	Klasa połączenia {} już istnieje
 Connection definition point	Punkt definicji połączenia
@@ -276,6 +278,9 @@ Equipotential bonding	Połączenia wyrównawcze
 Error	Błąd
 Errors	Błędy
 Escape route	Droga ewakuacyjna
+Every page	Każda strona
+Every potential	Każdy potencjał
+Every wire	Każdy przewód
 Exclude from bill of materials	Wyklucz z zestawienia materiałów
 Export	Eksport
 Export as CSV…	Eksportuj jako CSV…
@@ -343,6 +348,8 @@ Grid	Siatka
 Group	Grupa
 Group by	Grupuj według
 Group the pages by structure	Grupuj strony według struktury
+Grouping	Grupowanie
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Grupowanie połączenia (puste = brak): grupa numeracji przewodów może objąć wszystkie połączenia o jednej wartości
 Groups	Grupy
 Harness	Wiązka przewodów
 Harness data	Dane wiązki
@@ -685,6 +692,7 @@ PLC address {} used on several cards: {}	Adres PLC {} użyty na kilku kartach: {
 PLC address {} used {} times on card {}	Adres PLC {} użyty {} razy na karcie {}
 PLC card	Karta PLC
 PLC channels	Kanały PLC
+PLC connection points	Punkty połączeń PLC
 PV array	Instalacja PV
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Ilość w opakowaniu
@@ -1159,6 +1167,7 @@ Warnings	Ostrzeżenia
 Weather file (EPW)	Plik pogodowy (EPW)
 Weight	Masa
 White	Biały
+Whole project	Cały projekt
 Why the message is accepted	Dlaczego komunikat został zaakceptowany
 Width	Szerokość
 Width and height must be greater than 0	Szerokość i wysokość muszą być większe niż 0

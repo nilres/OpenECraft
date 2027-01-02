@@ -44,6 +44,7 @@ Add to favorites	Lisää suosikkeihin
 Address	Osoite
 Administrator	Järjestelmänvalvoja
 Advanced	Lisäasetukset
+All connections of the filter	Kaikki suodattimen yhteydet
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Kaikkien sanojen on löydyttävä; AND, OR ja NOT isoin kirjaimin, tekstit lainausmerkeissä, * ja ? jokerimerkkeinä
 Aluminium	Alumiini
 Ambient temperature	Ympäristön lämpötila
@@ -179,6 +180,7 @@ Connect	Yhdistä
 Connected devices	Liitetyt laitteet
 Connected to	Yhdistetty kohteeseen
 Connecting…	Yhdistetään…
+Connection	Yhteys
 Connection class	Yhteysluokka
 Connection class {} already exists	Yhteysluokka {} on jo olemassa
 Connection definition point	Yhteyden määrityspiste
@@ -321,6 +323,9 @@ Equipotential bonding	Potentiaalintasaus
 Error	Virhe
 Errors	Virheet
 Escape route	Poistumisreitti
+Every page	Jokainen sivu
+Every potential	Jokainen potentiaali
+Every wire	Jokainen johto
 Exclude from bill of materials	Jätä pois osaluettelosta
 Export	Vienti
 Export as CSV…	Vie CSV-muodossa…
@@ -399,6 +404,8 @@ Grid operator	Verkkoyhtiö
 Group	Ryhmä
 Group by	Ryhmittelyperuste
 Group the pages by structure	Ryhmittele sivut rakenteen mukaan
+Grouping	Ryhmittely
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Yhteyden ryhmittely (tyhjä = ei mitään): johtonumeroinnin ryhmä voi ottaa kaikki yhteydet, joilla on sama arvo
 Groups	Ryhmät
 Harness	Johtosarja
 Harness data	Johtosarjan tiedot
@@ -803,6 +810,7 @@ PLC address {} used on several cards: {}	PLC-osoitetta {} käytetään useissa k
 PLC address {} used {} times on card {}	PLC-osoitetta {} käytetään {} kertaa kortilla {}
 PLC card	PLC-kortti
 PLC channels	PLC-kanavat
+PLC connection points	PLC-liitäntäpisteet
 PV array	Aurinkopaneelikenttä
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Pakkauskoko
@@ -1354,6 +1362,7 @@ Weather file (EPW)	Säätiedosto (EPW)
 Weight	Paino
 When the variant is the one to take: an expression of the format language read at the device (e.g. device.location = \"A1\"); empty: only when it is chosen itself	Milloin muunnelma valitaan: muotoilukielen lauseke laitteen kohdalta luettuna (esim. device.location = \"A1\"); tyhjä: vain kun se valitaan itse
 White	Valkoinen
+Whole project	Koko projekti
 Why the message is accepted	Miksi ilmoitus on hyväksytty
 Width	Leveys
 Width and height must be greater than 0	Leveyden ja korkeuden on oltava suurempia kuin 0

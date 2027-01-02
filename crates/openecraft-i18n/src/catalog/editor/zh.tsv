@@ -10,6 +10,7 @@
 (included)	（已包含）
 (no cable highlighted)	（未突出显示电缆）
 (no category)	(无类别)
+(not in this project)	（不在此项目中）
 (project default)	（项目默认值）
 (repairable)	（可修复）
 (set, type to replace)	（已设置，输入以替换）
@@ -1053,6 +1054,7 @@ Duplicate	复制
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	例如电机一根、其制动器一根；否则每对设备一根电缆
 Each device tag of the column links to its device on a report page	该列的每个设备标识在报表页上链接到其设备
 Each example builds on the one before and shows more of the features.	每个示例都以前一个为起点，并展示更多功能。
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	每个组按自己的方式为其连接编号，其余连接按此处的设置编号。要更改组，请保存方案，编辑后再次使用
 Each point-to-point connection can belong to a harness	每个点对点连接都可以属于一个线束
 Each request can still be taken back with one undo or Restore	每个请求仍可通过一次撤销或“恢复”撤回
 Earlier in the order of the pages	在页顺序中前移
@@ -1357,7 +1359,9 @@ Group as assembly	组合为组件
 Group column	分组列
 Group in the symbol list, e.g. your company	符号列表中的组，例如你的公司
 Group the devices by their type (%, the type number of their part)	按类型对设备分组（%，其部件的型号）
+Groups by a device that is not in this project, which number nothing: {}	按不在此项目中的设备的组，不进行编号：{}
 Groups shown	显示的组
+Groups, in this order: {}	组，按此顺序：{}
 Guides (not imported)	参考线（不导入）
 HEATER=yes	HEATER=yes
 Half down	降一半
@@ -2010,6 +2014,7 @@ No changes since revision {}.	自修订 {} 以来没有更改。
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	此处没有缺少电缆的连接。位置之间的连接要求两个设备的标识符中都有位置 (+)。
 No data of other systems imported yet.	尚未导入其他系统的数据。
 No designation changes.	没有标识发生变化。
+No device	没有设备
 No device has its main function in the box.	没有设备的主功能位于框内。
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	尚无设备具有安装数据：请为设备分配带尺寸的部件（属性 › 部件）。
 No differences to {}.	与 {} 无差异。
@@ -3657,6 +3662,7 @@ This editor has the project open: close it, then try again	此编辑器已打开
 This end is connected; with the other end the wire is wired	此端已连接；另一端也连接后，导线即已接线
 This format is saved when the property is saved in the property database.	在属性数据库中保存该属性时，此格式才会保存。
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	此显卡驱动会将没有系统标题栏的窗口绘制在偏离鼠标指针的位置：OpenECraft 会保留系统标题栏
+This group numbers nothing: choose its device in this project	此组不进行编号：请在此项目中选择其设备
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	此安装由其软件包管理器或手动更新：OpenECraft 只会提示新版本。
 This page	此页
 This page contains schematic content which is not evaluated on non-schematic pages.	此页包含原理图内容，这些内容在非原理图页上不会被评估。
@@ -3878,7 +3884,6 @@ Whole building	整个建筑
 Whole line-up	整排
 Whole page	整页
 Whole page: {}	整页：{}
-Whole project	整个项目
 Whole words	全字匹配
 Width / going	宽度 / 踏步
 Width / height (mm)	宽度 / 高度 (mm)

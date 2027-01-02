@@ -922,6 +922,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Relé ochrany sítě a zařízení (napětí a frekvence)
 Ground floor	Přízemí
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Uzemněné vodiče musí být bílé nebo šedé (NFPA 79, 13.2.3)
+Group {}	Skupina {}
 HMI	HMI
 HTML document for printing	Dokument HTML pro tisk
 Half landing (two flights)	S mezipodestou (dvě ramena)
@@ -2591,6 +2592,7 @@ The project has no copper bars	Projekt nemá žádné měděné přípojnice
 The project has no device of this tag	Projekt nemá přístroj s tímto označením
 The project has no linked files collected in it	V projektu nejsou shromážděny žádné propojené soubory
 The project has no panel layout	Projekt nemá rozvržení rozváděče
+The project has no project ID yet, which a group by device needs: save it as a new project first	Projekt ještě nemá ID projektu, které skupina podle přístroje potřebuje: nejprve jej uložte jako nový projekt
 The project has no report blocks	Projekt nemá žádné bloky výkazů
 The project has several copper bars: name one	Projekt má několik měděných přípojnic: uveďte jednu
 The project has several enclosures: name one	Projekt má několik skříní: uveďte jednu
@@ -3271,6 +3273,8 @@ yellow	žlutá
 {}: \"{}\" is not one of {}	{}: \"{}\" není jednou z hodnot {}
 {}: a TT system needs a residual current device	{}: soustava TT vyžaduje proudový chránič
 {}: a cable has 1 to {} cores	{}: kabel má 1 až {} žil
+{}: a group by device needs a device	{}: skupina podle přístroje potřebuje přístroj
+{}: a group by grouping needs its value	{}: skupina podle seskupení potřebuje jeho hodnotu
 {}: a layer name has at most {} characters	{}: název vrstvy má nejvýše {} znaků
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: název vrstvy má jen písmena A až Z, číslice a znaky _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: stínění je nakresleno, ale kabel je nastaven bez stínění

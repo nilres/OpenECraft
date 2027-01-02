@@ -129,6 +129,7 @@ Bend radius of tubes as a multiple of the diameter	Bøjningsradius for slanger s
 Bend radius of wires as a multiple of the diameter	Bøjningsradius for ledninger som et multiplum af diameteren
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Bukninger mellem afsnittene: vinkel, e for på højkant, r<radius>, f.eks. 90; -90 e; 45 r10
 Between page and column (default .)	Mellem side og kolonne (standard .)
+Between the designation and the subcounter; empty: a full stop	Mellem betegnelsen og undertælleren; tom: et punktum
 Bill of materials to edit (CSV)	Stykliste til redigering (CSV)
 Bill of materials to edit (Excel)	Stykliste til redigering (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Binder et kabelskærmsymbol til en skærm i et kabel: dets forbindelser er skærmens
@@ -255,6 +256,7 @@ Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Omridsets hjørner i mm, mindst 3, f.eks. 0,0 100,0 100,80
 Cost of free air against ducts and routing paths	Omkostning for fri luft i forhold til kanaler og føringsveje
 Counting step (default 1)	Tællertrin (standard 1)
+Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2	Tæller efter betegnelsen, så forbindelser med samme betegnelse er forskellige: 24V.1, 24V.2
 Covers fitted; false takes them off	Afdækninger monteret; false tager dem af
 Creates a bus cable for the connection (without cable tag)	Opretter et buskabel til forbindelsen (uden kabelmærkning)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Opretter et kabel af bustypen (type, ledere, tværsnit) til hver busforbindelse uden kabel
@@ -565,6 +567,7 @@ Greatest distance of the conductor holders, mm (default 1000)	Største afstand m
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Største afstand mellem tagkrogene langs en skinne (jordmonteret: mellem stolperne langs et bord) i mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Sidens gitterstørrelse i mm, en af editorens gitterstørrelser (Vis › Gitterstørrelse), som editoren og kommandoerne fastgør til på siden (kun diagram-, oversigts- og grafiksider); 0: ingen egen, brugerens gitterstørrelse gælder i editoren og 4 mm i kommandoerne
 Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Gruppe af optioner, hvoraf kun én kan være aktiv, f.eks. Voltage (tom: ingen); er en anden i gruppen aktiv, slås optionen fra
+Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	Grupper i deres rækkefølge i stedet for de eksisterende (tom liste: ingen): den første, der tager en forbindelse, nummererer den, indstillingerne nummererer resten. Hver er et objekt: name, by (general, plc, device, property), device (dens mærkning), group (egenskaben Gruppering), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (undertæller: et objekt med scope (potential, page, project) og separator), skip_kinds, trades, functions og conductors (filteret, som i et skema)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Grupperer elementer i en samling, der markeres og flyttes samlet; uden navn forlader elementerne deres samlinger
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupper, der skal genereres, jokertegn tilladt (-X*, -W1); tom: alle
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Elementets grebspunkt: start (venstre eller øverste kant), center (standard) eller end på et apparats skinneclips; top_left, top, top_right, left, middle, right, bottom_left, bottom eller bottom_right på bagsiden; hole1, hole2 … for borehullerne i dets artikel
@@ -1114,6 +1117,7 @@ One counter for the devices of different identifying letters (-K1, -KT2, -KA3) i
 One end of the connection, e.g. -K1:13	Den ene ende af forbindelsen, f.eks. -K1:13
 One end, e.g. -K1:A1	Den ene ende, f.eks. -K1:A1
 One name per line; * stands for any characters, ? for one. Empty: all	Et navn pr. linje; * står for vilkårlige tegn, ? for ét. Tom: alle
+One number for	Ét nummer for
 One row per printed label instead of a count	Én række pr. udskrevet mærkat i stedet for et antal
 Only a cable duct can be closed or preferred	Kun en kabelkanal kan spærres eller foretrækkes
 Only a cutout has a shape, a diameter, a turn and a corner radius	Kun en udskæring har en form, en diameter, en drejning og en hjørneradius
@@ -1601,6 +1605,7 @@ Start again on every page whose designation (structure and document kind) differ
 Start and end are the same connection point	Start og slut er det samme tilslutningspunkt
 Start and end point of the line	Linjens start- og slutpunkt
 Start: device tag and connection point, e.g. -K1:A1	Start: enhedsmærkning og tilslutningspunkt, f.eks. -K1:A1
+Starts again for	Begynder forfra for
 State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off	Status for de ordrer, der er overdraget til produktionen: fremskridt, fejl, efterbearbejdning, programmer ændret siden overdragelsen
 Station name (empty: unassigned)	Stationsnavn (tom: utildelt)
 Station name, e.g. PLC1	Stationsnavn, f.eks. PLC1
@@ -1620,6 +1625,7 @@ Strip along the walls that is no part of the working plane, in mm (default 500)	
 Structure identifiers, aspects, work areas and letter codes	Strukturbetegnelser, aspekter, arbejdsområder og bogstavkoder
 Structure of a tag given automatically, e.g. =A1+CAB1	Struktur for en mærkning, der gives automatisk, f.eks. =A1+CAB1
 Structure of the target page: different (default), always or never	Målsidens struktur: different (standard), always eller never
+Subcounter	Undertæller
 Subprojects, model options and the project data check	Delprojekter, modeloptioner og kontrollen af projektdataene
 Suggest parts	Foreslå artikler
 Suggests parts for the devices that have none	Foreslår artikler til enheder, der ikke har nogen
@@ -1650,6 +1656,7 @@ Take the blind away	Fjern solafskærmningen
 Take the cut lengths over as cable lengths	Overtag afkortningslængderne som kabellængder
 Take the light distribution away	Fjern lysfordelingen
 Take the year of weather away	Fjern vejråret
+Takes	Tager
 Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Overtager en maskine med værktøjer, undtagelser og programformat fra filen fra eksporten cnc_machine i projektet; indstillinger i filen, som denne version ikke kender, nævnes i unknown
 Takes a piece of furniture out of its room	Fjerner et møbel fra dets rum
 Takes a task area out of its room	Fjerner et synsopgaveområde fra dets rum
@@ -1706,6 +1713,7 @@ The clocks run in the time zone of the longitude of the plot again	Urene går ig
 The configuration (JSON)	Konfigurationen (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Tilslutningspunkterne for symbolet {} ({}) er ikke dem for en funktion i artiklen {} ({})
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Forbindelserne, som en kørsel med skemaets navn omfatter: skip_kinds (udeladte potentialtyper: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (nøgler til funktionsdefinitioner) og conductors (wire, cable, bundle), hver en liste, tom: alle. Uden det filteret i dets ledningsnummerering
+The connections at this device, whatever tag it has later. For a scheme from another project choose the device again	Forbindelserne ved denne enhed, uanset hvilken mærkning den får senere. Vælg enheden igen for et skema fra et andet projekt
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Indholdet af CSV-filen med kolonnerna id, part_number, quantity og, for også at ændre dem, position
 The content of the file (JSON)	Filens indhold (JSON)
 The copies would leave the page	Kopierne ville komme uden for siden
@@ -1724,6 +1732,7 @@ The end: from or to	Enden: from eller to
 The feedback (CSV with header or JSON)	Tilbagemeldingen (CSV med overskriftsrække eller JSON)
 The fields of its dialog with their values	Felterne i dens dialog med deres værdier
 The file the new revision was read from, to link instead (default: the linked file stays)	Filen, den nye revision blev læst fra, som skal knyttes i stedet (standard: den tilknyttede fil bevares)
+The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes	Den første gruppe, der tager en forbindelse, nummererer den, og ingen senere. Indstillingerne ovenfor nummererer de forbindelser, ingen gruppe tager
 The first page number must not be negative	Første sidenummer må ikke være negativt
 The first terminal of a block is on its top level instead of the bottom	Den første klemme i en blok sidder på den øverste etage i stedet for den nederste
 The format xlsx needs a path	Formatet xlsx kræver en sti
@@ -1819,6 +1828,7 @@ The two ends of the dimension have no distance in its direction	Målsætningens 
 The value must be a number	Værdien skal være et tal
 The value of the input {} must be a text	Værdien af inputtet {} skal være en tekst
 The value of {} must be a text, a number or true/false	Værdien af {} skal være en tekst, et tal eller true/false
+The value the connections have at their connection definition point	Værdien, som forbindelserne har i deres forbindelsesdefinitionspunkt
 The value; empty removes the project's value	Værdien; tom fjerner projektets værdi
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Værdierne er tekster på kildesproget: ordbogen oversætter dem, og missing_words viser dem (kun tekstegenskaber; udeladt beholder en omdefinering markeringen)
 The view {} has no group {}	Visningen {} har ingen gruppe {}

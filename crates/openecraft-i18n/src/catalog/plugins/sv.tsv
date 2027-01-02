@@ -129,6 +129,7 @@ Bend radius of tubes as a multiple of the diameter	Böjradie för slangar som en
 Bend radius of wires as a multiple of the diameter	Böjradie för ledningar som en multipel av diametern
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Bockningar mellan avsnitten: vinkel, e för högkant, r<radie>, t.ex. 90; -90 e; 45 r10
 Between page and column (default .)	Mellan sida och kolumn (standard .)
+Between the designation and the subcounter; empty: a full stop	Mellan beteckningen och underräknaren; tomt: en punkt
 Bill of materials to edit (CSV)	Stycklista att redigera (CSV)
 Bill of materials to edit (Excel)	Stycklista att redigera (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Binder en kabelskärmsymbol till en skärm i en kabel: dess förbindningar är skärmens
@@ -255,6 +256,7 @@ Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Konturens hörn i mm, minst 3, t.ex. 0,0 100,0 100,80
 Cost of free air against ducts and routing paths	Kostnad för fri förläggning jämfört med kanaler och dragningsvägar
 Counting step (default 1)	Räknarsteg (standard 1)
+Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2	Räknar efter beteckningen så att förbindelser med samma beteckning skiljer sig: 24V.1, 24V.2
 Covers fitted; false takes them off	Kåpor monterade; false tar av dem
 Creates a bus cable for the connection (without cable tag)	Skapar en busskabel för anslutningen (utan kabelbeteckning)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Skapar en kabel av busstypen (typ, ledare, tvärsnitt) för varje bussanslutning utan kabel
@@ -565,6 +567,7 @@ Greatest distance of the conductor holders, mm (default 1000)	Största avstånd 
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Största avstånd mellan takkrokarna längs en skena (markmonterat: mellan stolparna längs ett bord) i mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Sidans rutnätsstorlek i mm, en av redigerarens rutnätsstorlekar (Visa › Rutnätsstorlek), som redigeraren och kommandona fäster mot på sidan (endast kretsschema-, översikts- och grafiksidor); 0: ingen egen, användarens rutnätsstorlek gäller i redigeraren och 4 mm i kommandona
 Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Grupp av alternativ där bara ett kan vara aktivt, t.ex. Voltage (tomt: ingen); är ett annat i gruppen aktivt stängs alternativet av
+Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	Grupper i sin ordning, i stället för de befintliga (tom lista: inga): den första som tar en förbindelse numrerar den, inställningarna numrerar resten. Var och en är ett objekt: name, by (general, plc, device, property), device (dess beteckning), group (egenskapen Gruppering), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (underräknare: ett objekt med scope (potential, page, project) och separator), skip_kinds, trades, functions och conductors (filtret, som i ett schema)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Grupperar objekt till en byggrupp som markeras och flyttas tillsammans; utan namn lämnar objekten sina byggrupper
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupper att generera, jokertecken tillåtna (-X*, -W1); tomt: alla
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Elementets greppunkt: start (vänster eller övre kant), center (standard) eller end på en apparats skenfäste; top_left, top, top_right, left, middle, right, bottom_left, bottom eller bottom_right på baksidan; hole1, hole2 … för borrhålen i dess artikel
@@ -1114,6 +1117,7 @@ One counter for the devices of different identifying letters (-K1, -KT2, -KA3) i
 One end of the connection, e.g. -K1:13	Ena änden av förbindelsen, t.ex. -K1:13
 One end, e.g. -K1:A1	En ände, t.ex. -K1:A1
 One name per line; * stands for any characters, ? for one. Empty: all	Ett namn per rad; * står för valfria tecken, ? för ett. Tomt: alla
+One number for	Ett nummer för
 One row per printed label instead of a count	En rad per utskriven etikett i stället för ett antal
 Only a cable duct can be closed or preferred	Endast en kabelkanal kan spärras eller föredras
 Only a cutout has a shape, a diameter, a turn and a corner radius	Bara ett urtag har en form, en diameter, en vridning och en hörnradie
@@ -1601,6 +1605,7 @@ Start again on every page whose designation (structure and document kind) differ
 Start and end are the same connection point	Början och slut är samma anslutningspunkt
 Start and end point of the line	Linjens start- och slutpunkt
 Start: device tag and connection point, e.g. -K1:A1	Start: apparatbeteckning och anslutningspunkt, t.ex. -K1:A1
+Starts again for	Börjar om för
 State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off	Status för de order som lämnats över till produktionen: förlopp, fel, omarbetning, program som ändrats sedan överlämningen
 Station name (empty: unassigned)	Stationsnamn (tomt: otilldelat)
 Station name, e.g. PLC1	Stationsnamn, t.ex. PLC1
@@ -1620,6 +1625,7 @@ Strip along the walls that is no part of the working plane, in mm (default 500)	
 Structure identifiers, aspects, work areas and letter codes	Strukturbeteckningar, aspekter, arbetsområden och bokstavskoder
 Structure of a tag given automatically, e.g. =A1+CAB1	Struktur för en beteckning som ges automatiskt, t.ex. =A1+CAB1
 Structure of the target page: different (default), always or never	Målsidans struktur: different (standard), always eller never
+Subcounter	Underräknare
 Subprojects, model options and the project data check	Delprojekt, modellalternativ och kontrollen av projektdata
 Suggest parts	Föreslå artiklar
 Suggests parts for the devices that have none	Föreslår artiklar för apparater som saknar artikel
@@ -1650,6 +1656,7 @@ Take the blind away	Ta bort solskyddet
 Take the cut lengths over as cable lengths	Överför kaplängderna som kabellängder
 Take the light distribution away	Ta bort ljusfördelningen
 Take the year of weather away	Ta bort väderåret
+Takes	Tar
 Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Tar in en maskin med verktyg, undantag och programformat från filen från exporten cnc_machine i projektet; inställningar i filen som den här versionen inte känner till anges i unknown
 Takes a piece of furniture out of its room	Tar bort en möbel från dess rum
 Takes a task area out of its room	Tar bort ett synuppgiftsområde från dess rum
@@ -1706,6 +1713,7 @@ The clocks run in the time zone of the longitude of the plot again	Klockorna gå
 The configuration (JSON)	Konfigurationen (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Anslutningspunkterna för symbolen {} ({}) är inte de för en funktion hos artikeln {} ({})
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Förbindelserna som en körning med schemats namn omfattar: skip_kinds (utelämnade potentialtyper: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (nycklar till funktionsdefinitioner) och conductors (wire, cable, bundle), var och en en lista, tomt: alla. Utan det filtret i dess ledningsnumrering
+The connections at this device, whatever tag it has later. For a scheme from another project choose the device again	Förbindelserna vid denna apparat, oavsett vilken beteckning den får senare. Välj apparaten igen för ett schema från ett annat projekt
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Innehållet i CSV-filen med kolumnerna id, part_number, quantity och, för att ändra även dem, position
 The content of the file (JSON)	Filens innehåll (JSON)
 The copies would leave the page	Kopiorna skulle hamna utanför sidan
@@ -1724,6 +1732,7 @@ The end: from or to	Änden: from eller to
 The feedback (CSV with header or JSON)	Återkopplingen (CSV med rubrikrad eller JSON)
 The fields of its dialog with their values	Fälten i dess dialogruta med sina värden
 The file the new revision was read from, to link instead (default: the linked file stays)	Filen som den nya revisionen lästes från, att länka i stället (standard: den länkade filen behålls)
+The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes	Den första gruppen som tar en förbindelse numrerar den, och ingen senare. Inställningarna ovan numrerar förbindelserna som ingen grupp tar
 The first page number must not be negative	Första sidnumret får inte vara negativt
 The first terminal of a block is on its top level instead of the bottom	Den första plinten i ett block sitter på den översta våningen i stället för den nedersta
 The format xlsx needs a path	Formatet xlsx kräver en sökväg
@@ -1819,6 +1828,7 @@ The two ends of the dimension have no distance in its direction	Måttsättningen
 The value must be a number	Värdet måste vara ett tal
 The value of the input {} must be a text	Värdet på inmatningen {} måste vara en text
 The value of {} must be a text, a number or true/false	Värdet av {} måste vara en text, ett tal eller true/false
+The value the connections have at their connection definition point	Värdet som förbindelserna har i sin förbindelsedefinitionspunkt
 The value; empty removes the project's value	Värdet; tomt tar bort projektets värde
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Värdena är texter på källspråket: ordlistan översätter dem och missing_words listar dem (endast textegenskaper; utelämnat behåller en omdefinition markeringen)
 The view {} has no group {}	Vyn {} har ingen grupp {}

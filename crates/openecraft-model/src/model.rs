@@ -242,6 +242,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// The project can have numbering schemes of wires and devices ([`Project::designation_schemes`], roadmap F25.3), and the wire
 /// numbering a filter and hidden numbers ([`WireNumbering::filter`], [`WireNumbering::hidden`]), left out when not set, which
 /// 0.1.8 would drop on a save.
+/// The wire numbering can have groups ([`WireNumbering::groups`]) and a connection definition point the grouping property
+/// ([`ConnDef::group`], roadmap F25.4), left out when not set, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
 /// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
 ///
@@ -4252,6 +4254,10 @@ pub struct WireNumbering {
     /// The connections that get a number; the others lose an automatic one.
     #[serde(flatten)]
     pub filter: designation_schemes::ConnectionFilter,
+    /// Groups in their order: the first that takes a connection numbers it, its own way. Those no group takes are numbered by
+    /// the settings above.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub groups: Vec<designation_schemes::NumberGroup>,
     /// The pages do not show the numbers; labels placed on a wire still do.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub hidden: bool,
@@ -4267,7 +4273,7 @@ fn is_one(v: &u32) -> bool {
 
 impl Default for WireNumbering {
     fn default() -> Self {
-        WireNumbering { scheme: NumberScheme::Sequential, per: NumberPer::Connection, prefix: String::new(), start: 1, format: String::new(), digits: 0, step: 1, filter: Default::default(), hidden: false }
+        WireNumbering { scheme: NumberScheme::Sequential, per: NumberPer::Connection, prefix: String::new(), start: 1, format: String::new(), digits: 0, step: 1, filter: Default::default(), groups: Vec::new(), hidden: false }
     }
 }
 
@@ -4891,6 +4897,10 @@ pub struct ConnDef {
     pub core: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub description: String,
+    /// The grouping property of the connection: a group of the wire numbering can take those with one value of it
+    /// ([`designation_schemes::GroupBy::Property`]).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub group: String,
 }
 
 device_ref::ref_pairs!(ConnDef, |w| [device_ref::pair::cable(w.cable_ref, &w.cable), 0], |w, [id, _]| if id != 0 {

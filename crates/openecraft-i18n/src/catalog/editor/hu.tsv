@@ -10,6 +10,7 @@
 (included)	(tartalmazza)
 (no cable highlighted)	(nincs kiemelt kábel)
 (no category)	(nincs kategória)
+(not in this project)	(nincs ebben a projektben)
 (project default)	(projekt alapértelmezése)
 (repairable)	(javítható)
 (set, type to replace)	(beállítva, írjon be a cseréhez)
@@ -1083,6 +1084,7 @@ E.g. one for the motor and one for its brake; otherwise one cable per pair of de
 EPLAN master data: {}	EPLAN-törzsadatok: {}
 Each device tag of the column links to its device on a report page	Az oszlop minden eszközjele egy jelentésoldalon az eszközére mutat
 Each example builds on the one before and shows more of the features.	Minden példa az előzőre épül, és több funkciót mutat be.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Minden csoport a maga módján számozza a hozzá tartozó összeköttetéseket, a többit az itteni beállítások. A csoportok módosításához mentsen egy sémát, szerkessze, majd használja újra
 Each point-to-point connection can belong to a harness	Minden pont-pont összeköttetés tartozhat egy kábelköteghez
 Each request can still be taken back with one undo or Restore	Minden kérés továbbra is visszavonható egyetlen visszavonással vagy a Visszaállítással
 Earlier in the order of the pages	Előbbre az oldalak sorrendjében
@@ -1395,7 +1397,9 @@ Group as assembly	Csoportosítás szerelvényként
 Group column	Csoportosító oszlop
 Group in the symbol list, e.g. your company	Csoport a szimbólumlistában, pl. az Ön cége
 Group the devices by their type (%, the type number of their part)	Készülékek csoportosítása típus szerint (%, az alkatrészük típusszáma)
+Groups by a device that is not in this project, which number nothing: {}	Ebben a projektben nem lévő készülék szerinti csoportok, amelyek semmit sem számoznak: {}
 Groups shown	Megjelenített csoportok
+Groups, in this order: {}	Csoportok ebben a sorrendben: {}
 Guides (not imported)	Segédvonalak (nem importálódnak)
 HEATER=yes	FUTES=igen
 Half down	Félig lent
@@ -2068,6 +2072,7 @@ No changes since revision {}.	Nincs változás a(z) {} revízió óta.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Itt nincs kábel nélküli összeköttetés. A helyek közötti összeköttetésekhez mindkét eszköz azonosítójában hely (+) kell.
 No data of other systems imported yet.	Még nincsenek más rendszerekből importált adatok.
 No designation changes.	Egy megnevezés sem változik.
+No device	Nincs készülék
 No device has its main function in the box.	Egyetlen készülék főfunkciója sincs a keretben.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Még egyik készüléknek sincsenek szerelési adatai: rendeljen a készülékekhez méretekkel rendelkező alkatrészeket (Tulajdonságok › Alkatrészek).
 No differences to {}.	Nincs különbség ehhez képest: {}.
@@ -3776,6 +3781,7 @@ This editor has the project open: close it, then try again	A projekt ebben a sze
 This end is connected; with the other end the wire is wired	Ez a vég be van kötve; a másik véggel együtt a vezeték bekötött
 This format is saved when the property is saved in the property database.	Ez a formátum akkor kerül mentésre, amikor a tulajdonságot a tulajdonság-adatbázisban menti.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Ez a grafikus illesztőprogram a rendszer címsora nélküli ablakot az egérmutatóhoz képest eltolva rajzolja: az OpenECraft megtartja
+This group numbers nothing: choose its device in this project	Ez a csoport semmit sem számoz: válassza ki a készülékét ebben a projektben
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Ezt a telepítést a csomagkezelője vagy kézzel lehet frissíteni: az OpenECraft csak jelzi az új verziót.
 This page	Ez az oldal
 This page contains schematic content which is not evaluated on non-schematic pages.	Az oldal kapcsolásirajz-tartalmat tartalmaz, amely nem kapcsolási rajz típusú oldalakon nem kerül kiértékelésre.
@@ -4001,7 +4007,6 @@ Whole building	Egész épület
 Whole line-up	Teljes sor
 Whole page	Teljes oldal
 Whole page: {}	Teljes oldal: {}
-Whole project	Teljes projekt
 Whole words	Csak teljes szavak
 Width / going	Szélesség / fellépő
 Width / height (mm)	Szélesség / magasság (mm)

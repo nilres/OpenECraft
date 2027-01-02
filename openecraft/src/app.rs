@@ -1024,7 +1024,7 @@ impl App {
                     let (name, keep) = (path.clone(), files::Keep::Backup(path.clone(), Vec::new()));
                     let open = Box::new(move |app: &mut App, ctx: &egui::Context, copy: bool| {
                         if copy {
-                            prj.info.id.clear();
+                            prj.set_id(String::new());
                             return app.session.replace(prj, None, None);
                         }
                         app.check_last_merge(ctx, &path);
@@ -1385,7 +1385,7 @@ impl App {
                     if copy && unsaved {
                         app.detach_copy();
                     } else if copy {
-                        project.info.id.clear();
+                        project.set_id(String::new());
                         app.session.replace(project, None, None);
                     } else if unsaved {
                         app.session.attach_store_to(project);

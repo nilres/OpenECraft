@@ -876,6 +876,7 @@ Graphics A4 portrait	图形 A4 纵向
 Greenline	绿线
 Ground floor	一层
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	接地导体必须为白色或灰色 (NFPA 79, 13.2.3)
+Group {}	组 {}
 HMI	HMI
 HTML document for printing	用于打印的 HTML 文档
 Half landing (two flights)	双跑（中间平台）
@@ -2458,6 +2459,7 @@ The project has no copper bars	项目没有铜排
 The project has no device of this tag	项目中没有此标识的设备
 The project has no linked files collected in it	项目中没有已收集的链接文件
 The project has no panel layout	项目没有安装板布局
+The project has no project ID yet, which a group by device needs: save it as a new project first	项目还没有项目 ID，而按设备的组需要它：请先另存为新项目
 The project has no report blocks	项目中没有报表块
 The project has several copper bars: name one	项目有多个铜排：请指定一个
 The project has several enclosures: name one	项目有多个机柜：请指定一个
@@ -3111,6 +3113,8 @@ yellow	黄色
 {}: \"{}\" is not one of {}	{}：\"{}\" 不是 {} 之一
 {}: a TT system needs a residual current device	{}：TT 系统需要剩余电流保护装置
 {}: a cable has 1 to {} cores	{}：电缆有 1 到 {} 根芯线
+{}: a group by device needs a device	{}：按设备的组需要一个设备
+{}: a group by grouping needs its value	{}：按分组的组需要其值
 {}: a layer name has at most {} characters	{}：图层名称最多 {} 个字符
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}：图层名称只能包含字母 A 到 Z、数字和字符 _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: 已绘制屏蔽, 但电缆设置为无屏蔽

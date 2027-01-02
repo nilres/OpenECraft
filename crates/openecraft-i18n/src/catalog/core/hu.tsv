@@ -920,6 +920,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Hálózat- és rendszervédelmi relé (feszültség és frekvencia)
 Ground floor	Földszint
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	A földelt vezetőknek fehérnek vagy szürkének kell lenniük (NFPA 79, 13.2.3)
+Group {}	{}. csoport
 HMI	HMI
 HTML document for printing	HTML-dokumentum nyomtatáshoz
 Half landing (two flights)	Félpihenős (két kar)
@@ -2587,6 +2588,7 @@ The project has no copper bars	A projektben nincsenek rézsínek
 The project has no device of this tag	A projektben nincs ilyen jelölésű eszköz
 The project has no linked files collected in it	A projektben nincsenek összegyűjtött hivatkozott fájlok
 The project has no panel layout	A projektnek nincs szekrényelrendezése
+The project has no project ID yet, which a group by device needs: save it as a new project first	A projektnek még nincs projektazonosítója, amelyre a készülék szerinti csoportnak szüksége van: előbb mentse új projektként
 The project has no report blocks	A projektnek nincsenek kimutatásblokkjai
 The project has several copper bars: name one	A projektben több rézsín van: nevezzen meg egyet
 The project has several enclosures: name one	A projektben több szekrény van: nevezzen meg egyet
@@ -3265,6 +3267,8 @@ yellow	sárga
 {}: \"{}\" is not one of {}	{}: \"{}\" nem szerepel ezek között: {}
 {}: a TT system needs a residual current device	{}: a TT-rendszerhez áram-védőkapcsoló szükséges
 {}: a cable has 1 to {} cores	{}: egy kábelnek 1–{} ere van
+{}: a group by device needs a device	{}: a készülék szerinti csoporthoz készülék kell
+{}: a group by grouping needs its value	{}: a csoportosítás szerinti csoporthoz annak értéke kell
 {}: a layer name has at most {} characters	{}: a rétegnév legfeljebb {} karakter
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: a rétegnév csak A–Z betűkből, számjegyekből és a _ - $ . karakterekből állhat
 {}: a shield is drawn, but the cable is set to have none	{}: árnyékolás van rajzolva, de a kábel árnyékolás nélkülire van állítva

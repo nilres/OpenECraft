@@ -10,6 +10,7 @@
 (included)	(incluído)
 (no cable highlighted)	(nenhum cabo realçado)
 (no category)	(sem categoria)
+(not in this project)	(não está neste projeto)
 (project default)	(padrão do projeto)
 (repairable)	(reparável)
 (set, type to replace)	(definida, digite para substituir)
@@ -1081,6 +1082,7 @@ Duplicate	Duplicar
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	P. ex., um para o motor e um para o freio; caso contrário, um cabo por par de dispositivos
 Each device tag of the column links to its device on a report page	Cada identificação de dispositivo da coluna leva ao seu dispositivo em uma página de relatório
 Each example builds on the one before and shows more of the features.	Cada exemplo se baseia no anterior e mostra mais funções.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Cada grupo numera à sua maneira as conexões que toma, as configurações aqui numeram o resto. Para alterar os grupos, salve um esquema, edite-o e use-o novamente
 Each point-to-point connection can belong to a harness	Cada conexão ponto a ponto pode pertencer a um chicote
 Each request can still be taken back with one undo or Restore	Cada solicitação ainda pode ser desfeita com um desfazer ou Restaurar
 Earlier in the order of the pages	Antes na ordem das páginas
@@ -1393,7 +1395,9 @@ Group as assembly	Agrupar como conjunto
 Group column	Coluna de agrupamento
 Group in the symbol list, e.g. your company	Grupo na lista de símbolos, por exemplo, sua empresa
 Group the devices by their type (%, the type number of their part)	Agrupar os dispositivos por tipo (%, o número do tipo da sua peça)
+Groups by a device that is not in this project, which number nothing: {}	Grupos por um dispositivo que não está neste projeto, que não numeram nada: {}
 Groups shown	Grupos exibidos
+Groups, in this order: {}	Grupos, nesta ordem: {}
 Guides (not imported)	Guias (não importadas)
 HEATER=yes	AQUECEDOR=sim
 Half down	Meio abaixada
@@ -2065,6 +2069,7 @@ No changes since revision {}.	Nenhuma alteração desde a revisão {}.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Nenhuma conexão sem cabo aqui. Conexões entre locais precisam de um local (+) no identificador dos dois dispositivos.
 No data of other systems imported yet.	Nenhum dado de outros sistemas importado ainda.
 No designation changes.	Nenhuma designação muda.
+No device	Nenhum dispositivo
 No device has its main function in the box.	Nenhum dispositivo tem sua função principal na caixa.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Nenhum dispositivo tem dados de montagem ainda: atribua peças com dimensões aos dispositivos (Propriedades › Peças).
 No differences to {}.	Nenhuma diferença em relação a {}.
@@ -3772,6 +3777,7 @@ This editor has the project open: close it, then try again	Este editor tem o pro
 This end is connected; with the other end the wire is wired	Esta extremidade está conectada; com a outra, o fio está fiado
 This format is saved when the property is saved in the property database.	Este formato é salvo quando a propriedade é salva no banco de dados de propriedades.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Este driver gráfico desenha uma janela sem a barra de título do sistema deslocada em relação ao ponteiro do mouse: o OpenECraft a mantém
+This group numbers nothing: choose its device in this project	Este grupo não numera nada: escolha o seu dispositivo neste projeto
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Esta instalação é atualizada pelo seu gerenciador de pacotes ou manualmente: o OpenECraft apenas avisa de uma nova versão.
 This page	Esta página
 This page contains schematic content which is not evaluated on non-schematic pages.	Esta página contém conteúdo de esquema elétrico que não é avaliado em páginas que não são de esquema elétrico.
@@ -3997,7 +4003,6 @@ Whole building	Edifício inteiro
 Whole line-up	Fila inteira
 Whole page	Página inteira
 Whole page: {}	Página inteira: {}
-Whole project	Projeto inteiro
 Whole words	Palavras inteiras
 Width / going	Largura / piso
 Width / height (mm)	Largura / altura (mm)

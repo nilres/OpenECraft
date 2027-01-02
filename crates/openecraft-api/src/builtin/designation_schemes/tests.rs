@@ -84,3 +84,36 @@ fn the_commands_make_one_step_each() {
     let file = crate::builtin::step_testing::read(&p, &with, "export_designation_scheme", json!({ "name": "A" })).unwrap();
     step(&p, &prj, "import_designation_scheme", json!({ "json": file["json"] }), true, &[]);
 }
+
+/// The devices of another project have the same IDs for other devices: the answer names the group, and it numbers nothing.
+#[test]
+fn a_group_by_device_of_another_project_is_named_and_numbers_nothing() {
+    let session = |id: &str| {
+        let mut s = demo_session();
+        let prj = s.project_mut().unwrap();
+        prj.info.id = id.into();
+        prj.sync_device_ids();
+        s
+    };
+    let mut a = session("one");
+    let groups = json!([{ "name": "Breaker", "by": "device", "device": "-Q1", "prefix": "Q" }]);
+    let set = run(&mut a, "set_wire_numbering", json!({ "groups": groups })).unwrap();
+    assert_eq!((&set["groups"][0]["device_tag"], &set["groups_without_device"]), (&json!("-Q1"), &json!([])));
+    run(&mut a, "renumber_wires", json!({ "overwrite_fixed": true })).unwrap();
+    let of_group = |s: &Session| numbers(s.project().unwrap()).values().filter(|n| n.starts_with('Q')).count();
+    assert!(of_group(&a) > 0);
+    run(&mut a, "set_designation_scheme", json!({ "name": "Plant", "current": "wires" })).unwrap();
+    let file = run(&mut a, "export_designation_scheme", json!({ "name": "Plant" })).unwrap();
+
+    let mut b = session("two");
+    let listed = run(&mut b, "import_designation_scheme", json!({ "json": file["json"] })).unwrap();
+    assert_eq!(listed["schemes"][0]["groups_without_device"], json!(["Breaker"]));
+    assert_eq!(listed["schemes"][0]["wires"]["groups"][0]["device_tag"], Value::Null);
+    run(&mut b, "use_designation_scheme", json!({ "name": "Plant" })).unwrap();
+    run(&mut b, "renumber_wires", json!({ "overwrite_fixed": true })).unwrap();
+    assert_eq!(of_group(&b), 0);
+    // Its device chosen here.
+    let wires = json!({ "groups": [{ "name": "Breaker", "by": "device", "device": "-Q1", "prefix": "Q" }] });
+    let listed = run(&mut b, "set_designation_scheme", json!({ "name": "Plant", "wires": wires })).unwrap();
+    assert_eq!(listed["schemes"][0]["groups_without_device"], json!([]));
+}

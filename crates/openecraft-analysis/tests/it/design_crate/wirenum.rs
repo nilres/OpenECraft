@@ -1,6 +1,8 @@
 use openecraft_core::wirenum::*;
 // uses of the module
 use openecraft_core::model::*;
+use openecraft_core::model::designation_schemes::{Extent, GroupBy, GroupDevice, NumberGroup, SubCounter, SubScope};
+use openecraft_core::model::plc_hw::PointGroup;
 use openecraft_core::netlist::{Net, Netlist};
 use std::collections::{HashMap, HashSet};
 use openecraft_core::sample::demo_project;
@@ -479,4 +481,137 @@ fn hidden_numbers_stay_on_the_connections_and_off_the_pages() {
     assert!((0..prj.pages.len()).all(|p| numbers_drawn(&prj, &open, p).is_empty()));
     assert!(numbers_drawn_by_page(&prj, &open).iter().all(Vec::is_empty) && numbers_drawn_by_page(&prj, &open).len() == prj.pages.len());
     assert_eq!(wire_numbers(&prj, &open, None), before);
+}
+
+/// Two PLC inputs of -A1, then the coils -K1 and -K2, each on a wire of its own (20 to 23).
+fn inputs_and_coils() -> Project {
+    use openecraft_core::geom::p;
+    let mut prj = Project::default();
+    for (i, (sym, tag)) in [("plc_in", "-A1"), ("plc_in", "-A1"), ("coil", "-K1"), ("coil", "-K2")].into_iter().enumerate() {
+        let (def, pos) = (openecraft_core::symbols::builtin(sym).unwrap(), p(60.0 + 40.0 * i as f32, 100.0));
+        let (at, pins) = (def.pin_world(0, pos, 0, false), def.pins.iter().map(|x| x.label.to_string()).collect());
+        prj.pages[0].symbols.push(SymbolInst { id: i as u64 + 1, sym: sym.into(), pos, tag: tag.into(), pins, ..Default::default() });
+        prj.pages[0].wires.push(Wire { id: i as u64 + 20, a: p(at.x, 80.0), b: at, ..Default::default() });
+    }
+    with_device_ids(prj)
+}
+
+/// `prj` built by hand with the IDs of its devices after those of its objects.
+fn with_device_ids(mut prj: Project) -> Project {
+    prj.info.id = "one".into();
+    prj.use_client(0);
+    prj.sync_device_ids();
+    prj
+}
+
+/// The numbers of the wires `ids` after a run with `groups` before the settings of `prj`.
+fn grouped<const N: usize>(prj: &mut Project, groups: Vec<NumberGroup>, ids: [u64; N]) -> [String; N] {
+    prj.wire_numbering.groups = groups;
+    let (open, bridged) = nets(prj);
+    renumber(prj, &open, &bridged, false);
+    ids.map(|id| wire_number(prj, id))
+}
+
+/// F25.4: the first group that takes a connection numbers it, a later one does not number it again, the settings number the rest.
+#[test]
+fn two_groups_number_the_plc_connections_and_the_rest_in_order() {
+    let mut prj = inputs_and_coils();
+    let ids = [20, 21, 22, 23];
+    prj.wire_numbering.prefix = "W".into();
+    assert_eq!(grouped(&mut prj, Vec::new(), ids), ["W1", "W2", "W3", "W4"], "without groups as before");
+    let plc = NumberGroup { by: GroupBy::Plc, prefix: "D".into(), ..Default::default() };
+    let all = NumberGroup { prefix: "E".into(), start: 10, ..Default::default() };
+    assert_eq!(grouped(&mut prj, vec![plc.clone()], ids), ["D1", "D2", "W1", "W2"]);
+    assert_eq!(grouped(&mut prj, vec![plc.clone(), all.clone()], ids), ["D1", "D2", "E10", "E11"]);
+    assert_eq!(grouped(&mut prj, vec![all, plc.clone()], ids), ["E10", "E11", "E12", "E13"], "the order counts");
+    // Two groups that count alike give no number twice.
+    let coils = NumberGroup { prefix: "D".into(), ..Default::default() };
+    assert_eq!(grouped(&mut prj, vec![plc.clone(), coils], ids), ["D1", "D2", "D3", "D4"]);
+    // The supply of the card is no signal.
+    prj.put_function_value(1, "plc.function_group", PointGroup::CardSupply.value());
+    assert_eq!(grouped(&mut prj, vec![plc], ids), ["W1", "D1", "W2", "W3"]);
+}
+
+#[test]
+fn a_group_by_device_keeps_it_when_it_is_renamed_and_takes_none_of_another_project() {
+    let mut prj = inputs_and_coils();
+    let ids = [20, 22, 23];
+    let k1 = NumberGroup { by: GroupBy::Device, device: Some(GroupDevice::of(&prj, "-K1").unwrap()), prefix: "C".into(), ..Default::default() };
+    assert_eq!(grouped(&mut prj, vec![k1.clone()], ids), ["1", "C1", "3"]);
+    openecraft_core::ops::rename_device(&mut prj, "-K1", "-K9");
+    openecraft_core::ops::rename_device(&mut prj, "-K2", "-K1");
+    assert_eq!(grouped(&mut prj, vec![k1.clone()], ids), ["1", "C1", "3"], "the device, not its tag");
+    // In another project the ID can be of another device: no connection is taken by mistake.
+    prj.info.id = "two".into();
+    assert_eq!(grouped(&mut prj, vec![k1], ids), ["1", "3", "4"]);
+    assert_eq!(prj.wire_numbering.without_device(&prj).len(), 1);
+}
+
+#[test]
+fn a_group_takes_the_connections_with_its_grouping() {
+    let mut prj = inputs_and_coils();
+    let open = Netlist::build(&prj, false);
+    let change = openecraft_core::conndef::Change { group: Some("Safety".into()), ..Default::default() };
+    assert!(openecraft_core::conndef::set_values(&mut prj, &open, 21, &change));
+    assert_eq!(groupings(&prj, &open), HashMap::from([(21, "Safety".to_string())]));
+    let safety = NumberGroup { by: GroupBy::Property, group: "Safety".into(), prefix: "S".into(), ..Default::default() };
+    assert_eq!(grouped(&mut prj, vec![safety], [20, 21, 22]), ["1", "S1", "2"]);
+    let read = Project::read_json(&prj.to_json()).unwrap();
+    assert_eq!((groupings(&read, &open), &read.wire_numbering), (groupings(&prj, &open), &prj.wire_numbering));
+}
+
+#[test]
+fn a_subcounter_makes_the_identical_designations_of_a_net_differ() {
+    let mut prj = looped();
+    let wires = NumberGroup { extent: Extent::Wire, scheme: NumberScheme::Format, format: "N".into(), ..Default::default() };
+    assert_eq!(grouped(&mut prj, vec![wires.clone()], [20, 23]), ["N", "N"]);
+    let with = |scope: SubScope, separator: &str| NumberGroup { sub: Some(SubCounter { scope, separator: separator.into() }), ..wires.clone() };
+    assert_eq!(grouped(&mut prj, vec![with(SubScope::Potential, "")], [20, 21, 24, 23]), ["N.1", "N.1", "N.1", "N.2"]);
+    assert_eq!(grouped(&mut prj, vec![with(SubScope::Project, "-")], [20, 23]), ["N-1", "N-2"]);
+
+    // The subcounter starts again for every potential: each connection of the other project is one.
+    let mut apart = inputs_and_coils();
+    let ids = [20, 21, 22];
+    assert_eq!(grouped(&mut apart, vec![with(SubScope::Potential, "")], ids), ["N.1", "N.1", "N.1"]);
+    assert_eq!(grouped(&mut apart, vec![with(SubScope::Page, "")], ids), ["N.1", "N.2", "N.3"]);
+    // A run of some wires goes on beside the numbers that stay.
+    let (open, bridged) = nets(&apart);
+    clear(&mut apart, true);
+    assert_eq!(renumber_only(&mut apart, &open, &bridged, &HashSet::from([21])), 1);
+    assert_eq!(renumber_only(&mut apart, &open, &bridged, &HashSet::from([20])), 1);
+    assert_eq!(ids.map(|id| wire_number(&apart, id)), ["N.2", "N.1", ""]);
+}
+
+/// A group by wire does not split the numbers of the connections it does not take.
+#[test]
+fn the_extent_is_that_of_the_group() {
+    let mut prj = with_device_ids(looped());
+    let k3 = NumberGroup { by: GroupBy::Device, device: Some(GroupDevice::of(&prj, "-K3").unwrap()), prefix: "C".into(), ..Default::default() };
+    let gone = NumberGroup { by: GroupBy::Plc, extent: Extent::Wire, ..Default::default() };
+    assert_eq!(grouped(&mut prj, vec![gone], [20, 23]), ["1", "1"]);
+    assert_eq!(grouped(&mut prj, vec![k3.clone()], [20, 23]), ["C1", "C1"], "the whole connection");
+    assert_eq!(grouped(&mut prj, vec![NumberGroup { extent: Extent::Wire, ..k3 }], [20, 23]), ["1", "C1"], "the wire to -K3 alone");
+
+    let mut prj = demo_project();
+    let (open, bridged) = nets(&prj);
+    let by_potential = |prj: &mut Project, group: NumberGroup| {
+        prj.wire_numbering.groups = vec![group];
+        renumber(prj, &open, &bridged, true);
+        let mut numbers: HashMap<usize, Vec<String>> = HashMap::new();
+        for net in numbered(&open).into_iter().filter(|n| !n.fluid) {
+            let pin = net.pins[0];
+            let potential = bridged.pin_net[&(prj.pages[pin.page].symbols[pin.sym].id, pin.pin)];
+            numbers.entry(potential).or_default().push(number_of(prj, net));
+        }
+        numbers
+    };
+    let whole = NumberGroup { extent: Extent::Potential, ..Default::default() };
+    let numbers = by_potential(&mut prj, whole.clone());
+    assert!(numbers.values().any(|n| n.len() > 1) && numbers.values().all(|n| n.iter().all(|x| *x == n[0])));
+    assert_eq!(numbers.values().map(|n| n[0].clone()).collect::<HashSet<_>>().len(), numbers.len(), "every potential its own");
+    let counted = by_potential(&mut prj, NumberGroup { sub: Some(SubCounter::default()), ..whole });
+    for (potential, n) in &counted {
+        let parts: HashSet<(&str, &str)> = n.iter().map(|x| x.split_once('.').unwrap()).collect();
+        assert!(parts.len() == n.len() && parts.iter().all(|p| p.0 == numbers[potential][0]), "{n:?}");
+    }
 }

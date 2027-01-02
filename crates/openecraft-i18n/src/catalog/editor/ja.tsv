@@ -10,6 +10,7 @@
 (included)	(付属)
 (no cable highlighted)	(強調表示されたケーブルなし)
 (no category)	(カテゴリなし)
+(not in this project)	(このプロジェクトにありません)
 (project default)	(プロジェクトの既定値)
 (repairable)	(修復可能)
 (set, type to replace)	(設定済み、入力して置き換え)
@@ -1055,6 +1056,7 @@ Duplicate	複製
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	例: モーター用に 1 本、そのブレーキ用に 1 本。それ以外は機器の組ごとに 1 本のケーブル
 Each device tag of the column links to its device on a report page	列の各機器タグはレポートページでその機器にリンクします
 Each example builds on the one before and shows more of the features.	各サンプルは前のものを基にしており、より多くの機能を示します。
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	各グループは対象の接続にそれぞれの方法で番号を付け、残りにはここの設定で番号を付けます。グループを変更するには、スキームを保存し、編集して、もう一度使用します
 Each point-to-point connection can belong to a harness	各ポイントツーポイント接続は 1 つのハーネスに属することができます
 Each request can still be taken back with one undo or Restore	各リクエストは、1 回の元に戻すまたは「復元」で取り消せます
 Earlier in the order of the pages	ページの順序で前へ
@@ -1360,7 +1362,9 @@ Group as assembly	アセンブリとしてグループ化
 Group column	グループ列
 Group in the symbol list, e.g. your company	シンボルリストのグループ (例: 自社名)
 Group the devices by their type (%, the type number of their part)	デバイスをタイプでグループ化 (%、部品の型番)
+Groups by a device that is not in this project, which number nothing: {}	このプロジェクトにないデバイスのグループ。番号を付けません: {}
 Groups shown	表示するグループ
+Groups, in this order: {}	グループ (この順番): {}
 Guides (not imported)	ガイド（インポートされません）
 HEATER=yes	HEATER=yes
 Half down	半分まで下げる
@@ -2014,6 +2018,7 @@ No changes since revision {}.	リビジョン {} 以降の変更はありませ�
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	ここにはケーブルのない接続がありません。設置場所間の接続には、両方の機器のタグに設置場所 (+) が必要です。
 No data of other systems imported yet.	他のシステムのデータはまだインポートされていません。
 No designation changes.	名称の変更はありません。
+No device	デバイスなし
 No device has its main function in the box.	主機能がボックス内にあるデバイスはありません。
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	取付データを持つデバイスはまだありません: 寸法のある部品をデバイスに割り当ててください (プロパティ › 部品)。
 No differences to {}.	{} との相違点はありません。
@@ -3663,6 +3668,7 @@ This editor has the project open: close it, then try again	このエディター
 This end is connected; with the other end the wire is wired	この端は接続済みです。もう一方の端も接続すると配線済みになります
 This format is saved when the property is saved in the property database.	この書式は、プロパティデータベースでプロパティを保存したときに保存されます。
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	このグラフィック ドライバーは、システムのタイトル バーのないウィンドウをマウス ポインターからずらして描画します。OpenECraft はタイトル バーを残します
+This group numbers nothing: choose its device in this project	このグループは番号を付けません: このプロジェクトのデバイスを選択してください
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	このインストールはパッケージマネージャーまたは手動で更新されます。OpenECraft は新しいリリースを知らせるだけです。
 This page	このページ
 This page contains schematic content which is not evaluated on non-schematic pages.	このページには回路図の内容が含まれていますが、回路図以外のページでは評価されません。
@@ -3885,7 +3891,6 @@ Whole building	建物全体
 Whole line-up	列全体
 Whole page	ページ全体
 Whole page: {}	ページ全体: {}
-Whole project	プロジェクト全体
 Whole words	単語単位
 Width / going	幅 / 踏面
 Width / height (mm)	幅 / 高さ (mm)

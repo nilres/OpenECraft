@@ -13,6 +13,7 @@
 (no category)	(keine Kategorie)	(sans catégorie)	(sin categoría)
 (none: columns tag, id, description, part)	(keins: Spalten tag, id, description, part)	(aucun : colonnes tag, id, description, part)	(ninguno: columnas tag, id, description, part)
 (not docked)	(nicht angedockt)	(non ancré)	(sin acoplar)
+(not in this project)	(nicht in diesem Projekt)	(absent de ce projet)	(no está en este proyecto)
 (not stated)	(nicht angegeben)	(non indiqué)	(no indicado)
 (project default)	(Projektstandard)	(valeur par défaut du projet)	(valor predeterminado del proyecto)
 (repairable)	(reparierbar)	(réparable)	(reparable)
@@ -1689,6 +1690,7 @@ Each area is taken as a whole: what is empty in the source is empty then. Number
 Each cycle of the simulation is one cycle of the PLC: the simulation waits for it	Jeder Zyklus der Simulation ist ein Zyklus der SPS: die Simulation wartet auf sie	Chaque cycle de la simulation est un cycle de l'automate : la simulation l'attend	Cada ciclo de la simulación es un ciclo del PLC: la simulación lo espera
 Each device tag of the column links to its device on a report page	Jedes Betriebsmittelkennzeichen der Spalte verweist auf einer Auswertungsseite auf sein Betriebsmittel	Chaque repère d'appareil de la colonne renvoie à son appareil sur une page de rapport	Cada identificador de dispositivo de la columna enlaza con su dispositivo en una página de informe
 Each example builds on the one before and shows more of the features.	Jedes Beispiel baut auf dem vorigen auf und zeigt mehr der Funktionen.	Chaque exemple s'appuie sur le précédent et montre davantage de fonctions.	Cada ejemplo se basa en el anterior y muestra más funciones.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Jede Gruppe nummeriert die Verbindungen, die sie nimmt, auf ihre eigene Weise, die Einstellungen hier den Rest. Zum Ändern der Gruppen ein Schema speichern, bearbeiten und wieder verwenden	Chaque groupe numérote à sa façon les liaisons qu'il prend, les réglages d'ici numérotent le reste. Pour modifier les groupes, enregistrez un schéma, modifiez-le et réutilisez-le	Cada grupo numera a su manera las conexiones que toma, los ajustes de aquí numeran el resto. Para cambiar los grupos, guarde un esquema, edítelo y vuelva a usarlo
 Each point-to-point connection can belong to a harness	Jede Punkt-zu-Punkt-Verbindung kann zu einem Kabelbaum gehören	Chaque liaison point à point peut appartenir à un faisceau	Cada conexión punto a punto puede pertenecer a un mazo
 Each request can still be taken back with one undo or Restore	Jede Anfrage lässt sich weiterhin mit einem Rückgängig oder Wiederherstellen zurücknehmen	Chaque requête peut toujours être annulée par une annulation ou Restaurer	Cada solicitud se puede seguir deshaciendo con un deshacer o Restaurar
 Each side names only what a wire connects to the terminal there (device and connection point, cable and core) instead of every device of its potential	Jede Seite nennt nur, was ein Draht dort an die Klemme anschließt (Betriebsmittel und Anschluss, Kabel und Ader), statt aller Betriebsmittel ihres Potentials	Chaque côté ne nomme que ce qu'un fil y raccorde à la borne (appareil et point de raccordement, câble et conducteur) au lieu de tous les appareils de son potentiel	Cada lado nombra solo lo que un hilo conecta allí al borne (dispositivo y punto de conexión, cable y conductor) en lugar de todos los dispositivos de su potencial
@@ -2153,8 +2155,10 @@ Group as assembly	Als Baugruppe gruppieren	Grouper en ensemble	Agrupar como conj
 Group column	Gruppierungsspalte	Colonne de regroupement	Columna de agrupación
 Group in the symbol list, e.g. your company	Gruppe in der Symbolliste, z. B. Ihre Firma	Groupe dans la liste des symboles, p. ex. votre société	Grupo en la lista de símbolos, p. ej. tu empresa
 Group the devices by their type (%, the type number of their part)	Betriebsmittel nach ihrem Typ gruppieren (%, die Typnummer ihres Artikels)	Grouper les appareils par type (%, la référence de type de leur article)	Agrupar los dispositivos por su tipo (%, el número de tipo de su pieza)
+Groups by a device that is not in this project, which number nothing: {}	Gruppen nach einem Betriebsmittel, das nicht in diesem Projekt ist und die daher nichts nummerieren: {}	Groupes selon un appareil absent de ce projet, qui ne numérotent rien : {}	Grupos por un dispositivo que no está en este proyecto, que no numeran nada: {}
 Groups shown	Angezeigte Gruppen	Groupes affichés	Grupos mostrados
 Groups shown (none ticked: all)	Angezeigte Gruppen (keine angehakt: alle)	Groupes affichés (aucun coché : tous)	Grupos mostrados (ninguno marcado: todos)
+Groups, in this order: {}	Gruppen, in dieser Reihenfolge: {}	Groupes, dans cet ordre : {}	Grupos, en este orden: {}
 Guides (not imported)	Hilfslinien (nicht importiert)	Repères (non importés)	Guías (no se importan)
 HEATER=yes	HEIZUNG=ja	CHAUFFAGE=oui	CALEFACCION=si
 Half down	Halb unten	À moitié descendu	Bajada a la mitad
@@ -3084,6 +3088,7 @@ No connection moved.	Keine Verbindung verschoben.	Aucune liaison déplacée.	Nin
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Hier ist keine Verbindung ohne Kabel. Verbindungen zwischen Einbauorten brauchen einen Einbauort (+) im Kennzeichen beider Geräte.	Aucune liaison sans câble ici. Les liaisons entre emplacements demandent un emplacement (+) dans le repère des deux appareils.	Aquí no hay conexiones sin cable. Las conexiones entre ubicaciones necesitan una ubicación (+) en el identificador de ambos dispositivos.
 No data of other systems imported yet.	Noch keine Daten anderer Systeme importiert.	Aucune donnée d'autres systèmes importée pour l'instant.	Aún no se han importado datos de otros sistemas.
 No designation changes.	Keine Bezeichnung ändert sich.	Aucune désignation ne change.	No cambia ninguna designación.
+No device	Kein Betriebsmittel	Aucun appareil	Ningún dispositivo
 No device has its main function in the box.	Kein Betriebsmittel hat seine Hauptfunktion im Kasten.	Aucun appareil n'a sa fonction principale dans le cadre.	Ningún dispositivo tiene su función principal en el recuadro.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Noch kein Gerät hat Montagedaten: den Geräten Artikel mit Abmessungen zuweisen (Eigenschaften › Artikel).	Aucun appareil n'a encore de données de montage : affectez aux appareils des articles avec dimensions (Propriétés › Articles).	Ningún dispositivo tiene aún datos de montaje: asigne a los dispositivos artículos con dimensiones (Propiedades › Artículos).
 No device or object {}	Kein Betriebsmittel oder Objekt {}	Aucun appareil ni objet {}	Ningún aparato ni objeto {}
@@ -5729,6 +5734,7 @@ This end is connected; with the other end the wire is wired	Dieses Ende ist ange
 This format defines a list of values: edit it on the Text tab.	Dieses Format definiert eine Liste von Werten: Bearbeiten Sie es auf der Registerkarte Text.	Ce format définit une liste de valeurs : modifiez-le dans l'onglet Texte.	Este formato define una lista de valores: edítelo en la pestaña Texto.
 This format is saved when the property is saved in the property database.	Dieses Format wird gespeichert, wenn die Eigenschaft in der Eigenschaftsdatenbank gespeichert wird.	Ce format est enregistré lorsque la propriété est enregistrée dans la base de propriétés.	Este formato se guarda cuando se guarda la propiedad en la base de propiedades.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Dieser Grafiktreiber zeichnet ein Fenster ohne die Titelleiste des Systems gegen den Mauszeiger verschoben: OpenECraft behält sie	Ce pilote graphique dessine une fenêtre sans la barre de titre du système décalée par rapport au pointeur de la souris : OpenECraft la garde	Este controlador gráfico dibuja una ventana sin la barra de título del sistema desplazada respecto al puntero del ratón: OpenECraft la mantiene
+This group numbers nothing: choose its device in this project	Diese Gruppe nummeriert nichts: ihr Betriebsmittel in diesem Projekt wählen	Ce groupe ne numérote rien : choisissez son appareil dans ce projet	Este grupo no numera nada: elija su dispositivo en este proyecto
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Diese Installation wird von ihrer Paketverwaltung oder von Hand aktualisiert: OpenECraft meldet nur eine neue Version.	Cette installation est mise à jour par son gestionnaire de paquets ou à la main : OpenECraft signale seulement une nouvelle version.	Esta instalación se actualiza con su gestor de paquetes o a mano: OpenECraft solo avisa de una nueva versión.
 This page	Diese Seite	Cette page	Esta página
 This page contains schematic content which is not evaluated on non-schematic pages.	Diese Seite enthält Schaltplaninhalte, die auf Nicht-Schaltplanseiten nicht ausgewertet werden.	Cette page contient des éléments de schéma qui ne sont pas évalués sur les pages autres que les schémas.	Esta página contiene contenido de esquema que no se evalúa en páginas que no son de esquema.
@@ -6045,7 +6051,6 @@ Whole building	Ganzes Gebäude	Bâtiment entier	Edificio completo
 Whole line-up	Ganze Anreihung	Juxtaposition entière	Fila completa
 Whole page	Ganze Seite	Page entière	Página entera
 Whole page: {}	Ganze Seite: {}	Page entière : {}	Página entera: {}
-Whole project	Ganzes Projekt	Projet entier	Todo el proyecto
 Whole strip ({} terminals)	Ganze Leiste ({} Klemmen)	Bornier entier ({} bornes)	Regleta completa ({} bornes)
 Whole words	Ganze Wörter	Mots entiers	Palabras completas
 Width / going	Breite / Auftritt	Largeur / giron	Ancho / huella

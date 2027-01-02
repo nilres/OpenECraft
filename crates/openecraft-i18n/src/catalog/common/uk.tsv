@@ -34,6 +34,7 @@ Add link	Додати посилання
 Add to favorites	Додати до вибраного
 Address	Адреса
 Administrator	Адміністратор
+All connections of the filter	Усі з’єднання фільтра
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Мають знайтися всі слова; AND, OR і NOT великими літерами, тексти в лапках, * і ? як символи підстановки
 Aluminium	Алюміній
 Ambient temperature	Температура навколишнього середовища
@@ -147,6 +148,7 @@ Connect	Підключитися
 Connected devices	Підключені пристрої
 Connected to	Підключено до
 Connecting…	Підключення…
+Connection	З’єднання
 Connection class	Клас з’єднання
 Connection class {} already exists	Клас з’єднання {} уже існує
 Connection definition point	Точка визначення з’єднання
@@ -273,6 +275,9 @@ Equipotential bonding	Вирівнювання потенціалів
 Error	Помилка
 Errors	Помилки
 Escape route	Евакуаційний шлях
+Every page	Кожна сторінка
+Every potential	Кожен потенціал
+Every wire	Кожен провід
 Export	Експорт
 Export as CSV…	Експортувати як CSV…
 Export as JSON…	Експортувати як JSON…
@@ -339,6 +344,8 @@ Grid	Сітка
 Group	Група
 Group by	Групувати за
 Group the pages by structure	Групувати сторінки за структурою
+Grouping	Групування
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Групування з’єднання (порожньо = немає): група нумерації проводів може взяти всі з’єднання з одним значенням
 Groups	Групи
 Harness	Джгут
 Harness data	Дані джгута
@@ -681,6 +688,7 @@ PLC address {} used on several cards: {}	Адресу ПЛК {} використ
 PLC address {} used {} times on card {}	Адресу ПЛК {} використано {} разів на платі {}
 PLC card	Плата ПЛК
 PLC channels	Канали ПЛК
+PLC connection points	Точки підключення ПЛК
 PV array	Фотоелектричне поле
 PVC (70 °C)	ПВХ (70 °C)
 Packaging quantity	Кількість в упаковці
@@ -1155,6 +1163,7 @@ Warnings	Попередження
 Weather file (EPW)	Файл погоди (EPW)
 Weight	Маса
 White	Білий
+Whole project	Увесь проєкт
 Why the message is accepted	Чому повідомлення прийнято
 Width	Ширина
 Width and height must be greater than 0	Ширина і висота мають бути більшими за 0

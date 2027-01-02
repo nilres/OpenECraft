@@ -137,6 +137,7 @@ Bend radius of wires as a multiple of the diameter	Çapın katı olarak tellerin
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Segmentler arasındaki bükümler: açı, dik büküm için e, r<yarıçap>, ör. 90; -90 e; 45 r10
 Between column and row when row is shown (default: same as separator; empty string joins them, e.g. /3.4B)	Satır gösterildiğinde sütun ile satır arasında (varsayılan: ayırıcı ile aynı; boş bırakılırsa bitişik yazılır, örn. /3.4B)
 Between page and column (default .)	Sayfa ile sütun arasında (varsayılan .)
+Between the designation and the subcounter; empty: a full stop	Tanım ile alt sayaç arasında; boş: nokta
 Bill of materials to edit (CSV)	Düzenlenecek malzeme listesi (CSV)
 Bill of materials to edit (Excel)	Düzenlenecek malzeme listesi (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Kablo ekranı sembolünü bir kablonun ekranına bağlar: bağlantıları ekranın bağlantılarıdır
@@ -269,6 +270,7 @@ Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Dış hattın köşeleri mm cinsinden, en az 3, ör. 0,0 100,0 100,80
 Cost of free air against ducts and routing paths	Kanallara ve yönlendirme yollarına göre serbest havanın maliyeti
 Counting step (default 1)	Sayma adımı (varsayılan 1)
+Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2	Aynı tanımlı bağlantılar ayrılsın diye tanımın arkasında sayar: 24V.1, 24V.2
 Covers fitted; false takes them off	Kapaklar takılı; false onları çıkarır
 Creates a bus cable for the connection (without cable tag)	Bağlantı için bir bus kablosu oluşturur (kablo etiketi olmadan)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Kablosu olmayan her bus bağlantısı için bus tipinde (tip, damarlar, kesit) bir kablo oluşturur
@@ -591,6 +593,7 @@ Greatest distance of the conductor holders, mm (default 1000)	İletken tutucular
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Bir ray boyunca çatı kancalarının en büyük aralığı (arazi tipi: bir masa boyunca direklerin), mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Sayfanın mm cinsinden ızgara boyutu, düzenleyicinin ızgara boyutlarından biri (Görünüm › Izgara boyutu), düzenleyici ve komutlar bu sayfada ona yaslar (yalnızca şema, genel bakış ve grafik sayfaları); 0: kendine ait yok, düzenleyicide kullanıcının ızgara boyutu, komutlarda 4 mm geçerlidir
 Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Yalnızca biri etkin olabilen seçenekler grubu, ör. Voltage (boş: yok); gruptan başka biri etkinse seçenek kapatılır
+Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	Mevcutların yerine, sırasıyla gruplar (boş liste: yok): bir bağlantıyı alan ilk grup onu numaralandırır, kalanını ayarlar numaralandırır. Her biri bir nesnedir: name, by (general, plc, device, property), device (etiketi), group (Gruplama özelliği), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (alt sayaç: scope (potential, page, project) ve separator içeren nesne), skip_kinds, trades, functions ve conductors (şemadaki gibi filtre)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Öğeleri birlikte seçilen ve taşınan bir montaj grubunda toplar; ad verilmezse öğeler montaj gruplarından çıkar
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Oluşturulacak gruplar, joker karakterlere izin verilir (-X*, -W1); boş: tümü
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Öğenin tutma noktası: bir cihazın ray klipsinde start (sol veya üst kenar), center (varsayılan) veya end; arka yüzünde top_left, top, top_right, left, middle, right, bottom_left, bottom veya bottom_right; ürününün delikleri için hole1, hole2 …
@@ -1167,6 +1170,7 @@ One counter for the devices of different identifying letters (-K1, -KT2, -KA3) i
 One end of the connection, e.g. -K1:13	Bağlantının bir ucu, örn. -K1:13
 One end, e.g. -K1:A1	Bir uç, ör. -K1:A1
 One name per line; * stands for any characters, ? for one. Empty: all	Her satıra bir ad; * herhangi karakterleri, ? tek karakteri temsil eder. Boş: tümü
+One number for	Tek numara
 One row per printed label instead of a count	Sayı yerine yazdırılan her etiket için bir satır
 Only a cable duct can be closed or preferred	Yalnızca bir kablo kanalı kapatılabilir veya tercihli yapılabilir
 Only a cutout has a shape, a diameter, a turn and a corner radius	Yalnızca kesimin şekli, çapı, dönüşü ve köşe yarıçapı vardır
@@ -1670,6 +1674,7 @@ Start again on every page whose designation (structure and document kind) differ
 Start and end are the same connection point	Başlangıç ve bitiş aynı bağlantı noktası
 Start and end point of the line	Çizginin başlangıç ve bitiş noktası
 Start: device tag and connection point, e.g. -K1:A1	Başlangıç: cihaz etiketi ve bağlantı noktası, ör. -K1:A1
+Starts again for	Yeniden başlar
 State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off	Üretime teslim edilen iş emirlerinin durumu: ilerleme, hatalar, yeniden işleme, teslimden bu yana değişen programlar
 Station name (empty: unassigned)	İstasyon adı (boş: atanmamış)
 Station name, e.g. PLC1	İstasyon adı, ör. PLC1
@@ -1689,6 +1694,7 @@ Strip along the walls that is no part of the working plane, in mm (default 500)	
 Structure identifiers, aspects, work areas and letter codes	Yapı tanımlayıcıları, yönler, çalışma alanları ve harf kodları
 Structure of a tag given automatically, e.g. =A1+CAB1	Otomatik verilen bir etiketin yapısı, ör. =A1+CAB1
 Structure of the target page: different (default), always or never	Hedef sayfanın yapısı: different (varsayılan), always veya never
+Subcounter	Alt sayaç
 Subprojects, model options and the project data check	Alt projeler, model seçenekleri ve proje verisi kontrolü
 Suggest parts	Parça öner
 Suggests parts for the devices that have none	Parçası olmayan cihazlar için parça önerir
@@ -1720,6 +1726,7 @@ Take the blind away	Güneşliği kaldır
 Take the cut lengths over as cable lengths	Kesim uzunluklarını kablo uzunlukları olarak devral
 Take the light distribution away	Işık dağılımını kaldır
 Take the year of weather away	Hava durumu yılını kaldır
+Takes	Alır
 Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	cnc_machine dışa aktarımının dosyasındaki makineyi takımları, istisnaları ve program formatıyla projeye alır; dosyanın bu sürümün bilmediği ayarları unknown içinde belirtilir
 Takes a piece of furniture out of its room	Bir mobilya parçasını odasından çıkarır
 Takes a task area out of its room	Bir görev alanını odasından çıkarır
@@ -1781,6 +1788,7 @@ The clocks run in the time zone of the longitude of the plot again	Saatler yenid
 The configuration (JSON)	Yapılandırma (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	{} sembolünün bağlantı noktaları ({}), {} parçasının hiçbir işlevinin bağlantı noktaları değil ({})
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Şemanın adıyla yapılan bir çalıştırmanın kapsadığı bağlantılar: skip_kinds (dışarıda bırakılan potansiyel türleri: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (fonksiyon tanımlarının anahtarları) ve conductors (wire, cable, bundle), her biri bir liste, boş: tümü. Yoksa tel numaralandırmasının filtresi
+The connections at this device, whatever tag it has later. For a scheme from another project choose the device again	Etiketi sonradan ne olursa olsun bu cihazdaki bağlantılar. Başka projeden gelen bir şemada cihazı yeniden seçin
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	id, part_number, quantity ve pozisyonları da değiştirmek için position sütunlarını içeren CSV dosyasının içeriği
 The content of the file (JSON)	Dosyanın içeriği (JSON)
 The copies would leave the page	Kopyalar sayfanın dışına çıkar
@@ -1801,6 +1809,7 @@ The face the view shows: plate, door, left, right, rear, roof, bottom or a side 
 The feedback (CSV with header or JSON)	Geri bildirim (başlıklı CSV veya JSON)
 The fields of its dialog with their values	İletişim kutusunun alanları ve değerleri
 The file the new revision was read from, to link instead (default: the linked file stays)	Yeni revizyonun okunduğu dosya, onun yerine ilişkilendirilecek (varsayılan: ilişkilendirilmiş dosya kalır)
+The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes	Bir bağlantıyı alan ilk grup onu numaralandırır, sonrakiler numaralandırmaz. Hiçbir grubun almadığı bağlantıları yukarıdaki ayarlar numaralandırır
 The first page number must not be negative	İlk sayfa numarası negatif olamaz
 The first terminal of a block is on its top level instead of the bottom	Bir bloğun ilk klemensi alt kat yerine en üst kattadır
 The format xlsx needs a path	xlsx formatı için bir yol gerekli
@@ -1898,6 +1907,7 @@ The two points of the face it measures between, in real mm from its top left cor
 The value must be a number	Değer bir sayı olmalıdır
 The value of the input {} must be a text	{} girişinin değeri bir metin olmalıdır
 The value of {} must be a text, a number or true/false	{} değeri bir metin, bir sayı veya true/false olmalıdır
+The value the connections have at their connection definition point	Bağlantıların bağlantı tanım noktasındaki değeri
 The value; empty removes the project's value	Değer; boş bırakılırsa projenin değeri kaldırılır
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Değerler kaynak dildeki metinlerdir: sözlük bunları çevirir ve missing_words listeler (yalnızca metin özellikleri; belirtilmezse yeniden tanımlama işareti korur)
 The view has no dimension {}	Görünümün {} numaralı ölçüsü yok

@@ -34,6 +34,7 @@ Add link	Bağlantı ekle
 Add to favorites	Sık kullanılanlara ekle
 Address	Adres
 Administrator	Yönetici
+All connections of the filter	Filtrenin tüm bağlantıları
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Tüm sözcükler bulunmalıdır; AND, OR ve NOT büyük harfle, metinler tırnak içinde, * ve ? joker karakter olarak
 Aluminium	Alüminyum
 Ambient temperature	Ortam sıcaklığı
@@ -147,6 +148,7 @@ Connect	Bağlan
 Connected devices	Bağlı cihazlar
 Connected to	Şuna bağlı
 Connecting…	Bağlanıyor…
+Connection	Bağlantı
 Connection class	Bağlantı sınıfı
 Connection class {} already exists	{} bağlantı sınıfı zaten var
 Connection definition point	Bağlantı tanım noktası
@@ -274,6 +276,9 @@ Equipotential bonding	Eş potansiyel kuşaklama
 Error	Hata
 Errors	Hatalar
 Escape route	Kaçış yolu
+Every page	Her sayfa
+Every potential	Her potansiyel
+Every wire	Her tel
 Export	Dışa aktar
 Export as CSV…	CSV olarak dışa aktar…
 Export as JSON…	JSON olarak dışa aktar…
@@ -340,6 +345,8 @@ Grid	Izgara
 Group	Grup
 Group by	Gruplama ölçütü
 Group the pages by structure	Sayfaları yapıya göre grupla
+Grouping	Gruplama
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Bağlantının gruplaması (boş = yok): tel numaralandırmasının bir grubu aynı değerdeki tüm bağlantıları alabilir
 Groups	Gruplar
 Harness	Kablo demeti
 Harness data	Kablo demeti verileri
@@ -682,6 +689,7 @@ PLC address {} used on several cards: {}	PLC adresi {} birden fazla kartta kulla
 PLC address {} used {} times on card {}	PLC adresi {0}, {2} kartında {1} kez kullanılıyor
 PLC card	PLC kartı
 PLC channels	PLC kanalları
+PLC connection points	PLC bağlantı noktaları
 PV array	PV dizisi
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Ambalaj miktarı
@@ -1160,6 +1168,7 @@ Warnings	Uyarılar
 Weather file (EPW)	Hava durumu dosyası (EPW)
 Weight	Ağırlık
 White	Beyaz
+Whole project	Tüm proje
 Why the message is accepted	Mesajın neden kabul edildiği
 Width	Genişlik
 Width and height must be greater than 0	Genişlik ve yükseklik 0'dan büyük olmalıdır

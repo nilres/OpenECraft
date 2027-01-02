@@ -44,6 +44,7 @@ Add to favorites	Zu Favoriten hinzufügen	Ajouter aux favoris	Añadir a favorito
 Address	Adresse	Adresse	Dirección
 Administrator	Administrator	Administrateur	Administrador
 Advanced	Erweitert	Avancé	Avanzado
+All connections of the filter	Alle Verbindungen des Filters	Toutes les liaisons du filtre	Todas las conexiones del filtro
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Alle Wörter müssen vorkommen; AND, OR und NOT in Großbuchstaben, Texte in Anführungszeichen, * und ? als Platzhalter	Tous les mots doivent être trouvés ; AND, OR et NOT en majuscules, textes entre guillemets, * et ? comme jokers	Deben encontrarse todas las palabras; AND, OR y NOT en mayúsculas, textos entre comillas, * y ? como comodines
 Aluminium	Aluminium	Aluminium	Aluminio
 Ambient temperature	Umgebungstemperatur	Température ambiante	Temperatura ambiente
@@ -179,6 +180,7 @@ Connect	Verbinden	Connecter	Conectar
 Connected devices	Angeschlossene Betriebsmittel	Appareils raccordés	Dispositivos conectados
 Connected to	Verbunden mit	Relié à	Conectado a
 Connecting…	Verbinde …	Connexion…	Conectando…
+Connection	Verbindung	Liaison	Conexión
 Connection class	Verbindungsklasse	Classe de liaison	Clase de conexión
 Connection class {} already exists	Verbindungsklasse {} existiert bereits	La classe de liaison {} existe déjà	La clase de conexión {} ya existe
 Connection definition point	Verbindungsdefinitionspunkt	Point de définition de liaison	Punto de definición de conexión
@@ -322,6 +324,9 @@ Equipotential bonding	Potentialausgleich	Liaison équipotentielle	Conexión equi
 Error	Fehler	Erreur	Error
 Errors	Fehler	Erreurs	Errores
 Escape route	Rettungsweg	Chemin d'évacuation	Ruta de evacuación
+Every page	Jede Seite	Chaque page	Cada página
+Every potential	Jedes Potenzial	Chaque potentiel	Cada potencial
+Every wire	Jede Leitung	Chaque fil	Cada hilo
 Exclude from bill of materials	Von der Stückliste ausschließen	Exclure de la nomenclature	Excluir de la lista de materiales
 Export	Export	Export	Exportación
 Export as CSV…	Als CSV exportieren…	Exporter en CSV…	Exportar como CSV…
@@ -401,6 +406,8 @@ Grid operator	Netzbetreiber	Gestionnaire de réseau	Distribuidora
 Group	Gruppe	Groupe	Grupo
 Group by	Gruppieren nach	Grouper par	Agrupar por
 Group the pages by structure	Seiten nach Struktur gruppieren	Grouper les pages par structure	Agrupar las páginas por estructura
+Grouping	Gruppierung	Groupement	Agrupación
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Gruppierung der Verbindung (leer = keine): Eine Gruppe der Leitungsnummerierung kann alle Verbindungen mit einem Wert nehmen	Groupement de la liaison (vide = aucun) : un groupe de la numérotation des fils peut prendre toutes les liaisons d'une même valeur	Agrupación de la conexión (vacío = ninguna): un grupo de la numeración de hilos puede tomar todas las conexiones con un valor
 Groups	Gruppen	Groupes	Grupos
 Harness	Kabelbaum	Faisceau	Mazo
 Harness data	Kabelbaumdaten	Données de faisceau	Datos de mazos
@@ -810,6 +817,7 @@ PLC address {} used on several cards: {}	SPS-Adresse {} an mehreren Karten verwe
 PLC address {} used {} times on card {}	SPS-Adresse {} {}-mal an Karte {} verwendet	Adresse API {} utilisée {} fois sur la carte {}	Dirección PLC {} usada {} veces en la tarjeta {}
 PLC card	SPS-Karte	Carte API	Tarjeta PLC
 PLC channels	SPS-Kanäle	Canaux API	Canales PLC
+PLC connection points	SPS-Anschlüsse	Points de raccordement d'automate	Puntos de conexión de PLC
 PV array	PV-Anlage	Champ photovoltaïque	Campo fotovoltaico
 PVC (70 °C)	PVC (70 °C)	PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Verpackungseinheit	Quantité par conditionnement	Cantidad por embalaje
@@ -1368,6 +1376,7 @@ Weather file (EPW)	Wetterdatei (EPW)	Fichier météo (EPW)	Archivo meteorológic
 Weight	Gewicht	Poids	Peso
 When the variant is the one to take: an expression of the format language read at the device (e.g. device.location = \"A1\"); empty: only when it is chosen itself	Wann die Variante zu nehmen ist: ein Ausdruck der Formatsprache, am Gerät gelesen (z. B. device.location = \"A1\"); leer: nur wenn sie selbst gewählt wird	Quand la variante est celle à prendre : une expression du langage de format lue sur l'appareil (p. ex. device.location = \"A1\") ; vide : seulement si elle est choisie elle-même	Cuándo se toma la variante: una expresión del lenguaje de formato leída en el dispositivo (p. ej. device.location = \"A1\"); vacía: solo cuando se elige ella misma
 White	Weiß	Blanc	Blanco
+Whole project	Ganzes Projekt	Projet entier	Todo el proyecto
 Why the message is accepted	Warum die Meldung akzeptiert ist	Pourquoi le message est accepté	Por qué se acepta el mensaje
 Width	Breite	Largeur	Ancho
 Width and height must be greater than 0	Breite und Höhe müssen größer als 0 sein	La largeur et la hauteur doivent être supérieures à 0	El ancho y la altura deben ser mayores que 0

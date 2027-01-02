@@ -10,6 +10,7 @@
 (included)	(ingår)
 (no cable highlighted)	(ingen kabel markerad)
 (no category)	(ingen kategori)
+(not in this project)	(inte i det här projektet)
 (project default)	(projektstandard)
 (repairable)	(reparerbar)
 (set, type to replace)	(angiven, skriv för att ersätta)
@@ -1082,6 +1083,7 @@ Duplicate	Duplicera
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	T.ex. en för motorn och en för dess broms; annars en kabel per apparatpar
 Each device tag of the column links to its device on a report page	Varje enhetsbeteckning i kolumnen länkar till sin enhet på en rapportsida
 Each example builds on the one before and shows more of the features.	Varje exempel bygger på det föregående och visar fler av funktionerna.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Varje grupp numrerar de förbindelser den tar på sitt eget sätt, inställningarna här numrerar resten. Spara ett schema, redigera det och använd det igen för att ändra grupperna
 Each point-to-point connection can belong to a harness	Varje punkt-till-punkt-förbindelse kan tillhöra en kabelstam
 Each request can still be taken back with one undo or Restore	Varje förfrågan kan fortfarande tas tillbaka med en ångring eller Återställ
 Earlier in the order of the pages	Tidigare i sidornas ordning
@@ -1394,7 +1396,9 @@ Group as assembly	Gruppera som byggrupp
 Group column	Grupperingskolumn
 Group in the symbol list, e.g. your company	Grupp i symbollistan, t.ex. ditt företag
 Group the devices by their type (%, the type number of their part)	Gruppera apparaterna efter typ (%, typnumret för deras artikel)
+Groups by a device that is not in this project, which number nothing: {}	Grupper efter en apparat som inte finns i projektet och som inte numrerar något: {}
 Groups shown	Visade grupper
+Groups, in this order: {}	Grupper, i denna ordning: {}
 Guides (not imported)	Stödlinjer (importeras inte)
 HEATER=yes	VÄRMARE=ja
 Half down	Halvt nere
@@ -2066,6 +2070,7 @@ No changes since revision {}.	Inga ändringar sedan revision {}.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Ingen förbindelse utan kabel här. Förbindelser mellan placeringar kräver en placering (+) i båda apparaternas beteckning.
 No data of other systems imported yet.	Inga data från andra system har importerats ännu.
 No designation changes.	Inga beteckningar ändras.
+No device	Ingen apparat
 No device has its main function in the box.	Ingen apparat har sin huvudfunktion i rutan.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Ingen apparat har monteringsdata ännu: tilldela apparaterna artiklar med mått (Egenskaper › Artiklar).
 No differences to {}.	Inga skillnader mot {}.
@@ -3776,6 +3781,7 @@ This editor has the project open: close it, then try again	Den här redigeraren 
 This end is connected; with the other end the wire is wired	Den här änden är ansluten; med den andra änden är ledningen inkopplad
 This format is saved when the property is saved in the property database.	Det här formatet sparas när egenskapen sparas i egenskapsdatabasen.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Den här grafikdrivrutinen ritar ett fönster utan systemets namnlist förskjutet mot muspekaren: OpenECraft behåller den
+This group numbers nothing: choose its device in this project	Den här gruppen numrerar inget: välj dess apparat i det här projektet
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Den här installationen uppdateras av dess pakethanterare eller för hand: OpenECraft meddelar bara en ny version.
 This page	Den här sidan
 This page contains schematic content which is not evaluated on non-schematic pages.	Den här sidan innehåller schemainnehåll som inte utvärderas på sidor som inte är schemasidor.
@@ -4001,7 +4007,6 @@ Whole building	Hela byggnaden
 Whole line-up	Hela raden
 Whole page	Hel sida
 Whole page: {}	Hel sida: {}
-Whole project	Hela projektet
 Whole words	Hela ord
 Width / going	Bredd / steg
 Width / height (mm)	Bredd / höjd (mm)

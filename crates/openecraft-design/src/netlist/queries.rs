@@ -675,7 +675,7 @@ fn page_conns(db: &Db, owner: u64) -> Result<Vec<(usize, Vec<Connection>)>, Erro
     prj.pages = list.iter().enumerate().map(|(pi, &(key, _))| if nets.pages.contains(&pi) { db.get(&PAGE_UNDRAWN, key) } else { Ok(empty.clone()) }).collect::<Result<_, Error>>()?;
     let ends = nets.pages.iter().map(|&pi| Ok((pi, db.get(&PAGE_ENDS, list[pi].0)?))).collect::<Result<BTreeMap<usize, Arc<PageEnds>>, Error>>()?;
     // The nets whose connections need no more of the drawing than the order of their connection points, with it, and the others.
-    let per_wire = rest.wire_numbering.per == crate::model::NumberPer::Wire;
+    let per_wire = rest.wire_numbering.by_wire();
     // The pages with a device a conductor runs through: which wires run through it, and its tag.
     let through: HashSet<usize> = nets.pages.iter().copied().filter(|&pi| prj.pages[pi].symbols.iter().any(SymbolInst::conductor_passes)).collect();
     let (mut plain, mut chains, mut drawn) = (Vec::new(), Vec::new(), Vec::new());

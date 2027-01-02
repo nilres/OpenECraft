@@ -34,6 +34,7 @@ Add link	添加链接
 Add to favorites	添加到收藏夹
 Address	地址
 Administrator	管理员
+All connections of the filter	筛选的所有连接
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	必须找到所有词；AND、OR 和 NOT 用大写，文本放在引号中，* 和 ? 作为通配符
 Aluminium	铝
 Ambient temperature	环境温度
@@ -142,6 +143,7 @@ Connect	连接
 Connected devices	已连接的设备
 Connected to	连接到
 Connecting…	正在连接…
+Connection	连接
 Connection class	连接类别
 Connection class {} already exists	连接类别 {} 已存在
 Connection definition point	连接定义点
@@ -267,6 +269,9 @@ Equipotential bonding	等电位联结
 Error	错误
 Errors	错误
 Escape route	疏散路线
+Every page	每个页面
+Every potential	每个电位
+Every wire	每根导线
 Export	导出
 Export as CSV…	导出为 CSV…
 Export as JSON…	导出为 JSON…
@@ -333,6 +338,8 @@ Grid	栅格
 Group	组
 Group by	分组依据
 Group the pages by structure	按结构对页分组
+Grouping	分组
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	连接的分组（空 = 无）：导线编号的一个组可以包含具有同一值的所有连接
 Groups	组
 Harness	线束
 Harness data	线束数据
@@ -673,6 +680,7 @@ PLC address {} used on several cards: {}	PLC 地址 {} 用于多个卡件：{}
 PLC address {} used {} times on card {}	PLC 地址 {0} 在卡件 {2} 上使用了 {1} 次
 PLC card	PLC 卡件
 PLC channels	PLC 通道
+PLC connection points	PLC 连接点
 PV array	光伏阵列
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	包装数量
@@ -1139,6 +1147,7 @@ Warnings	警告
 Weather file (EPW)	气象文件 (EPW)
 Weight	重量
 White	白色
+Whole project	整个项目
 Why the message is accepted	接受该消息的原因
 Width	宽度
 Width and height must be greater than 0	宽度和高度必须大于 0

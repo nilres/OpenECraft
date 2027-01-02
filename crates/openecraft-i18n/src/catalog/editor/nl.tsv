@@ -10,6 +10,7 @@
 (included)	(inbegrepen)
 (no cable highlighted)	(geen kabel gemarkeerd)
 (no category)	(geen categorie)
+(not in this project)	(niet in dit project)
 (project default)	(projectstandaard)
 (repairable)	(herstelbaar)
 (set, type to replace)	(ingesteld, typ om te vervangen)
@@ -1082,6 +1083,7 @@ Duplicate	Dupliceren
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Bijv. een voor de motor en een voor de rem; anders één kabel per paar apparaten
 Each device tag of the column links to its device on a report page	Elke apparaatcode van de kolom verwijst op een rapportpagina naar zijn apparaat
 Each example builds on the one before and shows more of the features.	Elk voorbeeld bouwt voort op het vorige en toont meer van de functies.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Elke groep nummert de verbindingen die hij neemt op zijn eigen manier, de instellingen hier nummeren de rest. Sla een schema op, bewerk het en gebruik het opnieuw om de groepen te wijzigen
 Each point-to-point connection can belong to a harness	Elke punt-tot-puntverbinding kan bij een kabelboom horen
 Each request can still be taken back with one undo or Restore	Elke aanvraag kan nog steeds met één keer ongedaan maken of Herstellen worden teruggedraaid
 Earlier in the order of the pages	Eerder in de volgorde van de pagina's
@@ -1394,7 +1396,9 @@ Group as assembly	Groeperen als samenstel
 Group column	Groeperingskolom
 Group in the symbol list, e.g. your company	Groep in de symboollijst, bijvoorbeeld je bedrijf
 Group the devices by their type (%, the type number of their part)	De apparaten groeperen op type (%, het typenummer van hun artikel)
+Groups by a device that is not in this project, which number nothing: {}	Groepen op een apparaat dat niet in dit project is, die niets nummeren: {}
 Groups shown	Getoonde groepen
+Groups, in this order: {}	Groepen, in deze volgorde: {}
 Guides (not imported)	Hulplijnen (niet geïmporteerd)
 HEATER=yes	VERWARMING=ja
 Half down	Half omlaag
@@ -2066,6 +2070,7 @@ No changes since revision {}.	Geen wijzigingen sinds revisie {}.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Hier is geen verbinding zonder kabel. Verbindingen tussen locaties hebben een locatie (+) nodig in de aanduiding van beide apparaten.
 No data of other systems imported yet.	Nog geen gegevens van andere systemen geïmporteerd.
 No designation changes.	Geen benaming verandert.
+No device	Geen apparaat
 No device has its main function in the box.	Geen apparaat heeft zijn hoofdfunctie in het kader.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Nog geen apparaat heeft montagegegevens: wijs de apparaten artikelen met afmetingen toe (Eigenschappen › Artikelen).
 No differences to {}.	Geen verschillen met {}.
@@ -3776,6 +3781,7 @@ This editor has the project open: close it, then try again	Deze editor heeft het
 This end is connected; with the other end the wire is wired	Dit uiteinde is aangesloten; met het andere uiteinde is de draad bedraad
 This format is saved when the property is saved in the property database.	Deze indeling wordt opgeslagen wanneer de eigenschap in de eigenschappendatabase wordt opgeslagen.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Dit grafische stuurprogramma tekent een venster zonder de titelbalk van het systeem verschoven ten opzichte van de muisaanwijzer: OpenECraft houdt die
+This group numbers nothing: choose its device in this project	Deze groep nummert niets: kies het apparaat in dit project
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Deze installatie wordt bijgewerkt door haar pakketbeheerder of met de hand: OpenECraft meldt alleen een nieuwe versie.
 This page	Deze pagina
 This page contains schematic content which is not evaluated on non-schematic pages.	Deze pagina bevat schema-inhoud die op andere dan schemapagina's niet wordt geëvalueerd.
@@ -4001,7 +4007,6 @@ Whole building	Heel gebouw
 Whole line-up	Hele rij
 Whole page	Hele pagina
 Whole page: {}	Hele pagina: {}
-Whole project	Hele project
 Whole words	Hele woorden
 Width / going	Breedte / aantrede
 Width / height (mm)	Breedte / hoogte (mm)

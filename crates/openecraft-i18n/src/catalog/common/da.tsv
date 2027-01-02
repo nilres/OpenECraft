@@ -34,6 +34,7 @@ Add link	Tilføj link
 Add to favorites	Føj til favoritter
 Address	Adresse
 Administrator	Administrator
+All connections of the filter	Alle forbindelser i filteret
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Alle ord skal findes; AND, OR og NOT med store bogstaver, tekster i anførselstegn, * og ? som jokertegn
 Aluminium	Aluminium
 Ambient temperature	Omgivelsestemperatur
@@ -147,6 +148,7 @@ Connect	Forbind
 Connected devices	Tilsluttede enheder
 Connected to	Forbundet med
 Connecting…	Opretter forbindelse…
+Connection	Forbindelse
 Connection class	Forbindelsesklasse
 Connection class {} already exists	Forbindelsesklassen {} findes allerede
 Connection definition point	Forbindelsesdefinitionspunkt
@@ -273,6 +275,9 @@ Equipotential bonding	Potentialudligning
 Error	Fejl
 Errors	Fejl
 Escape route	Flugtvej
+Every page	Hver side
+Every potential	Hvert potentiale
+Every wire	Hver ledning
 Export	Eksport
 Export as CSV…	Eksportér som CSV…
 Export as JSON…	Eksportér som JSON…
@@ -339,6 +344,8 @@ Grid	Gitter
 Group	Gruppe
 Group by	Gruppér efter
 Group the pages by structure	Gruppér siderne efter struktur
+Grouping	Gruppering
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Forbindelsens gruppering (tom = ingen): en gruppe i ledningsnummereringen kan tage alle forbindelser med én værdi
 Groups	Grupper
 Harness	Ledningsnet
 Harness data	Ledningsnetdata
@@ -681,6 +688,7 @@ PLC address {} used on several cards: {}	PLC-adressen {} bruges på flere kort: 
 PLC address {} used {} times on card {}	PLC-adressen {} bruges {} gange på kort {}
 PLC card	PLC-kort
 PLC channels	PLC-kanaler
+PLC connection points	PLC-tilslutningspunkter
 PV array	Solcelleanlæg
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Pakningsstørrelse
@@ -1154,6 +1162,7 @@ Warnings	Advarsler
 Weather file (EPW)	Vejrfil (EPW)
 Weight	Vægt
 White	Hvid
+Whole project	Hele projektet
 Why the message is accepted	Hvorfor meddelelsen er accepteret
 Width	Bredde
 Width and height must be greater than 0	Bredde og højde skal være større end 0

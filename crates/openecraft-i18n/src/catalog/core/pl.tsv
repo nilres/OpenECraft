@@ -930,6 +930,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Przekaźnik zabezpieczenia sieci i instalacji (napięcie i częstotliwość)
 Ground floor	Parter
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Przewody uziemione muszą być białe lub szare (NFPA 79, 13.2.3)
+Group {}	Grupa {}
 HMI	HMI
 HTML document for printing	Dokument HTML do druku
 Half landing (two flights)	Ze spocznikiem pośrednim (dwa biegi)
@@ -2611,6 +2612,7 @@ The project has no copper bars	Projekt nie ma szyn miedzianych
 The project has no device of this tag	Projekt nie ma urządzenia o tym oznaczeniu
 The project has no linked files collected in it	W projekcie nie ma zebranych połączonych plików
 The project has no panel layout	Projekt nie ma zabudowy szafy
+The project has no project ID yet, which a group by device needs: save it as a new project first	Projekt nie ma jeszcze identyfikatora projektu, którego wymaga grupa według urządzenia: najpierw zapisz go jako nowy projekt
 The project has no report blocks	Projekt nie ma bloków raportów
 The project has several copper bars: name one	Projekt ma kilka szyn miedzianych: podaj jedną
 The project has several enclosures: name one	Projekt ma kilka obudów: podaj jedną
@@ -3293,6 +3295,8 @@ yellow	żółty
 {}: \"{}\" is not one of {}	{}: \"{}\" nie należy do {}
 {}: a TT system needs a residual current device	{}: układ TT wymaga wyłącznika różnicowoprądowego
 {}: a cable has 1 to {} cores	{}: kabel ma od 1 do {} żył
+{}: a group by device needs a device	{}: grupa według urządzenia wymaga urządzenia
+{}: a group by grouping needs its value	{}: grupa według grupowania wymaga jego wartości
 {}: a layer name has at most {} characters	{}: nazwa warstwy ma najwyżej {} znaków
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: nazwa warstwy ma tylko litery od A do Z, cyfry i znaki _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: ekran jest narysowany, ale kabel ustawiono bez ekranu

@@ -129,6 +129,7 @@ Bend radius of tubes as a multiple of the diameter	Promień gięcia węży jako 
 Bend radius of wires as a multiple of the diameter	Promień gięcia przewodów jako wielokrotność średnicy
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Gięcia między odcinkami: kąt, e dla gięcia na płask, r<promień>, np. 90; -90 e; 45 r10
 Between page and column (default .)	Między stroną a kolumną (domyślnie .)
+Between the designation and the subcounter; empty: a full stop	Między oznaczeniem a podlicznikiem; puste: kropka
 Bill of materials to edit (CSV)	Zestawienie materiałów do edycji (CSV)
 Bill of materials to edit (Excel)	Zestawienie materiałów do edycji (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Wiąże symbol ekranu kabla z ekranem kabla: jego połączenia są połączeniami ekranu
@@ -255,6 +256,7 @@ Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Narożniki obrysu w mm, co najmniej 3, np. 0,0 100,0 100,80
 Cost of free air against ducts and routing paths	Koszt prowadzenia swobodnego w porównaniu z kanałami i ścieżkami prowadzenia
 Counting step (default 1)	Krok liczenia (domyślnie 1)
+Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2	Liczy za oznaczeniem, aby połączenia o tym samym oznaczeniu się różniły: 24V.1, 24V.2
 Covers fitted; false takes them off	Osłony założone; false je zdejmuje
 Creates a bus cable for the connection (without cable tag)	Tworzy kabel magistrali dla połączenia (bez oznaczenia kabla)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Tworzy kabel typu magistrali (typ, żyły, przekrój) dla każdego połączenia magistrali bez kabla
@@ -565,6 +567,7 @@ Greatest distance of the conductor holders, mm (default 1000)	Największy odstę
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Największy odstęp haków dachowych wzdłuż szyny (pole naziemne: słupów wzdłuż stołu) w mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Rozmiar siatki strony w mm, jeden z rozmiarów siatki edytora (Widok › Rozmiar siatki), do którego edytor i polecenia przyciągają na tej stronie (tylko strony schematu, przeglądowe i graficzne); 0: brak własnego, w edytorze obowiązuje rozmiar siatki użytkownika, w poleceniach 4 mm
 Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Grupa opcji, z których aktywna może być tylko jedna, np. Voltage (puste: brak); gdy inna z nich jest aktywna, opcja zostaje wyłączona
+Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	Grupy w swojej kolejności, zamiast obecnych (pusta lista: brak): pierwsza, która obejmuje połączenie, numeruje je, a ustawienia numerują resztę. Każda to obiekt: name, by (general, plc, device, property), device (jego oznaczenie), group (właściwość Grupowanie), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (podlicznik: obiekt z scope (potential, page, project) i separator), skip_kinds, trades, functions i conductors (filtr, jak w schemacie)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Grupuje elementy w zespół, który jest zaznaczany i przesuwany razem; bez nazwy elementy opuszczają swoje zespoły
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupy do wygenerowania, symbole wieloznaczne dozwolone (-X*, -W1); puste: wszystkie
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Punkt chwytu elementu: start (lewa lub górna krawędź), center (domyślnie) lub end zaczepu szynowego urządzenia; top_left, top, top_right, left, middle, right, bottom_left, bottom lub bottom_right jego tylnej strony; hole1, hole2 … dla otworów jego artykułu
@@ -1115,6 +1118,7 @@ One counter for the devices of different identifying letters (-K1, -KT2, -KA3) i
 One end of the connection, e.g. -K1:13	Jeden koniec połączenia, np. -K1:13
 One end, e.g. -K1:A1	Jeden koniec, np. -K1:A1
 One name per line; * stands for any characters, ? for one. Empty: all	Jedna nazwa w wierszu; * oznacza dowolne znaki, ? jeden znak. Puste: wszystkie
+One number for	Jeden numer na
 One row per printed label instead of a count	Jeden wiersz na drukowaną etykietę zamiast liczby
 Only a cable duct can be closed or preferred	Tylko kanał kablowy można zamknąć lub oznaczyć jako preferowane
 Only a cutout has a shape, a diameter, a turn and a corner radius	Kształt, średnicę, obrót i promień narożnika ma tylko wycięcie
@@ -1602,6 +1606,7 @@ Start again on every page whose designation (structure and document kind) differ
 Start and end are the same connection point	Początek i koniec to ten sam punkt przyłączenia
 Start and end point of the line	Punkt początkowy i końcowy linii
 Start: device tag and connection point, e.g. -K1:A1	Początek: oznaczenie urządzenia i punkt połączenia, np. -K1:A1
+Starts again for	Zaczyna od nowa dla
 State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off	Stan zleceń przekazanych do produkcji: postęp, niepowodzenia, poprawki, programy zmienione od przekazania
 Station name (empty: unassigned)	Nazwa stacji (puste: nieprzypisana)
 Station name, e.g. PLC1	Nazwa stacji, np. PLC1
@@ -1621,6 +1626,7 @@ Strip along the walls that is no part of the working plane, in mm (default 500)	
 Structure identifiers, aspects, work areas and letter codes	Identyfikatory struktury, aspekty, obszary robocze i kody literowe
 Structure of a tag given automatically, e.g. =A1+CAB1	Struktura oznaczenia nadawanego automatycznie, np. =A1+CAB1
 Structure of the target page: different (default), always or never	Struktura strony docelowej: different (domyślnie), always lub never
+Subcounter	Podlicznik
 Subprojects, model options and the project data check	Podprojekty, opcje modelu i kontrola danych projektu
 Suggest parts	Zaproponuj artykuły
 Suggests parts for the devices that have none	Proponuje artykuły dla urządzeń, które ich nie mają
@@ -1651,6 +1657,7 @@ Take the blind away	Usuń osłonę
 Take the cut lengths over as cable lengths	Przejmij długości cięcia jako długości kabli
 Take the light distribution away	Usuń rozsył światła
 Take the year of weather away	Usuń rok pogodowy
+Takes	Obejmuje
 Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Przejmuje do projektu maszynę z narzędziami, wyjątkami i formatem programu z pliku eksportu cnc_machine; ustawienia pliku, których ta wersja nie zna, są wymienione w unknown
 Takes a piece of furniture out of its room	Usuwa mebel z jego pomieszczenia
 Takes a task area out of its room	Usuwa obszar zadania wzrokowego z jego pomieszczenia
@@ -1707,6 +1714,7 @@ The clocks run in the time zone of the longitude of the plot again	Zegary znów 
 The configuration (JSON)	Konfiguracja (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Punkty przyłączeniowe symbolu {} ({}) nie są punktami żadnej funkcji artykułu {} ({})
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Połączenia objęte przebiegiem o nazwie schematu: skip_kinds (pominięte rodzaje potencjałów: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (klucze definicji funkcji) i conductors (wire, cable, bundle), każde jako lista, puste: wszystkie. Bez niego filtr jego numeracji przewodów
+The connections at this device, whatever tag it has later. For a scheme from another project choose the device again	Połączenia przy tym urządzeniu, niezależnie od późniejszego oznaczenia. W schemacie z innego projektu wybierz urządzenie ponownie
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Zawartość pliku CSV z kolumnami id, part_number, quantity oraz, aby zmienić także pozycje, position
 The content of the file (JSON)	Zawartość pliku (JSON)
 The copies would leave the page	Kopie wyszłyby poza stronę
@@ -1725,6 +1733,7 @@ The end: from or to	Koniec: from lub to
 The feedback (CSV with header or JSON)	Informacja zwrotna (CSV z nagłówkiem lub JSON)
 The fields of its dialog with their values	Pola jego okna dialogowego z wartościami
 The file the new revision was read from, to link instead (default: the linked file stays)	Plik, z którego wczytano nową wersję, do powiązania w jego miejsce (domyślnie: powiązany plik pozostaje)
+The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes	Pierwsza grupa, która obejmuje połączenie, numeruje je, a żadna późniejsza już nie. Ustawienia powyżej numerują połączenia, których nie obejmuje żadna grupa
 The first page number must not be negative	Pierwszy numer strony nie może być ujemny
 The first terminal of a block is on its top level instead of the bottom	Pierwszy zacisk bloku znajduje się na najwyższym piętrze zamiast na najniższym
 The format xlsx needs a path	Format xlsx wymaga ścieżki
@@ -1820,6 +1829,7 @@ The two ends of the dimension have no distance in its direction	Oba końce wymia
 The value must be a number	Wartość musi być liczbą
 The value of the input {} must be a text	Wartość pola {} musi być tekstem
 The value of {} must be a text, a number or true/false	Wartość {} musi być tekstem, liczbą lub true/false
+The value the connections have at their connection definition point	Wartość, którą połączenia mają w swoim punkcie definicji połączenia
 The value; empty removes the project's value	Wartość; pusta usuwa wartość projektu
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Wartości są tekstami w języku źródłowym: słownik je tłumaczy, a missing_words je wyświetla (tylko właściwości tekstowe; pominięte – ponowna definicja zachowuje znacznik)
 The view {} has no group {}	Widok {} nie ma grupy {}

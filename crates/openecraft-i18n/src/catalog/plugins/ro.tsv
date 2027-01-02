@@ -129,6 +129,7 @@ Bend radius of tubes as a multiple of the diameter	Raza de curbură a tuburilor 
 Bend radius of wires as a multiple of the diameter	Raza de curbură a conductoarelor ca multiplu al diametrului
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Îndoiri între segmente: unghi, e pentru pe muchie, r<rază>, de ex. 90; -90 e; 45 r10
 Between page and column (default .)	Între pagină și coloană (implicit .)
+Between the designation and the subcounter; empty: a full stop	Între denumire și subcontor; gol: un punct
 Bill of materials to edit (CSV)	Listă de materiale de editat (CSV)
 Bill of materials to edit (Excel)	Listă de materiale de editat (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Leagă un simbol de ecran de cablu de un ecran al unui cablu: conexiunile sale sunt cele ale ecranului
@@ -255,6 +256,7 @@ Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Colțurile conturului în mm, cel puțin 3, de ex. 0,0 100,0 100,80
 Cost of free air against ducts and routing paths	Costul pozării libere față de canale și căi de pozare
 Counting step (default 1)	Pas de numărare (implicit 1)
+Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2	Numără după denumire, ca să difere conexiunile cu aceeași denumire: 24V.1, 24V.2
 Covers fitted; false takes them off	Capace montate; false le scoate
 Creates a bus cable for the connection (without cable tag)	Creează un cablu de magistrală pentru conexiune (fără identificator de cablu)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Creează un cablu de tipul magistralei (tip, fire, secțiune) pentru fiecare conexiune de magistrală fără cablu
@@ -564,6 +566,7 @@ Greatest distance of the conductor holders, mm (default 1000)	Distanța maximă 
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Cea mai mare distanță a cârligelor de acoperiș de-a lungul unei șine (la sol: a stâlpilor de-a lungul unei mese) în mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Dimensiunea grilei paginii în mm, una dintre dimensiunile grilei editorului (Vizualizare › Dimensiunea grilei), la care editorul și comenzile se aliniază pe ea (doar pagini de schemă, de ansamblu și grafice); 0: niciuna proprie, se aplică dimensiunea grilei utilizatorului în editor și 4 mm în comenzi
 Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Grup de opțiuni dintre care numai una poate fi activă, de ex. Voltage (gol: niciunul); dacă alta din grup este activă, opțiunea este dezactivată
+Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	Grupuri în ordinea lor, în locul celor existente (listă goală: niciunul): primul care ia o conexiune o numerotează, setările numerotează restul. Fiecare este un obiect: name, by (general, plc, device, property), device (identificatorul său), group (proprietatea Grupare), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcontor: un obiect cu scope (potential, page, project) și separator), skip_kinds, trades, functions și conductors (filtrul, ca într-o schemă)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Grupează elemente într-un ansamblu care se selectează și se mută împreună; fără nume, elementele își părăsesc ansamblurile
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupe de generat, caractere joker permise (-X*, -W1); gol: toate
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Punctul de prindere al elementului: start (marginea stângă sau de sus), center (implicit) sau end al clemei de șină a unui aparat; top_left, top, top_right, left, middle, right, bottom_left, bottom sau bottom_right al spatelui; hole1, hole2 … pentru găurile articolului său
@@ -1113,6 +1116,7 @@ One counter for the devices of different identifying letters (-K1, -KT2, -KA3) i
 One end of the connection, e.g. -K1:13	Un capăt al conexiunii, de ex. -K1:13
 One end, e.g. -K1:A1	Un capăt, de ex. -K1:A1
 One name per line; * stands for any characters, ? for one. Empty: all	Un nume pe rând; * ține locul oricăror caractere, ? al unuia singur. Gol: toate
+One number for	Un număr pentru
 One row per printed label instead of a count	Un rând per etichetă tipărită în locul unui număr
 Only a cable duct can be closed or preferred	Numai un canal de cablu poate fi închis sau preferat
 Only a cutout has a shape, a diameter, a turn and a corner radius	Doar un decupaj are formă, diametru, rotire și rază de colț
@@ -1600,6 +1604,7 @@ Start again on every page whose designation (structure and document kind) differ
 Start and end are the same connection point	Începutul și sfârșitul sunt același punct de conexiune
 Start and end point of the line	Punctul de start și cel final al liniei
 Start: device tag and connection point, e.g. -K1:A1	Început: identificator de dispozitiv și punct de conexiune, de ex. -K1:A1
+Starts again for	Reîncepe pentru
 State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off	Starea comenzilor de lucru predate producției: progres, defecte, remanieri, programe modificate de la predare
 Station name (empty: unassigned)	Nume stație (gol: neatribuit)
 Station name, e.g. PLC1	Nume stație, de ex. PLC1
@@ -1619,6 +1624,7 @@ Strip along the walls that is no part of the working plane, in mm (default 500)	
 Structure identifiers, aspects, work areas and letter codes	Identificatori de structură, aspecte, zone de lucru și coduri de litere
 Structure of a tag given automatically, e.g. =A1+CAB1	Structura unui identificator atribuit automat, de ex. =A1+CAB1
 Structure of the target page: different (default), always or never	Structura paginii țintă: different (implicit), always sau never
+Subcounter	Subcontor
 Subprojects, model options and the project data check	Subproiecte, opțiuni de model și verificarea datelor proiectului
 Suggest parts	Sugerează articole
 Suggests parts for the devices that have none	Sugerează articole pentru dispozitivele care nu au niciunul
@@ -1649,6 +1655,7 @@ Take the blind away	Eliminare jaluzea
 Take the cut lengths over as cable lengths	Preluare lungimi de tăiere ca lungimi de cablu
 Take the light distribution away	Eliminare distribuție luminoasă
 Take the year of weather away	Eliminare an meteorologic
+Takes	Ia
 Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Preia în proiect o mașină cu sculele, excepțiile și formatul ei de program din fișierul exportului cnc_machine; setările fișierului pe care această versiune nu le cunoaște sunt numite în unknown
 Takes a piece of furniture out of its room	Scoate o piesă de mobilier din încăperea ei
 Takes a task area out of its room	Scoate o zonă de lucru din încăperea ei
@@ -1705,6 +1712,7 @@ The clocks run in the time zone of the longitude of the plot again	Ceasurile mer
 The configuration (JSON)	Configurația (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Punctele de conexiune ale simbolului {} ({}) nu sunt cele ale unei funcții a articolului {} ({})
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Conexiunile cuprinse de o rulare cu numele schemei: skip_kinds (tipuri de potențial excluse: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (chei de definiții de funcție) și conductors (wire, cable, bundle), fiecare o listă, gol: toate. Fără el, filtrul numerotării conductoarelor ei
+The connections at this device, whatever tag it has later. For a scheme from another project choose the device again	Conexiunile la acest dispozitiv, indiferent ce identificator are mai târziu. Pentru o schemă din alt proiect alegeți din nou dispozitivul
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Conținutul fișierului CSV cu coloanele id, part_number, quantity și, pentru a modifica și pozițiile, position
 The content of the file (JSON)	Conținutul fișierului (JSON)
 The copies would leave the page	Copiile ar ieși din pagină
@@ -1723,6 +1731,7 @@ The end: from or to	Capătul: from sau to
 The feedback (CSV with header or JSON)	Confirmarea (CSV cu antet sau JSON)
 The fields of its dialog with their values	Câmpurile dialogului său cu valorile lor
 The file the new revision was read from, to link instead (default: the linked file stays)	Fișierul din care s-a citit revizia nouă, de legat în loc (implicit: fișierul legat rămâne)
+The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes	Primul grup care ia o conexiune o numerotează, iar cele următoare nu. Setările de mai sus numerotează conexiunile pe care nu le ia niciun grup
 The first page number must not be negative	Primul număr de pagină nu trebuie să fie negativ
 The first terminal of a block is on its top level instead of the bottom	Prima bornă a unui bloc este pe nivelul de sus în loc de cel de jos
 The format xlsx needs a path	Formatul xlsx necesită o cale
@@ -1818,6 +1827,7 @@ The two ends of the dimension have no distance in its direction	Cele două capet
 The value must be a number	Valoarea trebuie să fie un număr
 The value of the input {} must be a text	Valoarea intrării {} trebuie să fie un text
 The value of {} must be a text, a number or true/false	Valoarea lui {} trebuie să fie un text, un număr sau true/false
+The value the connections have at their connection definition point	Valoarea pe care o au conexiunile în punctul lor de definire a conexiunii
 The value; empty removes the project's value	Valoarea; goală elimină valoarea proiectului
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Valorile sunt texte în limba sursă: dicționarul le traduce și missing_words le listează (doar proprietăți text; omis, o redefinire păstrează marcajul)
 The view {} has no group {}	Vizualizarea {} nu are niciun grup {}

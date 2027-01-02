@@ -10,6 +10,7 @@
 (included)	(inclus)
 (no cable highlighted)	(niciun cablu evidențiat)
 (no category)	(fără categorie)
+(not in this project)	(nu este în acest proiect)
 (project default)	(implicit proiect)
 (repairable)	(reparabil)
 (set, type to replace)	(setată, tastați pentru a înlocui)
@@ -1081,6 +1082,7 @@ Duplicate	Duplicare
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	De ex. unul pentru motor și unul pentru frâna lui; altfel un cablu pentru fiecare pereche de aparate
 Each device tag of the column links to its device on a report page	Fiecare marcaj de dispozitiv din coloană trimite la dispozitivul său pe o pagină de raport
 Each example builds on the one before and shows more of the features.	Fiecare exemplu se bazează pe cel anterior și arată mai multe funcții.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Fiecare grup numerotează în felul său conexiunile pe care le ia, setările de aici numerotează restul. Pentru a schimba grupurile, salvați o schemă, editați-o și folosiți-o din nou
 Each point-to-point connection can belong to a harness	Fiecare conexiune punct la punct poate aparține unui cablaj
 Each request can still be taken back with one undo or Restore	Fiecare cerere poate fi în continuare anulată cu o singură anulare sau cu Restaurare
 Earlier in the order of the pages	Mai devreme în ordinea paginilor
@@ -1393,7 +1395,9 @@ Group as assembly	Grupare ca ansamblu
 Group column	Coloană de grupare
 Group in the symbol list, e.g. your company	Grup în lista de simboluri, de ex. compania dvs.
 Group the devices by their type (%, the type number of their part)	Gruparea dispozitivelor după tip (%, numărul de tip al articolului lor)
+Groups by a device that is not in this project, which number nothing: {}	Grupuri după un dispozitiv care nu este în acest proiect, care nu numerotează nimic: {}
 Groups shown	Grupuri afișate
+Groups, in this order: {}	Grupuri, în această ordine: {}
 Guides (not imported)	Ghidaje (nu se importă)
 HEATER=yes	ÎNCĂLZIRE=da
 Half down	Pe jumătate coborâtă
@@ -2065,6 +2069,7 @@ No changes since revision {}.	Nicio modificare de la revizia {}.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Nicio conexiune fără cablu aici. Conexiunile între amplasamente cer un amplasament (+) în identificatorul ambelor aparate.
 No data of other systems imported yet.	Încă nu au fost importate date ale altor sisteme.
 No designation changes.	Nicio denumire nu se modifică.
+No device	Niciun dispozitiv
 No device has its main function in the box.	Niciun dispozitiv nu are funcția principală în casetă.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Niciun dispozitiv nu are încă date de montaj: atribuiți dispozitivelor articole cu dimensiuni (Proprietăți › Articole).
 No differences to {}.	Nicio diferență față de {}.
@@ -3771,6 +3776,7 @@ This editor has the project open: close it, then try again	Acest editor are proi
 This end is connected; with the other end the wire is wired	Acest capăt este conectat; cu celălalt capăt conductorul este cablat
 This format is saved when the property is saved in the property database.	Acest format este salvat când proprietatea este salvată în baza de date de proprietăți.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Acest driver grafic desenează o fereastră fără bara de titlu a sistemului deplasată față de cursorul mouse-ului: OpenECraft o păstrează
+This group numbers nothing: choose its device in this project	Acest grup nu numerotează nimic: alegeți dispozitivul său în acest proiect
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Această instalare este actualizată de managerul ei de pachete sau manual: OpenECraft doar anunță o versiune nouă.
 This page	Această pagină
 This page contains schematic content which is not evaluated on non-schematic pages.	Această pagină conține elemente de schemă care nu sunt evaluate pe paginile care nu sunt de schemă.
@@ -3996,7 +4002,6 @@ Whole building	Întreaga clădire
 Whole line-up	Tot rândul
 Whole page	Pagină întreagă
 Whole page: {}	Pagină întreagă: {}
-Whole project	Întregul proiect
 Whole words	Cuvinte întregi
 Width / going	Lățime / treaptă
 Width / height (mm)	Lățime / înălțime (mm)

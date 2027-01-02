@@ -34,6 +34,7 @@ Add link	Přidat odkaz
 Add to favorites	Přidat k oblíbeným
 Address	Adresa
 Administrator	Správce
+All connections of the filter	Všechna spojení filtru
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Musí být nalezena všechna slova; AND, OR a NOT velkými písmeny, texty v uvozovkách, * a ? jako zástupné znaky
 Aluminium	Hliník
 Ambient temperature	Okolní teplota
@@ -147,6 +148,7 @@ Connect	Připojit
 Connected devices	Připojené přístroje
 Connected to	Připojeno k
 Connecting…	Připojování…
+Connection	Spojení
 Connection class	Třída spojení
 Connection class {} already exists	Třída spojení {} již existuje
 Connection definition point	Bod definice spojení
@@ -273,6 +275,9 @@ Equipotential bonding	Ochranné pospojování
 Error	Chyba
 Errors	Chyby
 Escape route	Úniková cesta
+Every page	Každá stránka
+Every potential	Každý potenciál
+Every wire	Každý vodič
 Export	Export
 Export as CSV…	Exportovat jako CSV…
 Export as JSON…	Exportovat jako JSON…
@@ -339,6 +344,8 @@ Grid	Rastr
 Group	Skupina
 Group by	Seskupit podle
 Group the pages by structure	Seskupit stránky podle struktury
+Grouping	Seskupení
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Seskupení spojení (prázdné = žádné): skupina číslování vodičů může vzít všechna spojení s jednou hodnotou
 Groups	Skupiny
 Harness	Kabelový svazek
 Harness data	Data kabelového svazku
@@ -681,6 +688,7 @@ PLC address {} used on several cards: {}	Adresa PLC {} použita na více kartác
 PLC address {} used {} times on card {}	Adresa PLC {} použita {}krát na kartě {}
 PLC card	Karta PLC
 PLC channels	Kanály PLC
+PLC connection points	Připojovací body PLC
 PV array	FV pole
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Balicí jednotka
@@ -1155,6 +1163,7 @@ Warnings	Upozornění
 Weather file (EPW)	Soubor počasí (EPW)
 Weight	Hmotnost
 White	Bílá
+Whole project	Celý projekt
 Why the message is accepted	Proč je hlášení přijato
 Width	Šířka
 Width and height must be greater than 0	Šířka a výška musí být větší než 0

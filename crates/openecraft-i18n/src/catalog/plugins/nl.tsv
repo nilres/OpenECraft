@@ -129,6 +129,7 @@ Bend radius of tubes as a multiple of the diameter	Buigradius van slangen als ve
 Bend radius of wires as a multiple of the diameter	Buigradius van draden als veelvoud van de diameter
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Buigingen tussen de segmenten: hoek, e voor op kant, r<radius>, bijv. 90; -90 e; 45 r10
 Between page and column (default .)	Tussen pagina en kolom (standaard .)
+Between the designation and the subcounter; empty: a full stop	Tussen de benaming en de subteller; leeg: een punt
 Bill of materials to edit (CSV)	Stuklijst om te bewerken (CSV)
 Bill of materials to edit (Excel)	Stuklijst om te bewerken (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Koppelt een symbool kabelafscherming aan een afscherming van een kabel: de verbindingen zijn die van de afscherming
@@ -255,6 +256,7 @@ Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Hoeken van de omtrek in mm, minstens 3, bijv. 0,0 100,0 100,80
 Cost of free air against ducts and routing paths	Kosten van vrij in de lucht ten opzichte van goten en routeringspaden
 Counting step (default 1)	Telstap (standaard 1)
+Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2	Telt achter de benaming, zodat verbindingen met dezelfde benaming verschillen: 24V.1, 24V.2
 Covers fitted; false takes them off	Afdekkingen aangebracht; false neemt ze af
 Creates a bus cable for the connection (without cable tag)	Maakt een buskabel voor de verbinding (zonder kabelaanduiding)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Maakt een kabel van het bustype (type, aders, doorsnede) voor elke busverbinding zonder kabel
@@ -565,6 +567,7 @@ Greatest distance of the conductor holders, mm (default 1000)	Grootste afstand v
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Grootste afstand van de dakhaken langs een rail (vrijstaand: van de palen langs een tafel) in mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Rastergrootte van de pagina in mm, een van de rastergroottes van de editor (Beeld › Rastergrootte), waarop de editor en de opdrachten op die pagina vangen (alleen schema-, overzichts- en grafische pagina's); 0: geen eigen, in de editor geldt de rastergrootte van de gebruiker, in de opdrachten 4 mm
 Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Groep opties waarvan er maar één actief kan zijn, bijv. Voltage (leeg: geen); is een andere ervan actief, dan wordt de optie uitgeschakeld
+Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	Groepen in hun volgorde, in plaats van de aanwezige (lege lijst: geen): de eerste die een verbinding neemt, nummert haar, de instellingen nummeren de rest. Elk een object: name, by (general, plc, device, property), device (de aanduiding), group (de eigenschap Groepering), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subteller: een object met scope (potential, page, project) en separator), skip_kinds, trades, functions en conductors (het filter, zoals in een schema)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Groepeert elementen tot een samenstel dat samen wordt geselecteerd en verplaatst; zonder naam verlaten de elementen hun samenstellen
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Te genereren groepen, jokertekens toegestaan (-X*, -W1); leeg: alle
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Grijppunt van het element: start (linker- of bovenrand), center (standaard) of end van de railclip van een apparaat; top_left, top, top_right, left, middle, right, bottom_left, bottom of bottom_right van de achterkant; hole1, hole2 … voor de boorgaten van het artikel
@@ -1114,6 +1117,7 @@ One counter for the devices of different identifying letters (-K1, -KT2, -KA3) i
 One end of the connection, e.g. -K1:13	Eén uiteinde van de verbinding, bijv. -K1:13
 One end, e.g. -K1:A1	Eén uiteinde, bijv. -K1:A1
 One name per line; * stands for any characters, ? for one. Empty: all	Eén naam per regel; * staat voor willekeurige tekens, ? voor één. Leeg: alle
+One number for	Eén nummer voor
 One row per printed label instead of a count	Eén rij per afgedrukt label in plaats van een aantal
 Only a cable duct can be closed or preferred	Alleen een kabelgoot kan worden afgesloten of de voorkeur krijgen
 Only a cutout has a shape, a diameter, a turn and a corner radius	Alleen een uitsparing heeft een vorm, een diameter, een draaiing en een hoekradius
@@ -1601,6 +1605,7 @@ Start again on every page whose designation (structure and document kind) differ
 Start and end are the same connection point	Begin en eind zijn hetzelfde aansluitpunt
 Start and end point of the line	Begin- en eindpunt van de lijn
 Start: device tag and connection point, e.g. -K1:A1	Begin: apparaataanduiding en aansluitpunt, bijv. -K1:A1
+Starts again for	Begint opnieuw voor
 State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off	Status van de aan de productie overgedragen opdrachten: voortgang, fouten, nabewerking, sinds de overdracht gewijzigde programma's
 Station name (empty: unassigned)	Stationsnaam (leeg: niet toegewezen)
 Station name, e.g. PLC1	Stationsnaam, bijv. PLC1
@@ -1620,6 +1625,7 @@ Strip along the walls that is no part of the working plane, in mm (default 500)	
 Structure identifiers, aspects, work areas and letter codes	Structuuraanduidingen, aspecten, werkgebieden en lettercodes
 Structure of a tag given automatically, e.g. =A1+CAB1	Structuur van een automatisch gegeven aanduiding, bijv. =A1+CAB1
 Structure of the target page: different (default), always or never	Structuur van de doelpagina: different (standaard), always of never
+Subcounter	Subteller
 Subprojects, model options and the project data check	Deelprojecten, modelopties en de controle van de projectgegevens
 Suggest parts	Artikelen voorstellen
 Suggests parts for the devices that have none	Stelt artikelen voor voor de apparaten die er geen hebben
@@ -1650,6 +1656,7 @@ Take the blind away	Zonwering weghalen
 Take the cut lengths over as cable lengths	Snijlengten overnemen als kabellengten
 Take the light distribution away	Lichtverdeling weghalen
 Take the year of weather away	Weerjaar weghalen
+Takes	Neemt
 Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Neemt een machine met haar gereedschappen, uitzonderingen en programma-indeling uit het bestand van de export cnc_machine over in het project; instellingen van het bestand die deze versie niet kent, staan in unknown
 Takes a piece of furniture out of its room	Haalt een meubel uit zijn ruimte
 Takes a task area out of its room	Haalt een taakgebied uit zijn ruimte
@@ -1706,6 +1713,7 @@ The clocks run in the time zone of the longitude of the plot again	De klokken lo
 The configuration (JSON)	De configuratie (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	De aansluitpunten van symbool {} ({}) zijn niet die van een functie van artikel {} ({})
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	De verbindingen die een uitvoering met de naam van het schema omvat: skip_kinds (weggelaten potentiaalsoorten: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (sleutels van functiedefinities) en conductors (wire, cable, bundle), elk een lijst, leeg: alle. Zonder dit het filter van de draadnummering ervan
+The connections at this device, whatever tag it has later. For a scheme from another project choose the device again	De verbindingen aan dit apparaat, welke aanduiding het later ook heeft. Kies bij een schema uit een ander project het apparaat opnieuw
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	De inhoud van het CSV-bestand met de kolommen id, part_number, quantity en, om ook die te wijzigen, position
 The content of the file (JSON)	De inhoud van het bestand (JSON)
 The copies would leave the page	De kopieën zouden buiten de pagina komen
@@ -1724,6 +1732,7 @@ The end: from or to	Het uiteinde: from of to
 The feedback (CSV with header or JSON)	De terugmelding (CSV met koprij of JSON)
 The fields of its dialog with their values	De velden van zijn dialoogvenster met hun waarden
 The file the new revision was read from, to link instead (default: the linked file stays)	Het bestand waaruit de nieuwe revisie is gelezen, om in plaats daarvan te koppelen (standaard: het gekoppelde bestand blijft)
+The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes	De eerste groep die een verbinding neemt, nummert haar, en geen latere. De instellingen hierboven nummeren de verbindingen die geen groep neemt
 The first page number must not be negative	Het eerste paginanummer mag niet negatief zijn
 The first terminal of a block is on its top level instead of the bottom	De eerste klem van een blok zit op de bovenste in plaats van de onderste etage
 The format xlsx needs a path	De indeling xlsx vereist een pad
@@ -1819,6 +1828,7 @@ The two ends of the dimension have no distance in its direction	De twee uiteinde
 The value must be a number	De waarde moet een getal zijn
 The value of the input {} must be a text	De waarde van de invoer {} moet een tekst zijn
 The value of {} must be a text, a number or true/false	De waarde van {} moet een tekst, een getal of true/false zijn
+The value the connections have at their connection definition point	De waarde die de verbindingen bij hun verbindingsdefinitiepunt hebben
 The value; empty removes the project's value	De waarde; leeg verwijdert de waarde van het project
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	De waarden zijn teksten in de brontaal: het woordenboek vertaalt ze en missing_words toont ze (alleen teksteigenschappen; weggelaten houdt een herdefinitie de markering)
 The view {} has no group {}	De weergave {} heeft geen groep {}

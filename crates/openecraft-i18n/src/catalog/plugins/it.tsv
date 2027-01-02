@@ -129,6 +129,7 @@ Bend radius of tubes as a multiple of the diameter	Raggio di curvatura dei tubi 
 Bend radius of wires as a multiple of the diameter	Raggio di curvatura dei conduttori come multiplo del diametro
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Piegature tra i tratti: angolo, e per piegatura di taglio, r<raggio>, ad es. 90; -90 e; 45 r10
 Between page and column (default .)	Tra pagina e colonna (predefinito .)
+Between the designation and the subcounter; empty: a full stop	Tra la designazione e il sottocontatore; vuoto: un punto
 Bill of materials to edit (CSV)	Distinta base da modificare (CSV)
 Bill of materials to edit (Excel)	Distinta base da modificare (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Lega un simbolo schermo del cavo a uno schermo di un cavo: i suoi collegamenti sono quelli dello schermo
@@ -255,6 +256,7 @@ Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Vertici del contorno in mm, almeno 3, ad es. 0,0 100,0 100,80
 Cost of free air against ducts and routing paths	Costo dell'aria libera rispetto a canaline e percorsi di instradamento
 Counting step (default 1)	Passo di conteggio (predefinito 1)
+Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2	Conta dopo la designazione, così i collegamenti con la stessa si distinguono: 24V.1, 24V.2
 Covers fitted; false takes them off	Coperture montate; false le toglie
 Creates a bus cable for the connection (without cable tag)	Crea un cavo bus per il collegamento (senza sigla cavo)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Crea un cavo del tipo di bus (tipo, anime, sezione) per ogni collegamento bus senza cavo
@@ -565,6 +567,7 @@ Greatest distance of the conductor holders, mm (default 1000)	Distanza massima d
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Distanza massima dei ganci da tetto lungo una guida (a terra: dei pali lungo un tavolo) in mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Dimensione della griglia della pagina in mm, una delle dimensioni della griglia dell'editor (Visualizza › Dimensione della griglia), a cui l'editor e i comandi si agganciano su di essa (solo pagine di schema, di panoramica e grafiche); 0: nessuna propria, vale la dimensione della griglia dell'utente nell'editor e 4 mm nei comandi
 Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Gruppo di opzioni di cui solo una può essere attiva, ad es. Voltage (vuoto: nessuno); se un'altra del gruppo è attiva, l'opzione viene disattivata
+Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	Gruppi nel loro ordine, al posto di quelli presenti (elenco vuoto: nessuno): il primo che prende un collegamento lo numera, le impostazioni numerano il resto. Ognuno è un oggetto: name, by (general, plc, device, property), device (la sua sigla), group (la proprietà Raggruppamento), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (sottocontatore: un oggetto con scope (potential, page, project) e separator), skip_kinds, trades, functions e conductors (il filtro, come in uno schema)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Raggruppa gli elementi in un assieme che viene selezionato e spostato insieme; senza nome gli elementi escono dai loro assiemi
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Gruppi da generare, caratteri jolly consentiti (-X*, -W1); vuoto: tutti
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Punto di presa dell'elemento: start (bordo sinistro o superiore), center (predefinito) o end dell'aggancio per guida di un dispositivo; top_left, top, top_right, left, middle, right, bottom_left, bottom o bottom_right del suo retro; hole1, hole2 … per i fori del suo articolo
@@ -1114,6 +1117,7 @@ One counter for the devices of different identifying letters (-K1, -KT2, -KA3) i
 One end of the connection, e.g. -K1:13	Un'estremità della connessione, ad es. -K1:13
 One end, e.g. -K1:A1	Un'estremità, ad es. -K1:A1
 One name per line; * stands for any characters, ? for one. Empty: all	Un nome per riga; * sta per caratteri qualsiasi, ? per uno solo. Vuoto: tutti
+One number for	Un numero per
 One row per printed label instead of a count	Una riga per ogni etichetta stampata invece di un conteggio
 Only a cable duct can be closed or preferred	Solo una canalina può essere bloccata o preferita
 Only a cutout has a shape, a diameter, a turn and a corner radius	Solo un'apertura ha una forma, un diametro, una rotazione e un raggio dell'angolo
@@ -1601,6 +1605,7 @@ Start again on every page whose designation (structure and document kind) differ
 Start and end are the same connection point	Inizio e fine sono lo stesso punto di connessione
 Start and end point of the line	Punto iniziale e finale della linea
 Start: device tag and connection point, e.g. -K1:A1	Inizio: sigla dispositivo e punto di connessione, ad es. -K1:A1
+Starts again for	Ricomincia per
 State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off	Stato delle commesse consegnate alla produzione: avanzamento, errori, rilavorazioni, programmi modificati dalla consegna
 Station name (empty: unassigned)	Nome stazione (vuoto: non assegnata)
 Station name, e.g. PLC1	Nome stazione, ad es. PLC1
@@ -1620,6 +1625,7 @@ Strip along the walls that is no part of the working plane, in mm (default 500)	
 Structure identifiers, aspects, work areas and letter codes	Identificatori di struttura, aspetti, aree di lavoro e codici letterali
 Structure of a tag given automatically, e.g. =A1+CAB1	Struttura di una sigla assegnata automaticamente, ad es. =A1+CAB1
 Structure of the target page: different (default), always or never	Struttura della pagina di destinazione: different (predefinito), always o never
+Subcounter	Sottocontatore
 Subprojects, model options and the project data check	Sottoprogetti, opzioni del modello e verifica dei dati del progetto
 Suggest parts	Suggerisci articoli
 Suggests parts for the devices that have none	Suggerisce articoli per i dispositivi che non ne hanno
@@ -1650,6 +1656,7 @@ Take the blind away	Rimuovi la schermatura solare
 Take the cut lengths over as cable lengths	Applica le lunghezze di taglio come lunghezze dei cavi
 Take the light distribution away	Rimuovi la distribuzione luminosa
 Take the year of weather away	Rimuovi l'anno meteorologico
+Takes	Prende
 Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Porta nel progetto una macchina con i suoi utensili, le eccezioni e il formato del programma dal file dell'esportazione cnc_machine; le impostazioni del file che questa versione non conosce sono indicate in unknown
 Takes a piece of furniture out of its room	Rimuove un arredo dal suo locale
 Takes a task area out of its room	Rimuove un'area del compito visivo dal suo locale
@@ -1706,6 +1713,7 @@ The clocks run in the time zone of the longitude of the plot again	Gli orologi s
 The configuration (JSON)	La configurazione (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	I punti di connessione del simbolo {} ({}) non sono quelli di una funzione dell'articolo {} ({})
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	I collegamenti compresi in un'esecuzione con il nome dello schema: skip_kinds (tipi di potenziale esclusi: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (chiavi di definizioni di funzione) e conductors (wire, cable, bundle), ciascuno un elenco, vuoto: tutti. Senza di esso il filtro della sua numerazione dei conduttori
+The connections at this device, whatever tag it has later. For a scheme from another project choose the device again	I collegamenti a questo dispositivo, qualunque sigla abbia in seguito. Per uno schema di un altro progetto scegliere di nuovo il dispositivo
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Il contenuto del file CSV con le colonne id, part_number, quantity e, per modificare anche queste, position
 The content of the file (JSON)	Il contenuto del file (JSON)
 The copies would leave the page	Le copie uscirebbero dalla pagina
@@ -1724,6 +1732,7 @@ The end: from or to	L'estremità: from o to
 The feedback (CSV with header or JSON)	Il riscontro (CSV con intestazione o JSON)
 The fields of its dialog with their values	I campi della sua finestra di dialogo con i loro valori
 The file the new revision was read from, to link instead (default: the linked file stays)	Il file da cui è stata letta la nuova revisione, da collegare al suo posto (predefinito: il file collegato resta)
+The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes	Il primo gruppo che prende un collegamento lo numera, e nessuno dei successivi. Le impostazioni sopra numerano i collegamenti che nessun gruppo prende
 The first page number must not be negative	Il primo numero di pagina non deve essere negativo
 The first terminal of a block is on its top level instead of the bottom	Il primo morsetto di un blocco è sul livello superiore anziché su quello inferiore
 The format xlsx needs a path	Il formato xlsx richiede un percorso
@@ -1819,6 +1828,7 @@ The two ends of the dimension have no distance in its direction	Le due estremit�
 The value must be a number	Il valore deve essere un numero
 The value of the input {} must be a text	Il valore dell'input {} deve essere un testo
 The value of {} must be a text, a number or true/false	Il valore di {} deve essere un testo, un numero o true/false
+The value the connections have at their connection definition point	Il valore che i collegamenti hanno nel loro punto di definizione collegamento
 The value; empty removes the project's value	Il valore; vuoto rimuove il valore del progetto
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	I valori sono testi nella lingua di origine: il dizionario li traduce e missing_words li elenca (solo proprietà di testo; se omesso, una ridefinizione mantiene il contrassegno)
 The view {} has no group {}	La vista {} non ha nessun gruppo {}

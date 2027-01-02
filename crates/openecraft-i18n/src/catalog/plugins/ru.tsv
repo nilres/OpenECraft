@@ -129,6 +129,7 @@ Bend radius of tubes as a multiple of the diameter	Радиус изгиба т�
 Bend radius of wires as a multiple of the diameter	Радиус изгиба проводов в диаметрах
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Гибы между участками: угол, e – на ребро, r<радиус>, например 90; -90 e; 45 r10
 Between page and column (default .)	Между листом и столбцом (по умолчанию .)
+Between the designation and the subcounter; empty: a full stop	Между обозначением и подсчётчиком; пусто: точка
 Bill of materials to edit (CSV)	Спецификация для редактирования (CSV)
 Bill of materials to edit (Excel)	Спецификация для редактирования (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Привязывает символ экрана кабеля к экрану кабеля: его соединения являются соединениями экрана
@@ -255,6 +256,7 @@ Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Углы контура в мм, не менее 3, например 0,0 100,0 100,80
 Cost of free air against ducts and routing paths	Стоимость открытой прокладки по сравнению с каналами и путями прокладки
 Counting step (default 1)	Шаг счёта (по умолчанию 1)
+Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2	Считает после обозначения, чтобы соединения с одинаковым обозначением различались: 24V.1, 24V.2
 Covers fitted; false takes them off	Крышки установлены; false снимает их
 Creates a bus cable for the connection (without cable tag)	Создаёт шинный кабель для соединения (без обозначения кабеля)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Создаёт кабель шинного типа (тип, жилы, сечение) для каждого шинного соединения без кабеля
@@ -564,6 +566,7 @@ Greatest distance of the conductor holders, mm (default 1000)	Наибольше
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Наибольшее расстояние между кровельными крюками вдоль рейки (наземное поле: между стойками вдоль стола) в мм
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Шаг сетки листа в мм, один из шагов сетки редактора (Вид › Шаг сетки), к которому редактор и команды привязывают на нём (только листы схем, обзорные и графические листы); 0: собственного нет, в редакторе действует шаг сетки пользователя, в командах 4 мм
 Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Группа опций, из которых может быть активна только одна, например Voltage (пусто: нет); если активна другая опция группы, эта отключается
+Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	Группы по порядку вместо имеющихся (пустой список: нет): первая, которая берёт соединение, нумерует его, настройки нумеруют остальные. Каждая — объект: name, by (general, plc, device, property), device (его обозначение), group (свойство «Группировка»), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (подсчётчик: объект со scope (potential, page, project) и separator), skip_kinds, trades, functions и conductors (фильтр, как в схеме)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Группирует элементы в сборку, которая выделяется и перемещается целиком; без имени элементы выходят из своих сборок
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Создаваемые группы, подстановочные знаки разрешены (-X*, -W1); пусто: все
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Точка захвата элемента: start (левый или верхний край), center (по умолчанию) или end реечного крепления устройства; top_left, top, top_right, left, middle, right, bottom_left, bottom или bottom_right его задней стороны; hole1, hole2 … для отверстий его изделия
@@ -1113,6 +1116,7 @@ One counter for the devices of different identifying letters (-K1, -KT2, -KA3) i
 One end of the connection, e.g. -K1:13	Один конец соединения, например -K1:13
 One end, e.g. -K1:A1	Один конец, например -K1:A1
 One name per line; * stands for any characters, ? for one. Empty: all	Одно имя в строке; * заменяет любые символы, ? один символ. Пусто: все
+One number for	Один номер на
 One row per printed label instead of a count	Одна строка на каждый печатаемый маркер вместо количества
 Only a cable duct can be closed or preferred	Закрыть или сделать предпочтительным можно только кабельный канал
 Only a cutout has a shape, a diameter, a turn and a corner radius	Форма, диаметр, поворот и радиус угла есть только у выреза
@@ -1600,6 +1604,7 @@ Start again on every page whose designation (structure and document kind) differ
 Start and end are the same connection point	Начало и конец – одна и та же точка подключения
 Start and end point of the line	Начальная и конечная точки линии
 Start: device tag and connection point, e.g. -K1:A1	Начало: обозначение устройства и точка подключения, например -K1:A1
+Starts again for	Начинается заново для
 State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off	Состояние заданий, переданных в производство: ход выполнения, сбои, доработка, программы, изменённые после передачи
 Station name (empty: unassigned)	Имя станции (пусто: без назначения)
 Station name, e.g. PLC1	Имя станции, например PLC1
@@ -1619,6 +1624,7 @@ Strip along the walls that is no part of the working plane, in mm (default 500)	
 Structure identifiers, aspects, work areas and letter codes	Идентификаторы структуры, аспекты, рабочие области и буквенные коды
 Structure of a tag given automatically, e.g. =A1+CAB1	Структура автоматически присваиваемого обозначения, напр. =A1+CAB1
 Structure of the target page: different (default), always or never	Структура целевого листа: different (по умолчанию), always или never
+Subcounter	Подсчётчик
 Subprojects, model options and the project data check	Подпроекты, опции модели и проверка данных проекта
 Suggest parts	Предложить изделия
 Suggests parts for the devices that have none	Предлагает изделия для устройств, у которых их нет
@@ -1649,6 +1655,7 @@ Take the blind away	Убрать жалюзи
 Take the cut lengths over as cable lengths	Принять длины отрезков как длины кабелей
 Take the light distribution away	Убрать светораспределение
 Take the year of weather away	Убрать год погоды
+Takes	Берёт
 Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Переносит в проект станок с его инструментами, исключениями и форматом программы из файла экспорта cnc_machine; настройки файла, неизвестные этой версии, названы в unknown
 Takes a piece of furniture out of its room	Убирает предмет мебели из его помещения
 Takes a task area out of its room	Убирает рабочую зону из её помещения
@@ -1705,6 +1712,7 @@ The clocks run in the time zone of the longitude of the plot again	Часы сн
 The configuration (JSON)	Конфигурация (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Точки подключения символа {} ({}) не совпадают с точками ни одной функции изделия {} ({})
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Соединения, которые охватывает запуск по имени схемы: skip_kinds (пропущенные виды потенциалов: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (ключи определений функций) и conductors (wire, cable, bundle), каждое списком, пусто: все. Без него фильтр её нумерации проводов
+The connections at this device, whatever tag it has later. For a scheme from another project choose the device again	Соединения у этого устройства, какое бы обозначение оно ни получило позже. Для схемы из другого проекта выберите устройство заново
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Содержимое файла CSV со столбцами id, part_number, quantity и, чтобы изменить также позиции, position
 The content of the file (JSON)	Содержимое файла (JSON)
 The copies would leave the page	Копии вышли бы за пределы листа
@@ -1723,6 +1731,7 @@ The end: from or to	Конец: from или to
 The feedback (CSV with header or JSON)	Обратная связь (CSV со строкой заголовка или JSON)
 The fields of its dialog with their values	Поля его диалога со значениями
 The file the new revision was read from, to link instead (default: the linked file stays)	Файл, из которого прочитана новая ревизия, для связывания вместо прежнего (по умолчанию: связанный файл остаётся)
+The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes	Первая группа, которая берёт соединение, нумерует его, последующие — нет. Настройки выше нумеруют соединения, которые не берёт ни одна группа
 The first page number must not be negative	Первый номер листа не может быть отрицательным
 The first terminal of a block is on its top level instead of the bottom	Первая клемма блока находится на верхнем ярусе, а не на нижнем
 The format xlsx needs a path	Для формата xlsx требуется путь
@@ -1818,6 +1827,7 @@ The two ends of the dimension have no distance in its direction	Между ко�
 The value must be a number	Значение должно быть числом
 The value of the input {} must be a text	Значение поля ввода {} должно быть текстом
 The value of {} must be a text, a number or true/false	Значение {} должно быть текстом, числом или true/false
+The value the connections have at their connection definition point	Значение, которое соединения имеют в своей точке определения соединения
 The value; empty removes the project's value	Значение; пустое удаляет значение проекта
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Значения — тексты на исходном языке: словарь переводит их, а missing_words выводит их (только текстовые свойства; если не указано, переопределение сохраняет признак)
 The view {} has no group {}	В представлении {} нет группы {}

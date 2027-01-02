@@ -921,6 +921,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Releu de protecție a rețelei și instalației (tensiune și frecvență)
 Ground floor	Parter
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Conductoarele legate la pământ trebuie să fie albe sau gri (NFPA 79, 13.2.3)
+Group {}	Grup {}
 HMI	HMI
 HTML document for printing	Document HTML pentru tipărire
 Half landing (two flights)	Cu podest intermediar (două rampe)
@@ -2589,6 +2590,7 @@ The project has no copper bars	Proiectul nu are bare de cupru
 The project has no device of this tag	Proiectul nu are niciun aparat cu acest reper
 The project has no linked files collected in it	Proiectul nu are fișiere legate colectate
 The project has no panel layout	Proiectul nu are amplasare în tablou
+The project has no project ID yet, which a group by device needs: save it as a new project first	Proiectul nu are încă un ID de proiect, necesar unui grup după dispozitiv: salvați-l mai întâi ca proiect nou
 The project has no report blocks	Proiectul nu are blocuri de raport
 The project has several copper bars: name one	Proiectul are mai multe bare de cupru: indicați una
 The project has several enclosures: name one	Proiectul are mai multe carcase: indicați una
@@ -3267,6 +3269,8 @@ yellow	galben
 {}: \"{}\" is not one of {}	{}: \"{}\" nu este una dintre {}
 {}: a TT system needs a residual current device	{}: un sistem TT necesită un dispozitiv diferențial rezidual
 {}: a cable has 1 to {} cores	{}: un cablu are de la 1 la {} fire
+{}: a group by device needs a device	{}: un grup după dispozitiv are nevoie de un dispozitiv
+{}: a group by grouping needs its value	{}: un grup după grupare are nevoie de valoarea acesteia
 {}: a layer name has at most {} characters	{}: un nume de strat are cel mult {} caractere
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: un nume de strat are doar litere de la A la Z, cifre și caracterele _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: un ecran este desenat, dar cablul este setat fără ecran

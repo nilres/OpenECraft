@@ -2451,7 +2451,7 @@ impl App {
                     let (file, tracked, seen) = if copy { (None, None, None) } else { (file, tracked, seen) };
                     if copy {
                         // Saved elsewhere it is a project of its own, as with Save as.
-                        prj.info.id.clear();
+                        prj.set_id(String::new());
                     }
                     (app.opened, app.opened_file) = (tracked, seen);
                     if let Some(file) = &file {

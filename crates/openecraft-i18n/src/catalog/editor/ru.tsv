@@ -10,6 +10,7 @@
 (included)	(входит в состав)
 (no cable highlighted)	(кабель не выделен)
 (no category)	(без категории)
+(not in this project)	(нет в этом проекте)
 (project default)	(по умолчанию для проекта)
 (repairable)	(исправимо)
 (set, type to replace)	(задан, введите для замены)
@@ -1080,6 +1081,7 @@ Duplicate	Дублировать
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Напр., один для двигателя и один для его тормоза; иначе один кабель на пару устройств
 Each device tag of the column links to its device on a report page	Каждое обозначение устройства в столбце ведёт к его устройству на странице отчёта
 Each example builds on the one before and shows more of the features.	Каждый пример основан на предыдущем и показывает больше функций.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Каждая группа нумерует свои соединения по-своему, настройки здесь нумеруют остальные. Чтобы изменить группы, сохраните схему, отредактируйте её и примените снова
 Each point-to-point connection can belong to a harness	Каждое соединение «точка – точка» может входить в жгут
 Each request can still be taken back with one undo or Restore	Каждый запрос по-прежнему можно отменить одной отменой или кнопкой «Восстановить»
 Earlier in the order of the pages	Раньше в порядке листов
@@ -1392,7 +1394,9 @@ Group as assembly	Сгруппировать как сборку
 Group column	Столбец группировки
 Group in the symbol list, e.g. your company	Группа в списке символов, например ваша организация
 Group the devices by their type (%, the type number of their part)	Группировать устройства по типу (%, номер типа их изделия)
+Groups by a device that is not in this project, which number nothing: {}	Группы по устройству, которого нет в этом проекте, ничего не нумеруют: {}
 Groups shown	Показанные группы
+Groups, in this order: {}	Группы в этом порядке: {}
 Guides (not imported)	Направляющие (не импортируются)
 HEATER=yes	НАГРЕВАТЕЛЬ=да
 Half down	Наполовину вниз
@@ -2064,6 +2068,7 @@ No changes since revision {}.	Нет изменений с ревизии {}.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Здесь нет соединений без кабеля. Для соединений между местами установки нужно место (+) в обозначениях обоих устройств.
 No data of other systems imported yet.	Данные других систем ещё не импортированы.
 No designation changes.	Ни одно обозначение не меняется.
+No device	Нет устройства
 No device has its main function in the box.	Ни у одного устройства главная функция не находится в рамке.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Ни у одного устройства пока нет монтажных данных: назначьте устройствам изделия с размерами (Свойства › Изделия).
 No differences to {}.	Нет различий с {}.
@@ -3771,6 +3776,7 @@ This editor has the project open: close it, then try again	Проект откр
 This end is connected; with the other end the wire is wired	Этот конец подключён; вместе с другим концом провод смонтирован
 This format is saved when the property is saved in the property database.	Этот формат сохраняется, когда свойство сохраняется в базе данных свойств.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Этот графический драйвер рисует окно без системного заголовка со смещением относительно указателя мыши: OpenECraft оставляет заголовок
+This group numbers nothing: choose its device in this project	Эта группа ничего не нумерует: выберите её устройство в этом проекте
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Эта установка обновляется менеджером пакетов или вручную: OpenECraft только сообщает о новой версии.
 This page	Этот лист
 This page contains schematic content which is not evaluated on non-schematic pages.	Этот лист содержит элементы схемы, которые не обрабатываются на листах, не являющихся схемами.
@@ -3996,7 +4002,6 @@ Whole building	Всё здание
 Whole line-up	Весь ряд
 Whole page	Весь лист
 Whole page: {}	Весь лист: {}
-Whole project	Весь проект
 Whole words	Слова целиком
 Width / going	Ширина / проступь
 Width / height (mm)	Ширина / высота (мм)

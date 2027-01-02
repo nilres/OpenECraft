@@ -10,6 +10,7 @@
 (included)	(incluso)
 (no cable highlighted)	(nessun cavo evidenziato)
 (no category)	(nessuna categoria)
+(not in this project)	(non in questo progetto)
 (project default)	(predefinito del progetto)
 (repairable)	(riparabile)
 (set, type to replace)	(impostata, digita per sostituirla)
@@ -1082,6 +1083,7 @@ Duplicate	Duplica
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Ad es. uno per il motore e uno per il suo freno; altrimenti un cavo per coppia di dispositivi
 Each device tag of the column links to its device on a report page	Ogni sigla di dispositivo della colonna rimanda al suo dispositivo su una pagina di report
 Each example builds on the one before and shows more of the features.	Ogni esempio si basa sul precedente e mostra più funzioni.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Ogni gruppo numera a modo suo i collegamenti che prende, le impostazioni qui numerano il resto. Per modificare i gruppi salvare uno schema, modificarlo e usarlo di nuovo
 Each point-to-point connection can belong to a harness	Ogni collegamento punto-punto può appartenere a un cablaggio
 Each request can still be taken back with one undo or Restore	Ogni richiesta si può comunque annullare con un solo annullamento o con Ripristina
 Earlier in the order of the pages	Prima nell'ordine delle pagine
@@ -1394,7 +1396,9 @@ Group as assembly	Raggruppa come assieme
 Group column	Colonna di raggruppamento
 Group in the symbol list, e.g. your company	Gruppo nell'elenco dei simboli, ad es. la tua azienda
 Group the devices by their type (%, the type number of their part)	Raggruppa i dispositivi per tipo (%, il codice tipo del loro articolo)
+Groups by a device that is not in this project, which number nothing: {}	Gruppi per un dispositivo che non è in questo progetto e che non numerano nulla: {}
 Groups shown	Gruppi mostrati
+Groups, in this order: {}	Gruppi, in questo ordine: {}
 Guides (not imported)	Guide (non importate)
 HEATER=yes	RISCALDAMENTO=sì
 Half down	A metà abbassata
@@ -2066,6 +2070,7 @@ No changes since revision {}.	Nessuna modifica dalla revisione {}.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Qui non ci sono collegamenti senza cavo. I collegamenti tra ubicazioni richiedono un'ubicazione (+) nella sigla di entrambi i dispositivi.
 No data of other systems imported yet.	Nessun dato di altri sistemi ancora importato.
 No designation changes.	Nessuna designazione cambia.
+No device	Nessun dispositivo
 No device has its main function in the box.	Nessun dispositivo ha la sua funzione principale nel riquadro.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Nessun dispositivo ha ancora dati di montaggio: assegna ai dispositivi articoli con dimensioni (Proprietà › Articoli).
 No differences to {}.	Nessuna differenza rispetto a {}.
@@ -3776,6 +3781,7 @@ This editor has the project open: close it, then try again	Questo editor ha il p
 This end is connected; with the other end the wire is wired	Questa estremità è collegata; con l'altra il conduttore è cablato
 This format is saved when the property is saved in the property database.	Questo formato viene salvato quando la proprietà viene salvata nel database delle proprietà.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Questo driver grafico disegna una finestra senza la barra del titolo del sistema spostata rispetto al puntatore del mouse: OpenECraft la mantiene
+This group numbers nothing: choose its device in this project	Questo gruppo non numera nulla: scegliere il suo dispositivo in questo progetto
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Questa installazione viene aggiornata dal suo gestore di pacchetti o a mano: OpenECraft segnala solo una nuova versione.
 This page	Questa pagina
 This page contains schematic content which is not evaluated on non-schematic pages.	Questa pagina contiene contenuti di schema che non vengono valutati nelle pagine non di schema.
@@ -4001,7 +4007,6 @@ Whole building	Edificio intero
 Whole line-up	Intera fila
 Whole page	Pagina intera
 Whole page: {}	Pagina intera: {}
-Whole project	Intero progetto
 Whole words	Parole intere
 Width / going	Larghezza / pedata
 Width / height (mm)	Larghezza / altezza (mm)

@@ -129,6 +129,7 @@ Bend radius of tubes as a multiple of the diameter	Poloměr ohybu trubek jako n�
 Bend radius of wires as a multiple of the diameter	Poloměr ohybu vodičů jako násobek průměru
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Ohyby mezi úseky: úhel, e pro ohyb na výšku, r<poloměr>, např. 90; -90 e; 45 r10
 Between page and column (default .)	Mezi stránkou a sloupcem (výchozí .)
+Between the designation and the subcounter; empty: a full stop	Mezi označením a podčítačem; prázdné: tečka
 Bill of materials to edit (CSV)	Kusovník k úpravám (CSV)
 Bill of materials to edit (Excel)	Kusovník k úpravám (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Přiřadí symbol stínění kabelu ke stínění kabelu: jeho spojení jsou spojení stínění
@@ -255,6 +256,7 @@ Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Rohy obrysu v mm, alespoň 3, např. 0,0 100,0 100,80
 Cost of free air against ducts and routing paths	Cena volného vedení oproti kanálům a trasám vedení
 Counting step (default 1)	Krok čítání (výchozí 1)
+Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2	Počítá za označením, aby se spojení se stejným označením lišila: 24V.1, 24V.2
 Covers fitted; false takes them off	Kryty nasazeny; false je sejme
 Creates a bus cable for the connection (without cable tag)	Vytvoří sběrnicový kabel pro spojení (bez označení kabelu)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Vytvoří kabel typu sběrnice (typ, žíly, průřez) pro každé sběrnicové spojení bez kabelu
@@ -565,6 +567,7 @@ Greatest distance of the conductor holders, mm (default 1000)	Největší vzdál
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Největší vzdálenost střešních háků podél lišty (pozemní pole: sloupků podél stolu) v mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Velikost mřížky stránky v mm, jedna z velikostí mřížky editoru (Zobrazení › Velikost mřížky), ke které editor a příkazy na ní přichytávají (jen stránky schématu, přehledu a grafiky); 0: žádná vlastní, v editoru platí velikost mřížky uživatele, v příkazech 4 mm
 Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Skupina voleb, z nichž může být aktivní jen jedna, např. Voltage (prázdné: žádná); je-li jiná z nich aktivní, volba se vypne
+Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	Skupiny ve svém pořadí, místo stávajících (prázdný seznam: žádné): první, která spojení bere, je očísluje, nastavení číslují zbytek. Každá je objekt: name, by (general, plc, device, property), device (jeho označení), group (vlastnost Seskupení), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (podčítač: objekt se scope (potential, page, project) a separator), skip_kinds, trades, functions a conductors (filtr, jako ve schématu)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Seskupí prvky do sestavy, která se vybírá a přesouvá společně; bez názvu prvky opustí své sestavy
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Skupiny k vytvoření, zástupné znaky povoleny (-X*, -W1); prázdné: všechny
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Úchopový bod prvku: start (levý nebo horní okraj), center (výchozí) nebo end lištového úchytu přístroje; top_left, top, top_right, left, middle, right, bottom_left, bottom nebo bottom_right jeho zadní strany; hole1, hole2 … pro otvory jeho artiklu
@@ -1114,6 +1117,7 @@ One counter for the devices of different identifying letters (-K1, -KT2, -KA3) i
 One end of the connection, e.g. -K1:13	Jeden konec spojení, např. -K1:13
 One end, e.g. -K1:A1	Jeden konec, např. -K1:A1
 One name per line; * stands for any characters, ? for one. Empty: all	Jeden název na řádek; * zastupuje libovolné znaky, ? jeden znak. Prázdné: vše
+One number for	Jedno číslo pro
 One row per printed label instead of a count	Jeden řádek na každý vytištěný štítek místo počtu
 Only a cable duct can be closed or preferred	Uzavřít nebo upřednostnit lze jen kabelový kanál
 Only a cutout has a shape, a diameter, a turn and a corner radius	Tvar, průměr, otočení a poloměr rohu má jen výřez
@@ -1601,6 +1605,7 @@ Start again on every page whose designation (structure and document kind) differ
 Start and end are the same connection point	Začátek a konec jsou stejný přípojný bod
 Start and end point of the line	Počáteční a koncový bod čáry
 Start: device tag and connection point, e.g. -K1:A1	Začátek: označení přístroje a přípojný bod, např. -K1:A1
+Starts again for	Začíná znovu pro
 State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off	Stav zakázek předaných do výroby: průběh, chyby, přepracování, programy změněné od předání
 Station name (empty: unassigned)	Název stanice (prázdné: nepřiřazeno)
 Station name, e.g. PLC1	Název stanice, např. PLC1
@@ -1620,6 +1625,7 @@ Strip along the walls that is no part of the working plane, in mm (default 500)	
 Structure identifiers, aspects, work areas and letter codes	Identifikátory struktury, aspekty, pracovní oblasti a písmenné kódy
 Structure of a tag given automatically, e.g. =A1+CAB1	Struktura automaticky přiděleného označení, např. =A1+CAB1
 Structure of the target page: different (default), always or never	Struktura cílové stránky: different (výchozí), always nebo never
+Subcounter	Podčítač
 Subprojects, model options and the project data check	Podprojekty, volby modelu a kontrola dat projektu
 Suggest parts	Navrhnout artikly
 Suggests parts for the devices that have none	Navrhne artikly pro přístroje, které žádný nemají
@@ -1650,6 +1656,7 @@ Take the blind away	Odebrat stínění
 Take the cut lengths over as cable lengths	Převzít délky řezu jako délky kabelů
 Take the light distribution away	Odebrat rozložení svítivosti
 Take the year of weather away	Odebrat meteorologický rok
+Takes	Bere
 Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Převezme do projektu stroj s nástroji, výjimkami a formátem programu ze souboru exportu cnc_machine; nastavení souboru, která tato verze nezná, jsou uvedena v unknown
 Takes a piece of furniture out of its room	Odebere kus nábytku z jeho místnosti
 Takes a task area out of its room	Odebere oblast zrakového úkolu z její místnosti
@@ -1706,6 +1713,7 @@ The clocks run in the time zone of the longitude of the plot again	Hodiny opět 
 The configuration (JSON)	Konfigurace (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Připojovací body symbolu {} ({}) nejsou body žádné funkce artiklu {} ({})
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Spojení, která zahrnuje běh podle názvu schématu: skip_kinds (vynechané druhy potenciálů: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (klíče definic funkcí) a conductors (wire, cable, bundle), každé jako seznam, prázdné: vše. Bez něj filtr jeho číslování vodičů
+The connections at this device, whatever tag it has later. For a scheme from another project choose the device again	Spojení u tohoto přístroje, ať má později jakékoli označení. U schématu z jiného projektu zvolte přístroj znovu
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Obsah souboru CSV se sloupci id, part_number, quantity a, pro změnu i pozic, position
 The content of the file (JSON)	Obsah souboru (JSON)
 The copies would leave the page	Kopie by opustily stránku
@@ -1724,6 +1732,7 @@ The end: from or to	Konec: from nebo to
 The feedback (CSV with header or JSON)	Zpětné hlášení (CSV se záhlavím nebo JSON)
 The fields of its dialog with their values	Pole jeho dialogu s jejich hodnotami
 The file the new revision was read from, to link instead (default: the linked file stays)	Soubor, ze kterého byla načtena nová revize, který se má propojit místo původního (výchozí: propojený soubor zůstane)
+The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes	První skupina, která spojení bere, je očísluje, a žádná pozdější už ne. Nastavení výše číslují spojení, která nebere žádná skupina
 The first page number must not be negative	První číslo stránky nesmí být záporné
 The first terminal of a block is on its top level instead of the bottom	První svorka bloku je na horním patře místo na spodním
 The format xlsx needs a path	Formát xlsx vyžaduje cestu
@@ -1819,6 +1828,7 @@ The two ends of the dimension have no distance in its direction	Oba konce kóty 
 The value must be a number	Hodnota musí být číslo
 The value of the input {} must be a text	Hodnota vstupu {} musí být text
 The value of {} must be a text, a number or true/false	Hodnota {} musí být text, číslo nebo true/false
+The value the connections have at their connection definition point	Hodnota, kterou mají spojení ve svém bodu definice spojení
 The value; empty removes the project's value	Hodnota; prázdná odstraní hodnotu projektu
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Hodnoty jsou texty ve zdrojovém jazyce: slovník je překládá a missing_words je vypíše (jen textové vlastnosti; při vynechání nová definice příznak zachová)
 The view {} has no group {}	Pohled {} nemá skupinu {}

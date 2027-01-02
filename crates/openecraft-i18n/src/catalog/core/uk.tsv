@@ -920,6 +920,7 @@ Greenline	Зелена розмітка
 Grid and system protection relay (voltage and frequency)	Реле захисту мережі та установки (напруга і частота)
 Ground floor	Перший поверх
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Заземлені провідники мають бути білими або сірими (NFPA 79, 13.2.3)
+Group {}	Група {}
 HMI	HMI
 HTML document for printing	Документ HTML для друку
 Half landing (two flights)	З проміжним майданчиком (два марші)
@@ -2587,6 +2588,7 @@ The project has no copper bars	У проєкті немає мідних шин
 The project has no device of this tag	У проєкті немає пристрою з цим позначенням
 The project has no linked files collected in it	У проєкті немає зібраних пов'язаних файлів
 The project has no panel layout	Проєкт не має компонування шафи
+The project has no project ID yet, which a group by device needs: save it as a new project first	Проєкт ще не має ідентифікатора, потрібного групі за пристроєм: спершу збережіть його як новий проєкт
 The project has no report blocks	У проєкті немає блоків звітів
 The project has several copper bars: name one	У проєкті кілька мідних шин: вкажіть одну
 The project has several enclosures: name one	У проєкті кілька корпусів: вкажіть один
@@ -3265,6 +3267,8 @@ yellow	жовтий
 {}: \"{}\" is not one of {}	{}: «{}» не входить до {}
 {}: a TT system needs a residual current device	{}: система TT потребує пристрою захисного вимкнення
 {}: a cable has 1 to {} cores	{}: у кабелі від 1 до {} жил
+{}: a group by device needs a device	{}: групі за пристроєм потрібен пристрій
+{}: a group by grouping needs its value	{}: групі за групуванням потрібне його значення
 {}: a layer name has at most {} characters	{}: назва шару містить не більше {} знаків
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: назва шару містить лише літери від A до Z, цифри та знаки _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: екран намальовано, але для кабелю задано відсутність екрана

@@ -922,6 +922,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Relé de proteção de rede e instalação (tensão e frequência)
 Ground floor	Térreo
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Os condutores aterrados devem ser brancos ou cinza (NFPA 79, 13.2.3)
+Group {}	Grupo {}
 HMI	IHM
 HTML document for printing	Documento HTML para impressão
 Half landing (two flights)	Com patamar intermediário (dois lances)
@@ -2596,6 +2597,7 @@ The project has no copper bars	O projeto não tem barras de cobre
 The project has no device of this tag	O projeto não tem nenhum dispositivo com esta identificação
 The project has no linked files collected in it	O projeto não tem arquivos vinculados coletados
 The project has no panel layout	O projeto não tem layout do painel
+The project has no project ID yet, which a group by device needs: save it as a new project first	O projeto ainda não tem ID de projeto, de que um grupo por dispositivo precisa: salve-o antes como novo projeto
 The project has no report blocks	O projeto não tem blocos de relatório
 The project has several copper bars: name one	O projeto tem várias barras de cobre: indique uma
 The project has several enclosures: name one	O projeto tem vários gabinetes: indique um
@@ -3277,6 +3279,8 @@ yellow	amarelo
 {}: \"{}\" is not one of {}	{}: \"{}\" não é um de {}
 {}: a TT system needs a residual current device	{}: um sistema TT requer um dispositivo DR
 {}: a cable has 1 to {} cores	{}: um cabo tem de 1 a {} veias
+{}: a group by device needs a device	{}: um grupo por dispositivo precisa de um dispositivo
+{}: a group by grouping needs its value	{}: um grupo por agrupamento precisa do seu valor
 {}: a layer name has at most {} characters	{}: um nome de camada tem no máximo {} caracteres
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: um nome de camada tem somente letras de A a Z, dígitos e os caracteres _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: uma blindagem está desenhada, mas o cabo está definido sem blindagem

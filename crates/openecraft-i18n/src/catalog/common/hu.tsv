@@ -35,6 +35,7 @@ Add link	Hivatkozás hozzáadása
 Add to favorites	Hozzáadás a kedvencekhez
 Address	Cím
 Administrator	Rendszergazda
+All connections of the filter	A szűrő összes összeköttetése
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Minden szónak szerepelnie kell; AND, OR és NOT nagybetűvel, szövegek idézőjelben, * és ? helyettesítő karakterként
 Aluminium	Alumínium
 Ambient temperature	Környezeti hőmérséklet
@@ -148,6 +149,7 @@ Connect	Csatlakozás
 Connected devices	Csatlakoztatott készülékek
 Connected to	Csatlakoztatva ehhez
 Connecting…	Csatlakozás…
+Connection	Összeköttetés
 Connection class	Összeköttetési osztály
 Connection class {} already exists	A(z) {} összeköttetési osztály már létezik
 Connection definition point	Összeköttetés-definíciós pont
@@ -276,6 +278,9 @@ Equipotential bonding	Potenciálkiegyenlítés
 Error	Hiba
 Errors	Hibák
 Escape route	Menekülési útvonal
+Every page	Minden oldal
+Every potential	Minden potenciál
+Every wire	Minden vezeték
 Export	Exportálás
 Export as CSV…	Exportálás CSV-ként…
 Export as JSON…	Exportálás JSON-ként…
@@ -342,6 +347,8 @@ Grid	Rács
 Group	Csoport
 Group by	Csoportosítás e szerint
 Group the pages by structure	Oldalak csoportosítása struktúra szerint
+Grouping	Csoportosítás
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Az összeköttetés csoportosítása (üres = nincs): a vezetékszámozás egy csoportja az összes azonos értékű összeköttetést veheti
 Groups	Csoportok
 Harness	Kábelköteg
 Harness data	Kábelköteg-adatok
@@ -684,6 +691,7 @@ PLC address {} used on several cards: {}	A(z) {} PLC-cím több kártyán is has
 PLC address {} used {} times on card {}	A(z) {} PLC-cím {} alkalommal szerepel a(z) {} kártyán
 PLC card	PLC-kártya
 PLC channels	PLC-csatornák
+PLC connection points	PLC csatlakozási pontok
 PV array	PV-mező
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Csomagolási egység
@@ -1159,6 +1167,7 @@ Warnings	Figyelmeztetések
 Weather file (EPW)	Időjárási fájl (EPW)
 Weight	Tömeg
 White	Fehér
+Whole project	Teljes projekt
 Why the message is accepted	Miért fogadták el az üzenetet
 Width	Szélesség
 Width and height must be greater than 0	A szélességnek és a magasságnak 0-nál nagyobbnak kell lennie

@@ -881,6 +881,7 @@ Graphics A4 portrait	図形 A4 縦
 Greenline	グリーンライン
 Ground floor	1 階
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	接地側導体は白または灰である必要があります (NFPA 79、13.2.3)
+Group {}	グループ {}
 HMI	HMI
 HTML document for printing	印刷用 HTML ドキュメント
 Half landing (two flights)	折り返し (2 つの階段)
@@ -2484,6 +2485,7 @@ The project has no copper bars	プロジェクトに銅バーがありません
 The project has no device of this tag	プロジェクトにこの記号の機器はありません
 The project has no linked files collected in it	プロジェクトに取り込まれたリンク先ファイルがありません
 The project has no panel layout	プロジェクトに盤レイアウトがありません
+The project has no project ID yet, which a group by device needs: save it as a new project first	プロジェクトにはまだプロジェクト ID がありません。デバイスのグループに必要です。先に新しいプロジェクトとして保存してください
 The project has no report blocks	プロジェクトにレポートブロックがありません
 The project has several copper bars: name one	プロジェクトに複数の銅バーがあります: 1 つを指定してください
 The project has several enclosures: name one	プロジェクトに複数のエンクロージャーがあります: 1 つを指定してください
@@ -3141,6 +3143,8 @@ yellow	黄
 {}: \"{}\" is not one of {}	{}: 「{}」は {} のいずれでもありません
 {}: a TT system needs a residual current device	{}: TT 系統には漏電遮断器が必要です
 {}: a cable has 1 to {} cores	{}: ケーブルの心線は 1～{} 本です
+{}: a group by device needs a device	{}: デバイスのグループにはデバイスが必要です
+{}: a group by grouping needs its value	{}: グループ化のグループにはその値が必要です
 {}: a layer name has at most {} characters	{}: レイヤー名は最大 {} 文字です
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: レイヤー名に使えるのは A から Z の文字、数字、記号 _ - $ . だけです
 {}: a shield is drawn, but the cable is set to have none	{}: シールドが描かれていますが、ケーブルはシールドなしに設定されています

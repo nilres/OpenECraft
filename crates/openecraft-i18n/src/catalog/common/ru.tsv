@@ -34,6 +34,7 @@ Add link	Добавить ссылку
 Add to favorites	Добавить в избранное
 Address	Адрес
 Administrator	Администратор
+All connections of the filter	Все соединения фильтра
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Должны найтись все слова; AND, OR и NOT заглавными буквами, тексты в кавычках, * и ? как подстановочные знаки
 Aluminium	Алюминий
 Ambient temperature	Температура окружающей среды
@@ -147,6 +148,7 @@ Connect	Подключиться
 Connected devices	Подключённые устройства
 Connected to	Соединено с
 Connecting…	Подключение…
+Connection	Соединение
 Connection class	Класс соединения
 Connection class {} already exists	Класс соединения {} уже существует
 Connection definition point	Точка определения соединения
@@ -273,6 +275,9 @@ Equipotential bonding	Уравнивание потенциалов
 Error	Ошибка
 Errors	Ошибки
 Escape route	Эвакуационный путь
+Every page	Каждая страница
+Every potential	Каждый потенциал
+Every wire	Каждый провод
 Export	Экспорт
 Export as CSV…	Экспортировать в CSV…
 Export as JSON…	Экспортировать в JSON…
@@ -339,6 +344,8 @@ Grid	Сетка
 Group	Группа
 Group by	Группировать по
 Group the pages by structure	Группировать листы по структуре
+Grouping	Группировка
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Группировка соединения (пусто = нет): группа нумерации проводов может взять все соединения с одним значением
 Groups	Группы
 Harness	Жгут
 Harness data	Данные жгута
@@ -681,6 +688,7 @@ PLC address {} used on several cards: {}	Адрес ПЛК {} используе
 PLC address {} used {} times on card {}	Адрес ПЛК {} используется {} раз на плате {}
 PLC card	Плата ПЛК
 PLC channels	Каналы ПЛК
+PLC connection points	Точки подключения ПЛК
 PV array	Фотоэлектрическое поле
 PVC (70 °C)	ПВХ (70 °C)
 Packaging quantity	Количество в упаковке
@@ -1155,6 +1163,7 @@ Warnings	Предупреждения
 Weather file (EPW)	Файл погоды (EPW)
 Weight	Масса
 White	Белый
+Whole project	Весь проект
 Why the message is accepted	Причина принятия сообщения
 Width	Ширина
 Width and height must be greater than 0	Ширина и высота должны быть больше 0

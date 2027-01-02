@@ -260,6 +260,7 @@ Bend radius of wires as a multiple of the diameter	Johtojen taivutussäde halkai
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Taivutukset osuuksien välillä: kulma, e syrjälleen, r<säde>, esim. 90; -90 e; 45 r10
 Between column and row when row is shown (default: same as separator; empty string joins them, e.g. /3.4B)	Sarakkeen ja rivin välissä, kun rivi näytetään (oletus: sama kuin erotin; tyhjä merkkijono yhdistää ne, esim. /3.4B)
 Between page and column (default .)	Sivun ja sarakkeen välissä (oletus .)
+Between the designation and the subcounter; empty: a full stop	Nimityksen ja alilaskurin välissä; tyhjä: piste
 Bill of materials to edit (CSV)	Muokattava osaluettelo (CSV)
 Bill of materials to edit (Excel)	Muokattava osaluettelo (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Sitoo kaapelin suojan symbolin kaapelin suojaan: sen liitännät ovat suojan liitäntöjä
@@ -484,6 +485,7 @@ Counting step (default 1)	Laskennan askel (oletus 1)
 Country of the site, e.g. DE (empty: no grid connection)	Kohteen maa, esim. DE (tyhjä: ei verkkoliitäntää)
 Country, e.g. DE (default: that of the project)	Maa, esim. DE (oletus: projektin maa)
 Country, grid operator and site of the project, the technical connection conditions of the grid operators and the project wizard for meter cabinets	Projektin maa, verkkoyhtiö ja sijainti, verkkoyhtiöiden tekniset liittymisehdot sekä mittauskeskusten ohjattu projektitoiminto
+Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2	Laskee nimityksen perässä, jotta saman nimityksen yhteydet eroavat: 24V.1, 24V.2
 Couples a plug with its counterpart plug of another tag: the pins of the same designation mate (male and female housing of one connector); a plug coupled before is uncoupled from its former counterpart	Yhdistää pistoliittimen toisen laitetunnuksen vastaliittimeen: samalla tunnuksella olevat nastat kytkeytyvät toisiinsa (yhden liittimen uros- ja naaraskotelo); aiemmin yhdistetty pistoliitin irrotetaan entisestä vastaparistaan
 Covers fitted; false takes them off	Suojukset asennettu; false irrottaa ne
 Creates a bus cable for the connection (without cable tag)	Luo väyläkaapelin yhteydelle (ilman kaapelitunnusta)
@@ -994,6 +996,7 @@ Greatest distance of the roof hooks along a rail (freestanding: of the posts alo
 Grid in mm the control points of all routes snap to in the views; 0: none	Ruudukko millimetreinä, johon kaikkien reittien ohjauspisteet tarttuvat näkymissä; 0: ei mitään
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Sivun ruudukon koko millimetreinä, jokin editorin ruudukon koista (Näytä › Ruudukon koko), johon editori ja komennot kohdistavat sivulla (vain piirikaavio-, yleiskatsaus- ja grafiikkasivut); 0: ei omaa, editorissa on voimassa käyttäjän ruudukon koko, komennoissa 4 mm
 Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Vaihtoehtojen ryhmä, josta vain yksi voi olla aktiivinen, esim. Voltage (tyhjä: ei mitään); jos toinen ryhmästä on aktiivinen, vaihtoehto kytketään pois
+Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	Ryhmät järjestyksessä nykyisten tilalle (tyhjä luettelo: ei mitään): ensimmäinen, joka ottaa yhteyden, numeroi sen, asetukset numeroivat loput. Kukin on objekti: name, by (general, plc, device, property), device (sen tunnus), group (ominaisuus Ryhmittely), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (alilaskuri: objekti, jossa scope (potential, page, project) ja separator), skip_kinds, trades, functions ja conductors (suodatin kuten kaavassa)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Ryhmittää kohteet kokoonpanoksi, joka valitaan ja siirretään yhdessä; ilman nimeä kohteet poistuvat kokoonpanoistaan
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Luotavat ryhmät, jokerimerkit sallittu (-X*, -W1); tyhjä: kaikki
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Osan tartuntapiste: start (vasen tai yläreuna), center (oletus) tai end laitteen kiskokiinnikkeessä; top_left, top, top_right, left, middle, right, bottom_left, bottom tai bottom_right sen takapuolella; hole1, hole2 … sen tuotteen porausrei'ille
@@ -1999,6 +2002,7 @@ One counter for the devices of different identifying letters (-K1, -KT2, -KA3) i
 One end of the connection, e.g. -K1:13	Liitännän toinen pää, esim. -K1:13
 One end, e.g. -K1:A1	Ensimmäinen pää, esim. -K1:A1
 One name per line; * stands for any characters, ? for one. Empty: all	Yksi nimi riviä kohti; * tarkoittaa mitä tahansa merkkejä, ? yhtä. Tyhjä: kaikki
+One number for	Yksi numero kohteelle
 One pattern in mm, separated by spaces: above 0 a stroke, below 0 a gap, 0 a dot, e.g. 6 -1.2 0.4 -1.2	Yksi kuvio millimetreinä välilyönnein erotettuina: yli 0 on viiva, alle 0 on väli, 0 on piste, esim. 6 -1.2 0.4 -1.2
 One row per printed label instead of a count	Yksi rivi tulostettua merkintäkilpeä kohden määrän sijaan
 Only a Git repository has versions to choose from	Vain Git-tietovarastolla on valittavia versioita
@@ -2850,6 +2854,7 @@ Start of the band in mm (above the floor, below the ceiling, beside the edge or 
 Start, from the left edge of the face in mm	Alkupiste pinnan vasemmasta reunasta millimetreinä
 Start, from the top edge of the face in mm	Alkupiste pinnan yläreunasta millimetreinä
 Start: device tag and connection point, e.g. -K1:A1	Alku: laitetunnus ja liitäntäpiste, esim. -K1:A1
+Starts again for	Alkaa alusta kohteelle
 State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off	Tuotantoon luovutettujen töiden tila: edistyminen, virheet, jälkityö, luovutuksen jälkeen muuttuneet ohjelmat
 Station name (empty: unassigned)	Aseman nimi (tyhjä: määrittämätön)
 Station name, e.g. PLC1	Aseman nimi, esim. PLC1
@@ -2883,6 +2888,7 @@ Structure of a tag given automatically, e.g. =A1+CAB1	Automaattisesti annettavan
 Structure of the next free tag, e.g. =A1+CAB1	Seuraavan vapaan laitetunnuksen rakenne, esim. =A1+CAB1
 Structure of the target page: different (default), always or never	Kohdesivun rakenne: different (oletus), always tai never
 Structure the next free tag is given in, e.g. =A1+C1 (only without tag)	Rakenne, jossa seuraava vapaa tunnus annetaan, esim. =A1+C1 (vain ilman parametria tag)
+Subcounter	Alilaskuri
 Subprojects, model options and the project data check	Aliprojektit, mallin vaihtoehdot ja projektitietojen tarkistus
 Suggest parts	Ehdota osia
 Suggests a change of the check settings or the acceptance of a message, which a person confirms in the check settings: for what a program may not do itself	Ehdottaa tarkistusasetusten muutosta tai viestin hyväksyntää, jonka ihminen vahvistaa tarkistusasetuksissa: sitä varten, mitä ohjelma ei saa tehdä itse
@@ -2932,6 +2938,7 @@ Take the cut lengths over as cable lengths	Ota katkaisupituudet käyttöön kaap
 Take the light distribution away	Poista valonjako
 Take the point as it is, not on the control point grid	Ota piste sellaisenaan, älä ohjauspisteruudukolta
 Take the year of weather away	Poista säävuosi
+Takes	Ottaa
 Takes a harness out of its enclosure: its stored topology stays where it is, in coordinates of the panel layout again	Irrottaa johtosarjan kotelostaan: sen tallennettu topologia pysyy paikoillaan jälleen kaappiasennuksen koordinaateissa
 Takes a line off the list of the texts that are not translated	Poistaa rivin kääntämättä jätettävien tekstien luettelosta
 Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Tuo projektiin koneen työkaluineen, poikkeuksineen ja ohjelmamuotoineen viennin cnc_machine tiedostosta; tiedoston asetukset, joita tämä versio ei tunne, nimetään kohdassa unknown
@@ -3037,6 +3044,7 @@ The comparison scheme {} is the one the project uses: after this change no stand
 The configuration (JSON)	Konfiguraatio (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Symbolin {} liitäntäpisteet ({}) eivät ole osan {} minkään toiminnon liitäntäpisteet ({})
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Yhteydet, jotka kaavan nimellä tehty ajo kattaa: skip_kinds (pois jätetyt potentiaalilajit: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (toimintomäärittelyjen avaimet) ja conductors (wire, cable, bundle), kukin luettelona, tyhjä: kaikki. Ilman sitä kaavan johtojen numeroinnin suodatin
+The connections at this device, whatever tag it has later. For a scheme from another project choose the device again	Tämän laitteen yhteydet, olipa sen tunnus myöhemmin mikä tahansa. Valitse laite uudelleen, jos kaava on toisesta projektista
 The connections of these devices to other ones, also within one location (tags, comma separated)	Näiden laitteiden yhteydet muihin, myös saman sijainnin sisällä (tunnukset pilkuin erotettuina)
 The constraint needs a second item	Rajoite tarvitsee toisen kohteen
 The contact image cannot be turned	Kosketinpeiliä ei voi kääntää
@@ -3070,6 +3078,7 @@ The file the new revision was read from, to link instead (default: the linked fi
 The files of the plugin in {} changed since it was loaded: load it again	Lisäosan tiedostot kohteessa {} ovat muuttuneet lataamisen jälkeen: lataa se uudelleen
 The files: objects with the link as list_referenced_files gives it, the file name and the content in base64 (data)	Tiedostot: objektit, joissa on link sellaisena kuin list_referenced_files sen antaa, tiedostonimi (name) ja sisältö Base64-muodossa (data)
 The first device number must be 1 to 255, not {}	Ensimmäisen laitenumeron on oltava 1–255, ei {}
+The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes	Ensimmäinen ryhmä, joka ottaa yhteyden, numeroi sen, eikä mikään myöhempi. Yllä olevat asetukset numeroivat yhteydet, joita mikään ryhmä ei ota
 The first page number must not be negative	Ensimmäinen sivunumero ei saa olla negatiivinen
 The first rung is 0 or 1	Ensimmäinen askelma on 0 tai 1
 The first terminal of a block is on its top level instead of the bottom	Lohkon ensimmäinen riviliitin on ylimmässä kerroksessa eikä alimmassa
@@ -3276,6 +3285,7 @@ The use of library items of the kind {} cannot be judged here: {}	Tyypin {} kirj
 The value must be a number	Arvon on oltava luku
 The value of the input {} must be a text	Syötteen {} arvon on oltava teksti
 The value of {} must be a text, a number or true/false	Arvon {} on oltava teksti, luku tai true/false
+The value the connections have at their connection definition point	Arvo, joka yhteyksillä on yhteyden määrityspisteessään
 The value {} does not fit the field {}	Arvo {} ei sovi kenttään {}
 The value; empty removes the project's value	Arvo; tyhjä poistaa projektin arvon
 The values and the texts that replace them, e.g. {\"PE\": \"green-yellow\"}	Arvot ja ne korvaavat tekstit, esim. {\"PE\": \"green-yellow\"}

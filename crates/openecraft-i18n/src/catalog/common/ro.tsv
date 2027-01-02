@@ -34,6 +34,7 @@ Add link	Adaugă link
 Add to favorites	Adăugare la favorite
 Address	Adresă
 Administrator	Administrator
+All connections of the filter	Toate conexiunile filtrului
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Toate cuvintele trebuie găsite; AND, OR și NOT cu majuscule, texte între ghilimele, * și ? ca metacaractere
 Aluminium	Aluminiu
 Ambient temperature	Temperatură ambiantă
@@ -147,6 +148,7 @@ Connect	Conectare
 Connected devices	Dispozitive conectate
 Connected to	Conectat la
 Connecting…	Se conectează…
+Connection	Conexiune
 Connection class	Clasă de conexiune
 Connection class {} already exists	Clasa de conexiune {} există deja
 Connection definition point	Punct de definire a conexiunii
@@ -273,6 +275,9 @@ Equipotential bonding	Legătură echipotențială
 Error	Eroare
 Errors	Erori
 Escape route	Cale de evacuare
+Every page	Fiecare pagină
+Every potential	Fiecare potențial
+Every wire	Fiecare conductor
 Export	Export
 Export as CSV…	Export ca CSV…
 Export as JSON…	Export ca JSON…
@@ -339,6 +344,8 @@ Grid	Grilă
 Group	Grup
 Group by	Grupare după
 Group the pages by structure	Gruparea paginilor după structură
+Grouping	Grupare
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Gruparea conexiunii (gol = niciuna): un grup al numerotării conductoarelor poate lua toate conexiunile cu o valoare
 Groups	Grupe
 Harness	Cablaj
 Harness data	Date de cablaj
@@ -681,6 +688,7 @@ PLC address {} used on several cards: {}	Adresa PLC {} este folosită pe mai mul
 PLC address {} used {} times on card {}	Adresa PLC {} este folosită de {} ori pe cardul {}
 PLC card	Card PLC
 PLC channels	Canale PLC
+PLC connection points	Puncte de conexiune PLC
 PV array	Câmp fotovoltaic
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Unitate de ambalare
@@ -1155,6 +1163,7 @@ Warnings	Avertismente
 Weather file (EPW)	Fișier meteo (EPW)
 Weight	Greutate
 White	Alb
+Whole project	Întregul proiect
 Why the message is accepted	De ce este acceptat mesajul
 Width	Lățime
 Width and height must be greater than 0	Lățimea și înălțimea trebuie să fie mai mari decât 0

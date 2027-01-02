@@ -34,6 +34,7 @@ Add link	リンクを追加
 Add to favorites	お気に入りに追加
 Address	アドレス
 Administrator	管理者
+All connections of the filter	フィルターのすべての接続
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	すべての語を含むものを検索します。AND、OR、NOT は大文字、文字列は引用符で囲み、* と ? はワイルドカード
 Aluminium	アルミニウム
 Ambient temperature	周囲温度
@@ -143,6 +144,7 @@ Connect	接続
 Connected devices	接続されたデバイス
 Connected to	接続先
 Connecting…	接続中…
+Connection	接続
 Connection class	接続クラス
 Connection class {} already exists	接続クラス {} は既に存在します
 Connection definition point	接続定義ポイント
@@ -268,6 +270,9 @@ Equipotential bonding	等電位ボンディング
 Error	エラー
 Errors	エラー
 Escape route	避難経路
+Every page	ページごと
+Every potential	電位ごと
+Every wire	電線ごと
 Export	エクスポート
 Export as CSV…	CSV としてエクスポート…
 Export as JSON…	JSON としてエクスポート…
@@ -334,6 +339,8 @@ Grid	グリッド
 Group	グループ
 Group by	グループ化
 Group the pages by structure	ページを構造でグループ化
+Grouping	グループ化
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	接続のグループ化 (空 = なし): 電線番号付けのグループは、同じ値のすべての接続を対象にできます
 Groups	グループ
 Harness	ハーネス
 Harness data	ハーネスデータ
@@ -674,6 +681,7 @@ PLC address {} used on several cards: {}	PLC アドレス {} が複数のカー�
 PLC address {} used {} times on card {}	PLC アドレス {0} がカード {2} で {1} 回使用されています
 PLC card	PLC カード
 PLC channels	PLC チャンネル
+PLC connection points	PLC の接続ポイント
 PV array	PVアレイ
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	梱包数量
@@ -1140,6 +1148,7 @@ Warnings	警告
 Weather file (EPW)	気象ファイル (EPW)
 Weight	重量
 White	白
+Whole project	プロジェクト全体
 Why the message is accepted	メッセージを承認する理由
 Width	幅
 Width and height must be greater than 0	幅と高さは 0 より大きくなければなりません

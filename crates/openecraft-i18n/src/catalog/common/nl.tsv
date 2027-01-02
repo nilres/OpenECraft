@@ -34,6 +34,7 @@ Add link	Link toevoegen
 Add to favorites	Toevoegen aan favorieten
 Address	Adres
 Administrator	Beheerder
+All connections of the filter	Alle verbindingen van het filter
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Alle woorden moeten voorkomen; AND, OR en NOT in hoofdletters, teksten tussen aanhalingstekens, * en ? als jokertekens
 Aluminium	Aluminium
 Ambient temperature	Omgevingstemperatuur
@@ -147,6 +148,7 @@ Connect	Verbinden
 Connected devices	Aangesloten apparaten
 Connected to	Verbonden met
 Connecting…	Verbinden…
+Connection	Verbinding
 Connection class	Verbindingsklasse
 Connection class {} already exists	Verbindingsklasse {} bestaat al
 Connection definition point	Verbindingsdefinitiepunt
@@ -273,6 +275,9 @@ Equipotential bonding	Potentiaalvereffening
 Error	Fout
 Errors	Fouten
 Escape route	Vluchtroute
+Every page	Elke pagina
+Every potential	Elke potentiaal
+Every wire	Elke draad
 Export	Exporteren
 Export as CSV…	Exporteren als CSV…
 Export as JSON…	Exporteren als JSON…
@@ -339,6 +344,8 @@ Grid	Raster
 Group	Groep
 Group by	Groeperen op
 Group the pages by structure	De pagina's groeperen op structuur
+Grouping	Groepering
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Groepering van de verbinding (leeg = geen): een groep van de draadnummering kan alle verbindingen met één waarde nemen
 Groups	Groepen
 Harness	Kabelboom
 Harness data	Kabelboomgegevens
@@ -681,6 +688,7 @@ PLC address {} used on several cards: {}	PLC-adres {} op meerdere kaarten gebrui
 PLC address {} used {} times on card {}	PLC-adres {} {} keer op kaart {} gebruikt
 PLC card	PLC-kaart
 PLC channels	PLC-kanalen
+PLC connection points	PLC-aansluitpunten
 PV array	PV-veld
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Verpakkingseenheid
@@ -1154,6 +1162,7 @@ Warnings	Waarschuwingen
 Weather file (EPW)	Weerbestand (EPW)
 Weight	Gewicht
 White	Wit
+Whole project	Hele project
 Why the message is accepted	Waarom de melding is geaccepteerd
 Width	Breedte
 Width and height must be greater than 0	Breedte en hoogte moeten groter zijn dan 0

@@ -125,6 +125,7 @@ Bend radius of tubes as a multiple of the diameter	チューブの曲げ半径 (
 Bend radius of wires as a multiple of the diameter	電線の曲げ半径 (直径の倍数)
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	区間間の曲げ: 角度、エッジワイズは e、r<半径> (例: 90; -90 e; 45 r10)
 Between page and column (default .)	ページと列の間 (既定 .)
+Between the designation and the subcounter; empty: a full stop	名称とサブカウンターの間。空: ピリオド
 Bill of materials to edit (CSV)	編集用の部品表 (CSV)
 Bill of materials to edit (Excel)	編集用の部品表 (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	ケーブルシールドのシンボルをケーブルのシールドに割り当てます: その接続はシールドの接続です
@@ -251,6 +252,7 @@ Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	輪郭の角 (mm)、少なくとも 3 つ。例: 0,0 100,0 100,80
 Cost of free air against ducts and routing paths	ダクトと配線経路に対する空中のコスト
 Counting step (default 1)	カウンターの増分 (既定 1)
+Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2	名称の後ろで数え、同じ名称の接続を区別します: 24V.1, 24V.2
 Covers fitted; false takes them off	カバー取付済み。false で取り外します
 Creates a bus cable for the connection (without cable tag)	接続用のバスケーブルを作成します (ケーブルタグなし)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	ケーブルのないバス接続ごとに、バスタイプのケーブル (タイプ、心線、断面積) を作成します
@@ -559,6 +561,7 @@ Greatest distance of the conductor holders, mm (default 1000)	導体支持金具
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	レールに沿った屋根フックの最大間隔 (野立て：架台に沿った杭の最大間隔) (mm)
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	ページのグリッドサイズ（mm）。エディターのグリッドサイズのいずれか（表示 › グリッドサイズ）で、エディターとコマンドはこのページでこれにスナップします（回路図ページ、概要ページ、図形ページのみ）。0：独自のものなし、エディターではユーザーのグリッドサイズ、コマンドでは 4 mm を適用
 Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	1 つだけ有効にできるオプションのグループ (例: Voltage) (空欄: なし)。グループの他のオプションが有効な間は、このオプションは無効になります
+Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	順番どおりのグループ。既存のものを置き換えます (空のリスト: なし): 接続を対象にする最初のグループが番号を付け、残りには設定で番号を付けます。それぞれオブジェクト: name, by (general, plc, device, property), device (デバイスタグ), group (グループ化のプロパティ), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (サブカウンター: scope (potential, page, project) と separator のオブジェクト), skip_kinds, trades, functions, conductors (スキームと同じフィルター)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	アイテムをアセンブリにグループ化し、まとめて選択、移動できるようにします。名前を指定しない場合、アイテムはアセンブリから外れます
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	生成するグループ。ワイルドカード使用可 (-X*、-W1)。空: すべて
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	部品の基準点: 機器のレール取付部の start (左端または上端)、center (既定) または end。背面の top_left, top, top_right, left, middle, right, bottom_left, bottom または bottom_right。部品の取付穴は hole1, hole2 …
@@ -1098,6 +1101,7 @@ One counter for the devices of different identifying letters (-K1, -KT2, -KA3) i
 One end of the connection, e.g. -K1:13	接続の一方の端、例：-K1:13
 One end, e.g. -K1:A1	一方の端 (例: -K1:A1)
 One name per line; * stands for any characters, ? for one. Empty: all	1 行に 1 つの名前。* は任意の文字列、? は 1 文字を表します。空: すべて
+One number for	番号の単位
 One row per printed label instead of a count	数量の代わりに印刷するラベルごとに 1 行
 Only a cable duct can be closed or preferred	閉止または優先に設定できるのは配線ダクトだけです
 Only a cutout has a shape, a diameter, a turn and a corner radius	形状、直径、回転、角の半径があるのは切り欠きだけです
@@ -1581,6 +1585,7 @@ Start again on every page whose designation (structure and document kind) differ
 Start and end are the same connection point	始点と終点が同じ接続ポイントです
 Start and end point of the line	線の始点と終点
 Start: device tag and connection point, e.g. -K1:A1	始点: デバイスタグと接続ポイント (例: -K1:A1)
+Starts again for	再開の単位
 State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off	製造に引き渡したジョブの状況: 進捗、失敗、手直し、引き渡し後に変更されたプログラム
 Station name (empty: unassigned)	ステーション名 (空: 未割り当て)
 Station name, e.g. PLC1	ステーション名 (例: PLC1)
@@ -1600,6 +1605,7 @@ Strip along the walls that is no part of the working plane, in mm (default 500)	
 Structure identifiers, aspects, work areas and letter codes	構造識別子、アスペクト、作業領域、英字コード
 Structure of a tag given automatically, e.g. =A1+CAB1	自動で付けるタグの構造、例: =A1+CAB1
 Structure of the target page: different (default), always or never	参照先ページの構造: different (既定)、always または never
+Subcounter	サブカウンター
 Subprojects, model options and the project data check	サブプロジェクト、モデルオプション、プロジェクトデータのチェック
 Suggest parts	部品を推奨
 Suggests parts for the devices that have none	部品のないデバイスに部品を推奨します
@@ -1630,6 +1636,7 @@ Take the blind away	ブラインドを取り除く
 Take the cut lengths over as cable lengths	切断長をケーブル長として反映
 Take the light distribution away	配光を取り除く
 Take the year of weather away	年間気象を取り除く
+Takes	対象
 Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	エクスポート cnc_machine のファイルから機械をその工具、例外、プログラム形式とともにプロジェクトに取り込みます。このバージョンが認識しないファイルの設定は unknown に示されます
 Takes a piece of furniture out of its room	家具を部屋から取り除きます
 Takes a task area out of its room	作業領域を部屋から取り除きます
@@ -1685,6 +1692,7 @@ The clocks run in the time zone of the longitude of the plot again	時計は再�
 The configuration (JSON)	構成 (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	シンボル {} の接続点 ({}) は部品 {} のどの機能の接続点とも一致しません ({})
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	スキームの名前による実行の対象となる接続: skip_kinds (除外する電位の種類: L, N, Pe, DcPlus, DcMinus, Signal, Other)、trades (electrical, fluid, process)、functions (機能定義のキー)、conductors (wire, cable, bundle)。それぞれリスト、空: すべて。なければ電線番号付けのフィルター
+The connections at this device, whatever tag it has later. For a scheme from another project choose the device again	このデバイスの接続。後でタグが変わっても同じです。別のプロジェクトのスキームでは、デバイスをもう一度選択してください
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	列 id、part_number、quantity、および位置番号も変更する場合は position を含む CSV ファイルの内容
 The content of the file (JSON)	ファイルの内容 (JSON)
 The copies would leave the page	コピーがページの外に出てしまいます
@@ -1702,6 +1710,7 @@ The end: from or to	端: from または to
 The feedback (CSV with header or JSON)	フィードバック (ヘッダー付き CSV または JSON)
 The fields of its dialog with their values	ダイアログのフィールドとその値
 The file the new revision was read from, to link instead (default: the linked file stays)	新しい版の読み込み元のファイル、代わりにリンクする場合（既定：リンクされたファイルのまま）
+The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes	接続を対象にする最初のグループが番号を付け、後のグループは付けません。どのグループの対象でもない接続には、上の設定で番号を付けます
 The first page number must not be negative	最初のページ番号に負の値は指定できません
 The first terminal of a block is on its top level instead of the bottom	ブロックの最初の端子は最下段ではなく最上段になります
 The format xlsx needs a path	形式 xlsx にはパスが必要です
@@ -1793,6 +1802,7 @@ The two ends of the dimension have no distance in its direction	寸法の両端�
 The value must be a number	値は数値である必要があります
 The value of the input {} must be a text	入力 {} の値はテキストである必要があります
 The value of {} must be a text, a number or true/false	{} の値はテキスト、数値、または true/false である必要があります
+The value the connections have at their connection definition point	接続が接続定義ポイントに持つ値
 The value; empty removes the project's value	値。空にするとプロジェクトの値を削除します
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	値はソース言語のテキストです：辞書が翻訳し、missing_words が一覧表示します（テキストプロパティのみ。省略すると再定義でフラグが保持されます）
 The view {} has no group {}	ビュー {} にグループ {} はありません

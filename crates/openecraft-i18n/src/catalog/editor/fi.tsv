@@ -13,6 +13,7 @@
 (no category)	(ei luokkaa)
 (none: columns tag, id, description, part)	(ei mitään: sarakkeet tag, id, description, part)
 (not docked)	(ei telakoitu)
+(not in this project)	(ei tässä projektissa)
 (project default)	(projektin oletus)
 (repairable)	(korjattavissa)
 (set in the program)	(asetettu ohjelmassa)
@@ -1583,6 +1584,7 @@ EPLAN master data: {}	EPLAN-perustiedot: {}
 Each cycle of the simulation is one cycle of the PLC: the simulation waits for it	Jokainen simulaation kierto on yksi PLC:n kierto: simulaatio odottaa sitä
 Each device tag of the column links to its device on a report page	Sarakkeen jokainen laitetunnus linkittää laitteeseensa raporttisivulla
 Each example builds on the one before and shows more of the features.	Jokainen esimerkki rakentuu edellisen päälle ja näyttää enemmän toiminnoista.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Jokainen ryhmä numeroi ottamansa yhteydet omalla tavallaan, tämän kohdan asetukset numeroivat loput. Muuta ryhmiä tallentamalla kaava, muokkaamalla sitä ja ottamalla se uudelleen käyttöön
 Each point-to-point connection can belong to a harness	Jokainen pisteestä pisteeseen -yhteys voi kuulua johtosarjaan
 Each request can still be taken back with one undo or Restore	Jokaisen pyynnön voi edelleen perua yhdellä kumoamisella tai Palauta-toiminnolla
 Each side names only what a wire connects to the terminal there (device and connection point, cable and core) instead of every device of its potential	Kumpikin puoli ilmoittaa vain sen, minkä johdin kytkee riviliittimeen (laite ja liitäntäpiste, kaapeli ja johdin) kaikkien saman potentiaalin laitteiden sijaan
@@ -2024,8 +2026,10 @@ Group as assembly	Ryhmitä kokoonpanoksi
 Group column	Ryhmittelysarake
 Group in the symbol list, e.g. your company	Ryhmä symboliluettelossa, esim. yrityksesi
 Group the devices by their type (%, the type number of their part)	Ryhmittele laitteet tyypin mukaan (%, niiden osan tyyppinumero)
+Groups by a device that is not in this project, which number nothing: {}	Ryhmät laitteen mukaan, jota ei ole tässä projektissa, eivät numeroi mitään: {}
 Groups shown	Näytettävät ryhmät
 Groups shown (none ticked: all)	Näytettävät ryhmät (ei valintoja: kaikki)
+Groups, in this order: {}	Ryhmät tässä järjestyksessä: {}
 Guides (not imported)	Apuviivat (ei tuoda)
 HEATER=yes	LÄMMITIN=kyllä
 Half down	Puoliksi alas
@@ -2914,6 +2918,7 @@ No connection	Ei yhteyttä
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Täällä ei ole yhteyksiä ilman kaapelia. Sijaintien väliset yhteydet vaativat sijainnin (+) kummankin laitteen tunnukseen.
 No data of other systems imported yet.	Muiden järjestelmien tietoja ei ole vielä tuotu.
 No designation changes.	Yksikään nimitys ei muutu.
+No device	Ei laitetta
 No device has its main function in the box.	Minkään laitteen päätoiminto ei ole laatikossa.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Millään laitteella ei vielä ole asennustietoja: liitä laitteisiin osat, joilla on mitat (Ominaisuudet › Osat).
 No device or object {}	Ei laitetta tai objektia {}
@@ -5413,6 +5418,7 @@ This end is connected; with the other end the wire is wired	Tämä pää on kytk
 This format defines a list of values: edit it on the Text tab.	Tämä muoto määrittää arvoluettelon: muokkaa sitä Teksti-välilehdellä.
 This format is saved when the property is saved in the property database.	Tämä muoto tallennetaan, kun ominaisuus tallennetaan ominaisuustietokantaan.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Tämä näytönohjaimen ajuri piirtää ikkunan ilman järjestelmän otsikkopalkkia siirrettynä hiiren osoittimeen nähden: OpenECraft pitää sen
+This group numbers nothing: choose its device in this project	Tämä ryhmä ei numeroi mitään: valitse sen laite tässä projektissa
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Tämä asennus päivitetään paketinhallinnalla tai käsin: OpenECraft vain ilmoittaa uudesta versiosta.
 This page	Tämä sivu
 This page contains schematic content which is not evaluated on non-schematic pages.	Tämä sivu sisältää piirikaaviosisältöä, jota ei arvioida muilla kuin piirikaaviosivuilla.
@@ -5716,7 +5722,6 @@ Whole building	Koko rakennus
 Whole line-up	Koko rivi
 Whole page	Koko sivu
 Whole page: {}	Koko sivu: {}
-Whole project	Koko projekti
 Whole strip ({} terminals)	Koko rima ({} riviliitintä)
 Whole words	Kokonaiset sanat
 Width / going	Leveys / etenemä

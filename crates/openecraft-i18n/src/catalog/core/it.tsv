@@ -923,6 +923,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Relè di protezione di interfaccia (tensione e frequenza)
 Ground floor	Piano terra
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	I conduttori messi a terra devono essere bianchi o grigi (NFPA 79, 13.2.3)
+Group {}	Gruppo {}
 HMI	HMI
 HTML document for printing	Documento HTML per la stampa
 Half landing (two flights)	Con pianerottolo intermedio (due rampe)
@@ -2599,6 +2600,7 @@ The project has no copper bars	Il progetto non ha barre di rame
 The project has no device of this tag	Il progetto non ha alcun dispositivo con questa sigla
 The project has no linked files collected in it	Il progetto non contiene file collegati raccolti
 The project has no panel layout	Il progetto non ha un layout del quadro
+The project has no project ID yet, which a group by device needs: save it as a new project first	Il progetto non ha ancora un ID progetto, necessario a un gruppo per dispositivo: salvarlo prima come nuovo progetto
 The project has no report blocks	Il progetto non ha blocchi di report
 The project has several copper bars: name one	Il progetto ha più barre di rame: indicarne una
 The project has several enclosures: name one	Il progetto ha più armadi: indicarne uno
@@ -3281,6 +3283,8 @@ yellow	giallo
 {}: \"{}\" is not one of {}	{}: \"{}\" non è uno dei valori {}
 {}: a TT system needs a residual current device	{}: un sistema TT richiede un interruttore differenziale
 {}: a cable has 1 to {} cores	{}: un cavo ha da 1 a {} anime
+{}: a group by device needs a device	{}: un gruppo per dispositivo richiede un dispositivo
+{}: a group by grouping needs its value	{}: un gruppo per raggruppamento richiede il suo valore
 {}: a layer name has at most {} characters	{}: un nome di livello ha al massimo {} caratteri
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: un nome di livello ha solo lettere dalla A alla Z, cifre e i caratteri _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: uno schermo è disegnato, ma il cavo è impostato senza schermo

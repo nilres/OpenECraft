@@ -34,6 +34,7 @@ Add link	Adicionar link
 Add to favorites	Adicionar aos favoritos
 Address	Endereço
 Administrator	Administrador
+All connections of the filter	Todas as conexões do filtro
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Todas as palavras devem ser encontradas; AND, OR e NOT em maiúsculas, textos entre aspas, * e ? como curingas
 Aluminium	Alumínio
 Ambient temperature	Temperatura ambiente
@@ -147,6 +148,7 @@ Connect	Conectar
 Connected devices	Dispositivos conectados
 Connected to	Conectado a
 Connecting…	Conectando…
+Connection	Conexão
 Connection class	Classe de conexão
 Connection class {} already exists	A classe de conexão {} já existe
 Connection definition point	Ponto de definição de conexão
@@ -273,6 +275,9 @@ Equipotential bonding	Equipotencialização
 Error	Erro
 Errors	Erros
 Escape route	Rota de fuga
+Every page	Cada página
+Every potential	Cada potencial
+Every wire	Cada fio
 Export	Exportação
 Export as CSV…	Exportar como CSV…
 Export as JSON…	Exportar como JSON…
@@ -339,6 +344,8 @@ Grid	Grade
 Group	Grupo
 Group by	Agrupar por
 Group the pages by structure	Agrupar as páginas por estrutura
+Grouping	Agrupamento
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Agrupamento da conexão (vazio = nenhum): um grupo da numeração de fios pode tomar todas as conexões com um valor
 Groups	Grupos
 Harness	Chicote
 Harness data	Dados do chicote
@@ -681,6 +688,7 @@ PLC address {} used on several cards: {}	Endereço de CLP {} usado em vários ca
 PLC address {} used {} times on card {}	Endereço de CLP {} usado {} vezes no cartão {}
 PLC card	Cartão de CLP
 PLC channels	Canais de CLP
+PLC connection points	Pontos de conexão de CLP
 PV array	Sistema fotovoltaico
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Quantidade por embalagem
@@ -1155,6 +1163,7 @@ Warnings	Avisos
 Weather file (EPW)	Arquivo de clima (EPW)
 Weight	Peso
 White	Branco
+Whole project	Projeto inteiro
 Why the message is accepted	Por que a mensagem foi aceita
 Width	Largura
 Width and height must be greater than 0	Largura e altura devem ser maiores que 0

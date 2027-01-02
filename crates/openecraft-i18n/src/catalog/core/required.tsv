@@ -1359,6 +1359,7 @@ Grid operator rules	Regeln des Netzbetreibers	Règles du gestionnaire de réseau
 Grommet	Tülle	Passe-fil	Pasacables
 Ground floor	Erdgeschoss	Rez-de-chaussée	Planta baja
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Geerdete Leiter müssen weiß oder grau sein (NFPA 79, 13.2.3)	Les conducteurs mis à la terre doivent être blancs ou gris (NFPA 79, 13.2.3)	Los conductores puestos a tierra deben ser blancos o grises (NFPA 79, 13.2.3)
+Group {}	Gruppe {}	Groupe {}	Grupo {}
 HMI	HMI	IHM	HMI
 HTML document for printing	HTML-Dokument zum Drucken	Document HTML pour l'impression	Documento HTML para imprimir
 Half landing (two flights)	Mit Halbpodest (zweiläufig)	À palier intermédiaire (deux volées)	Con descansillo intermedio (dos tramos)
@@ -3905,6 +3906,7 @@ The project has no device of this tag	Das Projekt hat kein Betriebsmittel mit di
 The project has no harnesses	Das Projekt hat keine Kabelbäume	Le projet n'a aucun faisceau	El proyecto no tiene mazos
 The project has no linked files collected in it	Im Projekt sind keine verlinkten Dateien gesammelt	Le projet ne contient aucun fichier lié collecté	El proyecto no tiene archivos enlazados recopilados
 The project has no panel layout	Das Projekt hat keinen Schaltschrankaufbau	Le projet n'a pas d'implantation d'armoire	El proyecto no tiene diseño de armario
+The project has no project ID yet, which a group by device needs: save it as a new project first	Das Projekt hat noch keine Projekt-ID, die eine Gruppe nach Betriebsmittel braucht: zuerst als neues Projekt speichern	Le projet n'a pas encore d'ID de projet, nécessaire à un groupe par appareil : enregistrez-le d'abord comme nouveau projet	El proyecto aún no tiene ID de proyecto, que un grupo por dispositivo necesita: guárdelo antes como proyecto nuevo
 The project has no report blocks	Das Projekt hat keine Auswertungsblöcke	Le projet n'a aucun bloc de rapports	El proyecto no tiene bloques de informes
 The project has several copper bars: name one	Das Projekt hat mehrere Kupferschienen: eine angeben	Le projet a plusieurs barres de cuivre : en indiquer une	El proyecto tiene varias pletinas de cobre: indicar una
 The project has several enclosures: name one	Das Projekt hat mehrere Gehäuse: eines angeben	Le projet a plusieurs enveloppes : en indiquer une	El proyecto tiene varias envolventes: indicar una
@@ -5677,6 +5679,8 @@ yellow	gelb	jaune	amarillo
 {}: a busbar system has no part, the size of its bars is not known	{}: Ein Sammelschienensystem hat keinen Artikel, die Größe seiner Schienen ist nicht bekannt	{} : un système de jeu de barres n'a pas d'article, la taille de ses barres n'est pas connue	{}: un sistema de barras no tiene artículo, no se conoce el tamaño de sus barras
 {}: a cable has 1 to {} cores	{}: ein Kabel hat 1 bis {} Adern	{} : un câble a de 1 à {} conducteurs	{}: un cable tiene de 1 a {} conductores
 {}: a further placement has the connection points of its function; these values would change them	{}: Eine weitere Platzierung hat die Anschlüsse ihrer Funktion; diese Werte würden sie ändern	{} : un placement supplémentaire a les points de connexion de sa fonction ; ces valeurs les modifieraient	{}: una colocación adicional tiene los puntos de conexión de su función; estos valores los cambiarían
+{}: a group by device needs a device	{}: eine Gruppe nach Betriebsmittel braucht ein Betriebsmittel	{} : un groupe par appareil a besoin d'un appareil	{}: un grupo por dispositivo necesita un dispositivo
+{}: a group by grouping needs its value	{}: eine Gruppe nach Gruppierung braucht deren Wert	{} : un groupe par groupement a besoin de sa valeur	{}: un grupo por agrupación necesita su valor
 {}: a jumper joins no terminals of the strip	{}: eine Brücke verbindet keine Klemmen der Leiste	{} : un pont ne relie aucune borne du bornier	{}: un puente no une ningún borne de la regleta
 {}: a jumper of terminal {} ends at a terminal that is not on the strip	{}: eine Brücke der Klemme {} endet an einer Klemme, die nicht auf der Leiste ist	{} : un pont de la borne {} aboutit à une borne qui n'est pas sur le bornier	{}: un puente del borne {} termina en un borne que no está en la regleta
 {}: a layer name has at most {} characters	{}: Ein Ebenenname hat höchstens {} Zeichen	{} : un nom de calque a au plus {} caractères	{}: un nombre de capa tiene como máximo {} caracteres

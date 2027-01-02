@@ -34,6 +34,7 @@ Add link	링크 추가
 Add to favorites	즐겨찾기에 추가
 Address	주소
 Administrator	관리자
+All connections of the filter	필터의 모든 연결
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	모든 단어가 있어야 합니다. AND, OR, NOT은 대문자로, 텍스트는 따옴표로, * 와 ? 는 와일드카드
 Aluminium	알루미늄
 Ambient temperature	주위 온도
@@ -142,6 +143,7 @@ Connect	연결
 Connected devices	연결된 장치
 Connected to	연결 대상
 Connecting…	연결 중…
+Connection	연결
 Connection class	연결 클래스
 Connection class {} already exists	연결 클래스 {}이(가) 이미 있습니다
 Connection definition point	연결 정의점
@@ -267,6 +269,9 @@ Equipotential bonding	등전위 본딩
 Error	오류
 Errors	오류
 Escape route	피난 경로
+Every page	페이지마다
+Every potential	전위마다
+Every wire	전선마다
 Export	내보내기
 Export as CSV…	CSV로 내보내기…
 Export as JSON…	JSON으로 내보내기…
@@ -333,6 +338,8 @@ Grid	그리드
 Group	그룹
 Group by	그룹화 기준
 Group the pages by structure	구조별로 페이지 그룹화
+Grouping	그룹화
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	연결의 그룹화(비어 있음 = 없음): 전선 번호 지정의 그룹은 값이 같은 모든 연결을 포함할 수 있습니다
 Groups	그룹
 Harness	하네스
 Harness data	하네스 데이터
@@ -673,6 +680,7 @@ PLC address {} used on several cards: {}	PLC 주소 {0}이(가) 여러 카드에
 PLC address {} used {} times on card {}	PLC 주소 {0}이(가) 카드 {2}에서 {1}번 사용됨
 PLC card	PLC 카드
 PLC channels	PLC 채널
+PLC connection points	PLC 연결점
 PV array	태양광 어레이
 PVC (70 °C)	PVC(70 °C)
 Packaging quantity	포장 수량
@@ -1139,6 +1147,7 @@ Warnings	경고
 Weather file (EPW)	기상 파일 (EPW)
 Weight	무게
 White	흰색
+Whole project	전체 프로젝트
 Why the message is accepted	메시지를 승인한 이유
 Width	너비
 Width and height must be greater than 0	너비와 높이는 0보다 커야 합니다
