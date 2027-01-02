@@ -196,6 +196,10 @@ bloques de informe lo siguen, en un solo paso de deshacer. Un carácter no permi
 rechaza, y los identificadores que reciben el mismo texto pasan a ser uno solo únicamente
 con `--merge`. Un cambio de nombre que daría a varias páginas el mismo nombre completo se
 rechaza y las nombra.
+En la gestión de la estructura, *Editar varios identificadores* hace lo mismo: muestra
+antes lo que cambia y solo une identificadores si *Unir los identificadores que reciben el
+mismo texto* está activado. Un cambio de nombre tiene allí la opción *Con los niveles
+inferiores*.
 
 **Códigos de letras.** *Gestión de identificadores de estructura › Códigos de letras*
 elige cómo se escriben las letras de los identificadores de dispositivo: IEC

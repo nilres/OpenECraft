@@ -199,6 +199,10 @@ de rapport suivent, en une seule étape d'annulation. Un caractère non
 autorisé est refusé, et les identificateurs qui reçoivent le même texte n'en font plus
 qu'un seulement avec `--merge`. Un renommage qui donnerait à plusieurs pages le même nom
 complet est refusé et les nomme.
+Dans la gestion de la structure, *Modifier plusieurs identificateurs* fait de même : il
+montre d'abord ce qui change et ne réunit des identificateurs que si *Réunir les
+identificateurs qui reçoivent le même texte* est activé. Un renommage y a l'option *Avec
+les niveaux en dessous*.
 
 **Codes lettres.** *Gestion des identificateurs de structure › Codes lettres* choisit
 comment s'écrivent les lettres des repères d'appareil : IEC 81346-2:2009 avec une

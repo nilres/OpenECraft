@@ -963,7 +963,6 @@ Native macro JSON, or a macro library (JSON) with the macro given by name; witho
 Navigators and lists of objects as definitions	Tanım olarak gezginler ve nesne listeleri
 New corners of the outline in mm	Dış hattın mm cinsinden yeni köşeleri
 New device tag	Yeni cihaz etiketi
-New identifier	Yeni tanımlayıcı
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Sayfaların yapının bu yönündeki yeni tanımlayıcısı; boş: yok; verilmezse: aynı kalır
 New name (the wires of the class keep it)	Yeni ad (sınıfın telleri onu korur)
 New name of the enclosure (location, e.g. +CAB2)	Panonun yeni adı (konum, örn. +CAB2)

@@ -923,7 +923,6 @@ Native macro JSON, or a macro library (JSON) with the macro given by name; witho
 Navigators and lists of objects as definitions	Навігатори та списки об'єктів у вигляді визначень
 New corners of the outline in mm	Нові кути контуру в мм
 New device tag	Нове позначення пристрою
-New identifier	Нове позначення
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Новий ідентифікатор сторінок у цьому аспекті структури; порожньо: немає; не вказано: лишається
 New name (the wires of the class keep it)	Нова назва (проводи класу зберігають його)
 New name of the section (without it the section is dissolved)	Нова назва розділу (без неї розділ розформовується)

@@ -223,6 +223,7 @@ Align	Aliniere
 Aligned	Aliniat
 Alignment	Aliniere
 All	Toate
+All aspects	Toate aspectele
 All bodies	Toate corpurile
 All connections take the values of their connection definition points	Toate conexiunile preiau valorile punctelor lor de definire a conexiunii
 All devices are numbered already.	Toate dispozitivele sunt deja numerotate.
@@ -271,6 +272,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Un editor CAE electric deschis, în spiritul EPLAN Electric P8.
 Another enclosure or room has the same name: rename one of them to save the programs or hand them off	O altă carcasă sau încăpere are același nume: redenumiți una dintre ele pentru a salva sau a preda programele
 Another gesture for the same function	Încă un gest pentru aceeași funcție
+Another identifier has this text: both become one	Alt identificator are acest text: ambele devin unul singur
 Another tab of the browser edits this project – read only	O altă filă a browserului editează acest proiect – doar citire
 Another tab of the browser holds the folder	O altă filă a browserului folosește dosarul
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	O altă variantă a unui macro existent cu acest nume (de ex. B), aleasă la inserare
@@ -458,6 +460,7 @@ Change project properties of the selected projects	Modificarea proprietăților 
 Change request	Cerere de modificare
 Change requests	Cereri de modificare
 Change requests (CSV, JSON)	Cereri de modificare (CSV, JSON)
+Change the identifiers	Modifică identificatorii
 Changed against the frozen routes:	Modificat față de traseele fixate:
 Changed by another user before you got the lock	Modificat de alt utilizator înainte să obțineți blocarea
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Modificat între timp de alt utilizator: {}. Versiunea dvs. este păstrată în panoul Server de proiecte.
@@ -809,6 +812,7 @@ Default strategy	Strategie implicită
 Default values	Valori implicite
 Define	Definire
 Define all used	Definire toți cei utilizați
+Define the rows	Definește rândurile
 Defined potentials	Potențiale definite
 Del	Del
 Delete PV array	Ștergeți câmpul fotovoltaic
@@ -1056,6 +1060,7 @@ Edge the swing frame is hinged at, seen from the front: its wires cross to the c
 Edit in table	Editare în tabel
 Edit in table…	Editare în tabel…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Mod de editare: trageți clădirile la locul lor în planul de situație și rotiți-le; un clic pe o încăpere nu o mai deschide
+Edit several identifiers	Editează mai mulți identificatori
 Edit template	Editare șablon
 Editable copy of this plot frame	Copie editabilă a acestui chenar
 Editable copy of this title block	Copie editabilă a acestui cartuș
@@ -1181,6 +1186,7 @@ Find	Căutare
 Find a command	Căutare comandă
 Find a command ({})	Căutare comandă ({})
 Find a command…	Căutare comandă…
+Find and replace	Găsește și înlocuiește
 Find and replace in the whole project	Găsire și înlocuire în întregul proiect
 Find results	Rezultatele căutării
 Find similar enclosures	Caută carcase asemănătoare
@@ -1533,7 +1539,9 @@ Its pages and subsections go to the section above	Paginile și subsecțiunile ei
 Its pages replace the pages taken out	Paginile sale înlocuiesc paginile extrase
 Its wires take their values from the potential or the project default again	Conductoarele ei preiau din nou valorile de la potențial sau de la valoarea implicită a proiectului
 Join collinear wires	Unire conductoare coliniare
+Join identifiers that get the same text	Unește identificatorii care primesc același text
 Joins	Leagă
+Joins the identifier that exists	Se unește cu identificatorul existent
 Joins wire pieces in a line where nothing else connects (current page)	Unește segmentele de conductor aflate pe o linie unde nu se conectează nimic altceva (pagina curentă)
 Jumper {}	Puntea {}
 Jumps over the other:	Sare peste celălalt:
@@ -2064,6 +2072,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Aici nu se măsoară nimic
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Nimic nu este bifat sau preluat automat până când istoricul proiectului poate fi citit din nou în întregime: {}
 Nothing left in this list.	Nu a mai rămas nimic în această listă.
+Nothing to change	Nimic de modificat
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	Nimic de prelucrat: niciun element al carcasei nu are nevoie de o gaură sau de un decupaj.
 Nothing to send: the target has every library item of the project as it is.	Nimic de trimis: destinația are fiecare element de bibliotecă al proiectului așa cum este.
 Nothing to show	Nimic de afișat
@@ -2084,6 +2093,7 @@ Numbering	Numerotare
 Numbers removed from {} wires	Numerele au fost eliminate de la {} conductoare
 Numeric	Numeric
 Observer	Observator
+Of an identifier only the text of its own level is searched	Într-un identificator se caută doar în textul propriului nivel
 Of the outer diameter, as laid fixed	Din diametrul exterior, pozat fix
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Din diametrul exterior; țevile se curbează cu coturi de un diametru și jumătate
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Dezactivat: pe un an meteorologic, jaluzelele sunt așa cum sunt setate în orele în care soarele luminează planul util și ridicate în celelalte. Activat: rămân așa cum sunt setate tot anul
@@ -2100,6 +2110,7 @@ On half of the working plane	Pe jumătate din planul util
 On startup	La pornire
 On the centre line, straight from the luminaires that shine in emergency operation	Pe axă, direct de la corpurile de iluminat care luminează în funcționare de siguranță
 On the roof, joined to the air-termination conductors; move it to its place	Pe acoperiș, legată de conductoarele de captare; mutați-o la locul ei
+On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Pornit: A1.1 devine A3.1 când A1 devine A3. Oprit: A1.1 rămâne
 One category a line, shown first in this order	O categorie pe linie, afișate primele în această ordine
 One counter for different identifying letters (-K1, -KT2, -KA3)	Un singur contor pentru litere de identificare diferite (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Un format pe linie: obiectele egale în toate împart un rând
@@ -2314,6 +2325,7 @@ Parts with functions: the device gets the part, its first function is placed.	Ar
 Parts without a device ({})	Articole fără dispozitiv ({})
 Parts: {}	Articole: {}
 Paste	Lipire
+Paste rows	Lipește rânduri
 Patches of sunlight	Pete de soare
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Cale pentru cabluri, tuburi sau conductoare deasupra plăcii: faceți clic pe colțuri, dublu clic sau Enter pentru a termina
 Path function text	Text de funcție de cale
@@ -2619,7 +2631,7 @@ Rename in the whole project	Redenumire în tot proiectul
 Rename property	Redenumire proprietate
 Renames the code on all pages	Redenumește codul pe toate paginile
 Renames the devices (all their functions, also on other pages)	Redenumește dispozitivele (toate funcțiile lor, inclusiv pe alte pagini)
-Renames the identifier and the levels below it on all pages and in all device tags	Redenumește identificatorul și nivelurile de sub el pe toate paginile și în toți identificatorii de dispozitiv
+Renames the identifier on all pages and in all device tags	Redenumește identificatorul pe toate paginile și în toți identificatorii de dispozitiv
 Rename…	Redenumire…
 Renumber 1 … n	Renumerotare 1 … n
 Renumber contact	Renumerotare contact
@@ -2752,6 +2764,7 @@ Row distance	Distanța dintre rânduri
 Row drawing	Desen de rând
 Row labels	Etichete de rânduri
 Rows	Rânduri
+Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Rânduri copiate dintr-o foaie de calcul: identificatorul în prima coloană, descrierea lui în a doua
 Rows of tables behind each other	Rânduri de mese una în spatele alteia
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Rânduri de mese înclinate pe stâlpi în fața a ceea ce se află în instalație, orientate în față; mutați-l la locul lui
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Rândurile de pe paginile aprobate nu pot fi modificate. Un salt de rând într-un text se scrie ca \\n.
@@ -3677,6 +3690,7 @@ Upload database ({})	Încărcare bază de date ({})
 Upload selected part	Încărcare articol selectat
 Upload the current project as a new shared project:	Încărcați proiectul curent ca proiect partajat nou:
 Upload to {}	Încărcare în {}
+Upper case	Majuscule
 Upstream part	Articol din amonte
 Use as my default	Folosește ca implicit al meu
 Use as project default	Utilizare ca implicit pentru proiect
@@ -3833,6 +3847,7 @@ With everything below it	Cu tot ce se află sub el
 With everything below it: =A1 takes the devices of =A1.P2 too	Cu tot ce se află dedesubt: =A1 include și dispozitivele din =A1.P2
 With its middle where the roof was clicked in the 3D view	Cu mijlocul unde s-a dat clic pe acoperiș în vederea 3D
 With the current pages; the approvals so far become void	Cu paginile curente; avizele de până acum devin nule
+With the levels below	Cu nivelurile de dedesubt
 With values only	Numai cu valori
 Withdraw	Retragere
 Without a reference point the plant is measured from its origin, north towards the rear.	Fără punct de referință, instalația se măsoară din origine, nordul spre spate.
@@ -4119,6 +4134,7 @@ x {}, z {}	x {}, z {}
 {} has no page to copy the objects onto.	{} nu are nicio pagină pe care să se copieze obiectele.
 {} has tripped at {} A	{} a declanșat la {} A
 {} has unsaved changes. Discard them?	{} are modificări nesalvate. Renunțați la ele?
+{} identifiers changed, on {} pages and devices	{} identificatori modificați, pe {} pagini și dispozitive
 {} imported into the parts database and added as enclosure {}	{} a fost importat în baza de date a pieselor și adăugat ca și carcasa {}
 {} imported into the parts database and placed as {}	{} importat în baza de date de articole și plasat ca {}
 {} in emergency operation	{} în funcționare de siguranță

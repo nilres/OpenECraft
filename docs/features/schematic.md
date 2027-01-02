@@ -172,6 +172,9 @@ description); `--dry_run` only lists the changes. Pages, structure boxes, device
 work areas and report blocks follow, in one undo step. A character that is not allowed is refused, and identifiers
 that get the same text become one only with `--merge`. A rename that would give several
 pages the same full name is refused and names them.
+In the structure management, *Edit several identifiers* does the same: it shows what
+changes before, and joins identifiers only when *Join identifiers that get the same text*
+is on. A rename there has the option *With the levels below*.
 
 **Letter codes.** *Structure management › Letter codes* chooses how the letters of
 the device tags are written: IEC 81346-2:2009 with one letter (`-K1` relay, `-Q1`
