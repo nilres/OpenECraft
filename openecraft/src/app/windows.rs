@@ -874,7 +874,13 @@ impl App {
         // Closed, the selection draws nothing; open, it only reads the project and the chosen part is a step.
         if self.parts_ui.selector_open() {
             if let Some(c) = self.parts_ui.selector(ctx, &self.parts_db, &self.session.prj) {
+                // Picked for devices that do not exist yet: the dialog takes it.
+                if let Some(d) = self.new_device.as_mut().filter(|d| d.picking) {
+                    d.take_part(&self.session.prj, &self.parts_db, &c.number);
+                    return self.small_windows(ctx);
+                }
                 let done = match (&c.terminals, &c.replace) {
+                    _ if c.area.is_some() => c.area.map_or(Ok(()), |(id, designations)| set_area_part(&mut self.session, &self.parts_db, &c.tag, id, &c.number, designations)),
                     (Some(t), _) => set_terminal_part(&mut self.session, &self.parts_db, &c.tag, t.ids.as_deref(), Some(&c.number)).map(|note| {
                         if let Some(note) = note {
                             self.notify_warning(ctx, note);
@@ -888,6 +894,15 @@ impl App {
                 }
             }
         }
+        self.small_windows(ctx);
+    }
+
+    /// The small dialogs of the tools.
+    fn small_windows(&mut self, ctx: &egui::Context) {
+        if let Some(d) = &mut self.new_device {
+            d.picking &= self.parts_ui.selector_open();
+        }
+        self.new_device_window(ctx);
         self.rename_device_window(ctx);
         self.rename_cable_window(ctx);
         self.replace_symbol_window(ctx);

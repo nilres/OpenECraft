@@ -16,7 +16,7 @@ use openecraft_core::ext::{Export, Exported, Exporter, Registry};
 use openecraft_core::params::{optional, optional_values, Args, Kind, Param};
 use openecraft_core::render::{lighting_report, Draw};
 use openecraft_harness_formats::harness_export::{processing_text_by, Source};
-use openecraft_harness_formats::wire_machines;
+use openecraft_harness_formats::wire_machines::{self, Texts};
 use openecraft_harness_formats::wire_record::{self, Wires};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_pdf::linear::fast_web_view;
@@ -52,10 +52,12 @@ const READ_ONLY: Param = optional("read_only", Kind::Bool, tr_const!("The PDF ca
 const PASSWORD: Param = optional("password", Kind::Str, tr_const!("Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)"));
 const FAST_WEB_VIEW: Param = optional("fast_web_view", Kind::Bool, tr_const!("Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first"));
 const LAYERS: Param = optional("layers", Kind::Bool, tr_const!("Layers a viewer can switch (one per drawing layer or kind of line)"));
-
+const TEXT_FROM: Param = optional("text_from", Kind::Str, tr_const!("Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire"));
+const TEXT_TO: Param = optional("text_to", Kind::Str, tr_const!("Text the machine prints at the end of every wire (as text_from)"));
+const TEXT_MIDDLE: Param = optional("text_middle", Kind::Str, tr_const!("Text the machine prints between the ends of every wire (as text_from)"));
 
 /// What writes a wire machine list with the names and markings in the characters given.
-type WireMachine = fn(&openecraft_core::model::Project, &openecraft_core::analysis::Analysis, Wires, Option<&Charset>) -> Result<(String, Vec<Changed>), String>;
+type WireMachine = fn(&openecraft_core::model::Project, &openecraft_core::analysis::Analysis, Wires, Option<&Charset>, Texts) -> Result<(String, Vec<Changed>), String>;
 
 /// The names of the files of an export with a file per page.
 fn naming<'a>(a: &'a Args) -> page_files::Naming<'a> {
@@ -104,7 +106,9 @@ fn wire_machine(accepts: fn() -> Charset, f: WireMachine) -> impl Fn(&openecraft
     move |prj, an, a| {
         let wires = wires_of(prj, a)?;
         let charset = a.value(openecraft_core::interchange::CHARSET).map(|_| openecraft_core::interchange::charset_of(a, accepts()));
-        let (text, changed) = f(prj, an, wires, charset.as_ref())?;
+        let printed = |name: &str| a.str(name).unwrap_or_default().trim();
+        let texts = Texts::new(printed("text_from"), printed("text_to"), printed("text_middle"))?;
+        let (text, changed) = f(prj, an, wires, charset.as_ref(), texts)?;
         Ok(Exported { content: Export::Text(text), changed, left_out: Vec::new() })
     }
 }
@@ -296,11 +300,11 @@ fn entries() -> Vec<Exporter> {
         openecraft_harness_formats::harness_export::document(prj, an, a.str("harness")).map(|v| serde_json::to_string_pretty(&v).unwrap_or_default())
     }))
     .exporter_with("harness_processing", tr_const!("Wire processing list for cutting and crimping machines (CSV)"), "csv", false, vec![WIRES, HARNESSES, WIRES_IN, SCOPE, NAMED, SEPARATOR, ENCODING], processing)
-    .exporter_with("wire_komax", tr_const!("Wire processing list for Komax machines (CSV)"), "csv", false, vec![WIRES, HARNESSES, WIRES_IN, SCOPE, NAMED], wire_machine(wire_machines::komax_charset, wire_machines::komax_in))
+    .exporter_with("wire_komax", tr_const!("Wire processing list for Komax machines (CSV)"), "csv", false, vec![WIRES, HARNESSES, WIRES_IN, SCOPE, NAMED, TEXT_FROM, TEXT_TO, TEXT_MIDDLE], wire_machine(wire_machines::komax_charset, wire_machines::komax_in))
     .accepts(wire_machines::komax_charset())
-    .exporter_with("wire_schleuniger", tr_const!("Wire processing list for Schleuniger machines (XML)"), "xml", false, vec![WIRES, HARNESSES, WIRES_IN, SCOPE, NAMED], wire_machine(wire_machines::schleuniger_charset, wire_machines::schleuniger_in))
+    .exporter_with("wire_schleuniger", tr_const!("Wire processing list for Schleuniger machines (XML)"), "xml", false, vec![WIRES, HARNESSES, WIRES_IN, SCOPE, NAMED, TEXT_FROM, TEXT_TO, TEXT_MIDDLE], wire_machine(wire_machines::schleuniger_charset, wire_machines::schleuniger_in))
     .accepts(wire_machines::schleuniger_charset())
-    .exporter_with("wire_rittal", tr_const!("Wire processing list for Rittal Wire Terminal (CSV)"), "csv", false, vec![WIRES, HARNESSES, WIRES_IN, SCOPE, NAMED], wire_machine(wire_machines::rittal_charset, wire_machines::rittal_in))
+    .exporter_with("wire_rittal", tr_const!("Wire processing list for Rittal Wire Terminal (CSV)"), "csv", false, vec![WIRES, HARNESSES, WIRES_IN, SCOPE, NAMED, TEXT_FROM, TEXT_TO, TEXT_MIDDLE], wire_machine(wire_machines::rittal_charset, wire_machines::rittal_in))
     .accepts(wire_machines::rittal_charset())
     .exporter_with("wire_removals", tr_const!("Exported wires that were deleted or changed (CSV)"), "csv", false, vec![], text(|prj, an, _| wire_record::removal_list(prj, an)))
     .exporter_with("png", tr_const!("PNG picture (one page)"), "png", true, vec![PAGE, WIDTH, DEPTH, OUTPUT, REVISION_STYLE, REVISION_SINCE], picture(Format::Png))

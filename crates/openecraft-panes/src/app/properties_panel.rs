@@ -152,6 +152,14 @@ pub fn wire_labels_ui(ui: &mut egui::Ui, labels: &mut Vec<openecraft_core::model
     });
 }
 
+/// The button behind the field of a wire number: the next one no connection has.
+pub fn next_number_button(ui: &mut egui::Ui, prj: &Project, open: &openecraft_core::netlist::Netlist, number: &mut String) {
+    let tip = tr("Next free number: the last digits counted on; for an empty field the first free one of the wire numbering");
+    if icons::button(ui, Icon::Next, tip).clicked() {
+        *number = wirenum::next_free(prj, open, number);
+    }
+}
+
 /// The tabs of a symbol's properties.
 /// What the Belongs to device field does with the text typed when it loses the focus.
 #[derive(Debug, PartialEq, Eq)]
@@ -882,9 +890,11 @@ impl PropertiesState<'_> {
                             }
                             ui.end_row();
                         }
-                        if ops::search_direction(&self.session.prj, pi).is_some() && !linked && openecraft_core::adoption::can_adopt(&self.session.prj, pi, &s) {
+                        if (ops::search_direction(&self.session.prj, pi).is_some() || ops::SearchMode::of(&self.session.prj, &s) == ops::SearchMode::BoxesOnly) && !linked && openecraft_core::adoption::can_adopt(&self.session.prj, pi, &s) {
                             ui.label("");
-                            if s.adopted {
+                            if openecraft_core::adoption::finds_none(&self.session.prj, pi, &s) {
+                                ui.colored_label(crate::style::warning(), tr("No neighbour to adopt the tag from; it keeps the one it had"));
+                            } else if s.adopted {
                                 ui.weak(tr("Adopted from the neighbour")).on_hover_text(tr("The tag of the nearest function in the search direction; moved, it adopts again. A typed tag is its own and stays."));
                             } else if ui.small_button(tr("Adopt tag")).on_hover_text(tr("Takes the tag of the nearest function in the search direction, now and whenever it is moved")).clicked() {
                                 out.steps.push(Step::AdoptTag { symbol: s.id });
@@ -949,6 +959,16 @@ impl PropertiesState<'_> {
                         out.steps.push(Step::FunctionDefinition { symbol: s.id, key });
                     }
                     ui.end_row();
+                    if openecraft_core::functions::primary_partner(&self.session.prj, &s, 0).is_some() && self.session.prj.function_of(&s).conductor_can_pass() {
+                        ui.label(tr("Primary"));
+                        let mut passes = self.session.prj.function_of(&s).conductor_passes();
+                        let hint = tr("The conductor runs through the current transformer in one piece: the connection goes from the device before it to the device behind it, and no wire ends at P1 and P2");
+                        if ui.add_enabled(can_assign, egui::Checkbox::new(&mut passes, tr("The conductor passes through"))).on_hover_text(hint).changed() {
+                            let values = serde_json::json!({ openecraft_core::functions::CONDUCTOR_PASSES: if passes { "true" } else { "" } });
+                            out.steps.push(Step::Command { name: "set_properties", args: serde_json::json!({ "object": format!("function:{}", s.id), "values": values }) });
+                        }
+                        ui.end_row();
+                    }
                     if def.show_pin_labels {
                         ui.label(tr("Connection points"));
                         // Fixed rows of four: a wrapping row in a grid cell would overlap the
@@ -1314,7 +1334,8 @@ impl PropertiesState<'_> {
                     for i in 0..def.pins.len() {
                         let pin = PinRef { page: pi, sym: si, pin: i };
                         ui.label(RichText::new(pin_designation(&self.session.prj, pin)).monospace());
-                        let net = self.session.analysis.netlist.pin_net.get(&(s.id, i)).map(|&n| potentials::name_at(&self.session.prj, &self.session.analysis.netlist, n));
+                        let nets = self.session.analysis.drawn(&self.session.prj);
+                        let net = nets.pin_net.get(&(s.id, i)).map(|&n| potentials::name_at(&self.session.prj, nets, n));
                         let unconnected = self.session.analysis.netlist.unconnected.iter().any(|&(_, id, p)| id == s.id && p == i);
                         if unconnected {
                             ui.label(RichText::new(tr("open")).color(crate::style::lock()));
@@ -1341,7 +1362,7 @@ impl PropertiesState<'_> {
     /// The wire `wi` of page `pi` with the id `id`: its potential, its fields and the harnesses of its connections.
     #[allow(clippy::too_many_lines)]
     pub fn wire_properties(&mut self, ui: &mut egui::Ui, pi: usize, wi: usize, id: u64, out: &mut Edits) {
-        let nl = &self.session.analysis.netlist;
+        let nl = self.session.analysis.drawn(&self.session.prj);
         if let Some(&n) = nl.wire_net.get(&id) {
             let net = &nl.nets[n];
             ui_kit::card(ui, |ui| {
@@ -1410,6 +1431,7 @@ impl PropertiesState<'_> {
                 ui.horizontal(|ui| {
                     ui.add(egui::TextEdit::singleline(&mut number).hint_text(tr("not numbered")).desired_width(90.0))
                         .on_hover_text(tr("Applies to all wires of this connection; automatic numbering keeps manual numbers"));
+                    next_number_button(ui, &self.session.prj, &self.session.analysis.open, &mut number);
                     if manual {
                         ui.weak(tr("manual"));
                     }
@@ -1488,6 +1510,9 @@ impl PropertiesState<'_> {
         });
         let shown = self.session.prj.pages[pi].wires[wi].clone();
         self.object_cards(ui, pi, vec![openecraft_core::engine::Object::Wire(Box::new(shown))], &[], None);
+        if let Some((name, args)) = super::drawing_ui::wiring_order(ui, self.session, id) {
+            out.steps.push(Step::Command { name, args });
+        }
         if let Some(cable) = rename_cable {
             self.asked.rename_cable = Some(cable);
         }
@@ -1500,6 +1525,11 @@ impl PropertiesState<'_> {
                 let wires = net.wires.iter().filter_map(|&(page, wire)| self.session.prj.pages.get(page).map(|_| (PageRef::of(&self.session.prj, page), wire))).collect();
                 out.opens.push(Open::WireNumber { wires, number: number.trim().to_string() });
             }
+        }
+        if let Some(connection) = super::drawing_ui::existing_connection(ui, self.session, id) {
+            let (page, line, t) = openecraft_core::conndef::data_place(&self.session.prj, &self.session.analysis.open, self.session.page, id);
+            let args = serde_json::json!({ "connection": connection, "page": self.session.prj.page_full_name(&self.session.prj.pages[page]), "line": line, "t": t });
+            out.steps.push(Step::Command { name: "place_connection", args });
         }
         if !conns.is_empty() {
             ui.add_space(6.0);

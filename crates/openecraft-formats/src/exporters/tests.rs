@@ -579,3 +579,32 @@ fn the_processing_list_takes_named_wires_a_separator_and_a_character_set() {
     an.wiring.iter_mut().for_each(|w| w.number = "\u{3a9}1".into());
     assert!(encoded(&an).unwrap_err().starts_with("Windows-1252 has no character \u{3a9} (\u{3a9}1)"));
 }
+
+#[test]
+fn the_wire_machine_lists_take_the_texts_to_print() {
+    let mut prj = demo_project();
+    // By it the new wires are recognised.
+    prj.info.id = "0198c0de-0000-7000-8000-000000000003".into();
+    let an = Analysis::build(&prj);
+    for name in ["wire_komax", "wire_schleuniger", "wire_rittal"] {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        let run = |a: Value| {
+            let a = args(a);
+            openecraft_core::params::check(&e.params, &a)?;
+            (e.run)(&prj, &an, &Args(&a)).map(|x| x.text().unwrap())
+        };
+        let plain = run(json!({})).unwrap();
+        assert!(!plain.contains("TextFrom") && run(json!({ "text_from": " " })).unwrap() == plain, "{name}");
+        let printed = run(json!({ "text_from": "to {to}", "text_middle": "{wire}" })).unwrap();
+        assert!(printed.contains("TextFrom") && printed.contains("to -"), "{name}: {printed}");
+        let cabinet = run(json!({ "source": "panel", "text_to": "at {harness}{from}" })).unwrap();
+        assert!(cabinet.contains("TextTo") && cabinet.contains("at -"), "{name}: {cabinet}");
+        // Only the new wires, and only those named.
+        let all = run(json!({ "source": "all", "text_to": "{to}" })).unwrap();
+        assert_eq!(run(json!({ "source": "all", "scope": "new", "text_to": "{to}" })).unwrap(), all, "{name}: nothing was exported yet");
+        let w = openecraft_harness_formats::wire_record::rows(&prj, &an, openecraft_harness_formats::harness_export::Source::Panel(None).into()).unwrap().remove(0);
+        let one = run(json!({ "wires": format!("{}|{}", w[8], w[12]), "text_to": "goes to {to}" })).unwrap();
+        assert!(one.len() < all.len() && one.contains("TextTo") && one.contains(&format!("goes to {}", w[12])), "{name}: {one}");
+        assert!(run(json!({ "text_to": "{device}" })).unwrap_err().contains("{device}"), "{name}");
+    }
+}
