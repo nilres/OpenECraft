@@ -88,6 +88,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Een map met één klein bestand per pagina, apparaat en artikel in plaats van één projectbestand, voor versiebeheer zoals git
 A format that gives true for the objects listed; empty: all of them	Een indeling die waar geeft voor de opgesomde objecten; leeg: alle
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Frame achter de deur dat op zijn scharnieren uitzwenkt: klik in de 3D-weergave op de kast (of op het getoonde vlak) om het te plaatsen en sleep daarna de grepen om het te verplaatsen
+A function drawn in {} shows its cross references to {}	Een functie getekend in {} toont haar kruisverwijzingen naar {}
 A further view of the model beside the others, at the same scale	Nog een aanzicht van het model naast de andere, op dezelfde schaal
 A grid size the page keeps as its own; (your grid size): the page uses yours	Een rastergrootte die de pagina als eigen bewaart; (je rastergrootte): de pagina gebruikt die van jou
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Een grote tekst over elke pagina, bijv. CONCEPT terwijl een revisie wordt voorbereid; teksten nemen plaatshouders, leeg: geen stempel.
@@ -910,6 +911,8 @@ Devices in the box: {}	Apparaten in het kader: {}
 Devices of a channel	Apparaten van een kanaal
 Devices of {}	Apparaten van {}
 Devices placed on the page get its structure; their tags are shown without it.	Apparaten die op de pagina worden geplaatst, krijgen de structuur ervan; hun aanduidingen worden zonder die structuur getoond.
+Devices placed: {}	Apparaten geplaatst: {}
+Devices placed: {}, no room here for {}	Apparaten geplaatst: {}, hier geen plaats voor {}
 Devices to place	Te plaatsen apparaten
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Apparaten waarvan de hoofdfunctie in het kader ligt, krijgen de hier ingestelde aanduidingen; lege aspecten worden geërfd van de pagina of een omsluitend kader.
 Devices, connections and terminals: filter, fill, find and replace, CSV	Apparaten, verbindingen en klemmen: filteren, vullen, zoeken en vervangen, CSV
@@ -1069,6 +1072,7 @@ Eaves	Dakgoot
 Edge length of the routing grid: smaller is finer and slower	Randlengte van het routeringsraster: kleiner is fijner en langzamer
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Rand waaraan de deur scharniert, van voren gezien: de 3D-weergave opent de deur daar en de deurdraden lopen eroverheen
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Rand waaraan het zwenkframe scharniert, van voren gezien: daar gaan de draden over naar de kast
+Edit harness	Kabelboom bewerken
 Edit in table	Bewerken in tabel
 Edit in table…	Bewerken in tabel…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Bewerkmodus: sleep de gebouwen naar hun plaats in de situatietekening en draai ze; een klik op een ruimte opent die niet meer
@@ -1227,6 +1231,7 @@ Fits {}	Past op {}
 Fitted	Aangebracht
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	In de rechthoek ingepast met behoud van de beeldverhouding (PNG, JPEG)
 Fixing {} added	Bevestiging {} toegevoegd
+Fixings	Bevestigingen
 Float	Losmaken
 Floor	Bodem
 Floor above ground	Vloer boven maaiveld
@@ -1359,6 +1364,7 @@ Handed off as job {}	Overgedragen als opdracht {}
 Handle	Grijppunt
 Handle: {} · {}: next handle	Grijppunt: {} · {}: volgend grijppunt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwareconfiguratie en PLC-variabelen voor TIA Portal en andere PLC-tools
+Harness navigator	Kabelboomnavigator
 Harness {} cannot be told from another one by its tag: rename it	Kabelboom {} is aan zijn tag niet van een andere te onderscheiden: hernoem hem
 Harness {} has blanks around its tag: remove them	Kabelboom {} heeft spaties rond zijn tag: verwijder ze
 Head (CPU / coupler)	Kop (CPU / koppelaar)
@@ -1487,6 +1493,7 @@ In emergency operation	In noodbedrijf
 In every section counting starts again after the section number (2.3.1).	In elke sectie begint de telling opnieuw na het sectienummer (2.3.1).
 In half of the hours	In de helft van de uren
 In one file with placeholders	In één bestand met plaatshouders
+In parentheses	Tussen haakjes
 In review	In beoordeling
 In strip order; PE and other non-numeric terminals keep their designation	In volgorde van de klemmenstrook; PE en andere niet-numerieke klemmen behouden hun benaming
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	In de browser werken alleen diensten die aanvragen van webpagina's toestaan (Anthropic doet dat; stel voor Ollama OLLAMA_ORIGINS in).
@@ -2172,8 +2179,10 @@ Only plain holes: a thread keeps its tap drill, a cutout its size	Alleen gladde 
 Only rows that pass all filters are shown	Alleen rijen die aan alle filters voldoen, worden weergegeven
 Only tags with a question mark (pasted to number later)	Alleen aanduidingen met een vraagteken (geplakt om later te nummeren)
 Only the devices of a structure	Alleen de apparaten van een structuur
+Only the differing aspects of another page	Alleen de afwijkende aspecten van een andere pagina
 Only the largest body	Alleen het grootste lichaam
 Only the selected devices ({})	Alleen de geselecteerde apparaten ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Alleen de draden die sinds de laatste lijst nieuw of gewijzigd zijn, van alle kabelbomen en behuizingen; na het opslaan worden ze als geëxporteerd vastgelegd
 Only when filled	Alleen indien ingevuld
 Only while the messages are of an earlier state and the project as it is now is analysed	Alleen zolang de meldingen van een eerdere staat zijn en het project zoals het nu is geanalyseerd is
 Only within the structure	Alleen binnen de structuur
@@ -2285,6 +2294,7 @@ Own groups	Eigen groepen
 Own picture	Eigen afbeelding
 Own place	Eigen plaats
 Own template	Eigen sjabloon
+P&I diagram	P&ID-schema
 PCT loops (pre-planning)	PCT-lussen (voorplanning)
 PDF with comments	PDF met opmerkingen
 PDF {}	PDF {}
@@ -2326,6 +2336,7 @@ Pages of the panel layout and of buildings stay in their project	Pagina's van de
 Pages of the selected block	Pagina's van het geselecteerde blok
 Pages sorted by designation	Pagina's gesorteerd op aanduiding
 Pages, panel layout and plans	Pagina's, kastlay-out en plattegronden
+Pair cross-reference	Paarverwijzing
 Pair objects by	Objecten koppelen op
 Paired objects: {}	Gekoppelde objecten: {}
 Pairs in schematic order (1-2, 3-4 …)	Paren in schemavolgorde (1-2, 3-4 …)
@@ -2412,6 +2423,7 @@ Place the georeferenced point everything is measured from	Het gegeorefereerde pu
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Het gegeorefereerde punt van de installatie in de situatietekening plaatsen; de coördinaten komen in het venster Gebouwen, elk punt wordt ervandaan gemeten
 Place the imported symbol	Geïmporteerd symbool plaatsen
 Place with the mouse	Met de muis plaatsen
+Place {} devices in a row	Plaats {} apparaten op een rij
 Placed by hand	Handmatig geplaatst
 Placed by hand; choosing a side places them anew.	Handmatig geplaatst; een kant kiezen plaatst ze opnieuw.
 Placed here: {}	Hier geplaatst: {}
@@ -2427,8 +2439,10 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Plaatsingsschema's
 Placements: {} of {} checked	Plaatsingen: {} van {} aangevinkt
 Places	Plaatsen
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Plaatst alle apparaten in de lijst in één keer, elk naast het vorige. Ctrl+klik of Shift+klik in de lijst kiest er enkele.
 Placing symbols	Symbolen plaatsen
 Placing {}	{} plaatsen
+Placing {} devices in a row	{} apparaten op een rij plaatsen
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Apparaten in het eenlijnschema plannen, het schema genereren en beide synchroon houden
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Geplande apparaten die zijn verfijnd tot een apparaat met hun waarden, en de containers en segmenten waar verder niets in zit. De apparaten blijven; ook het geplande vermogen en de geplande spanning verdwijnen.
 Plant layout	Installatielay-out
@@ -2483,6 +2497,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Vermogensverli
 Power: {} W	Vermogen: {} W
 Pre-planning (CSV, Excel)	Voorplanning (CSV, Excel)
 Prefix	Voorvoegsel
+Prefix by the kind of the target page	Voorvoegsel naar het soort doelpagina
 Press a key…	Druk op een toets…
 Pressure: {} bar	Druk: {} bar
 Preview	Voorbeeld
@@ -2540,6 +2555,7 @@ Property groups	Eigenschapsgroepen
 Property placement	Plaatsing van eigenschappen
 Property removed with {} values	Eigenschap met {} waarden verwijderd
 Protection {} added	Bescherming {} toegevoegd
+Protections	Beschermingen
 Protective conductor (PE)	Beschermingsgeleider (PE)
 Publish	Publiceren
 Punch of the size, else contour	Stempel van de maat, anders contour
@@ -2804,6 +2820,7 @@ Routing paths	Routeringspaden
 Routing rule set for the wire {}	Routeringsregel ingesteld voor de draad {}
 Routing the cables and wires again… the routes shown are from before the last change	Kabels en draden worden opnieuw gerouteerd… de getoonde routes zijn van vóór de laatste wijziging
 Row	Rij
+Row before the column	Rij vóór de kolom
 Row distance	Rijafstand
 Row drawing	Rijtekening
 Row labels	Rijlabels
@@ -2853,11 +2870,13 @@ Save locally	Lokaal opslaan
 Save locally to {}	Lokaal opslaan in {}
 Save locally; {} on the project server stays unchanged	Lokaal opslaan; {} op de projectserver blijft ongewijzigd
 Save machine…	Machine opslaan…
+Save new wires…	Nieuwe draden opslaan…
 Save or cancel the changes to edit another property.	Sla de wijzigingen op of annuleer ze om een andere eigenschap te bewerken.
 Save page as macro…	Pagina opslaan als macro…
 Save page as template	Pagina opslaan als sjabloon
 Save page as template…	Pagina opslaan als sjabloon…
 Save programs…	Programma's opslaan…
+Save removal list…	Verwijderlijst opslaan…
 Save selection as macro…	Selectie opslaan als macro…
 Save shared projects to the project server automatically	Gedeelde projecten automatisch op de projectserver opslaan
 Save the box content as the macro in the library	De inhoud van het kader als de macro in de bibliotheek opslaan
@@ -3289,6 +3308,7 @@ Take the room out of the building; it stays where it stands	De ruimte uit het ge
 Take the selection into the macro box; an update of the box replaces it	De selectie in het macrokader opnemen; een update van het kader vervangt haar
 Take the selection out of the macro box; its items stay on the page	De selectie uit het macrokader halen; de elementen blijven op de pagina
 Taken into the drawing: drawn faded	Overgenomen in de tekening: vervaagd weergegeven
+Taken out	Uitgenomen
 Taken over: {} mounting plates and planes, {} items changed	Overgenomen: {} montageplaten en -vlakken, {} elementen gewijzigd
 Takes over the layers of a settings scheme, e.g. exported from another project	Neemt de lagen van een instellingenschema over, bijv. geëxporteerd uit een ander project
 Takes the comments as function texts (matched by address)	Neemt de commentaren over als functieteksten (gekoppeld via het adres)
@@ -3624,6 +3644,7 @@ The wire tool routes around symbols and other wires	Het draadgereedschap routeer
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	De draden na zijn polen (1 naar 2, 3 naar 4, N naar N') krijgen het potentiaal ervoor, met zijn kleur en doorsnede: de draad na een installatieautomaat blijft L1
 The wires get the free cores of the cable in order (left to right)	De draden krijgen op volgorde (van links naar rechts) de vrije aders van de kabel
 The wires of the connection take these values again	De draden van de verbinding nemen deze waarden opnieuw over
+The workshop has taken these wires out: they leave the removal list	De werkplaats heeft deze draden uitgenomen: ze verdwijnen van de verwijderlijst
 The workspace file holds no workspace	Het werkruimtebestand bevat geen werkruimte
 The workspace of the command line could not be opened: {}	De werkruimte van de opdrachtregel kon niet worden geopend: {}
 The year of the room is calculated sky patch by sky patch	Het jaar van de ruimte wordt hemelvlak voor hemelvlak berekend
@@ -3857,6 +3878,7 @@ Where the roof was clicked in the 3D view	Waar in de 3D-weergave op het dak is g
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Waar de structuur van het apparaat vandaan komt: aspecten die gelijk zijn aan de structuur rond het symbool zijn geërfd en volgen wanneer het in of uit een structuurkader wordt verplaatst; andere aspecten zijn van het apparaat zelf en blijven.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Waar de draad begint en eindigt: een aansluitpunt uit de artikelgegevens, een aansluitpunt gegenereerd uit de functiesjabloon, of het midden van het apparaat als geen aansluitpunt overeenkomt
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Of de kolommen op elke pagina opnieuw beginnen of doorlopen over de pagina's van het project of van dezelfde structuur
+Which representation types refer to each other	Welke weergavetypen naar elkaar verwijzen
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Terwijl een gereedschap op een punt wacht: typ het in mm als x y vanaf het basispunt, @dx dy of @lengte<hoek vanaf het laatste punt, of !x y op de pagina; werkt als een klik
 Who created the project on the project server and when; not the drawing author below	Wie het project op de projectserver heeft aangemaakt en wanneer; niet de auteur van de tekening hieronder
 Who deleted an object is shown once the changes are saved	Wie een object heeft verwijderd, wordt getoond zodra de wijzigingen zijn opgeslagen
@@ -3897,6 +3919,7 @@ Wire {} – {}  {} mm	Draad {} – {}  {} mm
 Wires and potentials	Draden en potentialen
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Draden tussen de poorten van vloeistoftechniek- en P&ID-symbolen zijn slangen / buizen: eigen netten, genummerd met de draadnummering, vermeld in de slangenlijst.
 Wires crossing without connection	Draden die elkaar kruisen zonder verbinding
+Wires for wire machines	Draden voor draadmachines
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Hier moeten draden in alle vier richtingen vertrekken. Tot dan wordt de verbinding in schemavolgorde geketend.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Draden van een klasse nemen de kleur, doorsnede en het draadtype ervan over, tenzij die op de draad of het verbindingsdefinitiepunt zijn ingesteld; de klasse verbindt ze nooit.
 Wires of the connection	Draden van de verbinding
@@ -3920,6 +3943,7 @@ Without bus system	Zonder bussysteem
 Without it, a report with no rows has no page. A block without groups always has one.	Zonder heeft een rapport zonder rijen geen pagina. Een blok zonder groepen heeft er altijd een.
 Without picture	Zonder afbeelding
 Without power loss data: {}	Zonder gegevens over vermogensverlies: {}
+Without the page on the same page	Zonder de pagina op dezelfde pagina
 Work area	Werkgebied
 Work area {}	Werkgebied {}
 Work areas	Werkgebieden
@@ -4181,6 +4205,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	{} fouten, {} waarschuwingen
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} fouten, {} waarschuwingen, {} opmerkingen in de projectgegevens; engineeringcontrole: {} fouten, {} waarschuwingen
 {} example catalog parts refreshed	{} artikelen van de voorbeeldcatalogus vernieuwd
+{} exported wires were deleted or changed	{} geëxporteerde draden zijn verwijderd of gewijzigd
 {} favorites added	{} favorieten toegevoegd
 {} field wiring problems (see Check)	{} problemen met de veldbedrading (zie Controle)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} bestanden van het project zijn gewijzigd sinds het hier voor het laatst is opgeslagen (een merge?) en de controle van de projectgegevens vond {} fouten: controleer het project om ze te zien en te herstellen
@@ -4247,6 +4272,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} verplaatst
 {} names were taken there and were given new ones.	{} namen waren daar al in gebruik en kregen nieuwe.
 {} new texts in the dictionary	{} nieuwe teksten in het woordenboek
+{} new, {} changed, {} exported and unchanged	{} nieuw, {} gewijzigd, {} geëxporteerd en ongewijzigd
 {} notes	{} opmerkingen
 {} objects	{} objecten
 {} objects copied to {}	{} objecten gekopieerd naar {}
@@ -4339,6 +4365,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	{} draadstukken samengevoegd
 {} wires changed	{} draden gewijzigd
 {} wires numbered	{} draden genummerd
+{} wires recorded as exported	{} draden als geëxporteerd vastgelegd
 {} wires, {} cables and {} tubes routed	{} draden, {} kabels en {} slangen gerouteerd
 {} wires, {} – {} mm	{} draden, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} loopt via zijn steunpunten: {} mm
