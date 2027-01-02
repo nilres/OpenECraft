@@ -166,6 +166,19 @@ extremo, p. ej. para el recorrido dentro de una máquina desde el último nodo h
 que las reglas del *Cableado de campo* dan a cada cable; después se redondea la longitud de corte. `field_plan` muestra ambos
 extremos como `extra_m`. Una longitud negativa se señala y no se suma. Los cables tendidos en 3D dentro de un armario no la leen.
 
+**Generar cables…** en *Conexiones › Cables* crea cables para las conexiones que no tienen:
+las que unen dispositivos de ubicaciones distintas (`+`) en todo el proyecto o en la página actual,
+o todas las conexiones de los dispositivos seleccionados. Cada par de dispositivos recibe un cable
+con un conductor por conexión, o cada símbolo de un dispositivo el suyo (el motor y su freno); el
+conductor de protección toma el conductor verde-amarillo. El diálogo muestra los cables antes de
+cambiar nada, y se dibuja una línea de definición de cable sobre los hilos que van uno junto a otro.
+Una sección que ninguna conexión indica queda vacía. Una nueva ejecución, también con otros ajustes,
+sustituye los cables generados antes; un cable que aún lleva una conexión conserva su identificador,
+artículo y longitud. Los cables creados a mano no se cambian nunca: *Conservar como cables manuales*
+convierte en tales los generados, *Eliminar los cables generados* los quita. Los cables que se
+muestran en páginas liberadas quedan como están, y las conexiones que terminan en una página
+liberada se dejan sin cable; el diálogo indica su número.
+
 **Reasignar conductores** en el menú contextual de un cable del navegador de cables pone sus
 conexiones en conductores que sirven: un conductor de protección en un conductor de protección, una
 pantalla en una pantalla, y una conexión cuyo hilo o potencial indica una sección, o cuyo hilo indica

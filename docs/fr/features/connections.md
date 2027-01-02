@@ -168,6 +168,20 @@ longueur dans l'armoire que les règles du *Câblage de terrain* donnent à chaq
 `field_plan` montre les deux extrémités sous `extra_m`. Une longueur négative est signalée et n'est pas ajoutée. Les câbles posés en 3D
 dans une armoire ne la lisent pas.
 
+**Générer des câbles…** dans *Liaisons › Câbles* crée des câbles pour les liaisons qui n'en ont
+pas : celles entre appareils d'emplacements différents (`+`) dans tout le projet ou sur la page
+actuelle, ou toutes les liaisons des appareils sélectionnés. Chaque paire d'appareils reçoit un
+câble avec un conducteur par liaison, ou chaque symbole d'un appareil le sien (le moteur et son
+frein) ; le conducteur de protection prend le conducteur vert-jaune. La boîte de dialogue liste les
+câbles avant toute modification, et une ligne de définition de câble est dessinée en travers des
+fils qui se suivent côte à côte. Une section qu'aucune liaison ne donne reste vide. Une nouvelle
+exécution, même avec d'autres réglages, remplace les câbles générés auparavant ; un câble qui porte
+encore une liaison garde son repère, son article et sa longueur. Les câbles créés à la main ne sont
+jamais modifiés : *Conserver comme câbles manuels* y transforme les câbles générés, *Supprimer les
+câbles générés* les retire. Les câbles montrés sur des pages libérées restent tels
+quels, et les liaisons qui aboutissent sur une page libérée restent sans câble ; la boîte de
+dialogue en donne le nombre.
+
 **Réaffecter les conducteurs** dans le menu contextuel d'un câble du navigateur des câbles place ses
 liaisons sur des conducteurs qui conviennent : un conducteur de protection sur un conducteur de
 protection, un blindage sur un blindage, et une liaison dont le fil ou le potentiel indique une

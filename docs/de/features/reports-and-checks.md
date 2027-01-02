@@ -169,6 +169,12 @@ Block wird nach jeder Änderung nachgeführt, andere Berichtsblöcke mit *Folgt 
 ebenso. Seine Seiten bleiben, wo sie sind, wenn sie verschoben werden (z. B. die Seite
 eines Verteilers in den Abschnitt seiner Etage); neue Seiten kommen nach der Seite davor.
 
+*Auswertungsschema* in den Eigenschaften einer Leiste, eines Steckers, eines Kabels oder eines anderen Betriebsmittels
+(`device.report_scheme`, `cable.report_scheme`) nennt ein eigenes Auswertungsschema: In einem Block mit Seiten je Gruppe
+nehmen die Seiten dieses Betriebsmittels es statt des Schemas des Blocks, mit seinen Spalten, Zeilen je Seite und seinem
+Titel. Beim Schema des Blocks bleibt es, wenn der Bericht kein Schema dieses Namens hat oder jenes die Zeilen nach einer
+anderen Spalte gruppiert.
+
 **Namen, Beschreibungen und Struktur der Seiten eines Blocks**: *Seiten bei jedem Erzeugen
 nummerieren* zählt die Seiten ab der letzten Seite vor dem Block weiter: *Versatz* ist der
 Abstand zu ihr und *Nächstes Vielfaches von* rundet auf (Seite 12 mit 5 und 10 ergibt
@@ -530,6 +536,12 @@ immer ihre Pfeile zeigen, außer wenn diese Seite Punkte beider Richtungen hat: 
 ein Punkt, der von der letzten Seite weitergeht, noch keine Gegenstelle.
 Unterbrechungspunkte ohne Gegenstelle und nicht definierte Symbole meldet die Prüfung
 *Geräte und Anschlüsse*.
+
+*Platzhalter und Spalten der Formulare* (Prüfung `form_contents`) sieht in die Formulare selbst: Die Prüfung nennt
+die Platzhalter von Schriftfeldern, Plotrahmen, Stempel und gezeichneten Berichtsformularen, die durch nichts
+gefüllt werden, die Spalten, die ein Berichtsformular oder Schema nennt und die seine Auswertung nicht hat, und die
+Betriebsmittel und Kabel, deren eigenes Auswertungsschema keine Auswertung hat. Formulare von Auswertungen, die ein Plugin
+macht, werden nicht beurteilt.
 
 **Normen** (Prüfung `standards`): Ein Projekt kann seine Plotrahmen, Schriftfelder,
 Berichtsformulare, Auswertungsschemata, Auswertungsdefinitionen, 3D-Makros, Seitenvorlagen, die Plotstiltabelle, globale

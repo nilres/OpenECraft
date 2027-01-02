@@ -1084,8 +1084,14 @@ conexiones cruzadas, sin su artículo ni su tipo.
 `generate_lines` crea,
 para cada par de dispositivos cuyas conexiones no
 tienen cable, un cable con la siguiente identificación libre y un conductor por conexión (las
-`connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`. La
-comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
+`connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`; el
+conductor de protección toma el conductor `GNYE`, y se dibuja una línea de definición de cable sobre los hilos, salvo
+que `draw` sea `false`. `pages` lo limita a las conexiones de estas páginas, `devices` toma todas las conexiones de
+estos dispositivos, `per_function` crea un cable por símbolo de un dispositivo. Una nueva ejecución sustituye lo que
+creó la anterior (`generated` en `list_cables`) y conserva su identificación, artículo y longitud;
+`delete_generated_cables` lo elimina y `keep_generated_cables` lo convierte en un cable manual, que ninguna ejecución
+toca. Los cables que se muestran en páginas liberadas se quedan (`released`), y las conexiones que terminan en una de
+ellas solo se cuentan (`connections_on_released_pages`). La comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
 que nombra su artículo.
 Una línea agrupa un medio (`media` de `add_cable` y `set_cable`: `cable`, `conduit`, `pipe`, `hose` o
 `busbar`). Los conductores de una tubería o línea de mangueras llevan mangueras, por la `key` de `list_hoses`,

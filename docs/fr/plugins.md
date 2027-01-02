@@ -1090,7 +1090,13 @@ liaisons croisées, sans son article ni son type.
 `generate_lines` crée, pour chaque paire d'appareils dont les
 liaisons n'ont pas de câble, un câble avec le prochain repère libre et un conducteur par liaison
 (les `connections` données, sinon celles entre appareils d'emplacements différents qui ne sont dans aucun faisceau), avec
-`dry_run`. La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
+`dry_run` ; le conducteur de protection prend le conducteur `GNYE`, et une ligne de définition de câble est dessinée
+en travers des fils, sauf si `draw` vaut `false`. `pages` le limite aux liaisons de ces pages, `devices` prend toutes
+les liaisons de ces appareils, `per_function` crée un câble par symbole d'un appareil. Une nouvelle exécution remplace
+ce que la précédente a créé (`generated` dans `list_cables`) et en garde le repère, l'article et la longueur ;
+`delete_generated_cables` le supprime et `keep_generated_cables` en fait un câble manuel, qu'aucune exécution ne
+touche. Les câbles montrés sur des pages libérées restent (`released`), et les liaisons qui aboutissent sur l'une
+d'elles sont seulement comptées (`connections_on_released_pages`). La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
 diffère des conducteurs que nomme son article.
 Une ligne regroupe un milieu (`media` de `add_cable` et `set_cable` : `cable`, `conduit`, `pipe`, `hose` ou
 `busbar`). Les conducteurs d'une tuyauterie ou d'une ligne de flexibles portent des flexibles, par la `key` de

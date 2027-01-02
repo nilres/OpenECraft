@@ -828,6 +828,8 @@ Foot switch NO	Fotbrytare, slutande
 Foot switch NO (NFPA)	Fotbrytare, slutande (NFPA)
 Force	Kraft
 Fork terminal	Gaffelkabelsko
+Form of the report {}: nothing fills in the placeholder {}	Formulär för rapporten {}: inget fyller i platshållaren {}
+Form of the report {}: the report has no column {}	Formulär för rapporten {}: rapporten har ingen kolumn {}
 Form {}	Form {}
 Format (placeholders)	Format (platshållare)
 Forms documentation	Formulärdokumentation
@@ -1755,6 +1757,7 @@ Pipe	Rörledning
 Piston diameter	Kolvdiameter
 Piston rod diameter	Kolvstångsdiameter
 Placed macros	Placerade makron
+Placeholders and columns of the forms	Platshållare och kolumner i formulären
 Planned	Planerad
 Plant	Anläggning
 Plant number	Anläggningsnummer
@@ -1766,6 +1769,7 @@ Plate {}	Plåt {}
 Plot frame documentation	Ritningsramdokumentation
 Plot frame of the page	Sidans ritningsram
 Plot frame {} comes from standard {}, further down the list than {}	Ritningsramen {} kommer från standarden {}, längre ner i listan än {}
+Plot frame {}: nothing fills in the placeholder {}	Ritningsram {}: inget fyller i platshållaren {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Kontaktdon med sina artiklar: en givare på M12 och en ventil på M8, en fläkt och dess termostat på GX16- och GX12-kontakter, en summer på en D-sub 9 och en manöverpanel på en flatkabel mellan två IDC-hylsor; kontaktfönstret visar stiftbeläggningen för varje kontakt på dess anslutningssidor med ledarnas färger.
 Plug data of {} without pins	Kontaktdonsdata för {} utan stift
 Plug female socket	Kontaktdon honhylsa
@@ -1872,7 +1876,9 @@ Project property of the property database (by key)	Projektegenskap i egenskapsda
 Project revision	Projektrevision
 Project symbols	Projektsymboler
 Proof test interval	Intervall för återkommande provning
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Egenskaper för en apparat på dess sida i ordning, åtskilda med ;, efter namn eller egenskapsnyckel, var och en med eget namn efter =, t.ex. device.description=Syfte (standard: de som är angivna för apparaten)
 Properties of an IFC file (.ifc)	Egenskaper i en IFC-fil (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Egenskaper för varje artikel på en apparats sida (som device_properties), t.ex. part.manufacturer; part.price (standard: tekniska data, utan priser och leverantörer)
 Prospective short-circuit current	Förväntad kortslutningsström
 Protection against electric shock: the measures and their components	Skydd mot elchock: åtgärderna och deras delar
 Protection class	Skyddsklass
@@ -2113,11 +2119,14 @@ Scenario	Scenario
 Scenario step	Scenariosteg
 Schematic (multi-line)	Kretsschema (flerlinje)
 Schematic A4 portrait	Kretsschema A4 stående
+Scheme {} of the report {}: nothing fills in the placeholder {}	Schema {} för rapporten {}: inget fyller i platshållaren {}
+Scheme {} of the report {}: the report has no column {}	Schema {} för rapporten {}: rapporten har ingen kolumn {}
 Screen fabric, 5 % open	Screentyg, 5 % öppet
 Search direction of tag adoption	Sökriktning för övertagande av beteckning
 Second	Sekund
 Second end only	Endast andra änden
 Secondary voltage	Sekundärspänning
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Avsnitt på apparaternas sidor i ordning, åtskilda med kommatecken: properties, parts, placements (standard: alla)
 Segment definitions	Segmentdefinitioner
 Segregation: {} run together with power conductors over {} mm	Separation: {} löper tillsammans med kraftledare över {} mm
 Selective up to (A)	Selektiv upp till (A)
@@ -2264,6 +2273,7 @@ Square metre	Kvadratmeter
 Square millimetre	Kvadratmillimeter
 Stainless steel	Rostfritt stål
 Stainless steel V4A	Rostfritt stål V4A
+Stamp: nothing fills in the placeholder {}	Stämpel: inget fyller i platshållaren {}
 Star	Stjärna
 Star contactor	Stjärnkontaktor
 Star time	Tid i stjärnkoppling
@@ -2467,6 +2477,7 @@ The corner radius is at most half the short side: {} mm	Hörnradien är högst h
 The corners of the plot boundary must be numbers	Tomtgränsens hörn måste vara tal
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Tomtens dagsljus är inställt på en tidpunkt, och dess referenspunkt saknar latitud och longitud: solen kan inte placeras
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-in- och utgångar, skåplayout med skenor, kabelkanaler och dörrapparater, dörrkabelstam och motorkabel.
+The device pages have the property {} twice	Apparaternas sidor har egenskapen {} två gånger
 The drawing has more than one symbol (block OEC_SYMBOL)	Ritningen har mer än en symbol (block OEC_SYMBOL)
 The drawing has more than {} MB	Ritningen är större än {} MB
 The drawing has more than {} points	Ritningen har fler än {} punkter
@@ -2697,6 +2708,7 @@ This project is not a subproject	Det här projektet är inte ett delprojekt
 This quantity is counted by the program: change what it counts	Detta antal räknas av programmet: ändra det som räknas
 Thousand circular mils	Tusen circular mils
 Threads	Gängor
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Tre länkar på varje symbol: till vänster till nästa plats för dess apparat, till höger till föregående, i mitten till huvudfunktionen, därifrån till apparatens sida (med device_pages)
 Through hole	Genomgående hål
 Through hole with nut	Genomgående hål med mutter
 Through-beam receiver, 3-wire	Envägsfotocell, mottagare, 3-tråds
@@ -2724,6 +2736,7 @@ Timer coil, on-delay	Tidrelässpole, tillslagsfördröjd
 Timer relay coil, off-delay	Tidreläspole, frånslagsfördröjd
 Timer relay coil, on-delay	Tidreläspole, tillslagsfördröjd
 Title block {} comes from standard {}, further down the list than {}	Namnrutan {} kommer från standarden {}, längre ner i listan än {}
+Title block {}: nothing fills in the placeholder {}	Titelfält {}: inget fyller i platshållaren {}
 Title blocks and report forms	Namnrutor och rapportformulär
 Title page	Titelsida
 To order	Att beställa
@@ -2822,6 +2835,7 @@ Unknown placeholder {} in the text of a wire, use {}	Okänd platshållare {} i t
 Unknown placeholder {} in the text of the bookmarks	Okänd platshållare {} i bokmärkenas text
 Unknown revision	Okänd revision
 Unknown scope {}, use all or new	Okänd omfattning {}, använd all eller new
+Unknown section of the device pages: {}, use properties, parts or placements	Okänt avsnitt på apparaternas sidor: {}, använd properties, parts eller placements
 Unknown separator {}, use semicolon, comma or tab	Okänd avgränsare {}, använd semicolon, comma eller tab
 Unknown settings level: {}	Okänd inställningsnivå: {}
 Unknown source {}, use panel, harness or all	Okänd källa {}, använd panel, harness eller all
@@ -3354,6 +3368,7 @@ yellow	gul
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen bygelartikel för bygel {} (tekniska data Jumper för plintartikeln)
 {}: no light	{}: inget ljus
 {}: no part assigned	{}: ingen artikel tilldelad
+{}: no report has a scheme {}, so its pages take that of the report block	{}: ingen rapport har ett schema {}, så sidorna tar rapportblockets
 {}: no second program can cut the holding tabs, its program format names no path	{}: inget andra program kan skära hållflikarna, programformatet anger ingen bana
 {}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: inget andra program kan skära hållflikarna, mallen har inget avsnitt [rework] med en rad som stoppar maskinen
 {}: no service space of {} mm in front of {} (the door is too close)	{}: inget serviceutrymme på {} mm framför {} (dörren är för nära)

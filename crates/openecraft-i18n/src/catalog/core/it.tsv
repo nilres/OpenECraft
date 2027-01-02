@@ -828,6 +828,8 @@ Foot switch NO	Interruttore a pedale NA
 Foot switch NO (NFPA)	Interruttore a pedale NA (NFPA)
 Force	Forza
 Fork terminal	Capocorda a forcella
+Form of the report {}: nothing fills in the placeholder {}	Modulo del report {}: nulla riempie il segnaposto {}
+Form of the report {}: the report has no column {}	Modulo del report {}: il report non ha una colonna {}
 Form {}	Forma {}
 Format (placeholders)	Formato (segnaposto)
 Forms documentation	Documentazione dei moduli
@@ -1756,6 +1758,7 @@ Pipe	Tubazione
 Piston diameter	Diametro del pistone
 Piston rod diameter	Diametro dello stelo
 Placed macros	Macro posizionate
+Placeholders and columns of the forms	Segnaposto e colonne dei moduli
 Planned	Pianificato
 Plant	Impianto
 Plant number	Numero impianto
@@ -1767,6 +1770,7 @@ Plate {}	Piastra {}
 Plot frame documentation	Documentazione delle cornici di stampa
 Plot frame of the page	Cornice della pagina
 Plot frame {} comes from standard {}, further down the list than {}	La cornice di stampa {} viene dalla norma {}, più in basso nell'elenco di {}
+Plot frame {}: nothing fills in the placeholder {}	Cornice {}: nulla riempie il segnaposto {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Connettori con i loro articoli: un sensore su M12 e una valvola su M8, un ventilatore e il suo termostato su connettori aviazione GX16 e GX12, un cicalino su un D-sub 9 e un pannello operatore su un cavo piatto tra due connettori IDC; la finestra dei connettori mostra la piedinatura di ogni connettore sulle sue facce di accoppiamento con i colori dei fili e dei conduttori.
 Plug data of {} without pins	Dati del connettore di {} senza pin
 Plug female socket	Pin connettore femmina
@@ -1873,7 +1877,9 @@ Project property of the property database (by key)	Proprietà di progetto del da
 Project revision	Revisione progetto
 Project symbols	Simboli del progetto
 Proof test interval	Intervallo di prova
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Proprietà di un dispositivo sulla sua pagina nel loro ordine, separate da ;, per nome o chiave della proprietà, ognuna con un proprio nome dopo =, ad es. device.description=Uso (predefinito: quelle impostate sul dispositivo)
 Properties of an IFC file (.ifc)	Proprietà di un file IFC (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Proprietà di ogni articolo sulla pagina di un dispositivo (come device_properties), ad es. part.manufacturer; part.price (predefinito: i dati tecnici, senza prezzi e fornitori)
 Prospective short-circuit current	Corrente di cortocircuito presunta
 Protection against electric shock: the measures and their components	Protezione contro i contatti elettrici: le misure e i loro componenti
 Protection class	Classe di protezione
@@ -2114,11 +2120,14 @@ Scenario	Scenario
 Scenario step	Passo dello scenario
 Schematic (multi-line)	Schema (multifilare)
 Schematic A4 portrait	Schema A4 verticale
+Scheme {} of the report {}: nothing fills in the placeholder {}	Schema {} del report {}: nulla riempie il segnaposto {}
+Scheme {} of the report {}: the report has no column {}	Schema {} del report {}: il report non ha una colonna {}
 Screen fabric, 5 % open	Tessuto screen, apertura 5 %
 Search direction of tag adoption	Direzione di ricerca per la ripresa della sigla
 Second	Secondo
 Second end only	Solo seconda estremità
 Secondary voltage	Tensione secondaria
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Sezioni delle pagine dei dispositivi nel loro ordine, separate da virgole: properties, parts, placements (predefinito: tutte)
 Segment definitions	Definizioni di segmento
 Segregation: {} run together with power conductors over {} mm	Separazione: {} corrono insieme a conduttori di potenza per {} mm
 Selective up to (A)	Selettivo fino a (A)
@@ -2265,6 +2274,7 @@ Square metre	Metro quadrato
 Square millimetre	Millimetro quadrato
 Stainless steel	Acciaio inox
 Stainless steel V4A	Acciaio inox V4A
+Stamp: nothing fills in the placeholder {}	Timbro: nulla riempie il segnaposto {}
 Star	Stella
 Star contactor	Contattore di stella
 Star time	Tempo di stella
@@ -2471,6 +2481,7 @@ The corner radius is at most half the short side: {} mm	Il raggio dell'angolo è
 The corners of the plot boundary must be numbers	I vertici del confine del lotto devono essere numeri
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	La luce diurna del lotto è impostata su un momento e il suo punto di riferimento non ha latitudine e longitudine: il sole non può essere collocato
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Il progetto dimostrativo: ingressi e uscite del PLC, layout del quadro con guide, canaline e apparecchi sulla porta, cablaggio della porta e cavo motore.
+The device pages have the property {} twice	Le pagine dei dispositivi hanno due volte la proprietà {}
 The drawing has more than one symbol (block OEC_SYMBOL)	Il disegno ha più di un simbolo (blocco OEC_SYMBOL)
 The drawing has more than {} MB	Il disegno supera {} MB
 The drawing has more than {} points	Il disegno ha più di {} punti
@@ -2701,6 +2712,7 @@ This project is not a subproject	Questo progetto non è un sottoprogetto
 This quantity is counted by the program: change what it counts	Questa quantità è contata dal programma: modificare ciò che conta
 Thousand circular mils	Mille circular mil
 Threads	Filettature
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Tre collegamenti su ogni simbolo: a sinistra al punto successivo del suo dispositivo, a destra al precedente, al centro alla funzione principale, da lì alla pagina del dispositivo (con device_pages)
 Through hole	Foro passante
 Through hole with nut	Foro passante con dado
 Through-beam receiver, 3-wire	Ricevitore barriera a sbarramento, 3 fili
@@ -2728,6 +2740,7 @@ Timer coil, on-delay	Bobina temporizzatore, ritardata all'eccitazione
 Timer relay coil, off-delay	Bobina relè temporizzato, ritardata alla diseccitazione
 Timer relay coil, on-delay	Bobina relè temporizzato, ritardata all'eccitazione
 Title block {} comes from standard {}, further down the list than {}	Il cartiglio {} viene dalla norma {}, più in basso nell'elenco di {}
+Title block {}: nothing fills in the placeholder {}	Cartiglio {}: nulla riempie il segnaposto {}
 Title blocks and report forms	Cartigli e moduli di report
 Title page	Frontespizio
 To order	Da ordinare
@@ -2826,6 +2839,7 @@ Unknown placeholder {} in the text of a wire, use {}	Segnaposto sconosciuto {} n
 Unknown placeholder {} in the text of the bookmarks	Segnaposto {} sconosciuto nel testo dei segnalibri
 Unknown revision	Revisione sconosciuta
 Unknown scope {}, use all or new	Ambito sconosciuto {}, usare all o new
+Unknown section of the device pages: {}, use properties, parts or placements	Sezione sconosciuta delle pagine dei dispositivi: {}, usare properties, parts o placements
 Unknown separator {}, use semicolon, comma or tab	Separatore sconosciuto {}, usare semicolon, comma o tab
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
 Unknown source {}, use panel, harness or all	Sorgente sconosciuta {}, usare panel, harness o all
@@ -3358,6 +3372,7 @@ yellow	giallo
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nessun articolo ponticello per il ponticello {} (dati tecnici Jumper dell'articolo morsetto)
 {}: no light	{}: nessuna luce
 {}: no part assigned	{}: nessun articolo assegnato
+{}: no report has a scheme {}, so its pages take that of the report block	{}: nessun report ha uno schema {}, quindi le sue pagine usano quello del blocco di report
 {}: no second program can cut the holding tabs, its program format names no path	{}: nessun secondo programma può tagliare i ponticelli di tenuta, il formato del programma non indica alcun percorso
 {}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: nessun secondo programma può tagliare i ponticelli di tenuta, il modello non ha una sezione [rework] con una riga che arresta la macchina
 {}: no service space of {} mm in front of {} (the door is too close)	{}: nessuno spazio di servizio di {} mm davanti a {} (la porta è troppo vicina)

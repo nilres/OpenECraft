@@ -119,6 +119,7 @@ A bug report takes along what the import knows about the file; the file itself i
 A building with one level at ground level, beside what stands in the plant	Ein Gebäude mit einer Ebene auf Geländehöhe, neben dem, was in der Anlage steht	Un bâtiment avec un niveau au niveau du sol, à côté de ce qui se trouve déjà dans l'installation	Un edificio con un nivel a cota de terreno, junto a lo que ya está en la instalación
 A built-in machine is as it was again	Eine eingebaute Maschine ist wieder wie zuvor	Une machine intégrée redevient comme avant	Una máquina incorporada vuelve a ser como antes
 A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Eine von Hand gezeichnete Kabeldefinitionslinie gibt den geschnittenen Verbindungen die passenden Adern dieses Kabels. Das neue Kabel übernimmt weder seinen Artikel noch seinen Typ. Über Leitungen eines Kabels führt die Linie dieses Kabel weiter.	Une ligne de définition de câble tracée à la main donne aux liaisons croisées les conducteurs de ce câble qui leur conviennent. Le nouveau câble ne reprend ni son article ni son type. Sur des fils d'un câble, la ligne continue ce câble.	Una línea de definición de cable trazada a mano da a las conexiones que cruza los conductores de este cable que les corresponden. El cable nuevo no toma ni su artículo ni su tipo. Sobre hilos de un cable, la línea continúa ese cable.
+A cable for each symbol of a device	Ein Kabel für jedes Symbol eines Geräts	Un câble pour chaque symbole d'un appareil	Un cable para cada símbolo de un dispositivo
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Eine Kabelverschraubung für jedes Kabel, das ein Gehäuse verlässt und keine freie Verschraubung findet, die es aufnimmt	Un presse-étoupe pour chaque câble qui sort d'une armoire et ne trouve aucun presse-étoupe libre qui le prenne	Un prensaestopas para cada cable que sale de un armario y no encuentra ningún prensaestopas libre que lo admita
 A cable of the bus type for every connection without cable	Ein Kabel des Bustyps für jede Verbindung ohne Kabel	Un câble du type de bus pour chaque liaison sans câble	Un cable del tipo de bus para cada conexión sin cable
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Ein Kabel, das ein Gehäuse verlässt und keine freie Verschraubung findet, bekommt eine seiner Größe: im Dach für ein Gerät im Raum, im Boden für das Feld oder einen an der Wand hängenden Schrank	Un câble qui sort d'une armoire et ne trouve aucun presse-étoupe libre en reçoit un à sa taille : dans le toit pour un appareil dans la pièce, dans le fond pour le terrain ou une armoire suspendue au mur	Un cable que sale de un armario y no encuentra ningún prensaestopas libre recibe uno de su tamaño: en el techo para un aparato en la sala, en el fondo para el campo o un armario colgado en la pared
@@ -373,6 +374,7 @@ All aspects	Alle Aspekte	Tous les aspects	Todos los aspectos
 All bodies	Alle Körper	Tous les corps	Todos los cuerpos
 All cables	Alle Kabel	Tous les câbles	Todos los cables
 All changes are saved on the project server	Alle Änderungen sind auf dem Projektserver gespeichert	Toutes les modifications sont enregistrées sur le serveur de projets	Todos los cambios están guardados en el servidor de proyectos
+All connections of the selected devices	Alle Verbindungen der ausgewählten Geräte	Toutes les liaisons des appareils sélectionnés	Todas las conexiones de los dispositivos seleccionados
 All connections take the values of their connection definition points	Alle Verbindungen übernehmen die Werte ihrer Verbindungsdefinitionspunkte	Toutes les liaisons prennent les valeurs de leurs points de définition	Todas las conexiones toman los valores de sus puntos de definición
 All devices are numbered already.	Alle Betriebsmittel sind bereits nummeriert.	Tous les appareils sont déjà numérotés.	Todos los dispositivos ya están numerados.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Alle Geräte zwischen diesen Höhen (11.2.1); 0 … 0 schaltet die Prüfung ab	Tous les appareils entre ces hauteurs (11.2.1) ; 0 … 0 désactive le contrôle	Todos los aparatos entre estas alturas (11.2.1); 0 … 0 desactiva la comprobación
@@ -1113,6 +1115,9 @@ Connection to the project server restored. The last save failed: save again.	Ver
 Connection:	Verbindung:	Liaison :	Conexión:
 Connections ({})	Verbindungen ({})	Liaisons ({})	Conexiones ({})
 Connections / harness	Verbindungen / Kabelbaum	Liaisons / faisceau	Conexiones / mazo
+Connections between locations, current page	Verbindungen zwischen Einbauorten, aktuelle Seite	Liaisons entre emplacements, page actuelle	Conexiones entre ubicaciones, página actual
+Connections between locations, whole project	Verbindungen zwischen Einbauorten, ganzes Projekt	Liaisons entre emplacements, tout le projet	Conexiones entre ubicaciones, todo el proyecto
+Connections left without a cable, as they end on released pages: {}	Verbindungen ohne Kabel gelassen, da sie auf freigegebenen Seiten enden: {}	Liaisons laissées sans câble, car elles aboutissent sur des pages libérées : {}	Conexiones dejadas sin cable, porque terminan en páginas liberadas: {}
 Connections moved to another core: {}.	Auf eine andere Ader gelegte Verbindungen: {}.	Liaisons placées sur un autre conducteur : {}.	Conexiones puestas en otro conductor: {}.
 Connections of four or more wires always have a dot.	Verbindungen von vier oder mehr Leitungen haben immer einen Punkt.	Les jonctions de quatre fils ou plus ont toujours un point.	Las uniones de cuatro o más cables siempre tienen un punto.
 Connections of the circuits	Verbindungen der Stromkreise	Liaisons des circuits	Conexiones de los circuitos
@@ -1345,6 +1350,7 @@ Delete enclosure	Gehäuse löschen	Supprimer l'enveloppe	Eliminar envolvente
 Delete enclosure {} with everything placed in it?	Gehäuse {} mit allem, was darin platziert ist, löschen?	Supprimer l'enveloppe {} avec tout ce qui y est placé ?	¿Eliminar la envolvente {} con todo lo colocado en ella?
 Delete folder	Ordner löschen	Supprimer le dossier	Eliminar carpeta
 Delete function with its data	Funktion mit ihren Daten löschen	Supprimer la fonction avec ses données	Eliminar función con sus datos
+Delete generated cables	Erzeugte Kabel löschen	Supprimer les câbles générés	Eliminar los cables generados
 Delete group	Gruppe löschen	Supprimer le groupe	Eliminar grupo
 Delete harness (its wires are removed from it)	Kabelbaum löschen (seine Leitungen werden entfernt)	Supprimer le faisceau (ses fils en sont retirés)	Eliminar mazo (sus hilos se quitan de él)
 Delete input	Eingabe löschen	Supprimer l'entrée	Eliminar entrada
@@ -1617,6 +1623,7 @@ Draw a rectangle: the view shows only this part of the face	Ein Rechteck zeichne
 Draw a rectangle: this part is added as a new, larger view	Ein Rechteck zeichnen: Dieser Teil kommt als neue, größere Ansicht hinzu	Tracer un rectangle : cette partie est ajoutée comme nouvelle vue agrandie	Dibujar un rectángulo: esta parte se añade como vista nueva y mayor
 Draw another line for this cable	Weitere Linie für dieses Kabel zeichnen	Tracer une autre ligne pour ce câble	Trazar otra línea para esta manguera
 Draw cable definition	Kabeldefinition zeichnen	Tracer une définition de câble	Trazar definición de manguera
+Draw cable definition lines	Kabeldefinitionslinien zeichnen	Dessiner les lignes de définition de câble	Dibujar las líneas de definición de cable
 Draw connections	Verbindungen zeichnen	Tracer des liaisons	Dibujar conexiones
 Draw connections between facing connection points when symbols are placed or moved	Verbindungen zwischen gegenüberliegenden Anschlüssen zeichnen, wenn Symbole platziert oder verschoben werden	Tracer les liaisons entre les connexions en vis-à-vis lorsque des symboles sont placés ou déplacés	Dibujar conexiones entre puntos de conexión enfrentados al colocar o mover símbolos
 Draw inner walls	Innenwände zeichnen	Dessiner les murs intérieurs	Dibujar paredes interiores
@@ -1675,6 +1682,7 @@ Duplicate	Duplizieren	Dupliquer	Duplicar
 Duplicate page	Seite duplizieren	Dupliquer la page	Duplicar página
 Dwelling units	Wohneinheiten	Logements	Viviendas
 Dynamic input	Dynamische Eingabe	Saisie dynamique	Entrada dinámica
+E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Z. B. eines für den Motor und eines für seine Bremse; sonst ein Kabel je Gerätepaar	P. ex. un pour le moteur et un pour son frein ; sinon un câble par paire d'appareils	P. ej. uno para el motor y otro para su freno; si no, un cable por par de dispositivos
 EPLAN master data: {}	EPLAN-Stammdaten: {}	Données de base EPLAN : {}	Datos maestros de EPLAN: {}
 Each area is taken as a whole: what is empty in the source is empty then. Numbers and manufacturer stay.	Jeder Bereich wird als Ganzes übernommen: Was in der Quelle leer ist, ist danach leer. Nummern und Hersteller bleiben.	Chaque domaine est repris en entier : ce qui est vide dans la source est ensuite vide. Les numéros et le fabricant restent.	Cada área se toma completa: lo que está vacío en el origen queda vacío. Los números y el fabricante se conservan.
 Each cycle of the simulation is one cycle of the PLC: the simulation waits for it	Jeder Zyklus der Simulation ist ein Zyklus der SPS: die Simulation wartet auf sie	Chaque cycle de la simulation est un cycle de l'automate : la simulation l'attend	Cada ciclo de la simulación es un ciclo del PLC: la simulación lo espera
@@ -2066,6 +2074,8 @@ Gather windows	Programmfenster einsammeln	Rassembler les fenêtres	Reunir las ve
 Gemini subscription (Gemini CLI)	Gemini-Abo (Gemini CLI)	Abonnement Gemini (Gemini CLI)	Suscripción de Gemini (Gemini CLI)
 General supply meter	Zähler Allgemeinstrom	Compteur des services généraux	Contador de servicios comunes
 Generate all	Alle erzeugen	Tout générer	Generar todo
+Generate cables	Kabel erzeugen	Générer les câbles	Generar cables
+Generate cables…	Kabel erzeugen…	Générer des câbles…	Generar cables…
 Generate macros	Makros erzeugen	Générer les macros	Generar macros
 Generate macros: every macro box and page macro of the macro project into the macro library	Makros erzeugen: jeden Makrokasten und jedes Seitenmakro des Makroprojekts in die Makrobibliothek	Générer les macros : chaque boîte de macro et chaque macro de page du projet de macros dans la bibliothèque de macros	Generar macros: cada caja de macro y cada macro de página del proyecto de macros en la biblioteca de macros
 Generate pages	Seiten erzeugen	Générer les pages	Generar páginas
@@ -2453,6 +2463,8 @@ KBL (XML)…	KBL (XML)…	KBL (XML)…	KBL (XML)…
 KBL usage	KBL-Verwendung	Usage KBL	Uso KBL
 Keep	Behalten	Conserver	Conservar
 Keep a wire out of it	Leitung fernhalten	Écarter un fil de ce tronçon	Mantener un hilo fuera de él
+Keep as manual cable	Als manuelles Kabel behalten	Conserver comme câble manuel	Conservar como cable manual
+Keep as manual cables	Als manuelle Kabel behalten	Conserver comme câbles manuels	Conservar como cables manuales
 Keep connections	Verbindungen halten	Conserver les connexions	Mantener conexiones
 Keep its content	Inhalt behalten	Garder son contenu	Conservar su contenido
 Keep its pages	Ihre Seiten behalten	Garder ses pages	Conservar sus páginas
@@ -2523,6 +2535,8 @@ Last save confirmed by the project server: {}	Letzte vom Projektserver bestätig
 Last {} s	Letzte {} s	Dernières {} s	Últimos {} s
 Later	Später	Plus tard	Más tarde
 Later in the order of the pages	Später in der Reihenfolge der Seiten	Plus tard dans l'ordre des pages	Después en el orden de las páginas
+Later runs leave the cables generated so far alone	Weitere Läufe fassen die bisher erzeugten Kabel nicht an	Les prochaines exécutions laissent tels quels les câbles générés jusqu'ici	Las siguientes ejecuciones no tocan los cables generados hasta ahora
+Later runs of Generate cables leave it alone	Weitere Läufe von „Kabel erzeugen“ fassen es nicht an	Les prochaines exécutions de « Générer les câbles » le laissent tel quel	Las siguientes ejecuciones de «Generar cables» no lo tocan
 Latitude, longitude	Breite, Länge	Latitude, longitude	Latitud, longitud
 Lay it beside this route: it goes along when that one changes	Neben diese Verbindung legen: Sie geht mit, wenn sich diese ändert	Le poser à côté de ce parcours : il l'accompagne quand celui-ci change	Tenderlo junto a este recorrido: lo acompaña cuando este cambia
 Lay jumpers through the cable ducts	Brücken durch die Kabelkanäle verlegen	Poser les pontages dans les goulottes	Tender los puentes por las canaletas
@@ -2723,6 +2737,7 @@ Make the selected elements of this project equal to the compared ones	Die ausgew
 Maker	Hersteller	Fabricant	Fabricante
 Makes a definition of the placed pins: the plug then exists without them, and its pins can carry contacts	Macht aus den platzierten Pins eine Definition: Der Stecker besteht dann auch ohne sie, und seine Pins können Kontakte tragen	Fait une définition des broches placées : le connecteur existe alors sans elles, et ses broches peuvent porter des contacts	Hace una definición de los pines colocados: el conector existe entonces sin ellos, y sus pines pueden llevar contactos
 Makes a year up for the place of the plot of clear, partly cloudy and overcast days: enough to compare rooms, not the weather of the place	Stellt für den Ort des Grundstücks ein Jahr aus klaren, teilweise bewölkten und bedeckten Tagen zusammen: genug, um Räume zu vergleichen, nicht das Wetter des Ortes	Compose pour le lieu du terrain une année de jours dégagés, partiellement nuageux et couverts : assez pour comparer des salles, pas la météo du lieu	Compone para el lugar de la parcela un año de días despejados, parcialmente nublados y cubiertos: suficiente para comparar salas, no el tiempo del lugar
+Makes cables for the connections that have none. A further run replaces the cables made here; cables made by hand stay.	Erzeugt Kabel für die Verbindungen ohne Kabel. Ein weiterer Lauf ersetzt die hier erzeugten Kabel; von Hand angelegte bleiben.	Crée des câbles pour les liaisons qui n'en ont pas. Une nouvelle exécution remplace les câbles créés ici ; ceux créés à la main restent.	Crea cables para las conexiones que no tienen. Una nueva ejecución sustituye los cables creados aquí; los creados a mano se conservan.
 Makes rooms on the level of the rooms found, with their doors and windows	Legt die erkannten Räume mit ihren Türen und Fenstern auf der Ebene an	Crée sur le niveau les pièces détectées, avec leurs portes et fenêtres	Crea en el nivel las salas detectadas, con sus puertas y ventanas
 Makes the current page content of the option	Macht die aktuelle Seite zum Inhalt der Option	Fait de la page actuelle un contenu de l'option	Convierte la página actual en contenido de la opción
 Makes the pages follow the configuration, as one undo step. What you changed by hand stays	Lässt die Seiten der Konfiguration folgen, als ein Rückgängig-Schritt. Was Sie von Hand geändert haben, bleibt	Fait suivre les pages à la configuration, en une seule étape d'annulation. Ce que vous avez modifié à la main reste	Hace que las páginas sigan la configuración, en un solo paso de deshacer. Lo que cambió a mano permanece
@@ -3064,6 +3079,7 @@ No computer was met yet.	Noch kein Computer bekannt.	Aucun ordinateur rencontré
 No conflicts of the operation journal are waiting.	Es warten keine Konflikte des Operationsjournals.	Aucun conflit du journal des transactions n'est en attente.	No hay conflictos del diario de operaciones pendientes.
 No connection	Keine Verbindung	Aucune liaison	Sin conexión
 No connection moved.	Keine Verbindung verschoben.	Aucune liaison déplacée.	Ninguna conexión movida.
+No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Hier ist keine Verbindung ohne Kabel. Verbindungen zwischen Einbauorten brauchen einen Einbauort (+) im Kennzeichen beider Geräte.	Aucune liaison sans câble ici. Les liaisons entre emplacements demandent un emplacement (+) dans le repère des deux appareils.	Aquí no hay conexiones sin cable. Las conexiones entre ubicaciones necesitan una ubicación (+) en el identificador de ambos dispositivos.
 No data of other systems imported yet.	Noch keine Daten anderer Systeme importiert.	Aucune donnée d'autres systèmes importée pour l'instant.	Aún no se han importado datos de otros sistemas.
 No designation changes.	Keine Bezeichnung ändert sich.	Aucune désignation ne change.	No cambia ninguna designación.
 No device has its main function in the box.	Kein Betriebsmittel hat seine Hauptfunktion im Kasten.	Aucun appareil n'a sa fonction principale dans le cadre.	Ningún dispositivo tiene su función principal en el recuadro.
@@ -3243,6 +3259,7 @@ Nothing is measured here	Hier wird nichts gemessen	Rien n'est mesuré ici	Aquí 
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Nichts wird angehakt oder automatisch übernommen, bis die Historie des Projekts wieder vollständig lesbar ist: {}	Rien n'est coché ni repris automatiquement tant que l'historique du projet n'est pas de nouveau entièrement lisible : {}	Nada se marca ni se toma automáticamente hasta que el historial del proyecto se pueda leer de nuevo por completo: {}
 Nothing left in this list.	Nichts mehr in dieser Liste.	Plus rien dans cette liste.	No queda nada en esta lista.
 Nothing to change	Nichts zu ändern	Rien à modifier	Nada que cambiar
+Nothing to generate	Nichts zu erzeugen	Rien à générer	Nada que generar
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	Nichts zu bearbeiten: kein Element des Gehäuses braucht eine Bohrung oder einen Ausschnitt.	Rien à usiner : aucun élément de l'enveloppe n'a besoin d'un perçage ou d'une découpe.	Nada que mecanizar: ningún elemento de la envolvente necesita un taladro o un recorte.
 Nothing to pull: the branch has all commits of its upstream branch	Kein Pull nötig: Der Zweig hat alle Commits seines Upstream-Branches	Aucun pull nécessaire : la branche a tous les commits de sa branche amont	No hace falta pull: la rama tiene todos los commits de su rama upstream
 Nothing to send: the target has every library item of the project as it is.	Nichts zu senden: Das Ziel hat jedes Bibliothekselement des Projekts, wie es ist.	Rien à envoyer : la cible a chaque élément de bibliothèque du projet tel qu'il est.	Nada que enviar: el destino tiene cada elemento de biblioteca del proyecto tal como es.
@@ -4099,6 +4116,7 @@ Removed in the project	Im Projekt entfernt	Supprimé dans le projet	Eliminado en
 Removed in the source	In der Quelle entfernt	Supprimé dans la source	Eliminado en el origen
 Removed in the target	Im Ziel entfernt	Supprimé dans la cible	Eliminado en el destino
 Removed the work tree. Its branch stays	Arbeitsverzeichnis entfernt. Der Zweig bleibt	Répertoire de travail supprimé. Sa branche reste	Árbol de trabajo eliminado. Su rama se conserva
+Removed: {}	Entfernt: {}	Supprimés : {}	Eliminados: {}
 Removes the definitions no page or device uses	Entfernt die Definitionen, die keine Seite und kein Betriebsmittel verwendet	Supprime les définitions qu'aucune page ni aucun appareil n'utilise	Elimina las definiciones que ninguna página ni dispositivo usa
 Removes the device with its data, its parts and its place in the panel layout	Entfernt das Betriebsmittel mit seinen Daten, seinen Artikeln und seinem Platz im Schaltschrankaufbau	Supprime l'appareil avec ses données, ses articles et sa place dans l'implantation d'armoire	Elimina el dispositivo con sus datos, sus artículos y su lugar en el diseño del armario
 Removes the folder and keeps the branch. A work tree with changes that are not committed, or with edits not written to the files, is not removed	Entfernt den Ordner und behält den Zweig. Ein Arbeitsverzeichnis mit nicht committeten Änderungen oder mit Bearbeitungen, die nicht in den Dateien sind, wird nicht entfernt	Supprime le dossier et garde la branche. Un répertoire de travail avec des modifications non validées, ou non écrites dans les fichiers, n'est pas supprimé	Elimina la carpeta y conserva la rama. Un árbol de trabajo con cambios sin commit, o con ediciones no escritas en los archivos, no se elimina
@@ -5501,6 +5519,7 @@ The project has no reference drawings	Das Projekt hat keine Referenzzeichnungen	
 The project has no rooms	Das Projekt hat keine Räume	Le projet n'a pas de salles	El proyecto no tiene salas
 The project has no working sections yet: give one a title and a filter below, then save it.	Das Projekt hat noch keine Arbeitsabschnitte: Geben Sie unten einem einen Titel und einen Filter und speichern Sie ihn.	Le projet n'a pas encore de sections de travail : donnez un titre et un filtre à une section ci-dessous, puis enregistrez-la.	El proyecto aún no tiene secciones de trabajo: dé a una un título y un filtro abajo y guárdela.
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Das Projekt wird im Hintergrund analysiert und geprüft; bis das fertig ist, zeigen die Ergebnisse einen früheren Stand. Nach dem Hinzufügen oder Löschen von Seiten, Geräten oder Leitungen bleiben die Ansichten, die die Analyse brauchen, bis dahin leer.	Le projet est analysé et vérifié en arrière-plan ; d'ici là, les résultats affichés sont ceux d'un état antérieur. Après l'ajout ou la suppression de pages, d'appareils ou de fils, les vues qui ont besoin de l'analyse restent vides jusqu'à la fin.	El proyecto se analiza y comprueba en segundo plano; hasta que termine, los resultados mostrados son los de un estado anterior. Tras añadir o eliminar páginas, aparatos o hilos, las vistas que necesitan el análisis permanecen vacías hasta entonces.
+The project is being analysed…	Das Projekt wird analysiert…	Analyse du projet en cours…	Se está analizando el proyecto…
 The project is being saved.	Das Projekt wird gespeichert.	Le projet est en cours d'enregistrement.	El proyecto se está guardando.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Das Projekt wird in einem Worker neben der Seite geprüft; die angezeigten Ergebnisse sind die eines früheren Stands, bis die Prüfung endet. Wurden Seiten, Geräte oder Leitungen hinzugefügt oder gelöscht, sind Meldungen, die auf eine Stelle zeigen, bis zur nächsten Prüfung des Projekts ausgeblendet.	Le projet est vérifié dans un worker à côté de la page ; les résultats affichés sont ceux d'un état antérieur jusqu'à la fin de la vérification. Après l'ajout ou la suppression de pages, d'appareils ou de fils, les messages qui désignent un emplacement sont masqués jusqu'à la prochaine vérification du projet.	El proyecto se comprueba en un worker junto a la página; los resultados mostrados son los de un estado anterior hasta que termine. Tras añadir o eliminar páginas, dispositivos o hilos, los mensajes que señalan un lugar se ocultan hasta que el proyecto se vuelva a comprobar.
 The project is in no git repository yet. The set-up makes one in its folder:	Das Projekt ist noch in keinem git-Repository. Die Einrichtung legt eines in seinem Ordner an:	Le projet n'est encore dans aucun dépôt git. La configuration en crée un dans son dossier :	El proyecto aún no está en ningún repositorio git. La configuración crea uno en su carpeta:
@@ -5829,6 +5848,7 @@ UI scale	Skalierung der Oberfläche	Échelle de l'interface	Escala de la interfa
 US: inches, NFPA symbols and ladder rungs	US: Zoll, NFPA-Symbole und Leitersprossen	US : pouces, symboles NFPA et barreaux d'échelle	EE. UU.: pulgadas, símbolos NFPA y peldaños de escalera
 UTC {} h	UTC {} h	UTC {} h	UTC {} h
 UTC; first at {}	UTC; zuerst um {}	UTC ; d'abord à {}	UTC; primero a las {}
+Unchanged, on released pages: {}	Unverändert, auf freigegebenen Seiten: {}	Inchangés, sur des pages libérées : {}	Sin cambios, en páginas liberadas: {}
 Uncheck all	Alle Haken entfernen	Tout décocher	Desmarcar todo
 Under all other wires and cables, on the floor of the duct	Unter alle anderen Leitungen und Kabel, auf den Boden des Kanals	Sous tous les autres fils et câbles, au fond de la goulotte	Debajo de todos los demás hilos y cables, en el fondo de la canaleta
 Under another one…	Unter eine andere…	Sous un autre…	Debajo de otro…
@@ -6092,6 +6112,7 @@ With its middle where the roof was clicked in the 3D view	Mit ihrer Mitte dort, 
 With the current pages; the approvals so far become void	Mit den aktuellen Seiten; die bisherigen Genehmigungen verfallen	Avec les pages actuelles ; les approbations précédentes deviennent caduques	Con las páginas actuales; las aprobaciones anteriores quedan anuladas
 With the levels below	Mit den Ebenen darunter	Avec les niveaux en dessous	Con los niveles inferiores
 With the wires and cables nothing is set for	Zu den Leitungen und Kabeln, für die nichts eingestellt ist	Avec les fils et câbles pour lesquels rien n'est défini	Con los hilos y cables para los que no se ha fijado nada
+With their definition lines, in the whole project	Mit ihren Kabeldefinitionslinien, im ganzen Projekt	Avec leurs lignes de définition, dans tout le projet	Con sus líneas de definición, en todo el proyecto
 With values only	Nur mit Werten	Uniquement avec valeurs	Solo con valores
 Withdraw	Zurückziehen	Retirer	Retirar
 Without a part	Ohne Artikel	Sans article	Sin artículo
@@ -6186,6 +6207,8 @@ back panel; sub-panel; back plate	Rückwand; Einbauplatte; Montageblech	platine;
 both ends	beide Enden	les deux extrémités	ambos extremos
 built-in	eingebaut	intégrée	integrada
 by hand	von Hand	à la main	a mano
+cable changes	Kabel ändert sich	câble modifié	el cable cambia
+cable stays as it is	Kabel bleibt, wie es ist	câble inchangé	el cable queda igual
 changed in the library	in der Bibliothek geändert	modifiée dans la bibliothèque	modificada en la biblioteca
 changed outside the history	außerhalb des Verlaufs geändert	modifié hors de l'historique	cambiado fuera del historial
 checked out	ausgecheckt	extraite	activa
@@ -6275,6 +6298,7 @@ model	Modell	modèle	modelo
 moved	verschoben	déplacé	movido
 name	Name	nom	nombre
 net; power rail; voltage level	Netz; Stromschiene; Spannungsebene	réseau; ligne d'alimentation; niveau de tension	red; línea de alimentación; nivel de tensión
+new cable	neues Kabel	nouveau câble	cable nuevo
 no	nein	non	no
 no answer	keine Antwort	pas de réponse	sin respuesta
 no branch	kein Zweig	aucune branche	sin rama
