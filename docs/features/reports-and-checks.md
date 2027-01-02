@@ -28,6 +28,8 @@ identifier of the structure management and every code of the page aspects (`=POW
 the levels of the page tree first: the legend at the front of the documentation.
 *Cable totals per type* sums the cable lengths per part (cables without a part per
 type, cores and cross-section) with a total row; cables without a length add `+ ?`.
+It names the longest cable and, for a part with `Stock length: 70 m` in its data, the drums
+to order: no cable is made of two pieces, so three cables of 40 m need three drums of 70 m.
 *Duct and rail totals (stock bars)* sums the cut lengths of the wiring ducts and
 mounting rails of all enclosures per part and gives the bars to order: of the length
 in the part's data `Stock length: 2000 mm`, else of the length of a part sold by the
@@ -52,7 +54,11 @@ the bend lines, the holes and slots with their sizes, dimensioned from the start
 bar and from its lower edge, the bent shape with the outer length of each segment, and the bends with angle, direction (up or
 down, edgewise to the upper or lower edge), radius and place in the order they are made;
 a report form without *graphic* shows the list instead. The page is in the PDF and DXF
-exports like every report page.
+exports like every report page. For the workshop that cuts and bends the bars, the export
+`copper_bar_dxf` writes the flat pattern of one bar at 1:1 (`bar`: its name or ID) and
+`copper_bar_dxf_zip` those of all bars or of one `enclosure`. Outline, holes and slots are on the
+layers that `nc_dxf_settings` gives the outline, the holes and the cutouts of the sheets
+(`{face}` is `BAR`), the bend lines on the layer `BEND` with number, angle and inner radius.
 
 Cable sold by metre needs a positive length for its material quantity. A missing
 length is shown as `?`; if other cables of that article have lengths, the row
@@ -261,12 +267,12 @@ not match. The check box in front of a filter switches it off without removing i
 (other kinds of objects follow) that a filter keeps, grouped level by level: by `structure`, with a device also
 below its further designations, by `type`, or by the value of a format such as `{"format": "device.location"}`.
 Without levels the view is a list. `leaf` gives the title of an object, `sorts` the order and `columns` further
-texts, all as formats; each of the `inputs` is a text that keeps the objects containing it. Eighteen views are
-built in, `devices_by_structure`, `devices_by_type`, `pages`, `pages_by_structure`, `connections` (the numbering units of the connections, root
+texts, all as formats; each of the `inputs` is a text that keeps the objects containing it. Twenty-one views are
+built in, `devices_by_structure`, `devices_by_type`, `pages`, `pages_by_structure`, `page_list`, `connections` (the numbering units of the connections, root
 `wire_unit`, made from the analysis) and the same grouped, `connections_by_device`, `connections_by_potential`, `connections_by_class`, `connections_by_cable`, `connections_by_page`, `cables`, `messages` (the messages of the check, root `issue`), `comments`
-(the comments of the review, root `comment`), `plc` (the channels of the PLC cards, placed and free, root
+(the comments of the review, root `comment`), `plc` and `plc_by_type` (the channels of the PLC cards, placed and free, root
 `plc_point`), `terminal_strips` (terminals and spare terminals, root `strip_terminal`), `plugs` (pins and unused
-pins, root `plug_contact`), `plug_sides` (the sides of the pins, root `plug_side`) and `unplaced` (what no symbol stands for yet, root `unplaced`), and plugins can bring more. `define_view` stores a view in
+pins, root `plug_contact`), `plug_sides` (the sides of the pins, root `plug_side`), `unplaced` (what no symbol stands for yet, root `unplaced`) and `harness_items` (the harnesses with what they hold, root `harness_item`), and plugins can bring more. `define_view` stores a view in
 the project (one of the same name is replaced, the name of a built-in view is refused) and `delete_view` deletes
 one; the project folder keeps each in a file of its own. `list_views` lists all views, and `run_view` shows one
 group of a view, also of one given as JSON without storing it: the groups below it with their number of objects and
@@ -274,6 +280,11 @@ the objects directly in it. The `path` of a group, given as `group`, shows that 
 narrow the view. The Pages pane draws the built-in views `pages` and `pages_by_structure`, which group the
 pages by `section`, `page_tree` and `panel_layout`; the Connections and Cables panes draw the views `connections`
 and `cables`, the Messages pane and the list of the Review pane the views `messages` and `comments`.
+*Show as list* above the pages draws them as a table instead (the view `page_list`, and every view of pages with
+columns and without levels). *Columns* orders and removes its columns, *Add property* adds any property of a page, and a
+click on a heading sorts. Other columns are kept in a copy of the view in the project. A double click on a cell changes
+the value there, one step that undo takes back; values that cannot be changed and released or locked pages open the page
+properties instead. `run_view` gives the same list on the command line.
 Each navigator pane can show another view of its objects: *Choose view* in the pane menu (`⋯`) offers the built-in
 views, those of plugins and those of the project, and *Copy to project* there copies the one shown into the project,
 one undo step, to change it with `define_view`. The choice is kept for the user, not in the project; where the view
@@ -287,6 +298,10 @@ language (`page.location = "+CAB1"`; empty: all of them), and changes the values
 used. `list_working_sections` lists them with the number of their objects, their pages and the sections they overlap.
 In the editor *Project data › Reports › Working sections* shows them with the number of their objects and their overlaps, and makes, changes and
 deletes one, each as one undo step: *Preview* lists the objects the filter selects, or says why it fails.
+The choice beside the tools of the *Pages* pane limits its list to a section, and *Previous page* and *Next page* turn only
+to the pages of it; the page open stays listed. Every project window has a choice of its own. A filter of pages can ask for the functions placed on them:
+`any(page_functions, definition = "Motor 3-phase")` (the names in the language of
+the user interface). `list_pages --working_section` lists the pages of a section.
 The page exports (PDF, HTML, SVG, pictures, DXF, DWG, Visio) take one as `working_section`, on the command line, over MCP, in an export
 profile and in the window of *File › Export*: they write the pages of the section, or those its devices or cables are
 drawn on. A section chosen in that window empties the page of a DXF or DWG drawing; a page entered after it is written only if

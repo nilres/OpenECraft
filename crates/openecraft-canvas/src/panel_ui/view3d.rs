@@ -195,7 +195,7 @@ impl PanelUi {
         let opacity = self.wall_opacity.clamp(0.0, 1.0);
         let hide_front = self.hide_front_walls;
         let f = rect.height() * 1.3;
-        let rest = self.highlight_3d(an, &shown).rest;
+        let rest = self.highlight_3d(prj, an, &shown).rest;
         // Zooming closes in on the solid face under the pointer, never through it.
         let surface = |o: &Orbit, at: Vec2| {
             let (eye, right, up, fwd) = o.basis();
@@ -206,6 +206,9 @@ impl PanelUi {
         if resp.drag_started_by(PointerButton::Primary) && self.control_drag.is_none() {
             if let Some(origin) = ui.input(|i| i.pointer.press_origin()) {
                 self.start_plane_drag(prj, ei, origin);
+                if self.plane_drag.is_none() && self.shut.is_none() {
+                    self.segment_edit.start(origin);
+                }
             }
         }
         // A selected item dragged moves too, with no modifier held (those pan and orbit).
@@ -232,7 +235,7 @@ impl PanelUi {
         let gesture = openecraft_ui::nav::read(ui, &resp);
         // A control point of the selected wire, cable or tube dragged (where it was drawn in the
         // last frame) moves instead of the camera.
-        if resp.drag_started_by(PointerButton::Primary) && self.control_drag.is_none() && self.shut.is_none() {
+        if resp.drag_started_by(PointerButton::Primary) && self.control_drag.is_none() && self.segment_edit.drag.is_none() && self.shut.is_none() {
             let origin = ui.input(|i| i.pointer.press_origin());
             let near = origin.and_then(|o| self.handles_3d.iter().filter(|(s, ..)| s.distance(o) <= super::routing_ui::pick()).min_by(|a, b| a.0.distance(o).total_cmp(&b.0.distance(o))));
             if let (Some((_, h, v, z)), Some(key)) = (near.cloned(), control_key) {
@@ -242,8 +245,9 @@ impl PanelUi {
         if gesture.touch && !self.look_only {
             // Fingers navigating end a move of the first one: nothing is moved.
             self.drag_3d = None;
+            self.segment_edit.drag = None;
         }
-        let drag = if gesture.touch || self.drag_3d.is_some() || self.control_drag.is_some() || self.plane_drag.is_some() { None } else { gestures.drag_of(&[MouseAction::Pan3d, MouseAction::Orbit3d], &resp, mods) };
+        let drag = if gesture.touch || self.drag_3d.is_some() || self.control_drag.is_some() || self.plane_drag.is_some() || self.segment_edit.drag.is_some() { None } else { gestures.drag_of(&[MouseAction::Pan3d, MouseAction::Orbit3d], &resp, mods) };
         match drag {
             Some(MouseAction::Pan3d) => nav3d::pan(cam, resp.drag_delta(), f),
             Some(_) => nav3d::orbit(cam, self.prefs_3d.orbit_drag(resp.drag_delta())),
@@ -281,7 +285,7 @@ impl PanelUi {
         }
         let cam = *cam;
         self.cam_goal = goal.map(|g| (g, cam));
-        if delete && (!self.selection.is_empty() || self.selected_plane.is_some()) {
+        if delete && (!self.selection.is_empty() || self.selected_plane.is_some() || self.selected_segment.is_some() && !self.look_only && self.shut.is_none()) {
             self.delete_selected_3d(prj.write());
             scene = self.scene_3d(ui.ctx(), prj, an, ei, &shown);
         }
@@ -305,7 +309,7 @@ impl PanelUi {
         let hover = resp.hover_pos().filter(|_| placing.is_some());
         // The tool that places a mounting plane needs the face under the pointer too.
         let planning = matches!(self.tool, Tool::Plane(_));
-        let highlight = self.highlight_3d(an, &shown);
+        let highlight = self.highlight_3d(prj, an, &shown);
         let tints = self.tints_3d(&scene, ei, &highlight);
         let prims = if self.gpu_3d && !self.gpu.failed() {
             painter.add(self.gpu.shape(ui.ctx(), rect, scene.clone(), Frame { camera, opacity, hide_front, background, tints: tints.clone(), highlight: highlight.clone() }));
@@ -520,6 +524,7 @@ impl PanelUi {
                 self.handles_3d.push((s, h, v, z));
             }
         }
+        let segment_moved = self.segment_handles(ui, &resp, &painter, prj, an, &super::harness_edit3d::Seen { shown: &shown, pos: &pos, to_view: &to_view, camera: &camera, centre: rect.center() });
         // Where a route runs nearest to the pointer on the screen.
         let on_route = |prj: &Project, key: &str, ptr: Pos2| {
             type Part = (Option<usize>, Option<(usize, usize)>);
@@ -606,13 +611,14 @@ impl PanelUi {
                             let mine = match target {
                                 RouteRef::Wire(wi) => wire == Some(*wi),
                                 RouteRef::Item(key) => route == Some(key.as_str()),
+                                RouteRef::Segment(of) => ui.selected_segment.as_ref() == Some(of),
                                 RouteRef::None => false,
                             };
                             let (Some(pa), Some(pb)) = (project_view(*a).filter(|_| mine), project_view(*b)) else { return false };
                             openecraft_core::geom::dist_to_segment(p(ptr.x, ptr.y), p(pa.0.x, pa.0.y), p(pb.0.x, pb.0.y)) <= PICK
                         })
                     };
-                    if self.control_key(an).is_none() || !(drawn_here(self) || self.tool == Tool::RouteByHand) {
+                    if !(self.selected_segment.is_some() && drawn_here(self)) && (self.control_key(an).is_none() || !(drawn_here(self) || self.tool == Tool::RouteByHand)) {
                         self.pick_3d(prj, an, &scene, &camera, rect, &project_view, ptr);
                     }
                     self.ferrule_clicked = self.ferrule_near(an, &scene.ferrules, |v| project_view(v).map(|s| p(s.0.x, s.0.y)), p(ptr.x, ptr.y));
@@ -625,6 +631,13 @@ impl PanelUi {
         if menu_pick && self.tool == Tool::FollowRoute {
             // The menu of another one leaves those that follow selected.
             self.show_followers(an);
+        }
+        if resp.interact_pointer_pos().is_some() && menu_pick && placing.is_none() {
+            let ptr = resp.interact_pointer_pos().unwrap_or_default();
+            self.segment_clicked(prj, an, ptr, &|room, q| project_view(super::scene3d::layout_to_view(prj, &shown, &pos, ei, room, q)).map(|s| s.0));
+        }
+        if let Some((handle, to)) = segment_moved {
+            self.move_handle(prj.write(), an, handle, to);
         }
         if dropped {
             self.drop_control(prj.write(), an);
@@ -741,6 +754,7 @@ impl PanelUi {
         ui.add_enabled_ui(open, |ui| {
             self.ferrule_menu(ui, prj, an);
             self.control_menu(ui, prj, an);
+            self.segment_menu(ui, prj, an);
         });
         self.covers_entry(ui);
         // A room has no door to swing.
@@ -770,6 +784,13 @@ impl PanelUi {
         // The mounting plane selected by its sheet, with what is mounted on it.
         if let Some(id) = self.selected_plane.take().filter(|_| self.selection.is_empty()) {
             self.remove_plane(prj, id);
+            return;
+        }
+        if let Some((tag, name)) = self.selected_segment.take().filter(|_| self.selection.is_empty()) {
+            if let Some(h) = prj.harnesses.iter_mut().find(|h| h.tag == tag) {
+                h.segments.retain(|s| s.name != name);
+            }
+            self.status = tr_fmt!("Segment {} deleted", name);
             return;
         }
         // Taken first: finding the current enclosure may switch the face and clear it.
@@ -864,7 +885,7 @@ impl PanelUi {
         // The nearest item or PV array under the pointer (a PV array nearer to the eye than
         // an item is in front of it).
         let shown = if self.enclosure < prj.layout.enclosures.len() { self.shown_3d(prj, self.enclosure) } else { Vec::new() };
-        let highlight = self.highlight_3d(an, &shown);
+        let highlight = self.highlight_3d(prj, an, &shown);
         let top = pick_face(scene, &highlight.rest, camera, rect, ptr);
         let array = top.and_then(|t| t.1);
         let hit = top.and_then(|(item, _, z)| item.map(|i| (i, z)));
@@ -876,6 +897,7 @@ impl PanelUi {
         let hit = hit.map(|(item, _)| item);
         let mut candidates: Vec<(usize, f32)> = Vec::new();
         let mut near_route: Option<(&str, f32)> = None;
+        let mut near_segment: Option<(&super::SegmentRef, f32)> = None;
         for (a, b, target) in scene.picks_near(camera, rect, ptr, WIRE_REACH).into_iter().map(|i| &scene.picks[i]) {
             let (Some(pa), Some(pb)) = (project_view(*a), project_view(*b)) else { continue };
             let d = openecraft_core::geom::dist_to_segment(p(ptr.x, ptr.y), p(pa.0.x, pa.0.y), p(pb.0.x, pb.0.y));
@@ -893,10 +915,17 @@ impl PanelUi {
                     None => candidates.push((*wi, d)),
                 },
                 RouteRef::Item(key) if near_route.is_none_or(|(_, n)| d < n) => near_route = Some((key, d)),
+                RouteRef::Segment(of) if near_segment.is_none_or(|(_, n)| d < n) => near_segment = Some((of, d)),
                 _ => {}
             }
         }
         candidates.sort_by(|a, b| a.1.total_cmp(&b.1).then(a.0.cmp(&b.0)));
+        // A bundle is round its wires: it is picked first, the wires in it with the next click.
+        let nearest = candidates.first().map(|c| c.1).into_iter().chain(near_route.map(|r| r.1)).fold(f32::INFINITY, f32::min);
+        if let Some((of, _)) = near_segment.filter(|(of, d)| *d <= nearest + 1.0 && self.selected_segment.as_ref() != Some(*of)) {
+            self.select_segment(of.clone());
+            return true;
+        }
         let candidates: Vec<usize> = candidates.into_iter().map(|c| c.0).collect();
         // Earth electrodes, conductors and rods of the lightning protection near the
         // pointer and not behind what was clicked.

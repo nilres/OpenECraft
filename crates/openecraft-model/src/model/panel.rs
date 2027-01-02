@@ -135,7 +135,7 @@ fn is_zero_mm(v: &f32) -> bool {
 
 impl LayoutView {
     /// The view settings a view keeps, named as the commands of the editor that switch them.
-    pub const SETTINGS: [&'static str; 17] = [
+    pub const SETTINGS: [&'static str; 18] = [
         "layout_wires",
         "layout_duct_fill",
         "layout_network",
@@ -152,6 +152,7 @@ impl LayoutView {
         "layout_hide_ceiling",
         "layout_hide_pv_modules",
         "layout_see_through_pv",
+        "layout_hide_harnesses",
         "layout_open_ducts",
     ];
     /// The largest pitch in degrees: the 3D view never looks straight down or up.
@@ -1226,6 +1227,10 @@ pub struct PanelItem {
     /// turned); empty: the part's own holes and cutouts.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub pattern: String,
+    /// Left out of the drilling pattern and the programs of the machines: its holes and
+    /// cutouts are made by hand or are there already.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub not_machined: bool,
     /// Parametric position relative to the edges of its face.
     #[serde(skip_serializing_if = "Anchor::is_free")]
     pub anchor: Anchor,

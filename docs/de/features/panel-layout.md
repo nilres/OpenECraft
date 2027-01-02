@@ -68,6 +68,26 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   platziert (Schütz + Hilfsschalterblock addieren sich in der Tiefe, Klemmenleisten
   sind so lang wie ihre Klemmen und Reserven) und rasten auf Schienen ein; drehen,
   löschen.
+- Mehrere Geräte auf einmal: Strg+Klick oder Umschalt+Klick wählt sie in der Liste, *…
+  Geräte in einer Reihe platzieren* nimmt alle, die sie zeigt (der Filter grenzt sie ein).
+  Ein Klick setzt das erste ab und jedes weitere neben das vorige: in der Richtung und mit
+  dem *Abstand*, die über der Ansicht eingestellt sind (`R` dreht die Richtung), an allem
+  vorbei, was im Weg steht. Eine Reihe läuft entlang der Schiene, auf der das erste liegt,
+  und endet mit ihr; neben einer Schiene endet sie mit der Fläche, und quer zu ihrer Schiene
+  hat sie nur ein Gerät. Was keinen Platz findet, bleibt für den nächsten Klick. In einem Raum
+  werden Geräte einzeln platziert. Befehl: `place_devices_in_row`.
+- Die *Platzierungsoptionen* über der Ansicht sagen, wie ein Gerät, eine Reihe, ein Zubehörteil, eine
+  Schiene, ein Kabelkanal oder ein Sammelschienensystem in einem Schrank platziert wird, und die
+  Vorschau zeigt, was der Klick bewirkt. *Anfasspunkt*: der Punkt, der am Mauszeiger hängt, bei einer
+  Reihe der des ersten Geräts. *Versatz*: wie weit vom angeklickten Punkt es hinkommt. *Zentriert*: in
+  der Mitte des freien Raums, zwischen den Nachbarn, sonst auf seiner Schiene oder Fläche: ein Gerät
+  entlang seiner Schiene, eine Reihe als Ganzes, eine Schiene oder ein Kanal entlang der eigenen Länge.
+  Was nicht dazwischen passt, wird wie ohne die Option platziert. *Anzahl* (Zubehör, Schienen, Kanäle,
+  Sammelschienen) wiederholt es in einer Richtung mit einem Abstand, so oft Platz ist. *Länge*
+  (Schienen, Kanäle, Sammelschienen) übernimmt die des freien Raums oder die der nächsten Schiene oder
+  des nächsten Kanals gleicher Richtung: daneben mit beiden Enden, in einer Linie mit der Länge. Die
+  Optionen bleiben bis *Zurücksetzen* eingestellt. Die Befehle `place_cabinet_device`,
+  `place_devices_in_row`, `place_accessory` und `place_profile` nehmen dieselben Optionen.
 - **Anfasspunkt und Montagepunkt.** Ein einzeln gezogenes oder platziertes Element wird an
   einem seiner Punkte gehalten, dem *Anfasspunkt* (rot): den Kanten und der Mitte der
   Schienenrastung eines Betriebsmittels, den Ecken, Kantenmitten und der Mitte seiner
@@ -457,6 +477,16 @@ Artikeldaten (`Mounting holes: M5: 9,12; 69,72`) oder zwei Standardbohrungen;
 **NC-Export** je Gehäuse und Fläche als DXF oder DWG (Kontur, ein Layer je
 Bohrungsdurchmesser, Ausschnitte, gedrehte oder gerundete als ihre Kontur) oder CSV
 (mit der Drehung und dem Eckenradius jedes Ausschnitts).
+
+Ein Artikel ohne Befestigungsbohrungen, oder ohne Ausschnitt für die Tür, wird nach
+Annahme gebohrt: zwei Bohrungen in gegenüberliegenden Ecken, ein Ausschnitt nach seinem
+Umriss (Ø 22,5 mm bei Befehls- und Meldegeräten). Die Prüfung *Bohrdaten* nennt diese
+Elemente, `machining_plan` und `cnc_program` listen sie auf (`assumed`). *Bearbeitung* in
+den Eigenschaften eines Elements, ausgeschaltet (`set_panel_item machining=false`), lässt
+seine Bohrungen und Ausschnitte im Bohrbild und in den Programmen weg, für das, was von
+Hand gemacht wird oder schon da ist (`left_out` nennt das Element). Seine Schrauben
+bleiben in der Stückliste, der Montageaufbau zeigt seine Bohrungen und Ausschnitte weiter,
+und die Prüfungen rechnen weiter mit ihren Abständen.
 
 Eine Tragschiene wird immer geschraubt oder genietet (*Befestigung* in ihren
 Eigenschaften: Gewindebohrung, Durchgangsbohrung mit Mutter, Einnietmutter, Blindniet
