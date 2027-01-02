@@ -894,6 +894,12 @@ description, un seul ou une série dont le dernier numéro est incrémenté (`-K
 place l'appareil avec le symbole de son article, sélectionne un article ou supprime l'appareil avec
 ses données. Commandes : `create_devices`, `list_unplaced_devices`, `delete_device`.
 
+*Placer toutes les fonctions ouvertes à la suite* (menu contextuel d'un appareil) et *Tout placer à la
+suite* (sur un appareil de l'onglet *Non placés*, aussi pour les canaux libres d'une carte API)
+placent une fonction à chaque clic, avec son repère et ses désignations ; Échap y met fin et le reste
+demeure non placé. Avec *Placer toutes les fonctions d'un appareil* dans le menu du Centre d'insertion,
+un appareil placé depuis celui-ci continue avec ses autres fonctions.
+
 La commande `list_placements` liste où un appareil apparaît : ses symboles sur les pages et
 ses éléments dans l'implantation d'armoire, chacun avec son type de représentation
 (`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`, `layout_3d`), sa

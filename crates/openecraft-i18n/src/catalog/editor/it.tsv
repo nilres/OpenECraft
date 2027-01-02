@@ -207,6 +207,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	Somma i prezzi per valuta nella riga del totale sotto l'ultima riga del report
 Adds user defined properties, function definitions and schemes of a property library file	Aggiunge proprietà definite dall'utente, definizioni di funzione e schemi di un file di libreria di proprietà
 Affected pages ({})	Pagine interessate ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Dopo il primo simbolo di un dispositivo, ogni clic posiziona la sua funzione successiva (contatti, altri poli); Esc termina
 After the page (page 20: 2001)	Secondo la pagina (pagina 20: 2001)
 Agent	Agente
 Agents set up with the old token lose access	Gli agenti configurati con il vecchio token perdono l'accesso
@@ -576,6 +577,7 @@ Click to insert · Esc cancel	Fai clic per inserire · Esc per annullare
 Click to place a comment	Fai clic per inserire un commento
 Click to place the markup text	Fai clic per posizionare il testo dell'annotazione
 Click to place the text from the field below	Fai clic per posizionare il testo del campo sottostante
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Fare clic per posizionare {} di {}, poi altri {} · {} ruota · {} specchia · Esc o clic destro per terminare
 Click to put new rooms on this level; drop rooms onto it to move them here	Fai clic per mettere i nuovi locali su questo piano; rilascia qui i locali per spostarli su questo piano
 Click to show	Fai clic per mostrare
 Click to show the building in the site plan; right-click for new levels	Clic per mostrare l'edificio nella planimetria; clic destro per nuovi piani
@@ -1042,6 +1044,7 @@ Drop {} onto {} to add it to the device	Rilascia {} su {} per aggiungerlo all'ap
 Duct fill	Riempimento canalina
 Duct fill limit	Limite di riempimento canalina
 Duplicate	Duplica
+Each click into the page places the next one; Esc ends it	Ogni clic nella pagina posiziona la successiva; Esc termina
 Each device tag of the column links to its device on a report page	Ogni sigla di dispositivo della colonna rimanda al suo dispositivo su una pagina di report
 Each example builds on the one before and shows more of the features.	Ogni esempio si basa sul precedente e mostra più funzioni.
 Each point-to-point connection can belong to a harness	Ogni collegamento punto-punto può appartenere a un cablaggio
@@ -2369,6 +2372,9 @@ Pitch X / Y	Passo X / Y
 Place a comment on the page	Inserisci un commento sulla pagina
 Place again at all symbols using it	Posiziona di nuovo su tutti i simboli che lo utilizzano
 Place all	Posiziona tutti
+Place all functions of a device	Posiziona tutte le funzioni di un dispositivo
+Place all in sequence	Posiziona tutti in sequenza
+Place all open functions in sequence	Posiziona tutte le funzioni aperte in sequenza
 Place an enclosure, device or machine location at this node	Posiziona un armadio, un dispositivo o un luogo macchina su questo nodo
 Place connection definition point	Posiziona punto di definizione collegamento
 Place connection points	Posiziona punti di connessione
@@ -3447,6 +3453,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Non è stato possibile assegnare l'articolo del simbolo inserito.
 The part picture is no longer in the symbol	L'immagine dell'articolo non è più nel simbolo
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Il database articoli è condiviso da tutti i progetti. Gli articoli vengono copiati in un progetto quando vengono assegnati a un dispositivo.
+The parts of {} have no open function to place	Gli articoli di {} non hanno funzioni aperte da posizionare
 The parts take the project symbols their functions name along, for projects that lack them	Gli articoli portano i simboli del progetto indicati dalle loro funzioni, per i progetti che non li hanno
 The plane C0 of its light distribution turns with it	Il piano C0 della sua distribuzione luminosa ruota con esso
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	La copertura in plastica del pannello; senza di essa si vedono il telaio, le guide e il cablaggio dietro

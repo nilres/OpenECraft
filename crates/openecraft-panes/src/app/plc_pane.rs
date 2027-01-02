@@ -49,6 +49,8 @@ pub struct PlacesOut {
     pub jump: Option<(usize, u64)>,
     /// A free one, placed with the next click into the page.
     pub place: Option<PlacePayload>,
+    /// Free ones, each placed with one of the next clicks.
+    pub place_all: Vec<PlacePayload>,
 }
 
 /// The analysis of the moment; while there is only the empty one (ID 0: the project is opened, or

@@ -208,6 +208,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	Pénznemenként összeadja az árakat az összesítő sorban a jelentés utolsó sora alatt
 Adds user defined properties, function definitions and schemes of a property library file	Egy tulajdonságkönyvtár-fájl felhasználói tulajdonságait, funkciódefinícióit és sémáit adja hozzá
 Affected pages ({})	Érintett oldalak ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Egy készülék első szimbóluma után minden kattintás a következő funkcióját helyezi el (érintkezők, további pólusok); az Esc befejezi
 After the page (page 20: 2001)	Az oldal után (20. oldal: 2001)
 Agent	Ügynök
 Agents set up with the old token lose access	A régi tokennel beállított ügynökök elveszítik a hozzáférést
@@ -576,6 +577,7 @@ Click to insert · Esc cancel	Kattintás: beszúrás · Esc: mégse
 Click to place a comment	Kattintson egy megjegyzés elhelyezéséhez
 Click to place the markup text	Kattintson a korrektúraszöveg elhelyezéséhez
 Click to place the text from the field below	Kattintson az alábbi mező szövegének elhelyezéséhez
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Kattintson {} elhelyezéséhez ({}), utána még {} · {} forgatás · {} tükrözés · Esc vagy jobb kattintás a befejezéshez
 Click to put new rooms on this level; drop rooms onto it to move them here	Kattintson, hogy az új helyiségek erre a szintre kerüljenek; ejtsen ide helyiségeket, hogy áthelyezze őket
 Click to show	Kattintson a megjelenítéshez
 Click to show the building in the site plan; right-click for new levels	Kattintson az épület megjelenítéséhez a helyszínrajzon; jobb kattintás új szintekhez
@@ -1043,6 +1045,7 @@ Duct fill	Csatornatöltöttség
 Duct fill limit	Csatornatöltöttség határértéke
 Duplicate	Kettőzés
 EPLAN master data: {}	EPLAN-törzsadatok: {}
+Each click into the page places the next one; Esc ends it	Minden kattintás az oldalon a következőt helyezi el; az Esc befejezi
 Each device tag of the column links to its device on a report page	Az oszlop minden eszközjele egy jelentésoldalon az eszközére mutat
 Each example builds on the one before and shows more of the features.	Minden példa az előzőre épül, és több funkciót mutat be.
 Each point-to-point connection can belong to a harness	Minden pont-pont összeköttetés tartozhat egy kábelköteghez
@@ -2372,6 +2375,9 @@ Pitch X / Y	Osztás X / Y
 Place a comment on the page	Megjegyzés elhelyezése az oldalon
 Place again at all symbols using it	Újbóli elhelyezés minden azt használó szimbólumon
 Place all	Összes elhelyezése
+Place all functions of a device	Egy készülék összes funkciójának elhelyezése
+Place all in sequence	Összes elhelyezése sorban
+Place all open functions in sequence	Összes nyitott funkció elhelyezése sorban
 Place an enclosure, device or machine location at this node	Szekrény, készülék vagy géphely elhelyezése ezen a csomóponton
 Place connection definition point	Összeköttetés-definíciós pont elhelyezése
 Place connection points	Csatlakozási pontok elhelyezése
@@ -3448,6 +3454,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Az elhelyezett szimbólum alkatrészét nem sikerült hozzárendelni.
 The part picture is no longer in the symbol	Az alkatrész képe már nincs a szimbólumban
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Az alkatrész-adatbázis minden projekt számára közös. Az alkatrészek akkor kerülnek be egy projektbe, amikor egy készülékhez rendelik őket.
+The parts of {} have no open function to place	{} alkatrészeinek nincs elhelyezhető nyitott funkciója
 The parts take the project symbols their functions name along, for projects that lack them	Az alkatrészek magukkal viszik a funkcióik által megnevezett projektszimbólumokat azokba a projektekbe, amelyekből hiányoznak
 The plane C0 of its light distribution turns with it	Fényeloszlásának C0 síkja vele együtt forog
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás

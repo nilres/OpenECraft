@@ -207,6 +207,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	Sumuje ceny według waluty w wierszu sumy pod ostatnim wierszem raportu
 Adds user defined properties, function definitions and schemes of a property library file	Dodaje właściwości zdefiniowane przez użytkownika, definicje funkcji i schematy z pliku biblioteki właściwości
 Affected pages ({})	Strony, których dotyczy ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Po pierwszym symbolu urządzenia każde kliknięcie umieszcza jego następną funkcję (styki, kolejne bieguny); Esc kończy
 After the page (page 20: 2001)	Według strony (strona 20: 2001)
 Agent	Agent
 Agents set up with the old token lose access	Agenci skonfigurowani ze starym tokenem tracą dostęp
@@ -576,6 +577,7 @@ Click to insert · Esc cancel	Kliknij, aby wstawić · Esc anuluje
 Click to place a comment	Kliknij, aby umieścić komentarz
 Click to place the markup text	Kliknij, aby umieścić tekst adnotacji
 Click to place the text from the field below	Kliknij, aby umieścić tekst z pola poniżej
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Kliknij, aby umieścić {} z {}, potem jeszcze {} · {} obróć · {} odbij · Esc lub prawy przycisk, aby zakończyć
 Click to put new rooms on this level; drop rooms onto it to move them here	Kliknij, aby nowe pomieszczenia trafiały na tę kondygnację; upuść tu pomieszczenia, aby je przenieść
 Click to show	Kliknij, aby wyświetlić
 Click to show the building in the site plan; right-click for new levels	Kliknij, aby pokazać budynek na planie sytuacyjnym; prawy przycisk dla nowych kondygnacji
@@ -1042,6 +1044,7 @@ Drop {} onto {} to add it to the device	Upuść {} na {}, aby dodać go do urzą
 Duct fill	Wypełnienie kanału
 Duct fill limit	Graniczne wypełnienie kanału
 Duplicate	Duplikuj
+Each click into the page places the next one; Esc ends it	Każde kliknięcie na stronie umieszcza następną; Esc kończy
 Each device tag of the column links to its device on a report page	Każde oznaczenie urządzenia w kolumnie prowadzi do jego urządzenia na stronie raportu
 Each example builds on the one before and shows more of the features.	Każdy przykład opiera się na poprzednim i pokazuje więcej funkcji.
 Each point-to-point connection can belong to a harness	Każde połączenie punkt-punkt może należeć do wiązki
@@ -2370,6 +2373,9 @@ Pitch X / Y	Rozstaw X / Y
 Place a comment on the page	Umieść komentarz na stronie
 Place again at all symbols using it	Umieść ponownie przy wszystkich symbolach, które go używają
 Place all	Umieść wszystkie
+Place all functions of a device	Umieść wszystkie funkcje urządzenia
+Place all in sequence	Umieść wszystkie po kolei
+Place all open functions in sequence	Umieść wszystkie wolne funkcje po kolei
 Place an enclosure, device or machine location at this node	Umieść obudowę, urządzenie lub lokalizację maszyny w tym węźle
 Place connection definition point	Umieść punkt definicji połączenia
 Place connection points	Umieść punkty przyłączeniowe
@@ -3448,6 +3454,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Nie można przypisać artykułu umieszczonego symbolu.
 The part picture is no longer in the symbol	Obrazu artykułu nie ma już w symbolu
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza danych artykułów jest wspólna dla wszystkich projektów. Artykuły są kopiowane do projektu, gdy zostaną przypisane do urządzenia.
+The parts of {} have no open function to place	Artykuły urządzenia {} nie mają wolnej funkcji do umieszczenia
 The parts take the project symbols their functions name along, for projects that lack them	Artykuły zabierają symbole projektu, które wskazują ich funkcje, dla projektów, które ich nie mają
 The plane C0 of its light distribution turns with it	Płaszczyzna C0 jej rozsyłu światła obraca się razem z nią
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Osłona pola z tworzywa; bez niej widać ramę, szyny i okablowanie za nią

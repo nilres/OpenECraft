@@ -365,6 +365,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| delete_project_part(p, a)),
     },
     CtxSpec {
+        name: "place_open_functions",
+        help: tr_const!("Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            crate::builtin::common::PAGE,
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+            optional("dx", Kind::Num, tr_const!("Step to the right from one function to the next in mm (default 24)")),
+            optional("dy", Kind::Num, tr_const!("Step downwards from one function to the next in mm (default 0)")),
+        ],
+        run: |c, a| c.edit(|p| place_open_functions(p, a)),
+    },
+    CtxSpec {
         name: "replace_part",
         help: tr_const!("Replaces a part assigned to a device by another part: it keeps the place, the quantity and the functions bound to the part it replaces; the connection point designations stay"),
         params: &[
@@ -1100,6 +1113,31 @@ fn delete_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     prj.parts.retain(|p| p.number != number);
     Ok(json!({ "deleted": number }))
+}
+
+fn place_open_functions(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let tag = a.req("tag").trim();
+    check_device(prj, tag)?;
+    let start = [num_in(a, "x", -1e6, 1e6)?.unwrap_or_default(), num_in(a, "y", -1e6, 1e6)?.unwrap_or_default()];
+    let step = [num_in(a, "dx", -1e4, 1e4)?.unwrap_or(24.0), num_in(a, "dy", -1e4, 1e4)?.unwrap_or_default()];
+    if step == [0.0, 0.0] {
+        return Err(tr("dx and dy are both 0: the functions would lie on each other").into());
+    }
+    let db = accessory_db();
+    // The numbers of the templates stay while they are filled one after the other.
+    let open: Vec<u32> = openecraft_core::unplaced::open_function_templates(prj, Some(&db), tag).into_iter().map(|(n, _)| n).collect();
+    if open.is_empty() {
+        return Err(tr_fmt!("{} has no open function template", tag));
+    }
+    let mut placed = Vec::new();
+    for (i, n) in open.into_iter().enumerate() {
+        let at = |axis: usize| start[axis] + step[axis] * i as f32;
+        let args = json!({ "tag": tag, "template": n, "page": a.req("page"), "x": at(0), "y": at(1) });
+        let mut out = place_open_template(prj, &Args(args.as_object().expect("an object")))?;
+        out.as_object_mut().expect("an object").remove("open");
+        placed.push(out);
+    }
+    Ok(json!({ "tag": tag, "placed": placed, "open": open_json(&parts::open_templates(prj, Some(&db), tag)) }))
 }
 
 fn replace_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

@@ -622,6 +622,8 @@ fn rung_rows(ui: &mut egui::Ui, r: &mut frame::Rungs) {
 pub enum DeviceAction {
     Select,
     Place,
+    /// Its open functions, one click each.
+    PlaceAll,
     StopPlacing,
     Rename,
     SelectPart,
@@ -651,6 +653,9 @@ pub fn device_menu(ui: &mut egui::Ui, placing: bool, placed: bool, keeps: &MenuK
     };
     if item(ui, place, keeps.place).on_hover_text(hint).clicked() {
         a = Some(DeviceAction::Place);
+    }
+    if item(ui, tr("Place all open functions in sequence"), keeps.place).on_hover_text(tr("Each click into the page places the next one; Esc ends it")).clicked() {
+        a = Some(DeviceAction::PlaceAll);
     }
     if placing && ui.button(tr("Stop placing for this device")).clicked() {
         a = Some(DeviceAction::StopPlacing);

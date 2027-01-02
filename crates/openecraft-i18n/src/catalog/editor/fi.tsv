@@ -319,6 +319,7 @@ Adds up the prices per currency in the total row below the last row of the repor
 Adds user defined properties, function definitions and schemes of a property library file	Lisää ominaisuuskirjastotiedoston käyttäjän määrittämät ominaisuudet, toimintomäärittelyt ja skeemat
 Affected pages ({})	Kohdesivut ({})
 After	Jälkeen
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Laitteen ensimmäisen symbolin jälkeen jokainen napsautus sijoittaa sen seuraavan toiminnon (koskettimet, muut navat); Esc lopettaa
 After the page (page 20: 2001)	Sivun mukaan (sivu 20: 2001)
 After: {}	Jälkeen: {}
 Agent	Agentti
@@ -882,6 +883,7 @@ Click to place an attribute block with flowing property rows	Napsauta sijoittaak
 Click to place for device {}, drag to place a row · {} rotate · {} mirror · Esc or right click to finish	Napsauta sijoittaaksesi laitteelle {}, vedä sijoittaaksesi rivin · {} kierrä · {} peilaa · Esc tai oikea napsautus lopettaa
 Click to place the markup text	Napsauta sijoittaaksesi korjausmerkinnän tekstin
 Click to place the text from the field below	Napsauta sijoittaaksesi alla olevan kentän tekstin
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Napsauta sijoittaaksesi {} laitteelle {}, sitten vielä {} · {} kierrä · {} peilaa · Esc tai oikea napsautus lopettaa
 Click to place, drag to place a row · {} rotate · {} mirror · Esc or right click to finish	Napsauta sijoittaaksesi, vedä sijoittaaksesi rivin · {} kierrä · {} peilaa · Esc tai oikea napsautus lopettaa
 Click to put new rooms on this level; drop rooms onto it to move them here	Napsauta, niin uudet tilat tulevat tähän kerrokseen; pudota tiloja tähän siirtääksesi ne tänne
 Click to select, drag to move, drag on empty space for window selection (from right to left: crossing). Drag the tag or a property text of a selected symbol to place it. Right/middle drag pans, wheel zooms.	Napsauta valitaksesi, vedä siirtääksesi, vedä tyhjällä alueella ikkunavalintaa varten (oikealta vasemmalle: leikkaava). Vedä valitun symbolin laitetunnusta tai ominaisuustekstiä sijoittaaksesi sen. Oikea-/keskiveto panoroi, rulla zoomaa.
@@ -1546,6 +1548,7 @@ Duplicate page	Monista sivu
 Dwelling units	Asuinhuoneistot
 Dynamic input	Dynaaminen syöttö
 EPLAN master data: {}	EPLAN-perustiedot: {}
+Each click into the page places the next one; Esc ends it	Jokainen napsautus sivulla sijoittaa seuraavan; Esc lopettaa
 Each cycle of the simulation is one cycle of the PLC: the simulation waits for it	Jokainen simulaation kierto on yksi PLC:n kierto: simulaatio odottaa sitä
 Each device tag of the column links to its device on a report page	Sarakkeen jokainen laitetunnus linkittää laitteeseensa raporttisivulla
 Each example builds on the one before and shows more of the features.	Jokainen esimerkki rakentuu edellisen päälle ja näyttää enemmän toiminnoista.
@@ -3381,6 +3384,9 @@ Pitch X / Y	Jako X / Y
 Place a comment on the page	Sijoita kommentti sivulle
 Place again at all symbols using it	Sijoita uudelleen kaikkiin sitä käyttäviin symboleihin
 Place all	Sijoita kaikki
+Place all functions of a device	Sijoita laitteen kaikki toiminnot
+Place all in sequence	Sijoita kaikki peräkkäin
+Place all open functions in sequence	Sijoita kaikki avoimet toiminnot peräkkäin
 Place all: {}	Sijoita kaikki: {}
 Place an enclosure, device or machine location at this node	Sijoita kotelo, laite tai koneen sijainti tähän solmuun
 Place connection definition point	Sijoita yhteyden määrityspiste
@@ -4992,6 +4998,7 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The parts folder could not be switched.	Osakansiota ei voitu vaihtaa.
 The parts folder is being read.	Osakansiota luetaan.
 The parts folders the parts database is kept in: switch, add a folder, start a new database	Osakansiot, joissa osatietokantaa säilytetään: vaihda, lisää kansio tai aloita uusi tietokanta
+The parts of {} have no open function to place	Laitteen {} osilla ei ole avointa toimintoa sijoitettavaksi
 The parts take the project symbols their functions name along, for projects that lack them	Osat vievät mukanaan projektin symbolit, jotka niiden toiminnot nimeävät, projekteihin, joista ne puuttuvat
 The picture cannot be read	Kuvaa ei voi lukea
 The plane C0 of its light distribution turns with it	Sen valonjaon taso C0 kääntyy mukana

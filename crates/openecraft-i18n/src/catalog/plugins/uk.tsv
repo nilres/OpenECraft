@@ -1161,6 +1161,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Ставить спрямований Т-подібний вузол, де сходяться три проводи: він задає пристрій, від якого йдуть два проводи з'єднання (джерело), і порядок їхніх цілей замість порядку на схемі
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Ставить спрямоване перехрестя, де перехрещуються два проводи: воно з'єднує їх, і кожен кінець його лінії з'єднується спочатку прямо, потім з одним плечем упоперек
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Розміщує символ на сторінці як окрему функцію; place_function креслить наявну ще раз. Без позначення використовується наступне вільне; допоміжні контакти отримують наступні вільні номери контактів свого пристрою
+Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card	Розміщує за один крок усі функції пристрою, ще відкриті в його виробах, поруч одна з одною, кожну з її позначеннями точок підключення; клеми, контакти роз'ємів і точки ПЛК залишаються біля своєї колодки, роз'єму або плати
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Розміщує шафу (+CAB1), пристрій (-M1) або місце на машині (+M1) у вузлі мережі трас
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Розміщує аксесуар корпусу (вентилятор, фільтр, кабельний ввід, світильник, ручку, шину PE) на грані
 Places of the group (0 = not limited)	Місця групи (0 = без обмеження)
@@ -1495,6 +1496,8 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Назва станції (порожньо: без призначення)
 Station name, e.g. PLC1	Назва станції, напр. PLC1
 Station {} exists already	Станція {} вже існує
+Step downwards from one function to the next in mm (default 0)	Крок униз від однієї функції до наступної в мм (типово 0)
+Step to the right from one function to the next in mm (default 24)	Крок праворуч від однієї функції до наступної в мм (типово 24)
 Step {} of the batch ({}): {}	Крок {} пакета ({}): {}
 Step {} of the batch names no command	Крок {} пакета не називає команду
 Step {} of the batch: its args must be a JSON object	Крок {} пакета: його args мають бути об'єктом JSON
@@ -1881,6 +1884,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi а�
 copper or aluminium	copper або aluminium
 device (default), position, cross_section or number	device (за замовчуванням), position, cross_section або number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection або inspection_data
+dx and dy are both 0: the functions would lie on each other	dx і dy обидва дорівнюють 0: функції лежали б одна на одній
 error, warning, info, off, or default to take the change back	error, warning, info, off або default, щоб скасувати зміну
 false takes the acceptance back (default true)	false скасовує прийняття (за замовчуванням true)
 foundation, ring or rod	foundation, ring або rod

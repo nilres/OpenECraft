@@ -204,6 +204,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	在报表最后一行下方的合计行中按币种汇总价格
 Adds user defined properties, function definitions and schemes of a property library file	添加属性库文件中的用户定义属性、功能定义和方案
 Affected pages ({})	受影响的页（{}）
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	放置设备的第一个符号后，每次单击放置其下一个功能（触点、其他极）；Esc 结束
 After the page (page 20: 2001)	按页编号（第 20 页：2001）
 Agent	智能体
 Agents set up with the old token lose access	使用旧令牌设置的智能体将失去访问权限
@@ -560,6 +561,7 @@ Click to insert · Esc cancel	单击以插入 · Esc 取消
 Click to place a comment	单击以放置批注
 Click to place the markup text	单击以放置标记文本
 Click to place the text from the field below	单击以放置下方字段中的文本
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	单击放置 {}（{}），之后还有 {} 个 · {} 旋转 · {} 镜像 · Esc 或右键单击结束
 Click to put new rooms on this level; drop rooms onto it to move them here	单击以将新房间放在此楼层；将房间拖放到此处以将其移到此楼层
 Click to show	单击以显示
 Click to show the building in the site plan; right-click for new levels	单击以在总平面图中显示该建筑物；右键单击可添加新楼层
@@ -1013,6 +1015,7 @@ Drop {} onto {} to add it to the device	将 {0} 放到 {1} 上以添加到该设
 Duct fill	线槽填充
 Duct fill limit	线槽填充限值
 Duplicate	复制
+Each click into the page places the next one; Esc ends it	每次在页面中单击放置下一个；Esc 结束
 Each device tag of the column links to its device on a report page	该列的每个设备标识在报表页上链接到其设备
 Each example builds on the one before and shows more of the features.	每个示例都以前一个为起点，并展示更多功能。
 Each point-to-point connection can belong to a harness	每个点对点连接都可以属于一个线束
@@ -2298,6 +2301,9 @@ Pitch X / Y	间距 X / Y
 Place a comment on the page	在页上放置批注
 Place again at all symbols using it	在所有使用它的符号处重新放置
 Place all	全部放置
+Place all functions of a device	放置设备的所有功能
+Place all in sequence	依次放置全部
+Place all open functions in sequence	依次放置所有未用功能
 Place an enclosure, device or machine location at this node	在此节点上放置机柜、设备或机器位置
 Place connection definition point	放置连接定义点
 Place connection points	放置连接点
@@ -3335,6 +3341,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	无法分配已放置符号的部件。
 The part picture is no longer in the symbol	部件图片已不在符号中
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部件数据库由所有项目共享。将部件分配给设备时，部件会被复制到项目中。
+The parts of {} have no open function to place	{} 的部件没有可放置的未用功能
 The parts take the project symbols their functions name along, for projects that lack them	部件会带上其功能所使用的项目符号，用于没有这些符号的项目
 The plane C0 of its light distribution turns with it	其配光的 C0 平面随之转动
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	面板的塑料盖板；去掉后可看到框架、导轨及其后面的接线

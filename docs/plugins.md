@@ -1202,7 +1202,8 @@ The pairing takes it before the connection point designations, and `select_part`
 the functions it pairs. `open_templates` lists the templates no function fills, each with its
 `template` number; `unpaired_functions` lists the functions no template provides;
 `place_open_template` places a function from an open template (without `template` the first
-one) at `page`, `x` and `y`, with the template's designations, and sets its `template`. A
+one) at `page`, `x` and `y`, with the template's designations, and sets its `template`;
+`place_open_functions` places all open ones in one step, each `dx` and `dy` further than the one before. A
 project with such a function is written in the newest file format.
 
 `Enclosure.device_tag` binds a physical body to its primary device assignment, like

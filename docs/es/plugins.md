@@ -1263,7 +1263,8 @@ conexión, y `select_part` la fija en las funciones que empareja. `open_template
 plantillas que ninguna función completa, cada una con su número `template`;
 `unpaired_functions` lista las funciones que ninguna plantilla proporciona;
 `place_open_template` coloca una función a partir de una plantilla libre (sin `template`, la
-primera) en `page`, `x` e `y`, con las designaciones de la plantilla, y fija su `template`. Un
+primera) en `page`, `x` e `y`, con las designaciones de la plantilla, y fija su `template`; `place_open_functions`
+coloca todas las libres en un paso, cada una `dx` y `dy` más allá de la anterior. Un
 proyecto con una función así se escribe en el formato de archivo más reciente.
 
 `Enclosure.device_tag` liga un cuerpo físico a su asignación de dispositivo primaria, como

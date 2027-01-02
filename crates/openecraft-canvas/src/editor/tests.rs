@@ -5119,6 +5119,31 @@ fn the_corner_tool_draws_a_device_box_of_any_shape() {
 }
 
 #[test]
+fn functions_placed_in_sequence_follow_each_other_and_a_drop_between_leaves_them() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let page = prj.pages.iter().position(|p| p.is_editable() && !p.symbols.is_empty()).unwrap();
+    let mut ed = Editor { autoconnect: false, ..Default::default() };
+    let of = |symbol: &'static str, pins: &str| PlacePayload { symbol, tag: "-K77".into(), label: String::new(), pins: pins.split('-').map(String::from).collect() };
+    ed.place_in_sequence(vec![of("coil", "A1-A2"), of("no", "13-14"), of("nc", "21-22")]);
+    let mut placed = Vec::new();
+    for n in 0..3 {
+        let Tool::Place(key) = ed.tool.clone() else { panic!("{n} are placed, the tool ended") };
+        let mut out = CanvasOutput::default();
+        ed.place_at(&mut prj, page, key, &[p(40.0 + 20.0 * n as f32, 200.0)], &mut out);
+        placed.push(out.placed.unwrap());
+        if n == 0 {
+            // A symbol dropped in between is no part of the sequence.
+            ed.drop_at(&mut prj, page, &PlacePayload { symbol: "lamp", tag: String::new(), label: String::new(), pins: Vec::new() }, None, p(40.0, 240.0), &mut CanvasOutput::default());
+            assert_eq!(ed.queued(), 1);
+        }
+    }
+    assert_eq!(ed.tool, Tool::Select);
+    let found: Vec<(String, String, String)> = placed.iter().map(|id| prj.pages[page].symbols.iter().find(|s| s.id == *id).unwrap()).map(|s| (s.tag.clone(), s.sym.clone(), s.pins.join("-"))).collect();
+    let want = [("-K77", "coil", "A1-A2"), ("-K77", "no", "13-14"), ("-K77", "nc", "21-22")].map(|(a, b, c)| (a.to_string(), b.to_string(), c.to_string()));
+    assert_eq!(found, want);
+}
+
+#[test]
 fn spikes_on_an_outline_do_not_fill_its_notch() {
     // A HATCH drawn over points of the grid, which are spikes of 0.005 mm on its boundary.
     let pts = [(298.0, 179.0), (270.0, 139.0), (270.005, 139.0), (270.0, 139.0), (302.0, 111.0), (302.0, 111.005), (302.0, 111.0), (302.005, 111.0), (302.0, 111.0), (302.0, 110.995), (302.0, 111.0), (246.0, 67.0), (350.0, 87.0), (349.995, 87.0), (350.0, 87.0), (298.0, 179.0), (298.0, 178.995)].map(|(x, y)| p(x, -y));

@@ -799,6 +799,12 @@ row whose last number is counted on (`-K08`, `-K09`, `-K10`). Their context menu
 the device with the symbol of its part, selects a part or deletes the device with its data.
 Commands: `create_devices`, `list_unplaced_devices`, `delete_device`.
 
+*Place all open functions in sequence* (context menu of a device) and *Place all in sequence*
+(at a device of the *Unplaced* tab, also for the free channels of a PLC card) place one
+function with every click, each with its tag and designations; Esc ends it and the rest stays
+unplaced. With *Place all functions of a device* in the menu of the Insert center a device
+placed from there goes on with its other functions.
+
 Where a device appears, the command `list_placements` lists: its symbols on the pages and
 its items in the panel layout, each with its representation type (`multi_line`,
 `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`, `layout_3d`), its position and

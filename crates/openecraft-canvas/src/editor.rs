@@ -831,6 +831,8 @@ pub struct Editor {
     /// An unplaced function to place once: label (PLC address) and connection point
     /// designations of the next symbol; the tool returns to Select afterwards.
     pub place_once: Option<(String, Vec<String>)>,
+    /// What the next clicks place after it, one after the other ([`Editor::place_in_sequence`]).
+    place_queue: Vec<PlacePayload>,
     /// Connect facing connection points after placing or moving symbols.
     pub autoconnect: bool,
     /// Moving keeps the connections: attached wires stretch, moved wires stay on the
@@ -1196,6 +1198,7 @@ impl Default for Editor {
             views: views::Views::default(),
             text_proto: None,
             place_once: None,
+            place_queue: Vec::new(),
             place_function: None,
             keys_active: true,
             clip: None,
@@ -1393,6 +1396,7 @@ impl Editor {
         self.wire_start = None;
         self.text_proto = None;
         self.place_once = None;
+        self.place_queue.clear();
         self.place_function = None;
         self.place_part = None;
         self.insert_copies = None;
@@ -1444,6 +1448,10 @@ impl Editor {
                 self.cmd_key(Cmd::Mirror)
             ),
             Tool::Place(_) => match &self.place_tag {
+                Some(tag) if !self.place_queue.is_empty() => {
+                    let what = self.place_once.iter().flat_map(|(label, pins)| std::iter::once(label.clone()).chain([pins.join("-")])).find(|t| !t.is_empty()).unwrap_or_default();
+                    tr_fmt!("Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish", what, tag, self.place_queue.len(), self.cmd_key(Cmd::Rotate), self.cmd_key(Cmd::Mirror))
+                }
                 Some(tag) => tr_fmt!("Click to place for device {}, drag to place a row · {} rotate · {} mirror · Esc or right click to finish", tag, self.cmd_key(Cmd::Rotate), self.cmd_key(Cmd::Mirror)),
                 None => tr_fmt!("Click to place, drag to place a row · {} rotate · {} mirror · Esc or right click to finish", self.cmd_key(Cmd::Rotate), self.cmd_key(Cmd::Mirror)),
             },
@@ -1807,6 +1815,7 @@ impl Editor {
         to.insert_macro = self.insert_macro.take();
         to.text_proto = self.text_proto.take();
         to.place_once = self.place_once.take();
+        to.place_queue = std::mem::take(&mut self.place_queue);
         to.place_tag = self.place_tag.take();
         to.place_function = self.place_function.take();
         to.place_part = self.place_part.take();
@@ -3410,6 +3419,7 @@ impl Editor {
     fn drop_at(&mut self, prj: &mut Project, page_i: usize, pl: &PlacePayload, number: Option<&str>, at: P, out: &mut CanvasOutput) {
         let tool = self.tool.clone();
         let kept = (self.place_tag.take(), self.place_once.take(), self.place_part.take(), self.place_rot, self.place_mirror);
+        let queue = std::mem::take(&mut self.place_queue);
         // A drop places what is dropped, never the function armed by Place in another representation.
         let armed = self.place_function.take();
         // A symbol without a device (Insert center) gets its tag as when placed by click.
@@ -3421,11 +3431,29 @@ impl Editor {
         self.place_at(prj, page_i, pl.symbol, &[at], out);
         (self.place_tag, self.place_once, self.place_part, self.place_rot, self.place_mirror) = kept;
         self.place_function = armed;
+        self.place_queue = queue;
         self.tool = tool;
         self.selection.clear();
         if self.tool == Tool::Select {
             self.selection.extend(out.placed);
         }
+    }
+
+    /// Each of the next clicks places one of `items` (functions of a device), in their order; another tool ends it.
+    pub fn place_in_sequence(&mut self, mut items: Vec<PlacePayload>) {
+        if items.is_empty() {
+            return;
+        }
+        let first = items.remove(0);
+        self.set_tool(Tool::Place(first.symbol));
+        self.place_tag = (!first.tag.is_empty()).then_some(first.tag);
+        self.place_once = Some((first.label, first.pins));
+        self.place_queue = items;
+    }
+
+    /// How many functions the clicks after the next one place.
+    pub fn queued(&self) -> usize {
+        self.place_queue.len()
     }
 
     /// Places the symbol `key` at every point of `at` (a row; its later symbols go on with the tags
@@ -3466,9 +3494,14 @@ impl Editor {
             (placed, _) => Some(tr_fmt!("Symbols placed: {} · connections drawn automatically: {}", placed, n)),
         };
         if once {
+            let queue = std::mem::take(&mut self.place_queue);
             self.place_tag = None;
             self.set_tool(Tool::Select);
-            self.selection = ids;
+            if queue.is_empty() {
+                self.selection = ids;
+            } else {
+                self.place_in_sequence(queue);
+            }
         }
     }
 

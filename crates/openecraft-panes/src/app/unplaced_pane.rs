@@ -50,6 +50,11 @@ pub struct UnplacedPane {
     failed: Option<String>,
 }
 
+/// What a click or a drag of the entry places.
+pub fn payload(u: &Unplaced) -> PlacePayload {
+    PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone() }
+}
+
 impl UnplacedPane {
     /// Whether the rows are those of the project, the parts database and the language of the moment.
     pub fn is_current(&self, session: &Session, db: &PartsDb) -> bool {
@@ -135,13 +140,16 @@ impl UnplacedPane {
                             for (tag, items) in &devices {
                                 let mut entries = |ui: &mut egui::Ui| {
                                     let shut = kept(sections, |l| l.symbols(tag));
+                                    if shut.is_none() && items.len() > 1 && !tag.is_empty() && ui.small_button(tr("Place all in sequence")).on_hover_text(tr("Each click into the page places the next one; Esc ends it")).clicked() {
+                                        out.place_all = items.iter().map(|u| payload(u)).collect();
+                                    }
                                     for u in items {
                                         if let Some(why) = shut {
                                             ui.weak(format!("🔒 {}", u.title)).on_hover_text(why);
                                             continue;
                                         }
                                         let menu = row_menu::begin(ui, ("unplaced row", &u.tag, &u.title));
-                                        let payload = PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone() };
+                                        let payload = payload(u);
                                         let r = drag_source(ui, ui.make_persistent_id(("unplaced", &u.tag, &u.title)), payload.clone(), |ui| ui.link(&u.title).on_hover_text(tr("Click, or drag it into the page")));
                                         if r.offered(tr("Place")).clicked() {
                                             out.place = Some(payload);
