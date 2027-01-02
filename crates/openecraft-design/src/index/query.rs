@@ -45,6 +45,7 @@ pub struct PageIndex {
     interruptions: BTreeMap<String, Vec<Loc>>,
     star_sources: BTreeMap<String, Vec<Loc>>,
     by_hand: BTreeMap<String, Vec<(Loc, String)>>,
+    cable_lines: BTreeMap<String, Vec<Loc>>,
 }
 
 static PAGE_INDEX: Query<PageKey, PageIndex> = Query { name: "page_index", run: page_index };
@@ -56,6 +57,11 @@ fn page_index(db: &Db, key: PageKey) -> Result<PageIndex, Error> {
     let mut idx = PageIndex::default();
     if scope == DeviceScope::Nothing {
         return Ok(idx);
+    }
+    if scope == DeviceScope::Functions {
+        for (tag, loc) in super::cable_lines(page) {
+            idx.cable_lines.entry(tag.to_string()).or_default().push(loc);
+        }
     }
     for s in &page.symbols {
         let Some(def) = symbols.0.get(&s.sym) else { continue };
@@ -104,6 +110,9 @@ fn add_page(idx: &mut Index, pi: usize, part: &PageIndex, only: Option<&str>) {
         }
         for (name, keyed) in &part.by_hand {
             idx.by_hand.entry(name.clone()).or_default().extend(keyed.iter().map(|(l, key)| (at(l), key.clone())));
+        }
+        for (tag, locs) in &part.cable_lines {
+            idx.cable_lines.entry(tag.clone()).or_default().extend(locs.iter().map(at));
         }
     }
     for (tag, d) in part.devices.iter().filter(|(t, _)| only.is_none_or(|o| o == t.as_str())) {
@@ -158,6 +167,12 @@ fn patch(idx: &mut Index, pi: usize, old: &PageIndex, new: &PageIndex, tags: &mu
         if old.by_hand.get(name) != new.by_hand.get(name) {
             let keyed = new.by_hand.get(name).into_iter().flatten().map(|(l, key)| (at(l), key.clone())).collect();
             patch_entry(&mut idx.by_hand, name, |(l, _)| l.page, pi, keyed);
+        }
+    }
+    for tag in &both(&old.cable_lines, &new.cable_lines) {
+        if old.cable_lines.get(tag) != new.cable_lines.get(tag) {
+            let locs = new.cable_lines.get(tag).into_iter().flatten().map(at).collect();
+            patch_entry(&mut idx.cable_lines, tag, |l| l.page, pi, locs);
         }
     }
     for tag in &both(&old.devices, &new.devices) {
