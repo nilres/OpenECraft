@@ -34,9 +34,9 @@ pub const EXPORT_GROUPS: [(&str, &[&str]); 9] = [
     (tr_const!("Drawings"), &["png_zip", "svg_zip", "dxf", "dxf_zip", "dwg", "dwg_zip", "vsdx", "kicad_symbols"]),
     (tr_const!("3D models"), &["gltf", "step", "iges", "ifc", "jt", "parasolid", "solidcraft", "freecad"]),
     (tr_const!("PLC and automation"), &["plc_table", "plc_variables", "plc_tia", "plc_rockwell", "plc_step7", "plc_twincat", "plc_mitsubishi", "plc_schneider", "plc_plcnext", "aml"]),
-    (tr_const!("Wiring and harnesses"), &["wire_list", "kicad_netlist", "pinouts", "kbl", "kbl_zip", "harness_json", "harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal", "harness_gltf", "harness_jt", "harness_solidcraft"]),
-    (tr_const!("Manufacturing"), &["marking", "marking_xlsx", "manufacturing_package", "cnc_programs", "copper_bar_program", "cnc_machine", "nc_dxf", "nc_dwg", "nc_csv", "nc_zip"]),
-    (tr_const!("Planning"), &["preplanning_csv", "preplanning_xlsx", "lighting_stf", "lighting_ifc"]),
+    (tr_const!("Wiring and harnesses"), &["wire_list", "kicad_netlist", "pinouts", "kbl", "kbl_zip", "harness_json", "harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal", "wire_removals", "harness_gltf", "harness_jt", "harness_solidcraft"]),
+    (tr_const!("Manufacturing"), &["marking", "marking_xlsx", "manufacturing_package", "cnc_programs", "copper_bar_program", "copper_bar_dxf", "copper_bar_dxf_zip", "cnc_machine", "nc_dxf", "nc_dwg", "nc_csv", "nc_zip"]),
+    (tr_const!("Planning"), &["preplanning_csv", "preplanning_xlsx", "monitored_parts_csv", "monitored_parts_xlsx", "lighting_stf", "lighting_ifc"]),
     (tr_const!("Simulation"), &["simulation_pdf", "simulation_timing", "simulation_traces"]),
     (tr_const!("Other"), &[]),
 ];

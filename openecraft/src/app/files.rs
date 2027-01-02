@@ -1263,7 +1263,9 @@ impl App {
     pub(super) fn run_exporter(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>) {
         if e.params.iter().any(|p| p.name != "page" && p.name != "file") {
             let page = self.session.prj.pages[self.session.page].name.clone();
-            let harness = self.harness_ui.sel.clone().or_else(|| self.session.prj.harnesses.first().map(|h| h.tag.clone())).unwrap_or_default();
+            // An export that also takes other wires (`source`) is not held to the first harness.
+            let first = || self.session.prj.harnesses.first().filter(|_| e.params.iter().all(|p| p.name != "source")).map(|h| h.tag.clone());
+            let harness = self.harness_ui.sel.clone().or_else(first).unwrap_or_default();
             let texts = e
                 .params
                 .iter()
@@ -1882,6 +1884,14 @@ impl App {
         }
     }
 
+    /// Reads a file into the list of monitored parts, added to it or in its place.
+    fn import_monitored_parts(&mut self, ctx: &egui::Context, bytes: &[u8], replace: bool) {
+        match openecraft_panes::app::monitored_ui::import(&mut self.session, bytes, replace) {
+            Ok(read) => self.notify_ok(ctx, tr_fmt!("{} entries read into the list of monitored parts", read)),
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
     fn take_loaded(&mut self, ctx: &egui::Context, loaded: Loaded) {
         match loaded.purpose {
             Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => {
@@ -1992,6 +2002,7 @@ impl App {
             },
             Purpose::PdfComments => self.import_pdf_comments(ctx, &loaded.bytes),
             Purpose::Preplanning => self.import_preplanning(ctx, &loaded.bytes),
+            Purpose::MonitoredParts(replace) => self.import_monitored_parts(ctx, &loaded.bytes, replace),
             Purpose::SettingsScheme => {
                 let left_out = openecraft_core::settings_scheme::left_out(&self.session.prj, &loaded.text());
                 match step(&mut self.session, "import_settings", |prj| openecraft_core::settings_scheme::apply(prj, &loaded.text())) {
