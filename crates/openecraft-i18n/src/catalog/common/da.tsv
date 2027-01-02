@@ -16,6 +16,7 @@ A luminaire is calculated from its luminous flux alone: give its part a light di
 A motion named {} already exists	En bevægelse med navnet {} findes allerede
 A routing path needs {} points at least	En føringsvej kræver mindst {} punkter
 A scenario named {} already exists	Et scenarie med navnet {} findes allerede
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Et andet program til hvert program, der efterlader holdetapper: det skærer kun disse tapper, når stykkerne er brudt ud
 A section cannot be moved into itself	Et afsnit kan ikke flyttes ind i sig selv
 Above	Over
 Above {} V: no SELV or PELV	Over {} V: hverken SELV eller PELV
@@ -160,6 +161,7 @@ Core	Leder
 Cores	Ledere
 Corner	Hjørne
 Corner radius	Hjørneradius
+Correction of the time estimate	Korrektion af tidsestimatet
 Cost of running closer than the segregation distance	Omkostning ved at løbe tættere end adskillelsesafstanden
 Count	Antal
 Counterpart	Modstykke
@@ -173,6 +175,7 @@ Currency	Valuta
 Current	Strøm
 Current (A)	Strøm (A)
 Custom	Brugerdefineret
+Cut threads on the machine	Skær gevind på maskinen
 Cutout	Udskæring
 Cutouts	Udskæringer
 DCavg (%)	DCavg (%)
@@ -316,6 +319,7 @@ Glare rating	Blændingsvurdering
 Graphics	Grafik
 Grid	Gitter
 Group	Gruppe
+Group by	Gruppér efter
 Group the pages by structure	Gruppér siderne efter struktur
 Groups	Grupper
 Harness	Ledningsnet
@@ -332,6 +336,7 @@ Highest short-circuit current	Højeste kortslutningsstrøm
 History	Historik
 Hose no.	Slangenr.
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Hvor svagt den tegnes, procent mod papiret (0: i sine egne farver)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Hvad programmerne hedder, uden filtype, med pladsholderne {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} og {number}; {number:4} har fire cifre; tom: {enclosure}_{sheet}
 IT system	IT-system
 Identifier	Id
 Identifying letter	Kendebogstav
@@ -384,6 +389,9 @@ Label	Etiket
 Labeling scheme	Mærkningsskema
 Language	Sprog
 Languages	Sprog
+Larger round holes are milled, mm	Større runde huller fræses, mm
+Largest difference between hole and tool, mm	Største forskel mellem hul og værktøj, mm
+Largest difference of the next tool from the hole, mm	Største afvigelse mellem det næste værktøj og hullet, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Største tilladte blændingsvurdering (UGR), 10 til 40; 0: den for anvendelsen
 Largest illuminance	Største belysningsstyrke
 Last change	Seneste ændring
@@ -399,6 +407,9 @@ Legal notice	Juridisk information
 Legal notice of the operator, disclaimer and privacy notice	Operatørens juridiske information, ansvarsfraskrivelse og privatlivsmeddelelse
 Length	Længde
 Length counted for what runs along it, in mm (0: as drawn)	Længde i mm, der regnes for alt, der føres ad den (0: som tegnet)
+Length from which an edge of a cutout gets one holding tab, mm	Længde, fra hvilken en kant på en udskæring får én holdetap, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Længde, fra hvilken en kant på en udskæring får tre holdetapper, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Længde, fra hvilken en kant på en udskæring får to holdetapper, mm
 Letter-code class	Bogstavkodeklasse
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Bogstaverne A til Z, yderligere tilladte koder efter | (QA|FC); tom: symbolernes bogstaver
 Level	Niveau
@@ -433,6 +444,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Lysstrøm
 MTTFd (years)	MTTFd (år)
 Machine	Maskine
+Machine of the copper bars	Maskine til kobberskinnerne
+Machine of the sheet metal faces	Maskine til pladefladerne
 Macro	Makro
 Macro name	Makronavn
 Macro of the library (default: its only macro)	Bibliotekets makro (standard: dets eneste makro)
@@ -459,6 +472,7 @@ Messages	Meddelelser
 Metal carriers meeting at a node are connected	Metalliske kabelbærere, der mødes ved en knude, er forbundet
 Metre	Meter
 Millimetre	Millimeter
+Milling feed, mm/min	Fræsetilspænding, mm/min
 Minimum digits of the counter (leading zeros)	Mindste antal cifre i tælleren (foranstillede nuller)
 Missing parameter: {}	Manglende parameter: {}
 Missing value for --{}	Manglende værdi for --{}
@@ -506,6 +520,7 @@ No connection point {}	Intet tilslutningspunkt {}
 No connection {}	Ingen forbindelse {}
 No core {} on cable {}	Ingen leder {} i kabel {}
 No device {}	Ingen enhed {}
+No enclosure in the panel layout yet.	Der er endnu ingen kapsling i tavlelayoutet.
 No enclosure named {}	Ingen kapsling med navnet {}
 No enclosure {}	Ingen kapsling {}
 No escape route {}	Ingen flugtvej {}
@@ -554,6 +569,7 @@ No terminal strip {}	Ingen klemrække {}
 No terminal {} on strip {}	Ingen klemme {} på klemrække {}
 No title block named {}	Intet tegningshoved med navnet {}
 No title block of the project named {}	Intet tegningshoved i projektet med navnet {}
+No update scheme {}	Intet opdateringsskema {}
 No user defined property {}	Ingen brugerdefineret egenskab {}
 No wire with id {}	Ingen ledning med id {}
 No workspace named {}	Der er intet arbejdsområde med navnet {}
@@ -589,6 +605,7 @@ Off	Fra
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Ældre versioner af OpenECraft, også kollegers, kan ikke åbne det konverterede projekt.
 On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
+Only the boxes this update scheme takes	Kun de bokse, som dette opdateringsskema tager
 Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
 Only {} connected	Kun {} tilsluttet
 Open	Åben
@@ -598,6 +615,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft leveres uden garanti. Dets beregninger og kontroller understøtter projekteringen; en kvalificeret person skal kontrollere resultaterne mod de gældende standarder og forskrifter.
 Opening	Åbning
 Operating pressure	Driftstryk
+Operations	Operationer
 Option {}: {} is not one of its choices	Indstillingen {}: {} er ikke en af dens valgmuligheder
 Order number	Bestillingsnummer
 Orientation	Retning
@@ -610,6 +628,7 @@ Output	Udgang
 Output bytes	Udgangsbytes
 Output file; without it the content is returned	Outputfil; uden den returneres indholdet
 Output voltage (V)	Udgangsspænding (V)
+Overlap of nibbling hits (0 … 0.9)	Overlapning af niblingsslag (0 … 0.9)
 Overview	Oversigt
 Own item of the visual inspection	Eget punkt i den visuelle kontrol
 PCT loop	PCT-sløjfe
@@ -684,6 +703,7 @@ Plugs	Stik
 Polarity	Polaritet
 Poles	Poler
 Ports	Porte
+Pos	Pos
 Position	Position
 Position switch, proximity sensor	Positionsafbryder, nærhedsføler
 Position switches	Positionsafbrydere
@@ -741,6 +761,7 @@ RCD trip time at 5 × IΔn (ms)	HPFI-udløsetid ved 5 × IΔn (ms)
 Rack	Rack
 Rail	Skinne
 Range	Område
+Rapid traverse, mm/min	Ilgang, mm/min
 Rated current	Mærkestrøm
 Rated diversity factor	Mærkesamtidighedsfaktor
 Rated power	Mærkeeffekt
@@ -851,6 +872,7 @@ Sheets	Ark
 Shield	Skærm
 Short-circuit current	Kortslutningsstrøm
 Short-circuit voltage	Kortslutningsspænding
+Shortest path between the hits of a tool	Korteste vej mellem et værktøjs slag
 Show history	Vis historik
 Show the logos of the catalogs	Vis katalogernes logoer
 Show the page that was open last in the reopened project	Vis den side, der sidst var åben, i det genåbnede projekt
@@ -978,9 +1000,12 @@ The template has no parameter {}	Skabelonen har ingen parameter {}
 There is a connection symbol at this point already	Der er allerede et forbindelsessymbol i dette punkt
 There is no room for the items side by side	Der er ikke plads til elementerne side om side
 Thermal	Termik
+Thickest sheet or bar, mm	Tykkeste plade eller skinne, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Denne side sætter ingen cookies, bruger ingen sporing og indlæser intet fra andre servere.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gevind eller udvendige diametre for portene på en fluidkomponent, f.eks. G1/4 eller 8 mm: én for alle tilslutningspunkter eller én for hvert i deres rækkefølge, adskilt af semikolon
 Time	Tid
+Time per drilling, punching or bending operation, s	Tid pr. bore-, stanse- eller bukkeoperation, s
+Time per tool change, s	Tid pr. værktøjsskift, s
 Title block	Tegningshoved
 Title blocks	Tegningshoveder
 To	Til
@@ -1034,6 +1059,7 @@ Unknown symbol: {}	Ukendt symbol: {}
 Unknown view: {}	Ukendt visning: {}
 Unplaced	Ikke placeret
 Update	Opdater
+Update schemes of macros	Opdateringsskemaer for makroer
 Upload	Upload
 Uploading {}…	Uploader {}…
 Use	Anvendelse
@@ -1066,6 +1092,7 @@ White	Hvid
 Why the message is accepted	Hvorfor meddelelsen er accepteret
 Width	Bredde
 Width and height must be greater than 0	Bredde og højde skal være større end 0
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Bredde af holdetapperne, der holder stykket i en fræset udskæring fast i pladen, mm; 0: ingen
 Window	Vindue
 Wire	Ledning
 Wire colour code {} is used {} times (wires, potentials, wire default)	Ledningsfarvekoden {} bruges {} gange (ledninger, potentialer, standard)
