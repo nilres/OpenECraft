@@ -1,0 +1,1 @@
+- **Question at a paste:** *Device tags…* can let *Paste*, `Ctrl+V` and *Multiple copy…* ask each time whether the pasted devices get new tags, keep theirs or get tags to be numbered later. *Always paste this way in this project* ends the question.

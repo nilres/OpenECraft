@@ -253,7 +253,14 @@ fn a_scheme_is_saved_shown_read_back_and_deleted_each_as_one_step() {
     assert_eq!(session.prj.devices["-K1"].description, "By scheme");
     session.undo();
 
+    // A new scheme does not write over one of the same name, of whichever table.
+    let mut other = SchemeEdit::new(&session.prj, TableKind::Cables, None);
+    other.name = "List".into();
+    assert!(other.profile(&session.prj, TableKind::Cables).is_err());
+
+    // The one being edited is deleted, whichever is chosen.
     st.edit = Some(again);
+    st.scheme.clear();
     scheme_step(&mut session, &mut st, TableKind::Devices, SchemeAsk::Delete).unwrap();
     assert_eq!(project(&session), before);
 }

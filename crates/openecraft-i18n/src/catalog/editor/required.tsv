@@ -271,6 +271,7 @@ Add a fixing here	Befestigung hier hinzufügen	Ajouter une fixation ici	Añadir 
 Add a level	Ebene hinzufügen	Ajouter un niveau	Añadir un nivel
 Add a protection	Schutz hinzufügen	Ajouter une protection	Añadir una protección
 Add a rule	Regel hinzufügen	Ajouter une règle	Añadir una regla
+Add a rule…	Regel hinzufügen…	Ajouter une règle…	Añadir una regla…
 Add a spare terminal	Reserveklemme hinzufügen	Ajouter une borne de réserve	Añadir un borne de reserva
 Add a standard	Norm hinzufügen	Ajouter une norme	Añadir una norma
 Add a target language to translate the project texts.	Fügen Sie eine Zielsprache hinzu, um die Projekttexte zu übersetzen.	Ajoutez une langue cible pour traduire les textes du projet.	Añada un idioma de destino para traducir los textos del proyecto.
@@ -442,6 +443,7 @@ Altitude	Aufstellungshöhe	Altitude	Altitud
 Always	Immer	Toujours	Siempre
 Always allow	Immer erlauben	Toujours autoriser	Permitir siempre
 Always allowed:	Immer erlaubt:	Toujours autorisé :	Siempre permitido:
+Always paste this way in this project	In diesem Projekt immer so einfügen	Toujours coller ainsi dans ce projet	Pegar siempre así en este proyecto
 Always the contour	Immer die Kontur	Toujours le contour	Siempre el contorno
 Always there	Immer da	Toujours présent	Siempre presente
 Ambiguous	Nicht eindeutig	Ambigu	Ambiguo
@@ -1118,6 +1120,7 @@ Compartments: {}	Abteile: {}	Compartiments : {}	Compartimentos: {}
 Complete harness data for machines and tools	Vollständige Kabelbaumdaten für Maschinen und Werkzeuge	Données complètes du faisceau pour machines et outils	Datos completos del mazo para máquinas y herramientas
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Vollständiges Kennzeichen: {}\nFehlende Aspekte werden von der Seite (=Funktion +Ort) oder dem Strukturkasten übernommen, in dem das Symbol liegt.	Repère complet : {}\nLes aspects manquants sont repris de la page (=fonction +emplacement) ou du cadre de structure dans lequel se trouve le symbole.	Designación completa: {}\nLos aspectos que faltan se toman de la página (=función +ubicación) o del recuadro de estructura en el que está el símbolo.
 Completed planning data ({})	Abgeschlossene Planungsdaten ({})	Données de planification achevées ({})	Datos de planificación terminados ({})
+Component	Einzelteil	Pièce détachée	Componente
 Compress project	Projekt komprimieren	Compresser le projet	Comprimir proyecto
 Computer, as it says:	Computer, nach eigener Angabe:	Ordinateur, selon ses dires :	Equipo, según dice:
 Concrete base	Betonsockel	Socle béton	Base de hormigón
@@ -1502,6 +1505,7 @@ Device selection	Gerätewahl	Sélection d'appareil	Selección de dispositivo
 Device tags ({} of {} change)	BMK ({} von {} ändern sich)	Repères des appareils ({} sur {} changent)	Identificadores de los equipos (cambian {} de {})
 Device tags, separated by commas	Gerätekennzeichen, durch Kommas getrennt	Repères d'appareils, séparés par des virgules	Identificadores de dispositivos, separados por comas
 Device tags…	Betriebsmittelkennzeichen…	Repères des appareils…	Identificadores de los equipos…
+Device tags… switches the question on again.	Betriebsmittelkennzeichen… schaltet die Frage wieder ein.	Repères des appareils… réactive la question.	Identificadores de los equipos… vuelve a activar la pregunta.
 Device {} exists: {} joins it with its functions, parts and places.	Betriebsmittel {} existiert: {} wird mit Funktionen, Artikeln und Plätzen mit ihm zusammengeführt.	L'appareil {} existe : {} le rejoint avec ses fonctions, articles et emplacements.	El equipo {} existe: {} se une a él con sus funciones, artículos y ubicaciones.
 Device {} with part {} placed in {}	Betriebsmittel {} mit Artikel {} in {} platziert	Appareil {} avec l'article {} placé dans {}	Equipo {} con el artículo {} colocado en {}
 Device, terminal, wire and cable markers for marking software	Betriebsmittel-, Klemmen-, Leitungs- und Kabelmarkierer für Beschriftungssoftware	Repères d'appareils, de bornes, de fils et de câbles pour logiciel de marquage	Marcadores de equipos, bornas, cables y mangueras para software de marcado
@@ -1909,6 +1913,7 @@ Expression	Ausdruck	Expression	Expresión
 Extend guides to canvas edges	Führungslinien bis zu den Zeichenflächenrändern verlängern	Prolonger les guides jusqu'aux bords de la zone de dessin	Extender las guías hasta los bordes del lienzo
 Extent of the floor plan; change it by its walls	Ausdehnung des Grundrisses; über seine Wände ändern	Étendue du plan ; à modifier par ses murs	Extensión del plano; se cambia mediante sus paredes
 External side at the bottom	Externe Seite unten	Côté externe en bas	Lado externo abajo
+External side by location	Externe Seite nach Einbauort	Côté externe selon l'emplacement	Lado externo según la ubicación
 Extras	Extras	Extras	Extras
 FOR APPROVAL	ZUR FREIGABE	POUR APPROBATION	PARA APROBACIÓN
 Face name	Flächenname	Nom de la face	Nombre de la cara
@@ -2356,6 +2361,7 @@ Identifiers in use that are not defined are reported by the check.	Verwendete Ke
 Identifiers of the structure management	Kennzeichen der Strukturkennzeichenverwaltung	Identificateurs de la gestion de structure	Identificadores de la gestión de estructura
 Identifying letter: {}	Kennbuchstabe: {}	Lettre d'identification : {}	Letra de identificación: {}
 Identifying letters	Kennbuchstaben	Lettres repères	Letras de código
+Identifying letters separated by blanks, e.g. X M	Kennbuchstaben, durch Leerzeichen getrennt, z. B. X M	Lettres d'identification séparées par des espaces, p. ex. X M	Letras de identificación separadas por espacios, p. ej. X M
 Illuminance outside	Beleuchtungsstärke im Freien	Éclairement extérieur	Iluminancia exterior
 Image drawn when the part has no picture	Bild, das gezeichnet wird, wenn der Artikel kein Bild hat	Image dessinée quand l'article n'a pas d'image	Imagen que se dibuja cuando el artículo no tiene imagen
 Image…	Bild…	Image…	Imagen…
@@ -2582,6 +2588,7 @@ Kept in the settings file of the user and used by every project.	In der Einstell
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	In der Einstellungsdatei des Benutzers gespeichert. Ein Projekt kann eine eigene Anzahl der Rückgängig-Schritte setzen; der Name und die zuletzt verwendeten Projekte sind Einstellungen dieses Computers.	Conservés dans le fichier de paramètres de l'utilisateur. Un projet peut définir son propre nombre d'étapes d'annulation ; le nom et les projets récents sont des paramètres de cet ordinateur.	Se guardan en el archivo de ajustes del usuario. Un proyecto puede fijar su propio número de pasos de deshacer; el nombre y los proyectos recientes son ajustes de este equipo.
 Kept plugins that do not load	Behaltene Plugins, die sich nicht laden lassen	Plugins conservés qui ne se chargent pas	Plugins conservados que no se cargan
 Kept with their data	Mit ihren Daten aufbewahrt	Conservées avec leurs données	Conservadas con sus datos
+Key or gesture	Taste oder Geste	Touche ou geste	Tecla o gesto
 Key tips of the ribbon	Zugriffstasten des Menübands	Touches d'accès du ruban	Teclas de acceso de la cinta
 Key: {}	Schlüssel: {}	Clé : {}	Clave: {}
 Keyboard cursor	Tastaturcursor	Curseur clavier	Cursor de teclado
@@ -4976,6 +4983,7 @@ Sorts the identifiers of each level once; afterwards they can be moved by hand a
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sortiert die Seiten innerhalb ihrer Abschnitte nach ihrer Kennzeichnung: die Ebenen des Seitenbaums und die Reihenfolge der Dokumentarten (Strukturkennzeichenverwaltung)	Trie les pages dans leurs sections par leur désignation : les niveaux de l'arborescence des pages et l'ordre des types de document (gestion des identificateurs de structure)	Ordena las páginas dentro de sus secciones por su designación: los niveles del árbol de páginas y el orden de los tipos de documento (gestión de identificadores de estructura)
 Source (newer)	Quelle (neuer)	Source (plus récente)	Origen (más reciente)
 Source and target	Quelle und Ziel	Source et cible	Origen y destino
+Source and target of cables	Quelle und Ziel von Kabeln	Source et cible des câbles	Origen y destino de los cables
 Source and target of connections	Quelle und Ziel von Verbindungen	Source et cible des liaisons	Origen y destino de las conexiones
 Source language	Quellsprache	Langue source	Idioma de origen
 Source or target	Quelle oder Ziel	Source ou cible	Origen o destino
@@ -5162,6 +5170,7 @@ Tag height	Höhe der Kennzeichen	Hauteur des repères	Altura de los identificado
 Tag of the device that comes first, e.g. -X1 or -XPE*; empty: the one with the shortest wires	Kennzeichen des Betriebsmittels, das zuerst kommt, z. B. -X1 oder -XPE*; leer: das mit den kürzesten Leitungen	Repère de l'appareil qui vient en premier, p. ex. -X1 ou -XPE* ; vide : celui aux fils les plus courts	Identificador del aparato que va primero, p. ej. -X1 o -XPE*; vacío: el de los hilos más cortos
 Tag placed by hand	Kennzeichen von Hand platziert	Repère placé manuellement	Identificación colocada a mano
 Tags	Kennzeichen	Repères	Identificadores
+Tags of the pasted devices	Kennzeichen der eingefügten Betriebsmittel	Repères des appareils collés	Identificadores de los dispositivos pegados
 Tags shown as	BMK anzeigen als	Repères affichés	Identificadores mostrados como
 Take	Übernehmen	Reprendre	Tomar
 Take a side for each conflict and finish the merge, or take it back. Until then your edits are kept and not written to the files	Wählen Sie für jeden Konflikt eine Seite, und schließen Sie den Merge ab, oder nehmen Sie ihn zurück. Bis dahin werden Ihre Änderungen aufbewahrt und nicht in die Dateien geschrieben	Choisissez un côté pour chaque conflit et terminez la fusion, ou annulez-la. D'ici là, vos modifications sont gardées et ne sont pas écrites dans les fichiers	Elija un lado para cada conflicto y termine la fusión, o deshágala. Hasta entonces sus cambios se conservan y no se escriben en los archivos
@@ -5417,7 +5426,11 @@ The enclosure of this view is gone	Das Gehäuse dieser Ansicht gibt es nicht meh
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Der gezeigte Schrank oder Raum (sein Name) und seine Ansicht: eine Seite, der Grundriss oder 3D	L'armoire ou la pièce affichée (son nom) et sa vue : une face, le plan ou la 3D	El armario o la sala mostrados (su nombre) y su vista: una cara, la planta o 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Der Schrank steht mit seiner linken Seite an der rechten Seite des gewählten; Drähte laufen durch Kabeldurchführungen hinüber	L'armoire est placée avec son côté gauche contre le côté droit de celle choisie ; les fils passent par des passages de câbles	El armario se coloca con su lado izquierdo contra el lado derecho del elegido; los cables pasan por pasos de cables
 The enclosures bayed with this one beside it, as they stand in the line-up	Die an dieses Gehäuse angereihten Gehäuse daneben, wie sie in der Anreihung stehen	Les armoires juxtaposées à celle-ci à côté d'elle, telles qu'elles se trouvent dans la juxtaposition	Las envolventes acopladas a esta a su lado, tal como están en la fila
+The end at a terminal or plug	Das Ende an einer Klemme oder einem Stecker	L'extrémité à une borne ou un connecteur	El extremo en un borne o un conector
 The end of a wire that goes on at another interruption point of the same name, on the same page or another one.	Das Ende eines Drahts, der an einem anderen Unterbrechungspunkt desselben Namens weitergeht, auf derselben oder einer anderen Seite.	L'extrémité d'un fil qui continue à un autre point d'interruption du même nom, sur la même page ou une autre.	El extremo de un hilo que continúa en otro punto de interrupción del mismo nombre, en la misma página o en otra.
+The end whose device has these letters	Das Ende, dessen Betriebsmittel diese Kennbuchstaben hat	L'extrémité dont l'appareil a ces lettres	El extremo cuyo aparato tiene estas letras
+The end whose device tag comes first	Das Ende, dessen Betriebsmittelkennzeichen zuerst kommt	L'extrémité dont le repère d'appareil vient en premier	El extremo cuya identificación de aparato va primero
+The end whose structure identifiers come first	Das Ende, dessen Strukturkennzeichen zuerst kommen	L'extrémité dont les identifiants de structure viennent en premier	El extremo cuyos identificadores de estructura van primero
 The endpoint cannot start: {}	Der Endpunkt kann nicht starten: {}	Le point d'accès ne peut pas démarrer : {}	El punto de acceso no puede iniciarse: {}
 The export profile {} belongs to another export: choose another name	Das Exportprofil {} gehört zu einem anderen Export: einen anderen Namen wählen	Le profil d'exportation {} appartient à une autre exportation : choisissez un autre nom	El perfil de exportación {} pertenece a otra exportación: elija otro nombre
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Die Fläche des Schaltschranks, zu der das Blech parallel liegt: Lage und Abstand werden auf und von dieser Fläche gemessen	La face de l'armoire à laquelle la tôle est parallèle : sa position et sa distance sont mesurées sur cette face et à partir d'elle	La cara del armario a la que la chapa es paralela: su posición y su distancia se miden sobre esa cara y desde ella
@@ -5437,6 +5450,7 @@ The findings are those of an earlier state of the project	Die Befunde sind die e
 The first hour	Die erste Stunde	La première heure	La primera hora
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Die erste Hauptfunktion und Gerätebox, keine Liste aller; die Hilfskontakte einer Hauptfunktion werden immer aufgeführt	La première fonction principale et boîte d'appareil, pas une liste de toutes ; les contacts auxiliaires d'une fonction principale sont toujours listés	La primera función principal y caja de dispositivo, no una lista de todas; los contactos auxiliares de una función principal se listan siempre
 The first rule for a net says how its order is worked out; without one it gets the shortest wires in the panel layout. Drawn targets and an order set by hand win.	Die erste Regel für ein Netz sagt, wie seine Reihenfolge ermittelt wird; ohne eine bekommt es die kürzesten Leitungen im Schaltschrankaufbau. Gezeichnete Ziele und eine von Hand gesetzte Reihenfolge gehen vor.	La première règle pour un réseau dit comment son ordre est déterminé ; sans règle, il reçoit les fils les plus courts dans l'implantation. Les cibles dessinées et un ordre fixé à la main l'emportent.	La primera regla para una red dice cómo se determina su orden; sin ninguna recibe los hilos más cortos en la disposición del armario. Los destinos dibujados y un orden fijado a mano prevalecen.
+The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	Die erste Regel, die die beiden Enden unterscheidet, entscheidet; ohne eine solche ist die Quelle der ersten Verbindung des Kabels die des Kabels. Kabelauswertungen nennen die Quelle zuerst.	La première règle qui distingue les deux extrémités décide ; sans elle, la source de la première liaison du câble est celle du câble. Les rapports de câbles indiquent la source en premier.	Decide la primera regla que distingue los dos extremos; sin ninguna, el origen de la primera conexión del cable es el del cable. Los informes de cables muestran primero el origen.
 The folder and its files stay where they are	Der Ordner und seine Dateien bleiben, wo sie sind	Le dossier et ses fichiers restent où ils sont	La carpeta y sus archivos se quedan donde están
 The folder holds no project folder (.oecproj file).	Der Ordner enthält keinen Projektordner (.oecproj-Datei).	Le dossier ne contient aucun dossier de projet (fichier .oecproj).	La carpeta no contiene ninguna carpeta de proyecto (archivo .oecproj).
 The folder holds several project folders: choose the folder of one of them.	Der Ordner enthält mehrere Projektordner: Wählen Sie den Ordner eines davon.	Le dossier contient plusieurs dossiers de projet : choisissez le dossier de l'un d'eux.	La carpeta contiene varias carpetas de proyecto: elija la carpeta de una de ellas.
@@ -5592,6 +5606,7 @@ The other branch: {}	Der andere Zweig: {}	L'autre branche : {}	La otra rama: {}
 The other computer shows the same code. Comparing it is optional.	Der andere Computer zeigt denselben Code. Ihn zu vergleichen ist freiwillig.	L'autre ordinateur affiche le même code. Le comparer est facultatif.	El otro equipo muestra el mismo código. Compararlo es opcional.
 The other parts and the accessories are listed for the whole strip.	Die weiteren Artikel und das Zubehör stehen bei der ganzen Leiste.	Les autres articles et les accessoires figurent sous le bornier entier.	Los demás artículos y los accesorios figuran en la regleta completa.
 The other paste commands go before this setting.	Die anderen Befehle zum Einfügen gehen dieser Einstellung vor.	Les autres commandes de collage passent avant ce réglage.	Los demás comandos de pegar tienen prioridad sobre este ajuste.
+The other way round than the rules for cables say; the reports of the cable follow	Andersherum, als die Regeln für Kabel es sagen; die Auswertungen des Kabels folgen	À l'inverse de ce que disent les règles des câbles ; les rapports du câble suivent	Al revés de lo que dicen las reglas de los cables; los informes del cable lo siguen
 The page belongs to a switched-off option – read only	Die Seite gehört zu einer ausgeschalteten Option – nur lesen	La page appartient à une option désactivée – lecture seule	La página pertenece a una opción desactivada: solo lectura
 The page has changed	Die Seite hat sich geändert	La page a changé	La página ha cambiado
 The page has the defaults of the program again	Die Seite hat wieder die Standards des Programms	La page a de nouveau les valeurs par défaut du programme	La página tiene de nuevo los valores del programa
@@ -5815,6 +5830,7 @@ The share of the light the glass lets through (light transmittance)	Der Anteil d
 The share of the light the slats reflect	Der Anteil des Lichts, den die Lamellen reflektieren	La part de la lumière que les lames réfléchissent	La parte de la luz que reflejan las lamas
 The share of the opening its frame and bars take	Der Anteil der Öffnung, den sein Rahmen und seine Sprossen einnehmen	La part de l'ouverture que prennent son cadre et ses croisillons	La parte del hueco que ocupan su marco y sus travesaños
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Der Anteil der Nutzebene, auf dem das Tageslicht allein in mindestens der Hälfte der Nutzungsstunden reicht	La part du plan utile où la lumière du jour seule suffit pendant au moins la moitié des heures d'utilisation	La parte del plano de trabajo donde la luz diurna sola basta en al menos la mitad de las horas de uso
+The side of each terminal becomes the external one whose directly connected devices are at another location than the strip; where the locations do not decide it stays	Extern wird bei jeder Klemme die Seite, deren direkt angeschlossene Betriebsmittel an einem anderen Einbauort als die Leiste sind; wo die Einbauorte nichts entscheiden, bleibt sie	Pour chaque borne, le côté dont les appareils raccordés directement se trouvent à un autre emplacement que le bornier devient le côté externe ; là où les emplacements ne décident pas, il reste	En cada borne pasa a ser externo el lado cuyos aparatos conectados directamente están en otra ubicación que la regleta; donde las ubicaciones no deciden, se queda como está
 The side of {} is open	Die Seite von {} ist offen	Le côté de {} est ouvert	El lado de {} está abierto
 The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Die Seiten einer offenen Klemme sind in der Zeichnung und den Listen getrennte Netze; Schutz, Kabeldimensionierung, Lasten und Kurzschluss werden mit geschlossener Klemme gerechnet	Les côtés d'une borne ouverte sont des réseaux séparés dans le dessin et les listes ; protection, dimensionnement des câbles, charges et court-circuit sont calculés avec la borne fermée	Los lados de un borne abierto son redes separadas en el dibujo y las listas; protección, dimensionado de cables, cargas y cortocircuito se calculan con el borne cerrado
 The simulation is to start this program to reach a PLC outside it:	Die Simulation soll dieses Programm starten, um eine SPS außerhalb von ihr zu erreichen:	La simulation doit lancer ce programme pour atteindre un automate hors d'elle :	La simulación va a iniciar este programa para llegar a un PLC fuera de ella:
@@ -7029,6 +7045,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {}: over all cores	{}: über alle Adern	{} : sur tous les conducteurs	{}: sobre todos los conductores
 {}: over the cores {}	{}: über die Adern {}	{} : sur les conducteurs {}	{}: sobre los conductores {}
 {}: pin {}	{}: Pin {}	{} : broche {}	{}: pin {}
+{}: sides swapped at {} terminals; the locations do not decide at {}	{}: Seiten an {} Klemmen getauscht; an {} entscheiden die Einbauorte nichts	{} : côtés inversés sur {} bornes ; les emplacements ne décident pas sur {}	{}: lados intercambiados en {} bornes; las ubicaciones no deciden en {}
 {}: strip {} mm, {}	{}: abisolieren {} mm, {}	{} : dénuder {} mm, {}	{}: pelar {} mm, {}
 {}: the cable has no core for its kind of conductor	{}: das Kabel hat keine Ader für diese Art Leiter	{} : le câble n'a pas de conducteur de ce type	{}: el cable no tiene un conductor para ese tipo
 {}: the cores that fit are in use	{}: die passenden Adern sind belegt	{} : les conducteurs qui conviennent sont utilisés	{}: los conductores que sirven están en uso

@@ -143,7 +143,6 @@ Commercial data	Date comerciale
 Compacting the database…	Se compactează baza de date…
 Company	Companie
 Comparison schemes	Scheme de comparare
-Component	Componentă individuală
 Components (assembly)	Componente (ansamblu)
 Condition	Condiție
 Conductor	Conductor
@@ -459,6 +458,7 @@ Lifecycle	Ciclu de viață
 Light	Luminos
 Light distribution	Distribuția luminoasă
 Lighting	Iluminat
+Limit	Limită
 Limit (%)	Limită (%)
 Limit of the glare rating	Limita indicelui de orbire
 Limits	Limite
@@ -1032,6 +1032,7 @@ Tags to be numbered later (-K1?)	Identificatori de numerotat ulterior (-K1?)
 Target	Destinație
 Task area	Zonă de lucru
 Technical data	Date tehnice
+Temperature	Temperatură
 Temperature-rise verification (IEC 61439-1)	Verificarea încălzirii (IEC 61439-1)
 Terminal	Bornă
 Terminal diagram	Schemă de borne

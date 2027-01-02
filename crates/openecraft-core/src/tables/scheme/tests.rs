@@ -99,6 +99,18 @@ fn a_scheme_that_could_not_be_read_back_is_refused() {
     assert_eq!(new("", "").unwrap().columns.len(), column_count(&prj, TableKind::Devices));
 }
 
+/// The export of a profile without a table is that of the devices: the profile reads it back.
+#[test]
+fn a_scheme_without_a_table_is_one_of_the_devices() {
+    let mut prj = demo_project();
+    let mut p = profile("Description", "", "");
+    p.options.remove("table");
+    assert_eq!(Scheme::of_profile(&prj, &p).unwrap().kind, TableKind::Devices);
+    prj.integration.export_profiles.push(p);
+    assert_eq!(schemes(&prj, TableKind::Devices).len(), 1);
+    assert!(schemes(&prj, TableKind::Cables).is_empty());
+}
+
 #[test]
 fn a_file_with_foreign_headings_is_refused_without_its_scheme() {
     let mut prj = demo_project();

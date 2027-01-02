@@ -1781,6 +1781,7 @@ impl App {
         self.eng.optimize.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.eng.generate.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.part_classes.take_if(|d| d.of == Some(self.current));
+        self.numbering_ui.paste.take_if(|q| q.project.is_none_or(|n| n == self.current));
         self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
@@ -1830,6 +1831,7 @@ impl App {
         self.eng.optimize.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.eng.generate.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.part_classes.take_if(|d| d.of == Some(self.current));
+        self.numbering_ui.paste.take_if(|q| q.project.is_none_or(|n| n == self.current));
         self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.bulk_replace = Default::default();

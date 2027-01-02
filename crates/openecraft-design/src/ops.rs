@@ -1819,6 +1819,11 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
     paste_as(prj, page_i, clip, at, PasteTags::New)
 }
 
+/// Whether the user is asked for the tags before `clip` is pasted: the project says so and the clip has devices.
+pub fn asks_for_tags(prj: &Project, clip: &Clip) -> bool {
+    prj.device_tags.paste_ask && clip.symbols.iter().any(|s| !s.tag.is_empty())
+}
+
 /// [`paste_mapped`] with the tags of the devices the target has already as `rule` says.
 pub fn paste_as(prj: &mut Project, page_i: usize, clip: &Clip, at: P, rule: impl Into<PasteRule>) -> Pasted {
     paste_with(prj, page_i, clip, at, false, rule.into())

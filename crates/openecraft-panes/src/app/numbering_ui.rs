@@ -4,9 +4,11 @@
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::allocation::{DeviceTags, PasteTags, TagFormat};
-use openecraft_core::engine::{FieldValue, Op, TypedOp};
+use openecraft_core::engine::{FieldValue, Op, Origin, TypedOp};
+use openecraft_core::geom::P;
 use openecraft_core::model::Project;
 use openecraft_core::numbering::{self, DeviceNumbering, PageNumbering, PlannedDevice};
+use openecraft_core::ops::{Clip, PasteRule};
 use openecraft_core::structure::{self, Dt};
 use openecraft_i18n::{tr, tr_fmt};
 use serde_json::json;
@@ -38,10 +40,74 @@ pub struct NumberingUi {
     pub letters: String,
     /// The settings of new device tags as edited.
     pub tags: Option<TagsDraft>,
+    /// The paste waiting for the answer which tags its devices get.
+    pub paste: Option<PasteQuestion>,
     /// The name the settings of wires or devices are kept by as a scheme, as typed.
     pub scheme: String,
     /// The scheme whose filter limits the numbering of the wires; empty: all.
     pub run_filter: String,
+}
+
+/// What waits for the answer to the question.
+#[derive(Clone, Debug)]
+pub enum Asked {
+    Clip { clip: Box<Clip>, at: P },
+    /// Multiple copy of items, each copy a distance (mm) further.
+    Copies { items: BTreeSet<u64>, count: usize, by: (f32, f32) },
+}
+
+/// The question at a paste (roadmap F25.8): what is pasted where, and the answer as chosen so far.
+#[derive(Clone, Debug)]
+pub struct PasteQuestion {
+    pub what: Asked,
+    /// The open project it is asked for, whichever is in front; None: the one in front.
+    pub project: Option<u32>,
+    /// The id of the page as it was when the paste was asked for.
+    pub page: u64,
+    pub tags: PasteTags,
+    /// The project takes the answer for every paste and does not ask again.
+    pub always: bool,
+}
+
+impl PasteQuestion {
+    /// The question on the page at row `page`, with the choice of the project first.
+    pub fn new(prj: &Project, page: usize, what: Asked) -> PasteQuestion {
+        PasteQuestion { what, project: None, page: prj.pages[page].id, tags: prj.device_tags.paste, always: false }
+    }
+
+    /// How the devices get their tags by the answer; the groups the project does not number keep theirs.
+    pub fn rule(&self) -> PasteRule {
+        PasteRule { tags: self.tags, by_group: true }
+    }
+
+    /// The choices and buttons: true pastes, false cancels.
+    pub fn ui(&mut self, ui: &mut egui::Ui) -> Option<bool> {
+        for tags in PasteTags::ALL {
+            ui.radio_value(&mut self.tags, tags, paste_tags_name(tags));
+        }
+        ui.checkbox(&mut self.always, tr("Always paste this way in this project")).on_hover_text(tr("Device tags… switches the question on again."));
+        ui.horizontal(|ui| {
+            let paste = ui.button(match self.what {
+                Asked::Clip { .. } => tr("Paste"),
+                Asked::Copies { .. } => tr("Copy"),
+            });
+            // Enter pastes.
+            if ui.memory(|m| m.focused().is_none()) {
+                paste.request_focus();
+            }
+            let cancel = ui.button(tr("Cancel"));
+            if paste.clicked() { Some(true) } else { cancel.clicked().then_some(false) }
+        })
+        .inner
+    }
+}
+
+/// The project pastes with `tags` from now on and does not ask again: one undo step of its own.
+pub fn always_paste(session: &mut Session, tags: PasteTags) -> Result<(), String> {
+    let before = session.prj.device_tags.clone();
+    let after = DeviceTags { paste: tags, paste_ask: false, ..before.clone() };
+    let op = TypedOp::set_field(FieldValue::device_tags(before), FieldValue::device_tags(after));
+    session.edit_ops(Origin::Editor, "device_tags", vec![Op::Typed(op)]).map(|_| ()).map_err(|e| e.to_string())
 }
 
 /// The settings of new device tags being edited: a format being typed may not be readable yet, so the draft is

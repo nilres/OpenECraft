@@ -421,7 +421,7 @@ pub fn tables_pane(session: &mut Session, plugins: &Plugins, st: &mut TablesUi, 
             Action::Export => out.csv = Some((format!("{}.csv", kind.key()), tables::to_csv(&session.prj, kind, &all))),
             Action::ExportXlsx => out.xlsx = Some((format!("{}.xlsx", kind.key()), tables::to_xlsx(&session.prj, kind, &all))),
             Action::Import => {
-                st.importing.clone_from(&st.scheme);
+                st.importing = profile.map(|p| p.name.clone()).unwrap_or_default();
                 out.import = Some(kind);
             }
             Action::Scheme(ask) => problems.extend(scheme_step(session, st, kind, ask).err()),
@@ -445,10 +445,12 @@ pub fn scheme_step(session: &mut Session, st: &mut TablesUi, kind: TableKind, as
             st.scheme = name;
         }
         SchemeAsk::Delete => {
-            let name = st.scheme.clone();
+            let name = edit.saved.clone();
             if !name.is_empty() {
                 edit_copy(session, "remove_export_profile", |prj| openecraft_core::interchange::remove_profile(prj, &name).map(|_| ()))?;
-                st.scheme.clear();
+                if st.scheme == name {
+                    st.scheme.clear();
+                }
             }
         }
         SchemeAsk::Close => {}

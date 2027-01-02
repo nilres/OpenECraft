@@ -76,7 +76,7 @@ impl Scheme {
             return Err(tr_fmt!("The export profile {} is no scheme of a table", p.name));
         }
         let text = |n: &str| p.options.get(n).map(String::as_str).unwrap_or_default();
-        let scheme = Scheme::new(prj, text("table"), text("columns"), text("information"), text("filter"))?;
+        let scheme = Scheme::new(prj, table_of(p), text("columns"), text("information"), text("filter"))?;
         Ok(Scheme { language: p.language.clone(), ..scheme })
     }
 
@@ -130,9 +130,14 @@ pub fn is_scheme(p: &ExportProfile) -> bool {
     p.exporter == XLSX || p.exporter == CSV
 }
 
+/// The key of the table of a scheme: the devices when it names none, as its export has them.
+fn table_of(p: &ExportProfile) -> &str {
+    p.options.get("table").map(|t| t.trim()).filter(|t| !t.is_empty()).unwrap_or(TableKind::Devices.key())
+}
+
 /// The schemes of the table `kind` among the export profiles of the project.
 pub fn schemes(prj: &Project, kind: TableKind) -> Vec<&ExportProfile> {
-    crate::interchange::profiles(prj).into_iter().filter(|p| is_scheme(p) && p.options.get("table").is_some_and(|t| TableKind::from_key(t) == Some(kind))).collect()
+    crate::interchange::profiles(prj).into_iter().filter(|p| is_scheme(p) && TableKind::from_key(table_of(p)) == Some(kind)).collect()
 }
 
 /// How the columns of a file are found that a scheme has written.

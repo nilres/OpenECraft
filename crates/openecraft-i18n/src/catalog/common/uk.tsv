@@ -143,7 +143,6 @@ Commercial data	Комерційні дані
 Compacting the database…	Стискання бази даних…
 Company	Компанія
 Comparison schemes	Схеми порівняння
-Component	Компонент
 Components (assembly)	Компоненти (збірка)
 Condition	Умова
 Conductor	Провідник
@@ -459,6 +458,7 @@ Lifecycle	Життєвий цикл
 Light	Світла
 Light distribution	Світлорозподіл
 Lighting	Освітлення
+Limit	Межа
 Limit (%)	Межа (%)
 Limit of the glare rating	Межа оцінки засліплення
 Limits	Граничні значення
@@ -1032,6 +1032,7 @@ Tags to be numbered later (-K1?)	Позначення для пізнішої н
 Target	Ціль
 Task area	Зона зорової задачі
 Technical data	Технічні дані
+Temperature	Температура
 Temperature-rise verification (IEC 61439-1)	Перевірка перевищення температури (IEC 61439-1)
 Terminal	Клема
 Terminal diagram	Схема клем

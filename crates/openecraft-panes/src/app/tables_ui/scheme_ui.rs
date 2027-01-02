@@ -21,6 +21,8 @@ pub struct EditColumn {
 /// A scheme being edited.
 #[derive(Clone, Debug, PartialEq)]
 pub struct SchemeEdit {
+    /// The name of the scheme it was opened from; empty: a new one.
+    pub saved: String,
     pub name: String,
     pub language: String,
     pub filter: String,
@@ -36,12 +38,12 @@ impl SchemeEdit {
         let column = |index: usize, shown: bool| EditColumn { name: name(index), index, shown, information: false, heading: String::new() };
         let total = tables::column_count(prj, kind);
         let Some(p) = p else {
-            return SchemeEdit { name: String::new(), language: String::new(), filter: String::new(), csv: false, columns: (0..total).map(|i| column(i, true)).collect() };
+            return SchemeEdit { saved: String::new(), name: String::new(), language: String::new(), filter: String::new(), csv: false, columns: (0..total).map(|i| column(i, true)).collect() };
         };
         let of = scheme::Scheme::of_profile(prj, p).map(|s| s.columns).unwrap_or_default();
         let mut columns: Vec<EditColumn> = of.iter().map(|c| EditColumn { information: c.information, heading: c.heading.clone().unwrap_or_default(), ..column(c.index, true) }).collect();
         columns.extend((0..total).filter(|i| !of.iter().any(|c| c.index == *i)).map(|i| column(i, false)));
-        SchemeEdit { name: p.name.clone(), language: p.language.clone(), filter: p.options.get("filter").cloned().unwrap_or_default(), csv: p.exporter == scheme::CSV, columns }
+        SchemeEdit { saved: p.name.clone(), name: p.name.clone(), language: p.language.clone(), filter: p.options.get("filter").cloned().unwrap_or_default(), csv: p.exporter == scheme::CSV, columns }
     }
 
     /// The export profile of the scheme, once it is one: a name, a column at least, no heading twice.
@@ -63,12 +65,16 @@ impl SchemeEdit {
         if old.is_some_and(|p| !scheme::is_scheme(p)) {
             return Err(tr_fmt!("The export profile {} is no scheme of a table", self.name.trim()));
         }
+        // Another scheme, maybe of another table, is not written over.
+        if old.is_some_and(|p| p.name != self.saved) {
+            return Err(tr_fmt!("{} exists already", self.name.trim()));
+        }
         let p = ExportProfile {
             name: self.name.trim().to_string(),
             exporter: if self.csv { scheme::CSV } else { scheme::XLSX }.to_string(),
             language: self.language.clone(),
             options: options.into_iter().filter(|(_, v)| !v.is_empty()).map(|(k, v)| (k.to_string(), v)).collect(),
-            charset: None,
+            charset: old.and_then(|p| p.charset.clone()),
         };
         scheme::Scheme::of_profile(prj, &p)?.headings(prj)?;
         Ok(p)
@@ -105,7 +111,7 @@ pub fn scheme_editor(ui: &mut egui::Ui, prj: &Project, kind: TableKind, edit: &m
         if ui.button(tr("Save")).clicked() {
             ask = Some(SchemeAsk::Save);
         }
-        if ui.button(tr("Delete")).clicked() {
+        if ui.add_enabled(!edit.saved.is_empty(), egui::Button::new(tr("Delete"))).clicked() {
             ask = Some(SchemeAsk::Delete);
         }
         if ui.button(tr("Close")).clicked() {
