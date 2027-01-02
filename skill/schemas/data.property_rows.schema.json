@@ -8634,7 +8634,7 @@
           "description": "Function text",
           "title": "cable.function_text"
         },
-        "0.563": {
+        "0.565": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8655,7 +8655,7 @@
           "description": "Report scheme",
           "title": "device.report_scheme"
         },
-        "0.564": {
+        "0.566": {
           "anyOf": [
             {
               "additionalProperties": false,

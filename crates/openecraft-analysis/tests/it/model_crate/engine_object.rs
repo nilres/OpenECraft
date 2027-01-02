@@ -373,7 +373,7 @@ fn a_segment_rename_with_the_devices_is_what_structure_rename_does() {
             let plan = plan_rename(&prj, seg.aspect, &seg.identifier, &new).unwrap();
             let mut parts = prj.clone();
             TypedOp::RenameSegment { id: seg.id, before: seg.identifier.clone(), after: new.clone() }.apply(&mut parts).unwrap();
-            openecraft_core::ops::rename_level_devices(&mut parts, seg.aspect, &seg.identifier, &new, &plan);
+            openecraft_core::ops::rename_level_devices(&mut parts, &|a, id| if a == seg.aspect { openecraft_core::structure::renamed(a, id, &seg.identifier, &new) } else { None }, &plan);
             assert!(parts == whole, "{name}: {} -> {new}", seg.identifier);
         }
     }

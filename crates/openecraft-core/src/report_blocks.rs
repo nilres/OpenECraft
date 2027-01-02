@@ -298,8 +298,7 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
     let layout = form.and_then(|f| f.layout.clone());
     let graphic = layout.is_none() && view_graphic(kind, form, &part.view);
     let per_page = page_rows(kind, form, graphic);
-    let most = if part.rows > 0 { per_page.min(part.rows) } else { per_page };
-    let shown: Vec<usize> = rows.iter().skip(part.first).take(most).copied().collect();
+    let shown = rows_of_page(&whole, &rows, &part, per_page, form);
     let more = rows.len().saturating_sub(part.first + shown.len());
     // Graphical and drawn forms read the columns in the report's own order.
     let cols: Vec<usize> = if graphic || layout.is_some() {
@@ -608,6 +607,25 @@ fn rows_from(rows: &[&str], first: usize, per_page: usize, keep: usize) -> usize
     if cut < keep && cut < per_page { per_page - cut } else { per_page }
 }
 
+/// The places in `rows` (rows of `table`) a new page starts at since a column of [`ReportForm::new_page`] changes.
+fn breaks(table: &Table, rows: &[usize], form: Option<&ReportForm>) -> Vec<usize> {
+    let cols: Vec<usize> = form.map(|f| f.new_page.iter().filter_map(|c| column(table, c)).collect()).unwrap_or_default();
+    let changes = |a: usize, b: usize| cols.iter().any(|&c| table.rows[a].get(c) != table.rows[b].get(c));
+    (1..rows.len()).filter(|&i| changes(rows[i - 1], rows[i])).collect()
+}
+
+/// The first of `breaks` after row `at`.
+fn next_break(breaks: &[usize], at: usize) -> Option<usize> {
+    breaks.get(breaks.partition_point(|b| *b <= at)).copied()
+}
+
+/// The rows of `rows` (rows of `table`) the page `part` shows.
+fn rows_of_page(table: &Table, rows: &[usize], part: &ReportPart, per_page: usize, form: Option<&ReportForm>) -> Vec<usize> {
+    let most = if part.rows > 0 { per_page.min(part.rows) } else { per_page };
+    let most = most.min(next_break(&breaks(table, rows, form), part.first).map_or(usize::MAX, |b| b - part.first));
+    rows.iter().skip(part.first).take(most).copied().collect()
+}
+
 /// The pages of a block: (group, first row) per page.
 pub fn block_pages(prj: &Project, an: &Analysis, block: &ReportBlock) -> Vec<(Option<String>, usize)> {
     block_pages_of(prj, an.report(prj, block.kind).as_deref(), block)
@@ -630,9 +648,23 @@ impl<'a> Shown<'a> {
         self.table.rows[row].get(group_column(&self.table, self.form)).map_or("", String::as_str)
     }
 
-    fn rows_of<'b>(&'b self, group: &'b str) -> impl Iterator<Item = &'b Vec<String>> {
+    /// The rows of a group, by their place in the table.
+    fn rows_of<'b>(&'b self, group: &'b str) -> impl Iterator<Item = usize> + 'b {
         let by = group_column(&self.table, self.form);
-        self.table.rows.iter().filter(move |r| r.get(by).is_some_and(|g| g == group))
+        (0..self.table.rows.len()).filter(move |&i| self.table.rows[i].get(by).is_some_and(|g| g == group))
+    }
+
+    /// The first row of each page of the rows `own`, `fits` of which a page takes from a row on.
+    fn firsts(&self, own: &[usize], fits: impl Fn(usize) -> usize) -> Vec<usize> {
+        let breaks = breaks(&self.table, own, self.form);
+        let (mut firsts, mut at) = (vec![0], 0usize);
+        loop {
+            at = at.saturating_add(fits(at)).min(next_break(&breaks, at).unwrap_or(usize::MAX));
+            if at >= own.len() {
+                return firsts;
+            }
+            firsts.push(at);
+        }
     }
 }
 
@@ -688,22 +720,16 @@ fn pages_of_rows(block_rows: &BlockRows, block: &ReportBlock) -> Vec<(Option<Str
     let all = &block_rows.block;
     if !block.per_group {
         let per_page = per_page(all.form);
-        let rows: Vec<&str> = (0..all.table.rows.len()).map(|i| all.group(i)).filter(|g| matches(&block.groups, g)).collect();
-        let mut firsts = vec![0];
-        let mut at = 0;
-        loop {
-            at += rows_from(&rows, at, per_page, block.group_rows);
-            if at >= rows.len() {
-                return firsts.into_iter().map(|f| (None, f)).collect();
-            }
-            firsts.push(at);
-        }
+        let own: Vec<usize> = (0..all.table.rows.len()).filter(|&i| matches(&block.groups, all.group(i))).collect();
+        let rows: Vec<&str> = own.iter().map(|&i| all.group(i)).collect();
+        return all.firsts(&own, |at| rows_from(&rows, at, per_page, block.group_rows)).into_iter().map(|f| (None, f)).collect();
     }
     let mut out = Vec::new();
     for g in groups(&all.table, group_column(&all.table, all.form)).into_iter().filter(|g| matches(&block.groups, g)) {
         let shown = block_rows.shown(Some(&g));
-        let (n, per_page) = (shown.rows_of(&g).count(), per_page(shown.form));
-        out.extend((0..n.div_ceil(per_page).max(1)).map(|k| (Some(g.clone()), k * per_page)));
+        let own: Vec<usize> = shown.rows_of(&g).collect();
+        let per_page = per_page(shown.form);
+        out.extend(shown.firsts(&own, |_| per_page).into_iter().map(|f| (Some(g.clone()), f)));
     }
     if out.is_empty() && block.empty_page {
         out.push((None, 0));
@@ -779,7 +805,7 @@ fn result(prj: &Project, an: &Analysis, b: &ReportBlock) -> Option<String> {
     let mut content = serde_json::to_vec(&(b.kind.as_str(), &b.scheme, pages_of_rows(&block_rows, b), shown.table.header_keys(), rows)).ok()?;
     for (group, scheme) in &block_rows.of {
         let shown = block_rows.shown(Some(group));
-        content.extend(serde_json::to_vec(&(group, scheme, shown.table.header_keys(), shown.rows_of(group).collect::<Vec<_>>())).ok()?);
+        content.extend(serde_json::to_vec(&(group, scheme, shown.table.header_keys(), shown.rows_of(group).map(|i| &shown.table.rows[i]).collect::<Vec<_>>())).ok()?);
     }
     Some(format!("{}:{}", openecraft_i18n::lang().code(), &blake3::hash(&content).to_hex()[..16]))
 }

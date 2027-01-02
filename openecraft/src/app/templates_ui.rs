@@ -78,7 +78,7 @@ impl App {
         };
         // A template made with the US conventions keeps them.
         let us = openecraft_core::us::inches(&t);
-        self.templates_ui.start = Some(Start { template: t, values, name: String::new(), creator, date: openecraft_ui::io::local_today(), us });
+        self.templates_ui.start = Some(Box::new(Start { template: t, values, name: String::new(), creator, date: openecraft_ui::io::local_today(), us }));
     }
 
     /// Starts the project of `s`; the template goes to the top of those used lately once
