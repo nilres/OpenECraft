@@ -259,14 +259,20 @@ fn shared_ends(mut prj: Project) -> usize {
     prj.layout.twin_ferrules = true;
     let an = Analysis::build(&prj);
     let panel = rows_of(&prj, &an, Source::Panel(None)).unwrap_or_default();
-    // The part at the end `at` of the wire to `to`, if that wire is in the list.
-    let part = |at: &str, to: &str| panel.iter().find_map(|r| if r[8] == at && r[12] == to { Some(r[10].clone()) } else if r[12] == at && r[8] == to { Some(r[14].clone()) } else { None });
+    // The parts at the ends `at` of the wires to `to` in the list.
+    let parts = |at: &str, to: &str| -> Vec<&str> { panel.iter().filter_map(|r| if r[8] == at && r[12] == to { Some(r[10].as_str()) } else if r[12] == at && r[8] == to { Some(r[14].as_str()) } else { None }).collect() };
     let mut shared = 0;
     for r in &panel {
         for (at, to) in [(&r[8], &r[12]), (&r[12], &r[8])] {
             let Some(twin) = an.ends.twin(&prj, at, to) else { continue };
-            let here = part(at, to).unwrap();
-            match part(at, &twin.with) {
+            let here = parts(at, to);
+            if twin.with == *to {
+                // Two wires between the same points: one of them names it.
+                assert_eq!(here.iter().filter(|p| !p.is_empty()).count(), here.len().div_ceil(2), "{at} {to}: {here:?}");
+                continue;
+            }
+            let here = here[0];
+            match parts(at, &twin.with).first() {
                 Some(other) => {
                     assert!(here.is_empty() != other.is_empty(), "{at}: {here} {other}");
                     shared += 1;

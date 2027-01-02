@@ -305,10 +305,22 @@ pub(crate) fn rows_if_any(prj: &Project, an: &Analysis, source: Source) -> Resul
 fn panel_rows(prj: &Project, an: &Analysis, enclosure: Option<usize>) -> Vec<ProcessingRow> {
     let wires: Vec<_> = harness::panel_wires(prj, an).into_iter().filter(|(w, _)| w.length > 0.0 && enclosure.is_none_or(|e| w.enclosure == e)).collect();
     let listed: HashSet<[String; 2]> = wires.iter().map(|(w, _)| harness::key(&w.from, &w.to)).collect();
+    // The ends whose twin ferrule is named at one of two wires between the same points and still goes onto the other.
+    let mut open: HashSet<[String; 2]> = HashSet::new();
     // Part and stripping length of the end `at` of the wire to `to`.
-    let end = |at: &str, to: &str, cross_section: &str| {
+    let mut end = |at: &str, to: &str, cross_section: &str| {
         let Some(e) = an.ends.end(prj, at, to, cross_section) else { return (String::new(), 0.0) };
-        let named = e.shared && an.ends.twin(prj, at, to).is_some_and(|t| listed.contains(&harness::key(at, &t.with)));
+        let named = an.ends.twin(prj, at, to).is_some_and(|t| {
+            if t.with != to {
+                return e.shared && listed.contains(&harness::key(at, &t.with));
+            }
+            let this = [at.to_string(), to.to_string()];
+            let second = open.remove(&this);
+            if !second {
+                open.insert(this);
+            }
+            second
+        });
         (if named { String::new() } else { e.part() }, e.strip)
     };
     let none = String::new;
