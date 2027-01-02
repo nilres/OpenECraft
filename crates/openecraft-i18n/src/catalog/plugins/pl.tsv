@@ -91,6 +91,7 @@ Also the terminal parts that do not fit, with the reason	Także artykuły zacisk
 Also what inactive project options switch off; these hits name their option	Także to, co wyłączają nieaktywne opcje projektu; te trafienia podają swoją opcję
 Altitude of the site in m	Wysokość miejsca instalacji w m n.p.m.
 Ambient temperature of the conductors in °C	Temperatura otoczenia przewodów w °C
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	Uchwyt wstawiania ma handle_x i handle_y i jest dla makra z elementów strony
 An object without a value of its own takes the value of the innermost region that contains it and has one	Obiekt bez własnej wartości przejmuje wartość najbardziej wewnętrznego obszaru, który go zawiera i ma wartość
 An outline is the shape and the size of the cutout	Obrys to kształt i rozmiar wycięcia
 An outline needs {} points at least	Obrys wymaga co najmniej {} punktów
@@ -134,6 +135,7 @@ Bonding point	Punkt połączenia wyrównawczego
 Border around the text	Obramowanie wokół tekstu
 Both classes are needed	Wymagane są obie klasy
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Przenosi symbole, teksty, obrazy i kształty na wierzch innych tego samego rodzaju
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Ujednolica teksty funkcji urządzenia: nadaje wszystkim jego funkcjom na stronach jeden tekst albo poszczególnym funkcjom po jednym. Tłumaczenia podążają za tekstem
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Budynek (miejsce, np. +B1); bez budynku i dachu: naziemne pole na działce
 Building (location, e.g. +B1); without it: all buildings	Budynek (lokalizacja, np. +B1); bez niego: wszystkie budynki
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Budynki instalacji z poziomami, szachtami, schodami i dachami z polami PV, uziomami i ochroną odgromową, pomieszczeniami na poziomach i połączeniami między budynkami
@@ -149,6 +151,7 @@ CNC programs for drilling, milling and punching machines, copper bar bending, en
 Cable tag (default: the next free -W)	Oznaczenie kabla (domyślnie: następne wolne -W)
 Cable tag, e.g. -W1	Oznaczenie kabla, np. -W1
 Cable type (default: NYM-J for its cores and cross-section)	Typ kabla (domyślnie: NYM-J dla jego żył i przekroju)
+Cable {} was not generated	Kabel {} nie został wygenerowany
 Calculates the daylight factor of a room or of every room: the light on the working plane under an overcast sky in percent of the light outside under the open sky, through the windows in outer walls and the roof windows and reflected by ceiling, walls, floor and furniture, the luminaires off. For every room the average, the median (what half of the working plane reaches), the smallest and the largest value, the daylight factor asked for with the share of the working plane that has it, and its windows; with points the value of every point	Oblicza współczynnik światła dziennego pomieszczenia lub każdego pomieszczenia: światło na płaszczyźnie roboczej pod pochmurnym niebem w procentach światła na zewnątrz pod otwartym niebem, przez okna w ścianach zewnętrznych i okna dachowe oraz odbite od sufitu, ścian, podłogi i mebli, przy wyłączonych oprawach. Dla każdego pomieszczenia średnią, medianę (wartość, którą osiąga połowa płaszczyzny roboczej), wartość najmniejszą i największą, wymagany współczynnik światła dziennego z udziałem płaszczyzny roboczej, który go ma, oraz jego okna; z points wartość każdego punktu
 Calculates the daylight of a room or of every room at the moment of the plot (set_daylight): the illuminance on the working plane in lx under the sun where it stands then and the sky of that hour, clear, partly cloudy or overcast, through the windows and reflected by the room, the luminaires off. For every room the average, the value half of the working plane reaches, the darkest and the brightest point, how many patches of sunlight lie on its floor and walls and how many hours the sun shines into it on that day, and the glare from the windows at the observers or, without any, at assumed seats: the daylight glare probability (DGP) at the seat with the most and its class, imperceptible, perceptible, disturbing or intolerable. The plot needs the latitude and the longitude of its reference point	Oblicza światło dzienne pomieszczenia lub każdego pomieszczenia w momencie ustawionym dla działki (set_daylight): natężenie oświetlenia na płaszczyźnie roboczej w lx pod słońcem tam, gdzie wtedy stoi, i niebem tej godziny, pogodnym, częściowo zachmurzonym lub pochmurnym, przez okna i odbite przez pomieszczenie, przy wyłączonych oprawach. Dla każdego pomieszczenia średnią, wartość, którą osiąga połowa płaszczyzny roboczej, najciemniejszy i najjaśniejszy punkt, ile plam słońca leży na jego podłodze i ścianach i przez ile godzin słońce świeci do niego tego dnia, oraz olśnienie od okien u obserwatorów lub, jeśli ich nie ma, na przyjętych miejscach siedzących: prawdopodobieństwo olśnienia światłem dziennym (DGP) na miejscu z największym i jego klasę: niezauważalne, zauważalne, przeszkadzające lub nieznośne. Działka potrzebuje szerokości i długości geograficznej swojego punktu odniesienia
 Calculates the daylight of a room or of every room over the year of weather of the plot (set_weather), the luminaires off: the daylight autonomy – the share of the hours of use in which daylight alone gives the illuminance the room asks for – on average over the working plane and the share of the plane where it is at least half, the shares of the hours of use in which the plane is too dark (below 100 lx), lit of use and too bright (above 3000 lx), the hours in which the sun shines on the plane through the bare windows, the hours of use with the blinds lowered, the illuminance on average in the hours of use of each month and the share of the hours of use with disturbing glare from the windows (a daylight glare probability above 0.40) at the observers or at assumed seats. The blinds of a room are lowered as they are set in the hours in which the sun shines on its working plane, or stay so all year (set_room_lighting, blinds_fixed). The hours of use follow the use of the room. A room takes some seconds	Oblicza światło dzienne pomieszczenia lub każdego pomieszczenia w ciągu roku pogodowego działki (set_weather), przy wyłączonych oprawach: autonomię światła dziennego – udział godzin użytkowania, w których samo światło dzienne daje natężenie oświetlenia wymagane przez pomieszczenie – średnio na płaszczyźnie roboczej oraz udział płaszczyzny, na której wynosi ona co najmniej połowę, udziały godzin użytkowania, w których płaszczyzna jest za ciemna (poniżej 100 lx), użytecznie oświetlona i za jasna (powyżej 3000 lx), godziny, w których słońce świeci na płaszczyznę przez odsłonięte okna, godziny użytkowania z opuszczonymi osłonami, średnie natężenie oświetlenia w godzinach użytkowania każdego miesiąca oraz udział godzin użytkowania z przeszkadzającym olśnieniem od okien (prawdopodobieństwo olśnienia światłem dziennym powyżej 0,40) u obserwatorów lub na przyjętych miejscach siedzących. Osłony pomieszczenia są opuszczone tak, jak ustawiono, w godzinach, w których słońce świeci na jego płaszczyznę roboczą, lub pozostają tak przez cały rok (set_room_lighting, blinds_fixed). Godziny użytkowania wynikają z przeznaczenia pomieszczenia. Jedno pomieszczenie zajmuje kilka sekund
@@ -352,7 +355,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Oznaczenia urządzeń członków w kolejności miejsc, oddzielone przecinkami lub spacjami
 Device {} already exists; with merge, {} joins it	Urządzenie {} już istnieje; z merge {} zostanie z nim połączone
 Device {} is not numbered: it is on a released page or not among the devices to number	Urządzenie {} nie jest numerowane: znajduje się na wydanej stronie lub nie należy do numerowanych urządzeń
-Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Urządzenia, które projekt już zawiera: new (domyślnie; kopie są urządzeniami z własnymi oznaczeniami) lub keep (skopiowane funkcje dołączają do urządzenia o tym samym oznaczeniu)
+Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Urządzenia, które projekt już zawiera: new (domyślnie; kopie są urządzeniami z własnymi oznaczeniami), keep (skopiowane funkcje dołączają do urządzenia o tym samym oznaczeniu) lub later (osobne urządzenia z oznaczeniem takim jak -K1? dla renumber_devices z only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Urządzenia z artykułami wycofywanymi lub wycofanymi oraz ich zamiana na następców
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Urządzenia, przewody, potencjały, kable, listwy zaciskowe, PLC, zabudowa szafy, technika płynowa, obliczenia elektryczne, struktura i tłumaczenia
 Diameter in mm	Średnica w mm
@@ -404,6 +407,7 @@ Draws a wire through two or more points	Rysuje przewód przez dwa lub więcej pu
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Rysuje przewody w ich kolorze na stronach schematu i w eksporcie PDF / SVG lub na czarno
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	Rysuje przewody między wolnymi punktami przyłączenia symboli leżącymi naprzeciw siebie oraz do wolnych ramion trójników i narożników
 Drilling list of a sheet (CSV)	Lista otworów blachy (CSV)
+Drilling pattern for those of the devices whose part has it; empty for the part's own	Wzór wierceń dla tych urządzeń, których artykuł go ma; pusty: własny wzór artykułu
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	Klasy EMC kabli (wyjście napędu, analogowe, mocy, sygnałowe, ekran) i problemy EMC
 Each end of a dimension needs a place (x and y) or an item	Każdy koniec wymiaru wymaga miejsca (x i y) lub elementu
 Earth electrode: its name	Uziom: jego nazwa
@@ -510,6 +514,7 @@ Functional assignment filter (==)	Filtr przyporządkowania funkcjonalnego (==)
 Functions with an adopted tag keep it instead of adopting that of their new neighbour	Funkcje z przejętym oznaczeniem zachowują je zamiast przejmować oznaczenie nowego sąsiada
 Furniture: its id as list_lighting shows it	Mebel: jego id tak, jak pokazuje je list_lighting
 Further device tags of the loop, separated by commas or blanks	Dalsze oznaczenia urządzeń pętli, oddzielone przecinkami lub spacjami
+Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	Kolejne strony makra z kilkoma stronami, w kolejności wstawiania po page: nazwy stron oddzielone przecinkami (nie z ids)
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Dalsze parametry eksportu jako nazwa=wartość, rozdzielone przecinkami (zobacz list_exports), np. harness=-WH1
 Fuse overview	Zestawienie zabezpieczeń
 Gap between devices side by side	Odstęp między urządzeniami obok siebie
@@ -524,8 +529,11 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Podaj oznaczenie urządzenia lub numer części
 Give a macro box, the name of a macro or all	Podaj ramkę makra, nazwę makra lub wszystkie
 Give a macro or the name of one the project has	Podaj makro lub nazwę makra projektu
+Give connections, pages or devices, not several of them	Podaj połączenia, strony albo urządzenia, nie kilka z nich
 Give either a page or a building and a level	Podaj stronę albo budynek i poziom
 Give either before or steps	Podaj before albo steps
+Give either ids or pages: a macro of several pages holds them whole	Podaj ids albo pages: makro z kilkoma stronami zawiera je w całości
+Give either text or texts	Podaj albo text, albo texts
 Give either view or definition	Podaj albo view, albo definition
 Give items to add or to release	Podaj elementy do dodania lub zwolnienia
 Give only one of {}	Podaj tylko jedno z {}
@@ -641,6 +649,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Wysokość wewnętrzna w mm (0 = bez ograniczenia)
 Inner radius as a multiple of the thickness	Promień wewnętrzny jako wielokrotność grubości
 Inner width in mm (0 = no limit)	Szerokość wewnętrzna w mm (0 = bez ograniczenia)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Uchwyt wstawiania, punkt strony, który przy wstawianiu makra trafia na x i y: x w mm (domyślnie: lewy górny róg elementów)
+Insertion handle: y in mm, downwards	Uchwyt wstawiania: y w mm, w dół
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Wstawia makro 3D jako zespół: zakotwiczone elementy na swoje miejsce, pozostałe względem x / y na ścianie
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Wstawia natywne makro z jego definicjami symboli: na stronie jako ramkę makra lub jako nową stronę po niej, jeśli zawiera całą stronę
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Plan instalacji: wyświetlane aspekty oznaczeń urządzeń, oddzielone przecinkami (assignment, function, installation, location, other, product lub ==, =, ++, +, #, -); all: pełne oznaczenie
@@ -769,7 +779,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Wyświetla listę pętli AKPiA planowania wstępnego i przyrządów P&ID z ich urządzeniami i stanem projektowania
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Wyświetla trójniki, narożniki, skrzyżowania i mostki z ich prowadzeniem i przewodami ich połączenia
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Wyświetla akcesoria pasujące do części lub części urządzenia oraz części, do których pasuje akcesorium (części projektu, katalogi wbudowane i dołączone)
-Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Wyświetla zestawienie materiałów w grupach: każdy artykuł z ilością, odwołania do artykułu urządzeń (oznaczenie z indeksem dla set_device_part_quantity i id dla replace_device_part) oraz co jeszcze go potrzebuje
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it; places: the enclosures, their items and the cables that hold the part, each with the command that gives it another part	Wyświetla zestawienie materiałów w grupach: każdy artykuł z ilością, odwołania do artykułu urządzeń (oznaczenie z indeksem dla set_device_part_quantity i id dla replace_device_part) oraz co jeszcze go potrzebuje; places: obudowy, ich elementy i kable, które mają ten artykuł, każde z poleceniem nadającym inny artykuł
 Lists the checks of the project check (built-in and of plugins) and whether they run	Wyświetla listę kontroli wchodzących w skład kontroli projektu (wbudowanych i z wtyczek) oraz informację, czy są uruchamiane
 Lists the code steps of plugins a report definition can name (code): name and title	Wyświetla kroki kodu wtyczek, które definicja raportu może wskazać (code): nazwa i tytuł
 Lists the connection classes with the number of wires that refer to each	Wyświetla klasy połączeń z liczbą przewodów, które się do nich odwołują
@@ -788,6 +798,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Wyświetla listę urządzeń płynowych z cewkami elektromagnetycznymi lub powiązaniami oraz powiązanych z nimi urządzeń elektrycznych
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Wyświetla listę sieci płynowych: każdy przewód węża z rodzajem przewodu (ciśnieniowy, roboczy, powrotny, sterujący …), medium, średnicą i przyłączami z ich funkcją
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Wyświetla listę definicji funkcji z kategorią, rodzajem szablonu funkcji, literą kodu, symbolem domyślnym i użyciem
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Wyświetla funkcje urządzenia na stronach z ich tekstami: definicja, rodzaj przedstawienia, oznaczenie, punkty przyłączeniowe i pozycja; inherited to tekst funkcji ścieżki pokazywany przy braku własnego, released oznacza, że wydana strona zachowuje tekst
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Wyświetla listę węży i rur (połączeń między przyłączami płynowymi) z medium, średnicą nominalną, kolorem i długością
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Wyświetla listę elementów zabudowy szafy w kolejności montażu z miejscem, rozmiarem, artykułem i stanem montażu
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Wyświetla listę schematów oznaczania dla programów do oznaczania (wbudowanych i projektu) oraz wybrany schemat
@@ -1124,7 +1135,7 @@ Only the area around the items, in the middle	Tylko obszar wokół elementów, p
 Only the blocks of this report, e.g. terminal_diagram	Tylko bloki tego raportu, np. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Tylko urządzenia tej struktury i tego, co leży poniżej, np. =A1, +L1 lub =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Tylko urządzenia wklejone do późniejszej numeracji (-K1?); wszystkie inne zachowują swoje oznaczenia
-Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Tylko identyfikatory aspektu mają pole dodatkowe, kody aspektu strony nie
+Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	Tylko otwory i wycięcia tych elementów, oddzielonych przecinkami: oznaczenia urządzeń lub identyfikatory elementów (domyślnie: wszystkie)
 Only the items of this kind, e.g. part, symbol or title_block	Tylko elementy tego rodzaju, np. part, symbol lub title_block
 Only the items whose number starts with these segments, e.g. 1.10	Tylko elementy, których numer zaczyna się od tych segmentów, np. 1.10
 Only the objects of this work area	Tylko obiekty tego obszaru roboczego
@@ -1135,6 +1146,7 @@ Only the settings that come from this level: default, company, workstation, user
 Only the symbols of this device or the cable definitions of this cable (its tag)	Tylko symbole tego urządzenia lub definicje kabla tego kabla (jego oznaczenie)
 Only the texts of this symbol, wire or cable definition line	Tylko teksty tego symbolu, przewodu lub linii definicji kabla
 Only these devices (tags separated by commas)	Tylko te urządzenia (oznaczenia oddzielone przecinkami)
+Only these faces, separated by commas: plate, door, left, right, rear, roof or bottom; door_left, door_right, plane1, plane2, ... for single sheets (default: all)	Tylko te powierzchnie, oddzielone przecinkami: plate, door, left, right, rear, roof, bottom; door_left, door_right, plane1, plane2, ... dla pojedynczych blach (domyślnie: wszystkie)
 Only these identifying letters (separated by commas, e.g. K,Q)	Tylko te litery kodu (rozdzielone przecinkami, np. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Tylko te elementy, jako <kind>:<key> oddzielone przecinkami (nazwy wypisane w odpowiedzi). Element oznaczony uncertain jest wysyłany tylko wtedy, gdy zostanie tu podany: historia nie pokazuje, że jego stan powstał ze stanu w bibliotece głównej, który wysłanie nadpisuje wszystkim
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Tylko te rodzaje, rozdzielone przecinkami: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
@@ -1240,6 +1252,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Umieszcza trójnik kierunkowy tam, gdzie spotykają się trzy przewody: wskazuje urządzenie, od którego wychodzą dwa przewody połączenia (źródło), i kolejność ich celów zamiast kolejności na schemacie
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Umieszcza skrzyżowanie kierunkowe tam, gdzie krzyżują się dwa przewody: łączy je, a każdy koniec jego linii jest łączony najpierw na wprost, a potem z jednym poprzecznym ramieniem
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Umieszcza symbol na stronie jako samodzielną funkcję; place_function rysuje istniejącą jeszcze raz. Bez oznaczenia używane jest następne wolne; styki pomocnicze otrzymują następne wolne numery styków swojego urządzenia
+Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card	Umieszcza w jednym kroku wszystkie funkcje urządzenia, które jego artykuły mają jeszcze wolne, jedna obok drugiej, każda z oznaczeniami punktów przyłączeniowych; zaciski, piny wtyczek i punkty PLC pozostają przy swojej listwie, wtyczce lub karcie
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Umieszcza obudowę (+CAB1), urządzenie (-M1) lub lokalizację maszyny (+M1) w węźle sieci tras
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Umieszcza akcesorium obudowy (wentylator, filtr, dławik kablowy, oświetlenie, uchwyt, szynę PE) na ścianie
 Places of the group (0 = not limited)	Miejsca grupy (0 = bez ograniczenia)
@@ -1540,6 +1553,8 @@ Shows the settings of the project check: checks switched off, changed message le
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Pokazuje normy projektu w ich kolejności, listy pojedynczych rodzajów, przypięte elementy i ile elementów zawiera każda norma
 Shows which standard a key of a library item resolves from and which standards have it	Pokazuje, z której normy rozwiązywany jest klucz elementu biblioteki i które normy go mają
 Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Pokazuje, które przewody dostały maszyny do przewodów: ile jest od tego czasu nowych lub zmienionych oraz wyeksportowane przewody, które usunięto lub zmieniono
+Side from which the holes of the horizontal mounting rails and cable ducts are counted: left, right or even (evenly spaced between both ends)	Strona, od której liczone są otwory poziomych szyn i korytek kablowych: left (lewa), right (prawa) lub even (równomiernie między oboma końcami)
+Side from which the holes of the vertical mounting rails and cable ducts are counted: top, bottom or even (evenly spaced between both ends)	Strona, od której liczone są otwory pionowych szyn i korytek kablowych: top (góra), bottom (dół) lub even (równomiernie między oboma końcami)
 Side of the plug the cable leaves: socket or pin (default: socket)	Strona złącza, z której wychodzi kabel: socket lub pin (domyślnie: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Strona szafy rack, od której montuje się element: front (domyślnie) lub rear (na tylnych profilach)
 Side the connection comes from: left, right, up or down (default up)	Strona, z której wchodzi połączenie: left, right, up lub down (domyślnie up)
@@ -1589,6 +1604,8 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Nazwa stacji (puste: nieprzypisana)
 Station name, e.g. PLC1	Nazwa stacji, np. PLC1
 Station {} exists already	Stacja {} już istnieje
+Step downwards from one function to the next in mm (default 0)	Krok w dół od jednej funkcji do następnej w mm (domyślnie 0)
+Step to the right from one function to the next in mm (default 24)	Krok w prawo od jednej funkcji do następnej w mm (domyślnie 24)
 Step {} of the batch ({}): {}	Krok {} partii ({}): {}
 Step {} of the batch names no command	Krok {} partii nie podaje polecenia
 Step {} of the batch: its args must be a JSON object	Krok {} partii: jego args muszą być obiektem JSON
@@ -1607,8 +1624,9 @@ Structure of the target page: different (default), always or never	Struktura str
 Subprojects, model options and the project data check	Podprojekty, opcje modelu i kontrola danych projektu
 Suggest parts	Zaproponuj artykuły
 Suggests parts for the devices that have none	Proponuje artykuły dla urządzeń, które ich nie mają
-Supplementary field: a second text beside the description; not for a code of a page aspect	Pole dodatkowe: drugi tekst obok opisu; nie dla kodu aspektu strony
+Supplementary field: a second text beside the description	Pole dodatkowe: drugi tekst obok opisu
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Zasilanie (napięcie, układ sieci, prądy zwarciowe) i warunki ułożenia przewodów; zmienia podane wartości
+Surfaces whose holes and cutouts are made by hand, unless an item says otherwise, separated by commas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; empty: none	Powierzchnie, których otwory i wycięcia wykonuje się ręcznie, chyba że element mówi inaczej, oddzielone przecinkami: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; puste: żadne
 Switch checks off, change message levels, accept messages as checked	Wyłącz kontrole, zmień poziomy komunikatów, zaakceptuj komunikaty jako sprawdzone
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Włącza lub wyłącza kontrolę, ustawia poziom jej komunikatów lub jej kategorię w schemacie kontroli używanym przez projekt (nazwy wyświetlane przez list_checks)
 Switches the project options with a condition by the configurator options	Przełącza opcje projektu z warunkiem zgodnie z opcjami konfiguratora
@@ -1644,6 +1662,7 @@ Takes over an enclosure configured in the configurator of the enclosure maker (J
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Przejmuje informację zwrotną z produkcji (CSV lub JSON): zlecenie, program, operacja, element, status, odchyłki, czas, komunikat
 Takes pages or page items out of their project option (hidden content is shown again)	Wyjmuje strony lub elementy stron z ich opcji projektu (ukryta zawartość jest ponownie wyświetlana)
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Zdejmuje usunięte i zmienione przewody z listy do usunięcia, gdy warsztat je wyjął
+Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	Usuwa własne ustawienie obróbki elementu: wykonany maszynowo lub ręcznie jak jego powierzchnia (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	Cofa przypięcie: synchronizacja znów oferuje nowsze kopie elementu
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Przejmuje rozmiary tekstów projektu utworzonego, zanim były one wysokościami wielkich liter (ISO 3098): scale zachowuje wysokość wydruku, scale_round zaokrągla ją do 0,1 mm, keep pozostawia liczby (teksty drukują się o około 11 % większe)
 Target language code	Kod języka docelowego
@@ -1708,6 +1727,9 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	Pierwszy numer strony nie może być ujemny
 The first terminal of a block is on its top level instead of the bottom	Pierwszy zacisk bloku znajduje się na najwyższym piętrze zamiast na najniższym
 The format xlsx needs a path	Format xlsx wymaga ścieżki
+The function text of all functions of the device; those on released pages keep theirs	Tekst wszystkich funkcji urządzenia; funkcje na wydanych stronach zachowują swój
+The function texts are objects with id and text	Teksty funkcji to obiekty z id i text
+The function texts of single functions: objects with id (list_function_texts) and text	Teksty poszczególnych funkcji: obiekty z id (list_function_texts) i text
 The group to show: its path from an earlier answer (default: the outermost groups)	Grupa do pokazania: jej path z wcześniejszej odpowiedzi (domyślnie: grupy najbardziej zewnętrzne)
 The items of General are the project's own: edit them where they are	Elementy General należą do projektu: edytuj je tam, gdzie są
 The items would leave the page	Elementy wyszłyby poza stronę
@@ -1715,6 +1737,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Klucz projektu w rejestrze tego komputera, pod którym zapisywane są porzucone numery (domyślnie: projekt, do którego należy identyfikator komputera)
 The kind of the item, e.g. part, symbol or title_block	Rodzaj elementu, np. part, symbol lub title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Schemat oznaczania {} jest wybrany do eksportu oznaczeń: po tej zmianie nie miałaby go żadna norma projektu
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Długość jest znana, np. gotowego kabla: planowanie tras jej nie nadpisuje
 The length must not be negative	Długość nie może być ujemna
 The lengths for one, two and three holding tabs must not fall	Długości dla jednego, dwóch i trzech mostków podtrzymujących nie mogą maleć
 The library items of the project with their IDs and content hashes	Elementy biblioteki projektu z ich identyfikatorami i skrótami zawartości
@@ -1864,7 +1887,6 @@ Unknown door leaves: {}	Nieznane skrzydła drzwi: {}
 Unknown earth electrode: {}	Nieznany uziom: {}
 Unknown earthing system: {}	Nieznany układ sieci: {}
 Unknown extent {}: net, signal or potential	Nieznany zakres {}: net, signal lub potential
-Unknown face {}	Nieznana powierzchnia {}
 Unknown fastening: {}	Nieznane mocowanie: {}
 Unknown field object: {}	Nieznany obiekt obiektowy: {}
 Unknown group kind: {}	Nieznany rodzaj grupy: {}
@@ -1904,11 +1926,13 @@ Unknown separator: {}	Nieznany separator: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Nieznany kształt {}: rect, round, slot, hexagon lub octagon
 Unknown shield ends: {}	Nieznane końce ekranu: {}
 Unknown side of a rack: {} (front or rear)	Nieznana strona szafy rack: {} (front lub rear)
+Unknown side {}	Nieznana strona {}
 Unknown side {} (socket or pin)	Nieznana strona {} (socket lub pin)
 Unknown side: {}	Nieznana strona: {}
 Unknown source rule: {}	Nieznana reguła źródła: {}
 Unknown state: {}	Nieznany stan: {}
 Unknown station kind: {}	Nieznany rodzaj stacji: {}
+Unknown surface {}	Nieznana powierzchnia {}
 Unknown table: {}	Nieznana tabela: {}
 Unknown termination: {}	Nieznane zakończenie: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Nieznane pole tekstowe: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable lub cable_definition)
@@ -2006,7 +2030,9 @@ designation (default), page (page by page, left to right), cable (by the cables 
 designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation (zapomina kolejność ustawioną ręcznie), page (strona po stronie, od lewej do prawej), cable (według kabli zewnętrznych i ich żył), jumper (zaciski mostka obok siebie) albo numeric (według pierwszej liczby)
 device (default), position, cross_section or number	device (domyślnie), position, cross_section lub number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection lub inspection_data
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (domyślnie): podana długość; free: długość wolnego miejsca, w którym leży; face: długość powierzchni lub płyty montażowej od krawędzi do krawędzi; neighbour: długość najbliższej szyny, kanału lub systemu szyn zbiorczych o tym samym kierunku, z oboma końcami, jeśli leży obok
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (domyślnie): podana długość; free: długość wolnego miejsca, w którym leży; neighbour: długość najbliższej szyny, kanału lub systemu szyn zbiorczych o tym samym kierunku, z oboma końcami, jeśli leży obok
+dx and dy are both 0: the functions would lie on each other	dx i dy są równe 0: funkcje leżałyby jedna na drugiej
 error, warning, info, off, or default to take the change back	error, warning, info, off lub default, aby cofnąć zmianę
 false takes the acceptance back (default true)	false cofa akceptację (domyślnie true)
 foundation, ring or rod	foundation, ring lub rod
@@ -2083,7 +2109,6 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} nie jest elementem biblioteki różniącym się od biblioteki głównej (nazwy mają postać <kind>:<key>, jak wypisuje je przebieg próbny)
 {} is no pair from>to of representation types	{} nie jest parą z>do rodzajów przedstawienia
 {} is not a connection point (TAG:PIN)	{} nie jest punktem połączenia (OZNACZENIE:PIN)
-{} is not a language of the project	{} nie jest językiem projektu
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} nie jest kodem komunikatu wyświetlanym przez check (np. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} nie jest odciskiem komunikatu wyświetlanym przez check (code:hash:item)
 {} is not in that section	{} nie należy do tej sekcji

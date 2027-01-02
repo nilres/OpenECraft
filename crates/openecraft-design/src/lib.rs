@@ -7,7 +7,9 @@ use openecraft_model::{changes, devdesc, document, draw, engine, frame, function
 pub mod adoption;
 pub mod beyond;
 pub mod bill;
+pub mod cable_numbering;
 pub mod cabledef;
+pub mod cablegen;
 pub mod climate;
 pub mod conductors;
 pub mod conndef;
@@ -19,6 +21,7 @@ pub mod electrical;
 pub mod electrofluid;
 pub mod flow;
 pub mod fluid;
+pub mod function_texts;
 pub mod harness;
 pub mod index;
 pub mod installation;
