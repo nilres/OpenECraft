@@ -433,6 +433,7 @@ Bridge rectifier block	Siltatasasuuntaaja (lohko)
 Bridge rectifier, form B	Siltatasasuuntaaja, muoto B
 Bridge rectifier, form C	Siltatasasuuntaaja, muoto C
 Bridge rectifier, form D	Siltatasasuuntaaja, muoto D
+Brought forward	Siirto edelliseltä sivulta
 Buffer tank with four nozzles	Puskurisäiliö, 4 yhdettä
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Rakenna lehtien pohjapiirrokset rakennukseksi, jossa on kerrokset ja tilat asennustilassa, ovineen ja laitteineen; tällaisesta lehdestä tulee kerroksensa asennussuunnitelmasivu
 Building (levels and rooms as locations)	Rakennus (kerrokset ja tilat sijainteina)
@@ -553,6 +554,7 @@ Capacitor	Kondensaattori
 Capacitor (NFPA)	Kondensaattori (NFPA)
 Capacitor, polarized	Kondensaattori, polarisoitu
 Card supply	Kortin syöttö
+Carried forward	Siirto
 Category tree of the part browser	Osaselaimen luokkapuu
 Ceiling	Katto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Kennolämpötilat: {} °C (U maks.), {} °C (U keski), {} °C (U min.)
@@ -4074,6 +4076,7 @@ Total length (m)	Kokonaispituus (m)
 Total length (mm)	Kokonaispituus (mm)
 Total of {} devices	Yhteensä {} laitetta
 Total price	Kokonaishinta
+Total {}	Yhteensä {}
 Touch sensor, 2-wire	Kosketusanturi, 2-johtiminen
 Touch sensor, 3-wire	Kosketusanturi, 3-johtiminen
 Trade	Ala
@@ -4850,6 +4853,7 @@ yellow	keltainen
 {} lx, at most {} : 1	{} lx, enintään {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, tasaisuus {}, UGR enintään {}
 {} lx, uniformity {}, UGR {}	{} lx, tasaisuus {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} ei ole laite: se on tarvike, tai sen tuoteryhmä ei kerro sen toimintoa
 {} meter places but {} selective main circuit breakers ({})	{} mittaripaikkaa, mutta {} selektiivistä pääjohdonsuojakatkaisijaa ({})
 {} meter places need a main switch after the meter, there are {} ({})	{} mittaripaikkaa tarvitsee pääkytkimen mittarin jälkeen, niitä on {} ({})
 {} min {} s	{} min {} s

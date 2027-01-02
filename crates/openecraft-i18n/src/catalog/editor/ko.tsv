@@ -171,6 +171,7 @@ Add filter	필터 추가
 Add folder…	폴더 추가…
 Add furniture	가구 추가
 Add group	그룹 추가
+Add heading	제목 추가
 Add missing parts of the example catalog	예제 카탈로그의 누락된 부품 추가
 Add observer	관찰자 추가
 Add pane	창 추가
@@ -466,6 +467,7 @@ Cancel / select tool / clear selection	취소 / 도구 선택 / 선택 해제
 Cannot be recovered	복원할 수 없음
 Cards without station: {}	스테이션 없는 카드: {}
 Carries this function text over to all other functions of the device	이 기능 텍스트를 장치의 다른 모든 기능에 적용합니다
+Carry the sums over to the next page	합계를 다음 페이지로 이월
 Cell temperatures of the strings	스트링의 셀 온도
 Centre	중앙
 Centre on horizontal axis	수평축 중심 맞추기
@@ -555,6 +557,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	지우기
 Clear the search	검색 지우기
 Clearance	이격 거리
+Clearances of the part	부품의 이격 거리
 Click	클릭
 Click a text or a cross reference: follow its link	텍스트 또는 상호 참조 클릭: 링크 열기
 Click an element in the drawing to edit it.	도면의 요소를 클릭하여 편집하세요.
@@ -689,6 +692,7 @@ Connection definition point: defines number, colour, cross-section and cable cor
 Connection point designations	연결 지점 명칭
 Connection points 1 and 2 are connected inside	연결 지점 1과 2는 내부에서 연결되어 있습니다
 Connection points both have: {}	둘 다 가진 연결점: {}
+Connection preview	연결 미리 보기
 Connection:	연결:
 Connections ({})	연결({})
 Connections / harness	연결 / 하네스
@@ -725,11 +729,9 @@ Copies the saved workspaces, describes them, exports them one by one or puts a b
 Copies the selected projects into a folder, each stored as its original	선택한 프로젝트를 폴더에 복사하며, 각각 원본과 같은 형식으로 저장합니다
 Copies the selection for the following I/O points of the card	카드의 다음 I/O 포인트용으로 선택 항목을 복사합니다
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	페이지의 선택 항목(선택 항목이 없으면 현재 페이지)을 새 ID로 다른 열린 프로젝트에 복사하고 해당 프로젝트의 표준으로 그립니다. 선택 항목은 다른 프로젝트의 창에 표시된 페이지(회로도, 개요 또는 그래픽 페이지)의 원래 페이지와 같은 위치에 놓입니다. 페이지 목록에서 페이지를 다른 프로젝트의 창으로 끌어 놓을 수도 있습니다. 두 번째 프로젝트를 별도의 창에서 열어 두어야 합니다(보기 › 창 › 새 창에서 프로젝트 열기…)
-Copies the selection several times; devices get new tags, terminals new numbers.	선택 항목을 여러 번 복사합니다. 장치에는 새 태그가, 단자에는 새 번호가 지정됩니다.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	플러그인의 심볼을 프로젝트 라이브러리에 복사하여 삽입 센터에서 제공합니다. 이후 프로젝트는 플러그인 없이 그립니다
 Copies to {}	{}(으)로 복사합니다
 Copper busbar system: click start and end point	구리 부스바 시스템: 시작점과 끝점을 클릭하세요
-Copy / cut / paste (devices get new tags)	복사 / 잘라내기 / 붙여넣기(장치에 새 태그가 지정됨)
 Copy as a new machine	새 기계로 복사
 Copy as new	새로 복사
 Copy built-in…	기본 제공 항목 복사…
@@ -917,6 +919,7 @@ Device tags ({} of {} change)	장치 태그 ({} / {} 변경)
 Device tags, separated by commas	쉼표로 구분된 장치 태그
 Device tags…	장치 태그…
 Device {} exists: {} joins it with its functions, parts and places.	장치 {}이(가) 있습니다: {}이(가) 기능, 부품 및 위치와 함께 결합됩니다.
+Device {} with part {} placed in {}	장치 {0}(부품 {1})을(를) {2}에 배치함
 Device, terminal, wire and cable markers for marking software	마킹 소프트웨어용 장치, 단자, 전선 및 케이블 마커
 Devices ({})	장치 ({})
 Devices are not copied: a device is placed once.	장치는 복사되지 않습니다. 장치는 한 번만 배치됩니다.
@@ -1065,6 +1068,7 @@ Drop between two buildings to move it there	두 건물 사이에 놓으면 그�
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	두 행 사이에 놓으면 외함이 그곳으로 이동합니다. 결합된 외함은 열 배치 안에서 또는 열 배치와 함께 이동합니다
 Drop between two rows to move the room there, onto a level to put it on that level	두 행 사이에 놓으면 방이 그곳으로 이동하고, 층에 놓으면 그 층에 배치됩니다
 Drop {} here	{}을(를) 여기에 놓기
+Drop {} here as a new device	{}을(를) 여기에 새 장치로 놓기
 Drop {} onto one of the highlighted places	{}을(를) 강조 표시된 위치 중 하나에 놓기
 Drop {} onto {} to add it to the device	{0}을(를) {1}에 놓아 장치에 추가
 Duct fill	덕트 충전율
@@ -1145,6 +1149,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	모든 구멍과 컷아웃을 도면대로 가공합니다.
 Every item of the scope that meets the conditions must meet the requirement.	범위 내에서 조건을 충족하는 모든 항목은 요구 사항을 충족해야 합니다.
 Every library item that can be judged is used.	판단할 수 있는 모든 라이브러리 항목이 사용 중입니다.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	열의 새 값마다 해당 행 위에 제목으로 표시됩니다. 첫 번째 열이 가장 바깥쪽이며 행은 이에 따라 정렬됩니다
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	프로젝트의 모든 부품을 수량 및 장치와 함께 제조업체, 제품 그룹 또는 구조별로 표시: 수량 변경, 부품 교체
 Every project without a value of its own takes this one	자체 값이 없는 모든 프로젝트가 이 값을 사용합니다
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	시작할 때마다 프로젝트 없이 시작합니다: 최근 프로젝트, 데모 및 예제 프로젝트와 튜토리얼
@@ -1287,6 +1292,7 @@ Frame of all pages that do not choose one	프레임을 선택하지 않은 모�
 Free air	자유 공간
 Free air factor	자유 공간 계수
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	플레이트의 각 장치 앞에서 도어까지의 여유 공간. 부품은 자체 값을 추가합니다(Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	항목 주위의 여유 공간. 검사와 옆에 배치하는 항목이 지킵니다. 부품의 값 또는 직접 입력한 값
 Freestanding	지상형
 Freestanding PV array {}	지상형 태양광 어레이 {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	지상형 태양광 어레이 {}을(를) 배치했습니다. 다음 것은 클릭 · Esc: 종료
@@ -1390,7 +1396,7 @@ Half down	절반 내림
 Hand off as a job	작업으로 인계
 Handed off as job {}	작업 {}(으)로 인계했습니다
 Handle	기준점
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	배치하는 항목의 기준점, 오프셋, 가운데 맞춤, 반복 및 길이. 미리보기는 클릭의 결과를 보여 줍니다.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	배치하는 항목의 기준점, 오프셋, 이격 거리, 가운데 맞춤, 반복 및 길이. 미리보기는 클릭의 결과를 보여 줍니다.
 Handle: {} · {}: next handle	기준점: {} · {}: 다음 기준점
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal 및 기타 PLC 도구용 하드웨어 구성 및 PLC 태그
 Harness navigator	하네스 탐색기
@@ -1399,6 +1405,7 @@ Harness {} has blanks around its tag: remove them	하네스 {}의 태그 앞뒤�
 Head (CPU / coupler)	헤드(CPU / 커플러)
 Header	머리글
 Header row	머리글 행
+Headings	제목
 Heat map	열 지도
 Heated to {} % of what trips it	트립 수준의 {} %까지 가열됨
 Heating elements, heating circuit manifolds and control boxes	발열체, 난방 분배기 및 제어 박스
@@ -3214,6 +3221,7 @@ Simulation: click a push button or a switch to operate it, with Shift a push but
 Single step	한 단계 실행
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	아직 단선 심볼이 없는 회로도 전력 장치의 단선 심볼(새 개요 페이지에 생성)
 Site plan, building {}	배치도, 건물 {}
+Size of the part	부품의 크기
 Size {} × {} mm	크기 {} × {} mm
 Sizes at the scale of the page, {}	페이지 배율 기준 크기, {}
 Skip	생략
@@ -3321,6 +3329,7 @@ Subproject saved as {}: its pages are locked until it is inserted	하위 프로�
 Subproject {} inserted: {} pages replaced by {}	하위 프로젝트 {}을(를) 삽입했습니다. 페이지 {}개를 {}개로 대체했습니다
 Subprojects	하위 프로젝트
 Subsystem {}	하위 시스템 {}
+Subtotals	소계
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	예: =A1+CAB1 또는 =A*(하위 수준 포함). 부품, 번역, 속성 배열, 페이지 코드는 구조에 위치가 없으므로 그대로 남습니다.
 Suffix	접미사
 Suggested texts	추천 텍스트
@@ -3713,6 +3722,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	시뮬레이션 시간에 따른 장치의 상태와 측정점의 값
 The status bar counts the coordinates in steps of the grid instead of mm	상태 표시줄은 좌표를 mm 대신 그리드 단계로 셉니다
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	선택 항목 또는 키보드 커서를 이동하는 화살표 키의 증분: 그리드 크기 또는 별도의 값
+The sums of the total row below the rows of every heading	각 제목의 행 아래에 합계 행의 합계를 표시
+The sums so far below the last row of a page that continues and above the first row of the next one	이어지는 페이지의 마지막 행 아래와 다음 페이지의 첫 행 위에 그때까지의 합계를 표시
 The sun does not rise or set on this day	이날 태양은 뜨거나 지지 않습니다
 The sun is below the horizon	태양이 지평선 아래에 있습니다
 The sun is seen from a seat	태양이 좌석에서 보입니다
@@ -3992,6 +4003,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Where {} is used	{}의 사용 위치
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	열을 페이지마다 다시 시작할지, 프로젝트 또는 같은 구조의 페이지에 걸쳐 이어갈지 여부
 Which representation types refer to each other	서로 참조하는 표현 유형
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	장치를 이동하거나 배치하는 동안 외함에서 연결된 장치까지 가는 선을 표시합니다
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	도구가 점을 기다리는 동안: mm 로 기준점에서 x y, 마지막 점에서 @dx dy 또는 @길이<각도, 페이지에서 !x y 를 입력; 클릭처럼 작동
 Who created the project on the project server and when; not the drawing author below	프로젝트 서버에서 프로젝트를 만든 사람과 시간입니다. 아래의 도면 작성자가 아닙니다
 Who deleted an object is shown once the changes are saved	변경 사항을 저장하면 개체를 삭제한 사람이 표시됩니다
@@ -4011,6 +4023,7 @@ Width × depth	너비 × 깊이
 Width × height	너비 × 높이
 Width × height (mm)	폭 × 높이(mm)
 Width × height × depth	너비 × 높이 × 깊이
+Width, height and depth of its part again	부품의 너비, 높이, 깊이를 다시 적용
 Window {}	창 {}
 Windows	창
 Windows of the room	방의 창문
