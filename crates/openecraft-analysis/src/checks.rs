@@ -50,7 +50,7 @@ pub fn trade_of(check: &str) -> &'static str {
     match check {
         "numbers_not_finite" | "assembly_cycle" | "variant_cycle" | "part_number_case" | "part_number_twice" | "part_properties" | "part_system_numbers" | "part_symbols" | "accessories" | "required_accessories" | "main_functions" | "integration" | "foreign_keys" | "record_references" | "configurations" | "structure" | "irregular_tags"
         | "representation_types" | "page_numbers" | "letter_codes" | "translations" | "readability" | "moved_lines" | "expensive_formats" | "standards"
-        | "property_arrangements" | "preplanning" | "plot_frame_areas" | "values_at_disallowed_levels" | "item_numbers" | "symbol_inputs" | "macro_values" | "form_contents" => "",
+        | "property_arrangements" | "preplanning" | "plot_frame_areas" | "values_at_disallowed_levels" | "item_numbers" | "bill_numbers" | "symbol_inputs" | "macro_values" | "form_contents" => "",
         "mounting_pages" | "duct_fill" | "climate" | "temperature_rise" | "enclosure_models" | "separation" | "mounting_marks" | "routing_3d" | "route_rules" | "door_crossings" => "mechanical",
         "fluid_and_process" => "fluid",
         "buildings" | "installation" | "knx" => "installation",
@@ -150,6 +150,10 @@ pub fn builtin() -> Vec<Check> {
         )
         .explained(tr_const!("The tag of a device, cable or harness is not made of a structure and a name as the project writes them, so it is kept as it was typed and does not follow a change of the structure. Fix: write the tag with its structure identifiers and name in the order of the project; if it is meant to be so, nothing has to be done.")),
         Check::declared("representation_types", tr_const!("Representation types"), of_inactive_types, |found| check_representation_types(found)).explained(tr_const!("A device is drawn with a symbol of a representation type that is not active in this project. Fix: activate the representation type in the project settings, or replace the symbol by one of an active type.")),
+        reading("bill_numbers", tr_const!("Position numbers of the bill of materials"), &[Area::PagesRead, Area::Rest, Area::Layout, Area::Parts, Area::IndexRead, Area::Connections, Area::Ends, Area::Wiring, Area::Routing], |prj, rd| {
+            // Most projects have none: nothing is counted for them.
+            if prj.bill_numbers.is_empty() { Vec::new() } else { check_bill_numbers(prj, rd.index(), rd, rd.ends()) }
+        }).explained(tr_const!("The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.")),
         reading("page_numbers", tr_const!("Page numbers used more than once"), &[Area::Pages, Area::Rest], |prj, _| check_page_numbers(prj)).explained(tr_const!("Two pages have the same name, so a cross reference or an interruption point that names a page cannot tell them apart. Fix: rename or renumber one of the pages.")),
         Check::declared("plot_frame_areas", tr_const!("Path areas of the plot frames"), frames_with_areas, |frames| check_plot_frame_areas(frames)).explained(tr_const!("The path areas of a plot frame say where its columns and rows are. An area that overlaps another gives a position two designations, one outside the border lies where no path is, and one without width or height holds no position. Fix: correct the edges and sizes of the areas in the plot frame tab, or set the frame back to even columns and rows.")),
         reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())).explained(tr_const!("An interruption point continues a connection on another page by its name. A point set to outgoing needs a point of the same name set to incoming on a later page, and the other way round. Fix: correct the name or the direction of the point, or add the missing point on the other page.")),
@@ -882,6 +886,10 @@ fn check_function_parts(prj: &Project) -> Vec<Issue> {
         }
     }
     issues
+}
+
+fn check_bill_numbers(prj: &Project, idx: &Index, an: &dyn openecraft_core::harness::Wired, ends: &openecraft_core::production::Ends) -> Vec<Issue> {
+    crate::bill::numbers::problems(prj, crate::reports::bom_groups(prj, idx, an, ends).keys())
 }
 
 /// Accessories (auxiliary and signal contacts, …) only work attached to a part they

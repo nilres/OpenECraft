@@ -560,5 +560,7 @@
 560	project.path_text_plc
 561	function.star_source
 562	project.harness_material
-563	device.report_scheme
-564	cable.report_scheme
+563	project.plc_targets_alike
+564	project.plc_scheme
+565	device.report_scheme
+566	cable.report_scheme
