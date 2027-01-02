@@ -1663,6 +1663,49 @@ fn a_project_part_without_a_device_is_listed_until_it_is_placed() {
 }
 
 #[test]
+fn all_open_functions_of_a_device_are_placed_in_one_step() {
+    let mut s = demo_session();
+    let page = s.project().unwrap().pages.iter().find(|p| p.is_editable() && p.symbols.iter().any(|s| s.tag == "-K1")).unwrap().name.clone();
+    let open = run(&mut s, "open_templates", json!({ "tag": "-K1" })).unwrap().as_array().unwrap().len();
+    assert!(open > 1, "-K1 has spare contacts");
+    let before = s.project().unwrap().clone();
+    let args = |x: f32, dx: f32| json!({ "tag": "-K1", "page": page, "x": x, "y": 270.0, "dx": dx });
+    assert!(run(&mut s, "place_open_functions", args(20.0, 0.0)).is_err(), "on each other");
+    assert!(run(&mut s, "place_open_functions", args(20.0, 9000.0)).is_err(), "the second lies beyond the page");
+    assert_eq!(*s.project().unwrap(), before, "nothing of a refused step stays");
+    let done = run(&mut s, "place_open_functions", args(20.0, 16.0)).unwrap();
+    let placed = done["placed"].as_array().unwrap();
+    assert_eq!((placed.len(), &done["open"]), (open, &json!([])));
+    assert!(placed.iter().all(|p| p["tag"] == "-K1"));
+    let xs: std::collections::BTreeSet<String> = placed.iter().map(|p| p["x"].to_string()).collect();
+    assert_eq!(xs.len(), open, "one beside the other");
+    assert!(run(&mut s, "place_open_functions", args(20.0, 16.0)).is_err(), "nothing is open any more");
+    // One taken off the page with its data is the one that is placed again.
+    let id = placed[0]["id"].as_u64().unwrap();
+    run(&mut s, "unplace_function", json!({ "id": id })).unwrap();
+    let again = run(&mut s, "place_open_functions", args(20.0, 16.0)).unwrap();
+    assert_eq!(again["placed"].as_array().unwrap().iter().map(|p| p["id"].as_u64()).collect::<Vec<_>>(), [Some(id)]);
+}
+
+#[test]
+fn the_function_texts_of_a_device_are_listed_and_brought_into_line() {
+    let mut s = demo_session();
+    let list = |s: &mut Session| run(s, "list_function_texts", json!({ "tag": "-K1" })).unwrap().as_array().unwrap().clone();
+    let rows = list(&mut s);
+    assert!(rows.len() > 1, "{rows:?}");
+    let one = rows[1]["id"].clone();
+    run(&mut s, "set_function_texts", json!({ "tag": "-K1", "texts": [{ "id": one, "text": "Pump on" }] })).unwrap();
+    assert_eq!(list(&mut s)[1]["text"], "Pump on");
+    let done = run(&mut s, "set_function_texts", json!({ "tag": "-K1", "text": "Pump" })).unwrap();
+    assert_eq!((done["changed"].as_array().unwrap().len(), &done["released"]), (rows.len(), &json!([])));
+    assert!(list(&mut s).iter().all(|r| r["text"] == "Pump"));
+    for args in [json!({ "tag": "-K1" }), json!({ "tag": "-K1", "text": "a", "texts": [] }), json!({ "tag": "-K1", "texts": [{ "id": one }] }), json!({ "tag": "-Q1", "texts": [{ "id": one, "text": "a" }] }), json!({ "tag": "-NOT-THERE", "text": "a" })] {
+        assert!(run(&mut s, "set_function_texts", args.clone()).is_err(), "{args}");
+    }
+    assert!(run(&mut s, "list_function_texts", json!({ "tag": "-NOT-THERE" })).is_err());
+}
+
+#[test]
 fn areas_of_a_part_are_pasted_into_many_as_one_step() {
     use crate::builtin::step_testing::{refused, setup, step};
     use openecraft_core::parts::Part;
@@ -1757,6 +1800,22 @@ fn an_edited_quantity_of_the_exported_bill_comes_back_as_one_step() {
     let same = run(&mut s, "import_bill_quantities", json!({ "text": csv, "dry_run": false })).unwrap();
     assert_eq!((&same["applied"], &same["changed"]), (&json!(false), &json!(0)));
     assert!(*s.project().unwrap() == before);
+}
+
+#[test]
+fn copies_to_number_later_are_numbered_alone() {
+    let mut s = demo_session();
+    let prj = s.project().unwrap();
+    let (page, id) = prj.pages.iter().find_map(|p| Some((p.name.clone(), p.symbols.iter().find(|s| s.tag == "-Q1")?.id))).unwrap();
+    let to = prj.pages.iter().rfind(|p| p.is_editable()).unwrap().name.clone();
+    let before = prj.all_tags();
+    run(&mut s, "copy_items", json!({ "page": page, "ids": [id], "dx": 0, "dy": 0, "to_page": to, "tags": "later" })).unwrap();
+    let all = run(&mut s, "renumber_devices", json!({ "only_open": true, "dry_run": true })).unwrap();
+    assert_eq!(all["renamed"].as_array().unwrap().len(), 1);
+    assert!(all["renamed"][0]["old"].as_str().unwrap().ends_with("-Q1?"));
+    run(&mut s, "renumber_devices", json!({ "only_open": true })).unwrap();
+    let now = s.project().unwrap().all_tags();
+    assert!(before.iter().all(|t| now.contains(t)) && now.len() == before.len() + 1 && !now.iter().any(|t| t.contains('?')));
 }
 
 #[test]

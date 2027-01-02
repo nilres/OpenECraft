@@ -132,6 +132,7 @@ Bonding point	본딩 지점
 Border around the text	텍스트 주위 테두리
 Both classes are needed	두 클래스가 모두 필요합니다
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	기호, 텍스트, 그림, 도형을 같은 종류의 다른 항목 앞으로 가져옵니다
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	장치의 기능 텍스트를 맞춥니다: 페이지에 있는 모든 기능에 같은 텍스트를 지정하거나 개별 기능에 각각 지정합니다. 번역은 텍스트를 따릅니다
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	건물 (위치, 예: +B1); 건물과 지붕이 없으면: 부지의 지상형 어레이
 Building (location, e.g. +B1); without it: all buildings	건물(위치, 예: +B1). 지정하지 않으면 모든 건물
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	설비의 건물: 층, 샤프트, 계단, 태양광 어레이가 있는 지붕, 접지극과 피뢰, 층의 방, 건물 간 연결
@@ -352,7 +353,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	쉼표나 공백으로 구분된 구성원의 장치 태그(자리 순서)
 Device {} already exists; with merge, {} joins it	장치 {}이(가) 이미 있습니다. merge를 사용하면 {}을(를) 결합합니다
 Device {} is not numbered: it is on a released page or not among the devices to number	장치 {}에 번호를 매기지 않습니다: 릴리스된 페이지에 있거나 번호를 매길 장치에 포함되지 않습니다
-Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	프로젝트에 이미 있는 장치: new(기본값, 복사본은 고유한 태그를 가진 장치가 됨) 또는 keep(복사한 기능이 같은 태그의 장치에 합쳐짐)
+Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	프로젝트에 이미 있는 장치: new(기본값, 복사본은 고유한 태그를 가진 장치가 됨), keep(복사한 기능이 같은 태그의 장치에 합쳐짐) 또는 later(-K1? 같은 태그를 가진 별도의 장치, only_open을 사용한 renumber_devices로 번호를 매김)
 Devices with parts that are phased out or discontinued, and their change to the successors	단종 예정 또는 단종된 부품을 사용하는 장치 및 후속 부품으로의 전환
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	장치, 전선, 전위, 케이블, 단자대, PLC, 패널, 유체, 전기 계산, 구조 및 번역
 Diameter in mm	직경(mm)
@@ -531,6 +532,7 @@ Give connections, pages or devices, not several of them	연결, 페이지, 장�
 Give either a page or a building and a level	페이지 또는 건물과 층 중 하나를 지정하세요
 Give either before or steps	before 또는 steps 중 하나를 지정하세요
 Give either ids or pages: a macro of several pages holds them whole	ids 또는 pages 중 하나를 지정하십시오. 여러 페이지의 매크로는 페이지 전체를 포함합니다
+Give either text or texts	text 또는 texts 중 하나를 지정하세요
 Give either view or definition	view 또는 definition 중 하나만 지정하십시오
 Give items to add or to release	추가하거나 해제할 항목을 지정하세요
 Give only one of {}	{} 중 하나만 지정하십시오
@@ -788,6 +790,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	솔레노이드 또는 연결이 있는 유체 장치와 이에 연결된 전기 장치를 나열합니다
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	유체 네트 목록을 나열합니다: 각 호스 라인과 라인 종류(압력, 작동, 리턴, 파일럿 …), 매체, 크기 및 포트와 그 기능
 Lists the function definitions with category, function template kind, letter, default symbol and usage	범주, 기능 템플릿 종류, 문자, 기본 심볼 및 사용 현황과 함께 기능 정의를 나열합니다
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	장치의 페이지에 있는 기능을 기능 텍스트와 함께 나열합니다: 정의, 표현 유형, 이름, 연결점, 위치. inherited는 자체 텍스트가 없을 때 표시되는 경로 기능 텍스트이고, released는 릴리스된 페이지가 텍스트를 유지함을 나타냅니다
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	매체, 호칭경, 색상 및 길이와 함께 호스와 배관(유체 포트 간 연결)을 나열합니다
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	패널 레이아웃의 항목을 장착 순서대로 위치, 크기, 부품 및 장착 상태와 함께 나열합니다
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	마킹 프로그램용 라벨링 스키마(기본 제공 및 프로젝트)와 선택한 스키마를 나열합니다
@@ -1243,6 +1246,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	세 연결선이 만나는 지점에 방향 T분기점을 배치합니다. 회로도 순서 대신 연결의 두 전선이 출발하는 장치(원점)와 대상의 순서를 지정합니다
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	두 연결선이 교차하는 지점에 방향 교차를 배치합니다. 둘을 연결하고, 선의 각 끝은 먼저 직진으로, 다음에 가로 가지 하나로 배선됩니다
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	페이지에 심볼을 독립된 기능으로 배치합니다. place_function은 기존 기능을 한 번 더 그립니다. 태그가 없으면 다음 빈 태그가 사용되며, 보조 접점은 해당 장치의 다음 빈 접점 번호를 받습니다
+Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card	장치의 부품에 아직 열려 있는 모든 기능을 한 단계로 나란히 배치하고 각각 연결점 이름을 지정합니다. 단자, 플러그 핀, PLC 포인트는 해당 단자대, 플러그 또는 카드에 남습니다
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	필드 경로 네트워크의 노드에 외함(+CAB1), 장치(-M1) 또는 기계 위치(+M1)를 배치합니다
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	면에 외함 부속품(팬, 필터, 케이블 글랜드, 조명, 손잡이, PE 바)을 배치합니다
 Places of the group (0 = not limited)	그룹의 자리(0 = 제한 없음)
@@ -1592,6 +1596,8 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	스테이션 이름(비우면 지정 안 됨)
 Station name, e.g. PLC1	스테이션 이름(예: PLC1)
 Station {} exists already	스테이션 {}이(가) 이미 있습니다
+Step downwards from one function to the next in mm (default 0)	한 기능에서 다음 기능까지 아래쪽 간격, mm(기본값 0)
+Step to the right from one function to the next in mm (default 24)	한 기능에서 다음 기능까지 오른쪽 간격, mm(기본값 24)
 Step {} of the batch ({}): {}	배치의 단계 {} ({}): {}
 Step {} of the batch names no command	배치의 단계 {}에 명령이 없습니다
 Step {} of the batch: its args must be a JSON object	배치의 단계 {}: args는 JSON 객체여야 합니다
@@ -1716,12 +1722,16 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	첫 페이지 번호는 음수일 수 없습니다
 The first terminal of a block is on its top level instead of the bottom	블록의 첫 번째 단자가 가장 아래 단이 아닌 가장 위 단에 놓입니다
 The format xlsx needs a path	xlsx 형식에는 경로가 필요합니다
+The function text of all functions of the device; those on released pages keep theirs	장치의 모든 기능의 기능 텍스트. 릴리스된 페이지의 기능은 자체 텍스트를 유지합니다
+The function texts are objects with id and text	기능 텍스트는 id와 text가 있는 객체입니다
+The function texts of single functions: objects with id (list_function_texts) and text	개별 기능의 기능 텍스트: id(list_function_texts)와 text가 있는 객체
 The group to show: its path from an earlier answer (default: the outermost groups)	표시할 그룹: 이전 결과의 path (기본값: 최상위 그룹)
 The items of General are the project's own: edit them where they are	General의 항목은 프로젝트 자체의 것입니다. 있는 곳에서 편집하십시오
 The items would leave the page	항목이 페이지 밖으로 나갑니다
 The key of the item; to unpin also the ID of the pin, as list_library_items gives it	항목의 키. 고정 해제 시에는 list_library_items가 제공하는 고정의 ID도 가능
 The kind of the item, e.g. part, symbol or title_block	항목의 종류(예: part, symbol 또는 title_block)
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	라벨링 스키마 {}은(는) 마킹 내보내기에 선택되어 있습니다. 이 변경 후에는 프로젝트의 어떤 표준에도 없게 됩니다
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	길이가 알려져 있습니다(예: 기성 케이블): 경로 계획이 덮어쓰지 않습니다
 The length must not be negative	길이는 음수일 수 없습니다
 The lengths for one, two and three holding tabs must not fall	고정 탭 1개, 2개, 3개의 길이는 점점 작아질 수 없습니다
 The library items of the project with their IDs and content hashes	프로젝트의 라이브러리 항목과 해당 ID 및 내용 해시
@@ -2011,6 +2021,8 @@ designation (forgets the order made by hand), page (page by page, left to right)
 device (default), position, cross_section or number	device(기본값), position, cross_section 또는 number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection 또는 inspection_data
 drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn(기본값): 지정한 길이. free: 놓인 빈 공간의 길이. face: 면 또는 장착판의 끝에서 끝까지의 길이. neighbour: 같은 방향으로 가장 가까운 레일, 덕트 또는 부스바 시스템의 길이, 옆에 있으면 양쪽 끝도 같음
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn(기본값): 지정한 길이. free: 놓인 빈 공간의 길이. neighbour: 같은 방향으로 가장 가까운 레일, 덕트 또는 부스바 시스템의 길이, 옆에 있으면 양쪽 끝도 같음
+dx and dy are both 0: the functions would lie on each other	dx와 dy가 모두 0입니다: 기능이 서로 겹칩니다
 error, warning, info, off, or default to take the change back	error, warning, info, off 또는 변경을 되돌리려면 default
 false takes the acceptance back (default true)	false이면 승인을 취소합니다(기본값 true)
 foundation, ring or rod	foundation, ring 또는 rod

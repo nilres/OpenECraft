@@ -216,6 +216,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	Somma i prezzi per valuta nella riga del totale sotto l'ultima riga del report
 Adds user defined properties, function definitions and schemes of a property library file	Aggiunge proprietà definite dall'utente, definizioni di funzione e schemi di un file di libreria di proprietà
 Affected pages ({})	Pagine interessate ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Dopo il primo simbolo di un dispositivo, ogni clic posiziona la sua funzione successiva (contatti, altri poli); Esc termina
 After the page (page 20: 2001)	Secondo la pagina (pagina 20: 2001)
 Agent	Agente
 Agents set up with the old token lose access	Gli agenti configurati con il vecchio token perdono l'accesso
@@ -478,6 +479,7 @@ Calling {}…	Chiamata di {}…
 Cancel / select tool / clear selection	Annulla / seleziona strumento / cancella selezione
 Cannot be recovered	Non recuperabile
 Cards without station: {}	Schede senza stazione: {}
+Carries this function text over to all other functions of the device	Riporta questo testo funzione su tutte le altre funzioni del dispositivo
 Cell temperatures of the strings	Temperature di cella delle stringhe
 Centre	Centro
 Centre on horizontal axis	Centra sull'asse orizzontale
@@ -608,6 +610,7 @@ Click to insert · Esc cancel	Fai clic per inserire · Esc per annullare
 Click to place a comment	Fai clic per inserire un commento
 Click to place the markup text	Fai clic per posizionare il testo dell'annotazione
 Click to place the text from the field below	Fai clic per posizionare il testo del campo sottostante
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Fare clic per posizionare {} di {}, poi altri {} · {} ruota · {} specchia · Esc o clic destro per terminare
 Click to put new rooms on this level; drop rooms onto it to move them here	Fai clic per mettere i nuovi locali su questo piano; rilascia qui i locali per spostarli su questo piano
 Click to show	Fai clic per mostrare
 Click to show the building in the site plan; right-click for new levels	Clic per mostrare l'edificio nella planimetria; clic destro per nuovi piani
@@ -1092,6 +1095,7 @@ Duct fill	Riempimento canalina
 Duct fill limit	Limite di riempimento canalina
 Duplicate	Duplica
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Ad es. uno per il motore e uno per il suo freno; altrimenti un cavo per coppia di dispositivi
+Each click into the page places the next one; Esc ends it	Ogni clic nella pagina posiziona la successiva; Esc termina
 Each device tag of the column links to its device on a report page	Ogni sigla di dispositivo della colonna rimanda al suo dispositivo su una pagina di report
 Each example builds on the one before and shows more of the features.	Ogni esempio si basa sul precedente e mostra più funzioni.
 Each point-to-point connection can belong to a harness	Ogni collegamento punto-punto può appartenere a un cablaggio
@@ -1342,6 +1346,8 @@ Fullest stretch	Tratto più pieno
 Function properties	Proprietà della funzione
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Testo di funzione delle funzioni in questa colonna che non ne hanno uno proprio (elenco dispositivi, schemi di morsettiere, connettori e PLC)
 Function texts	Testi di funzione
+Function texts of the device…	Testi di funzione del dispositivo…
+Function texts of {}	Testi di funzione di {}
 Function {}	Funzione {}
 Functions of the parts	Funzioni degli articoli
 Functions of the project data not placed yet	Funzioni dei dati di progetto non ancora posizionate
@@ -1724,6 +1730,7 @@ Left out when it is empty in every row	Omessa quando è vuota in ogni riga
 Legend plates (door devices)	Targhette di identificazione (dispositivi sulla porta)
 Length from the node to the device	Lunghezza dal nodo al dispositivo
 Length inside an enclosure	Lunghezza all'interno di un armadio
+Length known	Lunghezza nota
 Length of a shield pigtail where there is no shield clamp	Lunghezza di un pigtail dello schermo dove non c'è una fascetta di schermatura
 Length of the rod	Lunghezza del picchetto
 Length of wires that are not routed in the panel layout	Lunghezza dei conduttori non instradati nel layout quadro
@@ -1771,6 +1778,7 @@ List projects	Elenca progetti
 Listening on {}	In ascolto su {}
 Lists and turns only the pages of a working section; the page open is always listed	Elenca e sfoglia solo le pagine di una sezione di lavoro; la pagina aperta è sempre in elenco
 Lists only the pages of a working section	Elenca solo le pagine di una sezione di lavoro
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Elenca i testi di tutte le funzioni del dispositivo selezionato sulle pagine e ne riporta uno sulle altre
 Live	In tensione
 Load WASM plugin…	Carica plugin WASM…
 Load losses	Perdite a carico
@@ -2498,6 +2506,7 @@ Paste and keep tags	Incolla e mantieni le sigle
 Paste pages adapted	Incolla pagine adattate
 Paste pages adapted…	Incolla pagine adattate…
 Paste rows	Incolla righe
+Paste to number later	Incolla per numerare dopo
 Patches of sunlight	Macchie di sole
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Percorso per cavi, tubi o conduttori sopra la piastra: fai clic sugli angoli, doppio clic o Enter per terminare
 Path function text	Testo di funzione del percorso
@@ -2528,6 +2537,9 @@ Pitch X / Y	Passo X / Y
 Place a comment on the page	Inserisci un commento sulla pagina
 Place again at all symbols using it	Posiziona di nuovo su tutti i simboli che lo utilizzano
 Place all	Posiziona tutti
+Place all functions of a device	Posiziona tutte le funzioni di un dispositivo
+Place all in sequence	Posiziona tutti in sequenza
+Place all open functions in sequence	Posiziona tutte le funzioni aperte in sequenza
 Place an enclosure, device or machine location at this node	Posiziona un armadio, un dispositivo o un luogo macchina su questo nodo
 Place connection definition point	Posiziona punto di definizione collegamento
 Place connection points	Posiziona punti di connessione
@@ -2866,6 +2878,7 @@ Report designer	Designer di report
 Report name (page heading)	Nome del report (intestazione della pagina)
 Report with all harness wires	Report con tutti i conduttori del cablaggio
 Representation	Rappresentazione
+Representation type	Tipo di rappresentazione
 Representation type {}	Tipo di rappresentazione {}
 Representation {} added to macro {}	Rappresentazione {} aggiunta alla macro {}
 Representation {} of macro {} replaced	Rappresentazione {} della macro {} sostituita
@@ -3577,6 +3590,7 @@ The folder holds several project folders: choose the folder of one of them.	La c
 The form comes from the standard {}: make a new scheme of it to change it	Il modulo viene dalla norma {}: creane un nuovo schema per modificarlo
 The format changed while this dialog was open. Reopen it to edit the format.	Il formato è cambiato mentre questa finestra era aperta. Riaprila per modificarlo.
 The format is empty: add its first part.	Il formato è vuoto: aggiungi la prima parte.
+The function is on a released page and keeps its text	La funzione si trova su una pagina rilasciata e mantiene il suo testo
 The glare rating of the luminaires at the seat where they glare most	L'indice di abbagliamento degli apparecchi di illuminazione nel posto in cui abbagliano di più
 The history could not be read: {}	Impossibile leggere la cronologia: {}
 The horizontal wire	Il filo orizzontale
@@ -3599,6 +3613,7 @@ The key {} cannot be written in a format.	La chiave {} non può essere scritta i
 The labeling scheme comes from the standard {}: copy it to change it	Lo schema di marcatura viene dalla norma {}: copialo per modificarlo
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Il maggiore contorno chiuso di un disegno DXF o DWG diventa l'apertura
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	L'ultimo salvataggio non è riuscito: {}. Le modifiche non sono salvate sul server di progetto; il salvataggio automatico riprova.
+The length entered stays: planning the routes does not write over it	La lunghezza inserita resta: la pianificazione dei percorsi non la sovrascrive
 The level whose rooms the lighting view shows, or all levels beside each other	Il livello i cui locali sono mostrati nella vista illuminazione, oppure tutti i livelli affiancati
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	I livelli delle pagine raggruppate per struttura: navigatore, segnalibri PDF, sommario e ordinamento. Senza livelli le pagine sono raggruppate per la loro designazione completa.
 The library in {} was read. It is shown once the open dialog is closed	La libreria in {} è stata letta. Verrà mostrata alla chiusura della finestra di dialogo aperta
@@ -3665,7 +3680,9 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Non è stato possibile assegnare l'articolo del simbolo inserito.
 The part picture is no longer in the symbol	L'immagine dell'articolo non è più nel simbolo
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Il database articoli è condiviso da tutti i progetti. Gli articoli vengono copiati in un progetto quando vengono assegnati a un dispositivo.
+The parts of {} have no open function to place	Gli articoli di {} non hanno funzioni aperte da posizionare
 The parts take the project symbols their functions name along, for projects that lack them	Gli articoli portano i simboli del progetto indicati dalle loro funzioni, per i progetti che non li hanno
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	I dispositivi incollati ricevono sigle con un punto interrogativo (-K1?); la numerazione dei dispositivi assegna loro i numeri
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Le funzioni incollate mantengono le loro sigle dispositivo: si uniscono al dispositivo con la stessa sigla invece di formarne uno nuovo
 The plane C0 of its light distribution turns with it	Il piano C0 della sua distribuzione luminosa ruota con esso
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	La copertura in plastica del pannello; senza di essa si vedono il telaio, le guide e il cablaggio dietro
@@ -3954,6 +3971,7 @@ Upper case	Maiuscole
 Upstream part	Articolo a monte
 Use as my default	Usa come mio predefinito
 Use as project default	Usa come predefinito del progetto
+Use for all	Usa per tutte
 Use for all pages	Usa per tutte le pagine
 Use key	Usa chiave
 Use main terminals	Usa morsetti principali

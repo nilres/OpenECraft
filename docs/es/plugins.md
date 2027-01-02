@@ -1073,7 +1073,10 @@ conductores, y datos o una pantalla de grupo en un conductor que el cable no tie
 conservan `cable` y `core` hasta que se lean los conductores en su lugar.
 `set_core_values` da a un conductor su propio `color` y `cross_section`, que lee la conexión que
 lleva donde sus hilos no fijan ninguno (vacío: el color que nombra su designación y la sección del
-cable). `unused_cores` lista los conductores de un cable que no llevan ninguna conexión.
+cable). `set_core_pairs` dice qué conductores están trenzados entre sí: `pairs` da el índice de par de cada conductor en su
+orden (`1 1 2 2`, `-` para ninguno), `size` los agrupa (2 para pares, 4 para cuadretes en estrella; los conductores de
+protección y los sobrantes no están en ninguno). `list_cable_cores` y `list_connections` lo dan como `pair`, y `cable_cores`
+notifica un par de un solo conductor. `unused_cores` lista los conductores de un cable que no llevan ninguna conexión.
 `select_line` elige el artículo de un cable de una lista de preselección (`parts`, en orden; sin
 ella los artículos de cable con al menos la sección del cable, primero la más cercana y luego
 menos conductores): el primero con suficientes
@@ -1298,7 +1301,8 @@ conexión, y `select_part` la fija en las funciones que empareja. `open_template
 plantillas que ninguna función completa, cada una con su número `template`;
 `unpaired_functions` lista las funciones que ninguna plantilla proporciona;
 `place_open_template` coloca una función a partir de una plantilla libre (sin `template`, la
-primera) en `page`, `x` e `y`, con las designaciones de la plantilla, y fija su `template`. Un
+primera) en `page`, `x` e `y`, con las designaciones de la plantilla, y fija su `template`; `place_open_functions`
+coloca todas las libres en un paso, cada una `dx` y `dy` más allá de la anterior. Un
 proyecto con una función así se escribe en el formato de archivo más reciente.
 
 `Enclosure.device_tag` liga un cuerpo físico a su asignación de dispositivo primaria, como
@@ -1695,6 +1699,10 @@ proyecto: sus funciones en todas las páginas, sus posiciones en la disposición
 y sus datos de dispositivo. Las páginas que no se pueden editar conservan sus funciones
 (`kept`). Eliminar por completo en el editor (Ctrl+Delete) usa la misma operación; un borne
 seleccionado allí se elimina solo.
+
+`list_function_texts` muestra las funciones de un dispositivo (`tag`) en las páginas con sus textos de función;
+`set_function_texts` da a todas un mismo `text`, o a algunas los `texts` (`[{id, text}]`), en un paso. Con `text`, las
+funciones de páginas liberadas conservan el suyo y figuran en `released`; en `texts` se rechaza una función así.
 
 ### Orientación explícita en el armario
 

@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	Uma coluna de uma vis
 A corner of the region is no finite number	Um canto da região não é um número finito
 A corner of the region lies more than {} mm from the origin	Um canto da região está a mais de {} mm da origem
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Um fator de luz do dia fica entre 0 e 100 %; 0 adota o do uso
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Um dispositivo ou um cabo tem um identificador com ponto de interrogação: foi colado para ser numerado depois. Solução: execute a numeração de dispositivos ou a numeração de cabos para os identificadores com ponto de interrogação, ou atribua um identificador manualmente.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Um dispositivo ou acessório está aparafusado a uma chapa, mas seu artigo não indica furos de fixação, ou um dispositivo está na porta e seu artigo não indica recorte. O padrão de furação e os programas das máquinas supõem então dois furos em cantos opostos, ou um recorte conforme o contorno (Ø 22.5 mm para dispositivos de comando e sinalização), que pode não servir. Correção: informe os furos de fixação ou o recorte do artigo conforme o desenho do fabricante, ou desative a Usinagem do item e faça-os à mão.
 A device tag must not be empty	A identificação do dispositivo não pode estar vazia
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Um tecido deixa passar 0 a 1 da luz, e suas aberturas são no máximo isso
@@ -303,6 +304,8 @@ Cable {} has several shields: give the id of one	O cabo {} tem várias blindagen
 Cable {} is a {} cable on a {} connection	O cabo {} é um cabo {} em uma conexão {}
 Cable {} is used for {} bus connections	O cabo {} é usado para {} conexões de barramento
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	O cabo {} precisa de um raio de curvatura de {} mm, a esteira porta-cabos {} tem {} mm
+Cable {}: its length is marked as known, but none is entered	Cabo {}: o comprimento está marcado como conhecido, mas nenhum foi informado
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Cabo {}: o comprimento conhecido de {} m é menor que os {} m do seu percurso planejado
 Cables and wire numbers	Cabos e números de fio
 Calculated with these opened terminals closed: {}	Calculado com estes bornes abertos considerados fechados: {}
 Cam profile switch NC	Chave de came de perfil NF
@@ -2397,6 +2400,7 @@ T fitting	Engate em T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	A peça em T na página {} não corresponde aos seus fios: precisa de um fio na sua direção, dois transversais e nenhum ponto de conexão ali
 Tabloid landscape	Tabloid paisagem
 Tachometer	Tacômetro
+Tags still to be numbered	Identificadores ainda a numerar
 Tank	Tanque
 Tanks	Tanques
 Tap	Macho de roscar
@@ -3091,6 +3095,7 @@ rerouted (frozen route no longer possible)	roteado novamente (a rota congelada n
 resolved	resolvido
 return	retorno
 routed	roteado
+routed, known length of {} m stays	roteado, o comprimento conhecido de {} m é mantido
 section {}	seção {}
 shield clamp ({} mm away)	braçadeira de blindagem (a {} mm)
 silver	prateado
@@ -3205,6 +3210,7 @@ yellow	amarelo
 {} is no ID: an ID is a whole number of a client and a counter	{} não é um ID: um ID é um número inteiro formado por um cliente e um contador
 {} is no assignment of the form Set.Name=property	{} não é uma atribuição da forma Conjunto.Nome=propriedade
 {} is no cabinet: only cabinets have mounting planes	{} não é um armário: só os armários têm planos de montagem
+{} is no function of {}	{} não é uma função de {}
 {} is no input of the symbol	{} não é uma entrada do símbolo
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} não está mais lá, outro programa o renomeou, moveu ou removeu: nada foi gravado
 {} is no luminaire for the ceiling	{} não é uma luminária para o teto
@@ -3233,6 +3239,7 @@ yellow	amarelo
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} é seletivo em relação a {} apenas até {} A (corrente de curto-circuito {} A)
 {} is short-circuited	{} está em curto-circuito
 {} is short-circuited through {}	{} está em curto-circuito através de {}
+{} is still to be numbered	{} ainda precisa ser numerado
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} é o arquivo compactado de uma pasta do projeto e só é lido: importe-o como pasta do projeto para alterar o projeto
 {} is used already	{} já está em uso
 {} is used before it is defined	{} é usado antes de ser definido

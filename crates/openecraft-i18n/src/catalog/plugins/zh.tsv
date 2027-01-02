@@ -132,6 +132,7 @@ Bonding point	联结点
 Border around the text	文本周围的边框
 Both classes are needed	需要两个类别
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	将符号、文本、图片和形状置于同类其他对象之前
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	统一设备的功能文本：为其页面上的所有功能设置同一文本，或为单个功能分别设置。翻译随文本而定
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	建筑物（位置，例如 +B1）；未给出建筑物和屋顶时：场地上的地面阵列
 Building (location, e.g. +B1); without it: all buildings	建筑（位置，例如 +B1）；不指定：所有建筑
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	设施的建筑物，包括楼层、竖井、楼梯和带光伏阵列的屋顶、接地极和防雷、楼层上的房间以及建筑物之间的连接
@@ -352,7 +353,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	成员的设备标识符，按位置顺序，以逗号或空格分隔
 Device {} already exists; with merge, {} joins it	设备 {} 已存在；使用 merge 可将 {} 并入其中
 Device {} is not numbered: it is on a released page or not among the devices to number	设备 {} 不会被编号：它位于已发布的页上，或不在要编号的设备之中
-Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	项目中已有的设备：new（默认；副本是具有自己标识符的设备）或 keep（复制的功能归入具有相同标识符的设备）
+Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	项目中已有的设备：new（默认；副本是具有自己标识符的设备）、keep（复制的功能归入具有相同标识符的设备）或 later（标识符如 -K1? 的独立设备，供 renumber_devices 配合 only_open 编号）
 Devices with parts that are phased out or discontinued, and their change to the successors	使用即将停产或已停产部件的设备，以及其切换为后续部件的情况
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	设备、导线、电位、电缆、端子排、PLC、机柜、流体、电气计算、结构和翻译
 Diameter in mm	直径 (mm)
@@ -531,6 +532,7 @@ Give connections, pages or devices, not several of them	请指定连接、页面
 Give either a page or a building and a level	请指定一个页，或一个建筑和一个楼层
 Give either before or steps	请指定 before 或 steps 之一
 Give either ids or pages: a macro of several pages holds them whole	请指定 ids 或 pages：多页宏包含完整的页
+Give either text or texts	请提供 text 或 texts 之一
 Give either view or definition	请指定 view 或 definition 之一
 Give items to add or to release	请指定要添加或移出的元素
 Give only one of {}	仅提供 {} 中的一个
@@ -788,6 +790,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	列出带电磁线圈或关联的流体设备以及与其关联的电气设备
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	列出流体网络表：每条软管管路及其管路类型（压力、工作、回流、先导 …）、介质、尺寸以及接口及其功能
 Lists the function definitions with category, function template kind, letter, default symbol and usage	列出功能定义及其类别、功能模板类型、字母代码、默认符号和使用情况
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	列出设备在页面上的功能及其功能文本：定义、表示类型、名称、连接点和位置；inherited 是没有自身文本时显示的路径功能文本，released 表示已发布页保留该文本
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	列出软管和管道（流体接口之间的连接）及其介质、公称尺寸、颜色和长度
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	按安装顺序列出安装板布局的元件，包括位置、尺寸、部件和安装状态
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	列出用于标记程序的标记方案（内置和项目中的）以及所选方案
@@ -1243,6 +1246,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	在三条连接线相交处放置有向T型节点：它指定连接的两条导线从哪个设备出发（源）以及目标的顺序，而不是按原理图顺序
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	在两条连接线交叉处放置有向交叉：它连接二者，其直线的每一端先直通再横向接到一个分支
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	在页上放置符号，作为独立的功能；place_function 则再次绘制已有的功能。不指定标识符时使用下一个空闲标识符；辅助触点获得其设备的下一个空闲触点编号
+Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card	一步放置设备的部件中仍未使用的所有功能，依次并排，每个都带其连接点名称；端子、插头针脚和 PLC 点保留在其端子排、插头或卡上
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	将机柜 (+CAB1)、设备 (-M1) 或机器位置 (+M1) 放置在布线网络的节点上
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	在某个面上放置机柜附件（风扇、过滤器、电缆密封接头、照明灯、把手、PE 排）
 Places of the group (0 = not limited)	组的位置数（0 = 不限）
@@ -1592,6 +1596,8 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	站名（空：未分配）
 Station name, e.g. PLC1	站名，例如 PLC1
 Station {} exists already	站 {} 已存在
+Step downwards from one function to the next in mm (default 0)	从一个功能到下一个功能向下的步距，mm（默认 0）
+Step to the right from one function to the next in mm (default 24)	从一个功能到下一个功能向右的步距，mm（默认 24）
 Step {} of the batch ({}): {}	批处理的第 {} 步（{}）：{}
 Step {} of the batch names no command	批处理的第 {} 步没有指定命令
 Step {} of the batch: its args must be a JSON object	批处理的第 {} 步：其 args 必须是 JSON 对象
@@ -1716,12 +1722,16 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	起始页码不能为负数
 The first terminal of a block is on its top level instead of the bottom	端子块的第一个端子位于最上层而不是最下层
 The format xlsx needs a path	xlsx 格式需要路径
+The function text of all functions of the device; those on released pages keep theirs	设备所有功能的功能文本；已发布页上的功能保留各自的文本
+The function texts are objects with id and text	功能文本是带 id 和 text 的对象
+The function texts of single functions: objects with id (list_function_texts) and text	单个功能的功能文本：带 id (list_function_texts) 和 text 的对象
 The group to show: its path from an earlier answer (default: the outermost groups)	要显示的组：先前结果中的 path（默认：最外层的组）
 The items of General are the project's own: edit them where they are	General 的项是项目自己的：请在其所在处编辑
 The items would leave the page	这些元素将移出页面
 The key of the item; to unpin also the ID of the pin, as list_library_items gives it	项的键；取消固定时也可以是固定的 ID，如 list_library_items 所给出
 The kind of the item, e.g. part, symbol or title_block	项的类型，例如 part、symbol 或 title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	标记方案 {} 已选用于导出标记：此更改后项目的任何标准都不再有它
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	长度已知，例如预制电缆：规划路径时不会覆盖
 The length must not be negative	长度不能为负数
 The lengths for one, two and three holding tabs must not fall	一个、两个和三个连接点的长度不能依次减小
 The library items of the project with their IDs and content hashes	项目的库条目及其 ID 和内容散列
@@ -2011,6 +2021,8 @@ designation (forgets the order made by hand), page (page by page, left to right)
 device (default), position, cross_section or number	device（默认）、position、cross_section 或 number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection 或 inspection_data
 drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn（默认）：给定的长度；free：所在空闲空间的长度；face：面或安装板从一边到另一边的长度；neighbour：同方向最近的导轨、线槽或母线系统的长度，相邻时取其两端
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn（默认）：给定的长度；free：所在空闲空间的长度；neighbour：同方向最近的导轨、线槽或母线系统的长度，相邻时取其两端
+dx and dy are both 0: the functions would lie on each other	dx 和 dy 均为 0：功能会互相重叠
 error, warning, info, off, or default to take the change back	error, warning, info, off，或 default 以撤销更改
 false takes the acceptance back (default true)	false 撤销接受（默认 true）
 foundation, ring or rod	foundation、ring 或 rod

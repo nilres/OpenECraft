@@ -1075,7 +1075,10 @@ und Daten oder einen Gruppenschirm an einer Ader, die das Kabel nicht hat. Leite
 `cable` und `core`, bis stattdessen die Adern gelesen werden.
 `set_core_values` gibt einer Ader eigene `color` und `cross_section`, die die Verbindung liest, die
 sie führt, wo deren Leiter keine setzen (leer: die Farbe, die ihre Bezeichnung nennt, und der
-Querschnitt des Kabels). `unused_cores` listet die Adern eines Kabels, die keine Verbindung führen.
+Querschnitt des Kabels). `set_core_pairs` legt fest, welche Adern miteinander verseilt sind: `pairs` gibt den Paarindex jeder
+Ader in ihrer Reihenfolge (`1 1 2 2`, `-` für keinen), `size` gruppiert sie (2 für Paare, 4 für Sternvierer; Schutzleiter und
+übrige Adern sind in keinem). `list_cable_cores` und `list_connections` geben ihn als `pair` aus, und `cable_cores` meldet ein
+Paar aus einer Ader. `unused_cores` listet die Adern eines Kabels, die keine Verbindung führen.
 `select_line` wählt den Artikel eines Kabels aus einer Vorauswahlliste (`parts`, in ihrer
 Reihenfolge; ohne sie die Kabelartikel mit mindestens dem Querschnitt des Kabels, der nächstliegende
 und dann die wenigsten Adern zuerst): den ersten mit genug Adern
@@ -1303,7 +1306,8 @@ setzt sie an den Funktionen, die es paart. `open_templates` listet die Schablone
 Funktion füllt, jeweils mit ihrer `template`-Nummer; `unpaired_functions` listet die
 Funktionen, die keine Schablone bereitstellt; `place_open_template` platziert eine Funktion aus
 einer offenen Schablone (ohne `template` die erste) an `page`, `x` und `y`, mit den
-Bezeichnungen der Schablone, und setzt ihr `template`. Ein Projekt mit einer solchen Funktion
+Bezeichnungen der Schablone, und setzt ihr `template`; `place_open_functions`
+platziert alle offenen in einem Schritt, jede um `dx` und `dy` weiter als die vorige. Ein Projekt mit einer solchen Funktion
 wird im neuesten Dateiformat geschrieben.
 
 `Enclosure.device_tag` bindet einen physischen Körper an seine primäre
@@ -1697,6 +1701,11 @@ dem ganzen Projekt: seine Funktionen auf allen Seiten, seine Plätze im Aufbau u
 Betriebsmitteldaten. Seiten, die nicht bearbeitet werden können, behalten ihre Funktionen
 (`kept`). Vollständig löschen im Editor (Ctrl+Delete) verwendet dieselbe Operation; eine
 dort gewählte Klemme wird allein gelöscht.
+
+`list_function_texts` listet die Funktionen eines Betriebsmittels (`tag`) auf den Seiten mit ihren
+Funktionstexten; `set_function_texts` gibt allen einen `text` oder einzelnen die `texts` (`[{id, text}]`), in einem
+Schritt. Mit `text` behalten Funktionen auf freigegebenen Seiten ihren und stehen in `released`; in `texts` wird eine
+solche Funktion abgelehnt.
 
 ### Explizite Ausrichtung im Schaltschrank
 

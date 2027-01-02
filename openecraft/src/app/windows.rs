@@ -905,6 +905,7 @@ impl App {
             d.picking &= self.parts_ui.selector_open();
         }
         self.new_device_window(ctx);
+        self.function_texts_window(ctx);
         self.rename_device_window(ctx);
         self.rename_cable_window(ctx);
         self.cable_generation_window(ctx);

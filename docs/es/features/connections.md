@@ -157,9 +157,14 @@ que el cable no tiene pantalla y de un conductor cruzado que la pantalla no cubr
 añade el conductor.
 Los conductores de un cable se introducen como designaciones separadas por espacios (`BN BK GY GNYE`) o en
 notación abreviada: `4x1.5` da los conductores 1 a 4 de 1,5 mm², `4G1.5` tres conductores y el conductor de
-protección GNYE, `2x2x0.5` dos pares, `3x14 AWG` un tamaño en AWG y `4G` solo los conductores. Los hilos
+protección GNYE, `2x2x0.5` dos pares trenzados, `3x14 AWG` un tamaño en AWG y `4G` solo los conductores. Los hilos
 siguen en los conductores de su lugar. Intro o salir del campo toma los conductores; una notación que no da
 un cable (`3x120+70`, `0x1.5`) se rechaza con el motivo. `add_cable` y `set_cable` toman lo mismo en `cores`.
+
+**Pares de conductores** en el menú contextual de un cable del navegador de cables dice qué conductores están trenzados entre sí: por pares o en cuadretes en estrella, en el
+orden de los conductores, sin el conductor de protección. Escribir los conductores como `2x2x0.5` también lo hace, igual que un
+artículo de cable cuyos datos los nombran (`Core pairs: 1 1 2 2`). La propiedad *Pares de conductores* del cable admite cualquier otra
+división. Cada conductor muestra su par en el navegador, y la comprobación `cable_cores` notifica un par de un solo conductor.
 
 *Longitud adicional de los cables de campo* en las propiedades de un aparato se suma a cada cable de campo que termina en él, una vez por
 extremo, p. ej. para el recorrido dentro de una máquina desde el último nodo hasta el motor. Se añade a la reserva y a la longitud dentro del armario
@@ -205,6 +210,11 @@ nombra. Trazada sobre hilos de un cable, la línea es de ese cable y da sus cond
 del aparato anterior al posterior, con un número, una longitud y dos extremos de hilo; P1 y P2 solo muestran por dónde pasa. Los potenciales, la corriente
 y la protección pasan como antes. `list_connections` y los formatos de informe nombran los transformadores que atraviesa una conexión (`feedthroughs`), para
 quien cablea según la lista; donde varias conexiones comparten los hilos de una red, no se nombra ninguno. Sin el ajuste, los hilos terminan en P1 y P2.
+
+*Longitud conocida* en el menú contextual de un cable del navegador de cables (`set_cable --cable -W1 --length 12 --fixed_length true`)
+conserva la longitud introducida, p. ej. la de un cable prefabricado: *Adoptar longitudes de corte* del *Cableado de campo*
+(`field_plan --apply true`) y *Escribir longitudes de cable* de la instalación del edificio no la tocan. La comprobación *Cableado de campo* señala una
+longitud conocida menor que el recorrido planificado con sus bajadas y reservas, y un cable marcado así sin longitud.
 
 ## Definiciones de conexión y de cable
 

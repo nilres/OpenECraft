@@ -1028,7 +1028,10 @@ carried by two cores, and data or a group shield on a core the cable does not ha
 their `cable` and `core` until the cores are read instead.
 `set_core_values` gives a core its own `color` and `cross_section`, which the connection it carries
 reads where its wires set none (empty: the colour its designation names and the cross-section of
-the cable). `unused_cores` lists the cores of a cable that carry no connection. `select_line` picks
+the cable). `set_core_pairs` says which cores are twisted with each other: `pairs` gives the pair index of each core in
+their order (`1 1 2 2`, `-` for none), `size` groups them (2 for pairs, 4 for star quads; protective conductors and cores left
+over are in none). `list_cable_cores` and `list_connections` give it as `pair`, and `cable_cores` reports a pair of one core.
+`unused_cores` lists the cores of a cable that carry no connection. `select_line` picks
 the part of a cable from a preselection list (`parts`, in order; without it the cable parts
 with at least the cross-section of the cable, the nearest one and then the fewest cores first): the first with enough cores for the cores in use and `spares`; a
 core whose designation the part lacks takes a free one. `reassign_cores` puts the connections of a cable on cores
@@ -1236,7 +1239,8 @@ The pairing takes it before the connection point designations, and `select_part`
 the functions it pairs. `open_templates` lists the templates no function fills, each with its
 `template` number; `unpaired_functions` lists the functions no template provides;
 `place_open_template` places a function from an open template (without `template` the first
-one) at `page`, `x` and `y`, with the template's designations, and sets its `template`. A
+one) at `page`, `x` and `y`, with the template's designations, and sets its `template`;
+`place_open_functions` places all open ones in one step, each `dx` and `dy` further than the one before. A
 project with such a function is written in the newest file format.
 
 `Enclosure.device_tag` binds a physical body to its primary device assignment, like
@@ -1589,6 +1593,10 @@ and no place in the panel layout (`tag`, `description`, `parts`).
 its functions on all pages, its places in the panel layout and its device data. Pages
 that cannot be edited keep their functions (`kept`). Delete completely in the editor
 (Ctrl+Delete) uses the same operation; a terminal selected there goes alone.
+
+`list_function_texts` lists the functions of a device (`tag`) on the pages with their function texts;
+`set_function_texts` gives all of them one `text`, or single ones the `texts` (`[{id, text}]`), in one step. With `text`
+the functions on released pages keep theirs and are named in `released`; in `texts` such a function is refused.
 
 ### Explicit cabinet orientation
 

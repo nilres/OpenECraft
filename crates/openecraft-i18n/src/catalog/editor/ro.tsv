@@ -216,6 +216,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	Adună prețurile pe monedă în rândul de total de sub ultimul rând al raportului
 Adds user defined properties, function definitions and schemes of a property library file	Adaugă proprietăți definite de utilizator, definiții de funcție și scheme dintr-un fișier de bibliotecă de proprietăți
 Affected pages ({})	Pagini afectate ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	După primul simbol al unui dispozitiv, fiecare clic plasează următoarea lui funcție (contacte, alți poli); Esc încheie
 After the page (page 20: 2001)	După pagină (pagina 20: 2001)
 Agent	Agent
 Agents set up with the old token lose access	Agenții configurați cu tokenul vechi pierd accesul
@@ -477,6 +478,7 @@ Calling {}…	Se apelează {}…
 Cancel / select tool / clear selection	Anulare / selectare instrument / golire selecție
 Cannot be recovered	Nu poate fi recuperat
 Cards without station: {}	Carduri fără stație: {}
+Carries this function text over to all other functions of the device	Preia acest text de funcție la toate celelalte funcții ale dispozitivului
 Cell temperatures of the strings	Temperaturile celulelor șirurilor
 Centre	Centru
 Centre on horizontal axis	Centrează pe axa orizontală
@@ -607,6 +609,7 @@ Click to insert · Esc cancel	Clic pentru inserare · Esc anulează
 Click to place a comment	Faceți clic pentru a plasa un comentariu
 Click to place the markup text	Faceți clic pentru a plasa textul adnotării
 Click to place the text from the field below	Faceți clic pentru a plasa textul din câmpul de mai jos
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Clic pentru a plasa {} din {}, apoi încă {} · {} rotire · {} oglindire · Esc sau clic dreapta pentru a termina
 Click to put new rooms on this level; drop rooms onto it to move them here	Faceți clic pentru a pune încăperile noi la acest nivel; plasați încăperi pe el pentru a le muta aici
 Click to show	Clic pentru afișare
 Click to show the building in the site plan; right-click for new levels	Clic pentru a afișa clădirea în planul de situație; clic dreapta pentru niveluri noi
@@ -1091,6 +1094,7 @@ Duct fill	Umplere canal
 Duct fill limit	Limită de umplere a canalului
 Duplicate	Duplicare
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	De ex. unul pentru motor și unul pentru frâna lui; altfel un cablu pentru fiecare pereche de aparate
+Each click into the page places the next one; Esc ends it	Fiecare clic în pagină o plasează pe următoarea; Esc încheie
 Each device tag of the column links to its device on a report page	Fiecare marcaj de dispozitiv din coloană trimite la dispozitivul său pe o pagină de raport
 Each example builds on the one before and shows more of the features.	Fiecare exemplu se bazează pe cel anterior și arată mai multe funcții.
 Each point-to-point connection can belong to a harness	Fiecare conexiune punct la punct poate aparține unui cablaj
@@ -1341,6 +1345,8 @@ Fullest stretch	Porțiunea cea mai plină
 Function properties	Proprietăți funcție
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Textul de funcție al funcțiilor din această coloană care nu au unul propriu (listă de dispozitive, scheme de borne, de conectori și PLC)
 Function texts	Texte de funcție
+Function texts of the device…	Textele de funcție ale dispozitivului…
+Function texts of {}	Texte de funcție: {}
 Function {}	Funcția {}
 Functions of the parts	Funcțiile articolelor
 Functions of the project data not placed yet	Funcții ale datelor proiectului încă neplasate
@@ -1723,6 +1729,7 @@ Left out when it is empty in every row	Omisă când este goală în fiecare rân
 Legend plates (door devices)	Plăcuțe de identificare (dispozitive de ușă)
 Length from the node to the device	Lungimea de la nod la dispozitiv
 Length inside an enclosure	Lungime în interiorul unei carcase
+Length known	Lungime cunoscută
 Length of a shield pigtail where there is no shield clamp	Lungimea unui pigtail de ecran acolo unde nu există clemă de ecran
 Length of the rod	Lungimea electrodului
 Length of wires that are not routed in the panel layout	Lungimea conductoarelor care nu sunt trasate în amplasarea în tablou
@@ -1770,6 +1777,7 @@ List projects	Listare proiecte
 Listening on {}	Ascultă pe {}
 Lists and turns only the pages of a working section; the page open is always listed	Listează și parcurge doar paginile unei secțiuni de lucru; pagina deschisă este mereu în listă
 Lists only the pages of a working section	Listează doar paginile unei secțiuni de lucru
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Listează textele tuturor funcțiilor de pe pagini ale dispozitivului selectat și preia unul la celelalte
 Live	Sub tensiune
 Load WASM plugin…	Încarcă plugin WASM…
 Load losses	Pierderi în sarcină
@@ -2497,6 +2505,7 @@ Paste and keep tags	Lipire cu păstrarea identificatorilor
 Paste pages adapted	Lipire pagini adaptate
 Paste pages adapted…	Lipire pagini adaptate…
 Paste rows	Lipește rânduri
+Paste to number later	Lipire pentru numerotare ulterioară
 Patches of sunlight	Pete de soare
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Cale pentru cabluri, tuburi sau conductoare deasupra plăcii: faceți clic pe colțuri, dublu clic sau Enter pentru a termina
 Path function text	Text de funcție de cale
@@ -2527,6 +2536,9 @@ Pitch X / Y	Pas X / Y
 Place a comment on the page	Plasare comentariu pe pagină
 Place again at all symbols using it	Replasare la toate simbolurile care o folosesc
 Place all	Plasează toate
+Place all functions of a device	Plasează toate funcțiile unui dispozitiv
+Place all in sequence	Plasează toate pe rând
+Place all open functions in sequence	Plasează toate funcțiile deschise pe rând
 Place an enclosure, device or machine location at this node	Plasați o carcasă, un dispozitiv sau un loc al mașinii la acest nod
 Place connection definition point	Plasare punct de definire a conexiunii
 Place connection points	Plasează puncte de conexiune
@@ -2865,6 +2877,7 @@ Report designer	Designer de rapoarte
 Report name (page heading)	Numele raportului (titlul paginii)
 Report with all harness wires	Raport cu toate conductoarele cablajului
 Representation	Reprezentare
+Representation type	Tip de reprezentare
 Representation type {}	Tip de reprezentare {}
 Representation {} added to macro {}	Reprezentarea {} a fost adăugată la macroul {}
 Representation {} of macro {} replaced	Reprezentarea {} a macroului {} a fost înlocuită
@@ -3573,6 +3586,7 @@ The folder holds several project folders: choose the folder of one of them.	Dosa
 The form comes from the standard {}: make a new scheme of it to change it	Formularul provine din standardul {}: creați din el o schemă nouă pentru a-l modifica
 The format changed while this dialog was open. Reopen it to edit the format.	Formatul s-a schimbat cât timp această fereastră era deschisă. Redeschideți-o pentru a edita formatul.
 The format is empty: add its first part.	Formatul este gol: adăugați prima lui parte.
+The function is on a released page and keeps its text	Funcția se află pe o pagină aprobată și își păstrează textul
 The glare rating of the luminaires at the seat where they glare most	Indicele de orbire al corpurilor de iluminat la locul unde orbesc cel mai tare
 The history could not be read: {}	Istoricul nu a putut fi citit: {}
 The horizontal wire	Firul orizontal
@@ -3595,6 +3609,7 @@ The key {} cannot be written in a format.	Cheia {} nu poate fi scrisă într-un 
 The labeling scheme comes from the standard {}: copy it to change it	Schema de marcare provine din standardul {}: copiați-o pentru a o modifica
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Cel mai mare contur închis al unui desen DXF sau DWG devine decupajul
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Ultima salvare a eșuat: {}. Modificările dvs. nu sunt salvate pe serverul de proiecte; salvarea automată încearcă din nou.
+The length entered stays: planning the routes does not write over it	Lungimea introdusă rămâne: planificarea traseelor nu o suprascrie
 The level whose rooms the lighting view shows, or all levels beside each other	Nivelul ale cărui încăperi le afișează vizualizarea iluminatului sau toate nivelurile unul lângă altul
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Nivelurile paginilor grupate după structură: navigator, marcaje PDF, cuprins și sortare. Fără niveluri, paginile sunt grupate după denumirea lor completă.
 The library in {} was read. It is shown once the open dialog is closed	Biblioteca din {} a fost citită. Va fi afișată după închiderea dialogului deschis
@@ -3661,7 +3676,9 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Articolul simbolului plasat nu a putut fi atribuit.
 The part picture is no longer in the symbol	Imaginea articolului nu mai este în simbol
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza de date de articole este partajată de toate proiectele. Articolele se copiază într-un proiect atunci când sunt atribuite unui dispozitiv.
+The parts of {} have no open function to place	Articolele lui {} nu au nicio funcție deschisă de plasat
 The parts take the project symbols their functions name along, for projects that lack them	Articolele iau cu ele simbolurile de proiect pe care le numesc funcțiile lor, pentru proiectele care nu le au
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Dispozitivele lipite primesc identificatori cu semn de întrebare (-K1?); numerotarea dispozitivelor le dă numerele
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Funcțiile lipite își păstrează identificatorii de dispozitiv: se alătură dispozitivului cu același identificator în loc să formeze unul nou
 The plane C0 of its light distribution turns with it	Planul C0 al distribuției sale luminoase se rotește odată cu el
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Capacul din plastic al panoului; fără el se văd rama, șinele și cablajul din spatele lui
@@ -3949,6 +3966,7 @@ Upper case	Majuscule
 Upstream part	Articol din amonte
 Use as my default	Folosește ca implicit al meu
 Use as project default	Utilizare ca implicit pentru proiect
+Use for all	Folosește pentru toate
 Use for all pages	Utilizare pentru toate paginile
 Use key	Folosește cheia
 Use main terminals	Folosește borne principale

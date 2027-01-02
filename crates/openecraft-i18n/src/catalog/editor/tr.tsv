@@ -219,6 +219,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	Fiyatları para birimine göre raporun son satırının altındaki toplam satırında toplar
 Adds user defined properties, function definitions and schemes of a property library file	Bir özellik kütüphanesi dosyasının kullanıcı tanımlı özelliklerini, fonksiyon tanımlarını ve şemalarını ekler
 Affected pages ({})	Etkilenen sayfalar ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Bir cihazın ilk sembolünden sonra her tıklama bir sonraki fonksiyonunu yerleştirir (kontaklar, diğer kutuplar); Esc bitirir
 After the page (page 20: 2001)	Sayfaya göre (sayfa 20: 2001)
 Agent	Ajan
 Agents set up with the old token lose access	Eski belirteçle kurulan ajanlar erişimi kaybeder
@@ -494,6 +495,7 @@ Calling {}…	{} çağrılıyor…
 Cancel / select tool / clear selection	İptal / araç seç / seçimi temizle
 Cannot be recovered	Kurtarılamıyor
 Cards without station: {}	İstasyonsuz kartlar: {}
+Carries this function text over to all other functions of the device	Bu fonksiyon metnini cihazın diğer tüm fonksiyonlarına aktarır
 Cell temperatures of the strings	Dizilerin hücre sıcaklıkları
 Centre	Merkez
 Centre on horizontal axis	Yatay eksende ortala
@@ -624,6 +626,7 @@ Click to insert · Esc cancel	Eklemek için tıklayın · Esc iptal
 Click to place a comment	Yorum yerleştirmek için tıklayın
 Click to place the markup text	Düzeltme metnini yerleştirmek için tıklayın
 Click to place the text from the field below	Aşağıdaki alandaki metni yerleştirmek için tıklayın
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	{} yerleştirmek için tıklayın ({}), ardından {} tane daha · {} döndür · {} aynala · Bitirmek için Esc veya sağ tık
 Click to put new rooms on this level; drop rooms onto it to move them here	Yeni odaları bu kata koymak için tıklayın; odaları buraya taşımak için üzerine bırakın
 Click to show	Göstermek için tıklayın
 Click to show the building in the site plan; right-click for new levels	Binayı vaziyet planında göstermek için tıklayın; yeni katlar için sağ tıklayın
@@ -1134,6 +1137,7 @@ Duct fill	Kanal doluluğu
 Duct fill limit	Kanal doluluk sınırı
 Duplicate	Çoğalt
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Örn. biri motor, biri freni için; aksi halde her cihaz çifti için bir kablo
+Each click into the page places the next one; Esc ends it	Sayfaya her tıklama bir sonrakini yerleştirir; Esc bitirir
 Each device tag of the column links to its device on a report page	Sütundaki her cihaz etiketi bir rapor sayfasında cihazına bağlanır
 Each example builds on the one before and shows more of the features.	Her örnek bir öncekinin üzerine kurulur ve özelliklerin daha fazlasını gösterir.
 Each point-to-point connection can belong to a harness	Her noktadan noktaya bağlantı bir kablo demetine ait olabilir
@@ -1392,6 +1396,8 @@ Fullest stretch	En dolu bölüm
 Function properties	Fonksiyon özellikleri
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Bu sütunda kendi fonksiyon metni olmayan fonksiyonların fonksiyon metni (cihaz listesi, klemens, fiş ve PLC şemaları)
 Function texts	Fonksiyon metinleri
+Function texts of the device…	Cihazın fonksiyon metinleri…
+Function texts of {}	Fonksiyon metinleri: {}
 Function {}	İşlev {}
 Functions of the parts	Parçaların fonksiyonları
 Functions of the project data not placed yet	Proje verilerinin henüz yerleştirilmemiş fonksiyonları
@@ -1785,6 +1791,7 @@ Legend plates	Etiket plakaları
 Legend plates (door devices)	Tanıtım plakaları (kapı cihazları)
 Length from the node to the device	Düğümden cihaza uzunluk
 Length inside an enclosure	Pano içi uzunluk
+Length known	Uzunluk biliniyor
 Length of a shield pigtail where there is no shield clamp	Ekran kelepçesi olmayan yerlerde ekran pigtail uzunluğu
 Length of the arrows or strokes on the page; arrows that do not fit stand outside	Okların veya çizgilerin sayfadaki uzunluğu; sığmayan oklar dışarıda durur
 Length of the rod	Kazığın uzunluğu
@@ -1835,6 +1842,7 @@ List projects	Projeleri listele
 Listening on {}	{} üzerinde dinleniyor
 Lists and turns only the pages of a working section; the page open is always listed	Yalnızca bir çalışma bölümünün sayfalarını listeler ve gezer; açık sayfa her zaman listelenir
 Lists only the pages of a working section	Yalnızca bir çalışma bölümünün sayfalarını listeler
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Seçili cihazın sayfalardaki tüm fonksiyonlarının metinlerini listeler ve birini diğerlerine aktarır
 Live	Gerilim altında
 Load WASM plugin…	WASM eklentisi yükle…
 Load losses	Yük kayıpları
@@ -2573,6 +2581,7 @@ Paste and keep tags	Yapıştır ve etiketleri koru
 Paste pages adapted	Sayfaları uyarlayarak yapıştır
 Paste pages adapted…	Sayfaları uyarlayarak yapıştır…
 Paste rows	Satır yapıştır
+Paste to number later	Sonra numaralandırmak için yapıştır
 Patches of sunlight	Güneş lekeleri
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Plaka üzerinde kablolar, tüpler veya teller için yol: köşelere tıklayın, bitirmek için çift tıklayın veya Enter'a basın
 Path function text	Yol fonksiyon metni
@@ -2603,6 +2612,9 @@ Pitch X / Y	Aralık X / Y
 Place a comment on the page	Sayfaya bir yorum yerleştir
 Place again at all symbols using it	Bunu kullanan tüm sembollere yeniden yerleştir
 Place all	Tümünü yerleştir
+Place all functions of a device	Bir cihazın tüm fonksiyonlarını yerleştir
+Place all in sequence	Tümünü sırayla yerleştir
+Place all open functions in sequence	Tüm açık fonksiyonları sırayla yerleştir
 Place an enclosure, device or machine location at this node	Bu düğüme bir pano, cihaz veya makine konumu yerleştirin
 Place connection definition point	Bağlantı tanım noktası yerleştir
 Place connection points	Bağlantı noktalarını yerleştir
@@ -2947,6 +2959,7 @@ Report designer	Rapor tasarımcısı
 Report name (page heading)	Rapor adı (sayfa başlığı)
 Report with all harness wires	Tüm kablo demeti tellerini içeren rapor
 Representation	Gösterim
+Representation type	Gösterim türü
 Representation type {}	Gösterim türü {}
 Representation {} added to macro {}	{} gösterimi {} makrosuna eklendi
 Representation {} of macro {} replaced	{1} makrosunun {0} gösterimi değiştirildi
@@ -3684,6 +3697,7 @@ The form comes from the standard {}: make a new scheme of it to change it	Form {
 The format changed while this dialog was open. Reopen it to edit the format.	Bu pencere açıkken biçim değişti. Biçimi düzenlemek için pencereyi yeniden açın.
 The format is empty: add its first part.	Biçim boş: ilk parçasını ekleyin.
 The front on the left, the top above the bottom beside it; views placed by hand go back to the automatic places	Solda ön görünüş, yanında üst görünüş alt görünüşün üstünde; elle yerleştirilen görünüşler otomatik yerlerine döner
+The function is on a released page and keeps its text	Fonksiyon yayımlanmış bir sayfada ve metnini korur
 The glare rating of the luminaires at the seat where they glare most	Armatürlerin en çok kamaştırdığı oturma yerindeki kamaşma değerlendirmesi
 The history could not be read: {}	Geçmiş okunamadı: {}
 The horizontal wire	Yatay tel
@@ -3708,6 +3722,7 @@ The labels under the devices with their property Legend plate text	Cihazların a
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Bir DXF veya DWG çiziminin en büyük kapalı dış hattı kesim olur
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Son kayıt başarısız oldu: {}. Değişiklikleriniz proje sunucusuna kaydedilmedi; otomatik kayıt yeniden dener.
 The legend of the numbers stands at the right edge again	Numaraların lejantı yeniden sağ kenarda durur
+The length entered stays: planning the routes does not write over it	Girilen uzunluk korunur: güzergâhların planlanması üzerine yazmaz
 The level whose rooms the lighting view shows, or all levels beside each other	Aydınlatma görünümünün odalarını gösterdiği seviye veya tüm seviyeler yan yana
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Yapıya göre gruplanmış sayfaların seviyeleri: gezgin, PDF yer işaretleri, içindekiler ve sıralama. Seviye yoksa sayfalar tam tanımlarına göre gruplanır.
 The library in {} was read. It is shown once the open dialog is closed	{} içindeki kitaplık okundu. Açık iletişim kutusu kapatılınca gösterilir
@@ -3779,7 +3794,9 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Yerleştirilen sembolün parçası atanamadı.
 The part picture is no longer in the symbol	Parça resmi artık sembolde değil
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Parça veritabanı tüm projeler tarafından paylaşılır. Parçalar bir cihaza atandığında projeye kopyalanır.
+The parts of {} have no open function to place	{} parçalarının yerleştirilecek açık fonksiyonu yok
 The parts take the project symbols their functions name along, for projects that lack them	Parçalar, fonksiyonlarının belirttiği proje sembollerini, bunların bulunmadığı projeler için yanlarında götürür
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Yapıştırılan cihazlar soru işaretli etiketler alır (-K1?); numaralarını cihaz numaralandırma verir
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Yapıştırılan fonksiyonlar cihaz etiketlerini korur: yeni bir cihaz olmak yerine aynı etiketli cihaza katılırlar
 The plane C0 of its light distribution turns with it	Işık dağılımının C0 düzlemi onunla birlikte döner
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Panelin plastik kapağı; kapak olmadan çerçeve, raylar ve arkasındaki kablolama görünür
@@ -4076,6 +4093,7 @@ Upstream part	Üst taraftaki parça
 Use as my default	Varsayılanım olarak kullan
 Use as page default	Sayfa varsayılanı yap
 Use as project default	Proje varsayılanı olarak kullan
+Use for all	Tümü için kullan
 Use for all pages	Tüm sayfalar için kullan
 Use key	Anahtarı kullan
 Use main terminals	Ana klemensleri kullan

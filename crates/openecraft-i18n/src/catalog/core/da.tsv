@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	En kolonne i en visni
 A corner of the region is no finite number	Et hjørne i området er ikke et endeligt tal
 A corner of the region lies more than {} mm from the origin	Et hjørne af området ligger mere end {} mm fra origo
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	En dagslysfaktor ligger mellem 0 og 100 %; 0 bruger den for anvendelsen
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	En enhed eller et kabel har en betegnelse med spørgsmålstegn: Den blev indsat til senere nummerering. Afhjælpning: Kør nummereringen af enheder eller kabler for betegnelserne med spørgsmålstegn, eller angiv en betegnelse manuelt.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Et apparat eller tilbehør er skruet på en plade, men dets artikel angiver ingen monteringshuller, eller et apparat sidder i døren, og dets artikel angiver ingen udskæring. Boremønsteret og maskinernes programmer antager så to huller i modsatte hjørner eller en udskæring efter dets omrids (Ø 22.5 mm for betjenings- og signalapparater), som måske ikke passer. Løsning: indtast artiklens monteringshuller eller udskæring fra producentens tegning, eller slå Bearbejdning fra for elementet, og lav dem i hånden.
 A device tag must not be empty	En komponentbetegnelse må ikke være tom
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Et stof lader 0 til 1 af lyset passere, og dets åbninger udgør højst så meget
@@ -304,6 +305,8 @@ Cable {} has several shields: give the id of one	Kabel {} har flere skærme: ang
 Cable {} is a {} cable on a {} connection	Kablet {} er et {}-kabel på en {}-forbindelse
 Cable {} is used for {} bus connections	Kablet {} bruges til {} busforbindelser
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} kræver en bøjningsradius på {} mm, slæbekæde {} har {} mm
+Cable {}: its length is marked as known, but none is entered	Kabel {}: længden er markeret som kendt, men ingen er angivet
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: den kendte længde på {} m er kortere end de {} m af den planlagte vej
 Cables and wire numbers	Kabler og ledningsnumre
 Calculated with these opened terminals closed: {}	Beregnet med disse åbnede klemmer sluttet: {}
 Cam profile switch NC	Kurveafbryder, bryde
@@ -2398,6 +2401,7 @@ T fitting	T-fitting
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stykket på side {} passer ikke til sine ledere: det kræver en leder i dets retning, to på tværs og intet tilslutningspunkt der
 Tabloid landscape	Tabloid liggende
 Tachometer	Omdrejningstæller
+Tags still to be numbered	Betegnelser, der endnu skal nummereres
 Tank	Tank
 Tanks	Tanke
 Tap	Gevindtap
@@ -3090,6 +3094,7 @@ rerouted (frozen route no longer possible)	ført igen (fastlåst føring ikke l�
 resolved	løst
 return	retur
 routed	ført
+routed, known length of {} m stays	ført, kendt længde på {} m bevares
 section {}	afsnit {}
 shield clamp ({} mm away)	skærmklemme ({} mm væk)
 silver	sølv
@@ -3204,6 +3209,7 @@ yellow	gul
 {} is no ID: an ID is a whole number of a client and a counter	{} er intet ID: et ID er et heltal af en klient og en tæller
 {} is no assignment of the form Set.Name=property	{} er ingen tildeling af formen Sæt.Navn=egenskab
 {} is no cabinet: only cabinets have mounting planes	{} er ikke et skab: kun skabe har monteringsplaner
+{} is no function of {}	{} er ikke en funktion i {}
 {} is no input of the symbol	{} er ikke en indgang i symbolet
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} er der ikke længere, et andet program har omdøbt, flyttet eller fjernet det: intet blev skrevet
 {} is no luminaire for the ceiling	{} er ikke en loftarmatur
@@ -3232,6 +3238,7 @@ yellow	gul
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} er kun selektiv over for {} op til {} A (kortslutningsstrøm {} A)
 {} is short-circuited	{} er kortsluttet
 {} is short-circuited through {}	{} er kortsluttet via {}
+{} is still to be numbered	{} skal endnu nummereres
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} er arkivet af en projektmappe og læses kun: importér det som projektmappe for at ændre projektet
 {} is used already	{} er allerede i brug
 {} is used before it is defined	{} bruges, før det er defineret

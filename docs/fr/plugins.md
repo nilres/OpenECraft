@@ -1078,7 +1078,10 @@ deux conducteurs, et des données ou un blindage de groupe sur un conducteur que
 pas. Les fils gardent `cable` et `core` jusqu'à ce que les conducteurs soient lus à leur place.
 `set_core_values` donne à un conducteur ses propres `color` et `cross_section`, que lit la liaison
 qu'il porte là où ses fils n'en fixent pas (vide : la couleur que nomme sa désignation et la
-section du câble). `unused_cores` liste les conducteurs d'un câble qui ne portent aucune liaison.
+section du câble). `set_core_pairs` dit quels conducteurs sont torsadés entre eux : `pairs` donne l'indice de paire de chaque
+conducteur dans leur ordre (`1 1 2 2`, `-` pour aucun), `size` les groupe (2 pour des paires, 4 pour des quartes étoile ; les
+conducteurs de protection et ceux qui restent ne sont dans aucune). `list_cable_cores` et `list_connections` le donnent comme
+`pair`, et `cable_cores` signale une paire d'un seul conducteur. `unused_cores` liste les conducteurs d'un câble qui ne portent aucune liaison.
 `select_line` choisit l'article d'un câble dans une liste de présélection (`parts`, dans l'ordre ;
 sans elle les articles de câble ayant au moins la section du câble, la plus proche puis le moins
 de conducteurs d'abord) : le premier ayant assez
@@ -1304,7 +1307,8 @@ et `select_part` le fixe sur les fonctions qu'il associe. `open_templates` liste
 qu'aucune fonction ne complète, chacun avec son numéro `template` ; `unpaired_functions` liste
 les fonctions qu'aucun modèle ne fournit ; `place_open_template` place une fonction à partir
 d'un modèle libre (sans `template`, le premier) à `page`, `x` et `y`, avec les désignations du
-modèle, et fixe son `template`. Un projet avec une telle fonction est écrit dans le format de
+modèle, et fixe son `template` ; `place_open_functions` place toutes les fonctions libres en une
+étape, chacune décalée de `dx` et `dy` par rapport à la précédente. Un projet avec une telle fonction est écrit dans le format de
 fichier le plus récent.
 
 `Enclosure.device_tag` lie un corps physique à son affectation d'appareil primaire, comme
@@ -1697,6 +1701,11 @@ ses fonctions sur toutes les pages, ses emplacements dans l'implantation et ses 
 d'appareil. Les pages qui ne peuvent pas être modifiées gardent leurs fonctions (`kept`).
 Supprimer entièrement dans l'éditeur (Ctrl+Delete) utilise la même opération ; une borne
 sélectionnée y est supprimée seule.
+
+`list_function_texts` liste les fonctions d'un appareil (`tag`) sur les pages avec leurs textes de fonction ;
+`set_function_texts` donne à toutes un même `text`, ou à certaines les `texts` (`[{id, text}]`), en une étape. Avec
+`text`, les fonctions des pages libérées gardent le leur et figurent dans `released` ; dans `texts`, une telle fonction
+est refusée.
 
 ### Orientation explicite dans l'armoire
 

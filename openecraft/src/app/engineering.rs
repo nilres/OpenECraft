@@ -345,9 +345,17 @@ impl App {
         }
     }
 
-    /// Optimize terminals drawn in pieces: the parts and what is kept.
+    /// Optimize terminals drawn in pieces: the parts and what is kept. It works on the project it was opened for, whichever
+    /// is in front, and goes with it.
     pub(super) fn optimize_terminals_dialog(&mut self, ctx: &egui::Context) {
-        let Some(mut dialog) = self.eng.optimize.take() else { return };
+        let Some(dialog) = self.eng.optimize.take() else { return };
+        let project = dialog.project.unwrap_or(self.current);
+        if self.session_of(project).is_some() {
+            self.with_project(project, |app| app.optimize_terminals_window(ctx, dialog));
+        }
+    }
+
+    fn optimize_terminals_window(&mut self, ctx: &egui::Context, mut dialog: openecraft_panes::app::terminal_optimize_ui::OptimizeUi) {
         let (window, esc) = self.dialogs.window(ctx, tr("Optimize terminals drawn in pieces"), "optimize_terminals", None);
         let (mut args, mut cancel) = (None, false);
         window.resizable(false).show(ctx, |ui| {

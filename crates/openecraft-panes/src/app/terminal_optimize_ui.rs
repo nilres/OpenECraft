@@ -13,6 +13,8 @@ const KINDS: [(&str, &str); 4] = [("part", tr_const!("Terminals")), ("part_n", t
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct OptimizeUi {
+    /// The number of the open project the strip is of, set by the window.
+    pub project: Option<u32>,
     pub strip: String,
     /// The marked terminals; empty: all of the strip that are drawn in pieces.
     pub ids: Vec<u64>,
@@ -35,7 +37,7 @@ impl OptimizeUi {
         let db = PartsDb::default();
         let fits = |p: &parts::Part| strips::is_terminal_part(p) && p.functions.iter().all(|f| f.designation.trim().is_empty()) && !strips::distributed::points_of(prj, &db, &p.number).is_empty();
         let choices = parts::group_choices(&prj.parts, None, "Terminals").into_iter().filter(|p| fits(p)).map(|p| (p.number.clone(), p.description.clone())).collect();
-        OptimizeUi { strip: strip.to_string(), ids, parts: Default::default(), points: 0, keep_designations: true, keep_points: true, sort_connected: false, sort_pe: false, preview: None, choices }
+        OptimizeUi { project: None, strip: strip.to_string(), ids, parts: Default::default(), points: 0, keep_designations: true, keep_points: true, sort_connected: false, sort_pe: false, preview: None, choices }
     }
 
     /// The arguments of `optimize_terminals` for these settings.
