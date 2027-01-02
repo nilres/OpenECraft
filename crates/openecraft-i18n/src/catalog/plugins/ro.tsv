@@ -1252,6 +1252,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Plasează o piesă T direcționată unde se întâlnesc trei fire: indică aparatul de la care pornesc cele două fire ale conexiunii (sursa) și ordinea țintelor lor, în locul ordinii din schemă
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Plasează o încrucișare direcționată unde două fire se încrucișează: le leagă, iar fiecare capăt al liniei sale este cablat întâi drept înainte, apoi spre un braț transversal
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Plasează un simbol pe o pagină ca funcție de sine stătătoare; place_function desenează încă o dată una existentă. Fără identificator se folosește următorul liber; contactele auxiliare primesc următoarele numere de contact libere ale dispozitivului lor
+Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card	Plasează într-un singur pas toate funcțiile unui dispozitiv pe care articolele sale le au încă deschise, una lângă alta, fiecare cu denumirile punctelor sale de conexiune; bornele, pinii conectorilor și punctele PLC rămân la regleta, conectorul sau cardul lor
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Plasează o carcasă (+CAB1), un dispozitiv (-M1) sau un loc al mașinii (+M1) la un nod al rețelei de trasee
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Plasează un accesoriu de carcasă (ventilator, filtru, presetupă, lampă, mâner, bară PE) pe o față
 Places of the group (0 = not limited)	Locurile grupului (0 = nelimitat)
@@ -1603,6 +1604,8 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Nume stație (gol: neatribuit)
 Station name, e.g. PLC1	Nume stație, de ex. PLC1
 Station {} exists already	Stația {} există deja
+Step downwards from one function to the next in mm (default 0)	Pas în jos de la o funcție la următoarea în mm (implicit 0)
+Step to the right from one function to the next in mm (default 24)	Pas la dreapta de la o funcție la următoarea în mm (implicit 24)
 Step {} of the batch ({}): {}	Pasul {} al lotului ({}): {}
 Step {} of the batch names no command	Pasul {} al lotului nu indică nicio comandă
 Step {} of the batch: its args must be a JSON object	Pasul {} al lotului: args trebuie să fie un obiect JSON
@@ -2029,6 +2032,8 @@ designation (forgets the order made by hand), page (page by page, left to right)
 device (default), position, cross_section or number	device (implicit), position, cross_section sau number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection sau inspection_data
 drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (implicit): lungimea dată; free: cea a spațiului liber în care se află; face: cea a feței sau a plăcii de montaj, de la margine la margine; neighbour: cea a celei mai apropiate șine, canal sau sistem de bare în aceeași direcție, cu ambele capete dacă este alături
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (implicit): lungimea dată; free: cea a spațiului liber în care se află; neighbour: cea a celei mai apropiate șine, canal sau sistem de bare în aceeași direcție, cu ambele capete dacă este alături
+dx and dy are both 0: the functions would lie on each other	dx și dy sunt ambele 0: funcțiile s-ar suprapune
 error, warning, info, off, or default to take the change back	error, warning, info, off sau default pentru a anula modificarea
 false takes the acceptance back (default true)	false anulează acceptarea (implicit true)
 foundation, ring or rod	foundation, ring sau rod

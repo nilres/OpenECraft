@@ -849,6 +849,12 @@ the device with the function kept with its data, else with the symbol of its par
 or deletes the device with its data.
 Commands: `create_devices`, `list_unplaced_devices`, `delete_device`.
 
+*Place all open functions in sequence* (context menu of a device) and *Place all in sequence*
+(at a device of the *Unplaced* tab, also for the free channels of a PLC card) place one
+function with every click, those kept with their data first, each with its tag and designations; Esc ends it and the rest stays
+unplaced. With *Place all functions of a device* in the menu of the Insert center a device
+placed from there goes on with its other functions.
+
 *Take off the page* (context menu of a symbol) keeps a function of a device in the *Unplaced* tab,
 under *Kept with their data*: tag, function text, connection points, properties and ID stay, and a
 click or a drag places the same function again. Terminals, plug pins and PLC points stay with their

@@ -940,6 +940,12 @@ artículo y descripción, uno o una serie cuyo último número se sigue contando
 coloca el dispositivo con la función conservada con sus datos o, si no la hay, con el símbolo de su artículo, selecciona un artículo o elimina el dispositivo con
 sus datos. Comandos: `create_devices`, `list_unplaced_devices`, `delete_device`.
 
+*Colocar todas las funciones abiertas en secuencia* (menú contextual de un dispositivo) y *Colocar todos en
+secuencia* (en un dispositivo de la pestaña *No colocados*, también para los canales libres de una tarjeta
+de PLC) colocan una función con cada clic, primero las conservadas con sus datos, con su identificador y sus designaciones; Esc lo termina y el
+resto queda sin colocar. Con *Colocar todas las funciones de un dispositivo* en el menú del Centro de
+inserción, un dispositivo colocado desde allí continúa con sus demás funciones.
+
 *Quitar de la página* (menú contextual de un símbolo) conserva una función de un dispositivo en la
 pestaña *No colocados*, en *Conservadas con sus datos*: identificador, texto de función, puntos de
 conexión, propiedades e id quedan, y un clic o un arrastre vuelve a colocar la misma función. Los

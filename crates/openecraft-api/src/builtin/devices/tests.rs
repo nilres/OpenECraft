@@ -1691,6 +1691,31 @@ fn a_project_part_without_a_device_is_listed_until_it_is_placed() {
 }
 
 #[test]
+fn all_open_functions_of_a_device_are_placed_in_one_step() {
+    let mut s = demo_session();
+    let page = s.project().unwrap().pages.iter().find(|p| p.is_editable() && p.symbols.iter().any(|s| s.tag == "-K1")).unwrap().name.clone();
+    let open = run(&mut s, "open_templates", json!({ "tag": "-K1" })).unwrap().as_array().unwrap().len();
+    assert!(open > 1, "-K1 has spare contacts");
+    let before = s.project().unwrap().clone();
+    let args = |x: f32, dx: f32| json!({ "tag": "-K1", "page": page, "x": x, "y": 270.0, "dx": dx });
+    assert!(run(&mut s, "place_open_functions", args(20.0, 0.0)).is_err(), "on each other");
+    assert!(run(&mut s, "place_open_functions", args(20.0, 9000.0)).is_err(), "the second lies beyond the page");
+    assert_eq!(*s.project().unwrap(), before, "nothing of a refused step stays");
+    let done = run(&mut s, "place_open_functions", args(20.0, 16.0)).unwrap();
+    let placed = done["placed"].as_array().unwrap();
+    assert_eq!((placed.len(), &done["open"]), (open, &json!([])));
+    assert!(placed.iter().all(|p| p["tag"] == "-K1"));
+    let xs: std::collections::BTreeSet<String> = placed.iter().map(|p| p["x"].to_string()).collect();
+    assert_eq!(xs.len(), open, "one beside the other");
+    assert!(run(&mut s, "place_open_functions", args(20.0, 16.0)).is_err(), "nothing is open any more");
+    // One taken off the page with its data is the one that is placed again.
+    let id = placed[0]["id"].as_u64().unwrap();
+    run(&mut s, "unplace_function", json!({ "id": id })).unwrap();
+    let again = run(&mut s, "place_open_functions", args(20.0, 16.0)).unwrap();
+    assert_eq!(again["placed"].as_array().unwrap().iter().map(|p| p["id"].as_u64()).collect::<Vec<_>>(), [Some(id)]);
+}
+
+#[test]
 fn the_function_texts_of_a_device_are_listed_and_brought_into_line() {
     let mut s = demo_session();
     let list = |s: &mut Session| run(s, "list_function_texts", json!({ "tag": "-K1" })).unwrap().as_array().unwrap().clone();

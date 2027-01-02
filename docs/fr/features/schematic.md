@@ -946,6 +946,12 @@ description, un seul ou une série dont le dernier numéro est incrémenté (`-K
 place l'appareil avec la fonction conservée avec ses données, sinon avec le symbole de son article, sélectionne un article ou supprime l'appareil avec
 ses données. Commandes : `create_devices`, `list_unplaced_devices`, `delete_device`.
 
+*Placer toutes les fonctions ouvertes à la suite* (menu contextuel d'un appareil) et *Tout placer à la
+suite* (sur un appareil de l'onglet *Non placés*, aussi pour les canaux libres d'une carte API)
+placent une fonction à chaque clic, d'abord celles conservées avec leurs données, avec son repère et ses désignations ; Échap y met fin et le reste
+demeure non placé. Avec *Placer toutes les fonctions d'un appareil* dans le menu du Centre d'insertion,
+un appareil placé depuis celui-ci continue avec ses autres fonctions.
+
 *Retirer de la page* (menu contextuel d'un symbole) conserve une fonction d'un appareil dans l'onglet
 *Non placés*, sous *Conservées avec leurs données* : repère, texte de fonction, points de connexion,
 propriétés et id restent, et un clic ou un glisser replace la même fonction. Les bornes, broches et

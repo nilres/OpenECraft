@@ -214,6 +214,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	Telt de prijzen per valuta op in de totaalregel onder de laatste regel van het rapport
 Adds user defined properties, function definitions and schemes of a property library file	Voegt door de gebruiker gedefinieerde eigenschappen, functiedefinities en schema's van een eigenschappenbibliotheekbestand toe
 Affected pages ({})	Betrokken pagina's ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Na het eerste symbool van een apparaat plaatst elke klik de volgende functie ervan (contacten, verdere polen); Esc beëindigt dit
 After the page (page 20: 2001)	Naar de pagina (pagina 20: 2001)
 Agent	Agent
 Agents set up with the old token lose access	Agents die met het oude token zijn ingesteld, verliezen de toegang
@@ -604,6 +605,7 @@ Click to insert · Esc cancel	Klik om in te voegen · Esc annuleert
 Click to place a comment	Klik om een opmerking te plaatsen
 Click to place the markup text	Klik om de markeringstekst te plaatsen
 Click to place the text from the field below	Klik om de tekst uit het veld hieronder te plaatsen
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Klik om {} van {} te plaatsen, daarna nog {} · {} draaien · {} spiegelen · Esc of rechtsklik om te stoppen
 Click to put new rooms on this level; drop rooms onto it to move them here	Klik om nieuwe ruimtes op deze verdieping te zetten; zet ruimtes hierop neer om ze hierheen te verplaatsen
 Click to show	Klik om weer te geven
 Click to show the building in the site plan; right-click for new levels	Klik om het gebouw in de situatietekening te tonen; rechtsklik voor nieuwe verdiepingen
@@ -1088,6 +1090,7 @@ Duct fill	Gootvulling
 Duct fill limit	Grenswaarde gootvulling
 Duplicate	Dupliceren
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Bijv. een voor de motor en een voor de rem; anders één kabel per paar apparaten
+Each click into the page places the next one; Esc ends it	Elke klik in de pagina plaatst de volgende; Esc beëindigt dit
 Each device tag of the column links to its device on a report page	Elke apparaatcode van de kolom verwijst op een rapportpagina naar zijn apparaat
 Each example builds on the one before and shows more of the features.	Elk voorbeeld bouwt voort op het vorige en toont meer van de functies.
 Each point-to-point connection can belong to a harness	Elke punt-tot-puntverbinding kan bij een kabelboom horen
@@ -2516,6 +2519,9 @@ Pitch X / Y	Steek X / Y
 Place a comment on the page	Een opmerking op de pagina plaatsen
 Place again at all symbols using it	Opnieuw plaatsen bij alle symbolen die het gebruiken
 Place all	Alles plaatsen
+Place all functions of a device	Alle functies van een apparaat plaatsen
+Place all in sequence	Alle na elkaar plaatsen
+Place all open functions in sequence	Alle open functies na elkaar plaatsen
 Place an enclosure, device or machine location at this node	Behuizing, apparaat of machineplaats bij dit knooppunt plaatsen
 Place connection definition point	Verbindingsdefinitiepunt plaatsen
 Place connection points	Aansluitpunten plaatsen
@@ -3653,6 +3659,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Het artikel van het geplaatste symbool kon niet worden toegewezen.
 The part picture is no longer in the symbol	De artikelafbeelding staat niet meer in het symbool
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	De artikeldatabase wordt door alle projecten gedeeld. Artikelen worden naar een project gekopieerd wanneer ze aan een apparaat worden toegewezen.
+The parts of {} have no open function to place	De artikelen van {} hebben geen open functie om te plaatsen
 The parts take the project symbols their functions name along, for projects that lack them	De artikelen nemen de projectsymbolen die hun functies noemen mee, voor projecten die ze niet hebben
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	De geplakte apparaten krijgen aanduidingen met een vraagteken (-K1?); de apparaatnummering geeft ze hun nummers
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	De geplakte functies behouden hun apparaataanduidingen: ze komen bij het apparaat met dezelfde aanduiding in plaats van een nieuw apparaat te worden

@@ -214,6 +214,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	Soma os preços por moeda na linha de total abaixo da última linha do relatório
 Adds user defined properties, function definitions and schemes of a property library file	Adiciona propriedades definidas pelo usuário, definições de função e esquemas de um arquivo de biblioteca de propriedades
 Affected pages ({})	Páginas afetadas ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Após o primeiro símbolo de um dispositivo, cada clique posiciona sua próxima função (contatos, outros polos); Esc encerra
 After the page (page 20: 2001)	Conforme a página (página 20: 2001)
 Agent	Agente
 Agents set up with the old token lose access	Agentes configurados com o token antigo perdem o acesso
@@ -603,6 +604,7 @@ Click to insert · Esc cancel	Clique para inserir · Esc cancela
 Click to place a comment	Clique para posicionar um comentário
 Click to place the markup text	Clique para posicionar o texto de marcação
 Click to place the text from the field below	Clique para posicionar o texto do campo abaixo
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Clique para posicionar {} de {}, depois mais {} · {} girar · {} espelhar · Esc ou clique direito para terminar
 Click to put new rooms on this level; drop rooms onto it to move them here	Clique para colocar novas salas neste pavimento; solte salas sobre ele para movê-las para cá
 Click to show	Clique para mostrar
 Click to show the building in the site plan; right-click for new levels	Clique para mostrar o edifício na planta de situação; clique direito para novos pisos
@@ -1087,6 +1089,7 @@ Duct fill	Ocupação da canaleta
 Duct fill limit	Limite de ocupação da canaleta
 Duplicate	Duplicar
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	P. ex., um para o motor e um para o freio; caso contrário, um cabo por par de dispositivos
+Each click into the page places the next one; Esc ends it	Cada clique na página posiciona a próxima; Esc encerra
 Each device tag of the column links to its device on a report page	Cada identificação de dispositivo da coluna leva ao seu dispositivo em uma página de relatório
 Each example builds on the one before and shows more of the features.	Cada exemplo se baseia no anterior e mostra mais funções.
 Each point-to-point connection can belong to a harness	Cada conexão ponto a ponto pode pertencer a um chicote
@@ -2515,6 +2518,9 @@ Pitch X / Y	Passo X / Y
 Place a comment on the page	Posicionar um comentário na página
 Place again at all symbols using it	Posicionar novamente em todos os símbolos que o utilizam
 Place all	Posicionar todos
+Place all functions of a device	Posicionar todas as funções de um dispositivo
+Place all in sequence	Posicionar todos em sequência
+Place all open functions in sequence	Posicionar todas as funções abertas em sequência
 Place an enclosure, device or machine location at this node	Posicionar um gabinete, dispositivo ou localização de máquina neste nó
 Place connection definition point	Posicionar ponto de definição de conexão
 Place connection points	Posicionar pontos de conexão
@@ -3649,6 +3655,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Não foi possível atribuir a peça do símbolo posicionado.
 The part picture is no longer in the symbol	A imagem da peça não está mais no símbolo
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	O banco de dados de peças é compartilhado por todos os projetos. As peças são copiadas para um projeto quando são atribuídas a um dispositivo.
+The parts of {} have no open function to place	As peças de {} não têm função aberta para posicionar
 The parts take the project symbols their functions name along, for projects that lack them	As peças levam os símbolos do projeto que as suas funções nomeiam, para projetos que não os têm
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Os dispositivos colados recebem identificadores com ponto de interrogação (-K1?); a numeração de dispositivos lhes dá seus números
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	As funções coladas mantêm seus identificadores de dispositivo: passam a fazer parte do dispositivo com o mesmo identificador em vez de formar um novo

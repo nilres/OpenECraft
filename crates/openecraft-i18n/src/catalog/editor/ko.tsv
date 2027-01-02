@@ -211,6 +211,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	보고서 마지막 행 아래의 합계 행에 통화별로 가격을 합산합니다
 Adds user defined properties, function definitions and schemes of a property library file	속성 라이브러리 파일의 사용자 정의 속성, 기능 정의 및 스키마를 추가합니다
 Affected pages ({})	영향을 받는 페이지({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	장치의 첫 번째 기호 다음부터는 클릭할 때마다 다음 기능(접점, 다른 극)을 배치합니다. Esc로 종료
 After the page (page 20: 2001)	페이지 뒤에 (페이지 20: 2001)
 Agent	에이전트
 Agents set up with the old token lose access	이전 토큰으로 설정한 에이전트는 더 이상 액세스할 수 없습니다
@@ -588,6 +589,7 @@ Click to insert · Esc cancel	클릭하여 삽입 · Esc 취소
 Click to place a comment	클릭하여 주석 배치
 Click to place the markup text	클릭하여 마크업 텍스트 배치
 Click to place the text from the field below	클릭하여 아래 필드의 텍스트 배치
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	클릭하여 {}({}) 배치, 이후 {}개 더 · {} 회전 · {} 대칭 · Esc 또는 오른쪽 클릭으로 종료
 Click to put new rooms on this level; drop rooms onto it to move them here	클릭하면 새 방이 이 층에 만들어집니다. 방을 여기에 놓으면 이 층으로 이동합니다
 Click to show	클릭하여 표시
 Click to show the building in the site plan; right-click for new levels	클릭하면 배치도에 건물을 표시하고, 오른쪽 클릭으로 새 층을 추가합니다
@@ -1059,6 +1061,7 @@ Duct fill	덕트 충전율
 Duct fill limit	덕트 충전율 한계
 Duplicate	복제
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	예: 모터용 하나와 그 브레이크용 하나, 그렇지 않으면 장치 쌍마다 케이블 하나
+Each click into the page places the next one; Esc ends it	페이지를 클릭할 때마다 다음 것을 배치합니다. Esc로 종료
 Each device tag of the column links to its device on a report page	열의 각 장치 태그는 보고서 페이지에서 해당 장치로 연결됩니다
 Each example builds on the one before and shows more of the features.	각 예제는 이전 예제를 기반으로 더 많은 기능을 표시합니다.
 Each point-to-point connection can belong to a harness	각 점대점 연결은 하네스에 속할 수 있습니다
@@ -2448,6 +2451,9 @@ Pitch X / Y	간격 X / Y
 Place a comment on the page	페이지에 주석 배치
 Place again at all symbols using it	이를 사용하는 모든 심볼에 다시 배치
 Place all	모두 배치
+Place all functions of a device	장치의 모든 기능 배치
+Place all in sequence	모두 차례로 배치
+Place all open functions in sequence	열린 기능 모두 차례로 배치
 Place an enclosure, device or machine location at this node	이 노드에 외함, 장치 또는 기계 위치 배치
 Place connection definition point	연결 정의점 배치
 Place connection points	연결 지점 배치
@@ -3544,6 +3550,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	배치한 기호의 부품을 할당할 수 없습니다.
 The part picture is no longer in the symbol	부품 이미지가 더 이상 심볼에 없습니다
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	부품 데이터베이스는 모든 프로젝트가 공유합니다. 부품은 장치에 지정될 때 프로젝트로 복사됩니다.
+The parts of {} have no open function to place	{}의 부품에는 배치할 열린 기능이 없습니다
 The parts take the project symbols their functions name along, for projects that lack them	부품은 기능이 사용하는 프로젝트 심볼을 해당 심볼이 없는 프로젝트를 위해 포함합니다
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	붙여넣은 장치에 물음표가 있는 태그(-K1?)가 부여됩니다. 번호는 장치 번호 지정에서 매깁니다
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	붙여넣은 기능은 장치 태그를 유지합니다. 새 장치가 되지 않고 같은 태그의 장치에 합쳐집니다

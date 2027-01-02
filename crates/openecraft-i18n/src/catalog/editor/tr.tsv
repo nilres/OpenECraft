@@ -217,6 +217,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	Fiyatları para birimine göre raporun son satırının altındaki toplam satırında toplar
 Adds user defined properties, function definitions and schemes of a property library file	Bir özellik kütüphanesi dosyasının kullanıcı tanımlı özelliklerini, fonksiyon tanımlarını ve şemalarını ekler
 Affected pages ({})	Etkilenen sayfalar ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Bir cihazın ilk sembolünden sonra her tıklama bir sonraki fonksiyonunu yerleştirir (kontaklar, diğer kutuplar); Esc bitirir
 After the page (page 20: 2001)	Sayfaya göre (sayfa 20: 2001)
 Agent	Ajan
 Agents set up with the old token lose access	Eski belirteçle kurulan ajanlar erişimi kaybeder
@@ -620,6 +621,7 @@ Click to insert · Esc cancel	Eklemek için tıklayın · Esc iptal
 Click to place a comment	Yorum yerleştirmek için tıklayın
 Click to place the markup text	Düzeltme metnini yerleştirmek için tıklayın
 Click to place the text from the field below	Aşağıdaki alandaki metni yerleştirmek için tıklayın
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	{} yerleştirmek için tıklayın ({}), ardından {} tane daha · {} döndür · {} aynala · Bitirmek için Esc veya sağ tık
 Click to put new rooms on this level; drop rooms onto it to move them here	Yeni odaları bu kata koymak için tıklayın; odaları buraya taşımak için üzerine bırakın
 Click to show	Göstermek için tıklayın
 Click to show the building in the site plan; right-click for new levels	Binayı vaziyet planında göstermek için tıklayın; yeni katlar için sağ tıklayın
@@ -1130,6 +1132,7 @@ Duct fill	Kanal doluluğu
 Duct fill limit	Kanal doluluk sınırı
 Duplicate	Çoğalt
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Örn. biri motor, biri freni için; aksi halde her cihaz çifti için bir kablo
+Each click into the page places the next one; Esc ends it	Sayfaya her tıklama bir sonrakini yerleştirir; Esc bitirir
 Each device tag of the column links to its device on a report page	Sütundaki her cihaz etiketi bir rapor sayfasında cihazına bağlanır
 Each example builds on the one before and shows more of the features.	Her örnek bir öncekinin üzerine kurulur ve özelliklerin daha fazlasını gösterir.
 Each point-to-point connection can belong to a harness	Her noktadan noktaya bağlantı bir kablo demetine ait olabilir
@@ -2591,6 +2594,9 @@ Pitch X / Y	Aralık X / Y
 Place a comment on the page	Sayfaya bir yorum yerleştir
 Place again at all symbols using it	Bunu kullanan tüm sembollere yeniden yerleştir
 Place all	Tümünü yerleştir
+Place all functions of a device	Bir cihazın tüm fonksiyonlarını yerleştir
+Place all in sequence	Tümünü sırayla yerleştir
+Place all open functions in sequence	Tüm açık fonksiyonları sırayla yerleştir
 Place an enclosure, device or machine location at this node	Bu düğüme bir pano, cihaz veya makine konumu yerleştirin
 Place connection definition point	Bağlantı tanım noktası yerleştir
 Place connection points	Bağlantı noktalarını yerleştir
@@ -3767,6 +3773,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Yerleştirilen sembolün parçası atanamadı.
 The part picture is no longer in the symbol	Parça resmi artık sembolde değil
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Parça veritabanı tüm projeler tarafından paylaşılır. Parçalar bir cihaza atandığında projeye kopyalanır.
+The parts of {} have no open function to place	{} parçalarının yerleştirilecek açık fonksiyonu yok
 The parts take the project symbols their functions name along, for projects that lack them	Parçalar, fonksiyonlarının belirttiği proje sembollerini, bunların bulunmadığı projeler için yanlarında götürür
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Yapıştırılan cihazlar soru işaretli etiketler alır (-K1?); numaralarını cihaz numaralandırma verir
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Yapıştırılan fonksiyonlar cihaz etiketlerini korur: yeni bir cihaz olmak yerine aynı etiketli cihaza katılırlar

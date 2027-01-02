@@ -1253,6 +1253,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Umístí směrovaný T-kus, kde se stýkají tři vodiče: určuje přístroj, od něhož vycházejí dva vodiče spojení (zdroj), a pořadí jejich cílů namísto pořadí ve schématu
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Umístí směrované křížení, kde se kříží dva vodiče: spojí je a každý konec jeho čáry je zapojen nejprve rovně a pak k jednomu rameni napříč
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Umístí symbol na stránku jako samostatnou funkci; place_function nakreslí existující funkci ještě jednou. Bez označení se použije další volné; pomocné kontakty dostanou další volná čísla kontaktů svého přístroje
+Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card	Umístí v jednom kroku všechny funkce přístroje, které mají jeho artikly ještě volné, vedle sebe, každou s jejími označeními připojovacích bodů; svorky, piny konektorů a body PLC zůstávají u své svorkovnice, konektoru nebo karty
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Umístí skříň (+CAB1), přístroj (-M1) nebo umístění stroje (+M1) do uzlu sítě tras v poli
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Umístí příslušenství skříně (ventilátor, filtr, kabelovou vývodku, svítidlo, rukojeť, přípojnici PE) na plochu
 Places of the group (0 = not limited)	Místa skupiny (0 = neomezeno)
@@ -1604,6 +1605,8 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Název stanice (prázdné: nepřiřazeno)
 Station name, e.g. PLC1	Název stanice, např. PLC1
 Station {} exists already	Stanice {} již existuje
+Step downwards from one function to the next in mm (default 0)	Krok dolů od jedné funkce k další v mm (výchozí 0)
+Step to the right from one function to the next in mm (default 24)	Krok doprava od jedné funkce k další v mm (výchozí 24)
 Step {} of the batch ({}): {}	Krok {} dávky ({}): {}
 Step {} of the batch names no command	Krok {} dávky neuvádí žádný příkaz
 Step {} of the batch: its args must be a JSON object	Krok {} dávky: jeho args musí být objekt JSON
@@ -2030,6 +2033,8 @@ designation (forgets the order made by hand), page (page by page, left to right)
 device (default), position, cross_section or number	device (výchozí), position, cross_section nebo number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection nebo inspection_data
 drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (výchozí): zadaná délka; free: délka volného místa, ve kterém leží; face: délka plochy nebo montážní desky od hrany k hraně; neighbour: délka nejbližší lišty, kanálu nebo přípojnicového systému stejného směru, s oběma konci, pokud leží vedle
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (výchozí): zadaná délka; free: délka volného místa, ve kterém leží; neighbour: délka nejbližší lišty, kanálu nebo přípojnicového systému stejného směru, s oběma konci, pokud leží vedle
+dx and dy are both 0: the functions would lie on each other	dx i dy jsou 0: funkce by ležely na sobě
 error, warning, info, off, or default to take the change back	error, warning, info, off nebo default pro vrácení změny
 false takes the acceptance back (default true)	false vrátí přijetí zpět (výchozí true)
 foundation, ring or rod	foundation, ring nebo rod

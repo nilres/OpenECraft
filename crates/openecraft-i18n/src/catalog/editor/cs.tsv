@@ -214,6 +214,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	Sečte ceny podle měny v řádku součtu pod posledním řádkem sestavy
 Adds user defined properties, function definitions and schemes of a property library file	Přidá uživatelské vlastnosti, definice funkcí a schémata ze souboru knihovny vlastností
 Affected pages ({})	Dotčené stránky ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Po prvním symbolu přístroje umístí každé kliknutí jeho další funkci (kontakty, další póly); Esc to ukončí
 After the page (page 20: 2001)	Podle stránky (stránka 20: 2001)
 Agent	Agent
 Agents set up with the old token lose access	Agenti nastavení se starým tokenem ztratí přístup
@@ -603,6 +604,7 @@ Click to insert · Esc cancel	Kliknutím vložíte · Esc zruší
 Click to place a comment	Kliknutím umístíte komentář
 Click to place the markup text	Kliknutím umístíte text značky
 Click to place the text from the field below	Kliknutím umístíte text z pole níže
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Kliknutím umístíte {} z {}, potom ještě {} · {} otočit · {} zrcadlit · Esc nebo pravé tlačítko pro ukončení
 Click to put new rooms on this level; drop rooms onto it to move them here	Klepnutím budou nové místnosti vznikat v tomto podlaží; pusťte sem místnosti a přesunete je do tohoto podlaží
 Click to show	Kliknutím zobrazit
 Click to show the building in the site plan; right-click for new levels	Kliknutím zobrazíte budovu v situačním plánu; pravým tlačítkem nová podlaží
@@ -1087,6 +1089,7 @@ Duct fill	Zaplnění kanálu
 Duct fill limit	Mez zaplnění kanálu
 Duplicate	Duplikovat
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Např. jeden pro motor a jeden pro jeho brzdu; jinak jeden kabel na dvojici přístrojů
+Each click into the page places the next one; Esc ends it	Každé kliknutí do stránky umístí další; Esc to ukončí
 Each device tag of the column links to its device on a report page	Každé označení zařízení ve sloupci odkazuje na stránce sestavy na své zařízení
 Each example builds on the one before and shows more of the features.	Každý příklad navazuje na předchozí a ukazuje více funkcí.
 Each point-to-point connection can belong to a harness	Každé spojení bod–bod může patřit ke kabelovému svazku
@@ -2515,6 +2518,9 @@ Pitch X / Y	Rozteč X / Y
 Place a comment on the page	Umístit komentář na stránku
 Place again at all symbols using it	Znovu umístit u všech symbolů, které ho používají
 Place all	Umístit vše
+Place all functions of a device	Umístit všechny funkce přístroje
+Place all in sequence	Umístit všechny postupně
+Place all open functions in sequence	Umístit všechny volné funkce postupně
 Place an enclosure, device or machine location at this node	Umístit skříň, přístroj nebo umístění stroje do tohoto uzlu
 Place connection definition point	Umístit bod definice spojení
 Place connection points	Umístit připojovací body
@@ -3649,6 +3655,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Artikl umístěného symbolu nelze přiřadit.
 The part picture is no longer in the symbol	Obrázek artiklu už není v symbolu
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Databázi artiklů sdílejí všechny projekty. Artikly se zkopírují do projektu, když jsou přiřazeny k přístroji.
+The parts of {} have no open function to place	Artikly přístroje {} nemají žádnou volnou funkci k umístění
 The parts take the project symbols their functions name along, for projects that lack them	Artikly si berou symboly projektu, které jejich funkce uvádějí, pro projekty, které je nemají
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Vložené přístroje dostanou označení s otazníkem (-K1?); čísla jim přidělí číslování přístrojů
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Vložené funkce si ponechají označení přístrojů: připojí se k přístroji se stejným označením, místo aby vytvořily nový

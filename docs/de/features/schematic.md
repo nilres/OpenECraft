@@ -953,6 +953,12 @@ mit Kennzeichen, Artikel und Beschreibung an, eines oder eine Reihe, deren letzt
 Artikel oder löscht das Betriebsmittel mit seinen Daten.
 Befehle: `create_devices`, `list_unplaced_devices`, `delete_device`.
 
+*Alle offenen Funktionen nacheinander platzieren* (Kontextmenü eines Betriebsmittels) und *Alle
+nacheinander platzieren* (an einem Betriebsmittel der Registerkarte *Nicht platziert*, auch für die freien
+Kanäle einer SPS-Karte) platzieren mit jedem Klick eine Funktion, zuerst die mit ihren Daten aufbewahrten, mit Kennzeichen und Bezeichnungen;
+Esc beendet es, der Rest bleibt nicht platziert. Mit *Alle Funktionen eines Betriebsmittels platzieren*
+im Menü des Einfügezentrums geht ein von dort platziertes Betriebsmittel mit seinen weiteren Funktionen weiter.
+
 *Von der Seite nehmen* (Kontextmenü eines Symbols) bewahrt eine Funktion eines Betriebsmittels in der
 Registerkarte *Nicht platziert* unter *Mit ihren Daten aufbewahrt* auf: Kennzeichen, Funktionstext,
 Anschlusspunkte, Eigenschaften und Id bleiben, und ein Klick oder Ziehen platziert dieselbe Funktion

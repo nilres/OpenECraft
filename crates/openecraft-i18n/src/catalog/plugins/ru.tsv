@@ -1252,6 +1252,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Ставит направленный Т-образный узел, где сходятся три провода: он задаёт устройство, от которого идут два провода соединения (источник), и порядок их целей вместо порядка на схеме
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Ставит направленное пересечение, где пересекаются два провода: оно соединяет их, и каждый конец его линии соединяется сначала прямо, затем с одним плечом поперёк
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Размещает символ на листе как отдельную функцию; place_function чертит существующую ещё раз. Без обозначения используется следующее свободное; вспомогательные контакты получают следующие свободные номера контактов своего устройства
+Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card	Размещает за один шаг все функции устройства, ещё открытые в его изделиях, рядом друг с другом, каждую с её обозначениями точек подключения; клеммы, контакты разъёмов и точки ПЛК остаются у своей колодки, разъёма или платы
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Размещает корпус (+CAB1), устройство (-M1) или место на машине (+M1) в узле сети трасс
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Размещает принадлежность корпуса (вентилятор, фильтр, кабельный ввод, светильник, ручку, шину PE) на поверхности
 Places of the group (0 = not limited)	Места группы (0 = без ограничения)
@@ -1603,6 +1604,8 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Имя станции (пусто: без назначения)
 Station name, e.g. PLC1	Имя станции, например PLC1
 Station {} exists already	Станция {} уже существует
+Step downwards from one function to the next in mm (default 0)	Шаг вниз от одной функции к следующей в мм (по умолчанию 0)
+Step to the right from one function to the next in mm (default 24)	Шаг вправо от одной функции к следующей в мм (по умолчанию 24)
 Step {} of the batch ({}): {}	Шаг {} пакета ({}): {}
 Step {} of the batch names no command	Шаг {} пакета не называет команду
 Step {} of the batch: its args must be a JSON object	Шаг {} пакета: его args должны быть объектом JSON
@@ -2029,6 +2032,8 @@ designation (forgets the order made by hand), page (page by page, left to right)
 device (default), position, cross_section or number	device (по умолчанию), position, cross_section или number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection или inspection_data
 drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (по умолчанию): заданная длина; free: длина свободного места, где он находится; face: длина поверхности или монтажной панели от края до края; neighbour: длина ближайшей рейки, канала или шинной системы того же направления, с обоими концами, если она рядом
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (по умолчанию): заданная длина; free: длина свободного места, где он находится; neighbour: длина ближайшей рейки, канала или шинной системы того же направления, с обоими концами, если она рядом
+dx and dy are both 0: the functions would lie on each other	dx и dy оба равны 0: функции лежали бы друг на друге
 error, warning, info, off, or default to take the change back	error, warning, info, off или default, чтобы отменить изменение
 false takes the acceptance back (default true)	false отменяет принятие (по умолчанию true)
 foundation, ring or rod	foundation, ring или rod

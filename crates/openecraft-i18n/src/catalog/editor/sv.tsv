@@ -214,6 +214,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	Summerar priserna per valuta i summaraden under rapportens sista rad
 Adds user defined properties, function definitions and schemes of a property library file	Lägger till användardefinierade egenskaper, funktionsdefinitioner och scheman från en egenskapsbiblioteksfil
 Affected pages ({})	Berörda sidor ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Efter den första symbolen för en apparat placerar varje klick dess nästa funktion (kontakter, fler poler); Esc avslutar
 After the page (page 20: 2001)	Efter sidan (sida 20: 2001)
 Agent	Agent
 Agents set up with the old token lose access	Agenter som konfigurerats med den gamla token förlorar åtkomsten
@@ -604,6 +605,7 @@ Click to insert · Esc cancel	Klicka för att infoga · Esc avbryter
 Click to place a comment	Klicka för att placera en kommentar
 Click to place the markup text	Klicka för att placera markeringstexten
 Click to place the text from the field below	Klicka för att placera texten från fältet nedan
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Klicka för att placera {} av {}, sedan {} till · {} rotera · {} spegla · Esc eller högerklick för att avsluta
 Click to put new rooms on this level; drop rooms onto it to move them here	Klicka för att lägga nya rum på denna våning; släpp rum på den för att flytta hit dem
 Click to show	Klicka för att visa
 Click to show the building in the site plan; right-click for new levels	Klicka för att visa byggnaden i situationsplanen; högerklicka för nya våningar
@@ -1088,6 +1090,7 @@ Duct fill	Kanalfyllnad
 Duct fill limit	Gräns för kanalfyllnad
 Duplicate	Duplicera
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	T.ex. en för motorn och en för dess broms; annars en kabel per apparatpar
+Each click into the page places the next one; Esc ends it	Varje klick på sidan placerar nästa; Esc avslutar
 Each device tag of the column links to its device on a report page	Varje enhetsbeteckning i kolumnen länkar till sin enhet på en rapportsida
 Each example builds on the one before and shows more of the features.	Varje exempel bygger på det föregående och visar fler av funktionerna.
 Each point-to-point connection can belong to a harness	Varje punkt-till-punkt-förbindelse kan tillhöra en kabelstam
@@ -2516,6 +2519,9 @@ Pitch X / Y	Delning X / Y
 Place a comment on the page	Placera en kommentar på sidan
 Place again at all symbols using it	Placera igen på alla symboler som använder det
 Place all	Placera alla
+Place all functions of a device	Placera alla funktioner för en apparat
+Place all in sequence	Placera alla i följd
+Place all open functions in sequence	Placera alla öppna funktioner i följd
 Place an enclosure, device or machine location at this node	Placera en kapsling, apparat eller maskinplacering vid den här noden
 Place connection definition point	Placera förbindelsedefinitionspunkt
 Place connection points	Placera anslutningspunkter
@@ -3653,6 +3659,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Artikeln för den placerade symbolen kunde inte tilldelas.
 The part picture is no longer in the symbol	Artikelbilden finns inte längre i symbolen
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen delas av alla projekt. Artiklar kopieras till ett projekt när de tilldelas en apparat.
+The parts of {} have no open function to place	Artiklarna för {} har ingen öppen funktion att placera
 The parts take the project symbols their functions name along, for projects that lack them	Artiklarna tar med sig de projektsymboler som deras funktioner anger, för projekt som saknar dem
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	De inklistrade apparaterna får beteckningar med frågetecken (-K1?); apparatnumreringen ger dem deras nummer
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	De inklistrade funktionerna behåller sina apparatbeteckningar: de hör till apparaten med samma beteckning i stället för att bli en ny

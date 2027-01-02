@@ -214,6 +214,7 @@ Adds to the selection everything on the page of the same type: the same symbols,
 Adds up the prices per currency in the total row below the last row of the report	Adună prețurile pe monedă în rândul de total de sub ultimul rând al raportului
 Adds user defined properties, function definitions and schemes of a property library file	Adaugă proprietăți definite de utilizator, definiții de funcție și scheme dintr-un fișier de bibliotecă de proprietăți
 Affected pages ({})	Pagini afectate ({})
+After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	După primul simbol al unui dispozitiv, fiecare clic plasează următoarea lui funcție (contacte, alți poli); Esc încheie
 After the page (page 20: 2001)	După pagină (pagina 20: 2001)
 Agent	Agent
 Agents set up with the old token lose access	Agenții configurați cu tokenul vechi pierd accesul
@@ -603,6 +604,7 @@ Click to insert · Esc cancel	Clic pentru inserare · Esc anulează
 Click to place a comment	Faceți clic pentru a plasa un comentariu
 Click to place the markup text	Faceți clic pentru a plasa textul adnotării
 Click to place the text from the field below	Faceți clic pentru a plasa textul din câmpul de mai jos
+Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Clic pentru a plasa {} din {}, apoi încă {} · {} rotire · {} oglindire · Esc sau clic dreapta pentru a termina
 Click to put new rooms on this level; drop rooms onto it to move them here	Faceți clic pentru a pune încăperile noi la acest nivel; plasați încăperi pe el pentru a le muta aici
 Click to show	Clic pentru afișare
 Click to show the building in the site plan; right-click for new levels	Clic pentru a afișa clădirea în planul de situație; clic dreapta pentru niveluri noi
@@ -1087,6 +1089,7 @@ Duct fill	Umplere canal
 Duct fill limit	Limită de umplere a canalului
 Duplicate	Duplicare
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	De ex. unul pentru motor și unul pentru frâna lui; altfel un cablu pentru fiecare pereche de aparate
+Each click into the page places the next one; Esc ends it	Fiecare clic în pagină o plasează pe următoarea; Esc încheie
 Each device tag of the column links to its device on a report page	Fiecare marcaj de dispozitiv din coloană trimite la dispozitivul său pe o pagină de raport
 Each example builds on the one before and shows more of the features.	Fiecare exemplu se bazează pe cel anterior și arată mai multe funcții.
 Each point-to-point connection can belong to a harness	Fiecare conexiune punct la punct poate aparține unui cablaj
@@ -2515,6 +2518,9 @@ Pitch X / Y	Pas X / Y
 Place a comment on the page	Plasare comentariu pe pagină
 Place again at all symbols using it	Replasare la toate simbolurile care o folosesc
 Place all	Plasează toate
+Place all functions of a device	Plasează toate funcțiile unui dispozitiv
+Place all in sequence	Plasează toate pe rând
+Place all open functions in sequence	Plasează toate funcțiile deschise pe rând
 Place an enclosure, device or machine location at this node	Plasați o carcasă, un dispozitiv sau un loc al mașinii la acest nod
 Place connection definition point	Plasare punct de definire a conexiunii
 Place connection points	Plasează puncte de conexiune
@@ -3649,6 +3655,7 @@ The paper of the pages, forms and the panel layout on the screen, in the light a
 The part of the placed symbol could not be assigned.	Articolul simbolului plasat nu a putut fi atribuit.
 The part picture is no longer in the symbol	Imaginea articolului nu mai este în simbol
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza de date de articole este partajată de toate proiectele. Articolele se copiază într-un proiect atunci când sunt atribuite unui dispozitiv.
+The parts of {} have no open function to place	Articolele lui {} nu au nicio funcție deschisă de plasat
 The parts take the project symbols their functions name along, for projects that lack them	Articolele iau cu ele simbolurile de proiect pe care le numesc funcțiile lor, pentru proiectele care nu le au
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Dispozitivele lipite primesc identificatori cu semn de întrebare (-K1?); numerotarea dispozitivelor le dă numerele
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Funcțiile lipite își păstrează identificatorii de dispozitiv: se alătură dispozitivului cu același identificator în loc să formeze unul nou

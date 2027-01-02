@@ -1303,7 +1303,8 @@ setzt sie an den Funktionen, die es paart. `open_templates` listet die Schablone
 Funktion füllt, jeweils mit ihrer `template`-Nummer; `unpaired_functions` listet die
 Funktionen, die keine Schablone bereitstellt; `place_open_template` platziert eine Funktion aus
 einer offenen Schablone (ohne `template` die erste) an `page`, `x` und `y`, mit den
-Bezeichnungen der Schablone, und setzt ihr `template`. Ein Projekt mit einer solchen Funktion
+Bezeichnungen der Schablone, und setzt ihr `template`; `place_open_functions`
+platziert alle offenen in einem Schritt, jede um `dx` und `dy` weiter als die vorige. Ein Projekt mit einer solchen Funktion
 wird im neuesten Dateiformat geschrieben.
 
 `Enclosure.device_tag` bindet einen physischen Körper an seine primäre

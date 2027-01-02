@@ -401,6 +401,7 @@ pub const TYPED: &[&str] = &[
     "create_devices", "rename_device", "delete_device", "rename_symbol_device", "adopt_device_tag", "list_monitored_parts", "set_monitored_part", "remove_monitored_part", "renumber_devices", "device_tags", "next_device_tag",
     "list_merge_conflicts",
     "open_templates", "unpaired_functions", "place_open_template", "unplace_function", "place_unplaced_function", "create_unplaced_function", "delete_unplaced_function",
+    "place_open_functions",
     // electrical, field, grid, installation
     "short_circuit", "load_calculation", "emc_check", "verify_project", "plan_symbols", "list_breakers", "list_circuits",
     "electrical_settings", "coordination_table", "inspection_report", "safety_functions", "rule_sets", "field_add_node", "field_add_segment", "field_edit_segment", "field_place", "field_add_outline", "field_route",

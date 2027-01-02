@@ -1236,6 +1236,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	3本の接続線が交わる点に方向付きT分岐を置きます。回路図の順序ではなく、接続の2本の線がどの機器から出るか（源）と目標の順序を指定します
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	2本の接続線が交わる点に方向付き交差を置きます。両者を接続し、線の各端はまず直進、次に横方向の一つの側へ配線されます
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	ページにシンボルを独立した機能として配置します。既存の機能をもう一度描画するには place_function を使用します。タグを指定しない場合は次の空きタグが使用されます。補助接点にはそのデバイスの次の空き接点番号が付きます
+Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card	デバイスの部品でまだ空いているすべての機能を 1 ステップで横に並べて配置し、それぞれに接続点名称を付けます。端子、プラグのピン、PLC ポイントはそれぞれの端子台、プラグ、カードに残ります
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	エンクロージャー (+CAB1)、デバイス (-M1)、または機械の取付場所 (+M1) をフィールドルートネットワークのノードに配置します
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	エンクロージャーの付属品 (ファン、フィルター、ケーブルグランド、照明、ハンドル、PE バー) を面に配置します
 Places of the group (0 = not limited)	グループの位置数 (0 = 制限なし)
@@ -1584,6 +1585,8 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	ステーション名 (空: 未割り当て)
 Station name, e.g. PLC1	ステーション名 (例: PLC1)
 Station {} exists already	ステーション {} は既に存在します
+Step downwards from one function to the next in mm (default 0)	機能から次の機能までの下方向の間隔、mm (既定値 0)
+Step to the right from one function to the next in mm (default 24)	機能から次の機能までの右方向の間隔、mm (既定値 24)
 Step {} of the batch ({}): {}	バッチの手順 {} ({}): {}
 Step {} of the batch names no command	バッチの手順 {} にコマンドがありません
 Step {} of the batch: its args must be a JSON object	バッチの手順 {}: args は JSON オブジェクトである必要があります
@@ -2004,6 +2007,8 @@ designation (forgets the order made by hand), page (page by page, left to right)
 device (default), position, cross_section or number	device (既定)、position、cross_section、または number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection または inspection_data
 drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (既定): 指定した長さ。free: 空きスペースの長さ。face: 面または取付板の端から端までの長さ。neighbour: 同じ方向で最も近いレール、ダクトまたはブスバーシステムの長さ、隣にある場合は両端も同じ
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (既定): 指定した長さ。free: 空きスペースの長さ。neighbour: 同じ方向で最も近いレール、ダクトまたはブスバーシステムの長さ、隣にある場合は両端も同じ
+dx and dy are both 0: the functions would lie on each other	dx と dy がどちらも 0 です：機能が重なってしまいます
 error, warning, info, off, or default to take the change back	error、warning、info、off、または変更を取り消す場合は default
 false takes the acceptance back (default true)	false で承認を取り消します (既定 true)
 foundation, ring or rod	foundation、ring または rod

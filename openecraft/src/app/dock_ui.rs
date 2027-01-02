@@ -529,7 +529,7 @@ impl App {
                     self.report_kind = ReportKind::PlugDiagram.into();
                     self.show_reports = true;
                 }
-                self.places_action(&ui.ctx().clone(), openecraft_panes::app::plc_pane::PlacesOut { jump: out.jump, place: out.place, delete: None });
+                self.places_action(&ui.ctx().clone(), openecraft_panes::app::plc_pane::PlacesOut { jump: out.jump, place: out.place, place_all: Vec::new(), delete: None });
                 if let Some(e) = out.error {
                     self.notify_error(ui.ctx(), e);
                 }
@@ -1149,6 +1149,11 @@ impl App {
                 // The next one with the symbol of this one, without asking again.
                 let built_in = self.built_in_poles.as_ref() == Some(&part);
                 self.arm_part_as(&ctx, &part, None, built_in);
+            } else if self.insert_center.all_functions {
+                let tag = self.session.prj.pages.get(page).and_then(|p| p.symbols.iter().find(|s| s.id == id)).map(|s| s.tag.clone());
+                if let Some(tag) = tag.filter(|t| !t.is_empty()) {
+                    self.place_open_functions(&tag);
+                }
             }
         } else if let Some(id) = out.placed {
             let linked = link_placed_channel(&mut self.session, &self.parts_db, page, id);

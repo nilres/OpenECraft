@@ -1304,7 +1304,8 @@ et `select_part` le fixe sur les fonctions qu'il associe. `open_templates` liste
 qu'aucune fonction ne complète, chacun avec son numéro `template` ; `unpaired_functions` liste
 les fonctions qu'aucun modèle ne fournit ; `place_open_template` place une fonction à partir
 d'un modèle libre (sans `template`, le premier) à `page`, `x` et `y`, avec les désignations du
-modèle, et fixe son `template`. Un projet avec une telle fonction est écrit dans le format de
+modèle, et fixe son `template` ; `place_open_functions` place toutes les fonctions libres en une
+étape, chacune décalée de `dx` et `dy` par rapport à la précédente. Un projet avec une telle fonction est écrit dans le format de
 fichier le plus récent.
 
 `Enclosure.device_tag` lie un corps physique à son affectation d'appareil primaire, comme
