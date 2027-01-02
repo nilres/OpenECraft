@@ -1401,6 +1401,7 @@ Holders on the walls	Suporturi pe pereți
 Holding tabs	Punți de fixare
 Holds the time of the simulation; devices can still be operated	Oprește timpul simulării; dispozitivele pot fi acționate în continuare
 Hole to sheet edge	Gaură față de marginea tablei
+Holes and cutouts by machine	Găuri și decupaje cu mașina
 Holes without a tool of their size	Găuri fără o sculă de mărimea lor
 Home	Pornire
 Hook distance	Distanța cârligelor
@@ -1738,6 +1739,7 @@ Machined faces	Fețe prelucrate
 Machines and tools	Mașini și scule
 Machining	Prelucrare
 Machining strategy	Strategie de prelucrare
+Machining switched off: {}	Prelucrare dezactivată: {}
 Macro boxes	Casete macro
 Macro boxes ({})	Casete macro ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Macro salvat doar în proiect: este fixat la General, iar biblioteca de macro-uri are altul cu acest nume
@@ -2127,6 +2129,7 @@ Observer	Observator
 Of an identifier only the text of its own level is searched	Într-un identificator se caută doar în textul propriului nivel
 Of the outer diameter, as laid fixed	Din diametrul exterior, pozat fix
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Din diametrul exterior; țevile se curbează cu coturi de un diametru și jumătate
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Dezactivat: găurile și decupajele lui lipsesc din șablonul de găurire și din programele mașinilor, făcute manual sau deja existente
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Dezactivat: pe un an meteorologic, jaluzelele sunt așa cum sunt setate în orele în care soarele luminează planul util și ridicate în celelalte. Activat: rămân așa cum sunt setate tot anul
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Dezactivat: ceasurile merg în fusul orar în care se află longitudinea terenului. Activat: avansul lor față de UTC este introdus, cu ora de vară inclusă
 Offer it again	Oferă din nou
@@ -4181,7 +4184,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} conductoare de coborâre cu piese de separație, {} m de conductoare
 {} entries in {}	{} intrări în {}
 {} errors	Erori: {}
-{} errors, {} warnings	{} erori, {} avertismente
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} erori, {} avertismente, {} note în datele proiectului; verificare de inginerie: {} erori, {} avertismente
 {} example catalog parts refreshed	S-au reîmprospătat {} articole din catalogul exemplu
 {} exported wires were deleted or changed	Conductoare exportate șterse sau modificate: {}
@@ -4372,6 +4374,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: trageți pentru a muta, R: rotire cu 90°
 {}: holding tabs	{}: punți de fixare
 {}: made with a tool of another size: {}	{}: făcut cu o sculă de altă mărime: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: fără date de găurire, găurile sau decupajele sunt presupuse: {}
 {}: no program: {}	{}: niciun program: {}
 {}: nothing to change	{}: nimic de modificat
 {}: pin {}	{}: pin {}

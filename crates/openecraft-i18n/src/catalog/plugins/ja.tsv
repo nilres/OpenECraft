@@ -1603,6 +1603,7 @@ The library items of the project with their IDs and content hashes	プロジェ�
 The line of a crossing is vertical or horizontal, not {}	交差の線は vertical または horizontal です。{} は無効です
 The linked file, relative to the project folder or absolute	リンクされたファイル、プロジェクトフォルダーからの相対パスまたは絶対パス
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	部屋の天井の照明器具は残り、フィールドとともに点灯します。省略時: フィールドがそれらの代わりになります
+The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	機械が穴と切り欠きを加工します (false: 穴あけパターンとプログラムから除かれます)
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	マクロ、またはそれを含むマクロライブラリ（JSON）。プロジェクトが保持しない、パラメータのないマクロに必要です
 The message text, kept for the list of accepted messages	承認済みメッセージの一覧用に保持するメッセージテキスト
 The name must not be empty	名前は空にできません

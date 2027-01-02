@@ -1402,6 +1402,7 @@ Holders on the walls	Hållare på väggarna
 Holding tabs	Hållflikar
 Holds the time of the simulation; devices can still be operated	Stoppar simuleringens tid; apparater kan fortfarande manövreras
 Hole to sheet edge	Hål till plåtkant
+Holes and cutouts by machine	Hål och urtag med maskin
 Holes without a tool of their size	Hål utan verktyg i sin storlek
 Home	Start
 Hook distance	Krokavstånd
@@ -1739,6 +1740,7 @@ Machined faces	Bearbetade ytor
 Machines and tools	Maskiner och verktyg
 Machining	Bearbetning
 Machining strategy	Bearbetningsstrategi
+Machining switched off: {}	Bearbetning avstängd: {}
 Macro boxes	Makrorutor
 Macro boxes ({})	Makrorutor ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makrot sparat endast i projektet: det är fäst vid General, och makrobiblioteket har ett annat med detta namn
@@ -2128,6 +2130,7 @@ Observer	Observatör
 Of an identifier only the text of its own level is searched	I en beteckning söks bara texten på dess egen nivå
 Of the outer diameter, as laid fixed	Av ytterdiametern, fast förlagd
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Av ytterdiametern; rör böjs med böjar på en och en halv diameter
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Av: dess hål och urtag utelämnas ur borrmönstret och maskinernas program, görs för hand eller finns redan
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Av: över ett väderår är solskydden som inställda under de timmar då solen lyser på arbetsplanet, och uppdragna under de övriga. På: de förblir som inställda hela året
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Av: klockorna går i den tidszon där tomtens longitud ligger. På: hur mycket de går före UTC anges, sommartid inräknad
 Offer it again	Erbjud igen
@@ -4186,7 +4189,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} nedledare med provklämmor, {} m ledare
 {} entries in {}	{} poster i {}
 {} errors	{} fel
-{} errors, {} warnings	{} fel, {} varningar
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} fel, {} varningar, {} anmärkningar i projektdata; teknisk kontroll: {} fel, {} varningar
 {} example catalog parts refreshed	{} artiklar i exempelkatalogen uppdaterade
 {} exported wires were deleted or changed	{} exporterade ledningar har tagits bort eller ändrats
@@ -4377,6 +4379,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: dra för att flytta, R: vrid 90°
 {}: holding tabs	{}: hållflikar
 {}: made with a tool of another size: {}	{}: gjort med ett verktyg av annan storlek: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: inga borrdata, hål eller urtag är antagna: {}
 {}: no program: {}	{}: inget program: {}
 {}: nothing to change	{}: inget att ändra
 {}: pin {}	{}: stift {}

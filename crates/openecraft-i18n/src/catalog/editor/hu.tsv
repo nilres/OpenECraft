@@ -1403,6 +1403,7 @@ Holders on the walls	Tartók a falakon
 Holding tabs	Tartóhidak
 Holds the time of the simulation; devices can still be operated	Megállítja a szimuláció idejét; a készülékek továbbra is működtethetők
 Hole to sheet edge	Furat a lemezszéltől
+Holes and cutouts by machine	Furatok és kivágások géppel
 Holes without a tool of their size	Furatok a méretüknek megfelelő szerszám nélkül
 Home	Kezdőlap
 Hook distance	Kampótávolság
@@ -1740,6 +1741,7 @@ Machined faces	Megmunkált felületek
 Machines and tools	Gépek és szerszámok
 Machining	Megmunkálás
 Machining strategy	Megmunkálási stratégia
+Machining switched off: {}	Megmunkálás kikapcsolva: {}
 Macro boxes	Makródobozok
 Macro boxes ({})	Makródobozok ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	A makró csak a projektbe lett mentve: a General szabványhoz van rögzítve, és a makrókönyvtárban másik ilyen nevű makró van
@@ -2131,6 +2133,7 @@ Observer	Megfigyelő
 Of an identifier only the text of its own level is searched	Egy azonosítónak csak a saját szintje szövegében keres
 Of the outer diameter, as laid fixed	A külső átmérő többszöröse, fix fektetésnél
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	A külső átmérő többszöröse; a csöveket másfél átmérőjű ívekkel hajlítják
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Ki: a furatai és kivágásai kimaradnak a furatképből és a gépek programjaiból, kézzel készülnek vagy már megvannak
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Ki: egy időjárási évben az árnyékolók azokban az órákban, amelyekben a nap a munkasíkra süt, a beállítás szerint vannak, a többiben felhúzva. Be: egész évben a beállítás szerint maradnak
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Ki: az órák abban az időzónában járnak, amelyben a telek hosszúsága fekszik. Be: azt írják be, mennyivel járnak az UTC előtt, a nyári időszámítást beleértve
 Offer it again	Újbóli felajánlás
@@ -4186,7 +4189,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} levezető mérési csatlakozókkal, {} m vezető
 {} entries in {}	{} bejegyzés itt: {}
 {} errors	Hibák: {}
-{} errors, {} warnings	{} hiba, {} figyelmeztetés
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} hiba, {} figyelmeztetés, {} megjegyzés a projektadatokban; mérnöki ellenőrzés: {} hiba, {} figyelmeztetés
 {} example catalog parts refreshed	{} példakatalógus-alkatrész frissítve
 {} exported wires were deleted or changed	{} exportált vezeték törölve vagy módosítva
@@ -4378,6 +4380,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: húzás az áthelyezéshez, R: forgatás 90°-kal
 {}: holding tabs	{}: tartóhidak
 {}: made with a tool of another size: {}	{}: más méretű szerszámmal készül: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: nincs fúrási adat, a furatok vagy kivágások feltételezettek: {}
 {}: no program: {}	{}: nincs program: {}
 {}: nothing to change	{}: nincs mit módosítani
 {}: pin {}	{}: láb {}

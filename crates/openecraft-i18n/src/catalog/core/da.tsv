@@ -34,6 +34,7 @@ A column of a view has only a header, a format and a width	En kolonne i en visni
 A corner of the region is no finite number	Et hjørne i området er ikke et endeligt tal
 A corner of the region lies more than {} mm from the origin	Et hjørne af området ligger mere end {} mm fra origo
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	En dagslysfaktor ligger mellem 0 og 100 %; 0 bruger den for anvendelsen
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Et apparat eller tilbehør er skruet på en plade, men dets artikel angiver ingen monteringshuller, eller et apparat sidder i døren, og dets artikel angiver ingen udskæring. Boremønsteret og maskinernes programmer antager så to huller i modsatte hjørner eller en udskæring efter dets omrids (Ø 22.5 mm for betjenings- og signalapparater), som måske ikke passer. Løsning: indtast artiklens monteringshuller eller udskæring fra producentens tegning, eller slå Bearbejdning fra for elementet, og lav dem i hånden.
 A device tag must not be empty	En komponentbetegnelse må ikke være tom
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Et stof lader 0 til 1 af lyset passere, og dets åbninger udgør højst så meget
 A harness goes with the source harness, an enclosure with the source panel	Et ledningsnet hører til kilden harness, en kapsling til kilden panel
@@ -626,6 +627,7 @@ Drawing number	Tegningsnummer
 Drill	Bor
 Drilling	Boring
 Drilling and milling centre	Bore- og fræsecenter
+Drilling data	Boredata
 Drive type	Drivtype
 Driven by	Drevet af
 Driven machine	Drevet maskine
@@ -1665,7 +1667,6 @@ Part description	Artikelbeskrivelse
 Part differs	Artikel afviger
 Part note	Artikelbemærkning
 Part numbers	Artikelnumre
-Part numbers that differ only in case	Artikelnumre, der kun adskiller sig ved store og små bogstaver
 Part {} contains itself: {}	Artiklen {} indeholder sig selv: {}
 Part {} has no position number in the bill of materials	Artiklen {} har intet positionsnummer i styklisten
 Part {} is {} in the PLM system (used by {})	Artikel {} er {} i PLM-systemet (bruges af {})
@@ -3252,6 +3253,7 @@ yellow	gul
 {}: mounting planes {} and {} run into each other	{}: monteringsplanerne {} og {} går ind i hinanden
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: ingen forbrugsdata for {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: ingen boredata, huller eller udskæringer på {} er antaget: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen broartikel til broen {} (tekniske data Jumper for klemmeartiklen)
 {}: no light	{}: intet lys
 {}: no part assigned	{}: ingen artikel tildelt

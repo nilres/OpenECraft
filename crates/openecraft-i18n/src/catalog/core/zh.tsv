@@ -31,6 +31,7 @@ A column of a view has only a header, a format and a width	视图的列只有标
 A corner of the region is no finite number	区域的一个角点不是有限数
 A corner of the region lies more than {} mm from the origin	区域的一个角点距原点超过 {} mm
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	采光系数介于 0 和 100 % 之间；0 采用用途的值
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	设备或附件用螺钉固定在板上，但其部件没有给出安装孔，或者设备在门上而其部件没有给出开孔。此时钻孔图和机器程序假定对角的两个孔，或按其外形的开孔（控制和信号设备为 Ø 22.5 mm），这可能不合适。解决方法：按制造商图纸输入部件的安装孔或开孔，或者关闭该项目的加工并手工制作。
 A device tag must not be empty	设备标识不能为空
 A fabric lets 0 to 1 of the light through, and its openings are at most that	织物透过 0 到 1 的光，其开孔至多为该值
 A harness goes with the source harness, an enclosure with the source panel	线束与来源 harness 一起使用，机柜与来源 panel 一起使用
@@ -589,6 +590,7 @@ Drawing number	图号
 Drill	钻头
 Drilling	钻孔
 Drilling and milling centre	钻铣加工中心
+Drilling data	钻孔数据
 Drive type	传动方式
 Driven by	驱动设备
 Driven machine	被驱动机器
@@ -3095,6 +3097,7 @@ yellow	黄色
 {}: mounting planes {} and {} run into each other	{}：安装平面 {} 与 {} 相互穿过
 {}: mounting problem {}: {}	{}：安装问题 {}：{}
 {}: no consumption data for {}	{}：没有 {} 的消耗数据
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}：无钻孔数据，{} 上的孔或开孔为假定值：{}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}：跳线 {} 没有跳线部件（端子部件的技术数据 Jumper）
 {}: no light	{}：无光
 {}: no part assigned	{}：未分配部件

@@ -1401,6 +1401,7 @@ Holders on the walls	Suportes nas paredes
 Holding tabs	Pontes de fixação
 Holds the time of the simulation; devices can still be operated	Pausa o tempo da simulação; os dispositivos ainda podem ser acionados
 Hole to sheet edge	Furo até a borda da chapa
+Holes and cutouts by machine	Furos e recortes por máquina
 Holes without a tool of their size	Furos sem ferramenta do seu tamanho
 Home	Início
 Hook distance	Distância dos ganchos
@@ -1738,6 +1739,7 @@ Machined faces	Faces usinadas
 Machines and tools	Máquinas e ferramentas
 Machining	Usinagem
 Machining strategy	Estratégia de usinagem
+Machining switched off: {}	Usinagem desligada: {}
 Macro boxes	Caixas de macro
 Macro boxes ({})	Caixas de macro ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Macro salva apenas no projeto: está fixada em General, e a biblioteca de macros tem outra com este nome
@@ -2127,6 +2129,7 @@ Observer	Observador
 Of an identifier only the text of its own level is searched	De um identificador só se procura no texto do seu próprio nível
 Of the outer diameter, as laid fixed	Do diâmetro exterior, em instalação fixa
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Do diâmetro exterior; os tubos rígidos são curvados com curvas de um diâmetro e meio
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Desativado: seus furos e recortes são omitidos do padrão de furação e dos programas das máquinas, feitos à mão ou já existentes
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Desligado: ao longo de um ano de clima, as persianas ficam como definido nas horas em que o sol brilha sobre o plano de trabalho e levantadas nas demais. Ligado: permanecem como definido o ano todo
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Desligado: os relógios seguem o fuso horário em que fica a longitude do terreno. Ligado: o adiantamento deles em relação ao UTC é digitado, com horário de verão incluído
 Offer it again	Oferecer de novo
@@ -4182,7 +4185,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} descidas com conexões de medição, {} m de condutores
 {} entries in {}	{} entradas em {}
 {} errors	{} erros
-{} errors, {} warnings	{} erros, {} avisos
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} erros, {} avisos, {} observações nos dados do projeto; verificação de engenharia: {} erros, {} avisos
 {} example catalog parts refreshed	{} peças do catálogo de exemplo atualizadas
 {} exported wires were deleted or changed	{} fios exportados foram excluídos ou alterados
@@ -4373,6 +4375,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: arrastar para mover, R: girar 90°
 {}: holding tabs	{}: pontes de fixação
 {}: made with a tool of another size: {}	{}: feito com uma ferramenta de outro tamanho: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: sem dados de furação, furos ou recortes supostos: {}
 {}: no program: {}	{}: sem programa: {}
 {}: nothing to change	{}: nada a alterar
 {}: pin {}	{}: pino {}
