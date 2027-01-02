@@ -501,6 +501,9 @@ impl App {
                 if let Some(optimize) = &mut self.eng.optimize {
                     optimize.project.get_or_insert(self.current);
                 }
+                if let Some(generate) = &mut self.eng.generate {
+                    generate.project.get_or_insert(self.current);
+                }
                 let ctx = ui.ctx().clone();
                 for e in out.errors {
                     self.notify_error(&ctx, e);

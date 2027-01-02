@@ -189,12 +189,13 @@ fn distribute_items(symbols: &Symbols, page: &mut Page, sel: &BTreeSet<u64>, hor
 /// before (devices get the tags the project chooses for pasting, terminals and plug pins
 /// new numbers). Returns the ids of all new items.
 pub fn multiple_copy(prj: &mut Project, page_i: usize, sel: &BTreeSet<u64>, count: usize, offset: P) -> BTreeSet<u64> {
-    let tags = prj.device_tags.paste;
+    let tags = prj.device_tags.paste_rule();
     copy_to(prj, page_i, sel, page_i, count, offset, tags)
 }
 
 /// [`multiple_copy`] onto the page `to`, with the tags of the devices there already as `tags` says.
-pub fn copy_to(prj: &mut Project, page_i: usize, sel: &BTreeSet<u64>, to: usize, count: usize, offset: P, tags: ops::PasteTags) -> BTreeSet<u64> {
+pub fn copy_to(prj: &mut Project, page_i: usize, sel: &BTreeSet<u64>, to: usize, count: usize, offset: P, tags: impl Into<ops::PasteRule>) -> BTreeSet<u64> {
+    let tags = tags.into();
     let clip = ops::copy_with_data(prj, page_i, sel);
     let b = clip.bounds();
     if !b.is_valid() {

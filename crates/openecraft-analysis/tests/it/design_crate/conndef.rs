@@ -648,6 +648,30 @@ fn a_point_gives_its_connection_wire_type_part_and_length() {
     assert_eq!(read(&prj, first), (String::new(), String::new(), 0.0));
 }
 
+/// F06.6: two connections of a net may belong to different core pairs; only points of one wire contradict each other.
+#[test]
+fn the_connections_of_a_net_may_name_different_core_pairs() {
+    let mut prj = Project::default();
+    let at: Vec<P> = [60.0, 100.0, 140.0].map(|x| sym(&mut prj, "coil", p(x, 80.0))).map(|id| pins(&prj, id)[0]).to_vec();
+    wire(&mut prj, at[0], at[1]);
+    wire(&mut prj, at[1], at[2]);
+    let ids = [(0, "1"), (1, "2")].map(|(i, pair)| {
+        let id = point(&mut prj, p((at[i].x + at[i + 1].x) / 2.0, at[i].y), "");
+        prj.pages[0].conn_defs.iter_mut().find(|c| c.id == id).unwrap().pair = pair.into();
+        id
+    });
+    let open = Netlist::build(&prj, false);
+    assert!(conndef::conflicts(&prj, &open).is_empty());
+    assert!(conndef::merged(&prj, &open, None).is_empty(), "one of them would lose its pair");
+    let twin = prj.new_id();
+    for (pair, found) in [("1.2", 0), ("3", 1)] {
+        prj.pages[0].conn_defs.retain(|c| c.id != twin);
+        let point = ConnDef { id: twin, pair: pair.into(), ..the_point(&prj, ids[0]).clone() };
+        prj.pages[0].conn_defs.push(point);
+        assert_eq!(conndef::conflicts(&prj, &open).len(), found, "{pair}");
+    }
+}
+
 /// F06.6: a length on a wire that two connections share is the length of neither.
 #[test]
 fn a_length_on_a_shared_wire_is_left_out() {

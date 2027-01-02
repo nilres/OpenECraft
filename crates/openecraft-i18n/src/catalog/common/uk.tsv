@@ -77,6 +77,7 @@ CPU	CPU
 Cable	Кабель
 Cable clamp rail	Шина кріплення кабелів
 Cable core	Жила кабелю
+Cable cores	Жили кабелів
 Cable definition	Визначення кабелю
 Cable duct	Кабельний канал
 Cable overview	Огляд кабелів
@@ -190,6 +191,8 @@ Custom	Власний
 Cut threads on the machine	Нарізати різьбу на верстаті
 Cutout	Виріз
 Cutouts	Вирізи
+DC +	DC +
+DC -	DC -
 DCavg (%)	DCavg (%)
 DWG drawing	Креслення DWG
 DXF drawing	Креслення DXF
@@ -212,10 +215,12 @@ Descending	За спаданням
 Description	Опис
 Description (for a whole page: default the page description)	Опис (для всієї сторінки: за замовчуванням опис сторінки)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Опис створених сторінок; {report}, {group}, {from}, {to}, {page}, {pages} та назви стовпців у фігурних дужках замінюються; порожньо: заголовок звіту з групою
+Description of the macro	Опис макросу
 Designation	Позначення
 Device	Пристрій
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Пристрій (фотоелектричний генератор), до якого належать модулі; його вироби тоді враховують їх у специфікації
 Device box	Блок пристрою
+Device boxes	Блоки пристроїв
 Device connection point	Точка підключення пристрою
 Device description	Опис пристрою
 Device tag	Позначення пристрою
@@ -225,6 +230,7 @@ Device {}	Пристрій {}
 Device {} already exists	Пристрій {} вже існує
 Devices	Пристрої
 Diameter (mm)	Діаметр (мм)
+Digits	Цифри
 Dimensions	Розміри
 Diode	Діод
 Direction	Напрямок
@@ -233,6 +239,7 @@ Discard changes	Скасувати зміни
 Discard the unsaved changes of {}?	Відхилити незбережені зміни {}?
 Disconnector, main switch	Роз’єднувач, головний вимикач
 Display	Відображення
+Do not show the numbers on the pages	Не показувати номери на сторінках
 Document	Документ
 Documentation	Документація
 Documents	Документи
@@ -307,6 +314,7 @@ Fluid device groups	Групи гідропневматичних пристро
 Fluid netlist	Список гідропневматичних мереж
 Fluid power	Гідропневматика
 Format	Формат
+Format (placeholders)	Формат (заповнювачі)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Формат проєкту, який каже, чи діє блок, наприклад project.name = \"Line 1\"; блок, що не діє, не має сторінок; порожньо: діє
 Forms and frames	Форми та рамки
 Frame	Рамка
@@ -329,6 +337,7 @@ General	Загальні
 Generate	Згенерувати
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Генераторна з'єднувальна коробка (пристрій), до якої йдуть стринги, звідти головний кабель DC до кожного інвертора; порожньо: немає
 Geometry	Геометрія
+Give a tag to be numbered later (-K1?)	Надати позначення для пізнішої нумерації (-K1?)
 Gives up a subproject: its pages are unlocked again	Скасовує підпроєкт: його сторінки знову розблоковуються
 Gland plate	Фланцева панель
 Glare rating	Оцінка засліплення
@@ -398,11 +407,13 @@ Its MPP tracker (input), from 1	Його MPP-трекер (вхід), з 1
 Job	Завдання
 Join the Discord server	Приєднатися до сервера Discord
 Jumper	Перемичка
+Keep the tags	Зберегти позначення
 Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ налаштування, наприклад project.warn_moved або warn_moved
 Kind	Вид
 Label	Мітка
 Labeling scheme	Схема маркування
+Labels placed on a wire still show them	Написи на проводі й далі їх показують
 Language	Мова
 Languages	Мови
 Larger round holes are milled, mm	Більші круглі отвори фрезеруються, мм
@@ -416,6 +427,7 @@ Last changed by	Останню зміну вніс
 Layer	Шар
 Layers	Шари
 Leave out checkpoints, release projects and wiring marks	Не включати контрольні точки, проєкти затверджень та позначки монтажу проводів
+Leave the device without a tag	Залишити пристрій без позначення
 Left	Ліворуч
 Left side	Ліва сторона
 Legal and privacy	Правова інформація та конфіденційність
@@ -518,7 +530,9 @@ Name of the plot, e.g. the cadastral parcel	Назва ділянки, напр.
 Name of the point, e.g. a survey point	Назва точки, напр. геодезичний пункт
 Name of the template	Назва шаблону
 Name of the title block	Назва основного напису
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Імена: letter (літерний код), n (лічильник), page, column і row (місце головної функції), з'єднані знаком &
 Net	Мережа
+Neutral (N)	Нейтральний провідник (N)
 Never	Ніколи
 New	Новий
 New accessory list	Новий список приладдя
@@ -527,6 +541,7 @@ New identifier	Нове позначення
 New installation	Нова установка
 New name	Нова назва
 New part number	Новий номер виробу
+New tags	Нові позначення
 Next	Далі
 Next inspection	Наступна перевірка
 Next page	Наступна сторінка
@@ -553,6 +568,7 @@ No labeling scheme named {}	Немає схеми маркування з наз
 No layer {}	Немає шару {}
 No machine {}	Немає верстата {}
 No macro named {}	Немає макросу з назвою {}
+No numbers for	Без номерів для
 No observer {}	Немає спостерігача {}
 No page named {}	Немає сторінки з назвою {}
 No page with id {}	Немає сторінки з ідентифікатором {}
@@ -595,6 +611,8 @@ No wire with id {}	Немає проводу з ідентифікатором {
 No workspace named {}	Немає робочого простору з назвою {}
 Nominal size	Номінальний розмір
 None	Немає
+None chosen: all	Нічого не вибрано: усі
+None chosen: all; hoses and pipes stay	Нічого не вибрано: усі; шланги й труби залишаються
 Not OK	Не OK
 Not a check scheme: {}	Не є схемою перевірки: {}
 Not a language code: {}	Не код мови: {}
@@ -619,17 +637,25 @@ Number	Номер
 Number of cables	Кількість кабелів
 Number of devices	Кількість пристроїв
 Number of down conductors (0: as many as the class needs for the walls)	Кількість струмовідводів (0: стільки, скільки потребує клас для стін)
+Number the device	Пронумерувати пристрій
 Number the sections 1, 2, 3 … on every level first	Спочатку пронумерувати розділи 1, 2, 3 … на кожному рівні
 Numbering schemes of the revision index	Схеми нумерації індексу ревізії
+Numbering schemes of wires and devices	Схеми нумерації проводів і пристроїв
 Numbers the slots of the cards of a rack in the order of its table	Нумерує слоти плат стійки в порядку її таблиці
 OK	OK
 Object	Об’єкт
 Off	Вимк.
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Старіші версії OpenECraft, зокрема й у колег, не можуть відкрити перетворений проєкт.
 On	Увімк.
+One number per connection (shared by its wires)	Один номер на з’єднання (спільний для його проводів)
+One number per wire (between two connection points)	Один номер на провід (між двома точками підключення)
+Only at function definitions	Лише біля визначень функцій
 Only cables with a question mark in their tag get a number	Номер отримують лише кабелі зі знаком питання в позначенні
+Only conductors	Лише провідники
 Only rows containing this text	Лише рядки з цим текстом
 Only the boxes this update scheme takes	Лише рамки, які бере ця схема оновлення
+Only the wires the filter of this scheme keeps are numbered, the others keep their numbers	Нумеруються лише проводи, які залишає фільтр цієї схеми, решта зберігає свої номери
+Only trades	Лише розділи
 Only web and e-mail addresses (http, https, mailto) are links	Посиланнями можуть бути лише веб- і поштові адреси (http, https, mailto)
 Only {} connected	Підключено лише {}
 Open	Відкрито
@@ -670,6 +696,7 @@ PV array	Фотоелектричне поле
 PVC (70 °C)	ПВХ (70 °C)
 Packaging quantity	Кількість в упаковці
 Page	Сторінка
+Page / column (3.4.1)	Сторінка / стовпець (3.4.1)
 Page description	Опис сторінки
 Page name	Назва сторінки
 Page name as shown by list_pages	Назва сторінки, як її показує list_pages
@@ -708,6 +735,7 @@ Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Вироби (CSV, JSON, BM
 Passed	Пройдено
 Password	Пароль
 Paste	Вставити з буфера
+Phase (L)	Фазний провідник (L)
 Phase sequence	Чергування фаз
 Phases	Фази
 Phone	Телефон
@@ -741,6 +769,7 @@ Position switch, proximity sensor	Кінцевий вимикач, безкон�
 Position switches	Кінцеві вимикачі
 Potential	Потенціал
 Potential name	Назва потенціалу
+Potential name (L1, +24V, otherwise counted)	Назва потенціалу (L1, +24V, інакше нумерується)
 Potential overview	Огляд потенціалів
 Potentials	Потенціали
 Power	Потужність
@@ -750,6 +779,7 @@ Power supply	Живлення
 Power supply unit	Блок живлення
 Pre-planning	Попереднє планування
 Preferred: the routing takes a longer way along it	Пріоритетна: прокладання йде нею навіть довшим шляхом
+Prefix	Префікс
 Press	Прес
 Previous page	Попередня сторінка
 Price	Ціна
@@ -781,6 +811,7 @@ Prospective fault current at the origin (kA)	Очікуваний струм К�
 Protection	Захист
 Protective conductor (Ω)	Захисний провідник (Ом)
 Protective device	Захисний пристрій
+Protective earth (PE)	Захисний провідник (PE)
 Protective measure	Захід захисту
 Pump	Насос
 Push button, switch	Кнопка, вимикач
@@ -897,6 +928,7 @@ Select a part in the tree or create a new one.	Виберіть виріб у д
 Selection list	Список вибору
 Sensors, switches, pushbuttons	Датчики, перемикачі, кнопки
 Separator text	Текст-роздільник
+Sequential (1, 2, 3 …)	Послідовно (1, 2, 3 …)
 Server	Сервер
 Service space	Простір для обслуговування
 Settings	Параметри
@@ -916,6 +948,7 @@ Sign in with Cloudflare Access	Увійти через Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Вхід через Cloudflare Access у веббраузері…
 Sign out	Вийти
 Sign the report	Підписати протокол
+Signal	Сигнал
 Signal lamp	Сигнальна лампа
 Signal range	Діапазон сигналу
 Signal type	Тип сигналу
@@ -928,6 +961,7 @@ Signed in with Cloudflare Access	Виконано вхід через Cloudflare
 Signed out	Ви вийшли
 Signing in…	Вхід…
 Simulation	Симуляція
+Single wires	Окремі проводи
 Single-line	Однолінійна
 Single-line / multi-line	Однолінійна / багатолінійна
 Single-line diagram	Однолінійна схема
@@ -948,6 +982,7 @@ Standard	Стандарт
 Standards	Стандарти
 Star source	Джерело зірки
 Start	Пуск
+Start at	Почати з
 Started	Розпочато
 State	Стан
 Station	Станція
@@ -979,6 +1014,7 @@ T-junction	Т-подібний вузол
 Table of contents	Зміст
 Tables	Таблиці
 Tag	Позначення
+Tags to be numbered later (-K1?)	Позначення для пізнішої нумерації (-K1?)
 Target	Ціль
 Task area	Зона зорової задачі
 Technical data	Технічні дані
@@ -1138,6 +1174,8 @@ Warning	Попередження
 Warnings	Попередження
 Weather file (EPW)	Файл погоди (EPW)
 Weight	Маса
+When a symbol is placed	Під час розміщення символу
+When devices the project has already are pasted	Під час вставлення пристроїв, які вже є в проєкті
 White	Білий
 Why the message is accepted	Чому повідомлення прийнято
 Width	Ширина
@@ -1152,6 +1190,7 @@ Wire number	Номер проводу
 Wire numbering	Нумерація проводів
 Wired	Змонтовано
 Wires	Проводи
+Wires of harnesses	Проводи джгутів
 Wiring	Монтаж проводів
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Там виконують роботу, небезпечну в темряві: зона зберігає в аварійному режимі десяту частину своєї освітленості, щонайменше 15 lx
 Workflow bundles	Набори схем

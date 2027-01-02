@@ -195,6 +195,7 @@ Beacon, rotating	旋转警示灯
 Bedroom	卧室
 Belongs to	属于
 Bends	弯曲
+Between 1 and {} terminals can be generated at once	一次可生成 1 到 {} 个端子
 Between section and page number: nothing or one character that is no letter, digit, blank or /	分节与页码之间：无，或一个非字母、数字、空格且非 / 的字符
 Bimetal switch NC	双金属开关，常闭
 Bimetal switch NO	双金属开关，常开
@@ -501,8 +502,6 @@ Cutout legend	开孔图例
 Cylinder	气缸
 Cylinder, double-acting	气缸，双作用
 Cylinder, single-acting	气缸，单作用
-DC +	DC +
-DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	直流控制电路应为蓝色 (IEC 60204-1, 13.2.4)
 DC/DC converter	DC/DC 变换器
 DGP {}	DGP {}
@@ -803,7 +802,6 @@ Foot switch NO	脚踏开关，常开
 Foot switch NO (NFPA)	脚踏开关，常开 (NFPA)
 Force	力
 Fork terminal	叉形端子
-Format (placeholders)	格式（占位符）
 Forms documentation	表单文档
 Foundation earth electrode	基础接地极
 Frame size	机座号
@@ -883,6 +881,8 @@ Generic digital module 8 inputs / 8 outputs	通用数字量模块 8 输入 / 8 �
 Generic digital output module 16 channels	通用数字量输出模块 16 通道
 Generic digital output module 8 channels	通用数字量输出模块 8 通道
 Generic function	通用功能
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	请至少输入一个名称，例如 1 或 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	请输入范围或端子数量，二者只能选一
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	不评定眩光：灯具的发光面积大于 1.5 m²，超出评级适用范围
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	不评定眩光：灯具的发光面积小于 0.005 m²，小于评级适用范围
 Glare is not rated: a luminaire lights the room by way of the ceiling	不评定眩光：灯具通过天花板照亮房间
@@ -1351,7 +1351,6 @@ Nesting level	嵌套层级
 Net {}	网络 {}
 Nets	网络
 Network (m)	网络 (m)
-Neutral (N)	中性线 (N)
 Neutral and protective conductors identified	中性线和保护导体已标识
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	中性导体必须为浅蓝色 (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	目视检查的新自定义项目
@@ -1471,9 +1470,7 @@ Ohmmeter	欧姆表
 Oil resistant	耐油
 On another computer, not looked at	在另一台计算机上，未查看
 One number per block	每个块一个编号
-One number per connection (shared by its wires)	每个连接一个编号（其导线共用）
 One number per designation	每个标识一个编号
-One number per wire (between two connection points)	每根导线一个编号（两个连接点之间）
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	一页原理图，包含 +24V / 0V 电位、按钮、选择开关、指示灯和熔断器；部件和物料清单。
 One schematic page, the potentials of IEC 60204-1	一个原理图页，IEC 60204-1 的电位
 One-way flow control valve	单向节流阀
@@ -1592,7 +1589,6 @@ Pack downwards	向下靠紧
 Pack to the left	向左靠紧
 Pack to the right	向右靠紧
 Pack upwards	向上靠紧
-Page / column (3.4.1)	页 / 列 (3.4.1)
 Page by page	逐页
 Page designation	页标识
 Page designation (=A1+CAB1&EFS)	页标识 (=A1+CAB1&EFS)
@@ -1658,7 +1654,6 @@ Per manufacturer	按制造商
 Per product group	按产品组
 Performance level (PL)	性能等级 (PL)
 Permitted (s)	允许时间 (s)
-Phase (L)	相线 (L)
 Phase meter	相位表
 Phase unbalance {} % above {} %	相不平衡度 {} % 超过 {} %
 Phase {}	相 {}
@@ -1736,7 +1731,6 @@ Potential L3	电位 L3
 Potential N	电位 N
 Potential PE	电位 PE
 Potential definitions	电位定义
-Potential name (L1, +24V, otherwise counted)	电位名称（L1、+24V，否则按计数）
 Potential {} defined {} times	电位 {} 被定义了 {} 次
 Potentials / Connectors	电位 / 连接器
 Potentials, interruption points	电位、中断点
@@ -1809,7 +1803,6 @@ Protective conductor {} with wire colour {} (must be GNYE)	保护导体 {} 的�
 Protective conductors must be green-yellow (IEC 60204-1, 13.2.2)	保护导体必须为绿黄色 (IEC 60204-1, 13.2.2)
 Protective devices	保护设备
 Protective earth	保护接地
-Protective earth (PE)	保护导体 (PE)
 Protective earth terminal	保护接地端子
 Protective hose	保护软管
 Protective, earthing and bonding conductors present and adequate	保护、接地和联结导体齐全且合适
@@ -2083,7 +2076,6 @@ Sensor and measurement	传感与测量
 Sensor, measuring transducer	传感器、测量变送器
 Sensors	传感器
 Separator of the fields: semicolon (default), comma or tab	字段分隔符：semicolon（分号，默认）、comma（逗号）或 tab
-Sequential (1, 2, 3 …)	连续（1、2、3 …）
 Serial number	序列号
 Service unit	气源处理单元
 Service unit (filter, regulator, lubricator)	气源处理单元（过滤器、调压阀、油雾器）
@@ -2116,7 +2108,6 @@ Shut-off valve	截止阀
 Side of the connection point designations	连接点标识的位置侧
 Side panel	侧板
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
-Signal	信号
 Signal and operating devices	信号和操作设备
 Signal devices	信号设备
 Signal name	信号名称
@@ -2378,10 +2369,12 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	配置不是 JSON 对象
 The connection point at {} has no name.	位于 {} 的连接点没有名称。
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	第一次发布后的输送机：已发布并锁定的修订、此后标记的更改、带红线标注的审查注释、一个变更请求、处于审批流程中的修订 B 以及用于比较的基线。
+The coordinates of the drawing are too large for a macro	图纸的坐标对于宏来说太大
 The coordinates of the reference point must be numbers	参考点的坐标必须是数字
 The coordinates of the reference point {} are not valid	参考点 {} 的坐标无效
 The corner radius is at most half the short side: {} mm	圆角半径最大为短边的一半：{} mm
 The corners of the plot boundary must be numbers	场地边界的角点必须是数字
+The counter has at most 9 digits	计数器最多9位
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	场地的日光设定为某一时刻，但其参考点没有纬度和经度：无法确定太阳的位置
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	演示项目：PLC 输入和输出、带导轨、线槽和柜门设备的机柜布置、柜门线束和电机电缆。
 The device pages have the property {} twice	设备页中属性 {} 出现两次
@@ -2456,9 +2449,11 @@ The node {} does not lie between two segments	节点{}不在两个分段之间
 The node {} has connectors: its segments end there	节点{}有连接器：其分段在此结束
 The number of devices must be between 1 and {}	设备数必须在 1 到 {} 之间
 The number of the simulation step is too large: {}	仿真步骤中的数值过大：{}
+The number of {} is too large to count up	{} 中的编号过大，无法递增
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	为修订索引选择的编号方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	类型 {} 的编号方案来自标准 {}，在列表中位于 {} 之后
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	类型 {} 的编号方案来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The numbering scheme of wires and devices {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	导线和设备的编号方案 {} 来自标准 {}：要更改项目自己的方案，请从标准中删除它，或将该标准从列表中移除
 The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	编号方案 {} 来自标准 {}：要更改项目自己的方案，请从标准中删除它，或将该标准从列表中移除
 The operation journal cannot be written ({}): {}	无法写入操作日志（{}）：{}
 The operation journal stopped: its lines are not written	操作日志已停止：其中的行未写入
@@ -2539,6 +2534,7 @@ The row is for the part {}, the project has {} there	该行对应部件 {}，而
 The rows of the part have different position numbers: {}	该部件的各行具有不同的位置编号：{}
 The scale must be greater than 0	比例必须大于 0
 The scheme has the column {} twice	方案中列 {} 出现两次
+The scheme {} holds no settings of wires or devices, only a filter	方案 {} 不含导线或设备的设置，只有筛选
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	段 [mill_lift] 必须在 {x} 和 {y} 之前的一行抬起刀具，并在其后的一行放下刀具
 The section [{}] needs the placeholders {}	段 [{}] 需要占位符 {}
 The section needs a name	分节需要名称
@@ -2994,6 +2990,7 @@ yellow	黄色
 {} % on half of the working plane	工作面一半为 {} %
 {} % on half of the working plane: {} lx at {} lx outside	工作面一半为 {} %：室外 {} lx 时为 {} lx
 {} (multi-line)	{}（多线）
+{} (not placed)	{}（未放置）
 {} (rear)	{}（后侧）
 {} (routed)	{}（已布线）
 {} (set on another wire of this connection)	{}（在此连接的另一条导线上设置）
@@ -3042,6 +3039,7 @@ yellow	黄色
 {} has no input or output {}	{} 没有输入或输出 {}
 {} has no input {}	{} 没有输入 {}
 {} has no number at its end to count on	{} 末尾没有可继续计数的编号
+{} has no number to count up	{} 中没有可递增的编号
 {} has no symbol for a function text	{} 没有用于功能文本的符号
 {} has nothing to manufacture	{} 没有要制造的内容
 {} has three phases: it needs a three-phase protective device	{} 为三相：需要三相保护设备
@@ -3314,6 +3312,7 @@ yellow	黄色
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}：端子 {} 位于不在端子排上的端子的端子块上
 {}: terminal {} stands on the block of terminal {}, but in another area	{}：端子 {} 位于端子 {} 的块上，但处于另一个区域
 {}: terminal {} uses {} levels, its part {} has {}	{}：端子 {} 使用 {} 层，其部件 {} 有 {} 层
+{}: terminal {} would be there twice	{}：端子 {} 会出现两次
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}：端子 {} 离地 {} mm，至少需要 {} mm
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地极 {2} 的母线 {1} 不存在
 {}: the class {} has the letter code {} in {}	{}：类别 {} 的字母代码为 {}（{}）
@@ -3340,6 +3339,7 @@ yellow	黄色
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}：无法完整读取项目的历史，项目可能已删除该条目。仅在您选择时才会获取
 {}: the labels of the two symbols differ	{}: 两个符号的标签不同
 {}: the layer has no name	{}：图层没有名称
+{}: the level comes from the place in the pattern, not from the designation	{}：层由在模式中的位置决定，而不是由名称决定
 {}: the lightning protection has no earth electrode	{}：防雷没有接地极
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：防雷没有可沿着敷设的墙：建筑物没有房间或屋顶
 {}: the module {} of PV array {} has no electrical data	{0}：光伏阵列 {2} 的组件 {1} 没有电气数据
