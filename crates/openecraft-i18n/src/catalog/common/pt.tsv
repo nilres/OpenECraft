@@ -1076,8 +1076,8 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	As cópias recebem o número seguinte ao mais alto da sua estrutura ou seção
 The doors shown closed (otherwise they are left out and the inside shows)	As portas mostradas fechadas (caso contrário, são omitidas e o interior aparece)
 The drawing has more than {} objects	O desenho tem mais de {} objetos
-The first number with a text has no counter: 24V, 24V.2, 24V.3	O primeiro número com um texto não tem contador: 24V, 24V.2, 24V.3
 The export profile {} is no scheme of a table	O perfil de exportação {} não é um esquema de tabela
+The first number with a text has no counter: 24V, 24V.2, 24V.3	O primeiro número com um texto não tem contador: 24V, 24V.2, 24V.3
 The first {} of {} rows	As primeiras {} de {} linhas
 The freestanding PV array {} stands outside the plot boundary	O arranjo FV no solo {} fica fora do limite do terreno
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	O ofuscamento é avaliado em assentos presumidos: em uma grade, sentados, olhando ao longo dos dois eixos da sala

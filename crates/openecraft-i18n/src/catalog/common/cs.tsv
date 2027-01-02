@@ -1076,8 +1076,8 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	Kopie dostanou číslo následující po nejvyšším v jejich struktuře nebo sekci
 The doors shown closed (otherwise they are left out and the inside shows)	Dveře zobrazené zavřené (jinak jsou vynechány a je vidět vnitřek)
 The drawing has more than {} objects	Výkres má více než {} objektů
-The first number with a text has no counter: 24V, 24V.2, 24V.3	První číslo s určitým textem nemá čítač: 24V, 24V.2, 24V.3
 The export profile {} is no scheme of a table	Profil exportu {} není schématem tabulky
+The first number with a text has no counter: 24V, 24V.2, 24V.3	První číslo s určitým textem nemá čítač: 24V, 24V.2, 24V.3
 The first {} of {} rows	Prvních {} z {} řádků
 The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Oslnění se hodnotí na předpokládaných místech k sezení: v mřížce, vsedě, s pohledem podél obou os místnosti

@@ -1076,8 +1076,8 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	Kopiorna får nästa nummer efter det högsta i sin struktur eller sitt avsnitt
 The doors shown closed (otherwise they are left out and the inside shows)	Dörrarna visas stängda (annars utelämnas de och insidan syns)
 The drawing has more than {} objects	Ritningen har fler än {} objekt
-The first number with a text has no counter: 24V, 24V.2, 24V.3	Det första numret med en text har ingen räknare: 24V, 24V.2, 24V.3
 The export profile {} is no scheme of a table	Exportprofilen {} är inget schema för en tabell
+The first number with a text has no counter: 24V, 24V.2, 24V.3	Det första numret med en text har ingen räknare: 24V, 24V.2, 24V.3
 The first {} of {} rows	De första {} av {} rader
 The freestanding PV array {} stands outside the plot boundary	Det markmonterade solcellsfältet {} står utanför tomtgränsen
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Bländningen värderas vid antagna sittplatser: i ett rutnät, sittande, med blicken längs rummets båda axlar

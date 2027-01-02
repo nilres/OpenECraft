@@ -1080,8 +1080,8 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	Kopie otrzymują numer następny po najwyższym w swojej strukturze lub sekcji
 The doors shown closed (otherwise they are left out and the inside shows)	Drzwi pokazane jako zamknięte (w przeciwnym razie są pomijane i widać wnętrze)
 The drawing has more than {} objects	Rysunek ma więcej niż {} obiektów
-The first number with a text has no counter: 24V, 24V.2, 24V.3	Pierwszy numer z danym tekstem nie ma licznika: 24V, 24V.2, 24V.3
 The export profile {} is no scheme of a table	Profil eksportu {} nie jest schematem tabeli
+The first number with a text has no counter: 24V, 24V.2, 24V.3	Pierwszy numer z danym tekstem nie ma licznika: 24V, 24V.2, 24V.3
 The first {} of {} rows	Pierwsze {} z {} wierszy
 The freestanding PV array {} stands outside the plot boundary	Naziemne pole PV {} stoi poza granicą działki
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Olśnienie jest oceniane na przyjętych miejscach siedzących: w siatce, na siedząco, patrząc wzdłuż obu osi pomieszczenia

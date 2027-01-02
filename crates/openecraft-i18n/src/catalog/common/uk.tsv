@@ -1076,8 +1076,8 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	Копії отримують наступний номер після найбільшого у своїй структурі або розділі
 The doors shown closed (otherwise they are left out and the inside shows)	Двері показано зачиненими (інакше їх пропущено і видно внутрішність)
 The drawing has more than {} objects	У кресленні понад {} об'єктів
-The first number with a text has no counter: 24V, 24V.2, 24V.3	Перший номер із певним текстом не має лічильника: 24V, 24V.2, 24V.3
 The export profile {} is no scheme of a table	Профіль експорту {} не є схемою таблиці
+The first number with a text has no counter: 24V, 24V.2, 24V.3	Перший номер із певним текстом не має лічильника: 24V, 24V.2, 24V.3
 The first {} of {} rows	Перші {} з {} рядків
 The freestanding PV array {} stands outside the plot boundary	Наземне фотоелектричне поле {} стоїть за межею ділянки
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Засліплення оцінюється на припущених місцях: у сітці, сидячи, дивлячись уздовж обох осей приміщення

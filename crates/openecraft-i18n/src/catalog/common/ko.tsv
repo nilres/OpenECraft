@@ -1063,8 +1063,8 @@ The classes cannot be read: {}	클래스를 읽을 수 없습니다: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	순서대로 나열한 명령: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	사본은 해당 구조 또는 구역의 가장 큰 번호 다음 번호를 받습니다
 The doors shown closed (otherwise they are left out and the inside shows)	문을 닫힌 상태로 표시(그렇지 않으면 생략되어 내부가 보임)
-The first number with a text has no counter: 24V, 24V.2, 24V.3	같은 텍스트의 첫 번째 번호에는 카운터가 없습니다: 24V, 24V.2, 24V.3
 The export profile {} is no scheme of a table	내보내기 프로필 {}은(는) 표 구성표가 아닙니다
+The first number with a text has no counter: 24V, 24V.2, 24V.3	같은 텍스트의 첫 번째 번호에는 카운터가 없습니다: 24V, 24V.2, 24V.3
 The first {} of {} rows	처음 {}개 행 (전체 {}개)
 The freestanding PV array {} stands outside the plot boundary	지상형 태양광 어레이 {}이(가) 부지 경계 밖에 있습니다
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	눈부심은 가정한 좌석에서 평가됩니다: 그리드상에서 앉은 자세로 방의 두 축을 바라봅니다
