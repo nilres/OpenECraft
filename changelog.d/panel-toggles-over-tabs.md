@@ -1,0 +1,1 @@
+- The buttons for the left, bottom and right panel no longer cover the last ribbon tabs in a narrow window; their commands stay in View › Panes.
