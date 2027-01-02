@@ -3699,3 +3699,6 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {}: the program to run is missing	{}: suoritettava ohjelma puuttuu
 {}: {} is none of 60, 75 and 90 °C	{}: {} ei ole mikään arvoista 60, 75 tai 90 °C
 Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Kytke johtimet riviliittimien liittimiin, jotka eivät ole vielä millään sivulla ja joihin ei ole kytketty mitään, uusien luomisen sijaan; without_terminal nimeää jäljelle jääneet johtimet
+Give both terminal strips, from and to, or none	Anna molemmat riviliittimet, from ja to, tai ei kumpaakaan
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Sen riviliittimen tunnus, josta kaapeli tulee, kaapelille, joka ei ole vielä kahdessa riviliittimessä tai on useammassa kuin kahdessa; yhdessä to:n kanssa
+Tag of the terminal strip the cable goes to; with from	Sen riviliittimen tunnus, johon kaapeli menee; yhdessä from:n kanssa

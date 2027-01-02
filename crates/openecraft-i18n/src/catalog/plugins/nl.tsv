@@ -2002,3 +2002,6 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {}: part {} is discontinued, successor {}	{}: artikel {} is niet meer leverbaar, opvolger {}
 {}: the program to run is missing	{}: het uit te voeren programma ontbreekt
 Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	De aders op klemmen van de stroken leggen die nog op geen pagina staan en waarop niets is aangesloten, in plaats van nieuwe te maken; without_terminal noemt de overgebleven aders
+Give both terminal strips, from and to, or none	Geef beide klemmenstroken op, from en to, of geen
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Codering van de klemmenstrook waar de kabel vandaan komt, voor een kabel die nog niet op twee stroken of op meer dan twee ligt; met to
+Tag of the terminal strip the cable goes to; with from	Codering van de klemmenstrook waar de kabel naartoe gaat; met from

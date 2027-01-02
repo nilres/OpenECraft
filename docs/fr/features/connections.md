@@ -118,6 +118,13 @@ les borniers ont déjà au lieu d'en créer : celles qui ne sont encore sur aucu
 dans l'ordre du bornier, un conducteur de protection seulement sur une borne de terre. Les conducteurs sans borne
 libre sur les deux borniers sont nommés.
 
+Un câble prédéfini, avec un repère et des conducteurs mais sans liaison dessinée, se pose avec **Poser depuis le
+bornier** : choisissez le bornier d'où il vient, celui où il va, et si ses conducteurs reçoivent de nouvelles bornes de
+réserve ou des bornes libres. Il quitte le premier bornier en bas des bornes et arrive en haut sur l'autre. La vue
+d'ensemble des câbles nomme alors les deux borniers ; les conducteurs comptent comme réserve tant qu'ils ne sont pas
+dessinés, et le dimensionnement du câble est signalé comme non vérifié. Un câble dont les conducteurs relient déjà plusieurs paires de borniers met ses conducteurs libres sur la
+paire choisie ici.
+
 ## Définitions de liaison et de câble
 
 Les textes des conducteurs de câble se tiennent automatiquement à l'écart de la ligne de

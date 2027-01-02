@@ -4291,3 +4291,8 @@ Connect free cores to free terminals	将空闲线芯连接到空闲端子
 Cores connected to free terminals: {}.	已连接到空闲端子的线芯：{}。
 Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	每根空闲线芯在两个端子排上各连接到一个尚未在任何页面上且没有任何连接的端子
 No free terminal of their kind on both strips for the cores {}	两个端子排上没有适合以下线芯类型的空闲端子：{}
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	用于没有已绘制连接的电缆：其空闲线芯连接到两个端子排的端子，稍后放置
+Lay from terminal strip	从端子排敷设
+On free terminals	连接到空闲端子
+On new spare terminals	连接到新的备用端子
+to {}	到 {}

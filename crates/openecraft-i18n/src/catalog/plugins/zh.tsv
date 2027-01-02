@@ -1975,3 +1975,6 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {}: part {} is discontinued, successor {}	{}：部件 {} 已停产，后续产品 {}
 {}: the program to run is missing	{}：缺少要运行的程序
 Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	将线芯连接到端子排上尚未在任何页面上且没有任何连接的端子，而不是新建端子；without_terminal 列出剩余的线芯
+Give both terminal strips, from and to, or none	请同时指定两个端子排 from 和 to，或都不指定
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	电缆起始端子排的标识，用于尚未在两个端子排上或在两个以上端子排上的电缆；与 to 一起使用
+Tag of the terminal strip the cable goes to; with from	电缆到达的端子排的标识；与 from 一起使用

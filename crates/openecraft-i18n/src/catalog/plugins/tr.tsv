@@ -2092,3 +2092,6 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {}: part {} is discontinued, successor {}	{}: {} parçasının üretimi durduruldu, halefi {}
 {}: the program to run is missing	{}: çalıştırılacak program eksik
 Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Yenilerini oluşturmak yerine damarları, dizilerin henüz hiçbir sayfada olmayan ve hiçbir şeyin bağlı olmadığı klemenslerine yerleştir; without_terminal kalan damarları belirtir
+Give both terminal strips, from and to, or none	Her iki klemens dizisini de, from ve to, belirtin veya hiçbirini belirtmeyin
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Kablonun geldiği klemens dizisinin etiketi; henüz iki dizide olmayan veya ikiden fazla dizide olan bir kablo için; to ile birlikte
+Tag of the terminal strip the cable goes to; with from	Kablonun gittiği klemens dizisinin etiketi; from ile birlikte

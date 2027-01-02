@@ -2002,3 +2002,6 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {}: part {} is discontinued, successor {}	{}: výroba artiklu {} je ukončena, nástupce {}
 {}: the program to run is missing	{}: chybí program ke spuštění
 Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Dát žíly na svorky svorkovnic, které ještě nejsou na žádné stránce a na které není nic připojeno, místo vytváření nových; without_terminal uvede zbylé žíly
+Give both terminal strips, from and to, or none	Uveďte obě svorkovnice, from a to, nebo žádnou
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Označení svorkovnice, od které kabel vede, pro kabel, který ještě není na dvou svorkovnicích nebo je na více než dvou; s to
+Tag of the terminal strip the cable goes to; with from	Označení svorkovnice, ke které kabel vede; s from

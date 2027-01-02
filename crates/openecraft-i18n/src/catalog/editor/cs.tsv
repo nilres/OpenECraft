@@ -4428,3 +4428,8 @@ Connect free cores to free terminals	Připojit volné žíly na volné svorky
 Cores connected to free terminals: {}.	Žíly připojené na volné svorky: {}.
 Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Každá volná žíla přijde na obou svorkovnicích na svorku, která ještě není na žádné stránce a na kterou není nic připojeno
 No free terminal of their kind on both strips for the cores {}	Na obou svorkovnicích není volná svorka jejich druhu pro žíly {}
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Pro kabel bez nakresleného spojení: jeho volné žíly přijdou na svorky dvou svorkovnic, které se umístí později
+Lay from terminal strip	Položit od svorkovnice
+On free terminals	Na volné svorky
+On new spare terminals	Na nové rezervní svorky
+to {}	k {}

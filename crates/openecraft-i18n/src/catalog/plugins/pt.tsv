@@ -2002,3 +2002,6 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {}: part {} is discontinued, successor {}	{}: a peça {} foi descontinuada, sucessora {}
 {}: the program to run is missing	{}: o programa a executar está ausente
 Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Colocar os condutores em bornes das réguas que ainda não estão em nenhuma página e aos quais nada está conectado, em vez de criar novos; without_terminal indica os condutores restantes
+Give both terminal strips, from and to, or none	Indique as duas réguas de bornes, from e to, ou nenhuma
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Identificador da régua de bornes de onde vem o cabo, para um cabo que ainda não está em duas réguas ou está em mais de duas; com to
+Tag of the terminal strip the cable goes to; with from	Identificador da régua de bornes para onde vai o cabo; com from

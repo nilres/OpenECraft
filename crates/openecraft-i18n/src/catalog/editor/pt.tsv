@@ -4428,3 +4428,8 @@ Connect free cores to free terminals	Conectar condutores livres a bornes livres
 Cores connected to free terminals: {}.	Condutores conectados a bornes livres: {}.
 Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Cada condutor livre vai para um borne das duas réguas que ainda não está em nenhuma página e ao qual nada está conectado
 No free terminal of their kind on both strips for the cores {}	Nenhum borne livre do seu tipo nas duas réguas para os condutores {}
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Para um cabo sem conexão desenhada: os seus condutores livres vão para bornes de duas réguas, posicionados mais tarde
+Lay from terminal strip	Lançar a partir da régua de bornes
+On free terminals	Em bornes livres
+On new spare terminals	Em novos bornes de reserva
+to {}	para {}

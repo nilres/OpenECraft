@@ -4427,3 +4427,8 @@ Connect free cores to free terminals	Conectează conductoarele libere la cleme l
 Cores connected to free terminals: {}.	Conductoare conectate la cleme libere: {}.
 Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Fiecare conductor liber merge pe ambele șiruri la o clemă care nu este încă pe nicio pagină și la care nu este conectat nimic
 No free terminal of their kind on both strips for the cores {}	Nicio clemă liberă de tipul lor pe ambele șiruri pentru conductoarele {}
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Pentru un cablu fără conexiune desenată: conductoarele sale libere merg la cleme din două șiruri, care se plasează mai târziu
+Lay from terminal strip	Pozează de la șirul de cleme
+On free terminals	La cleme libere
+On new spare terminals	La cleme de rezervă noi
+to {}	la {}

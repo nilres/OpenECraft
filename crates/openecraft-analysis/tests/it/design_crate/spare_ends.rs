@@ -27,7 +27,7 @@ fn two_strips(cores: &str, wired: usize) -> Project {
 }
 
 fn planned(prj: &Project) -> Result<Plan, String> {
-    plan(prj, &connections(prj, &Netlist::build(prj, true), &Netlist::build(prj, false)), CABLE, Use::New)
+    plan(prj, &connections(prj, &Netlist::build(prj, true), &Netlist::build(prj, false)), CABLE, None, Use::New)
 }
 
 fn run(prj: &mut Project) -> Plan {
@@ -168,7 +168,7 @@ fn spare(prj: &mut Project, strip: &str, designations: &str) -> Vec<u64> {
 
 /// Puts the free cores on the free terminals of the strips.
 fn on_free(prj: &mut Project) -> Plan {
-    let plan = plan(prj, &connections(prj, &Netlist::build(prj, true), &Netlist::build(prj, false)), CABLE, Use::Free).unwrap();
+    let plan = plan(prj, &connections(prj, &Netlist::build(prj, true), &Netlist::build(prj, false)), CABLE, None, Use::Free).unwrap();
     apply(prj, CABLE, &plan).unwrap();
     plan
 }
@@ -201,4 +201,72 @@ fn a_terminal_on_a_jumper_or_on_one_strip_only_is_not_free() {
     let pin = |symbol| JumperEnd { symbol, ..Default::default() };
     prj.strips.entry("-X2".into()).or_default().links.push(JumperLink { a: pin(ids[0]), b: pin(999_999), ..Default::default() });
     assert_eq!(on_free(&mut prj).cores[0].terminals, ["5".to_string(), "6".to_string()]);
+}
+
+/// Lays the cable from one strip to the other.
+fn lay(prj: &mut Project, strips: [&str; 2], terminals: Use) -> Result<Plan, String> {
+    let plan = plan(prj, &connections(prj, &Netlist::build(prj, true), &Netlist::build(prj, false)), CABLE, Some(strips), terminals)?;
+    apply(prj, CABLE, &plan)?;
+    Ok(plan)
+}
+
+/// A predefined cable without a drawn connection goes between two strips, and its reports say where.
+#[test]
+fn a_predefined_cable_is_laid_between_two_strips() {
+    let mut prj = two_strips("1 2 GNYE", 0);
+    for (i, strip) in ["-X1", "-X2"].into_iter().enumerate() {
+        let mut k = Kit::new();
+        k.prj = prj;
+        k.sym("term", 60.0, 60.0 + 90.0 * i as f32, strip, "1");
+        prj = k.prj;
+    }
+    assert!(planned(&prj).unwrap_err().contains("name the two strips"));
+    let findings = |prj: &Project| checked_analysis(prj).issues.iter().map(|i| i.message()).collect::<Vec<_>>();
+    let had = findings(&prj);
+    let done = lay(&mut prj, ["-X2", "-X1"], Use::New).unwrap();
+    assert_eq!(done.cores.iter().map(|c| c.terminals.clone()).collect::<Vec<_>>(), [["2", "2"], ["3", "3"], ["4", "4"]].map(|t| t.map(String::from)));
+    let overview = |prj: &Project| report(prj, ReportKind::CableOverview)[0].clone();
+    assert_eq!(overview(&prj)[5..7], ["-X2", "-X1"]);
+    assert_eq!(overview(&prj)[2], "0/3");
+    let row = &report(&prj, ReportKind::CableDiagram)[0];
+    assert!(row[2].starts_with("-X2:2") && row[3].starts_with("-X1:2"), "{row:?}");
+    let new: Vec<String> = findings(&prj).into_iter().filter(|m| !had.contains(m)).collect();
+    // The sizing of a cable without a drawn connection is not verified, and says so.
+    assert!(matches!(&new[..], [one] if one.contains("not verified")), "{new:#?}");
+    // The strips are known from now on.
+    prj.cables[0].cores = "1 2 GNYE 4".into();
+    let more = run(&mut prj);
+    assert_eq!((more.cores.len(), more.strips), (1, ["-X2".to_string(), "-X1".to_string()]));
+}
+
+/// It leaves at the bottom and arrives at the top; on free terminals every core runs the same way round.
+#[test]
+fn a_laid_cable_takes_free_terminals_and_the_usual_sides() {
+    let mut prj = two_strips("1 2", 0);
+    // The ids of the terminals are in another order on the two strips.
+    let mut ids = Vec::new();
+    for (strip, label) in [("-X1", "1"), ("-X2", "1"), ("-X2", "2"), ("-X1", "2")] {
+        ids.extend(spare(&mut prj, strip, label));
+    }
+    let done = lay(&mut prj, ["-X1", "-X2"], Use::Free).unwrap();
+    assert_eq!((done.cores.len(), prj.unplaced_functions().count()), (2, 4));
+    let cable = line::unplaced(&prj);
+    let ends = openecraft_core::spare_ends::ends_of(&prj, &cable, CABLE, &[]);
+    assert!(ends.iter().all(|(_, [a, b])| a.starts_with("-X1") && b.starts_with("-X2")), "{ends:?}");
+    for u in &cable {
+        for ((_, pin), tag) in u.ends.iter().zip(&u.tags) {
+            assert_eq!(*pin, usize::from(tag == "-X1"), "bottom of -X1, top of -X2");
+        }
+    }
+}
+
+#[test]
+fn naming_the_strips_settles_a_cable_on_several_and_refuses_what_is_none() {
+    let mut prj = two_strips("1 2 3", 2);
+    prj.pages[0].symbols.iter_mut().filter(|s| s.tag == "-X2" && s.label == "2").for_each(|s| s.set_tag("-X3"));
+    assert!(lay(&mut prj, ["-X1", "-X9"], Use::New).unwrap_err().contains("-X9"));
+    assert!(lay(&mut prj, ["-X1", "-X1"], Use::New).unwrap_err().contains("both ends"));
+    let done = lay(&mut prj, ["-X1", "-X3"], Use::New).unwrap();
+    assert_eq!(done.cores.iter().map(|c| c.core.as_str()).collect::<Vec<_>>(), ["3"]);
+    assert_eq!(labels(&prj, "-X3"), ["2", "3"]);
 }

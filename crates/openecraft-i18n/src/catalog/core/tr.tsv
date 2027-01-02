@@ -3271,7 +3271,6 @@ yellow	sarı
 {}: mounting planes {} and {} run into each other	{}: {} ve {} montaj düzlemleri birbirinin içinden geçiyor
 {}: mounting problem {}: {}	{}: montaj sorunu {}: {}
 {}: no consumption data for {}	{}: {} için tüketim verisi yok
-{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: henüz hiçbir damar iki klemens dizisini bağlamıyor; önce kablonun bir bağlantısını çizin
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: {} köprüsü için köprü parçası yok (klemens parçasının Jumper teknik verisi)
 {}: no light	{}: ışık yok
 {}: no part assigned	{}: atanmış parça yok
@@ -3442,3 +3441,4 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 Ø{} has two exceptions	Ø{} için iki istisna var
+{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: henüz hiçbir damar iki klemens dizisini bağlamıyor; kablonun bir bağlantısını çizin veya iki diziyi belirtin

@@ -122,6 +122,13 @@ statt neue anzulegen: die noch auf keiner Seite sind, ohne Ader und ohne Brücke
 eine Schutzleiterader nur auf eine Schutzleiterklemme. Adern, für die nicht auf beiden Leisten eine Klemme frei
 ist, werden genannt.
 
+Ein vordefiniertes Kabel, mit Kennzeichen und Adern, aber ohne gezeichnete Verbindung, wird mit **Verlegen von
+Klemmenleiste** verlegt: die Leiste wählen, von der es kommt, die, zu der es geht, und ob seine Adern neue
+Reserveklemmen oder freie Klemmen erhalten. Es verlässt die erste Leiste unten an den Klemmen und kommt an der
+anderen oben an. Die Kabelübersicht nennt dann beide Leisten; die Adern gelten als Reserve, bis sie gezeichnet sind, und die Bemessung des Kabels wird als nicht geprüft gemeldet.
+Ein Kabel, dessen Adern schon zwischen mehreren Paaren von Leisten verlaufen, legt seine freien Adern auf das hier
+gewählte Paar.
+
 ## Verbindungs- und Kabeldefinitionen
 
 Adertexte von Kabeln halten automatisch Abstand zur Definitionslinie und zu ihrer Leitung.

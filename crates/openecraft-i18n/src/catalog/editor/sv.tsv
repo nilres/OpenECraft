@@ -4432,3 +4432,8 @@ Connect free cores to free terminals	Anslut lediga ledare till lediga plintar
 Cores connected to free terminals: {}.	Ledare anslutna till lediga plintar: {}.
 Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Varje ledig ledare hamnar på en plint på båda raderna som ännu inte är på någon sida och som inget är anslutet till
 No free terminal of their kind on both strips for the cores {}	Ingen ledig plint av deras slag på båda raderna för ledarna {}
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	För en kabel utan ritad förbindning: dess lediga ledare hamnar på plintar i två rader, som placeras senare
+Lay from terminal strip	Förlägg från plintrad
+On free terminals	På lediga plintar
+On new spare terminals	På nya reservplintar
+to {}	till {}

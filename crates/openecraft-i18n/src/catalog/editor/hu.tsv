@@ -4433,3 +4433,8 @@ Connect free cores to free terminals	Szabad erek bekötése szabad kapcsokra
 Cores connected to free terminals: {}.	Szabad kapcsokra bekötött erek: {}.
 Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Minden szabad ér mindkét sorkapcson olyan kapocsra kerül, amely még egyetlen oldalon sincs, és amelyre semmi sincs bekötve
 No free terminal of their kind on both strips for the cores {}	Mindkét sorkapcson nincs a fajtájuknak megfelelő szabad kapocs a következő erekhez: {}
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Megrajzolt kapcsolat nélküli kábelhez: szabad erei két sorkapocs kapcsaira kerülnek, amelyeket később helyeznek el
+Lay from terminal strip	Fektetés sorkapocstól
+On free terminals	Szabad kapcsokra
+On new spare terminals	Új tartalék kapcsokra
+to {}	ide: {}

@@ -3261,7 +3261,6 @@ yellow	gul
 {}: mounting planes {} and {} run into each other	{}: monteringsplanerne {} og {} går ind i hinanden
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: ingen forbrugsdata for {}
-{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: ingen leder forbinder to klemrækker endnu; tegn først én af kablets forbindelser
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen broartikel til broen {} (tekniske data Jumper for klemmeartiklen)
 {}: no light	{}: intet lys
 {}: no part assigned	{}: ingen artikel tildelt
@@ -3431,3 +3430,4 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
 Ø{} has two exceptions	Ø{} har to undtagelser
+{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: ingen leder forbinder to klemrækker endnu; tegn én af kablets forbindelser, eller angiv de to rækker

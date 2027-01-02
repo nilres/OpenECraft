@@ -4427,3 +4427,8 @@ Connect free cores to free terminals	Під'єднати вільні жили �
 Cores connected to free terminals: {}.	Жил під'єднано до вільних клем: {}.
 Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Кожна вільна жила йде на обох колодках на клему, якої ще немає на жодній сторінці і до якої нічого не під'єднано
 No free terminal of their kind on both strips for the cores {}	На обох колодках немає вільної клеми потрібного виду для жил {}
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Для кабелю без накресленого з'єднання: його вільні жили йдуть на клеми двох колодок, які розміщують пізніше
+Lay from terminal strip	Прокласти від клемної колодки
+On free terminals	На вільних клемах
+On new spare terminals	На нових резервних клемах
+to {}	до {}

@@ -2005,3 +2005,6 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
 Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Umieścić żyły na zaciskach listew, które nie są jeszcze na żadnej stronie i do których nic nie jest podłączone, zamiast tworzyć nowe; without_terminal podaje pozostałe żyły
+Give both terminal strips, from and to, or none	Podaj obie listwy zaciskowe, from i to, albo żadną
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Oznaczenie listwy zaciskowej, od której biegnie kabel, dla kabla, który nie jest jeszcze na dwóch listwach lub jest na więcej niż dwóch; z to
+Tag of the terminal strip the cable goes to; with from	Oznaczenie listwy zaciskowej, do której biegnie kabel; z from

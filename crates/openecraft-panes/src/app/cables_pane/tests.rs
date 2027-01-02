@@ -215,15 +215,9 @@ fn the_message_of_collected_connections_counts_them_and_names_the_rest() {
     });
 }
 
+/// The menu asks for the two strips in the order they were picked.
 #[test]
-fn the_message_of_collected_connections_counts_them_and_names_the_rest() {
-    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || {
-        let prj = Project::default();
-        let key = ConnectionKey::new((1, 0), (2, 0)).to_string();
-        let told = |answer: Value| collected(&prj, &[], &answer);
-        assert_eq!(told(json!({ "collected": [], "not_fitting": [] })), "There is no other connection between the devices of the cable.");
-        assert_eq!(told(json!({ "collected": [{ "core": "1" }], "not_fitting": [] })), "Connections added to the cable: 1.");
-        let left = told(json!({ "collected": [], "not_fitting": [{ "connection": key, "reason": "none_free" }] }));
-        assert_eq!(left, format!("No connection fits a free core of the cable.\n{key}: the cores that fit are in use"));
-    });
+fn laying_a_cable_names_both_strips() {
+    let (name, args) = lay("-W1", ["-X2", "-X1"], true);
+    assert_eq!((name, args), ("connect_spare_cores", json!({ "cable": "-W1", "from": "-X2", "to": "-X1", "free_terminals": true })));
 }

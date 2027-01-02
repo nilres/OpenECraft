@@ -4432,3 +4432,8 @@ Connect free cores to free terminals	Vrije aders op vrije klemmen aansluiten
 Cores connected to free terminals: {}.	Op vrije klemmen aangesloten aders: {}.
 Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Elke vrije ader komt op beide stroken op een klem die nog op geen pagina staat en waarop niets is aangesloten
 No free terminal of their kind on both strips for the cores {}	Geen vrije klem van hun soort op beide stroken voor de aders {}
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Voor een kabel zonder getekende verbinding: de vrije aders komen op klemmen van twee stroken, die later worden geplaatst
+Lay from terminal strip	Leggen vanaf klemmenstrook
+On free terminals	Op vrije klemmen
+On new spare terminals	Op nieuwe reserveklemmen
+to {}	naar {}

@@ -2002,3 +2002,6 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {}: part {} is discontinued, successor {}	{}: l'articolo {} è fuori produzione, successore {}
 {}: the program to run is missing	{}: manca il programma da eseguire
 Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Mettere i conduttori su morsetti delle morsettiere che non sono ancora su nessuna pagina e a cui non è collegato nulla, invece di crearne di nuovi; without_terminal indica i conduttori rimasti
+Give both terminal strips, from and to, or none	Indicare entrambe le morsettiere, from e to, oppure nessuna
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Sigla della morsettiera da cui viene il cavo, per un cavo che non è ancora su due morsettiere o è su più di due; con to
+Tag of the terminal strip the cable goes to; with from	Sigla della morsettiera a cui va il cavo; con from

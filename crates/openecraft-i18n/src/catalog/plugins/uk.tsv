@@ -2001,3 +2001,6 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {}: part {} is discontinued, successor {}	{}: виріб {} знято з виробництва, наступник {}
 {}: the program to run is missing	{}: відсутня програма для запуску
 Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Під'єднати жили до клем колодок, яких ще немає на жодній сторінці і до яких нічого не під'єднано, замість створення нових; without_terminal називає решту жил
+Give both terminal strips, from and to, or none	Вкажіть обидві клемні колодки, from і to, або жодної
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Позначення клемної колодки, від якої йде кабель, для кабелю, який ще не на двох колодках або більш ніж на двох; разом із to
+Tag of the terminal strip the cable goes to; with from	Позначення клемної колодки, до якої йде кабель; разом із from

@@ -3266,7 +3266,6 @@ yellow	giallo
 {}: mounting planes {} and {} run into each other	{}: i piani di montaggio {} e {} si attraversano
 {}: mounting problem {}: {}	{}: problema di montaggio {}: {}
 {}: no consumption data for {}	{}: nessun dato di consumo per {}
-{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: nessun conduttore collega ancora due morsettiere; disegnare prima un collegamento del cavo
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nessun articolo ponticello per il ponticello {} (dati tecnici Jumper dell'articolo morsetto)
 {}: no light	{}: nessuna luce
 {}: no part assigned	{}: nessun articolo assegnato
@@ -3436,3 +3435,4 @@ yellow	giallo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
 Ø{} has two exceptions	Ø{} ha due eccezioni
+{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: nessun conduttore collega ancora due morsettiere; disegnare un collegamento del cavo o indicare le due morsettiere

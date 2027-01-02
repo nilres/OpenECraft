@@ -111,6 +111,12 @@ the strips have already instead of making new ones: those on no page yet with no
 order of the strip, a protective core only on a protective earth terminal. Cores left without a terminal on
 both strips are named.
 
+A predefined cable, with a tag and cores but no drawn connection, is laid with **Lay from terminal strip**: choose
+the strip it comes from, the one it goes to, and whether its cores get new spare terminals or free ones. It leaves
+the first strip at the bottom of the terminals and arrives at the top on the other. The cable overview then
+names both strips; the cores count as reserve until they are drawn, and the sizing of the cable is reported as not verified. A cable whose cores already run between
+several pairs of strips takes its free cores to the pair chosen here.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.

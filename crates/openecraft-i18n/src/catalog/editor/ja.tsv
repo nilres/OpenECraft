@@ -4298,3 +4298,8 @@ Connect free cores to free terminals	空き芯線を空き端子に接続
 Cores connected to free terminals: {}.	空き端子に接続した芯線: {}。
 Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	空き芯線ごとに、両方の端子台で、まだどのページにもなく何も接続されていない端子に接続します
 No free terminal of their kind on both strips for the cores {}	次の芯線に合う種類の空き端子が両方の端子台にありません: {}
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	作図された接続がないケーブル用: 空き芯線を 2 つの端子台の端子に接続します。端子は後で配置します
+Lay from terminal strip	端子台から敷設
+On free terminals	空き端子に接続
+On new spare terminals	新しい予備端子に接続
+to {}	{} へ

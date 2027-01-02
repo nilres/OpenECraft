@@ -4437,3 +4437,8 @@ Connect free cores to free terminals	Podłącz wolne żyły do wolnych zacisków
 Cores connected to free terminals: {}.	Żyły podłączone do wolnych zacisków: {}.
 Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Każda wolna żyła trafia na obu listwach na zacisk, który nie jest jeszcze na żadnej stronie i do którego nic nie jest podłączone
 No free terminal of their kind on both strips for the cores {}	Brak wolnego zacisku ich rodzaju na obu listwach dla żył {}
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Dla kabla bez narysowanego połączenia: jego wolne żyły trafiają na zaciski dwóch listew, umieszczane później
+Lay from terminal strip	Ułóż od listwy zaciskowej
+On free terminals	Na wolnych zaciskach
+On new spare terminals	Na nowych zaciskach rezerwowych
+to {}	do {}

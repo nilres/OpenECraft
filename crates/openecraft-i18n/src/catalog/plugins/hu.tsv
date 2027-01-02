@@ -2001,3 +2001,6 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
 Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Az erek bekötése a sorkapcsok olyan kapcsaira, amelyek még egyetlen oldalon sincsenek, és amelyekre semmi sincs bekötve, új kapcsok létrehozása helyett; a without_terminal megnevezi a megmaradt ereket
+Give both terminal strips, from and to, or none	Adja meg mindkét sorkapcsot, a from és a to értéket, vagy egyiket sem
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Annak a sorkapocsnak a jele, ahonnan a kábel jön, olyan kábelhez, amely még nincs két sorkapcson, vagy kettőnél többön van; a to értékkel együtt
+Tag of the terminal strip the cable goes to; with from	Annak a sorkapocsnak a jele, ahová a kábel megy; a from értékkel együtt

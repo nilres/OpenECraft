@@ -4293,3 +4293,8 @@ Connect free cores to free terminals	빈 심선을 빈 단자에 연결
 Cores connected to free terminals: {}.	빈 단자에 연결된 심선: {}.
 Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	빈 심선마다 두 단자대에서 아직 어느 페이지에도 없고 아무것도 연결되지 않은 단자에 연결합니다
 No free terminal of their kind on both strips for the cores {}	두 단자대에 다음 심선의 종류에 맞는 빈 단자가 없습니다: {}
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	그려진 연결이 없는 케이블용: 빈 심선을 나중에 배치할 두 단자대의 단자에 연결합니다
+Lay from terminal strip	단자대에서 배선
+On free terminals	빈 단자에
+On new spare terminals	새 예비 단자에
+to {}	{}(으)로

@@ -48,31 +48,33 @@ pub struct Plan {
 }
 
 /// The plan for the cable `tag`, or why it has none. `conns`: the connections of the project.
-pub fn plan(prj: &Project, conns: &[Connection], tag: &str, terminals: Use) -> Result<Plan, String> {
+/// `strips`: from which strip to which it goes, for a cable that is not on two strips yet or on more than two;
+/// otherwise its connections say so.
+pub fn plan(prj: &Project, conns: &[Connection], tag: &str, strips: Option<[&str; 2]>, terminals: Use) -> Result<Plan, String> {
     let cable = prj.cable(tag).ok_or_else(|| tr_fmt!("No cable {}", tag))?;
     if cable.media.is_fluid() {
         return Err(tr_fmt!("Line {} carries hoses, not connections", tag));
     }
     let on = line::cable_connections(prj, conns, tag);
-    let symbol = |at: PinRef| &prj.pages[at.page].symbols[at.sym];
-    let strip = |at: PinRef| Some(symbol(at)).filter(|s| !s.tag.is_empty() && strips::is_terminal(prj, s)).map(|s| s.tag.as_str());
-    let mut between: Vec<([&str; 2], &Connection)> = Vec::new();
-    for (pair, c) in on.iter().filter_map(|c| Some(([strip(c.a)?, strip(c.b)?], c))) {
-        if !between.iter().any(|b| b.0 == pair) {
-            between.push((pair, c));
+    let known = between(prj, &on, tag);
+    let same = |a: &[String; 2], b: [&str; 2]| a[0] == b[0] && a[1] == b[1];
+    let (strips, bottom) = match (strips, &known[..]) {
+        (Some(pair), _) => {
+            if let Some(missing) = pair.iter().find(|s| !strips::strip_tags(prj).iter().any(|t| t == *s)) {
+                return Err(tr_fmt!("No terminal strip {}", missing));
+            }
+            // As the cable lies there already; a new one leaves at the bottom and arrives at the top.
+            let bottom = known.iter().find_map(|(k, side)| if same(k, pair) { Some(*side) } else { same(k, [pair[1], pair[0]]).then_some([side[1], side[0]]) });
+            (pair.map(String::from), bottom.unwrap_or([true, false]))
         }
-    }
-    let [(strips, first)] = between[..] else {
-        return Err(if between.is_empty() {
-            tr_fmt!("{}: no core connects two terminal strips yet; draw one connection of the cable first", tag)
-        } else {
-            tr_fmt!("{}: its cores run between several pairs of terminal strips", tag)
-        });
+        (None, [one]) => one.clone(),
+        (None, []) => return Err(tr_fmt!("{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips", tag)),
+        (None, _) => return Err(tr_fmt!("{}: its cores run between several pairs of terminal strips", tag)),
     };
+    let strips = [strips[0].as_str(), strips[1].as_str()];
     if strips[0] == strips[1] {
         return Err(tr_fmt!("{}: both ends are on the strip {}", tag, strips[0]));
     }
-    let below = |at: PinRef| prj.symbol(&symbol(at).sym).is_some_and(|d| d.side_pins(true).contains(&at.pin));
     let mut used: HashSet<&str> = on.iter().map(|c| c.core.as_str()).collect();
     used.extend(cable.core_rows.iter().filter(|r| r.connection.is_some()).map(|r| r.name.as_str()));
     let names = cable.core_list();
@@ -100,7 +102,29 @@ pub fn plan(prj: &Project, conns: &[Connection], tag: &str, terminals: Use) -> R
             cores
         }
     };
-    Ok(Plan { strips: strips.map(String::from), bottom: [below(first.a), below(first.b)], cores, shields: shields.into_iter().cloned().collect(), without })
+    Ok(Plan { strips: strips.map(String::from), bottom, cores, shields: shields.into_iter().cloned().collect(), without })
+}
+
+/// The pairs of strips the cable `tag` connects, each once, with whether it is on the bottom side of their
+/// terminals: by its drawn connections `on`, then by its cores on terminals that are on no page yet.
+fn between(prj: &Project, on: &[Connection], tag: &str) -> Vec<([String; 2], [bool; 2])> {
+    let below = |s: &SymbolInst, pin: usize| prj.symbol(&s.sym).is_some_and(|d| d.side_pins(true).contains(&pin));
+    let end = |s: &SymbolInst, pin: usize| (!s.tag.is_empty() && strips::is_terminal(prj, s)).then(|| (s.tag.clone(), below(s, pin)));
+    let drawn = on.iter().map(|c| [c.a, c.b].map(|at| end(&prj.pages[at.page].symbols[at.sym], at.pin)));
+    let find = |id: u64| prj.unplaced_functions().chain(prj.pages.iter().flat_map(|pg| &pg.symbols)).find(|s| s.id == id);
+    let off = line::unplaced(prj);
+    let off = oriented(prj, &off, tag, on).into_iter().map(|(u, turned)| {
+        let [a, b] = u.ends.map(|(id, pin)| find(id).and_then(|s| end(s, pin)));
+        if turned { [b, a] } else { [a, b] }
+    });
+    let mut out: Vec<([String; 2], [bool; 2])> = Vec::new();
+    for (a, b) in drawn.chain(off).filter_map(|[a, b]| Some((a?, b?))) {
+        let known = |k: &([String; 2], [bool; 2])| (k.0[0] == a.0 && k.0[1] == b.0) || (k.0[0] == b.0 && k.0[1] == a.0);
+        if !out.iter().any(known) {
+            out.push(([a.0, b.0], [a.1, b.1]));
+        }
+    }
+    out
 }
 
 /// The terminals of `strip` on no page that no core and no jumper connects, in strip order, each with
@@ -149,13 +173,37 @@ pub fn apply(prj: &mut Project, tag: &str, plan: &Plan) -> Result<(), String> {
     Ok(())
 }
 
+/// The cores of the cable `tag` out of `unplaced`, each with whether its ends are to be exchanged to run from the
+/// source of the cable to its target. `on`: its drawn connections ([`line::cable_connections`]); without one the
+/// first core says which strip the source is.
+fn oriented<'a>(prj: &Project, unplaced: &'a [line::Unplaced], tag: &str, on: &[Connection]) -> Vec<(&'a line::Unplaced, bool)> {
+    let device = |at: PinRef| prj.pages[at.page].symbols[at.sym].tag.as_str();
+    let own: Vec<&line::Unplaced> = unplaced.iter().filter(|u| u.cable == tag).collect();
+    let first = own.first().map(|u| [u.tags[0].as_str(), u.tags[1].as_str()]);
+    let ends = on.first().map(|c| [device(c.a), device(c.b)]).or(first);
+    own.into_iter().map(|u| (u, ends.is_some_and(|[a, b]| u.tags[1] == a || u.tags[0] == b))).collect()
+}
+
 /// The ends of the cores of the cable `tag` on terminals that are on no page yet, by core, from the
 /// source of the cable to its target. `on`: its drawn connections ([`line::cable_connections`]).
 pub fn ends_of(prj: &Project, unplaced: &[line::Unplaced], tag: &str, on: &[Connection]) -> Vec<(String, [String; 2])> {
-    let device = |at: PinRef| prj.pages[at.page].symbols[at.sym].tag.as_str();
-    let turned = |u: &line::Unplaced| on.first().is_some_and(|c| u.tags[1] == device(c.a) || u.tags[0] == device(c.b));
-    unplaced.iter().filter(|u| u.cable == tag).map(|u| {
+    oriented(prj, unplaced, tag, on).into_iter().map(|(u, turned)| {
         let [a, b] = u.names.clone();
-        (u.core.clone(), if turned(u) { [b, a] } else { [a, b] })
+        (u.core.clone(), if turned { [b, a] } else { [a, b] })
     }).collect()
+}
+
+/// The strips at the source and at the target of the cable `tag` by its cores on terminals that are on no page
+/// yet, for a cable without a drawn connection.
+pub fn devices(prj: &Project, unplaced: &[line::Unplaced], tag: &str) -> [Vec<String>; 2] {
+    let mut out: [Vec<String>; 2] = Default::default();
+    for (u, turned) in oriented(prj, unplaced, tag, &[]) {
+        for k in [0, 1] {
+            let strip = &u.tags[if turned { 1 - k } else { k }];
+            if !out[k].contains(strip) {
+                out[k].push(strip.clone());
+            }
+        }
+    }
+    out
 }

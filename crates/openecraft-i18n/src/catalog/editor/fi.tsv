@@ -6364,3 +6364,8 @@ Connect free cores to free terminals	Kytke vapaat johtimet vapaisiin liittimiin
 Cores connected to free terminals: {}.	Vapaisiin liittimiin kytketyt johtimet: {}.
 Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Jokainen vapaa johdin kytketään molemmissa riviliittimissä liittimeen, joka ei ole vielä millään sivulla ja johon ei ole kytketty mitään
 No free terminal of their kind on both strips for the cores {}	Molemmissa riviliittimissä ei ole oikeanlaista vapaata liitintä johtimille {}
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Kaapelille ilman piirrettyä liitäntää: sen vapaat johtimet kytketään kahden riviliittimen liittimiin, jotka sijoitetaan myöhemmin
+Lay from terminal strip	Vedä riviliittimestä
+On free terminals	Vapaisiin liittimiin
+On new spare terminals	Uusiin varaliittimiin
+to {}	kohteeseen {}

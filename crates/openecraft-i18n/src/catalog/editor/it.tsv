@@ -4432,3 +4432,8 @@ Connect free cores to free terminals	Collega i conduttori liberi a morsetti libe
 Cores connected to free terminals: {}.	Conduttori collegati a morsetti liberi: {}.
 Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Ogni conduttore libero va su un morsetto di entrambe le morsettiere che non è ancora su nessuna pagina e a cui non è collegato nulla
 No free terminal of their kind on both strips for the cores {}	Nessun morsetto libero del loro tipo su entrambe le morsettiere per i conduttori {}
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Per un cavo senza collegamento disegnato: i suoi conduttori liberi vanno su morsetti di due morsettiere, posizionati in seguito
+Lay from terminal strip	Posa dalla morsettiera
+On free terminals	Su morsetti liberi
+On new spare terminals	Su nuovi morsetti di riserva
+to {}	a {}
