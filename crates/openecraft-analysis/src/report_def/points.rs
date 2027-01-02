@@ -84,7 +84,10 @@ fn addresses<'a>(prj: &Project, nl: &'a Netlist) -> impl Fn(u64) -> Value + 'a {
 pub(super) fn terminals(prj: &Project, conns: &[Connection], nl: &Netlist) -> DerivedRows {
     let address = addresses(prj, nl);
     let mut points = Points::new(DerivedKind::Terminal, prj, conns);
-    for strip in openecraft_core::strips::strip_tags(prj) {
+    let tags = openecraft_core::strips::strip_tags(prj);
+    // The pages are gone through once, not for every strip and terminal.
+    let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
+    for strip in tags.iter().cloned() {
         let below = prj.strips.get(&strip).is_some_and(|d| d.external_below);
         let listed = prj.strip_listed(&strip, StripReport::TerminalConnections);
         let of_strip = openecraft_core::strips::strip_terminal_type(prj, &strip);

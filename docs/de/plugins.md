@@ -1075,7 +1075,9 @@ Reihenfolge; ohne sie die Kabelartikel mit mindestens dem Querschnitt des Kabels
 und dann die wenigsten Adern zuerst): den ersten mit genug Adern
 für die benutzten Adern und `spares`; eine Ader, deren Bezeichnung der Artikel nicht hat, nimmt
 eine freie. `reassign_cores` legt die Verbindungen eines Kabels auf Adern ihrer Art, Farbe und ihres Querschnitts
-(`all`, `dry_run`) und nennt in `not_fitting` die, zu denen keine Ader passt. `generate_lines` erzeugt für jedes
+(`all`, `dry_run`) und nennt in `not_fitting` die, zu denen keine Ader passt. `standard_cable` (`part`; leer: keines) zeigt und setzt das Kabel, dessen Adern `add_cable_definition` den gekreuzten
+Verbindungen gibt, ohne seinen Artikel und Typ.
+`generate_lines` erzeugt für jedes
 Gerätepaar, dessen Verbindungen kein Kabel haben,
 ein Kabel mit dem nächsten freien BMK und einer Ader je Verbindung (die angegebenen
 `connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. Die Prüfung
@@ -1659,6 +1661,17 @@ füllt, was fehlt. Zwei Hauptfunktionen melden die Prüfungen. Zwei Klemmleisten
 SPS-Karten oder Köpfe von SPS-Stationen werden nicht zusammengeführt, ebenso wenig zwei
 Betriebsmittel, die beide Ergebnisse im Prüfprotokoll haben. Ohne `merge` wird ein vorhandenes
 Kennzeichen abgelehnt.
+
+`exchange_device_tags` tauscht die Kennzeichen zweier Betriebsmittel (`tag`, `other`) in einem Schritt: jedes
+behält ID, Funktionen, Artikel, Daten, Plätze und Verbindungen. Kabel und Kabelbäume sowie Betriebsmittel mit
+Funktionen auf freigegebenen Seiten werden abgelehnt.
+
+`create_devices` legt Betriebsmittel ohne Symbol an, die später platziert werden: `count` Stück (Standard 1)
+ab `tag`, dessen letzte Nummer weitergezählt wird und ihre führenden Nullen behält, jedes mit
+`description` und dem Hauptartikel `part`. Ohne `tag` gilt das nächste freie Kennzeichen, mit den
+Buchstaben des Artikels und in `structure`. Existiert eines der Kennzeichen schon, wird nichts angelegt.
+`list_unplaced_devices` listet die Betriebsmittel mit Daten, ohne Symbol und ohne Platz im Schaltschrankaufbau
+(`tag`, `description`, `parts`).
 
 `delete_device` nimmt das Kennzeichen `tag` eines Betriebsmittels an und löscht es aus
 dem ganzen Projekt: seine Funktionen auf allen Seiten, seine Plätze im Aufbau und seine

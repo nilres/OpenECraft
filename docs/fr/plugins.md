@@ -1079,6 +1079,8 @@ de conducteurs d'abord) : le premier ayant assez
 de conducteurs pour les conducteurs utilisés et `spares` ; un conducteur dont l'article n'a pas
 la désignation en prend une libre. `reassign_cores` place les liaisons d'un câble sur des conducteurs de leur type,
 couleur et section (`all`, `dry_run`) et nomme dans `not_fitting` celles auxquelles aucun ne convient.
+`standard_cable` (`part` ; vide : aucun) affiche et définit le câble dont `add_cable_definition` donne les conducteurs aux
+liaisons croisées, sans son article ni son type.
 `generate_lines` crée, pour chaque paire d'appareils dont les
 liaisons n'ont pas de câble, un câble avec le prochain repère libre et un conducteur par liaison
 (les `connections` données, sinon celles entre appareils d'emplacements différents qui ne sont dans aucun faisceau), avec
@@ -1659,6 +1661,17 @@ article principal, sa description et ses valeurs, l'autre complète ce qui manqu
 principales sont signalées par les contrôles. Deux borniers, connecteurs, cartes API ou têtes de
 station API ne sont pas fusionnés, ni deux appareils qui ont tous deux des résultats dans le
 rapport de vérification. Sans `merge`, un repère existant est refusé.
+
+`exchange_device_tags` échange les repères de deux appareils (`tag`, `other`) en une étape : chacun garde son id,
+ses fonctions, articles, données, emplacements et liaisons. Les câbles et faisceaux, ainsi que les appareils ayant
+des fonctions sur des pages validées, sont refusés.
+
+`create_devices` crée des appareils sans symbole, à placer plus tard : `count` appareils (par défaut 1) à
+partir de `tag`, dont le dernier numéro est incrémenté et garde ses zéros de tête, chacun avec
+`description` et l'article principal `part`. Sans `tag`, le prochain repère libre est pris, avec les
+lettres de l'article et dans `structure`. Si l'un des repères existe déjà, rien n'est créé.
+`list_unplaced_devices` liste les appareils qui ont des données, aucun symbole et aucune place dans l'implantation
+d'armoire (`tag`, `description`, `parts`).
 
 `delete_device` accepte le repère `tag` d'un appareil et le supprime de tout le projet :
 ses fonctions sur toutes les pages, ses emplacements dans l'implantation et ses données

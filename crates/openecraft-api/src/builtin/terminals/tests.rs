@@ -851,6 +851,17 @@ fn an_area_has_a_part_of_its_own() {
     step(&p, &prj, "set_main_terminals", json!({ "strip": "-X1", "ids": [ids[0]], "main": false }), true, &[]);
 }
 
+/// The type of a terminal in an area with a part of its own is that of this part, not that of the strip.
+#[test]
+fn a_terminal_of_an_area_has_the_type_of_its_part() {
+    let mut s = new_session();
+    let ids: Vec<u64> = [40, 80].map(|x| run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "term", "x": x, "y": 100, "tag": "-X5", "label": (x / 40).to_string() })).unwrap()["id"].as_u64().unwrap()).to_vec();
+    run(&mut s, "set_area_part", json!({ "strip": "-X5", "id": ids[1], "part": "GEN.TB-N-2.5" })).unwrap();
+    let prj = s.project().unwrap();
+    let of = |id: u64| strips::terminal_type(prj, prj.pages[0].symbols.iter().find(|x| x.id == id).unwrap());
+    assert_eq!([of(ids[0]), of(ids[1])], ["Feed-through", "N"]);
+}
+
 /// The designations of the function templates as a typed step, by a scheme too.
 #[test]
 fn terminals_are_named_by_the_templates_of_their_part() {

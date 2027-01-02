@@ -1021,7 +1021,10 @@ pub fn terminal_type_in(prj: &Project, s: &SymbolInst, of_strip: impl FnOnce() -
         "term_fuse" => Some("Fuse"),
         _ => None,
     };
-    let by_part = || own_part(prj, prj.function_of(s)).map_or_else(of_strip, |p| type_of_part(&p));
+    let by_part = || match areas::part_of(prj, s) {
+        Some(number) => part_by_number(prj, &number).and_then(|p| type_of_part(&p)),
+        None => own_part(prj, prj.function_of(s)).map_or_else(of_strip, |p| type_of_part(&p)),
+    };
     prj.function_of(s).own(prj, "terminal.type").and_then(|t| known_type(&t)).or_else(by_symbol).or_else(by_part).unwrap_or(TERMINAL_TYPES[0])
 }
 
