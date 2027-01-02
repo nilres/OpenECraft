@@ -142,6 +142,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 - The definition of a plug and the plug pins a part of a device is on (`PlugData::definition`, `PartRef::pins`, F08.15).
 - The side of those pins (`PartRef::side`, F08.17).
+- The stripping length and the tightening torque of a connection point (`ConnectionPoint::strip`, `min_torque`, `max_torque`, F06.15).
 
 **Cables and routes**
 
