@@ -913,7 +913,7 @@ d'armoire, en vue 2D et en vue 3D. Un clic y mène. Commande : `list_placements`
 
 Pages (au choix regroupées par structure avec les descriptions de la
 gestion des identificateurs de structure), appareils (sélectionner sur la page, placer
-d'autres fonctions, renommer), liaisons (filtrer, montrer, sélectionner, ajouter une
+d'autres fonctions, renommer, sélectionner un article), liaisons (filtrer, montrer, sélectionner, ajouter une
 définition de liaison), câbles (conducteurs dans leur ordre avec leurs fils, *Monter* / *Descendre*, définitions de câble,
 tracer une définition de câble), calques et le contrôle.
 L'onglet *Non placés* liste ce que les données du projet possèdent mais pas le schéma :
@@ -924,6 +924,13 @@ dans le projet qu'aucun point de connexion de potentiel ne porte encore ; faites
 glisser un dans la page (ou cliquez dessus, puis dans la page) pour le placer avec
 repère, adresse et désignations. Commande :
 `list_unplaced`.
+
+L'onglet *Appareils* liste aussi les appareils sans symbole, marqués *(sans symbole)* : ceux prévus
+à l'avance et ceux dont les symboles ont été supprimés alors que leurs données sont restées.
+*Nouvel appareil…* (le bouton de l'onglet et *Appareils › Appareils* du ruban) les crée avec repère, article et
+description, un seul ou une série dont le dernier numéro est incrémenté (`-K08`, `-K09`, `-K10`). Leur menu contextuel
+place l'appareil avec la fonction conservée avec ses données, sinon avec le symbole de son article, sélectionne un article ou supprime l'appareil avec
+ses données. Commandes : `create_devices`, `list_unplaced_devices`, `delete_device`.
 
 *Retirer de la page* (menu contextuel d'un symbole) conserve une fonction d'un appareil dans l'onglet
 *Non placés*, sous *Conservées avec leurs données* : repère, texte de fonction, points de connexion,

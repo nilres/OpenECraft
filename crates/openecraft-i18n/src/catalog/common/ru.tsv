@@ -59,6 +59,7 @@ Bold	Полужирный
 Bottom	Дно
 Bottom with removable gland plate	Дно со съёмной фланцевой панелью
 Brake	Тормоз
+Break point	Точка разделения
 Breaking capacity	Отключающая способность
 Breaking capacity of {} below the fault current at the origin	Отключающая способность {} ниже тока КЗ на вводе
 Bridge	Мост
@@ -203,6 +204,7 @@ Depth	Глубина
 Descending	По убыванию
 Description	Описание
 Description (for a whole page: default the page description)	Описание (для всего листа: по умолчанию описание листа)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Описание созданных страниц; {report}, {group}, {from}, {to}, {page}, {pages} и имена столбцов в фигурных скобках заменяются; пусто: заголовок отчёта с группой
 Designation	Обозначение
 Device	Устройство
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Устройство (фотоэлектрический генератор), к которому относятся модули; его изделия тогда учитывают их в спецификации
@@ -297,6 +299,7 @@ Fluid device groups	Группы устройств гидропневматик
 Fluid netlist	Список цепей гидропневматики
 Fluid power	Гидропневматика
 Format	Формат
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Формат проекта, который говорит, действует ли блок, например project.name = \"Line 1\"; у недействующего блока нет страниц; пусто: действует
 Forms and frames	Формы и рамки
 Frame	Рамка
 Frequency	Частота
@@ -604,6 +607,7 @@ Note	Примечание
 Notes	Примечания
 Number	Номер
 Number of cables	Число кабелей
+Number of devices	Число устройств
 Number of down conductors (0: as many as the class needs for the walls)	Число токоотводов (0: столько, сколько требует класс для стен)
 Number the sections 1, 2, 3 … on every level first	Сначала пронумеровать разделы 1, 2, 3 … на каждом уровне
 Numbering schemes of the revision index	Схемы нумерации индекса ревизии
@@ -995,6 +999,7 @@ The macro needs a name	Макросу нужно имя
 The month is 1 to 12 and the day one of that month	Месяц от 1 до 12, а день — один из дней этого месяца
 The numbering scheme needs a name	Схеме нумерации нужно имя
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Габаритные ширина и высота образмерены (глубина на виде сверху; не на изометрическом виде)
+The pages of a group take the function and location of its device tag instead of those of the block	Страницы группы получают функцию и место её обозначения вместо заданных в блоке
 The part number must not be empty	Номер изделия не может быть пустым
 The plugin Project management is switched off	Плагин «Управление проектами» отключён
 The plugin Sheets is switched off	Плагин «Оформление листов» отключён

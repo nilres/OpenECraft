@@ -59,6 +59,7 @@ Bold	Жирний
 Bottom	Дно
 Bottom with removable gland plate	Дно зі знімною фланцевою панеллю
 Brake	Гальмо
+Break point	Точка розділення
 Breaking capacity	Відключальна здатність
 Breaking capacity of {} below the fault current at the origin	Комутаційна здатність {} нижча за струм КЗ на вводі
 Bridge	Міст
@@ -203,6 +204,7 @@ Depth	Глибина
 Descending	За спаданням
 Description	Опис
 Description (for a whole page: default the page description)	Опис (для всієї сторінки: за замовчуванням опис сторінки)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Опис створених сторінок; {report}, {group}, {from}, {to}, {page}, {pages} та назви стовпців у фігурних дужках замінюються; порожньо: заголовок звіту з групою
 Designation	Позначення
 Device	Пристрій
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Пристрій (фотоелектричний генератор), до якого належать модулі; його вироби тоді враховують їх у специфікації
@@ -297,6 +299,7 @@ Fluid device groups	Групи гідропневматичних пристро
 Fluid netlist	Список гідропневматичних мереж
 Fluid power	Гідропневматика
 Format	Формат
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Формат проєкту, який каже, чи діє блок, наприклад project.name = \"Line 1\"; блок, що не діє, не має сторінок; порожньо: діє
 Forms and frames	Форми та рамки
 Frame	Рамка
 Frequency	Частота
@@ -604,6 +607,7 @@ Note	Примітка
 Notes	Примітки
 Number	Номер
 Number of cables	Кількість кабелів
+Number of devices	Кількість пристроїв
 Number of down conductors (0: as many as the class needs for the walls)	Кількість струмовідводів (0: стільки, скільки потребує клас для стін)
 Number the sections 1, 2, 3 … on every level first	Спочатку пронумерувати розділи 1, 2, 3 … на кожному рівні
 Numbering schemes of the revision index	Схеми нумерації індексу ревізії
@@ -995,6 +999,7 @@ The macro needs a name	Макросу потрібна назва
 The month is 1 to 12 and the day one of that month	Місяць від 1 до 12, а день — один із днів цього місяця
 The numbering scheme needs a name	Схемі нумерації потрібна назва
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Габаритні ширина й висота з розмірами (глибина на вигляді згори; не на ізометричному вигляді)
+The pages of a group take the function and location of its device tag instead of those of the block	Сторінки групи отримують функцію та місце її позначення замість заданих у блоці
 The part number must not be empty	Номер виробу не може бути порожнім
 The plugin Project management is switched off	Плагін «Керування проєктами» вимкнено
 The plugin Sheets is switched off	Плагін «Аркуші» вимкнено

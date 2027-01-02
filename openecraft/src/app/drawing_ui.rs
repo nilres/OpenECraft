@@ -1,8 +1,7 @@
-use crate::dock::Pane;
 use openecraft_core::placement_ops;
 use openecraft_core::ops::{self, ClipExt};
 use openecraft_i18n::{tr, tr_fmt};
-use super::App;
+use super::{App, LeftTab, Pane};
 use crate::editor::Tool;
 use openecraft_core::graphics::{self};
 use crate::io::Loaded;
@@ -204,15 +203,71 @@ impl App {
         }
     }
 
-    pub(super) fn device_action(&mut self, tag: &str, action: DeviceAction) {
+    pub(super) fn device_action(&mut self, ctx: &egui::Context, tag: &str, action: DeviceAction) {
         match action {
             DeviceAction::Select => {
                 self.editor.selection = self.session.prj.pages[self.session.page].symbols.iter().filter(|s| s.tag == tag).map(|s| s.id).collect();
             }
-            DeviceAction::Place => self.editor.place_tag = Some(tag.to_string()),
+            DeviceAction::Place => self.place_device(ctx, tag),
             DeviceAction::StopPlacing => self.editor.place_tag = None,
             DeviceAction::Rename => self.rename_device = Some((tag.to_string(), tag.to_string())),
+            DeviceAction::SelectPart => self.parts_ui.select_for(tag),
+            DeviceAction::Delete => _ = self.named_step(ctx, "delete_device", serde_json::json!({ "tag": tag })),
         }
+    }
+
+    /// The symbols placed next are functions of the device `tag`; one without a symbol hangs at the
+    /// pointer: the function kept with its data, else the symbol of its part.
+    fn place_device(&mut self, ctx: &egui::Context, tag: &str) {
+        if !self.session.index.devices.contains_key(tag) {
+            if let Some(kept) = openecraft_core::unplaced::stored(&self.session.prj).into_iter().find(|u| u.tag == tag) {
+                return self.editor.place_item(openecraft_panes::app::unplaced_pane::payload(&kept));
+            }
+            let main = openecraft_core::parts::main_part(&self.session.prj, Some(&self.parts_db), tag).map(String::from);
+            if let Some(number) = main {
+                self.editor.set_tool(Tool::Select);
+                self.arm_part(ctx, &number, None);
+                // The device has the part already.
+                self.editor.place_part = None;
+            }
+            if !matches!(self.editor.tool, Tool::Place(_)) {
+                self.notify(ctx, tr_fmt!("Choose a symbol in the Insert center: it gets the tag {}", tag));
+            }
+        }
+        self.editor.place_tag = Some(tag.to_string());
+    }
+
+    /// Opens the dialog for new devices, with the next free tag in the structure of the page.
+    pub(super) fn open_new_device(&mut self) {
+        let structure = structure::page_structure(&self.session.prj.pages[self.session.page]);
+        self.new_device = Some(NewDevice::new(&self.session.prj, &self.parts_db, structure));
+    }
+
+    /// Dialog for new devices without a symbol.
+    pub(super) fn new_device_window(&mut self, ctx: &egui::Context) {
+        let Some(mut new) = self.new_device.take() else { return };
+        let (window, esc) = self.dialogs.window(ctx, tr("New device"), "new_device", None);
+        let mut open = true;
+        let mut asked = NewDeviceAsk::Nothing;
+        window.open(&mut open).resizable(false).show(ctx, |ui| asked = new.ui(ui, &self.session.prj));
+        match asked {
+            // Esc closes the part selection first.
+            NewDeviceAsk::Nothing if open && (!esc || new.picking) => {}
+            NewDeviceAsk::Nothing | NewDeviceAsk::Cancel => return,
+            NewDeviceAsk::SelectPart => {
+                self.parts_ui.select_for(new.spec.first.trim());
+                new.picking = true;
+            }
+            NewDeviceAsk::Create => match create_devices(&mut self.session, &self.parts_db, &new.spec) {
+                Ok(tags) => {
+                    self.show_pane(Pane::Navigator(LeftTab::Devices));
+                    self.notify_ok(ctx, tr_fmt!("Created without a symbol: {}", tags.join(", ")));
+                    return;
+                }
+                Err(e) => self.notify_error(ctx, e),
+            },
+        }
+        self.new_device = Some(new);
     }
 
     /// Dialog to rename a device (all its functions).

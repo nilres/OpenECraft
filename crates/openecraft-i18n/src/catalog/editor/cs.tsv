@@ -410,6 +410,7 @@ Bottom right	Vpravo dole
 Bottom right corner	Pravý dolní roh
 Boundary	Hranice
 Boxes	Krabice
+Break point: automatic connections do not run across it; a connection drawn there is removed	Bod rozpojení: automatická spojení přes něj nevedou; spojení tam nakreslené se odstraní
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Vypínací schopnost vůči zkratovému proudu u každého ochranného přístroje sítě, odpojení při nejnižším poruchovém proudu na konci jeho obvodu, zkratová odolnost kabelů a selektivita s předřazeným přístrojem.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Most: čtyři vodiče; spojení přichází z jedné strany a jde ke třem ostatním, nejprve k protilehlé
 Bring forward	Posunout dopředu
@@ -534,6 +535,7 @@ Choose a model of the service	Vyberte model služby
 Choose a part…	Vybrat artikl…
 Choose a revision, a checkpoint or a project file to compare the project with.	Vyberte revizi, kontrolní bod nebo soubor projektu, se kterým se projekt porovná.
 Choose a room first: floor-standing parts go on its floor.	Nejprve zvolte místnost: artikly stojící na podlaze patří na její podlahu.
+Choose a symbol in the Insert center: it gets the tag {}	Vyberte symbol v Centru vkládání: dostane označení {}
 Choose another project	Vybrat jiný projekt
 Choose file…	Vybrat soubor…
 Choose image…	Vybrat obrázek…
@@ -555,11 +557,13 @@ Clearance	Odstup
 Click	Klepnutí
 Click a text or a cross reference: follow its link	Klepnutí na text nebo křížový odkaz: přejít na jeho odkaz
 Click an element in the drawing to edit it.	Klikněte na prvek ve výkresu, chcete-li jej upravit.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Klikněte mezi dva přípojné body: přes bod rozpojení nevede žádné automatické spojení, tam nakreslené se odstraní · Esc nebo pravé tlačítko ukončí
 Click both ends of the diameter, then the side of the semicircle	Klikněte na oba konce průměru a potom na stranu půlkruhu
 Click centre, then a point on the circle	Klikněte na střed, pak na bod kružnice
 Click in a room to place {}	Klikněte do místnosti pro umístění {}
 Click in the panel layout: a single item of an assembly	Klepnutí v rozvržení rozváděče: jediná položka sestavy
 Click into the page to place the image	Kliknutím do stránky umístíte obrázek
+Click into the page to place the main function of its part; without a part choose a symbol in the Insert center, which gets this device tag	Kliknutím do stránky umístíte hlavní funkci jeho artiklu; bez artiklu vyberte v Centru vkládání symbol, který dostane toto označení
 Click into the page to place {}	Kliknutím do stránky umístíte {}
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Klikněte na plochu rozváděče: umístit přístroj · A: další úchopový bod · Esc: ukončit · tažení: otáčení · kolečko: zoom
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Kliknutím na stránku nakreslíte funkci ještě jednou, např. na jednopólové nebo přehledové stránce · {} otočit · {} zrcadlit · Esc nebo pravé tlačítko zruší
@@ -765,6 +769,7 @@ Create draft	Vytvořit koncept
 Create revision	Vytvořit revizi
 Created	Vytvořeno
 Created on the server	Vytvořeno na serveru
+Created without a symbol: {}	Vytvořeno bez symbolu: {}
 Created {}	Vytvořeno {}
 Created {} as a copy of {} and opened it	{} vytvořen jako kopie {} a otevřen
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Vytvoří na serveru nový projekt z uloženého stavu tohoto projektu; nejprve nastavíte jeho název a vlastnosti
@@ -837,6 +842,7 @@ Delete air-termination rod	Smazat jímací tyč
 Delete cable (its wires are removed from it)	Odstranit kabel (jeho vodiče z něj budou odebrány)
 Delete comment	Odstranit komentář
 Delete completely	Odstranit úplně
+Delete device	Odstranit přístroj
 Delete earth electrode	Smazat zemnič
 Delete enclosure	Odstranit skříň
 Delete enclosure {} with everything placed in it?	Odstranit skříň {} se vším, co je v ní umístěno?
@@ -923,6 +929,7 @@ Devices placed: {}	Umístěné přístroje: {}
 Devices placed: {}, no room here for {}	Umístěné přístroje: {}, není zde místo pro {}
 Devices to place	Přístroje k umístění
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Přístroje, jejichž hlavní funkce leží v rámečku, dostanou zde nastavené identifikátory; prázdné aspekty se dědí ze stránky nebo z obklopujícího rámečku.
+Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Přístroje bez symbolu: s označením, artiklem a popisem, jeden nebo číslovaná řada, k pozdějšímu umístění z panelu Přístroje
 Devices, connections and terminals: filter, fill, find and replace, CSV	Přístroje, spojení a svorky: filtrovat, vyplnit, najít a nahradit, CSV
 Dew point	Rosný bod
 Diameter	Průměr
@@ -949,6 +956,7 @@ Dissolve	Rozpustit
 Distance	Vzdálenost
 Distance between rungs (mm)	Vzdálenost příček (mm)
 Distance from devices, rails and busbars	Vzdálenost od přístrojů, lišt a přípojnic
+Distance from the last page before the block; 1: the next number	Odstup od poslední stránky před blokem; 1: další číslo
 Distance in mm	Vzdálenost v mm
 Distance of signals and fluids from power	Vzdálenost signálů a tekutin od silových obvodů
 Distance of the line	Vzdálenost čáry
@@ -970,6 +978,7 @@ Do the gesture…	Proveďte gesto…
 Dock	Ukotvit
 Dock pane	Ukotvit panel
 Document {} embedded ({})	Dokument {} vložen ({})
+Does not apply to this project	Neplatí pro tento projekt
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Při tomto zavření OpenECraft nenainstaluje staženou aktualizaci; při příštím spuštění bude nabídnuta znovu
 Does not offer this release of OpenECraft again; a newer one is offered as before	Tuto verzi OpenECraft už nenabízí; novější se nabízí jako dosud
 Done ones too	I vyřízené
@@ -1112,6 +1121,7 @@ Enclosures, devices to place and placed devices	Skříně, přístroje k umíst�
 End	Konec
 End angle	Koncový úhel
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Koncové příchytky a koncové kryty z technických údajů artiklů svorek (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Konec přesunu: převzatá označení zařízení zůstanou, jak jsou
 End of the arc	Konec oblouku
 End point	Koncový bod
 Enter a user name: other users see it on your locks.	Zadejte uživatelské jméno: ostatní uživatelé je uvidí u vašich zámků.
@@ -1314,6 +1324,7 @@ Furniture	Nábytek
 Furniture and task areas	Nábytek a oblasti zrakového úkolu
 Furniture, task areas and observers	Nábytek, oblasti zrakového úkolu a pozorovatelé
 Further devices	Další přístroje
+Further pages of a group as subpages (20.1, 20.2)	Další stránky skupiny jako podstránky (20.1, 20.2)
 Further placement of the function on page {}	Další umístění funkce na stránce {}
 Further project settings	Další nastavení projektu
 Gap	Mezera
@@ -1567,6 +1578,7 @@ Invert the direction of panning by scrolling	Obrátit směr posouvání pohledu
 Invert vertically	Obrátit svisle
 Inverter or charge controller (devices with PV input data)	Střídač nebo regulátor nabíjení (zařízení s daty FV vstupu)
 Isolines	Izolinie
+It lies on a wire: the connection is not interrupted.	Leží na vodiči: spojení není přerušeno.
 It stands through the working plane: the points in it are no part of the plane	Prochází pracovní rovinou: body v něm nejsou součástí roviny
 It takes the place of the bundled template of this name.	Nahradí dodávanou šablonu tohoto názvu.
 Items copied: {}	Zkopírované prvky: {}
@@ -1941,7 +1953,9 @@ New chat	Nový chat
 New colour code	Nový kód barvy
 New connection class	Nová třída spojení
 New cover sheet	Nový titulní list
+New device	Nový přístroj
 New devices get the letters of the scheme; the check compares the tags with it	Nové přístroje dostanou písmena systému; kontrola s ním porovnává označení
+New device…	Nový přístroj…
 New document page…	Nová stránka dokumentu…
 New empty	Nový, prázdný
 New enclosure	Nová skříň
@@ -2008,6 +2022,7 @@ Next bigger tool	Nejbližší větší nástroj
 Next free contact numbers on this device	Další volná čísla kontaktů na tomto přístroji
 Next handle of the layout item being moved or placed	Další úchopový bod přesouvaného nebo umísťovaného prvku rozvržení
 Next item	Další prvek
+Next multiple of	Další násobek
 Next open pane	Další otevřený panel
 Next page tab	Další karta stránky
 Next pane	Další panel
@@ -2055,6 +2070,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Filtru neodpovídá žádný rámeček makra.
 No macros yet. Select items in a schematic and save them as a macro.	Zatím žádná makra. Vyberte prvky ve schématu a uložte je jako makro.
 No modules: plug in PLC cards of the schematic.	Žádné moduly: zasuňte karty PLC ze schématu.
+No neighbour to adopt the tag from; it keeps the one it had	Žádný soused, od kterého by se dalo označení převzít; dosavadní zůstává
 No numbers for	Bez čísel pro
 No option fits the filter.	Filtru neodpovídá žádná volba.
 No other cabinet in the project	V projektu není jiný rozváděč
@@ -2157,6 +2173,7 @@ Number of rungs	Počet příček
 Number pins	Očíslovat piny
 Number prefix	Předpona čísla
 Number terminals	Očíslovat svorky
+Number the pages with every generation	Číslovat stránky při každém vytvoření
 Number the parts	Očíslovat artikly
 Number wires	Očíslovat vodiče
 Number within the section if the target is in the same section	Číslo v oddílu, pokud je cíl ve stejném oddílu
@@ -2171,6 +2188,7 @@ Off: its holes and cutouts are left out of the drilling pattern and the programs
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Vypnuto: během meteorologického roku je stínění v hodinách, kdy slunce svítí na pracovní rovinu, podle nastavení a v ostatních zvednuté. Zapnuto: zůstává celý rok podle nastavení
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Vypnuto: hodiny jdou v časovém pásmu, v němž leží zeměpisná délka pozemku. Zapnuto: zadává se, o kolik předcházejí UTC, včetně letního času
 Offer it again	Nabídnout znovu
+Offset for every group	Posun pro každou skupinu
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Posun z jednoho řádku na další: dolů pro seznamy, do strany pro řádky vedle sebe
 Older version: {}	Starší verze: {}
 Ollama (on this computer)	Ollama (na tomto počítači)
@@ -2340,6 +2358,7 @@ PV array {} of building {}: {} modules	FV pole {} budovy {}: {} modulů
 PV array {} of building {}: {} modules, {} kWp	FV pole {} budovy {}: {} modulů, {} kWp
 PV arrays	FV pole
 Pack	Srazit k sobě
+Page 12 and an offset of 5 give 20 for 10; 0: any number	Stránka 12 a posun 5 dají pro 10 číslo 20; 0: libovolné číslo
 Page back to main window	Stránka zpět do hlavního okna
 Page beside the 3D view	Stránka vedle 3D pohledu
 Page conditions	Podmínky stránek
@@ -2349,6 +2368,7 @@ Page heading	Nadpis stránky
 Page in new window	Stránka v novém okně
 Page list, devices, parts, panel layout and settings	Seznam stránek, přístroje, artikly, rozvržení rozváděče a nastavení
 Page name / number	Název / číslo stránky
+Page numbers	Čísla stránek
 Page numbers count	Číslování stránek
 Page of the target	Stránka cíle
 Page properties…	Vlastnosti stránky…
@@ -2364,6 +2384,7 @@ Page {} is locked by {}: nothing can be copied onto it.	Stránka {} je uzamčena
 Page {} is now page {}	Stránka {} je nyní stránka {}
 Page {} locked	Stránka {} uzamčena
 Pages and templates using the frame follow	Stránky a šablony s tímto rámečkem se přizpůsobí
+Pages in the structure of their group	Stránky ve struktuře své skupiny
 Pages of revision {}	Stránky revize {}
 Pages of the panel layout and of buildings stay in their project	Stránky rozvržení rozváděče a budov zůstávají ve svém projektu
 Pages of the selected block	Stránky vybraného bloku
@@ -2458,6 +2479,7 @@ Place the built-in symbol	Umístit vestavěný symbol
 Place the georeferenced point everything is measured from	Umístit georeferencovaný bod, od kterého se vše měří
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Umístěte georeferencovaný bod zařízení do situačního plánu; jeho souřadnice se zadávají v panelu Budovy, každý bod se pak měří od něj
 Place the imported symbol	Umístit importovaný symbol
+Place this device	Umístit tento přístroj
 Place with the mouse	Umístit myší
 Place {} devices in a row	Umístit {} přístrojů v řadě
 Placed by hand	Umístěno ručně
@@ -2717,6 +2739,7 @@ Remove {} library items	Odebrat položky knihovny: {}
 Remove {} old marks	Odebrat staré značky ({})
 Removed in the target	Odebráno v cíli
 Removes the definitions no page or device uses	Odebere definice, které nepoužívá žádná stránka ani přístroj
+Removes the device with its data, its parts and its place in the panel layout	Odstraní přístroj s jeho daty, artikly a místem v rozvržení rozvaděče
 Removes the list of this kind: its items are looked up in the project's list again	Odebere seznam tohoto druhu: jeho položky se znovu hledají v seznamu projektu
 Removes the mounting plane with everything mounted on it	Odebere montážní rovinu se vším, co je na ní namontováno
 Removes the option; its content stays in the project	Odebere volbu; její obsah zůstane v projektu
@@ -3022,6 +3045,7 @@ Select device	Vybrat přístroj
 Select none	Nevybrat nic
 Select objects on the page first	Nejprve vyberte objekty na stránce
 Select on this page	Vybrat na této stránce
+Select part…	Vybrat artikl…
 Select same type	Vybrat stejný typ
 Select same type in frame	Vybrat stejný typ v rámečku
 Select the devices to number on the page.	Vyberte na stránce přístroje k očíslování.
@@ -3422,6 +3446,8 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Komentář nebo značka už v projektu není
 The comparison scheme {} is not there any more	Schéma porovnání {} už neexistuje
 The connection runs from {} to {} now	Spojení nyní vede z {} do {}
+The connection was removed at the break point	Spojení v bodě rozpojení bylo odstraněno
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Spojení se kreslí typem a tloušťkou čáry vrstvy a její barvou tam, kde neukazují barvu vodiče; skrytí vrstvy je neskryje
 The coordinates start from the page origin again	Souřadnice opět začínají od počátku stránky
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopie vzniká ze stavu uloženého na projektovém serveru. Změny, které ostatní uživatelé ještě neuložili, do ní nepatří. Relace, zámky a přístupová práva se nekopírují; originál zůstává, jak je.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Kopie z poslední relace může obsahovat změny, které v opravené složce chybí: zůstane otevřená a opravený projekt se otevře ve vlastním okně.
@@ -3530,6 +3556,7 @@ The names of the pages follow	Názvy stránek se změní s tím
 The new features of every version of OpenECraft, one page per version	Nové funkce každé verze OpenECraft, jedna stránka na verzi
 The new symbol cuts {} wires	Vodiče přerušené novým symbolem: {}
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Další kliknutí nebo zadaný bod se stane základním bodem této stránky: stavový řádek ukazuje souřadnice vůči němu a zadané x y začínají od něj; !x y zadá bod stránky
+The number at the end of the tag is counted on	Číslo na konci označení se počítá dál
 The object belongs to option {}, which is switched off.	Objekt patří k volbě {}, která je vypnutá.
 The object has changed in the meantime	Objekt se mezitím změnil
 The open project already has your version	Otevřený projekt již obsahuje vaši verzi
@@ -3997,10 +4024,12 @@ With the current pages; the approvals so far become void	S aktuálními stránka
 With the levels below	S úrovněmi pod ním
 With values only	Pouze s hodnotami
 Withdraw	Stáhnout zpět
+Without a part	Bez artiklu
 Without a reference point the plant is measured from its origin, north towards the rear.	Bez referenčního bodu se zařízení měří od počátku, sever směrem dozadu.
 Without approvers a new revision is released directly.	Bez schvalovatelů se nová revize uvolní přímo.
 Without bus system	Bez sběrnicového systému
 Without it, a report with no rows has no page. A block without groups always has one.	Bez ní nemá sestava bez řádků žádnou stránku. Blok bez skupin má vždy jednu.
+Without it, pages keep the names they have	Bez toho si stránky ponechají své názvy
 Without picture	Bez obrázku
 Without power loss data: {}	Bez údaje o ztrátovém výkonu: {}
 Without the page on the same page	Bez stránky na téže stránce
@@ -4051,6 +4080,7 @@ always	vždy
 always last	vždy poslední
 and {} more	a {} dalších
 any	libovolně
+automatic, or e.g. {report} {from} – {to}	automaticky, nebo např. {report} {from} – {to}
 both ends	oba konce
 built-in	vestavěné
 by hand	ručně
@@ -4156,6 +4186,7 @@ x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m východně, {} m severně od referenčního bodu
 {}  (door)	{}  (dveře)
 {}  (free)	{}  (volná)
+{}  (no symbol)	{}  (bez symbolu)
 {}  (used)	{}  (použito)
 {}  ({} placed, {} free)	{}  (umístěno {}, volných {})
 {}  building	{}  budova

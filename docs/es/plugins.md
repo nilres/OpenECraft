@@ -1662,6 +1662,13 @@ existente.
 `conflicts` de los tipos `value`, `main_part`, `main_functions` y `connection_points`. `take` de `rename_device` nombra las
 propiedades cuyo valor viene del dispositivo que se une.
 
+`create_devices` crea dispositivos sin símbolo para colocarlos más tarde: `count` dispositivos (predeterminado
+1) a partir de `tag`, cuyo último número se sigue contando y conserva sus ceros iniciales, cada uno con
+`description` y el artículo principal `part`. Sin `tag` se toma el siguiente identificador libre, con las
+letras del artículo y en `structure`. Si uno de los identificadores ya existe, no se crea nada.
+`list_unplaced_devices` lista los dispositivos con datos, sin símbolo y sin lugar en el diseño del armario
+(`tag`, `description`, `parts`).
+
 `delete_device` acepta el identificador `tag` de un dispositivo y lo elimina de todo el
 proyecto: sus funciones en todas las páginas, sus posiciones en la disposición del armario
 y sus datos de dispositivo. Las páginas que no se pueden editar conservan sus funciones

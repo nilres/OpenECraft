@@ -39,6 +39,7 @@ A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un fattore d
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Un apparecchio o accessorio è avvitato su una lamiera, ma il suo articolo non indica fori di fissaggio, oppure un apparecchio è nella porta e il suo articolo non indica un'apertura. Lo schema di foratura e i programmi delle macchine suppongono allora due fori in angoli opposti, o un'apertura secondo il suo contorno (Ø 22.5 mm per gli apparecchi di comando e segnalazione), che può non essere adatta. Correzione: inserire i fori di fissaggio o l'apertura dell'articolo dal disegno del costruttore, oppure disattivare Lavorazione per l'elemento e farli a mano.
 A device tag must not be empty	La sigla del dispositivo non deve essere vuota
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Un tessuto lascia passare da 0 a 1 della luce e le sue aperture sono al massimo pari a tale valore
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Una funzione riprende la sua sigla dal vicino nella direzione di ricerca, ma lì non ce n'è nessuno, oppure il vicino ha ora un'altra sigla. La funzione mantiene la sigla che aveva. Rimedio: spostarla accanto al suo dispositivo, riprendere la sigla nelle sue proprietà o digitare la sigla in modo che sia la sua.
 A harness goes with the source harness, an enclosure with the source panel	Un cablaggio va con la sorgente harness, un armadio con la sorgente panel
 A harness or a cable accessory shows a tag other than the name of its device	Un cablaggio o un accessorio di cavo mostra una sigla diversa dal nome del suo dispositivo
 A let line is a variable, not an element	Una riga let è una variabile, non un elemento
@@ -106,6 +107,7 @@ Accessory {} refers to the unknown cable {}	L'accessorio {} fa riferimento al ca
 Accumulator	Accumulatore idraulico
 Accuracy	Precisione
 Accuracy class	Classe di precisione
+Across	Trasversale
 Activate option {} first: it hides content of these pages	Attiva prima l'opzione {}: nasconde il contenuto di queste pagine
 Activate option {} in the target project first	Attiva prima l'opzione {} nel progetto di destinazione
 Active channel of a safety pair	Canale attivo di una coppia di sicurezza
@@ -121,6 +123,7 @@ Address {} is used by {} and {}	L'indirizzo {} è usato da {} e {}
 Adhesive	Adesivo
 Adjustable output voltage	Tensione di uscita regolabile
 Administer the server	Amministra il server
+Adopted tags	Sigle riprese
 Alarm limit H	Limite di allarme H
 Alarm limit HH	Limite di allarme HH
 Alarm limit L	Limite di allarme L
@@ -173,6 +176,7 @@ Asset number	Numero cespite
 Assumed	Ipotizzato
 At most {} pieces can be drawn at once	Si possono disegnare al massimo {} parti alla volta
 Author of the last revision	Autore dell'ultima revisione
+Automatic connections do not run across it	I collegamenti automatici non lo attraversano
 Autotransformer 1-phase	Autotrasformatore monofase
 Autotransformer 1-phase, adjustable	Autotrasformatore monofase, regolabile
 Autotransformer 3-phase	Autotrasformatore trifase
@@ -225,12 +229,14 @@ Bonding {}	Collegamento equipotenziale {}
 Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Segnalibri secondo l'albero delle pagine (structure, predefinito) o in un gruppo per tipo di pagina (page_type)
 Both ends	Entrambe le estremità
 Bounce time	Tempo di rimbalzo
+Boxes only	Solo box dispositivo
 Brake (electromagnetic)	Freno (elettromagnetico)
 Brake torque	Coppia frenante
 Brake voltage	Tensione del freno
 Braking chopper	Chopper di frenatura
 Braking resistor	Resistenza di frenatura
 Branches	Derivazioni
+Break point on page {} lies on a wire: the connection is not interrupted	Il punto di taglio a pagina {} si trova su un conduttore: il collegamento non è interrotto
 Breaking capacity (kA)	Potere di interruzione (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Il ponte a pagina {} non corrisponde ai suoi conduttori: serve un conduttore nelle quattro direzioni e nessun punto di collegamento lì
 Bridge rectifier	Raddrizzatore a ponte
@@ -1506,7 +1512,6 @@ Number of auxiliary functions	Numero di funzioni ausiliarie
 Number of changeover contacts	Numero di contatti di scambio
 Number of columns of the plot frame	Numero di colonne della cornice
 Number of cores	Numero di anime
-Number of devices	Numero di dispositivi
 Number of functions	Numero di funzioni
 Number of motor poles	Numero di poli del motore
 Number of pages	Numero di pagine
@@ -2098,6 +2103,7 @@ Scenario step	Passo dello scenario
 Schematic (multi-line)	Schema (multifilare)
 Schematic A4 portrait	Schema A4 verticale
 Screen fabric, 5 % open	Tessuto screen, apertura 5 %
+Search direction of tag adoption	Direzione di ricerca per la ripresa della sigla
 Second	Secondo
 Second end only	Solo seconda estremità
 Secondary voltage	Tensione secondaria
@@ -2437,6 +2443,7 @@ The comment does not end	Il commento non termina
 The comparison scheme {} has more than one rule for the kind {}	Lo schema di confronto {} ha più di una regola per il tipo {}
 The comparison scheme {} has no usable matching key for the kind {}	Lo schema di confronto {} non ha una chiave di abbinamento utilizzabile per il tipo {}
 The computer ID does not belong to project {}	L'ID del computer non appartiene al progetto {}
+The condition of the report block {} fails: {}	La condizione del blocco di report {} non riesce: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Le condizioni delle opzioni {} e {} sono entrambe soddisfatte, ma può essere attiva solo un'opzione del gruppo {}
 The configuration is not a JSON object	La configurazione non è un oggetto JSON
 The connection point at {} has no name.	Il punto di connessione in {} non ha un nome.
@@ -2526,6 +2533,7 @@ The netlist has no connectors (references J, P, X, CN, TB): name the components 
 The next free id is already in use	Il prossimo ID libero è già in uso
 The node {} does not lie between two segments	Il nodo {} non si trova tra due segmenti
 The node {} has connectors: its segments end there	Il nodo {} ha connettori: i suoi segmenti terminano lì
+The number of devices must be between 1 and {}	Il numero di dispositivi deve essere compreso tra 1 e {}
 The number of the simulation step is too large: {}	Il numero del passo di simulazione è troppo grande: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Lo schema di numerazione scelto per l'indice di revisione non è più in nessuna norma del progetto e non si applica: scegline un altro o ripristina il suo file
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lo schema di numerazione del tipo {} viene dalla norma {}, più in basso nell'elenco di {}
@@ -3108,6 +3116,7 @@ yellow	giallo
 {} has no door or window {}	{} non ha porta né finestra {}
 {} has no input or output {}	{} non ha alcun ingresso o uscita {}
 {} has no input {}	{} non ha alcun ingresso {}
+{} has no number at its end to count on	{} non termina con un numero da incrementare
 {} has no part {}	{} non ha l'articolo {}
 {} has nothing to manufacture	{} non ha nulla da produrre
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} ha il progetto aperto con OpenECraft {} (versione di connessione {}), questo programma è OpenECraft {} (versione di connessione {}): tutti coloro che condividono la cartella devono usare la stessa versione
@@ -3259,6 +3268,8 @@ yellow	giallo
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: un conduttore da {} mm² è più sottile di quanto accetti il punto di connessione (almeno {} mm²)
 {}: accessory {} fits none of the device's parts	{}: l'accessorio {} non è compatibile con nessun articolo del dispositivo
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: l'attuatore {} è a {} mm dal pavimento, consigliati {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: riprende la sua sigla, ma nella sua direzione di ricerca non c'è alcuna funzione; mantiene la sigla che aveva
+{}: adopts its tag, but the function in its search direction is {} now	{}: riprende la sua sigla, ma la funzione nella sua direzione di ricerca è ora {}
 {}: air-termination rod {} stands off the roofs	{}: l'asta di captazione {} è fuori dai tetti
 {}: auxiliary function(s) without main function	{}: funzioni ausiliarie senza funzione principale
 {}: block {} has no terminal on level {}	{}: il blocco {} non ha morsetti al livello {}

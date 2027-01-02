@@ -60,6 +60,7 @@ Bold	Félkövér
 Bottom	Fenék
 Bottom with removable gland plate	Fenék levehető kábelbevezető lemezzel
 Brake	Fék
+Break point	Töréspont
 Breaking capacity	Megszakítóképesség
 Breaking capacity of {} below the fault current at the origin	{} megszakítóképessége a betáplálási pont zárlati árama alatt
 Bridge	Híd
@@ -204,6 +205,7 @@ Depth	Mélység
 Descending	Csökkenő
 Description	Leírás
 Description (for a whole page: default the page description)	Leírás (teljes oldalnál: alapértelmezés az oldalleírás)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	A létrehozott oldalak leírása; {report}, {group}, {from}, {to}, {page}, {pages} és a kapcsos zárójelbe tett oszlopnevek helyére az értékük kerül; üres: a kimutatás címe a csoporttal
 Designation	Megnevezés
 Device	Készülék
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Eszköz (PV-generátor), amelyhez a modulok tartoznak; alkatrészei ekkor számolják őket az anyagjegyzékben
@@ -300,6 +302,7 @@ Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
 Fluid power	Fluidtechnika
 Format	Formátum
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	A projekt formátuma, amely megmondja, érvényes-e a blokk, pl. project.name = \"Line 1\"; a nem érvényes blokknak nincsenek oldalai; üres: érvényes
 Forms and frames	Űrlapok és keretek
 Frame	Keret
 Frequency	Frekvencia
@@ -607,6 +610,7 @@ Note	Megjegyzés
 Notes	Megjegyzések
 Number	Szám
 Number of cables	Kábelek száma
+Number of devices	Készülékek száma
 Number of down conductors (0: as many as the class needs for the walls)	A levezetők száma (0: annyi, amennyit az osztály a falakhoz megkövetel)
 Number the sections 1, 2, 3 … on every level first	Először a szakaszok számozása 1, 2, 3 … minden szinten
 Numbering schemes of the revision index	A revízióindex számozási sémái
@@ -999,6 +1003,7 @@ The macro needs a name	A makrónak névre van szüksége
 The month is 1 to 12 and the day one of that month	A hónap 1–12, a nap pedig e hónap egyik napja
 The numbering scheme needs a name	A számozási sémának név kell
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	A teljes szélesség és magasság méretezve (felülnézetben a mélység; izometrikus nézetben nem)
+The pages of a group take the function and location of its device tag instead of those of the block	A csoport oldalai a csoport tervjelének funkcióját és helyét kapják a blokké helyett
 The part number must not be empty	A cikkszám nem lehet üres
 The plugin Project management is switched off	A Projektkezelés bővítmény ki van kapcsolva
 The plugin Sheets is switched off	A Rajzlapok bővítmény ki van kapcsolva

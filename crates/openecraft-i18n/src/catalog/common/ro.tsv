@@ -59,6 +59,7 @@ Bold	Aldin
 Bottom	Bază
 Bottom with removable gland plate	Bază cu placă pentru presetupe detașabilă
 Brake	Frână
+Break point	Punct de separare
 Breaking capacity	Capacitate de rupere
 Breaking capacity of {} below the fault current at the origin	Capacitatea de rupere a {} sub curentul de defect la origine
 Bridge	Punte
@@ -203,6 +204,7 @@ Depth	Adâncime
 Descending	Descrescător
 Description	Descriere
 Description (for a whole page: default the page description)	Descriere (pentru o pagină întreagă: implicit descrierea paginii)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Descrierea paginilor generate; {report}, {group}, {from}, {to}, {page}, {pages} și numele coloanelor între acolade sunt înlocuite; gol: titlul raportului cu grupul
 Designation	Denumire
 Device	Dispozitiv
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispozitivul (generator fotovoltaic) căruia îi aparțin modulele; piesele lui le numără atunci în lista de materiale
@@ -297,6 +299,7 @@ Fluid device groups	Grupuri de dispozitive de fluid
 Fluid netlist	Listă de rețele de fluid
 Fluid power	Tehnică fluidică
 Format	Format
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Format al proiectului care spune dacă blocul se aplică, de ex. project.name = \"Line 1\"; un bloc care nu se aplică nu are pagini; gol: se aplică
 Forms and frames	Formulare și chenare
 Frame	Cadru
 Frequency	Frecvență
@@ -604,6 +607,7 @@ Note	Notă
 Notes	Note
 Number	Număr
 Number of cables	Număr de cabluri
+Number of devices	Număr de dispozitive
 Number of down conductors (0: as many as the class needs for the walls)	Numărul conductoarelor de coborâre (0: câte cere clasa pentru pereți)
 Number the sections 1, 2, 3 … on every level first	Numerotează mai întâi secțiunile 1, 2, 3 … pe fiecare nivel
 Numbering schemes of the revision index	Scheme de numerotare a indicelui de revizie
@@ -995,6 +999,7 @@ The macro needs a name	Macro-ul are nevoie de un nume
 The month is 1 to 12 and the day one of that month	Luna este de la 1 la 12, iar ziua este o zi din acea lună
 The numbering scheme needs a name	Schema de numerotare are nevoie de un nume
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Lățimea și înălțimea de gabarit cotate (adâncimea într-o vedere de sus; nu într-o vedere izometrică)
+The pages of a group take the function and location of its device tag instead of those of the block	Paginile unui grup iau funcția și locația etichetei sale în locul celor ale blocului
 The part number must not be empty	Numărul de articol nu poate fi gol
 The plugin Project management is switched off	Pluginul Gestionarea proiectelor este dezactivat
 The plugin Sheets is switched off	Pluginul Foi este dezactivat

@@ -410,6 +410,7 @@ Bottom right	Dreapta jos
 Bottom right corner	Colțul din dreapta jos
 Boundary	Limită
 Boxes	Doze
+Break point: automatic connections do not run across it; a connection drawn there is removed	Punct de separare: conexiunile automate nu trec peste el; o conexiune desenată acolo este eliminată
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Capacitatea de rupere față de curentul de scurtcircuit la fiecare dispozitiv de protecție al rețelei, deconectarea la cel mai mic curent de defect la capătul circuitului său, rezistența la scurtcircuit a cablurilor și selectivitatea față de dispozitivul din amonte.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Punte: patru fire; conexiunea intră pe o latură și merge spre celelalte trei, întâi spre latura opusă
 Bring forward	Adu mai în față
@@ -534,6 +535,7 @@ Choose a model of the service	Alegeți un model al serviciului
 Choose a part…	Alegeți un articol…
 Choose a revision, a checkpoint or a project file to compare the project with.	Alegeți o revizie, un punct de control sau un fișier de proiect cu care să comparați proiectul.
 Choose a room first: floor-standing parts go on its floor.	Alegeți mai întâi o încăpere: articolele care stau pe pardoseală se pun pe pardoseala ei.
+Choose a symbol in the Insert center: it gets the tag {}	Alegeți un simbol în Centrul de inserare: primește identificatorul {}
 Choose another project	Alege alt proiect
 Choose file…	Alegere fișier…
 Choose image…	Alege imaginea…
@@ -555,11 +557,13 @@ Clearance	Distanță
 Click	Clic
 Click a text or a cross reference: follow its link	Clic pe un text sau o referință încrucișată: urmarea legăturii lui
 Click an element in the drawing to edit it.	Faceți clic pe un element din desen pentru a-l edita.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Faceți clic între două puncte de conectare: nicio conexiune automată nu trece peste punctul de separare, cea desenată acolo este eliminată · Esc sau clic dreapta pentru a termina
 Click both ends of the diameter, then the side of the semicircle	Faceți clic pe ambele capete ale diametrului, apoi pe partea semicercului
 Click centre, then a point on the circle	Faceți clic pe centru, apoi pe un punct al cercului
 Click in a room to place {}	Faceți clic într-o încăpere pentru a plasa {}
 Click in the panel layout: a single item of an assembly	Clic în amplasarea în tablou: un singur element al unui ansamblu
 Click into the page to place the image	Faceți clic în pagină pentru a plasa imaginea
+Click into the page to place the main function of its part; without a part choose a symbol in the Insert center, which gets this device tag	Faceți clic în pagină pentru a plasa funcția principală a articolului său; fără articol, alegeți în Centrul de inserare un simbol, care primește acest identificator
 Click into the page to place {}	Faceți clic în pagină pentru a plasa {}
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	Faceți clic pe o față a tabloului: plasează aparatul · A: următorul punct de prindere · Esc: oprire · glisare: orbitare · rotiță: zoom
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Faceți clic pe o pagină pentru a desena funcția încă o dată, de ex. pe o pagină monofilară sau de ansamblu · {} rotire · {} oglindire · Esc sau clic dreapta anulează
@@ -765,6 +769,7 @@ Create draft	Creare ciornă
 Create revision	Creare revizie
 Created	Creat
 Created on the server	Creat pe server
+Created without a symbol: {}	Create fără simbol: {}
 Created {}	Creat la {}
 Created {} as a copy of {} and opened it	{} a fost creat ca o copie a {} și deschis
 Creates a new project on the server from the saved state of this one; you set its name and properties first	Creează pe server un proiect nou din starea salvată a acestuia; mai întâi îi stabiliți numele și proprietățile
@@ -837,6 +842,7 @@ Delete air-termination rod	Șterge tija de captare
 Delete cable (its wires are removed from it)	Ștergere cablu (conductoarele sale sunt eliminate din el)
 Delete comment	Ștergere comentariu
 Delete completely	Șterge complet
+Delete device	Șterge dispozitivul
 Delete earth electrode	Șterge priza de pământ
 Delete enclosure	Ștergere carcasă
 Delete enclosure {} with everything placed in it?	Ștergeți carcasa {} cu tot ce este plasat în ea?
@@ -923,6 +929,7 @@ Devices placed: {}	Aparate plasate: {}
 Devices placed: {}, no room here for {}	Aparate plasate: {}, aici nu este loc pentru {}
 Devices to place	Dispozitive de plasat
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Dispozitivele a căror funcție principală se află în casetă primesc identificatorii stabiliți aici; aspectele goale se moștenesc de la pagină sau de la o casetă care o cuprinde.
+Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Dispozitive fără simbol: cu identificator, articol și descriere, unul sau o serie numerotată, de plasat ulterior din panoul Dispozitive
 Devices, connections and terminals: filter, fill, find and replace, CSV	Dispozitive, conexiuni și borne: filtrare, completare, căutare și înlocuire, CSV
 Dew point	Punct de rouă
 Diameter	Diametru
@@ -949,6 +956,7 @@ Dissolve	Dizolvare
 Distance	Distanță
 Distance between rungs (mm)	Distanța dintre trepte (mm)
 Distance from devices, rails and busbars	Distanța față de dispozitive, șine și bare colectoare
+Distance from the last page before the block; 1: the next number	Distanța față de ultima pagină dinaintea blocului; 1: numărul următor
 Distance in mm	Distanța în mm
 Distance of signals and fluids from power	Distanța semnalelor și fluidelor față de circuitele de putere
 Distance of the line	Distanța liniei
@@ -970,6 +978,7 @@ Do the gesture…	Faceți gestul…
 Dock	Andocare
 Dock pane	Andochează panoul
 Document {} embedded ({})	Documentul {} a fost încorporat ({})
+Does not apply to this project	Nu se aplică acestui proiect
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Nu instalează actualizarea descărcată când închideți OpenECraft de data aceasta; este oferită din nou la următoarea pornire
 Does not offer this release of OpenECraft again; a newer one is offered as before	Nu mai oferă această versiune OpenECraft; una mai nouă este oferită ca înainte
 Done ones too	Și cele rezolvate
@@ -1112,6 +1121,7 @@ Enclosures, devices to place and placed devices	Dulapuri, dispozitive de plasat 
 End	Sfârșit
 End angle	Unghi de sfârșit
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Opritoare de capăt și plăci de capăt din datele tehnice ale articolelor de bornă (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Sfârșitul unei mutări: etichetele preluate ale dispozitivelor rămân cum sunt
 End of the arc	Sfârșitul arcului
 End point	Punct de sfârșit
 Enter a user name: other users see it on your locks.	Introduceți un nume de utilizator: ceilalți utilizatori îl văd la blocările dvs.
@@ -1314,6 +1324,7 @@ Furniture	Mobilier
 Furniture and task areas	Mobilier și zone de lucru
 Furniture, task areas and observers	Mobilier, zone de lucru și observatori
 Further devices	Alte dispozitive
+Further pages of a group as subpages (20.1, 20.2)	Celelalte pagini ale unui grup ca subpagini (20.1, 20.2)
 Further placement of the function on page {}	Plasare suplimentară a funcției de pe pagina {}
 Further project settings	Alte setări ale proiectului
 Gap	Distanță
@@ -1567,6 +1578,7 @@ Invert the direction of panning by scrolling	Inversează direcția deplasării p
 Invert vertically	Inversează pe verticală
 Inverter or charge controller (devices with PV input data)	Invertor sau regulator de încărcare (dispozitive cu date de intrare fotovoltaică)
 Isolines	Izolinii
+It lies on a wire: the connection is not interrupted.	Se află pe un conductor: conexiunea nu este întreruptă.
 It stands through the working plane: the points in it are no part of the plane	Trece prin planul util: punctele din interiorul lui nu fac parte din plan
 It takes the place of the bundled template of this name.	Ia locul șablonului integrat cu acest nume.
 Items copied: {}	Elemente copiate: {}
@@ -1941,7 +1953,9 @@ New chat	Discuție nouă
 New colour code	Cod de culoare nou
 New connection class	Clasă de conexiune nouă
 New cover sheet	Pagină de copertă nouă
+New device	Dispozitiv nou
 New devices get the letters of the scheme; the check compares the tags with it	Dispozitivele noi primesc literele schemei; verificarea compară identificatorii cu ea
+New device…	Dispozitiv nou…
 New document page…	Pagină de document nouă…
 New empty	Nou, gol
 New enclosure	Carcasă nouă
@@ -2008,6 +2022,7 @@ Next bigger tool	Următoarea sculă mai mare
 Next free contact numbers on this device	Următoarele numere de contact libere ale acestui dispozitiv
 Next handle of the layout item being moved or placed	Următorul punct de prindere al elementului de amplasare mutat sau plasat
 Next item	Elementul următor
+Next multiple of	Următorul multiplu de
 Next open pane	Panoul deschis următor
 Next page tab	Fila de pagină următoare
 Next pane	Panoul următor
@@ -2055,6 +2070,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Nicio casetă macro nu corespunde filtrului.
 No macros yet. Select items in a schematic and save them as a macro.	Încă nu există macro-uri. Selectați elemente într-o schemă și salvați-le ca macro.
 No modules: plug in PLC cards of the schematic.	Nu există module: inserați carduri PLC din schemă.
+No neighbour to adopt the tag from; it keeps the one it had	Niciun vecin de la care să se preia eticheta; rămâne cea anterioară
 No numbers for	Fără numere pentru
 No option fits the filter.	Nicio opțiune nu corespunde filtrului.
 No other cabinet in the project	Niciun alt dulap în proiect
@@ -2157,6 +2173,7 @@ Number of rungs	Număr de trepte
 Number pins	Numerotare pini
 Number prefix	Prefix număr
 Number terminals	Numerotare borne
+Number the pages with every generation	Numerotează paginile la fiecare generare
 Number the parts	Numerotează articolele
 Number wires	Numerotare conductoare
 Number within the section if the target is in the same section	Număr în secțiune dacă ținta este în aceeași secțiune
@@ -2171,6 +2188,7 @@ Off: its holes and cutouts are left out of the drilling pattern and the programs
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Dezactivat: pe un an meteorologic, jaluzelele sunt așa cum sunt setate în orele în care soarele luminează planul util și ridicate în celelalte. Activat: rămân așa cum sunt setate tot anul
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Dezactivat: ceasurile merg în fusul orar în care se află longitudinea terenului. Activat: avansul lor față de UTC este introdus, cu ora de vară inclusă
 Offer it again	Oferă din nou
+Offset for every group	Decalaj pentru fiecare grup
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Decalajul de la un rând la următorul: în jos pentru liste, lateral pentru rânduri alăturate
 Older version: {}	Versiune mai veche: {}
 Ollama (on this computer)	Ollama (pe acest computer)
@@ -2340,6 +2358,7 @@ PV array {} of building {}: {} modules	Câmpul PV {} al clădirii {}: {} module
 PV array {} of building {}: {} modules, {} kWp	Câmpul PV {} al clădirii {}: {} module, {} kWp
 PV arrays	Câmpuri fotovoltaice
 Pack	Alipire
+Page 12 and an offset of 5 give 20 for 10; 0: any number	Pagina 12 și un decalaj de 5 dau 20 pentru 10; 0: orice număr
 Page back to main window	Pagina înapoi în fereastra principală
 Page beside the 3D view	Pagina lângă vederea 3D
 Page conditions	Condiții de pagină
@@ -2349,6 +2368,7 @@ Page heading	Titlul paginii
 Page in new window	Pagină în fereastră nouă
 Page list, devices, parts, panel layout and settings	Lista de pagini, dispozitive, articole, amplasare în tablou și setări
 Page name / number	Nume / număr pagină
+Page numbers	Numere de pagină
 Page numbers count	Numerotarea paginilor
 Page of the target	Pagina țintei
 Page properties…	Proprietăți pagină…
@@ -2364,6 +2384,7 @@ Page {} is locked by {}: nothing can be copied onto it.	Pagina {} este blocată 
 Page {} is now page {}	Pagina {} este acum pagina {}
 Page {} locked	Pagina {} este blocată
 Pages and templates using the frame follow	Paginile și șabloanele care folosesc chenarul urmează modificarea
+Pages in the structure of their group	Pagini în structura grupului lor
 Pages of revision {}	Paginile reviziei {}
 Pages of the panel layout and of buildings stay in their project	Paginile amplasării în tablou și ale clădirilor rămân în proiectul lor
 Pages of the selected block	Paginile blocului selectat
@@ -2458,6 +2479,7 @@ Place the built-in symbol	Plasează simbolul integrat
 Place the georeferenced point everything is measured from	Plasați punctul georeferențiat de la care se măsoară totul
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Plasați punctul georeferențiat al instalației în planul de situație; coordonatele lui se introduc în panoul Clădiri, fiecare punct se măsoară de la el
 Place the imported symbol	Plasează simbolul importat
+Place this device	Plasează acest dispozitiv
 Place with the mouse	Plasare cu mouse-ul
 Place {} devices in a row	Plasează {} aparate în rând
 Placed by hand	Plasat manual
@@ -2717,6 +2739,7 @@ Remove {} library items	Elimină {} elemente de bibliotecă
 Remove {} old marks	Eliminare {} marcaje vechi
 Removed in the target	Eliminat în destinație
 Removes the definitions no page or device uses	Elimină definițiile pe care nu le folosește nicio pagină și niciun dispozitiv
+Removes the device with its data, its parts and its place in the panel layout	Elimină dispozitivul cu datele sale, articolele sale și locul său în dispunerea dulapului
 Removes the list of this kind: its items are looked up in the project's list again	Elimină lista acestui tip: elementele lui sunt căutate din nou în lista proiectului
 Removes the mounting plane with everything mounted on it	Elimină planul de montaj cu tot ce este montat pe el
 Removes the option; its content stays in the project	Elimină opțiunea; conținutul său rămâne în proiect
@@ -3022,6 +3045,7 @@ Select device	Selectare dispozitiv
 Select none	Deselectare totală
 Select objects on the page first	Selectați întâi obiecte pe pagină
 Select on this page	Selectare pe această pagină
+Select part…	Selectează articolul…
 Select same type	Selectează același tip
 Select same type in frame	Selectează același tip în casetă
 Select the devices to number on the page.	Selectați pe pagină dispozitivele de numerotat.
@@ -3422,6 +3446,8 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	Comentariul sau marcajul nu mai este în proiect
 The comparison scheme {} is not there any more	Schema de comparare {} nu mai există
 The connection runs from {} to {} now	Conexiunea merge acum de la {} la {}
+The connection was removed at the break point	Conexiunea din punctul de separare a fost eliminată
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Conexiunile sunt desenate cu tipul și grosimea de linie ale stratului și cu culoarea lui acolo unde nu arată o culoare de conductor; ascunderea stratului nu le ascunde
 The coordinates start from the page origin again	Coordonatele pornesc din nou de la originea paginii
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Copia este creată din starea salvată pe serverul de proiecte. Modificările pe care alți utilizatori nu le-au salvat încă nu fac parte din ea. Sesiunile, blocările și drepturile de acces nu se copiază; originalul rămâne așa cum este.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Copia ultimei sesiuni poate conține modificări care lipsesc din dosarul reparat: rămâne deschisă, iar proiectul reparat se deschide într-o fereastră proprie.
@@ -3530,6 +3556,7 @@ The names of the pages follow	Numele paginilor se schimbă odată cu el
 The new features of every version of OpenECraft, one page per version	Funcțiile noi ale fiecărei versiuni OpenECraft, câte o pagină pe versiune
 The new symbol cuts {} wires	Noul simbol taie {} fire
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Următorul clic sau punct tastat devine punctul de bază al acestei pagini: bara de stare arată coordonatele față de el, iar x y tastate pornesc de la el; !x y tastează un punct al paginii
+The number at the end of the tag is counted on	Numărul de la sfârșitul identificatorului este continuat
 The object belongs to option {}, which is switched off.	Obiectul aparține opțiunii {}, care este dezactivată.
 The object has changed in the meantime	Obiectul s-a schimbat între timp
 The open project already has your version	Proiectul deschis are deja versiunea dvs.
@@ -3996,10 +4023,12 @@ With the current pages; the approvals so far become void	Cu paginile curente; av
 With the levels below	Cu nivelurile de dedesubt
 With values only	Numai cu valori
 Withdraw	Retragere
+Without a part	Fără articol
 Without a reference point the plant is measured from its origin, north towards the rear.	Fără punct de referință, instalația se măsoară din origine, nordul spre spate.
 Without approvers a new revision is released directly.	Fără avizatori, o revizie nouă este aprobată direct.
 Without bus system	Fără sistem de magistrală
 Without it, a report with no rows has no page. A block without groups always has one.	Fără ea, un raport fără rânduri nu are pagină. Un bloc fără grupe are întotdeauna una.
+Without it, pages keep the names they have	Fără aceasta, paginile își păstrează numele
 Without picture	Fără imagine
 Without power loss data: {}	Fără date de putere disipată: {}
 Without the page on the same page	Fără pagină pe aceeași pagină
@@ -4050,6 +4079,7 @@ always	întotdeauna
 always last	mereu ultimul
 and {} more	și încă {}
 any	oricât
+automatic, or e.g. {report} {from} – {to}	automat sau de ex. {report} {from} – {to}
 both ends	ambele capete
 built-in	integrat
 by hand	manual
@@ -4155,6 +4185,7 @@ x {}, z {}	x {}, z {}
 {}   {} m east, {} m north of the reference point	{}   {} m est, {} m nord de punctul de referință
 {}  (door)	{}  (ușă)
 {}  (free)	{}  (liber)
+{}  (no symbol)	{}  (fără simbol)
 {}  (used)	{}  (utilizat)
 {}  ({} placed, {} free)	{}  ({} plasate, {} libere)
 {}  building	{}  clădire

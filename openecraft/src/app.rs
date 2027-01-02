@@ -207,6 +207,8 @@ pub struct App {
     rename_device: Option<(String, String)>,
     /// What does not go together when the dialog merges two devices, and the values chosen.
     device_merge: openecraft_panes::app::device_merge_ui::MergeConflicts,
+    /// The dialog for new devices without a symbol.
+    new_device: Option<openecraft_panes::app::drawing_ui::NewDevice>,
     rename_cable: Option<cable_rename::Draft>,
     /// The picker of Replace symbol, while it is open.
     replace_symbol: Option<replace_symbol::Picker>,
@@ -791,6 +793,7 @@ impl App {
             report_filter: String::new(),
             rename_device: None,
             device_merge: Default::default(),
+            new_device: None,
             rename_cable: None,
             replace_symbol: None,
             bulk_replace: Default::default(),
