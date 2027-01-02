@@ -191,6 +191,11 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - A page can show the report *Cutout legend* (`ReportKind::CutoutLegend`, F26.7); 0.1.8 cannot read it.
 - A page can show the report *Connection tracking* (`ReportKind::ConnectionTracking`, F14.2); 0.1.8 cannot read it.
 
+**Exports**
+
+- An export profile can name exports and parameters that came after 0.1.8 (`ExportProfile::exporter`, `options`); 0.1.8 keeps them on a save, but refuses to run such a profile, as it does not know them: the export `pdf_zip`, the parameter `file_name` of the exports with a file per page, and `folders` where it is new (F21.7).
+- The parameter `read_only` of the PDF exports in an export profile (F21.7); 0.1.8 treats it in the same way.
+
 **Checks, safety and sizing**
 
 - What AI agents may change of the checks, with their changes and suggestions.
