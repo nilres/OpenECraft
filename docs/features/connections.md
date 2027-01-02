@@ -114,6 +114,7 @@ the potential: signal, type, voltage, frequency, counter potentials, colour, cro
 Where nothing is chosen at an end, its connection point or its device, the **defaults** count: *Wire ends* of the connection class, then of the
 potential (a signal takes those of its potential), then of the project, with a termination and a stripping length. A level that names a termination ends
 the search; its length is the one beside it, else that of the termination. Without any default the layout decides (*Wire ends with ferrules*).
+Where the part of the connection point states a stripping length, a bare end takes that one before any default.
 The wire properties name the level the default comes from. The project default reaches the connections of a defined potential only where the
 project passes its defaults on. `set_connection_class`, `set_potential` and `set_wire_defaults` take `termination` and `stripping_length`.
 
