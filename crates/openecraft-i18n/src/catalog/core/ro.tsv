@@ -2339,6 +2339,7 @@ Termination (from)	Terminație (de la)
 Termination (to)	Terminație (la)
 Tessellation quality of imported 3D models	Calitatea teselării modelelor 3D importate
 Text file	Fișier text
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Textul marcajului fiecărei pagini cu substituenții indicatoarelor, de ex. {sheet} {page.description}; {prop:…} pentru orice proprietate a paginii sau a proiectului (implicit: numele complet al paginii și descrierea)
 Text sizes are heights of the capitals (ISO 3098)	Dimensiunile textelor sunt înălțimi ale majusculelor (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Textele unor plasări suplimentare au fost eliminate, deoarece funcțiile lor au altele: {}
 Texts of symbols that show a parameter of the placed symbol	Texte ale simbolurilor care arată un parametru al simbolului plasat
@@ -2709,6 +2710,7 @@ Unknown mounting point: {}	Punct de montaj necunoscut: {}
 Unknown object: {}	Obiect necunoscut: {}
 Unknown order of the bookmarks: {}	Ordine necunoscută a marcajelor: {}
 Unknown placeholder {} in the file name	Substituent necunoscut {} în numele fișierului
+Unknown placeholder {} in the text of the bookmarks	Substituent necunoscut {} în textul marcajelor
 Unknown revision	Revizie necunoscută
 Unknown settings level: {}	Nivel de setări necunoscut: {}
 Unknown symbol '{}'	Simbol necunoscut '{}'

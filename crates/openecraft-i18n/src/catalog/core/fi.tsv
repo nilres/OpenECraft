@@ -3250,6 +3250,7 @@ Termination (to)	Pääte (mihin)
 Tessellation quality of imported 3D models	Tuotujen 3D-mallien tessellaatiolaatu
 Test or derivation (10.10.2, 10.10.3)	Testaus tai johtaminen (10.10.2, 10.10.3)
 Text file	Tekstitiedosto
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Jokaisen sivun kirjanmerkin teksti otsikkotaulujen paikkamerkeillä, esim. {sheet} {page.description}; {prop:…} mille tahansa sivun tai projektin ominaisuudelle (oletus: sivun koko nimi ja kuvaus)
 Text of the connected device	Kytketyn laitteen teksti
 Text sizes are heights of the capitals (ISO 3098)	Tekstikoot ovat versaalikorkeuksia (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Lisäsijoitusten tekstejä hylätty, koska niiden toiminnoilla on muut: {}
@@ -4051,6 +4052,7 @@ Unknown override level: {}	Tuntematon ohitustaso: {}
 Unknown paper format {}	Tuntematon paperikoko {}
 Unknown picture type {}, use {}	Tuntematon kuvatyyppi {}, käytä: {}
 Unknown placeholder {} in the file name	Tuntematon paikkamerkki {} tiedoston nimessä
+Unknown placeholder {} in the text of the bookmarks	Tuntematon paikkamerkki {} kirjanmerkkien tekstissä
 Unknown property {} in the format	Tuntematon ominaisuus {} muotoilussa
 Unknown replacement table {} in the format	Tuntematon korvaustaulukko {} muotoilussa
 Unknown revision	Tuntematon revisio

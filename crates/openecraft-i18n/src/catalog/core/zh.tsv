@@ -2236,6 +2236,7 @@ Terminal, square (CH)	方形端子 (CH)
 Termination (from)	端接（起点）
 Termination (to)	端接（终点）
 Text file	文本文件
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	每页书签的文本，使用标题栏的占位符，例如 {sheet} {page.description}；{prop:…} 用于页面或项目的任何属性（默认：完整页名和描述）
 Text sizes are heights of the capitals (ISO 3098)	文本尺寸为大写字母高度 (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	附加放置的文本已丢弃, 因为其功能有其他文本: {}
 Texts of symbols that show a parameter of the placed symbol	显示所放置符号的参数的符号文本
@@ -2575,6 +2576,7 @@ Unknown mounting point: {}	未知的安装点：{}
 Unknown object: {}	未知对象：{}
 Unknown order of the bookmarks: {}	未知的书签排列：{}
 Unknown placeholder {} in the file name	文件名中有未知的占位符 {}
+Unknown placeholder {} in the text of the bookmarks	书签文本中有未知的占位符 {}
 Unknown revision	未知修订
 Unknown settings level: {}	未知的设置级别：{}
 Unknown symbol '{}'	未知符号“{}”

@@ -2340,6 +2340,7 @@ Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)
 Tessellation quality of imported 3D models	Kvalita teselace importovaných 3D modelů
 Text file	Textový soubor
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Text záložky každé stránky se zástupnými symboly rohových razítek, např. {sheet} {page.description}; {prop:…} pro libovolnou vlastnost stránky nebo projektu (výchozí: úplný název stránky a popis)
 Text sizes are heights of the capitals (ISO 3098)	Velikosti textů jsou výšky velkých písmen (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Texty dalších umístění zahozeny, protože jejich funkce mají jiné: {}
 Texts of symbols that show a parameter of the placed symbol	Texty symbolů, které zobrazují parametr umístěného symbolu
@@ -2710,6 +2711,7 @@ Unknown mounting point: {}	Neznámý montážní bod: {}
 Unknown object: {}	Neznámý objekt: {}
 Unknown order of the bookmarks: {}	Neznámé uspořádání záložek: {}
 Unknown placeholder {} in the file name	Neznámý zástupný symbol {} v názvu souboru
+Unknown placeholder {} in the text of the bookmarks	Neznámý zástupný symbol {} v textu záložek
 Unknown revision	Neznámá revize
 Unknown settings level: {}	Neznámá úroveň nastavení: {}
 Unknown symbol '{}'	Neznámý symbol '{}'
