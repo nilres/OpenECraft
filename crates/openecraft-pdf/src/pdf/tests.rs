@@ -727,7 +727,7 @@ fn mixed() -> Project {
     prj
 }
 
-fn on(paper: Paper, margin: f32) -> Options {
+fn on(paper: Paper, margin: f32) -> Options<'static> {
     Options { paper: Some(OnPaper::new(paper, margin).unwrap()), ..Default::default() }
 }
 
