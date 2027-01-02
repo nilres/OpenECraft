@@ -164,6 +164,26 @@ nothing is renumbered, and an identifier added later to a reordered level goes t
 use these aspects or letter codes are written in the file format 3. Templates start the structure of a machine, a process plant,
 a manufacturing line, a power supply system or a building with example identifiers.
 
+**Several identifiers at once.** `rename_structure --levels_below false` renames an
+identifier and leaves the levels below it. `replace_in_structure` replaces a text in
+the identifiers and their descriptions, `upper_case_structure` turns identifiers into
+upper case, and `paste_structure` defines rows copied from a spreadsheet (identifier,
+description); `--dry_run` only lists the changes. Pages, structure boxes, devices, cables,
+work areas and report blocks follow, in one undo step. A character that is not allowed is refused, and identifiers
+that get the same text become one only with `--merge`. A rename that would give several
+pages the same full name is refused and names them.
+In the structure management, *Edit several identifiers* does the same: it shows what
+changes before, and joins identifiers only when *Join identifiers that get the same text*
+is on. A rename there has the option *With the levels below*.
+
+**Texts and order of the identifiers.** An identifier has a description and a *Supplementary field*, a second
+text (`define_structure --supplement`). Both are translated as the other texts of the project: in a project with
+target languages, *Language* above the table shows and edits them in one of them (command `set_translation`),
+and the missing words list them. *Original designation* is what an identifier was called before its first rename;
+the levels below it, which only follow, keep their own. *Sort* puts the identifiers of an aspect, level by level,
+or the codes of a page aspect in the order of their text or their description (command `sort_structure`). It sorts
+once: afterwards they can be moved by hand again.
+
 **Letter codes.** *Structure management › Letter codes* chooses how the letters of
 the device tags are written: IEC 81346-2:2009 with one letter (`-K1` relay, `-Q1`
 contactor) or two letters (`-KF1`, `-QA1`), IEC 81346-2:2019 (`-SJ1` push button) or
@@ -217,6 +237,12 @@ of contents (a column per level); page numbers can count per designation, so tha
 it. Commands: `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+**Aspects that only describe a page.** *Only describe the page* in the structure management marks aspects that
+stay on the page and that its devices inherit, but that its full name leaves out: with the location
+marked, page 3 of `=F1+MC` is `=F1/3` in cross references, reports and page numbers. While two pages would
+then have one full name, the change is refused and names them, ten at most. Command:
+`set_structure_aspects --describing`.
+
 ## Live cross references
 
 Contacts show where their coil is (`/3.4`), coils show a
@@ -255,6 +281,16 @@ without a value of its own takes its device's (the properties
 function definition or the project). *Never* also leaves out the contact image of a main
 function and the cross reference of an interruption point. Commands:
 `set_cross_references --first_only`, `set_properties`.
+
+Further switches write references *In parentheses* (`(/3.4)`), with the *Row before the column* (`/3.B.4`),
+*Without the page on the same page* (`.4`) or with *Only the differing aspects of another page*: on a page of
+`=A1+CAB1` a target in `=A1+CAB2` is then `+CAB2/3.4`. *Prefix by the kind of the target page* gives references to
+overviews, reports or the panel layout a mark of their own. Command:
+`set_cross_references --parentheses --row_first --omit_same_page --differing_aspects --prefixes`.
+
+*Which representation types refer to each other* is a table of the ways a function is drawn: a cleared box
+switches the cross references of functions drawn as its row (single-line, say) to those drawn as its column
+(multi-line) off, in that direction only. Command: `set_cross_references --no_references single_line>multi_line`.
 
 Coils and thermal overload relays draw their contact image below the symbol, right of
 its connection points, so that it stays clear of the conductors of all poles. *Contact
@@ -466,6 +502,25 @@ base point, and the view follows the cursor when it leaves the page pane. Moving
 pressing the mouse over the page gives the page back to the pointer; F9 shows or hides
 the cursor. The keys stay with a text field that has the keyboard; they can be changed in
 *File › Settings › Keys and gestures*.
+
+With several symbols selected, the *Properties* pane lists below the other cards the
+properties their devices and their functions have in common, each list with a filter and
+*With values only*. A value they share is shown, *(several)* stands where they differ, and an
+inherited value is shown pale. An entry goes to all of them as one undo step, or to none when
+one refuses it; the button *Remove the value* beside the field removes the values of all. An
+empty field changes nothing where the values differ, and Esc drops what was typed. What names
+a single object (designation, terminal number and level, PLC address and channel, core) is not
+listed. *Home › Find › Select same type*, also in the context menu of the selection, adds
+everything of the same type on the page: the same symbols, wires, texts, shapes of the same
+form; items on a hidden or locked layer are left out. *Select same type in frame*, in the same
+places, takes only those inside the smallest frame around the selection: a structure box, a
+region or a device box. A symbol or text is inside by its insertion point, anything else with
+all of it. Command: `set_properties` with `objects`.
+
+*Paste* makes the copied devices new ones with the next free tags. *Paste and keep tags*
+(`Shift+V`) leaves their tags as they are: the functions join the device of the same tag, a
+further main function of it as an auxiliary one; cables get tags of their own either way.
+Command: `copy_items` with `tags` and `to_page`.
 
 ## Texts
 
@@ -768,6 +823,13 @@ channels of PLC cards with a device description that have no input / output symb
 that no potential connection point carries yet; drag one into the page (or click it, then
 into the page) to place it with tag, address and designations. Command:
 `list_unplaced`.
+
+*Take off the page* (context menu of a symbol) keeps a function of a device in the *Unplaced* tab,
+under *Kept with their data*: tag, function text, connection points, properties and ID stay, and a
+click or a drag places the same function again. Terminals, plug pins and PLC points stay with their
+strip, plug or card. With several symbols selected all their functions leave the page in one step; what cannot be kept
+stays there, still selected; pointing at the message shows why. The properties of a kept function are edited once it is placed. Deleting a symbol still deletes its function. Commands: `unplace_function`,
+`place_unplaced_function`, `create_unplaced_function`, `delete_unplaced_function`.
 
 Where a device appears, the command `list_placements` lists: its symbols on the pages and
 its items in the panel layout, each with its representation type (`multi_line`,

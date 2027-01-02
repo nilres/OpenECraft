@@ -26,7 +26,6 @@ use openecraft_core::collab::{
 use openecraft_core::finite::first_not_finite;
 use openecraft_core::inspection;
 use openecraft_core::model::{FileFormat, Project};
-use openecraft_core::structure::page_full_name;
 use openecraft_parts::api::error_codes;
 use openecraft_parts::api::{bearer_token, token_matches, ApiError, DirectoryTest};
 use openecraft_view::ProjectView;
@@ -734,7 +733,7 @@ fn refuse_not_finite(project: &Project) -> Result<()> {
     let index = |list: &str| path.split_once(&format!("{list}["))?.1.split_once(']')?.0.parse::<usize>().ok();
     let page = index("pages").filter(|_| path.starts_with("pages[")).and_then(|i| project.pages.get(i));
     let symbol = page.zip(index("].symbols")).and_then(|(page, i)| page.symbols.get(i)).filter(|s| !s.tag.is_empty());
-    let on = page.map(|page| format!(" on page {}", page_full_name(page))).unwrap_or_default();
+    let on = page.map(|page| format!(" on page {}", project.page_full_name(page))).unwrap_or_default();
     let of = symbol.map(|s| format!(" of {}", s.tag)).unwrap_or_default();
     Err(not_finite(&format!("{of}{on}"), &path))
 }
@@ -1731,7 +1730,7 @@ async fn sessions(State(state): State<AppState>, ClientIp(client): ClientIp, hea
             .locks
             .iter()
             .filter_map(|t| match t {
-                Target::Page(id) => entry.project.pages.iter().find(|p| p.id == *id).map(openecraft_core::structure::page_full_name),
+                Target::Page(id) => entry.project.pages.iter().find(|p| p.id == *id).map(|p| entry.project.page_full_name(p)),
                 Target::Project => None,
             })
             .collect();

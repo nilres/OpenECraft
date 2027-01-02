@@ -127,6 +127,7 @@ pub(crate) fn symbol_details(o: &SymbolInst, n: &SymbolInst) -> Vec<Detail> {
         (tr_const!("Mirrored"), o.mirror.to_string(), n.mirror.to_string()),
         (tr_const!("Further placement of"), placement_of(o), placement_of(n)),
         (tr_const!("Function definition"), o.function_def.clone(), n.function_def.clone()),
+        (tr_const!("Adopted tag"), o.adopted.to_string(), n.adopted.to_string()),
         (tr_const!("Auxiliary function"), o.auxiliary.to_string(), n.auxiliary.to_string()),
     ]);
     let (ov, nv) = (o.values.to_map(), n.values.to_map());
@@ -448,7 +449,7 @@ pub fn pending_with(prj: &Project, i: usize, connections: Option<&[Connection]>)
     // Both got the same number, so nothing differs: the page is another than the one released all the same.
     for id in &r.repaired.pages {
         let Some(at) = prj.pages.iter().position(|pg| pg.id == *id) else { continue };
-        let name = prj.pages[at].full_name();
+        let name = prj.page_full_name(&prj.pages[at]);
         let detail = Detail { field: tr_const!("Number replaced in a rescue copy"), old: String::new(), new: String::new() };
         let change = Change { kind: ChangeKind::Modified, what: tr_const!("Page"), id: *id, label: name.clone(), pos: P::default(), details: vec![detail] };
         match out.iter_mut().find(|p| p.page_id == *id) {

@@ -497,6 +497,77 @@ fn a_harness_laid_out_in_its_cabinet_gives_the_routes_and_lengths_of_its_wires()
     assert_eq!(lengths(&prj), drawn);
 }
 
+/// The done-when of roadmap 2.42 PR 12.
+#[test]
+fn a_shielded_cable_of_four_cores_runs_in_the_bundle_as_a_whole() {
+    use openecraft_core::harness::topology;
+    use openecraft_core::model::line::{Core, Shield};
+    use openecraft_core::model::Cable;
+    use openecraft_core::routing3d::cable_diameter;
+    use openecraft_harness_formats::{harness_export, kbl};
+    let mut s = demo_session();
+    run(&mut s, "store_harness_topology", json!({ "harness": "-WH1" })).unwrap();
+    run(&mut s, "place_harness", json!({ "harness": "-WH1", "enclosure": "+CAB1" })).unwrap();
+    let mut prj = s.project().unwrap().clone();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    // Four wires between the same two devices.
+    let ws = harness::wires(&prj, &an, "-WH1");
+    let ends = |w: &harness::HarnessWire| (w.from.0.clone().min(w.to.0.clone()), w.from.0.clone().max(w.to.0.clone()));
+    let most = ws.iter().filter(|w| w.bundled).map(ends).max_by_key(|e| ws.iter().filter(|w| ends(w) == *e).count()).unwrap();
+    let keys: Vec<_> = ws.iter().filter(|w| ends(w) == most).map(|w| w.key).take(4).collect();
+    let id = prj.new_id();
+    let rows = (1..=4).map(|n| Core { id: prj.new_id(), name: n.to_string(), connection: keys.get(n - 1).copied(), color: if n == 1 { "VT".into() } else { String::new() }, ..Default::default() }).collect();
+    let shield = Shield { id: prj.new_id(), name: "Braid".into(), ..Default::default() };
+    prj.cables.push(Cable { id, tag: "-W77".into(), cable_type: "LIYCY 4x0.75".into(), cores: "1 2 3 4".into(), cross_section: "0.75".into(), core_rows: rows, shields: vec![shield], ..Default::default() });
+    harness::assign_line(&mut prj, id, "-WH1");
+
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let ws = harness::wires(&prj, &an, "-WH1");
+    let cores: Vec<&harness::HarnessWire> = ws.iter().filter(|w| w.cable == "-W77").collect();
+    assert_eq!(cores.len(), keys.len());
+    assert!(cores.iter().all(|w| w.bundled && w.length == cores[0].length), "{cores:?}");
+    assert_eq!(cores.iter().find(|w| w.core == "1").unwrap().color, "VT");
+    // The cable itself is laid along the bundle, once.
+    let diameter = cable_diameter(prj.cable("-W77").unwrap());
+    let laid: Vec<_> = an.routing.items.iter().filter(|it| it.key == "-W77").collect();
+    assert!(laid.len() == 1 && laid[0].routed() && laid[0].diameter == diameter);
+    assert!((laid[0].length - 2.0 * prj.layout.routing.cable_reserve - (cores[0].length - prj.layout.wire_reserve)).abs() < 0.1);
+    let t = topology::of(&prj, &an, "-WH1").unwrap();
+    for seg in t.segments.iter().filter(|s| s.wires.iter().any(|&w| ws[w].cable == "-W77")) {
+        let own: Vec<_> = seg.wires.iter().map(|&w| ws[w].clone()).collect();
+        assert!(seg.diameter >= diameter && seg.diameter == harness::bundle_diameter(&own));
+        assert!(own.iter().any(|w| w.cable.is_empty()) || seg.diameter == diameter);
+    }
+    let doc = harness_export::document(&prj, &an, Some("-WH1")).unwrap();
+    assert_eq!(doc["harnesses"][0]["cables"][0]["shields"][0]["name"], "Braid");
+    assert!(kbl::export(&prj, &an, Some("-WH1")).unwrap().contains("<Id>Braid</Id>"));
+}
+
+#[test]
+fn a_segment_is_split_and_joined_by_the_commands() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "store_harness_topology", json!({ "harness": "-WH1" }), true, &[]);
+    let stored = prj.harnesses[0].clone();
+    let name = stored.segments[0].name.clone();
+    let split = step(&p, &prj, "split_harness_segment", json!({ "harness": "-WH1", "segment": name, "location": 0.25 }), true, &[]);
+    let h = &split.harnesses[0];
+    assert_eq!((h.nodes.len(), h.segments.len()), (stored.nodes.len() + 1, stored.segments.len() + 1));
+    let node = h.nodes.last().unwrap().name.clone();
+    let joined = step(&p, &split, "join_harness_segments", json!({ "harness": "-WH1", "node": node }), true, &[]);
+    assert_eq!((&joined.harnesses[0].nodes, joined.harnesses[0].segments.len()), (&stored.nodes, stored.segments.len()));
+    // The wires take the same way over both parts.
+    let mut s = demo_session();
+    run(&mut s, "store_harness_topology", json!({ "harness": "-WH1" })).unwrap();
+    let t = run(&mut s, "split_harness_segment", json!({ "harness": "-WH1", "segment": name })).unwrap();
+    let new = t["segment"].as_str().unwrap().to_string();
+    let through = |t: &Value, name: &str| t["routes"].as_array().unwrap().iter().filter(|r| r["segments"].as_array().is_some_and(|s| s.iter().any(|x| x == name))).count();
+    assert!(through(&t, &name) > 0);
+    assert_eq!(through(&t, &name), through(&t, &new));
+    assert!(run(&mut s, "split_harness_segment", json!({ "harness": "-WH1", "segment": "S99" })).unwrap_err().contains("No segment"));
+    assert!(run(&mut s, "split_harness_segment", json!({ "harness": "-WH1", "segment": name, "location": 2 })).is_err());
+}
+
 #[test]
 fn the_material_of_a_harness_is_listed_with_what_of_it_is_billed() {
     let mut s = demo_session();

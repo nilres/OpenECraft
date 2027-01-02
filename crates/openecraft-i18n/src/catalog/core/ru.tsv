@@ -2,6 +2,7 @@
 (any)	(любой)
 (missing main function)	(отсутствует главная функция)
 (no part)	(без изделия)
+- - closes a loop, not to scale	- - замыкает петлю, не в масштабе
 // branch not to scale	// ответвление не в масштабе
 1 · First circuit: push buttons and lamps	1 · Первая цепь: кнопки и лампы
 10 · Pump room	10 · Насосная
@@ -26,14 +27,17 @@
 8 · Control cabinets in a line-up	8 · Шкафы управления в ряд
 9 · Electrical room	9 · Электрощитовая
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Документ PDF/A не допускает ни пароля, ни вывода только для чтения
 A blind is lowered by 0 to 1 of its window	Жалюзи опущены на долю от 0 до 1 высоты окна
 A checkpoint needs a name	Контрольной точке нужно имя
 A column of a view has only a header, a format and a width	У столбца представления есть только заголовок, формат и ширина
 A corner of the region is no finite number	Угол области не является конечным числом
 A corner of the region lies more than {} mm from the origin	Угол области лежит дальше {} мм от начала координат
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коэффициент естественной освещённости лежит между 0 и 100 %; 0 берёт значение назначения
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Устройство или принадлежность прикручены к листу, но в изделии не указаны крепежные отверстия, или устройство стоит в двери, а в изделии не указан вырез. Тогда схема сверления и программы станков предполагают два отверстия в противоположных углах или вырез по контуру (Ø 22.5 мм для устройств управления и сигнализации), что может не подойти. Исправление: введите крепежные отверстия или вырез изделия по чертежу производителя либо выключите для элемента параметр Обработка и сделайте их вручную.
 A device tag must not be empty	Обозначение устройства не может быть пустым
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Ткань пропускает от 0 до 1 света, а её отверстия составляют не больше этой доли
+A harness goes with the source harness, an enclosure with the source panel	Жгут указывается с источником harness, корпус с источником panel
 A harness or a cable accessory shows a tag other than the name of its device	Жгут или принадлежность кабеля показывает обозначение, отличное от имени своего устройства
 A let line is a variable, not an element	Строка let — это переменная, а не элемент
 A letter code has the letters A to Z only: {}	Буквенный код содержит только буквы от A до Z: {}
@@ -123,6 +127,7 @@ Align top	Выровнять по верхнему краю
 All aspects (with product)	Все аспекты (с изделием)
 All devices of page {} are in the schematic already	Все устройства листа {} уже есть на схеме
 All symbols of the library instead of those the project uses	Все символы библиотеки вместо тех, что используются в проекте
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Также если связанные файлы не собраны в проекте: они пропускаются (по умолчанию: экспорт отклоняется)
 American wire gauge	Американский калибр проводов (AWG)
 Ammeter	Амперметр
 Ammeter, reactive current	Амперметр реактивного тока
@@ -135,6 +140,7 @@ An enclosure cannot be its own template	Корпус не может быть с
 An enclosure or panel item shows a tag other than the name of its device	Корпус или элемент компоновки показывает обозначение, отличное от имени своего устройства
 An escape route has at least two points	У эвакуационного пути должно быть не менее двух точек
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Ширина эвакуационного пути от {} до {} mm; более широкий путь — это открытая зона или несколько путей
+An export profile cannot keep a password: everyone who opens the project could read it	Профиль экспорта не может хранить пароль: его мог бы прочитать каждый, кто откроет проект
 An observer has to stand in the floor plan of {}	Наблюдатель должен стоять в плане {}
 An option cannot hide all pages	Опция не может скрыть все листы
 An outline has 3 to {} corners, not {}	У контура от 3 до {} углов, а не {}
@@ -154,6 +160,7 @@ Approvals	Сертификаты соответствия
 Approved by	Утвердил
 Areas filled with a colour of their own are filled in the colour of their line.	Области, залитые собственным цветом, заливаются цветом своей линии.
 Arms {} and {}	Плечи {} и {}
+As drawn	Как начерчено
 Asset number	Инвентарный номер
 Assumed	Принято
 Author of the last revision	Автор последней ревизии
@@ -206,6 +213,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Проводник �
 Bonding conductor {} – {} has no cross-section	У проводника уравнивания потенциалов {} – {} не задано сечение
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Проводник уравнивания потенциалов {} – {} имеет сечение {} мм², требуется не менее {} мм²
 Bonding {}	Уравнивание потенциалов {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Закладки по дереву страниц (structure, по умолчанию) или группой на каждый тип страницы (page_type)
 Both ends	Оба конца
 Bounce time	Время дребезга
 Brake (electromagnetic)	Тормоз (электромагнитный)
@@ -312,6 +320,7 @@ Changeover switch, cam operated	Перекидной выключатель с �
 Changeover switch, cam profile operated	Перекидной выключатель с приводом от профильного кулачка
 Changeover switch, manually operated	Перекидной выключатель с ручным приводом
 Changeover switch, roller operated	Перекидной выключатель с роликовым приводом
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Кодировка списка: utf-8 (по умолчанию), utf-8-bom (с меткой BOM) или windows-1252; отсутствующий в ней символ — ошибка
 Check schemes	Схемы проверки
 Check valve	Обратный клапан
 Checked	Проверено
@@ -553,6 +562,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Обозначе
 Device tag {} must not contain the reserved character {}	Обозначение устройства {} не должно содержать зарезервированный знак {}
 Device tag {} must start with -, =, + or #	Обозначение {} должно начинаться с -, =, + или #
 Device {} does not exist	Устройство {} не существует
+Device {} is not on the pages to copy	Устройства {} нет на копируемых листах
 Devices and connection points	Устройства и точки подключения
 Devices by structure	Устройства по структуре
 Devices by type	Устройства по типу
@@ -610,11 +620,13 @@ Door leaf {} (front view)	Створка двери {} (вид спереди)
 Double socket outlet with PE	Двойная розетка с заземляющим контактом
 Downstream	Нижестоящий
 Downward shift of the connection point designations	Сдвиг обозначений точек подключения вниз
+Downwards	Вниз
 Drag chain	Кабельная цепь
 Drawing number	Номер чертежа
 Drill	Сверло
 Drilling	Сверление
 Drilling and milling centre	Сверлильно-фрезерный центр
+Drilling data	Данные сверления
 Drive type	Тип привода
 Driven by	Приводится от
 Driven machine	Приводимый механизм
@@ -675,6 +687,7 @@ Enclosure body	Корпус шкафа
 Enclosure climate	Климат корпуса
 Enclosure light	Светильник шкафа
 Enclosure not found - choose another one in the page properties	Корпус не найден – выберите другой в свойствах листа
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	Корпус, одиночные провода которого перечисляются, например +CAB1 (по умолчанию: все)
 Enclosures and panel items bound to the device of their tag	Корпуса и элементы компоновки привязаны к устройству своего обозначения
 Encoder	Энкодер
 End bracket	Концевой держатель
@@ -711,9 +724,11 @@ Escape route {}: {} m of it lie outside the rooms of its level or in furniture a
 Estimated	Оценено
 Every page and all data of the project	Все листы и все данные проекта
 Every page but the report pages; the report blocks stay to generate them again	Все листы, кроме листов отчётов; блоки отчётов остаются, чтобы сформировать их заново
+Every wire of the list was exported already and has not changed since	Каждый провод списка уже экспортирован и с тех пор не изменился
 Excel workbook	Книга Excel
 Exhaust {} open to the atmosphere (no silencer)	Выпуск {} открыт в атмосферу (нет глушителя)
 Explosion protection marking	Маркировка взрывозащиты
+Exported wires that were deleted or changed (CSV)	Экспортированные провода, которые удалены или изменены (CSV)
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Экспортирует спецификацию с основными данными позиций; импортирует номера ERP, цены, запасы и сроки поставки
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	Экспортирует устройства и соединения «точка – точка» для проектирования печатных плат; импортирует назначения изделий и описания компонентов
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Экспортирует устройства и потенциалы как список цепей KiCad для редактора печатных плат; импортирует номера изделий и описания из списка цепей или спецификации KiCad (CSV)
@@ -729,6 +744,7 @@ Fail-safe	Отказобезопасный
 Fan 1-phase	Вентилятор однофазный
 Fan 3-phase	Вентилятор трёхфазный
 Fan 3-phase, 6 terminals	Вентилятор трёхфазный, 6 выводов
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Быстрый просмотр в сети: программа показывает страницы PDF на веб-сервере, не загружая сначала весь файл
 Feeder 1	Фидер 1
 Feeder 2	Фидер 2
 Ferrule from	Наконечник, начало
@@ -1141,6 +1157,7 @@ Limit switch NO (NFPA)	Концевой выключатель, замыкающ
 Line reactor	Сетевой дроссель
 Linear motor 3-phase	Линейный двигатель трёхфазный
 Lines of the type {} are drawn dashed.	Линии типа {} рисуются штриховыми.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Связанные файлы, не собранные в проекте: {}. Сначала соберите их или экспортируйте без них (skip_missing)
 List of values	Список значений
 Lists of devices outside the pages bound to the device of their tag	Списки устройств вне страниц привязаны к устройству своего обозначения
 Literal braces	Фигурные скобки (буквально)
@@ -1177,6 +1194,7 @@ Macro {} has version {} and version {} (page {})	Макрос {} имеет ве
 Macro {}: the macro changed since this box was placed. Update the box first	Макрос {}: макрос изменился после размещения этой рамки. Сначала обновите рамку
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Сначала обновите рамку
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Обновление рамки начертит вместо него макрос стандарта {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Макрос {}: схема обновления берёт только некоторые его рамки, а проект хранит один макрос с каждым именем. Обновите все его рамки
 Macros {} and {} have the same item number {}	Макросы {} и {} имеют одинаковый номер элемента {}
 Magnetic sensor	Магнитный датчик
 Magnetic trip current	Ток срабатывания электромагнитного расцепителя
@@ -1348,6 +1366,7 @@ NO contact, on-delay KT (GOST)	Замыкающий контакт с задер
 NO contact, on-delay TLR (JIS)	Замыкающий контакт с задержкой срабатывания TLR (JIS)
 NO contact, timed closing (NFPA)	Замыкающий контакт с выдержкой времени на замыкание (NFPA)
 Nailboard {}	Плаз {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Имя каждого файла с заполнителями основных надписей, / между папками, напр. {page.function}/{page.name} {page.description}; {prop:…} для любого свойства страницы или проекта (по умолчанию: полное имя страницы)
 Name written as creator and editor	Имя, записываемое как автор и редактор
 Names building level {}, which the files do not have	Ссылается на этаж {}, которого нет в файлах
 Names enclosure {}, which the files do not have	Ссылается на корпус {}, которого нет в файлах
@@ -1371,7 +1390,6 @@ No connection between {} and {}	Нет соединения между {} и {}
 No devices to add to the single-line diagram	Нет устройств для добавления на однолинейную схему
 No document embedded - choose a file in the page properties	Документ не встроен – выберите файл в свойствах листа
 No enclosure has a hole or a cutout	Ни в одном корпусе нет отверстия или выреза
-No enclosure in the panel layout yet.	В компоновке шкафа ещё нет корпуса.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Нет свободного места для кабельного ввода на сторонах, через которые может выйти кабель: освободите место или добавьте фланец кабельного ввода
 No furniture and no task area {}	Нет мебели и рабочей зоны {}
 No identifying letter for the device tag.	Нет буквенного кода для обозначения устройства.
@@ -1386,6 +1404,7 @@ No luminaires	Нет светильников
 No option content is kept without a page under the id {}	Под id {} нет содержимого опций, сохранённого без листа
 No option {}	Нет опции {}
 No page or page item with id {}	Нет листа или элемента листа с идентификатором {}
+No part of a device has this ID: it was removed since the export, or the file is of another project	Ни у одного изделия устройства нет такого ID: оно удалено после экспорта или файл относится к другому проекту
 No pin {} on plug {}	Нет контакта {} на штекере {}
 No plugs	Нет разъёмов
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	Ни одно свойство файла не носит имя свойства проекта: определите свойство с таким именем или назначьте их через map
@@ -1395,6 +1414,7 @@ No revision style with the ID {}	Нет стиля ревизии с ID {}
 No revision style {}	Нет стиля ревизии {}
 No room has luminaires or asks for light	Ни у одного помещения нет светильников или требований к свету
 No segment template named {}	Нет шаблона сегмента с именем {}
+No single wire is routed in the panel layout: place the devices and check the open wires	В компоновке шкафа не проложен ни один одиночный провод: разместите устройства и проверьте открытые провода
 No subproject {}	Нет подпроекта {}
 No such page or level	Нет такой страницы или такого уровня
 No such reference drawing on the page	Нет такого опорного чертежа на странице
@@ -1403,6 +1423,7 @@ No symbol {} in the project	Нет символа {} в проекте
 No template of the user is named {}	Нет пользовательского шаблона с именем {}
 No terminal {}	Нет клеммы {}
 No window {}	Нет окна {}
+No wire {} in the list	В списке нет провода {}
 No wires at the pins of {}	Нет проводов на контактах {}
 Nominal discharge current	Номинальный разрядный ток
 Non-return valve	Обратный клапан
@@ -1434,6 +1455,7 @@ Not actuated	Не задействовано
 Not an Excel workbook (.xlsx)	Не книга Excel (.xlsx)
 Not connected	Не подключён
 Not found	Не найдено
+Not grouped	Без группировки
 Not in the single-line diagram	Нет на однолинейной схеме
 Not of the form the reader takes: {}	Не той формы, которую принимает чтение: {}
 Not reached	Не достигнуто
@@ -1474,6 +1496,8 @@ OK, Not OK or Not applicable	OK, Не OK или Не применимо
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Объекты копируются только на лист схемы, обзора или графики; лист {} не относится ни к одному из них
 Observer {}	Наблюдатель {}
 Octagon	Восьмиугольник
+Of the free space	По свободному месту
+Of the nearest rail or duct	По ближайшей рейке или каналу
 Office	Офис
 Ohm	Ом
 Ohmmeter	Омметр
@@ -1492,6 +1516,7 @@ Only another enclosure can be bayed there	Туда можно пристроит
 Only devices are mounted on a rail	На рейку монтируются только устройства
 Only revisions that are not released can be submitted	Отправить можно только невыпущенные ревизии
 Only symbols of the symbol library can be scaled	Масштабировать можно только символы из библиотеки символов
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Только эти провода через точку с запятой, каждый по двум концам (-S1:13|-K1:A1), номеру или ID; между одними и теми же концами номер после них указывает один провод (-S1:13|-K1:A1|12), #2 — второй (по умолчанию: все провода источника)
 Only {}	Только {}
 Only {} of {} items were sent: {} cannot be written ({})	Отправлено только {} из {} элементов: не удаётся записать {} ({})
 Open area	Открытая зона
@@ -1559,6 +1584,7 @@ PCT loop {}: devices not in the schematic yet: {}	Контур КИПиА {}: у
 PCT loops	Контуры КИПиА
 PDF document	Документ PDF
 PDF document (bookmarks, linked cross references)	Документ PDF (закладки, связанные перекрёстные ссылки)
+PDF document with its linked documents (ZIP)	Документ PDF со связанными документами (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	Документы и метаданные PDM (JSON)
 PE	PE
@@ -1601,7 +1627,7 @@ Pack upwards	Сдвинуть вверх
 Page / column (3.4.1)	Лист / столбец (3.4.1)
 Page designation	Обозначение листа
 Page designation (=A1+CAB1&EFS)	Обозначение листа (=A1+CAB1&EFS)
-Page name	Имя листа
+Page list	Список листов
 Page number	Номер листа
 Page numbers used more than once	Номера страниц, использованные несколько раз
 Page order	Порядок листов
@@ -1620,6 +1646,7 @@ Page {}: its enclosure no longer exists	Лист {}: его корпус бол�
 Page {}: mounting layout pages stay in the main project	Лист {}: листы монтажного плана остаются в основном проекте
 Page {}: pages of the panel layout and of buildings stay in their project	Лист {}: листы компоновки шкафа и зданий остаются в своём проекте
 Page {}: unknown symbol {}	Страница {}: неизвестный символ {}
+Pages as PDF documents (ZIP)	Страницы как документы PDF (ZIP)
 Pages of subproject {} cannot be taken out again	Листы подпроекта {} нельзя вынести повторно
 Panel 1	Шкаф 1
 Panel 2	Шкаф 2
@@ -1642,8 +1669,7 @@ Part accessories	Принадлежности изделий
 Part description	Описание изделия
 Part differs	Изделие отличается
 Part note	Примечание к изделию
-Part numbers	Номера изделий
-Part numbers that differ only in case	Номера изделий, различающиеся только регистром
+Part {} has no position number in the bill of materials	У изделия {} нет номера позиции в спецификации
 Part {} is {} in the PLM system (used by {})	Изделие {} в системе PLM имеет состояние {} (используется: {})
 Partial	Частично
 Partition {}	Перегородка {}
@@ -1654,6 +1680,9 @@ Passing NO contact, both directions	Кратковременно замыкаю�
 Passing NO contact, on actuation	Кратковременно замыкающий контакт, при срабатывании
 Passing NO contact, on release	Кратковременно замыкающий контакт, при возврате
 Passive components	Пассивные компоненты
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Пароль, который программа чтения запрашивает перед открытием PDF, из букв, цифр и знаков английской клавиатуры; файл шифруется AES-256 (не с pdfa)
+Per manufacturer	По производителям
+Per product group	По группам продуктов
 Performance level (PL)	Уровень эффективности защиты (PL)
 Permitted (s)	Допустимо (s)
 Phase (L)	Фазный проводник (L)
@@ -1708,8 +1737,9 @@ Pollution degree	Степень загрязнения
 Port size	Размер присоединения
 Port {} has more than {} cables	У порта {} больше {} кабелей
 Port {} is connected more than once	Порт {} подключён более одного раза
-Pos	Поз.
 Position (mm)	Положение (мм)
+Position number {} of the bill of materials is given to several parts: {}	Номер позиции {} спецификации присвоен нескольким изделиям: {}
+Position numbers of the bill of materials	Номера позиций спецификации
 Position of the main function	Положение главной функции
 Position switch NC	Путевой выключатель, размыкающий
 Position switch NC LS (JIS)	Позиционный выключатель, размыкающий контакт LS (JIS)
@@ -1986,6 +2016,8 @@ Row without a key not taken: {}	Строка без ключа не принят
 Row {} not found	Строка {} не найдена
 Row {}: no job	Строка {}: нет задания
 Row {}: unknown status {}	Строка {}: неизвестный статус {}
+Row {}: {}	Строка {}: {}
+Rows {} and {} have the same identifier {}	У строк {} и {} один и тот же идентификатор {}
 Rule check {}	Проверка правила {}
 Rule checks	Проверки правил
 Rule set verification	Проверка по наборам правил
@@ -2070,6 +2102,7 @@ Sensor	Датчик
 Sensor and measurement	Датчики и измерения
 Sensor, measuring transducer	Датчик, измерительный преобразователь
 Sensors	Датчики
+Separator of the fields: semicolon (default), comma or tab	Разделитель полей: semicolon (точка с запятой, по умолчанию), comma (запятая) или tab (табуляция)
 Sequential (1, 2, 3 …)	Последовательно (1, 2, 3 …)
 Serial number	Серийный номер
 Service unit	Блок подготовки воздуха
@@ -2079,6 +2112,8 @@ Setting range	Диапазон уставок
 Setting range of the motor protection switch	Диапазон уставок автомата защиты двигателя
 Setting {} takes a single value, not a list or an object: its value is left out	Настройка {} принимает одно значение, а не список или объект: её значение пропускается
 Setting {} takes a whole number from {} to {}: {} is read as {}	Настройка {} принимает целое число от {} до {}: {} читается как {}
+Several copper bars are named {}: use the id	Несколько медных шин имеют имя {}: используйте ID
+Several pages would have the same full name: {}. Rename or renumber them first	У нескольких листов было бы одинаковое полное имя: {}. Сначала переименуйте или перенумеруйте их
 Sheath colour	Цвет оболочки
 Sheath material	Материал оболочки
 Shed roof	Односкатная крыша
@@ -2236,7 +2271,6 @@ Suitable for drag chains	Для кабельных цепей
 Sum	Сумма
 Sun {} h a year, {} h where it shines longest	Солнце {} h в год, {} h там, где оно светит дольше всего
 Supplementary bonding	Дополнительное уравнивание потенциалов
-Supplementary field	Дополнительное поле
 Supplementary fields	Дополнительные поля
 Suppliers	Поставщики
 Supply and metering	Электроснабжение и учёт
@@ -2322,6 +2356,7 @@ Termination (from)	Оконцевание (от)
 Termination (to)	Оконцевание (до)
 Tessellation quality of imported 3D models	Качество тесселяции импортированных 3D-моделей
 Text file	Текстовый файл
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Текст закладки каждой страницы с заполнителями основных надписей, напр. {sheet} {page.description}; {prop:…} для любого свойства страницы или проекта (по умолчанию: полное имя страницы и описание)
 Text sizes are heights of the capitals (ISO 3098)	Размеры текстов являются высотами прописных букв (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Тексты дополнительных размещений удалены, так как у их функций другие: {}
 Texts of symbols that show a parameter of the placed symbol	Тексты символов, показывающие параметр размещённого символа
@@ -2331,6 +2366,7 @@ The DXF file is incomplete: its end is missing	Файл DXF неполный: о
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	В документе FreeCAD нет устройств OpenECraft (объектов со свойством OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) используется более одного раза
 The KiCad symbol library has no symbols	В библиотеке символов KiCad нет символов
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF можно читать, печатать и копировать, но не изменять и не комментировать; программы чтения соблюдают это правило, это не замок (не с pdfa)
 The PDF has no pages that can be read	В PDF нет листов, которые можно прочитать
 The PLC has no input or output {}	У ПЛК нет входа или выхода {}
 The SolidCraft design has no bodies	В проекте SolidCraft нет тел
@@ -2347,6 +2383,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Должен быть
 The board has no outline on the layer Edge.Cuts	У платы нет контура на слое Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Ряд шкафов в своём помещении: Г-образный план, внутренняя стена, дверь и окно, ряд шкафов на своём месте, рейка с розеткой на стене, настенный аварийный светильник и кабельный лоток под потолком.
 The cable of {} needs at least {} cores	Кабелю {} нужно не менее {} жил
+The cell holds a formula without a value: {}	Ячейка содержит формулу без значения: {}
 The change would change what {} stands for in another element	Изменение изменило бы значение {} в другом элементе
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Выбранной схемы проверки больше нет ни в одном стандарте проекта, и она не действует: выберите другую или восстановите её файл
 The codes set class by class for this project; a project template passes them on	Коды, заданные по классам для этого проекта; шаблон проекта передаёт их дальше
@@ -2375,8 +2412,10 @@ The drawing refers to the block {}, which it does not define	Чертёж ссы
 The embedded copy of the reference drawing is damaged	Встроенная копия опорного чертежа повреждена
 The embedded document {} is damaged	Встроенный документ {} повреждён
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Для исключения Ø{} нужно сверло, на координатно-пробивном прессе – круглый пуансон: T{} им не является
+The export lacks the linked file {}: it is not collected in the project	В экспорте отсутствует связанный файл {}: он не собран в проекте
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Профиль экспорта {} взят из стандарта {}: чтобы изменить профиль проекта, удалите его из стандарта или уберите стандарт из списка
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Глаза наблюдателя находятся не менее чем в 300 mm над полом и ниже потолка на {} mm
+The file has this ID more than once; the first row counts	Этот ID встречается в файле несколько раз; учитывается первая строка
 The file holds no symbols: export the symbol library itself in EPLAN	Файл не содержит символов: экспортируйте в EPLAN саму библиотеку символов
 The file is damaged or not a project of Elektroplanung	Файл повреждён или не является проектом Elektroplanung
 The file is empty	Файл пуст
@@ -2440,6 +2479,8 @@ The mounting plate of {} does not fit into {}	Монтажная панель и
 The netlist has no component {} with connected pins	В списке цепей нет компонента {} с подключёнными контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	В списке цепей нет разъёмов (обозначения J, P, X, CN, TB): укажите компоненты, контакты которых являются подключениями платы
 The next free id is already in use	Следующий свободный идентификатор уже занят
+The node {} does not lie between two segments	Узел {} не лежит между двумя сегментами
+The node {} has connectors: its segments end there	У узла {} есть соединители: его сегменты там заканчиваются
 The number of the simulation step is too large: {}	Слишком большое число в шаге симуляции: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Схемы нумерации, выбранной для индекса ревизии, больше нет ни в одном стандарте проекта, и она не действует: выберите другую или восстановите её файл
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Схема нумерации вида {} взята из стандарта {}, ниже по списку, чем {}
@@ -2462,12 +2503,14 @@ The pages were changed after the submission; submit the revision again	Лист�
 The pairs the current passes through name connection point {}, which the definition does not have	Пары, через которые проходит ток, называют точку подключения {}, которой нет в определении
 The part numbers {} differ only in case	Номера изделий {} различаются только регистром
 The part {} belongs in {}	Изделие {} должно быть в {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Пароль PDF содержит до 127 букв, цифр и знаков английской клавиатуры
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	На схеме экран показан на других концах, чем указано для кабеля; список соединений следует схеме. Решение: разместите символ экрана кабеля на каждом конце, где экран подключён, или измените концы экрана кабеля.
 The plot boundary crosses itself	Граница участка пересекает сама себя
 The plot boundary encloses no area	Граница участка не охватывает площади
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Граница участка не является многоугольником: она пересекает сама себя или имеет менее трёх углов
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка листа {} взята из стандарта {}: чтобы изменить рамку проекта, удалите её из стандарта или уберите стандарт из списка
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблица стилей печати взята из стандарта {}: чтобы изменить таблицу проекта, удалите её из стандарта или уберите стандарт из списка
+The position numbers would go beyond {}: choose a smaller start or step	Номера позиций превысили бы {}: выберите меньшее начало или меньший шаг
 The program name is longer than {} characters	Имя программы длиннее {} символов
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Имя программы {} не является номером, как имя первой программы: задайте цифры в качестве его конца (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Имя программы {} занято, зарезервировано или слишком длинное: программа называется {}
@@ -2478,12 +2521,17 @@ The project does not open: {}	Проект не открывается: {}
 The project file {} is missing	Файл проекта {} отсутствует
 The project folder holds a backup of {}: {}	В папке проекта есть резервная копия от {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Папка проекта слишком велика для ежедневной резервной копии (более {} МБ)
+The project has no ID yet, by which its wires are recognised: save it first	У проекта ещё нет ID, по которому узнаются его провода: сначала сохраните его
+The project has no copper bars	В проекте нет медных шин
 The project has no device of this tag	В проекте нет устройства с этим обозначением
+The project has no linked files collected in it	В проекте нет собранных связанных файлов
 The project has no panel layout	В проекте нет компоновки шкафа
 The project has no report blocks	В проекте нет блоков отчётов
+The project has several copper bars: name one	В проекте несколько медных шин: укажите одну
 The project has several enclosures: name one	В проекте несколько корпусов: укажите один
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Проект сохранён в формате файла {} более новой версией OpenECraft; эта версия ({}) открывает форматы файлов до {}. Обновите OpenECraft, чтобы открыть его.
 The project is in the older file format {}: upgrade it first	Проект имеет устаревший формат файла {}: сначала преобразуйте его
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	В проекте есть номера позиций спецификации, но у какого-то изделия его нет или у нескольких изделий он одинаков, поэтому список, называющий изделия по позиции, неоднозначен. Исправление: пронумеруйте изделия без номера на панели «Спецификация» или измените там один из номеров.
 The project name must not contain these characters: {}	Имя проекта не должно содержать эти символы: {}
 The project name must not end in a dot or a space	Имя проекта не должно заканчиваться точкой или пробелом
 The project name must not start with a dot	Имя проекта не должно начинаться с точки
@@ -2510,10 +2558,15 @@ The revision is not approved	Ревизия не утверждена
 The revision is not in review	Ревизия не находится на рецензировании
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Выбранного стиля ревизий больше нет ни в одном стандарте проекта, и он не действует: выберите другой или восстановите его файл
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Помещение с рядом шкафов и насосами: двигатели насосов, питаемые через кабельные вводы в крышах шкафов, насос и бак на полу, шаровые краны и манометр на стене, а также трубы DN25 водяного контура, проложенные в 3D вдоль трассы трубопровода на стене.
+The row has no ID	В строке нет ID
+The row has no quantity	В строке нет количества
+The row is for the part {}, the project has {} there	Строка относится к изделию {}, а в проекте там {}
+The rows of the part have different position numbers: {}	В строках изделия указаны разные номера позиций: {}
 The scale must be greater than 0	Масштаб должен быть больше 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Раздел [mill_lift] должен поднять инструмент в строке перед {x} и {y} и опустить его в строке после них
 The section [{}] needs the placeholders {}	Разделу [{}] нужны подстановки {}
 The section needs a name	Разделу нужно имя
+The segment {} has no length to split there	У сегмента {} там нет длины для разделения
 The separator of join stays its first argument	Разделитель join остаётся его первым аргументом
 The sides of the outline cross or touch each other	Стороны контура пересекаются или касаются друг друга
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Симуляция остановилась на {} с в шаге {}: схеме и программе ПЛК нужно слишком много вычислений. Задайте меньшее ожидание или более длинный цикл ПЛК
@@ -2528,10 +2581,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	В шаблоне нет ни одного раздела
 The template is longer than {} characters	Шаблон длиннее {} символов
 The template of {} has no section [{}]	В шаблоне станка {} нет раздела [{}]
+The text to find must not be empty	Искомый текст не должен быть пустым
 The time of day is 0 to 24 hours	Время суток от 0 до 24 часов
 The time zone is -12 to 14 hours from UTC	Часовой пояс от -12 до 14 часов относительно UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Основная надпись {} взята из стандарта {}: чтобы изменить надпись проекта, удалите её из стандарта или уберите стандарт из списка
 The turn or the corner radius is not a number	Поворот или радиус угла не является числом
+The update scheme needs a name	Схеме обновления нужно имя
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема обновления {} взята из стандарта {}: чтобы изменить собственную схему проекта, удалите её из стандарта или уберите стандарт из списка
 The view {} has no input named {}	В представлении {} нет поля ввода с именем {}
 The wall zone and the distance of the points cannot be negative	Зона у стен и расстояние между точками не могут быть отрицательными
 The weather file has {} of the 8760 hours of a year	В файле погоды {} из 8760 часов года
@@ -2565,6 +2621,7 @@ This is no file of a CNC machine	Это не файл станка с ЧПУ
 This is subproject {} of {}	Это подпроект {} проекта {}
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Эта программа срезает удерживающие перемычки: деталь, которая ещё находится в листе, отделится. Сначала выломайте или закрепите детали
 This project is not a subproject	Этот проект не является подпроектом
+This quantity is counted by the program: change what it counts	Это количество считает программа: измените то, что она считает
 Thousand circular mils	Тысяча круговых милов
 Threads	Резьбы
 Through hole	Сквозное отверстие
@@ -2597,6 +2654,8 @@ Timer relay coil, on-delay	Катушка реле времени, с задер
 Title block {} comes from standard {}, further down the list than {}	Основная надпись {} взята из стандарта {}, ниже по списку, чем {}
 Title blocks and report forms	Основные надписи и формы отчётов
 To order	Заказать
+To the left	Влево
+To the right	Вправо
 Tonne	Тонна
 Tool number {} is used twice	Номер инструмента {} используется дважды
 Tool {} has no usable size	У инструмента {} нет пригодного размера
@@ -2654,6 +2713,7 @@ Two connection symbols on page {} lie on the same point	Два символа с
 Two devices of this run would get the tag {}	Два устройства этой нумерации получили бы обозначение {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Два номера рядом нельзя различить: задайте одному ширину, как в {number:3}
 Two pages would get the same name	Два листа получили бы одно и то же имя
+Two pages would have the same full name: {}. Rename or renumber them first	У двух листов было бы одно полное имя: {}. Сначала переименуйте или перенумеруйте их
 Two points of an escape route lie on each other	Две точки эвакуационного пути лежат друг на друге
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Две программы получили бы одно имя: нужно {enclosure} или {enclosure_number}, а также {sheet} или {number}
 Two-way switch (installation)	Проходной выключатель (электроустановочный)
@@ -2673,25 +2733,34 @@ Unit of length of imported 3D models that name none	Единица длины и
 Unit of measurement	Единица измерения
 Unit price	Цена за единицу
 Unknown cable {}	Неизвестный кабель {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Неизвестная кодировка {}, используйте utf-8, utf-8-bom или windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Неизвестный объём копирования {}: укажите full, without_reports, header или interactive
 Unknown function {}	Неизвестная функция {}
 Unknown function {} in the formula	Неизвестная функция {} в формуле
-Unknown handle: {}	Неизвестная точка захвата: {}
 Unknown job {}	Неизвестное задание {}
 Unknown kind of furniture: {}	Неизвестный вид мебели: {}
 Unknown letter-code class: {}	Неизвестный класс буквенного кода: {}
 Unknown mounting point: {}	Неизвестная точка монтажа: {}
 Unknown object: {}	Неизвестный объект: {}
+Unknown order of the bookmarks: {}	Неизвестный порядок закладок: {}
+Unknown page aspect: {}	Неизвестный аспект листа: {}
+Unknown placeholder {} in the file name	Неизвестный заполнитель {} в имени файла
+Unknown placeholder {} in the text of the bookmarks	Неизвестный заполнитель {} в тексте закладок
 Unknown revision	Неизвестная ревизия
+Unknown scope {}, use all or new	Неизвестный объём {}, используйте all или new
+Unknown separator {}, use semicolon, comma or tab	Неизвестный разделитель {}, используйте semicolon, comma или tab
 Unknown settings level: {}	Неизвестный уровень настроек: {}
+Unknown source {}, use panel, harness or all	Неизвестный источник {}, используйте panel, harness или all
 Unknown symbol '{}'	Неизвестный символ '{}'
 Unknown tool {}	Неизвестный инструмент {}
 Unknown type {}	Неизвестный тип {}
 Unknown use of a room: {}	Неизвестное назначение помещения: {}
 Unknown variable {}	Неизвестная переменная {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Неизвестный масштаб {}: keep, page или от 10 до 1600 процентов
 Unused connection points	Неиспользуемые точки подключения
 Upper limit of the setting range	Верхняя граница диапазона уставок
 Upstream	Вышестоящий
+Upwards	Вверх
 User defined	Пользовательский
 User symbols	Пользовательские символы
 Utilisation (%)	Загрузка (%)
@@ -2751,18 +2820,22 @@ Wattmeter and varmeter, recording	Ваттметр и варметр регис�
 Wattmeter, recording	Ваттметр регистрирующий
 Wavemeter	Волномер
 Wearing part	Быстроизнашивающаяся деталь
+Weight (kg)	Масса (kg)
 Weld stud	Приварная шпилька
 Weld studs	Приварные шпильки
 Wetted material	Материал, контактирующий со средой
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Что показывает ссылка на место страницы: keep (масштаб программы просмотра, по умолчанию), page (вся страница) или процент от размера чертежа, напр. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Какую долю дневного света оставляет загрязнение на стекле, больше 0 и не более 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	То, что листы планов помещений рисуют рядом со своими помещениями, например легенды и примечания
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Где продолжаются провода, заканчивающиеся на ссылке ({}): ни одна ссылка другого листа не указывает обратно
 Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Какое свойство файла заполняет какое свойство проекта: Набор.Имя=ключ свойства, через точку с запятой (по умолчанию: одноимённые свойства, определённые в проекте)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Какая ссылка продолжает провод на другом листе: пар ссылок, соединённых по порядку: {}
+Which wires: all (default) or new, those no machine got yet or got otherwise (mark_wires_exported)	Какие провода: all (все, по умолчанию) или new, те, которые ни один станок ещё не получил или получил другими (mark_wires_exported)
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Кто утвердил последнее изменение (проверка); {rev.2.approved_by}: предыдущее
 Whole drawing	Весь чертёж
 Width (mm)	Ширина (мм)
 Winding connection	Схема соединения обмоток
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	В Windows-1252 нет символа {} ({}): сохраните список в UTF-8 или измените текст
 Wire assigned to unknown cable {}	Провод назначен неизвестному кабелю {}
 Wire colour GNYE is reserved for protective conductors ({})	Цвет провода GNYE зарезервирован для защитных проводников ({})
 Wire colours and cross-sections	Цвета проводов и сечения
@@ -2778,6 +2851,7 @@ Wire refers to unknown connection class {}	Соединение ссылаетс
 Wire {} – {} changed after it was wired	Провод {} – {} изменён после монтажа
 Wire {} – {} changed after one end of it was connected	Провод {} – {} изменён после подключения одного конца
 Wires at connection points	Провода в точках подключения
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	Провода в списке: harness, panel (одиночные провода компоновки шкафа) или all (по умолчанию: harness, в проекте без жгутов panel)
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Провода, символы кабелей, определения соединений, определения кабелей, шинные соединения и полевые кабели привязаны к кабелю своего обозначения
 Wires, cables and tubes	Провода, кабели и трубки
 Wiring machine	Автомат обработки проводов
@@ -2789,6 +2863,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	В середине ряда, отдельностоящий
 Within a suite, wall mounted	В середине ряда, настенный
 Within a suite, wall mounted, roof covered	В середине ряда, настенный, крыша закрыта
+Without a node: {}	Без узла: {}
 Word document	Документ Word
 Working line	Рабочая линия
 Workshop, fine work	Мастерская, тонкая работа
@@ -2939,6 +3014,7 @@ yellow	жёлтый
 {} (the files as they were: {})	{} (файлы в прежнем виде: {})
 {} (unused)	{} (не используется)
 {} ({}) is not connected to the equipotential bonding	{} ({}) не подключён к системе уравнивания потенциалов
+{} and {}	{} и {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} и {} — клеммники, разъёмы или карты ПЛК, их нельзя объединить
 {} and {} are not selective	{} и {} не селективны
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} и {} имеют результаты в протоколе осмотра и испытаний; сначала удалите результаты одного из них
@@ -2974,6 +3050,7 @@ yellow	жёлтый
 {} has an unknown placeholder. Known are: {}	{} содержит неизвестный заполнитель. Известны: {}
 {} has neither a light distribution nor a luminous flux	У {} нет ни светораспределения, ни светового потока
 {} has no MTTFd, B10d, PL or PFHd	У {} нет MTTFd, B10d, PL или PFHd
+{} has no copper bars	{}: нет медных шин
 {} has no door or window {}	У {} нет двери или окна {}
 {} has no input or output {}	У {} нет входа или выхода {}
 {} has no input {}	У {} нет входа {}
@@ -3183,6 +3260,7 @@ yellow	жёлтый
 {}: mounting planes {} and {} run into each other	{}: монтажные плоскости {} и {} пересекаются
 {}: mounting problem {}: {}	{}: проблема монтажа {}: {}
 {}: no consumption data for {}	{}: нет данных о потреблении для {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: нет данных сверления, отверстия или вырезы на {} предположены: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: нет изделия перемычки для перемычки {} (технические данные Jumper изделия клеммы)
 {}: no light	{}: нет света
 {}: no part assigned	{}: изделие не назначено

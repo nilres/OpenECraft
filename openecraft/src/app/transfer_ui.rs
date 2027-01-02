@@ -4,6 +4,7 @@ use super::pane_windows_ui::viewport_id;
 use openecraft_core::geom::P;
 use openecraft_core::transfer::{self, Copied};
 use crate::projects::{PageDrop, Projects};
+use openecraft_panes::app::adapt_ui::{self, AdaptPages};
 
 impl App {
     /// The other open projects a page or the selection can be copied into, with their names:
@@ -88,7 +89,8 @@ impl App {
     /// The state of the page list the marks hold for: the project of the window in front,
     /// its file and the order of its pages.
     pub(super) fn page_stamp(&self) -> u64 {
-        navigator::PageMarks::stamp((self.current, self.session.file_name.as_deref()), &self.session.prj)
+        // A mark on a page the filter hides would be copied or moved unseen.
+        navigator::PageMarks::stamp((self.current, self.session.file_name.as_deref(), self.page_filter.kept()), &self.session.prj)
     }
 
     /// Copies the chosen pages as they are now (Ctrl+C in the page list); their names go
@@ -98,11 +100,11 @@ impl App {
         if pages.is_empty() {
             return self.notify_error(ctx, tr("Pages of the panel layout and of buildings stay in their project"));
         }
-        let names: Vec<String> = pages.iter().map(|&i| structure::page_full_name(&self.session.prj.pages[i])).collect();
+        let names: Vec<String> = pages.iter().map(|&i| self.session.prj.page_full_name(&self.session.prj.pages[i])).collect();
         let text = names.join("\n");
         ctx.copy_text(text.clone());
         let n = pages.len();
-        self.page_clip = Some(PageClip { text, source: self.session.prj.clone(), pages, folder: project_folder(&self.session) });
+        self.page_clip = Some(Box::new(PageClip { text, source: self.session.prj.clone(), pages, folder: project_folder(&self.session) }));
         self.notify(ctx, super::counted(n, tr("1 page copied"), tr_fmt!("{} pages copied", n)));
     }
 
@@ -116,7 +118,8 @@ impl App {
     /// page names and their devices new tags. Into a project of another folder (another
     /// open project, another file opened since) the pages are copied as by Copy to
     /// project: the paths of their reference drawings follow, and the note tells what
-    /// was renamed.
+    /// was renamed. When they have structure aspects this project does not use, the dialog
+    /// that adapts them is opened instead.
     pub(super) fn paste_pages(&mut self, ctx: &egui::Context) {
         let Some(clip) = self.page_clip.take() else { return };
         if let Some(e) = self.copy_refused(self.current, None) {
@@ -125,6 +128,10 @@ impl App {
         }
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
         let here = project_folder(&self.session);
+        if clip.folder != here && !transfer::Adapt::fitting(&clip.source, &clip.pages, &self.session.prj).is_plain() {
+            self.page_clip = Some(clip);
+            return self.open_adapt_pages(ctx);
+        }
         let folders = (clip.folder != here).then_some(transfer::Folders { from: clip.folder.as_deref(), to: here.as_deref() });
         let foreign = folders.is_some();
         let mut copied = Copied::default();
@@ -134,6 +141,72 @@ impl App {
         });
         self.page_clip = Some(clip);
         self.pages_added(ctx, result.map(|()| copied), false, foreign);
+    }
+
+    /// Opens the dialog that changes structure, names, descriptions and device tags of the
+    /// copied pages while they are pasted.
+    pub(super) fn open_adapt_pages(&mut self, ctx: &egui::Context) {
+        if let Some(e) = self.copy_refused(self.current, None) {
+            return self.notify_error(ctx, e);
+        }
+        let Some(clip) = &self.page_clip else { return };
+        let state = AdaptPages::new(clip.source.clone(), clip.pages.clone(), clip.folder.clone(), &self.session.prj);
+        self.adapt_pages = Some((self.current, Box::new(state)));
+    }
+
+    /// The dialog of [`App::open_adapt_pages`].
+    pub(super) fn adapt_pages_window(&mut self, ctx: &egui::Context) {
+        // With the window of another project in front it waits.
+        let Some((project, mut state)) = self.adapt_pages.take_if(|(project, _)| *project == self.current) else { return };
+        let (window, esc) = self.dialogs.window(ctx, tr("Paste pages adapted"), "adapt_pages", None);
+        let (mut open, mut action) = (!esc, None);
+        let target = self.adapt_target();
+        window.open(&mut open).resizable(true).default_width(760.0).show(ctx, |ui| action = state.ui(ui, target, || project_folder(&self.session)));
+        let keep = match action {
+            Some(adapt_ui::Action::Insert) => !self.insert_adapted(ctx, &state),
+            Some(adapt_ui::Action::Cancel) => false,
+            None => open,
+        };
+        if keep {
+            self.adapt_pages = Some((project, state));
+        }
+    }
+
+    /// Where the pages of the dialog go: after the current page.
+    pub(super) fn adapt_target(&self) -> adapt_ui::Target<'_> {
+        let prj = &self.session.prj;
+        adapt_ui::Target { prj, generation: prj.generation(), at: (self.session.page + 1).min(prj.pages.len()) }
+    }
+
+    /// Inserts the pages of the dialog as one step; true when that is done. Refused when the preview is not that of the
+    /// project as it is now, and when a page to be replaced is locked by another user or kept by working sections.
+    pub(super) fn insert_adapted(&mut self, ctx: &egui::Context, state: &AdaptPages) -> bool {
+        let target = self.adapt_target();
+        let at = target.at;
+        let refused = if state.is_current(target) { self.replace_refused(state) } else { Some(tr("The project has changed since this plan was made").to_string()) };
+        if let Some(why) = self.copy_refused(self.current, None).or(refused) {
+            self.notify_error(ctx, why);
+            return false;
+        }
+        let here = project_folder(&self.session);
+        let folders = state.folders(here.as_deref());
+        let mut copied = Copied::default();
+        let result = edit_copy(&mut self.session, "paste_pages", |prj| {
+            copied = transfer::copy_pages_adapted(&state.source, &state.chosen, prj, at, folders, &state.adapt())?;
+            Ok(())
+        });
+        let done = result.is_ok();
+        self.pages_added(ctx, result.map(|()| copied), false, folders.is_some());
+        done
+    }
+
+    /// Why a page the copies replace may not be replaced.
+    fn replace_refused(&self, state: &AdaptPages) -> Option<String> {
+        state.preview().pages.iter().filter_map(|p| p.replaces).find_map(|id| {
+            let page = self.session.prj.pages.iter().position(|p| p.id == id)?;
+            let kept = || tr_fmt!("Page {} cannot be replaced: working sections keep something on it", self.session.prj.page_full_name(&self.session.prj.pages[page]));
+            self.page_kept(page).then(|| self.page_read_only(page).unwrap_or_else(kept))
+        })
     }
 
     /// Duplicates the chosen pages after the last of them as one step.

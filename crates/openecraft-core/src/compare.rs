@@ -87,6 +87,7 @@ pub enum Section {
     WorkflowBundles,
     CollectedFiles,
     Macros,
+    MacroUpdateSchemes,
     Records,
     Layers,
     Workflow,
@@ -94,7 +95,7 @@ pub enum Section {
 }
 
 impl Section {
-    const ALL: [Section; 26] = [
+    const ALL: [Section; 27] = [
         Section::Info,
         Section::WireNumbering,
         Section::Wires,
@@ -117,6 +118,7 @@ impl Section {
         Section::WorkflowBundles,
         Section::CollectedFiles,
         Section::Macros,
+        Section::MacroUpdateSchemes,
         Section::Records,
         Section::Layers,
         Section::Workflow,
@@ -147,6 +149,7 @@ impl Section {
             Section::WorkflowBundles => tr("Workflow bundles"),
             Section::CollectedFiles => tr("Collected files"),
             Section::Macros => tr("Macros"),
+            Section::MacroUpdateSchemes => tr("Update schemes of macros"),
             Section::Records => tr("Records of plugins"),
             Section::Layers => tr("Layers"),
             Section::Workflow => tr("Approvers"),
@@ -179,6 +182,7 @@ impl Section {
             Section::WorkflowBundles => a.scheme_bundles == b.scheme_bundles,
             Section::CollectedFiles => a.collected_files == b.collected_files,
             Section::Macros => a.component_classes == b.component_classes,
+            Section::MacroUpdateSchemes => a.macro_update_schemes == b.macro_update_schemes,
             Section::Records => a.record_kinds == b.record_kinds && a.records == b.records,
             Section::Layers => a.layers == b.layers && a.line_types == b.line_types && a.default_layers == b.default_layers,
             Section::Workflow => a.workflow == b.workflow,
@@ -290,7 +294,7 @@ impl Section {
                 }
                 for o in old {
                     if !to.structures.segments.iter().any(|s| s.aspect == o.aspect && s.identifier == o.identifier) {
-                        to.structures.segments.push(StructureSegment { defined: false, description: String::new(), sort_key: String::new(), ..o });
+                        to.structures.segments.push(StructureSegment { sort_key: String::new(), ..o.undefined() });
                     }
                 }
                 to.structures.sort();
@@ -305,6 +309,7 @@ impl Section {
             Section::WorkflowBundles => to.scheme_bundles = from.scheme_bundles.clone(),
             Section::CollectedFiles => to.collected_files = from.collected_files.clone(),
             Section::Macros => to.component_classes = from.component_classes.clone(),
+            Section::MacroUpdateSchemes => to.macro_update_schemes = from.macro_update_schemes.clone(),
             Section::Records => {
                 to.record_kinds = from.record_kinds.clone();
                 // `from` may be another project, whose ids name other objects here.
