@@ -4691,6 +4691,7 @@ fn the_data_of_an_existing_connection_goes_onto_the_point_there() {
     assert_eq!(prj.pages[0].conn_defs.iter().filter(|c| c.line == one).map(|c| (c.id, c.color.as_str(), c.part.as_str())).collect::<Vec<_>>(), [(point, "VT", "P-9")]);
     assert_eq!(offered(&s).len(), 2);
 }
+
 /// F06.13: a net is wired in the order given, one after the other or all from the first, but for a T-junction, which wins;
 /// it stays when a device is renamed or goes, and one that left the net is reported.
 #[test]
