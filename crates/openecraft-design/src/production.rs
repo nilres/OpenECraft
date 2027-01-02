@@ -1723,9 +1723,9 @@ impl Ends {
         let strip = if chosen.is_none() { self.given(at, to).given.strip } else { 0.0 };
         let clamp = self.clamp(at).strip;
         let fitted = |e: EndTreatment| {
-            // A bare conductor is stripped as its clamp wants it, a ferrule or terminal says it itself.
+            // A bare conductor is stripped as its clamp wants it, unless a length is set by hand; a ferrule or terminal says it itself.
             if clamp > 0.0 && e.kind == Termination::Bare {
-                return EndTreatment { strip: clamp, ..e };
+                return EndTreatment { strip: clamp, ..e }.for_opening(0.0, chosen);
             }
             let e = e.for_opening(self.depth(at), chosen);
             if strip > 0.0 { EndTreatment { strip, ..e } } else { e }
