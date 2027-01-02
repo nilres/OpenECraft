@@ -49,15 +49,19 @@ pub fn through(prj: &Project, units: &[Cow<Net>]) -> Vec<Through> {
     if !prj.strips.values().any(|d| d.same_number) {
         return Vec::new();
     }
-    // (page, symbol) of a feed-through terminal -> the units at each of its connection points.
-    let mut at: HashMap<(usize, usize), HashMap<usize, Vec<usize>>> = HashMap::new();
+    let pieces = prj.pieces();
+    let all = prj.pages.iter().enumerate().filter(|_| !pieces.is_empty()).flat_map(|(pi, pg)| pg.symbols.iter().enumerate().map(move |(si, s)| (s.id, (pi, si))));
+    let distributed: HashMap<u64, (usize, usize)> = all.filter(|(id, _)| pieces.contains_key(id)).collect();
+    // (page, symbol) of a feed-through terminal -> the units at each of its connection points, those of its pieces too.
+    let mut at: HashMap<(usize, usize), HashMap<PinRef, Vec<usize>>> = HashMap::new();
     for (u, unit) in units.iter().enumerate() {
         for p in &unit.pins {
             let Some(s) = prj.pages.get(p.page).and_then(|pg| pg.symbols.get(p.sym)) else { continue };
-            if !prj.strips.get(&s.tag).is_some_and(|d| d.same_number) || !prj.symbol(&s.sym).is_some_and(|d| s.func(&d).is_feedthrough()) {
+            if !prj.strips.get(&s.tag).is_some_and(|d| d.same_number) || !prj.symbol(&s.sym).is_some_and(|d| s.passes_on(&d)) {
                 continue;
             }
-            let pin = at.entry((p.page, p.sym)).or_default().entry(p.pin).or_default();
+            let terminal = distributed.get(&s.function).copied().filter(|_| s.is_piece()).unwrap_or((p.page, p.sym));
+            let pin = at.entry(terminal).or_default().entry(*p).or_default();
             if !pin.contains(&u) {
                 pin.push(u);
             }
