@@ -59,6 +59,7 @@ Bold	Negrito
 Bottom	Fundo
 Bottom with removable gland plate	Fundo com placa de entrada de cabos removível
 Brake	Freio
+Break point	Ponto de corte
 Breaking capacity	Capacidade de interrupção
 Breaking capacity of {} below the fault current at the origin	Capacidade de interrupção de {} abaixo da corrente de falta na origem
 Bridge	Ponte
@@ -142,6 +143,7 @@ Connected to	Conectado a
 Connecting…	Conectando…
 Connection class	Classe de conexão
 Connection class {} already exists	A classe de conexão {} já existe
+Connection definition point	Ponto de definição de conexão
 Connection point	Ponto de conexão
 Connection point {}	Ponto de conexão {}
 Connection points	Pontos de conexão
@@ -297,6 +299,7 @@ Fluid device groups	Grupos de dispositivos de fluido
 Fluid netlist	Lista de redes de fluido
 Fluid power	Tecnologia de fluidos
 Format	Formato
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formato do projeto que diz se o bloco se aplica, p. ex. project.name = \"Line 1\"; um bloco que não se aplica não tem páginas; vazio: aplica-se
 Forms and frames	Formulários e molduras
 Frame	Moldura
 Frequency	Frequência
@@ -355,6 +358,7 @@ Inch	Polegada
 Incomplete	Incompleto
 Info	Informação
 Input	Entrada
+Input bytes	Bytes de entrada
 Insert after this page (default: at the end)	Inserir após esta página (padrão: no final)
 Inspection and test report	Relatório de inspeção e ensaio
 Inspector	Inspetor
@@ -494,6 +498,7 @@ Mounting layout	Layout de montagem
 Mounting layout {}	Layout de montagem {}
 Mounting plate	Placa de montagem
 Mounting rail	Trilho de montagem
+Multi-line	Multifilar
 NC contact	Contato NF
 NO contact	Contato NA
 Name	Nome
@@ -590,6 +595,7 @@ Not a title block file: {}	Não é um arquivo de selo: {}
 Not a valid part: {}	Não é uma peça válida: {}
 Not a valid rule set file: {}	Não é um arquivo de conjunto de regras válido: {}
 Not applicable	Não aplicável
+Not imported	Não importado
 Not in the schematic	Não está no esquema elétrico
 Not passed	Reprovado
 Not placed	Não posicionado
@@ -631,6 +637,7 @@ Other aspect	Outro aspecto
 Outer diameter	Diâmetro externo
 Outline	Contorno
 Output	Saída
+Output bytes	Bytes de saída
 Output file; without it the content is returned	Arquivo de saída; sem ele, o conteúdo é retornado
 Output voltage (V)	Tensão de saída (V)
 Overlap of nibbling hits (0 … 0.9)	Sobreposição dos golpes de roedura (0 … 0.9)
@@ -683,7 +690,7 @@ Part picture	Imagem da peça
 Part {}	Peça {}
 Partition	Divisória
 Parts	Peças
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Peças (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Peças (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Aprovado
 Password	Senha
 Phase sequence	Sequência de fases
@@ -904,12 +911,14 @@ Signed in with Cloudflare Access	Login feito com Cloudflare Access
 Signed out	Desconectado
 Signing in…	Entrando…
 Simulation	Simulação
+Single-line	Unifilar
 Single-line / multi-line	Unifilar / multifilar
 Single-line diagram	Diagrama unifilar
 Site	Terreno
 Site plan	Planta de situação
 Size	Tamanho
 Slot	Ranhura
+Slot number	Número do slot
 Smallest illuminance	Menor iluminância
 Solenoid not linked	Solenoide não vinculado
 Sort by	Classificar por
@@ -977,6 +986,7 @@ The changes are listed as files only: {}	As alterações são listadas apenas co
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Os comandos na sua ordem: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	As cópias recebem o número seguinte ao mais alto da sua estrutura ou seção
 The doors shown closed (otherwise they are left out and the inside shows)	As portas mostradas fechadas (caso contrário, são omitidas e o interior aparece)
+The drawing has more than {} objects	O desenho tem mais de {} objetos
 The first {} of {} rows	As primeiras {} de {} linhas
 The freestanding PV array {} stands outside the plot boundary	O arranjo FV no solo {} fica fora do limite do terreno
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	O ofuscamento é avaliado em assentos presumidos: em uma grade, sentados, olhando ao longo dos dois eixos da sala
@@ -1018,6 +1028,7 @@ Thickest sheet or bar, mm	Chapa ou barra mais espessa, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Esta página não define cookies, não usa rastreamento e não carrega nada de outros servidores.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Roscas ou diâmetros externos das conexões de um item de fluidos, por exemplo G1/4 ou 8 mm: um para todos os pontos de conexão, ou um para cada um na sua ordem, separados por ponto e vírgula
 Thyristor, triac, transistor	Tiristor, triac, transistor
+Tightening torque	Torque de aperto
 Time	Tempo
 Time per drilling, punching or bending operation, s	Tempo por operação de furação, puncionamento ou dobra, s
 Time per tool change, s	Tempo por troca de ferramenta, s
@@ -1028,6 +1039,7 @@ To check	A verificar
 Tools	Ferramentas
 Top	Superior
 Total	Total
+Total quantity	Quantidade total
 Total weight	Peso total
 Transformer	Transformador
 Tutorial	Tutorial
@@ -1084,6 +1096,8 @@ User name	Nome de usuário
 Users	Usuários
 VAT ID	Número de IVA
 Value	Valor
+Value set	Conjunto de valores
+Values	Valores
 Variant	Variante
 Variant of the macro (default: its first)	Variante da macro (padrão: a primeira)
 Version	Versão

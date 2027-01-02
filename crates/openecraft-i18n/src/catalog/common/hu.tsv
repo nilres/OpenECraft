@@ -60,6 +60,7 @@ Bold	Félkövér
 Bottom	Fenék
 Bottom with removable gland plate	Fenék levehető kábelbevezető lemezzel
 Brake	Fék
+Break point	Töréspont
 Breaking capacity	Megszakítóképesség
 Breaking capacity of {} below the fault current at the origin	{} megszakítóképessége a betáplálási pont zárlati árama alatt
 Bridge	Híd
@@ -143,6 +144,7 @@ Connected to	Csatlakoztatva ehhez
 Connecting…	Csatlakozás…
 Connection class	Összeköttetési osztály
 Connection class {} already exists	A(z) {} összeköttetési osztály már létezik
+Connection definition point	Összeköttetés-definíciós pont
 Connection point	Csatlakozási pont
 Connection point {}	{} csatlakozási pont
 Connection points	Csatlakozási pontok
@@ -300,6 +302,7 @@ Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
 Fluid power	Fluidtechnika
 Format	Formátum
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	A projekt formátuma, amely megmondja, érvényes-e a blokk, pl. project.name = \"Line 1\"; a nem érvényes blokknak nincsenek oldalai; üres: érvényes
 Forms and frames	Űrlapok és keretek
 Frame	Keret
 Frequency	Frekvencia
@@ -358,6 +361,7 @@ Inch	Hüvelyk
 Incomplete	Hiányos
 Info	Tájékoztatás
 Input	Bemenet
+Input bytes	Bemeneti bájtok
 Insert after this page (default: at the end)	Beszúrás ezen oldal után (alapértelmezés: a végére)
 Inspection and test report	Ellenőrzési és vizsgálati jegyzőkönyv
 Inspector	Ellenőr
@@ -497,6 +501,7 @@ Mounting layout	Szerelési terv
 Mounting layout {}	{} szerelési terv
 Mounting plate	Szerelőlap
 Mounting rail	Szerelősín
+Multi-line	Többvonalas
 NC contact	Nyitóérintkező
 NO contact	Záróérintkező
 Name	Név
@@ -593,6 +598,7 @@ Not a title block file: {}	Nem szövegmezőfájl: {}
 Not a valid part: {}	Nem érvényes alkatrész: {}
 Not a valid rule set file: {}	Nem érvényes szabálykészletfájl: {}
 Not applicable	Nem alkalmazható
+Not imported	Nem importálva
 Not in the schematic	Nincs a kapcsolási rajzon
 Not passed	Nem felelt meg
 Not placed	Nincs elhelyezve
@@ -634,6 +640,7 @@ Other aspect	Egyéb aspektus
 Outer diameter	Külső átmérő
 Outline	Körvonal
 Output	Kimenet
+Output bytes	Kimeneti bájtok
 Output file; without it the content is returned	Kimeneti fájl; nélküle a tartalom visszaadásra kerül
 Output voltage (V)	Kimeneti feszültség (V)
 Overlap of nibbling hits (0 … 0.9)	A nibbelési ütések átfedése (0 … 0.9)
@@ -686,7 +693,7 @@ Part picture	Alkatrész képe
 Part {}	Alkatrész {}
 Partition	Válaszfal
 Parts	Alkatrészek
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Alkatrészek (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Alkatrészek (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Megfelelt
 Password	Jelszó
 Phase sequence	Fázissorrend
@@ -908,12 +915,14 @@ Signed in with Cloudflare Access	Bejelentkezve: Cloudflare Access
 Signed out	Kijelentkezve
 Signing in…	Bejelentkezés…
 Simulation	Szimuláció
+Single-line	Egyvonalas
 Single-line / multi-line	Egyvonalas / többvonalas
 Single-line diagram	Egyvonalas rajz
 Site	Telek
 Site plan	Helyszínrajz
 Size	Méret
 Slot	Hasíték
+Slot number	Slot száma
 Smallest illuminance	Legkisebb megvilágítás
 Solenoid not linked	A mágnestekercs nincs kapcsolva
 Sort by	Rendezés
@@ -981,6 +990,7 @@ The changes are listed as files only: {}	A módosítások csak fájlokként szer
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	A parancsok sorrendben: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	A másolatok a struktúrájuk vagy szakaszuk legnagyobb száma utáni számot kapják
 The doors shown closed (otherwise they are left out and the inside shows)	Az ajtók csukva látszanak (különben kimaradnak, és látszik a belső tér)
+The drawing has more than {} objects	A rajzban több mint {} objektum van
 The first {} of {} rows	Az első {} sor a(z) {} sorból
 The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföldi PV-mező a telekhatáron kívül áll
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	A káprázást feltételezett üléseknél értékelik: rácson, ülve, a helyiség mindkét tengelye mentén nézve
@@ -1022,6 +1032,7 @@ Thickest sheet or bar, mm	Legvastagabb lemez vagy sín, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ez az oldal nem használ sütiket, nem alkalmaz nyomkövetést, és semmit sem tölt be más szerverekről.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Egy fluidtechnikai cikk csatlakozóinak menetei vagy külső átmérői, pl. G1/4 vagy 8 mm: egy az összes csatlakozási ponthoz, vagy mindegyikhez egy a sorrendjükben, pontosvesszővel elválasztva
 Thyristor, triac, transistor	Tirisztor, triac, tranzisztor
+Tightening torque	Meghúzási nyomaték
 Time	Idő
 Time per drilling, punching or bending operation, s	Idő fúrási, lyukasztási vagy hajlítási műveletenként, s
 Time per tool change, s	Idő szerszámcserénként, s
@@ -1032,6 +1043,7 @@ To check	Ellenőrizendő
 Tools	Szerszámok
 Top	Fent
 Total	Összesen
+Total quantity	Összmennyiség
 Total weight	Össztömeg
 Transformer	Transzformátor
 Tutorial	Oktatóanyag
@@ -1088,6 +1100,8 @@ User name	Felhasználónév
 Users	Felhasználók
 VAT ID	Közösségi adószám
 Value	Érték
+Value set	Értékkészlet
+Values	Értékek
 Variant	Változat
 Variant of the macro (default: its first)	A makró változata (alapértelmezés: az első)
 Version	Verzió

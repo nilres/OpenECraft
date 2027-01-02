@@ -95,6 +95,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	Um piso acima do mais alto
 A local file opens locally, a server project is opened on the project server again	Um arquivo local abre localmente, um projeto do servidor é reaberto no servidor de projetos
 A local file or a project on the project server	Um arquivo local ou um projeto no servidor de projetos
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	Um borne principal inicia uma área da régua que vai até o próximo: um dispositivo no trilho que pode ter uma peça própria
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Um movimento é o que o circuito move: um cilindro avança enquanto sua válvula está ativada, uma peça se desloca enquanto o motor gira. As chaves de posição são acionadas em uma parte do curso.
 A mounting plane is made on the machine of the sheet metal faces	Um plano de montagem é feito na máquina das faces de chapa
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Plano de montagem sobre espaçadores: clique na placa de montagem ou numa parede do armário na vista 3D (ou na face mostrada) para colocá-lo à frente e depois arraste as alças para movê-lo
@@ -304,6 +305,8 @@ Approving needs an approver; you are \"{}\".	A aprovação requer um aprovador; 
 Arc	Arco
 Archive and version	Arquivo compactado e versão
 Archive project…	Arquivar projeto…
+Area {}	Área {}
+Area {} to {}	Área {} a {}
 Arrange	Organizar
 Array	Arranjo
 Arrow at the end	Seta no fim
@@ -335,6 +338,7 @@ Assign selection	Atribuir seleção
 Assign to cable	Atribuir ao cabo
 Assign to existing device	Atribuir a dispositivo existente
 Assign to harness	Atribuir ao chicote
+Assign to the area	Atribuir à área
 Assign wires: select them in the schematic › Assign to cable.	Atribuir fios: selecione-os no esquema elétrico › Atribuir ao cabo.
 Assigned objects and pages go into this section of the option; empty: those in a section stay there	Os objetos e páginas atribuídos vão para esta seção da opção; vazio: os que já estão em uma seção permanecem nela
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Motores assíncronos na rede aumentam a maior corrente de curto-circuito (IEC 60909-0)
@@ -406,6 +410,7 @@ Bottom right	Inferior direito
 Bottom right corner	Canto inferior direito
 Boundary	Limite
 Boxes	Caixas
+Break point: automatic connections do not run across it; a connection drawn there is removed	Ponto de corte: as conexões automáticas não passam por ele; uma conexão desenhada ali é removida
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Capacidade de interrupção em relação à corrente de curto-circuito em cada dispositivo de proteção da rede, seccionamento com a menor corrente de falta no fim de seu circuito, suportabilidade a curto-circuito dos cabos e seletividade com o dispositivo a montante.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Ponte: quatro fios; a conexão entra por um lado e vai para os outros três, primeiro para o lado oposto
 Bring forward	Avançar
@@ -527,6 +532,7 @@ Choose	Escolher
 Choose a cabinet first: mounting planes divide its inside.	Escolha primeiro um armário: os planos de montagem dividem seu interior.
 Choose a fill first: a shape without a fill needs its outline	Escolha primeiro um preenchimento: uma forma sem preenchimento precisa do seu contorno
 Choose a model of the service	Escolha um modelo do serviço
+Choose a part…	Escolher uma peça…
 Choose a revision, a checkpoint or a project file to compare the project with.	Escolha uma revisão, um ponto de verificação ou um arquivo de projeto para comparar com o projeto.
 Choose a room first: floor-standing parts go on its floor.	Escolha primeiro uma sala: peças apoiadas no piso vão no piso dela.
 Choose another project	Escolher outro projeto
@@ -550,6 +556,7 @@ Clearance	Folga
 Click	Clique
 Click a text or a cross reference: follow its link	Clique em um texto ou uma referência cruzada: seguir seu link
 Click an element in the drawing to edit it.	Clique em um elemento do desenho para editá-lo.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Clique entre dois pontos de conexão: nenhuma conexão automática passa pelo ponto de corte, a desenhada ali é removida · Esc ou clique direito para terminar
 Click both ends of the diameter, then the side of the semicircle	Clique nas duas extremidades do diâmetro e depois no lado do semicírculo
 Click centre, then a point on the circle	Clique no centro e, em seguida, em um ponto do círculo
 Click in a room to place {}	Clique em uma sala para posicionar {}
@@ -579,6 +586,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Clique nos pontos por onde a curva passa · clique duplo, {} ou clique direito conclui a spline · Esc para terminar
 Click to add a node of the route network	Clique para adicionar um nó da rede de rotas
 Click to add to the selected text.	Clique para adicionar ao texto selecionado.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Clique para desenhar a próxima parte · pontos de conexão ainda não desenhados: {} · Esc para terminar
 Click to insert · Esc cancel	Clique para inserir · Esc cancela
 Click to place a comment	Clique para posicionar um comentário
 Click to place the markup text	Clique para posicionar o texto de marcação
@@ -617,6 +625,7 @@ Close door	Fechar porta
 Close page tab	Fechar guia de página
 Close project	Fechar projeto
 Close shared project	Fechar projeto compartilhado
+Close terminals	Fechar bornes
 Closed arrow	Seta fechada
 Closed curve	Curva fechada
 Closed segment	Trecho bloqueado
@@ -676,7 +685,6 @@ Connect an AI service…	Conectar um serviço de IA…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Conecte o serviço de IA de sua escolha: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, um modelo neste computador (Ollama, LM Studio) ou qualquer serviço com a interface da OpenAI.
 Connected to:	Conectado a:
 Connection classes	Classes de conexão
-Connection definition point	Ponto de definição de conexão
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Ponto de definição de conexão: define o número, a cor, a seção transversal e a veia de cabo de uma conexão
 Connection point designations	Designações dos pontos de conexão
 Connection points 1 and 2 are connected inside	Os pontos de conexão 1 e 2 estão interligados internamente
@@ -882,6 +890,7 @@ Description {}	Descrição {}
 Descriptions	Descrições
 Deselect	Desmarcar
 Designation side	Lado da designação
+Designations of the parts	Designações das peças
 Designations separated by blanks; empty: those of the symbol	Designações separadas por espaços; vazio: as do símbolo
 Designations with letters	Designações com letras
 Destination: each end shows the connection point at the other end	Destino: cada extremidade mostra o ponto de conexão da outra extremidade
@@ -963,6 +972,7 @@ Do the gesture…	Faça o gesto…
 Dock	Acoplar
 Dock pane	Acoplar painel
 Document {} embedded ({})	Documento {} incorporado ({})
+Does not apply to this project	Não se aplica a este projeto
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Não instala a atualização baixada quando você fechar o OpenECraft desta vez; ela é oferecida de novo na próxima inicialização
 Does not offer this release of OpenECraft again; a newer one is offered as before	Não oferece mais esta versão do OpenECraft; uma mais nova é oferecida como antes
 Done ones too	Também os concluídos
@@ -1105,6 +1115,7 @@ Enclosures, devices to place and placed devices	Invólucros, dispositivos a posi
 End	Fim
 End angle	Ângulo final
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Suportes finais e tampas finais a partir dos dados técnicos das peças de borne (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Fim de um movimento: as identificações assumidas dos dispositivos ficam como estão
 End of the arc	Fim do arco
 End point	Ponto final
 Enter a user name: other users see it on your locks.	Digite um nome de usuário: os outros usuários o veem em seus bloqueios.
@@ -1224,6 +1235,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	Primeira da lista
 First row	Primeira linha
 First rung	Primeiro degrau
+First terminal on the top level	Primeiro borne no nível superior
 First value	Primeiro valor
 Fit all plastic covers	Montar todas as tampas plásticas
 Fit in	Encaixar entre
@@ -1405,6 +1417,9 @@ Highest phase unbalance	Maior desequilíbrio de fases
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensão mais alta (circuito aberto à temperatura mais baixa), tensão média e mais baixa (à potência máxima à temperatura média e à mais alta), corrente à potência máxima, potência de pico
 Highest: the lowest voltage	Mais alta: a tensão mais baixa
 Highlight device	Destacar dispositivo
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Destaca a rede do fio selecionado em todas as páginas, até os próximos pontos de conexão de dispositivos e bornes; de novo para desativar
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Destaca o potencial do fio selecionado em todas as páginas, através de cada dispositivo que o transmite; de novo para desativar
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Destaca o sinal do fio selecionado em todas as páginas, através de bornes e dispositivos de proteção até os contatos de manobra e as cargas; de novo para desativar
 Hinge	Dobradiça
 Hold the view	Manter a vista
 Holder distance	Distância dos suportes
@@ -1517,7 +1532,6 @@ Index	Índice
 Indices	Índices
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Verificação inicial (IEC 60364-6, DIN VDE 0100-600): preenchida a partir do esquema, os resultados inseridos aqui
 Inner walls	Paredes internas
-Input bytes	Bytes de entrada
 Input of the PLC	Entrada do CLP
 Inputs	Entradas
 Insert	Inserir
@@ -1558,6 +1572,7 @@ Invert the direction of panning by scrolling	Inverter a direção do movimento d
 Invert vertically	Inverter verticalmente
 Inverter or charge controller (devices with PV input data)	Inversor ou controlador de carga (dispositivos com dados de entrada FV)
 Isolines	Isolinhas
+It lies on a wire: the connection is not interrupted.	Está sobre um fio: a conexão não está interrompida.
 It stands through the working plane: the points in it are no part of the plane	Ela atravessa o plano de trabalho: os pontos nela não fazem parte do plano
 It takes the place of the bundled template of this name.	Ele substitui o modelo incluído com este nome.
 Items copied: {}	Elementos copiados: {}
@@ -1577,6 +1592,8 @@ Its pages replace the pages taken out	Suas páginas substituem as páginas retir
 Its wires take their values from the potential or the project default again	Seus fios voltam a receber seus valores do potencial ou do padrão do projeto
 Join collinear wires	Unir fios colineares
 Join identifiers that get the same text	Unir os identificadores que recebem o mesmo texto
+Join the marked rows in groups of {}	Unir as linhas marcadas em grupos de {}
+Join the marked rows into one terminal	Unir as linhas marcadas num só borne
 Join the segments here	Unir os segmentos aqui
 Joins	Liga
 Joins the identifier that exists	Une-se ao identificador existente
@@ -1769,6 +1786,8 @@ Macro…	Macro…
 Main earthing busbar	Barramento de equipotencialização principal
 Main part of the device	Peça principal do equipamento
 Main working window	Janela de trabalho principal
+Make main terminals	Tornar bornes principais
+Make ordinary terminals	Tornar bornes comuns
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Criar relatórios próprios a partir de formatos: os objetos, filtro, grupos, ordenações e colunas, com pré-visualização
 Make the selected elements of this project equal to the compared ones	Igualar os elementos selecionados deste projeto aos comparados
 Maker	Fabricante
@@ -1786,6 +1805,8 @@ Mark as not wirable; describe the problem in the note	Marcar como não fiável; 
 Mark as open	Marcar como aberto
 Mark as wired	Marcar como fiado
 Mark the row; with Shift all rows from the one marked last	Marcar a linha; com Shift, todas as linhas desde a última marcada
+Marked rows to the end	Linhas marcadas para o fim
+Marked rows to the start	Linhas marcadas para o início
 Marked rows: {}	Linhas marcadas: {}
 Marker material	Material do marcador
 Marking…	Marcação…
@@ -1887,7 +1908,6 @@ Moves to the top level as page {}	Vai para o nível superior como página {}
 Moves to {}	Passa para {}
 Moves to {} as page {}	Vai para {} como página {}
 Moving	Mover
-Multi-line	Multifilar
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Símbolos de potência multifilares e condutores para os símbolos unifilares da página atual, em uma nova página
 Multiple copy	Cópia múltipla
 Multiple copy…	Cópia múltipla…
@@ -2041,6 +2061,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Nenhuma caixa de macro corresponde ao filtro.
 No macros yet. Select items in a schematic and save them as a macro.	Ainda não há macros. Selecione itens em um esquema elétrico e salve-os como macro.
 No modules: plug in PLC cards of the schematic.	Nenhum módulo: insira cartões de CLP do esquema elétrico.
+No neighbour to adopt the tag from; it keeps the one it had	Nenhum vizinho de quem assumir a identificação; mantém a que tinha
 No numbers for	Sem números para
 No option fits the filter.	Nenhuma opção corresponde ao filtro.
 No other cabinet in the project	Nenhum outro armário no projeto
@@ -2055,6 +2076,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Sem disposição dos pinos nos dados técnicos da peça: os pinos são mostrados em uma linha (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Nenhuma colocação a substituir está marcada
 No plugin adds a pane.	Nenhum plug-in adiciona um painel.
+No potential symbol is placed yet	Nenhum símbolo de potencial posicionado ainda
 No problems found	Nenhum problema encontrado
 No program: the outputs are what is set by hand.	Sem programa: as saídas são o que for definido manualmente.
 No projects. Add a folder with project files.	Nenhum projeto. Adicione uma pasta com arquivos de projeto.
@@ -2194,6 +2216,7 @@ Only parts whose function template provides the device's main function	Apenas pe
 Only plain holes: a thread keeps its tap drill, a cutout its size	Apenas furos lisos: uma rosca mantém seu pré-furo, um recorte seu tamanho
 Only rows that pass all filters are shown	Apenas as linhas que passam por todos os filtros são exibidas
 Only tags with a question mark (pasted to number later)	Somente identificadores com ponto de interrogação (colados para numerar depois)
+Only terminal parts whose function templates fit the terminals of the area	Apenas peças de borne cujos modelos de função servem para os bornes da área
 Only the devices of a structure	Somente os dispositivos de uma estrutura
 Only the differing aspects of another page	Somente os aspectos diferentes de outra página
 Only the largest body	Somente o maior corpo
@@ -2219,6 +2242,7 @@ Open project	Abrir projeto
 Open project in new window…	Abrir projeto em nova janela…
 Open project server	Abrir o servidor de projetos
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Abrir projetos e arquivos do Autodesk Vault, colocar o projeto, exportações e modelos 3D no vault
+Open terminals	Abrir bornes
 Open the disk image	Abrir a imagem de disco
 Open the project	Abrir o projeto
 Open the selection: its properties, in the floor plan its face	Abrir a seleção: suas propriedades, na planta baixa sua face
@@ -2274,6 +2298,7 @@ Option	Opção
 Option {}	Opção {}
 Optional	Opcional
 Options	Opções
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Ou veias e seção: 4x1.5, 4G1.5 (com condutor de proteção), 2x2x0.5 (pares)
 Orbit direction	Direção de rotação
 Orbit the 3D view	Orbitar a vista 3D
 Order	Ordem
@@ -2293,7 +2318,6 @@ Outer walls	Paredes externas
 Outlets	Tomadas
 Outlets, switches, heating	Tomadas, interruptores, aquecimento
 Outlines	Contornos
-Output bytes	Bytes de saída
 Output failed: {}	Falha na emissão: {}
 Output of the PLC	Saída do CLP
 Output to another project	Emitir para outro projeto
@@ -2376,6 +2400,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Peça do equipamento pela posição
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Somente parte da designação da página (=A1+CAB1&EFS/3): os dispositivos não o herdam. Desativá-lo remove seus códigos
 Part of the profile: generic types or parts from the parts store	Peça do perfil: tipos genéricos ou peças do cadastro de peças
+Part of the strip	Peça da régua
 Part of this function	Peça desta função
 Part prices	Preços dos artigos
 Part selection from the parts database	Seleção de peças do banco de dados de peças
@@ -2465,6 +2490,7 @@ Placement schemes	Esquemas de posicionamento
 Placements: {} of {} checked	Colocações: {} de {} marcadas
 Places	Posições
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Posiciona de uma vez todos os aparelhos da lista, cada um ao lado do anterior. Ctrl+clique ou Shift+clique na lista escolhe alguns deles.
+Places in the drawing	Locais no desenho
 Placing symbols	Posicionar símbolos
 Placing {}	Posicionando {}
 Placing {} devices in a row	Posicionando {} aparelhos em fila
@@ -2989,6 +3015,7 @@ Select a file to import it	Selecione um arquivo para importá-lo
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Selecione uma definição de função. As definições de projeto (em negrito) podem ser alteradas e são mantidas em bibliotecas de propriedades.
 Select a macro.	Selecione uma macro.
 Select a part. Double click adds it to the device.	Selecione uma peça. Um clique duplo a adiciona ao dispositivo.
+Select a part. Double click assigns it to the area.	Selecione uma peça. Um duplo clique atribui-a à área.
 Select a part. Double click puts it in place of {}.	Selecione uma peça. Um clique duplo a coloca no lugar de {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Selecione um esquema de posicionamento. Um esquema posiciona propriedades ao lado dos símbolos; os símbolos que o utilizam são atualizados quando ele é alterado.
 Select a project in the list	Selecione um projeto na lista
@@ -3155,7 +3182,6 @@ Simulation control	Controle da simulação
 Simulation speed	Velocidade da simulação
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Simulação: clique em um botão ou em uma chave para acioná-lo; com Shift, um botão permanece pressionado
 Single step	Passo único
-Single-line	Unifilar
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Símbolos unifilares para os dispositivos de potência do esquema elétrico que ainda não têm nenhum, em uma nova página de visão geral
 Site plan, building {}	Planta de situação, edifício {}
 Size {} × {} mm	Tamanho {} × {} mm
@@ -3179,7 +3205,6 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Alguns fios não têm comprimento: posicione seus dispositivos no layout do painel ou defina o comprimento do campo.
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Alguém em um local que olha em uma direção: o ofuscamento das luminárias é avaliado ali, e não mais em assentos presumidos
 Sort	Ordenação
-Sort by designation	Classificar por designação
 Sort by number	Ordenar por número
 Sort by the new designations	Ordenar pelas novas designações
 Sort order	Ordem de classificação
@@ -3201,6 +3226,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Velocidade: {} %
 Spline	Spline
 Split down	Dividir para baixo
+Split into single terminals	Separar em bornes simples
 Split project	Projeto dividido
 Split right	Dividir à direita
 Split the segment here	Dividir o segmento aqui
@@ -3326,6 +3352,7 @@ Take over	Adotar
 Take over again	Adotar novamente
 Take over cut lengths	Adotar comprimentos de corte
 Take over selected ({})	Aplicar selecionados ({})
+Take over the connection point designations	Adotar as designações dos pontos de conexão
 Take over {} changes	Adotar {} alterações
 Take page out of its option	Retirar a página de sua opção
 Take pre-planning from the selected segment	Usar pré-planejamento do segmento selecionado
@@ -3407,6 +3434,8 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	O comentário ou a marcação não está mais no projeto
 The comparison scheme {} is not there any more	O esquema de comparação {} já não existe
 The connection runs from {} to {} now	A conexão vai agora de {} para {}
+The connection was removed at the break point	A conexão no ponto de corte foi removida
+The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	As conexões são desenhadas com o tipo e a espessura de linha da camada, e com a cor dela onde não mostram uma cor de fio; ocultar a camada não as oculta
 The coordinates start from the page origin again	As coordenadas voltam a partir da origem da página
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	A cópia é criada a partir do estado salvo no servidor de projetos. As alterações que outros usuários ainda não salvaram não fazem parte dela. Sessões, bloqueios e direitos de acesso não são copiados; o original permanece como está.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	A cópia da última sessão pode conter alterações que faltam na pasta reparada: ela permanece aberta, e o projeto reparado abre em uma janela própria.
@@ -3497,6 +3526,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	A macro sobrescreveu valores alterados manualmente: {}
 The macro {} does not hold a whole page	A macro {} não contém uma página inteira
 The main project is closed: nothing can be copied into it.	O projeto principal está fechado: nada pode ser copiado para ele.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	Os bornes principais dividem a régua em áreas com peças próprias; sem isso, a régua é um único dispositivo com suas próprias peças
 The merge or update of a branch of {} needs your answer in the Project branches pane	A mesclagem ou atualização de uma ramificação de {} precisa da sua resposta no painel Project branches
 The messages are those of an earlier state: check the project again before exporting them	As mensagens são de um estado anterior: verifique o projeto novamente antes de exportá-las
 The messages of the project check go along with the request	As mensagens da verificação do projeto acompanham a solicitação
@@ -3645,6 +3675,7 @@ The share of the light the slats reflect	A parcela da luz que as lamelas reflete
 The share of the opening its frame and bars take	A parcela da abertura que seu caixilho e suas barras ocupam
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	A parcela do plano de trabalho em que apenas a luz do dia é suficiente em pelo menos metade das horas de uso
 The side of {} is open	O lado de {} está aberto
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Os lados de um borne aberto são redes separadas no desenho e nas listas; proteção, dimensionamento de cabos, cargas e curto-circuito são calculados com o borne fechado
 The standard {} has a macro of this name: that one is inserted.	A norma {} tem uma macro com este nome: é essa que é inserida.
 The standard {} has a template of this name: choose another name	A norma {} tem um modelo com este nome: escolha outro nome
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	O estado do salvamento aparece na barra de status e no painel Servidor de projetos: salvo, ainda não salvo, salvando, aguardando o servidor, com falha ou salvo em parte. A cópia de recuperação local é mantida à parte; ela não é um salvamento no servidor de projetos.
@@ -3660,6 +3691,8 @@ The tables the plugins show of the open project, up to date after every change	A
 The target languages changed meanwhile	Os idiomas de destino mudaram entretanto
 The target's state is never overwritten: synchronize the item first	O estado do destino nunca é sobrescrito: sincronize o item primeiro
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	As peças de borne não indicam suportes finais nem tampas finais (dados técnicos End bracket, End plate).
+The terminal parts that fit the terminals of the area	As peças de borne que servem para os bornes da área
+The terminals of the area get the connection point designations of the function templates they fill	Os bornes da área recebem as designações dos pontos de conexão dos modelos de função que ocupam
 The text has an error: correct it on the Text tab to edit its elements.	O texto tem um erro: corrija-o na guia Texto para editar os elementos.
 The time on the clocks of the place: drag it through the day	A hora nos relógios do local: arraste-a ao longo do dia
 The timing diagram follows this value now	O diagrama de tempo agora acompanha este valor
@@ -3714,9 +3747,11 @@ This representation has no drawing to place	Esta representação não tem desenh
 This value is no longer followed	Este valor não é mais acompanhado
 This value is set by hand	Este valor está definido manualmente
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Esta janela mostra painéis de vários projetos: solte o projeto na janela principal ou na janela de um projeto
+Those the function templates of the parts name; a row without one stays as it is	As que os modelos de função das peças indicam; uma linha sem designação fica como está
 Three fingers	Três dedos
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Aqui devem encontrar-se três fios: um na sua direção e dois transversais. Até então a conexão é encadeada na ordem do esquema.
 Three-phase short-circuit current at the supply point	Corrente de curto-circuito trifásica no ponto de alimentação
+Tighten with {} Nm	Apertar com {} Nm
 Tilt	Inclinação
 Time for the way	Tempo do curso
 Time span	Intervalo de tempo
@@ -3746,6 +3781,10 @@ Top right corner	Canto superior direito
 Total row	Linha de total
 Total selectivity	Seletividade total
 Touch screen	Tela sensível ao toque
+Track net	Seguir rede
+Track potential	Seguir potencial
+Track signal	Seguir sinal
+Tracked over {} wires on pages {}	Seguido por {} fios nas páginas {}
 Transfer project parts to database	Transferir peças do projeto para o banco de dados
 Translate the project texts; documentation per language	Traduzir os textos do projeto; documentação por idioma
 Translate the values	Traduzir os valores
@@ -3814,6 +3853,7 @@ Use as my default	Usar como meu padrão
 Use as project default	Usar como padrão do projeto
 Use for all pages	Usar para todas as páginas
 Use key	Usar chave
+Use main terminals	Usar bornes principais
 Use schemes	Usar esquemas
 Use the project's list	Usar a lista do projeto
 Use the title bar of the system	Usar a barra de título do sistema
@@ -3823,9 +3863,7 @@ User / group	Usuário / grupo
 User defined property	Propriedade definida pelo usuário
 User names, separated by commas	Nomes de usuário, separados por vírgulas
 User setting: the page of the target in projects created with New project	Configuração do usuário: a página do destino em projetos criados com Novo projeto
-Value set	Conjunto de valores
 Value sets	Conjuntos de valores
-Values	Valores
 Values (KEY=value; …)	Valores (KEY=valor; …)
 Values separated by commas	Valores separados por vírgulas
 Values without a property definition (free project properties, removed definitions)	Valores sem definição de propriedade (propriedades livres do projeto, definições removidas)
@@ -4154,7 +4192,9 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (bloqueado por {})
 {} (missing)	{} (ausente)
 {} (no such device)	{} (dispositivo inexistente)
+{} (not defined)	{} (não definido)
 {} (not placed in the layout)	{} (não colocado no layout)
+{} (open)	{} (aberto)
 {} (own list)	{} (lista própria)
 {} (pinned to {}, which does not have it)	{} (fixado em {}, que não o tem)
 {} (pinned)	{} (fixado)
@@ -4337,6 +4377,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	{} em páginas liberadas foram mantidas como estão
 {} on {}	{} em {}
 {} on {}: {}	{} em {}: {}
+{} open templates	{} modelos livres
 {} options switched	{} opções comutadas
 {} pages copied to {}	{} páginas copiadas para {}
 {} pages copied to {}, with 1 definition it lacked	{} páginas copiadas para {}, com 1 definição que faltava
@@ -4436,6 +4477,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: desencapar {} mm, {}
 {}: the daylight of every hour of the year	{}: a luz do dia de cada hora do ano
 {}: the year of {}	{}: o ano de {}
+{}: tighten with {} Nm	{}: apertar com {} Nm
 {}: {} %, {} of {} items alike	{}: {} %, {} de {} itens semelhantes
 {}: {} addresses changed	{}: {} endereços alterados
 {}: {} changes in the open project (not saved yet)	{}: {} alterações no projeto aberto (ainda não salvas)

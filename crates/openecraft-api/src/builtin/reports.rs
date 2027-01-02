@@ -74,6 +74,7 @@ impl Plugin for ReportBlocks {
                 optional("description", Kind::Str, tr_const!("Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group")),
                 optional("own_structure", Kind::Bool, tr_const!("The pages of a group take the function and location of its device tag instead of those of the block")),
                 optional("numbering", Kind::Object, tr_const!("Numbers the pages with every generation: offset (from the page before the block, 1: the next number), round (the next multiple of this number), every_group (offset and rounding for every group), subpages (further pages of a group as 20.1, 20.2); on false: the pages keep their names")),
+                optional("condition", Kind::Str, tr_const!("Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies")),
                 optional("frozen", Kind::Bool, tr_const!("The block is not generated again and its pages keep the content they show now; false: they follow the report again")),
             ],
             move |c, a| set_report_block(c, a, &current(&r)),
@@ -84,6 +85,7 @@ impl Plugin for ReportBlocks {
             tr_const!("Generates the pages of the report blocks again: pages that still fit stay as they are, others are added or removed; frozen blocks are left alone"),
             vec![
                 optional("name", Kind::Str, tr_const!("Only this block")),
+                optional("kind", Kind::Str, tr_const!("Only the blocks of this report, e.g. terminal_diagram")),
                 optional("out_of_date", Kind::Bool, tr_const!("Only the blocks that are out of date, without those that have a locked or protected page (named in the answer); as the last step of a batch it brings the reports up to date with it")),
             ],
             move |c, a| generate_report_blocks(c, a, &current(&r)),
@@ -361,6 +363,8 @@ pub fn block_json(prj: &openecraft_core::model::Project, b: &ReportBlock) -> Val
         "description": b.description,
         "own_structure": b.own_structure,
         "numbering": b.numbering,
+        "condition": b.condition,
+        "applies": report_blocks::applies(prj, b).ok(),
         "pages": pages,
     })
 }
@@ -435,6 +439,13 @@ fn set_report_block(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value,
         if let Some(v) = a.value("numbering") {
             b.numbering = numbering(v)?;
         }
+        if let Some(v) = a.str("condition") {
+            let errors = if v.trim().is_empty() { Vec::new() } else { openecraft_core::block_format::check(prj, openecraft_core::properties::ObjectClass::Project, v.trim()).errors };
+            if !errors.is_empty() {
+                return Err(errors.join(" "));
+            }
+            prj.report_blocks[index].condition = v.trim().to_string();
+        }
         let b = prj.report_blocks[index].clone();
         if !b.scheme.is_empty() && !forms::scheme_names(prj, b.kind).contains(&b.scheme) {
             return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown report scheme: {}", b.scheme)));
@@ -459,6 +470,8 @@ fn numbering(v: &Value) -> Result<Option<BlockNumbering>, String> {
 
 fn generate_report_blocks(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value, String> {
     let reports = list.of(ctx.project());
+    let kind = a.str("kind").map(|k| report_named(&reports, k).map(|r| openecraft_core::model::ReportId::new(&r.name))).transpose()?;
+    let of_kind = kind.map(|k| report_blocks::blocks_of(ctx.project(), k));
     if a.flag("out_of_date") {
         let (mut names, mut locked) = report_blocks::stale_blocks(ctx.project(), || analysis_with(ctx.project(), reports.clone()));
         if let Some(name) = a.str("name") {
@@ -467,12 +480,21 @@ fn generate_report_blocks(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<
             }
             [&mut names, &mut locked].into_iter().for_each(|list| list.retain(|n| n == name));
         }
+        if let Some(of_kind) = &of_kind {
+            [&mut names, &mut locked].into_iter().for_each(|list| list.retain(|n| of_kind.contains(n)));
+        }
         if names.is_empty() {
             return Ok(json!({ "pages": 0, "blocks": names, "locked": locked }));
         }
         return ctx.edit(|prj| {
             let done = report_blocks::generate_blocks(prj, &analysis_with(prj, reports), &names)?;
             Ok(json!({ "pages": done.blocks.iter().map(|(_, n)| n).sum::<usize>(), "blocks": names, "locked": locked }))
+        });
+    }
+    if let (Some(names), None) = (&of_kind, a.str("name")) {
+        return ctx.edit(|prj| {
+            let done = report_blocks::generate_blocks(prj, &analysis_with(prj, reports), names)?;
+            Ok(json!({ "pages": done.blocks.iter().map(|(_, n)| n).sum::<usize>(), "blocks": done.blocks.into_iter().map(|(name, _)| name).collect::<Vec<_>>() }))
         });
     }
     ctx.edit(|prj| {

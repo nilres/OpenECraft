@@ -282,6 +282,10 @@ pub struct ReportBlock {
     /// How its pages are numbered with every generation; none: they keep the names they have.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub numbering: Option<BlockNumbering>,
+    /// A format of the project that says whether the block applies (`project.name = "Line 1"`); one that does
+    /// not has no pages. Empty: it applies.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub condition: String,
     /// The report the pages were last generated from, as `language:hash` (the rows are texts of a language); empty: not
     /// known (never generated, by an older version, or a block that follows the project). Derived, so it raises no file format.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -308,6 +312,7 @@ impl Default for ReportBlock {
             description: String::new(),
             own_structure: false,
             numbering: None,
+            condition: String::new(),
             result: String::new(),
         }
     }
