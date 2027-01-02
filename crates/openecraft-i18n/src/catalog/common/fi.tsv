@@ -581,6 +581,7 @@ Mounting layout	Asennuskuva
 Mounting layout {}	Asennuskuva {}
 Mounting plate	Asennuslevy
 Mounting rail	Asennuskisko
+Multi-line	Moninapainen
 NC contact	Avautuva kosketin
 NO contact	Sulkeutuva kosketin
 Name	Nimi
@@ -588,6 +589,7 @@ Name (default: the name of the file)	Nimi (oletus: tiedoston nimi)
 Name of the copy	Kopion nimi
 Name of the plot, e.g. the cadastral parcel	Tontin nimi, esim. kiinteistötunnus
 Name of the point, e.g. a survey point	Pisteen nimi, esim. mittapiste
+Name of the shield	Suojan nimi
 Name of the template	Mallin nimi
 Name of the title block	Nimiön nimi
 Name of the title block (one of the project's own is replaced)	Nimiön nimi (projektin oma vastaava korvataan)
@@ -611,6 +613,7 @@ No PLC named {}	Logiikkaa (PLC) nimeltä {} ei löydy
 No Vault item matches a part of the project	Mikään Vault-nimike ei vastaa projektin osaa
 No accessory list {}	Lisävarusteluetteloa {} ei ole
 No building named {}	Rakennusta nimeltä {} ei löydy
+No cable definition {}	Kaapelimääritystä {} ei ole
 No cable {}	Ei kaapelia {}
 No circuit {}	Ei virtapiiriä {}
 No circuits found	Virtapiirejä ei löytynyt
@@ -804,7 +807,7 @@ Part quantity exceeds the supported range	Osamäärä ylittää tuetun alueen
 Part {}	Osa {}
 Partition	Väliseinä
 Parts	Osat
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Osat (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Osat (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Parts of the project as saved filters, which exports and reports can be limited to	Projektin osiot tallennettuina suodattimina, joihin viennit ja raportit voidaan rajata
 Passed	Hyväksytty
 Password	Salasana
@@ -1050,6 +1053,7 @@ Signed in with Cloudflare Access	Kirjauduttu Cloudflare Access-palvelulla
 Signed out	Kirjauduttu ulos
 Signing in…	Kirjaudutaan sisään…
 Simulation	Simulaatio
+Single-line	Yksinapainen
 Single-line / multi-line	Yksinapainen / moninapainen
 Single-line diagram	Yksinapainen kaavio
 Site	Tontti
@@ -1132,6 +1136,7 @@ The changes are listed as files only: {}	Muutokset luetellaan vain tiedostoina: 
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Komennot järjestyksessään: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopiot saavat rakenteensa tai osionsa suurinta numeroa seuraavan numeron
 The doors shown closed (otherwise they are left out and the inside shows)	Ovet näytetään suljettuina (muuten ne jätetään pois ja sisäpuoli näkyy)
+The drawing has more than {} objects	Piirustuksessa on yli {} objektia
 The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Häikäisyä arvioidaan oletetuilla istumapaikoilla: ruudukossa, istuen, tilan molempia akseleita pitkin katsoen
@@ -1146,6 +1151,7 @@ The long side of the modules along the rows	Moduulien pitkä sivu rivien suuntai
 The macro needs a name	Makro tarvitsee nimen
 The month is 1 to 12 and the day one of that month	Kuukausi on 1–12 ja päivä kyseisen kuukauden päivä
 The mounting layout shows no enclosure	Asennuskuva ei näytä yhtään koteloa
+The numbering scheme needs a name	Numerointikaava tarvitsee nimen
 The operation journal cannot be read: {}	Toimintolokia ei voida lukea: {}
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Kokonaisleveys ja -korkeus mitoitettuina (syvyys ylhäältä katsottuna; ei isometrisessä näkymässä)
 The parameter {} is there twice	Parametri {} esiintyy kahdesti
@@ -1158,6 +1164,7 @@ The project changed: the simulation starts at rest again	Projekti muuttui: simul
 The project has no circuits fed from the mains	Projektissa ei ole verkosta syötettyjä virtapiirejä
 The project has no collected file {}	Projektissa ei ole koottua tiedostoa {}
 The project has no finding {} now: check it again	Projektissa ei ole nyt havaintoa {}: tarkista se uudelleen
+The project has no numbering scheme {}	Projektissa ei ole numerointikaavaa {}
 The project holds no number that keeps it from being saved or opened	Projekti ei sisällä numeroita, jotka estäisivät sen tallentamisen tai avaamisen
 The project is in no commit yet	Projekti ei ole vielä missään commitissa
 The project is not a project folder or split project	Projekti ei ole projektikansio eikä jaettu projekti
@@ -1191,6 +1198,7 @@ This page sets no cookies, uses no tracking and loads nothing from other servers
 This text cannot be typed into	Tähän tekstiin ei voi kirjoittaa
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Fluidiosan porttien kierteet tai ulkohalkaisijat, esim. G1/4 tai 8 mm: yksi kaikille liitäntäpisteille tai yksi kullekin niiden järjestyksessä, puolipistein erotettuina
 Thyristor, triac, transistor	Tyristori, triac, transistori
+Tightening torque	Kiristysmomentti
 Time	Aika
 Time per drilling, punching or bending operation, s	Aika poraus-, lävistys- tai taivutustoimenpidettä kohden, s
 Time per tool change, s	Aika työkalunvaihtoa kohden, s
