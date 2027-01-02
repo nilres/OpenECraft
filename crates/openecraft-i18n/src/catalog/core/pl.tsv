@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	Kolumna widoku ma tyl
 A corner of the region is no finite number	Narożnik obszaru nie jest liczbą skończoną
 A corner of the region lies more than {} mm from the origin	Narożnik obszaru leży dalej niż {} mm od początku układu
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Współczynnik światła dziennego mieści się między 0 a 100 %; 0 przyjmuje wartość dla przeznaczenia
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Urządzenie lub kabel ma oznaczenie ze znakiem zapytania albo urządzenie nie ma oznaczenia: zostało umieszczone lub wklejone do późniejszej numeracji, a żaden raport nie wymienia urządzenia bez oznaczenia. Rozwiązanie: uruchom dla nich numerację urządzeń lub numerację kabli albo nadaj oznaczenie ręcznie.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Aparat lub akcesorium jest przykręcone do blachy, ale jego artykuł nie podaje otworów montażowych, albo aparat jest w drzwiach, a jego artykuł nie podaje wycięcia. Wzór wierceń i programy maszyn zakładają wtedy dwa otwory w przeciwległych narożnikach lub wycięcie według obrysu (Ø 22.5 mm dla aparatów sterowniczych i sygnalizacyjnych), co może nie pasować. Rozwiązanie: wpisz otwory montażowe lub wycięcie artykułu z rysunku producenta albo wyłącz Obróbkę elementu i wykonaj je ręcznie.
 A device tag must not be empty	Oznaczenie urządzenia nie może być puste
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Tkanina przepuszcza od 0 do 1 światła, a jej otwory zajmują co najwyżej tyle
@@ -52,6 +53,7 @@ A luminaire turns in steps of 90°	Oprawa obraca się co 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Trwa scalanie, rebase lub cherry-pick: najpierw je przerwij (git merge --abort, git rebase --abort lub git cherry-pick --abort), potem uruchom resolve_client_clash
 A name expected at the end of the program	Na końcu programu oczekiwano nazwy
 A name expected instead of {}	Oczekiwano nazwy zamiast {}
+A new row needs a value in the column {}	Nowy wiersz wymaga wartości w kolumnie {}
 A number for every level	Numer dla każdego piętra
 A page named {} already exists	Strona o nazwie {} już istnieje
 A page needs a name	Strona musi mieć nazwę
@@ -306,6 +308,8 @@ Cable {} has several shields: give the id of one	Kabel {} ma kilka ekranów: pod
 Cable {} is a {} cable on a {} connection	Kabel {} jest kablem {} na połączeniu {}
 Cable {} is used for {} bus connections	Kabel {} jest używany dla połączeń magistrali: {}
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} wymaga promienia gięcia {} mm, prowadnik kablowy {} ma {} mm
+Cable {}: its length is marked as known, but none is entered	Kabel {}: długość jest oznaczona jako znana, ale żadnej nie podano
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: znana długość {} m jest mniejsza niż {} m jego zaplanowanej trasy
 Cables and wire numbers	Kable i numery przewodów
 Calculated with these opened terminals closed: {}	Obliczono z tymi otwartymi zaciskami przyjętymi jako zamknięte: {}
 Cam profile switch NC	Łącznik z krzywką profilową, rozwierny
@@ -671,6 +675,7 @@ EPLAN symbol library (.esl, .epj)	Biblioteka symboli EPLAN (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	Kartoteka artykułów ERP i zestawienie materiałów (CSV)
 ETIM class	Klasa ETIM
+Each one in the project counts once	Każdy w projekcie liczy się raz
 Earth electrode	Uziom
 Earth rod	Uziom pionowy
 East-west on a flat roof	Wschód-zachód na dachu płaskim
@@ -748,6 +753,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Droga ewakuacyjna {}: {} lx w najciemniejszym punkcie jej pasa środkowego podczas pracy awaryjnej, wymagane jest {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Droga ewakuacyjna {}: {} m jej długości leży poza pomieszczeniami jej poziomu lub w meblach i nie jest obliczane
 Estimated	Oszacowany
+Evenly spaced	Równomiernie rozłożone
 Every page and all data of the project	Wszystkie strony i wszystkie dane projektu
 Every page but the report pages; the report blocks stay to generate them again	Wszystkie strony oprócz stron raportów; bloki raportów pozostają, aby wygenerować je ponownie
 Every wire of the list was exported already and has not changed since	Każdy przewód listy został już wyeksportowany i od tego czasu się nie zmienił
@@ -827,6 +833,9 @@ Fluid power and process	Technika płynowa i procesowa
 Fluid power settings	Ustawienia napędów płynowych
 Flush-mounted in the floor	Podtynkowo w podłodze
 Flush-mounted in the wall	Podtynkowo w ścianie
+Follows from the length of the cable	Wynika z długości kabla
+Follows from the length of the rail, duct or busbar in the panel layout	Wynika z długości szyny, kanału lub szyny zbiorczej w zabudowie szafy
+Follows from the system, the size and the build of the enclosure	Wynika z systemu, rozmiaru i budowy obudowy
 Foot switch NC	Łącznik nożny, rozwierny
 Foot switch NO	Łącznik nożny, zwierny
 Foot switch NO (NFPA)	Łącznik nożny, zwierny (NFPA)
@@ -1229,6 +1238,7 @@ Machine number	Numer maszyny
 Macro {} comes from standard {}, further down the list than {}	Makro {} pochodzi z normy {}, niżej na liście niż {}
 Macro {} has no variant {}	Makro {} nie ma wariantu {}
 Macro {} has version {} and version {} (page {})	Makro {} ma wersję {} i wersję {} (strona {})
+Macro {}: a macro of several pages cannot have parameters or components	Makro {}: makro z kilkoma stronami nie może mieć parametrów ani komponentów
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makro zmieniło się od wstawienia tej ramki. Najpierw zaktualizuj ramkę
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projekt nie ma już makra, z którego umieszczono tę ramkę. Najpierw zaktualizuj ramkę
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projekt nie ma już makra, z którego umieszczono tę ramkę. Aktualizacja ramki narysuje zamiast niego makro normy {}
@@ -1543,6 +1553,7 @@ Observer {}	Obserwator {}
 Octagon	Ośmiokąt
 Of the free space	Wolnego miejsca
 Of the nearest rail or duct	Najbliższej szyny lub kanału
+Of the whole face	Całej powierzchni
 Office	Biuro
 Ohm	Om
 Ohmmeter	Omomierz
@@ -1681,6 +1692,7 @@ Page order	Kolejność stron
 Page property of the property database (by key)	Właściwość strony z bazy danych właściwości (według klucza)
 Page structure (=A1+CAB1)	Struktura strony (=A1+CAB1)
 Page types	Typy stron
+Page {} already exists	Strona {} już istnieje
 Page {} has no single-line symbols	Strona {} nie zawiera symboli jednokreskowych
 Page {} has two PDM document links, the older one by its name is kept apart	Strona {} ma dwa powiązania dokumentu PDM, starsze (po nazwie) jest przechowywane osobno
 Page {} is locked	Strona {} jest zablokowana
@@ -1720,6 +1732,8 @@ Part note	Uwaga do artykułu
 Part {} contains itself: {}	Artykuł {} zawiera sam siebie: {}
 Part {} has no position number in the bill of materials	Artykuł {} nie ma numeru pozycji w zestawieniu materiałów
 Part {} is {} in the PLM system (used by {})	Artykuł {} ma w systemie PLM stan {} (używany przez {})
+Part {} names no connection points of a single terminal	Artykuł {} nie podaje punktów połączeń pojedynczego zacisku
+Part {} names the designation of its terminal; all terminals that get it would be one	Artykuł {} podaje oznaczenie swojego zacisku; wszystkie zaciski, które go otrzymają, byłyby jednym
 Partial	Częściowa
 Partition {}	Przegroda {}
 Partly cloudy sky	Niebo częściowo zachmurzone
@@ -2199,6 +2213,7 @@ Short circuit between {} and {}	Zwarcie między {} a {}
 Short circuit between {} and {} through {}	Zwarcie między {} a {} przez {}
 Shut-off valve	Zawór odcinający
 Side of the connection point designations	Strona oznaczeń punktów połączeń
+Side panel	Ściana boczna
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal and operating devices	Aparatura sygnalizacyjna i sterownicza
 Signal devices	Aparatura sygnalizacyjna
@@ -2338,6 +2353,9 @@ Suitable for drag chains	Do prowadników kablowych
 Sum	Suma
 Sun {} h a year, {} h where it shines longest	Słońce {} h w roku, {} h tam, gdzie świeci najdłużej
 Supplementary bonding	Połączenia wyrównawcze ochronne dodatkowe
+Supplementary field of the page's document kind (structure management)	Pole dodatkowe rodzaju dokumentu strony (zarządzanie strukturą)
+Supplementary field of the page's function (structure management)	Pole dodatkowe funkcji strony (zarządzanie strukturą)
+Supplementary field of the page's location (structure management)	Pole dodatkowe miejsca montażu strony (zarządzanie strukturą)
 Supplementary fields	Pola dodatkowe
 Suppliers	Dostawcy
 Supply and metering	Zasilanie i pomiary
@@ -2386,6 +2404,7 @@ T fitting	Złączka trójnikowa
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Trójnik na stronie {} nie pasuje do swoich przewodów: potrzebuje jednego przewodu w swoim kierunku, dwóch poprzecznych i braku punktu przyłączenia w tym miejscu
 Tabloid landscape	Tabloid poziomo
 Tachometer	Obrotomierz
+Tags still to be numbered	Oznaczenia, które trzeba jeszcze ponumerować
 Tank	Zbiornik
 Tanks	Zbiorniki
 Tap	Gwintownik
@@ -2545,6 +2564,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Oprawa może wisieć od 0 do
 The machine cannot be read: {}	Nie można odczytać maszyny: {}
 The macro box has no items left	Ramka makra nie zawiera już żadnych elementów
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro {} pochodzi z normy {}: aby zmienić makro projektu, usuń je z normy lub usuń normę z listy
+The macro {} holds several pages: it can only be inserted as pages	Makro {} zawiera kilka stron: można je wstawić tylko jako strony
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Makro {} artykułu ma nazwę innego makra w normie {}: aktualizacja ramek makr zastąpiłaby jego rysunek
 The maintenance factor is above 0 and at most 1	Współczynnik utrzymania jest powyżej 0 i co najwyżej 1
 The matching key {} cannot be computed for {}: {}	Klucza dopasowania {} nie można obliczyć dla {}: {}
@@ -2653,6 +2673,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	Sekcja [{}] wymaga symboli zastępczych {}
 The section needs a name	Sekcja musi mieć nazwę
 The segment {} has no length to split there	Odcinek {} nie ma tam długości do podziału
+The selection has no hole or cutout to make	Wybór nie ma otworu ani wycięcia do wykonania
 The separator of join stays its first argument	Separator funkcji join pozostaje jej pierwszym argumentem
 The sides of the outline cross or touch each other	Boki obrysu przecinają się lub stykają
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Symulacja zatrzymała się po {} s w kroku {}: obwód i program PLC mają zbyt wiele do obliczenia. Skróć czas oczekiwania albo ustaw dłuższy cykl PLC
@@ -2860,6 +2881,7 @@ User-defined data type	Typ danych zdefiniowany przez użytkownika
 Utilisation (%)	Wykorzystanie (%)
 Utilization category	Kategoria użytkowania
 Vacuum	Próżnia
+Values set for the whole project	Wartości ustawione dla całego projektu
 Valve function	Funkcja zaworu
 Valve terminal	Wyspa zaworowa
 Valve, solenoid valve	Zawór, zawór elektromagnetyczny
@@ -3037,6 +3059,12 @@ is none of	nie jest żadnym z
 is not	nie jest
 is not empty	nie jest puste
 is one of	jest jednym z
+it has the part of its area	ma artykuł swojego obszaru
+it is a level of a multi-level terminal	jest piętrem zacisku wielopoziomowego
+it is open	jest otwarty
+it is placed by itself in the panel layout	jest umieszczony osobno w zabudowie szafy
+its page is not evaluated	jego strona nie jest analizowana
+its part names no connection points; give a part or their number	jego artykuł nie podaje punktów połączeń; podaj artykuł lub ich liczbę
 leakage	przeciek
 low	niski
 measuring	pomiar
@@ -3056,6 +3084,7 @@ on page {}	na stronie {}
 on the door	na drzwiach
 on the left	po lewej
 on the right	po prawej
+one drawing has {} connected connection points, the part has {}	jeden rysunek ma połączone punkty połączeń w liczbie {}, artykuł ma ich {}
 orange	pomarańczowy
 over the door hinge, direct	przez zawias drzwi, bezpośrednio
 over the door hinge, via cable ducts	przez zawias drzwi, kanałami kablowymi
@@ -3073,6 +3102,7 @@ rerouted (frozen route no longer possible)	poprowadzony ponownie (zamrożona tra
 resolved	rozwiązany
 return	powrót
 routed	poprowadzony
+routed, known length of {} m stays	ułożony, znana długość {} m pozostaje
 section {}	sekcja {}
 shield clamp ({} mm away)	zacisk ekranu ({} mm dalej)
 silver	srebrny
@@ -3112,6 +3142,7 @@ yellow	żółty
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} i {} są listwą zaciskową, wtykiem lub kartą PLC i nie można ich połączyć
 {} and {} are not selective	{} i {} nie są selektywne
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} i {} mają wyniki w protokole z badań odbiorczych; najpierw usuń wyniki jednego z nich
+{} and {} have no different values of {}	{} i {} nie mają różnych wartości: {}
 {} and {} join more than one connection	{} i {} łączą więcej niż jedno połączenie
 {} cannot be changed	Nie można zmienić {}
 {} cannot be removed	Nie można usunąć {}
@@ -3123,6 +3154,7 @@ yellow	żółty
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Zmiany dziennika operacji sprzeczne ze zmianami wprowadzonymi w międzyczasie w plikach: {}; pliki zachowują swoje wartości
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Zmiany dziennika operacji, których nie było jeszcze w plikach, zostały zastosowane ponownie do plików zmienionych w międzyczasie przez inny program: {}
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Zmian całych pól w dzienniku operacji nie można zastosować ponownie, dziennik nie zawiera ich wartości: {}
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	połączone punkty połączeń: {}, artykuł ma ich {}; zacisk jest dzielony tylko wtedy, gdy oznaczenia są nadawane od nowa
 {} differences taken over	Przejęte różnice: {}
 {} does not take these values	{} nie przyjmuje tych wartości
 {} does not take {} and {}	{} nie przyjmuje {} i {}
@@ -3146,11 +3178,13 @@ yellow	żółty
 {} has neither a light distribution nor a luminous flux	{} nie ma ani rozsyłu światła, ani strumienia świetlnego
 {} has no MTTFd, B10d, PL or PFHd	{} nie ma MTTFd, B10d, PL ani PFHd
 {} has no copper bars	{} nie ma szyn miedzianych
+{} has no device tag	{} nie ma oznaczenia urządzenia
 {} has no door or window {}	{} nie ma drzwi ani okna {}
 {} has no input or output {}	{} nie ma wejścia ani wyjścia {}
 {} has no input {}	{} nie ma wejścia {}
 {} has no number at its end to count on	{} nie ma na końcu numeru do dalszego liczenia
 {} has no part {}	{} nie ma artykułu {}
+{} has no symbol for a function text	{} nie ma symbolu dla tekstu funkcji
 {} has nothing to manufacture	{} nie ma nic do wyprodukowania
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} ma projekt otwarty w OpenECraft {} (wersja połączenia {}), ten program to OpenECraft {} (wersja połączenia {}): wszyscy, którzy współdzielą folder, muszą używać tej samej wersji
 {} has three phases: it needs a three-phase protective device	{} ma trzy fazy: wymaga trójfazowego urządzenia zabezpieczającego
@@ -3184,6 +3218,7 @@ yellow	żółty
 {} is no ID: an ID is a whole number of a client and a counter	{} nie jest ID: ID to liczba całkowita złożona z klienta i licznika
 {} is no assignment of the form Set.Name=property	{} nie jest przypisaniem w postaci Zestaw.Nazwa=właściwość
 {} is no cabinet: only cabinets have mounting planes	{} nie jest szafą: tylko szafy mają płaszczyzny montażowe
+{} is no function of {}	{} nie jest funkcją urządzenia {}
 {} is no input of the symbol	{} nie jest wejściem symbolu
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} już nie istnieje, inny program zmienił nazwę, przeniósł lub usunął: nic nie zapisano
 {} is no luminaire for the ceiling	{} nie jest oprawą sufitową
@@ -3212,6 +3247,7 @@ yellow	żółty
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} jest selektywny względem {} tylko do {} A (prąd zwarciowy {} A)
 {} is short-circuited	{}: zwarcie
 {} is short-circuited through {}	{}: zwarcie przez {}
+{} is still to be numbered	{} wymaga jeszcze numeracji
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} to archiwum folderu projektu i jest tylko odczytywane: zaimportuj je jako folder projektu, aby zmienić projekt
 {} is used already	{} jest już używane
 {} is used before it is defined	{} jest używane przed zdefiniowaniem
@@ -3295,6 +3331,7 @@ yellow	żółty
 {}: a cable has 1 to {} cores	{}: kabel ma od 1 do {} żył
 {}: a layer name has at most {} characters	{}: nazwa warstwy ma najwyżej {} znaków
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: nazwa warstwy ma tylko litery od A do Z, cyfry i znaki _ - $ .
+{}: a new row cannot make a page of the type {}	{}: nowy wiersz nie może utworzyć strony typu {}
 {}: a shield is drawn, but the cable is set to have none	{}: ekran jest narysowany, ale kabel ustawiono bez ekranu
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: numer zacisku z piętrem ustawia set_terminal, tabela zacisków lub właściwości edytora
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: przewód {} mm² jest grubszy, niż przyjmuje punkt połączenia (najwyżej {} mm²)
@@ -3383,6 +3420,8 @@ yellow	żółty
 {}: no service space of {} mm in front of {} (the door is too close)	{}: brak przestrzeni serwisowej {} mm przed {} (drzwi są zbyt blisko)
 {}: none for this cross-section	{}: brak dla tego przekroju
 {}: not in the single-line diagram	{}: brak na schemacie jednokreskowym
+{}: not optimized, nothing is changed: a potential would be parted	{}: nie zoptymalizowano, nic nie zmieniono: potencjał zostałby rozdzielony
+{}: not optimized, nothing is changed: two potentials would be connected	{}: nie zoptymalizowano, nic nie zmieniono: dwa potencjały zostałyby połączone
 {}: not placed in the panel layout	{}: nie umieszczono w zabudowie szafy
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: niezweryfikowane, w danych części szyny zbiorczej {} za nim brakuje prądu znamionowego lub wymiaru szyn
 {}: only a single-line or overview symbol can be a further placement	{}: dodatkowym umieszczeniem może być tylko symbol jednokreskowy lub przeglądowy

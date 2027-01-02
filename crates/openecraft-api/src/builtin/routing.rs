@@ -408,6 +408,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             CORES,
             CROSS_SECTION,
             LENGTH,
+            FIXED_LENGTH,
             DESCRIPTION,
             MEDIA,
         ],
@@ -416,7 +417,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_cable",
         help: tr_const!("Changes type, cores, cross-section, length, description or medium of a cable; wires keep their place when the cores are renamed"),
-        params: &[param("cable", Kind::Str, tr_const!("Cable tag")), CABLE_TYPE, CORES, CROSS_SECTION, LENGTH, DESCRIPTION, MEDIA],
+        params: &[param("cable", Kind::Str, tr_const!("Cable tag")), CABLE_TYPE, CORES, CROSS_SECTION, LENGTH, FIXED_LENGTH, DESCRIPTION, MEDIA],
         run: set_cable,
     },
     CtxSpec {
@@ -520,6 +521,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_core_values,
     },
     CtxSpec {
+        name: "set_core_pairs",
+        help: tr_const!("Says which cores of a cable are twisted with each other: the pair index of each core, or groups of a size in the order of the cores, protective conductors left out"),
+        params: &[
+            param("cable", Kind::Str, tr_const!("Cable tag")),
+            optional("pairs", Kind::Str, tr_const!("Pair index of each core in their order, separated by blanks, - for none, e.g. 1 1 2 2; empty: no pairs")),
+            optional("size", Kind::Int, tr_const!("Cores of a group instead of pairs: 2 for pairs, 4 for star quads")),
+        ],
+        run: set_core_pairs,
+    },
+    CtxSpec {
         name: "unused_cores",
         help: tr_const!("Lists the cores of a cable that carry no connection, with their spare marks"),
         params: &[param("cable", Kind::Str, tr_const!("Cable tag"))],
@@ -600,6 +611,7 @@ const CABLE_TYPE: Param = optional("cable_type", Kind::Str, tr_const!("Cable typ
 const CORES: Param = optional("cores", Kind::Str, tr_const!("Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)"));
 const CROSS_SECTION: Param = optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²"));
 const LENGTH: Param = optional("length", Kind::Num, tr_const!("Length in m"));
+const FIXED_LENGTH: Param = optional("fixed_length", Kind::Bool, tr_const!("The length is known, e.g. of a ready-made cable: planning the routes does not write over it"));
 const DESCRIPTION: Param = optional("description", Kind::Str, tr_const!("Description"));
 
 const ENCLOSURE: &str = tr_const!("Enclosure (location, e.g. +CAB1)");
@@ -1823,7 +1835,7 @@ fn cable_part(prj: &mut Project, number: &str) -> Result<Part, String> {
 
 fn cable_json(prj: &Project, c: &Cable) -> Value {
     let wires = prj.pages.iter().flat_map(|page| &page.wires).filter(|w| w.cable == c.tag).count();
-    json!({ "cable": c.tag, "cable_type": c.cable_type, "cores": c.cores, "cross_section": c.cross_section, "length_m": c.length,
+    json!({ "cable": c.tag, "cable_type": c.cable_type, "cores": c.cores, "cross_section": c.cross_section, "length_m": c.length, "fixed_length": c.length_known(prj),
             "part": c.part, "description": c.description, "media": c.media.key(), "wires": wires, "generated": c.generated })
 }
 
@@ -1833,6 +1845,10 @@ fn list_cables(prj: &Project, _a: &Args) -> Result<Value, String> {
 
 /// Takes the cable data of `a` into cable `index`; renamed cores keep their wires.
 fn edit_cable(prj: &mut Project, index: usize, a: &Args) -> Result<(), String> {
+    if let Some(on) = a.value("fixed_length").and_then(Value::as_bool) {
+        let tag = prj.cables[index].tag.clone();
+        prj.put_cable_value(&tag, Cable::FIXED_LENGTH, if on { "true" } else { "" });
+    }
     let length = num_in(a, "length", 0.0, NO_MAX)?;
     let media = a.str("media").map(|m| LineMedia::from_key(m).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown line medium: {}", m)))).transpose()?;
     let old = prj.cables[index].core_list();
@@ -1950,7 +1966,7 @@ fn list_cable_cores(prj: &Project, a: &Args) -> Result<Value, String> {
     let against = openecraft_core::line::against_part(prj, c);
     let cores: Vec<Value> = c.core_list().iter().enumerate().map(|(i, name)| {
         let row = c.core_row(name);
-        json!({ "core": name, "id": row.map(|r| r.id), "connection": row.and_then(|r| r.connection).map(|k| k.to_string()), "spare": row.is_some_and(|r| r.spare), "in_part": against.as_ref().map(|a| a.in_part[i]),
+        json!({ "core": name, "pair": c.pair_of(name), "id": row.map(|r| r.id), "connection": row.and_then(|r| r.connection).map(|k| k.to_string()), "spare": row.is_some_and(|r| r.spare), "in_part": against.as_ref().map(|a| a.in_part[i]),
                 "color": row.map_or("", |r| r.color.as_str()), "cross_section": row.map_or("", |r| r.cross_section.as_str()) })
     }).collect();
     let shields: Vec<Value> = c.shields.iter().map(|s| {
@@ -2144,6 +2160,28 @@ fn set_core_values(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             row.cross_section = v.trim().into();
         }
         Ok(json!({ "cable": tag, "core": core.trim(), "id": row.id, "color": row.color, "cross_section": row.cross_section }))
+    })
+}
+
+fn set_core_pairs(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let cable = &ctx.project().cables[cable_index(ctx.project(), a.req("cable"))?];
+    let cores = cable.core_list();
+    let pairs: Vec<String> = match (a.str("pairs"), a.int("size")) {
+        (Some(text), None) => text.split_whitespace().map(String::from).collect(),
+        (None, Some(size)) => {
+            let size = usize::try_from(size).ok().filter(|n| *n >= 2).ok_or_else(|| tr("A group has at least two cores").to_string())?;
+            openecraft_core::cabledef::core_groups(&cores, size)
+        }
+        _ => return Err(tr("Give either the pair indexes or the size of the groups").into()),
+    };
+    if pairs.len() > cores.len() {
+        return Err(tr_fmt!("{} pair indexes for {} cores", pairs.len(), cores.len()));
+    }
+    ctx.edit(|prj| {
+        let index = cable_index(prj, a.req("cable"))?;
+        let cable = &mut prj.cables[index];
+        cable.set_pairs(pairs.iter().map(String::as_str));
+        Ok(json!({ "cable": cable.tag, "cores": cable.cores, "pairs": cable.core_pairs }))
     })
 }
 

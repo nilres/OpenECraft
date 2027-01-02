@@ -168,6 +168,7 @@ Controller	Sterownik
 Cooling	Chłodzenie
 Copper	Miedź
 Copper bars	Szyny miedziane
+Copy	Kopiuj
 Core	Żyła
 Cores	Żyły
 Corner	Narożnik
@@ -721,12 +722,14 @@ Part numbers	Numery artykułów
 Part numbers that differ only in case	Numery artykułów różniące się tylko wielkością liter
 Part picture	Obraz artykułu
 Part {}	Artykuł {}
+Part {} exists already	Artykuł {} już istnieje
 Partition	Przegroda
 Parts	Artykuły
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artykuły (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Pozytywny
 Password	Hasło
 Phase (L)	Przewód fazowy (L)
+Paste	Wklej
 Phase sequence	Kolejność faz
 Phases	Fazy
 Phone	Telefon
@@ -739,6 +742,7 @@ Place	Miejsce
 Placed	Umieszczone
 Placement	Umieszczenie
 Placement scheme	Schemat rozmieszczenia
+Placement schemes	Schematy rozmieszczenia
 Plate on stand-offs	Płyta na kołkach dystansowych
 Plate standoff	Kołek dystansowy płyty
 Plinth	Cokół
@@ -993,6 +997,7 @@ Supplier	Dostawca
 Supply	Zasilanie mediami
 Supply system	Sieć zasilająca
 Swing frame	Rama uchylna
+Switched off	Wyłączone
 Symbol	Symbol
 Symbol key	Klucz symbolu
 Symbol: {}	Symbol: {}
@@ -1100,6 +1105,7 @@ Unknown command: {}	Nieznane polecenie: {}
 Unknown connector: {}	Nieznany konektor: {}
 Unknown device: {}	Nieznane urządzenie: {}
 Unknown enclosure system: {}	Nieznany system obudów: {}
+Unknown face {}	Nieznana powierzchnia {}
 Unknown face: {}	Nieznana ściana: {}
 Unknown field: {}	Nieznane pole: {}
 Unknown format: {}	Nieznany format: {}
@@ -1134,6 +1140,7 @@ Upload	Prześlij
 Uploading {}…	Przesyłanie {}…
 Use	Przeznaczenie
 Used	Użyte
+Used for	Używany do
 User	Użytkownik
 User name	Nazwa użytkownika
 Users	Użytkownicy
@@ -1233,6 +1240,7 @@ yes	tak
 {} mm	{} mm
 {} must not be negative	{} nie może być ujemne
 {} on page {}	{} na stronie {}
+{} pages	Strony: {}
 {} parts	Artykuły: {}
 {} projects	Projekty: {}
 {} users	Użytkownicy: {}

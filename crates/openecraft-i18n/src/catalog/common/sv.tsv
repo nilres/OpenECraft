@@ -168,6 +168,7 @@ Controller	Styrenhet
 Cooling	Kylning
 Copper	Koppar
 Copper bars	Kopparskenor
+Copy	Kopiera
 Core	Ledare
 Cores	Ledare
 Corner	Hörn
@@ -717,12 +718,14 @@ Part numbers	Artikelnummer
 Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part picture	Artikelbild
 Part {}	Artikel {}
+Part {} exists already	Artikeln {} finns redan
 Partition	Skiljevägg
 Parts	Artiklar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artiklar (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Godkänd
 Password	Lösenord
 Phase (L)	Fasledare (L)
+Paste	Klistra in
 Phase sequence	Fasföljd
 Phases	Faser
 Phone	Telefon
@@ -735,6 +738,7 @@ Place	Plats
 Placed	Placerad
 Placement	Placering
 Placement scheme	Placeringsschema
+Placement schemes	Placeringsscheman
 Plate on stand-offs	Plåt på distanser
 Plate standoff	Plåtdistans
 Plinth	Sockel
@@ -989,6 +993,7 @@ Supplier	Leverantör
 Supply	Försörjning
 Supply system	Matningsnät
 Swing frame	Svängram
+Switched off	Avstängda
 Symbol	Symbol
 Symbol key	Symbolnyckel
 Symbol: {}	Symbol: {}
@@ -1096,6 +1101,7 @@ Unknown command: {}	Okänt kommando: {}
 Unknown connector: {}	Okänd anslutning: {}
 Unknown device: {}	Okänd enhet: {}
 Unknown enclosure system: {}	Okänt kapslingssystem: {}
+Unknown face {}	Okänd yta {}
 Unknown face: {}	Okänd yta: {}
 Unknown field: {}	Okänt fält: {}
 Unknown format: {}	Okänt format: {}
@@ -1130,6 +1136,7 @@ Upload	Ladda upp
 Uploading {}…	Laddar upp {}…
 Use	Användning
 Used	Används
+Used for	Används för
 User	Användare
 User name	Användarnamn
 Users	Användare
@@ -1229,6 +1236,7 @@ yes	ja
 {} mm	{} mm
 {} must not be negative	{} får inte vara negativ
 {} on page {}	{} på sida {}
+{} pages	{} sidor
 {} parts	{} artiklar
 {} projects	{} projekt
 {} users	{} användare

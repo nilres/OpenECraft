@@ -201,6 +201,7 @@ Controller	Ohjain
 Cooling	Jäähdytys
 Copper	Kupari
 Copper bars	Kuparikiskot
+Copy	Kopioi
 Core	Johdin
 Cores	Johtimet
 Corner	Kulma
@@ -822,6 +823,7 @@ Page to put it under	Sivu, jonka alle se sijoitetaan
 Page type	Sivutyyppi
 Page {}	Sivu {}
 Page {} is generated and cannot be edited	Sivu {} on luotu automaattisesti, eikä sitä voi muokata
+Page {} is no drawing	Sivu {} ei ole piirustus
 Page {} is no report page	Sivu {} ei ole raporttisivu
 Page {} of {}	Sivu {} / {}
 Page {}: {}	Sivu {}: {}
@@ -844,12 +846,14 @@ Part numbers that differ only in case	Osanumerot, jotka eroavat vain kirjainkool
 Part picture	Osan kuva
 Part quantity exceeds the supported range	Osamäärä ylittää tuetun alueen
 Part {}	Osa {}
+Part {} exists already	Osa {} on jo olemassa
 Partition	Väliseinä
 Parts	Osat
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Osat (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Parts of the project as saved filters, which exports and reports can be limited to	Projektin osiot tallennettuina suodattimina, joihin viennit ja raportit voidaan rajata
 Passed	Hyväksytty
 Password	Salasana
+Paste	Liitä
 Perpendicular	Kohtisuora
 Phase (L)	Vaihejohdin (L)
 Phase sequence	Vaihejärjestys
@@ -865,6 +869,7 @@ Placed	Sijoitettu
 Placed wire labels	Sijoitetut johdinmerkinnät
 Placement	Sijoittelu
 Placement scheme	Sijoitteluskeema
+Placement schemes	Sijoitteluskeemat
 Plan symbol	Tasopiirrossymboli
 Plate on stand-offs	Levy välitapeilla
 Plate standoff	Levyn välitappi
@@ -1145,6 +1150,7 @@ Supply	Syöttö
 Supply system	Syöttöverkko
 Surge arrester	Ylijännitesuoja
 Swing frame	Kääntökehys
+Switched off	Pois päältä
 Symbol	Symboli
 Symbol key	Symbolin avain
 Symbol: {}	Symboli: {}
@@ -1285,6 +1291,7 @@ Unknown device or part: {}	Tuntematon laite tai osa: {}
 Unknown device: {}	Tuntematon laite: {}
 Unknown enclosure system: {}	Tuntematon kotelojärjestelmä: {}
 Unknown export: {}	Tuntematon vienti: {}
+Unknown face {}	Tuntematon pinta {}
 Unknown face: {}	Tuntematon pinta: {}
 Unknown field: {}	Tuntematon kenttä: {}
 Unknown format: {}	Tuntematon muoto: {}
@@ -1324,6 +1331,7 @@ Upload	Lataa palvelimelle
 Uploading {}…	Ladataan {} palvelimelle…
 Use	Käyttötarkoitus
 Used	Käytetty
+Used for	Käyttötarkoitus
 User	Käyttäjä
 User name	Käyttäjänimi
 Users	Käyttäjät
@@ -1454,6 +1462,7 @@ yes	kyllä
 {} more in the check settings	{} lisää tarkistusasetuksissa
 {} must not be negative	{} ei saa olla negatiivinen
 {} on page {}	{} sivulla {}
+{} pages	{} sivua
 {} parts	{} osaa
 {} projects	{} projektia
 {} users	{} käyttäjää

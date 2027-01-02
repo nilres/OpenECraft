@@ -1529,6 +1529,33 @@ fn devices_placed_by_format_are_tagged_by_page_column_and_row() {
 }
 
 #[test]
+fn the_project_says_which_tag_a_placed_symbol_gets() {
+    use openecraft_core::allocation::Insertion;
+    let mut prj = Project::default();
+    let at = cell(&prj, 0, 2, 2);
+    let place = |prj: &mut Project, ctx: &PlaceCtx, key: &str| {
+        let def = prj.symbol(key).unwrap();
+        let s = new_symbol(prj, 0, ctx, &def, at, 0, false);
+        prj.pages[0].symbols.push(s.clone());
+        s.tag
+    };
+    prj.device_tags.insertion = Insertion::Later;
+    let numbering = prj.numbering.clone();
+    let none = PlaceCtx::default();
+    assert_eq!([place(&mut prj, &none, "coil"), place(&mut prj, &none, "coil"), place(&mut prj, &none, "term")], ["-K1?", "-K2?", "-X1?"]);
+    assert_eq!(prj.numbering, numbering, "no number is used up");
+    prj.device_tags.insertion = Insertion::Empty;
+    assert_eq!(place(&mut prj, &none, "coil"), "");
+    assert_eq!(prj.numbering, numbering);
+    // What needs its device is numbered, and so is a symbol placed for a part.
+    let part = PlaceCtx { plc_article: Some("P".into()), ..PlaceCtx::default() };
+    assert_eq!([place(&mut prj, &none, "term"), place(&mut prj, &none, openecraft_core::symbols::DEVICE_BOX), place(&mut prj, &part, "coil")], ["-X1", "-A1", "-K1"]);
+    // A tag given for a contact wins.
+    let def = prj.symbol("no").unwrap();
+    assert_eq!(place(&mut prj, &PlaceCtx::of_tag(&def, "-K7"), "no"), "-K7");
+}
+
+#[test]
 fn renaming_a_location_keeps_its_counter_and_no_deleted_tag_is_given_again() {
     // The example of #1062: `=A1-K7` deleted, `=A1` renamed `=PUMP`, a new contactor gets `-K8`.
     let mut prj = Project::default();

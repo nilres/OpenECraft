@@ -203,11 +203,14 @@ Dans la gestion de la structure, *Modifier plusieurs identificateurs* fait de m�
 montre d'abord ce qui change et ne réunit des identificateurs que si *Réunir les
 identificateurs qui reçoivent le même texte* est activé. Un renommage y a l'option *Avec
 les niveaux en dessous*.
+Dans le volet *Pages* groupé par structure, un clic droit sur un groupe (`=F1`, `+L1`, `&EFS`) propose *Renommer dans
+tout le projet* : la gestion des identificateurs de structure s'ouvre et le nouveau nom de l'identificateur peut être saisi aussitôt.
 
-**Textes et ordre des identificateurs.** Un identificateur a une description et un *Champ supplémentaire*, un second
+**Textes et ordre des identificateurs.** Un identificateur ou un code d'un aspect de page a une description et un *Champ supplémentaire*, un second
 texte (`define_structure --supplement`). Les deux sont traduits comme les autres textes du projet : dans un projet qui a
 des langues cibles, *Langue* au-dessus du tableau les montre et les modifie dans l'une d'elles (commande
-`set_translation`), et les mots manquants les citent. *Désignation d'origine* est le nom d'un identificateur avant son
+`set_translation`), et les mots manquants les citent. Les cartouches montrent le champ supplémentaire avec
+`{page.function.supplement}`, `{page.location.supplement}` et `{page.document.supplement}`. *Désignation d'origine* est le nom d'un identificateur avant son
 premier renommage ; les niveaux en dessous, qui ne font que suivre, gardent la leur. *Tri* met les identificateurs d'un
 aspect, niveau par niveau, ou les codes d'un aspect de page dans l'ordre de leur texte ou de leur description (commande
 `sort_structure`). Le tri se fait une fois : ils peuvent ensuite de nouveau être déplacés à la main.
@@ -587,6 +590,12 @@ rejoignent l'appareil du même repère, une fonction principale de plus comme fo
 auxiliaire ; les câbles reçoivent dans les deux cas leurs propres repères. Commande :
 `copy_items` avec `tags` et `to_page`.
 
+*Coller, numéroter plus tard* donne aux appareils collés des repères avec un point
+d'interrogation (`-K1?`) et ne consomme aucun numéro. La numérotation des appareils avec
+*Seulement les repères avec un point d'interrogation* les numérote en une fois et laisse tous les
+autres repères. D'ici là, le contrôle `open_tags` les nomme, ainsi que les câbles avec un tel
+repère. Commandes : `copy_items` avec `tags` `later`, `renumber_devices` avec `only_open`.
+
 ## Textes
 
 Textes libres avec rotation (0 … 359°, par exemple lisibles vers le haut le long d'un
@@ -615,6 +624,15 @@ tournent avec une sélection pivotée ; l'import DXF / DWG conserve la rotation,
 l'alignement et le facteur de largeur des textes. Les textes d'un symbole ont eux aussi un
 facteur de largeur, réglé dans les propriétés de l'éditeur de symboles. Ligne de commande /
 MCP : `add_text`, `update_text`.
+
+*Renommer l'appareil…* vers un repère déjà pris propose de fusionner les deux appareils et liste ce qui ne va pas ensemble :
+les valeurs différentes, avec le choix de celle qui reste, deux articles principaux ou fonctions principales et les points
+de connexion communs aux deux. Ligne de commande / MCP : `list_merge_conflicts`, `rename_device` avec `merge` et `take`.
+
+*Textes de fonction de l'appareil…* (*Appareils*, ou le menu d'un symbole sélectionné) liste toutes les fonctions d'un
+appareil sur les pages avec leurs textes de fonction. *Utiliser pour toutes* reporte un texte sur les autres,
+traductions comprises ; *Appliquer* inscrit les modifications en une étape. Une fonction d'une page libérée garde son
+texte. Ligne de commande / MCP : `list_function_texts`, `set_function_texts`.
 
 ## Graphiques de schéma
 
@@ -927,6 +945,12 @@ L'onglet *Appareils* liste aussi les appareils sans symbole, marqués *(sans sym
 description, un seul ou une série dont le dernier numéro est incrémenté (`-K08`, `-K09`, `-K10`). Leur menu contextuel
 place l'appareil avec la fonction conservée avec ses données, sinon avec le symbole de son article, sélectionne un article ou supprime l'appareil avec
 ses données. Commandes : `create_devices`, `list_unplaced_devices`, `delete_device`.
+
+*Placer toutes les fonctions ouvertes à la suite* (menu contextuel d'un appareil) et *Tout placer à la
+suite* (sur un appareil de l'onglet *Non placés*, aussi pour les canaux libres d'une carte API)
+placent une fonction à chaque clic, d'abord celles conservées avec leurs données, avec son repère et ses désignations ; Échap y met fin et le reste
+demeure non placé. Avec *Placer toutes les fonctions d'un appareil* dans le menu du Centre d'insertion,
+un appareil placé depuis celui-ci continue avec ses autres fonctions.
 
 *Retirer de la page* (menu contextuel d'un symbole) conserve une fonction d'un appareil dans l'onglet
 *Non placés*, sous *Conservées avec leurs données* : repère, texte de fonction, points de connexion,

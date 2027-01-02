@@ -168,6 +168,7 @@ Controller	Controler
 Cooling	Răcire
 Copper	Cupru
 Copper bars	Bare de cupru
+Copy	Copiere
 Core	Fir
 Cores	Fire
 Corner	Colț
@@ -717,12 +718,14 @@ Part numbers	Numere de articol
 Part numbers that differ only in case	Numere de articol care diferă doar prin majuscule/minuscule
 Part picture	Imaginea articolului
 Part {}	Articolul {}
+Part {} exists already	Articolul {} există deja
 Partition	Perete despărțitor
 Parts	Articole
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Articole (CSV, JSON, BMEcat, XML EPLAN, EDZ, AASX, ZIP)
 Passed	Admis
 Password	Parolă
 Phase (L)	Fază (L)
+Paste	Lipire
 Phase sequence	Succesiunea fazelor
 Phases	Faze
 Phone	Telefon
@@ -735,6 +738,7 @@ Place	Loc
 Placed	Plasat
 Placement	Plasare
 Placement scheme	Schemă de plasare
+Placement schemes	Scheme de plasare
 Plate on stand-offs	Placă pe distanțiere
 Plate standoff	Distanțier de placă
 Plinth	Soclu
@@ -989,6 +993,7 @@ Supplier	Furnizor
 Supply	Alimentare
 Supply system	Rețea de alimentare
 Swing frame	Cadru rabatabil
+Switched off	Dezactivate
 Symbol	Simbol
 Symbol key	Cheie simbol
 Symbol: {}	Simbol: {}
@@ -1096,6 +1101,7 @@ Unknown command: {}	Comandă necunoscută: {}
 Unknown connector: {}	Conector necunoscut: {}
 Unknown device: {}	Aparat necunoscut: {}
 Unknown enclosure system: {}	Sistem de carcase necunoscut: {}
+Unknown face {}	Față necunoscută {}
 Unknown face: {}	Față necunoscută: {}
 Unknown field: {}	Câmp necunoscut: {}
 Unknown format: {}	Format necunoscut: {}
@@ -1130,6 +1136,7 @@ Upload	Încărcare
 Uploading {}…	Se încarcă {}…
 Use	Utilizare
 Used	Utilizat
+Used for	Folosit pentru
 User	Utilizator
 User name	Nume de utilizator
 Users	Utilizatori
@@ -1229,6 +1236,7 @@ yes	da
 {} mm	{} mm
 {} must not be negative	{} nu trebuie să fie negativ
 {} on page {}	{} pe pagina {}
+{} pages	Pagini: {}
 {} parts	{} articole
 {} projects	{} proiecte
 {} users	{} utilizatori
