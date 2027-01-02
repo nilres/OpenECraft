@@ -759,6 +759,7 @@ Check the project as it is now	Das Projekt im jetzigen Stand prüfen	Vérifier l
 Check the project of the file	Projekt der Datei prüfen	Vérifier le projet du fichier	Comprobar el proyecto del archivo
 Check the selection	Die Auswahl prüfen	Vérifier la sélection	Comprobar la selección
 Check this page	Diese Seite prüfen	Vérifier cette page	Comprobar esta página
+Check this strip	Diese Leiste prüfen	Contrôler ce bornier	Comprobar esta regleta
 Checked against the supply, the incoming and outgoing circuits and the short-circuit currents at the incoming terminals (check Assembly ratings)	Geprüft gegen die Einspeisung, die Einspeise- und Abgangsstromkreise und die Kurzschlussströme an den Einspeiseklemmen (Prüfung Bemessungswerte der Schaltgerätekombination)	Vérifiées par rapport à l'alimentation, aux circuits d'arrivée et de départ et aux courants de court-circuit aux bornes d'arrivée (vérification Caractéristiques assignées de l'ensemble)	Comprobados frente a la alimentación, los circuitos de entrada y de salida y las corrientes de cortocircuito en los bornes de entrada (comprobación Valores asignados del conjunto)
 Checked against: {}	Geprüft gegen: {}	Vérifié selon : {}	Comprobado según: {}
 Checked in {} as version {}	{} als Version {} eingecheckt	{} archivé en version {}	{} protegido como versión {}
@@ -1797,6 +1798,7 @@ Find results	Suchergebnisse	Résultats de recherche	Resultados de búsqueda
 Find rooms	Räume erkennen	Détecter les pièces	Detectar salas
 Find similar enclosures	Ähnliche Gehäuse suchen	Chercher les armoires semblables	Buscar armarios parecidos
 Find unused library items	Nicht verwendete Bibliothekselemente suchen	Rechercher les éléments de bibliothèque inutilisés	Buscar elementos de biblioteca sin usar
+Findings of the check: {}	Befunde der Prüfung: {}	Constats du contrôle : {}	Hallazgos de la comprobación: {}
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Sucht die Vault-Elemente der Projektartikel über die Elementnummer oder die Eigenschaft Part Number und zeigt die Änderungen von Teile-ID, Revision und Lebenszyklusstatus zur Prüfung	Trouve les éléments Vault des articles du projet par numéro d'élément ou propriété Part Number et affiche les modifications de l'ID d'article, de la révision et de l'état du cycle de vie pour vérification	Busca los elementos de Vault de los artículos del proyecto por número de elemento o propiedad Part Number y muestra los cambios de ID de artículo, revisión y estado del ciclo de vida para revisarlos
 Finds the walls, doors, windows and rooms in the floor plan and shows them in the site plan	Erkennt Wände, Türen, Fenster und Räume im Grundriss und zeigt sie im Lageplan	Détecte les murs, portes, fenêtres et pièces dans le plan et les affiche dans le plan de masse	Detecta muros, puertas, ventanas y salas en el plano y los muestra en el plano de situación
 Find…	Suchen…	Rechercher…	Buscar…
@@ -1827,7 +1829,6 @@ Fitted to the text	An den Text angepasst	Ajustée au texte	Ajustado al texto
 Fitting the terminal ({} mm)	Passend zur Klemme ({} mm)	Adapté à la borne ({} mm)	Adecuada para la borna ({} mm)
 Fix all {} of this kind	Alle {} dieser Art beheben	Corriger les {} de ce type	Corregir los {} de este tipo
 Fixed page output from another project	Feste Seite aus einem anderen Projekt	Page figée issue d'un autre projet	Página fija de otro proyecto
-Fixing	Befestigung	Fixation	Fijación
 Fixings	Befestigungen	Fixations	Fijaciones
 Float	Abdocken	Détacher	Desacoplar
 Floor	Boden	Fond	Suelo
@@ -4840,6 +4841,7 @@ The check failed: {}	Die Prüfung ist fehlgeschlagen: {}	La vérification a éch
 The check found errors in the project of the file	Die Prüfung hat im Projekt der Datei Fehler gefunden	La vérification a trouvé des erreurs dans le projet du fichier	La comprobación encontró errores en el proyecto del archivo
 The check found no errors in the project of the file	Die Prüfung hat im Projekt der Datei keine Fehler gefunden	La vérification n'a trouvé aucune erreur dans le projet du fichier	La comprobación no encontró errores en el proyecto del archivo
 The check found no new errors in the project of the file	Die Prüfung hat im Projekt der Datei keine neuen Fehler gefunden	La vérification n'a trouvé aucune nouvelle erreur dans le projet du fichier	La comprobación no encontró errores nuevos en el proyecto del archivo
+The check found nothing about the terminals of this strip	Die Prüfung hat nichts über die Klemmen dieser Leiste gefunden	Le contrôle n’a rien trouvé sur les bornes de ce bornier	La comprobación no encontró nada sobre los bornes de esta regleta
 The check scheme the project uses: which checks run, the level and the category of their messages	Das Prüfschema, das das Projekt verwendet: welche Prüfungen laufen, Stufe und Kategorie ihrer Meldungen	Le schéma de vérification que le projet utilise : quelles vérifications s'exécutent, le niveau et la catégorie de leurs messages	El esquema de comprobación que usa el proyecto: qué comprobaciones se ejecutan, el nivel y la categoría de sus mensajes
 The check warns about cable ducts filled above this level	Die Prüfung warnt vor Kabelkanälen, die stärker gefüllt sind	La vérification avertit des goulottes plus remplies que ce taux	La comprobación avisa de canaletas más llenas que este nivel
 The checkpoints changed meanwhile	Die Zwischenstände wurden inzwischen geändert	Les points de contrôle ont changé entre-temps	Los puntos de control cambiaron entretanto
@@ -4921,6 +4923,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The files are being read	Die Dateien werden gelesen	Les fichiers sont en cours de lecture	Se están leyendo los archivos
 The files' values were kept	Die Werte der Dateien wurden beibehalten	Les valeurs des fichiers ont été conservées	Se conservaron los valores de los archivos
 The finding is not among the messages shown: check the project again	Die Meldung ist nicht unter den gezeigten: Prüfen Sie das Projekt erneut	Le message n'est pas parmi ceux affichés : vérifiez le projet de nouveau	El mensaje no está entre los mostrados: compruebe el proyecto de nuevo
+The findings are those of an earlier state of the project	Die Befunde sind die eines früheren Stands des Projekts	Les constats sont ceux d’un état antérieur du projet	Los hallazgos son los de un estado anterior del proyecto
 The first hour	Die erste Stunde	La première heure	La primera hora
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Die erste Hauptfunktion und Gerätebox, keine Liste aller; die Hilfskontakte einer Hauptfunktion werden immer aufgeführt	La première fonction principale et boîte d'appareil, pas une liste de toutes ; les contacts auxiliaires d'une fonction principale sont toujours listés	La primera función principal y caja de dispositivo, no una lista de todas; los contactos auxiliares de una función principal se listan siempre
 The folder and its files stay where they are	Der Ordner und seine Dateien bleiben, wo sie sind	Le dossier et ses fichiers restent où ils sont	La carpeta y sus archivos se quedan donde están
