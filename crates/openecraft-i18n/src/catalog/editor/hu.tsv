@@ -3140,6 +3140,7 @@ Settings scheme (JSON)	Beállításséma (JSON)
 Settings taken over: {}	Beállítások átvéve: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Beállítások, majd a program minden lépéséhez egy sorokból álló szakasz. A kapcsos zárójelben lévő neveket a program helyettesíti; nagybetűvel írva a szöveg is nagybetűs lesz.
 Settings…	Beállítások…
+Several are called {}: give each a name of its own first	Többnek is {} a neve: előbb adjon mindegyiknek saját nevet
 Several pages marked in the page list become one macro	Az oldallistában megjelölt több oldalból egy makró lesz
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Több ablak is van a mutató alatt: kattintson arra, amelybe az objektumokat el szeretné helyezni, és húzza át őket újra.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Több ablak is van a mutató alatt: kattintson arra, amelybe az oldalt el szeretné helyezni, és húzza át újra az oldalt.
@@ -3487,6 +3488,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	Az asszisztens az Ön által csatlakoztatott MI-szolgáltatást használja, az Ön saját kulcsával. A kulcsok a rendszer hitelesítőadat-tárolójában (Windows, macOS) vagy csak erre a munkamenetre maradnak meg; soha nem a beállításokban vagy a projektben.
 The assistant wants to change the project: {}	Az asszisztens módosítani szeretné a projektet: {}
 The band of 500 mm around the task area, as far as it lies in the room	Az 500 mm-es sáv a látási feladat területe körül, amennyire a helyiségben fekszik
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	A(z) {} teste a rendszeréből és a méretéből adódik: válassza egy gyártó alkatrészét, vagy módosítsa ezeket a szekrényelrendezésben
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	A böngésző már nem tudja menteni a projektet, és nem próbálja újra: a módosítások csak ennek az oldalnak a memóriájában vannak. Hagyja nyitva, és használja a Mentés parancsot, amely fájlként letölti a projektet.
 The browser keeps no settings file: the environment keeps the program default.	A böngészőnek nincs beállításfájlja: a környezet a program alapértékét tartja meg.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	A böngésző nem tárol beállításfájlt: a név és a legutóbbi projektek a program alapértelmezését tartják meg; a visszavonási lépések száma a projektből vagy a program alapértelmezéséből jön.
@@ -3814,6 +3816,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Ez az oldal
 This page contains schematic content which is not evaluated on non-schematic pages.	Az oldal kapcsolásirajz-tartalmat tartalmaz, amely nem kapcsolási rajz típusú oldalakon nem kerül kiértékelésre.
 This page in the simulated state (SVG)	Ez az oldal szimulált állapotban (SVG)
+This place is no longer in the project	Ez a hely már nincs a projektben
 This plugin is not started before you allow it. What it says about itself is not proven.	Ez a bővítmény nem indul el, amíg Ön nem engedélyezi. Amit magáról állít, nem bizonyított.
 This project folder looks like a copy of {}. Give it a new project ID?	Ez a projektmappa a következő másolatának tűnik: {}. Kapjon új projektazonosítót?
 This project has changed since the check	Ez a projekt az ellenőrzés óta megváltozott

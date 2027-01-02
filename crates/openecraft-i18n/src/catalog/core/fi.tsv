@@ -992,6 +992,7 @@ ERP item master and bill of materials (CSV)	ERP-nimikerekisteri ja osaluettelo (
 ETIM class	ETIM-luokka
 Each connection point of a device by its designation, with everything it is wired to	Laitteen jokainen liitäntäpiste merkintänsä mukaan ja kaikki, mihin se on johdotettu
 Each function of a device, such as the contacts of a relay, with its connection points and linked location	Laitteen jokainen toiminto, kuten releen koskettimet, liitäntäpisteineen ja linkitettyine sijainteineen
+Each one in the project counts once	Jokainen projektissa lasketaan kerran
 Each start button holds its contactor, the stop button lets it go	Jokainen käynnistyspainike pitää kontaktorinsa vetäneenä, pysäytyspainike päästää sen irti
 Earth electrode	Maadoituselektrodi
 Earth rod	Maadoitussauva
@@ -1176,6 +1177,9 @@ Fluid power and process	Fluidi- ja prosessitekniikka
 Fluid power settings	Fluidivoimatekniikan asetukset
 Flush-mounted in the floor	Uppoasennus lattiaan
 Flush-mounted in the wall	Uppoasennus seinään
+Follows from the length of the cable	Seuraa kaapelin pituudesta
+Follows from the length of the rail, duct or busbar in the panel layout	Seuraa kiskon, kourun tai kokoojakiskon pituudesta kaappiasennuksessa
+Follows from the system, the size and the build of the enclosure	Seuraa kotelon järjestelmästä, koosta ja rakenteesta
 Foot switch NC	Jalkakytkin, avautuva
 Foot switch NC (NFPA)	Jalkakytkin, avautuva (NFPA)
 Foot switch NO	Jalkakytkin, sulkeutuva

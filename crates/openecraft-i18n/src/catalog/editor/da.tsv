@@ -3137,6 +3137,7 @@ Settings scheme (JSON)	Indstillingsskema (JSON)
 Settings taken over: {}	Indstillinger overtaget: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Indstillinger, derefter et afsnit med linjer for hvert trin i et program. Navnene i krøllede parenteser erstattes; med store bogstaver bliver teksten det også.
 Settings…	Indstillinger…
+Several are called {}: give each a name of its own first	Flere hedder {}: giv først hver sit eget navn
 Several pages marked in the page list become one macro	Flere sider markeret i sidelisten bliver til én makro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Der ligger flere vinduer under markøren: klik på det, objekterne skal slippes i, og træk dem igen.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Der ligger flere vinduer under markøren: klik på det, siden skal slippes i, og træk siden igen.
@@ -3486,6 +3487,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	Assistenten bruger den AI-tjeneste, du forbinder, med din egen nøgle. Nøgler gemmes i systemets lager til legitimationsoplysninger (Windows, macOS) eller kun i denne session; aldrig i indstillingerne eller projektet.
 The assistant wants to change the project: {}	Assistenten vil ændre projektet: {}
 The band of 500 mm around the task area, as far as it lies in the room	Båndet på 500 mm omkring synsopgaveområdet, for så vidt det ligger i rummet
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	Kroppen til {} følger af system og størrelse: vælg en producents artikel, eller ret dem i tavlelayoutet
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	Browseren kan ikke længere gemme projektet, og der prøves ikke igen: ændringerne findes kun i denne sides hukommelse. Lad den være åben, og brug Gem, som henter projektet som en fil.
 The browser keeps no settings file: the environment keeps the program default.	Browseren har ingen indstillingsfil: miljøet beholder programmets standard.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browseren har ingen indstillingsfil: navnet og de seneste projekter beholder programmets standard; antallet af fortryd-trin kommer fra projektet eller programmets standard.
@@ -3814,6 +3816,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Denne side
 This page contains schematic content which is not evaluated on non-schematic pages.	Denne side indeholder diagramindhold, som ikke evalueres på sider, der ikke er diagramsider.
 This page in the simulated state (SVG)	Denne side i simuleret tilstand (SVG)
+This place is no longer in the project	Dette sted findes ikke længere i projektet
 This plugin is not started before you allow it. What it says about itself is not proven.	Dette plugin startes ikke, før du tillader det. Det, det siger om sig selv, er ikke bevist.
 This project folder looks like a copy of {}. Give it a new project ID?	Denne projektmappe ligner en kopi af {}. Skal den have et nyt projekt-ID?
 This project has changed since the check	Dette projekt er ændret siden kontrollen

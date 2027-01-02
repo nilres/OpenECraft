@@ -58,7 +58,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "list_bill_of_materials",
-        help: tr_const!("Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it"),
+        help: tr_const!("Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it; places: the enclosures, their items and the cables that hold the part, each with the command that gives it another part"),
         params: &[
             optional("group_by", Kind::Str, tr_const!("none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)")),
             optional("part", Kind::Str, tr_const!("Only the parts with this text in number, type, description or manufacturer")),
@@ -663,11 +663,23 @@ fn list_bill_of_materials(prj: &Project, a: &Args) -> Result<Value, String> {
     let by = bill::levels(prj, a.str("group_by").unwrap_or_default()).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
     let text = a.str("part").unwrap_or_default();
     let used = |u: &bill::Use| json!({ "tag": u.tag, "id": Some(u.id).filter(|id| *id > 0), "index": Some(u.index).filter(|i| *i > 0), "quantity": u.quantity, "count": u.count });
+    let place = |p: &bill::places::Place| {
+        use openecraft_analysis::bill::places::At;
+        let mut v = json!({ "name": p.title(), "quantity": p.quantity_text(), "follows_from": p.why_counted(), "command": p.command() });
+        match p.at {
+            At::Enclosure(_) => v["enclosure"] = json!(p.owner),
+            At::Plane(..) => (v["enclosure"], v["plane"]) = (json!(p.owner), json!(p.name)),
+            At::Item(_, id) => (v["enclosure"], v["id"]) = (json!(p.owner), json!(id)),
+            At::Cable(_) => v["cable"] = json!(p.owner),
+        }
+        v
+    };
     let line = |l: &bill::Line| {
         json!({
             "part": l.part, "position": l.position, "same_position": l.same_position, "quantity": l.quantity, "unknown_length": l.unknown_length, "unit": l.unit, "type_number": l.type_number, "manufacturer": l.manufacturer,
             "product_group": l.product_group, "description": l.description, "part_data": l.known, "also_written": l.alike, "others": l.others,
             "devices": l.uses.iter().map(used).collect::<Vec<_>>(),
+            "places": l.places.iter().map(place).collect::<Vec<_>>(),
             "components": l.components.iter().map(|(part, n)| json!({ "part": part, "quantity": n })).collect::<Vec<_>>(),
         })
     };
