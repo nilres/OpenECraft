@@ -136,6 +136,7 @@ Bonding point	Точка подключения уравнивания поте�
 Border around the text	Граница вокруг текста
 Both classes are needed	Требуются оба класса
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Перемещает символы, тексты, изображения и фигуры на передний план относительно других того же вида
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Приводит тексты функций устройства к единому виду: даёт всем его функциям на листах один текст или отдельным функциям по одному. Переводы следуют за текстом
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Здание (место, напр. +B1); без здания и крыши: наземное поле на участке
 Building (location, e.g. +B1); without it: all buildings	Здание (место, например +B1); без него: все здания
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Здания установки с уровнями, шахтами, лестницами и крышами с фотоэлектрическими полями, заземлителями и молниезащитой, помещениями на уровнях и связями между зданиями
@@ -354,7 +355,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Обозначения устройств участников в порядке мест через запятую или пробел
 Device {} already exists; with merge, {} joins it	Устройство {} уже существует; с merge {} объединяется с ним
 Device {} is not numbered: it is on a released page or not among the devices to number	Устройство {} не нумеруется: оно на выпущенном листе или не входит в число нумеруемых устройств
-Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Устройства, которые уже есть в проекте: new (по умолчанию; копии являются устройствами с собственными обозначениями) или keep (скопированные функции присоединяются к устройству с тем же обозначением)
+Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Устройства, которые уже есть в проекте: new (по умолчанию; копии являются устройствами с собственными обозначениями), keep (скопированные функции присоединяются к устройству с тем же обозначением) или later (отдельные устройства с обозначением вида -K1? для renumber_devices с only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Устройства с изделиями, снимаемыми или снятыми с производства, и их перевод на преемников
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Устройства, провода, потенциалы, кабели, клеммные колодки, ПЛК, шкаф, гидропневматика, электрические расчёты, структура и переводы
 Diameter in mm	Диаметр в мм
@@ -532,6 +533,7 @@ Give connections, pages or devices, not several of them	Укажите соед�
 Give either a page or a building and a level	Укажите либо страницу, либо здание и уровень
 Give either before or steps	Укажите либо before, либо steps
 Give either ids or pages: a macro of several pages holds them whole	Укажите либо ids, либо pages: макрос из нескольких листов содержит их целиком
+Give either text or texts	Укажите либо text, либо texts
 Give either view or definition	Укажите либо view, либо definition
 Give items to add or to release	Укажите элементы, которые нужно добавить или освободить
 Give only one of {}	Укажите только одно из {}
@@ -776,7 +778,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Выводит список контуров КИПиА предварительного проектирования и приборов P&ID с их устройствами и состоянием проектирования
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Перечисляет Т-образные узлы, углы, пересечения и мосты с их маршрутом и проводами их соединения
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Выводит принадлежности, подходящие к изделию или изделиям устройства, и изделия, к которым подходит принадлежность (изделия проекта, встроенные и поставляемые каталоги)
-Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Выводит спецификацию по группам: каждое изделие с количеством, ссылки на изделие у устройств (обозначение с индексом для set_device_part_quantity и id для replace_device_part) и где ещё оно нужно
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it; places: the enclosures, their items and the cables that hold the part, each with the command that gives it another part	Выводит спецификацию по группам: каждое изделие с количеством, ссылки на изделие у устройств (обозначение с индексом для set_device_part_quantity и id для replace_device_part) и где ещё оно нужно; places: корпуса, их элементы и кабели с этим изделием, каждое с командой, которая назначает другое изделие
 Lists the checks of the project check (built-in and of plugins) and whether they run	Выводит список проверок проекта (встроенных и из плагинов) и сведения о том, выполняются ли они
 Lists the code steps of plugins a report definition can name (code): name and title	Выводит шаги кода плагинов, которые может указать определение отчёта (code): имя и заголовок
 Lists the connection classes with the number of wires that refer to each	Перечисляет классы соединений с числом проводов, ссылающихся на каждый
@@ -795,6 +797,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Выводит список устройств гидропневматики с катушками или связями и связанных с ними электрических устройств
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Выводит список цепей гидропневматики: каждую линию шланга с её видом (давление, рабочая, возврат, управление …), средой, размером и портами с их функцией
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Выводит список определений функций с категорией, видом шаблона функции, буквенным кодом, символом по умолчанию и использованием
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Выводит функции устройства на листах с их текстами: определение, вид представления, обозначение, точки подключения и положение; inherited — текст функции пути, показываемый без собственного, released означает, что выпущенный лист сохраняет текст
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Выводит список шлангов и труб (соединений между портами гидропневматики) со средой, условным проходом, цветом и длиной
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Выводит список элементов компоновки шкафа в порядке монтажа с местом, размером, изделием и состоянием монтажа
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Выводит список схем маркировки для программ маркировки (встроенных и проекта) и выбранную схему
@@ -1723,6 +1726,9 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	Первый номер листа не может быть отрицательным
 The first terminal of a block is on its top level instead of the bottom	Первая клемма блока находится на верхнем ярусе, а не на нижнем
 The format xlsx needs a path	Для формата xlsx требуется путь
+The function text of all functions of the device; those on released pages keep theirs	Текст всех функций устройства; функции на выпущенных листах сохраняют свой
+The function texts are objects with id and text	Тексты функций — это объекты с id и text
+The function texts of single functions: objects with id (list_function_texts) and text	Тексты отдельных функций: объекты с id (list_function_texts) и text
 The group to show: its path from an earlier answer (default: the outermost groups)	Показываемая группа: её path из предыдущего ответа (по умолчанию: самые внешние группы)
 The items of General are the project's own: edit them where they are	Элементы General принадлежат самому проекту: редактируйте их там, где они находятся
 The items would leave the page	Элементы вышли бы за пределы листа
@@ -1730,6 +1736,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Ключ проекта в записи этого компьютера, под которым отмечаются отданные номера (по умолчанию: проект, которому принадлежит ID компьютера)
 The kind of the item, e.g. part, symbol or title_block	Вид элемента, например part, symbol или title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Схема маркировки {} выбрана для экспорта маркировки: после этого изменения её не будет ни в одном стандарте проекта
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Длина известна, например у готового кабеля: планирование трасс её не перезаписывает
 The length must not be negative	Длина не может быть отрицательной
 The lengths for one, two and three holding tabs must not fall	Длины для одной, двух и трёх удерживающих перемычек не должны уменьшаться
 The library items of the project with their IDs and content hashes	Элементы библиотеки проекта с их ID и хешами содержимого

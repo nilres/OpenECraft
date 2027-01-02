@@ -136,6 +136,7 @@ Bonding point	Bod pospojování
 Border around the text	Ohraničení kolem textu
 Both classes are needed	Jsou potřeba obě třídy
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Přenese symboly, texty, obrázky a tvary před ostatní stejného druhu
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Sjednotí texty funkcí přístroje: dá všem jeho funkcím na stránkách jeden text, nebo jednotlivým funkcím každé jeden. Překlady se řídí textem
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Budova (místo, např. +B1); bez budovy a střechy: pozemní pole na pozemku
 Building (location, e.g. +B1); without it: all buildings	Budova (umístění, např. +B1); bez ní: všechny budovy
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Budovy zařízení s podlažími, šachtami, schodišti a střechami s FV poli, zemniči a ochranou před bleskem, místnostmi v podlažích a spojeními mezi budovami
@@ -355,7 +356,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Označení přístrojů členů v pořadí míst, oddělená čárkami nebo mezerami
 Device {} already exists; with merge, {} joins it	Přístroj {} již existuje; s merge se s ním {} sloučí
 Device {} is not numbered: it is on a released page or not among the devices to number	Přístroj {} se nečísluje: je na uvolněné stránce nebo nepatří mezi číslované přístroje
-Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Přístroje, které projekt již obsahuje: new (výchozí; kopie jsou přístroje s vlastním označením) nebo keep (zkopírované funkce se připojí k přístroji se stejným označením)
+Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Přístroje, které projekt již obsahuje: new (výchozí; kopie jsou přístroje s vlastním označením), keep (zkopírované funkce se připojí k přístroji se stejným označením) nebo later (samostatné přístroje s označením jako -K1? pro renumber_devices s only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Přístroje s dobíhajícími artikly nebo artikly s ukončenou výrobou a jejich převedení na nástupce
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Přístroje, vodiče, potenciály, kabely, svorkovnice, PLC, rozváděč, tekutiny, elektrické výpočty, struktura a překlady
 Diameter in mm	Průměr v mm
@@ -533,6 +534,7 @@ Give connections, pages or devices, not several of them	Zadejte spojení, strán
 Give either a page or a building and a level	Zadejte buď stránku, nebo budovu a hladinu
 Give either before or steps	Zadejte buď before, nebo steps
 Give either ids or pages: a macro of several pages holds them whole	Zadejte buď ids, nebo pages: makro s více stránkami je obsahuje celé
+Give either text or texts	Zadejte buď text, nebo texts
 Give either view or definition	Zadejte buď view, nebo definition
 Give items to add or to release	Zadejte prvky k přidání nebo uvolnění
 Give only one of {}	Zadejte jen jedno z {}
@@ -777,7 +779,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Vypíše smyčky MaR předběžného návrhu a přístrojů P&ID s jejich přístroji a stavem projektování
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Vypíše T-kusy, rohy, křížení a mosty s jejich vedením a vodiči jejich spojení
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Vypisuje příslušenství hodící se k dílu nebo dílům přístroje a díly, ke kterým se příslušenství hodí (díly projektu, vestavěné a dodané katalogy)
-Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Vypíše kusovník po skupinách: každý artikl s množstvím, odkazy na artikl u přístrojů (označení s indexem pro set_device_part_quantity a id pro replace_device_part) a co dalšího jej potřebuje
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it; places: the enclosures, their items and the cables that hold the part, each with the command that gives it another part	Vypíše kusovník po skupinách: každý artikl s množstvím, odkazy na artikl u přístrojů (označení s indexem pro set_device_part_quantity a id pro replace_device_part) a co dalšího jej potřebuje; places: skříně, jejich prvky a kabely, které artikl mají, každé s příkazem, který jim dá jiný artikl
 Lists the checks of the project check (built-in and of plugins) and whether they run	Vypíše kontroly kontroly projektu (vestavěné a z pluginů) a zda se spouštějí
 Lists the code steps of plugins a report definition can name (code): name and title	Vypíše kódové kroky pluginů, které může definice výkazu uvést (code): název a titulek
 Lists the connection classes with the number of wires that refer to each	Vypíše třídy spojení s počtem vodičů, které na ně odkazují
@@ -796,6 +798,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Vypíše tekutinové přístroje s cívkami nebo propojeními a elektrické přístroje s nimi propojené
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Vypíše seznam sítí tekutin: každé hadicové vedení s druhem vedení (tlakové, pracovní, zpětné, řídicí …), médiem, světlostí a přípoji s jejich funkcí
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Vypíše definice funkcí s kategorií, druhem šablony funkce, písmenem, výchozím symbolem a použitím
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Vypíše funkce přístroje na stránkách s jejich texty: definice, druh zobrazení, označení, připojovací body a pozice; inherited je text funkce cesty zobrazený bez vlastního, released říká, že uvolněná stránka text drží
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Vypíše hadice a potrubí (spojení mezi přípoji tekutin) s médiem, jmenovitou světlostí, barvou a délkou
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Vypíše prvky rozvržení rozváděče v pořadí montáže s místem, velikostí, artiklem a stavem montáže
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Vypíše schémata popisování pro programy pro popisování (vestavěná a projektová) a vybrané schéma
@@ -1724,6 +1727,9 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	První číslo stránky nesmí být záporné
 The first terminal of a block is on its top level instead of the bottom	První svorka bloku je na horním patře místo na spodním
 The format xlsx needs a path	Formát xlsx vyžaduje cestu
+The function text of all functions of the device; those on released pages keep theirs	Text všech funkcí přístroje; funkce na uvolněných stránkách si ponechají svůj
+The function texts are objects with id and text	Texty funkcí jsou objekty s id a text
+The function texts of single functions: objects with id (list_function_texts) and text	Texty jednotlivých funkcí: objekty s id (list_function_texts) a text
 The group to show: its path from an earlier answer (default: the outermost groups)	Zobrazená skupina: její path z dřívější odpovědi (výchozí: nejvyšší skupiny)
 The items of General are the project's own: edit them where they are	Položky General patří projektu: upravte je tam, kde jsou
 The items would leave the page	Prvky by opustily stránku
@@ -1731,6 +1737,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Klíč projektu v záznamu tohoto počítače, pod kterým se zapisují opuštěná čísla (výchozí: projekt, ke kterému patří ID počítače)
 The kind of the item, e.g. part, symbol or title_block	Druh položky, např. part, symbol nebo title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Schéma popisování {} je vybráno pro export značení: po této změně by je neměla žádná norma projektu
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Délka je známá, např. u hotového kabelu: plánování tras ji nepřepíše
 The length must not be negative	Délka nesmí být záporná
 The lengths for one, two and three holding tabs must not fall	Délky pro jeden, dva a tři přídržné můstky se nesmějí zmenšovat
 The library items of the project with their IDs and content hashes	Položky knihovny projektu s jejich ID a hashi obsahu

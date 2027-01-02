@@ -473,6 +473,7 @@ Calling {}…	Anropar {}…
 Cancel / select tool / clear selection	Avbryt / välj verktyg / rensa markering
 Cannot be recovered	Kan inte återställas
 Cards without station: {}	Kort utan station: {}
+Carries this function text over to all other functions of the device	För över denna funktionstext till alla andra funktioner i apparaten
 Cell temperatures of the strings	Celltemperaturer för strängarna
 Centre	Mitten
 Centre on horizontal axis	Centrera på den horisontella axeln
@@ -1337,6 +1338,8 @@ Fullest stretch	Fullaste sträcka
 Function properties	Funktionsegenskaper
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Funktionstext för de funktioner i den här kolumnen som saknar egen (apparatlista, plint-, kontaktdons- och PLC-scheman)
 Function texts	Funktionstexter
+Function texts of the device…	Apparatens funktionstexter…
+Function texts of {}	Funktionstexter för {}
 Function {}	Funktion {}
 Functions of the parts	Artiklarnas funktioner
 Functions of the project data not placed yet	Funktioner i projektdata som inte är placerade än
@@ -1716,6 +1719,7 @@ Left out when it is empty in every row	Utelämnas när den är tom i varje rad
 Legend plates (door devices)	Märkskyltar (dörrapparater)
 Length from the node to the device	Längd från noden till apparaten
 Length inside an enclosure	Längd inne i en kapsling
+Length known	Längden känd
 Length of a shield pigtail where there is no shield clamp	Längd på en skärm-pigtail där det inte finns någon skärmklämma
 Length of the rod	Spettets längd
 Length of wires that are not routed in the panel layout	Längd på ledningar som inte är dragna i skåplayouten
@@ -1763,6 +1767,7 @@ List projects	Lista projekt
 Listening on {}	Lyssnar på {}
 Lists and turns only the pages of a working section; the page open is always listed	Listar och bläddrar bara bland sidorna i ett arbetsavsnitt; den öppna sidan finns alltid i listan
 Lists only the pages of a working section	Listar bara sidorna i ett arbetsavsnitt
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Listar funktionstexterna för alla funktioner i den valda apparaten på sidorna och för över en till de andra
 Live	Spänningsförande
 Load WASM plugin…	Läs in WASM-plugin…
 Load losses	Belastningsförluster
@@ -2480,6 +2485,7 @@ Paste and keep tags	Klistra in och behåll beteckningar
 Paste pages adapted	Klistra in sidor anpassade
 Paste pages adapted…	Klistra in sidor anpassade…
 Paste rows	Klistra in rader
+Paste to number later	Klistra in för senare numrering
 Patches of sunlight	Solfläckar
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Väg för kablar, slangar eller ledningar över plåten: klicka på hörnen, dubbelklicka eller tryck på Enter för att avsluta
 Path function text	Strömvägens funktionstext
@@ -2846,6 +2852,7 @@ Report designer	Rapportdesigner
 Report name (page heading)	Rapportnamn (sidrubrik)
 Report with all harness wires	Rapport med alla kabelstamsledningar
 Representation	Framställning
+Representation type	Representationstyp
 Representation type {}	Representationstyp {}
 Representation {} added to macro {}	Representation {} tillagd i makro {}
 Representation {} of macro {} replaced	Representation {} av makro {} ersatt
@@ -3139,6 +3146,7 @@ Settings scheme (JSON)	Inställningsschema (JSON)
 Settings taken over: {}	Inställningar överförda: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Inställningar, sedan ett avsnitt med rader för varje steg i ett program. Namnen inom klammerparenteser ersätts; med versaler blir även texten det.
 Settings…	Inställningar…
+Several are called {}: give each a name of its own first	Flera heter {}: ge först var och en ett eget namn
 Several pages marked in the page list become one macro	Flera sidor som markerats i sidlistan blir ett makro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Flera fönster ligger under pekaren: klicka på det som objekten ska släppas i och dra dem igen.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Flera fönster ligger under pekaren: klicka på det som sidan ska släppas i och dra sidan igen.
@@ -3406,7 +3414,6 @@ Symbols using it keep their placed properties	Symboler som använder det behåll
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	Symboler, makron, apparater och oplacerade funktioner: sökning, favoriter, senast använda
 Synchronize	Synkronisera
 Synchronize function texts	Synkronisera funktionstexter
-Synchronize project parts from database	Synkronisera projektartiklar från databasen
 T-connections	T-förbindelser
 Tab	Tabb
 Table import failed: {}	Tabellimporten misslyckades: {}
@@ -3488,6 +3495,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	Assistenten använder den AI-tjänst du ansluter, med din egen nyckel. Nycklar sparas i systemets autentiseringsarkiv (Windows, macOS) eller bara för den här sessionen; aldrig i inställningarna eller projektet.
 The assistant wants to change the project: {}	Assistenten vill ändra projektet: {}
 The band of 500 mm around the task area, as far as it lies in the room	Bandet på 500 mm runt synuppgiftsområdet, så långt det ligger i rummet
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	Stommen till {} följer av system och storlek: välj en tillverkares artikel eller ändra dem i skåplayouten
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	Webbläsaren kan inte längre spara projektet och inget nytt försök görs: ändringarna finns bara i den här sidans minne. Låt den vara öppen och använd Spara, som laddar ned projektet som en fil.
 The browser keeps no settings file: the environment keeps the program default.	Webbläsaren har ingen inställningsfil: miljön behåller programmets standard.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Webbläsaren har ingen inställningsfil: namnet och de senaste projekten behåller programmets standard; antalet ångra-steg kommer från projektet eller programmets standard.
@@ -3556,6 +3564,7 @@ The folder holds several project folders: choose the folder of one of them.	Mapp
 The form comes from the standard {}: make a new scheme of it to change it	Formuläret kommer från standarden {}: gör ett nytt schema av det för att ändra det
 The format changed while this dialog was open. Reopen it to edit the format.	Formatet ändrades medan dialogrutan var öppen. Öppna den igen för att redigera formatet.
 The format is empty: add its first part.	Formatet är tomt: lägg till dess första del.
+The function is on a released page and keeps its text	Funktionen ligger på en frisläppt sida och behåller sin text
 The glare rating of the luminaires at the seat where they glare most	Armaturernas bländningsvärdering vid den plats där de bländar mest
 The history could not be read: {}	Historiken kunde inte läsas: {}
 The horizontal wire	Den vågräta ledningen
@@ -3578,6 +3587,7 @@ The key {} cannot be written in a format.	Nyckeln {} kan inte skrivas i ett form
 The labeling scheme comes from the standard {}: copy it to change it	Märkningsschemat kommer från standarden {}: kopiera det för att ändra det
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Den största slutna konturen i en DXF- eller DWG-ritning blir urtaget
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Den senaste sparningen misslyckades: {}. Dina ändringar är inte sparade på projektservern; den automatiska sparningen försöker igen.
+The length entered stays: planning the routes does not write over it	Den angivna längden behålls: planeringen av vägarna skriver inte över den
 The level whose rooms the lighting view shows, or all levels beside each other	Nivån vars rum belysningsvyn visar, eller alla nivåer bredvid varandra
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Nivåerna för sidorna grupperade efter struktur: navigator, PDF-bokmärken, innehållsförteckning och sortering. Utan nivåer grupperas sidorna efter hela sin beteckning.
 The library in {} was read. It is shown once the open dialog is closed	Biblioteket i {} har lästs. Det visas när den öppna dialogrutan har stängts
@@ -3644,6 +3654,7 @@ The part of the placed symbol could not be assigned.	Artikeln för den placerade
 The part picture is no longer in the symbol	Artikelbilden finns inte längre i symbolen
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen delas av alla projekt. Artiklar kopieras till ett projekt när de tilldelas en apparat.
 The parts take the project symbols their functions name along, for projects that lack them	Artiklarna tar med sig de projektsymboler som deras funktioner anger, för projekt som saknar dem
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	De inklistrade apparaterna får beteckningar med frågetecken (-K1?); apparatnumreringen ger dem deras nummer
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	De inklistrade funktionerna behåller sina apparatbeteckningar: de hör till apparaten med samma beteckning i stället för att bli en ny
 The plane C0 of its light distribution turns with it	Planet C0 i dess ljusfördelning vrids med
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Fältets plastkåpa; utan den syns ramen, skenorna och ledningsdragningen bakom den
@@ -3817,6 +3828,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Den här sidan
 This page contains schematic content which is not evaluated on non-schematic pages.	Den här sidan innehåller schemainnehåll som inte utvärderas på sidor som inte är schemasidor.
 This page in the simulated state (SVG)	Den här sidan i simulerat tillstånd (SVG)
+This place is no longer in the project	Den här platsen finns inte längre i projektet
 This plugin is not started before you allow it. What it says about itself is not proven.	Detta plugin startas inte förrän du tillåter det. Det som det säger om sig självt är inte bevisat.
 This project folder looks like a copy of {}. Give it a new project ID?	Den här projektmappen ser ut som en kopia av {}. Ge den ett nytt projekt-ID?
 This project has changed since the check	Det här projektet har ändrats sedan kontrollen
@@ -3917,7 +3929,6 @@ Update scheme	Uppdateringsschema
 Update {} changed macros	Uppdatera {} ändrade makron
 Updates	Uppdateringar
 Updates are looked for at every start of this installation ({})	Uppdateringar söks vid varje start av den här installationen ({})
-Updates the project parts with the current database data	Uppdaterar projektartiklarna med aktuella databasdata
 Updating the 3D routing	Uppdaterar 3D-dragningen
 Upgrade	Konvertera
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Konvertera {} från filformat {} till {}? Att spara skriver över originalet: ingen säkerhetskopia sparas.
@@ -3931,6 +3942,7 @@ Upper case	Versaler
 Upstream part	Överordnad artikel
 Use as my default	Använd som min standard
 Use as project default	Använd som projektstandard
+Use for all	Använd för alla
 Use for all pages	Använd för alla sidor
 Use key	Använd nyckel
 Use main terminals	Använd huvudplintar

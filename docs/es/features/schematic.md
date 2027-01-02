@@ -584,6 +584,12 @@ se unen al dispositivo del mismo identificador, una función principal más como
 auxiliar; los cables reciben en ambos casos identificadores propios. Comando: `copy_items` con
 `tags` y `to_page`.
 
+*Pegar y numerar después* da a los dispositivos pegados identificadores con un signo de
+interrogación (`-K1?`) y no gasta ningún número. La numeración de dispositivos con *Solo
+identificadores con signo de interrogación* los numera de una vez y deja todos los demás. Hasta
+entonces los nombra la comprobación `open_tags`, igual que los cables con un identificador así.
+Comandos: `copy_items` con `tags` `later`, `renumber_devices` con `only_open`.
+
 ## Textos
 
 Textos libres con giro (0 … 359°, p. ej. para leer hacia arriba a lo largo de una
@@ -616,6 +622,11 @@ MCP: `add_text`, `update_text`.
 *Renombrar dispositivo…* hacia un identificador ya usado ofrece combinar los dos dispositivos y muestra lo que no encaja: los
 valores distintos, con la elección del que se mantiene, dos artículos principales o funciones principales y los puntos de
 conexión que ambos tienen. Línea de comandos / MCP: `list_merge_conflicts`, `rename_device` con `merge` y `take`.
+
+*Textos de función del dispositivo…* (*Dispositivos*, o el menú de un símbolo seleccionado) muestra todas las funciones de un
+dispositivo en las páginas con sus textos de función. *Usar para todas* traslada un texto a las demás, traducciones
+incluidas; *Aplicar* introduce lo editado en un paso. Una función de una página liberada conserva su texto. Línea de
+comandos / MCP: `list_function_texts`, `set_function_texts`.
 
 ## Gráficos del esquema
 

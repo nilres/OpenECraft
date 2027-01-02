@@ -136,6 +136,7 @@ Bonding point	Anslutningspunkt för potentialutjämning
 Border around the text	Kantlinje runt texten
 Both classes are needed	Båda klasserna behövs
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Flyttar symboler, texter, bilder och former framför de andra av samma slag
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Samordnar funktionstexterna i en apparat: ger alla dess funktioner på sidorna en text, eller enskilda funktioner var sin. Översättningarna följer texten
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Byggnad (plats, t.ex. +B1); utan byggnad och tak: ett markmonterat fält på tomten
 Building (location, e.g. +B1); without it: all buildings	Byggnad (plats, t.ex. +B1); utan: alla byggnader
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Anläggningens byggnader med nivåer, schakt, trappor och tak med solcellsfält, jordtag och åskskydd, rum på nivåerna och förbindelser mellan byggnader
@@ -355,7 +356,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Medlemmarnas apparatbeteckningar i platsordning, åtskilda med kommatecken eller blanksteg
 Device {} already exists; with merge, {} joins it	Apparaten {} finns redan; med merge slås {} ihop med den
 Device {} is not numbered: it is on a released page or not among the devices to number	Apparat {} numreras inte: den finns på en frisläppt sida eller hör inte till apparaterna som numreras
-Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Apparater som redan finns i projektet: new (standard; kopiorna är apparater med egna beteckningar) eller keep (de kopierade funktionerna hör till apparaten med samma beteckning)
+Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Apparater som redan finns i projektet: new (standard; kopiorna är apparater med egna beteckningar), keep (de kopierade funktionerna hör till apparaten med samma beteckning) eller later (egna apparater med en beteckning som -K1? för renumber_devices med only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Apparater med artiklar som fasas ut eller har utgått, och deras byte till efterföljarna
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Apparater, ledningar, potentialer, kablar, plintrader, PLC, skåp, fluid, elektriska beräkningar, struktur och översättningar
 Diameter in mm	Diameter i mm
@@ -533,6 +534,7 @@ Give connections, pages or devices, not several of them	Ange förbindelser, sido
 Give either a page or a building and a level	Ange antingen en sida eller en byggnad och en våning
 Give either before or steps	Ange antingen before eller steps
 Give either ids or pages: a macro of several pages holds them whole	Ange antingen ids eller pages: ett makro med flera sidor innehåller dem hela
+Give either text or texts	Ange antingen text eller texts
 Give either view or definition	Ange antingen view eller definition
 Give items to add or to release	Ange objekt att lägga till eller släppa
 Give only one of {}	Ange endast en av {}
@@ -777,7 +779,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Listar instrumentslingorna i förprojekteringen och i P&ID-instrumenten med deras apparater och projekteringsstatus
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Listar T-stycken, hörn, korsningar och bryggor med deras dragning och förbindelsens ledare
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Listar tillbehör som passar till en artikel eller en enhets artiklar, och de artiklar ett tillbehör passar till (projektartiklar, inbyggda och medföljande kataloger)
-Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Listar stycklistan i grupper: varje artikel med antal, artikelreferenserna hos apparaterna bakom (beteckning med index för set_device_part_quantity och id för replace_device_part) och vad mer som behöver den
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it; places: the enclosures, their items and the cables that hold the part, each with the command that gives it another part	Listar stycklistan i grupper: varje artikel med antal, artikelreferenserna hos apparaterna bakom (beteckning med index för set_device_part_quantity och id för replace_device_part) och vad mer som behöver den; places: kapslingarna, deras element och kablarna som har artikeln, vart och ett med kommandot som ger det en annan artikel
 Lists the checks of the project check (built-in and of plugins) and whether they run	Listar kontrollerna i projektkontrollen (inbyggda och från plugins) och om de körs
 Lists the code steps of plugins a report definition can name (code): name and title	Listar pluginens kodsteg som en rapportdefinition kan namnge (code): namn och titel
 Lists the connection classes with the number of wires that refer to each	Listar förbindelseklasserna med antalet ledningar som hänvisar till var och en
@@ -796,6 +798,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Listar fluidapparaterna med magnetspolar eller länkar och de elektriska apparater som är länkade till dem
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Listar fluidnätlistan: varje slangledning med dess ledningstyp (tryck, arbete, retur, styr …), medium, storlek och portarna med deras funktion
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Listar funktionsdefinitionerna med kategori, typ av funktionsmall, kodbokstav, standardsymbol och användning
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Listar en apparats funktioner på sidorna med deras funktionstexter: definition, representationstyp, beteckning, anslutningspunkter och position; inherited är vägfunktionstexten som visas utan egen text, released anger att en frisläppt sida behåller texten
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Listar slangarna och rören (förbindelser mellan fluidportar) med medium, nominell storlek, färg och längd
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Listar skåplayoutens objekt i monteringsordning med plats, storlek, artikel och monteringsstatus
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Listar märkningsschemana för märkningsprogram (inbyggda och projektets) och det valda
@@ -1724,6 +1727,9 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	Första sidnumret får inte vara negativt
 The first terminal of a block is on its top level instead of the bottom	Den första plinten i ett block sitter på den översta våningen i stället för den nedersta
 The format xlsx needs a path	Formatet xlsx kräver en sökväg
+The function text of all functions of the device; those on released pages keep theirs	Funktionstexten för alla funktioner i apparaten; de på frisläppta sidor behåller sin
+The function texts are objects with id and text	Funktionstexterna är objekt med id och text
+The function texts of single functions: objects with id (list_function_texts) and text	Funktionstexterna för enskilda funktioner: objekt med id (list_function_texts) och text
 The group to show: its path from an earlier answer (default: the outermost groups)	Gruppen som visas: dess path från ett tidigare svar (standard: de yttersta grupperna)
 The items of General are the project's own: edit them where they are	Objekten i General är projektets egna: redigera dem där de finns
 The items would leave the page	Objekten skulle hamna utanför sidan
@@ -1731,6 +1737,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Projektets nyckel i den här datorns register, under vilken uppgivna nummer antecknas (standard: projektet som dator-ID:t hör till)
 The kind of the item, e.g. part, symbol or title_block	Objektets typ, t.ex. part, symbol eller title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Märkningsschemat {} är valt för exporten av märkningen: efter denna ändring skulle ingen standard i projektet ha det
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Längden är känd, t.ex. för en färdig kabel: planeringen av vägarna skriver inte över den
 The length must not be negative	Längden får inte vara negativ
 The lengths for one, two and three holding tabs must not fall	Längderna för en, två och tre hållflikar får inte minska
 The library items of the project with their IDs and content hashes	Projektets biblioteksobjekt med deras ID:n och innehållshashar

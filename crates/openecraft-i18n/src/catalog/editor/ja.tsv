@@ -461,6 +461,7 @@ Calling {}…	{} を呼び出し中…
 Cancel / select tool / clear selection	キャンセル / ツールの選択 / 選択の解除
 Cannot be recovered	復元できません
 Cards without station: {}	ステーションのないカード: {}
+Carries this function text over to all other functions of the device	この機能テキストをデバイスのほかのすべての機能に適用します
 Cell temperatures of the strings	ストリングのセル温度
 Centre	中央
 Centre on horizontal axis	中心を水平軸に合わせます
@@ -1303,6 +1304,8 @@ Fullest stretch	最大充填区間
 Function properties	機能のプロパティ
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	この列にある、独自の機能テキストを持たない機能の機能テキスト (デバイスリスト、端子図、プラグ図、PLC 図)
 Function texts	機能テキスト
+Function texts of the device…	デバイスの機能テキスト…
+Function texts of {}	{} の機能テキスト
 Function {}	機能 {}
 Functions of the parts	部品の機能
 Functions of the project data not placed yet	まだ配置されていないプロジェクトデータの機能
@@ -1673,6 +1676,7 @@ Left out when it is empty in every row	すべての行で空の場合は省略
 Legend plates (door devices)	銘板 (扉取付機器)
 Length from the node to the device	ノードからデバイスまでの長さ
 Length inside an enclosure	エンクロージャー内の長さ
+Length known	長さは既知
 Length of a shield pigtail where there is no shield clamp	シールドクランプがない場合のシールドピグテールの長さ
 Length of the rod	接地棒の長さ
 Length of wires that are not routed in the panel layout	盤レイアウトで配線ルートが設定されていない電線の長さ
@@ -1716,6 +1720,7 @@ List projects	プロジェクトを一覧表示
 Listening on {}	{} で待機中
 Lists and turns only the pages of a working section; the page open is always listed	作業セクションのページのみを一覧表示し、移動します。開いているページは常に表示されます
 Lists only the pages of a working section	作業セクションのページのみを一覧表示します
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	選択したデバイスのページ上のすべての機能の機能テキストを一覧表示し、1 つをほかの機能に適用します
 Live	通電中
 Load WASM plugin…	WASM プラグインを読み込む…
 Load losses	負荷損
@@ -2415,6 +2420,7 @@ Paste and keep tags	タグを維持して貼り付け
 Paste pages adapted	ページを調整して貼り付け
 Paste pages adapted…	ページを調整して貼り付け…
 Paste rows	行を貼り付け
+Paste to number later	貼り付けて後で番号付け
 Patches of sunlight	日だまり
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	板上のケーブル、チューブ、電線の経路: コーナーをクリックし、ダブルクリックまたは Enter で終了
 Path function text	パス機能テキスト
@@ -2765,6 +2771,7 @@ Report designer	レポートデザイナー
 Report name (page heading)	レポート名 (ページ見出し)
 Report with all harness wires	すべてのハーネス電線を含むレポート
 Representation	表示
+Representation type	表現タイプ
 Representation type {}	表現タイプ {}
 Representation {} added to macro {}	表現 {} をマクロ {} に追加しました
 Representation {} of macro {} replaced	マクロ {1} の表現 {0} を置き換えました
@@ -3051,6 +3058,7 @@ Settings scheme (JSON)	設定スキーム (JSON)
 Settings taken over: {}	設定を取り込みました: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	設定の後に、プログラムの各ステップの行のセクションが続きます。波括弧内の名前は置き換えられます。大文字で書くとテキストも大文字になります。
 Settings…	設定…
+Several are called {}: give each a name of its own first	{} という名前が複数あります: 先にそれぞれ別の名前を付けてください
 Several pages marked in the page list become one macro	ページ一覧で選択した複数のページは 1 つのマクロになります
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	ポインターの下に複数のウィンドウがあります。オブジェクトをドロップするウィンドウをクリックしてから、もう一度ドラッグしてください。
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	ポインターの下に複数のウィンドウがあります。ページをドロップするウィンドウをクリックしてから、もう一度ページをドラッグしてください。
@@ -3306,7 +3314,6 @@ Symbols using it keep their placed properties	使用しているシンボルは�
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	シンボル、マクロ、デバイス、未配置の機能: 検索、お気に入り、最近使用したもの
 Synchronize	同期
 Synchronize function texts	機能テキストを同期
-Synchronize project parts from database	データベースからプロジェクト部品を同期
 T-connections	T 接続
 Tab	タブ
 Table import failed: {}	表のインポートに失敗しました: {}
@@ -3387,6 +3394,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	アシスタントは、接続した AI サービスをご自身のキーで使用します。キーはシステムの資格情報ストア (Windows, macOS) に保存されるか、このセッションの間だけ保持されます。設定やプロジェクトには保存されません。
 The assistant wants to change the project: {}	アシスタントがプロジェクトを変更しようとしています: {}
 The band of 500 mm around the task area, as far as it lies in the room	作業領域の周囲500 mmの帯で、部屋の中にある範囲
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	{} の本体はシステムとサイズで決まります: メーカーの部品を選択するか、盤レイアウトで変更してください
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	ブラウザーはプロジェクトを保存できなくなり、再試行もされません。変更はこのページのメモリにのみあります。ページを開いたままにして「保存」を使用してください。プロジェクトがファイルとしてダウンロードされます。
 The browser keeps no settings file: the environment keeps the program default.	ブラウザーには設定ファイルがありません。環境はプログラムの既定値のままです。
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	ブラウザーは設定ファイルを保持しません: 名前と最近のプロジェクトはプログラムの既定値のままです。元に戻す回数はプロジェクトまたはプログラムの既定値から取られます。
@@ -3451,6 +3459,7 @@ The first main function and device box, not a list of all; the auxiliary contact
 The form comes from the standard {}: make a new scheme of it to change it	フォームは規格 {} からのものです。変更するには、新しいスキームを作成してください
 The format changed while this dialog was open. Reopen it to edit the format.	このダイアログを開いている間に書式が変更されました。書式を編集するには開き直してください。
 The format is empty: add its first part.	書式は空です。最初の部分を追加してください。
+The function is on a released page and keeps its text	機能はリリース済みのページにあり、テキストはそのまま残ります
 The glare rating of the luminaires at the seat where they glare most	照明器具が最もまぶしい席でのグレア評価
 The history could not be read: {}	履歴を読み込めませんでした: {}
 The horizontal wire	水平の配線
@@ -3473,6 +3482,7 @@ The key {} cannot be written in a format.	キー {} は書式に書けません�
 The labeling scheme comes from the standard {}: copy it to change it	ラベリングスキームは規格 {} からのものです。変更するにはコピーしてください
 The largest closed outline of a DXF or DWG drawing becomes the cutout	DXF または DWG 図面の最大の閉じた輪郭が切り欠きになります
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	最後の保存に失敗しました: {}。変更はプロジェクトサーバーに保存されていません。自動保存が再試行します。
+The length entered stays: planning the routes does not write over it	入力した長さは保持されます: 経路の計画では上書きされません
 The level whose rooms the lighting view shows, or all levels beside each other	照明ビューが部屋を表示するレベル、または全レベルを並べて
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	構造でグループ化したページのレベル: ナビゲーター、PDF ブックマーク、目次、並べ替え。レベルがない場合、ページは識別子全体でグループ化されます。
 The library in {} was read. It is shown once the open dialog is closed	{} のライブラリを読み込みました。開いているダイアログを閉じると表示されます
@@ -3538,6 +3548,7 @@ The part of the placed symbol could not be assigned.	配置したシンボルの
 The part picture is no longer in the symbol	部品画像はもうシンボルにありません
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部品データベースはすべてのプロジェクトで共有されます。部品はデバイスに割り当てられたときにプロジェクトにコピーされます。
 The parts take the project symbols their functions name along, for projects that lack them	部品は、機能が使うプロジェクトのシンボルを、それがないプロジェクトのために含みます
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	貼り付けたデバイスには「?」の付いたタグ (-K1?) が付きます。番号はデバイスの番号付けで付けます
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	貼り付けた機能はデバイスタグを維持します。新しいデバイスにはならず、同じタグのデバイスに加わります
 The plane C0 of its light distribution turns with it	その配光の C0 面も一緒に回転します
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	パネルの樹脂カバー。外すとフレーム、レール、その奥の配線が見えます
@@ -3704,6 +3715,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	このページ
 This page contains schematic content which is not evaluated on non-schematic pages.	このページには回路図の内容が含まれていますが、回路図以外のページでは評価されません。
 This page in the simulated state (SVG)	シミュレーション状態のこのページ (SVG)
+This place is no longer in the project	この場所はプロジェクトにありません
 This plugin is not started before you allow it. What it says about itself is not proven.	このプラグインは、許可するまで起動しません。プラグイン自身の説明は証明されていません。
 This project folder looks like a copy of {}. Give it a new project ID?	このプロジェクトフォルダーは {} のコピーのようです。新しいプロジェクト ID を付けますか？
 This project has changed since the check	このプロジェクトはチェック後に変更されました
@@ -3804,7 +3816,6 @@ Update scheme	更新スキーム
 Update {} changed macros	変更された {} 個のマクロを更新
 Updates	更新
 Updates are looked for at every start of this installation ({})	このインストールでは起動のたびに更新を確認します（{}）
-Updates the project parts with the current database data	プロジェクト部品をデータベースの最新データで更新します
 Upgrade	変換
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} をファイル形式 {} から {} に変換しますか? 保存すると元のファイルが上書きされます: バックアップは保持されません。
 Upgrade {} from file format {} to {}? The original is kept as {}.	{} をファイル形式 {} から {} に変換しますか? 元のファイルは {} として保持されます。
@@ -3817,6 +3828,7 @@ Upper case	大文字
 Upstream part	上位部品
 Use as my default	自分の既定値として使用
 Use as project default	プロジェクトの既定値として使用
+Use for all	すべてに使用
 Use for all pages	すべてのページに使用
 Use key	キーを使用
 Use main terminals	主端子を使用

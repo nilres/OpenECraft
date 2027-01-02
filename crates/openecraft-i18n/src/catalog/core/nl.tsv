@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	Een kolom van een wee
 A corner of the region is no finite number	Een hoek van het gebied is geen eindig getal
 A corner of the region lies more than {} mm from the origin	Een hoek van het gebied ligt meer dan {} mm van de oorsprong
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Een daglichtfactor ligt tussen 0 en 100 %; 0 neemt die van het gebruik
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Een apparaat of kabel heeft een aanduiding met een vraagteken: het is geplakt om later te nummeren. Oplossing: voer de apparaatnummering of de kabelnummering uit voor de aanduidingen met een vraagteken, of geef handmatig een aanduiding.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Een apparaat of accessoire is op een plaat geschroefd, maar het artikel vermeldt geen bevestigingsgaten, of een apparaat zit in de deur en het artikel vermeldt geen uitsparing. Het boorpatroon en de programma's van de machines gaan dan uit van twee gaten in tegenoverliggende hoeken, of van een uitsparing volgens de omtrek (Ø 22.5 mm voor bedienings- en signaleringsapparaten), wat mogelijk niet past. Oplossing: voer de bevestigingsgaten of de uitsparing van het artikel in volgens de tekening van de fabrikant, of schakel Bewerking uit voor het element en maak ze met de hand.
 A device tag must not be empty	Een apparaatcode mag niet leeg zijn
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Een doek laat 0 tot 1 van het licht door, en zijn openingen zijn hoogstens zo groot
@@ -304,6 +305,8 @@ Cable {} has several shields: give the id of one	Kabel {} heeft meerdere afscher
 Cable {} is a {} cable on a {} connection	Kabel {} is een {}-kabel op een {}-verbinding
 Cable {} is used for {} bus connections	Kabel {} wordt gebruikt voor {} busverbindingen
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} heeft een buigradius van {} mm nodig, sleepketting {} heeft {} mm
+Cable {}: its length is marked as known, but none is entered	Kabel {}: de lengte is als bekend gemarkeerd, maar er is geen ingevuld
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: de bekende lengte van {} m is korter dan de {} m van de geplande route
 Cables and wire numbers	Kabels en draadnummers
 Calculated with these opened terminals closed: {}	Berekend met deze geopende klemmen als gesloten: {}
 Cam profile switch NC	Curveschakelaar verbreekcontact
@@ -666,6 +669,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN-symboolbibliotheek (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP-artikelstamgegevens en stuklijst (CSV)
 ETIM class	ETIM-klasse
+Each one in the project counts once	Elk in het project telt één keer
 Earth electrode	Aardelektrode
 Earth rod	Aardpen
 East-west on a flat roof	Oost-west op een plat dak
@@ -823,6 +827,9 @@ Fluid power and process	Fluïdtechniek en procestechniek
 Fluid power settings	Instellingen vloeistoftechniek
 Flush-mounted in the floor	Inbouw in de vloer
 Flush-mounted in the wall	Inbouw in de wand
+Follows from the length of the cable	Volgt uit de lengte van de kabel
+Follows from the length of the rail, duct or busbar in the panel layout	Volgt uit de lengte van de rail, goot of stroomrail in de kastlay-out
+Follows from the system, the size and the build of the enclosure	Volgt uit het systeem, de maat en de bouw van de behuizing
 Foot switch NC	Voetschakelaar verbreekcontact
 Foot switch NO	Voetschakelaar maakcontact
 Foot switch NO (NFPA)	Voetschakelaar maakcontact (NFPA)
@@ -2393,6 +2400,7 @@ T fitting	T-fitting
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Het T-stuk op pagina {} past niet bij zijn draden: het heeft één draad in zijn richting, twee dwars en geen aansluitpunt daar nodig
 Tabloid landscape	Tabloid liggend
 Tachometer	Toerenteller
+Tags still to be numbered	Nog te nummeren aanduidingen
 Tank	Tank
 Tanks	Tanks
 Tap	Draadtap
@@ -3080,6 +3088,7 @@ rerouted (frozen route no longer possible)	opnieuw gerouteerd (bevroren route ni
 resolved	opgelost
 return	retour
 routed	gerouteerd
+routed, known length of {} m stays	gelegd, bekende lengte van {} m blijft
 section {}	sectie {}
 shield clamp ({} mm away)	afschermingsklem ({} mm verwijderd)
 silver	zilver
@@ -3193,6 +3202,7 @@ yellow	geel
 {} is no ID: an ID is a whole number of a client and a counter	{} is geen ID: een ID is een geheel getal uit een client en een teller
 {} is no assignment of the form Set.Name=property	{} is geen toewijzing van de vorm Set.Naam=eigenschap
 {} is no cabinet: only cabinets have mounting planes	{} is geen kast: alleen kasten hebben montagevlakken
+{} is no function of {}	{} is geen functie van {}
 {} is no input of the symbol	{} is geen invoer van het symbool
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} is er niet meer, een ander programma heeft het hernoemd, verplaatst of verwijderd: er is niets geschreven
 {} is no luminaire for the ceiling	{} is geen armatuur voor het plafond
@@ -3221,6 +3231,7 @@ yellow	geel
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} is selectief ten opzichte van {} tot slechts {} A (kortsluitstroom {} A)
 {} is short-circuited	{} is kortgesloten
 {} is short-circuited through {}	{} is kortgesloten via {}
+{} is still to be numbered	{} moet nog worden genummerd
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} is het archief van een projectmap en wordt alleen gelezen: importeer het als projectmap om het project te wijzigen
 {} is used already	{} is al in gebruik
 {} is used before it is defined	{} wordt gebruikt voordat het is gedefinieerd

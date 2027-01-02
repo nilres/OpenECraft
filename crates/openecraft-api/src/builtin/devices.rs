@@ -1,7 +1,7 @@
 //! Device commands: list, rename, delete, assign parts, accessories of their parts.
 
 use crate::builtin::common::{int_in, num_in, page_index};
-use crate::params::{optional, optional_values, param, Args, Kind};
+use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Export, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_analysis::bill::{exchange, numbers};
@@ -47,6 +47,8 @@ impl Plugin for Devices {
     }
 }
 
+const DATABASE: Param = optional("database", Kind::List, tr_const!("The parts of the database as parts_export (JSON) or parts_get gives them; default: the parts shipped with the program"));
+
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
 /// others change the project as typed ops.
 pub static CTX_COMMANDS: &[CtxSpec] = &[
@@ -57,8 +59,25 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| list_devices(c.project(), a),
     },
     CtxSpec {
+        name: "list_project_part_differences",
+        help: tr_const!("Compares the parts of the project with a parts database: the fields that differ with the value of the project and of the database, the parts the project lacks and those only it has"),
+        params: &[DATABASE],
+        run: |c, a| list_project_part_differences(c.project(), a),
+    },
+    CtxSpec {
+        name: "sync_project_parts",
+        help: tr_const!("Takes what differs in a parts database over into the parts of the project, the fields named or all but those kept"),
+        params: &[
+            DATABASE,
+            optional("parts", Kind::Str, tr_const!("Only these part numbers, comma-separated (default: all)")),
+            optional("fields", Kind::Str, tr_const!("Only these fields, comma-separated, as list_project_part_differences names them")),
+            optional("keep", Kind::Str, tr_const!("Fields that stay as they are in the project, comma-separated, e.g. description")),
+        ],
+        run: sync_project_parts,
+    },
+    CtxSpec {
         name: "list_bill_of_materials",
-        help: tr_const!("Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it"),
+        help: tr_const!("Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it; places: the enclosures, their items and the cables that hold the part, each with the command that gives it another part"),
         params: &[
             optional("group_by", Kind::Str, tr_const!("none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)")),
             optional("part", Kind::Str, tr_const!("Only the parts with this text in number, type, description or manufacturer")),
@@ -219,6 +238,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing"),
         params: &[param("tag", Kind::Str, tr_const!("Tag of the device that joins")), param("into", Kind::Str, tr_const!("Tag of the device it joins"))],
         run: |c, a| list_merge_conflicts(c.project(), a),
+    },
+    CtxSpec {
+        name: "list_function_texts",
+        help: tr_const!("Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text"),
+        params: &[param("tag", Kind::Str, tr_const!("Device tag"))],
+        run: |c, a| list_function_texts(c.project(), a),
+    },
+    CtxSpec {
+        name: "set_function_texts",
+        help: tr_const!("Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            optional("text", Kind::Str, tr_const!("The function text of all functions of the device; those on released pages keep theirs")),
+            optional("texts", Kind::List, tr_const!("The function texts of single functions: objects with id (list_function_texts) and text")),
+        ],
+        run: set_function_texts,
     },
     CtxSpec {
         name: "exchange_device_tags",
@@ -665,16 +700,62 @@ fn add_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+/// The database of the parameter `database`.
+fn database(a: &Args) -> Result<PartsDb, String> {
+    match a.value("database") {
+        None | Some(Value::Null) => Ok(accessory_db()),
+        Some(v) => serde_json::from_value(v.clone()).map(PartsDb::new).map_err(|e| tr_fmt!("Not a list of parts: {}", e)),
+    }
+}
+
+fn list_project_part_differences(prj: &Project, a: &Args) -> Result<Value, String> {
+    let found = parts::compare_with_db(prj, &database(a)?);
+    let fields = |c: &parts::PartChange| c.fields.iter().map(|f| json!({ "field": f.field, "project": f.old, "database": f.new })).collect::<Vec<_>>();
+    let (missing, changed): (Vec<_>, Vec<_>) = found.changes.iter().partition(|c| c.missing);
+    Ok(json!({
+        "different": changed.iter().map(|c| json!({ "part": c.number, "fields": fields(c) })).collect::<Vec<_>>(),
+        "missing_in_project": missing.iter().map(|c| &c.number).collect::<Vec<_>>(),
+        "only_in_project": found.only_in_project,
+    }))
+}
+
+fn sync_project_parts(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let db = database(a)?;
+    let list = |name| -> Option<Vec<&str>> { a.str(name).map(|t| t.split(',').map(str::trim).filter(|t| !t.is_empty()).collect::<Vec<_>>()).filter(|v| !v.is_empty()) };
+    let (numbers, fields, keep) = (list("parts"), list("fields"), list("keep").unwrap_or_default());
+    if let Some(number) = numbers.iter().flatten().find(|n| db.get(n).is_none()) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No part {}", number)));
+    }
+    ctx.edit(|prj| {
+        // A part the project lacks comes whole, unless only some fields are asked for.
+        let wanted = |field: &str| if field.is_empty() { fields.is_none() } else { fields.as_ref().is_none_or(|f| f.contains(&field)) && !keep.contains(&field) };
+        let changed = parts::sync_with_db(prj, &db, |number, field| numbers.as_ref().is_none_or(|n| n.contains(&number)) && wanted(field));
+        Ok(json!({ "changed": changed }))
+    })
+}
+
 fn list_bill_of_materials(prj: &Project, a: &Args) -> Result<Value, String> {
     use openecraft_analysis::bill;
     let by = bill::levels(prj, a.str("group_by").unwrap_or_default()).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
     let text = a.str("part").unwrap_or_default();
     let used = |u: &bill::Use| json!({ "tag": u.tag, "id": Some(u.id).filter(|id| *id > 0), "index": Some(u.index).filter(|i| *i > 0), "quantity": u.quantity, "count": u.count });
+    let place = |p: &bill::places::Place| {
+        use openecraft_analysis::bill::places::At;
+        let mut v = json!({ "name": p.title(), "quantity": p.quantity_text(), "follows_from": p.why_counted(), "command": p.command() });
+        match p.at {
+            At::Enclosure(_) => v["enclosure"] = json!(p.owner),
+            At::Plane(..) => (v["enclosure"], v["plane"]) = (json!(p.owner), json!(p.name)),
+            At::Item(_, id) => (v["enclosure"], v["id"]) = (json!(p.owner), json!(id)),
+            At::Cable(_) => v["cable"] = json!(p.owner),
+        }
+        v
+    };
     let line = |l: &bill::Line| {
         json!({
             "part": l.part, "position": l.position, "same_position": l.same_position, "quantity": l.quantity, "unknown_length": l.unknown_length, "unit": l.unit, "type_number": l.type_number, "manufacturer": l.manufacturer,
             "product_group": l.product_group, "description": l.description, "part_data": l.known, "also_written": l.alike, "others": l.others,
             "devices": l.uses.iter().map(used).collect::<Vec<_>>(),
+            "places": l.places.iter().map(place).collect::<Vec<_>>(),
             "components": l.components.iter().map(|(part, n)| json!({ "part": part, "quantity": n })).collect::<Vec<_>>(),
         })
     };
@@ -1656,6 +1737,39 @@ fn rename_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     // By tag order a renamed end may come first now: its route turns round with it.
     openecraft_core::netlist::ends::align_routes(prj);
     Ok(json!({ "old": old, "new": new }))
+    })
+}
+
+fn function_text_rows(prj: &Project, tag: &str) -> Result<Vec<openecraft_core::function_texts::FunctionText>, String> {
+    let rows = openecraft_core::function_texts::of_device(prj, tag);
+    if rows.is_empty() && !prj.all_tags().iter().any(|t| t == tag) && !prj.unplaced_tags().any(|t| t == tag) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", tag)));
+    }
+    Ok(rows)
+}
+
+fn list_function_texts(prj: &Project, a: &Args) -> Result<Value, String> {
+    let rows = function_text_rows(prj, a.req("tag").trim())?;
+    let row = |r: &openecraft_core::function_texts::FunctionText| {
+        json!({ "id": r.id, "definition": r.definition, "representation": r.representation, "label": r.label, "pins": r.pins, "position": r.position, "text": r.text, "inherited": r.inherited, "released": r.released })
+    };
+    Ok(rows.iter().map(row).collect())
+}
+
+fn set_function_texts(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::function_texts::{set, set_all};
+    let malformed = || tr("The function texts are objects with id and text").to_string();
+    let one = |v: &Value| Some((v["id"].as_u64()?, v["text"].as_str()?.to_string()));
+    let texts = a.value("texts").map(|v| v.as_array().and_then(|l| l.iter().map(one).collect::<Option<Vec<_>>>()).ok_or_else(malformed)).transpose()?;
+    ctx.edit(|prj| {
+        let tag = a.req("tag").trim();
+        function_text_rows(prj, tag)?;
+        let (changed, kept) = match (a.str("text"), &texts) {
+            (Some(text), None) => set_all(prj, tag, text.trim_end())?,
+            (None, Some(texts)) => (set(prj, tag, texts)?, Vec::new()),
+            _ => return Err(tr("Give either text or texts").to_string()),
+        };
+        Ok(json!({ "tag": tag, "changed": changed, "released": kept }))
     })
 }
 

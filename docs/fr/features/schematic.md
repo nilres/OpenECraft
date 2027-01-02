@@ -590,6 +590,12 @@ rejoignent l'appareil du même repère, une fonction principale de plus comme fo
 auxiliaire ; les câbles reçoivent dans les deux cas leurs propres repères. Commande :
 `copy_items` avec `tags` et `to_page`.
 
+*Coller, numéroter plus tard* donne aux appareils collés des repères avec un point
+d'interrogation (`-K1?`) et ne consomme aucun numéro. La numérotation des appareils avec
+*Seulement les repères avec un point d'interrogation* les numérote en une fois et laisse tous les
+autres repères. D'ici là, le contrôle `open_tags` les nomme, ainsi que les câbles avec un tel
+repère. Commandes : `copy_items` avec `tags` `later`, `renumber_devices` avec `only_open`.
+
 ## Textes
 
 Textes libres avec rotation (0 … 359°, par exemple lisibles vers le haut le long d'un
@@ -622,6 +628,11 @@ MCP : `add_text`, `update_text`.
 *Renommer l'appareil…* vers un repère déjà pris propose de fusionner les deux appareils et liste ce qui ne va pas ensemble :
 les valeurs différentes, avec le choix de celle qui reste, deux articles principaux ou fonctions principales et les points
 de connexion communs aux deux. Ligne de commande / MCP : `list_merge_conflicts`, `rename_device` avec `merge` et `take`.
+
+*Textes de fonction de l'appareil…* (*Appareils*, ou le menu d'un symbole sélectionné) liste toutes les fonctions d'un
+appareil sur les pages avec leurs textes de fonction. *Utiliser pour toutes* reporte un texte sur les autres,
+traductions comprises ; *Appliquer* inscrit les modifications en une étape. Une fonction d'une page libérée garde son
+texte. Ligne de commande / MCP : `list_function_texts`, `set_function_texts`.
 
 ## Graphiques de schéma
 
