@@ -7,8 +7,8 @@ use openecraft_ui::part_editor as pe;
 /// What an export or import on another thread brings back.
 pub enum Done {
     /// The file name, the file type (title and extension), the content and the links of the
-    /// project folder an archive lacks.
-    Export { name: String, title: String, extension: String, out: Result<(Vec<u8>, Vec<openecraft_api::Changed>), String>, left_out: Vec<String> },
+    /// project folder an archive lacks; `lacks`: what the export says the file lacks.
+    Export { name: String, title: String, extension: String, out: Result<(Vec<u8>, Vec<openecraft_api::Changed>), String>, left_out: Vec<String>, lacks: Vec<String> },
     /// The content of an export for the folder `folder` of the vault.
     Upload { folder: String, name: String, comment: String, out: Result<Vec<u8>, String> },
     /// The project file `name` with report pages output to it, and how many.

@@ -519,6 +519,7 @@ No circuit {}	{} devresi yok
 No circuits found	Devre bulunamadı
 No connection point {}	{} bağlantı noktası yok
 No connection {}	{} bağlantısı yok
+No copper bar {}	{} bakır barası yok
 No core {} on cable {}	{1} kablosunda {0} damarı yok
 No device {}	{} cihazı yok
 No enclosure in the panel layout yet.	Pano yerleşiminde henüz pano yok.
@@ -671,6 +672,7 @@ Part data is maintained in the parts management	Parça verileri parça yönetimi
 Part number	Parça numarası
 Part number already exists	Parça numarası zaten var
 Part number of the luminaire	Armatürün parça numarası
+Part numbers that differ only in case	Yalnızca büyük/küçük harfte farklı parça numaraları
 Part picture	Parça resmi
 Part {}	Parça {}
 Partition	Ayırma plakası
@@ -1097,6 +1099,7 @@ Window	Pencere
 Wire	Tel
 Wire colour code {} is used {} times (wires, potentials, wire default)	{} tel renk kodu {} kez kullanılıyor (teller, potansiyeller, varsayılan)
 Wire colours	Tel renkleri
+Wire list	Tel listesi
 Wire number	Tel numarası
 Wire numbering	Tel numaralandırma
 Wired	Kablolandı
@@ -1147,6 +1150,7 @@ yes	evet
 {} changes of the operation journal were not in the files yet: they were replayed	İşlem günlüğünün dosyalarda henüz olmayan {} değişikliği yeniden uygulandı
 {} circuits	{} devre
 {} does not stand on the floor: choose a part marked for floor mounting	{} zemine konmaz: zemine montaj için işaretlenmiş bir parça seçin
+{} errors, {} warnings	{} hata, {} uyarı
 {} exists already	{} zaten var
 {} exists already: pass overwrite to replace it	{} zaten var: değiştirmek için overwrite verin
 {} is missing at this revision	{} bu revizyonda yok
@@ -1162,6 +1166,7 @@ yes	evet
 {} parts	{} parça
 {} projects	{} proje
 {} users	{} kullanıcı
+{} wires have no length yet: they are not in the list of new wires	{} telin henüz uzunluğu yok: yeni teller listesinde değiller
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, {} yönündeki telle birlikte
 {}: {}	{}: {}

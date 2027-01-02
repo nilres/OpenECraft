@@ -518,6 +518,7 @@ No circuit {}	Niciun circuit {}
 No circuits found	Nu s-au găsit circuite
 No connection point {}	Niciun punct de conectare {}
 No connection {}	Nicio conexiune {}
+No copper bar {}	Nu există bara de cupru {}
 No core {} on cable {}	Niciun fir {} pe cablul {}
 No device {}	Niciun dispozitiv {}
 No enclosure in the panel layout yet.	Nu există încă nicio carcasă în amplasarea panoului.
@@ -670,6 +671,7 @@ Part data is maintained in the parts management	Datele articolelor sunt gestiona
 Part number	Număr de articol
 Part number already exists	Numărul de articol există deja
 Part number of the luminaire	Numărul articolului corpului de iluminat
+Part numbers that differ only in case	Numere de articol care diferă doar prin majuscule/minuscule
 Part picture	Imaginea articolului
 Part {}	Articolul {}
 Partition	Perete despărțitor
@@ -1093,6 +1095,7 @@ Window	Fereastră
 Wire	Conductor
 Wire colour code {} is used {} times (wires, potentials, wire default)	Codul de culoare a conductorului {} este folosit de {} ori (conductoare, potențiale, implicit)
 Wire colours	Culori de conductor
+Wire list	Listă de conductoare
 Wire number	Număr de conductor
 Wire numbering	Numerotare conductoare
 Wired	Cablat
@@ -1143,6 +1146,7 @@ yes	da
 {} changes of the operation journal were not in the files yet: they were replayed	{} modificări din jurnalul operațiilor nu erau încă în fișiere: au fost aplicate din nou
 {} circuits	{} circuite
 {} does not stand on the floor: choose a part marked for floor mounting	{} nu stă pe pardoseală: alegeți un articol marcat pentru montaj pe pardoseală
+{} errors, {} warnings	{} erori, {} avertismente
 {} exists already	{} există deja
 {} exists already: pass overwrite to replace it	{} există deja: indicați overwrite pentru a-l înlocui
 {} is missing at this revision	{} lipsește din această revizie
@@ -1158,6 +1162,7 @@ yes	da
 {} parts	{} articole
 {} projects	{} proiecte
 {} users	{} utilizatori
+{} wires have no length yet: they are not in the list of new wires	Conductoare fără lungime: {}; nu sunt în lista de conductoare noi
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, împreună cu conductorul spre {}
 {}: {}	{}: {}

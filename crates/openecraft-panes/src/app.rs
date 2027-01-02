@@ -87,6 +87,7 @@ pub mod buildings_ui;
 pub mod floor_plan_ui;
 pub mod installation_ui;
 pub mod harness_ui;
+pub mod harnesses_pane;
 pub mod integration_ui;
 pub mod languages_ui;
 pub mod lighting_ui;
