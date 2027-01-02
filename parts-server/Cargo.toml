@@ -17,7 +17,7 @@ axum = { workspace = true }
 openecraft-auth = { path = "../crates/openecraft-auth" }
 openecraft-web = { path = "../crates/openecraft-web" }
 rusqlite = { version = "0.37", features = ["bundled"] }
-zstd = "0.13"
+zstd = "0.14"
 tokio = { workspace = true, features = ["macros", "rt-multi-thread", "net", "fs", "io-util", "sync"] }
 http-body-util = { workspace = true }
 tower-http = { workspace = true }
