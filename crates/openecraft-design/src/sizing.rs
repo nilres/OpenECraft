@@ -681,7 +681,7 @@ fn protected_ahead(prj: &Project, nl: &Netlist, net: &Net, tag: &str, turned: &F
     };
     let known = net.pins.iter().any(feeds);
     // ... else over a terminal or from another page.
-    let source = |p: &PinRef| if known { feeds(p) } else { prj.symbol(&symbol(p).sym).is_none_or(|d| symbol(p).func(&d).is_feedthrough() || !symbol(p).func(&d).has_tag()) };
+    let source = |p: &PinRef| if known { feeds(p) } else { prj.symbol(&symbol(p).sym).is_none_or(|d| symbol(p).passes_on(&d) || !symbol(p).func(&d).has_tag()) };
     sides.iter().all(|(a, b)| [a, b].into_iter().any(|side| !side.iter().any(source) && (within(side) || (!side.is_empty() && side.iter().all(surge)))))
 }
 
