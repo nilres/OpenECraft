@@ -33,7 +33,7 @@ pub enum DropAt {
 fn levels_to(prj: &Project, levels: &[Level], like: usize, designation: &str) -> Option<Vec<Level>> {
     let (mut above, mut at) = (Vec::new(), String::new());
     for level in levels {
-        let id = level.of(prj.pages.get(like)?);
+        let id = level.of(prj, prj.pages.get(like)?);
         if id.is_empty() {
             continue;
         }
@@ -57,16 +57,16 @@ fn group_aspects(prj: &Project, like: usize, designation: &str) -> [bool; Aspect
 }
 
 /// The identifier or code the group `designation` of the page tree stands for, `like` a page in it: the one of its own
-/// level; where the tree groups by the whole designation, none if that has several.
+/// level, none for a page type; where the tree groups by the whole designation, none if that has several.
 pub fn group_identifier(prj: &Project, like: usize, designation: &str) -> Option<(Level, String)> {
     let page = prj.pages.get(like)?;
     let levels = page_tree::levels(&prj.structures);
     let level = if levels.is_empty() {
-        Level::all().into_iter().find(|l| !l.of(page).is_empty() && l.format(&l.of(page)) == designation)?
+        Level::all().into_iter().find(|l| !l.of(prj, page).is_empty() && l.format(&l.of(prj, page)) == designation)?
     } else {
         levels_to(prj, &levels, like, designation)?.pop()?
     };
-    Some((level, level.of(page)))
+    (level != Level::Type).then(|| (level, level.of(prj, page)))
 }
 
 /// The identifiers of [`DropAt::Group`].

@@ -1023,6 +1023,22 @@ fn sums_are_carried_over_and_headings_repeated_on_the_next_page() {
     assert_eq!(rows, report.rows.len() - report.sum_rows, "every row once");
 }
 
+/// Wherever the pages end, also right before the sums of a heading: every page starts below its headings, and the total
+/// stands on the last one alone.
+#[test]
+fn a_page_that_starts_with_subtotals_has_their_headings() {
+    for rows in 2..8 {
+        let form = ReportForm { columns: vec!["Part number".into(), "Qty".into()], totals: vec!["Qty".into()], headings: vec!["Manufacturer".into(), "Unit".into()], subtotals: true, hide_sums: true, rows, ..Default::default() };
+        let pages = tables_of(&with_parts_list(form), "Parts");
+        assert!(pages.len() > 1);
+        for (i, t) in pages.iter().enumerate() {
+            let last = i + 1 == pages.len();
+            assert_eq!(t.marks[0], RowMark { kind: RowKind::Heading, level: 0 }, "{rows} rows, page {i}");
+            assert_eq!((t.totals.is_empty(), t.continued), (!last, !last), "{rows} rows, page {i}");
+        }
+    }
+}
+
 #[test]
 fn a_form_without_headings_and_carry_draws_the_pages_as_before() {
     let prj = with_parts_list(ReportForm { rows: 5, ..Default::default() });
@@ -1080,6 +1096,25 @@ fn a_drawn_form_draws_headings_and_sums_by_drawings_of_their_own() {
     let svg: Vec<String> = block_pages_of(&prj, "Parts").into_iter().map(|i| page_svg(&prj, i)).collect();
     assert!(svg.iter().any(|s| s.contains(">Manufacturer: Acme<")) && svg.iter().any(|s| s.contains(">Total Acme<")));
     assert!(svg[0].contains(">Carried forward<") && svg[1].contains(">Brought forward<") && svg.last().unwrap().contains(">Total<"));
+}
+
+/// Also where a page ends right before the sums of a heading, which then stand below it on the next one.
+#[test]
+fn the_pages_of_a_drawn_form_have_room_for_the_headings_repeated_on_them() {
+    let mut sums_first = 0;
+    for room in 6..14 {
+        let pages = tables_of(&with_parts_list(drawn_parts_form(room)), "Parts");
+        for (i, t) in pages.iter().enumerate() {
+            let height: usize = t.marks.iter().map(|m| if m.kind == RowKind::Heading { 2 } else { 1 }).sum::<usize>() + usize::from(!t.totals.is_empty());
+            assert!(height <= room, "{room} rows, page {i}: {height}");
+            // The sums brought from the page before come first.
+            let own = &t.marks[usize::from(i > 0)..];
+            assert_eq!(own[0].kind, RowKind::Heading, "{room} rows, page {i}");
+            sums_first += usize::from(own[1].kind == RowKind::Sum);
+            assert_eq!(t.continued, i + 1 < pages.len(), "{room} rows, page {i}");
+        }
+    }
+    assert!(sums_first > 0, "no page starts with sums");
 }
 
 #[test]
