@@ -144,7 +144,6 @@ Commercial data	Kereskedelmi adatok
 Compacting the database…	Az adatbázis tömörítése…
 Company	Cég
 Comparison schemes	Összehasonlítási sémák
-Component	Alkotóelem
 Components (assembly)	Alkotóelemek (szerelvény)
 Condition	Feltétel
 Conductor	Vezető
@@ -462,6 +461,7 @@ Lifecycle	Életciklus
 Light	Világos
 Light distribution	Fényeloszlás
 Lighting	Világítás
+Limit	Határérték
 Limit (%)	Határérték (%)
 Limit of the glare rating	A káprázási érték határa
 Limits	Határértékek
@@ -1036,6 +1036,7 @@ Tags to be numbered later (-K1?)	Később számozandó azonosítók (-K1?)
 Target	Cél
 Task area	Látási feladat területe
 Technical data	Műszaki adatok
+Temperature	Hőmérséklet
 Temperature-rise verification (IEC 61439-1)	Melegedés igazolása (IEC 61439-1)
 Terminal	Sorkapocs
 Terminal diagram	Sorkapocsterv
@@ -1061,6 +1062,7 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	A másolatok a struktúrájuk vagy szakaszuk legnagyobb száma utáni számot kapják
 The doors shown closed (otherwise they are left out and the inside shows)	Az ajtók csukva látszanak (különben kimaradnak, és látszik a belső tér)
 The drawing has more than {} objects	A rajzban több mint {} objektum van
+The export profile {} is no scheme of a table	A(z) {} exportprofil nem táblázatséma
 The first {} of {} rows	Az első {} sor a(z) {} sorból
 The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföldi PV-mező a telekhatáron kívül áll
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	A káprázást feltételezett üléseknél értékelik: rácson, ülve, a helyiség mindkét tengelye mentén nézve
@@ -1161,6 +1163,7 @@ Unknown segment: {}	Ismeretlen szakasz: {}
 Unknown setting: {}	Ismeretlen beállítás: {}
 Unknown symbol {}	Ismeretlen szimbólum: {}
 Unknown symbol: {}	Ismeretlen szimbólum: {}
+Unknown table: {}	Ismeretlen táblázat: {}
 Unknown view: {}	Ismeretlen nézet: {}
 Unplaced	Nincs elhelyezve
 Update	Frissítés

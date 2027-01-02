@@ -400,6 +400,8 @@ Colour of selected objects	Seçili nesnelerin rengi
 Column Segment is missing	Segment sütunu eksik
 Column of the main function	Ana işlevin sütunu
 Column {} cannot be changed	{} sütunu değiştirilemez
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Sırasıyla sütunlar, ; ile ayrılmış, ad veya özellik anahtarıyla, her biri = sonrasında kendi başlığıyla (varsayılan: tüm sütunlar)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Yalnızca bilgi veren sütunlar, ; ile ayrılmış: dosyadaki değişiklikleri uygulanmaz
 Commercial kitchen	Ticari mutfak
 Commissioning date	Devreye alma tarihi
 Communication	İletişim
@@ -1440,6 +1442,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Nötr iletkenler aç
 New own item of the visual inspection	Gözle muayenenin yeni kendi maddesi
 No blind is \"{}\": {}	Hiçbir güneşlik \"{}\" değildir: {}
 No client number is left for this working copy	Bu çalışma kopyası için istemci numarası kalmadı
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Dosyanın hiçbir sütunu tabloya ait değil: şemayla yazılan dosyayı o şemayla okuyun
 No connection between {} and {}	{} ile {} arasında bağlantı yok
 No devices to add to the single-line diagram	Tek hat şemasına eklenecek cihaz yok
 No document embedded - choose a file in the page properties	Gömülü belge yok - sayfa özelliklerinde bir dosya seçin
@@ -2404,6 +2407,8 @@ Symbols {} and {} have the same item number {}	{} ve {} sembolleri aynı {} öğ
 Syntax error in the formula at {}	Formülde {} konumunda sözdizimi hatası
 T fitting	T rakor
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Sayfa {} üzerindeki T parçası tellerine uymuyor: yönünde bir tel, enine iki tel gerekir ve orada bağlantı noktası olmamalı
+Table to edit in a spreadsheet (CSV), columns by a scheme	Hesap tablosunda düzenlenecek tablo (CSV), sütunlar şemaya göre
+Table to edit in a spreadsheet (Excel), columns by a scheme	Hesap tablosunda düzenlenecek tablo (Excel), sütunlar şemaya göre
 Tabloid landscape	Tabloid yatay
 Tachometer	Takometre
 Tags still to be numbered	Henüz numaralandırılmamış etiketler
@@ -2415,7 +2420,6 @@ Task area {}	Görev alanı {}
 Task areas	Görev alanları
 Task areas that do not reach their values: {}	Değerlerine ulaşmayan görev alanları: {}
 Technical characteristics	Teknik özellikler
-Temperature	Sıcaklık
 Temperature controller	Sıcaklık kontrol cihazı
 Temperature range	Sıcaklık aralığı
 Temperature sensor	Sıcaklık sensörü
@@ -2676,6 +2680,7 @@ The row has no quantity	Satırda miktar yok
 The row is for the part {}, the project has {} there	Satır {} parçası için, projede orada {} var
 The rows of the part have different position numbers: {}	Parçanın satırlarında farklı pozisyon numaraları var: {}
 The scale must be greater than 0	Ölçek 0’dan büyük olmalıdır
+The scheme has the column {} twice	Şemada {} sütunu iki kez var
 The scheme has too many rules or a text that is too long	Şemada çok fazla kural veya çok uzun bir metin var
 The scheme {} holds no settings of wires or devices, only a filter	{} şeması tel veya cihaz ayarı içermiyor, yalnızca bir filtre içeriyor
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	[mill_lift] bölümü takımı {x} ve {y} öncesindeki bir satırda kaldırmalı, sonrasındaki bir satırda indirmelidir
@@ -2831,6 +2836,7 @@ Twin ferrule with (from)	İkiz yüksük ile (başlangıç)
 Twin ferrule with (to)	İkiz yüksük ile (bitiş)
 Twin ferrule {} mm² {}	İkiz yüksük {} mm² {}
 Twin ferrules	İkiz yüksükler
+Two columns of the scheme have the heading {}	Şemanın iki sütununun başlığı {}
 Two connection points are named {}.	İki bağlantı noktasının adı {}.
 Two connection symbols on page {} lie on the same point	Sayfa {} üzerinde iki bağlantı sembolü aynı noktada
 Two devices of this run would get the tag {}	Bu numaralandırmanın iki cihazı {} etiketini alırdı
@@ -3031,6 +3037,7 @@ coding key	kodlama anahtarı
 contains	içerir
 cooling unit {} W	soğutma ünitesi {} W
 cut from {} to {} poles	{} kutuptan {} kutba kısaltıldı
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (varsayılan), connections, terminals, cables, plugs, plc, pages, parts, inspection veya inspection_data
 direct (no ducts)	doğrudan (kanal yok)
 disturbing	rahatsız edici
 does not contain	içermez
@@ -3375,6 +3382,7 @@ yellow	sarı
 {}: characteristic {} disconnects within {} s up to a rated current of {} A	{}: {} karakteristiği {} s içinde en fazla {} A anma akımına kadar açar
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: bu adın bir yorumu veya satırı bitirebilecek karakterleri programda _ olarak yazılır
 {}: column {} holds a formula without a value: {}	{}: {} sütununda değeri olmayan bir formül var: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: {} sütunu bir çeviri: projenin sözlüğünde değiştirin
 {}: compression method not supported	{}: sıkıştırma yöntemi desteklenmiyor
 {}: conductors of different cross-sections are entered as a list of cores	{}: farklı kesitli iletkenler damar listesi olarak girilir
 {}: connection point {} of terminal {} is drawn {} times	{0}: {2} klemensinin {1} bağlantı noktası {3} kez çizilmiş

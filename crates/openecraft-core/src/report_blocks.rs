@@ -96,7 +96,7 @@ enum Line {
 /// headings of the form where a value changes and its subtotals. `plain`: a graphic or drawn form, which has neither.
 fn lines(table: &Table, rows: &[usize], form: Option<&ReportForm>, plain: bool) -> Vec<Line> {
     let cols = form.filter(|_| !plain).map(|f| heading_columns(table, f)).unwrap_or_default();
-    let subtotals = !cols.is_empty() && form.is_some_and(|f| f.subtotals);
+    let subtotals = !cols.is_empty() && form.is_some_and(|f| f.subtotals && f.layout.as_ref().is_none_or(|l| !l.sums.is_empty()));
     let mut out = Vec::with_capacity(rows.len());
     // The first row (among `rows`) of the open heading of each level.
     let mut open: Vec<usize> = Vec::new();
@@ -124,6 +124,39 @@ fn lines(table: &Table, rows: &[usize], form: Option<&ReportForm>, plain: bool) 
     }
     close(&mut out, &mut open, 0, rows.len());
     out
+}
+
+/// How many lines fit on the page that starts with line `at`: `per_page`, on a drawn form as many as the rows of the report
+/// this makes have room for, with the headings repeated from the page before and the sums.
+fn fit(lines: &[Line], at: usize, per_page: usize, form: Option<&ReportForm>) -> usize {
+    let layout = form.and_then(|f| f.layout.as_ref()).filter(|l| !l.headings.is_empty() || !l.sums.is_empty());
+    let Some(layout) = layout else { return per_page.max(1) };
+    let row = layout.step.len().max(0.01);
+    let height = |sum: bool, level: u8| layout.drawing(sum, level).map_or(0.0, |r| r.step.map_or(1.0, |s| s.len() / row));
+    let levels = lines.iter().filter_map(|l| if let Line::Heading(level, _) = l { Some(*level + 1) } else { None }).max().unwrap_or(0);
+    let repeated = match lines.get(at) {
+        Some(Line::Heading(level, _)) if at > 0 => *level,
+        Some(Line::Row(_)) if at > 0 => levels,
+        Some(Line::Sum(level, ..)) if at > 0 => *level + 1,
+        _ => 0,
+    };
+    let mut used: f32 = (0..repeated).map(|l| height(false, l)).sum();
+    // The total or the sums carried on, and those brought from the page before.
+    used += height(true, 0) * if at > 0 && form.is_some_and(|f| f.carry) { 2.0 } else { 1.0 };
+    let mut n = 0;
+    for line in &lines[at.min(lines.len())..] {
+        used += match line {
+            Line::Row(_) => 1.0,
+            Line::Heading(level, _) => height(false, *level),
+            Line::Sum(level, ..) => height(true, *level),
+        };
+        if used > per_page as f32 + 0.001 {
+            break;
+        }
+        n += 1;
+    }
+    // As many as there is room for behind the last line too, as on a page of a table.
+    if at + n >= lines.len() { per_page.max(n).max(1) } else { n.max(1) }
 }
 
 /// The lines a new page starts with since a column of [`ReportForm::new_page`] changes, in their order: the headings
@@ -156,14 +189,15 @@ fn next_break(breaks: &[usize], at: usize) -> Option<usize> {
     breaks.get(breaks.partition_point(|b| *b <= at)).copied()
 }
 
-/// The first line of every page of `per_page` lines; headings at the end of a page go to the next one, and so does a
-/// group (`group` of a line) of which less than `keep` lines fit ([`rows_from`]). Every line of `breaks` ([`breaks`]) starts one.
-fn page_starts<'a>(lines: &[Line], breaks: &[usize], per_page: usize, keep: usize, group: &dyn Fn(&Line) -> &'a str) -> Vec<usize> {
+/// The first line of every page, on which `fits` lines from a line on have room ([`fit`]); headings at the end of a page
+/// go to the next one, and so does a group (`group` of a line) of which less than `keep` lines fit ([`rows_from`]). Every
+/// line of `breaks` ([`breaks`]) starts one.
+fn page_starts<'a>(lines: &[Line], breaks: &[usize], fits: &dyn Fn(usize) -> usize, keep: usize, group: &dyn Fn(&Line) -> &'a str) -> Vec<usize> {
     let groups: Vec<&str> = if keep < 2 { Vec::new() } else { lines.iter().map(group).collect() };
     let mut out = vec![0];
     let mut at = 0;
     loop {
-        let mut next = at + if keep < 2 { per_page.max(1) } else { rows_from(&groups, at, per_page, keep) };
+        let mut next = at + if keep < 2 { fits(at) } else { rows_from(&groups, at, fits(at), keep) };
         if let Some(b) = next_break(breaks, at).filter(|b| *b <= next) {
             out.push(b);
             at = b;
@@ -180,10 +214,10 @@ fn page_starts<'a>(lines: &[Line], breaks: &[usize], per_page: usize, keep: usiz
     }
 }
 
-/// A page of `form` with `view` has no headings, subtotals and carried sums: a graphic, the user's own drawing or the
-/// drawing of a terminal strip.
+/// A page of `form` with `view` has no headings, subtotals and carried sums: a graphic, the user's own drawing without
+/// drawings for them or the drawing of a terminal strip.
 fn is_plain(kind: ReportId, form: Option<&ReportForm>, view: &crate::model::report_blocks::ReportView) -> bool {
-    form.is_some_and(|f| f.layout.is_some()) || view_graphic(kind, form, view) || kind == ReportId::from(ReportKind::TerminalLineup)
+    form.and_then(|f| f.layout.as_ref()).is_some_and(|l| l.headings.is_empty()) || view_graphic(kind, form, view) || kind == ReportId::from(ReportKind::TerminalLineup)
 }
 
 /// Column that groups the rows: the form's group column, otherwise the first one.
@@ -423,10 +457,10 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
     let all_lines = lines(&whole, &rows, form, is_plain(kind, form, &part.view));
     // To the start of the next page; a page the block has not generated again yet shows as many lines as fit.
     let breaks = breaks(&whole, &all_lines, form);
-    let starts = page_starts(&all_lines, &breaks, per_page, 0, &|_| "");
+    let starts = page_starts(&all_lines, &breaks, &|at| fit(&all_lines, at, per_page, form), 0, &|_| "");
     let end = match starts.iter().position(|s| *s == part.first) {
         Some(k) => starts.get(k + 1).copied().unwrap_or(all_lines.len()),
-        None => (part.first + per_page).min(next_break(&breaks, part.first).unwrap_or(usize::MAX)),
+        None => (part.first + fit(&all_lines, part.first, per_page, form)).min(next_break(&breaks, part.first).unwrap_or(usize::MAX)),
     };
     let end = if part.rows > 0 { end.min(part.first + part.rows) } else { end }.min(all_lines.len());
     let page_lines: &[Line] = all_lines.get(part.first..end).unwrap_or_default();
@@ -535,12 +569,20 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
     show_texts(prj, &table, (&shown, &cols), &mut out_rows);
     let lineup = if kind == ReportId::from(ReportKind::TerminalLineup) { lineup_boxes(&table, &shown) } else { Vec::new() };
     let table_form = form.filter(|_| !graphic && layout.is_none());
-    let summed = table_form.map(|f| form_totals(&report, f)).unwrap_or_default();
+    // A drawn form has headings and sums when it draws them; their text stands after the cells of its columns.
+    let sum_form = form.filter(|f| !graphic && f.layout.as_ref().is_none_or(|l| !l.sums.is_empty()));
+    let line_form = form.filter(|_| !is_plain(kind, form, &part.view));
+    let drawn = layout.is_some();
+    let summed = sum_form.map(|f| form_totals(&report, f)).unwrap_or_default();
     // No total row when no summed column is shown.
     let sums = |rows: &[usize], label: &str| {
         let mut out = if summed.is_empty() { Vec::new() } else { total_row(&table, rows, &cols, &summed) };
         if out.iter().all(String::is_empty) {
             return Vec::new();
+        }
+        if drawn {
+            out.push(if label.is_empty() { tr("Total").to_string() } else { label.to_string() });
+            return out;
         }
         // In place of "Total", unless the first column is summed.
         if !label.is_empty() && cols.first().is_some_and(|&c| !summed.iter().any(|s| forms::find_column(&table.headers, s) == Some(c))) {
@@ -549,8 +591,9 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
         out
     };
     let rows_before = |line: usize| all_lines[..line.min(all_lines.len())].iter().filter(|l| matches!(l, Line::Row(_))).count();
-    let carry = table_form.is_some_and(|f| f.carry) && !is_plain(kind, form, &part.view);
-    let totals = match table_form {
+    // The terminal line-up has no carried row beside its drawing.
+    let carry = sum_form.is_some_and(|f| f.carry) && kind != ReportId::from(ReportKind::TerminalLineup);
+    let totals = match sum_form {
         Some(_) if more == 0 && !goes_on => sums(&rows, ""),
         Some(_) if carry => sums(&rows[..rows_before(part.first + page_lines.len())], tr("Carried forward")),
         _ => Vec::new(),
@@ -558,15 +601,25 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
     // The rows with the headings and sums between them.
     let mut marks: Vec<RowMark> = Vec::new();
     let mut line_rows: Vec<Option<usize>> = Vec::new();
-    let heads = table_form.filter(|_| !is_plain(kind, form, &part.view)).map(|f| heading_columns(&table, f)).unwrap_or_default();
+    let heads = line_form.map(|f| heading_columns(&table, f)).unwrap_or_default();
     if !heads.is_empty() || carry && part.first > 0 {
         let heading = |level: u8, row: usize| {
-            let mut cells = vec![String::new(); cols.len()];
-            if let (Some(cell), Some(&c)) = (cells.first_mut(), heads.get(level as usize)) {
+            let text = heads.get(level as usize).map(|&c| {
                 let value = table.rows[row].get(c).map(|v| v.trim()).filter(|v| !v.is_empty()).unwrap_or("–");
                 let mut shown = [vec![value.to_string()]];
                 show_texts(prj, &table, (&[row], &[c]), &mut shown);
-                *cell = format!("{}: {}", table.header_text(c), shown[0][0]);
+                format!("{}: {}", table.header_text(c), shown[0][0])
+            });
+            let text = text.unwrap_or_default();
+            if drawn {
+                let mut shown = [cols.iter().map(|&c| table.rows[row].get(c).cloned().unwrap_or_default()).collect::<Vec<_>>()];
+                show_texts(prj, &table, (&[row], &cols), &mut shown);
+                let [cells] = shown;
+                return cells.into_iter().chain([text]).collect();
+            }
+            let mut cells = vec![String::new(); cols.len()];
+            if let Some(cell) = cells.first_mut() {
+                *cell = text;
             }
             cells
         };
@@ -867,14 +920,14 @@ impl<'a> Shown<'a> {
         (0..self.table.rows.len()).filter(move |&i| self.table.rows[i].get(by).is_some_and(|g| g == group))
     }
 
-    /// The first line ([`lines`]) of each page of `per_page` lines of the rows `own`; `keep`: [`ReportBlock::group_rows`].
+    /// The first line ([`lines`]) of each page with room for `per_page` rows of the rows `own`; `keep`: [`ReportBlock::group_rows`].
     fn starts(&self, own: &[usize], plain: bool, per_page: usize, keep: usize) -> Vec<usize> {
         let of_line = |l: &Line| match *l {
             Line::Row(i) | Line::Heading(_, i) => self.group(i),
             Line::Sum(_, from, _) => self.group(own[from]),
         };
         let all = lines(&self.table, own, self.form, plain);
-        page_starts(&all, &breaks(&self.table, &all, self.form), per_page, keep, &of_line)
+        page_starts(&all, &breaks(&self.table, &all, self.form), &|at| fit(&all, at, per_page, self.form), keep, &of_line)
     }
 }
 

@@ -300,8 +300,10 @@ The parts server has no form library yet	部品サーバーにはまだフォー
 The project has no file yet: pass a path	プロジェクトにはまだファイルがありません: パスを指定してください
 The project has no title blocks, report schemes or plot frames of its own	プロジェクトに独自の表題欄、レポートスキーム、図枠はありません
 The project server has no project {} for this user	プロジェクトサーバーにこのユーザーのプロジェクト {} はありません
+The scheme {} is of the table {}	スキーム {} は表 {} のものです
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	実行中のシミュレーションの状態: デバイス (電圧、電流、電力)、電位、これまでの状態変化
 The table a pane of a plugin shows of the open project (the panes: plugins)	プラグインのペインが開いているプロジェクトについて表示する表（ペイン: plugins）
+The table scheme (export profile) the file was written with	ファイルの書き出しに使った表スキーム（エクスポートプロファイル）
 The value; empty removes the value of the level	値。空にするとレベルの値を削除します
 This command needs a project: --project <file>	このコマンドにはプロジェクトが必要です: --project <ファイル>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	このプロジェクトは、テキストサイズが大文字の高さ (ISO 3098) になる前のものです。そのテキストは約 11 % 大きく印刷されます。upgrade_text_heights --mode scale は印刷される高さを保ち、scale_round はそれを 0.1 mm に丸め、keep は数値をそのままにします

@@ -264,24 +264,13 @@ impl ConnectionsPane {
         if out.change.is_some() {
             return;
         }
-        let n = self.still.filter(|s| s.0 == session.analysis.id).map_or_else(|| still_numbered(session, from, to), |s| s.1);
+        let n = self.still.filter(|s| s.0 == session.analysis.id).map_or_else(|| super::carry_over::still_numbered(session, from, to), |s| s.1);
         self.still = Some((session.analysis.id, n));
         if n == 0 {
             return;
         }
-        let mut done = false;
-        openecraft_ui::ui_kit::card(ui, |ui| {
-            ui.label(super::counted(n, &tr_fmt!("1 other connection still has the wire number {}", from), tr_fmt!("{} other connections still have the wire number {}", n, from)));
-            ui.horizontal(|ui| {
-                if ui.button(tr_fmt!("Change to {}", to)).clicked() {
-                    out.carry = Some((from.clone(), to.clone()));
-                    done = true;
-                }
-                done |= ui.button(tr("Keep")).clicked();
-            });
-        });
-        ui.add_space(6.0);
-        if done {
+        if let Some(yes) = super::carry_over::card(ui, n, from, to) {
+            out.carry = yes.then(|| (from.clone(), to.clone()));
             self.renamed = None;
         }
     }
@@ -361,16 +350,6 @@ impl ConnectionsPane {
         }
         ui.add_space(6.0);
     }
-}
-
-/// How many connections would take `to` for `from`; none while no connection has `to` (the change was refused or undone).
-fn still_numbered(session: &Session, from: &str, to: &str) -> usize {
-    let (prj, an) = (&session.prj, &session.analysis);
-    let points = openecraft_core::conndef::Index::all(prj);
-    if !openecraft_core::wirenum::units(prj, &an.open).iter().any(|u| openecraft_core::wirenum::number_in(prj, &points, u) == to) {
-        return 0;
-    }
-    openecraft_core::wirenum::carried(prj, &an.open, &an.netlist, from, to, None).0.len()
 }
 
 #[cfg(test)]

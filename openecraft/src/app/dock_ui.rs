@@ -416,6 +416,10 @@ impl App {
                 if let Some((name, bytes)) = out.xlsx {
                     self.export_bytes(&ctx, name, ("Excel", "xlsx"), &bytes);
                 }
+                if let Some(p) = out.profile {
+                    let e = self.plugins.exporter(&p.exporter).cloned();
+                    self.run_profile(&ctx, &p, e.as_ref());
+                }
                 if let Some(kind) = out.import {
                     self.io.open(&ctx, Purpose::Table(kind));
                 }
@@ -488,6 +492,24 @@ impl App {
                 if let Some(asked) = classes::connection_classes_pane(&mut self.session, ui) {
                     let step = asked.step;
                     self.ask_next_revision("edit_connection_classes", asked.refusal, move |prj| classes::apply_step(prj, &step));
+                }
+            }
+            T::InterruptionPoints => {
+                let can_sort = self.plugins.command("sort_interruption_points").is_some();
+                let mut pane = std::mem::take(&mut self.interruptions);
+                let asked = pane.ui(&self.session, can_sort, &self.page_limits(), ui);
+                self.interruptions = pane;
+                if let Some((page, id)) = asked.jump {
+                    self.goto(page, id);
+                }
+                if let Some(label) = asked.place {
+                    self.set_tool(Tool::Place("intr"));
+                    self.editor.place_item(crate::editor::PlacePayload { symbol: "intr", tag: String::new(), label, pins: Vec::new(), stored: 0 });
+                    // An interruption point belongs to no device: the hint names none.
+                    self.editor.place_tag = None;
+                }
+                if !asked.steps.is_empty() {
+                    self.drawing_steps(&ui.ctx().clone(), asked.steps);
                 }
             }
             T::TerminalStrips => {
@@ -1130,6 +1152,7 @@ impl App {
         self.editor.full_crosshair = self.shell.full_crosshair;
         self.editor.dynamic.on = self.shell.dynamic_input;
         self.editor.show_switched_off = !self.shell.hide_switched_off;
+        self.editor.can_ask_paste = true;
         self.simulation_on_page(page);
         self.drag_objects_to_project(&ctx);
         let (out, failure) = page_pane(&mut self.session, &mut self.editor, &mut self.page_copy, idx, ui);
@@ -1150,6 +1173,9 @@ impl App {
         }
         if let Some(msg) = out.message {
             self.notify(&ctx, msg);
+        }
+        if out.ask_paste {
+            self.run(&ctx, Cmd::Paste);
         }
         if let Some(id) = out.faint_item {
             self.switched_off_ui.offer = ctx.pointer_interact_pos().map(|at| (id, at + egui::vec2(12.0, 12.0)));

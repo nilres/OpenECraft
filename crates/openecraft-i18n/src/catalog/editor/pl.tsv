@@ -79,6 +79,7 @@ A cable for each symbol of a device	Kabel dla każdego symbolu urządzenia
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Dławnica dla każdego kabla, który wychodzi z obudowy i nie znajduje wolnej dławnicy, która go przyjmie
 A cable of the bus type for every connection without cable	Kabel typu magistrali dla każdego połączenia bez kabla
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel wychodzący z obudowy, który nie znajduje wolnej dławnicy, dostaje dławnicę swojego rozmiaru: w dachu dla urządzenia w pomieszczeniu, w dnie dla pola lub obudowy wiszącej na ścianie
+A change of this column in the file is not applied	Zmiana tej kolumny w pliku nie jest stosowana
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Zmieniony kod czyni system własnym systemem projektu; szablon projektu przekazuje go dalej. Urządzenia zachowują oznaczenia, dopóki nie zostaną przemianowane.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Punkt kontrolny zachowuje cały projekt (strony, urządzenia, artykuły, ustawienia) bez wydawania rewizji. Wydanie rewizji również go zachowuje.
 A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	Schemat porównania łączy obiekty projektów bez wspólnej historii według nazw i właściwości. Niczego nie można wtedy przejąć.
@@ -97,6 +98,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A function drawn in {} shows its cross references to {}	Funkcja narysowana w {} pokazuje swoje odsyłacze do {}
 A further view of the model beside the others, at the same scale	Kolejny widok modelu obok pozostałych, w tej samej skali
 A grid size the page keeps as its own; (your grid size): the page uses yours	Rozmiar siatki, który strona zachowuje jako własny; (Twój rozmiar siatki): strona używa Twojego
+A heading cannot contain {}: {}	Nagłówek nie może zawierać {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Duży tekst na każdej stronie, np. PROJEKT, gdy przygotowywana jest rewizja; teksty przyjmują symbole zastępcze, pusty: brak stempla.
 A level on top of the highest one	Kondygnacja nad najwyższą
 A local file opens locally, a server project is opened on the project server again	Plik lokalny otwiera się lokalnie, projekt z serwera jest ponownie otwierany na serwerze projektów
@@ -222,6 +224,7 @@ Adds user defined properties, function definitions and schemes of a property lib
 Affected pages ({})	Strony, których dotyczy ({})
 After the first symbol of a device each click places its next function (contacts, further poles); Esc ends it	Po pierwszym symbolu urządzenia każde kliknięcie umieszcza jego następną funkcję (styki, kolejne bieguny); Esc kończy
 After the page (page 20: 2001)	Według strony (strona 20: 2001)
+After this row	Po tym wierszu
 Agent	Agent
 Agents set up with the old token lose access	Agenci skonfigurowani ze starym tokenem tracą dostęp
 Agents that start a program (Claude Desktop)	Agenci uruchamiający program (Claude Desktop)
@@ -706,6 +709,7 @@ Comparison scheme {}	Schemat porównania {}
 Compartments: {}	Przedziały: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Pełne oznaczenie: {}\nBrakujące tu aspekty są przejmowane ze strony (=funkcja +miejsce montażu) lub z ramki struktury, w której leży symbol.
 Completed planning data ({})	Zakończone dane planowania ({})
+Component	Element pojedynczy
 Concrete base	Podstawa betonowa
 Condition (OPTION=value & …)	Warunek (OPTION=wartość & …)
 Conductive frame	Rama przewodząca
@@ -1458,6 +1462,8 @@ Harness {} has blanks around its tag: remove them	Wiązka {} ma spacje wokół o
 Head (CPU / coupler)	Głowica (CPU / sprzęgło)
 Header	Nagłówek
 Header row	Wiersz nagłówka
+Heading in the file	Nagłówek w pliku
+Heading {}	Nagłówek {}
 Headings	Nagłówki
 Heat map	Mapa cieplna
 Heated to {} % of what trips it	Nagrzanie: {} % progu wyzwolenia
@@ -1539,6 +1545,7 @@ Identifiers	Identyfikatory
 Identifiers in use that are not defined are reported by the check.	Używane identyfikatory bez definicji są zgłaszane przez kontrolę.
 Identifiers of the structure management	Identyfikatory zarządzania strukturą
 Identifying letters	Litery kodu
+Identifying letters separated by blanks, e.g. X M	Litery identyfikacyjne oddzielone spacjami, np. X M
 Illuminance outside	Natężenie oświetlenia na zewnątrz
 Image drawn when the part has no picture	Obraz rysowany, gdy artykuł nie ma obrazu
 Image…	Obraz…
@@ -2326,6 +2333,7 @@ Only designations with ?	Tylko oznaczenia z ?
 Only devices on the current page	Tylko urządzenia na bieżącej stronie
 Only frames no page uses can be deleted	Można usuwać tylko ramki, których nie używa żadna strona
 Only in the project	Tylko w projekcie
+Only informs	Tylko informacyjna
 Only messages of the current page	Tylko komunikaty bieżącej strony
 Only of the same function category	Tylko z tej samej kategorii funkcji
 Only on pages of these types (none ticked: on all)	Tylko na stronach tych typów (żaden nie zaznaczony: na wszystkich)
@@ -2870,6 +2878,7 @@ Removes the mounting plane with everything mounted on it	Usuwa płaszczyznę mon
 Removes the option; its content stays in the project	Usuwa opcję; jej zawartość pozostaje w projekcie
 Removes the section; its objects stay in the option	Usuwa sekcję; jej obiekty pozostają w opcji
 Removes the user properties nothing in the project uses, in one undo step: {}	Usuwa w jednym kroku cofania właściwości użytkownika, których nic w projekcie nie używa: {}
+Removes this drawing and those of the levels below it	Usuwa ten rysunek i rysunki niższych poziomów
 Rename	Zmień nazwę
 Rename device	Zmień nazwę urządzenia
 Rename devices	Zmień nazwy urządzeń
@@ -3365,6 +3374,7 @@ Sort pages by designation	Sortuj strony według oznaczenia
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sortuje raz identyfikatory każdego poziomu; potem można je znów przesuwać ręcznie
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sortuje strony w obrębie ich sekcji według oznaczenia: poziomy drzewa stron i kolejność rodzajów dokumentów (zarządzanie strukturą)
 Source and target	Źródło i cel
+Source and target of cables	Źródło i cel kabli
 Source and target of connections	Źródło i cel połączeń
 Source language	Język źródłowy
 Source or target	Źródło lub cel
@@ -3453,6 +3463,7 @@ Suffix	Sufiks
 Suggested texts	Proponowane teksty
 Sum of the prices	Suma cen
 Sums the column in a row below the last row of the report	Sumuje kolumnę w wierszu pod ostatnim wierszem raportu
+Sums {}	Sumy {}
 Sun	Słońce
 Sun in the room on this day	Słońce w pomieszczeniu tego dnia
 Sun on the working plane	Słońce na płaszczyźnie roboczej
@@ -3554,6 +3565,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Testuj połączenie
 Test joints	Złącza kontrolne
 Text contrast	Kontrast tekstu
+Text of the heading or of the sums	Tekst nagłówka lub sum
 Text offset	Przesunięcie tekstu
 Text size	Rozmiar tekstu
 Texts in the page scale	Teksty w skali strony
@@ -3589,6 +3601,7 @@ The check warns about cable ducts filled above this level	Kontrola ostrzega prze
 The checkpoints changed meanwhile	Punkty kontrolne zmieniły się w międzyczasie
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontrole zachowują odstępy między klasami i pozwalają klasom nakładać się zgodnie z ustawieniami w Kontrolach zabudowy
 The column holds device tags	Kolumna zawiera oznaczenia urządzeń
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	Kolumny pokazywane i zapisywane do pliku, ich kolejność i język pliku; plik wczytuje się ze schematem, z którym go zapisano
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Polecenia wszystkich wtyczek według wtyczki, z wyszukiwaniem; gwiazdka przypina polecenie do karty Wtyczki
 The comment or markup is no longer in the project	Komentarza lub oznaczenia nie ma już w projekcie
 The comparison scheme {} is not there any more	Schemat porównania {} już nie istnieje
@@ -3624,11 +3637,17 @@ The disk image could not be opened	Nie udało się otworzyć obrazu dysku
 The distance must be a finite number	Odległość musi być liczbą skończoną
 The door seen from the front: door devices and cutouts	Drzwi widziane z przodu: urządzenia na drzwiach i wycięcia
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Drzwi widziane od wewnątrz (lustrzane odbicie): kanały kablowe i okablowanie za drzwiami
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Rysunek nagłówków tego poziomu; {heading} to ich tekst. Pierwsze kliknięcie go dodaje
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Rysunek sum częściowych tego poziomu; pierwszy jest też rysunkiem sumy i sum przeniesionych. Pierwsze kliknięcie go dodaje
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Nie można odczytać rysunku tej strony i nie będzie on zapisywany, dopóki plik nie zostanie naprawiony: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Element jest rysowany tylko, gdy ten tekst z symbolami zastępczymi nie jest pusty, np. wiersze tabeli rewizji
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Pokazana szafa lub pomieszczenie (nazwa) i widok: ściana, rzut lub 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Obudowa przylega lewą stroną do prawej strony wybranej obudowy; przewody przechodzą między nimi przez przepusty kablowe
 The enclosures bayed with this one beside it, as they stand in the line-up	Obudowy zestawione z tą obok niej, tak jak stoją w szeregu
+The end at a terminal or plug	Koniec przy zacisku lub wtyczce
+The end whose device has these letters	Koniec, którego urządzenie ma te litery
+The end whose device tag comes first	Koniec, którego oznaczenie urządzenia jest pierwsze
+The end whose structure identifiers come first	Koniec, którego identyfikatory struktury są pierwsze
 The endpoint cannot start: {}	Nie można uruchomić punktu końcowego: {}
 The export profile {} belongs to another export: choose another name	Profil eksportu {} należy do innego eksportu: wybierz inną nazwę
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Powierzchnia szafy, do której blacha jest równoległa: jej położenie i odległość mierzy się na tej powierzchni i od niej
@@ -3636,6 +3655,7 @@ The file could not be imported as parts.	Pliku nie udało się zaimportować jak
 The file has settings this version does not know, they are left out: {}	Plik ma ustawienia, których ta wersja nie zna, zostają pominięte: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Plik nie ma żadnego z formatów, z których odczytywane są artykuły: CSV, JSON, BMEcat, EPLAN XML, EDZ ani pakietu ZIP konfiguratora obudów.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Pierwsza funkcja główna i skrzynka urządzenia, nie lista wszystkich; styki pomocnicze funkcji głównej są zawsze wymienione
+The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	Decyduje pierwsza reguła, która rozróżnia oba końce; bez niej źródłem kabla jest źródło jego pierwszego połączenia. Raporty kabli podają źródło jako pierwsze.
 The folder holds no project folder (.oecproj file).	Folder nie zawiera folderu projektu (pliku .oecproj).
 The folder holds several project folders: choose the folder of one of them.	Folder zawiera kilka folderów projektów: wybierz folder jednego z nich.
 The form comes from the standard {}: make a new scheme of it to change it	Formularz pochodzi z normy {}: utwórz z niego nowy wzorzec, aby go zmienić
@@ -3721,6 +3741,7 @@ The operation journal of the project cannot be written, and the files of the pro
 The order of the terminals on the strip changes	Kolejność zacisków na listwie się zmienia
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Uporządkowane normy, w których szuka się elementów biblioteki projektu, listy pojedynczych rodzajów oraz każdy element z jego normą i przypięciem
 The other paste commands go before this setting.	Pozostałe polecenia wklejania mają pierwszeństwo przed tym ustawieniem.
+The other way round than the rules for cables say; the reports of the cable follow	Odwrotnie niż mówią reguły dla kabli; raporty kabla to uwzględniają
 The page belongs to a switched-off option – read only	Strona należy do wyłączonej opcji – tylko do odczytu
 The page has changed	Strona uległa zmianie
 The page keeps this grid size; the other pages use yours	Strona zachowuje ten rozmiar siatki; pozostałe strony używają Twojego
@@ -3823,6 +3844,7 @@ The rooms of the level side by side; click the level again for all of the plant	
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Pomieszczenia z wymaganym i osiągniętym natężeniem oświetlenia i równomiernością; kliknięcie pokazuje pomieszczenie
 The same position number: {}	Ten sam numer pozycji: {}
 The scheme has this rule already	Schemat ma już tę regułę
+The scheme needs a column	Schemat wymaga kolumny
 The second fault is checked at the line-to-earth voltage	Podwójne zwarcie jest sprawdzane przy napięciu przewód–ziemia
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Wybrane urządzenie jest wyróżnione na wszystkich stronach: cewka ze wszystkimi stykami, pozostałe funkcje urządzenia
 The selected devices side by side on the selected rail, from its left end	Zaznaczone urządzenia obok siebie na zaznaczonej szynie, od jej lewego końca

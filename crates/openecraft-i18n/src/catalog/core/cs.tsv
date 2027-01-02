@@ -400,6 +400,8 @@ Colour of selected objects	Barva vybraných objektů
 Column Segment is missing	Chybí sloupec Segment
 Column of the main function	Sloupec hlavní funkce
 Column {} cannot be changed	Sloupec {} nelze změnit
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Sloupce v pořadí, oddělené ;, podle názvu nebo klíče vlastnosti, každý s vlastním nadpisem za = (výchozí: všechny sloupce)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Sloupce pouze pro informaci, oddělené ;: jejich změna v souboru se nepoužije
 Commercial kitchen	Profesionální kuchyně
 Commissioning date	Datum uvedení do provozu
 Communication	Komunikace
@@ -1438,6 +1440,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Střední vodiče mu
 New own item of the visual inspection	Nový vlastní bod prohlídky
 No blind is \"{}\": {}	Žádné stínění není \"{}\": {}
 No client number is left for this working copy	Pro tuto pracovní kopii nezbývá žádné číslo klienta
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Žádný sloupec souboru nepatří k tabulce: soubor zapsaný se schématem načtěte s tímto schématem
 No connection between {} and {}	Žádné spojení mezi {} a {}
 No devices to add to the single-line diagram	Žádné přístroje k přidání do jednopólového schématu
 No document embedded - choose a file in the page properties	Není vložen žádný dokument - vyberte soubor ve vlastnostech stránky
@@ -2400,6 +2403,8 @@ Symbols {} and {} have the same item number {}	Symboly {} a {} mají stejné č�
 Syntax error in the formula at {}	Chyba syntaxe ve vzorci na místě {}
 T fitting	Šroubení T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-kus na straně {} neodpovídá svým vodičům: potřebuje jeden vodič ve svém směru, dva napříč a žádný připojovací bod v místě
+Table to edit in a spreadsheet (CSV), columns by a scheme	Tabulka k úpravě v tabulkovém procesoru (CSV), sloupce podle schématu
+Table to edit in a spreadsheet (Excel), columns by a scheme	Tabulka k úpravě v tabulkovém procesoru (Excel), sloupce podle schématu
 Tabloid landscape	Tabloid na šířku
 Tachometer	Otáčkoměr
 Tags still to be numbered	Označení, která je ještě třeba očíslovat
@@ -2411,7 +2416,6 @@ Task area {}	Oblast zrakového úkolu {}
 Task areas	Oblasti zrakového úkolu
 Task areas that do not reach their values: {}	Oblasti zrakového úkolu, které nedosahují svých hodnot: {}
 Technical characteristics	Technické charakteristiky
-Temperature	Teplota
 Temperature controller	Regulátor teploty
 Temperature range	Teplotní rozsah
 Temperature sensor	Snímač teploty
@@ -2669,6 +2673,7 @@ The row has no quantity	Řádek nemá množství
 The row is for the part {}, the project has {} there	Řádek je pro artikl {}, projekt tam má {}
 The rows of the part have different position numbers: {}	Řádky artiklu mají různá čísla pozic: {}
 The scale must be greater than 0	Měřítko musí být větší než 0
+The scheme has the column {} twice	Schéma má sloupec {} dvakrát
 The scheme has too many rules or a text that is too long	Schéma má příliš mnoho pravidel nebo příliš dlouhý text
 The scheme {} holds no settings of wires or devices, only a filter	Schéma {} neobsahuje nastavení vodičů ani přístrojů, jen filtr
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sekce [mill_lift] musí nástroj zvednout na řádku před {x} a {y} a spustit na řádku za nimi
@@ -2822,6 +2827,7 @@ Twin ferrule with (from)	Dvojitá dutinka s (od)
 Twin ferrule with (to)	Dvojitá dutinka s (do)
 Twin ferrule {} mm² {}	Dvojitá dutinka {} mm² {}
 Twin ferrules	Dvojité dutinky
+Two columns of the scheme have the heading {}	Dva sloupce schématu mají nadpis {}
 Two connection points are named {}.	Dva přípojné body se jmenují {}.
 Two connection symbols on page {} lie on the same point	Dva symboly spojení na straně {} leží v tomtéž bodě
 Two devices of this run would get the tag {}	Dva přístroje tohoto číslování by dostaly označení {}
@@ -3021,6 +3027,7 @@ coding key	kódovací klíč
 contains	obsahuje
 cooling unit {} W	chladicí jednotka {} W
 cut from {} to {} poles	zkráceno z {} na {} pólů
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (výchozí), connections, terminals, cables, plugs, plc, pages, parts, inspection nebo inspection_data
 direct (no ducts)	přímo (bez kanálů)
 disturbing	rušivé
 does not contain	neobsahuje
@@ -3361,6 +3368,7 @@ yellow	žlutá
 {}: category {} needs measures against common cause failure	{}: kategorie {} vyžaduje opatření proti poruchám se společnou příčinou
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: znaky tohoto názvu, které by mohly ukončit komentář nebo řádek, jsou v programu zapsány jako _
 {}: column {} holds a formula without a value: {}	{}: sloupec {} obsahuje vzorec bez hodnoty: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: sloupec {} je překlad: změňte jej ve slovníku projektu
 {}: compression method not supported	{}: metoda komprese není podporována
 {}: conductors of different cross-sections are entered as a list of cores	{}: vodiče různých průřezů se zadávají jako seznam žil
 {}: connection point {} of terminal {} is drawn {} times	{}: přípojný bod {} svorky {} je nakreslen {}krát

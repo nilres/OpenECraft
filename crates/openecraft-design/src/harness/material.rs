@@ -1,13 +1,16 @@
 //! The material of a harness (roadmap 2.42): the terminals, seals and cavity plugs of its ends, its protections by the
-//! length they cover, its fixings and its further parts. The wires themselves are no parts.
+//! length they cover, its fixings and its further parts. Its wires are no parts of it; the single wires whose definition
+//! points name a part are material of the project ([`wire_material`]).
 
 use super::{connectors, end_of, joined, Connector, Harness, PartKind, Wired};
 use crate::model::{natural_cmp, Project};
+use crate::netlist::{pin_designation, Connection};
 use crate::parts::find_part;
 use crate::production::{termination_of, Ends, Taken, Termination};
 use crate::settings::HarnessMaterial;
 use openecraft_i18n::tr;
 use openecraft_parts::FnKind;
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// What a line of the material is at the harness.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -182,6 +185,46 @@ impl Kind {
             Kind::Further(_) => 5,
         }
     }
+}
+
+/// The single wires needed of one part ([`wire_material`]).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct WireMaterial {
+    /// Metres for a part sold by the metre, else one per connection.
+    pub quantity: f32,
+    /// A part sold by the metre has connections without a length: the quantity is not all of it.
+    pub unknown: bool,
+}
+
+/// The parts of the single wires, as their definition points name them ([`Connection::part`]), by part
+/// number. A connection is as long as its definition point says, else as it is routed in the panel
+/// layout, else its length is not known. The cores of a cable, the wires of a harness whose part
+/// the bill of materials has and the jumpers of a strip are material of those.
+pub fn wire_material(prj: &Project, conns: &[Connection], wiring: &[crate::panel::RoutedWire]) -> BTreeMap<String, WireMaterial> {
+    let mut out: BTreeMap<String, WireMaterial> = BTreeMap::new();
+    let made: HashSet<&str> = prj.harnesses.iter().filter(|h| billed(prj, h).0).map(|h| h.tag.as_str()).collect();
+    let wires = |c: &&Connection| !c.part.is_empty() && c.cable.is_empty() && c.joint.is_empty() && !made.contains(c.harness.as_str());
+    // The routed lengths in mm by their ends, each for one of the parallel wires.
+    let ends = |a: String, b: String| if a <= b { (a, b) } else { (b, a) };
+    let mut routed: HashMap<(String, String), Vec<f32>> = HashMap::new();
+    if conns.iter().any(|c| wires(&c)) {
+        for w in wiring.iter().filter(|w| w.cable.is_empty() && w.length > 0.0) {
+            routed.entry(ends(w.from.clone(), w.to.clone())).or_default().push(w.length);
+        }
+    }
+    for c in conns.iter().filter(wires) {
+        // Taken also where the point gives the length: this wire is that one of the parallel ones.
+        let laid = routed.get_mut(&ends(pin_designation(prj, c.a), pin_designation(prj, c.b))).and_then(Vec::pop);
+        let metres = if c.length > 0.0 { Some(c.length) } else { laid.map(|mm| mm / 1000.0) };
+        let metered = metered(prj, &c.part);
+        let m = out.entry(c.part.clone()).or_default();
+        match metres {
+            _ if !metered => m.quantity += 1.0,
+            Some(l) => m.quantity += l,
+            None => m.unknown = true,
+        }
+    }
+    out
 }
 
 /// What the bill of materials has of the harness `h` by the setting of the project: whether its part, and whether its

@@ -338,6 +338,10 @@ order by hand it is the schematic order (*Schematic order* returns to it); a poi
 ones. *Names* beside the name offers the names in use, those without a counterpart first. Commands:
 `list_interruption_points`, `sort_interruption_points`.
 
+The pane *Interruption points* (*Connections › Navigators*) lists all names with their points in order: what each refers to, the points without
+a counterpart (also those names alone), and the same moves up and down. The button beside a name places one more point of it with the next
+click on the page.
+
 The text of the cross reference is a pattern with placeholders, *Cross reference text*
 in the same dialog: `{ref}` the reference as above (the default), `{page}`,
 `{column}` and `{row}` of the counterpart, `{label}` its name, `{device}` the tag of the device the
@@ -557,6 +561,10 @@ click ends it. What was copied with *Copy* stays on the clipboard.
 (the default), keep the tags, or tags to be numbered later. *Paste with new tags* and the two commands above go before
 it. Commands: `device_tags` with `paste`; `copy_items` without `tags` follows it. Macros do
 not: their devices always get new tags.
+
+With *Ask at each paste, with this choice first* there, *Paste* and `Ctrl+V` ask which tags the devices get before
+anything is pasted. *Always paste this way in this project* takes the answer as the project's choice and ends the
+question. *Multiple copy…* asks in the same way, macros do not. Command: `device_tags` with `paste_ask`; commands never ask.
 
 The same dialog switches the automatic numbering off for groups of devices: general devices, fluid devices, device
 boxes, terminal strips, plugs and PLC cards. A device of such a group keeps its tag when it is pasted and gets one to

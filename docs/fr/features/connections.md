@@ -573,6 +573,22 @@ la liste de fils de fabrication avec les terminaisons des deux extrémités et
    point de connexion, de sorte que deux fonctions donnent la même source quels que
    soient l'endroit et le moment où elles sont dessinées). Les extrémités sans repère gardent le placement.
 
+Un câble a sa propre source et sa propre cible, que la vue d'ensemble des câbles, le schéma de câbles et
+les liaisons de câble indiquent en premier et en second. *Source et cible des câbles* dans *Liaisons ›
+Croisements de fils…* (`cable_end_rules`) contient les règles dans leur ordre ; la première qui distingue
+les deux extrémités décide, d'après la première liaison du câble. Un nouveau projet a celles-ci :
+
+1. l'extrémité à une borne ou un connecteur est la source, quand l'autre n'est à aucun ;
+2. l'extrémité dont les identifiants de structure viennent en premier dans la gestion des identificateurs de structure est la source ;
+3. une extrémité avec la lettre X est la cible d'une extrémité avec d'autres lettres ;
+4. l'extrémité dont le repère vient en premier est la source, les nombres selon leur valeur (`-K8` avant `-K12`).
+
+Les règles se déplacent, s'inversent, s'ajoutent et se suppriment ; si aucune ne décide, la source de la
+première liaison compte. Un projet antérieur à ces règles n'en a pas, ses rapports restent donc tels
+quels ; *Règles par défaut* (`cable_end_rules --default true`) prend celles d'un nouveau projet. Le tableau appartient au projet et suit un schéma de paramètres.
+*Permuter source et cible* dans le menu contextuel d'un câble du navigateur des câbles
+(`set_cable --exchange_ends true`) retourne un seul câble. Les liaisons elles-mêmes gardent leur source.
+
 ## Numéros de fils
 
 Un numéro par liaison (tous ses segments de fil ; les deux côtés d'une
@@ -598,7 +614,7 @@ liaisons par numéro ; *Choisir la vue* dans son menu (`⋯`) les groupe par sou
 Un clic choisit une liaison et la montre, Ctrl en ajoute d'autres et Maj une plage ; numéro, couleur, section, classe et description au-dessus de la
 liste sont ceux des liaisons choisies et se modifient pour toutes à la fois, sur leurs points de définition ; une liaison sans point en
 reçoit un. Un champ vidé retire la valeur, de sorte que classe, potentiel et projet comptent. Commande : `update_connections`.
-Après la modification d'un numéro de fil à cet endroit, le volet propose de donner le nouveau aux autres liaisons qui ont encore l'ancien (commande
+Après la modification d'un numéro de fil à cet endroit, dans les propriétés d'un fil ou dans celles d'un point de définition, l'éditeur propose de donner le nouveau aux autres liaisons qui ont encore l'ancien (commande
 `carry_over_wire_number`) ; les liaisons sur des pages validées et celles que le filtre de la numérotation des fils laisse de côté gardent le leur.
 Les **liaisons non placées** relient deux points de raccordement sans dessin : *Nouvelle liaison non placée* dans le volet, ou
 `add_unplaced_connection`. Le volet les montre en italique, et les listes et rapports les contiennent. La liaison dessinée plus tard entre les deux

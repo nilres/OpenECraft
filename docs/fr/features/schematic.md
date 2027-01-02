@@ -380,6 +380,10 @@ manuel, c'est l'ordre du schéma (*Ordre du schéma* y revient) ; un point plac�
 triés. *Noms* à côté du nom propose les noms utilisés, ceux sans contrepartie d'abord. Commandes :
 `list_interruption_points`, `sort_interruption_points`.
 
+Le volet *Points d'interruption* (*Liaisons › Navigateurs*) liste tous les noms avec leurs points dans l'ordre : ce à quoi chacun renvoie, les
+points sans contrepartie (aussi ces noms seuls), et les mêmes déplacements vers le haut et le bas. Le bouton à côté d'un nom en place un point
+de plus au prochain clic sur la page.
+
 Le texte du renvoi est un modèle avec des espaces réservés, *Texte du renvoi* dans la
 même boîte de dialogue : `{ref}` le renvoi comme ci-dessus (par défaut), `{page}`,
 `{column}` et `{row}` de la contrepartie, `{label}` son nom, `{device}` le repère de l'appareil que
@@ -626,6 +630,11 @@ déjà : de nouveaux repères (par défaut), garder les repères, ou des repère
 nouveaux repères* et les deux commandes ci-dessus passent avant ce réglage. Commandes : `device_tags` avec `paste` ;
 `copy_items` sans `tags` le suit. Les macros ne le suivent pas : leurs appareils reçoivent toujours de
 nouveaux repères.
+
+Avec *Demander à chaque collage, avec ce choix en premier*, *Coller* et `Ctrl+V` demandent quels repères les appareils
+reçoivent avant de coller quoi que ce soit. *Toujours coller ainsi dans ce projet* reprend la réponse comme choix du
+projet et met fin à la question. *Copie multiple…* demande de même, les macros non. Commande : `device_tags` avec
+`paste_ask` ; les commandes ne demandent jamais.
 
 La même boîte de dialogue désactive la numérotation automatique de groupes d'appareils : appareils généraux, appareils
 fluidiques, boîtes d'appareil, borniers, connecteurs et cartes API. Un appareil d'un tel groupe garde son repère lors

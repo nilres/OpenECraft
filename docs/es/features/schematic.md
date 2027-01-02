@@ -379,6 +379,10 @@ orden manual es el del esquema (*Orden del esquema* vuelve a él); un punto colo
 ordenados. *Nombres* junto al nombre ofrece los nombres en uso, primero los que no tienen contraparte. Comandos:
 `list_interruption_points`, `sort_interruption_points`.
 
+El panel *Puntos de interrupción* (*Conexiones › Navegadores*) lista todos los nombres con sus puntos en orden: a qué remite cada uno, los
+puntos sin contraparte (también solo esos nombres), y los mismos movimientos hacia arriba y hacia abajo. El botón junto a un nombre coloca un
+punto más con él con el próximo clic en la página.
+
 El texto de la referencia cruzada es un patrón con marcadores, *Texto de la referencia
 cruzada* en el mismo diálogo: `{ref}` la referencia como arriba (por defecto), `{page}`,
 `{column}` y `{row}` de la contraparte, `{label}` su nombre, `{device}` la designación del
@@ -619,6 +623,11 @@ dispositivos que ya tiene: identificadores nuevos (predeterminado), conservar lo
 numerar después. *Pegar con identificadores nuevos* y los dos comandos anteriores tienen prioridad. Comandos:
 `device_tags` con `paste`; `copy_items` sin `tags` lo sigue. Las macros no: sus dispositivos reciben siempre
 identificadores nuevos.
+
+Con *Preguntar en cada pegado, con esta opción primero*, *Pegar* y `Ctrl+V` preguntan qué identificadores reciben los
+dispositivos antes de pegar nada. *Pegar siempre así en este proyecto* toma la respuesta como opción del proyecto y pone
+fin a la pregunta. *Copia múltiple…* pregunta igual, las macros no. Comando: `device_tags` con `paste_ask`; los comandos
+nunca preguntan.
 
 El mismo diálogo desactiva la numeración automática de grupos de dispositivos: dispositivos generales, dispositivos de
 fluidos, cajas de dispositivo, regletas de bornes, conectores y tarjetas PLC. Un dispositivo de un grupo así conserva

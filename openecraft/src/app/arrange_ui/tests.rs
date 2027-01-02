@@ -262,7 +262,7 @@ fn moving_is_one_named_step_and_refuses_what_is_not_a_distance() {
 fn a_multiple_copy_is_one_named_step_that_gives_the_new_ids() {
     let mut session = Session::new(project(), None);
     let page_id = session.prj.pages[0].id;
-    let step = |items: BTreeSet<u64>, by: (f32, f32), page_id: u64| Step::MultipleCopy { page: 0, page_id, items, count: 2, by };
+    let step = |items: BTreeSet<u64>, by: (f32, f32), page_id: u64| Step::MultipleCopy { page: 0, page_id, items, count: 2, by, tags: Default::default() };
     let done = one_step(&mut session, "multiple_copy", |s| arrange_step(s, step(wires(20..22), (0., 40.), page_id))).unwrap();
     let Done::Copied(copies) = done else { panic!("copied") };
     assert_eq!(copies.len(), 4);
@@ -303,7 +303,7 @@ fn copies_placed_with_the_mouse_follow_at_the_distance_of_the_click() {
     let by_mm = {
         let mut session = Session::new(prj, None);
         let page_id = session.prj.pages[0].id;
-        arrange_step(&mut session, Step::MultipleCopy { page: 0, page_id, items: BTreeSet::from([20, 21]), count: 3, by: (16., 40.) }).unwrap();
+        arrange_step(&mut session, Step::MultipleCopy { page: 0, page_id, items: BTreeSet::from([20, 21]), count: 3, by: (16., 40.), tags: Default::default() }).unwrap();
         session.prj.pages[0].symbols.clone()
     };
     app.hang_copies(BTreeSet::from([20, 21]), 3);

@@ -96,8 +96,7 @@ pub fn each(prj: &mut Project, f: &mut dyn FnMut(&mut f32)) {
     let report = |form: &mut ReportForm, f: &mut dyn FnMut(&mut f32)| {
         f(&mut form.text_size);
         if let Some(layout) = &mut form.layout {
-            items(&mut layout.header, f);
-            items(&mut layout.row, f);
+            layout.drawings_mut().for_each(|drawing| items(drawing, f));
         }
     };
     let forms = &mut prj.forms;
