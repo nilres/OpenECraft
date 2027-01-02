@@ -1504,6 +1504,7 @@ impl Editor {
                 "Click on the outline of a device box: the point belongs to its device, leads away from the edge and is numbered on · {} turns it off the outline · Esc or right click to finish",
                 self.cmd_key(Cmd::Rotate)
             ),
+            Tool::Place(openecraft_core::symbols::POTENTIAL_POINT) => tr("Click on a wire: the point names the potential of its net, and its properties define it · Esc or right click to finish").to_string(),
             Tool::DeviceBox => tr("Click two corners of the device box, then place device connection points on its outline · Esc or right click to finish").to_string(),
             Tool::DeviceBoxOutline => tr_fmt!("Click the corners of the device box · double click, {} or right click ends the outline · Esc to finish", self.key(finish)),
             Tool::Place(_) if self.place_function.is_some() => tr_fmt!(
@@ -2195,7 +2196,7 @@ impl Editor {
     fn crosshair_point(&self, page: &Page, world: P, snapped: P) -> P {
         match self.tool {
             Tool::Select | Tool::Comment | Tool::Markup(..) => world,
-            Tool::ConnDef => self.wire_point(page, world, snapped).unwrap_or(snapped),
+            Tool::ConnDef | Tool::Place(openecraft_core::symbols::POTENTIAL_POINT) => self.wire_point(page, world, snapped).unwrap_or(snapped),
             _ => snapped,
         }
     }
@@ -3699,6 +3700,49 @@ impl Editor {
         self.selection = placed;
     }
 
+    /// Potential definition points on every wire a drag crosses, each with a name of its own.
+    #[allow(clippy::too_many_arguments)]
+    fn definition_points_across(&mut self, ui: &egui::Ui, resp: &egui::Response, prj: &mut CopyOnWrite<'_>, page_i: usize, rect: Rect, snapped: Option<P>, an: &Analysis, out: &mut CanvasOutput) {
+        if resp.drag_started_by(PointerButton::Primary) {
+            self.pts = ui.input(|i| i.pointer.press_origin()).map(|s| self.s2w(rect, s).snap(self.grid)).into_iter().collect();
+        }
+        if !resp.drag_stopped_by(PointerButton::Primary) {
+            return;
+        }
+        let (Some(a), Some(b)) = (self.pts.pop(), snapped) else { return };
+        let mut placed = BTreeSet::new();
+        for (_, q) in conndef::crossings(&prj.pages[page_i], &an.open, a, b) {
+            self.place_once = None;
+            self.place_definition_point(prj, page_i, &an.open, (q, q), out);
+            placed.extend(out.placed);
+        }
+        if placed.is_empty() {
+            out.message = Some(tr("The line crosses no wire").to_string());
+        } else {
+            self.selection = placed;
+        }
+    }
+
+    /// Places a potential definition point on the wire under the pointer (`at`: where it is, and snapped), which opens its
+    /// properties. The tool stays unless the name was given (from the tree of the potentials).
+    fn place_definition_point(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, open: &openecraft_core::netlist::Netlist, at: (P, P), out: &mut CanvasOutput) {
+        let on = self.wire_point(&prj.pages[page_i], at.0, at.1).and_then(|q| conndef::wire_at(&prj.pages[page_i], q).map(|w| (q, w.id)));
+        let Some((q, wire)) = on else {
+            out.message = Some(tr("Click on a wire to place the potential definition point").to_string());
+            return;
+        };
+        let stays = self.place_once.is_none();
+        if stays {
+            self.place_once = Some((openecraft_core::potentials::point_name(prj, open, wire), Vec::new()));
+        }
+        let key = openecraft_core::symbols::POTENTIAL_POINT;
+        self.place_at(prj.write(), page_i, key, &[q], out);
+        if stays {
+            self.tool = Tool::Place(key);
+        }
+        out.open_properties = true;
+    }
+
     /// The next click places `item`, a function that is not placed yet.
     pub fn place_item(&mut self, item: PlacePayload) {
         self.set_tool(Tool::Place(item.symbol));
@@ -4135,6 +4179,12 @@ impl Editor {
                     self.set_tool(Tool::Select);
                     self.selection = ids;
                 }
+            }
+            Tool::Place(openecraft_core::symbols::POTENTIAL_POINT) => {
+                if let Some(sn) = click {
+                    self.place_definition_point(prj, page_i, &an.open, (world.unwrap_or(sn), sn), out);
+                }
+                self.definition_points_across(ui, resp, prj, page_i, rect, snapped, an, out);
             }
             Tool::Place(key) => {
                 if let Some(sn) = click {

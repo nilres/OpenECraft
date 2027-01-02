@@ -184,6 +184,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The frequency of a potential and its counter potentials (`PotentialDef::frequency`, `counters`, F06.12).
 - The core pair a connection definition point asks for (`ConnDef::pair`, F06.6).
 - The layer of each type of potential (`WireDefaults::type_layers`, F06.12).
+- Potential definition points, a symbol of the built-in library 0.1.8 does not have (`pot_def`, F06.12); 0.1.8 keeps them, does not draw them and reports an unknown symbol.
 
 **Cables and routes**
 

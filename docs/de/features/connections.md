@@ -109,6 +109,12 @@ eine Steckdose zwischen zwei Potenzialen, von denen eines seine Gegenpotenziale 
 Potenzial. Sie kennt nur die Potenziale, die den Verbraucher mit Namen, durch Sicherungen oder Hauptkontakte erreichen: Eine Spule hinter einem
 Steuerkontakt wird nicht geprüft, ein Potenzial ohne Gegenpotenziale auch nicht. `set_potential` nimmt `frequency` und `counter_potentials`.
 
+Ein **Potenzialdefinitionspunkt** (*Einfügen › Potenzialdefinitionspunkt*, Symbol `pot_def`) sitzt auf einer Leitung und benennt das Potenzial
+ihres Netzes, auch wo an keinem Ende ein Potenzialsymbol steht. Ein Klick setzt einen mit dem Namen, den das Netz schon hat, oder einem freien (`P1`);
+Ziehen über mehrere Leitungen setzt auf jede einen. Die Verbindung zwischen den Geräten bleibt eine. Die Eigenschaften des Punkts, und jedes
+Potenzialsymbols, definieren das Potenzial: Signal, Typ, Spannung, Frequenz, Gegenpotenziale, Farbe, Querschnitt, Leitertyp, Artikel und Ebene, für
+das ganze Potenzial.
+
 ## Verbindungsklassen
 
 **Verbindungsklassen** (*Verbindungen › Verbindungsklassen*) geben Verbindungen, die

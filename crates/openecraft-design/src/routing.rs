@@ -44,6 +44,11 @@ pub(crate) fn pins_of(def: &SymbolDef, s: &SymbolInst) -> Vec<(P, P)> {
     for i in 0..def.pins.len() {
         if def.pins[i].internal {continue;}
         let q = def.pin_world(i, s.pos, s.rot, s.mirror);
+        // It goes onto a wire, no wire is drawn to it.
+        if s.sym == crate::symbols::POTENTIAL_POINT {
+            v.push((q, p(0.0, 0.0)));
+            continue;
+        }
         if def.pin_directions.contains_key(&i) {
             let mask=def.pin_connection_directions(i,s.rot,s.mirror);
             if mask==0 {v.push((q,p(0.,0.)));}

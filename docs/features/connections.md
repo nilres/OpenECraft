@@ -103,6 +103,11 @@ states its counter potentials and neither names the other; a protective conducto
 reach the consumer by name, through fuses or through main contacts: a coil behind a control contact is not checked, and neither is a potential
 without counter potentials. `set_potential` takes `frequency` and `counter_potentials`.
 
+A **potential definition point** (*Insert › Potential definition point*, symbol `pot_def`) sits on a wire and names the potential of its net,
+also where no potential symbol stands at an end. A click places one with the name the net has already, or a free one (`P1`); a drag across several
+wires places one on each. The connection between the devices stays one. The properties of the point, and of every potential symbol, define
+the potential: signal, type, voltage, frequency, counter potentials, colour, cross-section, wire type, part and layer, for the whole potential.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are

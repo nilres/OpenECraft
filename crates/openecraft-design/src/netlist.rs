@@ -19,7 +19,7 @@ mod page_ends;
 mod read_alike;
 pub use read_alike::pages_read_alike;
 mod supply;
-pub(crate) use supply::name_given;
+pub(crate) use supply::{name_given, on_definition_point};
 pub use supply::supply_connections;
 pub(crate) use page_edit::{same_connections, same_cored};
 
@@ -363,13 +363,13 @@ impl PageScan {
             ends.entry(j.pos.key()).or_insert((j.pos, 0)).1 += 1;
         }
         // An internal attachment point joins a conductor passing through it (e.g. a
-        // terminal jumper rail); other pins need a wire end.
+        // terminal jumper rail), as a potential definition point does; other pins need a wire end.
         for s in &page.symbols {
             let Some(def) = prj.symbol(&s.sym) else { continue };
             if s.unwired(&def) {
                 continue;
             }
-            for i in (0..def.pins.len()).filter(|&i| def.pins[i].internal) {
+            for i in (0..def.pins.len()).filter(|&i| def.pins[i].internal || s.sym == crate::symbols::POTENTIAL_POINT) {
                 let q = def.pin_world(i, s.pos, s.rot, s.mirror);
                 ends.entry(q.key()).or_insert((q, 0));
             }
@@ -654,7 +654,8 @@ fn end_counts(prj: &Project, page: &Page) -> HashMap<(i64, i64), (P, usize)> {
             }
         }
     }
-    for s in &page.symbols {
+    // A potential definition point lies on its wire: nothing branches off there.
+    for s in page.symbols.iter().filter(|s| s.sym != crate::symbols::POTENTIAL_POINT) {
         if let Some(def) = prj.symbol(&s.sym) {
             for i in 0..def.pins.len() {
                 let q = def.pin_world(i, s.pos, s.rot, s.mirror);

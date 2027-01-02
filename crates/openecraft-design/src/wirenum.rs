@@ -323,6 +323,8 @@ pub fn points_in<'a>(prj: &Project, index: &crate::model::connection::Index<'a>,
 /// to its ends `a` and `b` (infinite where not reached) and its own drawn length.
 fn source_distances(prj: &Project, net: &Net) -> Option<HashMap<u64, (f32, f32, f32)>> {
     let mut pins = net.pins.clone();
+    // A potential definition point on the wire is no end of it.
+    pins.retain(|p| !crate::netlist::on_definition_point(prj, *p));
     pins.sort_by_key(|p| (p.page, p.sym, p.pin));
     pins.dedup();
     let [a, b] = pins[..] else { return None };

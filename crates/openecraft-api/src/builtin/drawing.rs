@@ -1972,6 +1972,10 @@ fn place_symbol_at(prj: &mut Project, a: &Args, pos: P) -> Result<Value, String>
     let tag = tag.as_deref();
     let ctx = tag.map(|tag| PlaceCtx::of_tag(&def, tag)).unwrap_or_default();
     let mut sym = ops::new_symbol(prj, i, &ctx, &def, pos, new.rot, new.mirror);
+    if def.key == openecraft_core::symbols::POTENTIAL_POINT {
+        let wire = conndef::wire_at(&prj.pages[i], pos).map(|w| w.id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire at {} / {} mm", mm(pos.x.into()), mm(pos.y.into()))))?;
+        sym.label = openecraft_core::potentials::point_name(prj, &openecraft_core::netlist::Netlist::build(prj, false), wire);
+    }
     // A shield point takes its cable once it is placed.
     let cable = tag.filter(|_| sym.is_shield_point());
     if let Some(tag) = tag.filter(|_| def.func.has_tag() && cable.is_none()) {

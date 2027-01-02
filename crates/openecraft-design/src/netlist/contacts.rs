@@ -159,7 +159,10 @@ fn pins_at(prj:&Project,page:&Page)->PinsAt {
 }
 
 fn all_counts(prj:&Project,page:&Page)->HashMap<(i64,i64),PointCounts> {
-    let pins=pins_at(prj,page);
+    let mut pins=pins_at(prj,page);
+    // A potential definition point lies on its wire: nothing branches off there.
+    let on_wire=|id:u64|page.symbols.iter().any(|s|s.id==id && s.sym==crate::symbols::POTENTIAL_POINT);
+    if page.symbols.iter().any(|s|s.sym==crate::symbols::POTENTIAL_POINT) {pins.values_mut().for_each(|v|v.retain(|p|!on_wire(p.0)));}
     let pins_only=device_points(prj,page);
     let mut points:HashMap<_,_>=page.wires.iter().flat_map(|w|[w.a,w.b]).map(|q|(q.key(),q)).collect();
     for j in page.junctions.iter().filter(|j|!j.is_break()) {points.insert(j.pos.key(),j.pos);}
