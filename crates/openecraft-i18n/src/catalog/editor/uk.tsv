@@ -145,6 +145,7 @@ Accepted messages ({})	Прийняті повідомлення ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Прийняті повідомлення, які більше не знайдено, зникають; решта повідомлень лишається як є
 Across flats	Розмір під ключ
 Active	Активна
+Active: a filter that is not active stays in the form and keeps every row	Активний: неактивний фільтр залишається у формі та зберігає всі рядки
 Actuators on the door	Органи керування на дверцятах
 Add I/O point texts	Додати тексти точки вводу-виводу
 Add a command	Додати команду
@@ -193,6 +194,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	Додає нові вироби та оновлює наявні в локальній базі даних виробів
 Adds parts that only exist in the project to the database	Додає до бази даних вироби, які є лише в проєкті
 Adds the identifiers used on pages and in device tags	Додає позначення, використані на сторінках і в позначеннях пристроїв
+Adds the mounting planes, the area of the mounting plate and the settings of items that this enclosure lacks; no item is added, and what it states itself stays	Додає монтажні площини, площу монтажної панелі та налаштування елементів, яких бракує цьому корпусу; елементи не додаються, а те, що вказано в ньому самому, залишається
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Додає заплановані пристрої макросу до сегмента; позначення, яке вже є в сегменті, пропускається
 Adds the project files and archives of a folder and its subfolders	Додає файли й архіви проєктів із папки та її вкладених папок
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Додає робочі простори з файлу, експортованого на цьому чи іншому комп'ютері; зайнята назва отримує номер
@@ -313,6 +315,7 @@ Assign to cable	Призначити кабелю
 Assign to existing device	Призначити наявному пристрою
 Assign to harness	Призначити джгуту
 Assign wires: select them in the schematic › Assign to cable.	Призначення проводів: виберіть їх на схемі › Призначити кабелю.
+Assigned objects and pages go into this section of the option; empty: those in a section stay there	Призначені об’єкти та сторінки потрапляють до цього розділу опції; порожньо: ті, що вже в розділі, залишаються в ньому
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Асинхронні двигуни в мережі збільшують максимальний струм короткого замикання (IEC 60909-0)
 At a moment	У момент часу
 At least, mm (0: any)	Не менше, мм (0: будь-яке)
@@ -630,6 +633,7 @@ Compare	Порівняти
 Compare and checkpoints	Порівняння та контрольні точки
 Compare with	Порівняти з
 Compare with a revision, a checkpoint or another project file and take differences over	Порівняти з ревізією, контрольною точкою або іншим файлом проєкту та перенести відмінності
+Compares the size of the cabinets and the number, size, place and parts of their items	Порівнює розмір шаф, а також кількість, розмір, місце й вироби їхніх елементів
 Comparison scheme {}	Схема порівняння {}
 Compartments: {}	Відсіки: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Повне позначення: {}\nАспекти, яких тут бракує, беруться зі сторінки (=функція +розташування) або з рамки структури, у якій лежить символ.
@@ -892,6 +896,7 @@ Discard draft	Відхилити чернетку
 Discard the corrected tags	Скасувати виправлені позначення
 Disconnection of distribution circuits	Вимкнення розподільних кіл
 Disconnection of final circuits	Вимкнення кінцевих кіл
+Dissolve	Розформувати
 Distance	Відстань
 Distance between rungs (mm)	Відстань між щаблями (мм)
 Distance from devices, rails and busbars	Відстань від пристроїв, рейок і збірних шин
@@ -1152,6 +1157,7 @@ Find a command ({})	Знайти команду ({})
 Find a command…	Знайти команду…
 Find and replace in the whole project	Знайти й замінити в усьому проєкті
 Find results	Результати пошуку
+Find similar enclosures	Знайти схожі корпуси
 Find unused library items	Знайти невикористані елементи бібліотеки
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Знаходить елементи Vault для виробів проєкту за номером елемента або властивістю Part Number і показує зміни ідентифікатора позиції, ревізії та стану життєвого циклу для перегляду
 Find…	Знайти…
@@ -1515,6 +1521,7 @@ Keep the luminaires on the ceiling	Залишити світильники на 
 Keep the values	Залишити значення
 Keep this route when recalculating, as long as it is still possible	Зберігати цю трасу під час перерахунку, доки це можливо
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Залишає сторінку на місці: перехресні посилання та переходи з навігаторів відкривають ціль на другій сторінці
+Keeps the rows that do not match the filter	Зберігає рядки, які не відповідають фільтру
 Kept changes	Збережені зміни
 Kept in the settings file of the user and used by every project.	Зберігається у файлі налаштувань користувача й використовується всіма проєктами.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Зберігаються у файлі налаштувань користувача. Проєкт може задати власну кількість кроків скасування; ім’я та нещодавні проєкти є налаштуваннями цього комп’ютера.
@@ -1633,6 +1640,7 @@ Local file	Локальний файл
 Local file: {}	Локальний файл: {}
 Local recovery copy of server project: {}	Локальна копія відновлення проєкту сервера: {}
 Local recovery copy with these changes written: {}	Локальну копію відновлення з цими змінами записано: {}
+Lock	Заблокувати
 Lock all	Заблокувати все
 Lock all pages	Заблокувати всі сторінки
 Lock current page	Заблокувати поточну сторінку
@@ -1802,6 +1810,7 @@ NC data of this face (DXF)	Дані ЧПК цієї грані (DXF)
 Nailboard (SVG)…	Шаблон джгута (SVG)…
 Name and cross reference	Ім'я та перехресне посилання
 Name on the server	Назва на сервері
+Name or group	Назва або група
 Name the inspector in the report data first.	Спочатку вкажіть перевіряльника в даних протоколу.
 Name, parameters, formulas and page conditions of the project as a template	Назва, параметри, формули та умови сторінок проєкту як шаблону
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Ім’я; тип даних; логічна адреса; коментар – для засобів програмування ПЛК
@@ -1810,6 +1819,7 @@ Names as its author	Вказує автором
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Імена: letter (літерний код), n (лічильник), page, column і row (місце розміщення пристрою), з'єднані знаком &; pad_digits(page, 2) записує сторінку 9 як 09. Без n другий пристрій у тому самому місці отримує .2.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Імена: letter (літерний код), n (лічильник), page, column і row (місце головної функції), з'єднані знаком &
 Navigators	Навігатори
+Negated	Інвертовано
 Nested in {}	Вкладено в {}
 Neutral exchange file…	Нейтральний файл обміну…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Ніколи не враховуються: кріплення, проставки рейок, тримачі збірних шин, шланги й трубки
@@ -1924,12 +1934,15 @@ No importer reads {}	Жоден імпортер не читає {}
 No inverter	Без інвертора
 No jump: plain crossing, connections have dots	Без перескоку: просте перетинання, з'єднання позначені крапками
 No local recovery copy of these changes has been written yet	Локальну копію відновлення цих змін ще не записано
+No longer in the project: take it out if it was wired	Більше немає в проєкті: видаліть його, якщо він був змонтований
 No longer reported	Більше не повідомляється
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Невідомо жодного стельового світильника зі світлорозподілом або світловим потоком
 No macro box fits the filter.	Немає рамок макросів, що відповідають фільтру.
 No macros yet. Select items in a schematic and save them as a macro.	Макросів ще немає. Виберіть елементи на схемі та збережіть їх як макрос.
 No modules: plug in PLC cards of the schematic.	Немає модулів: встановіть плати ПЛК зі схеми.
 No numbers for	Без номерів для
+No option fits the filter.	Жодна опція не відповідає фільтру.
+No other cabinet in the project	У проєкті немає іншої шафи
 No other symbol fits these placements	Жоден інший символ не підходить для цих розміщень
 No panel items: place the devices in the panel layout.	Немає елементів компонування: розмістіть пристрої в компонуванні шафи.
 No part matches.	Немає відповідних виробів.
@@ -1999,6 +2012,7 @@ Not set	Не задано
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Не прийнято: сама ліва кнопка вибирає, малює та переміщує; утримуйте модифікатор або використайте іншу кнопку.
 Not the shared project: changes are saved locally until it is opened on the project server again	Це не спільний проєкт: зміни зберігаються локально, доки його знову не відкрито на сервері проєктів
 Not this time	Не зараз
+Not to be wired for now; say why in the note	Поки не монтувати; вкажіть причину в примітці
 Not working	Не працює
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	До папки проєкту нічого не можна записати: зміни є лише в пам'яті цієї програми. Не закривайте її та звільніть місце на диску, дозвольте запис у папку або відновіть з'єднання з нею: програма сама повторює спроби. Або збережіть проєкт в іншому місці командою «Зберегти як»; якщо для цього не вдається прочитати креслення, не закривайте програму, доки папка знову не стане доступною.
 Nothing exchanged yet.	Обміну ще не було.
@@ -2012,6 +2026,7 @@ Nothing to send: the target has every library item of the project as it is.	Не
 Nothing to show	Нічого показати
 Nothing to show.	Немає даних для показу.
 Nothing to show: the other sections are hidden.	Нічого показати: решту розділів приховано.
+Nothing was taken over	Нічого не перейнято
 Number contacts automatically (13/14, 21/22 …)	Автоматично нумерувати контакти (13/14, 21/22 …)
 Number cores	Нумерувати жили
 Number devices	Нумерувати пристрої
@@ -2536,6 +2551,7 @@ Removes the definitions no page or device uses	Вилучає визначенн
 Removes the list of this kind: its items are looked up in the project's list again	Видаляє список цього виду: його елементи знову шукаються у списку проєкту
 Removes the mounting plane with everything mounted on it	Вилучає монтажну площину з усім, що на ній змонтовано
 Removes the option; its content stays in the project	Вилучає опцію; її вміст залишається в проєкті
+Removes the section; its objects stay in the option	Вилучає розділ; його об’єкти залишаються в опції
 Rename	Перейменувати
 Rename device	Перейменувати пристрій
 Rename devices	Перейменувати пристрої
@@ -2827,6 +2843,8 @@ Selection: {}	Вибір: {}
 Selective up to (kA)	Селективний до (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Селективність і резервний захист пар пристроїв, перевірені виробником, за номером виробу. Вони замінюють оцінку за час-струмовими характеристиками.
 Selects the item with this device tag or part number	Вибирає елемент із цим позначенням пристрою або артикулом
+Selects the items	Вибирає елементи
+Selects the objects of the section on the open page	Вибирає об’єкти розділу на відкритій сторінці
 Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	Вибирає провід із цим номером, точкою підключення чи пристроєм або з цим ID зі списків для верстатів обробки проводів
 Semicircle	Півколо
 Semicolon	Крапка з комою
@@ -2860,7 +2878,6 @@ Shafts	Шахти
 Share of the capacity kept free for later additions	Частка місткості, що залишається вільною для подальших доповнень
 Share of the working plane that has it	Частка робочої площини, яка його має
 Shared project {} – revision {}, user {}	Спільний проєкт {} – ревізія {}, користувач {}
-Shield	Екран
 Shield pigtail	Косичка екрана
 Shielded	Екранований
 Shielded analogue cables	Екрановані кабелі аналогових сигналів
@@ -2902,6 +2919,7 @@ Show the pane beside its tabs	Показати панель поруч із її
 Show the pane in a window of its own, to move to another monitor and maximize	Показати панель в окремому вікні, яке можна перенести на інший монітор і розгорнути
 Show the ribbon	Показати стрічку
 Show the welcome page	Показати початкову сторінку
+Show the wire with its buttons	Показати провід з його кнопками
 Show this wire	Показати цей провід
 Show who may use the project	Показати, хто може використовувати проєкт
 Shown	Показується
@@ -2953,6 +2971,7 @@ Signed out of Vault	Ви вийшли з Vault
 Signed with a key that nobody here confirmed: {}	Підписано ключем, який тут ніхто не підтвердив: {}
 Signed with a trusted key: {}	Підписано довіреним ключем: {}
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this user of the computer; signing out removes it.	Виконує вхід через Cloudflare Access у браузері та зберігає вхід для цього користувача комп'ютера; вихід видаляє його.
+Similar enclosures	Схожі корпуси
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	Симулювати кола проєкту: приводити в дію кнопки й вимикачі на сторінці та спостерігати за проводами, лампами й реле
 Simulation control	Керування симуляцією
 Simulation speed	Швидкість симуляції
@@ -3079,8 +3098,10 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Повернути поворотні рами з відкритої шафи або назад: усе, що змонтовано на рамі, повертається з нею, її проводи — до петлі
 Switch off the check \"{}\"	Вимкнути перевірку «{}»
 Switch the option on	Увімкнути опцію
+Switched off	Вимкнені
 Switched off for this installation ({})	Вимкнено для цієї інсталяції ({})
 Switched off on this computer ({})	Вимкнено на цьому комп'ютері ({})
+Switched on	Увімкнені
 Switched-off option	Вимкнена опція
 Switched-off options	Вимкнені опції
 Switches	Вимикачі
@@ -3114,6 +3135,7 @@ Take out a subproject	Винести підпроєкт
 Take out of the building	Вивести з будівлі
 Take out of the list (its items stay)	Прибрати зі списку (його елементи залишаються)
 Take out {} pages…	Винести сторінки ({})…
+Take over	Перейняти
 Take over again	Перейняти знову
 Take over cut lengths	Перенести довжини відрізання
 Take over selected ({})	Перенести вибрані ({})
@@ -3129,6 +3151,7 @@ Take the room out of the building; it stays where it stands	Вивести пр�
 Take the selection into the macro box; an update of the box replaces it	Включити виділення до рамки макросу; оновлення рамки замінить його
 Take the selection out of the macro box; its items stay on the page	Вилучити виділення з рамки макросу; його елементи залишаються на сторінці
 Taken into the drawing: drawn faded	Перенесено в креслення: відображається блідо
+Taken over: {} mounting plates and planes, {} items changed	Перейнято монтажних панелей і площин: {}, змінено елементів: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	Переймає шари зі схеми параметрів, напр. експортованої з іншого проєкту
 Takes the comments as function texts (matched by address)	Бере коментарі як тексти функцій (зіставлення за адресою)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Бере позначення точок підключення всіх функцій цього пристрою із шаблонів функцій його виробів
@@ -3446,6 +3469,7 @@ The values are texts in the source language: the dictionary translates them and 
 The vertical wire	Вертикальний провід
 The view keeps its angle, zoom and place while you go from one to the next	Вигляд зберігає кут, масштаб і місце під час переходу від одного до наступного
 The web version is updated on its server.	Вебверсія оновлюється на своєму сервері.
+The wire is as it was before it was locked	Провід знову такий, яким був до блокування
 The wire tool routes around symbols and other wires	Інструмент «Провід» прокладає проводи в обхід символів та інших проводів
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Проводи після його полюсів (1 до 2, 3 до 4, N до N') отримують потенціал перед ними, з його кольором і перерізом: провід після автоматичного вимикача залишається L1
 The wires get the free cores of the cable in order (left to right)	Проводи по черзі (зліва направо) отримують вільні жили кабелю
@@ -3468,6 +3492,7 @@ Thin lines	Тонкі лінії
 Thinner air needs more air flow	Розріджене повітря потребує більшої витрати повітря
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Це креслення не є експортованим основним написом. Спочатку експортуйте його в DXF або DWG, вставте туди свій у програмі САПР та імпортуйте цей файл.
 This editor has the project open: close it, then try again	Проєкт відкрито в цьому редакторі: закрийте його та повторіть спробу
+This end is connected; with the other end the wire is wired	Цей кінець підключено; разом з іншим кінцем провід змонтовано
 This format is saved when the property is saved in the property database.	Цей формат зберігається, коли властивість зберігається в базі даних властивостей.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Цей графічний драйвер малює вікно без системного заголовка зі зміщенням відносно вказівника миші: OpenECraft залишає заголовок
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Ця інсталяція оновлюється менеджером пакетів або вручну: OpenECraft лише повідомляє про нову версію.
@@ -3500,6 +3525,7 @@ Title blocks and report schemes (JSON, DXF, DWG, SVG)	Основні напис�
 Title blocks, plot frames and page templates	Основні написи, рамки аркушів і шаблони сторінок
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Основні написи, схеми звітів і рамки, спільні для всіх проєктів на сервері виробів (Вироби › Сервер виробів)
 Title or standard, e.g. VDE 0100-600	Назва або стандарт, наприклад VDE 0100-600
+To be set by hand:	Налаштувати вручну:
 To do	До виконання
 To the element selected first	За елементом, вибраним першим
 Toggle corner direction while drawing wires	Перемикати напрямок кута під час малювання проводів
@@ -3559,6 +3585,7 @@ Units of the dimensions and of the sizes shown in the 2D views and on mounting l
 Units of the layout	Одиниці компонування
 Unknown connection	Невідоме з'єднання
 Unknown harness	Невідомий джгут
+Unlock	Розблокувати
 Unlock all	Розблокувати все
 Unpin from the top of the list	Відкріпити від верху списку
 Unplaced ({})	Не розміщено ({})
@@ -3969,6 +3996,7 @@ x {}, z {}	x {}, z {}
 {} comments are on pages the project does not have	Коментарів на сторінках, яких немає в проєкті: {}
 {} comments were imported before	Коментарів, імпортованих раніше: {}
 {} comments, {} replies and {} markups imported	Імпортовано коментарів: {}, відповідей: {} і позначок: {}
+{} connected at one end · {} locked	Підключено з одного кінця: {} · заблоковано: {}
 {} connections	З’єднань: {}
 {} connections assigned to {}	{} з’єднань призначено {}
 {} connections drawn automatically	Автоматично намальовано з’єднань: {}
@@ -4066,6 +4094,7 @@ x {}, z {}	x {}, z {}
 {} names were taken there and were given new ones.	Назви ({}) там уже були зайняті й отримали нові.
 {} new texts in the dictionary	Нових текстів у словнику: {}
 {} notes	Приміток: {}
+{} objects	Об’єктів: {}
 {} objects copied to {}	Об’єкти ({}) скопійовано до {}
 {} objects copied to {}, with 1 definition it lacked	Об’єкти ({}) скопійовано до {} разом з 1 визначенням, якого там не було
 {} objects copied to {}, with {} definitions it lacked	Об’єкти ({}) скопійовано до {} разом з визначеннями, яких там не було ({})
@@ -4185,6 +4214,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: зачистити {} мм, {}
 {}: the daylight of every hour of the year	{}: денне світло кожної години року
 {}: the year of {}	{}: рік із {}
+{}: {} %, {} of {} items alike	{}: {} %, схожих елементів: {} з {}
 {}: {} addresses changed	{}: змінено адрес: {}
 {}: {} changes in the open project (not saved yet)	{}: змін у відкритому проєкті (ще не збережено): {}
 {}: {} changes saved	{}: збережено змін: {}
