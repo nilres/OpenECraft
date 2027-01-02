@@ -25,6 +25,7 @@ pub use openecraft_design::{
     electrofluid,
     flow,
     fluid,
+    function_texts,
     harness,
     index,
     installation,
@@ -69,6 +70,7 @@ pub use openecraft_design::{
     structure_edit,
     symbol_inputs,
     terminal_join,
+    terminal_optimize,
     tracking,
     wirenum,
 };

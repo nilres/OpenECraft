@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	O coloană a unei viz
 A corner of the region is no finite number	Un colț al regiunii nu este un număr finit
 A corner of the region lies more than {} mm from the origin	Un colț al regiunii se află la mai mult de {} mm de origine
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un factor de lumină naturală se află între 0 și 100 %; 0 preia pe cel al utilizării
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Un dispozitiv sau un cablu are un identificator cu semn de întrebare: a fost lipit pentru numerotare ulterioară. Remediu: executați numerotarea dispozitivelor sau numerotarea cablurilor pentru identificatorii cu semn de întrebare ori atribuiți manual un identificator.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Un aparat sau accesoriu este înșurubat pe o tablă, dar articolul lui nu indică găuri de fixare, sau un aparat este în ușă și articolul lui nu indică un decupaj. Șablonul de găurire și programele mașinilor presupun atunci două găuri în colțuri opuse sau un decupaj după contur (Ø 22.5 mm pentru aparatele de comandă și semnalizare), care poate să nu se potrivească. Remediu: introduceți găurile de fixare sau decupajul articolului din desenul producătorului sau dezactivați Prelucrare pentru element și faceți-le manual.
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
 A fabric lets 0 to 1 of the light through, and its openings are at most that	O țesătură lasă să treacă 0 până la 1 din lumină, iar deschiderile ei sunt cel mult atât
@@ -302,6 +303,8 @@ Cable {} has several shields: give the id of one	Cablul {} are mai multe ecrane:
 Cable {} is a {} cable on a {} connection	Cablul {} este un cablu {} pe o conexiune {}
 Cable {} is used for {} bus connections	Cablul {} este folosit pentru {} conexiuni de magistrală
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Cablul {} necesită o rază de curbură de {} mm, lanțul portcablu {} are {} mm
+Cable {}: its length is marked as known, but none is entered	Cablul {}: lungimea este marcată ca fiind cunoscută, dar nu este introdusă
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Cablul {}: lungimea cunoscută de {} m este mai mică decât cei {} m ai traseului planificat
 Cables and wire numbers	Cabluri și numere de conductor
 Calculated with these opened terminals closed: {}	Calculat considerând închise aceste borne deschise: {}
 Cam profile switch NC	Comutator cu profil de camă NÎ
@@ -664,6 +667,7 @@ EPLAN symbol library (.esl, .epj)	Bibliotecă de simboluri EPLAN (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	Date de bază ale articolelor ERP și listă de materiale (CSV)
 ETIM class	Clasă ETIM
+Each one in the project counts once	Fiecare din proiect se numără o dată
 Earth electrode	Electrod de pământare
 Earth rod	Electrod vertical de pământ
 East-west on a flat roof	Est-vest pe acoperiș plat
@@ -821,6 +825,9 @@ Fluid power and process	Tehnică fluidică și de proces
 Fluid power settings	Setări acționări hidraulice și pneumatice
 Flush-mounted in the floor	Îngropat în pardoseală
 Flush-mounted in the wall	Îngropat în perete
+Follows from the length of the cable	Rezultă din lungimea cablului
+Follows from the length of the rail, duct or busbar in the panel layout	Rezultă din lungimea șinei, a canalului sau a barei în amplasarea din tablou
+Follows from the system, the size and the build of the enclosure	Rezultă din sistemul, mărimea și construcția carcasei
 Foot switch NC	Comutator de picior NÎ
 Foot switch NO	Comutator de picior ND
 Foot switch NO (NFPA)	Comutator de picior ND (NFPA)
@@ -1714,6 +1721,8 @@ Part note	Notă articol
 Part {} contains itself: {}	Articolul {} se conține pe el însuși: {}
 Part {} has no position number in the bill of materials	Articolul {} nu are număr de poziție în lista de materiale
 Part {} is {} in the PLM system (used by {})	Articolul {} este {} în sistemul PLM (folosit de {})
+Part {} names no connection points of a single terminal	Articolul {} nu numește puncte de conexiune ale unei singure borne
+Part {} names the designation of its terminal; all terminals that get it would be one	Articolul {} numește denumirea bornei sale; toate bornele care îl primesc ar fi una singură
 Partial	Parțial
 Partition {}	Perete despărțitor {}
 Partly cloudy sky	Cer parțial noros
@@ -2386,6 +2395,7 @@ T fitting	Racord în T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Piesa T de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în direcția ei, două transversal și niciun punct de conexiune acolo
 Tabloid landscape	Tabloid vedere
 Tachometer	Tahometru
+Tags still to be numbered	Identificatori încă nenumerotați
 Tank	Rezervor
 Tanks	Rezervoare
 Tap	Tarod
@@ -2855,6 +2865,7 @@ User symbols	Simboluri ale utilizatorului
 Utilisation (%)	Grad de utilizare (%)
 Utilization category	Categorie de utilizare
 Vacuum	Vid
+Values set for the whole project	Valori setate pentru întregul proiect
 Valve function	Funcție de supapă
 Valve terminal	Insulă de ventile
 Valve, solenoid valve	Ventil, electrovalvă
@@ -3032,6 +3043,12 @@ is none of	nu este niciunul dintre
 is not	nu este
 is not empty	nu este gol
 is one of	este unul dintre
+it has the part of its area	are articolul zonei sale
+it is a level of a multi-level terminal	este un nivel al unei borne cu mai multe niveluri
+it is open	este deschisă
+it is placed by itself in the panel layout	este plasată individual în amplasarea în tablou
+its page is not evaluated	pagina ei nu este evaluată
+its part names no connection points; give a part or their number	articolul ei nu numește puncte de conexiune; indicați un articol sau numărul lor
 leakage	scurgere
 low	scăzută
 measuring	măsurare
@@ -3051,6 +3068,7 @@ on page {}	pe pagina {}
 on the door	pe ușă
 on the left	la stânga
 on the right	la dreapta
+one drawing has {} connected connection points, the part has {}	o reprezentare are {} puncte de conexiune conectate, articolul are {}
 orange	portocaliu
 over the door hinge, direct	peste balamaua ușii, direct
 over the door hinge, via cable ducts	peste balamaua ușii, prin canale de cablu
@@ -3068,6 +3086,7 @@ rerouted (frozen route no longer possible)	repozat (traseul fixat nu mai este po
 resolved	rezolvat
 return	retur
 routed	pozat
+routed, known length of {} m stays	pozat, lungimea cunoscută de {} m rămâne
 section {}	secțiunea {}
 shield clamp ({} mm away)	clemă de ecran (la {} mm)
 silver	argintiu
@@ -3118,6 +3137,7 @@ yellow	galben
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} modificări din jurnalul operațiilor sunt în conflict cu modificări făcute între timp în fișiere: fișierele își păstrează valorile
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} modificări din jurnalul operațiilor nu erau încă în fișiere: au fost aplicate din nou peste fișierele pe care un alt program le-a modificat între timp
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} modificări ale unor câmpuri întregi din jurnalul operațiilor nu pot fi aplicate din nou: jurnalul nu conține valorile lor
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	{} puncte de conexiune sunt conectate, articolul are {}; borna este împărțită doar când denumirile sunt atribuite din nou
 {} differences taken over	{} diferențe preluate
 {} does not take these values	{} nu acceptă aceste valori
 {} does not take {} and {}	{} nu acceptă {} și {}
@@ -3178,6 +3198,7 @@ yellow	galben
 {} is no ID: an ID is a whole number of a client and a counter	{} nu este un ID: un ID este un număr întreg format dintr-un client și un contor
 {} is no assignment of the form Set.Name=property	{} nu este o atribuire de forma Set.Nume=proprietate
 {} is no cabinet: only cabinets have mounting planes	{} nu este un dulap: numai dulapurile au planuri de montaj
+{} is no function of {}	{} nu este o funcție a lui {}
 {} is no input of the symbol	{} nu este o intrare a simbolului
 {} is no luminaire for the ceiling	{} nu este un corp de iluminat de tavan
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} nu este un nume de intrare: litere mici, cifre și _, nu un cuvânt al limbajului de format
@@ -3205,6 +3226,7 @@ yellow	galben
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} este selectiv față de {} doar până la {} A (curent de scurtcircuit {} A)
 {} is short-circuited	{} este scurtcircuitat
 {} is short-circuited through {}	{} este scurtcircuitat prin {}
+{} is still to be numbered	{} trebuie încă numerotat
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} este arhiva unui dosar de proiect și este doar citită: importați-o ca dosar de proiect pentru a modifica proiectul
 {} is used already	{} este deja folosit
 {} is used before it is defined	{} este folosit înainte de a fi definit
@@ -3370,6 +3392,8 @@ yellow	galben
 {}: no service space of {} mm in front of {} (the door is too close)	{}: nu există spațiu de service de {} mm în fața {} (ușa este prea aproape)
 {}: none for this cross-section	{}: niciunul pentru această secțiune
 {}: not in the single-line diagram	{}: nu este în schema monofilară
+{}: not optimized, nothing is changed: a potential would be parted	{}: neoptimizat, nu s-a modificat nimic: un potențial ar fi separat
+{}: not optimized, nothing is changed: two potentials would be connected	{}: neoptimizat, nu s-a modificat nimic: două potențiale ar fi conectate
 {}: not placed in the panel layout	{}: nu este plasat în amplasarea în tablou
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: neverificat, în datele piesei barei colectoare {} din aval lipsește curentul nominal sau dimensiunea barelor
 {}: only a single-line or overview symbol can be a further placement	{}: doar un simbol monofilar sau de prezentare generală poate fi o plasare suplimentară

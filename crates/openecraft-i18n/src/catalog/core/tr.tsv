@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	Bir görünüm sütun
 A corner of the region is no finite number	Bölgenin bir köşesi sonlu bir sayı değil
 A corner of the region lies more than {} mm from the origin	Bölgenin bir köşesi orijinden {} mm'den daha uzakta
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Gün ışığı faktörü 0 ile 100 % arasındadır; 0 kullanımınkini alır
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Bir cihazın veya kablonun etiketinde soru işareti var: sonra numaralandırılmak üzere yapıştırılmış. Çözüm: soru işaretli etiketler için cihaz numaralandırmayı veya kablo numaralandırmayı çalıştırın ya da etiketi elle verin.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Bir cihaz veya aksesuar saca vidalanmış ama parçası montaj deliklerini belirtmiyor ya da bir cihaz kapıda ama parçası kesimi belirtmiyor. Delik şablonu ve makinelerin programları bu durumda karşılıklı köşelerde iki delik veya dış hattına göre bir kesim (kumanda ve sinyal cihazlarında Ø 22.5 mm) varsayar, bu uymayabilir. Çözüm: parçanın montaj deliklerini veya kesimini üreticinin çiziminden girin ya da öğe için İşleme seçeneğini kapatın ve elle yapın.
 A device tag must not be empty	Cihaz etiketi boş olamaz
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Bir kumaş ışığın 0 ila 1'ini geçirir ve açıklıkları en fazla o kadardır
@@ -303,6 +304,8 @@ Cable {} has several shields: give the id of one	{} kablosunun birden çok ekran
 Cable {} is a {} cable on a {} connection	Kablo {0}, bir {2} bağlantısında {1} kablosu
 Cable {} is used for {} bus connections	Kablo {}, {} bus bağlantısı için kullanılıyor
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	{0} kablosu {1} mm bükülme yarıçapı gerektiriyor, {2} enerji zincirinde {3} mm var
+Cable {}: its length is marked as known, but none is entered	Kablo {}: uzunluğu biliniyor olarak işaretli, ancak girilmemiş
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kablo {}: bilinen {} m uzunluk, planlanan güzergâhın {} m uzunluğundan kısa
 Cables and wire numbers	Kablolar ve tel numaraları
 Calculated with these opened terminals closed: {}	Şu açık klemensler kapalıymış gibi hesaplandı: {}
 Cam profile switch NC	Profil kam şalteri NK
@@ -668,6 +671,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN sembol kütüphanesi (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP malzeme ana verileri ve malzeme listesi (CSV)
 ETIM class	ETIM sınıfı
+Each one in the project counts once	Projedeki her biri bir kez sayılır
 Earth electrode	Topraklama elektrodu
 Earth rod	Topraklama kazığı
 East-west on a flat roof	Düz çatıda doğu-batı
@@ -825,6 +829,9 @@ Fluid power and process	Akışkan gücü ve proses
 Fluid power settings	Akışkan gücü ayarları
 Flush-mounted in the floor	Zeminde sıva altı
 Flush-mounted in the wall	Duvarda sıva altı
+Follows from the length of the cable	Kablonun uzunluğundan gelir
+Follows from the length of the rail, duct or busbar in the panel layout	Pano yerleşimindeki rayın, kanalın veya baranın uzunluğundan gelir
+Follows from the system, the size and the build of the enclosure	Panonun sisteminden, boyutundan ve yapısından gelir
 Foot switch NC	Ayak şalteri NK
 Foot switch NO	Ayak şalteri NA
 Foot switch NO (NFPA)	Ayak şalteri NA (NFPA)
@@ -1720,6 +1727,8 @@ Part differs	Parça farklı
 Part note	Parça notu
 Part {} has no position number in the bill of materials	{} parçasının malzeme listesinde pozisyon numarası yok
 Part {} is {} in the PLM system (used by {})	{0} parçası PLM sisteminde {1} durumunda ({2} tarafından kullanılıyor)
+Part {} names no connection points of a single terminal	{} parçası tek bir klemensin bağlantı noktalarını belirtmiyor
+Part {} names the designation of its terminal; all terminals that get it would be one	{} parçası kendi klemensinin tanımını belirtiyor; onu alan tüm klemensler tek bir klemens olurdu
 Partial	Kısmi
 Partition {}	Bölme {}
 Partly cloudy sky	Parçalı bulutlu gökyüzü
@@ -2392,6 +2401,7 @@ T fitting	T rakor
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Sayfa {} üzerindeki T parçası tellerine uymuyor: yönünde bir tel, enine iki tel gerekir ve orada bağlantı noktası olmamalı
 Tabloid landscape	Tabloid yatay
 Tachometer	Takometre
+Tags still to be numbered	Henüz numaralandırılmamış etiketler
 Tank	Tank
 Tanks	Tanklar
 Tap	Kılavuz
@@ -2866,6 +2876,7 @@ User symbols	Kullanıcı sembolleri
 Utilisation (%)	Kullanım oranı (%)
 Utilization category	Kullanım kategorisi
 Vacuum	Vakum
+Values set for the whole project	Tüm proje için ayarlanan değerler
 Valve function	Valf fonksiyonu
 Valve terminal	Valf adası
 Valve, solenoid valve	Valf, solenoid valf
@@ -3044,6 +3055,12 @@ is none of	şunların hiçbiri değildir
 is not	eşit değildir
 is not empty	boş değildir
 is one of	şunlardan biridir
+it has the part of its area	alanının parçasına sahip
+it is a level of a multi-level terminal	çok katlı bir klemensin katı
+it is open	açık
+it is placed by itself in the panel layout	pano yerleşiminde tek başına yerleştirilmiş
+its page is not evaluated	sayfası değerlendirilmiyor
+its part names no connection points; give a part or their number	parçası bağlantı noktası belirtmiyor; bir parça veya bağlantı noktası sayısını verin
 leakage	kaçak
 low	düşük
 measuring	ölçüm
@@ -3063,6 +3080,7 @@ on page {}	{} sayfasında
 on the door	kapıda
 on the left	solda
 on the right	sağda
+one drawing has {} connected connection points, the part has {}	bir çizimde {} bağlı bağlantı noktası var, parçada {} var
 orange	turuncu
 over the door hinge, direct	kapı menteşesi üzerinden, doğrudan
 over the door hinge, via cable ducts	kapı menteşesi üzerinden, kablo kanalları aracılığıyla
@@ -3080,6 +3098,7 @@ rerouted (frozen route no longer possible)	yeniden yönlendirildi (dondurulmuş 
 resolved	çözüldü
 return	dönüş
 routed	yönlendirildi
+routed, known length of {} m stays	döşendi, bilinen {} m uzunluk korunur
 section {}	bölüm {}
 shield clamp ({} mm away)	ekran kelepçesi ({} mm uzakta)
 silver	gümüş
@@ -3130,6 +3149,7 @@ yellow	sarı
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	İşlem günlüğünün {} değişikliği, bu arada dosyalarda yapılan değişikliklerle çakışıyor: dosyalar kendi değerlerini koruyor
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	İşlem günlüğünün dosyalarda henüz olmayan {} değişikliği, başka bir programın bu arada değiştirdiği dosyalara yeniden uygulandı
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	İşlem günlüğündeki tüm alanlara ait {} değişiklik yeniden uygulanamıyor: günlük değerlerini içermiyor
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	{} bağlantı noktası bağlı, parçada {} var; klemens yalnızca tanımlar yeniden verildiğinde bölünür
 {} differences taken over	{} fark aktarıldı
 {} does not take these values	{} bu değerleri kabul etmiyor
 {} does not take {} and {}	{} şunları kabul etmiyor: {} ve {}
@@ -3193,6 +3213,7 @@ yellow	sarı
 {} is no ID: an ID is a whole number of a client and a counter	{} bir kimlik değil: kimlik, bir istemci ve bir sayaçtan oluşan tam sayıdır
 {} is no assignment of the form Set.Name=property	{} Küme.Ad=özellik biçiminde bir atama değil
 {} is no cabinet: only cabinets have mounting planes	{} bir pano değil: yalnızca panoların montaj düzlemleri vardır
+{} is no function of {}	{}, {} cihazının bir fonksiyonu değil
 {} is no input of the symbol	{} sembolün bir girişi değil
 {} is no luminaire for the ceiling	{} bir tavan armatürü değil
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} bir giriş adı değil: küçük harfler, rakamlar ve _, biçim dilinin bir sözcüğü olmamalı
@@ -3220,6 +3241,7 @@ yellow	sarı
 {} is selective to {} only up to {} A (short-circuit current {} A)	{}, {} ile yalnızca {} A'ya kadar seçici (kısa devre akımı {} A)
 {} is short-circuited	{} kısa devre
 {} is short-circuited through {}	{}, {} üzerinden kısa devre
+{} is still to be numbered	{} henüz numaralandırılmadı
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} bir proje klasörünün arşividir ve yalnızca okunur: projeyi değiştirmek için proje klasörü olarak içe aktarın
 {} is used already	{} zaten kullanılıyor
 {} is used before it is defined	{} tanımlanmadan önce kullanılıyor
@@ -3389,6 +3411,8 @@ yellow	sarı
 {}: no terminal uses part {}, it is missing from the bill of materials	{}: {} parçasını hiçbir klemens kullanmıyor, malzeme listesinde eksik
 {}: none for this cross-section	{}: bu kesit için yok
 {}: not in the single-line diagram	{}: tek hat şemasında yok
+{}: not optimized, nothing is changed: a potential would be parted	{}: optimize edilmedi, hiçbir şey değiştirilmedi: bir potansiyel ayrılırdı
+{}: not optimized, nothing is changed: two potentials would be connected	{}: optimize edilmedi, hiçbir şey değiştirilmedi: iki potansiyel birbirine bağlanırdı
 {}: not placed in the panel layout	{}: pano yerleşiminde yerleştirilmemiş
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: doğrulanmadı, arkasındaki {} barasının parça verilerinde anma akımı veya bara boyutu eksik
 {}: only a single-line or overview symbol can be a further placement	{}: yalnızca tek hat veya genel bakış sembolü ek yerleştirme olabilir
