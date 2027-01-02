@@ -111,8 +111,8 @@ A box that shades the light and reflects it	Laatikko, joka varjostaa valoa ja he
 A branch, a tag or a commit	Haara, tunniste tai commit
 A bug report takes along what the import knows about the file; the file itself is not sent.	Virheilmoitus ottaa mukaan sen, mitä tuonti tietää tiedostosta; itse tiedostoa ei lähetetä.
 A building with one level at ground level, beside what stands in the plant	Rakennus, jossa on yksi kerros maanpinnan tasolla laitoksen muiden rakennusten vieressä
-A cable for each symbol of a device	Oma kaapeli laitteen jokaiselle symbolille
 A built-in machine is as it was again	Sisäänrakennettu kone palautuu ennalleen
+A cable for each symbol of a device	Oma kaapeli laitteen jokaiselle symbolille
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Kaapeliläpivienti jokaiselle kaapelille, joka lähtee kotelosta eikä löydä sopivaa vapaata läpivientiä
 A cable of the bus type for every connection without cable	Väylätyypin kaapeli jokaiselle yhteydelle, jolla ei ole kaapelia
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kotelosta lähtevä kaapeli, joka ei löydä vapaata läpivientiä, saa kokoisensa läpiviennin: kattoon huoneessa olevalle laitteelle, pohjaan kentälle tai seinällä riippuvalle kotelolle
@@ -3001,8 +3001,8 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Tässä ei mitata mitään
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Mitään ei valita eikä oteta automaattisesti, ennen kuin projektin historian voi taas lukea kokonaan: {}
 Nothing left in this list.	Tässä luettelossa ei ole enää mitään.
-Nothing to generate	Ei mitään luotavaa
 Nothing to change	Ei muutettavaa
+Nothing to generate	Ei mitään luotavaa
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	Ei koneistettavaa: mikään kotelon osa ei tarvitse reikää tai aukkoa.
 Nothing to pull: the branch has all commits of its upstream branch	Ei haettavaa (pull): haarassa on jo kaikki upstream-haaran commitit
 Nothing to send: the target has every library item of the project as it is.	Ei lähetettävää: kohdekansiossa on projektin jokainen kirjastokohde sellaisenaan.

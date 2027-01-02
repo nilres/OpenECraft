@@ -68,8 +68,8 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	KiCadben tervezett NYÁK eszközdobozként, csatlakozóinak minden érintkezőjéhez egy csatlakozási ponttal, a hálózati listája alapján
 A box that shades the light and reflects it	Egy doboz, amely árnyékolja és visszaveri a fényt
 A bug report takes along what the import knows about the file; the file itself is not sent.	A hibajelentés tartalmazza, amit az importálás a fájlról tud; maga a fájl nem kerül elküldésre.
-A cable for each symbol of a device	Külön kábel az eszköz minden szimbólumához
 A built-in machine is as it was again	A beépített gép ismét olyan lesz, mint volt
+A cable for each symbol of a device	Külön kábel az eszköz minden szimbólumához
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Tömszelence minden kábelhez, amely kilép egy szekrényből, és nem talál őt fogadó szabad tömszelencét
 A cable of the bus type for every connection without cable	Bustípusú kábel minden kábel nélküli kapcsolathoz
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	A szekrényből kilépő kábel, amely nem talál szabad tömszelencét, a méretének megfelelőt kap: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél
@@ -2097,8 +2097,8 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Itt nincs mérés
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Semmi sem kerül kijelölésre vagy automatikus átvételre, amíg a projekt előzményei nem olvashatók újra teljesen: {}
 Nothing left in this list.	Ebben a listában nem maradt semmi.
-Nothing to generate	Nincs mit létrehozni
 Nothing to change	Nincs mit módosítani
+Nothing to generate	Nincs mit létrehozni
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	Nincs mit megmunkálni: a szekrény egyik eleméhez sem kell furat vagy kivágás.
 Nothing to send: the target has every library item of the project as it is.	Nincs mit küldeni: a cél a projekt minden könyvtárelemét úgy tartalmazza, ahogy van.
 Nothing to show	Nincs megjeleníthető elem
@@ -3879,8 +3879,8 @@ With everything below it	Mindazzal együtt, ami alatta van
 With everything below it: =A1 takes the devices of =A1.P2 too	Mindennel, ami alatta van: az =A1 az =A1.P2 készülékeit is tartalmazza
 With its middle where the roof was clicked in the 3D view	A közepével ott, ahol a 3D nézetben a tetőre kattintottak
 With the current pages; the approvals so far become void	Az aktuális oldalakkal; az eddigi jóváhagyások érvényüket vesztik
-With their definition lines, in the whole project	A definíciós vonalaikkal együtt, a teljes projektben
 With the levels below	Az alatta lévő szintekkel
+With their definition lines, in the whole project	A definíciós vonalaikkal együtt, a teljes projektben
 With values only	Csak értékkel rendelkezők
 Withdraw	Visszavonás
 Without a reference point the plant is measured from its origin, north towards the rear.	Referenciapont nélkül a létesítményt az origójától mérik, észak hátrafelé.
