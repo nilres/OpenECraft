@@ -904,10 +904,14 @@ fn exported_rows(prj: &Project, kind: TableKind, rows: &[Row]) -> Vec<Vec<String
     std::iter::once(header).chain(rows.iter().map(|r| std::iter::once(&r.key).chain(&r.cells).map(|c| exported(c)).collect())).collect()
 }
 
+/// Rows of cells as CSV, `;` separated.
+pub fn csv(rows: &[Vec<String>]) -> String {
+    rows.iter().map(|r| r.iter().map(|c| crate::parts::csv_escape(c)).collect::<Vec<_>>().join(";") + "\n").collect()
+}
+
 /// The table as CSV, `;` separated.
 pub fn to_csv(prj: &Project, kind: TableKind, rows: &[Row]) -> String {
-    let line = |r: &Vec<String>| r.iter().map(|c| crate::parts::csv_escape(c)).collect::<Vec<_>>().join(";") + "\n";
-    exported_rows(prj, kind, rows).iter().map(line).collect()
+    csv(&exported_rows(prj, kind, rows))
 }
 
 /// The table as an Excel workbook of one sheet.
