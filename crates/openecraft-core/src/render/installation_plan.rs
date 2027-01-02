@@ -99,6 +99,41 @@ pub(super) fn plant(pose: &panel::SitePose, q: [f32; 2]) -> [f32; 2] {
     [v[0], v[2]]
 }
 
+/// The way of connection `l` between its devices seen from above, in the plant: that of its cable in the 3D `routing`;
+/// without one a right angle, with the corner in a room of its ends where there is such a corner. `None` while one of
+/// its devices is not placed.
+pub fn way(prj: &Project, routing: &crate::routing3d::Routing, poses: &[panel::SitePose], l: &installation::Leg) -> Option<Vec<[f32; 2]>> {
+    let (f, t) = (installation::plan_point(prj, poses, &l.from)?, installation::plan_point(prj, poses, &l.to)?);
+    if let Some(it) = routing.item(&l.cable).filter(|i| !l.cable.is_empty() && i.whole()) {
+        let starts = panel::positions(&prj.layout);
+        let mut way: Vec<[f32; 2]> = Vec::new();
+        for (ei, points) in it.stretches() {
+            // The routing of an earlier state may stand in for this one's ([`Analysis::routes_pending`]).
+            let Some(ei) = ei.or(it.enclosures.first().copied()).filter(|&ei| ei < poses.len()) else { continue };
+            way.extend(points.iter().map(|q| plant(&poses[ei], [q[0] - starts[ei][0], q[2] - starts[ei][2]])));
+        }
+        let far = |a: [f32; 2], b: [f32; 2]| (a[0] - b[0]).abs() + (a[1] - b[1]).abs();
+        if let (Some(&a), Some(&b)) = (way.first(), way.last()) {
+            if far(a, t) + far(b, f) < far(a, f) + far(b, t) {
+                way.reverse();
+            }
+            way.insert(0, f);
+            way.push(t);
+            // Up and down a wall is one point of the plan.
+            way.dedup_by(|a, b| far(*a, *b) < 1.0);
+            return Some(way);
+        }
+    }
+    let rooms: Vec<usize> = [&l.from, &l.to]
+        .into_iter()
+        .filter_map(|tag| prj.layout.find_device(tag))
+        .filter_map(|(ei, _)| if prj.layout.enclosures[ei].is_room() { Some(ei) } else { panel::room_of(&prj.layout, ei) })
+        .collect();
+    let corners = [[t[0], f[1]], [f[0], t[1]]];
+    let corner = corners.into_iter().find(|q| installation::room_at(prj, &rooms, *q).is_some()).unwrap_or(corners[0]);
+    Some(vec![f, corner, t])
+}
+
 /// Draws the page and says how it laid the floor plan out.
 fn draw(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64, frame: &crate::frame::PlotFrame, refs: Option<bool>) -> Option<Map> {
     let a = frame.area();
@@ -222,12 +257,11 @@ fn draw(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64,
                 if !on_level(&l.from) && !on_level(&l.to) {
                     continue;
                 }
-                let (Some(f), Some(t)) = (installation::plan_point(prj, &poses, &l.from), installation::plan_point(prj, &poses, &l.to)) else { continue };
-                let (f, t) = (map.at(f), map.at(t));
-                // Along the walls: first along x, then along y.
-                let corner = p(t.x, f.y);
-                d.line(f, corner, THIN, ink_of(Some(k)), true);
-                d.line(corner, t, THIN, ink_of(Some(k)), true);
+                let Some(way) = way(prj, &an.routing, &poses, l) else { continue };
+                let way: Vec<P> = way.into_iter().map(|q| map.at(q)).collect();
+                for s in way.windows(2) {
+                    d.line(s[0], s[1], THIN, ink_of(Some(k)), true);
+                }
             }
         }
     }
