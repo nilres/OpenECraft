@@ -880,10 +880,11 @@ pub enum ReportKind {
     AssemblyRatings,
     /// The KNX devices with their individual addresses, lines and bus current.
     KnxDevices,
+    ConnectionTracking,
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 58] = [
+    pub const ALL: [ReportKind; 59] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -942,6 +943,7 @@ impl ReportKind {
         ReportKind::BoardOverview,
         ReportKind::AssemblyRatings,
         ReportKind::KnxDevices,
+        ReportKind::ConnectionTracking,
     ];
 
     /// English catalog key of the title.
@@ -1005,6 +1007,7 @@ impl ReportKind {
             ReportKind::CopperBars => tr_const!("Copper bars"),
             ReportKind::AssemblyRatings => tr_const!("Assembly ratings (IEC 61439)"),
             ReportKind::KnxDevices => tr_const!("KNX devices (individual addresses, bus current)"),
+            ReportKind::ConnectionTracking => tr_const!("Connection tracking"),
         }
     }
 
@@ -1074,6 +1077,7 @@ impl ReportKind {
             ReportKind::CopperBars => "copper_bars",
             ReportKind::AssemblyRatings => "assembly_ratings",
             ReportKind::KnxDevices => "knx_devices",
+            ReportKind::ConnectionTracking => "connection_tracking",
         }
     }
 
