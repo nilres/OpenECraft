@@ -1,5 +1,6 @@
 //! Machining pane: the sheets and copper bars of an enclosure with the machine that makes each, its operations, its
-//! time and its program, what is not made as drawn and why, the machining strategy, and the machines with their tools.
+//! time and its program, what is not made as drawn and why, the machining strategy, the machines with their tools, and
+//! the wires for the wire machines that are new, changed or to be taken out.
 //! Every change runs a command of the plugin of the panel production, one undo step each.
 
 use super::plugins_ui::run_named;
@@ -7,20 +8,24 @@ use crate::jobs::Job;
 use crate::session::Session;
 use egui::collapsing_header::CollapsingState;
 use egui::{DragValue, RichText};
+use openecraft_api::params::Args;
 use openecraft_api::Plugins;
+use openecraft_core::harness;
 use openecraft_core::manufacturing::handoff::{self, Program};
 use openecraft_core::manufacturing::machines::{self, Dialect, Exception, Machine, MachineKind, Tool, ToolExt, ToolKind};
 use openecraft_core::manufacturing::strategy::{self, NextTool};
 use openecraft_core::manufacturing::{enclosure_index, file_stem, machine_file, nc_files, program_names, template, Method, Strategy};
 use openecraft_core::model::Project;
-use openecraft_core::panel::Face;
+use openecraft_core::panel::{self, Enclosure, Face};
 use openecraft_core::production::SheetExt;
+use openecraft_harness_formats::wire_record::{self, Removal};
 use openecraft_i18n::{lang, tr, tr_fmt, with_lang, Lang};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu;
 use openecraft_ui::table::{Column, Table};
 use openecraft_ui::ui_kit;
 use serde_json::{json, Value};
+use std::collections::BTreeSet;
 
 /// What the sheets were planned from: the state of the project (`Prj::generation`), the id of the enclosure and the
 /// language.
@@ -50,6 +55,26 @@ pub struct MachiningUi {
     pub sheets: Option<(MadeOf, Sheets)>,
     /// The sheets being planned beside the window.
     pub job: Option<(MadeOf, Job<Vec<SheetRow>>)>,
+    /// The wires as they were counted last, and what of: the state of the project and its analysis.
+    pub wires: Option<((u64, u64), Result<WireCounts, String>)>,
+    /// The row of [`WIRE_LISTS`] saved.
+    pub wire_list: usize,
+    /// The page shown and what is selected on it, as the editor has them.
+    pub selection: (usize, BTreeSet<u64>),
+}
+
+/// The lists for wire machines the pane saves (their exporters).
+pub const WIRE_LISTS: [&str; 4] = ["harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal"];
+
+/// How the wires stand to what the wire machines got.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct WireCounts {
+    pub new: usize,
+    pub changed: usize,
+    pub exported: usize,
+    pub without_length: usize,
+    /// Exported wires to be taken out: deleted or changed.
+    pub removals: usize,
 }
 
 impl MachiningUi {
@@ -105,6 +130,9 @@ pub struct MachiningOut {
     pub save: Option<(String, String)>,
     /// An export to run and save: the name of the exporter, the name of the file and the arguments.
     pub export: Option<(&'static str, String, Value)>,
+    /// A list of new wires to save: the name of the file, its extension and content. Once it is saved, its wires are
+    /// recorded as exported ([`record_wires`]).
+    pub wires: Option<(String, String, Vec<u8>)>,
     /// The file of a machine is to be chosen and given to [`load_machine`].
     pub load_machine: bool,
     /// What was done, to tell the user.
@@ -117,7 +145,7 @@ pub struct MachiningOut {
 type Steps = Vec<(&'static str, Value)>;
 
 const MM: &str = " mm";
-const COMMANDS: [&str; 4] = ["machining_strategy", "set_cnc_machine", "import_cnc_machine", "manufacturing_handoff"];
+const COMMANDS: [&str; 6] = ["machining_strategy", "set_cnc_machine", "import_cnc_machine", "manufacturing_handoff", "mark_wires_exported", "forget_exported_wires"];
 
 /// Why nothing can be changed here: the plugin is switched off or the user may not edit.
 fn refusal(plugins: &Plugins) -> Option<String> {
@@ -219,6 +247,106 @@ fn free_id(all: &[Machine], id: &str) -> String {
     (2..).map(|n| format!("{id}_{n}")).find(|new| all.iter().all(|m| m.id != *new)).unwrap_or_default()
 }
 
+/// Records the new wires just saved as given to the machine, as one step. Gives what to tell the user.
+pub fn record_wires(session: &mut Session, plugins: &Plugins) -> Result<String, String> {
+    let v = run_named(session, plugins, "mark_wires_exported", json!({ "source": "all", "date": openecraft_ui::io::today() }))?;
+    Ok(tr_fmt!("{} wires recorded as exported", v["marked"].as_u64().unwrap_or(0)))
+}
+
+/// The list `name` of the wires that are new or changed, as [`MachiningOut::wires`].
+fn new_wires(session: &Session, plugins: &Plugins, name: &str) -> Result<(String, String, Vec<u8>), String> {
+    let e = plugins.exporter(name).ok_or_else(|| tr_fmt!("Unknown export: {}", name))?;
+    let args = json!({ "source": "all", "scope": "new" });
+    let file = (e.run)(&session.prj, &session.analysis, &Args(&args.as_object().cloned().unwrap_or_default()))?;
+    Ok((format!("{name}.{}", e.extension), e.extension.clone(), file.content.into_bytes()))
+}
+
+/// The connections (their places in the analysis) whose drawn wires are selected on the page shown, as they are assigned to a
+/// harness; of parallel ones only those whose own way is selected, where the page shows one.
+fn selected_wires(session: &Session, (page, ids): &(usize, BTreeSet<u64>)) -> Vec<usize> {
+    if ids.is_empty() || *page >= session.prj.pages.len() {
+        return Vec::new();
+    }
+    let an = &session.analysis;
+    let mut found = harness::connections_at(&session.prj, an, *page, ids);
+    found.retain(|&i| {
+        let c = &an.connections[i];
+        // Not the jumpers of a terminal strip and the cores of a cable, which no list holds.
+        c.joint.is_empty() && (c.cable.is_empty() || !c.harness.is_empty()) && (!c.route_traced || c.wires.iter().any(|(p, id)| p == page && ids.contains(id)))
+    });
+    found
+}
+
+/// The wires for the wire machines: what is new or changed, and what is to be taken out.
+fn wires_card(ui: &mut egui::Ui, session: &Session, plugins: &Plugins, may: bool, st: &mut MachiningUi, out: &mut MachiningOut, steps: &mut Steps) {
+    ui_kit::card_header(ui, tr("Wires for wire machines"));
+    // Not before every wire is routed: one without its length yet would be missing in the list.
+    let current = session.analysis_current() && !session.analysis.routes_pending;
+    let made_of = (session.prj.generation(), session.analysis.id);
+    if current && st.wires.as_ref().is_none_or(|(of, _)| *of != made_of) {
+        let counts = wire_record::status(&session.prj, &session.analysis).map(|s| WireCounts {
+            new: s.new,
+            changed: s.changed,
+            exported: s.exported,
+            without_length: s.without_length,
+            removals: s.removals.iter().filter(|r| r.1 != Removal::NotRouted).count(),
+        });
+        st.wires = Some((made_of, counts));
+    }
+    if !current {
+        ui.weak(tr("Calculating …"));
+    }
+    let n = match &st.wires {
+        Some((_, Ok(n))) => *n,
+        Some((_, Err(e))) => {
+            ui.colored_label(crate::style::error(), e.as_str());
+            return;
+        }
+        None => return,
+    };
+    ui.label(tr_fmt!("{} new, {} changed, {} exported and unchanged", n.new, n.changed, n.exported));
+    if n.without_length > 0 {
+        ui.weak(tr_fmt!("{} wires have no length yet: they are not in the list of new wires", n.without_length));
+    }
+    ui.add_enabled_ui(current && may, |ui| {
+        ui.horizontal_wrapped(|ui| {
+            let title = |name: &str| plugins.exporter(name).map_or_else(|| name.to_string(), |e| openecraft_api::params::text(&e.title).to_string());
+            egui::ComboBox::from_id_salt("machining_wire_list").selected_text(title(WIRE_LISTS[st.wire_list])).show_ui(ui, |ui| {
+                for (i, name) in WIRE_LISTS.iter().enumerate() {
+                    ui.selectable_value(&mut st.wire_list, i, title(name));
+                }
+            });
+            let save = ui.add_enabled(n.new + n.changed > 0, egui::Button::new(tr("Save new wires…")));
+            if save.on_hover_text(tr("Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported")).clicked() {
+                match new_wires(session, plugins, WIRE_LISTS[st.wire_list]) {
+                    Ok(list) => out.wires = Some(list),
+                    Err(e) => out.errors.push(e),
+                }
+            }
+            let selected = if current { selected_wires(session, &st.selection) } else { Vec::new() };
+            let save = ui.add_enabled(!selected.is_empty(), egui::Button::new(tr("Save selected wires…")));
+            let hint = tr("The list of the wires selected on the page shown, exported or not; they are not recorded as exported");
+            if save.on_hover_text(hint).on_disabled_hover_text(hint).clicked() {
+                let name = WIRE_LISTS[st.wire_list];
+                let extension = plugins.exporter(name).map_or("csv", |e| e.extension.as_str());
+                let wires = wire_record::names(&session.prj, &session.analysis, &selected);
+                out.export = Some((name, format!("{name}.{extension}"), json!({ "source": "all", "wires": wires })));
+            }
+        });
+        if n.removals > 0 {
+            ui.horizontal_wrapped(|ui| {
+                ui.colored_label(crate::style::warning(), tr_fmt!("{} exported wires were deleted or changed", n.removals));
+                if ui.button(tr("Save removal list…")).clicked() {
+                    out.export = Some(("wire_removals", "wire_removals.csv".into(), json!({})));
+                }
+                if ui.button(tr("Taken out")).on_hover_text(tr("The workshop has taken these wires out: they leave the removal list")).clicked() {
+                    steps.push(("forget_exported_wires", json!({})));
+                }
+            });
+        }
+    });
+}
+
 /// The name of a machine, its id where it has none.
 fn name_of<'a>(all: &'a [Machine], id: &'a str) -> &'a str {
     all.iter().find(|m| m.id == id).map_or(id, |m| if m.name.trim().is_empty() { m.id.as_str() } else { m.name.as_str() })
@@ -284,7 +412,7 @@ pub fn machining_pane(session: &mut Session, plugins: &Plugins, st: &mut Machini
             match shown {
                 Some(Ok(rows)) => {
                     sheets_table(ui, prj, rows, &all, (now, may), &mut out, &mut steps);
-                    remarks(ui, rows);
+                    remarks(ui, &prj.layout.enclosures[enc], rows);
                 }
                 Some(Err(e)) => {
                     ui.colored_label(crate::style::error(), e.as_str());
@@ -301,6 +429,8 @@ pub fn machining_pane(session: &mut Session, plugins: &Plugins, st: &mut Machini
         });
         ui.add_space(6.0);
         ui_kit::card(ui, |ui| machines_card(ui, prj, &all, may, st, &mut out, &mut steps));
+        ui.add_space(6.0);
+        ui_kit::card(ui, |ui| wires_card(ui, session, plugins, may, st, &mut out, &mut steps));
     });
     // Nothing planned meanwhile is lost: a job is taken only at the start of a frame.
     st.sheets = sheets;
@@ -474,7 +604,7 @@ fn sheets_table(ui: &mut egui::Ui, prj: &Project, rows: &[SheetRow], all: &[Mach
 }
 
 /// What is not made as drawn, with the reason, and what stays for the hand.
-fn remarks(ui: &mut egui::Ui, rows: &[SheetRow]) {
+fn remarks(ui: &mut egui::Ui, e: &Enclosure, rows: &[SheetRow]) {
     let mut any = false;
     let mut line = |ui: &mut egui::Ui, text: String| {
         any = true;
@@ -490,6 +620,9 @@ fn remarks(ui: &mut egui::Ui, rows: &[SheetRow]) {
                     if !p.other_size.is_empty() {
                         line(ui, tr_fmt!("{}: made with a tool of another size: {}", r.title, p.other_size.join(", ")));
                     }
+                    if !p.assumed.is_empty() {
+                        line(ui, tr_fmt!("{}: no drilling data, holes or cutouts are assumed: {}", r.title, p.assumed.join(", ")));
+                    }
                     if p.rework {
                         line(ui, format!("{}: {}", p.name, tr(strategy::REWORK_WARNING)));
                     } else if p.tabs > 0 && !cut {
@@ -498,6 +631,11 @@ fn remarks(ui: &mut egui::Ui, rows: &[SheetRow]) {
                 }
             }
         }
+    }
+    // A sheet with nothing else to machine has no row.
+    let off: Vec<String> = e.items.iter().filter(|it| it.not_machined).map(|it| panel::item_name(e, it.id)).collect();
+    if !off.is_empty() {
+        line(ui, tr_fmt!("Machining switched off: {}", off.join(", ")));
     }
     if !any && !rows.is_empty() {
         ui.weak(tr("Every hole and cutout is made as drawn."));
