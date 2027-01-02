@@ -65,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = zatím není ve schématu
 A ? is the place of a number not given yet	Znak ? stojí na místě dosud nepřiděleného čísla
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Katalog BMEcat, který s sebou nese svůj klasifikační systém, nebo seznam CSV se sloupci code, name a parent nebo level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Výkres DXF nebo DWG jako grafika na otevřené stránce, ve zvoleném měřítku
 A DXF or DWG drawing becomes a macro	Z výkresu DXF nebo DWG se stane makro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Soubor DXF nebo DWG jiné profese pod výkresem: propojený se svým souborem, uložený jako vložená kopie, umístěný podle svého původu
@@ -342,6 +343,7 @@ Aspects of the pages	Aspekty stránek
 Aspects, identifiers and work areas as a file for other projects	Aspekty, identifikátory a pracovní oblasti jako soubor pro jiné projekty
 Assembly {}	Sestava {}
 Assembly: {}	Sestava: {}
+Assign	Přiřadit
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Přiřazení spojení: ve schématu vyberte vodiče mezi dvěma přístroji › Přiřadit ke svazku.
 Assign crossed wires	Přiřadit překřížené vodiče
 Assign numbers	Přidělit čísla
@@ -568,7 +570,10 @@ Circle	Kružnice
 Circuits of a generic manifold	Okruhy obecného rozdělovače
 Circuits of the schematic	Obvody schématu
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Třída ochrany před bleskem: vzdálenost svodů, oko plochých střech a ochranný úhel
+Class of the parts	Třída artiklů
 Class {}	Třída {}
+Class {} assigned to {} parts	Třída {} přiřazena artiklům: {}
+Classes (CSV, BMEcat)	Třídy (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor a další agenti mohou používat projekt otevřený v editoru přes Model Context Protocol. Přístup mají jen programy na tomto počítači, které mají token.
 Clear	Vymazat
 Clear the search	Vymazat hledání
@@ -612,6 +617,7 @@ Click to add to the selected text.	Kliknutím přidáte k vybranému textu.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Kliknutím nakreslíte další část · dosud nenakreslené přípojné body: {} · Esc ukončí
 Click to insert · Esc cancel	Kliknutím vložíte · Esc zruší
 Click to place a comment	Kliknutím umístíte komentář
+Click to place a copy, as often as needed · Esc or right click to finish	Kliknutím umístíte kopii, kolikrát je třeba · Esc nebo pravé tlačítko ukončí
 Click to place the markup text	Kliknutím umístíte text značky
 Click to place the text from the field below	Kliknutím umístíte text z pole níže
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Kliknutím umístíte {} z {}, potom ještě {} · {} otočit · {} zrcadlit · Esc nebo pravé tlačítko pro ukončení
@@ -1401,6 +1407,7 @@ German zones (DIN 18015-3)	Německé zóny (DIN 18015-3)
 Getting started	Začínáme
 Give new ID	Přidělit nové ID
 Give these pages the next free numbers	Dát těmto stránkám další volná čísla
+Gives all imported parts a class and, by the import scheme, its product group	Dá všem importovaným artiklům třídu a podle schématu importu jejich skupinu produktů
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Přidělí přístrojům, jejichž písmena neodpovídají, kód jejich třídy (všem jejich funkcím); obsazené označení dostane další číslo
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Přidělí složce projektu nové ID projektu, např. ručně zkopírované složce, která má být samostatným projektem
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Přiřadí oknům vybrané místnosti běžné stínění, spustí nebo zvedne jejich stínění nebo je odebere; denní světlo v určitém okamžiku se počítá s nimi
@@ -1442,6 +1449,7 @@ Handed off as job {}	Předáno jako zakázka {}
 Handle	Úchopový bod
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Úchopový bod, posunutí, odstupy, vystředění, opakování a délka umísťovaného prvku. Náhled ukazuje, co kliknutí udělá.
 Handle: {} · {}: next handle	Úchopový bod: {} · {}: další bod
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Zavěsí kopii výběru na kurzor: každé kliknutí umístí jednu s novými označeními přístrojů, dokud to neukončí Esc nebo pravé tlačítko; schránka zůstane beze změny
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfigurace hardwaru a proměnné PLC pro TIA Portal a další nástroje PLC
 Harness navigator	Navigátor kabelových svazků
 Harness {} cannot be told from another one by its tag: rename it	Svazek {} nelze podle značky rozlišit od jiného: přejmenujte ho
@@ -2342,6 +2350,7 @@ Open arrow	Otevřená šipka
 Open as copy	Otevřít jako kopii
 Open as project	Otevřít jako projekt
 Open cable ducts	Otevřít kabelové kanály
+Open classes…	Otevřít třídy…
 Open demo project	Otevřít ukázkový projekt
 Open door	Otevřít dveře
 Open in a new page tab	Otevřít v nové kartě stránky
@@ -2762,7 +2771,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Lišty, kanály a př
 Raised	Zvednuto
 Rated current of the supply	Jmenovitý proud přívodu
 Read a file of the other system (CSV or JSON) and review the changes	Načíst soubor jiného systému (CSV nebo JSON) a zkontrolovat změny
+Read with the import scheme {}	Přečteno se schématem importu {}
 Readdress card	Přeadresovat kartu
+Reading the classes	Čtení tříd
 Reading the folder…	Čtení složky…
 Reading the parts file	Čtení souboru dílů
 Reading the project folder	Čtení složky projektu
@@ -3755,6 +3766,7 @@ The point's coordinates in the coordinate reference system	Souřadnice bodu v so
 The post; its accessories are the table beams, rails and clamps	Sloupek; jeho příslušenstvím jsou nosníky stolu, lišty a svorky
 The pre-planning plugin is switched off	Plugin předběžného plánování je vypnutý
 The profile is not there any more	Profil už neexistuje
+The program brings no classes: open a file with those of your classification system.	Program žádné třídy neobsahuje: otevřete soubor s třídami svého klasifikačního systému.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Program, který má projekt otevřený, tento počítač ještě nepustil dovnitř: vaše změny jsou jen v tomto okně a nebyly odeslány. Nechte je otevřené, dokud tento počítač nebude připuštěn, nebo změny uložte na jiné místo pomocí Uložit jako.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Program, který PLC v simulaci vykonává (strukturovaný text), a jeho vstupy, výstupy a proměnné ke sledování a ručnímu nastavení
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projekt již nelze uchovávat v souborovém systému prohlížeče; od této chvíle se uchovává v databázi prohlížeče.
@@ -4539,6 +4551,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, odebráno
 {} modules	{} modulů
 {} modules, {} kWp	{} modulů, {} kWp
+{} more: search for a code or a name	Dalších {}: hledejte kód nebo název
 {} moved	{} přesunuto
 {} names were taken there and were given new ones.	Názvy ({}) tam již byly použity a dostaly nové.
 {} new texts in the dictionary	Nové texty ve slovníku: {}

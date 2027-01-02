@@ -687,11 +687,13 @@ pub fn wires_on_pages(prj: &Project, pages: &[usize]) -> HashSet<u64> {
 /// released page. Connections the filter of the numbering leaves out are left alone.
 pub fn carried(prj: &Project, open: &Netlist, bridged: &Netlist, from: &str, to: &str, wires: Option<&HashSet<u64>>) -> (Vec<Change>, usize) {
     let points = crate::model::connection::Index::all(prj);
-    let chosen = Chosen::new(prj, &prj.wire_numbering.filter, bridged);
-    // A loose wire has no connection point for the filter to judge by.
-    let skipped = |net: &Net| !net.pins.is_empty() && !chosen.keeps(net);
     let units = units(prj, open);
-    let found = units.iter().filter(|u| wires.is_none_or(|ids| u.wires.iter().any(|w| ids.contains(&w.1))) && number_in(prj, &points, u) == from && !skipped(u));
+    // As a run judges them: a wire numbered by a group goes by the filter with its whole connection.
+    let plan = Plan::new(prj, open, bridged, &units);
+    let asked = |net: &Net| wires.is_none_or(|ids| net.wires.iter().any(|w| ids.contains(&w.1)));
+    // A loose wire has no connection point for the filter to judge by.
+    let keeps = |u: usize| units[u].pins.is_empty() || plan.kept(u);
+    let found = (0..units.len()).filter(|&u| asked(&units[u]) && number_in(prj, &points, &units[u]) == from && keeps(u)).map(|u| &units[u]);
     let (released, free): (Vec<_>, Vec<_>) = found.partition(|u| u.wires.iter().any(|w| prj.pages[w.0].locked));
     (free.into_iter().map(|u| Change { wires: u.wires.clone(), old: from.to_string(), new: to.to_string() }).collect(), released.len())
 }

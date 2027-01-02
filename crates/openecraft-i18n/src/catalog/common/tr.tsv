@@ -112,12 +112,15 @@ Check settings	Kontrol ayarları
 Check {} failed: {}	{} kontrolü başarısız oldu: {}
 Checking the project	Proje kontrol ediliyor
 Checks	Kontroller
+Choose class…	Sınıf seç…
 Circuit	Devre
 Circuit breaker	Minyatür devre kesici
 Circuits	Devreler
 Class	Sınıf
+Class name	Sınıf adı
 Classes	Sınıflar
 Classification	Sınıflandırma
+Classification system	Sınıflandırma sistemi
 Clear filters	Filtreleri temizle
 Clearance bottom	Alt mesafe
 Clearance top	Üst mesafe
@@ -127,6 +130,7 @@ Close	Kapat
 Closed: nothing is routed along it	Kapalı: üzerinden hiçbir şey döşenmez
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access oturum açmayı istiyor: Cloudflare Access ile oturum aç düğmesini kullanın
 Code	Kod
+Code of the class	Sınıfın kodu
 Coding: {}	Kodlama: {}
 Coil voltage	Bobin gerilimi
 Collision class	Çakışma sınıfı
@@ -389,6 +393,7 @@ Image	Görüntü
 Images (PNG, JPEG)	Görüntüler (PNG, JPEG)
 Import	İçe aktar
 Import schemes	İçe aktarma şemaları
+Import schemes of parts	Parça içe aktarma şemaları
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML'den (ör. TIA Portal'dan dışa aktarılmış) bir PLC donanım yapılandırmasını içe aktarır: istasyonlar, modüller, adresler, alt ağlar, port bağlantıları ve değişken açıklamaları
 Inch	İnç
 Incomplete	Eksik
@@ -1028,6 +1033,7 @@ Successor	Halef
 Summary	Özet
 Supplementary field	Ek alan
 Supplier	Tedarikçi
+Suppliers	Tedarikçiler
 Supply	Besleme
 Supply system	Besleme şebekesi
 Swing frame	Döner çerçeve
@@ -1063,8 +1069,10 @@ Text height in mm	mm cinsinden metin yüksekliği
 Text to find	Aranacak metin
 Texts	Metinler
 The PLC plugin is switched off	PLC eklentisi kapalı
+The catalog cannot be read: {}	Katalog okunamıyor: {}
 The change could not be made an undo step and was not made	Değişiklik bir geri alma adımı yapılamadı ve uygulanmadı
 The changes are listed as files only: {}	Değişiklikler yalnızca dosya olarak listelenir: {}
+The classes cannot be read: {}	Sınıflar okunamıyor: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Sırasıyla komutlar: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopyalar, yapılarındaki veya bölümlerindeki en yüksek numaradan sonraki numarayı alır
 The door and its devices dashed over the mounting plate	Montaj plakasının üstünde kapak ve cihazları kesik çizgiyle
@@ -1094,6 +1102,7 @@ The project changed: the simulation starts at rest again	Proje değişti: simül
 The project has no circuits fed from the mains	Projede şebekeden beslenen devre yok
 The project has no collected file {}	Projede toplanan {} dosyası yok
 The project has no numbering scheme {}	Projede {} numaralandırma şeması yok
+The project has no parts import scheme {}	Projede {} parça içe aktarma şeması yok
 The project is in no commit yet	Proje henüz hiçbir commit içinde değil
 The project is not a project folder or split project	Proje bir proje klasörü veya bölünmüş proje değil
 The project name is empty	Proje adı boş
@@ -1107,6 +1116,7 @@ The short and long names of the manufacturers and suppliers	Üreticilerin ve ted
 The sign-in was cancelled	Oturum açma iptal edildi
 The symbol is placed in the project	Sembol projede kullanılıyor
 The template has no parameter {}	Şablonda {} parametresi yok
+The text is no BMEcat catalog	Metin bir BMEcat kataloğu değil
 The width and height of what the view shows dimensioned	Görünüşte gösterilen kısmın genişliği ve yüksekliği ölçülendirilir
 There is a connection symbol at this point already	Bu noktada zaten bir bağlantı sembolü var
 There is no room for the items side by side	Öğeler için yan yana yer yok
@@ -1268,6 +1278,7 @@ yes	evet
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} içinde zaten bir {} montaj düzlemi var
 {} cannot be operated by hand	{} elle kumanda edilemez
+{} cannot be read: {}	{} okunamıyor: {}
 {} changes of the operation journal were not in the files yet: they were replayed	İşlem günlüğünün dosyalarda henüz olmayan {} değişikliği yeniden uygulandı
 {} circuits	{} devre
 {} does not stand on the floor: choose a part marked for floor mounting	{} zemine konmaz: zemine montaj için işaretlenmiş bir parça seçin

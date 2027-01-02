@@ -609,6 +609,11 @@ identificadores con signo de interrogación* los numera de una vez y deja todos 
 entonces los nombra la comprobación `open_tags`, igual que los cables con un identificador así.
 Comandos: `copy_items` con `tags` `later`, `renumber_devices` con `only_open`.
 
+*Inicio › Duplicar* (`D`, también en el menú contextual de la selección) cuelga del cursor una
+copia de la selección. Cada clic coloca una con los siguientes identificadores libres, como
+*Pegar con identificadores nuevos*, en un paso de deshacer propio, y la copia siguiente vuelve a colgar allí, también en
+otra página. Esc o un clic derecho termina. Lo copiado con *Copiar* queda en el portapapeles.
+
 *Identificadores de los equipos…* fija para el proyecto qué hacen *Pegar* y *Copia múltiple…* con los
 dispositivos que ya tiene: identificadores nuevos (predeterminado), conservar los identificadores o identificadores para
 numerar después. *Pegar con identificadores nuevos* y los dos comandos anteriores tienen prioridad. Comandos:

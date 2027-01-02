@@ -42,6 +42,7 @@ A device or a cable has a tag with a question mark, or a device has no tag: it w
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Un apparecchio o accessorio è avvitato su una lamiera, ma il suo articolo non indica fori di fissaggio, oppure un apparecchio è nella porta e il suo articolo non indica un'apertura. Lo schema di foratura e i programmi delle macchine suppongono allora due fori in angoli opposti, o un'apertura secondo il suo contorno (Ø 22.5 mm per gli apparecchi di comando e segnalazione), che può non essere adatta. Correzione: inserire i fori di fissaggio o l'apertura dell'articolo dal disegno del costruttore, oppure disattivare Lavorazione per l'elemento e farli a mano.
 A device tag must not be empty	La sigla del dispositivo non deve essere vuota
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Un tessuto lascia passare da 0 a 1 della luce e le sue aperture sono al massimo pari a tale valore
+A feature cannot go to the property {}	Una caratteristica non può andare nella proprietà {}
 A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Una funzione riprende la sua sigla dal vicino nella direzione di ricerca, ma lì non ce n'è nessuno, oppure il vicino ha ora un'altra sigla. La funzione mantiene la sigla che aveva. Rimedio: spostarla accanto al suo dispositivo, riprendere la sigla nelle sue proprietà o digitare la sigla in modo che sia la sua.
 A harness goes with the source harness, an enclosure with the source panel	Un cablaggio va con la sorgente harness, un armadio con la sorgente panel
 A harness or a cable accessory shows a tag other than the name of its device	Un cablaggio o un accessorio di cavo mostra una sigla diversa dal nome del suo dispositivo
@@ -2102,6 +2103,8 @@ Rule check {}	Controllo della regola {}
 Rule checks	Controlli delle regole
 Rule set verification	Verifica rispetto ai set di regole
 Rule sets	Insiemi di regole
+Rule {} of the features needs a feature and a property	La regola {} delle caratteristiche richiede una caratteristica e una proprietà
+Rule {} of the product groups needs a class and a product group	La regola {} dei gruppi prodotti richiede una classe e un gruppo prodotti
 Rule {}: no macro {}	Regola {}: nessuna macro {}
 Rule {}: the macro {} does not hold a whole page	Regola {}: la macro {} non contiene una pagina intera
 Rule {}: {}	Regola {}: {}
@@ -2360,7 +2363,6 @@ Supplementary field of the page's document kind (structure management)	Campo agg
 Supplementary field of the page's function (structure management)	Campo aggiuntivo della funzione della pagina (gestione strutture)
 Supplementary field of the page's location (structure management)	Campo aggiuntivo del luogo della pagina (gestione strutture)
 Supplementary fields	Campi aggiuntivi
-Suppliers	Fornitori
 Supply and metering	Alimentazione e misura
 Supply network	Sistema di distribuzione
 Supply voltage	Tensione di alimentazione
@@ -2620,7 +2622,9 @@ The part is {} terminals, the area has {}	L'articolo è di {} morsetti, l'area n
 The part numbers {} differ only in case	I codici articolo {} differiscono solo per maiuscole e minuscole
 The part {} belongs in {}	L'articolo {} va in {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Gli articoli danno la designazione {} più di una volta, oppure la ha già un morsetto che non viene numerato; contrassegna le righe da numerare
+The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lo schema di importazione articoli {} viene dallo standard {}: per modificare quello del progetto, rimuoverlo dallo standard o togliere lo standard dall'elenco
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	La password di un PDF ha fino a 127 lettere, cifre e segni della tastiera inglese
+The pattern has an unknown placeholder {}	Il modello ha un segnaposto sconosciuto {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Lo schema disegna lo schermo a estremità diverse da quelle indicate dal cavo; la lista dei collegamenti segue lo schema. Rimedio: posizionare un simbolo schermo del cavo a ogni estremità in cui lo schermo è collegato, oppure modificare le estremità dello schermo del cavo.
 The plot boundary crosses itself	Il confine del lotto si interseca
 The plot boundary encloses no area	Il confine del lotto non racchiude alcuna superficie
@@ -2682,6 +2686,7 @@ The row has no quantity	La riga non ha quantità
 The row is for the part {}, the project has {} there	La riga è per l'articolo {}, il progetto lì ha {}
 The rows of the part have different position numbers: {}	Le righe dell'articolo hanno numeri di posizione diversi: {}
 The scale must be greater than 0	La scala deve essere maggiore di 0
+The scheme has too many rules or a text that is too long	Lo schema ha troppe regole o un testo troppo lungo
 The scheme {} holds no settings of wires or devices, only a filter	Lo schema {} non contiene impostazioni di conduttori o dispositivi, solo un filtro
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	La sezione [mill_lift] deve sollevare l'utensile in una riga prima di {x} e {y} e abbassarlo in una riga dopo
 The section [{}] needs the placeholders {}	La sezione [{}] richiede i segnaposto {}

@@ -148,6 +148,8 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The default and the removed symbol variants of a part (`Part::eplan_choices`).
 - The symbol of a function of a part and the mark of its default function (`FunctionTemplate::symbol`, `default`).
 - The copies of symbols a part carries (`Part::symbols`).
+- The class of a part in a classification system (`Part::class`, built-in properties 575 and 576, `part.class`, `part.class_name`, F13.14).
+- The import schemes of parts (`Project::parts_import_schemes`, F13.14), a library kind of their own (folder layout 36, archive version 27).
 
 **Interruption points**
 

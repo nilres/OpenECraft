@@ -237,7 +237,7 @@ pub fn set_values(prj: &mut Project, open: &Netlist, line: u64, change: &Change)
                 }
             }
         }
-        let others = Change { description: None, group: None, length: None, pair: None, ..change.clone() };
+        let others = Change { description: None, length: None, pair: None, group: None, ..change.clone() };
         for &(pi, id) in &points {
             if let Some(cd) = prj.pages[pi].conn_defs.iter_mut().find(|c| c.id == id) {
                 let given = if own.contains(&id) { &change } else { &others };
@@ -450,7 +450,8 @@ pub fn merged(prj: &Project, open: &Netlist, wires: Option<&[u64]>) -> Vec<Merge
                 }
                 for (to, from) in [
                     (&mut point.number, &c.number), (&mut point.color, &c.color), (&mut point.cross_section, &c.cross_section), (&mut point.class, &c.class),
-                    (&mut point.wire_type, &c.wire_type), (&mut point.part, &c.part), (&mut point.layer, &c.layer), (&mut point.pair, &c.pair), (&mut point.group, &c.group),
+                    (&mut point.wire_type, &c.wire_type), (&mut point.part, &c.part), (&mut point.layer, &c.layer),
+                    (&mut point.pair, &c.pair), (&mut point.group, &c.group),
                 ] {
                     if to.is_empty() {
                         to.clone_from(from);
