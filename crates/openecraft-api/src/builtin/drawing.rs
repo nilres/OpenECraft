@@ -4245,7 +4245,7 @@ fn copy_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     let d = p(a.num("dx").unwrap_or_default(), a.num("dy").unwrap_or_default());
     let to = a.str("to_page").map(str::trim).filter(|t| !t.is_empty()).map(|t| editable(prj, t)).transpose()?.unwrap_or(i);
-    let tags = a.str("tags").and_then(ops::PasteTags::from_key).unwrap_or(prj.device_tags.paste);
+    let tags = a.str("tags").and_then(ops::PasteTags::from_key).map_or_else(|| prj.device_tags.paste_rule(), Into::into);
     let before = prj.clone();
     let ids = arrange::copy_to(prj, i, &sel, to, count as usize, d, tags);
     if !inside_page(prj, to) {

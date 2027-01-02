@@ -533,6 +533,8 @@ connections by number; *Choose view* in its menu (`⋯`) groups them by source a
 A click chooses a connection and shows it, Ctrl adds others and Shift a range; number, colour, cross-section, class and description above
 the list belong to the chosen ones and are changed for all of them at once, on their definition points; a connection without a point
 gets one. An emptied field takes the value off again, so that class, potential and project count. Command: `update_connections`.
+After a wire number changed there, the pane offers to give the new one to the other connections that still have the old one (command
+`carry_over_wire_number`); connections on released pages and those the filter of the wire numbering leaves out keep theirs.
 **Unplaced connections** join two connection points without a drawing: *New unplaced connection* in the pane, or
 `add_unplaced_connection`. The pane shows them in italics, and the lists and reports contain them. The connection drawn between the two
 points later takes over their values, and the unplaced one is gone. *Delete placement* in the menu of a drawn connection takes its wires away and
@@ -566,6 +568,23 @@ numbering gets a *Format* scheme with placeholders (`{page}`, `{column}`, `{row}
 `{potential}`, `{kind}`, `{color}`, `{cross_section}`, counter `{n}` counted per
 value of the rest), counter digits and step, and potential kinds that get no number
 (e.g. PE). Commands: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
+
+**Filters of the wire numbering** say which connections get a number: none of chosen potential kinds, only those of
+chosen trades (electrical engineering, fluid power, process engineering), only those at a function with one of the
+chosen function definitions, only those carried by single wires, cable cores or wires of harnesses. A connection that
+is left out loses an automatic number; one set by hand stays. *Do not show the numbers on the pages* keeps the numbers
+in the lists only; labels placed on a wire still show them. `set_wire_numbering` takes `skip_kinds`, `trades`,
+`functions`, `conductors` and `hidden`.
+
+**Numbering schemes of wires and devices** keep these settings by a name: *Save scheme* in the wire numbering and in
+*Device tags…* stores what the project numbers by now, and the list beside it takes a scheme. The project numbers by a
+copy, so a scheme changed later changes nothing until it is taken again; numbers and tags that exist stay until the
+next run. A scheme holds the wire numbering, the tags of new devices with their formats per identifying letter, or
+both. The pane *Schemes* edits, copies, exports and imports schemes; a scheme imported into another project numbers
+the same way. They are library items: a standard of the project can bring them. A scheme can also hold a filter alone:
+chosen beside *Number wires* (`renumber_wires --filter Control`), it limits that run, and all other connections keep
+their numbers. Commands: `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
+`import_designation_scheme`.
 
 The device numbering takes all devices, those on the current page, the devices selected on the page or
 those of a structure with everything below it (`=A1` also takes the devices of `=A1.P2`). *Only tags with

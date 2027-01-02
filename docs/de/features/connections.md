@@ -606,6 +606,8 @@ die Verbindungen nach Nummer; *Ansicht wählen* in seinem Menü (`⋯`) gruppier
 Ein Klick wählt eine Verbindung und zeigt sie, Strg fügt weitere hinzu und Umschalt einen Bereich; Nummer, Farbe, Querschnitt, Klasse und Beschreibung über
 der Liste gehören zu den gewählten und werden für alle auf einmal geändert, auf ihren Definitionspunkten; eine Verbindung ohne Punkt
 erhält einen. Ein geleertes Feld entfernt den Wert wieder, sodass Klasse, Potenzial und Projekt gelten. Befehl: `update_connections`.
+Nachdem dort eine Leitungsnummer geändert wurde, bietet der Bereich an, die neue auch den anderen Verbindungen zu geben, die noch die alte haben
+(Befehl `carry_over_wire_number`); Verbindungen auf freigegebenen Seiten und die, die der Filter der Leitungsnummerierung auslässt, behalten ihre.
 **Unplatzierte Verbindungen** verbinden zwei Anschlüsse ohne Zeichnung: *Neue unplatzierte Verbindung* im Bereich oder
 `add_unplaced_connection`. Der Bereich zeigt sie kursiv, und die Listen und Auswertungen enthalten sie. Die später zwischen den zwei Anschlüssen
 gezeichnete Verbindung übernimmt ihre Werte, und die unplatzierte entfällt. *Platzierung löschen* im Menü einer gezeichneten Verbindung entfernt ihre Leitungen und
@@ -649,6 +651,24 @@ erhält ein Schema *Format* mit Platzhaltern (`{page}`, `{column}`, `{row}`,
 Wert des Rests), Zählerstellen und Schrittweite sowie Potenzialarten, die keine Nummer
 erhalten
 (z. B. PE). Befehle: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
+
+**Filter der Leitungsnummerierung** legen fest, welche Verbindungen eine Nummer erhalten: keine bestimmter
+Potenzialarten, nur die bestimmter Gewerke (Elektrotechnik, Fluidtechnik, Verfahrenstechnik), nur die an einer
+Funktion mit einer der gewählten Funktionsdefinitionen, nur die aus Einzelleitungen, Kabeladern oder Leitungen von
+Kabelbäumen. Eine ausgelassene Verbindung verliert eine automatische Nummer; eine von Hand gesetzte bleibt. *Nummern
+nicht auf den Seiten zeigen* behält die Nummern nur in den Listen; auf einer Leitung platzierte Beschriftungen zeigen
+sie weiterhin. `set_wire_numbering` nimmt `skip_kinds`, `trades`, `functions`, `conductors` und `hidden`.
+
+**Nummerierungsschemata für Leitungen und Betriebsmittel** halten diese Einstellungen unter einem Namen fest: *Schema
+speichern* in der Leitungsnummerierung und in *Betriebsmittelkennzeichen…* speichert, wonach das Projekt jetzt
+nummeriert, und die Liste daneben übernimmt ein Schema. Das Projekt nummeriert nach einer Kopie: Ein später geändertes
+Schema ändert nichts, bis es wieder übernommen wird; vorhandene Nummern und Kennzeichen bleiben bis zum nächsten Lauf.
+Ein Schema enthält die Leitungsnummerierung, die Kennzeichen neuer Betriebsmittel mit ihren Formaten je Kennbuchstabe
+oder beides. Das Fenster *Schemata* bearbeitet, kopiert, exportiert und importiert Schemata; ein in ein anderes Projekt
+importiertes Schema nummeriert genauso. Sie sind Bibliothekselemente: Eine Norm des Projekts kann sie mitbringen. Ein
+Schema kann auch nur einen Filter enthalten: Neben *Leitungen nummerieren* gewählt (`renumber_wires --filter Control`),
+begrenzt er diesen Lauf, und alle anderen Verbindungen behalten ihre Nummern. Befehle: `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
+`import_designation_scheme`.
 
 Die Betriebsmittelnummerierung nimmt alle Betriebsmittel, die auf der aktuellen Seite, die auf der Seite
 ausgewählten oder die einer Struktur mit allem darunter (`=A1` nimmt auch die Betriebsmittel von

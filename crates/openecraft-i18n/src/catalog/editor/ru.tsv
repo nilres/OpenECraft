@@ -65,6 +65,7 @@
 ? = not in the schematic yet	? = пока нет на схеме
 A ? is the place of a number not given yet	Знак ? стоит на месте ещё не присвоенного номера
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Чертёж DXF или DWG как графика на открытой странице, в выбранном масштабе
+A DXF or DWG drawing becomes a macro	Чертёж DXF или DWG становится макросом
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Файл DXF или DWG другой специальности под чертежом: связан со своим файлом, хранится как встроенная копия, размещается по своему началу координат
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Плагин WASM работает без доступа к файлам и сети. Он загружается из ZIP-файла со своим plugin.json и модулем и сохраняется для следующих сеансов.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Плата, разработанная в KiCad, как блок устройства с точкой подключения для каждого контакта её разъёмов, по её списку цепей
@@ -972,7 +973,6 @@ Diameter / bends	Диаметр / изгибы
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	Диаметр круглого провода; 0: полоса 30 x 3,5 мм
 Diameter of the rod	Диаметр стержня
 Dictionary for translators: one column per language	Словарь для переводчиков: один столбец на язык
-Digits	Разряды
 Dimension	Размер
 Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Указать высоту между двумя точками показанной поверхности: щёлкните обе, затем место линии; конец на точке элемента следует за ним
 Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Указать расстояние по прямой между двумя точками показанной поверхности: щёлкните обе, затем место линии; конец на точке элемента следует за ним
@@ -1134,6 +1134,7 @@ Edit harness	Изменить жгут
 Edit in table	Изменить в таблице
 Edit in table…	Изменить в таблице…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Режим правки: перетаскивайте здания на их места на ситуационном плане и поворачивайте их; щелчок по помещению больше не открывает его
+Edit schemes…	Изменить схемы…
 Edit several identifiers	Изменить несколько идентификаторов
 Edit template	Изменить шаблон
 Editable copy of this plot frame	Редактируемая копия этой рамки листа
@@ -1398,7 +1399,6 @@ Generator junction box	Генераторная соединительная к�
 Generic	Универсальный
 German zones (DIN 18015-3)	Немецкие зоны (DIN 18015-3)
 Getting started	Начало работы
-Give a tag to be numbered later (-K1?)	Присвоить обозначение для последующей нумерации (-K1?)
 Give new ID	Присвоить новый ID
 Give these pages the next free numbers	Дать этим страницам следующие свободные номера
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Присваивает устройствам, буквы которых не соответствуют, код их класса (всем их функциям); занятое обозначение получает следующий номер
@@ -1680,7 +1680,6 @@ Keep the identifying letters of each cable	Сохранить буквенный
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Хранить ключ в хранилище учётных данных системы; иначе он действует до закрытия редактора
 Keep the luminaires on the ceiling	Оставить светильники на потолке
 Keep the numbers given	Сохранить присвоенные номера
-Keep the tags	Сохранить обозначения
 Keep the terminal designations	Сохранить обозначения клемм
 Keep the values	Оставить значения
 Keep their part	Сохранить их изделие
@@ -1742,7 +1741,6 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Скрыть п
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	В 3D-виде не показывать крышки всех кабельных каналов: провода в них становятся видны
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Не показывать модули фотоэлектрических полей в 3D-виде: видны рейки, кровельные крюки, опоры, заземление и кабели
 Leave repeated values of the first column blank	Не повторять одинаковые значения первого столбца
-Leave the device without a tag	Оставить устройство без обозначения
 Left / top edge	Левый / верхний край
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Оставлено без изменений ({}): нет места, поперёк проходит кабельный канал или установленное на них оказалось бы за концом
 Left button	Левая кнопка
@@ -1856,6 +1854,7 @@ Macro {} inserted as page {}	Макрос {} вставлен как лист {}
 Macro {} inserted as {} pages, the first is {}	Макрос {} вставлен, листов: {}, первый: {}
 Macro {} saved	Макрос {} сохранён
 Macro, page or state	Макрос, страница или состояние
+Macros (JSON, EMA, EDZ, DXF, DWG)	Макросы (JSON, EMA, EDZ, DXF, DWG)
 Macros ({})	Макросы ({})
 Macros inserted from now on are recorded as macro boxes.	Макросы, вставленные с этого момента, записываются как рамки макросов.
 Macros not read ({})	Непрочитанные макросы ({})
@@ -2013,7 +2012,6 @@ Named copy of this form, for report blocks	Именованная копия э�
 Names as its author	Указывает автором
 Names of the programs	Имена программ
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Имена: letter (буквенный код), n (счётчик), page, column и row (место размещения устройства), соединённые знаком &; pad_digits(page, 2) записывает страницу 9 как 09. Без n второе устройство в том же месте получает .2.
-Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Имена: letter (буквенный код), n (счётчик), page, column и row (место главной функции), соединённые знаком &
 Navigators	Навигаторы
 Negated	Инвертирован
 Nested in {}	Вложено в {}
@@ -2085,7 +2083,6 @@ New subsection	Новый подраздел
 New swing frame	Новая поворотная рама
 New symbol	Новый символ
 New tag for {}	Новое обозначение для {}
-New tags	Новые обозначения
 New terminal strip	Новая клеммная колодка
 New terminal strip…	Новая клеммная колодка…
 New terminals of {}, to be placed from the navigator later	Новые клеммы {}, размещаются позже из навигатора
@@ -2153,7 +2150,6 @@ No macro box fits the filter.	Нет рамок макросов, подходя
 No macros yet. Select items in a schematic and save them as a macro.	Макросов пока нет. Выберите элементы на схеме и сохраните их как макрос.
 No modules: plug in PLC cards of the schematic.	Модулей нет: установите платы ПЛК со схемы.
 No neighbour to adopt the tag from; it keeps the one it had	Нет соседа, у которого можно перенять обозначение; остаётся прежнее
-No numbers for	Без номеров для
 No option fits the filter.	Нет опций, подходящих под фильтр.
 No other cabinet in the project	В проекте нет другого шкафа
 No other symbol fits these placements	Ни один другой символ не подходит для этих размещений
@@ -2269,7 +2265,6 @@ Number of uses	Число использований
 Number pins	Нумеровать контакты
 Number prefix	Префикс номера
 Number terminals	Нумеровать клеммы
-Number the device	Пронумеровать устройство
 Number the pages with every generation	Нумеровать страницы при каждом создании
 Number the parts	Пронумеровать изделия
 Number wires	Нумеровать провода
@@ -2668,7 +2663,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Потери мощности, не учтённые изделиями (технические данные Power loss: 7.5 W)
 Power: {} W	Мощность: {} W
 Pre-planning (CSV, Excel)	Предварительное планирование (CSV, Excel)
-Prefix	Префикс
 Prefix by the kind of the target page	Префикс по виду целевого листа
 Press a key…	Нажмите клавишу…
 Pressure: {} bar	Давление: {} bar
@@ -3388,7 +3382,6 @@ Star a command in Plugin commands to pin it here	Отметьте команду
 Star: the first point refers to all, the others to it	Звезда: первая точка ссылается на все, остальные – на неё
 Start again when the page structure changes	Начинать заново при изменении структуры листов
 Start angle	Начальный угол
-Start at	Начать с
 Start byte	Начальный байт
 Start of a move: Keep connections the other way round	Начало перемещения: «Сохранять соединения» наоборот
 Start of the arc	Начало дуги
@@ -3485,7 +3478,6 @@ Table import failed: {}	Ошибка импорта таблицы: {}
 Tablet mode	Режим планшета
 Tag field	Поле обозначения
 Tag placed by hand	Обозначение размещено вручную
-Tags to be numbered later (-K1?)	Обозначения для последующей нумерации (-K1?)
 Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Брать свободные номера начиная с начального значения; иначе продолжать после наибольшего номера того, что не нумеруется
 Take multi-line from the open page	Взять многолинейную с открытой страницы
 Take off all plastic covers	Снять все пластиковые крышки
@@ -3752,6 +3744,7 @@ The plugin of wiring is switched off	Плагин монтажа проводо�
 The plugin {} is switched off	Плагин «{}» отключён
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Не удалось прочитать плагины, сохранённые из прежних сеансов. Они остаются как есть; плагины, загруженные сейчас из файла, действуют только в этом сеансе.
 The plugins of the last session are still being read. Try again in a moment.	Плагины последнего сеанса ещё считываются. Повторите попытку чуть позже.
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	Точка чертежа, за которую макрос держится на курсоре при вставке, от его левого верхнего угла
 The point of the page the macro hangs on the cursor by when it is inserted	Точка листа, за которую макрос держится на курсоре при вставке
 The point the handle is on; choosing one moves the item there	Точка, на которой лежит точка захвата; выбор перемещает элемент туда
 The point the item is held by when it is moved or mounted	Точка, за которую элемент держат при перемещении или монтаже
@@ -3784,7 +3777,6 @@ The project of the last session is now kept in the browser's file system.	Про
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проектов не отвечает: изменения не сохраняются на нём, пока соединение не восстановится
 The project server has confirmed no save of this session yet	Сервер проектов ещё не подтвердил ни одного сохранения в этом сеансе
 The project server {} could not open {}.	Сервер проектов {} не смог открыть {}.
-The project uses the schemes of {}	Проект использует схемы из {}
 The project would be saved as {}. There is a project already, which would be replaced.	Проект будет сохранён как {}. Там уже есть проект, он будет заменён.
 The project's list; a change here gives the kind a list of its own.	Список проекта; изменение здесь даёт виду собственный список.
 The project's own page templates as a file	Собственные шаблоны листов проекта в виде файла
@@ -4028,7 +4020,6 @@ Use for all	Применить ко всем
 Use for all pages	Использовать для всех листов
 Use key	Использовать ключ
 Use main terminals	Использовать главные клеммы
-Use schemes	Использовать схемы
 Use the project's list	Использовать список проекта
 Use the title bar of the system	Использовать заголовок окна системы
 Used and unused	Используемые и неиспользуемые
@@ -4117,8 +4108,6 @@ Wheel and touch	Колесо и касание
 Wheel: zoom · drag: move · click on a room: its floor plan	Колесо: масштаб · перетаскивание: сдвиг · щелчок по помещению: его план
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Колесо: масштаб · перетаскивание: сдвиг · щелчок по помещению: его план · перетащите угол границы участка
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Колесо: масштаб · правый щелчок: отмена · графика привязывается к 0,5 мм, точки подключения – к сетке 4 мм
-When a symbol is placed	При размещении символа
-When devices the project has already are pasted	При вставке устройств, которые уже есть в проекте
 When it differs from the page	Если отличается от листа
 Where	Положение
 Where it is on its way; drag to put it there by hand	Положение на пути; перетащите, чтобы задать его вручную

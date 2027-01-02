@@ -20,6 +20,7 @@ A format that gives true for the objects of the working section, e.g. page.locat
 A further stretch beside another route needs the place where it goes over to it (from)	Ein weiterer Abschnitt neben einer anderen Verlegung braucht die Stelle, an der er zu ihr übergeht (from)	Un tronçon supplémentaire le long d'un autre parcours a besoin de l'endroit où il le rejoint (from)	Un tramo más junto a otro recorrido necesita el lugar donde pasa a él (from)
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Eine Leuchte wird nur aus ihrem Lichtstrom berechnet: Geben Sie ihrem Artikel eine Lichtverteilung	Un luminaire est calculé à partir de son seul flux lumineux : donnez une distribution lumineuse à son article	Una luminaria se calcula solo a partir de su flujo luminoso: dé una distribución luminosa a su artículo
 A motion named {} already exists	Eine Bewegung mit dem Namen {} existiert bereits	Un mouvement nommé {} existe déjà	Ya existe un movimiento llamado {}
+A number once given is not given again	Eine einmal vergebene Nummer wird nicht wieder vergeben	Un numéro attribué une fois n'est plus réattribué	Un número ya asignado no se vuelve a asignar
 A part with this number exists already	Ein Artikel mit dieser Nummer existiert bereits	Un article avec ce numéro existe déjà	Ya existe un artículo con este número
 A program has {} open: close it there first	Ein Programm hat {} geöffnet: Schließen Sie es dort zuerst	Un programme a ouvert {} : fermez-le d'abord	Un programa tiene abierto {}: ciérrelo allí primero
 A route cannot follow itself	Eine Verlegung kann nicht sich selbst folgen	Un parcours ne peut pas se suivre lui-même	Un recorrido no puede seguirse a sí mismo
@@ -102,6 +103,7 @@ Cabinet	Schrank	Armoire	Armario
 Cable	Kabel	Câble	Cable
 Cable clamp rail	Kabelabfangschiene	Rail de fixation des câbles	Riel de sujeción de cables
 Cable core	Kabelader	Conducteur du câble	Conductor del cable
+Cable cores	Kabeladern	Conducteurs de câble	Conductores de cable
 Cable definition	Kabeldefinition	Définition de câble	Definición de manguera
 Cable duct	Kabelkanal	Goulotte	Canaleta
 Cable overview	Kabelübersicht	Vue d'ensemble des câbles	Resumen de cables
@@ -229,6 +231,8 @@ Custom	Benutzerdefiniert	Personnalisé	Personalizado
 Cut threads on the machine	Gewinde auf der Maschine schneiden	Tarauder sur la machine	Roscar en la máquina
 Cutout	Ausschnitt	Découpe	Recorte
 Cutouts	Ausschnitte	Découpes	Recortes
+DC +	DC +	CC +	CC +
+DC -	DC -	CC -	CC -
 DCavg (%)	DCavg (%)	DCavg (%)	DCavg (%)
 DWG drawing	DWG-Zeichnung	Dessin DWG	Dibujo DWG
 DXF drawing	DXF-Zeichnung	Dessin DXF	Dibujo DXF
@@ -252,10 +256,12 @@ Descending	Absteigend	Décroissant	Descendente
 Description	Beschreibung	Description	Descripción
 Description (for a whole page: default the page description)	Beschreibung (für eine ganze Seite: Standard die Seitenbeschreibung)	Description (pour une page entière : par défaut la description de la page)	Descripción (para una página entera: por defecto la descripción de la página)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Beschreibung der erzeugten Seiten; {report}, {group}, {from}, {to}, {page}, {pages} und Spaltennamen in geschweiften Klammern werden ersetzt; leer: der Titel der Auswertung mit der Gruppe	Description des pages générées ; {report}, {group}, {from}, {to}, {page}, {pages} et les noms de colonnes entre accolades sont remplacés ; vide : le titre du rapport avec le groupe	Descripción de las páginas generadas; {report}, {group}, {from}, {to}, {page}, {pages} y los nombres de columnas entre llaves se sustituyen; vacío: el título del informe con el grupo
+Description of the macro	Beschreibung des Makros	Description de la macro	Descripción de la macro
 Designation	Bezeichnung	Désignation	Designación
 Device	Betriebsmittel	Appareil	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Betriebsmittel (PV-Generator), zu dem die Module gehören; seine Artikel zählen sie dann in der Stückliste	Appareil (générateur photovoltaïque) auquel appartiennent les modules ; ses articles les comptent alors dans la nomenclature	Dispositivo (generador fotovoltaico) al que pertenecen los módulos; sus artículos los cuentan entonces en la lista de materiales
 Device box	Gerätebox	Boîte d'appareil	Caja de dispositivo
+Device boxes	Geräteboxen	Boîtes d'appareil	Cajas de dispositivo
 Device connection point	Geräteanschlusspunkt	Point de connexion d'appareil	Punto de conexión del dispositivo
 Device description	Gerätebeschreibung	Description d'appareil	Descripción de dispositivo
 Device name only	Nur Gerätename	Nom d'appareil seul	Solo nombre del dispositivo
@@ -267,6 +273,7 @@ Device {}	Betriebsmittel {}	Appareil {}	Dispositivo {}
 Device {} already exists	Betriebsmittel {} existiert bereits	L'appareil {} existe déjà	El equipo {} ya existe
 Devices	Betriebsmittel	Appareils	Dispositivos
 Diameter (mm)	Durchmesser (mm)	Diamètre (mm)	Diámetro (mm)
+Digits	Stellen	Chiffres	Dígitos
 Dimensions	Abmessungen	Dimensions	Dimensiones
 Diode	Diode	Diode	Diodo
 Direction	Richtung	Direction	Dirección
@@ -277,6 +284,7 @@ Disconnector, main switch	Trennschalter, Hauptschalter	Sectionneur, interrupteur
 Display	Darstellung	Affichage	Presentación
 Distribution	Verteilung	Distribution	Distribución
 Distribution board overview	Verteilerübersicht	Vue d'ensemble des tableaux de distribution	Resumen de los cuadros de distribución
+Do not show the numbers on the pages	Nummern nicht auf den Seiten zeigen	Ne pas afficher les numéros sur les pages	No mostrar los números en las páginas
 Document	Dokument	Document	Documento
 Documentation	Dokumentation	Documentation	Documentación
 Documents	Dokumente	Documents	Documentos
@@ -350,6 +358,7 @@ File	Datei	Fichier	Archivo
 Files	Dateien	Fichiers	Archivos
 Files are left that are not merged here: resolve them with git first	Es bleiben Dateien, die hier nicht zusammengeführt werden: Lösen Sie sie zuerst mit git	Il reste des fichiers qui ne sont pas fusionnés ici : résolvez-les d'abord avec git	Quedan archivos que no se fusionan aquí: resuélvalos primero con git
 Fill level	Füllgrad	Taux de remplissage	Grado de llenado
+Fill the gaps of deleted devices	Lücken gelöschter Betriebsmittel füllen	Combler les trous des appareils supprimés	Rellenar los huecos de dispositivos borrados
 Filter	Filter	Filtre	Filtro
 Filter cables…	Kabel filtern…	Filtrer les câbles…	Filtrar cables…
 Filter channels…	Kanäle filtern…	Filtrer les canaux…	Filtrar canales…
@@ -366,9 +375,11 @@ Fixing	Befestigung	Fixation	Fijación
 Floor plan	Grundriss	Plan	Plano
 Fluid device	Fluidgerät	Appareil fluidique	Dispositivo de fluidos
 Fluid device groups	Fluid-Gerätegruppen	Groupes d'appareils fluidiques	Grupos de dispositivos de fluidos
+Fluid devices	Fluid-Betriebsmittel	Appareils fluidiques	Dispositivos de fluidos
 Fluid netlist	Fluid-Netzliste	Liste des réseaux fluidiques	Lista de redes de fluidos
 Fluid power	Fluidtechnik	Technique des fluides	Técnica de fluidos
 Format	Format	Format	Formato
+Format (placeholders)	Format (Platzhalter)	Format (espaces réservés)	Formato (marcadores)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Format des Projekts, das sagt, ob der Block gilt, z. B. project.name = \"Line 1\"; ein Block, der nicht gilt, hat keine Seiten; leer: er gilt	Format du projet qui dit si le bloc s'applique, p. ex. project.name = \"Line 1\" ; un bloc qui ne s'applique pas n'a pas de pages ; vide : il s'applique	Formato del proyecto que dice si el bloque se aplica, p. ej. project.name = \"Line 1\"; un bloque que no se aplica no tiene páginas; vacío: se aplica
 Forms and frames	Formulare und Rahmen	Formulaires et cadres	Formularios y marcos
 Frame	Rahmen	Cadre	Marco
@@ -390,10 +401,12 @@ Functional safety	Funktionale Sicherheit	Sécurité fonctionnelle	Seguridad func
 Functions	Funktionen	Fonctions	Funciones
 Fuse	Sicherung	Fusible	Fusible
 General	Allgemein	Général	General
+General devices	Allgemeine Betriebsmittel	Appareils généraux	Dispositivos generales
 Generate	Erzeugen	Générer	Generar
 Generating the report	Der Bericht wird erzeugt	Génération du rapport	Generando el informe
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatoranschlusskasten (Gerät), zu dem die Strings führen, von dort eine DC-Hauptleitung zu jedem Wechselrichter; leer: keiner	Boîte de jonction générateur (appareil) vers laquelle vont les chaînes, de là un câble principal DC vers chaque onduleur ; vide : aucune	Caja de conexión del generador (equipo) a la que van los strings, desde allí un cable principal de CC a cada inversor; vacío: ninguna
 Geometry	Geometrie	Géométrie	Geometría
+Give a tag to be numbered later (-K1?)	Ein Kennzeichen geben, das später nummeriert wird (-K1?)	Donner un repère à numéroter plus tard (-K1?)	Dar un identificador para numerar después (-K1?)
 Gives back a working section that a branch holds, without merging it: the project may change it again, the branch stays	Gibt einen Arbeitsabschnitt zurück, den ein Zweig hält, ohne ihn zusammenzuführen: Das Projekt darf ihn wieder ändern, der Zweig bleibt	Rend une section de travail qu'une branche retient, sans la fusionner : le projet peut de nouveau la modifier, la branche reste	Devuelve una sección de trabajo que retiene una rama, sin fusionarla: el proyecto puede volver a cambiarla, la rama se queda
 Gives up a subproject: its pages are unlocked again	Verwirft ein Teilprojekt: Seine Seiten werden wieder entsperrt	Abandonne un sous-projet : ses pages sont à nouveau déverrouillées	Descarta un subproyecto: sus páginas se desbloquean de nuevo
 Gland plate	Flanschplatte	Plaque passe-câbles	Placa pasacables
@@ -481,11 +494,13 @@ Join {} ({}) as reader? Compare the code {} first.	{} ({}) als Leser beitreten? 
 Join {} ({}) as reader? Compare the host's key first: {}	{} ({}) als Leser beitreten? Vergleichen Sie zuerst den Schlüssel des Hosts: {}	Rejoindre {} ({}) comme lecteur ? Comparez d'abord la clé de l'hôte : {}	¿Unirse a {} ({}) como lector? Compare antes la clave del anfitrión: {}
 Jumper	Brücke	Pont	Puente
 Junction	Verbindungsknoten	Jonction	Nodo de conexión
+Keep the tags	Kennzeichen behalten	Garder les repères	Conservar los identificadores
 Key	Schlüssel	Clé	Clave
 Key of the setting, e.g. project.warn_moved or warn_moved	Schlüssel der Einstellung, z. B. project.warn_moved oder warn_moved	Clé du réglage, p. ex. project.warn_moved ou warn_moved	Clave del ajuste, p. ej. project.warn_moved o warn_moved
 Kind	Art	Type	Tipo
 Label	Beschriftung	Libellé	Etiqueta
 Labeling scheme	Beschriftungsschema	Schéma de repérage	Esquema de marcado
+Labels placed on a wire still show them	Auf einer Leitung platzierte Beschriftungen zeigen sie weiterhin	Les étiquettes placées sur un fil les affichent encore	Las etiquetas colocadas en un hilo los siguen mostrando
 Language	Sprache	Langue	Idioma
 Languages	Sprachen	Langues	Idiomas
 Larger round holes are milled, mm	Größere runde Löcher werden gefräst, mm	Les trous ronds plus grands sont fraisés, mm	Los agujeros redondos mayores se fresan, mm
@@ -500,6 +515,7 @@ Layer	Ebene	Calque	Capa
 Layers	Ebenen	Calques	Capas
 Leave out checkpoints, release projects and wiring marks	Zwischenstände, Projektstände der Freigaben und Verdrahtungsmarkierungen weglassen	Omettre les points de contrôle, les projets des diffusions et les marques de câblage	Omitir los puntos de control, los proyectos de las liberaciones y las marcas de cableado
 Leave out the history of the project folder (who changed what and when)	Den Verlauf des Projektordners weglassen (wer was wann geändert hat)	Omettre l'historique du dossier de projet (qui a modifié quoi et quand)	Omitir el historial de la carpeta de proyecto (quién cambió qué y cuándo)
+Leave the device without a tag	Das Betriebsmittel ohne Kennzeichen lassen	Laisser l'appareil sans repère	Dejar el dispositivo sin identificador
 Left	Links	Gauche	Izquierda
 Left side	Linke Seite	Côté gauche	Lado izquierdo
 Legal and privacy	Rechtliches und Datenschutz	Mentions légales et confidentialité	Aviso legal y privacidad
@@ -624,7 +640,9 @@ Name of the title block	Name des Schriftfelds	Nom du cartouche	Nombre del cajet�
 Name of the title block (one of the project's own is replaced)	Name des Schriftfelds (ein eigenes des Projekts wird ersetzt)	Nom du cartouche (un cartouche propre au projet est remplacé)	Nombre del cajetín (uno propio del proyecto se sustituye)
 Name of the working section (snake_case)	Name des Arbeitsabschnitts (snake_case)	Nom de la section de travail (snake_case)	Nombre de la sección de trabajo (snake_case)
 Names changed because the target does not accept them: {}	Namen geändert, weil das Ziel sie nicht annimmt: {}	Noms modifiés parce que la cible ne les accepte pas : {}	Nombres cambiados porque el destino no los acepta: {}
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Namen: letter (Kennbuchstaben), n (Zähler), page, column und row (Ort der Hauptfunktion), verbunden mit &	Noms : letter (lettres repères), n (compteur), page, column et row (emplacement de la fonction principale), reliés par &	Nombres: letter (letras de código), n (contador), page, column y row (donde está la función principal), unidos con &
 Net	Netz	Réseau	Red
+Neutral (N)	Neutralleiter (N)	Neutre (N)	Neutro (N)
 Never	Nie	Jamais	Nunca
 New	Neu	Nouveau	Nuevo
 New accessory list	Neue Zubehörliste	Nouvelle liste d'accessoires	Nueva lista de accesorios
@@ -633,6 +651,7 @@ New identifier	Neues Kennzeichen	Nouvel identificateur	Nuevo identificador
 New installation	Neuanlage	Installation neuve	Instalación nueva
 New name	Neuer Name	Nouveau nom	Nuevo nombre
 New part number	Neue Artikelnummer	Nouveau numéro d'article	Nuevo número de artículo
+New tags	Neue Kennzeichen	Nouveaux repères	Identificadores nuevos
 Next	Weiter	Suivant	Siguiente
 Next inspection	Nächste Prüfung	Prochaine inspection	Próxima inspección
 Next page	Nächste Seite	Page suivante	Página siguiente
@@ -673,6 +692,7 @@ No machine {}	Keine Maschine {}	Pas de machine {}	No hay máquina {}
 No macro named {}	Kein Makro namens {}	Aucune macro nommée {}	Ninguna macro llamada {}
 No node {}	Kein Knoten {}	Aucun nœud {}	Ningún nodo {}
 No numbering scheme of the revision index {}	Kein Nummernschema des Revisionsindex {}	Aucun schéma de numérotation de l'indice de révision {}	Ningún esquema de numeración del índice de revisión {}
+No numbers for	Keine Nummern für	Pas de numéros pour	Sin números para
 No observer {}	Kein Beobachter {}	Aucun observateur {}	Ningún observador {}
 No page named {}	Keine Seite mit dem Namen {}	Aucune page nommée {}	No hay ninguna página llamada {}
 No page with id {}	Keine Seite mit der ID {}	Aucune page avec l'ID {}	No hay ninguna página con el ID {}
@@ -720,6 +740,8 @@ No wire with id {}	Keine Verbindung mit der ID {}	Aucun fil avec l'ID {}	Ningún
 No workspace named {}	Kein Arbeitsbereich namens {}	Aucun espace de travail nommé {}	No hay ningún espacio de trabajo llamado {}
 Nominal size	Nennweite	Diamètre nominal	Diámetro nominal
 None	Keine	Aucun	Ninguno
+None chosen: all	Nichts gewählt: alle	Aucun choisi : tous	Ninguno elegido: todos
+None chosen: all; hoses and pipes stay	Nichts gewählt: alle; Schläuche und Rohre bleiben	Aucun choisi : tous ; les tuyaux restent	Ninguno elegido: todos; las mangueras y los tubos se quedan
 Not OK	Nicht OK	Non conforme	No conforme
 Not a check scheme: {}	Kein Prüfschema: {}	Ce n'est pas un schéma de vérification : {}	No es un esquema de comprobación: {}
 Not a language code: {}	Kein Sprachcode: {}	Pas un code de langue : {}	No es un código de idioma: {}
@@ -751,20 +773,29 @@ Number of devices	Anzahl Geräte	Nombre d'appareils	Número de equipos
 Number of down conductors (0: as many as the class needs for the walls)	Zahl der Ableitungen (0: so viele, wie die Klasse für die Wände braucht)	Nombre de conducteurs de descente (0 : autant que la classe en exige pour les murs)	Número de bajantes (0: tantas como la clase necesita para los muros)
 Number of slots (0: no limit)	Anzahl der Steckplätze (0: unbegrenzt)	Nombre d'emplacements (0 : sans limite)	Número de ranuras (0: sin límite)
 Number of the copy of {}	Nummer der Kopie von {}	Numéro de la copie de {}	Número de la copia de {}
+Number the device	Das Betriebsmittel nummerieren	Numéroter l'appareil	Numerar el dispositivo
 Number the sections 1, 2, 3 … on every level first	Zuerst die Abschnitte auf jeder Ebene mit 1, 2, 3 … nummerieren	Numéroter d'abord les sections 1, 2, 3 … à chaque niveau	Numerar primero las secciones 1, 2, 3 … en cada nivel
 Numbering schemes of the revision index	Nummerierungsschemata des Revisionsindex	Schémas de numérotation de l'indice de révision	Esquemas de numeración del índice de revisión
+Numbering schemes of wires and devices	Nummerierungsschemata für Leitungen und Betriebsmittel	Schémas de numérotation des fils et des appareils	Esquemas de numeración de hilos y dispositivos
 Numbers the slots of the cards of a rack in the order of its table	Nummeriert die Steckplätze der Karten eines Baugruppenträgers in der Reihenfolge seiner Tabelle	Numérote les emplacements des cartes d'un châssis dans l'ordre de son tableau	Numera las ranuras de las tarjetas de un bastidor en el orden de su tabla
 OK	OK	OK	OK
 Object	Objekt	Objet	Objeto
 Off	Aus	Désactivé	Desactivado
+Off: identifying letters and a counter per structure (-K1, -K2).	Aus: Kennbuchstaben und ein Zähler je Struktur (-K1, -K2).	Désactivé : lettres repères et un compteur par structure (-K1, -K2).	Desactivado: letras de código y un contador por estructura (-K1, -K2).
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Ältere Versionen von OpenECraft, auch die von Kollegen, können das konvertierte Projekt nicht öffnen.	Les versions antérieures d'OpenECraft, y compris celles de vos collègues, ne peuvent pas ouvrir le projet converti.	Las versiones anteriores de OpenECraft, también las de sus compañeros, no pueden abrir el proyecto convertido.
 On	Ein	Activé	Activado
 On the head station	Auf der Kopfstation	Sur la station de tête	En la estación de cabecera
+One number per connection (shared by its wires)	Eine Nummer je Verbindung (für alle ihre Leitungen)	Un numéro par liaison (commun à ses fils)	Un número por conexión (común a sus hilos)
+One number per wire (between two connection points)	Eine Nummer je Leitung (zwischen zwei Anschlüssen)	Un numéro par fil (entre deux points de raccordement)	Un número por hilo (entre dos puntos de conexión)
+Only at function definitions	Nur an Funktionsdefinitionen	Seulement aux définitions de fonction	Solo en definiciones de función
 Only cables with a question mark in their tag get a number	Nur Kabel mit einem Fragezeichen im Kennzeichen erhalten eine Nummer	Seuls les câbles dont le repère contient un point d'interrogation reçoivent un numéro	Solo reciben número los cables con un signo de interrogación en su identificador
+Only conductors	Nur Leiter	Seulement les conducteurs	Solo conductores
 Only list what the import would change (default: true)	Nur auflisten, was der Import ändern würde (Standard: true)	Lister seulement ce que l'import modifierait (par défaut : true)	Solo listar lo que cambiaría la importación (por defecto: true)
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
 Only the boxes this update scheme takes	Nur die Kästen, die dieses Aktualisierungsschema nimmt	Seulement les boîtes que prend ce schéma de mise à jour	Solo las cajas que toma este esquema de actualización
 Only the values that differ	Nur die Werte, die sich unterscheiden	Seulement les valeurs qui diffèrent	Solo los valores que difieren
+Only the wires the filter of this scheme keeps are numbered, the others keep their numbers	Nur die Leitungen, die der Filter dieses Schemas behält, werden nummeriert, die anderen behalten ihre Nummern	Seuls les fils que le filtre de ce schéma retient sont numérotés, les autres gardent leurs numéros	Solo se numeran los hilos que conserva el filtro de este esquema, los demás conservan sus números
+Only trades	Nur Gewerke	Seulement les métiers	Solo oficios
 Only web and e-mail addresses (http, https, mailto) are links	Nur Web- und E-Mail-Adressen (http, https, mailto) sind Links	Seules les adresses web et e-mail (http, https, mailto) sont des liens	Solo las direcciones web y de correo (http, https, mailto) son enlaces
 Only {} connected	Nur {} angeschlossen	Seulement {} raccordé	Solo {} conectado
 Open	Offen	Ouvert	Pendiente
@@ -801,11 +832,13 @@ PLC	SPS	API	PLC
 PLC address {} used on several cards: {}	SPS-Adresse {} an mehreren Karten verwendet: {}	Adresse API {} utilisée sur plusieurs cartes : {}	Dirección PLC {} usada en varias tarjetas: {}
 PLC address {} used {} times on card {}	SPS-Adresse {} {}-mal an Karte {} verwendet	Adresse API {} utilisée {} fois sur la carte {}	Dirección PLC {} usada {} veces en la tarjeta {}
 PLC card	SPS-Karte	Carte API	Tarjeta PLC
+PLC cards	SPS-Karten	Cartes API	Tarjetas PLC
 PLC channels	SPS-Kanäle	Canaux API	Canales PLC
 PV array	PV-Anlage	Champ photovoltaïque	Campo fotovoltaico
 PVC (70 °C)	PVC (70 °C)	PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Verpackungseinheit	Quantité par conditionnement	Cantidad por embalaje
 Page	Seite	Page	Página
+Page / column (3.4.1)	Seite / Spalte (3.4.1)	Page / colonne (3.4.1)	Página / columna (3.4.1)
 Page description	Seitenbeschreibung	Description de la page	Descripción de la página
 Page name	Seitenname	Nom de la page	Nombre de la página
 Page name as shown by list_pages	Seitenname wie von list_pages angezeigt	Nom de page tel qu'affiché par list_pages	Nombre de página como lo muestra list_pages
@@ -854,6 +887,7 @@ Password	Passwort	Mot de passe	Contraseña
 Paste	Einfügen	Coller	Pegar
 Paste data…	Daten übertragen…	Reporter des données…	Pasar datos…
 Perpendicular	Senkrecht	Perpendiculaire	Perpendicular
+Phase (L)	Außenleiter (L)	Phase (L)	Fase (L)
 Phase sequence	Drehfeld	Ordre des phases	Secuencia de fases
 Phases	Phasen	Phases	Fases
 Phone	Telefon	Téléphone	Teléfono
@@ -889,6 +923,7 @@ Position switch, proximity sensor	Positionsschalter, Näherungssensor	Interrupte
 Position switches	Positionsschalter	Interrupteurs de position	Interruptores de posición
 Potential	Potenzial	Potentiel	Potencial
 Potential name	Potenzialname	Nom du potentiel	Nombre del potencial
+Potential name (L1, +24V, otherwise counted)	Potenzialname (L1, +24V, sonst gezählt)	Nom du potentiel (L1, +24V, sinon compté)	Nombre del potencial (L1, +24V, si no, contado)
 Potential overview	Potenzialübersicht	Vue d'ensemble des potentiels	Resumen de potenciales
 Potentials	Potenziale	Potentiels	Potenciales
 Power	Leistung	Puissance	Potencia
@@ -899,6 +934,7 @@ Power supply unit	Netzteil	Bloc d'alimentation	Fuente de alimentación
 Pre-planning	Vorplanung	Préplanification	Preplanificación
 Pre-planning segment path that takes the planned devices of the macro instead of a page, e.g. Plant/Area 1	Pfad des Vorplanungssegments, das statt einer Seite die geplanten Betriebsmittel des Makros erhält, z. B. Anlage/Bereich 1	Chemin du segment de préplanification qui reçoit les appareils planifiés de la macro au lieu d'une page, p. ex. Usine/Zone 1	Ruta del segmento de preplanificación que recibe los equipos planificados de la macro en lugar de una página, p. ej. Planta/Área 1
 Preferred: the routing takes a longer way along it	Bevorzugt: Die Verlegung nimmt einen längeren Weg darin in Kauf	Préféré : le routage accepte un trajet plus long pour l'emprunter	Preferida: el tendido acepta un recorrido más largo por ella
+Prefix	Präfix	Préfixe	Prefijo
 Press	Presse	Presse	Prensa
 Previous page	Vorherige Seite	Page précédente	Página anterior
 Price	Preis	Prix	Precio
@@ -933,6 +969,7 @@ Protection	Schutz	Protection	Protección
 Protective conductor	Schutzleiter	Conducteur de protection	Conductor de protección
 Protective conductor (Ω)	Schutzleiter (Ω)	Conducteur de protection (Ω)	Conductor de protección (Ω)
 Protective device	Schutzorgan	Appareil de protection	Dispositivo de protección
+Protective earth (PE)	Schutzleiter (PE)	Terre de protection (PE)	Tierra de protección (PE)
 Protective measure	Schutzmaßnahme	Mesure de protection	Medida de protección
 Pump	Pumpe	Pompe	Bomba
 Push button, switch	Taster, Schalter	Bouton-poussoir, interrupteur	Pulsador, interruptor
@@ -1067,6 +1104,7 @@ Select a placed symbol	Wählen Sie ein platziertes Symbol	Sélectionnez un symbo
 Selection list	Auswahlliste	Liste de sélection	Lista de selección
 Sensors, switches, pushbuttons	Sensorik, Schalter und Taster	Capteurs, interrupteurs, boutons-poussoirs	Sensores, conmutadores y pulsadores
 Separator text	Trenntext	Texte de séparation	Texto separador
+Sequential (1, 2, 3 …)	Fortlaufend (1, 2, 3 …)	Séquentiel (1, 2, 3 …)	Secuencial (1, 2, 3 …)
 Series	Baureihe	Série	Serie
 Server	Server	Serveur	Servidor
 Service space	Serviceraum	Espace de service	Espacio de servicio
@@ -1090,6 +1128,7 @@ Sign in with Cloudflare Access	Mit Cloudflare Access anmelden	Se connecter avec 
 Sign in with Cloudflare Access in the web browser…	Anmeldung mit Cloudflare Access im Webbrowser…	Connexion avec Cloudflare Access dans le navigateur web…	Inicio de sesión con Cloudflare Access en el navegador web…
 Sign out	Abmelden	Se déconnecter	Cerrar sesión
 Sign the report	Protokoll unterschreiben	Signer le rapport	Firmar el informe
+Signal	Signal	Signal	Señal
 Signal lamp	Meldeleuchte	Témoin d'avertissement	Luz de aviso
 Signal range	Signalbereich	Plage du signal	Rango de la señal
 Signal type	Signalart	Type de signal	Tipo de señal
@@ -1102,6 +1141,7 @@ Signed in with Cloudflare Access	Mit Cloudflare Access angemeldet	Connecté avec
 Signed out	Abgemeldet	Déconnecté	Sesión cerrada
 Signing in…	Anmeldung…	Connexion…	Iniciando sesión…
 Simulation	Simulation	Simulation	Simulación
+Single wires	Einzelleitungen	Fils isolés	Hilos sueltos
 Single-line	Einpolig	Unifilaire	Unifilar
 Single-line / multi-line	Einpolig / allpolig	Unifilaire / multifilaire	Unifilar / multifilar
 Single-line diagram	Übersichtsschaltplan	Schéma unifilaire	Esquema unifilar
@@ -1124,6 +1164,7 @@ Standard	Norm	Norme	Norma
 Standards	Normen	Normes	Normas
 Star source	Sternquelle	Source en étoile	Origen en estrella
 Start	Start	Départ	Inicio
+Start at	Beginnen bei	Commencer à	Empezar en
 Started	Begonnen	Commencé	Iniciado
 Starts the next revision when the change would edit released pages: they are unlocked and the revision keeps what they look like now	Startet die nächste Revision, wenn die Änderung freigegebene Seiten ändern würde: Sie werden entsperrt, und die Revision behält ihren jetzigen Stand	Démarre la révision suivante quand la modification changerait des pages libérées : elles sont déverrouillées et la révision garde leur état actuel	Inicia la revisión siguiente cuando el cambio modificaría páginas liberadas: se desbloquean y la revisión conserva su aspecto actual
 State	Zustand	État	Estado
@@ -1157,6 +1198,8 @@ T-junction	T-Stück	Pièce en T	Pieza en T
 Table of contents	Inhaltsverzeichnis	Table des matières	Índice de contenido
 Tables	Tabellen	Tableaux	Tablas
 Tag	Kennzeichen	Repère	Identificador
+Tag new devices by format	Neue Betriebsmittel nach Format kennzeichnen	Repérer les nouveaux appareils selon un format	Designar los nuevos dispositivos según un formato
+Tags to be numbered later (-K1?)	Später zu nummerierende Kennzeichen (-K1?)	Repères à numéroter plus tard (-K1?)	Identificadores para numerar después (-K1?)
 Tangent	Tangente	Tangente	Tangente
 Target	Ziel	Cible	Destino
 Task area	Sehaufgabe	Zone de travail	Área de tarea
@@ -1362,6 +1405,8 @@ Warning	Warnung	Avertissement	Advertencia
 Warnings	Warnungen	Avertissements	Advertencias
 Weather file (EPW)	Wetterdatei (EPW)	Fichier météo (EPW)	Archivo meteorológico (EPW)
 Weight	Gewicht	Poids	Peso
+When a symbol is placed	Beim Platzieren eines Symbols	Au placement d'un symbole	Al colocar un símbolo
+When devices the project has already are pasted	Wenn Betriebsmittel, die das Projekt schon hat, eingefügt werden	Quand des appareils que le projet a déjà sont collés	Cuando se pegan dispositivos que el proyecto ya tiene
 When the variant is the one to take: an expression of the format language read at the device (e.g. device.location = \"A1\"); empty: only when it is chosen itself	Wann die Variante zu nehmen ist: ein Ausdruck der Formatsprache, am Gerät gelesen (z. B. device.location = \"A1\"); leer: nur wenn sie selbst gewählt wird	Quand la variante est celle à prendre : une expression du langage de format lue sur l'appareil (p. ex. device.location = \"A1\") ; vide : seulement si elle est choisie elle-même	Cuándo se toma la variante: una expresión del lenguaje de formato leída en el dispositivo (p. ej. device.location = \"A1\"); vacía: solo cuando se elige ella misma
 White	Weiß	Blanc	Blanco
 Why the message is accepted	Warum die Meldung akzeptiert ist	Pourquoi le message est accepté	Por qué se acepta el mensaje
@@ -1378,6 +1423,7 @@ Wire numbering	Leitungsnummerierung	Numérotation des fils	Numeración de hilos
 Wire type	Leitertyp	Type de conducteur	Tipo de conductor
 Wired	Verdrahtet	Câblé	Cableado
 Wires	Leitungen	Fils	Hilos
+Wires of harnesses	Leitungen von Kabelbäumen	Fils de faisceaux	Hilos de mazos
 Wiring	Verdrahtung	Câblage	Cableado
 Wiring order of nets	Verdrahtungsreihenfolge von Netzen	Ordre de câblage des réseaux	Orden de cableado de las redes
 Without a branch there is nothing to pull into or push: switch to a branch with git first	Ohne Zweig ist weder Pull noch Push möglich: Wechseln Sie zuerst mit git auf einen Zweig	Sans branche, ni pull ni push n'est possible : passez d'abord sur une branche avec git	Sin una rama no se puede hacer pull ni push: cambie primero a una rama con git

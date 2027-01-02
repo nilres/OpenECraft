@@ -531,8 +531,6 @@ Cutout legend	Legenda de recortes
 Cylinder	Cilindro
 Cylinder, double-acting	Cilindro de dupla ação
 Cylinder, single-acting	Cilindro de simples ação
-DC +	CC +
-DC -	CC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	Os circuitos de comando CC devem ser azuis (IEC 60204-1, 13.2.4)
 DC/DC converter	Conversor CC/CC
 DGP {}	DGP {}
@@ -844,7 +842,6 @@ Fork terminal	Terminal garfo
 Form of the report {}: nothing fills in the placeholder {}	Formulário do relatório {}: nada preenche o marcador {}
 Form of the report {}: the report has no column {}	Formulário do relatório {}: o relatório não tem a coluna {}
 Form {}	Forma {}
-Format (placeholders)	Formato (espaços reservados)
 Forms documentation	Documentação de formulários
 Foundation earth electrode	Eletrodo de fundação
 Frame size	Tamanho construtivo
@@ -1435,7 +1432,6 @@ Nesting level	Nível de aninhamento
 Net {}	Rede {}
 Nets	Redes
 Network (m)	Rede (m)
-Neutral (N)	Neutro (N)
 Neutral and protective conductors identified	Condutores neutro e de proteção identificados
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Os condutores neutros devem ser azul-claro (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Novo item próprio da inspeção visual
@@ -1563,9 +1559,7 @@ Ohmmeter	Ohmímetro
 Oil resistant	Resistente a óleo
 On another computer, not looked at	Em outro computador, não verificado
 One number per block	Um número por bloco
-One number per connection (shared by its wires)	Um número por conexão (comum aos seus fios)
 One number per designation	Um número por designação
-One number per wire (between two connection points)	Um número por fio (entre dois pontos de conexão)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Uma página de esquema com os potenciais +24V / 0V, botões, uma chave seletora, sinaleiros e um fusível; peças e lista de materiais.
 One schematic page, the potentials of IEC 60204-1	Uma página de esquema elétrico, os potenciais da IEC 60204-1
 One-way flow control valve	Válvula reguladora de fluxo unidirecional
@@ -1687,7 +1681,6 @@ Pack downwards	Juntar para baixo
 Pack to the left	Juntar à esquerda
 Pack to the right	Juntar à direita
 Pack upwards	Juntar para cima
-Page / column (3.4.1)	Página / coluna (3.4.1)
 Page by page	Página por página
 Page designation	Designação da página
 Page designation (=A1+CAB1&EFS)	Designação da página (=A1+CAB1&EFS)
@@ -1756,7 +1749,6 @@ Per manufacturer	Por fabricante
 Per product group	Por grupo de produtos
 Performance level (PL)	Nível de desempenho (PL)
 Permitted (s)	Permitido (s)
-Phase (L)	Fase (L)
 Phase meter	Fasímetro
 Phase unbalance {} % above {} %	Desequilíbrio de fases {} % acima de {} %
 Phase {}	Fase {}
@@ -1836,7 +1828,6 @@ Potential L3	Potencial L3
 Potential N	Potencial N
 Potential PE	Potencial PE
 Potential definitions	Definições de potencial
-Potential name (L1, +24V, otherwise counted)	Nome do potencial (L1, +24V, caso contrário numerado)
 Potential {} defined {} times	Potencial {} definido {} vezes
 Potentials / Connectors	Potenciais / conectores
 Potentials, interruption points	Potenciais, pontos de interrupção
@@ -1912,7 +1903,6 @@ Protective conductor {} with wire colour {} (must be GNYE)	Condutor de proteçã
 Protective conductors must be green-yellow (IEC 60204-1, 13.2.2)	Os condutores de proteção devem ser verde-amarelo (IEC 60204-1, 13.2.2)
 Protective devices	Dispositivos de proteção
 Protective earth	Terra de proteção
-Protective earth (PE)	Condutor de proteção (PE)
 Protective earth terminal	Borne de terra de proteção
 Protective hose	Mangueira de proteção
 Protective, earthing and bonding conductors present and adequate	Condutores de proteção, aterramento e equipotencialização presentes e adequados
@@ -2191,7 +2181,6 @@ Sensor and measurement	Sensores e medição
 Sensor, measuring transducer	Sensor, transdutor de medição
 Sensors	Sensores
 Separator of the fields: semicolon (default), comma or tab	Separador dos campos: semicolon (ponto e vírgula, padrão), comma (vírgula) ou tab (tabulação)
-Sequential (1, 2, 3 …)	Sequencial (1, 2, 3 …)
 Serial number	Número de série
 Service unit	Unidade de conservação
 Service unit (filter, regulator, lubricator)	Unidade de conservação (filtro, regulador, lubrificador)
@@ -2224,7 +2213,6 @@ Shut-off valve	Válvula de bloqueio
 Side of the connection point designations	Lado das designações dos pontos de conexão
 Side panel	Painel lateral
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
-Signal	Sinal
 Signal and operating devices	Dispositivos de sinalização e comando
 Signal devices	Dispositivos de sinalização
 Signal name	Nome do sinal
@@ -2501,10 +2489,12 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	A configuração não é um objeto JSON
 The connection point at {} has no name.	O ponto de conexão em {} não tem nome.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	O transportador após a primeira liberação: uma revisão liberada e bloqueada, alterações marcadas desde então, comentários de análise com marcações em vermelho, uma solicitação de alteração, a revisão B no fluxo de aprovação e uma linha de base para comparar.
+The coordinates of the drawing are too large for a macro	As coordenadas do desenho são grandes demais para uma macro
 The coordinates of the reference point must be numbers	As coordenadas do ponto de referência devem ser números
 The coordinates of the reference point {} are not valid	As coordenadas do ponto de referência {} não são válidas
 The corner radius is at most half the short side: {} mm	O raio do canto é no máximo metade do lado curto: {} mm
 The corners of the plot boundary must be numbers	Os vértices do limite do terreno devem ser números
+The counter has at most 9 digits	O contador tem no máximo 9 dígitos
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	A luz do dia do terreno está definida para um momento, e seu ponto de referência não tem latitude nem longitude: o sol não pode ser posicionado
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	O projeto de demonstração: entradas e saídas do CLP, layout do painel com trilhos, canaletas e dispositivos de porta, chicote da porta e cabo do motor.
 The device pages have the property {} twice	As páginas dos dispositivos têm a propriedade {} duas vezes
@@ -2594,6 +2584,7 @@ The number of {} is too large to count up	O número de {} é grande demais para 
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de numeração escolhido para o índice de revisão já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	O esquema de numeração do tipo {} vem da norma {}, mais abaixo na lista que {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de numeração do tipo {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
+The numbering scheme of wires and devices {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de numeração de fios e dispositivos {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de numeração {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The operation journal cannot be written ({}): {}	Não é possível gravar o diário de operações ({}): {}
 The operation journal stopped: its lines are not written	O diário de operações parou: as suas linhas não são gravadas
@@ -2677,6 +2668,7 @@ The row has no quantity	A linha não tem quantidade
 The row is for the part {}, the project has {} there	A linha é da peça {}, o projeto tem {} ali
 The rows of the part have different position numbers: {}	As linhas da peça têm números de posição diferentes: {}
 The scale must be greater than 0	A escala deve ser maior que 0
+The scheme {} holds no settings of wires or devices, only a filter	O esquema {} não contém definições de fios ou dispositivos, apenas um filtro
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	A seção [mill_lift] deve levantar a ferramenta em uma linha antes de {x} e {y} e baixá-la em uma linha depois
 The section [{}] needs the placeholders {}	A seção [{}] precisa dos marcadores {}
 The section needs a name	A seção precisa de um nome
