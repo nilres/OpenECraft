@@ -331,6 +331,10 @@ columns and without levels). *Columns* orders and removes its columns, *Add prop
 click on a heading sorts. Other columns are kept in a copy of the view in the project. A double click on a cell changes
 the value there, one step that undo takes back; values that cannot be changed and released or locked pages open the page
 properties instead. `run_view` gives the same list on the command line.
+*List only these pages* in the menu of a page or a group of the tree opens the list for the selected pages (Ctrl+click,
+Shift+click) or those of the group; *Show all pages* above it brings the others back. *Preview these pages* there, or
+*Home › Navigators › Page preview*, shows the selected pages as small pictures: a click selects a page, a double click
+opens it, and the pictures follow the changes of their pages.
 Each navigator pane can show another view of its objects: *Choose view* in the pane menu (`⋯`) offers the built-in
 views, those of plugins and those of the project, and *Copy to project* there copies the one shown into the project,
 one undo step, to change it with `define_view`. The choice is kept for the user, not in the project; where the view
@@ -464,6 +468,12 @@ point that comes in (goes out) there; the points of the first page count as goin
 those of the last as coming in, whatever their arrows, unless that page has points of both
 directions: then one that goes on from the last page has no counterpart yet. Interruption points without a counterpart and
 symbols that are not defined are reported by the check *Devices and connection points*.
+
+*Placeholders and columns of the forms* (check `form_contents`) looks into the forms
+themselves: it lists the placeholders of title blocks, plot frames, the stamp and drawn report forms
+that nothing fills in, the columns a report form or scheme names and its report does not have, and
+the devices and cables whose own report scheme no report has. Forms of reports a plugin makes are
+not judged.
 
 **Standards** (check `standards`): a project can look its plot frames, title blocks, report
 forms, report schemes, report definitions, 3D macros, page templates, plot style table, global replacement tables, labeling schemes, import

@@ -383,6 +383,10 @@ Eigenschaft einer Seite dazu, und ein Klick auf eine Überschrift sortiert. Ande
 Ansicht im Projekt. Ein Doppelklick auf eine Zelle ändert den Wert an Ort und Stelle, ein Schritt, den Rückgängig
 zurücknimmt; bei Werten, die sich nicht ändern lassen, und bei freigegebenen oder gesperrten Seiten öffnet er die
 Seiteneigenschaften. `run_view` gibt dieselbe Liste auf der Kommandozeile.
+*Nur diese Seiten auflisten* im Menü einer Seite oder einer Gruppe des Baums öffnet die Liste für die ausgewählten Seiten
+(Strg+Klick, Umschalt+Klick) oder die der Gruppe; *Alle Seiten anzeigen* darüber holt die übrigen zurück. *Vorschau dieser
+Seiten* dort oder *Start › Navigatoren › Seitenvorschau* zeigt die ausgewählten Seiten als kleine Bilder: Ein Klick wählt
+eine Seite aus, ein Doppelklick öffnet sie, und die Bilder folgen den Änderungen ihrer Seiten.
 Jeder Navigatorbereich kann eine andere Ansicht seiner Objekte zeigen: *Ansicht wählen* im Fenstermenü (`⋯`) bietet
 die eingebauten Ansichten, die von Plugins und die des Projekts an, und *In Projekt kopieren* dort kopiert die
 gezeigte ins Projekt, ein Rückgängig-Schritt, um sie mit `define_view` zu ändern. Die Wahl gilt für den Benutzer und
@@ -536,6 +540,12 @@ immer ihre Pfeile zeigen, außer wenn diese Seite Punkte beider Richtungen hat: 
 ein Punkt, der von der letzten Seite weitergeht, noch keine Gegenstelle.
 Unterbrechungspunkte ohne Gegenstelle und nicht definierte Symbole meldet die Prüfung
 *Geräte und Anschlüsse*.
+
+*Platzhalter und Spalten der Formulare* (Prüfung `form_contents`) sieht in die Formulare selbst: Die Prüfung nennt
+die Platzhalter von Schriftfeldern, Plotrahmen, Stempel und gezeichneten Berichtsformularen, die durch nichts
+gefüllt werden, die Spalten, die ein Berichtsformular oder Schema nennt und die seine Auswertung nicht hat, und die
+Betriebsmittel und Kabel, deren eigenes Auswertungsschema keine Auswertung hat. Formulare von Auswertungen, die ein Plugin
+macht, werden nicht beurteilt.
 
 **Normen** (Prüfung `standards`): Ein Projekt kann seine Plotrahmen, Schriftfelder,
 Berichtsformulare, Auswertungsschemata, Auswertungsdefinitionen, 3D-Makros, Seitenvorlagen, die Plotstiltabelle, globale

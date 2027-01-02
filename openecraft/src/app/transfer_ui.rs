@@ -89,8 +89,8 @@ impl App {
     /// The state of the page list the marks hold for: the project of the window in front,
     /// its file and the order of its pages.
     pub(super) fn page_stamp(&self) -> u64 {
-        // A mark on a page the filter hides would be copied or moved unseen.
-        navigator::PageMarks::stamp((self.current, self.session.file_name.as_deref(), self.page_filter.kept()), &self.session.prj)
+        // A mark on a page the filter or the list hides would be copied or moved unseen.
+        navigator::PageMarks::stamp((self.current, self.session.file_name.as_deref(), self.page_filter.kept(), self.page_list.only()), &self.session.prj)
     }
 
     /// Copies the chosen pages as they are now (Ctrl+C in the page list); their names go
