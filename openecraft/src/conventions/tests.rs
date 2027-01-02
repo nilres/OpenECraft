@@ -710,11 +710,13 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("shield_symbol", &["cabledef", "issue", "model", "netlist", "shield_point"]),
     // cable_numbering: the devices the connections of a cable join (F09.8)
     ("cable_numbering", &["geom", "letter_codes", "model", "netlist", "ops", "structure"]),
+    // core_order: the order of the strips and plugs at the ends of a cable (F09.10)
+    ("core_order", &["cable_ends", "model", "netlist", "plugs", "strips"]),
     // core_rules: what a connection asks of its cable core (F09.4)
-    ("core_rules", &["cabledef", "cablegen", "geom", "model", "netlist", "ops", "parts", "potentials", "production", "structure"]),
+    ("core_rules", &["cabledef", "cablegen", "core_order", "geom", "model", "netlist", "ops", "parts", "potentials", "production", "structure"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
     // cablegen: the devices, protective conductors and cross-sections of the connections a cable is made for (F09.7)
-    ("cablegen", &["cable_ends", "cabledef", "geom", "model", "netlist", "ops", "potentials", "production", "strips", "structure"]),
+    ("cablegen", &["cable_ends", "cabledef", "core_order", "geom", "model", "netlist", "ops", "potentials", "production", "strips", "structure"]),
     ("structure_boxes", &["device_boxes", "geom", "issue", "model", "ops", "structure", "symbols"]),
     ("structure_edit", &["model", "ops", "structure"]),
     ("conndef", &["geom", "issue", "line", "model", "netlist", "potentials", "wirenum"]),

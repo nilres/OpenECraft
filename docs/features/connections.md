@@ -211,8 +211,13 @@ their parts in the same step. Cables of released pages keep the part they have a
 cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
 whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
 states it too. A core without a cross-section is no answer to a connection that asks for one.
-Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
+Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing, or the one set below. What no
 core fits stays where it is and is named. Spare cores are left free.
+
+*Order of the cores of cables* in *Connections › Wire crossings…* (`cable_end_rules --core_order plug_pins`) says in which
+order connections take the cores wherever they are given by rule, also on generated cables. *By the source* goes device by
+device, the terminals of a strip and the pins of a plug in their own order; the last choice goes by the pins of the plug
+where only the target of the cable is one. Cable definition lines without a standard cable number the cores along the line.
 
 *Core pair* in the properties of a connection definition point (`pair` of its commands) names the pair its connection belongs to: Reassign cores
 puts it on a core of that pair only, and `cable_cores` reports a core of another pair. `2`, `2.1` and `2.2` are one pair: the part behind the dot

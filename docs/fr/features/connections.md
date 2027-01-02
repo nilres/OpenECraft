@@ -230,8 +230,14 @@ liaisons sur des conducteurs qui conviennent : un conducteur de protection sur u
 protection, un blindage sur un blindage, et une liaison dont le fil ou le potentiel indique une
 section, ou dont le fil indique une couleur, seulement sur un conducteur qui l'indique aussi. Un
 conducteur sans section ne répond pas à une liaison qui en demande une. Les liaisons qui conviennent
-restent ; *Réaffecter tous les conducteurs* les reprend dans l'ordre du dessin. Ce à quoi rien ne
+restent ; *Réaffecter tous les conducteurs* les reprend dans l'ordre du dessin, ou dans celui réglé ci-dessous. Ce à quoi rien ne
 convient reste où il est et est nommé. Les conducteurs de réserve restent libres.
+
+*Ordre des conducteurs des câbles* dans *Liaisons › Croisements de fils…* (`cable_end_rules --core_order plug_pins`) dit
+dans quel ordre les liaisons prennent les conducteurs là où ils sont attribués par règle, aussi sur les câbles générés.
+*D'après la source* procède appareil par appareil, les bornes d'un bornier et les broches d'un connecteur dans leur propre
+ordre ; le dernier choix suit les broches du connecteur si seule la cible du câble en est un. Les lignes de définition de
+câble sans câble standard numérotent les conducteurs le long de la ligne.
 
 *Paire de conducteurs* dans les propriétés d'un point de définition de liaison (`pair` de ses commandes) nomme la paire à laquelle appartient sa liaison :
 Réaffecter les conducteurs ne la met que sur un conducteur de cette paire, et `cable_cores` signale un conducteur d'une autre paire. `2`, `2.1` et `2.2`

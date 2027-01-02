@@ -20,6 +20,7 @@ pub use openecraft_design::{
     climate,
     conductors,
     conndef,
+    core_order,
     core_rules,
     device_boxes,
     device_merge,

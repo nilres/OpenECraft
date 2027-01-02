@@ -66,11 +66,16 @@ pub fn of_connection(prj: &Project, cable: Option<&Cable>, c: &Connection) -> [P
 /// target: `a` is the end at the source. A connection between other devices follows the rules by itself.
 pub fn connections_of<'a>(prj: &Project, conns: impl IntoIterator<Item = &'a Connection>, tag: &str) -> Vec<Connection> {
     let mut list: Vec<Connection> = conns.into_iter().filter(|c| c.cable == tag).cloned().collect();
-    let Some(first) = list.first() else { return list };
-    let cable = prj.cable(tag);
+    orient(prj, prj.cable(tag), &mut list);
+    list
+}
+
+/// Turns the connections `list` of the cable `cable` (none: one still to be made) as [`connections_of`] gives them.
+pub fn orient(prj: &Project, cable: Option<&Cable>, list: &mut [Connection]) {
+    let Some(first) = list.first() else { return };
     let device = |at: PinRef| symbol(prj, at).tag.as_str();
     let [source, target] = of_connection(prj, cable, first).map(device);
-    for c in &mut list {
+    for c in list {
         let (a, b) = (device(c.a), device(c.b));
         let [from, to] = if b == source || a == target {
             [c.b, c.a]
@@ -81,7 +86,11 @@ pub fn connections_of<'a>(prj: &Project, conns: impl IntoIterator<Item = &'a Con
         };
         (c.a, c.b) = (from, to);
     }
-    list
+}
+
+pub(crate) fn is_plug(prj: &Project, at: PinRef) -> bool {
+    let s = symbol(prj, at);
+    prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Plug(_)))
 }
 
 /// The devices at the source and at the target of the cable `tag`, each once in the order of its

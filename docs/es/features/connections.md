@@ -227,8 +227,14 @@ conexiones en conductores que sirven: un conductor de protección en un conducto
 pantalla en una pantalla, y una conexión cuyo hilo o potencial indica una sección, o cuyo hilo indica
 un color, solo en un conductor que también lo indica. Un conductor sin sección no responde a una
 conexión que pide una. Las conexiones que sirven se quedan; *Reasignar todos los conductores* las
-toma de nuevo en el orden del dibujo. Lo que no encaja en ninguno queda donde está y se indica. Los
+toma de nuevo en el orden del dibujo, o en el definido abajo. Lo que no encaja en ninguno queda donde está y se indica. Los
 conductores de reserva quedan libres.
+
+*Orden de los conductores de los cables* en *Conexiones › Cruces de cables…* (`cable_end_rules --core_order plug_pins`) dice
+en qué orden toman las conexiones los conductores donde se asignan por regla, también en los cables generados. *Según el
+origen* va aparato por aparato, los bornes de un regletero y los pines de un conector en su propio orden; la última opción
+sigue los pines del conector si solo el destino del cable lo es. Las líneas de definición de cable sin cable estándar
+numeran los conductores a lo largo de la línea.
 
 *Par de conductores* en las propiedades de un punto de definición de conexión (`pair` de sus comandos) indica el par al que pertenece su conexión:
 Reasignar conductores solo la pone en un conductor de ese par, y `cable_cores` notifica un conductor de otro par. `2`, `2.1` y `2.2` son un solo par: la

@@ -247,7 +247,7 @@ pub fn all_rows(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<(String, Vec
 }
 
 /// The pins of every plug in plug order ([`pins`]) by its tag.
-fn pins_by_plug(prj: &Project) -> HashMap<&str, Vec<Pin>> {
+pub(crate) fn pins_by_plug(prj: &Project) -> HashMap<&str, Vec<Pin>> {
     let mut by_plug: HashMap<&str, Vec<Pin>> = HashMap::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
         for (si, s) in pg.symbols.iter().enumerate() {
