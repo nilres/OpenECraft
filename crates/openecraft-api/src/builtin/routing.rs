@@ -14,7 +14,7 @@ use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{LineMedia, Shield, ShieldExtent};
 use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
 use openecraft_core::model::{Cable, Project};
-use openecraft_core::netlist::Netlist;
+use openecraft_core::netlist::{Connection, Netlist};
 use openecraft_core::parts::Part;
 use openecraft_core::production::cross_section_mm2;
 use openecraft_core::shield_point;
@@ -2265,12 +2265,12 @@ fn drawn(prj: &Project) -> Vec<openecraft_core::netlist::Connection> {
 }
 
 /// A connection key of `text`, refused where none is drawn.
-fn drawn_key(conns: &[openecraft_core::netlist::Connection], text: &str) -> Result<ConnectionKey, String> {
+fn drawn_key(conns: &[Connection], text: &str) -> Result<ConnectionKey, String> {
     text.parse().ok().filter(|key| conns.iter().any(|c| c.key == *key)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No connection {}", text)))
 }
 
 /// The cores of cable `c` that carry a connection: drawn on one, or named by a row.
-fn used_cores(c: &Cable, conns: &[openecraft_core::netlist::Connection]) -> BTreeSet<String> {
+fn used_cores(c: &Cable, conns: &[Connection]) -> BTreeSet<String> {
     let rows = c.core_rows.iter().filter(|r| r.connection.is_some()).map(|r| r.name.clone());
     conns.iter().filter(|k| k.cable == c.tag && !k.core.is_empty()).map(|k| k.core.clone()).chain(rows).collect()
 }
