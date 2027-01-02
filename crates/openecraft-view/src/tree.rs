@@ -3,6 +3,7 @@
 //! by the inputs and a work area and groups them level by level, running none. The titles and
 //! cells of rows are made one by one for those shown ([`row_title`], [`cells`]).
 
+use crate::harnesses::{harness_items, HarnessItem};
 use crate::messages::{comment_rows, issue_rows, CommentRow, IssueRow};
 use crate::places::{CardPlace, pair_sides, plc_points, plug_contacts, plug_sides, strip_terminals, unplaced_rows, Keys, PlcPoint, PlugContact, PlugSide, StripTerminal, UnplacedRow};
 use crate::project::{device_title, sort_groups, structure_tree, Node};
@@ -55,12 +56,14 @@ pub enum Item {
     PlugSide(PlugSide),
     /// Root `unplaced`.
     Unplaced(UnplacedRow),
+    /// Root `harness_item`.
+    Harness(HarnessItem),
 }
 
 impl Item {
     /// The value of one of its names ([`WIRE_NAMES`], [`crate::ISSUE_NAMES`], [`crate::COMMENT_NAMES`],
     /// [`crate::CHANNEL_NAMES`], [`crate::TERMINAL_NAMES`], [`crate::CONTACT_NAMES`],
-    /// [`crate::UNPLACED_NAMES`]).
+    /// [`crate::UNPLACED_NAMES`], [`crate::HARNESS_NAMES`]).
     fn value(&self, text: &str) -> Option<Value> {
         match self {
             Item::Unit(u) => u.value(text),
@@ -71,6 +74,7 @@ impl Item {
             Item::PlugContact(c) => c.value(text),
             Item::PlugSide(s) => s.value(text),
             Item::Unplaced(u) => u.value(text),
+            Item::Harness(h) => h.value(text),
         }
     }
 
@@ -84,6 +88,7 @@ impl Item {
             Item::PlugContact(c) => c.title(),
             Item::PlugSide(s) => s.title(),
             Item::Unplaced(u) => u.item.title.clone(),
+            Item::Harness(h) => h.title(),
         }
     }
 }
@@ -152,6 +157,14 @@ impl Row {
             _ => None,
         }
     }
+
+    /// What a row of the root `harness_item` stands for.
+    pub fn harness_item(&self) -> Option<&HarnessItem> {
+        match self.item.as_deref() {
+            Some(Item::Harness(h)) => Some(h),
+            _ => None,
+        }
+    }
 }
 
 /// A numbering unit of the connections (root `wire_unit`, `wirenum::units`) with the texts its row
@@ -181,7 +194,7 @@ pub struct WireUnit {
     /// The connection class and the cable of the first of its wires that has one.
     pub class: String,
     pub cable: String,
-    /// The name of the page of its first wire.
+    /// The full name of the page of its first wire.
     pub page: String,
 }
 
@@ -253,7 +266,7 @@ pub fn wire_units(prj: &Project, an: &Analysis) -> Vec<WireUnit> {
                 cross_section: props.cross_section,
                 class: of(|w| &w.class),
                 cable: of(|w| &w.cable),
-                page: prj.pages[first.0].name.clone(),
+                page: prj.page_full_name(&prj.pages[first.0]),
                 plan: 0,
             }
         })
@@ -304,7 +317,9 @@ pub struct ViewParams<'a> {
     /// The text typed, by the name of its input.
     pub inputs: BTreeMap<String, String>,
     pub area: Option<&'a WorkArea>,
-    /// The object of the editor (the page open), shown whatever the work area.
+    /// The ids of the pages a page filter keeps; none: all pages.
+    pub pages: Option<&'a BTreeSet<u64>>,
+    /// The object of the editor (the page open), shown whatever the work area and the page filter.
     pub current: Option<Object>,
     /// The parts database, for the functions of the parts missing in the project (root `unplaced`).
     pub parts: Option<&'a PartsDb>,
@@ -354,7 +369,7 @@ impl TreeNode {
 pub fn check(def: &ViewDef) -> Result<(), String> {
     let listed = matches!(
         def.root,
-        ReportRoot::Device | ReportRoot::Page | ReportRoot::Cable | ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::Comment | ReportRoot::PlcPoint | ReportRoot::StripTerminal | ReportRoot::PlugContact | ReportRoot::PlugSide | ReportRoot::Unplaced
+        ReportRoot::Device | ReportRoot::Page | ReportRoot::Cable | ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::Comment | ReportRoot::PlcPoint | ReportRoot::StripTerminal | ReportRoot::PlugContact | ReportRoot::PlugSide | ReportRoot::Unplaced | ReportRoot::HarnessItem
     );
     if !listed {
         return Err(tr("A view cannot list this kind of object yet").into());
@@ -455,10 +470,10 @@ pub fn rows(prj: &Project, idx: &Index, def: &ViewDef) -> Result<ViewRows, Strin
 }
 
 /// Whether the rows of the view come from an analysis of the project: the numbering units, the
-/// channels of the PLC cards and the pins of the plugs (what they are connected to) and the messages
-/// of its check ([`Analysis::issues`]).
+/// channels of the PLC cards and the pins of the plugs (what they are connected to), the harnesses and the
+/// messages of its check ([`Analysis::issues`]).
 pub fn needs_analysis(def: &ViewDef) -> bool {
-    matches!(def.root, ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::PlcPoint | ReportRoot::PlugContact | ReportRoot::PlugSide)
+    matches!(def.root, ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::PlcPoint | ReportRoot::PlugContact | ReportRoot::PlugSide | ReportRoot::HarnessItem)
 }
 
 /// [`rows`] with the analysis `an` of `prj`, which a view of numbering units, PLC
@@ -495,6 +510,10 @@ pub fn rows_with(prj: &Project, idx: &Index, an: Option<&Analysis>, checks: &Has
             side_objects(plug_sides(prj, an, |_| true), &mut keys).map(|(object, s)| (object, item(Item::PlugSide(s)))).collect()
         }
         ReportRoot::Unplaced => unplaced_rows(prj, db).into_iter().map(|u| (u.object(&mut keys), item(Item::Unplaced(u)))).collect(),
+        ReportRoot::HarnessItem => {
+            let an = an.ok_or_else(|| tr("A view of harnesses needs the analysis of the project").to_string())?;
+            harness_items(prj, idx, an).into_iter().map(|h| (h.object(&mut keys), item(Item::Harness(h)))).collect()
+        }
         ReportRoot::Cable => prj.cables.iter().map(|c| (Object::Cable(c.tag.clone()), None)).collect(),
         ReportRoot::Page => prj.pages.iter().map(|p| (Object::Page(p.id), None)).collect(),
         _ => idx.sorted_tags().into_iter().map(|t| (Object::Device(t.clone()), None)).collect(),
@@ -626,6 +645,11 @@ pub fn tree(prj: &Project, def: &ViewDef, rows: &ViewRows, params: &ViewParams) 
     // The page of each row of a view of pages, by its place in the project.
     let at: HashMap<u64, usize> = if def.root == ReportRoot::Page { prj.pages.iter().enumerate().map(|(i, p)| (p.id, i)).collect() } else { HashMap::new() };
     let pages: Vec<usize> = rows.rows.iter().map(|r| if let Object::Page(id) = r.object { at.get(&id).copied().unwrap_or(usize::MAX) } else { usize::MAX }).collect();
+    let in_filter = |i: usize| match (&rows.rows[i].object, params.pages) {
+        (object, Some(_)) if params.current.as_ref() == Some(object) => true,
+        (Object::Page(id), Some(kept)) => kept.contains(id),
+        _ => true,
+    };
     let in_area = |i: usize| match (&rows.rows[i].object, params.area) {
         (_, None) => true,
         (object, _) if params.current.as_ref() == Some(object) => true,
@@ -633,7 +657,7 @@ pub fn tree(prj: &Project, def: &ViewDef, rows: &ViewRows, params: &ViewParams) 
         (Object::Page(_), Some(area)) => prj.pages.get(pages[i]).is_some_and(|p| area.shows_page(p)),
         _ => true,
     };
-    let kept = |i: usize| in_area(i) && wanted.iter().all(|(w, text)| rows.rows[i].search[*w].iter().any(|t| t.contains(text.as_str())));
+    let kept = |i: usize| in_area(i) && in_filter(i) && wanted.iter().all(|(w, text)| rows.rows[i].search[*w].iter().any(|t| t.contains(text.as_str())));
     let shown = (0..rows.rows.len()).filter(|&i| kept(i)).collect();
     let mut root = TreeNode::default();
     Grouping { prj, def, rows: &rows.rows, pages }.fill(&mut root, 0, shown);
@@ -801,6 +825,12 @@ pub fn cells(prj: &Project, def: &ViewDef, row: &Row) -> Vec<String> {
     def.columns.iter().map(|c| if c.format.trim().is_empty() { String::new() } else { shown(value_of(prj, row, &c.format)) }).collect()
 }
 
+/// The text of the format `format` at `object`: a cell of a list whose rows are their objects alone, which reads only
+/// those on screen.
+pub fn object_cell(prj: &Project, object: &Object, format: &str) -> String {
+    if format.trim().is_empty() { String::new() } else { shown(value(prj, object, format, &mut true)) }
+}
+
 /// The value of a format at a row: the names of a numbering unit, a message, a comment or a place
 /// from its [`Item`].
 fn value_of(prj: &Project, row: &Row, text: &str) -> Value {
@@ -888,7 +918,7 @@ pub type CableWires = std::collections::BTreeMap<String, Vec<(usize, u64, String
 /// first auxiliary or other one, its first overview symbol or device box; the first wire of a
 /// numbering unit; the first core of a cable (of the wires of each cable, `cables`:
 /// [`openecraft_core::render::cable_wires`]); the target of a message; the symbol of a
-/// channel, a terminal or a pin.
+/// channel, a terminal or a pin; the first place of an item of a harness.
 pub fn target(idx: &Index, cables: &CableWires, row: &Row) -> Option<(usize, u64)> {
     match row.item.as_deref() {
         Some(Item::Unit(unit)) => return unit.wires.first().copied(),
@@ -898,6 +928,7 @@ pub fn target(idx: &Index, cables: &CableWires, row: &Row) -> Option<(usize, u64
         Some(Item::StripTerminal(t)) => return t.place,
         Some(Item::PlugContact(c)) => return c.place,
         Some(Item::PlugSide(s)) => return s.place(),
+        Some(Item::Harness(h)) => return h.places.first().copied(),
         None => {}
     }
     let tag = match &row.object {

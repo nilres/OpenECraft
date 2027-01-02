@@ -66,7 +66,7 @@ ermittelt hat, ermittelt er neu.
 **Regeln für die Verdrahtungsreihenfolge**: *Verdrahtungsreihenfolge von Netzen* in *Verbindungen › Leitungskreuzungen…* (`wiring_rules`) sagt, wie ein Netz
 ohne gezeichnete Ziele verdrahtet wird. Es zählt die erste Regel für die Art und den Namen seines Potenzials: *Einer nach dem anderen* mit den kürzesten
 Leitungen, *Alle vom ersten* oder *Wie gezeichnet*, was das Netz lässt, wie es ist, etwa einen Sicherheitskreis, dessen Reihenfolge zur Auslegung gehört.
-*Erstes Betriebsmittel* nennt das Betriebsmittel, von dem es ausgeht, etwa die Schiene des Schutzleiters `-XPE*`; *Je Gehäuse* hält die Betriebsmittel eines
+*Erstes Betriebsmittel* nennt das Betriebsmittel, von dem es ausgeht, etwa die Schiene des Schutzleiters `-XPE*` (mit oder ohne seine Struktur); *Je Gehäuse* hält die Betriebsmittel eines
 Gehäuses zusammen, damit wenige Leitungen es verlassen. *Nach den Regeln* in *Verdrahtungsreihenfolge* wendet sie auf ein Netz an, `order_wiring` auf alle.
 Die Prüfung *Verdrahtungsreihenfolge von Netzen* meldet ein Netz, dessen Reihenfolge sich nicht ermitteln lässt, zum Beispiel weil ein Betriebsmittel nicht
 platziert ist. Eine einmal ermittelte Reihenfolge bleibt, wenn Betriebsmittel verschoben werden, bis sie neu ermittelt wird; auf einer freigegebenen Seite
@@ -140,6 +140,11 @@ Kurzform, die kein Kabel ergibt (`3x120+70`, `0x1.5`), wird mit dem Grund abgele
 der Adern, ohne den Schutzleiter. Die Eingabe der Adern als `2x2x0.5` tut es auch, ebenso ein Kabelartikel, dessen Daten sie nennen
 (`Core pairs: 1 1 2 2`). Die Eigenschaft *Aderpaare* des Kabels nimmt jede andere Aufteilung an. Jede Ader zeigt ihr Paar im
 Navigator, und die Prüfung `cable_cores` meldet ein Paar mit nur einer Ader.
+
+*Zusatzlänge der Feldkabel* in den Eigenschaften eines Betriebsmittels kommt zu jedem Feldkabel hinzu, das an ihm endet, einmal je
+Ende, z. B. für den Weg in einer Maschine vom letzten Knoten bis zum Motor. Sie gilt zusätzlich zur Reserve und zur Länge im Schaltschrank, die
+die Regeln der *Feldverdrahtung* jedem Kabel geben; danach wird die Schnittlänge aufgerundet. `field_plan` zeigt beide Enden als
+`extra_m`. Eine negative Länge wird gemeldet und nicht addiert. In 3D verlegte Kabel in einem Schaltschrank lesen sie nicht.
 
 **Adern neu zuordnen** im Kontextmenü eines Kabels im Kabel-Navigator legt seine Verbindungen auf
 passende Adern: einen Schutzleiter auf eine Schutzleiterader, einen Schirm auf einen Schirm und eine
@@ -423,6 +428,13 @@ mit `autoconnect`, um die Leitungen zu zugewandten Anschlusspunkten zu zeichnen,
 `list_connection_symbols` (Art, Verlegung, Verknüpfungen und die Drähte von jedem).
 `autoconnect`
 nimmt auch die IDs von Verbindungssymbolen.
+
+## Einen Ausschnitt trennen
+
+*Start › Ausschnitt trennen* schneidet die Auswahl aus und behält ihre Verbindungen: Jede Leitung, die den Ausschnitt verlässt, endet an einem
+Unterbrechungspunkt mit der nächsten freien Nummer, und der Ausschnitt nimmt einen Punkt derselben Nummer an einer kurzen Leitung mit. Auf einer
+anderen Seite eingefügt ist er verbunden wie zuvor, und jeder Punkt verweist auf sein Gegenstück. Der Befehl `move_circuit_section` erledigt beides in
+einem Schritt, mit einem `prefix` für die Nummern.
 
 ## Quelle und Ziel
 

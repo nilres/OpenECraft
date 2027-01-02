@@ -51,5 +51,10 @@ pub fn delete_ops(prj: &Project, page: usize, sel: &BTreeSet<u64>) -> Option<Vec
 
 /// [`paste`] the clip: the ids of the new objects with the ops.
 pub fn paste_ops(prj: &Project, page: usize, clip: &Clip, at: P) -> Option<(BTreeSet<u64>, Vec<Op>)> {
-    emit(prj, page, |p| paste(p, page, clip, at))
+    paste_ops_as(prj, page, clip, at, PasteTags::New)
+}
+
+/// [`paste_ops`] with the tags of the devices there already as `tags` says ([`paste_as`]).
+pub fn paste_ops_as(prj: &Project, page: usize, clip: &Clip, at: P, tags: PasteTags) -> Option<(BTreeSet<u64>, Vec<Op>)> {
+    emit(prj, page, |p| paste_as(p, page, clip, at, tags).items)
 }

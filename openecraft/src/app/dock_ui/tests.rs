@@ -740,6 +740,7 @@ fn app_with_rows(pane: Pane) -> (egui::Context, App) {
             let id = prj.new_id();
             prj.plc.stations.push(model::plc_hw::Station { id, name: name(), ..Default::default() });
         }
+        Pane::Tool(T::MonitoredParts) => prj.monitored_parts.push(model::monitored::MonitoredPart { part: name(), allowed: 1, ..Default::default() }),
         Pane::Tool(T::Integration) => prj.integration.profiles.push(model::integration::Profile { name: name(), ..Default::default() }),
         Pane::Tool(T::Languages) => prj.languages.targets.push("de".into()),
         Pane::Tool(T::Configurator) => prj.configuration.options.push(model::config::ConfigOption { name: name(), ..Default::default() }),

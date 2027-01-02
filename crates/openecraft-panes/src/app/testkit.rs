@@ -67,10 +67,15 @@ impl PropertiesKit {
 
 /// One frame of `ctx`: what `draw` returns and the texts drawn with their places.
 pub fn frame<R>(ctx: &egui::Context, events: Vec<egui::Event>, draw: &mut dyn FnMut(&mut egui::Ui) -> R) -> (R, Vec<(String, egui::Rect)>) {
+    frame_of(ctx, egui::vec2(900.0, 900.0), events, draw)
+}
+
+/// [`frame`] on a screen of the size `screen`: what lies beyond it is not drawn.
+pub fn frame_of<R>(ctx: &egui::Context, screen: egui::Vec2, events: Vec<egui::Event>, draw: &mut dyn FnMut(&mut egui::Ui) -> R) -> (R, Vec<(String, egui::Rect)>) {
     let mut out = None;
     // Two clicks one after the other are no double click.
     let time = Some(ctx.input(|i| i.time) + 0.2);
-    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 900.0))), events, time, ..Default::default() };
+    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, screen)), events, time, ..Default::default() };
     let egui::FullOutput { shapes, mut textures_delta, .. } = ctx.run_ui(input, |ui| out = Some(draw(ui)));
     textures_delta.clear();
     let mut texts = Vec::new();
