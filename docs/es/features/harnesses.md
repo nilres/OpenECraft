@@ -25,6 +25,10 @@ segmentos, clips, bridas, pasacables y soportes en posiciones concretas; la comp
 notifica las topologías rotas y los radios de curvatura demasiado pequeños; exportación
 del haz en 3D (glTF, JT, SolidCraft).
 
+En un mazo colocado en un armario, un cable va en el mazo como un todo: cuenta con su
+diámetro exterior, sus conductores tienen una sola longitud y las exportaciones indican su
+pantalla.
+
 ## Material
 
 El material de un mazo son los terminales, juntas y tapones de cavidad de sus extremos, sus protecciones según la
@@ -61,3 +65,11 @@ cada una tan larga como exigen las longitudes de los hilos y tan gruesa como su 
 clavos, longitudes de rama y la tabla de pines de cada conector, en A3 a la menor escala
 normalizada en la que cabe (ventana de mazos › *Plano de clavos (SVG)…*, exportador
 `nailboard`, comando `harness_nailboard`).
+
+Un mazo con la topología guardada se dibuja con esa topología: cada segmento con su
+longitud ajustada y tan grueso como los hilos que pasan por él, las ramas donde salen del
+haz, un clavo en cada nodo, las protecciones y las fijaciones en su sitio y listadas
+debajo con sus artículos. Las ramas guardan distancia, así que las direcciones son las del
+tablero y no las del armario. Un segmento que cierra un bucle es una línea discontinua,
+uno demasiado corto para la escala lleva una marca de corte. Un haz grande recibe una hoja
+mayor, hasta A0.
