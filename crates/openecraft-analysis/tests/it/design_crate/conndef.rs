@@ -615,3 +615,20 @@ fn numbered_per_wire_a_description_stays_with_its_connection() {
     set(&mut prj, wires[0], conndef::Change { color: Some("RD".into()), ..described("") });
     assert_eq!(of(&prj), [vec![" RD".to_string()], vec!["second RD".to_string()]]);
 }
+
+/// A plan without a cable, taken over by its drawing, leaves the wire the core of its cable.
+#[test]
+fn a_plan_taken_over_keeps_the_cable_of_the_wire() {
+    let mut prj = Project::default();
+    let top = sym(&mut prj, "no", p(40.0, 20.0));
+    let lamp = sym(&mut prj, "lamp", p(40.0, 100.0));
+    let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+    wire(&mut prj, a, b);
+    prj.pages[0].wires[0].set_cable("-W1".to_string());
+    prj.pages[0].wires[0].core = "1".into();
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(conndef::PinKey(top, 1)), to: Some(conndef::PinKey(lamp, 0)), color: "RD".into(), ..Default::default() });
+    assert_eq!(conndef::adopt_plans(&mut prj, None), 1);
+    let w = &prj.pages[0].wires[0];
+    assert_eq!((w.cable.as_str(), w.color.as_str()), ("-W1", "RD"));
+}
