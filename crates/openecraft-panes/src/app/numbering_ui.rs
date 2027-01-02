@@ -106,7 +106,7 @@ pub fn tag_rules(ui: &mut egui::Ui, tags: &mut DeviceTags) {
             tags.signs.remove(&letter);
         }
         ui.horizontal(|ui| {
-            let id = ui.id().with("sign_letter");
+            let id = ui.scope_id().with("sign_letter");
             let mut letter = ui.data(|d| d.get_temp::<String>(id)).unwrap_or_default();
             ui.add(egui::TextEdit::singleline(&mut letter).desired_width(60.0).hint_text(tr("e.g. Q")));
             let new = letter.trim().to_string();
