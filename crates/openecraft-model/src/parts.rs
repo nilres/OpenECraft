@@ -635,6 +635,31 @@ pub fn part_to_edit<'a>(prj: &'a mut Project, number: &str) -> Option<&'a mut Pa
     Some(&mut prj.parts[at])
 }
 
+/// Puts the `areas` of `from` on part `number` of the project ([`areas::paste`], roadmap F13.5): the areas that changed.
+/// A part that takes fields from a base stays as it is stored when nothing changes.
+pub fn paste_areas(prj: &mut Project, from: &Part, number: &str, areas: &[areas::Area]) -> Vec<areas::Area> {
+    let Some(mut part) = project_part(prj, number).map(Cow::into_owned) else { return Vec::new() };
+    let changed = areas::paste(from, &mut part, areas);
+    if let Some(stored) = prj.parts.iter_mut().find(|p| p.number == number).filter(|_| !changed.is_empty()) {
+        *stored = part;
+    }
+    changed
+}
+
+/// Copies part `number` of the project as the new part `to` with the chosen of its variants ([`variant::copies`]).
+/// Gives the numbers added; None changes nothing.
+pub fn copy_part(prj: &mut Project, number: &str, to: &str, variants: &[String]) -> Option<Vec<String>> {
+    let find = |n: &str| prj.parts.iter().find(|p| p.number == n).cloned();
+    let made = variant::copies(number, to, variants, &find, &|n| find(n).is_some())?;
+    let sources: Vec<&str> = std::iter::once(number).chain(variants.iter().map(String::as_str)).collect();
+    let numbers: Vec<String> = made.iter().map(|p| p.number.clone()).collect();
+    prj.parts.extend(made);
+    for (from, to) in sources.into_iter().zip(&numbers) {
+        crate::model::unreadable::unknown::carry(prj, from, to);
+    }
+    Some(numbers)
+}
+
 /// Copies part `number` into the project as it is stored, a variant with its bases along the chain
 /// (roadmap 2.22), each from `find` where the project lacks it. A chain that comes back to a part
 /// met before ends there.

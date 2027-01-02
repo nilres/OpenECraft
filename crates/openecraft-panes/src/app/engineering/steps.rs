@@ -68,6 +68,8 @@ pub enum Step {
     SameNumber { strip: String, on: bool },
     /// The external side of the terminals is the lower one, or the upper one.
     ExternalBelow { strip: String, on: bool },
+    /// The reports that do not show the strip.
+    LeftOut { strip: String, reports: std::collections::BTreeSet<StripReport> },
     JumperKind { strip: String, jumper: u32, kind: JumperKind },
     RenumberJumpers(String),
     /// A terminal (by its designation) moved before another one (none: to the end).
@@ -293,6 +295,11 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
         Step::SameNumber { strip, on } => {
             terminals(plugins)?;
             run_named(session, plugins, "set_strip", json!({ "strip": strip, "same_number": on })).map(|_| None)
+        }
+        Step::LeftOut { strip, reports } => {
+            terminals(plugins)?;
+            let names: Vec<&str> = reports.iter().map(|r| r.report().name()).collect();
+            run_named(session, plugins, "set_strip", json!({ "strip": strip, "left_out_of": names.join(",") })).map(|_| None)
         }
         Step::ExternalBelow { strip, on } => {
             terminals(plugins)?;
