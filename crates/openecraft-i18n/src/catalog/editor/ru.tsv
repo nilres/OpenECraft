@@ -4423,3 +4423,7 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Список труб / трубок
 🔎 Data portal	🔎 Портал данных
 🗄 Parts database	🗄 База данных изделий
+Connect free cores to free terminals	Подключить свободные жилы к свободным клеммам
+Cores connected to free terminals: {}.	Жил подключено к свободным клеммам: {}.
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Каждая свободная жила подключается на обеих колодках к клемме, которой ещё нет ни на одной странице и к которой ничего не подключено
+No free terminal of their kind on both strips for the cores {}	На обеих колодках нет свободной клеммы нужного вида для жил {}

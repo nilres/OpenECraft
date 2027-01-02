@@ -6645,3 +6645,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rohr- / Schlauchmaterialliste	📊 Liste des tubes / tuyauteries	📊 Lista de tubos / tuberías
 🔎 Data portal	🔎 Data Portal	🔎 Portail de données	🔎 Portal de datos
 🗄 Parts database	🗄 Artikeldatenbank	🗄 Base d'articles	🗄 Base de datos de artículos
+Connect free cores to free terminals	Freie Adern an freie Klemmen anschließen	Raccorder les conducteurs libres à des bornes libres	Conectar los conductores libres a bornes libres
+Cores connected to free terminals: {}.	An freie Klemmen angeschlossene Adern: {}.	Conducteurs raccordés à des bornes libres : {}.	Conductores conectados a bornes libres: {}.
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Jede freie Ader kommt auf beiden Leisten an eine Klemme, die noch auf keiner Seite ist und an der nichts angeschlossen ist	Chaque conducteur libre va sur une borne des deux borniers qui n'est encore sur aucune page et à laquelle rien n'est raccordé	Cada conductor libre va a un borne de ambas regletas que aún no está en ninguna página y al que no hay nada conectado
+No free terminal of their kind on both strips for the cores {}	Auf beiden Leisten keine freie Klemme ihrer Art für die Adern {}	Pas de borne libre de leur type sur les deux borniers pour les conducteurs {}	Ningún borne libre de su tipo en ambas regletas para los conductores {}

@@ -2000,3 +2000,4 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {}: part {} is discontinued	{}: изделие {} снято с производства
 {}: part {} is discontinued, successor {}	{}: изделие {} снято с производства, преемник {}
 {}: the program to run is missing	{}: отсутствует запускаемая программа
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Подключить жилы к клеммам колодок, которых ещё нет ни на одной странице и к которым ничего не подключено, вместо создания новых; without_terminal называет оставшиеся жилы

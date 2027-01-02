@@ -4428,3 +4428,7 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista tubi / tubazioni
 🔎 Data portal	🔎 Data Portal
 🗄 Parts database	🗄 Database articoli
+Connect free cores to free terminals	Collega i conduttori liberi a morsetti liberi
+Cores connected to free terminals: {}.	Conduttori collegati a morsetti liberi: {}.
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Ogni conduttore libero va su un morsetto di entrambe le morsettiere che non è ancora su nessuna pagina e a cui non è collegato nulla
+No free terminal of their kind on both strips for the cores {}	Nessun morsetto libero del loro tipo su entrambe le morsettiere per i conduttori {}

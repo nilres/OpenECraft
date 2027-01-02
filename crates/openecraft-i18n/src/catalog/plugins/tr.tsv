@@ -2091,3 +2091,4 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {}: part {} is discontinued	{}: {} parçasının üretimi durduruldu
 {}: part {} is discontinued, successor {}	{}: {} parçasının üretimi durduruldu, halefi {}
 {}: the program to run is missing	{}: çalıştırılacak program eksik
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Yenilerini oluşturmak yerine damarları, dizilerin henüz hiçbir sayfada olmayan ve hiçbir şeyin bağlı olmadığı klemenslerine yerleştir; without_terminal kalan damarları belirtir

@@ -4294,3 +4294,7 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 チューブ / 配管リスト
 🔎 Data portal	🔎 データポータル
 🗄 Parts database	🗄 部品データベース
+Connect free cores to free terminals	空き芯線を空き端子に接続
+Cores connected to free terminals: {}.	空き端子に接続した芯線: {}。
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	空き芯線ごとに、両方の端子台で、まだどのページにもなく何も接続されていない端子に接続します
+No free terminal of their kind on both strips for the cores {}	次の芯線に合う種類の空き端子が両方の端子台にありません: {}

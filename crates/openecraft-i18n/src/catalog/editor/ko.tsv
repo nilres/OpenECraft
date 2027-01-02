@@ -4289,3 +4289,7 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 튜브 / 배관 목록
 🔎 Data portal	🔎 데이터 포털
 🗄 Parts database	🗄 부품 데이터베이스
+Connect free cores to free terminals	빈 심선을 빈 단자에 연결
+Cores connected to free terminals: {}.	빈 단자에 연결된 심선: {}.
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	빈 심선마다 두 단자대에서 아직 어느 페이지에도 없고 아무것도 연결되지 않은 단자에 연결합니다
+No free terminal of their kind on both strips for the cores {}	두 단자대에 다음 심선의 종류에 맞는 빈 단자가 없습니다: {}

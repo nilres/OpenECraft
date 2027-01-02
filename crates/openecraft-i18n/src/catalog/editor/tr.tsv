@@ -4564,3 +4564,7 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Tüp / boru listesi
 🔎 Data portal	🔎 Veri portalı
 🗄 Parts database	🗄 Parça veritabanı
+Connect free cores to free terminals	Boş damarları boş klemenslere bağla
+Cores connected to free terminals: {}.	Boş klemenslere bağlanan damarlar: {}.
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Her boş damar, iki dizide de henüz hiçbir sayfada olmayan ve hiçbir şeyin bağlı olmadığı bir klemense gider
+No free terminal of their kind on both strips for the cores {}	Şu damarlar için iki dizide de kendi türünde boş klemens yok: {}

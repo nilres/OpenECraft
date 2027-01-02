@@ -1605,6 +1605,21 @@ fn free_cores_are_connected_to_spare_terminals_in_one_step() {
     assert!(run(&mut s, "connect_spare_cores", json!({ "cable": "-W9" })).unwrap_err().contains("No cable"));
 }
 
+#[test]
+fn free_cores_go_on_the_free_terminals_of_the_strips() {
+    let mut s = crate::builtin::testing::with_project(two_strips());
+    let free = json!({ "cable": "-W1", "free_terminals": true });
+    let none = run(&mut s, "connect_spare_cores", free.clone()).unwrap();
+    assert_eq!((&none["connected"], &none["without_terminal"]), (&json!([]), &json!(["3", "GNYE"])));
+    for strip in ["-X1", "-X2"] {
+        run(&mut s, "generate_terminals", json!({ "strip": strip, "designations": "8" })).unwrap();
+    }
+    let done = run(&mut s, "connect_spare_cores", free).unwrap();
+    assert_eq!(done["connected"], json!([{ "core": "3", "terminals": ["8", "8"], "pe": false }]));
+    assert_eq!(done["without_terminal"], json!(["GNYE"]));
+    assert_eq!(s.project().unwrap().unplaced_functions().count(), 2);
+}
+
 /// F09.10: a line drawn by hand takes the cores of the standard cable, not its part.
 #[test]
 fn a_drawn_line_takes_the_cores_of_the_standard_cable() {

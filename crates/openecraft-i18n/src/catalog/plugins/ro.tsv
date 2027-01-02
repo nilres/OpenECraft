@@ -2000,3 +2000,4 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {}: part {} is discontinued	{}: articolul {} este scos din fabricație
 {}: part {} is discontinued, successor {}	{}: articolul {} este scos din fabricație, succesor {}
 {}: the program to run is missing	{}: lipsește programul de executat
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Pune conductoarele pe cleme ale șirurilor care nu sunt încă pe nicio pagină și la care nu este conectat nimic, în loc să creeze altele noi; without_terminal indică conductoarele rămase

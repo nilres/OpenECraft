@@ -2001,3 +2001,4 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {}: part {} is discontinued	{}: l'articolo {} è fuori produzione
 {}: part {} is discontinued, successor {}	{}: l'articolo {} è fuori produzione, successore {}
 {}: the program to run is missing	{}: manca il programma da eseguire
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Mettere i conduttori su morsetti delle morsettiere che non sono ancora su nessuna pagina e a cui non è collegato nulla, invece di crearne di nuovi; without_terminal indica i conduttori rimasti

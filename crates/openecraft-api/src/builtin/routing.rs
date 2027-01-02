@@ -469,6 +469,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free"),
         params: &[
             param("cable", Kind::Str, tr_const!("Cable tag")),
+            optional("free_terminals", Kind::Bool, tr_const!("Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left")),
             optional("dry_run", Kind::Bool, tr_const!("Only list the terminals, change nothing")),
         ],
         run: connect_spare_cores,
@@ -2081,12 +2082,14 @@ fn connect_spare_cores(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let prj = ctx.project();
     let tag = a.req("cable").to_string();
     let id = prj.cables[cable_index(prj, &tag)?].id;
-    let plan = spare_ends::plan(prj, &drawn(prj), &tag)?;
+    let terminals = if a.flag("free_terminals") { spare_ends::Use::Free } else { spare_ends::Use::New };
+    let plan = spare_ends::plan(prj, &drawn(prj), &tag, terminals)?;
     let answer = json!({
         "cable": tag,
         "strips": plan.strips,
         "connected": plan.cores.iter().map(|c| json!({ "core": c.core, "terminals": c.terminals, "pe": c.pe })).collect::<Vec<_>>(),
         "shields_left": plan.shields,
+        "without_terminal": plan.without,
     });
     if plan.cores.is_empty() || a.flag("dry_run") {
         return Ok(answer);

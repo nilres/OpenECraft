@@ -4428,3 +4428,7 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Buis- / leidinglijst
 🔎 Data portal	🔎 Dataportaal
 🗄 Parts database	🗄 Artikeldatabase
+Connect free cores to free terminals	Vrije aders op vrije klemmen aansluiten
+Cores connected to free terminals: {}.	Op vrije klemmen aangesloten aders: {}.
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Elke vrije ader komt op beide stroken op een klem die nog op geen pagina staat en waarop niets is aangesloten
+No free terminal of their kind on both strips for the cores {}	Geen vrije klem van hun soort op beide stroken voor de aders {}

@@ -4429,3 +4429,7 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Cső- / tömlőanyag-lista
 🔎 Data portal	🔎 Adatportál
 🗄 Parts database	🗄 Alkatrész-adatbázis
+Connect free cores to free terminals	Szabad erek bekötése szabad kapcsokra
+Cores connected to free terminals: {}.	Szabad kapcsokra bekötött erek: {}.
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Minden szabad ér mindkét sorkapcson olyan kapocsra kerül, amely még egyetlen oldalon sincs, és amelyre semmi sincs bekötve
+No free terminal of their kind on both strips for the cores {}	Mindkét sorkapcson nincs a fajtájuknak megfelelő szabad kapocs a következő erekhez: {}

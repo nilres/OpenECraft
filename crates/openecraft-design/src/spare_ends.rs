@@ -1,12 +1,13 @@
 //! The free cores of a cable between two terminal strips on spare terminals (roadmap F09.3): each core
 //! gets a terminal on both strips, on no page yet ([`Project::unplaced_functions`]), and its row carries
-//! the connection between them. Placed later, the terminals keep their ids and so the core its connection.
+//! the connection between them. Or the core goes on terminals of the strips that are free already. Placed later,
+//! the terminals keep their ids and so the core its connection.
 
 use crate::core_rules::{core_kind, Kind};
 use crate::model::connection::ConnectionKey;
 use crate::model::*;
 use crate::netlist::{Connection, PinRef};
-use crate::strips;
+use crate::strips::{self, Terminal};
 use crate::{line, panel, terminal_gen};
 use openecraft_i18n::tr_fmt;
 use std::collections::{BTreeSet, HashSet};
@@ -18,6 +19,18 @@ pub struct SpareCore {
     pub pe: bool,
     /// The designations of its terminals on [`Plan::strips`].
     pub terminals: [String; 2],
+    /// The terminals by symbol id where they exist already ([`Use::Free`]).
+    ids: Option<[u64; 2]>,
+}
+
+/// Which terminals the cores get.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Use {
+    /// A new one on both strips.
+    #[default]
+    New,
+    /// Terminals the strips have that are on no page and that nothing connects.
+    Free,
 }
 
 /// What [`apply`] does for a cable.
@@ -30,10 +43,12 @@ pub struct Plan {
     pub cores: Vec<SpareCore>,
     /// Free shield cores: there is no shield terminal, so they stay free.
     pub shields: Vec<String>,
+    /// Cores for which a strip has no free terminal of their kind ([`Use::Free`]).
+    pub without: Vec<String>,
 }
 
 /// The plan for the cable `tag`, or why it has none. `conns`: the connections of the project.
-pub fn plan(prj: &Project, conns: &[Connection], tag: &str) -> Result<Plan, String> {
+pub fn plan(prj: &Project, conns: &[Connection], tag: &str, terminals: Use) -> Result<Plan, String> {
     let cable = prj.cable(tag).ok_or_else(|| tr_fmt!("No cable {}", tag))?;
     if cable.media.is_fluid() {
         return Err(tr_fmt!("Line {} carries hoses, not connections", tag));
@@ -63,9 +78,40 @@ pub fn plan(prj: &Project, conns: &[Connection], tag: &str) -> Result<Plan, Stri
     let names = cable.core_list();
     let free: Vec<&String> = names.iter().filter(|n| used.insert(n.as_str())).collect();
     let (shields, free): (Vec<&String>, Vec<&String>) = free.into_iter().partition(|n| core_kind(n) == Kind::Shield);
-    let numbers = strips.map(|s| next_numbers(prj, s, free.len()));
-    let cores = free.iter().enumerate().map(|(i, n)| SpareCore { core: n.to_string(), pe: core_kind(n) == Kind::Protective, terminals: [0, 1].map(|k| numbers[k][i].clone()) }).collect();
-    Ok(Plan { strips: strips.map(String::from), bottom: [below(first.a), below(first.b)], cores, shields: shields.into_iter().cloned().collect() })
+    let mut without = Vec::new();
+    let cores = match terminals {
+        Use::New => {
+            let numbers = strips.map(|s| next_numbers(prj, s, free.len()));
+            free.iter().enumerate().map(|(i, n)| SpareCore { core: n.to_string(), pe: core_kind(n) == Kind::Protective, terminals: [0, 1].map(|k| numbers[k][i].clone()), ids: None }).collect()
+        }
+        Use::Free => {
+            let [mut one, mut other] = strips.map(|s| free_terminals(prj, s));
+            let mut cores = Vec::new();
+            for n in free {
+                let pe = core_kind(n) == Kind::Protective;
+                let at = |list: &[(Terminal, bool)]| list.iter().position(|t| t.1 == pe);
+                let (Some(i), Some(j)) = (at(&one), at(&other)) else {
+                    without.push(n.clone());
+                    continue;
+                };
+                let (a, b) = (one.remove(i).0, other.remove(j).0);
+                cores.push(SpareCore { core: n.clone(), pe, terminals: [a.label, b.label], ids: Some([a.id, b.id]) });
+            }
+            cores
+        }
+    };
+    Ok(Plan { strips: strips.map(String::from), bottom: [below(first.a), below(first.b)], cores, shields: shields.into_iter().cloned().collect(), without })
+}
+
+/// The terminals of `strip` on no page that no core and no jumper connects, in strip order, each with
+/// whether it is a protective earth terminal.
+fn free_terminals(prj: &Project, strip: &str) -> Vec<(Terminal, bool)> {
+    let mut taken: HashSet<u64> = prj.cables.iter().flat_map(|c| &c.core_rows).filter_map(|r| r.connection).flat_map(|k| k.ends()).map(|e| e.0).collect();
+    taken.extend(prj.strips.get(strip).iter().flat_map(|d| &d.links).flat_map(|l| [l.a.symbol, l.b.symbol]));
+    strips::unplaced_terminals(prj, strip).into_iter().filter(|t| !taken.contains(&t.id)).map(|t| {
+        let pe = strips::is_pe_symbol(&strips::symbol_of(prj, &t).sym);
+        (t, pe)
+    }).collect()
 }
 
 /// The `count` designations after the highest number of `strip`.
@@ -76,15 +122,23 @@ fn next_numbers(prj: &Project, strip: &str, count: usize) -> Vec<String> {
     (u64::from(last) + 1..).map(|n| n.to_string()).filter(|n| !taken.contains(n)).take(count).collect()
 }
 
-/// Makes the terminals of `plan` and puts the cores of the cable `tag` between them.
+/// Makes the terminals of `plan` that are new and puts the cores of the cable `tag` between them.
 pub fn apply(prj: &mut Project, tag: &str, plan: &Plan) -> Result<(), String> {
-    let mut ends: [Vec<(u64, usize)>; 2] = Default::default();
-    for (k, strip) in plan.strips.iter().enumerate() {
-        let new: Vec<(String, bool)> = plan.cores.iter().map(|c| (c.terminals[k].clone(), c.pe)).collect();
-        let ids = panel::refitting(prj, strip, |prj| terminal_gen::append(prj, strip, &new))?;
-        let pin = |pe: bool| prj.symbol(if pe { strips::PE_SYMBOL } else { "term" }).and_then(|d| d.side_pins(plan.bottom[k]).first().copied()).unwrap_or(0);
-        ends[k] = ids.into_iter().zip(&plan.cores).map(|(id, c)| (id, pin(c.pe))).collect();
+    if plan.cores.is_empty() {
+        return Ok(());
     }
+    // The terminals of each core on both strips: those there are, or new ones.
+    let mut ids: [Vec<u64>; 2] = [0, 1].map(|k| plan.cores.iter().filter_map(|c| Some(c.ids?[k])).collect());
+    if ids[0].is_empty() {
+        for (k, strip) in plan.strips.iter().enumerate() {
+            let new: Vec<(String, bool)> = plan.cores.iter().map(|c| (c.terminals[k].clone(), c.pe)).collect();
+            ids[k] = panel::refitting(prj, strip, |prj| terminal_gen::append(prj, strip, &new))?;
+        }
+    }
+    let ends = [0, 1].map(|k| ids[k].iter().map(|&id| {
+        let sym = prj.unplaced_functions().find(|s| s.id == id).and_then(|s| prj.symbol(&s.sym));
+        (id, sym.and_then(|d| d.side_pins(plan.bottom[k]).first().copied()).unwrap_or(0))
+    }).collect::<Vec<_>>());
     let index = prj.cables.iter().position(|c| c.tag == tag).ok_or_else(|| tr_fmt!("No cable {}", tag))?;
     for (i, c) in plan.cores.iter().enumerate() {
         let id = if prj.cables[index].core_row(&c.core).is_some() { 0 } else { prj.new_id() };

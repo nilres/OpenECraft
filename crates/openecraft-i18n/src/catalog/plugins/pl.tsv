@@ -2004,3 +2004,4 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued	{}: artykuł {} jest wycofany
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Umieścić żyły na zaciskach listew, które nie są jeszcze na żadnej stronie i do których nic nie jest podłączone, zamiast tworzyć nowe; without_terminal podaje pozostałe żyły

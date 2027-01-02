@@ -2001,3 +2001,4 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {}: part {} is discontinued	{}: a peça {} foi descontinuada
 {}: part {} is discontinued, successor {}	{}: a peça {} foi descontinuada, sucessora {}
 {}: the program to run is missing	{}: o programa a executar está ausente
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Colocar os condutores em bornes das réguas que ainda não estão em nenhuma página e aos quais nada está conectado, em vez de criar novos; without_terminal indica os condutores restantes

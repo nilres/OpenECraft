@@ -4428,3 +4428,7 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rör- / slanglista
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabas
+Connect free cores to free terminals	Anslut lediga ledare till lediga plintar
+Cores connected to free terminals: {}.	Ledare anslutna till lediga plintar: {}.
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Varje ledig ledare hamnar på en plint på båda raderna som ännu inte är på någon sida och som inget är anslutet till
+No free terminal of their kind on both strips for the cores {}	Ingen ledig plint av deras slag på båda raderna för ledarna {}

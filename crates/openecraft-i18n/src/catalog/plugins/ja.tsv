@@ -1974,3 +1974,4 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {}: part {} is discontinued	{}: 部品 {} は生産終了です
 {}: part {} is discontinued, successor {}	{}: 部品 {} は生産終了です。後継品 {}
 {}: the program to run is missing	{}: 実行するプログラムがありません
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	新しい端子を作成する代わりに、端子台のまだどのページにもなく何も接続されていない端子に芯線を接続します。without_terminal は残りの芯線を示します

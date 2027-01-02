@@ -239,28 +239,12 @@ impl CablesPane {
                                 out.rename = Some(c.id);
                                 ui.close();
                             }
-                            for (all, text, hint) in [
-                                (false, tr("Reassign cores"), tr("Protective conductors on protective cores, shields on shields, colour and cross-section as the wires ask; cores that fit stay")),
-                                (true, tr("Reassign all cores"), tr("The same rules, all cores anew in the order of the drawing")),
-                            ] {
-                                if !c.media.is_fluid() && ui.add_enabled(can.cores, egui::Button::new(text)).on_hover_text(hint).clicked() {
-                                    out.command = Some(("reassign_cores", json!({ "cable": c.tag, "all": all })));
-                                    ui.close();
-                                }
-                            }
                             if !c.media.is_fluid() && ui.add_enabled(can.cores, egui::Button::new(tr("Place cores one by one"))).on_hover_text(tr("Click the wires one after the other: each takes the next free core of the cable")).clicked() {
                                 out.place_cores = Some(c.tag.clone());
                                 ui.close();
                             }
-                            let hint = tr("Wires on no cable between the same devices as this cable get its free cores, each one that fits");
-                            if !c.media.is_fluid() && ui.add_enabled(can.cores, egui::Button::new(tr("Collect connections"))).on_hover_text(hint).clicked() {
-                                out.command = Some(("collect_cable_connections", json!({ "cable": c.tag })));
-                                ui.close();
-                            }
-                            let hint = tr("Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later");
-                            if !c.media.is_fluid() && ui.add_enabled(can.cores, egui::Button::new(tr("Connect free cores to spare terminals"))).on_hover_text(hint).clicked() {
-                                out.command = Some(("connect_spare_cores", json!({ "cable": c.tag })));
-                                ui.close();
+                            if !c.media.is_fluid() {
+                                core_steps(ui, c, can.cores, &mut out.command);
                             }
                             if ui.add_enabled(line.is_none(), egui::Button::new(tr("Draw cable definition"))).on_disabled_hover_text(line.unwrap_or_default()).clicked() {
                                 out.draw = Some(c.tag.clone());
@@ -274,6 +258,33 @@ impl CablesPane {
             }
         });
         out
+    }
+}
+
+/// The steps of the context menu that put connections on the cores of the cable `c`.
+fn core_steps(ui: &mut egui::Ui, c: &Cable, enabled: bool, command: &mut Option<(&'static str, Value)>) {
+    for (all, text, hint) in [
+        (false, tr("Reassign cores"), tr("Protective conductors on protective cores, shields on shields, colour and cross-section as the wires ask; cores that fit stay")),
+        (true, tr("Reassign all cores"), tr("The same rules, all cores anew in the order of the drawing")),
+    ] {
+        if ui.add_enabled(enabled, egui::Button::new(text)).on_hover_text(hint).clicked() {
+            *command = Some(("reassign_cores", json!({ "cable": c.tag, "all": all })));
+            ui.close();
+        }
+    }
+    let hint = tr("Wires on no cable between the same devices as this cable get its free cores, each one that fits");
+    if ui.add_enabled(enabled, egui::Button::new(tr("Collect connections"))).on_hover_text(hint).clicked() {
+        *command = Some(("collect_cable_connections", json!({ "cable": c.tag })));
+        ui.close();
+    }
+    for (free, text, hint) in [
+        (false, tr("Connect free cores to spare terminals"), tr("Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later")),
+        (true, tr("Connect free cores to free terminals"), tr("Each free core goes on a terminal of both strips that is on no page yet and that nothing connects")),
+    ] {
+        if ui.add_enabled(enabled, egui::Button::new(text)).on_hover_text(hint).clicked() {
+            *command = Some(("connect_spare_cores", json!({ "cable": c.tag, "free_terminals": free })));
+            ui.close();
+        }
     }
 }
 
@@ -377,15 +388,23 @@ fn with_misfits(mut text: String, prj: &Project, connections: &[Connection], ans
     text
 }
 
-/// What `connect_spare_cores` answered, as the editor tells it.
-pub fn spares_connected(answer: &Value) -> String {
+/// What `connect_spare_cores` answered, as the editor tells it; `free`: asked for terminals there are.
+pub fn spares_connected(answer: &Value, free: bool) -> String {
     let list = |key: &str| answer[key].as_array().cloned().unwrap_or_default();
-    let (cores, shields) = (list("connected").len(), list("shields_left"));
-    let mut text = if cores == 0 { tr("The cable has no free core to connect.").to_string() } else { tr_fmt!("Cores connected: {}, new spare terminals: {}.", cores, 2 * cores) };
-    if !shields.is_empty() {
-        let names: Vec<&str> = shields.iter().filter_map(Value::as_str).collect();
+    let names = |list: &[Value]| list.iter().filter_map(Value::as_str).collect::<Vec<_>>().join(" ");
+    let (cores, shields, without) = (list("connected").len(), list("shields_left"), list("without_terminal"));
+    let mut text = match (cores, free, without.is_empty()) {
+        (0, _, true) => tr("The cable has no free core to connect.").to_string(),
+        (_, true, _) => tr_fmt!("Cores connected to free terminals: {}.", cores),
+        _ => tr_fmt!("Cores connected: {}, new spare terminals: {}.", cores, 2 * cores),
+    };
+    if !without.is_empty() {
         text.push('\n');
-        text.push_str(&tr_fmt!("Shield cores left free: {}", names.join(" ")));
+        text.push_str(&tr_fmt!("No free terminal of their kind on both strips for the cores {}", names(&without)));
+    }
+    if !shields.is_empty() {
+        text.push('\n');
+        text.push_str(&tr_fmt!("Shield cores left free: {}", names(&shields)));
     }
     text
 }

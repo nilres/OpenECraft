@@ -2001,3 +2001,4 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {}: part {} is discontinued	{}: artikel {} er udgået
 {}: part {} is discontinued, successor {}	{}: artikel {} er udgået, efterfølger {}
 {}: the program to run is missing	{}: programmet, der skal køres, mangler
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Læg lederne på klemmer i rækkerne, som endnu ikke er på nogen side, og som intet er tilsluttet, i stedet for at lave nye; without_terminal angiver de ledere, der er tilbage

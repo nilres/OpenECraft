@@ -4424,3 +4424,7 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista de tubos / tubulações
 🔎 Data portal	🔎 Portal de dados
 🗄 Parts database	🗄 Banco de dados de peças
+Connect free cores to free terminals	Conectar condutores livres a bornes livres
+Cores connected to free terminals: {}.	Condutores conectados a bornes livres: {}.
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Cada condutor livre vai para um borne das duas réguas que ainda não está em nenhuma página e ao qual nada está conectado
+No free terminal of their kind on both strips for the cores {}	Nenhum borne livre do seu tipo nas duas réguas para os condutores {}

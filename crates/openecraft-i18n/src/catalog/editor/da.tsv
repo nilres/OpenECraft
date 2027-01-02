@@ -4428,3 +4428,7 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rør- / slangeliste
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabase
+Connect free cores to free terminals	Tilslut frie ledere til frie klemmer
+Cores connected to free terminals: {}.	Ledere tilsluttet frie klemmer: {}.
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Hver fri leder kommer på en klemme på begge rækker, som endnu ikke er på nogen side, og som intet er tilsluttet
+No free terminal of their kind on both strips for the cores {}	Ingen fri klemme af deres slags på begge rækker til lederne {}

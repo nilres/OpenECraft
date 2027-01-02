@@ -1073,7 +1073,10 @@ conexión del hilo en un punto y responde con los conductores que siguen libres 
 la conexión.
 `collect_cable_connections` (`cable`, `connections`, `dry_run`) pone las conexiones sin cable entre los mismos aparatos que las dibujadas del cable en sus conductores libres según las mismas reglas: `collected` con el conductor de cada una, `not_fitting` como arriba. `connect_spare_cores` (`cable`, `dry_run`) da a cada conductor
 libre de un cable entre dos regletas de bornes un nuevo borne de reserva en ambas, aún en ninguna página; los lista en `connected` y los
-conductores de pantalla libres en `shields_left`, y `list_cable_cores` nombra los bornes en `spare_terminals`. La
+conductores de pantalla libres en `shields_left`, y `list_cable_cores` nombra los bornes en `spare_terminals`.
+Con `free_terminals` pone los conductores en bornes de las regletas que no están en ninguna página y a los que no hay
+nada conectado en lugar de crear nuevos; `without_terminal` indica los conductores que quedan.
+La
 comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
 que nombra su artículo.
 Una línea agrupa un medio (`media` de `add_cable` y `set_cable`: `cable`, `conduit`, `pipe`, `hose` o

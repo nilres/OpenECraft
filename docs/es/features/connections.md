@@ -113,7 +113,9 @@ protección recibe bornes de tierra. Una conexión del cable tiene que estar dib
 qué regletas y qué lado de los bornes. Los nuevos bornes no están todavía en ninguna página. Las regletas de bornes
 y el diagrama de cables los muestran, y un borne colocado más tarde conserva su conductor. Un conductor de pantalla
 libre queda libre y se indica, porque no hay borne de pantalla. Al borrar uno de los bornes, su conductor queda
-libre.
+libre. *Conectar los conductores libres a bornes libres* toma bornes que las regletas ya tienen en lugar de crear
+nuevos: los que aún no están en ninguna página, sin conductor ni puente, en el orden de la regleta, un conductor de
+protección solo en un borne de tierra. Los conductores sin borne libre en ambas regletas se indican.
 
 ## Definiciones de conexión y de cable
 

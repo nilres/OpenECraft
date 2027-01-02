@@ -113,7 +113,10 @@ un conducteur de protection reçoit des bornes de terre. Une liaison du câble d
 l'autre : elle indique quels borniers et quel côté des bornes. Les nouvelles bornes ne sont encore sur aucune
 page. Les borniers et le schéma de câbles les montrent, et une borne placée plus tard garde son conducteur. Un
 conducteur de blindage libre reste libre et est nommé, car il n'y a pas de borne de blindage. Supprimer une de
-ces bornes libère son conducteur.
+ces bornes libère son conducteur. *Raccorder les conducteurs libres à des bornes libres* prend des bornes que
+les borniers ont déjà au lieu d'en créer : celles qui ne sont encore sur aucune page, sans conducteur ni pont,
+dans l'ordre du bornier, un conducteur de protection seulement sur une borne de terre. Les conducteurs sans borne
+libre sur les deux borniers sont nommés.
 
 ## Définitions de liaison et de câble
 

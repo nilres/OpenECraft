@@ -4424,3 +4424,7 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Seznam trubek / potrubí
 🔎 Data portal	🔎 Datový portál
 🗄 Parts database	🗄 Databáze artiklů
+Connect free cores to free terminals	Připojit volné žíly na volné svorky
+Cores connected to free terminals: {}.	Žíly připojené na volné svorky: {}.
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Každá volná žíla přijde na obou svorkovnicích na svorku, která ještě není na žádné stránce a na kterou není nic připojeno
+No free terminal of their kind on both strips for the cores {}	Na obou svorkovnicích není volná svorka jejich druhu pro žíly {}

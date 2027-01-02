@@ -117,7 +117,10 @@ Schutzleiterader erhält Schutzleiterklemmen. Eine Verbindung des Kabels muss vo
 sein: Sie sagt, welche Leisten und welche Seite der Klemmen. Die neuen Klemmen sind noch auf keiner Seite. Die
 Klemmenleisten und der Kabelplan zeigen sie, und eine später platzierte Klemme behält ihre Ader. Eine freie
 Schirmader bleibt frei und wird genannt, da es keine Schirmklemme gibt. Wird eine der Klemmen gelöscht, ist
-ihre Ader wieder frei.
+ihre Ader wieder frei. *Freie Adern an freie Klemmen anschließen* nimmt Klemmen, die die Leisten schon haben,
+statt neue anzulegen: die noch auf keiner Seite sind, ohne Ader und ohne Brücke, in der Reihenfolge der Leiste,
+eine Schutzleiterader nur auf eine Schutzleiterklemme. Adern, für die nicht auf beiden Leisten eine Klemme frei
+ist, werden genannt.
 
 ## Verbindungs- und Kabeldefinitionen
 

@@ -4287,3 +4287,7 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 管材 / 管道列表
 🔎 Data portal	🔎 数据门户
 🗄 Parts database	🗄 部件数据库
+Connect free cores to free terminals	将空闲线芯连接到空闲端子
+Cores connected to free terminals: {}.	已连接到空闲端子的线芯：{}。
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	每根空闲线芯在两个端子排上各连接到一个尚未在任何页面上且没有任何连接的端子
+No free terminal of their kind on both strips for the cores {}	两个端子排上没有适合以下线芯类型的空闲端子：{}
