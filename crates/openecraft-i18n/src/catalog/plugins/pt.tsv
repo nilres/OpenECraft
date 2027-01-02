@@ -91,6 +91,7 @@ Also the terminal parts that do not fit, with the reason	Também as peças de bo
 Also what inactive project options switch off; these hits name their option	Também o que as opções de projeto inativas desativam; estes resultados indicam a sua opção
 Altitude of the site in m	Altitude do local em m
 Ambient temperature of the conductors in °C	Temperatura ambiente dos condutores em °C
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	Um ponto de encaixe tem handle_x e handle_y e é para uma macro de itens de uma página
 An object without a value of its own takes the value of the innermost region that contains it and has one	Um objeto sem valor próprio recebe o valor da região mais interna que o contém e tem um
 An outline is the shape and the size of the cutout	Um contorno é a forma e o tamanho do recorte
 An outline needs {} points at least	Um contorno precisa de pelo menos {} pontos
@@ -405,6 +406,7 @@ Draws a wire through two or more points	Desenha um fio por dois ou mais pontos
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Desenha os fios em sua cor nas páginas de esquema elétrico e na exportação PDF / SVG, ou em preto
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	Desenha fios entre pontos de conexão livres de símbolos voltados uns para os outros e até os braços livres de peças em T e cantos
 Drilling list of a sheet (CSV)	Lista de furação de uma chapa (CSV)
+Drilling pattern for those of the devices whose part has it; empty for the part's own	Padrão de furação para os dispositivos cujo artigo o possui; vazio para o próprio do artigo
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	Classes EMC dos cabos (saída de acionamento, analógico, potência, sinal, blindagem) e os problemas de EMC
 Each end of a dimension needs a place (x and y) or an item	Cada extremidade de uma cota precisa de um lugar (x e y) ou de um elemento
 Earth electrode: its name	Eletrodo de aterramento: o seu nome
@@ -511,6 +513,7 @@ Functional assignment filter (==)	Filtro de atribuição funcional (==)
 Functions with an adopted tag keep it instead of adopting that of their new neighbour	Funções com uma identificação assumida a mantêm em vez de assumir a do novo vizinho
 Furniture: its id as list_lighting shows it	Mobília: seu id como list_lighting o mostra
 Further device tags of the loop, separated by commas or blanks	Outros identificadores de dispositivo da malha, separados por vírgulas ou espaços
+Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	Mais páginas para uma macro de várias páginas, na ordem em que são inseridas após page: nomes de páginas separados por vírgulas (não com ids)
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Outros parâmetros da exportação como nome=valor, separados por vírgulas (consulte list_exports), por exemplo, harness=-WH1
 Fuse overview	Visão geral dos fusíveis
 Gap between devices side by side	Espaço entre dispositivos lado a lado
@@ -528,6 +531,7 @@ Give a macro or the name of one the project has	Indique uma macro ou o nome de u
 Give connections, pages or devices, not several of them	Indique conexões, páginas ou dispositivos, não vários deles
 Give either a page or a building and a level	Informe uma página ou um edifício e um nível
 Give either before or steps	Informe before ou steps
+Give either ids or pages: a macro of several pages holds them whole	Indique ids ou pages: uma macro de várias páginas contém-nas inteiras
 Give either view or definition	Informe view ou definition, não ambos
 Give items to add or to release	Indique itens a incluir ou a liberar
 Give only one of {}	Informe somente um de {}
@@ -642,6 +646,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Altura interna em mm (0 = sem limite)
 Inner radius as a multiple of the thickness	Raio interno como múltiplo da espessura
 Inner width in mm (0 = no limit)	Largura interna em mm (0 = sem limite)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Ponto de encaixe, o ponto da página que vai para x e y quando a macro é inserida: x em mm (padrão: o canto superior esquerdo dos itens)
+Insertion handle: y in mm, downwards	Ponto de encaixe: y em mm, para baixo
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Insere uma macro 3D como conjunto: itens ancorados em seu lugar, os demais em relação a x / y na face
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Insere uma macro nativa com suas definições de símbolos: em uma página como caixa de macro, ou como nova página após ela se contiver uma página inteira
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Plano de instalação: os aspectos exibidos dos identificadores de dispositivo, separados por vírgula (assignment, function, installation, location, other, product ou ==, =, ++, +, #, -); all: o identificador completo
@@ -1124,7 +1130,7 @@ Only the area around the items, in the middle	Somente a área ao redor dos itens
 Only the blocks of this report, e.g. terminal_diagram	Só os blocos deste relatório, p. ex. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Somente os dispositivos desta estrutura e do que está abaixo dela, p. ex. =A1, +L1 ou =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Somente os dispositivos colados para numerar depois (-K1?); todos os outros mantêm seus identificadores
-Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Só os identificadores de um aspecto têm um campo complementar, não os códigos de um aspecto de página
+Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	Somente os furos e recortes destes itens, separados por vírgulas: tags de dispositivo ou IDs de item (padrão: todos)
 Only the items of this kind, e.g. part, symbol or title_block	Somente os itens deste tipo, p. ex. part, symbol ou title_block
 Only the items whose number starts with these segments, e.g. 1.10	Somente os itens cujo número começa com estes segmentos, ex.: 1.10
 Only the objects of this work area	Somente os objetos desta área de trabalho
@@ -1135,6 +1141,7 @@ Only the settings that come from this level: default, company, workstation, user
 Only the symbols of this device or the cable definitions of this cable (its tag)	Somente os símbolos deste dispositivo ou as definições de cabo deste cabo (sua identificação)
 Only the texts of this symbol, wire or cable definition line	Somente os textos deste símbolo, fio ou linha de definição de cabo
 Only these devices (tags separated by commas)	Somente estes dispositivos (identificadores separados por vírgulas)
+Only these faces, separated by commas: plate, door, left, right, rear, roof or bottom; door_left, door_right, plane1, plane2, ... for single sheets (default: all)	Somente estas faces, separadas por vírgulas: plate, door, left, right, rear, roof, bottom; door_left, door_right, plane1, plane2, ... para chapas avulsas (padrão: todas)
 Only these identifying letters (separated by commas, e.g. K,Q)	Somente estas letras de identificação (separadas por vírgulas, por exemplo, K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Somente estes itens, como <kind>:<key> separados por vírgulas (os nomes que a resposta lista). Um item marcado uncertain só é enviado se for indicado aqui: o histórico não mostra que o seu estado foi feito a partir do da biblioteca mestre, que o envio sobrescreve para todos
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Somente estes tipos, separados por vírgulas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
@@ -1540,6 +1547,8 @@ Shows the settings of the project check: checks switched off, changed message le
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Mostra as normas do projeto na sua ordem, as listas de tipos individuais, os itens fixados e quantos itens cada norma contém
 Shows which standard a key of a library item resolves from and which standards have it	Mostra a partir de que norma a chave de um item de biblioteca é resolvida e que normas a têm
 Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Mostra quais fios as máquinas de fios receberam: quantos são novos ou foram alterados desde então, e os fios exportados que foram excluídos ou alterados
+Side from which the holes of the horizontal mounting rails and cable ducts are counted: left, right or even (evenly spaced between both ends)	Lado a partir do qual são contados os furos dos trilhos e canaletas horizontais: left (esquerda), right (direita) ou even (distribuídos por igual entre as duas pontas)
+Side from which the holes of the vertical mounting rails and cable ducts are counted: top, bottom or even (evenly spaced between both ends)	Lado a partir do qual são contados os furos dos trilhos e canaletas verticais: top (em cima), bottom (embaixo) ou even (distribuídos por igual entre as duas pontas)
 Side of the plug the cable leaves: socket or pin (default: socket)	Lado do conector por onde sai o cabo: socket ou pin (padrão: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Lado do rack pelo qual a peça é montada: front (padrão) ou rear (nos perfis traseiros)
 Side the connection comes from: left, right, up or down (default up)	Lado de onde vem a conexão: left, right, up ou down (padrão up)
@@ -1607,8 +1616,9 @@ Structure of the target page: different (default), always or never	Estrutura da 
 Subprojects, model options and the project data check	Subprojetos, opções de modelo e a verificação dos dados do projeto
 Suggest parts	Sugerir peças
 Suggests parts for the devices that have none	Sugere peças para os dispositivos que não têm nenhuma
-Supplementary field: a second text beside the description; not for a code of a page aspect	Campo complementar: um segundo texto ao lado da descrição; não para um código de um aspecto de página
+Supplementary field: a second text beside the description	Campo complementar: um segundo texto ao lado da descrição
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Alimentação (tensão, esquema de aterramento, correntes de curto-circuito) e condições de instalação dos condutores; altera os valores informados
+Surfaces whose holes and cutouts are made by hand, unless an item says otherwise, separated by commas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; empty: none	Superfícies cujos furos e recortes são feitos à mão, salvo se um item disser outra coisa, separadas por vírgulas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; vazio: nenhuma
 Switch checks off, change message levels, accept messages as checked	Desativar verificações, alterar níveis de mensagem, aceitar mensagens como verificadas
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Ativa ou desativa uma verificação, define o nível das suas mensagens ou a sua categoria no esquema de verificação que o projeto usa (nomes conforme mostrados por list_checks)
 Switches the project options with a condition by the configurator options	Comuta as opções de projeto com condição de acordo com as opções do configurador
@@ -1644,6 +1654,7 @@ Takes over an enclosure configured in the configurator of the enclosure maker (J
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Adota o retorno da produção (CSV ou JSON): ordem, programa, operação, item, status, desvios, tempo, mensagem
 Takes pages or page items out of their project option (hidden content is shown again)	Retira páginas ou itens de página de sua opção de projeto (o conteúdo oculto é mostrado novamente)
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Tira os fios excluídos e alterados da lista de remoção, depois que a oficina os retirou
+Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	Remove o ajuste de usinagem próprio do item: feito à máquina ou à mão como a sua superfície (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	Remove a fixação: uma sincronização volta a oferecer cópias mais recentes do item
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Adota os tamanhos dos textos de um projeto criado antes de serem alturas das maiúsculas (ISO 3098): scale mantém a altura impressa, scale_round arredonda-a para 0,1 mm, keep deixa os números (os textos são impressos cerca de 11 % maiores)
 Target language code	Código do idioma de destino
@@ -1862,7 +1873,6 @@ Unknown door leaves: {}	Folhas de porta desconhecidas: {}
 Unknown earth electrode: {}	Eletrodo de aterramento desconhecido: {}
 Unknown earthing system: {}	Esquema de aterramento desconhecido: {}
 Unknown extent {}: net, signal or potential	Extensão desconhecida {}: net, signal ou potential
-Unknown face {}	Face desconhecida {}
 Unknown fastening: {}	Fixação desconhecida: {}
 Unknown field object: {}	Objeto de campo desconhecido: {}
 Unknown group kind: {}	Tipo de grupo desconhecido: {}
@@ -1902,11 +1912,13 @@ Unknown separator: {}	Separador desconhecido: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Forma desconhecida {}: rect, round, slot, hexagon ou octagon
 Unknown shield ends: {}	Extremidades de blindagem desconhecidas: {}
 Unknown side of a rack: {} (front or rear)	Lado de rack desconhecido: {} (front ou rear)
+Unknown side {}	Lado desconhecido {}
 Unknown side {} (socket or pin)	Lado desconhecido {} (socket ou pin)
 Unknown side: {}	Lado desconhecido: {}
 Unknown source rule: {}	Regra de origem desconhecida: {}
 Unknown state: {}	Estado desconhecido: {}
 Unknown station kind: {}	Tipo de estação desconhecido: {}
+Unknown surface {}	Superfície desconhecida {}
 Unknown table: {}	Tabela desconhecida: {}
 Unknown termination: {}	Terminação desconhecida: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Campo de texto desconhecido: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable ou cable_definition)
@@ -2004,7 +2016,7 @@ designation (default), page (page by page, left to right), cable (by the cables 
 designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation (esquece a ordem feita à mão), page (página por página, da esquerda para a direita), cable (pelos cabos externos e suas veias), jumper (os bornes de uma ponte lado a lado) ou numeric (pelo primeiro número)
 device (default), position, cross_section or number	device (padrão), position, cross_section ou number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection ou inspection_data
-drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (padrão): o comprimento indicado; free: o do espaço livre onde está; neighbour: o do trilho, canaleta ou barramento mais próximo na mesma direção, com as duas extremidades se estiver ao lado
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (padrão): o comprimento indicado; free: o do espaço livre onde está; face: o da face ou placa de montagem, de borda a borda; neighbour: o do trilho, canaleta ou barramento mais próximo na mesma direção, com as duas extremidades se estiver ao lado
 error, warning, info, off, or default to take the change back	error, warning, info, off ou default para desfazer a alteração
 false takes the acceptance back (default true)	false desfaz a aceitação (padrão true)
 foundation, ring or rod	foundation, ring ou rod

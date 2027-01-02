@@ -809,6 +809,7 @@ Page to put it under	Seite, unter die sie gelegt wird	Page sous laquelle le plac
 Page type	Seitentyp	Type de page	Tipo de página
 Page {}	Seite {}	Page {}	Página {}
 Page {} is generated and cannot be edited	Seite {} wird erzeugt und kann nicht bearbeitet werden	La page {} est générée et ne peut pas être modifiée	La página {} se genera y no se puede editar
+Page {} is no drawing	Seite {} ist keine Zeichnung	La page {} n'est pas un dessin	La página {} no es un dibujo
 Page {} is no report page	Seite {} ist keine Berichtsseite	La page {} n'est pas une page de rapport	La página {} no es una página de informe
 Page {} of {}	Seite {} von {}	Page {} sur {}	Página {} de {}
 Page {}: {}	Seite {}: {}	Page {} : {}	Página {}: {}
@@ -1273,6 +1274,7 @@ Unknown device or part: {}	Unbekanntes Gerät oder unbekannter Artikel: {}	Appar
 Unknown device: {}	Unbekanntes Gerät: {}	Appareil inconnu : {}	Equipo desconocido: {}
 Unknown enclosure system: {}	Unbekanntes Gehäusesystem: {}	Système d'armoire inconnu : {}	Sistema de armario desconocido: {}
 Unknown export: {}	Unbekannter Export: {}	Export inconnu : {}	Exportación desconocida: {}
+Unknown face {}	Unbekannte Fläche {}	Face inconnue {}	Cara desconocida {}
 Unknown face: {}	Unbekannte Fläche: {}	Face inconnue : {}	Cara desconocida: {}
 Unknown field: {}	Unbekanntes Feld: {}	Champ inconnu : {}	Campo desconocido: {}
 Unknown format: {}	Unbekanntes Format: {}	Format inconnu : {}	Formato desconocido: {}
@@ -1443,6 +1445,7 @@ yes	ja	oui	sí
 {} more in the check settings	{} weitere in den Prüfeinstellungen	{} de plus dans les réglages de vérification	{} más en los ajustes de comprobación
 {} must not be negative	{} darf nicht negativ sein	{} ne doit pas être négatif	{} no debe ser negativo
 {} on page {}	{} auf Seite {}	{} sur la page {}	{} en la página {}
+{} pages	{} Seiten	{} pages	{} páginas
 {} parts	{} Artikel	{} articles	{} artículos
 {} projects	{} Projekte	{} projets	{} proyectos
 {} users	{} Benutzer	{} utilisateurs	{} usuarios

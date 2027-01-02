@@ -9,6 +9,8 @@ use crate::ops;
 use crate::symlib::Symbols;
 use crate::symbols::{Func, SymbolDef};
 use crate::model::*;
+use openecraft_i18n::{tr, tr_fmt};
+use std::borrow::Cow;
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet};
 
@@ -385,6 +387,11 @@ pub fn autoconnect_junction(symbols: &Symbols, page: &Page, j: &Junction) -> Vec
 /// among turns that connect as many; crossings and bridges stay as they are.
 pub fn orient_junction(symbols: &Symbols, page: &Page, j: Junction, connect: bool) -> Junction {
     let Some(have) = crate::netlist::junctions::arms(page, j.pos) else { return j };
+    // The symbol it replaces does not connect any more.
+    let mut page = Cow::Borrowed(page);
+    if page.junctions.iter().any(|o| o.id != j.id && o.pos.same(j.pos)) {
+        page.to_mut().junctions.retain(|o| !o.pos.same(j.pos));
+    }
     let mut turns = vec![j.clone()];
     for _ in 0..3 {
         let mut c = turns.last().cloned().unwrap_or_default();
@@ -396,7 +403,7 @@ pub fn orient_junction(symbols: &Symbols, page: &Page, j: Junction, connect: boo
         }
         turns.push(c);
     }
-    let mut trial = page.clone();
+    let mut trial = page.into_owned();
     trial.junctions.push(Junction { id: u64::MAX, ..j.clone() });
     let mut best: Option<(usize, Junction)> = None;
     for c in turns.into_iter().filter(|c| have.iter().all(|d| c.arms().contains(d))) {
@@ -412,6 +419,24 @@ pub fn orient_junction(symbols: &Symbols, page: &Page, j: Junction, connect: boo
         }
     }
     best.map_or(j, |(_, c)| c)
+}
+
+/// Puts the connection symbol `j` in the place of the one at its point, which keeps its id, so that a T-junction goes onto a
+/// corner. Refused where that is the same symbol, and where a wire ends at the point that `j` has no arm for: it would no
+/// longer be connected there. None: no symbol is at the point.
+pub fn replace_junction(prj: &mut Project, page: usize, j: &Junction) -> Option<Result<u64, String>> {
+    use crate::netlist::junctions::{arms, kind_name};
+    let at = prj.pages[page].junctions.iter().position(|o| o.pos.same(j.pos))?;
+    let was = &prj.pages[page].junctions[at];
+    let id = was.id;
+    if was.kind == j.kind && was.links() == j.links() && was.dot == j.dot {
+        return Some(Err(tr("There is a connection symbol at this point already").to_string()));
+    }
+    if !arms(&prj.pages[page], j.pos).is_some_and(|have| have.iter().all(|d| j.arms().contains(d))) {
+        return Some(Err(tr_fmt!("The wires that meet here do not fit this symbol: {}", kind_name(j.kind))));
+    }
+    prj.pages[page].junctions[at] = Junction { id, ..j.clone() };
+    Some(Ok(id))
 }
 
 /// A connection definition point on a wire: where it is and how far along the wire,

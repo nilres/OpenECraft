@@ -1055,6 +1055,7 @@ Unknown command: {}	不明なコマンド：{}
 Unknown connector: {}	不明なコネクター: {}
 Unknown device: {}	不明な機器: {}
 Unknown enclosure system: {}	不明なエンクロージャーシステム: {}
+Unknown face {}	不明な面 {}
 Unknown face: {}	不明な面: {}
 Unknown field: {}	不明なフィールド: {}
 Unknown format: {}	不明な形式: {}
@@ -1181,6 +1182,7 @@ yes	はい
 {} mm	{} mm
 {} must not be negative	{} に負の値は指定できません
 {} on page {}	ページ {1} 上の {0}
+{} pages	{} ページ
 {} parts	{} 個の部品
 {} projects	{} 件のプロジェクト
 {} users	ユーザー {} 人
