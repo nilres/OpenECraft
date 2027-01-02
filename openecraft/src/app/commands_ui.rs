@@ -983,7 +983,8 @@ impl App {
                     };
                     if cmd == Cmd::Paste && ops::asks_for_tags(&self.session.prj, &clip) {
                         let what = super::numbering_ui::Asked::Clip { clip: Box::new(clip), at };
-                        self.numbering_ui.paste = Some(super::numbering_ui::PasteQuestion::new(&self.session.prj, page, what));
+                        let question = super::numbering_ui::PasteQuestion::new(&self.session.prj, page, what);
+                        self.ask_paste(question);
                         return;
                     }
                     self.paste_clip(ctx, page, &clip, at, tags);

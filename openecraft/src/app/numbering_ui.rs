@@ -13,9 +13,22 @@ impl App {
         self.paste_question_window(ctx);
     }
 
-    /// The question at a paste: which tags the pasted devices get.
+    /// Asks `question` for the project in front.
+    pub(super) fn ask_paste(&mut self, question: PasteQuestion) {
+        self.numbering_ui.paste = Some(PasteQuestion { project: Some(self.current), ..question });
+    }
+
+    /// The question at a paste: which tags the pasted devices get. It is about the project it was asked for, whichever
+    /// is in front, and goes with it.
     fn paste_question_window(&mut self, ctx: &egui::Context) {
-        let Some(mut question) = self.numbering_ui.paste.take() else { return };
+        let Some(question) = self.numbering_ui.paste.take() else { return };
+        let project = question.project.unwrap_or(self.current);
+        if self.session_of(project).is_some() {
+            self.with_project(project, |app| app.paste_question_in(ctx, question));
+        }
+    }
+
+    fn paste_question_in(&mut self, ctx: &egui::Context, mut question: PasteQuestion) {
         let (window, esc) = self.dialogs.window(ctx, tr("Tags of the pasted devices"), "paste_question", None);
         let mut open = !esc;
         let mut answer = None;
@@ -41,9 +54,9 @@ impl App {
         }
         let rule = question.rule();
         match question.what.clone() {
-            Asked::Clip { clip, at } => self.paste_clip(ctx, page, &clip, at, rule),
+            Asked::Clip { clip, at } if self.may_change_page(crate::commands::Cmd::Paste) => self.paste_clip(ctx, page, &clip, at, rule),
             Asked::Copies { items, count, by } if self.page_takes_graphics() => self.multiple_copy_as(ctx, page, items, count, by, rule),
-            Asked::Copies { .. } => {}
+            Asked::Clip { .. } | Asked::Copies { .. } => {}
         }
     }
 
