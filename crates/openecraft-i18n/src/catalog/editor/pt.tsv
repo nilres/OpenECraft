@@ -584,6 +584,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Clique nos pontos por onde a curva passa · clique duplo, {} ou clique direito conclui a spline · Esc para terminar
 Click to add a node of the route network	Clique para adicionar um nó da rede de rotas
 Click to add to the selected text.	Clique para adicionar ao texto selecionado.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Clique para desenhar a próxima parte · pontos de conexão ainda não desenhados: {} · Esc para terminar
 Click to insert · Esc cancel	Clique para inserir · Esc cancela
 Click to place a comment	Clique para posicionar um comentário
 Click to place the markup text	Clique para posicionar o texto de marcação
@@ -622,6 +623,7 @@ Close door	Fechar porta
 Close page tab	Fechar guia de página
 Close project	Fechar projeto
 Close shared project	Fechar projeto compartilhado
+Close terminals	Fechar bornes
 Closed arrow	Seta fechada
 Closed curve	Curva fechada
 Closed segment	Trecho bloqueado
@@ -2227,6 +2229,7 @@ Open project	Abrir projeto
 Open project in new window…	Abrir projeto em nova janela…
 Open project server	Abrir o servidor de projetos
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Abrir projetos e arquivos do Autodesk Vault, colocar o projeto, exportações e modelos 3D no vault
+Open terminals	Abrir bornes
 Open the disk image	Abrir a imagem de disco
 Open the project	Abrir o projeto
 Open the selection: its properties, in the floor plan its face	Abrir a seleção: suas propriedades, na planta baixa sua face
@@ -3653,6 +3656,7 @@ The share of the light the slats reflect	A parcela da luz que as lamelas reflete
 The share of the opening its frame and bars take	A parcela da abertura que seu caixilho e suas barras ocupam
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	A parcela do plano de trabalho em que apenas a luz do dia é suficiente em pelo menos metade das horas de uso
 The side of {} is open	O lado de {} está aberto
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Os lados de um borne aberto são redes separadas no desenho e nas listas; proteção, dimensionamento de cabos, cargas e curto-circuito são calculados com o borne fechado
 The standard {} has a macro of this name: that one is inserted.	A norma {} tem uma macro com este nome: é essa que é inserida.
 The standard {} has a template of this name: choose another name	A norma {} tem um modelo com este nome: escolha outro nome
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	O estado do salvamento aparece na barra de status e no painel Servidor de projetos: salvo, ainda não salvo, salvando, aguardando o servidor, com falha ou salvo em parte. A cópia de recuperação local é mantida à parte; ela não é um salvamento no servidor de projetos.
@@ -4166,6 +4170,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (ausente)
 {} (no such device)	{} (dispositivo inexistente)
 {} (not placed in the layout)	{} (não colocado no layout)
+{} (open)	{} (aberto)
 {} (own list)	{} (lista própria)
 {} (pinned to {}, which does not have it)	{} (fixado em {}, que não o tem)
 {} (pinned)	{} (fixado)

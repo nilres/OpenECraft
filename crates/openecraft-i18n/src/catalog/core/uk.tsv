@@ -2,6 +2,7 @@
 (any)	(будь-який)
 (missing main function)	(відсутня головна функція)
 (no part)	(без виробу)
+(open)	(розімкнена)
 - - closes a loop, not to scale	- - замикає петлю, не в масштабі
 // branch not to scale	// відгалуження не в масштабі
 1 · First circuit: push buttons and lamps	1 · Перше коло: кнопки та лампи
@@ -164,6 +165,7 @@ Areas filled with a colour of their own are filled in the colour of their line.	
 Arms {} and {}	Плечі {} і {}
 Asset number	Інвентарний номер
 Assumed	Прийнято
+At most {} pieces can be drawn at once	За один раз можна накреслити не більше {} частин
 Author of the last revision	Автор останньої ревізії
 Autotransformer 1-phase	Автотрансформатор однофазний
 Autotransformer 1-phase, adjustable	Автотрансформатор однофазний, регульований
@@ -291,6 +293,7 @@ Cable {} is a {} cable on a {} connection	Кабель {} – це кабель 
 Cable {} is used for {} bus connections	Кабель {} використано для {} шинних з’єднань
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Кабель {} потребує радіуса згину {} мм, кабельний ланцюг {} має {} мм
 Cables and wire numbers	Кабелі та номери проводів
+Calculated with these opened terminals closed: {}	Розраховано так, ніби ці розімкнені клеми замкнені: {}
 Cam profile switch NC	Копірний вимикач, розмикальний
 Cam profile switch NO	Копірний вимикач, замикальний
 Cam switch NC	Кулачковий вимикач, розмикальний
@@ -2372,6 +2375,7 @@ Terminal strip {}	Клемна колодка {}
 Terminal strips and PLC addresses	Клемні колодки та адреси ПЛК
 Terminal {}	Клема {}
 Terminal {} is drawn with {} connection points, its template has {}	Клему {} намальовано з кількістю точок підключення {}, а в її шаблоні функцій їх {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Клема {} розімкнена: її боки — окремі кола; захист, вибір перерізу кабелів, навантаження та коротке замикання розраховуються із замкненою клемою
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Клема {} клемника {} має виріб {} своєї області: змініть виріб області біля її головної клеми
 Terminal, square (CH)	Клема, квадратна (CH)
 Termination (from)	Оконцювання (від)
@@ -3117,6 +3121,7 @@ yellow	жовтий
 {} is no luminaire for the ceiling	{} не є стельовим світильником
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} не є назвою входу: малі латинські літери, цифри та _, не слово мови форматів
 {} is no structure: enter it as =A1+CAB1	{} не є структурою: введіть її у вигляді =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} не є клемою: частинами можна накреслити лише клему
 {} is no valid library item of the kind {}: it was not applied	{} не є дійсним елементом бібліотеки виду {}: його не застосовано
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустима назва: літери, цифри та _, не може починатися з цифри
 {} is not a busbar machine	{} не є верстатом для обробки шин
@@ -3241,6 +3246,7 @@ yellow	жовтий
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: символи цієї назви, які могли б завершити коментар або рядок, записано в програмі як _
 {}: column {} holds a formula without a value: {}	{}: стовпець {} містить формулу без значення: {}
 {}: compression method not supported	{}: метод стиснення не підтримується
+{}: connection point {} of terminal {} is drawn {} times	{}: точку підключення {} клеми {} накреслено кілька разів: {}
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: точки підключення {} символу під'єднано; парним перехресним посиланням може бути лише зображення без проводів
 {}: connection points {} used by {} functions (pages {})	{}: точки підключення {} використовуються {} функціями (сторінки {})
 {}: core {} is not a core of the cable ({})	{}: жила {} не є жилою кабелю ({})
@@ -3336,11 +3342,14 @@ yellow	жовтий
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: поворотна рама {} не може повернутися назовні: її вільний край ударився б об бік шафи
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: поворотна рама {} не може повернутися назовні: {} на її задній стороні вдарився б об бік шафи
 {}: symbol {} draws no main function; exchange the symbol first	{}: символ {} не зображує головну функцію; спочатку замініть символ
+{}: symbol {} has not as many connection points as the terminal	{}: символ {} має не стільки точок підключення, скільки клема
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: кількість точок підключення символу {} — {}, накресленого символу — {}
 {}: symbol {} is no function of this device	{}: символ {} не є функцією цього пристрою
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: клему {} не можна розімкнути, її тип — {}; це можливо для роз'єднувальних, комутаційних і запобіжникових клем
 {}: terminal {} does not stand next to its block {}	{}: клема {} стоїть не поруч зі своїм блоком {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клема {} уже є; другий символ на цьому ярусі був би тією самою клемою
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеми {} у файлі проєкту ярус не від 1 до 9; він вважається відсутнім
+{}: terminal {} shows connection points {}, which part {} does not have	{}: клема {} показує точки підключення {}, яких немає у виробу {}
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: клема {} стоїть на одному блоці з клемою {} перед нею, головною клемою може бути лише перша клема блока
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: клема {} стоїть на блоці клеми, якої немає на колодці
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: клема {} стоїть на блоці клеми {}, але в іншій області
@@ -3378,6 +3387,7 @@ yellow	жовтий
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: блискавкозахист не має стін, уздовж яких проходить: у будівлі немає приміщень і дахів
 {}: the module {} of PV array {} has no electrical data	{}: модуль {} фотоелектричного поля {} не має електричних даних
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: пари, через які проходить струм, не відповідають точкам підключення його визначення функції, розрахунки зупиняються там
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: виріб клеми {} не називає жодної ще не накресленої точки підключення; вкажіть кількість частин
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: проєкт повернувся до свого стану ({}), або історія не показує, що стан джерела отримано з нього. Його буде замінено, лише якщо ви виберете елемент
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: номінальний струм \"{}\", заданий для пристрою, не є числом більшим за 0, розрахунки беруть струм його виробу
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: номінальна потужність \"{}\", задана для пристрою, не є числом більшим за 0, розрахунки беруть потужність його виробу
@@ -3386,6 +3396,7 @@ yellow	жовтий
 {}: the station has no port {}	{}: станція не має порту {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: ланцюжки фотоелектричного поля {} з'єднують {} модулів, у полі {}
 {}: the symbol is the function of further placements	{}: символ є функцією додаткових розміщень
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: сама клема розташована на сторінці {}, яка не обробляється; для частини вона потрібна на сторінці схеми
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} мм) більше за робочу зону {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} має товщину {} мм, {} обробляє щонайбільше {} мм
 {}: there is no letter-code class {}	{}: класу літерного коду {} немає

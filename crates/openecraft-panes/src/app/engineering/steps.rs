@@ -90,6 +90,8 @@ pub enum Step {
     AreaPart { strip: String, id: u64, part: String },
     /// The main terminals divide the strip into areas, or not.
     MainTerminals { strip: String, on: bool },
+    /// These terminals opened or closed.
+    SetOpen { strip: String, ids: Vec<u64>, open: bool },
     /// The terminals numbered by a rule: the parameters of the command `number_terminals`.
     Number { strip: String, args: Value },
     /// A numbering scheme saved or removed: the parameters of the command `set_member_numbering`.
@@ -123,7 +125,7 @@ pub enum Open {
 
 /// The commands of the terminal strip plugin the strip pane runs are there.
 pub fn terminals_on(plugins: &Plugins) -> bool {
-    ["set_strip", "set_jumper_kind", "move_terminal", "move_terminals", "sort_strip", "join_terminals", "split_terminals", "set_main_terminals", "set_area_part", "number_terminals", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
+    ["set_strip", "set_jumper_kind", "move_terminal", "move_terminals", "sort_strip", "join_terminals", "split_terminals", "set_main_terminals", "set_area_part", "set_terminals_open", "number_terminals", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
 }
 
 /// Why the clicks of the strip pane that run its commands are unavailable.
@@ -365,6 +367,10 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
         Step::MainTerminals { strip, on } => {
             terminals(plugins)?;
             run_named(session, plugins, "set_strip", json!({ "strip": strip, "main_terminals": on })).map(|_| None)
+        }
+        Step::SetOpen { strip, ids, open } => {
+            terminals(plugins)?;
+            run_named(session, plugins, "set_terminals_open", json!({ "strip": strip, "ids": ids, "open": open })).map(|_| None)
         }
         Step::Number { strip, args } => {
             terminals(plugins)?;

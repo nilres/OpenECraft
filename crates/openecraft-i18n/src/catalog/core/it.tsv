@@ -2,6 +2,7 @@
 (any)	(qualsiasi)
 (missing main function)	(funzione principale mancante)
 (no part)	(nessun articolo)
+(open)	(aperto)
 - - closes a loop, not to scale	- - chiude un anello, non in scala
 // branch not to scale	// diramazione non in scala
 1 · First circuit: push buttons and lamps	1 · Primo circuito: pulsanti e spie
@@ -167,6 +168,7 @@ Arms {} and {}	Bracci {} e {}
 Assemblies that contain themselves	Assiemi che contengono se stessi
 Asset number	Numero cespite
 Assumed	Ipotizzato
+At most {} pieces can be drawn at once	Si possono disegnare al massimo {} parti alla volta
 Author of the last revision	Autore dell'ultima revisione
 Autotransformer 1-phase	Autotrasformatore monofase
 Autotransformer 1-phase, adjustable	Autotrasformatore monofase, regolabile
@@ -294,6 +296,7 @@ Cable {} is a {} cable on a {} connection	Il cavo {} è un cavo {} su un collega
 Cable {} is used for {} bus connections	Il cavo {} è usato per {} collegamenti bus
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Il cavo {} richiede un raggio di curvatura di {} mm, la catena portacavi {} ha {} mm
 Cables and wire numbers	Cavi e numeri conduttore
+Calculated with these opened terminals closed: {}	Calcolato con questi morsetti aperti considerati chiusi: {}
 Cam profile switch NC	Interruttore a profilo di camma NC
 Cam profile switch NO	Interruttore a profilo di camma NA
 Cam switch NC	Interruttore a camma NC
@@ -2380,6 +2383,7 @@ Terminal strip {}	Morsettiera {}
 Terminal strips and PLC addresses	Morsettiere e indirizzi PLC
 Terminal {}	Morsetto {}
 Terminal {} is drawn with {} connection points, its template has {}	Il morsetto {} è disegnato con {} punti di connessione, il suo modello ne ha {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Il morsetto {} è aperto: i suoi lati sono reti separate; protezione, dimensionamento dei cavi, carichi e cortocircuito sono calcolati con il morsetto chiuso
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Il morsetto {} della morsettiera {} ha l'articolo {} della sua area: cambiare l'articolo dell'area nel suo morsetto principale
 Terminal, square (CH)	Morsetto, quadrato (CH)
 Termination (from)	Terminazione (da)
@@ -3132,6 +3136,7 @@ yellow	giallo
 {} is no luminaire for the ceiling	{} non è un apparecchio di illuminazione per soffitto
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} non è un nome di ingresso: lettere minuscole, cifre e _, non una parola del linguaggio di formato
 {} is no structure: enter it as =A1+CAB1	{} non è una struttura: inserirla come =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} non è un morsetto: solo un morsetto può essere disegnato in parti
 {} is no valid library item of the kind {}: it was not applied	{} non è un elemento di libreria valido del tipo {}: non è stato applicato
 {} is no valid name: letters, digits and _, not starting with a digit	{} non è un nome valido: lettere, cifre e _, senza iniziare con una cifra
 {} is not a busbar machine	{} non è una macchina per la lavorazione delle barre
@@ -3256,6 +3261,7 @@ yellow	giallo
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: i caratteri di questo nome che potrebbero terminare un commento o una riga sono scritti come _ nel programma
 {}: column {} holds a formula without a value: {}	{}: la colonna {} contiene una formula senza valore: {}
 {}: compression method not supported	{}: metodo di compressione non supportato
+{}: connection point {} of terminal {} is drawn {} times	{}: il punto di connessione {} del morsetto {} è disegnato {} volte
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: i punti di connessione {} del simbolo sono cablati; solo un disegno senza fili può essere un riferimento incrociato di coppia
 {}: connection points {} used by {} functions (pages {})	{}: punti di connessione {} usati da {} funzioni (pagine {})
 {}: core {} is not a core of the cable ({})	{}: l'anima {} non è un'anima del cavo ({})
@@ -3351,11 +3357,14 @@ yellow	giallo
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: il telaio girevole {} non può ruotare verso l'esterno: il suo bordo libero urterebbe il fianco dell'armadio
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: il telaio girevole {} non può ruotare verso l'esterno: {} sul suo retro urterebbe il fianco dell'armadio
 {}: symbol {} draws no main function; exchange the symbol first	{}: il simbolo {} non disegna una funzione principale; sostituire prima il simbolo
+{}: symbol {} has not as many connection points as the terminal	{}: il simbolo {} non ha tanti punti di connessione quanti il morsetto
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: il simbolo {} ha {} punti di connessione, il simbolo disegnato ne ha {}
 {}: symbol {} is no function of this device	{}: il simbolo {} non è una funzione di questo dispositivo
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: il morsetto {} non può essere aperto, il suo tipo è {}; possono esserlo i morsetti sezionabili, di commutazione e portafusibile
 {}: terminal {} does not stand next to its block {}	{}: il morsetto {} non è accanto al suo blocco {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: il morsetto {} esiste già; un secondo simbolo su quel livello sarebbe lo stesso morsetto
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: il morsetto {} ha nel file del progetto un livello che non è da 1 a 9; conta come nessun livello
+{}: terminal {} shows connection points {}, which part {} does not have	{}: il morsetto {} mostra i punti di connessione {}, che l'articolo {} non ha
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: il morsetto {} è sullo stesso blocco del morsetto {} che lo precede, solo il primo morsetto di un blocco può essere un morsetto principale
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: il morsetto {} è sul blocco di un morsetto che non è nella morsettiera
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: il morsetto {} è sul blocco del morsetto {}, ma in un’altra area
@@ -3393,6 +3402,7 @@ yellow	giallo
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: la protezione contro i fulmini non ha muri da seguire: l'edificio non ha locali né tetti
 {}: the module {} of PV array {} has no electrical data	{}: il modulo {} del campo fotovoltaico {} non ha dati elettrici
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: le coppie attraversate dalla corrente non corrispondono ai punti di connessione della sua definizione di funzione, i calcoli si fermano lì
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: l'articolo del morsetto {} non indica alcun punto di connessione ancora da disegnare; indicare il numero di parti
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: il progetto è tornato al suo stato ({}), oppure la cronologia non mostra che quello della sorgente ne derivi. Viene sostituito solo se si sceglie l'elemento
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: la corrente nominale \"{}\" impostata per il dispositivo non è un numero maggiore di 0, i calcoli usano quella del suo articolo
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: la potenza nominale \"{}\" impostata per il dispositivo non è un numero maggiore di 0, i calcoli usano quella del suo articolo
@@ -3401,6 +3411,7 @@ yellow	giallo
 {}: the station has no port {}	{}: la stazione non ha la porta {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: le stringhe del campo fotovoltaico {} collegano {} moduli, il campo ne ha {}
 {}: the symbol is the function of further placements	{}: il simbolo è la funzione di ulteriori posizionamenti
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: il morsetto stesso è alla pagina {}, che non viene valutata; una parte lo richiede su una pagina di schema
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) è più grande dell'area di lavoro di {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} ha uno spessore di {} mm, {} accetta al massimo {} mm
 {}: there is no letter-code class {}	{}: non esiste la classe di codice letterale {}

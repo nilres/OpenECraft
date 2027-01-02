@@ -2,6 +2,7 @@
 (any)	（任意）
 (missing main function)	(缺失主功能)
 (no part)	（无部件）
+(open)	（断开）
 - - closes a loop, not to scale	- - 闭合回路，不按比例
 // branch not to scale	// 分支未按比例
 1 · First circuit: push buttons and lamps	1 · 第一个电路：按钮和指示灯
@@ -151,6 +152,7 @@ Areas filled with a colour of their own are filled in the colour of their line.	
 Arms {} and {}	分支{}和{}
 Asset number	资产编号
 Assumed	假定
+At most {} pieces can be drawn at once	一次最多可以绘制 {} 个部分
 Author of the last revision	最新修订的作者
 Autotransformer 1-phase	单相自耦变压器
 Autotransformer 1-phase, adjustable	单相自耦变压器，可调
@@ -269,6 +271,7 @@ Cable {} is a {} cable on a {} connection	电缆 {} 是 {} 电缆，但用于 {}
 Cable {} is used for {} bus connections	电缆 {} 用于 {} 个总线连接
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	电缆 {} 需要 {} mm 的弯曲半径，拖链 {} 为 {} mm
 Cables and wire numbers	电缆和线号
+Calculated with these opened terminals closed: {}	计算时将这些断开的端子视为闭合：{}
 Cam profile switch NC	曲线凸轮开关，常闭
 Cam profile switch NO	曲线凸轮开关，常开
 Cam switch NC	凸轮开关，常闭
@@ -2272,6 +2275,7 @@ Terminal strip {}	端子排 {}
 Terminal strips and PLC addresses	端子排和 PLC 地址
 Terminal {}	端子 {}
 Terminal {} is drawn with {} connection points, its template has {}	端子 {} 绘制了 {} 个连接点，其功能模板有 {} 个
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	端子 {} 已断开：其两侧是独立的网络；保护、电缆选型、负载和短路按端子闭合计算
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	端子排 {1} 的端子 {0} 使用其区域的部件 {2}：请在其主端子处更改该区域的部件
 Terminal, square (CH)	方形端子 (CH)
 Termination (from)	端接（起点）
@@ -2975,6 +2979,7 @@ yellow	黄色
 {} is no cabinet: only cabinets have mounting planes	{} 不是机柜：只有机柜有安装平面
 {} is no luminaire for the ceiling	{} 不是天花板灯具
 {} is no structure: enter it as =A1+CAB1	{} 不是结构：请按 =A1+CAB1 的形式输入
+{} is no terminal: only a terminal can be drawn in pieces	{} 不是端子：只有端子可以分成多个部分绘制
 {} is no valid name: letters, digits and _, not starting with a digit	{} 不是有效名称：只能使用字母、数字和 _，且不能以数字开头
 {} is not a busbar machine	{} 不是母线加工机
 {} is not a column of the report	{} 不是报表的列
@@ -3095,6 +3100,7 @@ yellow	黄色
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}：此名称中可能结束注释或行的字符在程序中写为 _
 {}: column {} holds a formula without a value: {}	{}：列 {} 包含没有值的公式：{}
 {}: compression method not supported	{}：不支持该压缩方法
+{}: connection point {} of terminal {} is drawn {} times	{0}：端子 {2} 的连接点 {1} 被绘制了 {3} 次
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}：符号的连接点 {} 已接线；只有无导线的图形才能作为成对交叉引用
 {}: connection points {} used by {} functions (pages {})	{}：连接点 {} 被 {} 个功能使用（页面 {}）
 {}: core {} is not a core of the cable ({})	{}：芯线 {} 不是电缆的芯线（{}）
@@ -3188,11 +3194,14 @@ yellow	黄色
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}：旋转框架 {} 无法转出：其自由边缘会碰到机柜侧面
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}：旋转框架 {} 无法转出：其背面的 {} 会碰到机柜侧面
 {}: symbol {} draws no main function; exchange the symbol first	{}：符号 {} 不表示主功能；请先更换符号
+{}: symbol {} has not as many connection points as the terminal	{}：符号 {} 的连接点数量少于端子的连接点数量
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}：符号 {} 有 {} 个连接点，已绘制的符号有 {} 个
 {}: symbol {} is no function of this device	{}: 符号 {} 不是此设备的功能
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}：端子 {} 无法断开，其类型为 {}；只有隔离端子、开关端子和熔断器端子可以
 {}: terminal {} does not stand next to its block {}	{}：端子 {} 不在其端子块 {} 旁边
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}：端子 {} 已存在；该层上的第二个符号将是同一个端子
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}：端子 {} 在项目文件中的层不在 1 到 9 之间；按无层处理
+{}: terminal {} shows connection points {}, which part {} does not have	{}：端子 {} 显示了连接点 {}，而部件 {} 没有这些连接点
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}：端子 {} 与其前面的端子 {} 位于同一个块上，只有块的第一个端子可以作为主端子
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}：端子 {} 位于不在端子排上的端子的端子块上
 {}: terminal {} stands on the block of terminal {}, but in another area	{}：端子 {} 位于端子 {} 的块上，但处于另一个区域
@@ -3227,6 +3236,7 @@ yellow	黄色
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：防雷没有可沿着敷设的墙：建筑物没有房间或屋顶
 {}: the module {} of PV array {} has no electrical data	{0}：光伏阵列 {2} 的组件 {1} 没有电气数据
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: 电流通过的连接点对与功能定义的连接点不符，计算在此停止
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}：端子 {} 的部件没有给出尚未绘制的连接点；请指定部分的数量
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}：项目已返回到其状态 ({})，或历史未显示源的状态是由它生成的。仅在您选择该条目时才会替换
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}：为设备设置的额定电流 \"{}\" 不是大于 0 的数值，计算使用其部件的值
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}：为设备设置的额定功率 \"{}\" 不是大于 0 的数值，计算使用其部件的值
@@ -3235,6 +3245,7 @@ yellow	黄色
 {}: the station has no port {}	{}：该站没有端口 {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}：光伏阵列 {} 的组串连接了 {} 块组件，阵列共有 {} 块
 {}: the symbol is the function of further placements	{}: 该符号是附加放置的功能
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}：端子本身位于页 {}，该页不被评估；端子的部分要求端子位于原理图页上
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}：{} ({} x {} mm) 大于 {} 的加工区域
 {}: the {} is {} mm thick, {} takes at most {} mm	{}：{} 厚 {} mm，{} 最大允许 {} mm
 {}: there is no letter-code class {}	{}：不存在字母代码类别 {}

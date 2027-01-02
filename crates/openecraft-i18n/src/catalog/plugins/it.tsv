@@ -375,6 +375,8 @@ Distance of the border from the paper edge in mm	Distanza della cornice dal bord
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	Distanza della linea dal primo punto in mm: positiva sopra una quota orizzontale, a destra di una verticale
 Distance of the points of the calculation in mm; 0: by the size of the room	Distanza dei punti del calcolo in mm; 0: secondo le dimensioni del locale
 Distance of two numbers (default 1)	Distanza tra due numeri (predefinito 1)
+Distance to the next piece downwards in mm (default 0)	Distanza dalla parte successiva verso il basso in mm (predefinito 0)
+Distance to the next piece to the right in mm (default 20)	Distanza dalla parte successiva verso destra in mm (predefinito 20)
 Distribute vertically (default horizontally)	Distribuisci verticalmente (predefinito orizzontalmente)
 Distributes symbols, texts and graphics evenly between the first and the last one	Distribuisce simboli, testi e grafica in modo uniforme tra il primo e l'ultimo
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Fattore di contemporaneità delle utenze (0: IEC 61439-1, tabella 101)
@@ -389,9 +391,10 @@ Draw wires in their colour	Disegna i conduttori nel loro colore
 Draw wires to the connection points facing its free arms	Disegnare conduttori verso i punti di collegamento rivolti ai suoi bracci liberi
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Scala del disegno: lunghezza reale per millimetro sulla pagina, ad es. 50 per 1 : 50 (dimensioni delle forme, nuove quote)
 Draws a circuit from a description on a new page	Disegna un circuito da una descrizione su una nuova pagina
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Disegna ancora una volta una funzione di un dispositivo, ad es. in unifilare o su una pagina di panoramica: il nuovo simbolo ne mostra i dati. Una funzione disegnata solo in unifilare riceve così il suo simbolo multifilare. Il tipo di rappresentazione risulta dalla pagina e dal simbolo. Con enclosure al posto di page e symbol posiziona il dispositivo di una funzione principale nel layout del quadro
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Disegna ancora una volta una funzione di un dispositivo, ad es. in unifilare o su una pagina di panoramica: il nuovo simbolo ne mostra i dati. Una funzione disegnata solo in unifilare riceve così il suo simbolo multifilare. Un morsetto disegnato ancora una volta su una pagina di schema ne è una parte: cablata lì, unita al morsetto, e un solo morsetto nella morsettiera. Il tipo di rappresentazione risulta dalla pagina e dal simbolo. Con enclosure al posto di page e symbol posiziona il dispositivo di una funzione principale nel layout del quadro
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Disegna una pagina come SVG come la mostra la sua anteprima; opzioni: in bianco e nero, centrata su elementi, con gli elementi dei livelli non stampati, senza riferimenti incrociati (ciascuna disattivata per impostazione predefinita)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Disegna una regione con un contorno di forma qualsiasi: i dispositivi la cui funzione principale si trova al suo interno prendono i suoi identificativi di struttura invece di quelli della pagina
+Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)	Disegna un morsetto in parti in fila su una pagina di schema, ognuna con i punti di connessione successivi del suo articolo: quante ne servono finché tutti sono disegnati, oppure count. Ogni parte è cablata dove si trova e unita al morsetto (vedi place_function)
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Disegna un conduttore tra due punti di connessione, ad es. da -K1:A1 a -S1:14 (#id:pin per quelli ambigui, il nome per i potenziali, 1, 2… per i punti senza designazione)
 Draws a wire through two or more points	Disegna un conduttore attraverso due o più punti
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Disegna i conduttori nel loro colore sulle pagine di schema e nell'esportazione PDF / SVG, oppure in nero
@@ -657,6 +660,7 @@ Item id of the function it shows; 0: a function of its own	Id dell'elemento dell
 Item id of the symbol (list_placements)	ID elemento del simbolo (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	ID elemento del simbolo della funzione o di uno dei suoi posizionamenti (list_placements)
 Item id of the symbol or the panel item (list_placements)	ID elemento del simbolo o dell'elemento del layout del quadro (list_placements)
+Item id of the terminal or of one of its pieces (get_strip)	ID elemento del morsetto o di una delle sue parti (get_strip)
 Item ids	ID elementi
 Item ids to release from the box	Id degli elementi da togliere dal riquadro
 Item ids to take into the box	Id degli elementi da includere nel riquadro
@@ -1058,6 +1062,7 @@ Number of cores of the cable (default: 3, three-phase 5)	Numero di anime del cav
 Number of equal bars	Numero di barre uguali
 Number of indexed values (0 = a single value)	Numero di valori indicizzati (0 = un singolo valore)
 Number of objects of the group to skip (default 0)	Numero di oggetti del gruppo da saltare (predefinito 0)
+Number of pieces (default: until all connection points of the part are drawn)	Numero di parti (predefinito: finché tutti i punti di connessione dell'articolo sono disegnati)
 Number of rows	Numero di righe
 Number of the control point along the route, from 1	Numero del punto di passaggio lungo il percorso, da 1
 Number of the control point along the route, from 1 (all if missing)	Numero del punto di passaggio lungo il percorso, da 1 (tutti se assente)
@@ -1130,7 +1135,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Solo wire, cable o tube
 Only wires with this state: open, one_end, locked, wired, changed or problem	Solo conduttori con questo stato: open, one_end, locked, wired, changed o problem
 Opaque background in the paper colour	Sfondo opaco nel colore della carta
+Open; false: closed again	Aperti; false: di nuovo chiusi
 Openings: auto (punch of the size, else contour) or contour	Aperture: auto (punzone della dimensione, altrimenti contorno) o contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Apre o chiude i morsetti sezionabili, di commutazione e portafusibile di una morsettiera: i lati di un morsetto aperto sono reti separate nel disegno, nelle liste e nei report dei morsetti; protezione, dimensionamento dei cavi, carichi e cortocircuito sono calcolati con il morsetto chiuso
 Operating pressure in bar (0 = hose ratings are not checked)	Pressione di esercizio in bar (0 = le pressioni nominali dei tubi flessibili non vengono verificate)
 Option name	Nome opzione
 Option name, e.g. STARTER	Nome opzione, ad es. STARTER
@@ -1711,6 +1718,7 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	Le norme ordinate del progetto in cui si cercano gli elementi di libreria, dalla prima corrispondenza fino a General
 The pages do not use the aspect {}	Le pagine non usano l'aspetto {}
 The pages to move (names separated by commas)	Le pagine da spostare (nomi separati da virgole)
+The pieces would lie on one another: give dx or dy	Le parti sarebbero una sull'altra: indicare dx o dy
 The plinth height must not be negative	L'altezza dello zoccolo non deve essere negativa
 The plot frame {} is in use	La cornice di stampa {} è in uso
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	La cornice di stampa {} è usata dalle pagine {}: dopo questa modifica nessuna norma del progetto la avrebbe
@@ -1955,8 +1963,10 @@ Write the table to this file: an Excel workbook when its name ends in .xlsx, els
 Writes the text of a prompt of list_prompts for the project	Scrive il testo di un prompt di list_prompts per il progetto
 X of the point in mm from the left of the enclosure	X del punto in mm dalla sinistra dell'armadio
 X position in mm	Posizione X in mm
+X position of the first piece in mm	Posizione X della prima parte in mm
 Y of the point in mm from the top of the enclosure	Y del punto in mm dall'alto dell'armadio
 Y position in mm (downwards)	Posizione Y in mm (verso il basso)
+Y position of the first piece in mm (downwards)	Posizione Y della prima parte in mm (verso il basso)
 \"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\" non è un vertice: due numeri con una virgola, ad es. 60,40
 along needs the side auto	along richiede il lato auto
 any, wires, cables or tubes	any, wires, cables o tubes

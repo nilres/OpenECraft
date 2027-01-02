@@ -2,6 +2,7 @@
 (any)	(herhangi)
 (missing main function)	(ana fonksiyon eksik)
 (no part)	(parça yok)
+(open)	(açık)
 - - closes a loop, not to scale	- - bir döngüyü kapatır, ölçekli değil
 // branch not to scale	// dal ölçekli değil
 1 · First circuit: push buttons and lamps	1 · İlk devre: butonlar ve lambalar
@@ -165,6 +166,7 @@ Areas filled with a colour of their own are filled in the colour of their line.	
 Arms {} and {}	Kollar {} ve {}
 Asset number	Demirbaş numarası
 Assumed	Varsayım
+At most {} pieces can be drawn at once	Bir defada en fazla {} bölüm çizilebilir
 Author of the last revision	Son revizyonun yazarı
 Autotransformer 1-phase	Ototransformatör 1 fazlı
 Autotransformer 1-phase, adjustable	Ototransformatör 1 fazlı, ayarlanabilir
@@ -293,6 +295,7 @@ Cable {} is a {} cable on a {} connection	Kablo {0}, bir {2} bağlantısında {1
 Cable {} is used for {} bus connections	Kablo {}, {} bus bağlantısı için kullanılıyor
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	{0} kablosu {1} mm bükülme yarıçapı gerektiriyor, {2} enerji zincirinde {3} mm var
 Cables and wire numbers	Kablolar ve tel numaraları
+Calculated with these opened terminals closed: {}	Şu açık klemensler kapalıymış gibi hesaplandı: {}
 Cam profile switch NC	Profil kam şalteri NK
 Cam profile switch NO	Profil kam şalteri NA
 Cam switch NC	Kam şalteri NK
@@ -2380,6 +2383,7 @@ Terminal strip {}	Klemens şeridi {}
 Terminal strips and PLC addresses	Klemens şeritleri ve PLC adresleri
 Terminal {}	Klemens {}
 Terminal {} is drawn with {} connection points, its template has {}	{} klemensi {} bağlantı noktasıyla çizilmiş, fonksiyon şablonunda {} tane var
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	{} klemensi açık: iki tarafı ayrı ağlardır; koruma, kablo boyutlandırma, yükler ve kısa devre klemens kapalıyken hesaplanır
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	{1} klemens dizisinin {0} klemensi, alanının {2} parçasına sahip: alanın parçasını ana klemensinde değiştirin
 Terminal, square (CH)	Klemens, kare (CH)
 Termination (from)	Sonlandırma (başlangıç)
@@ -3134,6 +3138,7 @@ yellow	sarı
 {} is no luminaire for the ceiling	{} bir tavan armatürü değil
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} bir giriş adı değil: küçük harfler, rakamlar ve _, biçim dilinin bir sözcüğü olmamalı
 {} is no structure: enter it as =A1+CAB1	{} bir yapı değil: =A1+CAB1 biçiminde girin
+{} is no terminal: only a terminal can be drawn in pieces	{} bir klemens değil: yalnızca klemensler bölümler halinde çizilebilir
 {} is no valid library item of the kind {}: it was not applied	{} geçerli bir {} türü kütüphane öğesi değil: uygulanmadı
 {} is no valid name: letters, digits and _, not starting with a digit	{} geçerli bir ad değil: harfler, rakamlar ve _, rakamla başlamamalı
 {} is not a busbar machine	{} bir bara işleme makinesi değil
@@ -3261,6 +3266,7 @@ yellow	sarı
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: bu adın bir yorumu veya satırı bitirebilecek karakterleri programda _ olarak yazılır
 {}: column {} holds a formula without a value: {}	{}: {} sütununda değeri olmayan bir formül var: {}
 {}: compression method not supported	{}: sıkıştırma yöntemi desteklenmiyor
+{}: connection point {} of terminal {} is drawn {} times	{0}: {2} klemensinin {1} bağlantı noktası {3} kez çizilmiş
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: sembolün {} bağlantı noktaları kablolu; yalnızca kablosuz bir çizim çift çapraz referans olabilir
 {}: connection points {} used by {} functions (pages {})	{}: {} bağlantı noktaları {} fonksiyon tarafından kullanılıyor (sayfalar {})
 {}: core {} is not a core of the cable ({})	{}: {} damarı kablonun bir damarı değil ({})
@@ -3357,11 +3363,14 @@ yellow	sarı
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: {} döner çerçevesi dışarı dönemiyor: serbest kenarı panonun yanına çarpardı
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: {} döner çerçevesi dışarı dönemiyor: arkasındaki {} panonun yanına çarpardı
 {}: symbol {} draws no main function; exchange the symbol first	{}: {} sembolü ana fonksiyon çizmiyor; önce sembolü değiştirin
+{}: symbol {} has not as many connection points as the terminal	{}: {} sembolünün klemens kadar bağlantı noktası yok
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: {} sembolünün {} bağlantı noktası var, çizili sembolün {}
 {}: symbol {} is no function of this device	{}: {} sembolü bu cihazın bir fonksiyonu değil
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: {} klemensi açılamaz, tipi {}; ayırma, anahtarlama ve sigortalı klemensler açılabilir
 {}: terminal {} does not stand next to its block {}	{}: {} klemensi {} bloğunun yanında değil
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: {} klemensi zaten var; o kattaki ikinci bir sembol aynı klemens olurdu
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: {} klemensinin proje dosyasındaki katı 1 ile 9 arasında değil; kat yok sayılır
+{}: terminal {} shows connection points {}, which part {} does not have	{0}: {1} klemensi, {3} parçasında olmayan şu bağlantı noktalarını gösteriyor: {2}
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: {} klemensi, önündeki {} klemensiyle aynı blokta; yalnızca bir bloğun ilk klemensi ana klemens olabilir
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: {} klemensi, şeritte olmayan bir klemensin bloğunda duruyor
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: {} klemensi, {} klemensinin bloğunda ama başka bir alanda
@@ -3399,6 +3408,7 @@ yellow	sarı
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: yıldırımdan korunmanın boyunca uzanacağı duvarlar yok: binada oda veya çatı yok
 {}: the module {} of PV array {} has no electrical data	{0}: PV dizisi {2} içindeki {1} modülünün elektrik verisi yok
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: akımın geçtiği çiftler fonksiyon tanımının bağlantı noktalarına uymuyor, hesaplamalar orada durur
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: {} klemensinin parçası, henüz çizilmemiş bir bağlantı noktası belirtmiyor; bölüm sayısını verin
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: proje kendi durumuna ({}) geri döndü veya geçmiş, kaynağınkinin ondan yapıldığını göstermiyor. Yalnızca öğeyi seçtiğinizde değiştirilir
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: cihaz için ayarlanan \"{}\" anma akımı 0'dan büyük bir sayı değil, hesaplamalar parçasınınkini kullanır
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: cihaz için ayarlanan \"{}\" anma gücü 0'dan büyük bir sayı değil, hesaplamalar parçasınınkini kullanır
@@ -3407,6 +3417,7 @@ yellow	sarı
 {}: the station has no port {}	{}: istasyonda {} portu yok
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: PV dizisi {} içindeki diziler {} modül bağlıyor, dizide {} var
 {}: the symbol is the function of further placements	{}: sembol, ek yerleştirmelerin fonksiyonudur
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: klemensin kendisi, değerlendirilmeyen {} sayfasında; bir bölüm için klemensin bir şema sayfasında olması gerekir
 {}: the {} ({} x {} mm) is larger than the working area of {}	{0}: {1} ({2} x {3} mm), {4} çalışma alanından büyük
 {}: the {} is {} mm thick, {} takes at most {} mm	{0}: {1} {2} mm kalınlığında, {3} en fazla {4} mm alır
 {}: there is no letter-code class {}	{}: {} harf kodu sınıfı yok

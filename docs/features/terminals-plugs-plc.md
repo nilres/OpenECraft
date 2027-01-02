@@ -73,7 +73,7 @@ a busbar or on the mounting rail are connected already, so a line drawn between 
 listed in the connection list as that jumper and not wired, cut or marked, and a chain of devices
 takes no second wire to them; a cable core stays a core. A wire between two terminals of one strip (a wire jumper, or a line without a jumper) is wired: it is in the wiring checklist with its length, as a link of the strip that is not laid through the ducts. Commands:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `set_strip`,
-`move_terminal`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
+`move_terminal`, `set_terminals_open`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
 
 **Part of one terminal**: a terminal can have a part of its own instead of that of the strip. On the *Parts* tab of a terminal *Applies to* says whether a chosen part is for this terminal, the selected terminals or the whole strip, and *Back to the part of the strip* takes the terminal's own part away; several selected terminals show the same card. The other terminals keep their part, except that terminals without any part take the first one the strip gets, which a message says. A part that is no terminal, such as an end bracket, an end plate or a jumper, is refused. Command: `set_terminal_part`, with `terminals`, `ids` or `whole_strip`, and `part` (without it: the part of the strip again).
 
@@ -111,12 +111,21 @@ each, the terminal diagram names both wires of a side.
 
 **Findings of a strip**: the terminal strip window lists what the project check found about the terminals of the strip, jumpers and levels that do not fit among them; a click leads to the terminal. While the findings are of an earlier state the window says so, and *Check this strip* brings those of this strip up to date. On the command line and MCP: `check` with `device` and the tag of the strip.
 
+**Open and closed terminals** (strip window, *Open terminals* / *Close terminals* for the marked rows; `set_terminals_open`): a disconnect,
+switching or fuse terminal can be open. Its two sides are then separate nets: when a wire is highlighted, in the potentials of the strip
+window, in the potential, connection and plug reports and in report definitions over nets, connections, terminals and PLC points, and
+wire numbers do not go through it. The drawing marks it with a cross, the terminal diagram with *(open)* after the function text.
+**The calculations reckon with it closed**, as in operation: protection, cable sizing, loads, short circuit, selectivity and the circuits of
+the installation. Their reports name the opened terminals in a row of their own, and the project check lists each of them.
+
 **Type of a terminal** (property *Terminal type*: feed-through, disconnect, fuse, switching, diode, PE, N …): the strip window has it in
 the column *Type* and `get_strip` has it as `type`. Where none is entered it comes from the symbol (PE, N, disconnect and fuse terminals), else from the tech data
 `Terminal type` of the part, else it is a feed-through terminal. The strip check also names a terminal whose connection points are connected inside
 it but have different potential types (attribute `potential_type` of the points).
 
 **PLC address behind a terminal or pin**: the terminal diagram and the plug diagram have the column *PLC address* with the addresses of the PLC points a terminal or pin leads to, also through further terminals, jumpers and plugs. The table form shows it when the report form names it; report definitions over terminals and plug pins have it as `plc_address`. Supply potentials name no address.
+
+**Terminals drawn in pieces** (right-click menu of a terminal, *Place in another representation*, then a click on a schematic page; `place_function`): the new symbol is a piece of the same terminal. It is wired where it stands and is joined to the potential of the terminal, so a potential is at hand on every page without interruption points. The strip, the reports and the bill of materials have one terminal, with the devices connected at all its pieces; the designation is that of the terminal, and a new piece shows the next connection points of the part that are free (function template, *Connection designations*); they can be changed in the properties. The strip check names a connection point drawn twice and one the part does not have. The cross references lead from the terminal to its pieces and back. The tool stays for the next piece while the part has connection points that are not drawn yet; `distribute_terminal` draws all of them in a row, or a given number of pieces. When the terminal is deleted, a piece takes its place. `get_strip` lists the `pieces` of each terminal.
 
 **Numbering by rule** (strip window and plug window, *Number by rule…*; `number_terminals`, `number_plug_pins`): start value, step, prefix and suffix, the sequence (in the order shown, page by page, level by level, by external cables and their cores) and what becomes of designations with letters: they stay, keep their letters with a new number, or give way to the number. One number per block turns the levels `7`, `8a`, `9b` into `1`, `1a`, `1b`. N and PE terminals can stay, with or without a number left out for them. Only marked rows, or only designations with a `?` in place of a number, can be numbered; the numbers of all others are left out. The window lists every change before it is made. Jumpers and blocks stay on their terminals, everything keeps its place unless sorting is chosen, and the pins of a coupled counterpart plug follow, so that they still mate.
 

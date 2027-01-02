@@ -10,6 +10,7 @@ use crate::symbols::Func;
 
 pub mod area_parts;
 pub mod areas;
+pub mod distributed;
 pub mod own_parts;
 
 /// A terminal of a strip as placed in the schematic.
@@ -811,11 +812,13 @@ pub struct NetTargets<'a> {
     open: &'a Netlist,
     /// By net: the designations in order.
     nets: std::collections::HashMap<usize, Vec<Named>>,
+    /// The pieces of the distributed terminals (page, symbol index), by the id of the terminal.
+    pieces: std::collections::HashMap<u64, Vec<(usize, usize)>>,
 }
 
 impl<'a> NetTargets<'a> {
     pub fn new(prj: &'a Project, open: &'a Netlist) -> Self {
-        NetTargets { prj, open, nets: std::collections::HashMap::new() }
+        NetTargets { prj, open, nets: std::collections::HashMap::new(), pieces: prj.pieces() }
     }
 
     /// The connection points on `net`, without those of the symbol `exclude`.
@@ -860,10 +863,16 @@ pub fn rows_of(strip: &str, nl: &Netlist, targets: &mut NetTargets) -> Vec<Row> 
     for t in terminals(prj, strip) {
         let s = &prj.pages[t.page].symbols[t.sym];
         max = max.max(t.label.parse().unwrap_or(0));
+        let pieces = targets.pieces.get(&t.id).cloned().unwrap_or_default();
         // Every connection point of a side: a terminal can have two clamps on a side.
         let mut side = |bottom: bool| {
-            let pins = prj.symbol(&s.sym).map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
-            let read: Vec<String> = pins.iter().map(|&i| targets.of(open.pin_net.get(&(s.id, i)).copied(), (t.page, t.sym))).collect();
+            let mut read: Vec<String> = Vec::new();
+            // Those of the terminal, then those of its pieces.
+            for (page, sym) in std::iter::once((t.page, t.sym)).chain(pieces.iter().copied()) {
+                let s = &prj.pages[page].symbols[sym];
+                let pins = prj.symbol(&s.sym).map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
+                read.extend(pins.iter().map(|&i| targets.of(open.pin_net.get(&(s.id, i)).copied(), (page, sym))));
+            }
             let mut all: Vec<&str> = Vec::new();
             for v in &read {
                 // What the clamps before this one have already.
@@ -1018,6 +1027,26 @@ fn mixed_potentials(prj: &Project, s: &SymbolInst) -> Option<String> {
     };
     let mixed = (0..group.len()).map(types).find(|t| t.len() > 1)?;
     Some(mixed.into_iter().collect::<Vec<_>>().join(", "))
+}
+
+/// Opens or closes the terminals `ids` of `strip` ([`SymbolInst::opened`]). Refused, and nothing changes, for one that
+/// cannot be opened by its [`terminal_type`].
+pub fn set_opened(prj: &mut Project, strip: &str, ids: &[u64], opened: bool) -> Result<(), String> {
+    let list: Vec<Terminal> = terminals(prj, strip);
+    if let Some(id) = ids.iter().find(|id| !list.iter().any(|t| t.id == **id)) {
+        return Err(tr_fmt!("No terminal {} on strip {}", id, strip));
+    }
+    let chosen: Vec<&Terminal> = list.iter().filter(|t| ids.contains(&t.id)).collect();
+    if opened {
+        let fixed = chosen.iter().find_map(|t| Some(terminal_type(prj, &prj.pages[t.page].symbols[t.sym])).filter(|k| !["Disconnect", "Switching", "Fuse"].contains(k)).map(|k| (t, k)));
+        if let Some((t, kind)) = fixed {
+            return Err(tr_fmt!("{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can", strip, t.key, tr(kind)));
+        }
+    }
+    for t in chosen {
+        prj.pages[t.page].symbols[t.sym].opened = opened;
+    }
+    Ok(())
 }
 
 /// What sits on the rail at one place of a strip.
@@ -1412,6 +1441,12 @@ pub fn level_problems(prj: &Project, strip: &str) -> Vec<String> {
 
 /// [`level_problems`], each with the ids of the terminals it is about.
 pub fn level_findings(prj: &Project, strip: &str) -> Vec<(String, Vec<u64>)> {
+    level_findings_with(prj, strip, &prj.pieces())
+}
+
+/// [`level_findings`] with the pieces of the distributed terminals of the project ([`Project::pieces`]), for a caller that
+/// asks for many strips.
+pub fn level_findings_with(prj: &Project, strip: &str, pieces: &std::collections::HashMap<u64, Vec<(usize, usize)>>) -> Vec<(String, Vec<u64>)> {
     let mut v = Vec::new();
     let layout = strip_layout(prj, strip);
     let list = terminals(prj, strip);
@@ -1458,6 +1493,7 @@ pub fn level_findings(prj: &Project, strip: &str) -> Vec<(String, Vec<u64>)> {
         }
     }
     v.extend(areas::findings(prj, strip));
+    v.extend(distributed::findings(prj, strip, pieces));
     v
 }
 

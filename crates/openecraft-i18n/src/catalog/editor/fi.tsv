@@ -886,6 +886,7 @@ Click the wire, cable or tube it is to lie under	Napsauta johtoa, kaapelia tai p
 Click the wire, cable or tube it is to lie under in the cable duct · Esc: stop	Napsauta johtoa, kaapelia tai putkea, jonka alle sen on määrä jäädä johtokourussa · Esc: lopeta
 Click to add a node of the route network	Lisää reittiverkon solmu napsauttamalla
 Click to add to the selected text.	Napsauta lisätäksesi valittuun tekstiin.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Napsauta piirtääksesi seuraavan palan · vielä piirtämättömät liitäntäpisteet: {} · Esc lopettaa
 Click to insert · Esc cancel	Napsauta lisätäksesi · Esc peruuttaa
 Click to place a comment	Napsauta sijoittaaksesi kommentin
 Click to place a text · Esc or right click to finish	Napsauta sijoittaaksesi tekstin · Esc tai oikea napsautus lopettaa
@@ -940,6 +941,7 @@ Close door	Sulje ovi
 Close page tab	Sulje sivuvälilehti
 Close project	Sulje projekti
 Close shared project	Sulje jaettu projekti
+Close terminals	Sulje riviliittimet
 Closed arrow	Suljettu nuoli
 Closed curve	Suljettu käyrä
 Closed segment	Suljettu osuus
@@ -3165,6 +3167,7 @@ Open project	Avaa projekti
 Open project in new window…	Avaa projekti uudessa ikkunassa…
 Open project server	Avaa projektipalvelin
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Avaa projekteja ja tiedostoja Autodesk Vaultista, tallenna projekti, viennit ja 3D-mallit Vaultiin
+Open terminals	Avaa riviliittimet
 Open the disk image	Avaa levykuva
 Open the page of GitHub for the pull request	Avaa pull requestin GitHub-sivu
 Open the project	Avaa projekti
@@ -5267,6 +5270,7 @@ The share of the light the slats reflect	Lamellien heijastaman valon osuus
 The share of the opening its frame and bars take	Karmin ja ristikkojen viemän aukon osuus
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Työtason osuus, jolla pelkkä päivänvalo riittää vähintään puolella käyttötunneista
 The side of {} is open	Kohteen {} puoli on avoin
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Avoimen riviliittimen puolet ovat piirustuksessa ja luetteloissa erillisiä verkkoja; suojaus, kaapelimitoitus, kuormat ja oikosulku lasketaan liitin kiinni
 The simulation is to start this program to reach a PLC outside it:	Simulaation tulee käynnistää tämä ohjelma tavoittaakseen ulkopuolisen PLC:n:
 The simulation is {} ms behind the clock	Simulaatio on {} ms jäljessä kelloa
 The standard {} has a macro of this name: that one is inserted.	Standardissa {} on tämänniminen makro: se lisätään.
@@ -5980,6 +5984,7 @@ x {}, z {}	x {}, z {}
 {} (no such device)	{} (laitetta ei ole)
 {} (not placed in the layout)	{} (ei sijoitettu asennukseen)
 {} (older link)	{} (vanhempi linkki)
+{} (open)	{} (auki)
 {} (original kept as {})	{} (alkuperäinen säilytetty nimellä {})
 {} (own list)	{} (oma luettelo)
 {} (pinned to {}, which does not have it)	{} (kiinnitetty: {}, jossa sitä ei ole)

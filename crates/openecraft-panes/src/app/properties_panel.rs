@@ -1322,7 +1322,8 @@ impl PropertiesState<'_> {
                     for i in 0..def.pins.len() {
                         let pin = PinRef { page: pi, sym: si, pin: i };
                         ui.label(RichText::new(pin_designation(&self.session.prj, pin)).monospace());
-                        let net = self.session.analysis.netlist.pin_net.get(&(s.id, i)).map(|&n| potentials::name_at(&self.session.prj, &self.session.analysis.netlist, n));
+                        let nets = self.session.analysis.drawn(&self.session.prj);
+                        let net = nets.pin_net.get(&(s.id, i)).map(|&n| potentials::name_at(&self.session.prj, nets, n));
                         let unconnected = self.session.analysis.netlist.unconnected.iter().any(|&(_, id, p)| id == s.id && p == i);
                         if unconnected {
                             ui.label(RichText::new(tr("open")).color(crate::style::lock()));

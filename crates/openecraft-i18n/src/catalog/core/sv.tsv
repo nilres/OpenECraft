@@ -2,6 +2,7 @@
 (any)	(valfri)
 (missing main function)	(huvudfunktion saknas)
 (no part)	(ingen artikel)
+(open)	(öppen)
 - - closes a loop, not to scale	- - sluter en slinga, ej skalenlig
 // branch not to scale	// gren inte i skala
 1 · First circuit: push buttons and lamps	1 · Första kretsen: tryckknappar och lampor
@@ -167,6 +168,7 @@ Arms {} and {}	Armar {} och {}
 Assemblies that contain themselves	Sammansättningar som innehåller sig själva
 Asset number	Inventarienummer
 Assumed	Antaget
+At most {} pieces can be drawn at once	Högst {} delar kan ritas på en gång
 Author of the last revision	Författare till den senaste revisionen
 Autotransformer 1-phase	Autotransformator 1-fas
 Autotransformer 1-phase, adjustable	Autotransformator 1-fas, inställbar
@@ -294,6 +296,7 @@ Cable {} is a {} cable on a {} connection	Kabel {} är en {}-kabel på en {}-ans
 Cable {} is used for {} bus connections	Kabel {} används för {} bussanslutningar
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} behöver en böjradie på {} mm, släpkedja {} har {} mm
 Cables and wire numbers	Kablar och ledningsnummer
+Calculated with these opened terminals closed: {}	Beräknat med dessa öppnade plintar slutna: {}
 Cam profile switch NC	Kurvbrytare, brytande
 Cam profile switch NO	Kurvbrytare, slutande
 Cam switch NC	Kambrytare, brytande
@@ -2379,6 +2382,7 @@ Terminal strip {}	Plintrad {}
 Terminal strips and PLC addresses	Plintrader och PLC-adresser
 Terminal {}	Plint {}
 Terminal {} is drawn with {} connection points, its template has {}	Plint {} är ritad med {} anslutningspunkter, dess funktionsmall har {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Plint {} är öppen: dess sidor är separata nät; skydd, kabeldimensionering, laster och kortslutning beräknas med den sluten
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Plint {} på plintraden {} har artikeln {} från sitt område: ändra områdets artikel vid dess huvudplint
 Terminal, square (CH)	Plint, kvadratisk (CH)
 Termination (from)	Avslutning (från)
@@ -3128,6 +3132,7 @@ yellow	gul
 {} is no luminaire for the ceiling	{} är ingen takarmatur
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} är inget namn på en ingång: små bokstäver, siffror och _, inte ett ord i formatspråket
 {} is no structure: enter it as =A1+CAB1	{} är ingen struktur: ange den som =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} är ingen plint: bara en plint kan ritas i delar
 {} is no valid library item of the kind {}: it was not applied	{} är inget giltigt biblioteksobjekt av typen {}: det tillämpades inte
 {} is no valid name: letters, digits and _, not starting with a digit	{} är inget giltigt namn: bokstäver, siffror och _, får inte börja med en siffra
 {} is not a busbar machine	{} är inte en skenbearbetningsmaskin
@@ -3252,6 +3257,7 @@ yellow	gul
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tecken i det här namnet som kan avsluta en kommentar eller en rad skrivs som _ i programmet
 {}: column {} holds a formula without a value: {}	{}: kolumnen {} innehåller en formel utan värde: {}
 {}: compression method not supported	{}: komprimeringsmetoden stöds inte
+{}: connection point {} of terminal {} is drawn {} times	{}: anslutningspunkt {} på plint {} är ritad {} gånger
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolens anslutningspunkter {} är kopplade; bara en ritning utan ledningar kan vara en parkorsreferens
 {}: connection points {} used by {} functions (pages {})	{}: anslutningspunkter {} används av {} funktioner (sidor {})
 {}: core {} is not a core of the cable ({})	{}: ledare {} är inte en ledare i kabeln ({})
@@ -3347,11 +3353,14 @@ yellow	gul
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: svängram {} kan inte svänga ut: dess fria kant skulle slå i skåpets sida
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: svängram {} kan inte svänga ut: {} på dess baksida skulle slå i skåpets sida
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} ritar ingen huvudfunktion; byt symbolen först
+{}: symbol {} has not as many connection points as the terminal	{}: symbolen {} har inte lika många anslutningspunkter som plinten
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbol {} har {} anslutningspunkter, den ritade symbolen har {}
 {}: symbol {} is no function of this device	{}: symbolen {} är ingen funktion hos denna apparat
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: plint {} kan inte öppnas, dess typ är {}; frånskiljnings-, brytar- och säkringsplintar kan det
 {}: terminal {} does not stand next to its block {}	{}: plint {} står inte bredvid sitt block {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: plint {} finns redan; en andra symbol på den våningen vore samma plint
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: plint {} har i projektfilen en våning som inte är 1 till 9; den räknas som ingen våning
+{}: terminal {} shows connection points {}, which part {} does not have	{}: plint {} visar anslutningspunkterna {}, som artikeln {} inte har
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: plint {} står på samma block som plint {} före den, bara den första plinten i ett block kan vara huvudplint
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: plint {} står på blocket av en plint som inte finns på plintraden
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: plint {} står på blocket för plint {}, men i ett annat område
@@ -3389,6 +3398,7 @@ yellow	gul
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: åskskyddet har inga väggar att löpa längs: byggnaden har inga rum eller tak
 {}: the module {} of PV array {} has no electrical data	{}: modulen {} i solcellsfält {} har inga elektriska data
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: paren som strömmen passerar passar inte anslutningspunkterna i dess funktionsdefinition, beräkningarna stannar där
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: artikeln för plint {} anger ingen anslutningspunkt som inte redan är ritad; ange antalet delar
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: projektet gick tillbaka till sitt läge ({}), eller historiken visar inte att källans gjordes av det. Det ersätts bara när du väljer objektet
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: märkströmmen \"{}\" som angetts för apparaten är inget tal över 0, beräkningarna tar artikelns
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: märkeffekten \"{}\" som angetts för apparaten är inget tal över 0, beräkningarna tar artikelns
@@ -3397,6 +3407,7 @@ yellow	gul
 {}: the station has no port {}	{}: stationen har ingen port {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: strängarna i solcellsfält {} kopplar {} moduler, fältet har {}
 {}: the symbol is the function of further placements	{}: symbolen är funktionen för ytterligare placeringar
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: själva plinten finns på sidan {}, som inte utvärderas; en del behöver den på en schemasida
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) är större än arbetsområdet för {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} är {} mm tjock, {} klarar högst {} mm
 {}: there is no letter-code class {}	{}: det finns ingen bokstavskodsklass {}

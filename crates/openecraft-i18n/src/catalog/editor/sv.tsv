@@ -585,6 +585,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klicka på punkterna som kurvan går genom · dubbelklick, {} eller högerklick avslutar splinen · Esc avslutar
 Click to add a node of the route network	Klicka för att lägga till en nod i kabelvägsnätet
 Click to add to the selected text.	Klicka för att lägga till i den markerade texten.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Klicka för att rita nästa del · anslutningspunkter som inte är ritade än: {} · Esc avslutar
 Click to insert · Esc cancel	Klicka för att infoga · Esc avbryter
 Click to place a comment	Klicka för att placera en kommentar
 Click to place the markup text	Klicka för att placera markeringstexten
@@ -623,6 +624,7 @@ Close door	Stäng dörren
 Close page tab	Stäng sidflik
 Close project	Stäng projekt
 Close shared project	Stäng delat projekt
+Close terminals	Slut plintar
 Closed arrow	Sluten pil
 Closed curve	Sluten kurva
 Closed segment	Spärrat avsnitt
@@ -2228,6 +2230,7 @@ Open project	Öppna projekt
 Open project in new window…	Öppna projekt i nytt fönster…
 Open project server	Öppna projektservern
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Öppna projekt och filer från Autodesk Vault, lägg projektet, exporter och 3D-modeller i valvet
+Open terminals	Öppna plintar
 Open the disk image	Öppna skivavbilden
 Open the project	Öppna projektet
 Open the selection: its properties, in the floor plan its face	Öppna markeringen: dess egenskaper, i planritningen dess sida
@@ -3657,6 +3660,7 @@ The share of the light the slats reflect	Den andel av ljuset som lamellerna refl
 The share of the opening its frame and bars take	Den andel av öppningen som dess karm och spröjs tar
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Den andel av arbetsplanet där enbart dagsljuset räcker under minst hälften av användningstimmarna
 The side of {} is open	Sidan av {} är öppen
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Sidorna på en öppen plint är separata nät i ritningen och listorna; skydd, kabeldimensionering, laster och kortslutning beräknas med den sluten
 The standard {} has a macro of this name: that one is inserted.	Standarden {} har ett makro med detta namn: det är det som infogas.
 The standard {} has a template of this name: choose another name	Standarden {} har en mall med detta namn: välj ett annat namn
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Sparningens tillstånd visas i statusfältet och i panelen Projektserver: sparat, inte sparat ännu, sparar, väntar på servern, misslyckades eller delvis sparat. Den lokala återställningskopian förs dessutom; den är ingen sparning på projektservern.
@@ -4170,6 +4174,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (saknas)
 {} (no such device)	{} (ingen sådan apparat)
 {} (not placed in the layout)	{} (inte placerad i layouten)
+{} (open)	{} (öppen)
 {} (own list)	{} (egen lista)
 {} (pinned to {}, which does not have it)	{} (fäst vid {}, som inte har det)
 {} (pinned)	{} (fäst)

@@ -314,6 +314,8 @@ fn piece_points(out: &mut Vec<PlacedPoint>, part: &Part, [pw, ph, pd]: [f32; 3],
 pub fn point_of<'a>(prj: &Project, points: &'a [PlacedPoint], s: &SymbolInst, pin: usize) -> Option<&'a PlacedPoint> {
     let def = prj.symbol(&s.sym)?;
     if def.func == Func::Terminal {
+        // A piece of a distributed terminal has the designation of its terminal.
+        let s = prj.function_of(s);
         let side = (pin + 1).to_string();
         let stud = || points.iter().find(|p| p.terminal.is_empty() && p.pin == s.label);
         let at = |label: &str| points.iter().find(|p| p.terminal == label && p.pin == side);

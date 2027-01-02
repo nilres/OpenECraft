@@ -584,6 +584,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klikněte na body, kterými křivka prochází · dvojklik, {} nebo pravé tlačítko dokončí spline · Esc ukončí
 Click to add a node of the route network	Kliknutím přidáte uzel sítě tras
 Click to add to the selected text.	Kliknutím přidáte k vybranému textu.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Kliknutím nakreslíte další část · dosud nenakreslené přípojné body: {} · Esc ukončí
 Click to insert · Esc cancel	Kliknutím vložíte · Esc zruší
 Click to place a comment	Kliknutím umístíte komentář
 Click to place the markup text	Kliknutím umístíte text značky
@@ -622,6 +623,7 @@ Close door	Zavřít dveře
 Close page tab	Zavřít kartu stránky
 Close project	Zavřít projekt
 Close shared project	Zavřít sdílený projekt
+Close terminals	Sepnout svorky
 Closed arrow	Uzavřená šipka
 Closed curve	Uzavřená křivka
 Closed segment	Uzavřený úsek
@@ -2227,6 +2229,7 @@ Open project	Otevřít projekt
 Open project in new window…	Otevřít projekt v novém okně…
 Open project server	Otevřít server projektů
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Otevírat projekty a soubory z Autodesk Vault, ukládat projekt, exporty a 3D modely do trezoru Vault
+Open terminals	Otevřít svorky
 Open the disk image	Otevřít obraz disku
 Open the project	Otevřít projekt
 Open the selection: its properties, in the floor plan its face	Otevřít výběr: jeho vlastnosti, v půdorysu jeho stranu
@@ -3653,6 +3656,7 @@ The share of the light the slats reflect	Podíl světla, který lamely odrážej
 The share of the opening its frame and bars take	Podíl otvoru, který zabírá jeho rám a příčky
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Podíl pracovní roviny, kde samotné denní světlo stačí alespoň v polovině hodin využití
 The side of {} is open	Strana {} je otevřená
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Strany otevřené svorky jsou ve výkresu a v seznamech samostatné sítě; jištění, dimenzování kabelů, zatížení a zkrat se počítají se sepnutou svorkou
 The standard {} has a macro of this name: that one is inserted.	Norma {} má makro tohoto názvu: vloží se to z normy.
 The standard {} has a template of this name: choose another name	Norma {} má šablonu tohoto názvu: zvolte jiný název
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Stav uložení je vidět ve stavovém řádku a v panelu Projektový server: uloženo, ještě neuloženo, ukládání, čekání na server, nezdařilo se nebo uloženo částečně. Místní obnovovací kopie se vede navíc; není uložením na projektovém serveru.
@@ -4166,6 +4170,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (chybí)
 {} (no such device)	{} (zařízení neexistuje)
 {} (not placed in the layout)	{} (není umístěno v rozvržení)
+{} (open)	{} (otevřená)
 {} (own list)	{} (vlastní seznam)
 {} (pinned to {}, which does not have it)	{} (připnuto k {}, která ji nemá)
 {} (pinned)	{} (připnuto)

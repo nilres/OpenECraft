@@ -585,6 +585,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klik op de punten waar de kromme door loopt · dubbelklik, {} of rechtsklik voltooit de spline · Esc om te stoppen
 Click to add a node of the route network	Klik om een knooppunt van het tracénetwerk toe te voegen
 Click to add to the selected text.	Klik om aan de geselecteerde tekst toe te voegen.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Klik om het volgende deel te tekenen · nog niet getekende aansluitpunten: {} · Esc om te stoppen
 Click to insert · Esc cancel	Klik om in te voegen · Esc annuleert
 Click to place a comment	Klik om een opmerking te plaatsen
 Click to place the markup text	Klik om de markeringstekst te plaatsen
@@ -623,6 +624,7 @@ Close door	Deur sluiten
 Close page tab	Paginatabblad sluiten
 Close project	Project sluiten
 Close shared project	Gedeeld project sluiten
+Close terminals	Klemmen sluiten
 Closed arrow	Gesloten pijl
 Closed curve	Gesloten kromme
 Closed segment	Afgesloten segment
@@ -2228,6 +2230,7 @@ Open project	Project openen
 Open project in new window…	Project openen in nieuw venster…
 Open project server	Projectserver openen
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Projecten en bestanden openen vanuit Autodesk Vault, het project, exports en 3D-modellen in de vault plaatsen
+Open terminals	Klemmen openen
 Open the disk image	Schijfkopie openen
 Open the project	Het project openen
 Open the selection: its properties, in the floor plan its face	De selectie openen: de eigenschappen, in de plattegrond het aanzicht
@@ -3657,6 +3660,7 @@ The share of the light the slats reflect	Het aandeel van het licht dat de lamell
 The share of the opening its frame and bars take	Het aandeel van de opening dat kozijn en roedes innemen
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Het aandeel van het werkvlak waar het daglicht alleen voldoende is in minstens de helft van de gebruiksuren
 The side of {} is open	De zijde van {} is open
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	De zijden van een open klem zijn gescheiden netten in de tekening en de lijsten; beveiliging, kabeldimensionering, belastingen en kortsluiting worden met gesloten klem berekend
 The standard {} has a macro of this name: that one is inserted.	Norm {} heeft een macro met deze naam: die wordt ingevoegd.
 The standard {} has a template of this name: choose another name	Norm {} heeft een sjabloon met deze naam: kies een andere naam
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	De status van de opslag staat in de statusbalk en in het deelvenster Projectserver: opgeslagen, nog niet opgeslagen, bezig met opslaan, wachten op de server, mislukt of gedeeltelijk opgeslagen. De lokale herstelkopie wordt daarnaast bijgehouden; die is geen opslag op de projectserver.
@@ -4170,6 +4174,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (ontbreekt)
 {} (no such device)	{} (apparaat bestaat niet)
 {} (not placed in the layout)	{} (niet in de opbouw geplaatst)
+{} (open)	{} (open)
 {} (own list)	{} (eigen lijst)
 {} (pinned to {}, which does not have it)	{} (vastgezet op {}, die het niet heeft)
 {} (pinned)	{} (vastgezet)

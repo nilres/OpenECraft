@@ -374,6 +374,8 @@ Distance of the border from the paper edge in mm	Відстань рамки в�
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	Відстань лінії від першої точки в мм: додатна над горизонтальним, праворуч від вертикального розміру
 Distance of the points of the calculation in mm; 0: by the size of the room	Відстань між точками розрахунку в mm; 0: за розміром приміщення
 Distance of two numbers (default 1)	Відстань між двома номерами (типово 1)
+Distance to the next piece downwards in mm (default 0)	Відстань до наступної частини вниз у мм (типово 0)
+Distance to the next piece to the right in mm (default 20)	Відстань до наступної частини праворуч у мм (типово 20)
 Distribute vertically (default horizontally)	Розподілити по вертикалі (за замовчуванням по горизонталі)
 Distributes symbols, texts and graphics evenly between the first and the last one	Рівномірно розподіляє символи, тексти й графіку між першим і останнім
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Коефіцієнт одночасності навантажень (0: IEC 61439-1, таблиця 101)
@@ -388,9 +390,10 @@ Draw wires in their colour	Малювати проводи їхнім кольо
 Draw wires to the connection points facing its free arms	Провести проводи до точок підключення навпроти його вільних плечей
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Масштаб креслення: реальна довжина на міліметр сторінки, напр. 50 для 1 : 50 (розміри фігур, нові розміри)
 Draws a circuit from a description on a new page	Малює коло за описом на новій сторінці
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Креслить функцію пристрою ще раз, наприклад однолінійно або на сторінці огляду: новий символ показує її дані. Функція, накреслена лише однолінійно, отримує так свій багатолінійний символ. Тип подання визначається сторінкою та символом. З enclosure замість page і symbol розміщує пристрій головної функції в компонуванні шафи
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Креслить функцію пристрою ще раз, наприклад однолінійно або на сторінці огляду: новий символ показує її дані. Функція, накреслена лише однолінійно, отримує так свій багатолінійний символ. Клема, накреслена ще раз на сторінці схеми, є її частиною: підключається там, з'єднана з клемою та утворює в колодці одну клему. Тип подання визначається сторінкою та символом. З enclosure замість page і symbol розміщує пристрій головної функції в компонуванні шафи
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Малює сторінку в SVG так, як її показує попередній перегляд; параметри: чорно-білою, з центром на елементах, з елементами шарів, що не друкуються, без перехресних посилань (кожен за замовчуванням вимкнений)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Малює область з контуром будь-якої форми: пристрої, головна функція яких лежить у ній, отримують її позначення структури замість позначень сторінки
+Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)	Креслить клему частинами в ряд на сторінці схеми, кожна показує наступні точки підключення її виробу: стільки частин, скільки потрібно, щоб накреслити всі, або count. Кожна частина підключається там, де стоїть, і з'єднана з клемою (див. place_function)
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Малює провід між двома точками підключення, напр. -K1:A1 до -S1:14 (#id:pin для неоднозначних, назва для потенціалів, 1, 2… для точок без позначення)
 Draws a wire through two or more points	Малює провід через дві або більше точок
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Малює проводи на сторінках схем і в експорті PDF / SVG їхнім кольором або чорним
@@ -656,6 +659,7 @@ Item id of the function it shows; 0: a function of its own	Id елемента �
 Item id of the symbol (list_placements)	Ідентифікатор елемента символу (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Ідентифікатор елемента символу функції або одного з її розміщень (list_placements)
 Item id of the symbol or the panel item (list_placements)	Ідентифікатор елемента символу або елемента компонування шафи (list_placements)
+Item id of the terminal or of one of its pieces (get_strip)	ID елемента клеми або однієї з її частин (get_strip)
 Item ids	Ідентифікатори елементів
 Item ids to release from the box	Ідентифікатори елементів, що звільняються з рамки
 Item ids to take into the box	Ідентифікатори елементів, що включаються до рамки
@@ -1057,6 +1061,7 @@ Number of cores of the cable (default: 3, three-phase 5)	Кількість жи
 Number of equal bars	Кількість однакових шин
 Number of indexed values (0 = a single value)	Кількість індексованих значень (0 = одне значення)
 Number of objects of the group to skip (default 0)	Кількість об'єктів групи, які пропускаються (типово 0)
+Number of pieces (default: until all connection points of the part are drawn)	Кількість частин (типово: доки не буде накреслено всі точки підключення виробу)
 Number of rows	Кількість рядків
 Number of the control point along the route, from 1	Номер опорної точки вздовж траси, починаючи з 1
 Number of the control point along the route, from 1 (all if missing)	Номер опорної точки вздовж траси, починаючи з 1 (усі, якщо не вказано)
@@ -1129,7 +1134,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Лише wire, cable або tube
 Only wires with this state: open, one_end, locked, wired, changed or problem	Лише проводи з цим станом: open, one_end, locked, wired, changed або problem
 Opaque background in the paper colour	Непрозорий фон кольору паперу
+Open; false: closed again	Розімкнути; false: знову замкнути
 Openings: auto (punch of the size, else contour) or contour	Вирізи: auto (пуансон відповідного розміру, інакше контур) або contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Розмикає або замикає роз'єднувальні, комутаційні та запобіжникові клеми колодки: боки розімкненої клеми — окремі кола на кресленні, в переліках і звітах про клеми; захист, вибір перерізу кабелів, навантаження та коротке замикання розраховуються із замкненою клемою
 Operating pressure in bar (0 = hose ratings are not checked)	Робочий тиск у bar (0 = номінальний тиск шлангів не перевіряється)
 Option name	Назва параметра
 Option name, e.g. STARTER	Назва параметра, напр. STARTER
@@ -1710,6 +1717,7 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	Упорядковані стандарти проєкту, в яких шукаються елементи бібліотеки, від першого збігу до General
 The pages do not use the aspect {}	Сторінки не використовують аспект {}
 The pages to move (names separated by commas)	Сторінки для переміщення (імена через кому)
+The pieces would lie on one another: give dx or dy	Частини лежали б одна на одній: вкажіть dx або dy
 The plinth height must not be negative	Висота цоколя не може бути від'ємною
 The plot frame {} is in use	Рамка аркуша {} використовується
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Рамку аркуша {} використовують сторінки {}: після цієї зміни її не мав би жоден стандарт проєкту
@@ -1954,8 +1962,10 @@ Write the table to this file: an Excel workbook when its name ends in .xlsx, els
 Writes the text of a prompt of list_prompts for the project	Записує текст промпту з list_prompts для проєкту
 X of the point in mm from the left of the enclosure	X точки в мм від лівого краю корпусу
 X position in mm	Положення X у мм
+X position of the first piece in mm	Позиція X першої частини в мм
 Y of the point in mm from the top of the enclosure	Y точки в мм від верхнього краю корпусу
 Y position in mm (downwards)	Положення Y у мм (донизу)
+Y position of the first piece in mm (downwards)	Позиція Y першої частини в мм (вниз)
 \"{}\" is no corner: two numbers with a comma, e.g. 60,40	«{}» не кут: два числа через кому, напр. 60,40
 along needs the side auto	along потребує сторони auto
 any, wires, cables or tubes	any, wires, cables або tubes

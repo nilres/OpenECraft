@@ -684,6 +684,8 @@ Distance of the start from the face, mm (default: half the thickness, lying on t
 Distance of two numbers (default 1)	Kahden numeron väli (oletus 1)
 Distance to move it towards side A in mm	Siirtomatka sivua A kohti millimetreinä
 Distance to move the wall outwards in mm	Matka, jonka seinää siirretään ulospäin millimetreinä
+Distance to the next piece downwards in mm (default 0)	Etäisyys seuraavaan palaan alaspäin millimetreinä (oletus 0)
+Distance to the next piece to the right in mm (default 20)	Etäisyys seuraavaan palaan oikealle millimetreinä (oletus 20)
 Distance to the next point in x, mm (default: 8 along a horizontal edge)	Etäisyys seuraavaan pisteeseen x-suunnassa, mm (oletus: 8 vaakareunaa pitkin)
 Distance to the next point in y, mm (default: 8 along a vertical edge)	Etäisyys seuraavaan pisteeseen y-suunnassa, mm (oletus: 8 pystyreunaa pitkin)
 Distribute vertically (default horizontally)	Jaa pystysuunnassa (oletus vaakasuunnassa)
@@ -707,11 +709,12 @@ Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes
 Draws a cable definition line; the wires it crosses become cores of the cable (a new cable when none is given or the tag is not one of a cable yet)	Piirtää kaapelimääritysviivan; sen risteämistä johtimista tulee kaapelin johtimia (uusi kaapeli, jos tunnusta ei anneta tai se ei vielä kuulu kaapelille)
 Draws a circuit from a description on a new page	Piirtää virtapiirin kuvauksen perusteella uudelle sivulle
 Draws a device box of any size as a new device; device connection points placed on it belong to its device	Piirtää minkä tahansa kokoisen laitelaatikon uutena laitteena; siihen sijoitetut laitteen liitäntäpisteet kuuluvat sen laitteelle
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Piirtää laitteen toiminnon vielä kerran, esim. yksinapaisena tai yleiskuvasivulle: uusi symboli näyttää sen tiedot. Vain yksinapaisena piirretty toiminto saa näin moninapaisen symbolinsa. Esitystyyppi määräytyy sivun ja symbolin mukaan. Kun annetaan enclosure eikä page ja symbol, se sijoittaa päätoiminnon laitteen kaappiasennukseen
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Piirtää laitteen toiminnon vielä kerran, esim. yksinapaisena tai yleiskuvasivulle: uusi symboli näyttää sen tiedot. Vain yksinapaisena piirretty toiminto saa näin moninapaisen symbolinsa. Piirikaaviosivulle vielä kerran piirretty riviliitin on sen pala: johdotettu siellä, liitetty riviliittimeen ja rimassa yksi riviliitin. Esitystyyppi määräytyy sivun ja symbolin mukaan. Kun annetaan enclosure eikä page ja symbol, se sijoittaa päätoiminnon laitteen kaappiasennukseen
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Piirtää sivun SVG:nä niin kuin sen esikatselu sen näyttää; valinnat: mustavalkoisena, keskitettynä kohteisiin, tulostumattomien tasojen kohteiden kanssa, ilman ristiviittauksia (kukin oletuksena pois päältä)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Piirtää alueen, jonka ääriviiva voi olla minkä muotoinen tahansa: laitteet, joiden päätoiminto on sen sisällä, saavat sen rakennetunnukset sivun tunnusten sijaan
 Draws a shape on a page: a line, rectangle, circle, ellipse, arc, sector, polyline or polygon; returns the shape with its id	Piirtää muodon sivulle: viiva, suorakulmio, ympyrä, ellipsi, kaari, sektori, murtoviiva tai monikulmio; palauttaa muodon ID:nsä kanssa
 Draws a structure box: the devices whose main function lies in it take its identifiers instead of the page's	Piirtää rakennekehyksen: laitteet, joiden päätoiminto on sen sisällä, perivät sen tunnukset sivun tunnusten sijaan
+Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)	Piirtää riviliittimen paloina riviin piirikaaviosivulle; jokainen pala näyttää osansa seuraavat liitäntäpisteet: niin monta palaa, että kaikki on piirretty, tai count. Jokainen pala johdotetaan siinä, missä se on, ja se on liitetty riviliittimeen (katso place_function)
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Piirtää johdon kahden liitäntäpisteen välille, esim. -K1:A1 kohteeseen -S1:14 (#id:pin moniselitteisille, nimi potentiaaleille, 1, 2… pisteille ilman merkintää)
 Draws a wire through two or more points	Piirtää johdon kahden tai useamman pisteen kautta
 Draws every placement of a symbol in the project with another symbol, each at its scale, in one step; placements on released and generated pages and on pages that working sections keep stay as they are	Piirtää symbolin jokaisen sijoituksen projektissa toisella symbolilla, kunkin omassa mittakaavassaan, yhtenä askeleena; julkaistujen ja luotujen sivujen sekä työosioiden pitämien sivujen sijoitukset pysyvät ennallaan
@@ -1171,6 +1174,7 @@ Item id of the function it shows; 0: a function of its own	Näytettävän toimin
 Item id of the symbol (list_placements)	Symbolin kohteen tunniste (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Toiminnon tai sen jonkin sijoituksen symbolin kohteen tunniste (list_placements)
 Item id of the symbol or the panel item (list_placements)	Symbolin tai kaappiasennuksen kohteen tunniste (list_placements)
+Item id of the terminal or of one of its pieces (get_strip)	Riviliittimen tai jonkin sen palan kohteen tunniste (get_strip)
 Item ids	Kohteiden tunnisteet
 Item ids (default for multi_line and single_line: the whole page)	Elementtitunnukset (oletus muodoille multi_line ja single_line: koko sivu)
 Item ids of the macro	Makron elementtitunnukset
@@ -1914,6 +1918,7 @@ Number of equal bars	Samanlaisten kiskojen määrä
 Number of indexed values (0 = a single value)	Indeksoitujen arvojen määrä (0 = yksi arvo)
 Number of indexes in the preview (default 5)	Indeksien määrä esikatselussa (oletus 5)
 Number of objects of the group to skip (default 0)	Ohitettavien ryhmän kohteiden määrä (oletus 0)
+Number of pieces (default: until all connection points of the part are drawn)	Palojen määrä (oletus: kunnes kaikki osan liitäntäpisteet on piirretty)
 Number of points (default: one per designation, else 1)	Pisteiden lukumäärä (oletus: yksi kutakin tunnusta kohden, muuten 1)
 Number of rows	Rivien määrä
 Number of the control point along the route, from 1	Ohjauspisteen numero reitin varrella, alkaen 1:stä
@@ -2058,7 +2063,9 @@ Opaque background in the colour of the paper	Peittävä tausta paperin värisen�
 Opaque background in the paper colour	Peittävä tausta paperin värillä
 Open assemblies support only the mounting face	Avoimet kokoonpanot tukevat vain asennuspintaa
 Open mounting assembly without enclosure walls	Avoin asennuskokoonpano ilman kotelon seiniä
+Open; false: closed again	Auki; false: jälleen kiinni
 Openings: auto (punch of the size, else contour) or contour	Aukot: auto (koon mukainen lävistin, muuten muoto) tai contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Avaa tai sulkee riviliitinriman erotus-, kytkin- ja sulakeliittimiä: avoimen puolet ovat piirustuksessa, luetteloissa ja riviliitinraporteissa erillisiä verkkoja; suojaus, kaapelimitoitus, kuormat ja oikosulku lasketaan liitin kiinni
 Operating pressure in bar (0 = hose ratings are not checked)	Käyttöpaine bareina (0 = letkujen painemitoitusta ei tarkisteta)
 Operator and value: =, !=, <, <=, >, >= or ~ (contains), e.g. "> 5 kW"; without it every object with a value	Operaattori ja arvo: =, !=, <, <=, >, >= tai ~ (sisältää), esim. "> 5 kW"; ilman tätä jokainen kohde, jolla on arvo
 Option name	Vaihtoehdon nimi
@@ -3082,6 +3089,7 @@ The part does not work without it: it is added when the part is placed or select
 The part is placed with this function; false takes the mark away	Osa sijoitetaan tällä toiminnolla; false poistaa merkinnän
 The parts of an accessory list are part numbers or objects with part and count	Lisävarusteluettelon osat ovat osanumeroita tai objekteja, joissa on part ja count
 The pattern length must be from 0 to 1000 mm	Kuvion pituuden on oltava välillä 0–1000 mm
+The pieces would lie on one another: give dx or dy	Palat olisivat päällekkäin: anna dx tai dy
 The pitch of a row is a multiple of 4 mm	Rivin jako on 4 mm:n monikerta
 The plinth height must not be negative	Sokkelin korkeus ei saa olla negatiivinen
 The plot frame {} is in use	Piirustuskehys {} on käytössä
@@ -3534,6 +3542,7 @@ X of one corner in mm	Yhden kulman X millimetreinä
 X of the opposite corner in mm	Vastakkaisen kulman X millimetreinä
 X of the point in mm from the left of the enclosure	Pisteen X millimetreinä kotelon vasemmasta reunasta
 X position in mm	X-sijainti millimetreinä
+X position of the first piece in mm	Ensimmäisen palan X-sijainti millimetreinä
 X position of the first point in mm (on the outline of the box)	Ensimmäisen pisteen X-sijainti millimetreinä (laatikon ääriviivalla)
 X position of the top left corner in mm	Vasemman yläkulman X-sijainti millimetreinä
 Y in mm	Y millimetreinä
@@ -3542,6 +3551,7 @@ Y of one corner in mm (downwards)	Yhden kulman Y millimetreinä (alaspäin)
 Y of the opposite corner in mm	Vastakkaisen kulman Y millimetreinä
 Y of the point in mm from the top of the enclosure	Pisteen Y millimetreinä kotelon yläreunasta
 Y position in mm (downwards)	Y-sijainti millimetreinä (alaspäin)
+Y position of the first piece in mm (downwards)	Ensimmäisen palan Y-sijainti millimetreinä (alaspäin)
 Y position of the first point in mm (downwards)	Ensimmäisen pisteen Y-sijainti millimetreinä (alaspäin)
 Y position of the top left corner in mm (downwards)	Vasemman yläkulman Y-sijainti millimetreinä (alaspäin)
 Z of the point in mm from the rear wall of the enclosure; on a face: how far it is lifted off it (0 if missing)	Pisteen Z-koordinaatti mm:nä kotelon takaseinästä; pinnalla: kuinka kauas siitä se on nostettu (0, jos puuttuu)

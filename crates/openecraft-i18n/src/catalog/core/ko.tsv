@@ -2,6 +2,7 @@
 (any)	(모두)
 (missing main function)	(주 기능 누락됨)
 (no part)	(부품 없음)
+(open)	(열림)
 - - closes a loop, not to scale	- - 루프를 닫음, 축척 아님
 // branch not to scale	// 분기가 실척이 아님
 1 · First circuit: push buttons and lamps	1 · 첫 번째 회로: 푸시 버튼과 표시등
@@ -152,6 +153,7 @@ Areas filled with a colour of their own are filled in the colour of their line.	
 Arms {} and {}	가지 {}과(와) {}
 Asset number	자산 번호
 Assumed	가정됨
+At most {} pieces can be drawn at once	한 번에 그릴 수 있는 조각은 최대 {}개입니다
 Author of the last revision	마지막 개정 작성자
 Autotransformer 1-phase	단상 단권 변압기
 Autotransformer 1-phase, adjustable	단상 단권 변압기, 조정 가능
@@ -272,6 +274,7 @@ Cable {} is a {} cable on a {} connection	케이블 {0}은(는) {2} 연결에 �
 Cable {} is used for {} bus connections	케이블 {0}이(가) 버스 연결 {1}개에 사용됨
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	케이블 {}에는 {} mm의 굽힘 반경이 필요하지만 케이블 체인 {}은(는) {} mm입니다
 Cables and wire numbers	케이블 및 전선 번호
+Calculated with these opened terminals closed: {}	열린 다음 단자를 닫힌 것으로 계산: {}
 Cam profile switch NC	캠 프로파일 스위치 b접점
 Cam profile switch NO	캠 프로파일 스위치 a접점
 Cam switch NC	캠 스위치 b접점
@@ -2279,6 +2282,7 @@ Terminal strip {}	단자대 {}
 Terminal strips and PLC addresses	단자대 및 PLC 주소
 Terminal {}	단자 {}
 Terminal {} is drawn with {} connection points, its template has {}	단자 {}은(는) 연결 지점 {}개로 그려져 있지만 기능 템플릿에는 {}개가 있습니다
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	단자 {}이(가) 열려 있습니다. 양쪽은 별도의 네트입니다. 보호, 케이블 사이징, 부하, 단락은 단자를 닫은 상태로 계산합니다
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	단자대 {1}의 단자 {0}에는 해당 영역의 부품 {2}이(가) 있습니다: 영역의 부품은 주 단자에서 변경하십시오
 Terminal, square (CH)	사각 단자(CH)
 Termination (from)	마감(시작)
@@ -2986,6 +2990,7 @@ yellow	노랑
 {} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음
 {} is no luminaire for the ceiling	{}은(는) 천장용 조명기구가 아닙니다
 {} is no structure: enter it as =A1+CAB1	{}은(는) 구조가 아닙니다. =A1+CAB1 형식으로 입력하십시오
+{} is no terminal: only a terminal can be drawn in pieces	{}은(는) 단자가 아닙니다: 단자만 여러 조각으로 그릴 수 있습니다
 {} is no valid name: letters, digits and _, not starting with a digit	{}은(는) 올바른 이름이 아닙니다: 문자, 숫자 및 _만 사용할 수 있으며 숫자로 시작할 수 없습니다
 {} is not a busbar machine	{}은(는) 부스바 가공기가 아닙니다
 {} is not a column of the report	{}은(는) 보고서의 열이 아닙니다
@@ -3106,6 +3111,7 @@ yellow	노랑
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: 이 이름에서 주석이나 행을 끝낼 수 있는 문자는 프로그램에서 _로 기록됩니다
 {}: column {} holds a formula without a value: {}	{}: 열 {}에 값이 없는 수식이 있습니다: {}
 {}: compression method not supported	{}: 지원되지 않는 압축 방식입니다
+{}: connection point {} of terminal {} is drawn {} times	{0}: 단자 {2}의 연결 지점 {1}이(가) {3}번 그려져 있습니다
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: 심볼의 연결 지점 {}이(가) 배선되어 있습니다. 배선이 없는 도면만 쌍 상호 참조가 될 수 있습니다
 {}: connection points {} used by {} functions (pages {})	{}: 연결 지점 {}이(가) {}개 기능에서 사용됨 (페이지 {})
 {}: core {} is not a core of the cable ({})	{}: 심선 {}은(는) 케이블({})의 심선이 아닙니다
@@ -3199,11 +3205,14 @@ yellow	노랑
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: 회전 프레임 {}을(를) 열 수 없음: 자유 가장자리가 외함의 측면과 충돌함
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: 회전 프레임 {}을(를) 열 수 없음: 후면의 {}이(가) 외함의 측면과 충돌함
 {}: symbol {} draws no main function; exchange the symbol first	{}: 심볼 {}은(는) 주 기능을 나타내지 않습니다. 먼저 심볼을 교체하십시오
+{}: symbol {} has not as many connection points as the terminal	{}: 심볼 {}의 연결 지점 수가 단자보다 적습니다
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: 심볼 {}의 연결 지점은 {}개이고, 그려진 심볼의 연결 지점은 {}개입니다
 {}: symbol {} is no function of this device	{}: 심볼 {}은(는) 이 장치의 기능이 아닙니다
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: 단자 {}은(는) 열 수 없습니다. 유형은 {}입니다. 단로 단자, 개폐 단자, 퓨즈 단자는 열 수 있습니다
 {}: terminal {} does not stand next to its block {}	{}: 단자 {}이(가) 블록 {} 옆에 있지 않습니다
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: 단자 {}이(가) 이미 있습니다. 그 단의 두 번째 기호는 같은 단자가 됩니다
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 단자 {}의 프로젝트 파일 단이 1에서 9가 아닙니다. 단이 없는 것으로 봅니다
+{}: terminal {} shows connection points {}, which part {} does not have	{}: 단자 {}에 연결 지점 {}이(가) 표시되지만 부품 {}에는 없습니다
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: 단자 {}은(는) 앞의 단자 {}과(와) 같은 블록에 있습니다. 블록의 첫 번째 단자만 주 단자가 될 수 있습니다
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: 단자 {}이(가) 단자대에 없는 단자의 블록에 있습니다
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: 단자 {}은(는) 단자 {}의 블록에 있지만 다른 영역에 있습니다
@@ -3238,6 +3247,7 @@ yellow	노랑
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: 피뢰가 따라갈 벽이 없습니다: 건물에 방이나 지붕이 없습니다
 {}: the module {} of PV array {} has no electrical data	{0}: 태양광 어레이 {2}의 모듈 {1}에 전기 데이터가 없습니다
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: 전류가 통과하는 쌍이 기능 정의의 연결 지점과 맞지 않아 계산이 그곳에서 중단됩니다
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: 단자 {}의 부품에 아직 그려지지 않은 연결 지점이 지정되어 있지 않습니다. 조각 수를 지정하십시오
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: 프로젝트가 해당 상태({})로 되돌아갔거나, 소스의 상태가 그 상태에서 만든 것임을 기록이 보여 주지 않습니다. 항목을 선택한 경우에만 바뀝니다
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: 장치에 설정된 정격 전류 \"{}\"이(가) 0보다 큰 숫자가 아니므로 계산에 부품의 값을 사용합니다
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: 장치에 설정된 정격 전력 \"{}\"이(가) 0보다 큰 숫자가 아니므로 계산에 부품의 값을 사용합니다
@@ -3246,6 +3256,7 @@ yellow	노랑
 {}: the station has no port {}	{0}: 스테이션에 포트 {1}이(가) 없습니다
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: 태양광 어레이 {}의 스트링이 모듈 {}개를 연결하지만 어레이에는 {}개가 있습니다
 {}: the symbol is the function of further placements	{}: 이 심볼은 추가 배치의 기능입니다
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: 단자 자체가 평가되지 않는 페이지 {}에 있습니다. 조각을 그리려면 단자가 회로도 페이지에 있어야 합니다
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {}({} x {} mm)이(가) {}의 작업 영역보다 큽니다
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {}의 두께는 {} mm이며, {}은(는) 최대 {} mm까지 가공합니다
 {}: there is no letter-code class {}	{}: 문자 코드 클래스 {}이(가) 없습니다
