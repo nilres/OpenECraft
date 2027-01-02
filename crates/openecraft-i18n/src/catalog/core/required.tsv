@@ -4353,7 +4353,6 @@ a brace has no counterpart	eine geschweifte Klammer hat kein Gegenstück	une acc
 a class that is not known	Eine unbekannte Klasse	Une classe inconnue	Una clase desconocida
 a count that cannot be	Eine unmögliche Anzahl	Un nombre impossible	Un número imposible
 a face with a corner that is not there	Eine Fläche mit einer fehlenden Ecke	Une face avec un sommet manquant	Una cara con un vértice que falta
-a key of {} bytes	Ein Schlüssel mit {} Bytes	Une clé de {} octets	Una clave de {} bytes
 a packed section is damaged	Ein gepackter Abschnitt ist beschädigt	Une section compressée est endommagée	Una sección comprimida está dañada
 a packed section is not a gzip stream: {}	Ein gepackter Abschnitt ist nicht lesbar: {}	Une section compressée est illisible : {}	Una sección comprimida no es legible: {}
 a packed section is too large	Ein gepackter Abschnitt ist zu groß	Une section compressée est trop volumineuse	Una sección comprimida es demasiado grande
@@ -4989,7 +4988,6 @@ the backup is not complete: {} is missing	Die Sicherung ist nicht vollständig: 
 the backup is not complete: {} of {} bytes; put all of its parts (.000.zw1, .001.zw1 …) into one ZIP file	Die Sicherung ist nicht vollständig: {} von {} Bytes; alle Teile (.000.zw1, .001.zw1 …) in eine ZIP-Datei legen	La sauvegarde est incomplète : {} octets sur {} ; mettez toutes ses parties (.000.zw1, .001.zw1 …) dans un seul fichier ZIP	La copia de seguridad está incompleta: {} de {} bytes; ponga todas sus partes (.000.zw1, .001.zw1 …) en un solo archivo ZIP
 the catalog cannot be read: {}	der Katalog kann nicht gelesen werden: {}	le catalogue ne peut pas être lu : {}	no se puede leer el catálogo: {}
 the content is not UTF-8: {}	Der Inhalt ist kein UTF-8: {}	Le contenu n'est pas en UTF-8 : {}	El contenido no está en UTF-8: {}
-the content is too short	Der Inhalt ist zu kurz	Le contenu est trop court	El contenido es demasiado corto
 the data ends too early	Die Daten enden zu früh	Les données se terminent trop tôt	Los datos terminan demasiado pronto
 the database is damaged	Die Datenbank ist beschädigt	La base de données est endommagée	La base de datos está dañada
 the database is damaged: it has no page {}	Die Datenbank ist beschädigt: Seite {} fehlt	La base de données est endommagée : la page {} manque	La base de datos está dañada: falta la página {}
