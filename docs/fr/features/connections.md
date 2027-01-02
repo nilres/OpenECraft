@@ -47,6 +47,31 @@ de protection ne prend pas de couleur par défaut. Un projet plus ancien montre 
 potentiels* soit activé dans le volet Potentiels, qui indique d'abord combien de liaisons reçoivent d'autres valeurs ; la commande
 `set_wire_defaults` prend `through_potentials`, et `dry_run` ne fait que compter.
 
+Un potentiel et un point de définition de liaison peuvent nommer un **calque** (*Calque* dans le volet Potentiels et dans les propriétés du
+point, `line_layer` de `set_potential` et des commandes des points de définition) : les liaisons sont dessinées avec le type et l'épaisseur
+de ligne du calque, et avec sa couleur là où elles ne montrent pas de couleur de fil, à l'écran, à l'impression et dans les exports. Le point passe avant
+le potentiel, un signal prend le calque de son potentiel. Masquer le calque, ou ne pas l'imprimer, ne masque pas les liaisons.
+Un calque pour tout un **type de potentiel** (*Calque par type de potentiel* sous les définitions, `set_potential_type_layer`) vaut là où ni le
+potentiel ni un point n'en nomme un : toutes les phases épaisses, le conducteur de protection en tirets.
+
+**Suivi** (*Liaisons › Potentiels*) met en évidence la liaison du fil sélectionné sur chaque page et reste actif quand vous
+tournez les pages ; la même commande l'arrête. *Suivre le réseau* suit les fils par les points d'interruption jusqu'aux
+prochains points de raccordement d'appareils et de bornes, *Suivre le signal* continue à travers bornes, connecteurs et
+appareils de protection (fusibles, disjoncteurs) jusqu'aux contacts principaux qui le commutent et aux récepteurs, *Suivre le potentiel* à travers
+les contacts principaux et interrupteurs principaux aussi. Le suivi s'arrête où un fil a son propre nom de potentiel (`1L1` derrière un disjoncteur). La commande
+`track_connection` (`wire`, `extent` net, signal ou potential) liste les pages, fils et points de raccordement atteints.
+
+La carte *Emplacements dans le schéma* du volet Potentiels (*Liaisons › Potentiels*) liste chaque potentiel qui a un symbole,
+même sans définition : les renvois de ses symboles de potentiel et points d'interruption (un clic en montre un), ses pages et
+*Suivre le potentiel*, qui le suit à partir de là. La commande `list_potential_places` (`name` facultatif) donne la même chose avec les fils.
+*Placer le symbole* pose un symbole de potentiel de ce nom sur la page au prochain clic ; les potentiels définis sans symbole figurent donc aussi dans la liste.
+
+Un nom peut être un **signal** d'un potentiel : `1L1` derrière le disjoncteur de `L1`, choisi dans *Signal de* du volet Potentiels ou
+avec `signal_of` de `set_potential`. Le signal prend de son potentiel le type, la tension, la couleur, la section, le type de conducteur et
+l'article qu'il ne définit pas. *Suivre le potentiel* traverse les signaux d'un potentiel, *Suivre le signal* reste sur un seul.
+`list_connections` donne le `signal`, les formats de rapport lisent `connection.signal` et `connection.signal_potential`, et la vérification des
+définitions de potentiel signale un signal dont le potentiel n'est pas défini.
+
 **Seulement le numéro de fil** dans les propriétés d'un point de définition de liaison (`number_only` des commandes des points de définition) en fait un
 point pour le numéro et rien d'autre : ses autres valeurs disparaissent, les commandes en refusent de nouvelles, et les fils gardent les leurs, le conducteur
 de câble aussi. Une couleur saisie pour la liaison dans le volet Liaisons va à un autre de ses points, ou à un nouveau.
@@ -86,31 +111,6 @@ Un potentiel indique sa **fréquence** et ses **contre-potentiels** : ceux auxqu
 prise entre deux potentiels dont l'un indique ses contre-potentiels et dont aucun ne nomme l'autre ; un conducteur de protection va avec tout
 potentiel. Elle ne connaît que les potentiels qui atteignent le consommateur par leur nom, à travers les fusibles ou les contacts principaux : une bobine
 derrière un contact de commande n'est pas vérifiée, un potentiel sans contre-potentiels non plus. `set_potential` prend `frequency` et `counter_potentials`.
-
-**Suivi** (*Liaisons › Potentiels*) met en évidence la liaison du fil sélectionné sur chaque page et reste actif quand vous
-tournez les pages ; la même commande l'arrête. *Suivre le réseau* suit les fils par les points d'interruption jusqu'aux
-prochains points de raccordement d'appareils et de bornes, *Suivre le signal* continue à travers bornes, connecteurs et
-appareils de protection (fusibles, disjoncteurs) jusqu'aux contacts principaux qui le commutent et aux récepteurs, *Suivre le potentiel* à travers
-les contacts principaux et interrupteurs principaux aussi. Le suivi s'arrête où un fil a son propre nom de potentiel (`1L1` derrière un disjoncteur). La commande
-`track_connection` (`wire`, `extent` net, signal ou potential) liste les pages, fils et points de raccordement atteints.
-
-La carte *Emplacements dans le schéma* du volet Potentiels (*Liaisons › Potentiels*) liste chaque potentiel qui a un symbole,
-même sans définition : les renvois de ses symboles de potentiel et points d'interruption (un clic en montre un), ses pages et
-*Suivre le potentiel*, qui le suit à partir de là. La commande `list_potential_places` (`name` facultatif) donne la même chose avec les fils.
-*Placer le symbole* pose un symbole de potentiel de ce nom sur la page au prochain clic ; les potentiels définis sans symbole figurent donc aussi dans la liste.
-
-Un nom peut être un **signal** d'un potentiel : `1L1` derrière le disjoncteur de `L1`, choisi dans *Signal de* du volet Potentiels ou
-avec `signal_of` de `set_potential`. Le signal prend de son potentiel le type, la tension, la couleur, la section, le type de conducteur et
-l'article qu'il ne définit pas. *Suivre le potentiel* traverse les signaux d'un potentiel, *Suivre le signal* reste sur un seul.
-`list_connections` donne le `signal`, les formats de rapport lisent `connection.signal` et `connection.signal_potential`, et la vérification des
-définitions de potentiel signale un signal dont le potentiel n'est pas défini.
-
-Un potentiel et un point de définition de liaison peuvent nommer un **calque** (*Calque* dans le volet Potentiels et dans les propriétés du
-point, `line_layer` de `set_potential` et des commandes des points de définition) : les liaisons sont dessinées avec le type et l'épaisseur
-de ligne du calque, et avec sa couleur là où elles ne montrent pas de couleur de fil, à l'écran, à l'impression et dans les exports. Le point passe avant
-le potentiel, un signal prend le calque de son potentiel. Masquer le calque, ou ne pas l'imprimer, ne masque pas les liaisons.
-Un calque pour tout un **type de potentiel** (*Calque par type de potentiel* sous les définitions, `set_potential_type_layer`) vaut là où ni le
-potentiel ni un point n'en nomme un : toutes les phases épaisses, le conducteur de protection en tirets.
 
 Un **point de définition de potentiel** (*Insertion › Point de définition de potentiel*, symbole `pot_def`) se trouve sur un fil et nomme le
 potentiel de son réseau, aussi là où aucun symbole de potentiel n'est à une extrémité. Un clic en place un avec le nom que le réseau a déjà, ou un nom
@@ -158,6 +158,14 @@ fil sélectionné peuvent être glissés en place et gardent leur décalage à p
 câbles et schéma de câbles, câbles dans la nomenclature selon leur longueur,
 vérifications des câbles inconnus, des conducteurs utilisés deux fois ou absents du
 câble.
+
+Une ligne de définition de câble peut dessiner un *blindage*. Avec un nom dans ses propriétés, il est le blindage de ce nom
+du câble (`show_shield --page 1 --id 42 --name S1`) : un nouveau couvre les conducteurs que la ligne croise, et une autre
+ligne du même nom, aussi sur une autre page, montre le même blindage et ajoute les conducteurs qu'elle croise. Un autre nom
+est un autre blindage ; saisi à la seule ligne qui montre un blindage, il le renomme. Le nom se trouve avant le début de la
+ligne. Une ligne raccourcie n'enlève aucun conducteur au blindage. La vérification des conducteurs de câble signale un nom
+dont le câble n'a pas de blindage et un conducteur croisé que le blindage ne couvre pas ; `show_shield` avec le même nom
+ajoute le conducteur.
 
 Les conducteurs d'un câble se saisissent comme désignations séparées par des espaces (`BN BK GY GNYE`)
 ou en notation abrégée : `4x1.5` donne les conducteurs 1 à 4 de 1,5 mm², `4G1.5` trois conducteurs et le
@@ -228,6 +236,11 @@ et les autres pages restent inchangées. Si aucun placement dégagé n'est trouv
 les options ou placez les textes un par un. Les positions enregistrées survivent à
 l'enregistrement et à la réouverture et utilisent le même chemin de rendu pour l'export
 SVG/PDF.
+
+Un câble dessiné sur plusieurs pages indique sous le texte de chacune de ses lignes de définition
+où se trouvent ses lignes sur les autres pages, par exemple `/2.4`. Les renvois ont le format des
+renvois du projet (avec *N'afficher que le premier renvoi par type de représentation* : le premier d'entre eux) et mènent à l'autre ligne
+avec Ctrl + clic et comme liens du PDF. Un câble dessiné sur une seule page n'en montre aucun.
 
 Pour renommer un câble, cliquez avec le bouton droit sur sa ligne de définition ou son
 texte et choisissez **Renommer le câble…**. La même action se trouve dans le navigateur
@@ -430,11 +443,17 @@ Chaque symbole est une liste de liens entre ses bras ; là où un fil atteint un
 symbole, ce symbole transmet les appareils des bras liés à celui par lequel le fil
 arrive.
 
+Un **point de coupure** (*Insertion › Liaisons › Point de coupure*) garde séparés deux points de raccordement qui
+se font face : les liaisons automatiques ne le traversent pas. Placé sur un fil, il retire la liaison jusqu'au prochain
+point de raccordement ou dérivation des deux côtés. Il est dessiné comme une petite croix à l'écran seulement, pas à
+l'impression ni dans les exports, et ne joint aucun fil ; la vérification signale celui qu'un fil traverse. Sans le point de coupure,
+*Connexion auto* dessine de nouveau la liaison. Les points de coupure des macros et exports de projet EPLAN sont placés aussi.
+
 Commandes : `add_t_junction` (direction d'après les fils présents quand elle n'est pas
 donnée), `add_corner` (bras d'après les fils présents, par exemple `down left`),
 `add_crossing` (`line` vertical ou horizontal, `variant` 1 ou 2), `add_bridge`
 (`direction` d'où vient la liaison), toutes avec `autoconnect` pour tracer les fils vers
-les points de connexion en face, `update_connection_symbol`,
+les points de connexion en face, `add_break_point`, `update_connection_symbol`,
 `list_connection_symbols` (type, cheminement, liens et les fils de chacun).
 `autoconnect` prend aussi les identifiants de symboles de liaison.
 

@@ -101,10 +101,13 @@ fn clear(symbols: &Symbols, page: &Page, all: &[(u64, P, P)], a: P, b: P, ends: 
     !blocked && unobstructed(symbols, page, all, a, b, &ends)
 }
 
-/// Is the way from `a` to `b` free of connection points, wire ends and symbols other
+/// Is the way from `a` to `b` free of connection points, wire ends, break points and symbols other
 /// than `ends`? Its end points may lie on wires.
 fn unobstructed(symbols: &Symbols, page: &Page, all: &[(u64, P, P)], a: P, b: P, ends: &[u64]) -> bool {
     let inner = |q: P| on_segment_interior(q, a, b);
+    if page.junctions.iter().any(|j| j.is_break() && inner(j.pos)) {
+        return false;
+    }
     if all.iter().any(|(_, q, _)| inner(*q)) || page.wires.iter().any(|w| inner(w.a) || inner(w.b)) {
         return false;
     }
@@ -208,6 +211,66 @@ pub fn apply_autoconnect_to(prj: &mut Project, page: usize, sel: &BTreeSet<u64>,
         ids.push(id);
     }
     ids
+}
+
+/// Takes away the connections drawn through `at`, where a break point goes: of every straight
+/// wire running through, the piece between the nearest places on both sides where something
+/// connects to it, and the wires that led on from there to nothing else, round bends. What is left of a wire
+/// keeps its id at its end `a`. Definition points on what goes go with it. Returns the number
+/// of wires cut or removed.
+pub fn break_wires(prj: &mut Project, page: usize, at: P) -> usize {
+    let symbols = prj.symbol_table();
+    let pg = &prj.pages[page];
+    let all = pins(&symbols, pg);
+    let mut held: Vec<P> = all.iter().map(|x| x.1).collect();
+    held.extend(pg.junctions.iter().filter(|j| !j.is_break()).map(|j| j.pos));
+    let through: Vec<Wire> = pg.wires.iter().filter(|w| w.contact_inside(at)).cloned().collect();
+    let mut changed = 0;
+    for w in through {
+        let along = |q: P| w.a.dist(q);
+        let others = prj.pages[page].wires.iter().filter(|o| o.id != w.id).flat_map(|o| [o.a, o.b]);
+        let on: Vec<P> = held.iter().copied().chain(others).filter(|q| w.contact_inside(*q) && !q.same(at)).chain([w.a, w.b]).collect();
+        let from = on.iter().copied().filter(|q| along(*q) < along(at)).max_by(|x, y| along(*x).total_cmp(&along(*y))).unwrap_or(w.a);
+        let to = on.iter().copied().filter(|q| along(*q) > along(at)).min_by(|x, y| along(*x).total_cmp(&along(*y))).unwrap_or(w.b);
+        let second = (!w.a.same(from) && !to.same(w.b)).then(|| prj.new_id());
+        let pg = &mut prj.pages[page];
+        pg.conn_defs.retain(|c| c.line != w.id || !(along(c.pos) > along(from) && along(c.pos) < along(to)));
+        let Some(i) = pg.wires.iter().position(|x| x.id == w.id) else { continue };
+        match (w.a.same(from), to.same(w.b)) {
+            (true, true) => {
+                pg.wires.remove(i);
+            }
+            (true, false) => pg.wires[i].a = to,
+            (false, _) => pg.wires[i].b = from,
+        }
+        if let Some(id) = second {
+            pg.wires.push(Wire { id, a: to, b: w.b, labels: Vec::new(), ..w.clone() });
+        }
+        bind_points(&mut pg.conn_defs, &pg.wires);
+        changed += 1 + drop_ends(pg, &held, from) + drop_ends(pg, &held, to);
+    }
+    changed
+}
+
+/// Removes the wire that ends at `at` and nowhere leads on to: nothing of `held`, no other wire
+/// there; then the one it came from. Returns the number of wires removed.
+fn drop_ends(page: &mut Page, held: &[P], mut at: P) -> usize {
+    let mut n = 0;
+    while !held.iter().any(|q| q.same(at)) {
+        let mut there = page.wires.iter().filter(|w| dist_to_segment(at, w.a, w.b) < TOUCH);
+        let (Some(w), None) = (there.next(), there.next()) else { break };
+        let far = if w.a.same(at) { w.b } else if w.b.same(at) { w.a } else { break };
+        let id = w.id;
+        // A wire running past others stays up to the last of them.
+        if page.wires.iter().any(|o| o.id != id && [o.a, o.b].iter().any(|q| on_segment_interior(*q, at, far))) || held.iter().any(|q| on_segment_interior(*q, at, far)) {
+            break;
+        }
+        page.wires.retain(|x| x.id != id);
+        page.conn_defs.retain(|c| c.line != id);
+        n += 1;
+        at = far;
+    }
+    n
 }
 
 /// Inserts the symbols of `ids` put onto a straight wire into it: a wire running across
@@ -329,7 +392,7 @@ pub fn orient_junction(symbols: &Symbols, page: &Page, j: Junction, connect: boo
             // The stem turns; the source and the order of the targets stay as chosen.
             JunctionKind::Tee => c.dir = c.dir.turned(),
             JunctionKind::Corner => c.turn(),
-            JunctionKind::Crossing | JunctionKind::Bridge => return j,
+            JunctionKind::Crossing | JunctionKind::Bridge | JunctionKind::Break => return j,
         }
         turns.push(c);
     }
@@ -933,7 +996,7 @@ fn connection(page: &Page, all: &[(u64, P, P)], before: &Before, skip: u64, from
     let (mut ids, mut course, mut last) = (Vec::new(), vec![from], skip);
     loop {
         let at = course[course.len() - 1];
-        if all.iter().any(|(_, q, _)| q.same(at)) || page.junctions.iter().any(|j| j.pos.same(at)) {
+        if all.iter().any(|(_, q, _)| q.same(at)) || page.junctions.iter().any(|j| !j.is_break() && j.pos.same(at)) {
             break;
         }
         let mut touching = page.wires.iter().filter(|x| x.id != last && x.id != skip && dist_to_segment(at, x.a, x.b) < TOUCH);

@@ -2,6 +2,7 @@
 . (default), empty for none or another character such as -	. (standard), tomt för inget eller ett annat tecken som -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: från vänster / övre arm rakt till den andra armen, sedan till stammen · 2: detsamma från höger / nedre arm · 3: från stammen till vänster / övre arm, sedan till den andra · 4: från stammen först till höger / nedre arm (standard 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: linjens övre / vänstra ände går tvärs över till höger / nedre arm · 2: till vänster / övre arm (standard 2)
+A break point has nothing to change	En brytpunkt har inget att ändra
 A cable definition needs a start and an end point	En kabeldefinition kräver en start- och en slutpunkt
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Ett vanligt solskydd: screen, roller_blind, blackout, venetian_25 eller louvres_80
 A connection needs two different connection points	En förbindelse behöver två olika anslutningspunkter
@@ -503,6 +504,7 @@ Functional assignment (==) the box sets; empty = inherited	Funktionell tillordni
 Functional assignment (==) the region gives; empty = inherited	Funktionell tillordning (==) som området ger; tomt = ärvs
 Functional assignment aspect (==) of the page; the devices on the page move along	Sidans aspekt för funktionell tillordning (==); apparaterna på sidan följer med
 Functional assignment filter (==)	Filter för funktionell tillordning (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Funktioner med en övertagen beteckning behåller den i stället för att överta den nya grannens
 Furniture: its id as list_lighting shows it	Möbel: dess id som list_lighting visar det
 Further device tags of the loop, separated by commas or blanks	Ytterligare apparatbeteckningar för slingan, åtskilda med kommatecken eller blanksteg
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Ytterligare parametrar för exporten som namn=värde, kommaavgränsade (se list_exports), t.ex. harness=-WH1
@@ -1112,6 +1114,7 @@ Only schematic, overview and graphics pages keep a grid size	Endast kretsschema-
 Only shows the package, no job is recorded	Visar bara paketet, ingen order registreras
 Only shows what would change	Visar bara vad som skulle ändras
 Only the area around the items, in the middle	Bara området runt objekten, i mitten
+Only the blocks of this report, e.g. terminal_diagram	Endast blocken för denna rapport, t.ex. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Endast apparaterna i denna struktur och det som ligger under den, t.ex. =A1, +L1 eller =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Endast apparater inklistrade för senare numrering (-K1?); alla andra behåller sina beteckningar
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Bara beteckningarna för en aspekt har ett tilläggsfält, inte koderna för en sidaspekt
@@ -1220,6 +1223,7 @@ Place of the second end on the face in mm, without other	Läget för den andra �
 Placed by hand: X offset of its first contact from the insertion point in mm	Placerad manuellt: X-förskjutning för den första kontakten från insättningspunkten i mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Placerad manuellt: Y-förskjutning för den första kontakten från insättningspunkten i mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Platshållarvärden KEY=värde; KEY2=värde (får använda {OPTION})
+Places a break point: automatic connections do not run across it, and a connection drawn through it is removed up to the next connection point or branch on both sides	Placerar en brytpunkt: automatiska förbindelser går inte över den, och en förbindelse ritad genom den tas bort fram till nästa anslutningspunkt eller förgrening på båda sidor
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Placerar en brygga där fyra ledare möts: förbindelsen kommer in på en sida och går till de tre andra, den motsatta först, sedan vänster / övre, sedan höger / nedre
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Placerar en förbindelsedefinitionspunkt på en ledning efter dess ID och andelen av dess längd från början; förbindelsen får dess nummer, färg, tvärsnitt och förbindelseklass
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Placerar en förbindelsedefinitionspunkt på en ledning; förbindelsen får dess nummer, färg, tvärsnitt och förbindelseklass
@@ -1552,7 +1556,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lameller: den andel
 Slats: their distance in mm	Lameller: deras avstånd i mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lameller: deras lutning i grader, 0 platt till 90 stängda med ytterkanten nedåt (negativ: ytterkanten uppåt)
 Slats: their width in mm	Lameller: deras bredd i mm
-Slot number	Kortplatsnummer
 Smallest bend radius in mm	Minsta böjradie i mm
 Smallest distance in mm	Minsta avstånd i mm
 Smallest distance of holes from the sheet edge	Minsta avstånd från hål till plåtkanten

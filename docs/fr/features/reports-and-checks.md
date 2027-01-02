@@ -39,7 +39,10 @@ barres à commander : de la longueur dans les données de l'article
 règle d'implantation *Longueur de stock* ; les morceaux sont coupés dans les barres les
 plus longs d'abord, un morceau plus long qu'une barre prend des barres entières. Avec la
 règle d'implantation *Systèmes de barres dans les totaux des goulottes et rails*
-(`panel_rules --busbars_in_totals true`), les systèmes de barres y figurent aussi. Les
+(`panel_rules --busbars_in_totals true`), les systèmes de barres y figurent aussi. En dessous viennent les chemins
+de câbles, échelles et conduits du plan d'installation : 7,3 m d'un chemin avec `Stock length: 3 m`
+dans ses données font trois pièces, que la nomenclature compte aussi si l'article est vendu à la pièce. Un support
+sans cette donnée n'a pas de nombre de pièces, et la nomenclature donne ses mètres. Les
 formulaires de rapport les filtrent selon n'importe quelle colonne, p. ex. un aspect
 (`report --kind structure_overview`, `cable_totals`, `ducts_rails_totals` sur la ligne
 de commande).
@@ -49,6 +52,16 @@ d'appareil en appareil, à travers les bornes, les connecteurs accouplés, les p
 chemin, étape, les deux points de raccordement, potentiel, numéro de fil, câble, conducteur et page. Chaque connexion est
 sur un seul chemin. Là où un chemin se divise, la première branche continue et chacune des autres est un chemin à part ;
 une boucle s'arrête là où elle se ferme. Un filtre du formulaire de rapport sur *Chemin de connexion* ou *Potentiel* en montre un.
+
+**Vues d'ensemble des ensembles et des cartes API** : la *Vue d'ensemble des ensembles* (`assembly_overview`) liste les
+ensembles utilisés avec leurs composants à toute profondeur : combien en a un ensemble et combien il en faut au projet.
+La *Vue d'ensemble des cartes API* (`plc_card_overview`) liste les cartes par station, châssis et emplacement avec leur
+article, les entrées et sorties dessinées et les octets qu'elles occupent dans l'image du processus. La *Page de titre* (`title_page`)
+liste les données du projet lui-même : ses propriétés qui ont une valeur (nom, client, installation, réseau, nombre de
+pages …) et les vôtres, sans les réglages. La page de garde dessinée reste un type de page à part. *Macros placées* (`placed_macros`)
+liste les macros de fenêtre des pages avec leur variante et les valeurs de leurs espaces réservés ; la description et le
+jeu de valeurs ne sont indiqués que pour les macros que le projet conserve (celles à paramètres), pour les autres, les
+deux restent vides.
 
 **Barres de cuivre** : le rapport *Barres de cuivre* (`copper_bars`) liste les barres de
 cuivre pliées et percées de l'implantation (`add_copper_bar`) avec leur profil, leur
@@ -134,6 +147,13 @@ bornier ses propres pages, à activer et désactiver dans les propriétés de n'
 laquelle de ses pages (`set_report_page per_group= follow=`). Un tel bloc est mis à jour
 après chaque modification, les autres blocs de rapports avec *Suit le projet* aussi. Ses
 pages restent là où on les a déplacées (p. ex. la page d'un tableau dans la section de son étage) ; les nouvelles pages suivent la page qui les précède.
+
+**Blocs valables pour certains projets** : la *Condition* d'un bloc de rapport est un format du
+projet (`project.name = "Line 1"`, toute propriété du projet). Un bloc dont la condition
+n'est pas vraie n'a pas de pages ; un projet modèle peut ainsi contenir deux pages de garde
+ou nomenclatures, et chaque projet génère celle de son client ou de sa norme. Une condition
+qui échoue arrête la génération avec sa raison et laisse les pages telles quelles.
+`generate_report_blocks kind=terminal_diagram` génère à nouveau tous les blocs d'un rapport.
 
 **Blocs de rapports par niveau de structure** : la fonction (`=`) et l'emplacement (`+`)
 qu'un bloc de rapports donne à ses pages le placent dans la structure. `list_report_tree`

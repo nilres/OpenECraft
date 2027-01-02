@@ -58,6 +58,7 @@ Bold	굵게
 Bottom	바닥
 Bottom with removable gland plate	분리형 글랜드 플레이트가 있는 바닥
 Brake	브레이크
+Break point	분리점
 Breaking capacity	차단 용량
 Breaking capacity of {} below the fault current at the origin	{}의 차단 용량이 인입점의 고장 전류보다 낮음
 Bridge	브리지
@@ -137,6 +138,7 @@ Connected to	연결 대상
 Connecting…	연결 중…
 Connection class	연결 클래스
 Connection class {} already exists	연결 클래스 {}이(가) 이미 있습니다
+Connection definition point	연결 정의점
 Connection point	연결 지점
 Connection point {}	연결 지점 {}
 Connection points	연결 지점
@@ -289,6 +291,7 @@ Fluid device groups	유체 장치 그룹
 Fluid netlist	유체 네트 목록
 Fluid power	유체 동력
 Format	형식
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	블록 적용 여부를 나타내는 프로젝트 형식, 예: project.name = \"Line 1\". 적용되지 않는 블록에는 페이지가 없습니다. 비어 있음: 적용
 Forms and frames	양식 및 프레임
 Frame	프레임
 Frequency	주파수
@@ -347,6 +350,7 @@ Inch	인치
 Incomplete	미완료
 Info	정보
 Input	입력
+Input bytes	입력 바이트
 Insert after this page (default: at the end)	이 페이지 뒤에 삽입(기본값: 끝에)
 Inspection and test report	검사 및 시험 보고서
 Inspector	검사자
@@ -581,6 +585,7 @@ Not a title block file: {}	표제란 파일이 아님: {}
 Not a valid part: {}	유효한 부품이 아님: {}
 Not a valid rule set file: {}	유효한 규칙 세트 파일이 아님: {}
 Not applicable	해당 없음
+Not imported	가져오지 않음
 Not in the schematic	회로도에 없음
 Not passed	불합격
 Not placed	배치 안 됨
@@ -622,6 +627,7 @@ Other aspect	기타 측면
 Outer diameter	외경
 Outline	외곽선
 Output	출력
+Output bytes	출력 바이트
 Output file; without it the content is returned	출력 파일. 지정하지 않으면 내용이 반환됩니다
 Output voltage (V)	출력 전압 (V)
 Overlap of nibbling hits (0 … 0.9)	니블링 타격 겹침(0 … 0.9)
@@ -900,6 +906,7 @@ Site	부지
 Site plan	부지 계획
 Size	크기
 Slot	슬롯
+Slot number	슬롯 번호
 Smallest illuminance	최소 조도
 Solenoid not linked	솔레노이드 연결되지 않음
 Sort by	정렬 기준
@@ -1013,6 +1020,7 @@ To check	확인 필요
 Tools	공구
 Top	위쪽
 Total	총계
+Total quantity	총 수량
 Total weight	총 중량
 Transformer	변압기
 Tutorial	튜토리얼
@@ -1069,6 +1077,8 @@ User name	사용자 이름
 Users	사용자
 VAT ID	부가가치세 번호
 Value	값
+Value set	값 세트
+Values	값
 Variant	변형
 Variant of the macro (default: its first)	매크로의 변형(기본값: 첫 번째)
 Version	버전

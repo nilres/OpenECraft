@@ -243,6 +243,10 @@ pub struct ReportBlock {
     /// Not generated again: its pages keep the content they had when it was frozen ([`ReportPart::held`]).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub frozen: bool,
+    /// A format of the project that says whether the block applies (`project.name = "Line 1"`); one that does
+    /// not has no pages. Empty: it applies.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub condition: String,
     /// The report the pages were last generated from, as `language:hash` (the rows are texts of a language); empty: not
     /// known (never generated, by an older version, or a block that follows the project). Derived, so it raises no file format.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -266,6 +270,7 @@ impl Default for ReportBlock {
             view: Default::default(),
             auto: false,
             frozen: false,
+            condition: String::new(),
             result: String::new(),
         }
     }

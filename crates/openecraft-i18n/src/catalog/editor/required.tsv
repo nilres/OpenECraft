@@ -652,6 +652,7 @@ Branch {}	Zweig {}	Branche {}	Rama {}
 Branch {} of the project folder	Zweig {} des Projektordners	Branche {} du dossier de projet	Rama {} de la carpeta del proyecto
 Branches of the project folder: changes kept apart, reviewed and merged	Zweige des Projektordners: Änderungen getrennt gehalten, geprüft und zusammengeführt	Branches du dossier de projet : modifications gardées à part, revues et fusionnées	Ramas de la carpeta de proyecto: cambios mantenidos aparte, revisados y fusionados
 Branches of the repository	Zweige des Repositorys	Branches du dépôt	Ramas del repositorio
+Break point: automatic connections do not run across it; a connection drawn there is removed	Trennpunkt: automatische Verbindungen laufen nicht darüber; eine dort gezeichnete Verbindung wird entfernt	Point de coupure : les liaisons automatiques ne le traversent pas ; une liaison dessinée là est retirée	Punto de corte: las conexiones automáticas no lo atraviesan; una conexión dibujada allí se elimina
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Ausschaltvermögen gegen den Kurzschlussstrom an jedem Schutzorgan des Netzes, Abschaltung beim kleinsten Fehlerstrom am Ende seines Stromkreises, Kurzschlussfestigkeit der Leitungen und Selektivität zum vorgeschalteten Schutzorgan.	Pouvoir de coupure face au courant de court-circuit à chaque appareil de protection du réseau, coupure au courant de défaut minimal en bout de circuit, tenue au court-circuit des câbles et sélectivité avec l'appareil amont.	Poder de corte frente a la corriente de cortocircuito en cada dispositivo de protección de la red, desconexión con la corriente de defecto mínima al final de su circuito, resistencia al cortocircuito de los cables y selectividad con el dispositivo aguas arriba.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Brücke: vier Verbindungslinien; die Verbindung kommt an einer Seite an und geht zu den drei anderen, zuerst zur gegenüberliegenden	Pont : quatre fils ; la liaison arrive d'un côté et va vers les trois autres, le côté opposé d'abord	Puente: cuatro cables; la conexión entra por un lado y va a los otros tres, primero al lado opuesto
 Bring forward	Eine Ebene nach vorn	Avancer	Traer adelante
@@ -886,6 +887,7 @@ Click a cable duct or routing path on the mounting plate (Esc: cancel)	Einen Kab
 Click a text or a cross reference: follow its link	Klick auf einen Text oder Querverweis: seinem Link folgen	Clic sur un texte ou un renvoi : suivre son lien	Clic en un texto o una referencia cruzada: seguir su enlace
 Click a wire, cable or tube	Verbindung anklicken	Cliquer sur un fil, câble ou tube	Clic en un hilo, cable o tubo
 Click an element in the drawing to edit it.	Klicken Sie auf ein Element in der Zeichnung, um es zu bearbeiten.	Cliquez sur un élément du dessin pour le modifier.	Haz clic en un elemento del dibujo para editarlo.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Zwischen zwei Anschlüsse klicken: über den Trennpunkt läuft keine automatische Verbindung, eine dort gezeichnete wird entfernt · Esc oder Rechtsklick beendet	Cliquer entre deux points de raccordement : aucune liaison automatique ne traverse le point de coupure, celle dessinée là est retirée · Échap ou clic droit pour terminer	Haga clic entre dos puntos de conexión: ninguna conexión automática atraviesa el punto de corte, la dibujada allí se elimina · Esc o clic derecho para terminar
 Click both ends of the diameter, then the side of the semicircle	Beide Enden des Durchmessers anklicken, dann die Seite des Halbkreises	Cliquez sur les deux extrémités du diamètre, puis du côté du demi-cercle	Haz clic en los dos extremos del diámetro y después en el lado del semicírculo
 Click centre, then a point on the circle	Klicken Sie auf den Mittelpunkt, dann auf einen Punkt des Kreises	Cliquez sur le centre, puis sur un point du cercle	Haz clic en el centro y luego en un punto del círculo
 Click in a room	In einen Raum klicken	Cliquez dans une pièce	Haga clic en una sala
@@ -1105,7 +1107,6 @@ Connected with {} ({}). Waiting for it to let this computer in; the code is {}.	
 Connecting to the PLC	Verbindung mit der SPS wird hergestellt	Connexion à l'automate	Conectando con el PLC
 Connection classes	Verbindungsklassen	Classes de liaison	Clases de conexión
 Connection definition	Verbindungsdefinition	Définition de connexion	Definición de conexión
-Connection definition point	Verbindungsdefinitionspunkt	Point de définition de liaison	Punto de definición de conexión
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Verbindungsdefinitionspunkt: legt Nummer, Farbe, Querschnitt und Kabelader einer Verbindung fest	Point de définition de liaison : définit le numéro, la couleur, la section et le conducteur de câble d'une liaison	Punto de definición de conexión: define número, color, sección y conductor de cable de una conexión
 Connection lost: the server does not answer. It is tried again every 15 s; your changes stay here.	Verbindung verloren: Der Server antwortet nicht. Alle 15 s wird es erneut versucht; Ihre Änderungen bleiben hier erhalten.	Connexion perdue : le serveur ne répond pas. Une nouvelle tentative a lieu toutes les 15 s ; vos modifications restent ici.	Conexión perdida: el servidor no responde. Se vuelve a intentar cada 15 s; sus cambios se conservan aquí.
 Connection point designations	Anschlussbezeichnungen	Désignations de connexion	Designaciones de conexión
@@ -1548,6 +1549,7 @@ Dock	Andocken	Ancrer	Acoplar
 Dock pane	Fenster andocken	Ancrer le panneau	Acoplar panel
 Docked to	Angedockt an	Ancré à	Acoplado a
 Document {} embedded ({})	Dokument {} eingebettet ({})	Document {} intégré ({})	Documento {} incrustado ({})
+Does not apply to this project	Gilt nicht für dieses Projekt	Ne s'applique pas à ce projet	No se aplica a este proyecto
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Installiert das heruntergeladene Update nicht, wenn Sie OpenECraft diesmal schließen; es wird beim nächsten Start wieder angeboten	N'installe pas la mise à jour téléchargée quand vous fermez OpenECraft cette fois ; elle est proposée de nouveau au prochain démarrage	No instala la actualización descargada al cerrar OpenECraft esta vez; se ofrece de nuevo en el próximo inicio
 Does not offer this release of OpenECraft again; a newer one is offered as before	Bietet diese Version von OpenECraft nicht mehr an; eine neuere wird wie bisher angeboten	Ne propose plus cette version d'OpenECraft ; une version plus récente est proposée comme avant	No vuelve a ofrecer esta versión de OpenECraft; una más reciente se ofrece como antes
 Done ones too	Auch erledigte	Aussi les terminés	También los terminados
@@ -1745,6 +1747,7 @@ End	Ende	Fin	Fin
 End angle	Endwinkel	Angle d'arrivée	Ángulo final
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Endhalter und Abschlussdeckel aus den technischen Daten der Klemmenartikel (End bracket, End plate)	Butées d'arrêt et flasques d'extrémité d'après les données techniques des articles de bornes (End bracket, End plate)	Soportes finales y tapas finales según los datos técnicos de los artículos de bornas (End bracket, End plate)
 End editing	Bearbeiten beenden	Terminer l'édition	Terminar la edición
+End of a move: adopted device tags stay as they are	Ende einer Verschiebung: übernommene Kennzeichen bleiben, wie sie sind	Fin d'un déplacement : les repères repris restent tels quels	Final de un movimiento: los identificadores adoptados se quedan como están
 End of the arc	Bogenende	Fin de l'arc	Fin del arco
 End point	Endpunkt	Point d'arrivée	Punto final
 End the section	Schnitt beenden	Terminer la coupe	Terminar el corte
@@ -2353,7 +2356,6 @@ Indices	Indizes	Indices	Índices
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Erstprüfung (IEC 60364-6, DIN VDE 0100-600): aus dem Schaltplan ausgefüllt, die Ergebnisse hier eingetragen	Vérification initiale (IEC 60364-6, DIN VDE 0100-600) : remplie à partir du schéma, les résultats saisis ici	Verificación inicial (IEC 60364-6, DIN VDE 0100-600): rellenada a partir del esquema, los resultados introducidos aquí
 Inner walls	Innenwände	Murs intérieurs	Paredes interiores
 Input bits	Eingangsbits	Bits d'entrée	Bits de entrada
-Input bytes	Eingangsbytes	Octets d'entrée	Bytes de entrada
 Input of the PLC	Eingang der SPS	Entrée de l'automate	Entrada del PLC
 Inputs	Eingänge	Entrées	Entradas
 Inputs ({})	Eingaben ({})	Entrées ({})	Entradas ({})
@@ -2407,6 +2409,7 @@ It is no longer generated: no run lists, changes or draws it again	Es wird nicht
 It is the part of the strip now: these terminals without a part of their own take it too: {}	Er ist jetzt der Artikel der Leiste: Diese Klemmen ohne eigenen Artikel erhalten ihn auch: {}	C'est maintenant l'article du bornier : ces bornes sans article propre le prennent aussi : {}	Ahora es el artículo de la regleta: estos bornes sin artículo propio también lo toman: {}
 It keeps its way as control points of its own	Sie behält ihren Weg als eigene Stützpunkte	Il garde son chemin sous forme de points de passage propres	Conserva su camino como puntos de paso propios
 It leaves this route here; the automatic routing lays the way on	Sie verlässt diese Verbindung hier; weiter verlegt die Automatik	Il quitte ce parcours ici ; le routage automatique pose la suite	Aquí deja este recorrido; el enrutado automático sigue
+It lies on a wire: the connection is not interrupted.	Er liegt auf einer Leitung: die Verbindung ist nicht unterbrochen.	Il est sur un fil : la liaison n'est pas interrompue.	Está sobre un hilo: la conexión no se interrumpe.
 It only reads the project.	Es liest das Projekt nur.	Il ne fait que lire le projet.	Solo lee el proyecto.
 It runs with your rights and may reach machines on the network. Start it only if you trust its plugin.	Es läuft mit Ihren Rechten und kann Maschinen im Netzwerk erreichen. Starten Sie es nur, wenn Sie seinem Plugin vertrauen.	Il s'exécute avec vos droits et peut atteindre des machines du réseau. Ne le lancez que si vous faites confiance à son plugin.	Se ejecuta con sus permisos y puede llegar a máquinas de la red. Inícielo solo si confía en su plugin.
 It stands through the working plane: the points in it are no part of the plane	Es steht durch die Nutzebene: die Punkte darin gehören nicht zur Ebene	Il traverse le plan utile : les points qu'il contient ne font pas partie du plan	Atraviesa el plano de trabajo: los puntos que contiene no forman parte del plano
@@ -2621,6 +2624,8 @@ Line weight of the shapes without their own; 0 = the normal one	Linienstärke de
 Line width	Linienstärke	Épaisseur de ligne	Grosor de línea
 Line-up	Anreihung	Juxtaposition	Alineación
 Line-up and cable passages	Anreihung und Kabeldurchführungen	Juxtaposition et passages de câbles	Alineación y pasos de cables
+Lines drawn between terminals: {}	Zwischen Klemmen gezeichnete Linien: {}	Lignes dessinées entre bornes : {}	Líneas dibujadas entre bornes: {}
+Lines of the cable with the same name show the same shield, on other pages too. It covers the cores these lines cross.	Linien des Kabels mit demselben Namen zeigen denselben Schirm, auch auf anderen Seiten. Er umfasst die Adern, die diese Linien kreuzen.	Les lignes du câble avec le même nom montrent le même blindage, aussi sur d'autres pages. Il couvre les conducteurs que ces lignes croisent.	Las líneas del cable con el mismo nombre muestran la misma pantalla, también en otras páginas. Cubre los conductores que cruzan estas líneas.
 Linked data	Verknüpfte Daten	Données liées	Datos vinculados
 Linked file	Verknüpfte Datei	Fichier lié	Archivo vinculado
 Linked to this request	Mit diesem Antrag verknüpft	Lié à cette demande	Vinculado a esta solicitud
@@ -2710,6 +2715,7 @@ Main part of the device	Hauptartikel des Betriebsmittels	Article principal du ma
 Main working window	Hauptarbeitsfenster	Fenêtre de travail principale	Ventana de trabajo principal
 Make an empty repository at GitHub or another server first, and enter its address here. Nothing is sent yet	Legen Sie zuerst ein leeres Repository bei GitHub oder auf einem anderen Server an und geben Sie hier seine Adresse ein. Es wird noch nichts gesendet	Créez d'abord un dépôt vide sur GitHub ou un autre serveur et saisissez ici son adresse. Rien n'est encore envoyé	Cree primero un repositorio vacío en GitHub u otro servidor e introduzca aquí su dirección. Todavía no se envía nada
 Make it mine	Zu meinem machen	Me l'approprier	Hacerlo mío
+Make jumpers of the lines	Linien zu Brücken machen	Faire des ponts de ces lignes	Convertir las líneas en puentes
 Make main terminals	Zu Hauptklemmen machen	En faire des bornes principales	Convertir en bornes principales
 Make ordinary terminals	Zu gewöhnlichen Klemmen machen	En faire des bornes ordinaires	Convertir en bornes ordinarios
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Eigene Auswertungen aus Formaten erstellen: Objekte, Filter, Gruppen, Sortierungen und Spalten, mit Vorschau	Créer vos propres rapports à partir de formats : objets, filtre, groupes, tris et colonnes, avec un aperçu	Crear informes propios a partir de formatos: objetos, filtro, grupos, ordenaciones y columnas, con vista previa
@@ -3090,6 +3096,7 @@ No inverter	Kein Wechselrichter	Pas d'onduleur	Sin inversor
 No jump: plain crossing, connections have dots	Kein Sprung: einfache Kreuzung, Verbindungen haben Punkte	Pas de saut : croisement simple, les jonctions ont des points	Sin salto: cruce simple, las uniones tienen puntos
 No library file was changed by another program	Keine Bibliotheksdatei wurde von einem anderen Programm geändert	Aucun fichier de bibliothèque n'a été modifié par un autre programme	Ningún archivo de biblioteca fue cambiado por otro programa
 No limit	Kein Grenzwert	Aucune limite	Sin límite
+No line can become a jumper	Keine Linie kann eine Brücke werden	Aucune ligne ne peut devenir un pont	Ninguna línea puede ser un puente
 No link of the project names a file by a path.	Kein Link des Projekts nennt eine Datei mit einem Pfad.	Aucun lien du projet ne nomme un fichier par un chemin.	Ningún enlace del proyecto nombra un archivo por una ruta.
 No local recovery copy of these changes has been written yet	Von diesen Änderungen wurde noch keine lokale Wiederherstellungskopie geschrieben	Aucune copie de récupération locale de ces modifications n'a encore été écrite	Aún no se ha escrito ninguna copia de recuperación local de estos cambios
 No longer in the project: take it out if it was wired	Nicht mehr im Projekt: ausbauen, falls verdrahtet	N'est plus dans le projet : le retirer s'il était câblé	Ya no está en el proyecto: retírelo si estaba cableado
@@ -3098,6 +3105,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Kein Makrokasten passt zum Filter.	Aucune boîte de macro ne correspond au filtre.	Ninguna caja de macro coincide con el filtro.
 No macros yet. Select items in a schematic and save them as a macro.	Noch keine Makros. Wählen Sie Elemente in einem Schaltplan und speichern Sie sie als Makro.	Aucune macro pour l'instant. Sélectionnez des éléments dans un schéma et enregistrez-les comme macro.	Aún no hay macros. Selecciona elementos en un esquema y guárdalos como macro.
 No modules: plug in PLC cards of the schematic.	Keine Baugruppen: Stecken Sie SPS-Karten des Schaltplans.	Aucun module : insérez des cartes automate du schéma.	No hay módulos: inserte tarjetas PLC del esquema.
+No neighbour to adopt the tag from; it keeps the one it had	Kein Nachbar, von dem das Kennzeichen übernommen werden kann; das bisherige bleibt	Aucun voisin dont reprendre le repère ; il garde celui qu'il avait	No hay vecino del que adoptar el identificador; conserva el que tenía
 No numbers for	Keine Nummern für	Pas de numéros pour	Sin números para
 No object of this project gives a text for it	Kein Objekt dieses Projekts ergibt dafür einen Text	Aucun objet de ce projet ne donne de texte pour elle	Ningún objeto de este proyecto da un texto para ella
 No option fits the filter.	Keine Option passt zum Filter.	Aucune option ne correspond au filtre.	Ninguna opción coincide con el filtro.
@@ -3464,7 +3472,6 @@ Outlets	Dosen	Prises	Tomas
 Outlets, switches, heating	Dosen, Schalter, Heizung	Prises, interrupteurs, chauffage	Tomas, interruptores, calefacción
 Outlines	Konturen	Contours	Contornos
 Output bits	Ausgangsbits	Bits de sortie	Bits de salida
-Output bytes	Ausgangsbytes	Octets de sortie	Bytes de salida
 Output failed: {}	Ausgabe fehlgeschlagen: {}	Échec de la sortie : {}	La emisión ha fallado: {}
 Output of the PLC	Ausgang der SPS	Sortie de l'automate	Salida del PLC
 Output to another project	Ausgabe in ein anderes Projekt	Sortie dans un autre projet	Emitir a otro proyecto
@@ -5163,6 +5170,7 @@ The comparison was stopped.	Der Vergleich wurde abgebrochen.	La comparaison a é
 The comparison, numbering, import and export schemes of the project: new, copy, edit, delete, import and export	Die Vergleichs-, Nummerierungs-, Import- und Exportschemata des Projekts: neu, kopieren, bearbeiten, löschen, importieren und exportieren	Les schémas de comparaison, de numérotation, d'importation et d'exportation du projet : créer, copier, modifier, supprimer, importer et exporter	Los esquemas de comparación, numeración, importación y exportación del proyecto: crear, copiar, editar, eliminar, importar y exportar
 The conductor that connects touchable metal parts with earth so that a fault is switched off. It is green and yellow in IEC countries.	Der Leiter, der berührbare Metallteile mit Erde verbindet, damit ein Fehler abgeschaltet wird. In IEC-Ländern ist er grün-gelb.	Le conducteur qui relie les parties métalliques accessibles à la terre pour qu'un défaut soit coupé. Il est vert et jaune dans les pays IEC.	El conductor que une las partes metálicas accesibles con tierra para que se desconecte un fallo. Es verde y amarillo en los países IEC.
 The connection runs from {} to {} now	Die Verbindung läuft jetzt von {} nach {}	La liaison va maintenant de {} à {}	La conexión va ahora de {} a {}
+The connection was removed at the break point	Die Verbindung am Trennpunkt wurde entfernt	La liaison a été retirée au point de coupure	La conexión se eliminó en el punto de corte
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Die Verbindungen werden mit Linienart und Linienstärke der Ebene gezeichnet und mit ihrer Farbe, wo sie keine Aderfarbe zeigen; das Ausblenden der Ebene blendet sie nicht aus	Les liaisons sont dessinées avec le type et l'épaisseur de ligne du calque, et avec sa couleur là où elles ne montrent pas de couleur de fil ; masquer le calque ne les masque pas	Las conexiones se dibujan con el tipo y el grosor de línea de la capa, y con su color donde no muestran un color de cable; ocultar la capa no las oculta
 The control points of all wires, cables and tubes snap to these lines, the same on all faces of an enclosure; 0: none	Auf diesen Linien rasten die Stützpunkte aller Leitungen, Kabel und Schläuche ein, auf allen Flächen eines Gehäuses auf denselben; 0: keins	Les points de passage de tous les fils, câbles et tubes s'accrochent à ces lignes, les mêmes sur toutes les faces d'une enveloppe ; 0 : aucune	Los puntos de paso de todos los hilos, cables y tubos se ajustan a estas líneas, las mismas en todas las caras de una envolvente; 0: ninguna
 The conversion cannot be applied, the column is not imported: {}	Die Umrechnung lässt sich nicht anwenden, die Spalte wird nicht importiert: {}	La conversion ne peut pas être appliquée, la colonne n'est pas importée : {}	No se puede aplicar la conversión, la columna no se importa: {}
@@ -5761,7 +5769,6 @@ Top level	Oberste Ebene	Premier niveau	Nivel superior
 Top right	Oben rechts	En haut à droite	Arriba a la derecha
 Top right corner	Rechte obere Ecke	Coin supérieur droit	Esquina superior derecha
 Topology	Topologie	Topologie	Topología
-Total quantity	Gesamtmenge	Quantité totale	Cantidad total
 Total row	Summenzeile	Ligne de total	Fila de total
 Total selectivity	Vollselektivität	Sélectivité totale	Selectividad total
 Touch screen	Touchscreen	Écran tactile	Pantalla táctil
@@ -5888,9 +5895,7 @@ User, as it says:	Benutzer, nach eigener Angabe:	Utilisateur, selon ses dires :	
 Value and unit	Wert und Einheit	Valeur et unité	Valor y unidad
 Value of the journal	Wert des Journals	Valeur du journal	Valor del diario
 Value of the project	Wert des Projekts	Valeur du projet	Valor del proyecto
-Value set	Wertesatz	Jeu de valeurs	Conjunto de valores
 Value sets	Wertesätze	Jeux de valeurs	Conjuntos de valores
-Values	Werte	Valeurs	Valores
 Values (KEY=value; …)	Werte (KEY=Wert; …)	Valeurs (KEY=valeur ; …)	Valores (KEY=valor; …)
 Values may be set for	Werte dürfen gesetzt werden für	Valeurs modifiables pour	Valores que se pueden fijar para
 Values of new segments made from this template	Werte neuer Segmente aus dieser Vorlage	Valeurs des nouveaux segments créés à partir de ce modèle	Valores de los segmentos nuevos creados a partir de esta plantilla
@@ -6151,6 +6156,7 @@ Zoom in in the 3D view (held)	In der 3D-Ansicht vergrößern (gedrückt halten)	
 Zoom out in the 3D view (held)	In der 3D-Ansicht verkleinern (gedrückt halten)	Dézoomer dans la vue 3D (maintenir)	Alejar la vista 3D (mantener pulsado)
 Zoom: 100% ≈ real size on a 96 dpi screen. Click fits the page.	Zoom: 100 % ≈ Originalgröße auf einem 96-dpi-Bildschirm. Klick passt die Seite ein.	Zoom : 100 % ≈ taille réelle sur un écran de 96 dpi. Un clic ajuste la page.	Zoom: 100 % ≈ tamaño real en una pantalla de 96 ppp. Un clic ajusta la página.
 Zoom: click fits the view.	Zoom: Klick passt die Ansicht ein.	Zoom : un clic ajuste la vue.	Zoom: un clic ajusta la vista.
+a jumper fits	eine Brücke passt	un pont convient	cabe un puente
 all	alle	toutes	todas
 all cards	alle Karten	toutes les cartes	todas las tarjetas
 all kinds without a list of their own	alle Arten ohne eigene Liste	tous les types sans liste propre	todos los tipos sin lista propia
@@ -6312,6 +6318,7 @@ slave contact; child symbol; secondary element	Nebenfunktion; Slave-Kontakt; Neb
 sloped ceiling from {} m	Dachschräge ab {} m	plafond rampant dès {} m	techo inclinado desde {} m
 some	einige	certaines	algunas
 sqrt, abs, round(x, digits), ceil, floor, min, max, if(condition, then, else), step(x, limit, value, …, otherwise); & joins texts	sqrt, abs, round(x, Stellen), ceil, floor, min, max, if(Bedingung, dann, sonst), step(x, Grenze, Wert, …, sonst); & verbindet Texte	sqrt, abs, round(x, chiffres), ceil, floor, min, max, if(condition, alors, sinon), step(x, limite, valeur, …, sinon) ; & joint des textes	sqrt, abs, round(x, cifras), ceil, floor, min, max, if(condición, entonces, si no), step(x, límite, valor, …, si no); & une textos
+stays a wire: {}	bleibt ein Draht: {}	reste un fil : {}	sigue siendo un hilo: {}
 taken over	übernommen	reprise	adoptada
 terminal block row; terminal rail; terminal row	Klemmenreihe; Klemmenblock; Reihenklemmen	rangée de bornes; bloc de bornes; barrette de bornes	fila de bornes; bloque de bornes; bornero
 the device before it	das Betriebsmittel davor	l'appareil précédent	el equipo anterior
@@ -6786,6 +6793,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {}: {} holes, {} cutouts	{}: {} Bohrungen, {} Ausschnitte	{} : {} perçages, {} découpes	{}: {} taladros, {} recortes
 {}: {} is on	{}: {} ist an	{} : {} est actif	{}: {} está activo
 {}: {} jumpers renumbered	{}: {} Brücken neu nummeriert	{} : {} ponts renumérotés	{}: {} puentes renumerados
+{}: {} lines are jumpers now	{}: {} Linien sind jetzt Brücken	{} : {} lignes sont maintenant des ponts	{}: {} líneas son ahora puentes
 {}: {} objects changed	{}: {} Objekte geändert	{} : {} objets modifiés	{}: {} objetos cambiados
 {}: {} of {}, Enter for the next one	{}: {} von {}, Enter für den nächsten	{} : {} sur {}, Entrée pour le suivant	{}: {} de {}, Intro para el siguiente
 {}: {} slots, ports {}	{}: {} Steckplätze, Ports {}	{} : {} emplacements, ports {}	{}: {} slots, puertos {}

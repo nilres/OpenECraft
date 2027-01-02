@@ -41,7 +41,10 @@ longitud de un artículo vendido por piezas, si no de la regla de montaje *Longi
 stock*; las piezas se cortan de las barras de la más larga a la más corta, una pieza más
 larga que una barra ocupa barras enteras. Con la regla de montaje *Sistemas de pletinas
 en los totales de canaletas y carriles* (`panel_rules --busbars_in_totals true`) figuran
-también los sistemas de pletinas. Los formularios de informe los filtran por
+también los sistemas de pletinas. Debajo están las bandejas portacables, escaleras y tubos del plano de la
+instalación: 7,3 m de una bandeja con `Stock length: 3 m` en sus datos son tres piezas, que la lista de materiales
+también cuenta si el artículo se vende por piezas. Un soporte sin ese dato no tiene número de piezas, y la lista
+de materiales da sus metros. Los formularios de informe los filtran por
 cualquier columna, p. ej. un aspecto (`report --kind structure_overview`, `cable_totals`,
 `ducts_rails_totals` en la línea de comandos).
 
@@ -50,6 +53,15 @@ se siguen de aparato en aparato, a través de bornes, conectores acoplados, polo
 paso, los dos puntos de conexión, potencial, número de hilo, cable, conductor y página. Cada conexión está en un solo
 camino. Donde un camino se divide, la primera rama continúa y cada una de las demás es un camino propio; un bucle termina
 donde se cierra. Un filtro del formulario de informe en *Camino de conexión* o *Potencial* muestra uno de ellos.
+
+**Resumen de conjuntos y de tarjetas PLC**: el *Resumen de conjuntos* (`assembly_overview`) lista los conjuntos usados
+con sus componentes a cualquier profundidad: cuántos tiene un conjunto y cuántos necesita el proyecto. El *Resumen de
+tarjetas PLC* (`plc_card_overview`) lista las tarjetas por estación, bastidor y ranura con su artículo, las entradas y
+salidas dibujadas y los bytes que ocupan en la imagen de proceso. La *Página de título* (`title_page`) lista los datos del propio
+proyecto: sus propiedades con valor (nombre, cliente, planta, red, número de páginas …) y las suyas propias, sin los
+ajustes. La portada dibujada sigue siendo un tipo de página aparte. *Macros colocadas* (`placed_macros`) lista las macros de
+ventana de las páginas con su variante y los valores de sus marcadores de posición; la descripción y el conjunto de
+valores solo aparecen en las macros que el proyecto conserva (las que tienen parámetros), en las demás ambos quedan vacíos.
 
 **Pletinas de cobre**: el informe *Pletinas de cobre* (`copper_bars`) lista las pletinas
 de cobre dobladas y taladradas de la distribución (`add_copper_bar`) con su perfil, su
@@ -136,6 +148,14 @@ de cualquiera de sus páginas (`set_report_page per_group= follow=`). Un bloque 
 actualiza tras cada cambio, los demás bloques de informes con *Sigue el proyecto*
 también. Sus páginas se quedan donde se han movido (p. ej. la página de un cuadro en la
 sección de su planta); las páginas nuevas siguen a la página anterior.
+
+**Bloques que valen para algunos proyectos**: la *Condición* de un bloque de informe es un
+formato del proyecto (`project.name = "Line 1"`, cualquier propiedad del proyecto). Un bloque
+cuya condición no es verdadera no tiene páginas; así un proyecto plantilla puede contener dos
+portadas o listas de materiales y cada proyecto genera la de su cliente o su norma. Una
+condición que falla detiene la generación con su motivo y deja las páginas como están.
+`generate_report_blocks kind=terminal_diagram` genera de nuevo todos los bloques de un
+informe.
 
 **Bloques de informes por nivel de estructura**: la función (`=`) y la ubicación (`+`)
 que un bloque de informes da a sus páginas lo sitúan en la estructura.

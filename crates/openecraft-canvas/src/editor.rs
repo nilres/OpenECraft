@@ -1531,6 +1531,7 @@ impl Editor {
                 "Click where four wires meet: the bridge leads the connection from one side to the three others, the opposite side first · {} turns it · Esc or right click to finish",
                 self.cmd_key(Cmd::Rotate)
             ),
+            Tool::Junction(JunctionKind::Break) => tr("Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish").to_string(),
             Tool::CableDef if self.cable_target.is_empty() => tr("Draw a line across the wires that are cores of a new cable · Esc or right click to finish").to_string(),
             Tool::CableDef => tr_fmt!("Draw a line across the wires that are cores of cable {} · Esc or right click to finish", self.cable_target),
             Tool::StructureBox => tr("Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish").to_string(),
@@ -1559,6 +1560,8 @@ impl Editor {
     pub fn project_replaced(&mut self) {
         self.forget_views();
         self.clip_page = None;
+        // The id of its wire may be that of another wire in the new project.
+        self.tracking = None;
         self.coords.project_replaced();
         self.key_cursor.hide();
     }
@@ -1904,7 +1907,7 @@ impl Editor {
 
     /// The cross reference at `q`: the page it leads to and the function it names
     /// there: the counterpart of an interruption point, the contact of a coil, the coil
-    /// of a contact (0 for references to other devices).
+    /// of a contact, another definition line of a cable (0 for references to other devices).
     pub fn link_at(&self, prj: &Project, idx: &Index, page_i: usize, q: P) -> Option<(usize, u64)> {
         let page = &prj.pages[page_i];
         let target = self.linked_page(page.id, q)?;
@@ -1914,6 +1917,9 @@ impl Editor {
                 let def = prj.symbol(&s.sym)?;
                 let links = render::symbol_targets(prj, idx, page_i, &def, s);
                 links.iter().find(|(r, ..)| r.expand(tol).contains(q)).map(|&(_, to, id)| (to, id))
+            }).or_else(|| {
+                let links = page.cable_defs.iter().flat_map(|c| render::cable_reference_targets(prj, idx, page_i, c));
+                links.into_iter().find(|(r, ..)| r.expand(tol).contains(q)).map(|(_, to, id)| (to, id))
             })
         });
         Some(counterpart.unwrap_or((target, 0)))
@@ -2102,7 +2108,7 @@ impl Editor {
                 .map(|d| (0..d.pins.len()).any(|i| d.pin_world(i, s.pos, s.rot, s.mirror).same(q)))
                 .unwrap_or(false)
         });
-        pin || page.wires.iter().any(|w| w.a.same(q) || w.b.same(q) || w.contact_inside(q)) || page.junctions.iter().any(|j| j.pos.same(q))
+        pin || page.wires.iter().any(|w| w.a.same(q) || w.b.same(q) || w.contact_inside(q)) || page.junctions.iter().any(|j| !j.is_break() && j.pos.same(q))
     }
 
     /// The connection symbol the tool would place at `q`: a T-junction or a corner
@@ -3858,6 +3864,13 @@ impl Editor {
             out.message = Some(tr("There is a connection symbol at this point already").to_string());
             return;
         }
+        if kind == JunctionKind::Break {
+            let removed = routing::break_wires(prj, page_i, sn);
+            let id = prj.new_id();
+            prj.pages[page_i].junctions.push(Junction { id, ..Junction::new(kind, sn) });
+            out.message = (removed > 0).then(|| tr("The connection was removed at the break point").to_string());
+            return;
+        }
         let mut j = self.junction_at(prj, &prj.pages[page_i], sn, kind);
         j.id = prj.new_id();
         let id = j.id;
@@ -3874,6 +3887,7 @@ impl Editor {
             match kind {
                 JunctionKind::Corner => tr("Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points").to_string(),
                 JunctionKind::Tee => tr("Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points").to_string(),
+                JunctionKind::Break => String::new(),
                 JunctionKind::Crossing | JunctionKind::Bridge => tr("Draw wires in all four directions to it, or switch on Auto-connect and place it facing free connection points").to_string(),
             }
         })
@@ -4299,7 +4313,10 @@ impl Editor {
                 Drag::Move { applied, moving, .. } => {
                     moving.finish(prj.write(), page_i);
                     if applied.x != 0.0 || applied.y != 0.0 {
-                        openecraft_core::adoption::after_move(prj.write(), page_i, &self.selection);
+                        match self.gestures.held(Role::KeepTags, mods) {
+                            true => openecraft_core::adoption::keep_tags(prj.write(), page_i, &self.selection),
+                            false => _ = openecraft_core::adoption::after_move(prj.write(), page_i, &self.selection),
+                        }
                     }
                     let pg = &prj.pages[page_i];
                     let moved_symbols = pg.symbols.iter().any(|s| self.selection.contains(&s.id)) || pg.junctions.iter().any(|j| self.selection.contains(&j.id));
