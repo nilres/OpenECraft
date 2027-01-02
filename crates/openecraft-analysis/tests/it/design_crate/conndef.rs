@@ -705,6 +705,24 @@ fn a_plan_placed_on_a_wire_brings_its_cable_core() {
     assert!(!prj.pages[0].conn_defs.iter().any(|c| c.id == id), "it is drawn now");
 }
 
+/// A point that takes an unplaced connection keeps its own length where that one has none.
+#[test]
+fn a_plan_without_a_length_leaves_that_of_the_point() {
+    let mut prj = Project::default();
+    let top = sym(&mut prj, "no", p(40.0, 20.0));
+    let lamp = sym(&mut prj, "lamp", p(40.0, 100.0));
+    let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+    let line = wire(&mut prj, a, b);
+    let there = point(&mut prj, p(40.0, 60.0), "");
+    prj.pages[0].conn_defs[0].length = 3.0;
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(conndef::PinKey(top, 0)), to: Some(conndef::PinKey(lamp, 1)), color: "RD".into(), ..Default::default() });
+    let open = Netlist::build(&prj, false);
+    assert_eq!(conndef::place(&mut prj, &open, id, 0, line, p(40.0, 60.0)), Ok(there), "the point there takes it");
+    let cd = the_point(&prj, there);
+    assert_eq!((cd.color.as_str(), cd.length), ("RD", 3.0));
+}
+
 /// Three horizontal wires, 10 mm apart, each between two coils' worth of nothing: three connections.
 fn three_wires() -> Project {
     let mut prj = Project::default();
