@@ -1765,8 +1765,8 @@ The code of the class, with * and ?; it holds for the classes below it too	Codul
 The code or the description of the feature in the catalog	Codul sau descrierea caracteristicii din catalog
 The configuration (JSON)	Configurația (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Punctele de conexiune ale simbolului {} ({}) nu sunt cele ale unei funcții a articolului {} ({})
-The content of the BMEcat catalog	Conținutul catalogului BMEcat
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Conexiunile cuprinse de o rulare cu numele schemei: skip_kinds (tipuri de potențial excluse: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (chei de definiții de funcție) și conductors (wire, cable, bundle), fiecare o listă, gol: toate. Fără el, filtrul numerotării conductoarelor ei
+The content of the BMEcat catalog	Conținutul catalogului BMEcat
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Conținutul fișierului CSV cu coloanele id, part_number, quantity și, pentru a modifica și pozițiile, position
 The content of the file (JSON)	Conținutul fișierului (JSON)
 The copies would leave the page	Copiile ar ieși din pagină

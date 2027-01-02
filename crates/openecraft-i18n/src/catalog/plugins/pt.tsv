@@ -1766,8 +1766,8 @@ The code of the class, with * and ?; it holds for the classes below it too	O có
 The code or the description of the feature in the catalog	O código ou a descrição da característica no catálogo
 The configuration (JSON)	A configuração (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Os pontos de conexão do símbolo {} ({}) não são os de uma função da peça {} ({})
-The content of the BMEcat catalog	O conteúdo do catálogo BMEcat
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	As ligações abrangidas por uma execução com o nome do esquema: skip_kinds (tipos de potencial excluídos: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (chaves de definições de função) e conductors (wire, cable, bundle), cada um uma lista, vazio: todos. Sem ele, o filtro da sua numeração de fios
+The content of the BMEcat catalog	O conteúdo do catálogo BMEcat
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	O conteúdo do arquivo CSV com as colunas id, part_number, quantity e, para alterá-las também, position
 The content of the file (JSON)	O conteúdo do arquivo (JSON)
 The copies would leave the page	As cópias sairiam da página

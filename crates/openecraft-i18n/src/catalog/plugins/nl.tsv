@@ -1766,8 +1766,8 @@ The code of the class, with * and ?; it holds for the classes below it too	De co
 The code or the description of the feature in the catalog	De code of de beschrijving van het kenmerk in de catalogus
 The configuration (JSON)	De configuratie (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	De aansluitpunten van symbool {} ({}) zijn niet die van een functie van artikel {} ({})
-The content of the BMEcat catalog	De inhoud van de BMEcat-catalogus
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	De verbindingen die een uitvoering met de naam van het schema omvat: skip_kinds (weggelaten potentiaalsoorten: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (sleutels van functiedefinities) en conductors (wire, cable, bundle), elk een lijst, leeg: alle. Zonder dit het filter van de draadnummering ervan
+The content of the BMEcat catalog	De inhoud van de BMEcat-catalogus
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	De inhoud van het CSV-bestand met de kolommen id, part_number, quantity en, om ook die te wijzigen, position
 The content of the file (JSON)	De inhoud van het bestand (JSON)
 The copies would leave the page	De kopieën zouden buiten de pagina komen

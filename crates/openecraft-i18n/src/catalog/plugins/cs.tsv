@@ -1766,8 +1766,8 @@ The code of the class, with * and ?; it holds for the classes below it too	Kód 
 The code or the description of the feature in the catalog	Kód nebo popis znaku v katalogu
 The configuration (JSON)	Konfigurace (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Připojovací body symbolu {} ({}) nejsou body žádné funkce artiklu {} ({})
-The content of the BMEcat catalog	Obsah katalogu BMEcat
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Spojení, která zahrnuje běh podle názvu schématu: skip_kinds (vynechané druhy potenciálů: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (klíče definic funkcí) a conductors (wire, cable, bundle), každé jako seznam, prázdné: vše. Bez něj filtr jeho číslování vodičů
+The content of the BMEcat catalog	Obsah katalogu BMEcat
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Obsah souboru CSV se sloupci id, part_number, quantity a, pro změnu i pozic, position
 The content of the file (JSON)	Obsah souboru (JSON)
 The copies would leave the page	Kopie by opustily stránku

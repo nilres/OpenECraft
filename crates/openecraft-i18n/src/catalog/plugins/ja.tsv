@@ -1745,8 +1745,8 @@ The code of the class, with * and ?; it holds for the classes below it too	ク�
 The code or the description of the feature in the catalog	カタログの特性のコードまたは説明
 The configuration (JSON)	構成 (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	シンボル {} の接続点 ({}) は部品 {} のどの機能の接続点とも一致しません ({})
-The content of the BMEcat catalog	BMEcat カタログの内容
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	スキームの名前による実行の対象となる接続: skip_kinds (除外する電位の種類: L, N, Pe, DcPlus, DcMinus, Signal, Other)、trades (electrical, fluid, process)、functions (機能定義のキー)、conductors (wire, cable, bundle)。それぞれリスト、空: すべて。なければ電線番号付けのフィルター
+The content of the BMEcat catalog	BMEcat カタログの内容
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	列 id、part_number、quantity、および位置番号も変更する場合は position を含む CSV ファイルの内容
 The content of the file (JSON)	ファイルの内容 (JSON)
 The copies would leave the page	コピーがページの外に出てしまいます

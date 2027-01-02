@@ -1745,8 +1745,8 @@ The code of the class, with * and ?; it holds for the classes below it too	类�
 The code or the description of the feature in the catalog	目录中特性的代码或描述
 The configuration (JSON)	配置 (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	符号 {} 的连接点（{}）与部件 {} 的任何功能的连接点都不相同（{}）
-The content of the BMEcat catalog	BMEcat 目录的内容
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	以方案名称运行时涵盖的连接：skip_kinds（排除的电位类型：L, N, Pe, DcPlus, DcMinus, Signal, Other）、trades (electrical, fluid, process)、functions（功能定义的键）和 conductors (wire, cable, bundle)，各为列表，空：全部。没有时为其导线编号的筛选
+The content of the BMEcat catalog	BMEcat 目录的内容
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	CSV 文件的内容，包含列 id、part_number、quantity，如需同时更改位置编号，还包含 position
 The content of the file (JSON)	文件的内容 (JSON)
 The copies would leave the page	副本将移出页面

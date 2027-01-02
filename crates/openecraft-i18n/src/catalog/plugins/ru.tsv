@@ -1765,8 +1765,8 @@ The code of the class, with * and ?; it holds for the classes below it too	Ко�
 The code or the description of the feature in the catalog	Код или описание признака в каталоге
 The configuration (JSON)	Конфигурация (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Точки подключения символа {} ({}) не совпадают с точками ни одной функции изделия {} ({})
-The content of the BMEcat catalog	Содержимое каталога BMEcat
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Соединения, которые охватывает запуск по имени схемы: skip_kinds (пропущенные виды потенциалов: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (ключи определений функций) и conductors (wire, cable, bundle), каждое списком, пусто: все. Без него фильтр её нумерации проводов
+The content of the BMEcat catalog	Содержимое каталога BMEcat
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Содержимое файла CSV со столбцами id, part_number, quantity и, чтобы изменить также позиции, position
 The content of the file (JSON)	Содержимое файла (JSON)
 The copies would leave the page	Копии вышли бы за пределы листа

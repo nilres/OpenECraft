@@ -1745,8 +1745,8 @@ The code of the class, with * and ?; it holds for the classes below it too	클�
 The code or the description of the feature in the catalog	카탈로그에 있는 특성의 코드 또는 설명
 The configuration (JSON)	구성(JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	기호 {}의 연결점({})이 부품 {}의 어떤 기능의 연결점과도 일치하지 않습니다({})
-The content of the BMEcat catalog	BMEcat 카탈로그의 내용
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	스키마 이름으로 실행할 때 대상이 되는 연결: skip_kinds(제외할 전위 종류: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades(electrical, fluid, process), functions(기능 정의의 키), conductors(wire, cable, bundle). 각각 목록이며 비어 있음: 모두. 없으면 전선 번호 지정의 필터
+The content of the BMEcat catalog	BMEcat 카탈로그의 내용
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	id, part_number, quantity 열과 위치 번호도 변경하려면 position 열이 있는 CSV 파일의 내용
 The content of the file (JSON)	파일의 내용(JSON)
 The copies would leave the page	복사본이 페이지 밖으로 나갑니다

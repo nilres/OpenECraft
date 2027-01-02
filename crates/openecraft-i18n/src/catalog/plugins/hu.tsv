@@ -1765,8 +1765,8 @@ The code of the class, with * and ?; it holds for the classes below it too	Az os
 The code or the description of the feature in the catalog	A jellemző kódja vagy leírása a katalógusban
 The configuration (JSON)	A konfiguráció (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	A(z) {} szimbólum csatlakozási pontjai ({}) nem egyeznek a(z) {} alkatrész egyik funkciójáéval sem ({})
-The content of the BMEcat catalog	A BMEcat-katalógus tartalma
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	A séma nevével indított futtatás kapcsolatai: skip_kinds (kihagyott potenciálfajták: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (funkciódefiníciók kulcsai) és conductors (wire, cable, bundle), mindegyik lista, üres: mind. Nélküle a vezetékszámozásának szűrője
+The content of the BMEcat catalog	A BMEcat-katalógus tartalma
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	A CSV-fájl tartalma az id, part_number, quantity és, ha a pozíciók is módosulnak, a position oszloppal
 The content of the file (JSON)	A fájl tartalma (JSON)
 The copies would leave the page	A másolatok kikerülnének az oldalról

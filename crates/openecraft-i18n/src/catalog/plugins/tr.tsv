@@ -1841,8 +1841,8 @@ The code of the class, with * and ?; it holds for the classes below it too	Sın�
 The code or the description of the feature in the catalog	Katalogdaki niteliğin kodu veya açıklaması
 The configuration (JSON)	Yapılandırma (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	{} sembolünün bağlantı noktaları ({}), {} parçasının hiçbir işlevinin bağlantı noktaları değil ({})
-The content of the BMEcat catalog	BMEcat kataloğunun içeriği
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Şemanın adıyla yapılan bir çalıştırmanın kapsadığı bağlantılar: skip_kinds (dışarıda bırakılan potansiyel türleri: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (fonksiyon tanımlarının anahtarları) ve conductors (wire, cable, bundle), her biri bir liste, boş: tümü. Yoksa tel numaralandırmasının filtresi
+The content of the BMEcat catalog	BMEcat kataloğunun içeriği
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	id, part_number, quantity ve pozisyonları da değiştirmek için position sütunlarını içeren CSV dosyasının içeriği
 The content of the file (JSON)	Dosyanın içeriği (JSON)
 The copies would leave the page	Kopyalar sayfanın dışına çıkar

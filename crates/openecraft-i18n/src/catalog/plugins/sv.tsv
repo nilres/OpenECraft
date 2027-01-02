@@ -1766,8 +1766,8 @@ The code of the class, with * and ?; it holds for the classes below it too	Klass
 The code or the description of the feature in the catalog	Koden eller beskrivningen av kännetecknet i katalogen
 The configuration (JSON)	Konfigurationen (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Anslutningspunkterna för symbolen {} ({}) är inte de för en funktion hos artikeln {} ({})
-The content of the BMEcat catalog	Innehållet i BMEcat-katalogen
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Förbindelserna som en körning med schemats namn omfattar: skip_kinds (utelämnade potentialtyper: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (nycklar till funktionsdefinitioner) och conductors (wire, cable, bundle), var och en en lista, tomt: alla. Utan det filtret i dess ledningsnumrering
+The content of the BMEcat catalog	Innehållet i BMEcat-katalogen
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Innehållet i CSV-filen med kolumnerna id, part_number, quantity och, för att ändra även dem, position
 The content of the file (JSON)	Filens innehåll (JSON)
 The copies would leave the page	Kopiorna skulle hamna utanför sidan
