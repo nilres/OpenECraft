@@ -134,6 +134,11 @@ places them automatically again. Cable overview and
 cable diagram reports, cables in the BOM by length, checks for unknown cables, cores
 used twice or not in the cable.
 
+For a cable with a part, the cable navigator compares the cores with those the part states: a core marked *not in the part*
+is one the part does not have, and a line below the cores names those of the part the cable lacks. When the part is
+unknown or states no cores, the line says that nothing was verified. `list_cable_cores` answers the same with `in_part` at
+each core and `missing`.
+
 A cable definition line can draw a *Shield*. With a name in its properties it is the shield of that name of the cable
 (`show_shield --page 1 --id 42 --name S1`): a new one covers the cores the line crosses, and another line with the
 same name, on another page too, shows the same shield and adds the cores it crosses. Another name is another shield; typed
@@ -150,6 +155,23 @@ cores at their place. Enter or leaving the field takes the cores; a notation tha
 end, e.g. for the way inside a machine from the last node to the motor. It comes on top of the reserve and the length inside an enclosure
 that the rules of the *Field wiring* give every cable; the cut length is rounded up afterwards. `field_plan` shows both ends as
 `extra_m`. A negative length is reported and not added. Cables routed in 3D inside an enclosure do not read it.
+
+**Generate cables…** in *Connections › Cables* makes cables for the connections that have none:
+those between devices of different locations (`+`) in the whole project or on the current page, or
+all connections of the devices selected. Each pair of devices gets one cable with a core per
+connection, or each symbol of a device its own (the motor and its brake); the protective conductor
+takes the green-yellow core. The dialog lists the cables before anything changes, and a cable
+definition line is drawn across the wires that run side by side. A cross-section no connection gives
+stays empty. A further run, also with other settings, replaces the cables generated before; a cable
+that still carries a connection keeps its tag, part and length. Cables made by hand are never
+changed: *Keep as manual cables* turns generated ones into such cables, *Delete generated cables*
+removes them. Cables shown on released pages stay as they are, and connections that end on a released
+page are left without a cable; the dialog gives their number.
+
+**Number cables…** in *Connections › Numbering* gives the cables new tags in the order of the
+drawing, counted per structure and identifying letters, with a list of old and new tags first. *Keep
+existing cable tags* numbers only the cables whose tag has a question mark (`-W?`). Each cable keeps its letters unless *Keep the identifying letters of each cable* is off.
+The cables of released pages keep their tags and are named.
 
 **Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
 cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
@@ -173,6 +195,12 @@ harness and no jumper, that run between the same two devices as a drawn connecti
 a free core that fits by the rules above; the connections the cable has stay on their cores. A connection
 that no free core fits stays a single wire and is named. It is one undo step, and one connection is taken
 off again by choosing *No connection* at its core.
+
+**Conductor through a current transformer**: with *The conductor passes through* in the properties of a current transformer (`function.conductor_passes`) the
+conductor of its primary runs through it in one piece, as in a ring or bar transformer. The connection then goes from the device before it to the device
+behind it, with one number, one length and two wire ends; P1 and P2 only show where it passes. Potentials, the current and the protection pass as
+before. `list_connections` and report formats name the transformers a connection runs through (`feedthroughs`), for whoever wires by the list; where several
+connections share the wires of a net, none is named. Without the setting the wires end at P1 and P2.
 
 A line drawn by hand without a part numbers the cores of its new cable. With a *Standard cable* in *Connections ›
 Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it crosses get those cores of that cable that
@@ -398,6 +426,11 @@ side first, then the left or upper, then the right or lower. Both can be drawn a
 dot, keep their routing then, and turn with the drawing. Every symbol is a list of
 links between its arms; where a wire reaches another symbol, that symbol hands on the
 devices of the arms linked with the one the wire comes in at.
+
+A connection symbol placed on another one **takes its place**: a T-junction on a corner keeps the two wires, turns to them and, with *Auto-connect* on, is
+wired to the connection point its new arm faces. A symbol without an arm for one of the wires there is refused, and a break point replaces nothing.
+While a symbol tool is active, *Dot* in the Properties pane draws the next symbols as a dot, for all tools until it is switched off; *Settings › 2D and 3D
+environment* says with which the tools begin. Commands: `replace` of `add_t_junction`, `add_corner`, `add_crossing` and `add_bridge`.
 
 A **break point** (*Insert › Connections › Break point*) keeps two connection points that face each other
 apart: automatic connections do not run across it. Placed on a wire, it removes the connection up to the next

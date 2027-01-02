@@ -90,6 +90,8 @@ pub enum Tool {
     DeviceBox,
     /// Device box: the corners of an outline of any shape.
     DeviceBoxOutline,
+    /// The point of the page a macro that is being saved hangs on the cursor by (`Editor::macro_handle`).
+    MacroHandle,
 }
 
 impl Tool {
@@ -829,6 +831,8 @@ pub struct Editor {
     /// The connection symbol the junction tools place where the wires do not decide
     /// it (R turns it).
     pub symbol_proto: Junction,
+    /// Whether the connection symbol tools draw a dot, as chosen since the start; none: as the settings of the user say.
+    pub dots: Option<bool>,
     pub show_grid: bool,
     /// Draw a full-canvas crosshair at the current snapped working point.
     pub full_crosshair: bool,
@@ -851,6 +855,8 @@ pub struct Editor {
     /// The window macro (with its placeholder values) `insert` comes from: recorded as
     /// a macro box when placed.
     pub insert_macro: Option<(openecraft_core::macros::Macro, std::collections::BTreeMap<String, String>)>,
+    /// The point picked with `Tool::MacroHandle`, until the application takes it.
+    pub macro_handle: Option<P>,
     /// The items and the number of copies while `insert` shows Multiple copy: the click gives the distance.
     pub insert_copies: Option<(BTreeSet<u64>, usize)>,
     /// Macro boxes are drawn.
@@ -1159,6 +1165,7 @@ impl Default for Editor {
             place_mirror: false,
             place_outgoing: true,
             symbol_proto: Junction::new(JunctionKind::Tee, P::default()),
+            dots: None,
             show_grid: true,
             full_crosshair: false,
             grid: GRID,
@@ -1199,6 +1206,7 @@ impl Default for Editor {
             read_only_reason: String::new(),
             review_layer: true,
             insert_macro: None,
+            macro_handle: None,
             insert_copies: None,
             show_macro_boxes: true,
             review_selected: None,
@@ -1458,6 +1466,8 @@ impl Editor {
             if self.symbol_proto.kind != kind {
                 self.symbol_proto = Junction::new(kind, P::default());
             }
+            let dots = matches!(kind, JunctionKind::Tee | JunctionKind::Crossing | JunctionKind::Bridge);
+            self.symbol_proto.dot = dots && self.dots.unwrap_or_else(openecraft_core::settings::junctions_as_dots);
         }
         // The arrow of an interruption point starts to the right, whatever was placed before it.
         if tool == Tool::Place(interruption::POINT) && self.tool != tool {
@@ -1572,6 +1582,7 @@ impl Editor {
             Tool::Region => tr_fmt!("Click the corners of the region · double click, {} or right click ends the outline, then set its identifiers in the properties · Esc to finish", self.key(finish)),
             Tool::Insert if self.insert_copies.is_some() => tr("Click where the first copy goes: the others follow at the same distance · Esc or right click to cancel").to_string(),
             Tool::Insert => tr("Click to insert · Esc cancel").to_string(),
+            Tool::MacroHandle => tr("Click the point the macro is to hang on the cursor by · Esc or right click to cancel").to_string(),
             Tool::Comment => tr("Click to place a comment").to_string(),
             Tool::Markup(..) => tr("Click to place the markup text").to_string(),
         }
@@ -1665,9 +1676,10 @@ impl Editor {
         }
     }
 
-    /// [`Self::cancel`] where the tool goes on, on another page; Multiple copy ends, its items are on this one.
+    /// [`Self::cancel`] where the tool goes on, on another page; Multiple copy and the handle of a macro end, their items are
+    /// on this one.
     fn stop(&mut self) {
-        if self.insert_copies.is_some() {
+        if self.insert_copies.is_some() || self.tool == Tool::MacroHandle {
             self.set_tool(Tool::Select);
         }
         self.wire_start = None;
@@ -1889,6 +1901,7 @@ impl Editor {
         to.place_mirror = self.place_mirror;
         to.place_outgoing = self.place_outgoing;
         to.symbol_proto = self.symbol_proto.clone();
+        to.dots = self.dots;
         to.place_ctx = std::mem::take(&mut self.place_ctx);
         to.insert = self.insert.take();
         to.insert_macro = self.insert_macro.take();
@@ -2466,6 +2479,15 @@ impl Editor {
             // The fingers navigate.
         } else if self.tool.is_review() {
             self.review_mouse(&resp, world, &mut out);
+        } else if self.tool == Tool::MacroHandle {
+            // Nothing of the page changes: released pages too.
+            let clicked = resp.clicked_by(PointerButton::Primary).then_some(snapped).flatten();
+            if let Some(q) = clicked.or_else(|| self.typed.take()) {
+                self.macro_handle = Some(q);
+                self.set_tool(Tool::Select);
+            } else if self.gestures.clicked(MouseAction::CancelTool, &resp, ui.input(|i| i.modifiers)) {
+                self.set_tool(Tool::Select);
+            }
         } else if self.view_measure.is_some() || self.view_region.is_some() {
             // The points go to the view of the mounting layout.
         } else if editable && self.text_mode {
@@ -2647,7 +2669,7 @@ impl Editor {
                 self.previews(&mut g, prj, an, page_i, w, sn);
             }
             if (self.tool != Tool::Select || self.full_crosshair || placement_drag)
-                && (editable || self.tool.is_review() || self.tool == Tool::Select)
+                && (editable || self.tool.is_review() || matches!(self.tool, Tool::Select | Tool::MacroHandle))
             {
                 let point = self.crosshair_point(&prj.pages[page_i], w, snapped.unwrap_or(w));
                 let center = self.w2s(rect, point);
@@ -3015,7 +3037,7 @@ impl Editor {
                     draw_hints(g, &routing::autoconnect_junction(&prj.symbol_table(), page, &j));
                 }
             }
-            Tool::Comment | Tool::Markup(..) => {}
+            Tool::Comment | Tool::Markup(..) | Tool::MacroHandle => {}
             Tool::Insert => {
                 if let Some(clip) = &self.insert {
                     let d = ops::paste_offset(clip, sn);
@@ -3878,11 +3900,11 @@ impl Editor {
     /// Places a connection symbol at `sn` and, with Auto-connect on, the wires to the
     /// connection points facing its arms; the message says what is still missing.
     fn place_junction(&mut self, prj: &mut Project, page_i: usize, sn: P, kind: JunctionKind, out: &mut CanvasOutput) {
-        if prj.pages[page_i].junctions.iter().any(|j| j.pos.same(sn)) {
-            out.message = Some(tr("There is a connection symbol at this point already").to_string());
-            return;
-        }
         if kind == JunctionKind::Break {
+            if prj.pages[page_i].junctions.iter().any(|j| j.pos.same(sn)) {
+                out.message = Some(tr("There is a connection symbol at this point already").to_string());
+                return;
+            }
             let removed = routing::break_wires(prj, page_i, sn);
             let id = prj.new_id();
             prj.pages[page_i].junctions.push(Junction { id, ..Junction::new(kind, sn) });
@@ -3890,11 +3912,21 @@ impl Editor {
             return;
         }
         let mut j = self.junction_at(prj, &prj.pages[page_i], sn, kind);
-        j.id = prj.new_id();
-        let id = j.id;
-        prj.pages[page_i].junctions.push(j);
+        let id = match routing::replace_junction(prj, page_i, &j) {
+            Some(Ok(id)) => id,
+            Some(Err(e)) => {
+                out.message = Some(e);
+                return;
+            }
+            None => {
+                j.id = prj.new_id();
+                let id = j.id;
+                prj.pages[page_i].junctions.push(j);
+                id
+            }
+        };
         let drawn = if self.autoconnect { routing::apply_autoconnect(prj, page_i, &BTreeSet::from([id])) } else { 0 };
-        let j = prj.pages[page_i].junctions.last().cloned().unwrap_or_default();
+        let j = prj.pages[page_i].junctions.iter().find(|j| j.id == id).cloned().unwrap_or_default();
         out.message = Some(if drawn > 0 {
             if drawn == 1 { tr("1 connection drawn automatically").to_string() } else { tr_fmt!("{} connections drawn automatically", drawn) }
         } else if junctions::fits(prj, &prj.pages[page_i], &j) {

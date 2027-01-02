@@ -122,7 +122,8 @@ of a PLC export do not change. The potentials window, the simulation, the inspec
 the installation. Their reports name the opened terminals in a row of their own, and the project check lists each of them.
 
 **Type of a terminal** (property *Terminal type*: feed-through, disconnect, fuse, switching, diode, PE, N …): the strip window has it in
-the column *Type* and `get_strip` has it as `type`. Where none is entered it comes from the symbol (PE, N, disconnect and fuse terminals), else from the tech data
+the column *Type*, the terminal diagram in *Terminal type* when the report form names it, report definitions over terminals as `type` and
+`get_strip` as `type`. Where none is entered it comes from the symbol (PE, N, disconnect and fuse terminals), else from the tech data
 `Terminal type` of the part, else it is a feed-through terminal. The strip check also names a terminal whose connection points are connected inside
 it but have different potential types (attribute `potential_type` of the points).
 
@@ -314,4 +315,5 @@ import tables for Phoenix Contact CLIP PROJECT, Weidmüller M-Print PRO, Brady,
 Murrplastik and Partex (starting points – copy and adjust to the program version),
 own schemes are stored in the project; one of a standard of the project comes first and is copied to change it (commands `marking_schemes`,
 `set_marking_scheme`, `move_marking_column`, exporters `marking` / `marking_xlsx` with
-`scheme`).
+`scheme`). A scheme can also show the part of what is marked – the main part of the device, the part of the
+terminal or the cable: `PartNumber`, `TypeNumber`, `OrderNumber`, `Manufacturer`, `Description`.
