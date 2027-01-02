@@ -109,6 +109,7 @@ Circuit breaker	Wyłącznik nadprądowy
 Circuits	Obwody
 Class	Klasa
 Classes	Klasy
+Classification	Klasyfikacja
 Clear filters	Wyczyść filtry
 Clearance bottom	Odstęp dolny
 Clearance top	Odstęp górny
@@ -678,6 +679,7 @@ Part data is maintained in the parts management	Dane artykułów są utrzymywane
 Part number	Numer artykułu
 Part number already exists	Numer artykułu już istnieje
 Part number of the luminaire	Numer artykułu oprawy
+Part numbers	Numery artykułów
 Part numbers that differ only in case	Numery artykułów różniące się tylko wielkością liter
 Part picture	Obraz artykułu
 Part {}	Artykuł {}
