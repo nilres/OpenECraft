@@ -249,6 +249,8 @@ project_fields!(
     member_numberings: Vec<crate::model::member_numbering::MemberNumbering>,
     collected_files: Vec<Document>,
     component_classes: Vec<openecraft_parts::Shared<crate::model::macros::Macro>>,
+    macro_update_schemes: Vec<crate::model::macro_box::MacroUpdateScheme>,
+    bill_numbers: crate::model::bill_numbers::BillNumbers,
     record_kinds: BTreeMap<String, crate::model::records::RecordKind>,
     records: BTreeMap<u64, crate::model::records::Record>,
     layers: Vec<graphics::Layer>,

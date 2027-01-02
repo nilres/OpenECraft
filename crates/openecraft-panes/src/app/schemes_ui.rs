@@ -60,6 +60,17 @@ impl SchemesUi {
         Ok(())
     }
 
+    /// Chooses the scheme `name` of `prj` among those of the library kind `kind`, or starts a new one.
+    pub fn show(&mut self, prj: &Project, kind: &str, name: &str) {
+        let Some(i) = KINDS.iter().position(|k| k.kind == kind) else { return };
+        let found = KINDS[i].schemes(prj).into_iter().map(|(s, _)| s).find(|s| KINDS[i].name_of(s) == name);
+        (self.kind, self.said) = (i, None);
+        self.draft = Some(match found {
+            Some(scheme) => Draft { chosen: scheme.clone(), scheme, of: Some(name.to_string()) },
+            None => Draft { chosen: Value::Null, scheme: KINDS[i].new_scheme(), of: None },
+        });
+    }
+
     /// Runs a command of the kind; the message says what was done.
     fn run(&mut self, session: &mut Session, plugins: &Plugins, (command, args): (&'static str, Value), done: String) -> bool {
         let ran = run_named(session, plugins, command, args);

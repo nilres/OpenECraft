@@ -591,6 +591,23 @@ fn fill_with(text: &str, prj: &Project, page_i: usize, extra: &dyn Fn(&str) -> O
     out
 }
 
+/// The names of the placeholders of a text that [`fill`] looks up, in their order.
+pub fn placeholder_names(text: &str) -> Vec<&str> {
+    let (mut out, mut rest) = (Vec::new(), text);
+    while let Some(at) = rest.find(['{', '}']) {
+        rest = &rest[at..];
+        rest = match (rest.starts_with("{{") || rest.starts_with("}}"), rest.starts_with('{').then(|| rest.find('}')).flatten()) {
+            (true, _) => &rest[2..],
+            (false, Some(end)) => {
+                out.push(rest[1..end].trim());
+                &rest[end + 1..]
+            }
+            (false, None) => &rest[1..],
+        };
+    }
+    out
+}
+
 /// A text of the drawing of a frame `f` at `pos`: `{frame.column}` and `{frame.row}` give the
 /// column and row there (the columns of the page start after `offset` others; empty on
 /// pages without strips), the other placeholders are filled as in title blocks.
@@ -924,7 +941,7 @@ pub fn find_column(headers: &[Text], name: &str) -> Option<usize> {
     })
 }
 
-/// The names a form gives columns by: shown, filtered, sorted, grouped, summed, sized and aligned.
+/// The names a form gives columns by: shown, filtered, sorted, grouped, summed, sized, aligned and starting pages.
 pub fn named_columns(form: &ReportForm) -> Vec<&str> {
     let mut out: Vec<&str> = form.columns.iter().map(String::as_str).collect();
     out.extend(form.filters.iter().map(|f| f.column.as_str()));
@@ -933,6 +950,7 @@ pub fn named_columns(form: &ReportForm) -> Vec<&str> {
     out.extend(form.totals.iter().map(String::as_str));
     out.extend(form.widths.keys().map(String::as_str));
     out.extend(form.align.keys().map(String::as_str));
+    out.extend(form.new_page.iter().map(String::as_str));
     let mut seen = std::collections::BTreeSet::new();
     out.retain(|n| seen.insert(*n));
     out
