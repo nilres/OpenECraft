@@ -62,6 +62,7 @@
 3D view in new window	Vista 3D in una nuova finestra
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = non ancora nello schema
+A ? is the place of a number not given yet	Un ? indica il posto di un numero non ancora assegnato
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Un disegno DXF o DWG come grafica nella pagina aperta, nella scala scelta
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Un DXF o DWG di un altro settore sotto il disegno: collegato al suo file, conservato come copia incorporata, posizionato dalla sua origine
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Un plugin WASM funziona senza accesso ai file e alla rete. Viene caricato da un file ZIP con il suo plugin.json e il suo modulo e viene conservato per le prossime sessioni.
@@ -245,6 +246,7 @@ All own title blocks as library file	Tutti i cartigli propri come file di librer
 All pages	Tutte le pagine
 All pages in the simulated state (PDF)	Tutte le pagine nello stato simulato (PDF)
 All report pages	Tutte le pagine di report
+All rows are numbered; mark rows to number only these.	Vengono numerate tutte le righe; contrassegna le righe per numerare solo quelle.
 All states	Tutti gli stati
 All the way down	Completamente abbassata
 All user symbols as library file	Tutti i simboli utente come file di libreria
@@ -328,6 +330,7 @@ Assembly {}	Assieme {}
 Assembly: {}	Assieme: {}
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Assegna collegamenti: seleziona nello schema i conduttori tra due dispositivi › Assegna a cablaggio.
 Assign crossed wires	Assegna conduttori attraversati
+Assign numbers	Assegna numeri
 Assign page	Assegna pagina
 Assign selection	Assegna selezione
 Assign to cable	Assegna a cavo
@@ -558,6 +561,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Fai clic su una pagina per disegnare ancora una volta la funzione, ad es. su una pagina unifilare o di panoramica · {} ruota · {} specchia · Esc o clic destro per annullare
 Click on a roof of building {}	Fare clic su un tetto dell'edificio {}
 Click on a wall	Fare clic su una parete
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Fai clic su un conduttore o trascina attraverso più conduttori: ogni punto definisce numero, colore, sezione e anima del cavo del suo collegamento · Esc o clic destro per terminare
 Click on a wire to place the connection definition point	Fai clic su un conduttore per posizionare il punto di definizione collegamento
 Click on the 4 mm grid	Fai clic sulla griglia da 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Fare clic sulla piastra di montaggio, su una parete, sul tetto o sul fondo dell'armadio
@@ -880,6 +884,7 @@ Descriptions	Descrizioni
 Deselect	Deseleziona
 Designation side	Lato della designazione
 Designations separated by blanks; empty: those of the symbol	Designazioni separate da spazi; vuoto: quelle del simbolo
+Designations with letters	Designazioni con lettere
 Destination: each end shows the connection point at the other end	Destinazione: ogni estremità mostra il punto di connessione dell'altra estremità
 Device box with corners	Box dispositivo con angoli
 Device description (GSDML, ESI)	Descrizione dispositivo (GSDML, ESI)
@@ -1194,6 +1199,7 @@ File {}	File {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	File di altri sistemi (CSV, JSON, KiCad, FreeCAD)
 Fill	Compila
 Fill and stroke	Riempimento e contorno
+Fill gaps	Colma i vuoti
 Fill:	Riempimento:
 Filled	Pieno
 Filled arrow	Freccia piena
@@ -1674,6 +1680,7 @@ Level on top	Piano sopra
 Level {} added to building {}; new rooms go onto it	Piano {} aggiunto all'edificio {}; i nuovi locali vanno su di esso
 Level {} of building {}	Piano {} dell'edificio {}
 Levels	Piani
+Levels of a block	Livelli di un blocco
 Library	Libreria
 Library files changed by another program were applied ({}): {}	Sono stati applicati file di libreria modificati da un altro programma ({}): {}
 Light grey	Grigio chiaro
@@ -1777,6 +1784,8 @@ Mark as not mountable; describe the problem in the note	Contrassegna come non mo
 Mark as not wirable; describe the problem in the note	Segna come non cablabile; descrivi il problema nella nota
 Mark as open	Segna come aperto
 Mark as wired	Segna come cablato
+Mark the row; with Shift all rows from the one marked last	Contrassegna la riga; con Maiusc tutte le righe a partire dall’ultima contrassegnata
+Marked rows: {}	Righe contrassegnate: {}
 Marker material	Materiale di marcatura
 Marking…	Marcatura…
 Marks of items that no longer exist	Contrassegni di elementi che non esistono più
@@ -1904,6 +1913,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigatori
 Negated	Negato
 Nested in {}	Annidato in {}
+Neutral conductor (N)	Conduttore di neutro (N)
 Neutral exchange file…	File di scambio neutro…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Mai contati: materiale di fissaggio, distanziali delle guide, supporti per sbarre, tubi flessibili e tubi
 New barrier	Nuova barriera
@@ -2003,6 +2013,7 @@ No cables yet. Draw a cable definition across wires or add a cable.	Ancora nessu
 No change requests yet.	Ancora nessuna richiesta di modifica.
 No changes since revision {}.	Nessuna modifica dalla revisione {}.
 No data of other systems imported yet.	Nessun dato di altri sistemi ancora importato.
+No designation changes.	Nessuna designazione cambia.
 No device has its main function in the box.	Nessun dispositivo ha la sua funzione principale nel riquadro.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Nessun dispositivo ha ancora dati di montaggio: assegna ai dispositivi articoli con dimensioni (Proprietà › Articoli).
 No differences to {}.	Nessuna differenza rispetto a {}.
@@ -2118,13 +2129,16 @@ Nothing to show	Niente da visualizzare
 Nothing to show.	Niente da mostrare.
 Nothing to show: the other sections are hidden.	Niente da mostrare: le altre sezioni sono nascoste.
 Nothing was taken over	Non è stato ripreso nulla
+Number by rule…	Numera secondo una regola…
 Number contacts automatically (13/14, 21/22 …)	Numera automaticamente i contatti (13/14, 21/22 …)
 Number cores	Numera anime
 Number devices	Numera dispositivi
 Number of points	Numero di punti
 Number of recently used entries	Numero di voci usate di recente
 Number of rungs	Numero di pioli
+Number pins	Numera pin
 Number prefix	Prefisso numero
+Number terminals	Numera morsetti
 Number the parts	Numera gli articoli
 Number wires	Numera conduttori
 Number within the section if the target is in the same section	Numero nella sezione se la destinazione è nella stessa sezione
@@ -2163,6 +2177,7 @@ One, two and three per edge from	Uno, due e tre per bordo da
 Only a join has separators	Solo un join ha separatori
 Only a project folder (.oecproj) has a project ID	Solo una cartella di progetto (.oecproj) ha un ID progetto
 Only describe the page	Descrivono solo la pagina
+Only designations with ?	Solo designazioni con ?
 Only devices on the current page	Solo i dispositivi sulla pagina corrente
 Only frames no page uses can be deleted	Possono essere eliminate solo le cornici non utilizzate da alcuna pagina
 Only in the project	Solo nel progetto
@@ -2265,6 +2280,7 @@ Origin z	Origine z
 Original designation	Designazione originale
 Other service (OpenAI compatible)	Altro servizio (compatibile con OpenAI)
 Other values ({})	Altri valori ({})
+Otherwise everything keeps its place	Altrimenti tutto mantiene il suo posto
 Otherwise from the plant layout, or next to the other line-ups	Altrimenti dal layout dell'impianto o accanto alle altre file di armadi
 Out since {} (pages locked)	Estratto dal {} (pagine bloccate)
 Outer diameter (e.g. 8 mm) or DN	Diametro esterno (ad es. 8 mm) o DN
@@ -2556,6 +2572,7 @@ Property placement	Posizionamento proprietà
 Property removed with {} values	Proprietà rimossa con {} valori
 Protection {} added	Protezione {} aggiunta
 Protections	Protezioni
+Protective conductor (PE)	Conduttore di protezione (PE)
 Publish	Pubblica
 Punch of the size, else contour	Punzone della dimensione, altrimenti contorno
 Punching code	Codice di punzonatura
@@ -3001,6 +3018,7 @@ Send backward	Porta indietro
 Send back…	Rinvia…
 Send to back	Porta in secondo piano
 Separator	Separatore
+Sequence	Sequenza
 Server URL	URL del server
 Server address and sign-in	Indirizzo del server e accesso
 Server project properties	Proprietà del progetto del server
@@ -3154,6 +3172,7 @@ Someone at a place who looks one way: the glare of the luminaires is rated there
 Sort	Ordinamento
 Sort by designation	Ordina per designazione
 Sort by number	Ordina per numero
+Sort by the new designations	Ordina secondo le nuove designazioni
 Sort order	Ordinamento
 Sort pages by designation	Ordina pagine per designazione
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	Ordina una volta gli identificatori di ogni livello; poi si possono di nuovo spostare a mano
@@ -3193,6 +3212,8 @@ Start byte	Byte iniziale
 Start of a move: Keep connections the other way round	Inizio di uno spostamento: Mantieni collegamenti al contrario
 Start of the arc	Inizio dell'arco
 Start point	Punto iniziale
+Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow	Valore iniziale, passo, prefisso, sequenza e cosa accade a lettere, N e PE; i pin di una controparte accoppiata seguono
+Start, step, prefix, sequence and what becomes of letters, levels, N and PE	Valore iniziale, passo, prefisso, sequenza e cosa accade a lettere, livelli, N e PE
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Avvia la simulazione del progetto a riposo, una seconda volta la termina; mentre è in corso le pagine non possono essere modificate
 Stations	Stazioni
 Stations and racks	Stazioni e rack
@@ -3238,6 +3259,7 @@ Subproject {} inserted: {} pages replaced by {}	Sottoprogetto {} inserito: {} pa
 Subprojects	Sottoprogetti
 Subsystem {}	Sottosistema {}
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Ad esempio =A1+CAB1 o =A*, con i livelli inferiori. Articoli, traduzioni, disposizioni delle proprietà e codici di pagina non hanno un posto nella struttura e quindi restano.
+Suffix	Suffisso
 Suggested texts	Testi suggeriti
 Sum of the prices	Somma dei prezzi
 Sums the column in a row below the last row of the report	Somma la colonna in una riga sotto l'ultima riga del report
@@ -3286,6 +3308,7 @@ Table import failed: {}	Importazione della tabella non riuscita: {}
 Tablet mode	Modalità tablet
 Tag field	Campo sigla
 Tag placed by hand	Sigla posizionata manualmente
+Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Assegna i numeri liberi a partire dal valore iniziale; altrimenti prosegue dopo il numero più alto di ciò che non viene numerato
 Take multi-line from the open page	Prendi il multifilare dalla pagina aperta
 Take off all plastic covers	Togli tutte le coperture in plastica
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	Togliere le coperture in plastica di tutti i campi delle griglie di campi di ogni armadio: si vedono i telai, le guide e il cablaggio dietro di essi; di nuovo per rimetterle tutte
@@ -3993,6 +4016,7 @@ all, or e.g. K, Q	tutte, o ad es. K, Q
 along z	lungo z
 always	sempre
 always last	sempre ultima
+and {} more	e altri {}
 any	qualsiasi
 both ends	entrambe le estremità
 built-in	integrato

@@ -49,6 +49,7 @@ A luminaire turns in steps of 90°	En armatur drejes i trin på 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En fletning, rebase eller cherry-pick er i gang: afbryd den først (git merge --abort, git rebase --abort eller git cherry-pick --abort), og kør derefter resolve_client_clash
 A name expected at the end of the program	Der forventes et navn i slutningen af programmet
 A name expected instead of {}	Der forventes et navn i stedet for {}
+A number for every level	Et nummer til hver etage
 A page named {} already exists	Der findes allerede en side med navnet {}
 A page needs a name	En side skal have et navn
 A page of the PDF file has no size or is too large	En side i PDF-filen har ingen størrelse eller er for stor
@@ -162,7 +163,6 @@ Approvals	Godkendelser
 Approved by	Godkendt af
 Areas filled with a colour of their own are filled in the colour of their line.	Flader udfyldt med deres egen farve udfyldes med farven på deres linje.
 Arms {} and {}	Arme {} og {}
-As drawn	Som tegnet
 Assemblies that contain themselves	Samlinger, der indeholder sig selv
 Asset number	Aktivnummer
 Assumed	Antaget
@@ -252,6 +252,7 @@ Buzzer	Summer
 Buzzer BZ (JIS)	Summer BZ (JIS)
 By cross-section (thickest first)	Efter tværsnit (tykkeste først)
 By device	Efter enhed
+By external cables	Efter eksterne kabler
 By position (top left first)	Efter position (øverst til venstre først)
 By wire number	Efter ledningsnummer
 CH (Switzerland)	CH (Schweiz)
@@ -1004,6 +1005,7 @@ In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I loftet, langs væggene
 In the floor, along the walls	I gulvet, langs væggene
+In the order shown	I den viste rækkefølge
 Inches, decimal	Tommer, decimaler
 Inches, fractions	Tommer, brøker
 Incoming supply	Indgående forsyning
@@ -1093,6 +1095,7 @@ Junction box with terminals	Samledåse med klemmer
 Junction box with terminals three-phase	Samledåse med klemmer trefaset
 Keep a backup of a project file when it is saved	Behold en sikkerhedskopi af projektfilen, når den gemmes
 Keep free	Hold fri
+Keep the letters, renew the number	Behold bogstaverne, forny nummeret
 Kelvin	Kelvin
 Key switch NC	Nøgleafbryder, bryde
 Key switch NC, latching	Nøgleafbryder, bryde, låsende
@@ -1133,6 +1136,9 @@ Lead time (days)	Leveringstid (dage)
 Leakage current	Lækstrøm
 Leakage line	Lækolieledning
 Least height of the texts on the pages	Laveste højde af teksterne på siderne
+Leave out	Udelad
+Leave these designations	Lad disse betegnelser være
+Leave, but count	Lad være, men tæl med
 Left door leaf	Venstre dørfløj
 Left door leaf (front view)	Venstre dørfløj (frontvisning)
 Left out, as they are links to a folder, to nothing or to a file that is not the project's: {}	Udeladt, da de er links til en mappe, til intet eller til en fil, der ikke hører til projektet: {}
@@ -1146,6 +1152,7 @@ Letter codes of the project	Projektets bogstavkoder
 Letter landscape	Letter liggende
 Letters (A, B, C)	Bogstaver (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Bogstaver før IEC 81346: -K1 relæ og kontaktor, -H1 signallampe, -V1 diode, -Y1 magnetventil
+Level by level	Etage for etage
 Level sensor	Niveausensor
 Level switch	Niveauafbryder
 Library items of the master library could not be put back: their former contents are in {}	Elementer i masterbiblioteket kunne ikke sættes tilbage: deres tidligere indhold er i {}
@@ -1476,6 +1483,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	Intet blev sendt: {} kan ikke skrives ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Intet blev sendt: {} sender bibliotekselementer til dette hovedbibliotek lige nu ({}). Prøv igen om et øjeblik
 Nothing would be left in the macro box of {}: remove the box instead	Der ville ikke være noget tilbage i makroboksen for {}: fjern i stedet boksen
+Number like the others	Nummerér som de andre
 Number of NC contacts	Antal brydekontakter
 Number of NO contacts	Antal sluttekontakter
 Number of auxiliary functions	Antal hjælpefunktioner
@@ -1507,7 +1515,9 @@ Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oliebestandig
 On another computer, not looked at	På en anden computer, ikke undersøgt
+One number per block	Ét nummer pr. blok
 One number per connection (shared by its wires)	Ét nummer pr. forbindelse (fælles for dens ledninger)
+One number per designation	Ét nummer pr. betegnelse
 One number per wire (between two connection points)	Ét nummer pr. ledning (mellem to tilslutningspunkter)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Én diagramside med potentialerne +24V / 0V, trykknapper, en vælger, lamper og en sikring; artikler og styklisten.
 One schematic page, the potentials of IEC 60204-1	Én diagramside, potentialerne i IEC 60204-1
@@ -1629,6 +1639,7 @@ Pack to the left	Skub sammen mod venstre
 Pack to the right	Skub sammen mod højre
 Pack upwards	Skub sammen opad
 Page / column (3.4.1)	Side / kolonne (3.4.1)
+Page by page	Side for side
 Page designation	Sidebetegnelse
 Page designation (=A1+CAB1&EFS)	Sidebetegnelse (=A1+CAB1&EFS)
 Page list	Sideliste
@@ -1935,6 +1946,7 @@ Released pages cannot be deleted	Frigivne sider kan ikke slettes
 Remote I/O	Decentral I/O
 Remote I/O {} has no controller	Den decentrale I/O {} har ingen controller
 Reopen the last project at start	Åbn det seneste projekt igen ved start
+Replace by the number	Erstat med nummeret
 Replace needs the text to find	Erstat kræver den tekst, der skal søges efter
 Replacement part number	Erstatningsartikelnummer
 Replacement table {} comes from standard {}, further down the list than {}	Erstatningstabellen {} kommer fra standarden {}, længere nede i listen end {}
@@ -2517,6 +2529,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotrammen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstiltabellen kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The position numbers would go beyond {}: choose a smaller start or step	Positionsnumrene ville overskride {}: vælg en mindre start eller et mindre trin
+The prefix and the suffix cannot contain @, ? or a comma	Præfikset og suffikset må ikke indeholde @, ? eller komma
 The program name is longer than {} characters	Programnavnet er længere end {} tegn
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Programnavnet {} er ikke et nummer som det første programs: angiv cifre som slutning (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Programnavnet {} er optaget, reserveret eller for langt: programmet hedder {}
@@ -2577,6 +2590,7 @@ The separator of join stays its first argument	Separatoren for join forbliver de
 The sides of the outline cross or touch each other	Omridsets sider krydser eller rører hinanden
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stoppede ved {} s i trinnet {}: kredsløbet og PLC-programmet har for meget at beregne. Vent kortere tid, eller giv PLC'en en længere cyklus
 The slanted walls of {} rooms: they got corners at right angles	De skrå vægge i {} rum: de har fået retvinklede hjørner
+The start is 0 to {}, the step 1 to {}	Startværdien er 0 til {}, trinnet 1 til {}
 The subproject needs a name	Delprojektet skal have et navn
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Symbolet tilslutter et kabels skærm, og intet kabel er valgt, eller skærmen er fjernet. Løsning: vælg kablet og dets skærm i symbolets egenskaber, eller slet symbolet.
 The symbol has no connection points.	Symbolet har ingen tilslutningspunkter.
@@ -3107,6 +3121,7 @@ yellow	gul
 {} is not a connection point, e.g. -K1:13	{} er ikke et tilslutningspunkt, f.eks. -K1:13
 {} is not a name	{} er ikke et navn
 {} is not a property of {}	{} er ikke en egenskab for {}
+{} is not a terminal part	{} er ikke en klemmeartikel
 {} is not a time	{} er ikke en tid
 {} is not a variable for whole numbers	{} er ikke en variabel for heltal
 {} is not an approver of this project	{} er ikke godkender af dette projekt

@@ -41,6 +41,7 @@ Approve	Approva
 Approvers	Approvatori
 Archive	Archivio
 Area	Area
+As drawn	Come disegnata
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Come per ogni sito web, il server che fornisce questa pagina riceve l'indirizzo IP del vostro dispositivo per poter rispondere.
 Aspect	Aspetto
 At rest	A riposo
@@ -602,6 +603,7 @@ Number of cables	Numero di cavi
 Number of down conductors (0: as many as the class needs for the walls)	Numero di calate (0: quante ne richiede la classe per i muri)
 Number the sections 1, 2, 3 … on every level first	Numerare prima le sezioni 1, 2, 3 … a ogni livello
 Numbering schemes of the revision index	Schemi di numerazione dell'indice di revisione
+Numbers the slots of the cards of a rack in the order of its table	Numera gli slot delle schede di un rack nell’ordine della sua tabella
 OK	OK
 Object	Oggetto
 Off	Disattivato
@@ -979,6 +981,7 @@ The freestanding PV array {} stands outside the plot boundary	Il campo FV a terr
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	L'abbagliamento viene valutato in posti a sedere ipotizzati: su una griglia, da seduti, guardando lungo entrambi gli assi del locale
 The glare rating UGR {} is above its limit of {}	L'indice di abbagliamento UGR {} supera il suo limite di {}
 The identifier must not be empty	L'identificatore non può essere vuoto
+The line crosses no wire	La linea non incrocia alcun conduttore
 The long side of the modules along the rows	Il lato lungo dei moduli lungo le file
 The macro needs a name	La macro necessita di un nome
 The month is 1 to 12 and the day one of that month	Il mese va da 1 a 12 e il giorno è uno di quel mese

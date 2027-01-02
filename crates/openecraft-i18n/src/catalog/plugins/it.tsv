@@ -183,6 +183,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Modifica il nome, la posizione, le dimensioni, il tipo o gli articoli di un piano di montaggio; ciò che vi è montato si sposta con esso
 Changes the properties of a wire	Modifica le proprietà di un conduttore
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Modifica sistema, dimensioni e componenti di un armadio (zoccolo, lati affiancati, piastra passacavi); gli elementi ancorati lo seguono
+Changes the values given of connection definition points; their connections take them	Modifica i valori indicati dei punti di definizione collegamento; i loro collegamenti li assumono
 Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Modifica la versione, la fonte e la descrizione di un riquadro macro; ciò che non è indicato resta. Una macro generata o salvata dal riquadro li riceve; un aggiornamento del riquadro li sostituisce con quelli della sua macro e indica che cosa ha sostituito
 Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Modifica sul posto i valori di una macro posizionata: i suoi simboli mantengono le sigle dei dispositivi e i fili. Elenca ciò che è stato aggiunto, rimosso e scritto sopra modifiche fatte a mano. Rifiutato se un filo esterno alla macro perderebbe il suo punto di connessione
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Verificare solo i messaggi accettati come verificati: quelli ancora trovati restano, gli altri sono elencati come risolti
@@ -259,7 +260,7 @@ Creates or changes a formula of the template: a value worked out from the parame
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Crea o modifica un movimento della simulazione: qualcosa che il circuito muove (un cilindro, una slitta, un pezzo su un trasportatore, un livello), i dispositivi che lo muovono e gli interruttori di posizione azionati su una parte della corsa; un movimento con la sigla di un cilindro sostituisce quello creato per esso
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Crea o modifica un parametro del modello: un valore richiesto quando si avvia un progetto da esso, che compila {NAME} nei testi del progetto
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Crea o modifica una cornice di stampa del progetto (le cornici integrate vengono copiate con un nuovo nome)
-Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Crea o modifica una definizione di potenziale; i suoi conduttori ne prendono colore e sezione, se non impostati sul conduttore
+Creates or changes a potential definition; its wires take the colour, cross-section, wire type and part unless set on the wire or its connection class	Crea o modifica una definizione di potenziale; i suoi conduttori ne prendono colore, sezione, tipo di conduttore e articolo, se non impostati sul conduttore o nella sua classe di collegamento
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Crea o modifica un blocco di report (pagine di report generate insieme, ad es. uno schema morsetti per morsettiera)
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Crea o modifica uno scenario di simulazione: passi che azionano dispositivi, lasciano passare il tempo e dicono che cosa è atteso; la verifica del progetto esegue gli scenari e segnala ciò che non si aspettavano
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Crea o modifica un cartiglio del progetto (quelli integrati vengono copiati con un nuovo nome)
@@ -324,6 +325,7 @@ Deletes symbols, wires, texts and shapes	Elimina simboli, conduttori, testi e fo
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Elimina i blocchi di report di un livello di struttura e dei livelli inferiori con le pagine che hanno generato; le pagine fisse di un altro progetto restano
 Depth in mm	Profondità in mm
 Description of the macro	Descrizione della macro
+Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Designazioni con lettere: skip (restano; predefinito), keep (viene sostituito solo il loro primo numero; quelle consecutive con lo stesso numero mantengono un solo numero) o replace (il numero ne prende il posto)
 Device boxes	Box dispositivi
 Device description id (empty: from the parts)	ID della descrizione dispositivo (vuoto: dagli articoli)
 Device description id of the head (list_device_descriptions)	ID della descrizione dispositivo della testa (list_device_descriptions)
@@ -357,6 +359,7 @@ Dimension id	Id della quota
 Direction of the stem: left, right, up or down (default: from the wires there)	Direzione del gambo: left, right, up o down (predefinito: dai conduttori presenti)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Direzione dello sguardo in gradi, in senso orario sulla pianta: 0 guarda lungo x
 Distance between power and signal or fluid in mm	Distanza tra potenza e segnale o fluido in mm
+Distance between two numbers (default 1)	Distanza tra due numeri (predefinito 1)
 Distance between two rungs in mm (1 to 500, default 20)	Distanza tra due pioli in mm (da 1 a 500, predefinito 20)
 Distance from devices, rails and busbars in mm	Distanza da dispositivi, guide e sbarre in mm
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Distanza tra le file su un tetto piano o a terra in mm (0: senza ombre in inverno)
@@ -601,8 +604,11 @@ Identifier, e.g. A1 or CAB1	Identificatore, ad es. A1 o CAB1
 Ids of interruption points	ID dei punti di interruzione
 Ids of page items	ID degli elementi di pagina
 Ids of symbols and connection symbols (default: all symbols of the page)	Id di simboli e simboli di collegamento (predefinito: tutti i simboli della pagina)
+Ids of the connection definition points	ID dei punti di definizione collegamento
 Ids of the kept content (default: all of it)	Id del contenuto conservato (predefinito: tutto)
 Ids of the pages to move, instead of or beside their names	ID delle pagine da spostare, al posto dei nomi o in aggiunta
+Ids of the symbols of the pins to number (see get_plug); without them all	Id dei simboli dei pin da numerare (vedi get_plug); senza di essi, tutti
+Ids of the terminals to number (see get_strip); without them all	Id dei morsetti da numerare (vedi get_strip); senza di essi, tutti
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Illuminamento sul piano di lavoro che il campo deve raggiungere, in lx; senza: quanto richiede il locale
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Illuminamento esterno raggiunto da metà delle ore diurne di un anno, in lx; 0: non noto
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Illuminamento con cielo aperto e coperto in lx, superiore a 0 (predefinito 10000)
@@ -713,6 +719,7 @@ Length in mm (action length)	Lunghezza in mm (azione length)
 Length inside an enclosure per end in metres	Lunghezza all'interno di un armadio per estremità in metri
 Length of a shield pigtail in mm	Lunghezza di un pigtail dello schermo in mm
 Letter-code class (list_letter_codes), e.g. relay	Classe del codice letterale (list_letter_codes), ad es. relay
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Livelli di un blocco: designation (i livelli con una designazione comune continuano ad averne una; predefinito), block (un numero per il blocco, quindi 7, 8a, 9b con letters=keep diventano 1, 1a, 1b) o each (un numero per ogni livello)
 Library id or customer rule set name to no longer verify against	ID della libreria o nome del set di regole del cliente rispetto a cui non verificare più
 Library id or customer rule set name to verify against	ID della libreria o nome del set di regole del cliente rispetto a cui verificare
 Library the symbols are listed under (default: KiCad)	Libreria sotto cui sono elencati i simboli (predefinita: KiCad)
@@ -965,6 +972,7 @@ No cable duct, routing path or door crossing {}	Nessuna canalina, percorso di in
 No checkpoint {}	Nessun punto di controllo {}
 No comparison scheme {}	Nessuno schema di confronto {}
 No connection class {}	Nessuna classe di collegamento {}
+No connection definition point {}	Nessun punto di definizione collegamento {}
 No connection point {} on this page	Nessun punto di connessione {} in questa pagina
 No connection symbol with id {}	Nessun simbolo di collegamento con id {}
 No control point {}	Nessun punto di passaggio {}
@@ -1036,9 +1044,12 @@ Number of the control point along the route, from 1 (all if missing)	Numero del 
 Number of the point after which a new point at x, z is added	Numero del punto dopo il quale viene aggiunto un nuovo punto in x, z
 Number of the point that goes to x, z (1: the start)	Numero del punto che va in x, z (1: la partenza)
 Number of the point that is taken out	Numero del punto che viene rimosso
+Number only designations with a ?, the place of a number not given yet	Numera solo le designazioni con un ?, il posto di un numero non ancora assegnato
 Numbering schemes of the library items and the shipped items in number order	Schemi di numerazione degli elementi di libreria e gli elementi forniti in ordine di numero
 Numbers the pages with a start value and step; released pages keep their name	Numera le pagine con un valore iniziale e un passo; le pagine rilasciate mantengono il loro nome
+Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations	Numera i pin di un connettore secondo una regola, come fa number_terminals per una morsettiera; i pin di una controparte accoppiata che si innestano con essi ricevono le stesse designazioni
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Numera i morsetti di una morsettiera da 1 a n nell'ordine della morsettiera; le designazioni non numeriche come PE restano invariate
+Numbers the terminals of a strip by rule: start, step, prefix and suffix, the sequence, and what becomes of letters, the levels of a block and N and PE terminals; jumpers, blocks and the order stay	Numera i morsetti di una morsettiera secondo una regola: valore iniziale, passo, prefisso e suffisso, la sequenza e cosa accade a lettere, ai livelli di un blocco e ai morsetti N e PE; ponticelli, blocchi e l’ordine restano
 Numbers the wires by the numbering scheme of the project	Numera i conduttori secondo lo schema di numerazione del progetto
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=valore, OPTION!=valore, OPTION=a|b uniti con & (vuoto: sempre)
 Object {} has no text field {}	L'oggetto {} non ha il campo di testo {}
@@ -1179,6 +1190,7 @@ Placeholder values KEY=value; KEY2=value (may use {OPTION})	Valori dei segnapost
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Colloca un ponte dove si incontrano quattro conduttori: il collegamento entra da un lato e va agli altri tre, prima all'opposto, poi al sinistro / superiore, poi al destro / inferiore
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Posiziona un punto di definizione collegamento su un conduttore tramite il suo ID e la frazione della sua lunghezza dall'inizio; il collegamento ne assume numero, colore, sezione e classe di collegamento
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Posiziona un punto di definizione collegamento su un conduttore; il collegamento ne assume numero, colore, sezione e classe di collegamento
+Places a connection definition point on every wire a line crosses, in order from its start; their connections take the colour, cross-section and connection class given	Posiziona un punto di definizione collegamento su ogni conduttore incrociato da una linea, in ordine dal suo inizio; i loro collegamenti assumono il colore, la sezione e la classe di collegamento indicati
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Colloca un angolo: lì due conduttori si incontrano ad angolo retto e i punti di collegamento rivolti ai suoi bracci vi vengono cablati
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Colloca un pezzo a T direzionato dove si incontrano tre conduttori: indica il dispositivo da cui partono i due fili del collegamento (la sorgente) e l'ordine dei loro obiettivi, invece dell'ordine dello schema
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Colloca un incrocio direzionato dove due conduttori si incrociano: li collega, e ciascuna estremità della sua linea è cablata prima dritta e poi a un braccio trasversale
@@ -1401,6 +1413,8 @@ Selectivity and back-up protection of device pairs from the manufacturers' table
 Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	Invia elementi di libreria del progetto con le loro revisioni a una libreria principale (un'altra cartella di progetto o di libreria), cosa che l'annullamento non ritira: elenca ciò che verrebbe inviato, a meno che dry_run sia false. Vengono inviati gli elementi più recenti nel progetto, uno nuovo solo se nominato o con new. Un elemento più recente nella libreria principale, modificato su entrambi i lati o rimosso su un lato non viene mai scritto ed è elencato con il suo caso ed entrambe le date (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): sincronizzare prima (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Porta simboli, testi, immagini e forme dietro agli altri dello stesso tipo
 Separator: semicolon, comma or tab	Separatore: semicolon, comma o tab
+Sequence of the numbers: order (that of the plug; default), page (page by page, left to right) or cable (by the cables and their cores)	Sequenza dei numeri: order (quella del connettore; predefinito), page (pagina per pagina, da sinistra a destra) o cable (secondo i cavi e le loro anime)
+Sequence of the numbers: order (that of the strip; default), page (page by page, left to right), level (the lowest level of all blocks first) or cable (by the external cables and their cores)	Sequenza dei numeri: order (quella della morsettiera; predefinito), page (pagina per pagina, da sinistra a destra), level (prima il livello più basso di tutti i blocchi) o cable (secondo i cavi esterni e le loro anime)
 Sequences of commands kept in the project, each a command of its own	Sequenze di comandi conservate nel progetto, ognuna un comando a sé
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Imposta un'impostazione per il progetto; il livello progetto prevale su utente, postazione di lavoro e azienda (tranne le impostazioni di questo computer come project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Imposta come vengono mostrati i riferimenti incrociati (solo le impostazioni indicate) e mostra le impostazioni
@@ -1433,7 +1447,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	Imposta il cartiglio di tutte le pagine che non ne scelgono uno, o delle pagine di un tipo
 Sets the translation of a line of the project texts (empty removes it)	Imposta la traduzione di una riga dei testi del progetto (vuoto la rimuove)
 Sets the units the panel layout shows its sizes and dimensions in; all values stay stored and entered in mm	Imposta le unità in cui il layout mostra dimensioni e quote; tutti i valori restano salvati e inseriti in mm
-Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Imposta colore e sezione dei conduttori per le reti senza potenziale definito (vuoto = nessuno)
+Sets the wire colour, cross-section, wire type and part of nets without a defined potential (empty = none)	Imposta colore, sezione, tipo e articolo dei conduttori per le reti senza potenziale definito (vuoto = nessuno)
 Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	Imposta cosa sta tra la sezione e il numero di pagina nei nomi delle pagine (C.1, C1, C-1); i nomi delle pagine si adeguano
 Sets what the lighting calculation knows of a room: its use or a required illuminance, the working plane, the reflectances of ceiling, walls and floor and the maintenance factor	Imposta ciò che il calcolo dell'illuminazione sa di un locale: il suo uso o un illuminamento richiesto, il piano di lavoro, i fattori di riflessione di soffitto, pareti e pavimento e il fattore di manutenzione
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Imposta se un cavo che esce da un armadio e non trova un pressacavo libero ne riceve uno della sua misura: sul tetto per un dispositivo nel locale, sul fondo per il campo o un armadio appeso alla parete (attivo per impostazione predefinita)
@@ -1512,6 +1526,7 @@ Smallest inner radius as a multiple of the thickness	Raggio interno minimo come 
 Smallest room kept, m² (default 1; kept with the floor plan)	Locale più piccolo mantenuto, m² (predefinito 1; salvato con la pianta)
 Smallest web at cutouts	Nervatura minima alle forature
 Smallest web between holes	Nervatura minima tra i fori
+Sort by the new designations; without it everything keeps its place	Ordina secondo le nuove designazioni; senza, tutto mantiene il suo posto
 Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Ordina gli identificatori di un aspetto, livello per livello, o i codici di un aspetto di pagina; poi si possono di nuovo spostare a mano, e nulla viene rinumerato
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Ordina le pagine per designazione all'interno delle sezioni: per i livelli dell'albero delle pagine (senza di essi per tutti gli aspetti), per i codici di un aspetto di pagina nell'ordine della loro definizione, poi per numero di pagina
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Fonte di una connessione: placement (l'estremità posizionata per prima) o tag_order (l'estremità la cui sigla viene prima)
@@ -1562,6 +1577,7 @@ Tag new devices by the format (default off: letter & n)	Siglare i nuovi disposit
 Tag of the terminal strip, e.g. -X1	Sigla della morsettiera, ad es. -X1
 Tags of the devices that move it back	Sigle dei dispositivi che lo muovono all'indietro
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Sigle dei dispositivi che lo muovono in avanti finché sono attivati o funzionano, separate da spazi; un motore che ruota in marcia indietro lo muove all'indietro
+Take free numbers from the start on (default); false: go on after the highest number of what is not numbered	Assegna i numeri liberi a partire dal valore iniziale (predefinito); false: prosegue dopo il numero più alto di ciò che non viene numerato
 Take the blind away	Rimuovi la schermatura solare
 Take the cut lengths over as cable lengths	Applica le lunghezze di taglio come lunghezze dei cavi
 Take the light distribution away	Rimuovi la distribuzione luminosa
@@ -1588,6 +1604,10 @@ Terminal designation to put it before; without it: at the end	Designazione del m
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Designazione del morsetto, o la chiave di un morsetto su un livello impostato sul simbolo (3@2)
 Terminal designations in strip order, separated by commas	Designazioni dei morsetti nell'ordine della morsettiera, separate da virgole
 Terminal order, levels, jumpers, spare terminals and accessories	Ordine dei morsetti, livelli, ponticelli, morsetti di riserva e accessori
+Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Morsetti o pin di un conduttore di neutro: number (predefinito), count (restano e per ciascuno viene saltato un numero) o skip (restano e non occupano numeri)
+Terminals or pins of a protective conductor: number (default), count or skip, as for n	Morsetti o pin di un conduttore di protezione: number (predefinito), count o skip, come per n
+Text after the number	Testo dopo il numero
+Text before the number	Testo prima del numero
 Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	Campo di testo come lo indica list_text_fields: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable o cable_definition
 Text height in mm (0: fitted to the page)	Altezza del testo in mm (0: adattata alla pagina)
 Text height in mm (default 3.5)	Altezza del testo in mm (predefinito 3.5)
@@ -1645,6 +1665,7 @@ The labeling scheme {} is chosen for the export of the markers: after this chang
 The length must not be negative	La lunghezza non deve essere negativa
 The lengths for one, two and three holding tabs must not fall	Le lunghezze per uno, due e tre ponticelli di tenuta non devono diminuire
 The library items of the project with their IDs and content hashes	Gli elementi di libreria del progetto con i loro ID e hash del contenuto
+The line needs a start and an end point	La linea ha bisogno di un punto iniziale e di un punto finale
 The line of a crossing is vertical or horizontal, not {}	La linea di un incrocio è vertical o horizontal, non {}
 The linked file, relative to the project folder or absolute	Il file collegato, relativo alla cartella del progetto o assoluto
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Gli apparecchi di illuminazione sul soffitto del locale restano e si accendono insieme al campo; senza: il campo prende il loro posto

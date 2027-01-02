@@ -49,6 +49,7 @@ A luminaire turns in steps of 90°	Світильник повертається
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Триває злиття, rebase або cherry-pick: спершу перервіть його (git merge --abort, git rebase --abort або git cherry-pick --abort), потім виконайте resolve_client_clash
 A name expected at the end of the program	У кінці програми очікується ім’я
 A name expected instead of {}	Замість {} очікується ім’я
+A number for every level	Номер для кожного ярусу
 A page named {} already exists	Сторінка з назвою {} вже існує
 A page needs a name	Сторінці потрібна назва
 A page of the PDF file has no size or is too large	Сторінка файлу PDF не має розміру або завелика
@@ -160,7 +161,6 @@ Approvals	Допуски
 Approved by	Затвердив
 Areas filled with a colour of their own are filled in the colour of their line.	Області, залиті власним кольором, заливаються кольором своєї лінії.
 Arms {} and {}	Плечі {} і {}
-As drawn	Як накреслено
 Asset number	Інвентарний номер
 Assumed	Прийнято
 Author of the last revision	Автор останньої ревізії
@@ -249,6 +249,7 @@ Buzzer	Зумер
 Buzzer BZ (JIS)	Зумер BZ (JIS)
 By cross-section (thickest first)	За перерізом (спочатку найтовщі)
 By device	За пристроєм
+By external cables	За зовнішніми кабелями
 By position (top left first)	За положенням (спочатку зліва вгорі)
 By wire number	За номером проводу
 CH (Switzerland)	CH (Швейцарія)
@@ -1001,6 +1002,7 @@ In engineering	У проєктуванні
 In production	У виробництві
 In the ceiling, along the walls	У стелі, вздовж стін
 In the floor, along the walls	У підлозі, вздовж стін
+In the order shown	У показаному порядку
 Inches, decimal	Дюйми, десяткові
 Inches, fractions	Дюйми, дроби
 Incoming supply	Ввід живлення
@@ -1090,6 +1092,7 @@ Junction box with terminals	Відгалужувальна коробка з к�
 Junction box with terminals three-phase	Відгалужувальна коробка з клемами трифазна
 Keep a backup of a project file when it is saved	Зберігати резервну копію файлу проєкту під час збереження
 Keep free	Залишати вільним
+Keep the letters, renew the number	Зберегти літери, оновити номер
 Kelvin	Кельвін
 Key switch NC	Перемикач із ключем, розмикальний
 Key switch NC, latching	Перемикач із ключем, розмикальний, з фіксацією
@@ -1130,6 +1133,9 @@ Lead time (days)	Термін поставки (днів)
 Leakage current	Струм витоку
 Leakage line	Дренажна лінія
 Least height of the texts on the pages	Найменша висота текстів на сторінках
+Leave out	Пропустити
+Leave these designations	Залишити ці позначення
+Leave, but count	Залишити, але враховувати
 Left door leaf	Ліва стулка дверей
 Left door leaf (front view)	Ліва стулка дверей (фронтальний вигляд)
 Left side panel	Ліва бічна стінка
@@ -1142,6 +1148,7 @@ Letter codes of the project	Літерні коди проєкту
 Letter landscape	Letter альбомна
 Letters (A, B, C)	Літери (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Літери до IEC 81346: -K1 реле і контактор, -H1 сигнальна лампа, -V1 діод, -Y1 електромагнітний клапан
+Level by level	Ярус за ярусом
 Level sensor	Датчик рівня
 Level switch	Сигналізатор рівня
 Library items of the master library could not be put back: their former contents are in {}	Не вдалося повернути елементи головної бібліотеки: їхній попередній вміст міститься в {}
@@ -1471,6 +1478,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	Нічого не надіслано: не вдалося записати {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Нічого не надіслано: {} саме зараз надсилає елементи до цієї основної бібліотеки ({}). Спробуйте ще раз трохи згодом
 Nothing would be left in the macro box of {}: remove the box instead	У рамці макросу {} нічого не залишилося б: натомість видаліть рамку
+Number like the others	Нумерувати як інші
 Number of NC contacts	Кількість розмикальних контактів
 Number of NO contacts	Кількість замикальних контактів
 Number of auxiliary functions	Кількість допоміжних функцій
@@ -1502,7 +1510,9 @@ Ohm	Ом
 Ohmmeter	Омметр
 Oil resistant	Оливостійкий
 On another computer, not looked at	На іншому комп'ютері, не перевірено
+One number per block	Один номер на блок
 One number per connection (shared by its wires)	Один номер на з’єднання (спільний для його проводів)
+One number per designation	Один номер на позначення
 One number per wire (between two connection points)	Один номер на провід (між двома точками підключення)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Одна сторінка схеми з потенціалами +24V / 0V, кнопками, перемикачем, лампами та запобіжником; вироби та специфікація.
 One schematic page, the potentials of IEC 60204-1	Одна сторінка схеми, потенціали за IEC 60204-1
@@ -1624,6 +1634,7 @@ Pack to the left	Зсунути ліворуч
 Pack to the right	Зсунути праворуч
 Pack upwards	Зсунути вгору
 Page / column (3.4.1)	Сторінка / стовпець (3.4.1)
+Page by page	Сторінка за сторінкою
 Page designation	Позначення сторінки
 Page designation (=A1+CAB1&EFS)	Позначення сторінки (=A1+CAB1&EFS)
 Page list	Список сторінок
@@ -1929,6 +1940,7 @@ Released pages cannot be deleted	Затверджені сторінки не м
 Remote I/O	Розподілений ввід/вивід
 Remote I/O {} has no controller	Розподілений ввід/вивід {} не має контролера
 Reopen the last project at start	Знову відкривати останній проєкт під час запуску
+Replace by the number	Замінити номером
 Replace needs the text to find	Для заміни потрібен текст для пошуку
 Replacement part number	Номер замінного виробу
 Replacement table {} comes from standard {}, further down the list than {}	Таблиця замін {} походить зі стандарту {}, нижче у списку, ніж {}
@@ -2510,6 +2522,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка аркуша {} походить зі стандарту {}: щоб змінити рамку проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблиця стилів друку походить зі стандарту {}: щоб змінити таблицю проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The position numbers would go beyond {}: choose a smaller start or step	Номери позицій перевищили б {}: виберіть менший початок або менший крок
+The prefix and the suffix cannot contain @, ? or a comma	Префікс і суфікс не можуть містити @, ? або кому
 The program name is longer than {} characters	Назва програми довша за {} символів
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Назва програми {} не є номером, як назва першої програми: задайте цифри як її кінець (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Назва програми {} зайнята, зарезервована або задовга: програма називається {}
@@ -2570,6 +2583,7 @@ The separator of join stays its first argument	Роздільник join зал�
 The sides of the outline cross or touch each other	Сторони контуру перетинаються або торкаються одна одної
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Симуляція зупинилася на {} с у кроці {}: схемі та програмі ПЛК потрібно забагато обчислень. Задайте менше очікування або довший цикл ПЛК
 The slanted walls of {} rooms: they got corners at right angles	Похилі стіни приміщень (кількість: {}): вони отримали прямі кути
+The start is 0 to {}, the step 1 to {}	Початкове значення — від 0 до {}, крок — від 1 до {}
 The subproject needs a name	Підпроєкту потрібна назва
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Символ під'єднує екран кабелю, але кабель не вибрано або екран видалено. Рішення: виберіть кабель і його екран у властивостях символу або видаліть символ.
 The symbol has no connection points.	Символ не має точок підключення.
@@ -3097,6 +3111,7 @@ yellow	жовтий
 {} is not a connection point, e.g. -K1:13	{} не є точкою підключення, наприклад -K1:13
 {} is not a name	{} не є іменем
 {} is not a property of {}	{} не є властивістю {}
+{} is not a terminal part	{} не є виробом-клемою
 {} is not a time	{} не є значенням часу
 {} is not a variable for whole numbers	{} не є цілочисельною змінною
 {} is not an approver of this project	{} не є погоджувачем цього проєкту

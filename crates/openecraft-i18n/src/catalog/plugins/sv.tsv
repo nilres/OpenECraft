@@ -183,6 +183,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Ändrar namn, plats, storlek, typ eller artiklar för ett monteringsplan; det som är monterat på det följer med
 Changes the properties of a wire	Ändrar egenskaperna för en ledning
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Ändrar system, storlek och komponenter för en kapsling (sockel, sammanbyggda sidor, genomföringsplåt); förankrade objekt följer med
+Changes the values given of connection definition points; their connections take them	Ändrar de angivna värdena för förbindelsedefinitionspunkter; deras förbindelser får dem
 Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Ändrar version, källa och beskrivning för en makroruta; det som inte anges stannar. Ett makro som genereras eller sparas från rutan får dem; en uppdatering av rutan ersätter dem med makrots och anger vad den ersatte
 Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Ändrar värden för ett placerat makro på plats: dess symboler behåller sina apparatbeteckningar och ledningar. Listar vad som lades till, togs bort och skrevs över manuella ändringar. Nekas om en ledning utanför makrot skulle förlora sin anslutningspunkt
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Kontrollera endast meddelanden som godkänts som kontrollerade: de som fortfarande hittas finns kvar, de andra listas som lösta
@@ -259,7 +260,7 @@ Creates or changes a formula of the template: a value worked out from the parame
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Skapar eller ändrar en rörelse i simuleringen: något som kretsen flyttar (en cylinder, en slid, en detalj på en transportör, en nivå), apparaterna som flyttar det och lägesbrytarna som är påverkade på en del av sträckan; en rörelse med en cylinders beteckning ersätter den som skapats för cylindern
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Skapar eller ändrar en parameter i mallen: ett värde som efterfrågas när ett projekt startas från den och fyller i {NAME} i projektets texter
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Skapar eller ändrar en ritningsram i projektet (inbyggda ramar kopieras under ett nytt namn)
-Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Skapar eller ändrar en potentialdefinition; dess ledningar får färgen och tvärsnittet om inget anges på ledningen
+Creates or changes a potential definition; its wires take the colour, cross-section, wire type and part unless set on the wire or its connection class	Skapar eller ändrar en potentialdefinition; dess ledningar får färgen, tvärsnittet, ledningstypen och artikeln om inget anges på ledningen eller dess förbindelseklass
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Skapar eller ändrar ett rapportblock (rapportsidor som genereras tillsammans, t.ex. ett plintschema per plintrad)
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Skapar eller ändrar ett simuleringsscenario: steg som manövrerar apparater, låter tid gå och anger vad som förväntas; projektkontrollen spelar upp scenarierna och rapporterar det de inte förväntade sig
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Skapar eller ändrar en namnruta i projektet (inbyggda kopieras under ett nytt namn)
@@ -324,6 +325,7 @@ Deletes symbols, wires, texts and shapes	Tar bort symboler, ledningar, texter oc
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Tar bort rapportblocken på och under en strukturnivå med sidorna de genererade; fasta sidor från ett annat projekt finns kvar
 Depth in mm	Djup i mm
 Description of the macro	Makrots beskrivning
+Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Beteckningar med bokstäver: skip (de behålls; standard), keep (bara deras första nummer ersätts; de som följer på varandra med samma nummer får ett gemensamt) eller replace (numret tar deras plats)
 Device boxes	Apparatboxar
 Device description id (empty: from the parts)	ID för enhetsbeskrivning (tomt: från artiklarna)
 Device description id of the head (list_device_descriptions)	ID för huvudenhetens enhetsbeskrivning (list_device_descriptions)
@@ -357,6 +359,7 @@ Dimension id	Måttsättningens id
 Direction of the stem: left, right, up or down (default: from the wires there)	Stammens riktning: left, right, up eller down (standard: efter ledarna där)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Blickriktning i grader, medurs i planen: 0 tittar längs x
 Distance between power and signal or fluid in mm	Avstånd mellan kraft och signal eller fluid i mm
+Distance between two numbers (default 1)	Avstånd mellan två nummer (standard 1)
 Distance between two rungs in mm (1 to 500, default 20)	Avstånd mellan två stegpinnar i mm (1 till 500, standard 20)
 Distance from devices, rails and busbars in mm	Avstånd från apparater, skenor och samlingsskenor i mm
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Avstånd från rad till rad på ett platt tak eller markmonterat i mm (0: skuggfritt på vintern)
@@ -601,8 +604,11 @@ Identifier, e.g. A1 or CAB1	Beteckning, t.ex. A1 eller CAB1
 Ids of interruption points	ID:n för avbrottspunkter
 Ids of page items	ID:n för sidobjekt
 Ids of symbols and connection symbols (default: all symbols of the page)	Id för symboler och förbindelsesymboler (standard: alla symboler på sidan)
+Ids of the connection definition points	ID:n för förbindelsedefinitionspunkterna
 Ids of the kept content (default: all of it)	Id:n för det bevarade innehållet (standard: allt)
 Ids of the pages to move, instead of or beside their names	ID för sidorna som ska flyttas, i stället för eller utöver namnen
+Ids of the symbols of the pins to number (see get_plug); without them all	Id för symbolerna för de stift som ska numreras (se get_plug); utan dem alla
+Ids of the terminals to number (see get_strip); without them all	Id för de plintar som ska numreras (se get_strip); utan dem alla
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Belysningsstyrka på arbetsplanet som fältet ska nå, i lx; utan: vad rummet kräver
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Belysningsstyrka utomhus som hälften av årets dagsljustimmar når, i lx; 0: okänd
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Belysningsstyrka under öppen, mulen himmel i lx, över 0 (standard 10000)
@@ -713,6 +719,7 @@ Length in mm (action length)	Längd i mm (åtgärd length)
 Length inside an enclosure per end in metres	Längd inne i en kapsling per ände i meter
 Length of a shield pigtail in mm	Längd på en skärm-pigtail i mm
 Letter-code class (list_letter_codes), e.g. relay	Bokstavskodsklass (list_letter_codes), t.ex. relay
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Våningar i ett block: designation (våningar med gemensam beteckning behåller en gemensam; standard), block (ett nummer för blocket, så 7, 8a, 9b med letters=keep blir 1, 1a, 1b) eller each (ett nummer för varje våning)
 Library id or customer rule set name to no longer verify against	Biblioteks-ID eller namn på kundregelverk att inte längre kontrollera mot
 Library id or customer rule set name to verify against	Biblioteks-ID eller namn på kundregelverk att kontrollera mot
 Library the symbols are listed under (default: KiCad)	Bibliotek som symbolerna listas under (standard: KiCad)
@@ -965,6 +972,7 @@ No cable duct, routing path or door crossing {}	Ingen kabelkanal, dragningsväg 
 No checkpoint {}	Ingen kontrollpunkt {}
 No comparison scheme {}	Inget jämförelseschema {}
 No connection class {}	Ingen förbindelseklass {}
+No connection definition point {}	Ingen förbindelsedefinitionspunkt {}
 No connection point {} on this page	Ingen anslutningspunkt {} på den här sidan
 No connection symbol with id {}	Ingen förbindelsesymbol med id {}
 No control point {}	Ingen stödpunkt {}
@@ -1036,9 +1044,12 @@ Number of the control point along the route, from 1 (all if missing)	Stödpunkte
 Number of the point after which a new point at x, z is added	Numret på punkten som en ny punkt vid x, z läggs till efter
 Number of the point that goes to x, z (1: the start)	Numret på punkten som flyttas till x, z (1: starten)
 Number of the point that is taken out	Numret på punkten som tas bort
+Number only designations with a ?, the place of a number not given yet	Numrera bara beteckningar med ett ?, platsen för ett ännu inte tilldelat nummer
 Numbering schemes of the library items and the shipped items in number order	Numreringsscheman för biblioteksobjekten och de medföljande objekten i nummerordning
 Numbers the pages with a start value and step; released pages keep their name	Numrerar sidorna med ett startvärde och ett steg; frisläppta sidor behåller sitt namn
+Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations	Numrerar stiften i ett kontaktdon enligt regel, så som number_terminals gör för en plintrad; stiften i en kopplad motpart som går ihop med dem får samma beteckningar
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Numrerar plintarna i en plintrad 1 … n i plintradsordning; icke-numeriska beteckningar som PE behålls
+Numbers the terminals of a strip by rule: start, step, prefix and suffix, the sequence, and what becomes of letters, the levels of a block and N and PE terminals; jumpers, blocks and the order stay	Numrerar plintarna i en plintrad enligt regel: startvärde, steg, prefix och suffix, ordningsföljden och vad som händer med bokstäver, våningarna i ett block samt N- och PE-plintar; byglar, block och radens ordning ändras inte
 Numbers the wires by the numbering scheme of the project	Numrerar ledningarna enligt projektets numreringsschema
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=värde, OPTION!=värde, OPTION=a|b sammanfogade med & (tomt: alltid)
 Object {} has no text field {}	Objektet {} har inget textfält {}
@@ -1179,6 +1190,7 @@ Placeholder values KEY=value; KEY2=value (may use {OPTION})	Platshållarvärden 
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Placerar en brygga där fyra ledare möts: förbindelsen kommer in på en sida och går till de tre andra, den motsatta först, sedan vänster / övre, sedan höger / nedre
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Placerar en förbindelsedefinitionspunkt på en ledning efter dess ID och andelen av dess längd från början; förbindelsen får dess nummer, färg, tvärsnitt och förbindelseklass
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Placerar en förbindelsedefinitionspunkt på en ledning; förbindelsen får dess nummer, färg, tvärsnitt och förbindelseklass
+Places a connection definition point on every wire a line crosses, in order from its start; their connections take the colour, cross-section and connection class given	Placerar en förbindelsedefinitionspunkt på varje ledning som en linje korsar, i ordning från dess början; deras förbindelser får angiven färg, angivet tvärsnitt och angiven förbindelseklass
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Placerar ett hörn: där möts två ledare i rät vinkel, och anslutningspunkter som är vända mot dess armar kopplas till det
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Placerar ett riktat T-stycke där tre ledare möts: det anger den apparat som förbindelsens två ledare utgår från (källan) och ordningen på deras mål i stället för schemats ordning
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Placerar en riktad korsning där två ledare korsar varandra: den förbinder dem, och varje ände av dess linje kopplas först rakt fram och sedan till en arm tvärs över
@@ -1401,6 +1413,8 @@ Selectivity and back-up protection of device pairs from the manufacturers' table
 Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	Skickar biblioteksobjekt i projektet med deras revisioner till ett huvudbibliotek (en annan projektmapp eller biblioteksmapp), vilket ångra inte tar tillbaka: listar vad som skulle skickas om inte dry_run är false. De objekt som är nyare i projektet skickas, ett nytt bara när det nämns eller med new. Ett objekt som är nyare i huvudbiblioteket, ändrat på båda sidor eller borttaget på en sida skrivs aldrig och listas med sitt fall och båda datumen (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synkronisera först (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Flyttar symboler, texter, bilder och former bakom de andra av samma slag
 Separator: semicolon, comma or tab	Avgränsare: semicolon, comma eller tab
+Sequence of the numbers: order (that of the plug; default), page (page by page, left to right) or cable (by the cables and their cores)	Numrens ordningsföljd: order (kontaktdonets; standard), page (sida för sida, från vänster till höger) eller cable (efter kablarna och deras ledare)
+Sequence of the numbers: order (that of the strip; default), page (page by page, left to right), level (the lowest level of all blocks first) or cable (by the external cables and their cores)	Numrens ordningsföljd: order (plintradens; standard), page (sida för sida, från vänster till höger), level (först den lägsta våningen i alla block) eller cable (efter de externa kablarna och deras ledare)
 Sequences of commands kept in the project, each a command of its own	Sekvenser av kommandon som sparas i projektet, var och en ett eget kommando
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Anger en inställning för projektet; projektnivån går före användare, arbetsstation och företag (utom inställningar för den här datorn som project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Anger hur korsreferenser visas (endast de angivna inställningarna) och visar inställningarna
@@ -1433,7 +1447,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	Anger namnrutan för alla sidor som inte väljer någon, eller för sidorna av en typ
 Sets the translation of a line of the project texts (empty removes it)	Anger översättningen av en rad i projekttexterna (tom tar bort den)
 Sets the units the panel layout shows its sizes and dimensions in; all values stay stored and entered in mm	Anger enheterna som layouten visar mått och måttsättningar i; alla värden lagras och anges fortfarande i mm
-Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Anger ledarfärg och tvärsnitt för nät utan definierad potential (tomt = ingen)
+Sets the wire colour, cross-section, wire type and part of nets without a defined potential (empty = none)	Anger ledarfärg, tvärsnitt, ledningstyp och artikel för nät utan definierad potential (tomt = ingen)
 Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	Anger vad som står mellan avsnitt och sidnummer i sidnamn (C.1, C1, C-1); sidornas namn följer med
 Sets what the lighting calculation knows of a room: its use or a required illuminance, the working plane, the reflectances of ceiling, walls and floor and the maintenance factor	Ställer in vad belysningsberäkningen vet om ett rum: dess användning eller en krävd belysningsstyrka, arbetsplanet, reflektanserna för tak, väggar och golv samt underhållsfaktorn
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Anger om en kabel som lämnar ett skåp och inte hittar någon ledig förskruvning får en i sin storlek: i taket för en apparat i rummet, i botten för fältet eller ett skåp som hänger på väggen (på som standard)
@@ -1512,6 +1526,7 @@ Smallest inner radius as a multiple of the thickness	Minsta innerradie som en mu
 Smallest room kept, m² (default 1; kept with the floor plan)	Minsta rum som behålls, m² (standard 1; sparas med planritningen)
 Smallest web at cutouts	Minsta material vid urtag
 Smallest web between holes	Minsta material mellan hål
+Sort by the new designations; without it everything keeps its place	Sortera efter de nya beteckningarna; utan detta behåller allt sin plats
 Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Sorterar beteckningarna för en aspekt, nivå för nivå, eller koderna för en sidaspekt; därefter kan de flyttas för hand igen, och inget numreras om
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorterar sidorna efter deras beteckning inom avsnitten: efter sidträdets nivåer (utan dem efter alla aspekter), efter koderna för en sidaspekt i den ordning de definierades, sedan efter sidnummer
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Källa för en förbindelse: placement (änden som placerades först) eller tag_order (änden vars apparatbeteckning kommer först)
@@ -1562,6 +1577,7 @@ Tag new devices by the format (default off: letter & n)	Beteckna nya enheter enl
 Tag of the terminal strip, e.g. -X1	Plintradens beteckning, t.ex. -X1
 Tags of the devices that move it back	Beteckningar för apparaterna som flyttar den tillbaka
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Beteckningar för apparaterna som flyttar den framåt så länge de är på eller i drift, åtskilda med blanksteg; en motor som roterar bakåt flyttar den tillbaka
+Take free numbers from the start on (default); false: go on after the highest number of what is not numbered	Använd lediga nummer från startvärdet och uppåt (standard); false: fortsätt efter det högsta numret bland det som inte numreras
 Take the blind away	Ta bort solskyddet
 Take the cut lengths over as cable lengths	Överför kaplängderna som kabellängder
 Take the light distribution away	Ta bort ljusfördelningen
@@ -1588,6 +1604,10 @@ Terminal designation to put it before; without it: at the end	Beteckning på pli
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Plintbeteckning, eller nyckeln för en plint på en våning satt på symbolen (3@2)
 Terminal designations in strip order, separated by commas	Plintbeteckningar i plintradsordning, åtskilda med kommatecken
 Terminal order, levels, jumpers, spare terminals and accessories	Plintordning, våningar, byglar, reservplintar och tillbehör
+Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Plintar eller stift för en neutralledare: number (standard), count (de behålls och ett nummer hoppas över för var och en) eller skip (de behålls och tar inget nummer)
+Terminals or pins of a protective conductor: number (default), count or skip, as for n	Plintar eller stift för en skyddsledare: number (standard), count eller skip, som för n
+Text after the number	Text efter numret
+Text before the number	Text före numret
 Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	Textfält så som list_text_fields benämner det: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable eller cable_definition
 Text height in mm (0: fitted to the page)	Texthöjd i mm (0: anpassad till sidan)
 Text height in mm (default 3.5)	Texthöjd i mm (standard 3.5)
@@ -1645,6 +1665,7 @@ The labeling scheme {} is chosen for the export of the markers: after this chang
 The length must not be negative	Längden får inte vara negativ
 The lengths for one, two and three holding tabs must not fall	Längderna för en, två och tre hållflikar får inte minska
 The library items of the project with their IDs and content hashes	Projektets biblioteksobjekt med deras ID:n och innehållshashar
+The line needs a start and an end point	Linjen behöver en start- och en slutpunkt
 The line of a crossing is vertical or horizontal, not {}	En korsnings linje är vertical eller horizontal, inte {}
 The linked file, relative to the project folder or absolute	Den länkade filen, relativ till projektmappen eller absolut
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Armaturerna i rummets tak finns kvar och lyser med fältet; utan: fältet tar deras plats

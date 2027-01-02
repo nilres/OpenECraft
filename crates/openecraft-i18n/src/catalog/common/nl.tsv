@@ -41,6 +41,7 @@ Approve	Goedkeuren
 Approvers	Goedkeurders
 Archive	Archief
 Area	Gebied
+As drawn	Zoals getekend
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Zoals bij elke website ontvangt de server die deze pagina levert het IP-adres van uw apparaat om te kunnen antwoorden.
 Aspect	Aspect
 At rest	In rust
@@ -602,6 +603,7 @@ Number of cables	Aantal kabels
 Number of down conductors (0: as many as the class needs for the walls)	Aantal afleidingen (0: zoveel als de klasse voor de muren nodig heeft)
 Number the sections 1, 2, 3 … on every level first	Eerst de secties op elk niveau nummeren met 1, 2, 3 …
 Numbering schemes of the revision index	Nummeringsschema's van de revisie-index
+Numbers the slots of the cards of a rack in the order of its table	Nummert de sleuven van de kaarten van een rack in de volgorde van zijn tabel
 OK	OK
 Object	Object
 Off	Uit
@@ -979,6 +981,7 @@ The freestanding PV array {} stands outside the plot boundary	Het vrijstaande PV
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	De verblinding wordt beoordeeld op aangenomen zitplaatsen: op een raster, zittend, kijkend langs beide assen van de ruimte
 The glare rating UGR {} is above its limit of {}	De verblindingswaarde UGR {} ligt boven zijn limiet van {}
 The identifier must not be empty	De aanduiding mag niet leeg zijn
+The line crosses no wire	De lijn kruist geen draad
 The long side of the modules along the rows	De lange zijde van de modules langs de rijen
 The macro needs a name	De macro heeft een naam nodig
 The month is 1 to 12 and the day one of that month	De maand is 1 tot 12 en de dag een dag van die maand

@@ -41,6 +41,7 @@ Approve	Утвердить
 Approvers	Утверждающие
 Archive	Архив
 Area	Область
+As drawn	Как начерчено
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Как и на любом сайте, сервер, отдающий эту страницу, получает IP-адрес вашего устройства, чтобы ответить.
 Aspect	Аспект
 At rest	В покое
@@ -602,6 +603,7 @@ Number of cables	Число кабелей
 Number of down conductors (0: as many as the class needs for the walls)	Число токоотводов (0: столько, сколько требует класс для стен)
 Number the sections 1, 2, 3 … on every level first	Сначала пронумеровать разделы 1, 2, 3 … на каждом уровне
 Numbering schemes of the revision index	Схемы нумерации индекса ревизии
+Numbers the slots of the cards of a rack in the order of its table	Нумерует слоты плат стойки в порядке её таблицы
 OK	OK
 Object	Объект
 Off	Откл.
@@ -979,6 +981,7 @@ The freestanding PV array {} stands outside the plot boundary	Наземное �
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Блескость оценивается на предполагаемых местах: на сетке, сидя, глядя вдоль обеих осей помещения
 The glare rating UGR {} is above its limit of {}	Оценка блескости UGR {} выше предела {}
 The identifier must not be empty	Идентификатор не может быть пустым
+The line crosses no wire	Линия не пересекает ни одного провода
 The long side of the modules along the rows	Длинная сторона модулей вдоль рядов
 The macro needs a name	Макросу нужно имя
 The month is 1 to 12 and the day one of that month	Месяц от 1 до 12, а день — один из дней этого месяца
