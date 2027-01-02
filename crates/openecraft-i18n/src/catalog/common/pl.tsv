@@ -24,6 +24,7 @@ Above {} V: no SELV or PELV	Powyżej {} V: ani SELV, ani PELV
 Access token	Token dostępu
 Accessories	Akcesoria
 Accessory	Akcesorium
+Active	Aktywna
 Actuated	Przełączony
 Add	Dodaj
 Add a PDF of all pages	Dodaj PDF wszystkich stron
@@ -33,6 +34,7 @@ Add link	Dodaj link
 Add to favorites	Dodaj do ulubionych
 Address	Adres
 Administrator	Administrator
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Wszystkie słowa muszą wystąpić; AND, OR i NOT wielkimi literami, teksty w cudzysłowie, * i ? jako symbole wieloznaczne
 Aluminium	Aluminium
 Ambient temperature	Temperatura otoczenia
 Angle	Kąt
@@ -59,11 +61,13 @@ Bold	Pogrubienie
 Bottom	Dno
 Bottom with removable gland plate	Dno ze zdejmowaną płytą dławicową
 Brake	Hamulec
+Break point	Punkt rozdzielenia
 Breaking capacity	Zdolność wyłączania
 Breaking capacity of {} below the fault current at the origin	Zdolność wyłączalna {} poniżej prądu zwarciowego w złączu
 Bridge	Mostek
 Building	Budynek
 Buildings	Budynki
+Built-in	Wbudowana
 Built-in scheme: copy it to change it.	Schemat wbudowany: skopiuj go, aby go zmienić.
 Bundles	Wiązki
 Bus coupler	Sprzęgło magistrali
@@ -125,6 +129,8 @@ Coil voltage	Napięcie cewki
 Collision class	Klasa kolizji
 Colour	Kolor
 Column	Kolumna
+Column numbering	Numeracja kolumn
+Columns	Kolumny
 Comment	Komentarz
 Commercial data	Dane handlowe
 Compacting the database…	Kompaktowanie bazy danych…
@@ -142,6 +148,7 @@ Connected to	Połączono z
 Connecting…	Łączenie…
 Connection class	Klasa połączenia
 Connection class {} already exists	Klasa połączenia {} już istnieje
+Connection definition point	Punkt definicji połączenia
 Connection point	Punkt połączenia
 Connection point {}	Punkt połączenia {}
 Connection points	Punkty połączeń
@@ -203,6 +210,7 @@ Depth	Głębokość
 Descending	Malejąco
 Description	Opis
 Description (for a whole page: default the page description)	Opis (dla całej strony: domyślnie opis strony)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Opis wygenerowanych stron; {report}, {group}, {from}, {to}, {page}, {pages} i nazwy kolumn w nawiasach klamrowych są zastępowane; puste: tytuł raportu z grupą
 Designation	Oznaczenie
 Device	Urządzenie
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Urządzenie (generator PV), do którego należą moduły; jego części liczą je wtedy w zestawieniu materiałów
@@ -300,6 +308,7 @@ Fluid device groups	Grupy urządzeń płynowych
 Fluid netlist	Lista sieci płynowych
 Fluid power	Technika płynowa
 Format	Format
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Format projektu mówiący, czy blok obowiązuje, np. project.name = \"Line 1\"; blok, który nie obowiązuje, nie ma stron; puste: obowiązuje
 Forms and frames	Formularze i ramki
 Frame	Ramka
 Frequency	Częstotliwość
@@ -358,6 +367,7 @@ Inch	Cal
 Incomplete	Niekompletne
 Info	Informacja
 Input	Wejście
+Input bytes	Bajty wejściowe
 Insert after this page (default: at the end)	Wstaw po tej stronie (domyślnie: na końcu)
 Inspection and test report	Protokół z badań odbiorczych
 Inspector	Sprawdzający
@@ -419,6 +429,7 @@ Length from which an edge of a cutout gets two holding tabs, mm	Długość, od k
 Letter-code class	Klasa kodu literowego
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Litery od A do Z, dalsze dopuszczalne kody po | (QA|FC); puste: litery symboli
 Level	Poziom
+Library	Biblioteka
 Library items	Elementy biblioteki
 Lifecycle	Cykl życia
 Light	Jasny
@@ -594,6 +605,7 @@ Not a title block file: {}	To nie jest plik tabliczek rysunkowych: {}
 Not a valid part: {}	To nie jest prawidłowy artykuł: {}
 Not a valid rule set file: {}	To nie jest prawidłowy plik zestawu reguł: {}
 Not applicable	Nie dotyczy
+Not imported	Nie zaimportowano
 Not in the schematic	Nie na schemacie
 Not passed	Negatywny
 Not placed	Nie umieszczono
@@ -605,6 +617,7 @@ Note	Uwaga
 Notes	Notatki
 Number	Numer
 Number of cables	Liczba kabli
+Number of devices	Liczba urządzeń
 Number of down conductors (0: as many as the class needs for the walls)	Liczba przewodów odprowadzających (0: tyle, ile klasa wymaga dla ścian)
 Number the sections 1, 2, 3 … on every level first	Najpierw numeruj sekcje 1, 2, 3 … na każdym poziomie
 Numbering schemes of the revision index	Schematy numeracji indeksu rewizji
@@ -626,6 +639,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Otwór
 Operating pressure	Ciśnienie robocze
 Operations	Operacje
+Option	Opcja
 Option {}: {} is not one of its choices	Opcja {}: {} nie jest jedną z jej wartości do wyboru
 Order number	Numer zamówieniowy
 Orientation	Orientacja
@@ -635,6 +649,7 @@ Other aspect	Inny aspekt
 Outer diameter	Średnica zewnętrzna
 Outline	Obrys
 Output	Wyjście
+Output bytes	Bajty wyjściowe
 Output file; without it the content is returned	Plik wyjściowy; bez niego zwracana jest zawartość
 Output voltage (V)	Napięcie wyjściowe (V)
 Overlap of nibbling hits (0 … 0.9)	Nakładanie się uderzeń przy nadkrawaniu (0 … 0.9)
@@ -849,6 +864,7 @@ Route	Prowadź
 Routing	Prowadzenie
 Routing rules	Reguły prowadzenia
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Wierszami (od lewej do prawej, potem w dół) zamiast kolumnami (od góry do dołu, potem w prawo)
+Rows	Rzędy
 Rows of modules (east-west: rows of pairs)	Rzędy modułów (wschód-zachód: rzędy par)
 Rule	Reguła
 Rule set	Zestaw reguł
@@ -915,6 +931,7 @@ Site	Działka
 Site plan	Plan sytuacyjny
 Size	Rozmiar
 Slot	Szczelina
+Slot number	Numer gniazda
 Smallest illuminance	Najmniejsze natężenie oświetlenia
 Solenoid not linked	Cewka niepowiązana
 Sort by	Sortuj według
@@ -994,6 +1011,7 @@ The macro needs a name	Makro wymaga nazwy
 The month is 1 to 12 and the day one of that month	Miesiąc to 1 do 12, a dzień jest jednym z dni tego miesiąca
 The numbering scheme needs a name	Schemat numeracji wymaga nazwy
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Całkowita szerokość i wysokość zwymiarowane (głębokość w widoku z góry; nie w widoku izometrycznym)
+The pages of a group take the function and location of its device tag instead of those of the block	Strony grupy przejmują funkcję i lokalizację jej oznaczenia zamiast tych z bloku
 The part number must not be empty	Numer artykułu nie może być pusty
 The plugin Project management is switched off	Wtyczka Zarządzanie projektami jest wyłączona
 The plugin Sheets is switched off	Wtyczka Arkusze jest wyłączona
@@ -1023,9 +1041,11 @@ Thickest sheet or bar, mm	Najgrubsza blacha lub szyna, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ta strona nie zapisuje plików cookie, nie stosuje śledzenia i nie ładuje niczego z innych serwerów.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gwinty lub średnice zewnętrzne przyłączy elementu płynowego, np. G1/4 lub 8 mm: jeden dla wszystkich punktów przyłączenia albo po jednym dla każdego w ich kolejności, oddzielone średnikami
 Thyristor, triac, transistor	Tyrystor, triak, tranzystor
+Tightening torque	Moment dokręcania
 Time	Czas
 Time per drilling, punching or bending operation, s	Czas na operację wiercenia, wykrawania lub gięcia, s
 Time per tool change, s	Czas na wymianę narzędzia, s
+Title	Tytuł
 Title block	Tabliczka rysunkowa
 Title blocks	Tabliczki rysunkowe
 To	Do
@@ -1033,6 +1053,7 @@ To check	Do sprawdzenia
 Tools	Narzędzia
 Top	Góra
 Total	Razem
+Total quantity	Ilość całkowita
 Total weight	Masa całkowita
 Transformer	Transformator
 Tutorial	Samouczek
@@ -1089,6 +1110,8 @@ User name	Nazwa użytkownika
 Users	Użytkownicy
 VAT ID	NIP UE
 Value	Wartość
+Value set	Zestaw wartości
+Values	Wartości
 Variant	Wariant
 Variant of the macro (default: its first)	Wariant makra (domyślnie: pierwszy)
 Version	Wersja

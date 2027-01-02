@@ -379,6 +379,11 @@ pub struct InsertCenter {
     pub variant_part: Option<String>,
 }
 
+/// Whether `all` holds the term of a search: a quoted one as it is written, `*` and `?` in another one are placeholders.
+pub fn text_has(term: &openecraft_parts::search::Term, all: &str) -> bool {
+    if term.quoted { all.to_lowercase().contains(&term.text.to_lowercase()) } else { crate::commands::wildcard_match(&term.text, all) }
+}
+
 impl InsertCenter {
     /// Whether the section with the key is shown while nothing is searched.
     pub fn shows(&self, section: &str) -> bool {
@@ -418,7 +423,8 @@ impl InsertCenter {
         openecraft_core::model::move_before_by(&mut self.favorites, key, before, |v, k| v.iter().position(|f| f == k).ok_or(())).unwrap_or(false)
     }
 
-    /// Whether the texts of an entry match the search (all words, `*` / `?` placeholders);
+    /// Whether the texts of an entry match the search (all words, `*` / `?` placeholders, `AND`, `OR`, `NOT`
+    /// and quotes: [`openecraft_parts::search`]);
     /// the abbreviations and synonyms of the texts count too ("RCD", "MCB", "FI").
     pub fn matches(&self, texts: &[&str]) -> bool {
         self.matches_entry(texts, None)
@@ -432,7 +438,7 @@ impl InsertCenter {
         all.push(' ');
         all.push_str(&keywords);
         let number = number.map(|n| n.to_string().to_lowercase());
-        self.query.split_whitespace().all(|w| crate::commands::wildcard_match(w, &all) || number.as_deref().is_some_and(|n| number_word(w, n)))
+        openecraft_parts::search::Query::parse(&self.query).matches(|t| text_has(t, &all) || (!t.quoted && number.as_deref().is_some_and(|n| number_word(&t.text, n))))
     }
 
     /// The favorites, then the recent entries, as entries (unknown keys skipped).

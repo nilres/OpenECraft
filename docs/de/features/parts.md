@@ -255,6 +255,10 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   *Öffnung* ist, wie tief der Leiter hineingeht: Danach richtet sich die Länge der
   Aderendhülsen. In der CSV-Spalte stehen sie hinter den Grenzen der Drähte:
   `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
+  Die *Abisolierlänge* ist, wie weit ein Leiter für die Klemmstelle abisoliert wird: Ein blankes Ende
+  wird so abisoliert, und wo die Öffnung nicht bekannt ist, ist eine Aderendhülse höchstens so lang. Das
+  kleinste und größte *Anzugsdrehmoment* der Schraube, in Nm, zeigt der Verdrahtungsassistent. In der
+  CSV-Spalte stehen sie zuletzt: `1:5/0/40/up/0/0/0/0/0/0/9/0.5/0.6`.
 
 ## Grafik und 3D-Modelle
 

@@ -47,7 +47,7 @@ fn check_numbers(prj: &Project) -> Vec<Issue> {
 /// languages, settings), else the trade of what it checks.
 pub fn trade_of(check: &str) -> &'static str {
     match check {
-        "numbers_not_finite" | "assembly_cycle" | "variant_cycle" | "part_number_case" | "part_number_twice" | "part_properties" | "part_system_numbers" | "part_symbols" | "accessories" | "required_accessories" | "main_functions" | "integration" | "foreign_keys" | "record_references" | "configurations" | "structure" | "irregular_tags"
+        "numbers_not_finite" | "assembly_cycle" | "variant_cycle" | "part_number_case" | "part_number_twice" | "part_properties" | "part_system_numbers" | "part_symbols" | "accessories" | "required_accessories" | "main_functions" | "integration" | "foreign_keys" | "record_references" | "configurations" | "structure" | "irregular_tags" | "tag_adoption"
         | "representation_types" | "page_numbers" | "letter_codes" | "translations" | "readability" | "moved_lines" | "expensive_formats" | "standards"
         | "property_arrangements" | "preplanning" | "plot_frame_areas" | "values_at_disallowed_levels" | "item_numbers" | "bill_numbers" | "monitored_parts" | "symbol_inputs" | "macro_values" => "",
         "mounting_pages" | "duct_fill" | "climate" | "temperature_rise" | "enclosure_models" | "separation" | "mounting_marks" | "routing_3d" | "route_rules" | "door_crossings" | "drilling_data" => "mechanical",
@@ -152,6 +152,7 @@ pub fn builtin() -> Vec<Check> {
             },
         )
         .explained(tr_const!("The tag of a device, cable or harness is not made of a structure and a name as the project writes them, so it is kept as it was typed and does not follow a change of the structure. Fix: write the tag with its structure identifiers and name in the order of the project; if it is meant to be so, nothing has to be done.")),
+        reading("tag_adoption", tr_const!("Adopted tags"), &[Area::Pages, Area::Rest, Area::Info], |prj, _| openecraft_core::adoption::problems(prj)).explained(tr_const!("A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.")).comparing(|prj| openecraft_core::settings::resolve(prj, openecraft_core::settings::SEARCH_DIRECTION).0),
         Check::declared("representation_types", tr_const!("Representation types"), of_inactive_types, |found| check_representation_types(found)).explained(tr_const!("A device is drawn with a symbol of a representation type that is not active in this project. Fix: activate the representation type in the project settings, or replace the symbol by one of an active type.")),
         reading("bill_numbers", tr_const!("Position numbers of the bill of materials"), &[Area::PagesRead, Area::Rest, Area::Layout, Area::Parts, Area::IndexRead, Area::Connections, Area::Ends, Area::Wiring, Area::Routing], |prj, rd| {
             // Most projects have none: nothing is counted for them.
@@ -1341,7 +1342,8 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[o
 
 /// The core rows and shields of the cables: a row of a core the cable lacks, a core that carries a connection
 /// not drawn, a connection carried by two cores, a core of a hose or pipe line on an electrical connection or of
-/// another line on a hose, a group shield over a core the cable lacks, and what does not fit of the shield points.
+/// another line on a hose, a group shield over a core the cable lacks, a drawn shield that does not fit its cable, and what
+/// does not fit of the shield points.
 fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
     let drawn: BTreeSet<connection::ConnectionKey> = connections.iter().map(|c| c.key).collect();
     // The hoses only where a line is one: they cost a walk of every fluid net.
@@ -1369,6 +1371,7 @@ fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_co
             }
         }
     }
+    v.extend(openecraft_core::shield_symbol::problems(prj, connections));
     for (key, cores) in carried.iter().filter(|(_, cores)| cores.len() > 1) {
         v.push(openecraft_core::issue!(Severity::Error, None, "Connection {} is carried by {} cores", key, cores.len()).about(cores.iter().copied()).discriminated(key.to_string()));
     }
@@ -1520,6 +1523,9 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
         let place = ids.first().and_then(|id| Some((*pages.get(id)?, *id)));
         Issue::plain(severity, message, place).about(ids)
     };
+    // Once for all strips.
+    let (tags, pieces) = (openecraft_core::strips::strip_tags(prj), prj.pieces());
+    let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     for strip in prj.strips.keys() {
         let chains = openecraft_core::strips::chains(prj, strip);
         for p in openecraft_core::strips::link_problems(prj, strip) {
@@ -1535,7 +1541,18 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
             let severity = if j.problem == Some(openecraft_core::strips::JumperProblem::NoPart) { Severity::Info } else { Severity::Warning };
             v.push(at_terminals(severity, message, chains.iter().find(|c| c.number == j.number).map(|c| c.ids.clone()).unwrap_or_default()));
         }
-        v.extend(openecraft_core::strips::level_findings(prj, strip).into_iter().map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
+        v.extend(openecraft_core::strips::level_findings_with(prj, strip, &pieces).into_iter().map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
+    }
+    // A strip without data of its own can have areas with a part and distributed terminals too.
+    let drawn: BTreeSet<&str> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| (s.area_start || s.is_piece()) && !prj.strips.contains_key(&s.tag)).map(|s| s.tag.as_str()).collect();
+    for strip in drawn {
+        let of_areas = openecraft_core::strips::areas::findings(prj, strip);
+        let of_pieces = openecraft_core::strips::distributed::findings(prj, strip, &pieces);
+        v.extend(of_areas.into_iter().chain(of_pieces).map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
+    }
+    for (page, s) in openecraft_core::netlist::opened_terminals(prj) {
+        let name = format!("{}:{}", s.tag, prj.terminal_key(s));
+        v.push(openecraft_core::issue!(Severity::Info, Some((page, s.id)), "Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed", name).discriminated("opened"));
     }
     for tag in prj.devices.keys() {
         for (id, part) in openecraft_core::strips::unused_terminal_parts(prj, tag) {
@@ -1741,6 +1758,37 @@ fn clamp_name(def: &openecraft_core::symbols::SymbolDef, pin: usize) -> String {
     }
 }
 
+/// The drawing that stands for the clamp at `end` where it is a connection point of a piece of a terminal (roadmap F08.9),
+/// else `end`: a clamp is one, on however many pages wires are drawn to it. A point with a designation is that of the
+/// terminal or of the first piece that shows it, one without is that of the terminal at its place. `pieces`:
+/// [`openecraft_core::model::Project::pieces`], read once for all ends.
+fn at_terminal(prj: &Project, pieces: &std::collections::HashMap<u64, Vec<(usize, usize)>>, end: PinRef) -> PinRef {
+    let s = &prj.pages[end.page].symbols[end.sym];
+    if !s.is_piece() {
+        return end;
+    }
+    let own = || {
+        let (page, f) = prj.function_place(s)?;
+        let sym = prj.pages[page].symbols.iter().position(|x| x.id == f.id)?;
+        let Some(name) = s.pins.get(end.pin).filter(|n| !n.is_empty()) else {
+            // As the netlist joins them ([`openecraft_core::model::Project::pieces`]).
+            return Some(PinRef { page, sym, pin: end.pin.min(f.pins.len().checked_sub(1)?) });
+        };
+        let further = pieces.get(&f.id).into_iter().flatten().map(|&(page, sym)| (page, sym, &prj.pages[page].symbols[sym]));
+        std::iter::once((page, sym, f)).chain(further).find_map(|(page, sym, x)| Some(PinRef { page, sym, pin: x.pins.iter().position(|n| n == name)? }))
+    };
+    own().unwrap_or(end)
+}
+
+/// The clamp of connection point `pin` of the terminal drawn as `s`, as messages name it: a piece shows further points of the
+/// part, named by their designation, the terminal itself has sides ([`clamp_name`]).
+fn terminal_clamp_name(s: &openecraft_core::model::SymbolInst, def: &openecraft_core::symbols::SymbolDef, pin: usize) -> String {
+    match s.pins.get(pin).filter(|n| s.is_piece() && !n.is_empty()) {
+        Some(name) => name.clone(),
+        None => clamp_name(def, pin),
+    }
+}
+
 /// The connection point of a part at end `end` of a connection, if the part tells the
 /// wires its clamp takes: where it is (`-A1:X80.1`, `X1:5 (2)` for the second side of
 /// terminal 5) and the point.
@@ -1753,12 +1801,14 @@ fn clamp_at(prj: &Project, end: PinRef) -> Option<(String, openecraft_parts::Con
     let (parts, pin, at) = match def.func {
         Func::Potential | Func::Interruption => return None,
         Func::Terminal => {
-            let side = terminal_side(&def, end.pin).to_string();
+            // A side of the terminal itself is none of a piece that shows points of its own.
+            let named = s.pins.get(end.pin).filter(|n| s.is_piece() && !n.is_empty()).cloned();
+            let side = named.unwrap_or_else(|| terminal_side(&def, end.pin).to_string());
             // A terminal on an upper level has the part of the block it stands on.
             let function = prj.function_of(s);
             let base = function.own_level().and_then(|_| openecraft_core::model::terminal_blocks::base(prj, function)).unwrap_or(function);
             let part = openecraft_core::strips::part_of_terminal(prj, base)?;
-            let at = format!("{}:{} ({})", s.tag, prj.terminal_key(s), clamp_name(&def, end.pin));
+            let at = format!("{}:{} ({})", s.tag, prj.terminal_key(s), terminal_clamp_name(s, &def, end.pin));
             (vec![part], side, at)
         }
         _ => {
@@ -1776,11 +1826,12 @@ fn check_clamp_wires(prj: &Project, conns: &[openecraft_core::netlist::Connectio
     use openecraft_core::production::cross_section_mm2;
     /// The point, the symbol showing it and the cross-sections of its wires.
     type Clamp = (openecraft_parts::ConnectionPoint, (usize, u64), Vec<String>);
+    let pieces = prj.pieces();
     let tags = openecraft_core::strips::strip_tags(prj);
     let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     let mut points: BTreeMap<String, Clamp> = BTreeMap::new();
     for c in conns.iter().filter(|c| c.joint.is_empty()) {
-        for end in [c.a, c.b] {
+        for end in [c.a, c.b].map(|end| at_terminal(prj, &pieces, end)) {
             if let Some((at, point)) = clamp_at(prj, end) {
                 let target = (end.page, prj.pages[end.page].symbols[end.sym].id);
                 points.entry(at).or_insert_with(|| (point, target, Vec::new())).2.push(c.cross_section.clone());
@@ -1821,10 +1872,14 @@ fn check_terminal_clamps(prj: &Project, conns: &[openecraft_core::netlist::Conne
     let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     // The far ends of the wires at each clamp.
     let mut wires: BTreeMap<(usize, usize, usize), Vec<String>> = BTreeMap::new();
+    let pieces = prj.pieces();
     for c in conns.iter().filter(|c| c.joint.is_empty()) {
         for (end, far) in [(c.a, c.b), (c.b, c.a)] {
+            let end = at_terminal(prj, &pieces, end);
             let s = &prj.pages[end.page].symbols[end.sym];
-            if s.tag.is_empty() || prj.symbol(&s.sym).map(|d| s.func(&d)) != Some(Func::Terminal) || clamp_at(prj, end).is_some() {
+            // A piece draws no function of its own.
+            let terminal = s.is_piece() || prj.symbol(&s.sym).map(|d| s.func(&d)) == Some(Func::Terminal);
+            if s.tag.is_empty() || !terminal || clamp_at(prj, end).is_some() {
                 continue;
             }
             wires.entry((end.page, end.sym, end.pin)).or_default().push(pin_designation(prj, far));
@@ -1841,7 +1896,7 @@ fn check_terminal_clamps(prj: &Project, conns: &[openecraft_core::netlist::Conne
             continue;
         }
         let s = &prj.pages[page].symbols[sym];
-        let at = prj.symbol(&s.sym).map(|d| format!("{}:{} ({})", s.tag, prj.terminal_key(s), clamp_name(&d, pin))).unwrap_or_default();
+        let at = prj.symbol(&s.sym).map(|d| format!("{}:{} ({})", s.tag, prj.terminal_key(s), terminal_clamp_name(s, &d, pin))).unwrap_or_default();
         v.push(openecraft_core::issue!(Severity::Info, Some((page, s.id)), "{}: {} wires at one clamp of the terminal; use a terminal with more connection points, a jumper or a twin ferrule", at, n).discriminated(format!("{pin}|{n}")));
     }
     v

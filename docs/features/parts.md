@@ -228,6 +228,10 @@ used, so a large database opens quickly.
   door too. *Opening* is how deep the conductor goes in: the length of the ferrules
   follows it. In the CSV column they stand behind the wire limits:
   `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
+  The *Stripping length* is how far a conductor is stripped for the clamp: a bare end is stripped
+  so, and where the opening is not known a ferrule is as long as it at most. The least and
+  greatest *Tightening torque* of its screw, in Nm, is shown in the wiring assistant. In the CSV
+  column they stand last: `1:5/0/40/up/0/0/0/0/0/0/9/0.5/0.6`.
 
 ## Graphics and 3D models
 
