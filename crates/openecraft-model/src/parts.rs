@@ -646,6 +646,20 @@ pub fn paste_areas(prj: &mut Project, from: &Part, number: &str, areas: &[areas:
     changed
 }
 
+/// Copies part `number` of the project as the new part `to` with the chosen of its variants ([`variant::copies`]).
+/// Gives the numbers added; None changes nothing.
+pub fn copy_part(prj: &mut Project, number: &str, to: &str, variants: &[String]) -> Option<Vec<String>> {
+    let find = |n: &str| prj.parts.iter().find(|p| p.number == n).cloned();
+    let made = variant::copies(number, to, variants, &find, &|n| find(n).is_some())?;
+    let sources: Vec<&str> = std::iter::once(number).chain(variants.iter().map(String::as_str)).collect();
+    let numbers: Vec<String> = made.iter().map(|p| p.number.clone()).collect();
+    prj.parts.extend(made);
+    for (from, to) in sources.into_iter().zip(&numbers) {
+        crate::model::unreadable::unknown::carry(prj, from, to);
+    }
+    Some(numbers)
+}
+
 /// Copies part `number` into the project as it is stored, a variant with its bases along the chain
 /// (roadmap 2.22), each from `find` where the project lacks it. A chain that comes back to a part
 /// met before ends there.

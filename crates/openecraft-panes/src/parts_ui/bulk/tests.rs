@@ -10,7 +10,7 @@ fn checked(source: Source) -> PartsUi {
         checked_source: source,
         selected: Some("T.A".into()),
         checked_parts: ["T.A", "T.B", "T.C"].map(String::from).into(),
-        bulk: Bulk { shown: Some(Shown::Paste), areas: [Area::Technical].into(), differences: false },
+        bulk: Bulk { shown: Some(Shown::Paste), areas: [Area::Technical].into(), ..Default::default() },
         ..Default::default()
     }
 }
@@ -32,7 +32,7 @@ fn the_data_of_the_selected_part_go_on_the_checked_ones_of_the_list_shown() {
 
 #[test]
 fn the_cards_are_drawn_and_close_without_their_parts() {
-    let mut prj = Project { parts: vec![part("T.A", "400 V"), part("T.B", "230 V"), part("T.C", "")], ..Default::default() };
+    let mut prj = Project { parts: vec![part("T.A", "400 V"), part("T.B", "230 V"), Part { variant_of: "T.A".into(), variant: "1".into(), ..part("T.C", "") }], ..Default::default() };
     let mut db = PartsDb::default();
     let ctx = egui::Context::default();
     let mut ui_of = |ui_state: &mut PartsUi| {
@@ -42,14 +42,39 @@ fn the_cards_are_drawn_and_close_without_their_parts() {
             out.textures_delta.clear();
         }
     };
-    for shown in [Shown::Paste, Shown::Compare] {
+    for shown in [Shown::Paste, Shown::Compare, Shown::Copy] {
         let mut state = checked(Source::Project);
         state.bulk.shown = Some(shown);
+        state.bulk.copy = ("T.A".into(), "T.A_COPY".into(), ["T.C".to_string()].into());
         ui_of(&mut state);
         assert!(state.bulk.shown == Some(shown));
         state.checked_parts.clear();
+        state.selected = None;
         ui_of(&mut state);
         assert!(state.bulk.shown.is_none());
+    }
+}
+
+#[test]
+fn a_part_with_variants_is_copied_with_those_chosen_in_the_card() {
+    let variant = |n: &str| Part { number: n.into(), variant_of: "T.A".into(), variant: n.into(), ..Default::default() };
+    let list = || vec![part("T.A", "400 V"), variant("T.A-1"), variant("T.A-2"), part("T.C", "")];
+    for source in [Source::Database, Source::Project] {
+        let (mut db, mut prj) = (PartsDb::new(list()), Project { parts: list(), ..Default::default() });
+        let mut state = PartsUi { source, selected: Some("T.C".into()), ..Default::default() };
+        state.copy_part("T.C", &mut db, &mut prj);
+        assert!(state.bulk.shown.is_none() && state.selected.as_deref() == Some("T.C_COPY"), "without variants at once");
+        state.selected = Some("T.A".into());
+        state.copy_part("T.A", &mut db, &mut prj);
+        let (number, to, along) = state.bulk.copy.clone();
+        assert!(state.bulk.shown == Some(Shown::Copy) && along.len() == 2 && state.selected.as_deref() == Some("T.A"));
+        state.copy_with(&number, &to, &["T.A-2".into()], &mut db, &mut prj);
+        let all = match source {
+            Source::Database => db.to_vec(),
+            Source::Project => prj.parts.clone(),
+        };
+        let made: Vec<(&str, &str)> = all[5..].iter().map(|p| (p.number.as_str(), p.variant_of.as_str())).collect();
+        assert_eq!(made, [("T.A_COPY", ""), ("T.A_COPY-2", "T.A_COPY")]);
     }
 }
 

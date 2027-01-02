@@ -1,5 +1,5 @@
 //! What the parts management does with the checked parts beside deleting them (roadmap F13.5): the data of the selected
-//! part put on them, and a comparison of them. The part selection of a device compares its candidates the same way.
+//! part put on them, and a comparison of them. Also the copy of a part with its variants. The part selection of a device compares its candidates the same way.
 
 use super::{listed, PartsAction, PartsUi, Source};
 use openecraft_core::model::Project;
@@ -16,6 +16,7 @@ const MOST: usize = 10;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Shown {
+    Copy,
     Paste,
     Compare,
 }
@@ -26,6 +27,8 @@ pub(super) struct Bulk {
     shown: Option<Shown>,
     areas: BTreeSet<Area>,
     differences: bool,
+    /// The part to copy, the number of the copy and the variants to copy along.
+    copy: (String, String, BTreeSet<String>),
 }
 
 /// Part `number` of the list shown, with the fields of its bases.
@@ -106,7 +109,8 @@ impl PartsUi {
             self.bulk.shown = (self.bulk.shown != Some(shown)).then_some(shown);
         }
         // What the card works on is gone.
-        if matches!(self.bulk.shown, Some(Shown::Paste) if !can_paste) || matches!(self.bulk.shown, Some(Shown::Compare) if !can_compare) {
+        let can_copy = open && self.selected.as_ref() == Some(&self.bulk.copy.0);
+        if matches!(self.bulk.shown, Some(Shown::Copy) if !can_copy) || matches!(self.bulk.shown, Some(Shown::Paste) if !can_paste) || matches!(self.bulk.shown, Some(Shown::Compare) if !can_compare) {
             self.bulk.shown = None;
         }
     }
@@ -114,11 +118,79 @@ impl PartsUi {
     /// The card under the toolbar, in the pane for the same reason as [`PartsUi::confirm_bar`].
     pub(super) fn bulk_card(&mut self, ui: &mut egui::Ui, db: &mut PartsDb, prj: &mut Project, actions: &mut Vec<PartsAction>) {
         match self.bulk.shown {
+            Some(Shown::Copy) => self.copy_card(ui, db, prj),
             Some(Shown::Paste) => self.paste_card(ui, db, prj, actions),
             Some(Shown::Compare) => self.compare_card(ui, db, prj),
             None => return,
         }
         ui.add_space(6.0);
+    }
+
+    /// Copies part `number` of the list shown; of one with variants the card asks for those to copy along.
+    pub(super) fn copy_part(&mut self, number: &str, db: &mut PartsDb, prj: &mut Project) {
+        let list = listed(self.source, db, prj);
+        let Some(part) = list.iter().find(|p| p.number == number) else { return };
+        let to = match part.is_accessory_list() {
+            true => parts::new_list_key(),
+            false => parts::unique_number(list, &format!("{number}_COPY")),
+        };
+        let variants: BTreeSet<String> = list.iter().filter(|p| p.variant_of == number).map(|p| p.number.clone()).collect();
+        if variants.is_empty() {
+            self.copy_with(number, &to, &[], db, prj);
+        } else {
+            self.bulk.copy = (number.to_string(), to, variants);
+            self.bulk.shown = Some(Shown::Copy);
+        }
+    }
+
+    fn copy_with(&mut self, number: &str, to: &str, variants: &[String], db: &mut PartsDb, prj: &mut Project) {
+        let made = match self.source {
+            Source::Project => parts::copy_part(prj, number, to, variants).is_some(),
+            Source::Database => {
+                let made = parts::variant::copies(number, to, variants, &|n| db.get(n).cloned(), &|n| db.get(n).is_some());
+                let any = made.is_some();
+                made.into_iter().flatten().for_each(|p| db.push(p));
+                any
+            }
+        };
+        if made {
+            self.selected = Some(to.to_string());
+        }
+    }
+
+    fn copy_card(&mut self, ui: &mut egui::Ui, db: &mut PartsDb, prj: &mut Project) {
+        let (number, mut to, mut chosen) = std::mem::take(&mut self.bulk.copy);
+        let variants: Vec<(String, String)> = listed(self.source, db, prj).iter().filter(|p| p.variant_of == number).map(|p| (p.number.clone(), p.description.clone())).collect();
+        let (mut copy, mut close) = (false, false);
+        card(ui, |ui| {
+            ui.horizontal(|ui| {
+                ui.label(tr_fmt!("Number of the copy of {}", number));
+                ui.text_edit_singleline(&mut to);
+            });
+            ui.label(tr("Variants to copy along:"));
+            egui::ScrollArea::vertical().id_salt("copied_variants").max_height(160.0).show(ui, |ui| {
+                for (variant, description) in &variants {
+                    let mut on = chosen.contains(variant);
+                    if ui.checkbox(&mut on, format!("{variant}  {description}")).changed() {
+                        if on { chosen.insert(variant.clone()); } else { chosen.remove(variant); }
+                    }
+                }
+            });
+            let wished = to.trim();
+            let taken = listed(self.source, db, prj).iter().any(|p| p.number == wished);
+            ui.horizontal(|ui| {
+                copy = ui.add_enabled(!taken && !wished.is_empty(), egui::Button::new(tr("Copy"))).on_disabled_hover_text(tr("A part with this number exists already")).clicked();
+                close = ui.button(tr("Cancel")).clicked();
+            });
+        });
+        if copy {
+            let along: Vec<String> = variants.into_iter().map(|(n, _)| n).filter(|n| chosen.contains(n)).collect();
+            self.copy_with(&number, to.trim(), &along, db, prj);
+        }
+        if copy || close {
+            self.bulk.shown = None;
+        }
+        self.bulk.copy = (number, to, chosen);
     }
 
     fn paste_card(&mut self, ui: &mut egui::Ui, db: &mut PartsDb, prj: &mut Project, actions: &mut Vec<PartsAction>) {

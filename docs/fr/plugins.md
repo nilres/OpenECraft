@@ -1222,6 +1222,8 @@ nouveau les règles pour un `tag` ou tous les appareils et liste `changed` (`tag
 `components`, `graphics` et `lifecycle`. Un domaine est repris en entier ; les numéros et le fabricant restent. La
 réponse donne `changed` (`part`, `areas`). `compare_parts` donne 2 à 10 `parts` valeur par valeur comme `rows` (`field`,
 `area`, `key` d'une valeur technique, `values` dans l'ordre des articles, `differs`), avec `differences` seulement celles qui diffèrent.
+`copy_project_part` fait de l'article `part` un nouvel article `to` et copie aussi ses `variants` (ou `all_variants`) :
+elles appartiennent à la copie, et la réponse a leurs nouveaux numéros.
 
 `set_part_macro` donne à un article du projet les macros de son fabricant (`native_macro` des données de
 l'article) : `macro` est une macro de fenêtre en JSON, `panel_macro` le nom d'une macro 3D du projet avec un

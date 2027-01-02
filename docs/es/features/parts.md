@@ -181,7 +181,8 @@ rápido.
   JSON por moneda). En la línea de comandos / MCP, `set_part_data` define los textos, los precios y
   la regla de variante de un artículo del proyecto, `paste_part_data` pasa áreas elegidas de un artículo a
   muchos otros y `compare_parts` pone artículos uno al lado del otro. En la gestión de artículos, *Pasar datos…* y
-  *Comparar artículos* hacen lo mismo con los artículos marcados en el árbol.
+  *Comparar artículos* hacen lo mismo con los artículos marcados en el árbol. *Copiar* pregunta qué variantes
+  del artículo se copian también (`copy_project_part`).
 - **Datos de montaje tipificados** por artículo (pestaña *Montaje*): distancias (arriba,
   abajo, izquierda, derecha, frente, CEM, espacio de servicio), taladros de montaje con
   rosca, recortes de puerta, frontales y de cara (varios por artículo, cada uno redondo o

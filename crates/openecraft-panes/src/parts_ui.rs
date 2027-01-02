@@ -553,23 +553,7 @@ impl PartsUi {
                     }
                     let selected = self.selected.clone().filter(|n| listed(source, db, prj).iter().any(|p| &p.number == n));
                     if ui.add_enabled_ui(open && selected.is_some(), |ui| icons::text_button(ui, Icon::Copy, tr("Copy"))).inner.clicked() {
-                        let number = selected.as_deref().unwrap_or_default();
-                        let copy = match source {
-                            Source::Database => db.get(number).cloned(),
-                            Source::Project => prj.parts.iter().find(|p| p.number == number).cloned(),
-                        };
-                        if let Some(mut p) = copy {
-                            p.number = match p.is_accessory_list() {
-                                true => parts::new_list_key(),
-                                false => parts::unique_number(listed(source, db, prj), &format!("{}_COPY", p.number)),
-                            };
-                            self.selected = Some(p.number.clone());
-                            let to = p.number.clone();
-                            add(source, db, prj, p);
-                            if source == Source::Project {
-                                unknown::carry(prj, number, &to);
-                            }
-                        }
+                        self.copy_part(selected.as_deref().unwrap_or_default(), db, prj);
                     }
                     if self.checked_parts.is_empty() {
                         if ui.add_enabled_ui(open && selected.is_some(), |ui| icons::text_button(ui, Icon::Delete, tr("Delete"))).inner.clicked() {

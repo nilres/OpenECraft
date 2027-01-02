@@ -1219,6 +1219,8 @@ Exporte zeigen.
 `components`, `graphics` und `lifecycle`. Ein Bereich wird als Ganzes übernommen; Nummern und Hersteller bleiben. Die
 Antwort nennt `changed` (`part`, `areas`). `compare_parts` gibt 2 bis 10 `parts` Wert für Wert als `rows` (`field`,
 `area`, `key` eines technischen Werts, `values` in der Reihenfolge der Artikel, `differs`), mit `differences` nur die, die sich unterscheiden.
+`copy_project_part` macht aus dem Artikel `part` einen neuen Artikel `to` und kopiert seine `variants` (oder
+`all_variants`) mit: Sie gehören zur Kopie, und die Antwort hat ihre neuen Nummern.
 
 `set_part_macro` gibt einem Artikel des Projekts die Makros seines Herstellers (`native_macro` der
 Artikeldaten): `macro` ist ein Fenstermakro als JSON, `panel_macro` der Name eines 3D-Makros des Projekts mit

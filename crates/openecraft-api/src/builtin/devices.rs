@@ -366,6 +366,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| save_project_part(p, a)),
     },
     CtxSpec {
+        name: "copy_project_part",
+        help: tr_const!("Copies a part of the project as a new part with the chosen of its variants, which belong to the copy; revision, portal ID, ERP and PDM number stay with the source"),
+        params: &[
+            param("part", Kind::Str, tr_const!("Part number of the source, a part of the project")),
+            optional("to", Kind::Str, tr_const!("Number of the copy, which no part of the project has (default: the one of the source with _COPY)")),
+            optional("variants", Kind::List, tr_const!("Part numbers of the variants to copy along (default none)")),
+            optional("all_variants", Kind::Bool, tr_const!("Copy all variants of the part along")),
+        ],
+        run: |c, a| c.edit(|p| copy_project_part(p, a)),
+    },
+    CtxSpec {
         name: "delete_project_part",
         help: tr_const!("Deletes a part from the project itself; refused while something in the project or one of its revisions names it"),
         params: &[param("part", Kind::Str, tr_const!("Part number, in the same upper and lower case"))],
@@ -1157,6 +1168,24 @@ fn save_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
     };
     Ok(json!({ "saved": number, "replaced": replaced }))
+}
+
+fn copy_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let number = a.req("part").trim();
+    let source = prj.parts.iter().find(|p| p.number == number).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Part {} is not in the project", number)))?;
+    parts::refuse_list(source)?;
+    let to = match a.str("to").map(str::trim).filter(|t| !t.is_empty()) {
+        Some(to) if prj.parts.iter().any(|p| p.number == to) => return Err(tr_fmt!("The project has a part {} already", to)),
+        Some(to) => to.to_string(),
+        None => parts::unique_number(&prj.parts, &format!("{number}_COPY")),
+    };
+    let of_part: Vec<String> = prj.parts.iter().filter(|p| p.variant_of == number).map(|p| p.number.clone()).collect();
+    let variants = if a.flag("all_variants") { of_part.clone() } else { texts_of(a, "variants")? };
+    if let Some(other) = variants.iter().find(|v| !of_part.contains(v)) {
+        return Err(tr_fmt!("{} is no variant of {}", other, number));
+    }
+    let made = parts::copy_part(prj, number, &to, &variants).ok_or_else(|| unknown_part(Some(prj), number, None))?;
+    Ok(json!({ "copied": number, "to": to, "variants": made[1..] }))
 }
 
 fn delete_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {

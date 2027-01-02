@@ -155,7 +155,8 @@ used, so a large database opens quickly.
   is part of. CSV column `Prices` (a JSON object by currency). On the command line / MCP
   `set_part_data` sets the texts, the prices and the variant rule of a part of the project,
   `paste_part_data` puts chosen areas of a part on many others and `compare_parts` sets parts side by side. In the parts management,
-  *Paste data…* and *Compare parts* do the same with the parts checked in the tree.
+  *Paste data…* and *Compare parts* do the same with the parts checked in the tree. *Copy* asks which variants of
+  the part are copied along (`copy_project_part`).
 - **Typed mounting data** per part (tab *Mounting*): clearances (top, bottom, left,
   right, front, EMC, service space), mounting holes with thread, door, front and face cutouts
   (several per part, each round or rectangular with its centre from the middle of the

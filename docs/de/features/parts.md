@@ -174,7 +174,8 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   Währung). Auf der Kommandozeile / MCP setzt `set_part_data` die Texte, die Preise und die
   Variantenregel eines Projektartikels, `paste_part_data` überträgt gewählte Bereiche eines Artikels auf
   viele andere, und `compare_parts` stellt Artikel nebeneinander. In der Artikelverwaltung tun
-  *Daten übertragen…* und *Artikel vergleichen* dasselbe mit den im Baum angehakten Artikeln.
+  *Daten übertragen…* und *Artikel vergleichen* dasselbe mit den im Baum angehakten Artikeln. *Kopieren* fragt, welche
+  Varianten des Artikels mitkopiert werden (`copy_project_part`).
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
   links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab
