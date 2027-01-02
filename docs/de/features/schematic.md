@@ -274,6 +274,19 @@ je Kennzeichnung zählen, sodass `&EFS/1` und `&EMA/1` beide existieren, und *Se
 Kennzeichnung sortieren* ordnet die Seiten danach. Befehle: `define_structure` (Aspekt `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+Auch der *Seitentyp* kann eine Ebene des Seitenbaums sein, allein oder unter der Struktur
+(`set_page_tree`, Ebene `page_type`). Die Gruppen tragen die Namen der Typen; die Sortierung der Seiten
+und das Inhaltsverzeichnis lassen diese Ebene aus.
+
+Wo ein Seitentyp gewählt wird (das Menü für eine neue Seite, die Seiteneigenschaften und das Register
+*Seitenvorlagen*), stehen die Typen in alphabetischer Reihenfolge, jeder mit der Marke *interaktiv* oder
+*automatisch*. Der Tooltip sagt, was ein Typ tut: ob seine Seiten ausgewertet werden, automatisch
+verbinden, aus einem Bericht erzeugt werden oder nur eine Zeichnung enthalten. Die Typen des Projekts
+(Befehl `define_page_type`) stehen zwischen den eingebauten: für eine neue Seite alle, für eine Seite oder
+eine Seitenvorlage die auf Basis des Typs ihrer Art. Eine Seitenvorlage behält ihren Typ für die daraus
+erzeugten Seiten (Befehl `set_page_template_type`). `list_pages` nennt den Typ jeder Seite und ob die
+Seite ausgewertet wird.
+
 **Aspekte, die eine Seite nur beschreiben.** *Beschreiben die Seite nur* in der Strukturverwaltung kennzeichnet
 Aspekte, die an der Seite bleiben und die ihre Betriebsmittel erben, die ihr voller Name aber weglässt: Mit
 gekennzeichnetem Ort ist Seite 3 von `=F1+MC` in Querverweisen, Auswertungen und Seitennummern `=F1/3`. Solange

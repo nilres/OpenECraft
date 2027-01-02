@@ -39,6 +39,7 @@
 0: that of the use	0: hodnota využití
 0: that of the use or of the room	0: hodnota využití nebo místnosti
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: lamely leží naplocho; 90: zavřené, vnější hrana dole; pod 0: vnější hrana nahoře
+0: the voltage of the part, unlimited without one	0: napětí artiklu, bez něj neomezeně
 1 cable duct	1 kabelový kanál
 1 connection drawn automatically	Automaticky nakresleno 1 spojení
 1 device	1 přístroj
@@ -156,6 +157,7 @@ Across flats	Rozměr klíče
 Active: a filter that is not active stays in the form and keeps every row	Aktivní: filtr, který není aktivní, zůstává ve formuláři a ponechá všechny řádky
 Actuators on the door	Ovládací prvky na dveřích
 Add I/O point texts	Přidat texty bodu V/V
+Add a cable part…	Přidat kabelový artikl…
 Add a command	Přidat příkaz
 Add a fixing here	Přidat zde upevnění
 Add a level	Přidat úroveň
@@ -170,6 +172,7 @@ Add filter	Přidat filtr
 Add folder…	Přidat složku…
 Add furniture	Přidat nábytek
 Add group	Přidat skupinu
+Add heading	Přidat nadpis
 Add missing parts of the example catalog	Přidat chybějící artikly ukázkového katalogu
 Add observer	Přidat pozorovatele
 Add pane	Přidat panel
@@ -476,6 +479,7 @@ Cancel / select tool / clear selection	Zrušit / vybrat nástroj / zrušit výb�
 Cannot be recovered	Nelze obnovit
 Cards without station: {}	Karty bez stanice: {}
 Carries this function text over to all other functions of the device	Přenese tento text funkce na všechny ostatní funkce přístroje
+Carry the sums over to the next page	Převádět součty na další stránku
 Cell temperatures of the strings	Teploty článků stringů
 Centre	Střed
 Centre on horizontal axis	Zarovnat středy na vodorovnou osu
@@ -553,6 +557,7 @@ Choose file…	Vybrat soubor…
 Choose image…	Vybrat obrázek…
 Choose pages	Vybrat stránky
 Choose the building.	Vyberte budovu.
+Choose the part by hand only	Vybírat artikl jen ručně
 Choose the symbol to draw instead	Vyberte symbol, který se nakreslí místo něj
 Choose the symbol to replace	Zvolte symbol, který se nahradí
 Chooses the pages whose structure starts with this	Vybere stránky, jejichž struktura tímto začíná
@@ -763,6 +768,7 @@ Core designations separated by blanks	Označení žil oddělená mezerami
 Core labels placed by hand	Popisy žil umístěny ručně
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Žíly 1, 2, 3 … pro překřížené vodiče, plus GNYE
 Cores against the part: not verified, the part is unknown or states none	Žíly oproti artiklu: neověřeno, artikl je neznámý nebo žádné neuvádí
+Cores needed	Potřebné žíly
 Cores of the part the cable does not have: {}	Žíly artiklu, které kabel nemá: {}
 Corner {}	Roh {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Roh: dva vodiče v pravém úhlu; při zapnutém automatickém spojování se k němu připojí připojovací body naproti jeho ramenům
@@ -834,6 +840,7 @@ Dark grid	Tmavý rastr
 Dash-dot	Čerchovaná
 Dashed	Čárkovaná
 Data entered by hand was replaced in {} macro boxes	Ručně zadaná data byla nahrazena v {} rámečcích maker
+Data of the cable, its potentials or the part is missing, so this was not compared	Chybí údaje kabelu, jeho potenciálů nebo artiklu, proto to nebylo porovnáno
 Data of the project: {}	Data projektu: {}
 Day	Den
 Daylight	Denní světlo
@@ -1093,6 +1100,7 @@ Duct fill	Zaplnění kanálu
 Duct fill limit	Mez zaplnění kanálu
 Duplicate	Duplikovat
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Např. jeden pro motor a jeden pro jeho brzdu; jinak jeden kabel na dvojici přístrojů
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Každý kabel dostane první artikl ze seznamu s dostatkem žil pro svá spojení a rezervy, nikdy tenčí nebo pro nižší napětí.
 Each click into the page places the next one; Esc ends it	Každé kliknutí do stránky umístí další; Esc to ukončí
 Each device tag of the column links to its device on a report page	Každé označení zařízení ve sloupci odkazuje na stránce sestavy na své zařízení
 Each example builds on the one before and shows more of the features.	Každý příklad navazuje na předchozí a ukazuje více funkcí.
@@ -1169,6 +1177,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Každý otvor a výřez se vyrobí podle výkresu.
 Every item of the scope that meets the conditions must meet the requirement.	Každý prvek rozsahu, který splňuje podmínky, musí splňovat požadavek.
 Every library item that can be judged is used.	Každá položka knihovny, kterou lze posoudit, se používá.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Každá nová hodnota sloupce stojí v nadpisu nad svými řádky, první sloupec jako vnější; řádky se podle nich řadí
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Každý artikl projektu s množstvím a přístroji, podle výrobce, skupiny produktů nebo struktury: změna množství, nahrazení artiklů
 Every project without a value of its own takes this one	Každý projekt bez vlastní hodnoty převezme tuto
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Každé spuštění začíná bez projektu: poslední projekty, demonstrační a ukázkové projekty a výukový kurz
@@ -1427,6 +1436,7 @@ Harness {} has blanks around its tag: remove them	Svazek {} má kolem značky me
 Head (CPU / coupler)	Hlavní modul (CPU / sběrnicový modul)
 Header	Záhlaví
 Header row	Řádek záhlaví
+Headings	Nadpisy
 Heat map	Tepelná mapa
 Heated to {} % of what trips it	Zahřátí na {} % hodnoty vybavení
 Heating elements, heating circuit manifolds and control boxes	Topná tělesa, rozdělovače topných okruhů a regulační boxy
@@ -2030,6 +2040,7 @@ New page	Nová stránka
 New page after the current one	Nová stránka za aktuální
 New page from template	Nová stránka ze šablony
 New page in this section	Nová stránka v tomto oddílu
+New page of type {}	Nová stránka typu {}
 New pages for every group (strip, plug, cable, device …)	Nové stránky pro každou skupinu (svorkovnice, konektor, kabel, přístroj …)
 New partition	Nová přepážka
 New plate on stand-offs	Nová deska na distančních sloupcích
@@ -2094,6 +2105,7 @@ No blinds	Žádné stínění
 No bus systems.	Žádné sběrnicové systémy.
 No busbar	Bez přípojnice
 No cable passage to {}: wires to it are not routed	Žádná kabelová průchodka do {}: vodiče tam se nevedou
+No cable to choose a part for.	Žádný kabel, pro který by se vybíral artikl.
 No cables defined.	Nejsou definovány žádné kabely.
 No cables yet. Draw a cable definition across wires or add a cable.	Zatím žádné kabely. Nakreslete definici kabelu přes vodiče nebo přidejte kabel.
 No change requests yet.	Zatím žádné požadavky na změnu.
@@ -2133,6 +2145,7 @@ No other cabinet in the project	V projektu není jiný rozváděč
 No other symbol fits these placements	Těmto umístěním nevyhovuje žádný jiný symbol
 No panel items: place the devices in the panel layout.	Žádné prvky rozváděče: umístěte přístroje v rozvržení rozváděče.
 No part matches.	Žádný díl neodpovídá.
+No part of the list fits	Žádný artikl ze seznamu nevyhovuje
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Zatím žádné artikly označené pro montáž na podlahu. Označte artikl ve správě artiklů: editor artiklů › Montážní data › Montáž na podlahu.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Zatím žádné artikly označené pro montáž na stěnu. Označte artikl ve správě artiklů: editor artiklů › Montážní data › Montáž na stěnu.
 No parts of the product group Cables in the parts database.	V databázi artiklů nejsou žádné artikly skupiny produktů Kabely.
@@ -3128,6 +3141,9 @@ Select an item in the list or in the 3D view.	Vyberte prvek v seznamu nebo ve 3D
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Vyberte a přetáhněte prvky; úchyty vybraného mění jeho velikost, kulatý úchyt jím otáčí; Del odstraní
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Vyberte a přetáhněte uzly a obrysy, rohy vybraného obrysu a jeho kulatý úchyt; tažením pozadí posunete zobrazení, kolečkem myši změníte měřítko
 Select assembly	Vybrat sestavu
+Select cable parts	Vybrat kabelové artikly
+Select cable parts leaves this cable alone	Příkaz Vybrat kabelové artikly se tohoto kabelu nedotkne
+Select cable parts…	Vybrat kabelové artikly…
 Select device	Vybrat přístroj
 Select none	Nevybrat nic
 Select objects on the page first	Nejprve vyberte objekty na stránce
@@ -3327,6 +3343,7 @@ Source project	Zdrojový projekt
 Space	Mezerník
 Space behind the door that devices must keep free (door-mounted devices, handles)	Prostor za dveřmi, který musí přístroje ponechat volný (přístroje montované do dveří, rukojeti)
 Space kept free of routes, or for one class only: click two corners	Prostor bez tras nebo jen pro jednu třídu: klikněte na dva rohy
+Spare cores	Rezervní žíly
 Spare terminal {} added to {}	Rezervní svorka {} přidána do {}
 Spare terminals	Rezervní svorky
 Special text	Speciální text
@@ -3400,6 +3417,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Podprojekt ulo
 Subproject {} inserted: {} pages replaced by {}	Podprojekt {} vložen: {} stránek nahrazeno {}
 Subprojects	Podprojekty
 Subsystem {}	Subsystém {}
+Subtotals	Mezisoučty
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Například =A1+CAB1 nebo =A*, včetně nižších úrovní. Díly, překlady, uspořádání vlastností a kódy stránek nemají ve struktuře místo, a proto zůstanou.
 Suffix	Přípona
 Suggested texts	Navržené texty
@@ -3626,6 +3644,7 @@ The linked file is not found; the embedded copy is drawn	Propojený soubor nebyl
 The list changed since it was shown	Seznam se změnil od jeho zobrazení
 The list changed since it was shown. Try again.	Seznam se od zobrazení změnil. Zkuste to znovu.
 The list changed since it was shown; nothing was changed.	Seznam se od zobrazení změnil; nic nebylo změněno.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	Seznam je prázdný: v úvahu přichází každý kabelový artikl, nejprve nejbližší průřez a pak nejméně žil.
 The list is not complete.	Seznam není úplný.
 The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Seznam vodičů vybraných na zobrazené stránce, exportovaných i neexportovaných; nezaznamenají se jako exportované
 The local recovery copy is of {}: your latest changes are not in it yet	Místní obnovovací kopie je z {}: vaše poslední změny v ní ještě nejsou
@@ -3803,6 +3822,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Stavy přístrojů a hodnoty v měřicích bodech v průběhu času simulace
 The status bar counts the coordinates in steps of the grid instead of mm	Stavový řádek počítá souřadnice v krocích mřížky místo v mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Krok šipek, které posouvají výběr nebo kurzor klávesnice: velikost mřížky nebo vlastní krok
+The sums of the total row below the rows of every heading	Součty součtového řádku pod řádky každého nadpisu
+The sums so far below the last row of a page that continues and above the first row of the next one	Dosavadní součty pod posledním řádkem stránky, která pokračuje, a nad prvním řádkem další
 The sun does not rise or set on this day	Slunce tento den nevychází ani nezapadá
 The sun is below the horizon	Slunce je pod obzorem
 The sun is seen from a seat	Slunce je vidět z místa k sezení
@@ -3841,6 +3862,8 @@ The {} marked terminals of {}	Označené svorky ({}) z {}
 Their places, sizes and busbars are set in the Buildings pane.	Jejich místa, rozměry a přípojnice se nastavují v panelu Budovy.
 Theme	Motiv
 Then by…	Potom podle…
+Then choose their parts from the preselection list	Potom vybrat jejich artikly ze seznamu předvýběru
+Then number the generated cables	Potom očíslovat vytvořené kabely
 There are several planned devices {} in the segment: change the tag of one of them	V segmentu je několik plánovaných přístrojů {}: změňte označení jednoho z nich
 There are several segments {}: rename one of them	Existuje několik segmentů {}: jeden z nich přejmenujte
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Tyto aspekty zůstávají na stránce a její zařízení je dědí, ale úplný název stránky, křížové odkazy a čísla stránek je vynechávají
@@ -4029,6 +4052,7 @@ Visible	Viditelná
 Voltage (line to line)	Napětí (sdružené)
 Voltage at maximum power	Napětí při maximálním výkonu
 Voltage drop: {} V ({} %)	Úbytek napětí: {} V ({} %)
+Voltage up to	Napětí do
 Voltage: {} V AC	Napětí: {} V AC
 Voltage: {} V DC	Napětí: {} V DC
 WASM plugin (ZIP)	Plugin WASM (ZIP)
@@ -4239,6 +4263,7 @@ empty	prázdná
 from the definition point on page {}	z bodu definice na stránce {}
 from the parts	z artiklů
 from the wire	z vodiče
+from this many cores in use	od tohoto počtu použitých žil
 given	zadaná
 horizontal	vodorovně
 if	pokud
@@ -4330,6 +4355,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (ve vývoji)
 {} (locked by {})	{} (uzamkl {})
 {} (missing)	{} (chybí)
+{} (new)	{} (nový)
 {} (no such device)	{} (zařízení neexistuje)
 {} (not defined)	{} (nedefinováno)
 {} (not placed in the layout)	{} (není umístěno v rozvržení)

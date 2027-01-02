@@ -322,6 +322,7 @@ An option cannot hide all pages	Eine Option kann nicht alle Seiten ausblenden	Un
 An outline has 3 to {} corners, not {}	Eine Kontur hat 3 bis {} Ecken, nicht {}	Un contour a de 3 à {} sommets, pas {}	Un contorno tiene de 3 a {} esquinas, no {}
 Analog input module	Analogeingabebaugruppe	Module d'entrées analogiques	Módulo de entradas analógicas
 Analog output module	Analogausgabebaugruppe	Module de sorties analogiques	Módulo de salidas analógicas
+Analysed: its symbols and wires give devices, connections and reports	Ausgewertet: Symbole und Leitungen ergeben Betriebsmittel, Verbindungen und Berichte	Analysée : ses symboles et ses fils donnent des appareils, des liaisons et des rapports	Analizada: sus símbolos y cables dan dispositivos, conexiones e informes
 Analysis	Analyse	Analyse	Análisis
 Another computer or user than the one of the session file answers as the host of the project: nothing is sent to it	Ein anderer Computer oder Benutzer als der der Sitzungsdatei antwortet als Host des Projekts: Ihm wird nichts gesendet	Un autre ordinateur ou utilisateur que celui du fichier de session répond comme hôte du projet : rien ne lui est envoyé	Otro equipo o usuario que el del archivo de sesión responde como anfitrión del proyecto: no se le envía nada
 Another drawing of {} needs its connection points: the same designations in the same places	Eine weitere Zeichnung von {} braucht seine Anschlusspunkte: dieselben Bezeichnungen an denselben Stellen	Un autre dessin de {} a besoin de ses points de connexion : les mêmes repères aux mêmes endroits	Otro dibujo de {} necesita sus puntos de conexión: las mismas designaciones en los mismos lugares
@@ -449,6 +450,7 @@ Bridge rectifier block	Brückengleichrichter (Block)	Pont redresseur (bloc)	Puen
 Bridge rectifier, form B	Brückengleichrichter, Form B	Pont redresseur, forme B	Puente rectificador, forma B
 Bridge rectifier, form C	Brückengleichrichter, Form C	Pont redresseur, forme C	Puente rectificador, forma C
 Bridge rectifier, form D	Brückengleichrichter, Form D	Pont redresseur, forme D	Puente rectificador, forma D
+Brought forward	Übertrag von der vorigen Seite	Report	Suma anterior
 Buffer tank with four nozzles	Pufferspeicher mit vier Anschlüssen	Ballon tampon à quatre piquages	Depósito de inercia con cuatro conexiones
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Die Grundrisse der Blätter als Gebäude mit Ebenen und Räumen im Layout aufbauen, mit ihren Türen und Geräten; ein solches Blatt wird die Installationsplanseite seiner Ebene	Construire les plans des feuilles comme un bâtiment avec niveaux et salles dans l'espace de montage, avec leurs portes et appareils ; une telle feuille devient la page de plan d'installation de son niveau	Construir los planos de las hojas como un edificio con niveles y salas en el espacio de montaje, con sus puertas y aparatos; una hoja así pasa a ser la página de plano de instalación de su nivel
 Building (levels and rooms as locations)	Gebäude (Geschosse und Räume als Orte)	Bâtiment (niveaux et pièces comme emplacements)	Edificio (plantas y salas como ubicaciones)
@@ -570,6 +572,7 @@ Capacitor	Kondensator	Condensateur	Condensador
 Capacitor (NFPA)	Kondensator (NFPA)	Condensateur (NFPA)	Condensador (NFPA)
 Capacitor, polarized	Kondensator, gepolt	Condensateur polarisé	Condensador polarizado
 Card supply	Kartenversorgung	Alimentation de carte	Alimentación de tarjeta
+Carried forward	Übertrag	À reporter	Suma y sigue
 Category tree of the part browser	Kategoriebaum der Artikelauswahl	Arborescence des catégories de l'explorateur d'articles	Árbol de categorías del explorador de artículos
 Ceiling	Decke	Plafond	Techo
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Zelltemperaturen: {} °C (U max), {} °C (U mittel), {} °C (U min)	Températures de cellule : {} °C (U max), {} °C (U moy.), {} °C (U min)	Temperaturas de célula: {} °C (U máx.), {} °C (U media), {} °C (U mín.)
@@ -726,6 +729,7 @@ Connections by source and target	Verbindungen nach Quelle und Ziel	Liaisons par 
 Connections of the conductors	Verbindungen der Leiter	Connexions des conducteurs	Conexiones de los conductores
 Connector pin-outs and flat cables	Steckerbelegungen und Flachbandkabel	Brochages des connecteurs et câbles plats	Asignación de pines de conectores y cables planos
 Connector pin-outs: mating faces and pin tables (SVG)	Steckerbelegungen: Steckseiten und Pintabellen (SVG)	Brochages des connecteurs : faces d'accouplement et tableaux des broches (SVG)	Asignación de pines: caras de acoplamiento y tablas de pines (SVG)
+Connects automatically: the connections are made from the drawing	Verbindet automatisch: Die Verbindungen entstehen aus der Zeichnung	Connecte automatiquement : les liaisons sont tirées du dessin	Conecta automáticamente: las conexiones se obtienen del dibujo
 Contact material	Kontaktmaterial	Matériau des contacts	Material de los contactos
 Contactor (single-line)	Schütz (einpolig dargestellt)	Contacteur (unifilaire)	Contactor (unifilar)
 Contactor at least (AC-3)	Schütz mindestens (AC-3)	Contacteur au moins (AC-3)	Contactor como mínimo (AC-3)
@@ -1008,6 +1012,7 @@ Downwards	Nach unten	Vers le bas	Hacia abajo
 Drag chain	Energiekette	Chaîne porte-câbles	Cadena portacables
 Drawing element	Zeichnungselement	Élément de dessin	Elemento de dibujo
 Drawing number	Zeichnungsnummer	Numéro de plan	Número de plano
+Drawing only: takes no functions	Nur Zeichnung: nimmt keine Funktionen auf	Dessin seul : n'accepte aucune fonction	Solo dibujo: no admite funciones
 Drawn	Gezeichnet	Dessiné	Dibujado
 Drill	Bohrer	Foret	Broca
 Drilling	Bohren	Perçage	Taladrado
@@ -1796,6 +1801,7 @@ Macro {}: value {} of {}: {}	Makro {}: Wert {} von {}: {}	Macro {} : valeur {} d
 Macro {}: {}	Makro {}: {}	Macro {} : {}	Macro {}: {}
 Macro: name	Makro: Name	Macro : nom	Macro: nombre
 Macros {} and {} have the same item number {}	Die Makros {} und {} haben dieselbe Elementnummer {}	Les macros {} et {} ont le même numéro d'élément {}	Las macros {} y {} tienen el mismo número de elemento {}
+Made from a report	Aus einem Bericht erzeugt	Créée à partir d'un rapport	Creada a partir de un informe
 Magnetic sensor	Magnetsensor	Capteur magnétique	Sensor magnético
 Magnetic trip current	Magnetischer Auslösestrom	Courant de déclenchement magnétique	Corriente de disparo magnético
 Main bonding	Schutzpotentialausgleich	Liaison équipotentielle principale	Conexión equipotencial principal
@@ -2172,6 +2178,7 @@ Not actuated	Nicht betätigt	Non actionné	No accionado
 Not an EPLAN project export (the root of the file is not of the type Project)	Kein EPLAN-Projektexport (die Wurzel der Datei ist nicht vom Typ Project)	Pas un export de projet EPLAN (la racine du fichier n'est pas de type Project)	No es una exportación de proyecto EPLAN (la raíz del archivo no es del tipo Project)
 Not an Excel workbook (.xlsx)	Keine Excel-Arbeitsmappe (.xlsx)	Pas un classeur Excel (.xlsx)	No es un libro de Excel (.xlsx)
 Not an image	Kein Bild	Pas une image	No es una imagen
+Not analysed: its symbols and wires give no connections	Nicht ausgewertet: Symbole und Leitungen ergeben keine Verbindungen	Non analysée : ses symboles et ses fils ne donnent aucune liaison	No analizada: sus símbolos y cables no dan conexiones
 Not bounds as min..max: {}	Keine Grenzen als min..max: {}	Pas des bornes de la forme min..max : {}	No son límites como min..max: {}
 Not connected	Nicht aufgelegt	Non raccordé	No conectado
 Not every conflict is decided	Nicht jeder Konflikt ist entschieden	Tous les conflits ne sont pas décidés	No están decididos todos los conflictos
@@ -2455,12 +2462,14 @@ Page structure (=A1+CAB1)	Seitenstruktur (=A1+CAB1)	Structure de la page (=A1+CA
 Page that could not be read	Seite, die nicht gelesen werden konnte	Page qui n'a pas pu être lue	Página que no se pudo leer
 Page types	Seitentypen	Types de page	Tipos de página
 Page {} already exists	Seite {} existiert bereits	La page {} existe déjà	La página {} ya existe
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Seite {} kann den Seitentyp {} nicht annehmen: Er basiert nicht auf dem Typ ihrer Art ({})	La page {} ne peut pas prendre le type de page {} : il n'est pas basé sur le type de son genre ({})	La página {} no puede tomar el tipo de página {}: no se basa en el tipo de su clase ({})
 Page {} does not name its rule: generate the pages first, or make it your own in its properties	Seite {} nennt ihre Regel nicht: zuerst die Seiten erzeugen oder sie in ihren Eigenschaften zur eigenen Seite machen	La page {} ne nomme pas sa règle : générez d'abord les pages, ou faites-en votre page dans ses propriétés	La página {} no nombra su regla: genere primero las páginas o hágala suya en sus propiedades
 Page {} has fixed content	Die Seite {} hat einen festen Inhalt	La page {} a un contenu fixe	La página {} tiene un contenido fijo
 Page {} has no generated symbol or text {}	Seite {} hat kein erzeugtes Symbol und keinen erzeugten Text {}	La page {} n'a pas de symbole ni de texte généré {}	La página {} no tiene ningún símbolo o texto generado {}
 Page {} has no single-line symbols	Seite {} hat keine einpoligen Symbole	La page {} n'a pas de symboles unifilaires	La página {} no tiene símbolos unifilares
 Page {} has two PDM document links, the older one by its name is kept apart	Seite {} hat zwei PDM-Dokumentverknüpfungen, die ältere über ihren Namen wird getrennt aufbewahrt	La page {} a deux liens de document PDM, l'ancien par son nom est conservé à part	La página {} tiene dos vínculos de documento PDM, el antiguo por su nombre se guarda aparte
 Page {} holds a value that is not a finite number ({}): correct it before the revision copies it	Die Seite {} enthält einen Wert, der keine endliche Zahl ist ({}): Korrigieren Sie ihn, bevor die Revision ihn kopiert	La page {} contient une valeur qui n'est pas un nombre fini ({}) : corrigez-la avant que la révision ne la copie	La página {} contiene un valor que no es un número finito ({}): corríjalo antes de que la revisión lo copie
+Page {} holds functions, which a graphic page type does not take: {}	Seite {} enthält Funktionen, die ein Grafik-Seitentyp nicht aufnimmt: {}	La page {} contient des fonctions, qu'un type de page graphique n'accepte pas : {}	La página {} contiene funciones, que un tipo de página gráfico no admite: {}
 Page {} is a fixed page output from another project	Seite {} ist eine feste Seite aus einem anderen Projekt	La page {} est une page figée issue d'un autre projet	La página {} es una página fija de otro proyecto
 Page {} is locked	Seite {} ist gesperrt	La page {} est verrouillée	La página {} está bloqueada
 Page {} is no cover sheet	Seite {} ist kein Deckblatt	La page {} n'est pas une page de garde	La página {} no es una portada
@@ -4237,6 +4246,7 @@ Total length (m)	Gesamtlänge (m)	Longueur totale (m)	Longitud total (m)
 Total length (mm)	Gesamtlänge (mm)	Longueur totale (mm)	Longitud total (mm)
 Total of {} devices	Summe von {} Geräten	Total de {} appareils	Total de {} dispositivos
 Total price	Gesamtpreis	Prix total	Precio total
+Total {}	Summe {}	Total {}	Total {}
 Touch sensor, 2-wire	Berührungssensor, 2-Leiter	Capteur tactile, 2 fils	Sensor táctil, 2 hilos
 Touch sensor, 3-wire	Berührungssensor, 3-Leiter	Capteur tactile, 3 fils	Sensor táctil, 3 hilos
 Trade	Gewerk	Corps de métier	Disciplina
@@ -4588,6 +4598,7 @@ auto: {} (cable {})	auto: {} (Kabel {})	auto : {} (câble {})	auto: {} (cable {}
 auto: {} (connection class {})	auto: {} (Verbindungsklasse {})	auto : {} (classe de liaison {})	auto: {} (clase de conexión {})
 auto: {} (potential {})	auto: {} (Potenzial {})	auto : {} (potentiel {})	auto: {} (potencial {})
 auto: {} (project default)	auto: {} (Projektvorgabe)	auto : {} (valeur par défaut du projet)	auto: {} (valor predeterminado del proyecto)
+automatic	automatisch	automatique	automático
 back-up {}	Back-up {}	protection d'accompagnement {}	respaldo {}
 bayed (open)	angereiht (offen)	juxtaposé (ouvert)	ensamblado (abierto)
 beige	beige	beige	beige
@@ -4849,6 +4860,7 @@ inputs and outputs with their address as a comment: AT needs PLC cards with thes
 instead of {}	statt {}	au lieu de {}	en lugar de {}
 insulation not stated, {} °C column used	Isolierung nicht angegeben, Spalte {} °C verwendet	isolant non indiqué, colonne {} °C utilisée	aislamiento no indicado, se usa la columna de {} °C
 insulation temperature of the wires missing (Electrical calculations, installation conditions)	Isolationstemperatur der Leiter fehlt (Elektrische Berechnungen, Verlegebedingungen)	température de l'isolant des fils manquante (Calculs électriques, conditions de pose)	falta la temperatura del aislamiento de los hilos (Cálculos eléctricos, condiciones de instalación)
+interactive	interaktiv	interactif	interactivo
 interruption named with its function and location, so that it does not join another of its name	Unterbrechungspunkt mit Funktion und Ort benannt, damit er sich nicht mit einem gleichnamigen verbindet	point d'interruption nommé avec sa fonction et son emplacement, pour ne pas être relié à un autre de même nom	punto de interrupción nombrado con su función y ubicación, para que no se una a otro del mismo nombre
 interruption that is not readable	nicht lesbarer Unterbrechungspunkt	point d'interruption illisible	punto de interrupción no legible
 interruptions of one name in several functions or locations the source does not join: a net for each	gleichnamige Unterbrechungspunkte in mehreren Funktionen oder Orten, die die Quelle nicht verbindet: je ein eigenes Netz	points d'interruption de même nom dans plusieurs fonctions ou emplacements que la source ne relie pas : un réseau pour chacun	puntos de interrupción del mismo nombre en varias funciones o ubicaciones que el origen no une: una red para cada uno

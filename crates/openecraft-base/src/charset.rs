@@ -111,6 +111,19 @@ impl Charset {
     }
 }
 
+/// `s` with its letters with a mark written with plain letters (`Übersicht` as `Uebersicht`), to put texts in
+/// alphabetical order.
+pub fn plain(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        match plain_letters(c) {
+            Some(letters) => out.push_str(letters),
+            None => out.push(c),
+        }
+    }
+    out
+}
+
 /// A letter with a mark written with plain letters.
 fn plain_letters(c: char) -> Option<&'static str> {
     Some(match c {

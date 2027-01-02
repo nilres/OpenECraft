@@ -156,6 +156,7 @@ An option cannot hide all pages	Een optie kan niet alle pagina's verbergen
 An outline has 3 to {} corners, not {}	Een contour heeft 3 tot {} hoeken, niet {}
 Analog input module	Analoge ingangsmodule
 Analog output module	Analoge uitgangsmodule
+Analysed: its symbols and wires give devices, connections and reports	Geanalyseerd: de symbolen en draden geven apparaten, verbindingen en rapporten
 Analysis	Analyse
 Another program changed library items of the master library during the send: the contents before that are in {}	Een ander programma heeft tijdens het verzenden items van de hoofdbibliotheek gewijzigd: de inhoud van daarvoor staat in {}
 Another program is writing the project folder {} and does not finish: nothing was written. Try again	Een ander programma schrijft de projectmap {} en komt niet klaar: er is niets geschreven. Probeer het opnieuw
@@ -246,6 +247,7 @@ Bridge rectifier block	Bruggelijkrichter (blok)
 Bridge rectifier, form B	Bruggelijkrichter, vorm B
 Bridge rectifier, form C	Bruggelijkrichter, vorm C
 Bridge rectifier, form D	Bruggelijkrichter, vorm D
+Brought forward	Transport van vorige pagina
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	De plattegronden van de bladen opbouwen als gebouw met niveaus en ruimtes in de montageruimte, met hun deuren en apparaten; zo'n blad wordt de installatieplanpagina van zijn niveau
 Building (levels and rooms as locations)	Gebouw (verdiepingen en ruimten als locaties)
 Building 1	Gebouw 1
@@ -325,6 +327,7 @@ Capacitive sensor, 2-wire	Capacitieve sensor, 2-draads
 Capacitive sensor, 3-wire	Capacitieve sensor, 3-draads
 Capacitor	Condensator
 Capacitor, polarized	Condensator, gepolariseerd
+Carried forward	Transport
 Category tree of the part browser	Categorieboom van de artikelbrowser
 Ceiling	Plafond
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celtemperaturen: {} °C (U max), {} °C (U gem.), {} °C (U min)
@@ -430,6 +433,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	Verb
 Connections of the conductors	Verbindingen van de geleiders
 Connector pin-outs and flat cables	Pinbezettingen van connectoren en platte kabels
 Connector pin-outs: mating faces and pin tables (SVG)	Pinbezettingen: steekzijden en pintabellen (SVG)
+Connects automatically: the connections are made from the drawing	Verbindt automatisch: de verbindingen ontstaan uit de tekening
 Contact material	Contactmateriaal
 Contactor (single-line)	Magneetschakelaar (eenlijnig)
 Contactor at least (AC-3)	Magneetschakelaar minimaal (AC-3)
@@ -647,6 +651,7 @@ Downward shift of the connection point designations	Verschuiving van de aansluit
 Downwards	Naar beneden
 Drag chain	Sleepketting
 Drawing number	Tekeningnummer
+Drawing only: takes no functions	Alleen tekening: neemt geen functies op
 Drawn	Getekend
 Drill	Boor
 Drilling	Boren
@@ -1239,6 +1244,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Bijwerken van het kader tekent in plaats daarvan die van norm {}
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Macro {}: het updateschema neemt maar enkele van de kaders, en het project bewaart één macro per naam. Werk alle kaders ervan bij
 Macros {} and {} have the same item number {}	Macro's {} en {} hebben hetzelfde itemnummer {}
+Made from a report	Gemaakt uit een rapport
 Magnetic sensor	Magnetische sensor
 Magnetic trip current	Magnetische uitschakelstroom
 Main bonding	Hoofdpotentiaalvereffening
@@ -1503,6 +1509,7 @@ Not a voltage in V: {}	Geen spanning in V: {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Geen draadkleurcode: {} (één tot zes letters, bijv. LBU)
 Not actuated	Niet bediend
 Not an Excel workbook (.xlsx)	Geen Excel-werkmap (.xlsx)
+Not analysed: its symbols and wires give no connections	Niet geanalyseerd: de symbolen en draden geven geen verbindingen
 Not connected	Niet aangesloten
 Not found	Niet gevonden
 Not grouped	Niet gegroepeerd
@@ -1692,7 +1699,9 @@ Page property of the property database (by key)	Pagina-eigenschap van de eigensc
 Page structure (=A1+CAB1)	Paginastructuur (=A1+CAB1)
 Page types	Paginatypen
 Page {} already exists	Pagina {} bestaat al
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} kan het paginatype {} niet aannemen: het is niet gebaseerd op het type van haar soort ({})
 Page {} has no single-line symbols	Pagina {} heeft geen eenlijnige symbolen
+Page {} holds functions, which a graphic page type does not take: {}	Pagina {} bevat functies, die een grafisch paginatype niet aanneemt: {}
 Page {} is locked	Pagina {} is vergrendeld
 Page {} is no schematic, overview or graphics page: it takes no objects	Pagina {} is geen schema-, overzichts- of grafische pagina: er kunnen geen objecten op
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} is uitbesteed in deelproject {}: voeg het deelproject eerst weer in of verwerp het
@@ -2772,6 +2781,7 @@ Tool {} has no usable size	Gereedschap {} heeft geen bruikbare maat
 Total length (m)	Totale lengte (m)
 Total length (mm)	Totale lengte (mm)
 Total price	Totale prijs
+Total {}	Totaal {}
 Touch sensor, 2-wire	Aanraaksensor, 2-draads
 Touch sensor, 3-wire	Aanraaksensor, 3-draads
 Trade	Vakgebied
@@ -3004,6 +3014,7 @@ auto: {} (cable {})	auto: {} (kabel {})
 auto: {} (connection class {})	auto: {} (verbindingsklasse {})
 auto: {} (potential {})	auto: {} (potentiaal {})
 auto: {} (project default)	auto: {} (projectstandaard)
+automatic	automatisch
 back-up {}	back-up {}
 bayed (open)	gekoppeld (open)
 below	onder
@@ -3047,6 +3058,7 @@ in {}	in {}
 in-line	doorgang
 incl.	incl.
 instead of {}	in plaats van {}
+interactive	interactief
 intolerable	ondraaglijk
 ip (kA)	ip (kA)
 is	is
