@@ -386,6 +386,11 @@ fn rooms_show_their_description_and_text_heights_are_kept() {
     let t = texts(&prj);
     let (n, d) = (t.0.iter().find(|t| t.1 == name).expect("identifier"), t.0.iter().find(|t| t.1 == "Office").expect("description"));
     assert!(d.0.y > n.0.y, "the description below the identifier");
+    let mut german = prj.clone();
+    german.languages.targets = vec!["de".into()];
+    german.languages.display = vec!["de".into()];
+    german.languages.set("Office", "de", "Büro");
+    assert!(texts(&german).0.iter().any(|t| t.1 == "Büro"), "in the display language");
     let last = prj.pages.len() - 1;
     prj.pages[last].plan.room_names = false;
     let t = texts(&prj);

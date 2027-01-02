@@ -1,0 +1,1 @@
+- **Frequency and counter potentials:** a potential definition states its frequency and the potentials a consumer on it may also be connected to; the check of the potential definitions reports a consumer between two that do not go together. `set_potential` takes `frequency` and `counter_potentials`.

@@ -131,3 +131,29 @@ fn a_view_that_cannot_be_had_is_asked_for_again_only_after_a_change() {
     pane.update(&mut s, &plugins, &PaneViews::default());
     assert!(pane.kept.is_some() && pane.error.is_none());
 }
+
+/// F06.7: a click chooses one connection, Ctrl adds or takes away, Shift chooses a range.
+#[test]
+fn connections_are_chosen_like_files() {
+    let ctx = egui::Context::default();
+    let mut s = session(sample::demo_project());
+    let mut pane = ConnectionsPane::default();
+    frame(&ctx, &mut pane, &mut s);
+    frame(&ctx, &mut pane, &mut s);
+    let all: Vec<u64> = pane.units().map(|u| u.wires[0].1).collect();
+    let (plain, ctrl, shift) = (egui::Modifiers::default(), egui::Modifiers::COMMAND, egui::Modifiers::SHIFT);
+    pane.choose(all[1], plain);
+    assert_eq!(pane.chosen, BTreeSet::from([all[1]]));
+    pane.choose(all[4], shift);
+    assert_eq!(pane.chosen, all[1..=4].iter().copied().collect());
+    pane.choose(all[2], ctrl);
+    assert!(!pane.chosen.contains(&all[2]) && pane.chosen.len() == 3);
+    pane.choose(all[6], ctrl);
+    assert_eq!(pane.chosen.len(), 4);
+    pane.choose(all[0], plain);
+    assert_eq!(pane.chosen, BTreeSet::from([all[0]]));
+    // The values of several: what they share, nothing where they differ.
+    let unit = |number: &str, color: &str| WireUnit { number: number.into(), color: color.into(), ..Default::default() };
+    let (a, b) = (unit("1", "BU"), unit("2", "BU"));
+    assert_eq!(Typed::of(&[&a, &b]), Typed { color: "BU".into(), ..Default::default() });
+}

@@ -13,6 +13,7 @@ use openecraft_core::core_rules;
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{LineMedia, Shield, ShieldExtent};
 use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
+use openecraft_core::model::wiring_rules::{Shape, WiringRule};
 use openecraft_core::model::{Cable, Project};
 use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::Part;
@@ -38,6 +39,23 @@ impl Plugin for Routing {
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
 /// others change the project as typed ops.
 pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
+        name: "wiring_rules",
+        help: tr_const!("Shows the rules by which order_wiring wires the nets whose targets are not drawn, and sets those given. The first rule for a net counts; without one the net gets the shortest chain"),
+        params: &[
+            optional("rules", Kind::List, tr_const!("The rules in their order: objects with kind (type of potential: l, n, pe, dc_plus, dc_minus, signal or other) and potential (names separated by commas, * for any characters), which say the nets it is for, shape (chain: one after the other with the shortest wires; star: all from the first; drawn: in the order of the drawing), first (tag of the device that comes first, as in potential) and by_enclosure (in a chain the devices of an enclosure one after the other)")),
+        ],
+        run: wiring_rules,
+    },
+    CtxSpec {
+        name: "order_wiring",
+        help: tr_const!("Sets the wiring order of nets as the wiring_rules of the project say, without a rule to the chain with the shortest wires in the panel layout; nets with a wiring order set by hand only where wires names them, those with drawn targets, jumpers, cables or devices not placed never"),
+        params: &[
+            optional("wires", Kind::Ids, tr_const!("Ids of wires, one of each net (default: every net)")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list the new orders, change nothing")),
+        ],
+        run: order_wiring,
+    },
     CtxSpec {
         name: "list_cable_parts",
         help: tr_const!("Lists cable parts available from the project and the built-in catalog"),
@@ -529,7 +547,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
 
 const MEDIA: Param = optional("media", Kind::Str, tr_const!("What the line bundles: cable, conduit, pipe, hose or busbar; the cores of a pipe or hose line carry hoses"));
 const CABLE_TYPE: Param = optional("cable_type", Kind::Str, tr_const!("Cable type, e.g. H07RN-F"));
-const CORES: Param = optional("cores", Kind::Str, tr_const!("Core designations separated by blanks, e.g. BN BK GY GNYE"));
+const CORES: Param = optional("cores", Kind::Str, tr_const!("Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)"));
 const CROSS_SECTION: Param = optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²"));
 const LENGTH: Param = optional("length", Kind::Num, tr_const!("Length in m"));
 const DESCRIPTION: Param = optional("description", Kind::Str, tr_const!("Description"));
@@ -1776,7 +1794,7 @@ fn edit_cable(prj: &mut Project, index: usize, a: &Args) -> Result<(), String> {
         c.cable_type = v.trim().into();
     }
     if let Some(v) = a.str("cores") {
-        c.cores = v.split_whitespace().collect::<Vec<_>>().join(" ");
+        openecraft_core::cabledef::enter_cores(c, v)?;
     }
     if let Some(v) = a.str("cross_section") {
         c.cross_section = v.trim().into();
@@ -2160,7 +2178,68 @@ fn generate_lines(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| Ok(json!({ "cables": make_lines(prj, &groups) })))
 }
 
+fn wiring_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use super::potentials::{kind_of, KINDS};
+    let now = &ctx.project().wire_settings.wiring_rules;
+    let mut rules = now.clone();
+    if let Some(list) = a.value("rules").and_then(Value::as_array) {
+        rules.0 = list.iter().map(|v| {
+            let text = |k: &str| v[k].as_str().unwrap_or_default().trim().to_string();
+            let kind = Some(text("kind")).filter(|k| !k.is_empty()).map(|k| kind_of(&k)).transpose()?;
+            let shape = match text("shape") {
+                k if k.is_empty() => Shape::default(),
+                k => Shape::from_key(&k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown way to wire a net: {} (chain, star or drawn)", k)))?,
+            };
+            Ok(WiringRule { kind, potential: text("potential"), shape, first: text("first"), by_enclosure: v["by_enclosure"].as_bool().unwrap_or_default() })
+        }).collect::<Result<_, String>>()?;
+    }
+    let list = rules.0.iter().map(|r| json!({
+        "kind": r.kind.and_then(|k| KINDS.iter().find(|x| x.1 == k)).map(|x| x.0), "potential": r.potential, "shape": r.shape.key(), "first": r.first, "by_enclosure": r.by_enclosure,
+    }));
+    let answer = json!({ "rules": list.collect::<Vec<_>>() });
+    if rules == *now {
+        return Ok(answer);
+    }
+    ctx.edit(|prj| {
+        prj.wire_settings.wiring_rules = rules;
+        Ok(answer)
+    })
+}
+
+fn order_wiring(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::netlist::{connections, pin_designation, Netlist};
+    let prj = ctx.project();
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let wires = a.value("wires").map(|_| a.ids("wires"));
+    if let Some(lost) = wires.iter().flatten().find(|w| open.net_of_wire(**w).is_none()) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", lost)));
+    }
+    let mut found = panel::shorten::shorter(prj, &open, &connections(prj, &nl, &open), wires.as_deref());
+    let locked = |s: &panel::shorten::Shorter| open.net_of_wire(s.wire.1).is_some_and(|n| n.wires.iter().any(|w| prj.pages[w.0].locked));
+    let (shut, free): (Vec<_>, Vec<_>) = found.shorter.into_iter().partition(locked);
+    found.shorter = free;
+    found.left.extend(shut.into_iter().map(|s| (s.net, tr_const!("on a released page"))));
+    let nets: Vec<Value> = found.shorter.iter().map(|s| json!({
+        "net": s.net, "wire": s.wire.1, "points": s.points.iter().map(|p| pin_designation(prj, *p)).collect::<Vec<_>>(),
+        "star": s.star, "rule": s.rule.map(|i| i + 1), "before_mm": s.lengths.map(|l| l[0].round()), "after_mm": s.lengths.map(|l| l[1].round()),
+    })).collect();
+    let saved: f32 = found.shorter.iter().filter_map(|s| s.lengths).map(|[before, after]| before - after).sum();
+    let left: Vec<Value> = found.left.iter().map(|(net, why)| json!({ "net": net, "reason": tr(why) })).collect();
+    let answer = json!({ "nets": nets, "saved_mm": saved.round(), "left": left });
+    if !a.flag("dry_run") && !found.shorter.is_empty() {
+        ctx.edit(|prj| {
+            for s in &found.shorter {
+                let order = s.points.iter().map(|p| openecraft_core::model::connection::PinKey(prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+                openecraft_core::conndef::set_order(prj, &open, s.wire.0, s.wire.1, order, s.star, true)?;
+            }
+            Ok(())
+        })?;
+    }
+    Ok(answer)
+}
+
 #[cfg(test)]
 mod hand_laid;
+
 #[cfg(test)]
 mod tests;

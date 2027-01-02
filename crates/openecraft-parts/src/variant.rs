@@ -251,6 +251,29 @@ pub fn push_with_bases(parts: &mut Vec<Part>, number: &str, find: &dyn Fn(&str) 
     added
 }
 
+/// Part `number` as new records (roadmap F13.5): the copy `to` first, then a copy of each of its `variants`, which belong
+/// to `to`. A variant whose number begins with `number` begins with `to` instead, another gets `_COPY` behind it, counted
+/// on while the number is `taken`. What names the one record in another system (revision, portal ID, ERP and PDM number)
+/// stays with the source. None when `find` lacks one of the parts, or a part of `variants` is no variant of it.
+pub fn copies(number: &str, to: &str, variants: &[String], find: &dyn Fn(&str) -> Option<Part>, taken: &dyn Fn(&str) -> bool) -> Option<Vec<Part>> {
+    let record = |part: Part, number: String| Part { number, revision: 0, modified: 0, portal_id: String::new(), erp_number: String::new(), pdm_number: String::new(), ..part };
+    let source = find(number)?;
+    let mut base = record(source, to.to_string());
+    if !base.variant.is_empty() {
+        // Beside its source it is a further variant of the same base.
+        base.variant = id_of(&base.variant_of, to);
+    }
+    let mut out = vec![base];
+    for variant in variants {
+        let part = find(variant).filter(|p| p.variant_of == number)?;
+        let wished = variant.strip_prefix(number).filter(|rest| !rest.is_empty()).map_or_else(|| format!("{variant}_COPY"), |rest| format!("{to}{rest}"));
+        let free = |n: &String| !taken(n) && out.iter().all(|p| p.number != *n);
+        let new = std::iter::once(wished.clone()).chain((1..).map(|i| format!("{wished}_{i}"))).find(free)?;
+        out.push(Part { variant_of: to.to_string(), ..record(part, new) });
+    }
+    Some(out)
+}
+
 /// The base a part takes fields from; empty for a whole part.
 fn base_of(part: &Part) -> String {
     if part.inherits() { part.variant_of.clone() } else { String::new() }
