@@ -9,7 +9,7 @@ use openecraft_core::projects::{self, Batch, Database, Entry};
 use openecraft_core::rescue::Rescue;
 use openecraft_core::storage::{merge, INDEX_EXT};
 use openecraft_core::store::{layout, is_split_index, undecided, ArchiveStore, FolderStore, ProjectFolder, ProjectFolderStore};
-use openecraft_core::{restore, subproject, transfer};
+use openecraft_core::{restore, subproject, transfer, working_sections};
 use openecraft_core::working_copy;
 use openecraft_git::setup::{register_post_merge, register_settings, Hook, HookState, Program, Settings};
 use openecraft_git::merge_check::{renumber_args, this_computer};
@@ -18,6 +18,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Map, Value};
 use std::path::{Path, PathBuf};
 use openecraft_api::builtin::management::{page_list};
+use openecraft_api::builtin::pages::adapt;
 
 mod check_merged;
 mod merge_check;
@@ -216,9 +217,13 @@ pub static TOOLS: &[Tool] = &[
             param("path", Kind::Str, tr_const!("Project file to copy from")),
             optional("pages", Kind::Str, tr_const!("Page names, separated by ','")),
             optional("structure", Kind::Str, tr_const!("Pages whose structure starts with this, e.g. =A1+CAB1")),
+            openecraft_core::exporters::WORKING_SECTION,
             optional("after", Kind::Str, tr_const!("Page after which the copies are inserted (default: at the end)")),
             optional("tag_map", Kind::Str, tr_const!("New device tags for the copies as old=new, separated by ',', e.g. -K1=-K11,-Q2=-Q12")),
             optional("without_parts", Kind::Bool, tr_const!("Copies the devices and cables without their parts")),
+            optional("fit_structure", Kind::Bool, tr_const!("Leaves out the structure aspects the pages of this project do not use")),
+            adapt::ASSIGNMENT, adapt::FUNCTION, adapt::INSTALLATION, adapt::LOCATION, adapt::OTHER, adapt::PRODUCT, adapt::DOCUMENT,
+            adapt::ADAPT, adapt::OVERWRITE, adapt::AUTOMATIC_NAMES,
         ],
         needs_project: true,
         run: copy_pages_from_project,
@@ -1041,6 +1046,14 @@ fn map_tags(prj: &mut openecraft_core::model::Project, map: &str) -> Result<(), 
 fn copy_pages_from_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = Path::new(a.req("path"));
     let mut from = s.read_project(path)?;
+    // By the tags the devices have in the file, before they are mapped.
+    let section = match a.str("working_section").map(str::trim).filter(|n| !n.is_empty()) {
+        Some(name) => {
+            let members = working_sections::members(&from, working_sections::find(&from, name)?)?;
+            Some(members.pages(&from).into_iter().map(|i| from.pages[i].id).collect::<Vec<_>>())
+        }
+        None => None,
+    };
     map_tags(&mut from, a.str("tag_map").unwrap_or_default())?;
     if a.flag("without_parts") {
         from.devices.values_mut().for_each(|d| d.parts.clear());
@@ -1048,10 +1061,20 @@ fn copy_pages_from_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     // Pages chosen by structure leave those of the panel layout and of buildings out; a
     // page named so is refused by copy_pages.
-    let named = subproject::select_pages(&from, &page_list(a), "")?;
-    let mut skipped = Vec::new();
+    let kept = |id: &u64| section.as_ref().is_none_or(|ids| ids.contains(id));
+    let (names, structure) = (page_list(a), a.str("structure").map(str::trim).unwrap_or_default());
+    let mut named = subproject::select_pages(&from, &names, "")?;
+    let mut by_filter = subproject::select_pages(&from, &[], structure)?;
+    by_filter.retain(kept);
+    if let (true, Some(ids)) = (names.is_empty() && structure.is_empty(), &section) {
+        by_filter.clone_from(ids);
+    }
+    // A page named outside the working section is told of, not left out silently.
+    let outside = from.pages.iter().filter(|p| named.contains(&p.id) && !kept(&p.id));
+    let mut skipped: Vec<String> = outside.map(|p| p.name.clone()).collect();
+    named.retain(kept);
     let mut pages = named.clone();
-    for id in subproject::select_pages(&from, &[], a.str("structure").unwrap_or_default())? {
+    for id in by_filter {
         let Some(pg) = from.pages.iter().find(|p| p.id == id) else { continue };
         if named.contains(&id) {
             continue;
@@ -1068,9 +1091,12 @@ fn copy_pages_from_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         Some(n) => openecraft_core::structure::find_page(prj, n)?.ok_or_else(|| tr_fmt!("No page {}", n))? + 1,
         None => prj.pages.len(),
     };
+    let chosen: Vec<usize> = pages.iter().filter_map(|id| from.pages.iter().position(|p| p.id == *id)).collect();
+    let start = if a.flag("fit_structure") { transfer::Adapt::fitting(&from, &chosen, prj) } else { Default::default() };
+    let adapt = adapt::adapt_of(&from, &chosen, a, start)?;
     let (source, target) = (openecraft_core::ref_drawing::base_folder(path), s.path.as_deref().and_then(openecraft_core::ref_drawing::base_folder));
     let folders = transfer::Folders { from: source.as_deref(), to: target.as_deref() };
-    let r = super::edit_copy(s, "copy_pages_from_project", |prj| transfer::copy_pages_between(&from, &pages, prj, at, folders))?;
+    let r = super::edit_copy(s, "copy_pages_from_project", |prj| transfer::copy_pages_adapted(&from, &chosen, prj, at, Some(folders), &adapt))?;
     let prj = s.project()?;
     let names: Vec<String> = r.pages.iter().filter_map(|id| prj.pages.iter().find(|p| p.id == *id)).map(|p| p.name.clone()).collect();
     let renamed: Vec<Value> = r.renamed.iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();

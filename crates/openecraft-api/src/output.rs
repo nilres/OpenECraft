@@ -945,16 +945,23 @@ pub fn preview_page(plugins: &Plugins, prj: &Project, page: usize, a: &Args) -> 
 fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
     let out = export_content(plugins, files.file_system(), need(prj)?, a, a.str("path"))?;
     let changed = serde_json::to_value(&out.changed).unwrap_or_default();
+    let left_out = out.left_out.clone();
+    let told = |mut answer: Value| {
+        if !left_out.is_empty() {
+            answer["left_out"] = json!(left_out);
+        }
+        answer
+    };
     match a.str("path") {
         Some(path) => {
             let content = out.into_bytes();
             files.write(path, &content)?;
-            Ok(json!({ "path": path, "bytes": content.len(), "changed": changed }))
+            Ok(told(json!({ "path": path, "bytes": content.len(), "changed": changed })))
         }
-        None if out.changed.is_empty() => out.text().map(Value::String).ok_or_else(|| tr("This format needs an output file (path)").to_string()),
+        None if out.changed.is_empty() && out.left_out.is_empty() => out.text().map(Value::String).ok_or_else(|| tr("This format needs an output file (path)").to_string()),
         None => {
             let content = out.text().ok_or_else(|| tr("This format needs an output file (path)").to_string())?;
-            Ok(json!({ "content": content, "changed": changed }))
+            Ok(told(json!({ "content": content, "changed": changed })))
         }
     }
 }
@@ -1013,7 +1020,10 @@ pub fn export_content(plugins: &Plugins, fs: Option<&dyn FileSystem>, prj: &Proj
         args.insert(interchange::CHARSET.into(), c);
     }
     // Such an exporter reads the source texts, not those of the display languages.
-    let lang = if e.source_texts { Some(prj.languages.source.clone()) } else { lang };
+    let lang = match lang {
+        Some(lang) => Some(e.text_language(prj, &args, &lang).to_string()),
+        None => e.source_texts.then(|| prj.languages.source.clone()),
+    };
     let run = |prj: &Project| {
         let mut an = Analysis::build(prj);
         an.set_reports(plugins.reports_of(prj));
@@ -1074,7 +1084,7 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
         Some(name) => {
             let mut like = Page::default();
             like.designation.extend(codes.iter().filter(|(_, c)| !c.is_empty()).map(|(k, c)| (k.key.to_string(), c.clone())));
-            Some(structure::page_name::check(prj, None, name, &structure::page_designation(&like))?)
+            Some(structure::page_name::check(prj, None, name, &prj.page_designation(&like))?)
         }
         None => None,
     };
@@ -1104,7 +1114,7 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
     if let Some(d) = a.str("description") {
         pg.description = d.into();
     }
-    Ok(page_json(pg))
+    Ok(page_json(prj, &prj.pages[i]))
 }
 
 /// The level of an installation plan page: `building` and `level`; the only building

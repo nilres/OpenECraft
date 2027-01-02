@@ -8,6 +8,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use crate::geom::{p, P, R};
 use crate::index::{Index, Loc};
 use crate::model::*;
+use crate::model::report_blocks::RowKind;
 use crate::model::wiring::{WireLabel, WireLabelKind};
 use crate::netlist;
 use crate::panel::{self, Enclosure, Face, ItemKind, LayoutUnits, PanelItem};
@@ -15,6 +16,7 @@ use crate::parts::{Model2d, Prim2d};
 use crate::parts::{self, FnKind};
 use crate::analysis::Analysis;
 use crate::props::parts::{self as text_parts, Shown};
+use crate::translation::extent;
 use crate::{graphics, references, structure, text, wirenum};
 use crate::symbols::{Anchor, BlockRow, ContactKind, Dash, FieldKind, Func, PictureSource, Prim, SymbolDef, SymbolRef};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
@@ -71,11 +73,14 @@ mod cable_labels;
 mod drilling;
 pub mod face_dims;
 pub mod face_views;
+pub mod model_dims;
 mod model_view;
+pub mod model_views;
 pub mod ref_drawing;
 pub mod installation_plan;
 pub mod lighting_plan;
 pub mod lighting_report;
+pub mod device_pages;
 pub use cable_labels::{cable_wires, core_labels, core_labels_with_index, core_text_bounds, page_cores, shown_core, preview_core_labels, align_core_labels, CoreLabel};
 mod wire_labels;
 pub use wire_labels::{all_wire_labels, placed_wire_labels, PlacedWireLabel};
@@ -216,7 +221,7 @@ fn draw_page_texts(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, 
         },
         PageKind::Mounting(id) => draw_mounting_page(d, prj, id, page_i, &frame),
         PageKind::Drilling(id) => drilling::draw_page(d, prj, id, &frame),
-        PageKind::Model(id) => model_view::draw_page(d, prj, id, page, &frame),
+        PageKind::Model(id) => model_view::draw_page(d, prj, id, page_i, &frame),
         PageKind::InstallationPlan(level) => installation_plan::draw_page(d, prj, an, page, level, &frame, (!opts.hide_ref_drawings).then_some(!opts.screen)),
         PageKind::Document => crate::document::draw(d, &frame, g.and_then(|g| g.document())),
         PageKind::Schematic | PageKind::Overview | PageKind::Graphic => {}
@@ -335,6 +340,10 @@ fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): 
         }
     }
     for (ji, j) in page.junctions.iter().enumerate() {
+        // A break point says nothing on paper: it is an aid of the editor.
+        if j.is_break() && !opts.screen {
+            continue;
+        }
         d.item(Some(j.id));
         let ink = if opts.selected.contains(&j.id) { Ink::Selected } else { Ink::Wire };
         // Diagonals the wires bend into are drawn by them, the others in the ink of
@@ -359,6 +368,9 @@ fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): 
         d.item(Some(cd.id));
         let ink = if opts.selected.contains(&cd.id) { Ink::Selected } else { Ink::Line };
         draw_cable_def(d, prj, page, cd, ink);
+        if !opts.hide_cross_references {
+            draw_cable_references(d, prj, idx, page_i, cd);
+        }
     }
     // A point placed for a number shows as the number of its wire.
     for cd in page.conn_defs.iter().filter(|c| !c.hidden && c.planned().is_none()) {
@@ -381,7 +393,7 @@ fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): 
 pub fn text_shown(prj: &Project, page_i: usize, t: &TextItem) -> String {
     let langs = &prj.languages;
     langs.compose(&t.languages, &|lang| {
-        let text = langs.translate(&t.text, lang);
+        let text = extent::translate(prj, extent::FREE_TEXT, prj.pages.get(page_i), &t.text, lang);
         if text.contains('{') { crate::forms::fill(&text, prj, page_i) } else { text }
     })
 }
@@ -418,6 +430,9 @@ fn draw_shown_text(d: &mut dyn Draw, t: &TextItem, shown: &str, ink: Ink) {
     if openecraft_parts::api::is_web_link(&t.link) {
         let b = text::bounds(t, shown);
         d.link_url(b.min, b.max, &t.link);
+    } else if let Some(name) = openecraft_parts::collected_name(&t.link) {
+        let b = text::bounds(t, shown);
+        d.link_document(b.min, b.max, name);
     }
 }
 
@@ -755,7 +770,11 @@ pub fn junction_symbol(d: &mut dyn Draw, j: &Junction, ink: Ink, symbol: bool, r
 }
 
 fn symbol_with(d: &mut dyn Draw, j: &Junction, ink: Ink, symbol: bool, ring: bool, links: &[(usize, Option<Ink>)]) {
-    if symbol && j.is_corner() {
+    if symbol && j.is_break() {
+        let r = JUNCTION_R * 0.35;
+        d.line(j.pos + p(-r, -r), j.pos + p(r, r), SYMBOL_W, ink, false);
+        d.line(j.pos + p(-r, r), j.pos + p(r, -r), SYMBOL_W, ink, false);
+    } else if symbol && j.is_corner() {
         for a in j.arms() {
             d.line(j.pos, j.pos + a.vector() * JUNCTION_R, WIRE_W, ink, false);
         }
@@ -806,9 +825,20 @@ fn draw_cable_def(d: &mut dyn Draw, prj: &Project, page: &Page, cd: &CableDef, i
         d.poly(&shield, true, SYMBOL_W * 0.7, ink, false);
     }
     let text_ink = if ink == Ink::Line { Ink::CrossRef } else { ink };
-    for (t, q, size, anchor) in cable_def_texts(prj, page, cd) {
+    for (t, q, size, anchor) in cable_def_texts(prj, page, cd).into_iter().chain(shield_name_text(cd)) {
         d.text(q, &t, size, anchor, VAnchor::Middle, text_ink);
     }
+}
+
+/// The name of the shield drawn at the line `cd`, before its start: the label of the cable is at its end.
+fn shield_name_text(cd: &CableDef) -> Option<(String, P, f32, Anchor)> {
+    let v = cd.b - cd.a;
+    if !cd.shield || cd.shield_name.is_empty() || v.len() < 0.1 {
+        return None;
+    }
+    let u = v * (1.0 / v.len());
+    let (gap, anchor) = if u.x.abs() < u.y.abs() { (2.0, Anchor::Center) } else { (1.2, if u.x >= 0.0 { Anchor::Right } else { Anchor::Left }) };
+    Some((cd.shield_name.clone(), cd.a - u * gap, SMALL_SIZE, anchor))
 }
 
 fn cable_def_texts(prj: &Project, page: &Page, cd: &CableDef) -> Vec<(String, P, f32, Anchor)> {
@@ -837,23 +867,58 @@ pub fn cable_def_text_field(prj: &Project, page: &Page, cd: &CableDef) -> Option
     let (_, at, size, anchor) = texts.first()?;
     let base = readability::baseline_of(*at, &TextStyle::plain(*size, *anchor, VAnchor::Middle)).0;
     let mut area = R::nothing();
-    cable_def_text_bounds(prj, page, cd).into_iter().for_each(|r| area.union(r));
+    texts.iter().for_each(|t| area.union(cable_def_text_area(t)));
     Some((texts.into_iter().map(|t| t.0).collect::<Vec<_>>().join("\n"), area, base))
 }
 
-/// The same label positions used by the canvas and exports, for picking a cable.
+/// The cross references of a cable definition line to the other lines of its cable, beyond its label
+/// ([`references::cable_lines`]): below it, above it for a line drawn upwards. The label keeps its place.
+fn cable_references(prj: &Project, idx: &Index, page_i: usize, cd: &CableDef) -> Vec<(references::Reference, P, Anchor)> {
+    let refs = references::cable_lines(prj, idx, page_i, cd);
+    if refs.is_empty() {
+        return Vec::new();
+    }
+    let texts = cable_def_texts(prj, &prj.pages[page_i], cd);
+    let v = cd.b - cd.a;
+    let up = v.y < 0.0 && v.x.abs() < v.y.abs();
+    let Some((_, q, _, anchor)) = (if up { texts.first() } else { texts.last() }) else { return Vec::new() };
+    let step = if up { -3.0 } else { 3.0 };
+    refs.into_iter().enumerate().map(|(i, r)| (r, *q + p(0.0, step * (i + 1) as f32), *anchor)).collect()
+}
+
+fn draw_cable_references(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize, cd: &CableDef) {
+    for (r, q, anchor) in cable_references(prj, idx, page_i, cd) {
+        d.text(q, &r.text, SMALL_SIZE, anchor, VAnchor::Middle, Ink::CrossRef);
+        if let Some(page) = r.page {
+            d.link_symbol(r.sym_id);
+            link_text(d, q, &r.text, SMALL_SIZE, anchor, page);
+        }
+    }
+}
+
+/// The cross references the cable definition line `cd` draws: their areas, the pages and the lines they lead to.
+pub fn cable_reference_targets(prj: &Project, idx: &Index, page_i: usize, cd: &CableDef) -> Vec<(R, usize, u64)> {
+    let mut links = Links::default();
+    draw_cable_references(&mut links, prj, idx, page_i, cd);
+    links.found
+}
+
+/// The same label positions used by the canvas and exports, for picking a cable; last the name of its drawn shield.
 pub fn cable_def_text_bounds(prj: &Project, page: &Page, cd: &CableDef) -> Vec<R> {
-    cable_def_texts(prj, page, cd).into_iter().map(|(text, q, size, anchor)| {
-        let width = text_width(&text, size).max(size);
-        let x = match anchor { Anchor::Left => q.x, Anchor::Center => q.x - width / 2.0, Anchor::Right => q.x - width };
-        R::from_points(p(x, q.y - size * 0.6), p(x + width, q.y + size * 0.6))
-    }).collect()
+    cable_def_texts(prj, page, cd).iter().chain(&shield_name_text(cd)).map(cable_def_text_area).collect()
+}
+
+fn cable_def_text_area((text, q, size, anchor): &(String, P, f32, Anchor)) -> R {
+    let width = text_width(text, *size).max(*size);
+    let x = match anchor { Anchor::Left => q.x, Anchor::Center => q.x - width / 2.0, Anchor::Right => q.x - width };
+    R::from_points(p(x, q.y - size * 0.6), p(x + width, q.y + size * 0.6))
 }
 
 /// The symbol with the tag `tag` and the texts of its function, as its fields show them.
 fn with_function_texts(prj: &Project, s: &SymbolInst, tag: String) -> SymbolInst {
     let f = prj.function_of(s);
-    SymbolInst { tag, label: f.label.clone(), function_text: prj.languages.shown(&f.function_text), ..s.clone() }
+    let opened = if s.is_piece() { f.opened } else { s.opened };
+    SymbolInst { tag, label: f.label.clone(), function_text: extent::function_text(prj, s), opened, ..s.clone() }
 }
 
 /// A symbol of a page with its fields, references (`xrefs`) and annotations.
@@ -878,7 +943,7 @@ fn draw_page_symbol(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize,
         references::io_reference_of(prj, io_points.get_or_init(|| references::io_points(prj, idx, s)), page_i, s, key)
     };
     let property = |key: &str| if key == references::PROPERTY { references::text(&reference_lines).into() }
-        else if let Some(r) = io_reference(key) { crate::props::in_languages(prj, key, r.text).into() }
+        else if let Some(r) = io_reference(key) { crate::props::in_languages(prj, &crate::properties::Object::Function(s.id), key, r.text).into() }
         else { crate::props::symbol_property_shown(prj, page_i, s, key) };
     let refs = |key: &str| if key == references::PROPERTY { Some(reference_lines.clone()) } else { io_reference(key).filter(|r| xrefs && r.page.is_some()).map(|r| vec![r]) };
     let picture = |source| part_picture::of(prj, s, source);
@@ -893,6 +958,25 @@ fn draw_page_symbol(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize,
     d.end_symbol();
 }
 
+/// Keeps the links of a drawing with the object each leads to, nothing else.
+#[derive(Default)]
+struct Links {
+    found: Vec<(R, usize, u64)>,
+    next: u64,
+}
+impl Draw for Links {
+    fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
+    fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+    fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+    fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
+    fn link(&mut self, min: P, max: P, page: usize) {
+        self.found.push((R::from_points(min, max), page, std::mem::take(&mut self.next)));
+    }
+    fn link_symbol(&mut self, id: u64) {
+        self.next = id;
+    }
+}
+
 /// The cross references a symbol of a page draws: their areas and the pages they lead to.
 pub fn symbol_links(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> Vec<(R, usize)> {
     symbol_targets(prj, idx, page_i, def, s).into_iter().map(|(area, page, _)| (area, page)).collect()
@@ -900,23 +984,6 @@ pub fn symbol_links(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
 
 /// [`symbol_links`] with the symbol each leads to (0: only the page is known).
 pub fn symbol_targets(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> Vec<(R, usize, u64)> {
-    #[derive(Default)]
-    struct Links {
-        found: Vec<(R, usize, u64)>,
-        next: u64,
-    }
-    impl Draw for Links {
-        fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
-        fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
-        fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
-        fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
-        fn link(&mut self, min: P, max: P, page: usize) {
-            self.found.push((R::from_points(min, max), page, std::mem::take(&mut self.next)));
-        }
-        fn link_symbol(&mut self, id: u64) {
-            self.next = id;
-        }
-    }
     let page = &prj.pages[page_i];
     let structured = !structure::page_structure(page).is_empty() || structure::has_givers(page);
     let mut links = Links::default();
@@ -972,6 +1039,15 @@ fn draw_symbol_resolved(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: 
         potential::draw_label(d, place, s, ink);
     } else if !labels {
         interruption::draw_label(d, def, s, ink);
+    }
+    // A terminal drawn open: a cross between its sides.
+    if s.opened && def.func == Func::Terminal && def.pins.len() > 1 {
+        let ends = [&def.pins[0], &def.pins[def.pins.len() - 1]].map(|q| q.pos);
+        let c = p((ends[0].x + ends[1].x) / 2.0, (ends[0].y + ends[1].y) / 2.0);
+        for (dx, dy) in [(1.5, 1.5), (1.5, -1.5)] {
+            let at = |k: f32| s.pos + p(c.x + k * dx, c.y + k * dy).transform(s.rot, s.mirror);
+            d.line(at(-1.0), at(1.0), SYMBOL_W * 1.5, ink, true);
+        }
     }
 }
 
@@ -1306,6 +1382,7 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Ne
             &own
         }
     };
+    let layers = if page.kind == PageKind::Schematic { crate::potentials::wire_layers(prj, nets, open, page_i) } else { Default::default() };
     let palette = crate::potentials::Palette::of(prj);
     let style = &prj.wire_settings;
     let jumps = jumps::jumps(page, dots, style.jump, style.jump_wire);
@@ -1320,17 +1397,30 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Ne
         } else {
             opts.wire_inks.get(&w.id).copied().unwrap_or(Ink::Wire)
         };
-        let parts = colors.get(&w.id).map(|c| palette.parts(c)).unwrap_or_default();
+        let look = layers.get(&w.id).map_or(graphics::Look::NONE, |l| graphics::Look::of(prj, l));
+        let mut parts = colors.get(&w.id).map(|c| palette.parts(c)).unwrap_or_default();
+        // The colour of the layer where the wire shows none of its own.
+        if parts.is_empty() && !opts.plain_wires {
+            parts.extend(look.color());
+        }
+        parts.iter_mut().for_each(|c| *c = look.blend(*c));
         let solid = parts.first().filter(|_| ink == Ink::Wire).map_or(ink, |c| Ink::Color(*c));
         let mut strokes = split_at_branches(jumps::strokes(w, jumps.get(&w.id).map_or(&[][..], |v| v), style.jump), &branches);
         for s in &mut strokes {
             bend_into_branches(s, &branches, solid, &mut bent);
         }
+        let width = Some(look.weight(0.0)).filter(|w| *w > 0.0).unwrap_or(WIRE_W);
+        if let Some((period, marks)) = line_pattern(look.line_type(), width) {
+            for path in &strokes {
+                patterned(d, path, false, width, solid, period, &marks);
+            }
+            continue;
+        }
         if w.bend.is_some() {
             for path in &strokes {
-                d.poly(path, false, WIRE_W, solid, false);
+                d.poly(path, false, width, solid, false);
                 if let [_, second] = parts.as_slice() {
-                    if ink == Ink::Wire { dashed_wire_path(d, path, Ink::Color(*second)); }
+                    if ink == Ink::Wire { dashed_wire_path(d, path, width, Ink::Color(*second)); }
                 }
             }
             continue;
@@ -1338,17 +1428,27 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Ne
         for (a, b) in strokes.iter().flat_map(|s| s.windows(2)).map(|s| (s[0], s[1])) {
             match parts.as_slice() {
                 // Black too: the canvas shows it in its line colour when it is dark.
-                [c] if ink == Ink::Wire => d.line(a, b, WIRE_W, Ink::Color(*c), false),
+                [c] if ink == Ink::Wire => d.line(a, b, width, Ink::Color(*c), false),
                 // Two-colour wires: the second colour dashed over the first.
                 [c1, c2] if ink == Ink::Wire => {
-                    d.line(a, b, WIRE_W, Ink::Color(*c1), false);
-                    d.line(a, b, WIRE_W, Ink::Color(*c2), true);
+                    d.line(a, b, width, Ink::Color(*c1), false);
+                    d.line(a, b, width, Ink::Color(*c2), true);
                 }
-                _ => d.line(a, b, WIRE_W, ink, false),
+                _ => d.line(a, b, width, ink, false),
             }
         }
     }
     bent
+}
+
+/// The strokes of a line type for a line of the weight `width`: the period and the marks of [`patterned`]; none for a
+/// solid line.
+fn line_pattern(lt: &graphics::LineTypeDef, width: f32) -> Option<(f64, Vec<(f64, f64)>)> {
+    match lt.name.as_str() {
+        "dashed" => Some((2.5, vec![(0.0, 1.5)])),
+        "dash_dot" => Some((8.8, vec![(0.0, 6.0), (7.2, 0.4)])),
+        _ => lt.dashes(0.0, width).map(|p| (p.period, p.marks)),
+    }
 }
 
 /// A diagonal of a directed T-junction that fits its wires: junction index, link
@@ -1486,7 +1586,7 @@ fn bend_into_branches(s: &mut Vec<P>, branches: &[Branch], ink: Ink, out: &mut V
 }
 
 /// Carry dash phase across every segment of one sheet wire (millimetres).
-fn dashed_wire_path(d: &mut dyn Draw, points: &[P], ink: Ink) {
+fn dashed_wire_path(d: &mut dyn Draw, points: &[P], width: f32, ink: Ink) {
     let mut draw = true;
     let mut left: f32 = 1.5;
     let mut dash = Vec::new();
@@ -1500,13 +1600,13 @@ fn dashed_wire_path(d: &mut dyn Draw, points: &[P], ink: Ink) {
             if draw { dash.push(s[0] + (s[1] - s[0]) * (along / length)); }
             left -= step;
             if left <= 0.0001 {
-                if draw { d.poly(&dash, false, WIRE_W, ink, false); dash.clear(); }
+                if draw { d.poly(&dash, false, width, ink, false); dash.clear(); }
                 draw = !draw;
                 left = if draw { 1.5 } else { 1.0 };
             }
         }
     }
-    if dash.len() > 1 { d.poly(&dash, false, WIRE_W, ink, false); }
+    if dash.len() > 1 { d.poly(&dash, false, width, ink, false); }
 }
 
 /// Length of a wire taken by the cable tag and core beside the cable stroke (mm).
@@ -1914,7 +2014,7 @@ fn tag_block_layout(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
 
 /// [`tag_block_layout`] before the scale of the page.
 fn tag_block_lines(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> (Vec<TagLine>, TagSide) {
-    let mut lines: Vec<TagLine> = if def.has_function_text_field() { Vec::new() } else { prj.languages.shown(&prj.function_of(s).function_text).lines().map(|l| TagLine::text(l.to_string(), 2.0, "FUNCTION_TEXT")).collect() };
+    let mut lines: Vec<TagLine> = if def.has_function_text_field() { Vec::new() } else { extent::function_text(prj, s).lines().map(|l| TagLine::text(l.to_string(), 2.0, "FUNCTION_TEXT")).collect() };
     lines.extend(references::in_tag_block(prj, idx, page_i, def, s).into_iter().map(|r| TagLine { text: r.text, size: 2.0, reference: true, target: r.page.map(|page| (page, r.sym_id)), field: None }));
     let tag = (!s.tag.is_empty() && !hides_tag(prj, page_i, def, s) && !def.has_tag_field()).then(|| TagLine::text(prj.structures.notation.show(&structure::relative_at(&prj.pages[page_i], s.pos, &s.tag)), TAG_SIZE, "TAG"));
     let usual = TagSide::order(s)[0];
@@ -2635,7 +2735,7 @@ fn draw_cover(d: &mut dyn Draw, prj: &Project, frame: &crate::frame::PlotFrame, 
         return;
     }
     d.text(p(cx, at(80.0)), &info.name, 10.0, Anchor::Center, VAnchor::Middle, Ink::Text);
-    for (i, l) in prj.languages.shown(&info.description).lines().enumerate() {
+    for (i, l) in extent::shown(prj, extent::PROJECT_DESCRIPTION, None, &info.description).lines().enumerate() {
         d.text(p(cx, at(100.0) + i as f32 * 8.0), l, 5.0, Anchor::Center, VAnchor::Middle, Ink::Text);
     }
     let rows = crate::cover::rows(prj);
@@ -2739,6 +2839,7 @@ fn cell_runs(rich: &crate::format_lang::Rich, lines: &[String]) -> Option<Vec<Ve
     Some(out)
 }
 
+#[allow(clippy::too_many_lines)]
 fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &crate::frame::PlotFrame) {
     let area = frame.area();
     let (x0, x1) = (area.min.x + 7.0, area.max.x - 10.0);
@@ -2789,6 +2890,8 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
     // A character is about half an em wide (`text_width`), on screen wider; more, so that
     // no line runs into the next column.
     let chars = |i: usize, depth: u8| (((xs[i + 1] - text_x(i, depth) - 0.6) / (size * CELL_LETTER)) as usize).max(2);
+    let mark = |ri: usize| t.marks.get(ri).copied().unwrap_or_default();
+    let is_heading = |ri: usize| mark(ri).kind == RowKind::Heading;
     // Every cell wrapped at its words (at most three lines); rows as high as their
     // highest cell, all of them lower if the page would overflow.
     let depth_of = |ri: usize| t.depth.get(ri).copied().unwrap_or(0);
@@ -2804,7 +2907,8 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
         .rows
         .iter()
         .enumerate()
-        .map(|(ri, row)| (0..t.headers.len()).map(|i| wrap_cell(row.get(i).map(String::as_str).unwrap_or(""), ((chars(i, depth_of(ri)) as f32 / grown(ri, i)) as usize).max(2), 3)).collect())
+        // The text of a heading goes across the table.
+        .map(|(ri, row)| if is_heading(ri) { vec![row.first().cloned().into_iter().collect()] } else { (0..t.headers.len()).map(|i| wrap_cell(row.get(i).map(String::as_str).unwrap_or(""), ((chars(i, depth_of(ri)) as f32 / grown(ri, i)) as usize).max(2), 3)).collect() })
         .collect();
     let line_h = size * text::LINE;
     let heights: Vec<f32> =
@@ -2842,8 +2946,28 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
         }
     };
     let mut tops: Vec<(f32, f32)> = Vec::new();
+    // Rows since the last heading: the shading starts again below it.
+    let mut shaded = 0;
+    // The parts of the page with columns: no column lines through the headings.
+    let mut columns: Vec<(f32, f32)> = vec![(table_top, y)];
     for (ri, lines) in wrapped.iter().enumerate() {
         let h = heights[ri] * scale;
+        if is_heading(ri) {
+            let x = x0 + 1.2 + f32::from(mark(ri).level) * INDENT;
+            let style = TextStyle { bold: true, ..TextStyle::plain(size * 1.1 * scale.max(0.6), Anchor::Left, VAnchor::Middle) };
+            d.rect(p(x0, y), p(x1, y + h), 0.0, Ink::Plate, true);
+            d.styled_text(p(x, y + h / 2.0), lines.first().and_then(|l| l.first()).map(String::as_str).unwrap_or(""), &style, Ink::Text);
+            tops.push((y, h));
+            y += h;
+            d.line(p(x0, y), p(x1, y), 0.2, Ink::Frame, false);
+            columns.push((y, y));
+            shaded = 0;
+            continue;
+        }
+        shaded += 1;
+        if mark(ri).kind == RowKind::Sum {
+            d.line(p(x0, y), p(x1, y), 0.3, Ink::Frame, false);
+        }
         // Every device tag of these columns links to its main function; a row without one
         // links to where it leads as before.
         let mut tags_linked = false;
@@ -2862,13 +2986,16 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
                 None => d.link(p(x0, y), p(x1, y + h), *page),
             }
         }
-        if t.shade_rows && ri % 2 == 1 {
+        if t.shade_rows && shaded % 2 == 0 {
             d.rect(p(x0, y), p(x1, y + h), 0.0, Ink::Plate, true);
         }
         cells(d, lines, y, h, depth_of(ri), matches!(t.targets.get(ri), Some(Some(_))), Some(ri));
         tops.push((y, h));
         y += h;
         d.line(p(x0, y), p(x1, y), 0.1, Ink::Frame, false);
+        if let Some(c) = columns.last_mut() {
+            c.1 = y;
+        }
     }
     if let Some(c) = t.tree {
         draw_tree(d, &t.depth, &tops, xs[c] + 1.2, INDENT, table_top + head_h);
@@ -2878,9 +3005,14 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
         d.line(p(x0, y), p(x1, y), 0.4, Ink::Frame, false);
         cells(d, &totals, y, row_h, 0, false, None);
         y += row_h;
+        if let Some(c) = columns.last_mut() {
+            c.1 = y;
+        }
     }
     for x in &xs {
-        d.line(p(*x, table_top), p(*x, y), 0.15, Ink::Frame, false);
+        for (from, to) in columns.iter().filter(|(from, to)| to > from) {
+            d.line(p(*x, *from), p(*x, *to), 0.15, Ink::Frame, false);
+        }
     }
     d.rect(p(x0, table_top), p(x1, y), 0.3, Ink::Frame, false);
     let note = if t.rows.is_empty() {
@@ -3103,6 +3235,7 @@ struct PageTags<'a> {
     hide_devices: bool,
     hide_profiles: bool,
     hide_tags: bool,
+    tag_background: bool,
     /// The part of the page a view of a region covers: labels of what its edge cuts move inside.
     window: Option<R>,
 }
@@ -3117,7 +3250,7 @@ struct TagNumber {
 
 impl PageTags<'_> {
     fn page(numbers: Option<&BTreeMap<u64, TagNumber>>) -> PageTags<'_> {
-        PageTags { short: true, min_size: PAGE_TAG_MIN, numbers, ..PageTags::default() }
+        PageTags { short: true, min_size: PAGE_TAG_MIN, numbers, tag_background: true, ..PageTags::default() }
     }
 
     /// The tag of a device as printed, in the notation of the project.
@@ -3137,6 +3270,22 @@ impl PageTags<'_> {
             hide_devices: v.hide_devices,
             hide_profiles: v.hide_profiles,
             hide_tags: v.hide_tags,
+            tag_background: v.tag_background.unwrap_or(true),
+            ..PageTags::page(numbers)
+        }
+    }
+
+    fn of_model_view<'a>(v: &crate::model::ViewPlace, numbers: &'a BTreeMap<u64, TagNumber>) -> PageTags<'a> {
+        let numbers = (!v.own_tags).then_some(numbers);
+        PageTags {
+            fit: v.own_tags,
+            height: v.tag_height.unwrap_or(0.0),
+            min_size: v.tag_min.unwrap_or(PAGE_TAG_MIN),
+            orientation: v.tag_orientation.unwrap_or_default(),
+            hide_devices: v.hide_devices,
+            hide_profiles: v.hide_profiles,
+            hide_tags: v.hide_tags,
+            tag_background: v.tag_background.unwrap_or(false),
             ..PageTags::page(numbers)
         }
     }
@@ -3233,8 +3382,15 @@ fn numbered_tags(prj: &Project, faces: &[ShownFace]) -> (BTreeMap<u64, TagNumber
     let none = BTreeMap::new();
     for &(e, v) in faces {
         let (face, k, part, tags) = (v.face, 1.0 / v.scale.max(0.1), v.region.map(|_| view_part(e, v)), PageTags::of_view(v, &none));
+        let inside = face == Face::Door && v.door_inside;
+        let vw = e.view_size(face).0;
         let m = e.face_offset(face);
-        let shown = |i: &PanelItem| part.is_none_or(|r| i.x + m.x < r.max.x && i.x + m.x + i.w > r.min.x && i.y + m.y < r.max.y && i.y + m.y + i.h > r.min.y);
+        let shown = |i: &PanelItem| {
+            part.is_none_or(|r| {
+                let (x0, x1) = if inside { (vw - (i.x + m.x + i.w), vw - (i.x + m.x)) } else { (i.x + m.x, i.x + m.x + i.w) };
+                x0 < r.max.x && x1 > r.min.x && i.y + m.y < r.max.y && i.y + m.y + i.h > r.min.y
+            })
+        };
         let items: Vec<&PanelItem> = e.items.iter().filter(|i| i.face == face && shown(i) && i.kind == ItemKind::Device && i.terminal.is_empty() && !i.tag.is_empty()).collect();
         for it in reading_order(items) {
             let text = tags.text(prj, e, it);
@@ -3738,10 +3894,11 @@ fn draw_enclosure_tagged(
             labels.push(item_labels::draw(d, &l, ink));
         }
     }
-    // Cutouts of door devices and accessories (dashed: under the item)
+    // Cutouts of door devices and accessories (dashed: under the item), also those the
+    // machine does not make: this is the drawing they are made from by hand.
     {
         let under = |o: &crate::production::Opening| e.item(o.item).map(|i| matches!(i.kind, ItemKind::Device | ItemKind::Accessory)).unwrap_or(false);
-        for o in crate::production::openings(e, parts, face).iter().filter(|o| under(o)) {
+        for o in crate::production::all_openings(e, parts, face).iter().filter(|o| under(o)) {
             let c = tf(o.center.x, o.center.y);
             if o.round {
                 d.circle(c, o.w / 2.0 * k, 0.15, Ink::Frame, false);
@@ -3755,7 +3912,7 @@ fn draw_enclosure_tagged(
     }
     // Drilling pattern (holes hidden under other devices and the labels of ducts are
     // left out); weld studs as a filled dot.
-    for h in crate::production::holes_on(e, parts, face) {
+    for h in crate::production::fixing_points(e, prj, face) {
         let c = tf(h.pos.x, h.pos.y);
         let covered = !tags.hide_devices && e.items.iter().any(|i| i.kind == ItemKind::Device && i.face == face && i.id != h.item && i.rect().contains(h.pos));
         if covered || labels.iter().any(|r| r.contains(c)) {
@@ -4001,11 +4158,27 @@ fn part_dimensions(prj: &Project, e: &Enclosure, face: Face, part: R) -> Vec<Dim
 }
 
 /// The dimensions of the layout at their size on paper, over the `part` of a face whose view starts at `origin` in the
-/// scale `k`.
-fn draw_dimensions_of(d: &mut dyn Draw, prj: &Project, e: &Enclosure, face: Face, part: R, origin: P, k: f32) {
-    let look = LayoutDimensionLook { size: 1.0, mirrored: false };
-    for dm in part_dimensions(prj, e, face, part) {
-        draw_layout_dimension(d, &dm, origin + e.face_offset(face) * k, k, look, Ink::Line);
+/// scale `k`. When `inside` is true (mirrored door inside), mirrors across `sum_x`.
+#[allow(clippy::too_many_arguments)]
+fn draw_dimensions_of(d: &mut dyn Draw, prj: &Project, e: &Enclosure, face: Face, inside: bool, part: R, origin: P, sum_x: f32, k: f32) {
+    let look = LayoutDimensionLook { size: 1.0, mirrored: inside };
+    let face_part = if inside {
+        let vw = e.view_size(face).0;
+        R::from_points(p(vw - part.max.x, part.min.y), p(vw - part.min.x, part.max.y))
+    } else {
+        part
+    };
+    let dims = part_dimensions(prj, e, face, face_part);
+    if inside {
+        let mut md = MirrorX { d, sum_x };
+        let m_origin = p(0.0, origin.y) + e.face_offset(face) * k;
+        for dm in dims {
+            draw_layout_dimension(&mut md, &dm, m_origin, k, look, Ink::Line);
+        }
+    } else {
+        for dm in dims {
+            draw_layout_dimension(d, &dm, origin + e.face_offset(face) * k, k, look, Ink::Line);
+        }
     }
 }
 
@@ -4163,6 +4336,58 @@ impl Draw for Window<'_> {
     }
 }
 
+/// Mirrors all drawn X coordinates around `sum_x` (`x -> sum_x - x`), keeping text upright.
+/// Matches the Layout space editor's `mirror` transform for the inside of a door.
+struct MirrorX<'a> {
+    d: &'a mut dyn Draw,
+    sum_x: f32,
+}
+
+impl MirrorX<'_> {
+    fn at(&self, q: P) -> P {
+        p(self.sum_x - q.x, q.y)
+    }
+}
+
+impl Draw for MirrorX<'_> {
+    fn line(&mut self, a: P, b: P, width: f32, ink: Ink, dashed: bool) {
+        self.d.line(self.at(a), self.at(b), width, ink, dashed);
+    }
+    fn poly(&mut self, pts: &[P], closed: bool, width: f32, ink: Ink, fill: bool) {
+        let mirrored: Vec<P> = pts.iter().map(|&q| self.at(q)).collect();
+        self.d.poly(&mirrored, closed, width, ink, fill);
+    }
+    fn circle(&mut self, c: P, r: f32, width: f32, ink: Ink, fill: bool) {
+        self.d.circle(self.at(c), r, width, ink, fill);
+    }
+    fn text(&mut self, pos: P, text: &str, size: f32, h: Anchor, v: VAnchor, ink: Ink) {
+        self.d.text(self.at(pos), text, size, h, v, ink);
+    }
+    fn styled_text(&mut self, pos: P, text: &str, style: &TextStyle, ink: Ink) {
+        self.d.styled_text(self.at(pos), text, style, ink);
+    }
+    fn image(&mut self, img: &ImageItem) {
+        let r = R::from_points(self.at(img.a), self.at(img.b));
+        let mirrored = ImageItem { a: r.min, b: r.max, ..img.clone() };
+        self.d.image(&mirrored);
+    }
+    fn measure(&self, part: &str, text: &str, size: f32) -> f32 {
+        self.d.measure(part, text, size)
+    }
+    fn measure_to(&self, text: &str, ends: &[usize], size: f32) -> Vec<f32> {
+        self.d.measure_to(text, ends, size)
+    }
+    fn group(&mut self, ink: Ink) {
+        self.d.group(ink);
+    }
+    fn layer(&mut self, name: Option<&str>) {
+        self.d.layer(name);
+    }
+    fn item(&mut self, id: Option<u64>) {
+        self.d.item(id);
+    }
+}
+
 /// The lines of the legend plate text of the device of an item (`device.legend`, lines
 /// separated by `|` or a line break); none: no plate.
 fn legend_lines(prj: &Project, it: &PanelItem) -> Option<Vec<String>> {
@@ -4298,9 +4523,13 @@ fn view_extent(prj: &Project, kind: PageKind, v: &FaceView) -> P {
     })
 }
 
-/// Where the views of a mounting layout page stand on it, in their order; empty for another page.
+/// Where the views of a mounting layout or 3D model view page stand on it, in their order; empty for another page.
 pub fn placed_view_rects(prj: &Project, page_i: usize) -> Vec<R> {
-    view_rects(prj, page_i, &mounting_views(prj, page_i))
+    match prj.pages.get(page_i).map(|p| p.kind) {
+        Some(PageKind::Mounting(_)) => view_rects(prj, page_i, &mounting_views(prj, page_i)),
+        Some(PageKind::Model(_)) => model_views::placed_view_rects(prj, page_i),
+        _ => Vec::new(),
+    }
 }
 
 fn view_rects(prj: &Project, page_i: usize, views: &[FaceView]) -> Vec<R> {
@@ -4377,12 +4606,30 @@ fn draw_faces(d: &mut dyn Draw, prj: &Project, page: &Page, views: &[FaceView], 
         if !v.title_below.is_empty() {
             d.text(p(o.x + w / 2.0, o.y + h + placed.room_below().max(1.0) + 2.0), &titles.fill(&v.title_below, e, v), v.below_height.unwrap_or(crate::model::MountingDefaults::BELOW_HEIGHT), Anchor::Center, VAnchor::Top, v.title_color.map_or(Ink::Text, Ink::Color));
         }
-        let window = v.region.map(|_| R::from_points(o, o + p(w, h)));
+        let inside = v.face == Face::Door && v.door_inside;
+        let vw = e.view_size(v.face).0;
+        let sum_x = o.x + (vw - part.min.x) * k;
+        let window = v.region.map(|_| {
+            if inside {
+                R::from_points(p(sum_x - (o.x + w), o.y), p(sum_x - o.x, o.y + h))
+            } else {
+                R::from_points(o, o + p(w, h))
+            }
+        });
         let tags = PageTags { window, ..PageTags::of_view(v, &numbers) };
-        let details: Vec<&FaceView> = shown.iter().filter(|(x, of)| of.id == e.id && x.face == v.face && v.detail.is_empty() && !x.detail.is_empty() && x.region.is_some()).map(|x| x.0).collect();
-        // `o`: the page position of the corner of the face.
+        let details: Vec<&FaceView> = shown
+            .iter()
+            .filter(|(x, of)| of.id == e.id && x.face == v.face && x.door_inside == v.door_inside && v.detail.is_empty() && !x.detail.is_empty() && x.region.is_some())
+            .map(|x| x.0)
+            .collect();
+        // `o`: the page position of the corner of the face (in displayed coordinates).
         let face = |d: &mut dyn Draw, o: P| {
-            draw_enclosure_tagged(d, e, v.face, false, o, k, &BTreeSet::new(), &BTreeSet::new(), prj, &tags);
+            if inside {
+                let mut md = MirrorX { d, sum_x };
+                draw_enclosure_tagged(&mut md, e, v.face, true, p(0.0, o.y), k, &BTreeSet::new(), &BTreeSet::new(), prj, &tags);
+            } else {
+                draw_enclosure_tagged(d, e, v.face, false, o, k, &BTreeSet::new(), &BTreeSet::new(), prj, &tags);
+            }
             if v.door_outline && v.face == Face::Plate {
                 draw_door_outline(d, e, o, k);
             }
@@ -4398,14 +4645,14 @@ fn draw_faces(d: &mut dyn Draw, prj: &Project, page: &Page, views: &[FaceView], 
             let to = o + p(w, h);
             face(&mut Window { d, r: R::from_points(o, to) }, o - part.min * k);
             // The plates keep their text height, so at a small scale they may reach over the edge.
-            if !v.hide_plates && !v.hide_devices {
+            if !inside && !v.hide_plates && !v.hide_devices {
                 draw_legend_plates(d, prj, e, v.face, o - part.min * k, k, v.plate_height.unwrap_or(LEGEND_TEXT));
             }
             draw_dashed_rect(d, o, to, 0.25, Ink::Frame);
         } else {
             face(d, o);
         }
-        draw_dimensions_of(d, prj, e, v.face, part, o - part.min * k, k);
+        draw_dimensions_of(d, prj, e, v.face, inside, part, o - part.min * k, sum_x, k);
         for (_, dim) in placed.dims() {
             face_dims::draw(d, &placed, &dim);
         }
@@ -4469,10 +4716,16 @@ fn legend_place(page: &Page, frame: &crate::frame::PlotFrame, len: usize) -> (P,
     (p(left, top), rows, columns)
 }
 
-/// The legend of a mounting layout page: its place in mm from the top left corner of the
-/// drawing area, and the area it covers on the page. None where the page has no legend.
+/// The legend of a mounting layout or 3D model view page: its place in mm from the top left
+/// corner of the drawing area, and the area it covers on the page. None where the page has no legend.
 pub fn placed_legend(prj: &Project, page_i: usize) -> Option<([f32; 2], R)> {
-    let page = prj.pages.get(page_i).filter(|page| matches!(page.kind, PageKind::Mounting(_)))?;
+    let page = prj.pages.get(page_i)?;
+    if matches!(page.kind, PageKind::Model(_)) {
+        return model_views::placed_legend(prj, page_i);
+    }
+    if !matches!(page.kind, PageKind::Mounting(_)) {
+        return None;
+    }
     let views: Vec<FaceView> = mounting_views(prj, page_i).iter().map(|v| page.mounting_defaults.applied(v)).collect();
     let len = placed_numbers(prj, page, &views).1.len();
     if len == 0 {
@@ -4505,8 +4758,12 @@ pub fn detail_view(prj: &Project, page_i: usize, i: usize, region: [f32; 4]) -> 
     Some(FaceView { region: Some(region), scale, at: [round(x), round(y)], independent: true, detail, overall: false, dims: Vec::new(), gaps: [None; 2], title: None, title_below: String::new(), ..of.clone() })
 }
 
-fn face_heading(e: &Enclosure, face: Face) -> String {
-    if face == Face::Door { tr("Door (front view)").to_string() } else { e.face_title(face) }
+fn face_heading(e: &Enclosure, face: Face, door_inside: bool) -> String {
+    if face == Face::Door {
+        if door_inside { tr("Door (inside)").to_string() } else { tr("Door (front view)").to_string() }
+    } else {
+        e.face_title(face)
+    }
 }
 
 fn draw_mounting_page(d: &mut dyn Draw, prj: &Project, id: u64, page_i: usize, frame: &crate::frame::PlotFrame) {

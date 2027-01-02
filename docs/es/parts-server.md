@@ -613,3 +613,15 @@ un catálogo como archivo ZIP de su carpeta de artículos, *Importar ZIP…* imp
 lista los artículos que fallaron) y *Usuarios*
 (administradores) las cuentas y los roles. *Logotipos* junto al menú de idioma muestra u
 oculta los logotipos en la lista de catálogos (se recuerda).
+
+*Comprobar artículos* comprueba todos los artículos del servidor como lo hace
+`check_parts --library true` de la [línea de comandos](command-line.md) y lista los
+hallazgos; un clic en una línea abre el artículo. Los artículos encontrados también se
+marcan en el árbol, y la lista sigue cada cambio guardado mientras está abierta.
+*Comprobaciones* desactiva comprobaciones sueltas (se recuerda).
+
+Las casillas del árbol de artículos eligen varios artículos. *Pasar datos…* pasa datos elegidos
+del artículo abierto (datos técnicos, datos de montaje, accesorios, etc.) a cada artículo
+marcado; *Comparar artículos* coloca de 2 a 10 artículos marcados uno al lado del otro, con todos
+los valores o solo los que difieren. *Copiar* un artículo con variantes pregunta el número de la
+copia y las variantes que se copian con él, y los guarda enseguida en el servidor.

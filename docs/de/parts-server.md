@@ -614,3 +614,16 @@ ZIP-Archiv seines Artikelordners, *ZIP importieren…* importiert eines und list
 Artikel auf, die nicht bestanden) und *Benutzer* (Administratoren) die Konten und
 Rollen. *Logos* neben dem Sprachmenü zeigt die Logos in der Katalogliste an oder blendet
 sie aus (wird gemerkt).
+
+*Artikel prüfen* prüft alle Artikel des Servers so wie `check_parts --library true` der
+[Befehlszeile](command-line.md) und listet die Befunde auf; ein Klick auf eine Zeile öffnet
+den Artikel. Die gefundenen Artikel sind auch im Baum gekennzeichnet, und die Liste folgt
+jeder gespeicherten Änderung, solange sie offen ist. *Prüfungen* schaltet einzelne Prüfungen
+ab (wird gemerkt).
+
+Die Kästchen im Artikelbaum wählen mehrere Artikel aus. *Daten übertragen…* überträgt gewählte
+Daten des geöffneten Artikels (technische Daten, Montagedaten, Zubehör und so weiter) auf jeden
+angehakten Artikel; *Artikel vergleichen* stellt 2 bis 10 angehakte Artikel nebeneinander, mit
+allen Werten oder nur denen, die sich unterscheiden. *Kopieren* eines Artikels mit Varianten
+fragt nach der Nummer der Kopie und den Varianten, die mitkopiert werden, und speichert sie
+gleich auf dem Server.

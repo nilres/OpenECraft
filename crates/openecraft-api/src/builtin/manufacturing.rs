@@ -12,9 +12,12 @@ use crate::params::{optional, param, Args, Kind, Param};
 use super::{add_ctx_commands, CtxSpec};
 use crate::{Ctx, Registry, Table};
 use crate::{Export, Info, Plugin, Text};
-use openecraft_core::manufacturing::{self as mf, bars, configurator, feedback, handoff, machine_file, machines, nc_files, post, program_names, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
+use openecraft_core::manufacturing::{self as mf, bar_dxf, bars, configurator, feedback, handoff, machine_file, machines, nc_files, post, program_names, strategy, strategy::{HolesFrom, NextTool, Surface}, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::production::{self, nc_dxf, nc_dxf::{NcDxf, ThreadCircle}};
+use openecraft_core::exporters::HARNESSES;
+use openecraft_formats::exporters::{source_of, WIRES, WIRES_IN};
+use openecraft_harness_formats::wire_record;
 use openecraft_core::panel::{self, Face};
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_core::report_queries::Area;
@@ -26,6 +29,8 @@ const FACE: &str = tr_const!("Face: plate, door, left, right, rear, roof or bott
 const SHEET: &str = tr_const!("Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes");
 const ONE_ENCLOSURE: Param = optional("enclosure", Kind::Str, tr_const!("Enclosure (location, e.g. +CAB1; default: the only one of the project)"));
 const NC_SHEET: Param = optional("face", Kind::Str, tr_const!("Face (default: plate), door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes"));
+const FACES: Param = optional("faces", Kind::Str, tr_const!("Only these faces, separated by commas: plate, door, left, right, rear, roof or bottom; door_left, door_right, plane1, plane2, ... for single sheets (default: all)"));
+const ITEMS: Param = optional("items", Kind::Str, tr_const!("Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)"));
 const MACHINE: &str = tr_const!("Machine id (default: the machine of the face)");
 const DATE: &str = tr_const!("Date (YYYY-MM-DD)");
 
@@ -60,12 +65,20 @@ impl Plugin for PanelManufacturing {
             .exporter("manufacturing_package", tr_const!("Manufacturing package (CNC programs, JSON)"), "json", |prj| {
                 serde_json::to_string_pretty(&handoff::package_all(prj)?).map_err(|e| e.to_string())
             })
-            .exporter_with("cnc_programs", tr_const!("CNC programs (ZIP)"), "zip", true, vec![optional("enclosure", Kind::Str, tr_const!("Enclosure (location, e.g. +CAB1; default: all)"))], |prj, _, a| {
-                Ok(Export::Binary(handoff::zip(prj, a.str("enclosure"))?))
+            .exporter_with("cnc_programs", tr_const!("CNC programs (ZIP)"), "zip", true, vec![optional("enclosure", Kind::Str, tr_const!("Enclosure (location, e.g. +CAB1; default: all)")), FACES, ITEMS], |prj, _, a| {
+                let prj = &*nc_files::only(prj, given(a, "items"))?;
+                Ok(Export::Binary(handoff::zip(prj, a.str("enclosure"), given(a, "faces"))?))
             })
             .exporter("copper_bar_program", tr_const!("Busbar machine program (CSV)"), "csv", |prj| {
                 let m = machines::get(prj, &prj.layout.manufacturing.bar_machine)?;
                 Ok(bars::program(prj, &m, None).0)
+            })
+            .exporter_with("copper_bar_dxf", tr_const!("Flat pattern of a copper bar (DXF)"), "dxf", false, vec![optional("bar", Kind::Str, tr_const!("Name or id of the copper bar (default: the only one of the project)"))], |prj, _, a| {
+                let bar = a.str("bar").map(str::trim).filter(|s| !s.is_empty());
+                Ok(Export::Text(bar_dxf::dxf(prj, bar_dxf::find(prj, bar)?)?))
+            })
+            .exporter_with("copper_bar_dxf_zip", tr_const!("Flat patterns of all copper bars (DXF, ZIP)"), "zip", true, vec![optional("enclosure", Kind::Str, tr_const!("Enclosure (location, e.g. +CAB1; default: all)"))], |prj, _, a| {
+                Ok(Export::Binary(bar_dxf::zip(prj, a.str("enclosure"))?))
             })
             .exporter_with("cnc_machine", tr_const!("CNC machine with its tools (JSON)"), "json", false, vec![optional("machine", Kind::Str, tr_const!("Machine id (default: the machine of the sheets)"))], |prj, _, a| {
                 let id = a.str("machine").map(str::trim).filter(|s| !s.is_empty()).unwrap_or(&prj.layout.manufacturing.sheet_machine);
@@ -86,7 +99,10 @@ impl Plugin for PanelManufacturing {
             .exporter_with("nc_zip", tr_const!("NC data of all sheets (ZIP)"), "zip", true, vec![
                 optional("enclosure", Kind::Str, tr_const!("Enclosure (location, e.g. +CAB1; default: all)")),
                 optional("files", Kind::Str, tr_const!("Files: dxf (default), dwg or csv")),
+                FACES,
+                ITEMS,
             ], |prj, _, a| {
+                let prj = &*nc_files::only(prj, given(a, "items"))?;
                 let ext = a.str("files").unwrap_or("dxf");
                 let write = |enc, sheet| match ext {
                     "dxf" => Ok(production::nc_dxf(prj, enc, sheet).into_bytes()),
@@ -94,7 +110,7 @@ impl Plugin for PanelManufacturing {
                     "csv" => Ok(production::nc_csv(prj, enc, sheet).into_bytes()),
                     _ => Err(tr_fmt!("Unknown format: {}", ext)),
                 };
-                Ok(Export::Binary(nc_files::zip(prj, a.str("enclosure"), ext, write)?))
+                Ok(Export::Binary(nc_files::zip(prj, a.str("enclosure"), given(a, "faces"), ext, write)?))
             });
         Ok(())
     }
@@ -165,6 +181,9 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("three_tabs_from", Kind::Num, tr_const!("Length from which an edge of a cutout gets three holding tabs, mm")),
             optional("rework", Kind::Bool, tr_const!("A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out")),
             optional("rework_suffix", Kind::Str, tr_const!("What the name of that second program ends with (default: _rework)")),
+            optional("by_hand", Kind::Str, tr_const!("Surfaces whose holes and cutouts are made by hand, unless an item says otherwise, separated by commas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; empty: none")),
+            optional("horizontal_from", Kind::Str, tr_const!("Side from which the holes of the horizontal mounting rails and cable ducts are counted: left, right or even (evenly spaced between both ends)")),
+            optional("vertical_from", Kind::Str, tr_const!("Side from which the holes of the vertical mounting rails and cable ducts are counted: top, bottom or even (evenly spaced between both ends)")),
             optional("reset", Kind::Bool, tr_const!("Back to the default strategy first")),
         ],
         run: set_strategy,
@@ -308,6 +327,37 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars"),
         params: &[param("enclosure", Kind::Str, ENCLOSURE), optional("date", Kind::Str, DATE), optional("dry_run", Kind::Bool, tr_const!("Only shows the package, no job is recorded"))],
         run: handoff_cmd,
+    },
+    CtxSpec {
+        name: "wire_export_status",
+        help: tr_const!("Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed"),
+        params: &[],
+        run: |c, _| wire_status(c.project()),
+    },
+    CtxSpec {
+        name: "mark_wires_exported",
+        help: tr_const!("Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed"),
+        params: &[WIRES, HARNESSES, WIRES_IN, optional("date", Kind::Str, DATE)],
+        run: |ctx, a| {
+            ctx.edit(|prj| {
+                let an = openecraft_analysis::checked_analysis(prj);
+                let source = source_of(prj, a)?;
+                let n = wire_record::mark(prj, &an, source, a.str("date").unwrap_or(""))?;
+                Ok(json!({ "marked": n, "recorded": prj.layout.manufacturing.wire_exports.len() }))
+            })
+        },
+    },
+    CtxSpec {
+        name: "forget_exported_wires",
+        help: tr_const!("Takes the deleted and changed wires off the removal list, once the workshop has taken them out"),
+        params: &[optional("all", Kind::Bool, tr_const!("Forgets the whole record instead: every wire is new again"))],
+        run: |ctx, a| {
+            ctx.edit(|prj| {
+                let an = openecraft_analysis::checked_analysis(prj);
+                let n = wire_record::forget(prj, &an, a.flag("all"))?;
+                Ok(json!({ "forgotten": n, "recorded": prj.layout.manufacturing.wire_exports.len() }))
+            })
+        },
     },
     CtxSpec {
         name: "production_feedback",
@@ -519,6 +569,9 @@ fn strategy_json(prj: &Project) -> Value {
         "three_tabs_from": s.tabs_from[2],
         "rework": s.rework,
         "rework_suffix": s.rework_suffix,
+        "by_hand": s.by_hand.iter().map(|x| x.key()).collect::<Vec<_>>(),
+        "horizontal_from": s.holes_from_x.key(false),
+        "vertical_from": s.holes_from_y.key(true),
     })
 }
 
@@ -598,8 +651,22 @@ fn set_strategy(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = num_in(a, "nibble_overlap", 0.0, 0.9)? {
             s.nibble_overlap = v;
         }
+        if let Some(v) = a.str("by_hand") {
+            let keys = v.split(',').map(str::trim).filter(|k| !k.is_empty());
+            s.by_hand = keys.map(|k| Surface::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown surface {}", k)))).collect::<Result<_, _>>()?;
+        }
+        for (key, vertical, from) in [("horizontal_from", false, &mut s.holes_from_x), ("vertical_from", true, &mut s.holes_from_y)] {
+            if let Some(v) = a.str(key) {
+                *from = HolesFrom::from_key(v, vertical).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown side {}", v)))?;
+            }
+        }
         Ok(strategy_json(prj))
     })
+}
+
+/// A text argument that is not empty.
+fn given<'a>(a: &'a Args, name: &str) -> Option<&'a str> {
+    a.str(name).map(str::trim).filter(|s| !s.is_empty())
 }
 
 /// The enclosure and the sheet of an export of the NC data.
@@ -688,6 +755,8 @@ fn plan_json(prj: &Project, a: &Args, with_program: bool) -> Result<Value, Strin
         "problems": plan.problems,
         "other_size": plan.other_size,
         "tabs": plan.tabs(),
+        "assumed": plan.assumed,
+        "left_out": plan.left_out,
     });
     if plan.is_rework() {
         v["rework"] = true.into();
@@ -951,6 +1020,13 @@ fn handoff_cmd(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let (job, list) = handoff::release(prj, enc, a.str("date").unwrap_or(""))?;
         Ok(handoff::package(prj, Some(&job), &list))
     })
+}
+
+fn wire_status(prj: &Project) -> Result<Value, String> {
+    let an = openecraft_analysis::checked_analysis(prj);
+    let s = wire_record::status(prj, &an)?;
+    let removals: Vec<Value> = s.removals.iter().map(|(w, why)| json!({ "reason": why.key(), "wire": w.number, "cable": w.was_cable, "core": w.was_core, "from": w.was_from, "to": w.was_to, "cut_length_mm": w.cut_length, "exported": w.date, "id": w.id })).collect();
+    Ok(json!({ "new": s.new, "changed": s.changed, "exported": s.exported, "without_length": s.without_length, "removals": removals }))
 }
 
 fn status_json(prj: &Project) -> Vec<Value> {

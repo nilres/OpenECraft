@@ -220,7 +220,7 @@ fn the_lists_of_a_branch_mark_what_is_outside_its_section() {
     assert!(devices.iter().any(|t| t.contains("-K9")), "{devices:?}");
     assert!(!devices.iter().any(|t| t.contains("-K1")), "{devices:?}");
     assert!(cables.iter().any(|t| t.contains("-W1")), "{cables:?}");
-    // Parts and panel layout are data of the whole project; -K5 is placed nowhere, so it is in no section and no list.
+    // Parts and panel layout are data of the whole project; -K5 is placed nowhere, so it is in no section.
     let limits = app.sections();
     assert!(limits[0].device("-K5").is_some());
     assert!(limits[0].parts().is_some() && app.layout_outside().is_some());
@@ -315,15 +315,16 @@ fn filling_many_rows_leaves_out_the_kept_ones() {
     let sections = app.sections();
     let fill = openecraft_panes::app::tables_ui::Step::Replace { rows: rows.clone(), column: 2, find: String::new(), replace: "Filled".into() };
     let told = openecraft_panes::app::tables_ui::kept_rows(&app.session.prj, &app.session.analysis.open, TableKind::Devices, &ViewUnits::new(), &fill, &sections).unwrap();
-    assert!(rows.len() == 2 && told.starts_with("1 rows are read only") && told.contains("Cabinet A"), "{told}");
+    // -K9 of the other cabinet and -K5, which is placed nowhere.
+    assert!(rows.len() == 3 && told.starts_with("2 rows are read only") && told.contains("Cabinet A"), "{told}");
     // Filled from the pane: one step, with what stayed told.
     let mut st = openecraft_panes::app::tables_ui::TablesUi { column: 2, replace: "Filled".into(), ..Default::default() };
     let steps = app.session.history.undo_steps();
-    let out = crate::app::test_steps::click(&ctx, "Fill", |ui| openecraft_panes::app::tables_ui::tables_pane(&mut app.session, &mut st, &sections, ui));
+    let out = crate::app::test_steps::click(&ctx, "Fill", |ui| openecraft_panes::app::tables_ui::tables_pane(&mut app.session, &app.plugins, &mut st, &sections, ui));
     assert!(out.notices.contains(&told), "{:?}", out.notices);
     assert_eq!(app.session.history.undo_steps(), steps + 1);
     let description = |tag: &str| app.session.prj.devices.get(tag).map_or("", |d| d.description.as_str());
-    assert_eq!((description("-K1"), description("-K9")), ("Filled", ""));
+    assert_eq!((description("-K1"), description("-K9"), description("-K5")), ("Filled", "", "Spare"));
 }
 
 /// [`listed`] with the terminal strip `-X1` on both pages, a PLC card and a plug outside the section, and a potential.
@@ -387,8 +388,11 @@ fn a_kept_strip_is_neither_sorted_nor_renumbered() {
         let (mut app, ctx) = app(prj);
         app.session.analysis_now(&app.plugins);
         let sections = app.sections();
-        let out = crate::app::test_steps::click(&ctx, "Sort by designation", |ui| strips_pane(&mut app.session, &app.plugins, &mut app.eng, true, &sections, ui));
-        assert_eq!(out.steps.len(), steps);
+        let mut out = None;
+        for button in ["Sort", "By designation"] {
+            out = Some(crate::app::test_steps::click(&ctx, button, |ui| strips_pane(&mut app.session, &app.plugins, &mut app.eng, true, &sections, ui)));
+        }
+        assert_eq!(out.unwrap().steps.len(), steps);
     }
 }
 

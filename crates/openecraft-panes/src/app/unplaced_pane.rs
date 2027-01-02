@@ -6,6 +6,7 @@
 //! ([`UnplacedPane::update`]), so an idle frame evaluates no row.
 
 use super::plc_pane::{by_tag, PlacesOut};
+use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
 use super::pane_views::{self, PaneViews};
 use super::remote_ui::kept;
@@ -48,6 +49,11 @@ pub struct UnplacedPane {
     error: Option<(String, u64)>,
     /// The first message of a format of the view chosen that failed.
     failed: Option<String>,
+}
+
+/// What a click or a drag of the entry places.
+pub fn payload(u: &Unplaced) -> PlacePayload {
+    PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone(), stored: u.id }
 }
 
 impl UnplacedPane {
@@ -104,14 +110,14 @@ impl UnplacedPane {
         rows.iter().filter(move |u| u.0 == kind).map(|u| &u.1)
     }
 
-    /// The rows as the insert center lists them: functions, PLC channels, potentials.
+    /// The rows as the insert center lists them: functions kept with their data, functions of the parts, PLC channels, potentials.
     pub fn entries(&self) -> impl Iterator<Item = &Unplaced> {
-        [UnplacedKind::Function, UnplacedKind::PlcChannel, UnplacedKind::Potential].into_iter().flat_map(|kind| Self::of(&self.kept, kind))
+        [UnplacedKind::Stored, UnplacedKind::Function, UnplacedKind::PlcChannel, UnplacedKind::Potential].into_iter().flat_map(|kind| Self::of(&self.kept, kind))
     }
 
-    /// The groups of the pane: PLC channels, functions, potentials, each by device.
-    fn groups(rows: &Rows) -> [(&'static str, Devices<&Unplaced>); 3] {
-        [(tr("PLC channels"), UnplacedKind::PlcChannel), (tr("Functions of the parts"), UnplacedKind::Function), (tr("Defined potentials"), UnplacedKind::Potential)]
+    /// The groups of the pane: functions kept with their data, PLC channels, functions, potentials, each by device.
+    fn groups(rows: &Rows) -> [(&'static str, Devices<&Unplaced>); 4] {
+        [(tr("Kept with their data"), UnplacedKind::Stored), (tr("PLC channels"), UnplacedKind::PlcChannel), (tr("Functions of the parts"), UnplacedKind::Function), (tr("Defined potentials"), UnplacedKind::Potential)]
             .map(|(title, kind)| (title, by_tag(Self::of(rows, kind), |u| &u.tag)))
     }
 
@@ -135,16 +141,31 @@ impl UnplacedPane {
                             for (tag, items) in &devices {
                                 let mut entries = |ui: &mut egui::Ui| {
                                     let shut = kept(sections, |l| l.symbols(tag));
+                                    if shut.is_none() && items.len() > 1 && !tag.is_empty() && ui.small_button(tr("Place all in sequence")).on_hover_text(tr("Each click into the page places the next one; Esc ends it")).clicked() {
+                                        out.place_all = items.iter().map(|u| payload(u)).collect();
+                                    }
                                     for u in items {
                                         if let Some(why) = shut {
                                             ui.weak(format!("🔒 {}", u.title)).on_hover_text(why);
                                             continue;
                                         }
-                                        let menu = row_menu::begin(ui, ("unplaced row", &u.tag, &u.title));
-                                        let payload = PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone() };
-                                        let r = drag_source(ui, ui.make_persistent_id(("unplaced", &u.tag, &u.title)), payload.clone(), |ui| ui.link(&u.title).on_hover_text(tr("Click, or drag it into the page")));
-                                        if r.offered(tr("Place")).clicked() {
-                                            out.place = Some(payload);
+                                        let menu = row_menu::begin(ui, ("unplaced row", &u.tag, &u.title, u.id));
+                                        let payload = payload(u);
+                                        let mut entry = |ui: &mut egui::Ui| {
+                                            let r = drag_source(ui, ui.make_persistent_id(("unplaced", &u.tag, &u.title, u.id)), payload.clone(), |ui| ui.link(&u.title).on_hover_text(tr("Click, or drag it into the page")));
+                                            if r.offered(tr("Place")).clicked() {
+                                                out.place = Some(payload.clone());
+                                            }
+                                        };
+                                        if u.id == 0 {
+                                            entry(ui);
+                                        } else {
+                                            ui.horizontal(|ui| {
+                                                entry(ui);
+                                                if icons::button(ui, Icon::Delete, tr("Delete function with its data")).clicked() {
+                                                    out.delete = Some(u.id);
+                                                }
+                                            });
                                         }
                                         menu.end(ui);
                                     }

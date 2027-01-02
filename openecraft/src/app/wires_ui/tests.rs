@@ -81,3 +81,49 @@ fn the_rules_for_the_ends_of_cables_are_one_step() {
     assert!(session.prj.wire_settings.cable_ends.is_empty());
     assert_eq!(project(&session), before);
 }
+
+/// F09.1: the colour cable cores are drawn in is one step.
+#[test]
+fn the_colour_of_cable_cores_is_one_step() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let (rev, before) = (session.history.rev, project(&session));
+    let mut s = session.prj.wire_settings.clone();
+    s.core_colors = CoreColors::Potential;
+    open_wire_settings(&mut session, s.clone()).unwrap();
+    session.commit(true);
+    assert_eq!((session.history.rev, &session.prj.wire_settings), (rev + 1, &s));
+    session.undo();
+    assert_eq!(project(&session), before);
+}
+
+/// F09.10: choosing a standard cable brings its part along, in one step.
+#[test]
+fn the_standard_cable_is_one_step_with_its_part() {
+    let (_, mut app) = opened_demo();
+    let part = openecraft_core::parts::Part { number: "STD-3".into(), group: "Cables".into(), tech_data: "Cores: BN BU GNYE".into(), ..Default::default() };
+    app.parts_db.push(part);
+    let before = project(&app.session);
+    set_standard_cable(&mut app.session, &app.parts_db, "STD-3").unwrap();
+    assert_eq!(openecraft_core::core_rules::standard_cable(&app.session.prj).map(|p| p.number.clone()).as_deref(), Some("STD-3"));
+    app.session.undo();
+    assert_eq!(project(&app.session), before);
+}
+
+/// F06.13: the rules for the wiring order are one step; the table draws a rule of each way.
+#[test]
+fn the_rules_for_the_wiring_order_are_one_step() {
+    use openecraft_core::model::wiring_rules::{Shape, WiringRule};
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let before = project(&session);
+    let mut s = session.prj.wire_settings.clone();
+    s.wiring_rules.0.extend(Shape::ALL.map(|shape| WiringRule { shape, ..Default::default() }));
+    let given = s.wiring_rules.clone();
+    let ctx = egui::Context::default();
+    ctx.run_ui(egui::RawInput::default(), |ui| wiring_rules(ui, &mut s.wiring_rules)).drop_without_applying_deltas();
+    assert_eq!(s.wiring_rules, given, "drawing changes nothing");
+    open_wire_settings(&mut session, s).unwrap();
+    session.commit(true);
+    assert_eq!(session.prj.wire_settings.wiring_rules, given);
+    session.undo();
+    assert_eq!(project(&session), before);
+}

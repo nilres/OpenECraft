@@ -257,7 +257,7 @@ pub struct ProjectView {
 #[serde(default)]
 pub struct PageView {
     pub id: u64,
-    /// Name within its section or structure (`3`).
+    /// Name below the groups of the page tree: `3`, or with what they leave open of the structure.
     pub name: String,
     /// Name with structure (`=A1+CAB1/3`).
     pub full_name: String,
@@ -337,7 +337,7 @@ fn device_view(prj: &Project, idx: &Index, lang: Lang) -> Vec<DeviceGroupView> {
                 .map(|tag| DeviceView {
                     tag: tag.clone(),
                     title: device_title(prj, tag, node.structured),
-                    places: places(prj, &idx.devices[tag]).iter().map(|p| PlaceView { page: prj.pages[p.loc.page].id, text: p.text(|t| translate(t, lang)) }).collect(),
+                    places: idx.devices.get(tag).map(|d| places(prj, d)).unwrap_or_default().iter().map(|p| PlaceView { page: prj.pages[p.loc.page].id, text: p.text(|t| translate(t, lang)) }).collect(),
                 })
                 .collect();
             let structure = node.key.split_once(':').map_or("", |(_, s)| s).to_string();
@@ -350,14 +350,15 @@ fn device_view(prj: &Project, idx: &Index, lang: Lang) -> Vec<DeviceGroupView> {
 
 /// The view of a project with the texts in `lang`.
 pub fn project_view(prj: &Project, idx: &Index, lang: Lang) -> ProjectView {
+    let levels = openecraft_core::page_tree::levels(&prj.structures);
     let pages = prj
         .pages
         .iter()
         .enumerate()
         .map(|(i, pg)| PageView {
             id: pg.id,
-            name: pg.name.clone(),
-            full_name: structure::page_full_name(pg),
+            name: openecraft_core::page_tree::name_in(prj, &levels, pg),
+            full_name: prj.page_full_name(pg),
             description: pg.description.clone(),
             icon: page_icon(pg.kind).into(),
             section: sections::of_page(prj, i),

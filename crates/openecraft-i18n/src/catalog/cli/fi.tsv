@@ -35,7 +35,7 @@ An AI agent merges no single project file: use branch_merge, or a person merges 
 Another program changed the project while the tools worked on a branch: it was read again	Toinen ohjelma muutti projektia työkalujen työskennellessä haarassa: se luettiin uudelleen
 Another program has the project folder open: it reads the changed library files itself	Toisessa ohjelmassa on projektikansio auki: se lukee muuttuneet kirjastotiedostot itse
 Another program has the project open and keeps its conflicts: list and decide them there	Toisessa ohjelmassa on projekti auki ja se hallitsee sen ristiriitoja: luettele ja ratkaise ne siellä
-Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	Ottaa käyttöön table_get-komennolla viedyn (ja taulukkolaskennassa muutetun) CSV- tai Excel-tiedoston (.xlsx): muutetut solut asetetaan
+Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set, and a row without a key, or a copied row with a new designation, makes a new device, cable, page or part	Ottaa käyttöön komennolla table_get viedyn (ja taulukkolaskennassa muutetun) CSV- tai Excel-tiedoston (.xlsx): muutetut solut asetetaan, ja rivi ilman avainta tai kopioitu rivi, jolla on uusi tunnus, luo uuden laitteen, kaapelin, sivun tai osan
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	Käyttää rakennemallia: sivujen aspektit, sen tunnukset ja sen sivuaspektien koodit (dokumenttilajit)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Hyväksyy osapalvelimelle rekisteröityneen käyttäjän, jotta hän voi kirjautua (vain järjestelmänvalvojat)
 Archive file (.oecz)	Arkistotiedosto (.oecz)
@@ -203,6 +203,7 @@ KiCad netlist (.net) or symbol library (.kicad_sym)	KiCad-netlista (.net) tai sy
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Palvelimen laji: OpenECraft (osapalvelin) tai Eplan (EPLAN Data Portal: vain haku ja lukeminen, tokeni on EPLAN-tilin henkilökohtainen käyttöoikeustokeni)
 LDT or IES file	LDT- tai IES-tiedosto
 Language of the export (a project language)	Viennin kieli (projektin kieli)
+Leaves out the structure aspects the pages of this project do not use	Jättää pois rakenteen aspektit, joita tämän projektin sivut eivät käytä
 Lets in the computer whose request to join shows the code (share_requests). An AI agent asks its user first, each time; it is refused unless the setting OPENECRAFT_AGENTS_APPROVE_JOINS=true lets agents approve: the user then approves in a terminal, with this command and --project	Päästää sisään sen tietokoneen, jonka liittymispyyntö näyttää koodin (share_requests). Tekoälyagentti kysyy ensin käyttäjältään joka kerta; pyyntö hylätään, ellei asetus OPENECRAFT_AGENTS_APPROVE_JOINS=true salli agenttien hyväksyä: käyttäjä hyväksyy tällöin päätteessä tällä komennolla ja valinnalla --project
 Library file	Kirjastotiedosto
 Library folder of the shipped symbols; the file goes to <folder>/<standard>/symbol/	Toimitettujen symbolien kirjastokansio; tiedosto tallentuu polkuun <folder>/<standard>/symbol/
@@ -296,7 +297,6 @@ Nothing was written: {} already has other files with the names of the skill, or 
 Number of hits to skip	Ohitettavien osumien määrä
 Only list the files (default: true)	Luettele vain tiedostot (oletus: true)
 Only list the new values, change nothing	Luettele vain uudet arvot, älä muuta mitään
-Only list what the import would change (default: true)	Luettele vain, mitä tuonti muuttaisi (oletus: true)
 Only list what would go (default true); false removes it	Luettele vain poistettavat (oletus true); false poistaa ne
 Only lists the conflicts, changes nothing	Luettelee vain ristiriidat, ei muuta mitään
 Only show the changes, write nothing	Näytä vain muutokset, älä kirjoita mitään

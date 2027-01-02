@@ -8,7 +8,7 @@ use openecraft_ui::row_menu::{self, Offered};
 use openecraft_ui::table::{Column, Table, wrapped_cell_height};
 use openecraft_i18n::{tr, tr_fmt};
 use super::structure_bulk_ui::{bulk_section, bulk_step, refusal, Bulk, BulkUi};
-use super::{edit_copy, plugins_ui};
+use super::{edit_copy, languages_ui, plugins_ui};
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::collab::ReadOnly;
@@ -16,8 +16,9 @@ use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::letter_codes::{self, LetterScheme};
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Level};
-use openecraft_core::structure::{self, Aspect, PageAspectKind, PageNumbers, Structures, PAGE_ASPECTS, TEMPLATES};
+use openecraft_core::structure::{self, Aspect, PageAspectKind, PageNumbers, SortBy, Structures, PAGE_ASPECTS, TEMPLATES};
 use openecraft_core::structure_edit;
+use openecraft_core::translation::{self, extent, language_name, Languages};
 use egui::RichText;
 use serde_json::json;
 use std::collections::{BTreeSet, HashMap};
@@ -30,6 +31,8 @@ pub struct StructureUi {
     pub new_aspect: Aspect,
     pub new_id: String,
     pub new_description: String,
+    /// The target language the descriptions are shown and typed in; empty: the source language.
+    pub language: String,
     /// Identifier being renamed and the new name.
     pub renaming: Option<(Aspect, String, String)>,
     /// The rename leaves the levels below the identifier as they are.
@@ -40,6 +43,8 @@ pub struct StructureUi {
     pub collapsed: BTreeSet<(Aspect, String)>,
     /// Code of a page aspect being renamed and the new name.
     pub renaming_code: Option<(&'static PageAspectKind, String, String)>,
+    /// The row being renamed is to be scrolled into view with the cursor in its field ([`StructureUi::ask_rename`]).
+    pub show_rename: bool,
     pub new_code: String,
     pub new_code_description: String,
     /// Letter-code class whose code is being typed and the text so far.
@@ -55,16 +60,37 @@ impl Default for StructureUi {
             new_aspect: Aspect::Function,
             new_id: String::new(),
             new_description: String::new(),
+            language: String::new(),
             renaming: None,
             rename_alone: false,
             bulk: BulkUi::default(),
             collapsed: BTreeSet::new(),
             renaming_code: None,
+            show_rename: false,
             new_code: String::new(),
             new_code_description: String::new(),
             letter_code: None,
             letter_filter: String::new(),
         }
+    }
+}
+
+impl StructureUi {
+    /// Starts the rename of an identifier or code in its row, as the button of the row does, and shows the row: asked
+    /// for from another pane.
+    pub fn ask_rename(&mut self, level: Level, id: &str) {
+        (self.renaming, self.renaming_code) = (None, None);
+        match level {
+            Level::Aspect(a) => {
+                self.filter.clear();
+                self.collapsed.retain(|(b, above)| *b != a || !structure::at_or_below(a, id, above));
+                self.renaming = Some((a, id.to_string(), id.to_string()));
+                self.rename_alone = false;
+            }
+            Level::Page(k) => self.renaming_code = Some((k, id.to_string(), id.to_string())),
+            Level::Type => return,
+        }
+        self.show_rename = true;
     }
 }
 
@@ -88,12 +114,16 @@ pub enum Step {
     Aspects(Vec<Aspect>),
     /// Switches a page aspect on or off (off removes its codes).
     PageAspect(&'static PageAspectKind, bool),
+    /// The keys of the aspects and page aspects that only describe a page.
+    Describing(Vec<&'static str>),
     /// Defines an identifier with the description, or gives a defined one the description.
     Define(Aspect, String, String),
     /// Removes the definition of an identifier.
     Remove(Aspect, String),
     /// Moves an identifier before another one of its level (None: to its end).
     Move(Aspect, String, Option<String>),
+    /// Sorts the identifiers of an aspect or the codes of a page aspect.
+    Sort(Level, SortBy),
     /// Renames an identifier in the whole project, with the levels below it or (true) alone.
     Rename(Aspect, String, String, bool),
     /// Changes many identifiers as their preview showed.
@@ -182,9 +212,17 @@ pub fn structure_step(session: &mut Session, plugins: &Plugins, step: Step) -> R
             let keys: Vec<&str> = s.aspects.iter().map(|a| a.key()).chain(pages.map(|k| k.key)).collect();
             set_aspects(session, plugins, keys)
         }
+        Step::Describing(keys) => {
+            let args = json!({ "aspects": session.prj.structures.aspect_keys().join(","), "describing": keys.join(",") });
+            plugins_ui::run_named(session, plugins, "set_structure_aspects", args).map(|_| None)
+        }
         Step::Define(aspect, id, description) => plugins_ui::run_named(session, plugins, "define_structure", json!({ "aspect": aspect.key(), "id": id, "description": description })).map(|_| None),
         Step::Remove(aspect, id) => plugins_ui::run_named(session, plugins, "remove_structure", json!({ "aspect": aspect.key(), "id": id })).map(|_| None),
         Step::Move(aspect, id, before) => plugins_ui::run_named(session, plugins, "move_structure", plugins_ui::move_args(json!({ "aspect": aspect.key(), "id": id }), before)).map(|_| None),
+        Step::Sort(level, by) => {
+            let by = SortBy::KEYS[by as usize];
+            plugins_ui::run_named(session, plugins, "sort_structure", json!({ "aspect": level.key(), "by": by })).map(|_| None)
+        }
         Step::Rename(aspect, old, new, alone) => {
             edit_copy(session, "rename_structure", |prj| {
                 n = rename(prj, aspect, &old, &new, alone)?;
@@ -241,8 +279,9 @@ pub fn structure_step(session: &mut Session, plugins: &Plugins, step: Step) -> R
         }
         Step::MergeTemplate(file) => {
             edit_copy(session, "apply_structure_template", |prj| {
+                let alike = prj.pages_named_alike();
                 n = prj.structures.merge(&file);
-                Ok(())
+                prj.refuse_named_alike(&alike)
             })?;
             Ok(Some(tr_fmt!("{} structure identifiers added", n)))
         }
@@ -344,8 +383,9 @@ pub fn letter_code_table(ui: &mut egui::Ui, st: &mut StructureUi, rows: &[letter
 
 /// The codes of a page aspect: defined ones in their order (the order of the pages),
 /// then the undefined ones in use.
-/// Typing edits `structures`, the clicks become steps of `action`.
-pub fn code_list(ui: &mut egui::Ui, st: &mut StructureUi, structures: &mut Structures, kind: &'static PageAspectKind, codes: &[structure::CodeUsage], action: &mut Option<Action>) {
+/// Typing edits `structures`, the clicks become steps of `action`. The texts are shown in the target language (none: as
+/// they are) with the dictionary beside it; gives the text and the translation typed.
+pub fn code_list(ui: &mut egui::Ui, st: &mut StructureUi, structures: &mut Structures, kind: &'static PageAspectKind, codes: &[structure::CodeUsage], (lang, langs): (Option<&str>, &Languages), action: &mut Option<Action>) -> Option<(String, String)> {
     ui.horizontal_wrapped(|ui| {
         ui.label(RichText::new(format!("{} {}", kind.title(), kind.prefix)).strong());
         ui.label(tr("Classification"));
@@ -360,55 +400,42 @@ pub fn code_list(ui: &mut egui::Ui, st: &mut StructureUi, structures: &mut Struc
     let cols = [
         Column::new("code", tr("Code")),
         Column::new("description", tr("Description")),
+        Column::new("supplement", tr("Supplementary field")),
         Column::new("pages", tr("Pages")),
         Column::new("actions", "").fixed(120.0),
     ];
     let mut table = Table::new(ui, ("structure_codes", kind.key), &cols).max_height(240.0);
-    let formatted: Vec<String> = rows.iter().map(|r| kind.format(&r.id)).collect();
-    let descs: Vec<String> = rows
+    // The texts of the columns, as they are sorted and fitted.
+    let shown = |t: &str, kind: &str| lang.filter(|_| !langs.skip_texts.contains_key(kind)).map_or_else(|| t.to_string(), |l| langs.translate(t, l));
+    let texts: Vec<[String; 4]> = rows
         .iter()
         .map(|r| {
-            structures
-                .page_aspects
-                .iter()
-                .find(|p| p.key == kind.key)
-                .and_then(|p| p.entries.iter().find(|c| c.id == r.id))
-                .map(|c| c.description.clone())
-                .unwrap_or_else(|| tr("not defined").to_string())
+            let c = structures.code(kind.key, &r.id);
+            let description = c.map_or_else(|| tr("not defined").to_string(), |c| shown(&c.description, extent::IDENTIFIER_DESCRIPTION));
+            [kind.format(&r.id), description, c.map(|c| shown(&c.supplement, extent::IDENTIFIER_SUPPLEMENT)).unwrap_or_default(), r.pages.to_string()]
         })
         .collect();
-    let page_counts: Vec<String> = rows.iter().map(|r| r.pages.to_string()).collect();
+    // The last column holds the buttons: it has no text to fit.
     if table.fit_all_requested() {
-        table.fit_all_content(ui, |col| -> Vec<&str> {
-            match col {
-                0 => formatted.iter().take(500).map(String::as_str).collect(),
-                1 => descs.iter().take(500).map(String::as_str).collect(),
-                2 => page_counts.iter().take(500).map(String::as_str).collect(),
-                _ => Vec::new(),
-            }
-        });
-    } else if let Some(col) = table.auto_size_column() {
-        match col {
-            0 => table.fit_content(ui, col, formatted.iter().map(String::as_str)),
-            1 => table.fit_content(ui, col, descs.iter().map(String::as_str)),
-            2 => table.fit_content(ui, col, page_counts.iter().map(String::as_str)),
-            _ => {}
-        }
+        table.fit_all_content(ui, |col| -> Vec<&str> { texts.iter().take(500).filter_map(|t| t.get(col)).map(String::as_str).collect() });
+    } else if let Some(col) = table.auto_size_column().filter(|c| *c + 1 < cols.len()) {
+        table.fit_content(ui, col, texts.iter().filter_map(|t| t.get(col)).map(String::as_str));
     }
     let mut order: Vec<usize> = (0..rows.len()).collect();
     let sorted = table.sort().is_some();
     if let Some(sort) = table.sort() {
         order.sort_by(|&a, &b| {
-            let cell = |i: usize| match sort.column {
-                0 => formatted[i].as_str(),
-                1 => descs[i].as_str(),
-                2 => page_counts[i].as_str(),
-                _ => "",
-            };
+            let cell = |i: usize| texts[i].get(sort.column).map_or("", String::as_str);
             sort.compare(cell(a), cell(b))
         });
     }
     table.hold_order(ui, &mut order);
+    let asked = st.renaming_code.as_ref().filter(|(k, _, _)| st.show_rename && *k == kind);
+    if let Some(at) = asked.and_then(|(_, id, _)| order.iter().position(|&i| rows[i].id == *id)) {
+        ui.scroll_to_cursor(Some(egui::Align::TOP));
+        table = table.scroll_to(at);
+    }
+    let mut translated = None;
     table.show(ui, order.len(), |_, _| {}, |row_ui, mut row| {
         let idx = order[row.index()];
         let r = rows[idx];
@@ -419,22 +446,22 @@ pub fn code_list(ui: &mut egui::Ui, st: &mut StructureUi, structures: &mut Struc
                     Some((k, old, new)) if *k == kind && *old == r.id => {
                         ui.horizontal(|ui| {
                             ui.label(kind.prefix);
-                            let w = ui.available_width().max(40.0);
-                            ui.add(egui::TextEdit::singleline(new).desired_width(w));
+                            rename_field(ui, new, &mut st.show_rename);
                         });
                     }
                     _ => {
-                        ui.add(egui::Label::new(RichText::new(&formatted[idx]).monospace().strong()).truncate()).on_hover_text(&formatted[idx]);
+                        ui.add(egui::Label::new(RichText::new(&texts[idx][0]).monospace().strong()).truncate()).on_hover_text(&texts[idx][0]);
                     }
                 }
             });
         });
         row.col(|ui| {
             ui.push_id(&r.id, |ui| {
-                match structures.page_aspects.iter_mut().find(|p| p.key == kind.key).and_then(|p| p.entries.iter_mut().find(|c| c.id == r.id)) {
+                match structures.code_mut(kind.key, &r.id) {
                     Some(c) => {
-                        let w = ui.available_width().max(40.0);
-                        ui.add(egui::TextEdit::singleline(&mut c.description).desired_width(w));
+                        if let Some(typed) = text_cell(ui, &mut c.description, lang, langs, extent::IDENTIFIER_DESCRIPTION) {
+                            translated = Some((c.description.clone(), typed));
+                        }
                     }
                     None => {
                         ui.colored_label(crate::style::lock(), tr("not defined"));
@@ -443,7 +470,16 @@ pub fn code_list(ui: &mut egui::Ui, st: &mut StructureUi, structures: &mut Struc
             });
         });
         row.col(|ui| {
-            ui.label(&page_counts[idx]);
+            ui.push_id((&r.id, "supplement"), |ui| {
+                if let Some(c) = structures.code_mut(kind.key, &r.id) {
+                    if let Some(typed) = text_cell(ui, &mut c.supplement, lang, langs, extent::IDENTIFIER_SUPPLEMENT) {
+                        translated = Some((c.supplement.clone(), typed));
+                    }
+                }
+            });
+        });
+        row.col(|ui| {
+            ui.label(&texts[idx][3]);
         });
         row.col(|ui| {
             ui.horizontal(|ui| {
@@ -481,6 +517,12 @@ pub fn code_list(ui: &mut egui::Ui, st: &mut StructureUi, structures: &mut Struc
         });
         menu.end_at(row_ui, &[row.response().rect]);
     });
+    new_code(ui, st, structures, kind, action);
+    translated
+}
+
+/// The line that defines a code of a page aspect.
+fn new_code(ui: &mut egui::Ui, st: &mut StructureUi, structures: &Structures, kind: &'static PageAspectKind, action: &mut Option<Action>) {
     ui.horizontal_wrapped(|ui| {
         ui.add(egui::TextEdit::singleline(&mut st.new_code).hint_text(tr("Code")).desired_width(70.0));
         ui.add(egui::TextEdit::singleline(&mut st.new_code_description).hint_text(tr("Description")).desired_width(200.0));
@@ -511,7 +553,7 @@ pub fn page_tree_settings(ui: &mut egui::Ui, structures: &Structures, action: &m
         for (i, l) in levels.iter().enumerate() {
             let menu = row_menu::begin(ui, ("page level", l.title()));
             let level = ui.group(|ui| {
-                ui.label(format!("{} {}", l.prefix(), l.title()));
+                ui.label(format!("{} {}", l.prefix(), l.title()).trim());
                 if ui.add_enabled_ui(i > 0, |ui| icons::button(ui, Icon::Previous, tr("One level up"))).inner.clicked() {
                     swap = Some(i - 1);
                 }
@@ -532,12 +574,12 @@ pub fn page_tree_settings(ui: &mut egui::Ui, structures: &Structures, action: &m
             levels.remove(i);
             changed = true;
         }
-        let free: Vec<Level> = Level::all().into_iter().filter(|l| !levels.contains(l)).collect();
+        let free: Vec<Level> = Level::all().into_iter().chain([Level::Type]).filter(|l| !levels.contains(l)).collect();
         ui.add_enabled_ui(!free.is_empty(), |ui| {
             let r = icons::text_button(ui, Icon::Plus, tr("Add a level"));
             egui::Popup::menu(&r).show(|ui| {
                 for l in free {
-                    if ui.button(format!("{} {}", l.prefix(), l.title())).clicked() {
+                    if ui.button(format!("{} {}", l.prefix(), l.title()).trim()).clicked() {
                         levels.push(l);
                         changed = true;
                         ui.close();
@@ -563,6 +605,105 @@ pub fn page_tree_settings(ui: &mut egui::Ui, structures: &Structures, action: &m
     });
 }
 
+/// The menu that sorts the identifiers of an aspect or the codes of a page aspect.
+fn sort_menu(ui: &mut egui::Ui, structures: &Structures, action: &mut Option<Action>) {
+    let used = |l: &Level| match l {
+        Level::Aspect(a) => structures.segments.iter().any(|s| s.aspect == *a),
+        Level::Page(k) => structures.page_aspect(k.key).is_some_and(|p| !p.entries.is_empty()),
+        Level::Type => false,
+    };
+    let levels: Vec<Level> = Level::all().into_iter().filter(used).collect();
+    ui.add_enabled_ui(!levels.is_empty(), |ui| {
+        ui.menu_button(tr("Sort"), |ui| {
+            for l in levels {
+                ui.menu_button(format!("{} {}", l.title(), l.prefix()), |ui| {
+                    for (by, text) in [(SortBy::Identifier, tr("By identifier")), (SortBy::Description, tr("By description"))] {
+                        if ui.button(text).clicked() {
+                            *action = Some(Action::Edit(Step::Sort(l, by)));
+                            ui.close();
+                        }
+                    }
+                });
+            }
+        })
+        .response
+        .on_hover_text(tr("Sorts the identifiers of each level once; afterwards they can be moved by hand again"));
+    });
+}
+
+/// The language the descriptions are shown and typed in, for a project with target languages. Gives the chosen
+/// target language, None for the source language.
+fn language_choice(ui: &mut egui::Ui, st: &mut StructureUi, langs: &Languages) -> Option<String> {
+    if !langs.targets.contains(&st.language) {
+        st.language.clear();
+    }
+    if langs.targets.is_empty() {
+        return None;
+    }
+    ui.label(tr("Language"));
+    let shown = if st.language.is_empty() { &langs.source } else { &st.language };
+    egui::ComboBox::from_id_salt("structure_language").selected_text(language_name(shown)).show_ui(ui, |ui| {
+        ui.selectable_value(&mut st.language, String::new(), language_name(&langs.source));
+        for l in &langs.targets {
+            ui.selectable_value(&mut st.language, l.clone(), language_name(l));
+        }
+    });
+    Some(st.language.clone()).filter(|l| !l.is_empty())
+}
+
+/// A text of an identifier: the text itself to type in, or its translation into `lang` in the dictionary of the
+/// project, none where the kind of text `kind` is not translated. Gives the translation typed.
+fn text_cell(ui: &mut egui::Ui, text: &mut String, lang: Option<&str>, langs: &Languages, kind: &str) -> Option<String> {
+    let w = ui.available_width().max(40.0);
+    let Some(lang) = lang else {
+        ui.add(egui::TextEdit::singleline(text).desired_width(w));
+        return None;
+    };
+    if langs.skip_texts.contains_key(kind) {
+        ui.add(egui::Label::new(RichText::new(text.as_str()).weak()).truncate());
+        return None;
+    }
+    // The dictionary has an entry per line, and none for a text that is not translated.
+    if !text.chars().any(char::is_alphabetic) || text.contains('\n') || langs.keeps(text) {
+        ui.add(egui::Label::new(RichText::new(langs.translate(text, lang)).weak()).truncate());
+        return None;
+    }
+    let mut value = langs.dictionary.get(text.trim()).and_then(|t| t.get(lang)).cloned().unwrap_or_default();
+    let hint = langs.lookup(text, lang).map_or_else(|| text.clone(), std::borrow::Cow::into_owned);
+    let mut edit = egui::TextEdit::singleline(&mut value).hint_text(hint).desired_width(w);
+    let machine = langs.is_machine(text, lang);
+    if machine {
+        edit = edit.text_color(crate::style::warning());
+    }
+    let resp = ui.add(edit);
+    let resp = if machine { resp.on_hover_text(tr("Machine translation: editing it marks it reviewed")) } else { resp };
+    resp.changed().then_some(value)
+}
+
+/// The field of the new name in the row being renamed; takes the cursor once when `show` asks for it.
+fn rename_field(ui: &mut egui::Ui, new: &mut String, show: &mut bool) {
+    let w = ui.available_width().max(40.0);
+    let field = ui.add(egui::TextEdit::singleline(new).desired_width(w));
+    if std::mem::take(show) {
+        field.request_focus();
+    }
+}
+
+/// The translation `value` of `line` into `lang`, typed in the pane, as an open edit of the dictionary.
+pub fn open_translation(session: &mut Session, line: &str, lang: &str, value: String) -> Result<(), String> {
+    translation::placeholders::check(line, &value)?;
+    let mut langs = session.prj.languages.clone();
+    translation::unmark(&mut langs.machine, line, lang);
+    let entry = langs.dictionary.entry(line.trim().to_string()).or_default();
+    // As typed: a space at the end is the start of the next word.
+    if value.is_empty() {
+        entry.remove(lang);
+    } else {
+        entry.insert(lang.to_string(), value);
+    }
+    languages_ui::open_languages(session, langs)
+}
+
 /// What the pane asks of the editor after drawing.
 pub struct StructureOut {
     /// Why what was typed was refused.
@@ -576,6 +717,9 @@ pub struct StructureOut {
 #[allow(clippy::too_many_lines)]
 pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut StructureUi, view_only: bool, sections: &[Arc<ReadOnly>], ui: &mut egui::Ui) -> StructureOut {
     let mut action = None;
+    // A translation typed this frame: the text and its translation.
+    let mut translated: Option<(String, String)> = None;
+    let mut language = None;
     let rows = structure::overview(&session.prj);
     let schemes: Vec<LetterScheme> = plugins.letter_schemes().cloned().collect();
     // From the analysis, which the check keeps up to date (not recomputed every frame).
@@ -633,6 +777,22 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                     }
                 });
                 ui.horizontal_wrapped(|ui| {
+                    ui.label(tr("Only describe the page")).on_hover_text(tr("These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out"));
+                    let used = structures.aspect_keys();
+                    for key in &used {
+                        let title = match (Aspect::ALL.into_iter().find(|a| a.key() == *key), PAGE_ASPECTS.iter().find(|k| k.key == *key)) {
+                            (Some(a), _) => format!("{} {}", a.title(), a.prefix()),
+                            (None, Some(k)) => format!("{} {}", k.title(), k.prefix),
+                            (None, None) => continue,
+                        };
+                        let mut on = structures.describes(key);
+                        if ui.checkbox(&mut on, title).changed() {
+                            let keys = used.iter().copied().filter(|k| if k == key { on } else { structures.describes(k) }).collect();
+                            action = Some(Action::Edit(Step::Describing(keys)));
+                        }
+                    }
+                });
+                ui.horizontal_wrapped(|ui| {
                     ui.label(tr("Letter codes"));
                     let current = structures.letters.as_ref().map(letter_codes::resolve);
                     let shown = current.as_ref().map_or_else(|| tr("Letters of the symbols (not checked)").to_string(), letter_codes::title);
@@ -677,7 +837,10 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                     if ui.button(tr("Remove unused")).on_hover_text(tr("Removes the definitions no page or device uses")).clicked() {
                         action = Some(Action::Edit(Step::RemoveUnused));
                     }
+                    sort_menu(ui, structures, &mut action);
+                    language = language_choice(ui, st, &session.prj.languages);
                 });
+                let langs = &session.prj.languages;
                 let f = st.filter.to_lowercase();
                 // The identifiers as a tree of their levels (A1 › .P2); a filter lists the matches flat.
                 let tree = structure::tree_rows(&rows);
@@ -710,60 +873,49 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                         }
                     }
                     let children = f.is_empty() && tree.get(i + 1).is_some_and(|n| n.1 == aspect && n.0 > depth);
-                    let desc = structures
-                        .segments
-                        .iter()
-                        .find(|e| e.defined && e.aspect == aspect && e.identifier == *id)
-                        .map(|e| e.description.clone())
-                        .unwrap_or_else(|| tr("not defined").to_string());
+                    let row = structures.segment(aspect, id);
+                    let shown = |t: &str, kind: &str| language.as_deref().filter(|_| !langs.skip_texts.contains_key(kind)).map_or_else(|| t.to_string(), |l| langs.translate(t, l));
+                    let defined = row.filter(|e| e.defined);
+                    let desc = defined.map_or_else(|| tr("not defined").to_string(), |e| shown(&e.description, extent::IDENTIFIER_DESCRIPTION));
+                    let supplement = defined.map(|e| shown(&e.supplement, extent::IDENTIFIER_SUPPLEMENT)).unwrap_or_default();
+                    let original = row.map(|e| e.former()).filter(|o| !o.is_empty()).map(|o| aspect.format(o)).unwrap_or_default();
                     let pages_txt = r.map(|r| r.pages.to_string()).unwrap_or_default();
                     let devices_txt = r.map(|r| r.devices.to_string()).unwrap_or_default();
-                    visible.push((depth, aspect, id.clone(), *own, children, ident, desc, pages_txt, devices_txt));
+                    // The texts of the columns, as they are sorted and fitted.
+                    visible.push((depth, aspect, id.clone(), children, [ident, desc, supplement, original, pages_txt, devices_txt]));
                 }
                 let cols = [
                     Column::new("identifier", tr("Identifier")),
                     Column::new("description", tr("Description")),
+                    Column::new("supplement", tr("Supplementary field")),
+                    Column::new("original", tr("Original designation")),
                     Column::new("pages", tr("Pages")),
                     Column::new("devices", tr("Devices")),
                     Column::new("actions", "").fixed(120.0),
                 ];
                 let mut table = Table::new(ui, "structure_grid", &cols).max_height(260.0);
+                // The last column holds the buttons: it has no text to fit.
                 if table.fit_all_requested() {
-                    table.fit_all_content(ui, |col| -> Vec<&str> {
-                        match col {
-                            0 => visible.iter().take(500).map(|v| v.5.as_str()).collect(),
-                            1 => visible.iter().take(500).map(|v| v.6.as_str()).collect(),
-                            2 => visible.iter().take(500).map(|v| v.7.as_str()).collect(),
-                            3 => visible.iter().take(500).map(|v| v.8.as_str()).collect(),
-                            _ => Vec::new(),
-                        }
-                    });
-                } else if let Some(col) = table.auto_size_column() {
-                    match col {
-                        0 => table.fit_content(ui, col, visible.iter().map(|v| v.5.as_str())),
-                        1 => table.fit_content(ui, col, visible.iter().map(|v| v.6.as_str())),
-                        2 => table.fit_content(ui, col, visible.iter().map(|v| v.7.as_str())),
-                        3 => table.fit_content(ui, col, visible.iter().map(|v| v.8.as_str())),
-                        _ => {}
-                    }
+                    table.fit_all_content(ui, |col| -> Vec<&str> { visible.iter().take(500).filter_map(|v| v.4.get(col)).map(String::as_str).collect() });
+                } else if let Some(col) = table.auto_size_column().filter(|c| *c + 1 < cols.len()) {
+                    table.fit_content(ui, col, visible.iter().filter_map(|v| v.4.get(col)).map(String::as_str));
                 }
                 let mut order: Vec<usize> = (0..visible.len()).collect();
                 let sorted = table.sort().is_some();
                 if let Some(sort) = table.sort() {
                     order.sort_by(|&a, &b| {
-                        let cell = |i: usize| match sort.column {
-                            0 => visible[i].5.as_str(),
-                            1 => visible[i].6.as_str(),
-                            2 => visible[i].7.as_str(),
-                            3 => visible[i].8.as_str(),
-                            _ => "",
-                        };
+                        let cell = |i: usize| visible[i].4.get(sort.column).map_or("", String::as_str);
                         sort.compare(cell(a), cell(b))
                     });
                 }
                 table.hold_order(ui, &mut order);
+                let asked = st.renaming.as_ref().filter(|_| st.show_rename);
+                if let Some(at) = asked.and_then(|(a, id, _)| order.iter().position(|&i| visible[i].1 == *a && visible[i].2 == *id)) {
+                    ui.scroll_to_cursor(Some(egui::Align::TOP));
+                    table = table.scroll_to(at);
+                }
                 table.show(ui, order.len(), |_, _| {}, |row_ui, mut row| {
-                    let (raw_depth, aspect, ref id, _, children, ref ident, _, ref pages_txt, ref devices_txt) = visible[order[row.index()]];
+                    let (raw_depth, aspect, ref id, children, [ref ident, _, _, ref original, ref pages_txt, ref devices_txt]) = visible[order[row.index()]];
                     let menu = row_menu::begin(row_ui, ("identifier", aspect, id));
                     let depth = if f.is_empty() && !sorted { raw_depth } else { 0 };
                     row.col(|ui| {
@@ -772,8 +924,7 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                                 Some((a, old, new)) if *a == aspect && old == id => {
                                     ui.horizontal(|ui| {
                                         ui.label(aspect.prefix());
-                                        let w = ui.available_width().max(40.0);
-                                        ui.add(egui::TextEdit::singleline(new).desired_width(w));
+                                        rename_field(ui, new, &mut st.show_rename);
                                     });
                                 }
                                 _ => {
@@ -809,14 +960,27 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                         ui.push_id((aspect, id), |ui| {
                             match structures.segments.iter_mut().find(|e| e.defined && e.aspect == aspect && e.identifier == *id) {
                                 Some(e) => {
-                                    let w = ui.available_width().max(40.0);
-                                    ui.add(egui::TextEdit::singleline(&mut e.description).desired_width(w));
+                                    if let Some(typed) = text_cell(ui, &mut e.description, language.as_deref(), langs, extent::IDENTIFIER_DESCRIPTION) {
+                                        translated = Some((e.description.clone(), typed));
+                                    }
                                 }
                                 None => {
                                     ui.colored_label(crate::style::lock(), tr("not defined"));
                                 }
                             }
                         });
+                    });
+                    row.col(|ui| {
+                        ui.push_id((aspect, id, "supplement"), |ui| {
+                            if let Some(e) = structures.segments.iter_mut().find(|e| e.defined && e.aspect == aspect && e.identifier == *id) {
+                                if let Some(typed) = text_cell(ui, &mut e.supplement, language.as_deref(), langs, extent::IDENTIFIER_SUPPLEMENT) {
+                                    translated = Some((e.supplement.clone(), typed));
+                                }
+                            }
+                        });
+                    });
+                    row.col(|ui| {
+                        ui.add(egui::Label::new(RichText::new(original).monospace()).truncate()).on_hover_text(tr("What the identifier was called before it was renamed for the first time"));
                     });
                     row.col(|ui| {
                         ui.label(pages_txt);
@@ -909,7 +1073,8 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
             let kinds: Vec<&'static PageAspectKind> = PAGE_ASPECTS.iter().filter(|k| structures.page_aspect(k.key).is_some() || codes.iter().any(|u| u.kind == *k)).collect();
             for kind in kinds {
                 openecraft_ui::ui_kit::card(ui, |ui| {
-                    code_list(ui, st, structures, kind, &codes, &mut action);
+                    let typed = code_list(ui, st, structures, kind, &codes, (language.as_deref(), &session.prj.languages), &mut action);
+                    translated = typed.or(translated.take());
                 });
                 ui.add_space(6.0);
             }
@@ -991,6 +1156,9 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
             });
         });
     });
-    let error = open_structures(session, std::mem::take(structures)).err();
+    let mut error = open_structures(session, std::mem::take(structures)).err();
+    if let (Some((text, typed)), Some(lang)) = (translated, language) {
+        error = error.or(open_translation(session, &text, &lang, typed).err());
+    }
     StructureOut { error, action }
 }

@@ -13,6 +13,29 @@ fn the_importers_name_their_files_and_options() {
     // It says what to know about a file before it reads it.
     assert!(epr.notes.is_some() && epr.notes_of(b"no project").is_err());
 }
+
+#[test]
+fn an_archive_is_read_by_what_is_in_it() {
+    let all = builtin();
+    let zip = all.iter().find(|i| i.reads("project.zip")).unwrap();
+    let run = |name: &str, data: &[u8]| {
+        let mut w = openecraft_core::zip::ZipWriter::new("2026-01-02");
+        w.add(name, data);
+        (zip.run)(&w.finish(), &Args(&Map::new()))
+    };
+    let sheet = br#"(kicad_sch (version 20231120) (uuid "a") (paper "A4") (text "Pump" (at 50 50 0)))"#;
+    assert_eq!(run("p/p.kicad_sch", sheet).unwrap().project.pages[0].texts[0].text, "Pump");
+    let mut w = openecraft_core::zip::ZipWriter::new("2026-01-02");
+    w.add("p/p.kicad_sch", sheet);
+    w.add("p/p.kicad_pcb", b"(kicad_pcb)");
+    assert!((zip.run)(&w.finish(), &Args(&Map::new())).unwrap().left_out.iter().any(|l| l.contains(".kicad_pcb")));
+    assert!(run("p/a.circ", b"").is_err_and(|e| !e.contains("no project")));
+    assert!(run("p/readme.txt", b"").unwrap_err().contains("no project"));
+    assert!(all.iter().any(|i| i.reads("a.zw1")) && all.iter().any(|i| i.reads("a.epdz")) && all.iter().any(|i| i.reads("a.wsPRAX")));
+    let page = all.iter().find(|i| i.reads("=A1.0001.wsELD")).unwrap();
+    assert!((page.run)(b"no page", &Args(&Map::new())).is_err());
+}
+
 /// A small project export made for the tests: a form, two symbol libraries (the second
 /// holds one symbol of two connection points) and these pages: 1 (structure `1 1`) with
 /// devices tagged through their designation (-H1 twice, -H2, one unnumbered) and a
@@ -165,6 +188,7 @@ fn the_wires_are_the_automatic_connections_except_across_a_break_point() {
     assert_eq!((w.a.y.min(w.b.y), w.a.y.max(w.b.y)), (97.0, 137.0));
     // The same two lamps with a break point between them are not connected.
     assert!(pages[3].wires.is_empty(), "{:?}", pages[3].wires);
+    assert_eq!(pages[3].junctions.iter().filter(|j| j.is_break()).count(), 1, "the break point is on the page");
     let without = EXPORT.replace(r#"<O42 A1="42/1" A1261="0" A1262="255" A1263="0"><S40x1201 A762="100/175"/></O42>"#, "");
     assert_eq!(import_export(&without).unwrap().project.pages[3].wires.len(), 1);
     // A break point on the end of the wire (a connection point) stops nothing.
@@ -354,4 +378,21 @@ fn the_parts_of_a_project_export_get_the_manufacturers_of_the_parts_database() {
     };
     assert_eq!(names(&makers), ("Acme Controls".into(), "Siemens AG".into()));
     assert_eq!(names(&openecraft_core::parts::BUILT_IN), ("ACME".into(), "Siemens".into()));
+}
+
+#[test]
+fn other_projects_in_an_archive_are_named() {
+    let all = builtin();
+    let zip = all.iter().find(|i| i.reads("project.zip")).unwrap();
+    let left_out = |names: &[&str]| {
+        let mut w = openecraft_core::zip::ZipWriter::new("2026-01-02");
+        names.iter().for_each(|name| w.add(name, EXPORT.as_bytes()));
+        let read = (zip.run)(&w.finish(), &Args(&Map::new())).unwrap();
+        assert!(!read.project.pages.is_empty());
+        read.left_out.into_iter().filter(|l| l.starts_with("Another project in the archive")).collect::<Vec<_>>()
+    };
+    assert_eq!(left_out(&["a/House.epj"]), [""; 0]);
+    let named = left_out(&["a/House.epj", "b/Yard.EPJ", "c/Shed.epj"]);
+    assert_eq!(named.len(), 2);
+    assert!(named[0].ends_with("b/Yard.EPJ") && named[1].ends_with("c/Shed.epj"), "{named:?}");
 }

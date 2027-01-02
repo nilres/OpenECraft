@@ -31,7 +31,7 @@ fn presets_and_defaults() {
     assert_eq!(s.project().unwrap().potential("L1").unwrap().color, "BN");
     assert!(run(&mut s, "load_potential_preset", json!({ "preset": "nec" })).is_err());
     let v = run(&mut s, "set_wire_defaults", json!({ "color": "", "cross_section": "1 mm²" })).unwrap();
-    assert_eq!(v["wire_defaults"], json!({ "color": "", "cross_section": "1 mm²" }));
+    assert_eq!(v["wire_defaults"], json!({ "color": "", "cross_section": "1 mm²", "wire_type": "", "part": "", "through_potentials": false }));
 }
 
 #[test]
@@ -42,6 +42,20 @@ fn wire_colors_are_switched_on_and_off() {
     assert!(s.project().unwrap().wire_colors);
     run(&mut s, "set_wire_colors", json!({ "enabled": false })).unwrap();
     assert!(!s.project().unwrap().wire_colors);
+}
+
+/// F09.1: the colour of the cores alone leaves the switch as it is; an unknown one and a call without either change nothing.
+#[test]
+fn the_colour_of_cable_cores_is_set_beside_the_switch() {
+    let mut s = new_session();
+    assert_eq!(run(&mut s, "list_potentials", json!({})).unwrap()["core_colors"], "cable");
+    run(&mut s, "set_wire_colors", json!({ "enabled": true })).unwrap();
+    let v = run(&mut s, "set_wire_colors", json!({ "cores": "potential" })).unwrap();
+    assert_eq!((&v["wire_colors"], &v["core_colors"]), (&json!(true), &json!("potential")));
+    assert!(run(&mut s, "set_wire_colors", json!({ "cores": "rainbow" })).unwrap_err().contains("rainbow"));
+    assert!(run(&mut s, "set_wire_colors", json!({})).unwrap_err().contains("enabled"));
+    let v = run(&mut s, "set_wire_colors", json!({ "enabled": false })).unwrap();
+    assert_eq!((&v["wire_colors"], &v["core_colors"]), (&json!(false), &json!("potential")));
 }
 
 #[test]
@@ -123,6 +137,7 @@ fn the_potential_commands_make_typed_steps_that_undo() {
     let prj = step(&p, &prj, "set_wire_defaults", json!({ "color": "RD" }), true, &[]);
     let colors = !prj.wire_colors;
     let prj = step(&p, &prj, "set_wire_colors", json!({ "enabled": colors }), true, &[]);
+    let prj = step(&p, &prj, "set_wire_colors", json!({ "cores": "potential" }), true, &[]);
     let prj = step(&p, &prj, "load_potential_preset", json!({ "preset": "iec60445" }), true, &[]);
     let prj = step(&p, &prj, "set_wire_color_code", json!({ "code": "LBU", "color": "#78BEF0" }), true, &[]);
     let prj = step(&p, &prj, "delete_wire_color_code", json!({ "code": "LBU" }), true, &[]);
@@ -324,4 +339,85 @@ fn the_connection_list_and_the_page_show_the_same_passed_potential() {
     let listed = run(&mut s, "list_connections", json!({})).unwrap();
     let c = listed.as_array().unwrap().iter().find(|c| c["wires"].as_array().unwrap().iter().any(|w| w["id"] == behind)).unwrap();
     assert_eq!((wire["potential"].as_str(), c["potential"].as_str()), (Some("L1"), Some("L1")));
+}
+
+/// F06.4: the commands set the wire type and the part on each level, and the lists give them.
+#[test]
+fn the_commands_set_wire_type_and_part_on_each_level() {
+    let mut s = crate::builtin::testing::new_session();
+    let mut run = |name: &str, args: serde_json::Value| crate::builtin::testing::run(&mut s, name, args).unwrap();
+    let set = run("set_potential", json!({ "name": "L1", "wire_type": "H07V-K", "part": "LAPP.1" }));
+    assert_eq!((&set["wire_type"], &set["part"]), (&json!("H07V-K"), &json!("LAPP.1")));
+    let class = run("set_connection_class", json!({ "name": "Control", "part": "LAPP.2" }));
+    assert_eq!(class["part"], json!("LAPP.2"));
+    let all = run("set_wire_defaults", json!({ "wire_type": "H05V-K", "part": "LAPP.3" }));
+    assert_eq!((&all["wire_defaults"]["wire_type"], &all["wire_defaults"]["part"]), (&json!("H05V-K"), &json!("LAPP.3")));
+    let kept = run("load_potential_preset", json!({ "preset": "iec60204" }));
+    assert_eq!(kept["wire_defaults"]["part"], json!("LAPP.3"), "a preset names no part");
+}
+
+/// D-06-1: the command counts first when asked to, switches the setting and says how many connections changed.
+#[test]
+fn the_defaults_pass_on_through_the_potentials_by_command() {
+    let mut s = demo_session();
+    s.project_mut().unwrap().potentials.iter_mut().for_each(|d| d.color.clear());
+    let through = |s: &mut Session| s.project().unwrap().wire_defaults.through_potentials;
+    let counted = run(&mut s, "set_wire_defaults", json!({ "through_potentials": true, "dry_run": true })).unwrap();
+    assert!(counted["connections_changed"].as_u64().unwrap() > 0 && !through(&mut s), "{counted}");
+    let done = run(&mut s, "set_wire_defaults", json!({ "through_potentials": true })).unwrap();
+    assert_eq!((&done["connections_changed"], &done["wire_defaults"]["through_potentials"]), (&counted["connections_changed"], &json!(true)));
+    assert_eq!(run(&mut s, "set_wire_defaults", json!({ "through_potentials": true })).unwrap()["connections_changed"], 0);
+    assert!(run(&mut s, "set_wire_defaults", json!({ "dry_run": true })).is_err());
+    assert!(run(&mut s, "set_wire_defaults", json!({ "color": "BU" })).unwrap().get("connections_changed").is_none());
+    assert!(through(&mut s), "left as it is when not named");
+}
+
+/// F06.12: frequency and counter potentials by command; an unknown potential and the potential itself are refused.
+#[test]
+fn a_potential_states_its_frequency_and_counter_potentials() {
+    let mut s = new_session();
+    let set = run(&mut s, "set_potential", json!({ "name": "L1", "frequency": 50, "counter_potentials": ["N", "L2", "N"] })).unwrap();
+    assert_eq!((&set["frequency"], &set["counter_potentials"]), (&json!(50.0), &json!(["N", "L2"])));
+    for wrong in [json!(["nope"]), json!(["L1"])] {
+        assert!(run(&mut s, "set_potential", json!({ "name": "L1", "counter_potentials": wrong })).is_err());
+    }
+    assert!(run(&mut s, "set_potential", json!({ "name": "L1", "frequency": -1 })).is_err());
+    run(&mut s, "set_potential", json!({ "name": "N", "new_name": "N1" })).unwrap();
+    assert_eq!(s.project().unwrap().potential("L1").unwrap().counters, ["N1", "L2"], "renamed there too");
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "counter_potentials": [] })).unwrap()["counter_potentials"], json!([]));
+}
+
+/// F06.12: the command names the places of a potential, and refuses a name that is none.
+#[test]
+fn the_places_of_a_potential_are_listed() {
+    let mut s = demo_session();
+    let all = run(&mut s, "list_potential_places", json!({})).unwrap();
+    let drawn = all.as_array().unwrap().iter().find(|p| !p["symbols"].as_array().unwrap().is_empty()).expect("a potential symbol in the demo").clone();
+    assert!(!drawn["pages"].as_array().unwrap().is_empty() && !drawn["wires"].as_array().unwrap().is_empty(), "{drawn}");
+    assert!(drawn["symbols"][0]["reference"].as_str().unwrap().starts_with('/'), "{drawn}");
+    let one = run(&mut s, "list_potential_places", json!({ "name": drawn["name"] })).unwrap();
+    assert_eq!(one, json!([drawn]));
+    assert_eq!(run(&mut s, "list_potential_places", json!({ "name": "nope" })).unwrap_err(), "No potential nope");
+}
+
+/// F06.6: a potential and a definition point take a layer of the project, and no other name.
+#[test]
+fn a_layer_is_given_to_the_connections_by_command() {
+    let mut s = new_session();
+    s.project_mut().unwrap().layers.push(openecraft_core::graphics::Layer::new("Power"));
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "line_layer": "Power" })).unwrap()["line_layer"], "Power");
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "line_layer": "nope" })).unwrap_err(), "No layer nope");
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "line_layer": "" })).unwrap()["line_layer"], "");
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[40, 40], [80, 40]] })).unwrap()["ids"][0].clone();
+    let given = |s: &Session| s.project().unwrap().pages[0].conn_defs.iter().map(|c| c.layer.clone()).collect::<Vec<_>>();
+    let ids = run(&mut s, "place_definition_points", json!({ "page": "1", "points": [[60, 30], [60, 50]], "line_layer": "Power" })).unwrap()["ids"].clone();
+    assert_eq!(given(&s), ["Power"]);
+    assert!(run(&mut s, "update_definition_points", json!({ "page": "1", "ids": ids, "line_layer": "nope" })).is_err());
+    run(&mut s, "update_definition_points", json!({ "page": "1", "ids": ids, "line_layer": "" })).unwrap();
+    assert_eq!(given(&s), [""]);
+    run(&mut s, "place_definition_point", json!({ "page": "1", "line": wire, "t": 0.2, "line_layer": "Power" })).unwrap();
+    assert_eq!(given(&s), ["", "Power"]);
+    // Joined in one point, the layer stays.
+    run(&mut s, "merge_definition_points", json!({ "wires": [wire] })).unwrap();
+    assert_eq!(given(&s), ["Power"]);
 }

@@ -13,7 +13,7 @@ use crate::netlist::Connection;
 use crate::issue::{Issue, Severity};
 use crate::routing3d::Class;
 use openecraft_i18n::{tr, tr_fmt};
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::sync::Arc;
 
 pub mod accessories;
@@ -49,10 +49,14 @@ pub struct FieldCable {
     pub segments: Vec<u64>,
     /// Length in the network, metres.
     pub network: f32,
-    /// Length with drops, enclosure lengths and reserves, metres.
+    /// What the devices at both ends add ([`extra_length`]), metres.
+    pub extra: [f32; 2],
+    /// Length with drops, enclosure lengths, reserves and the extra lengths of the devices, metres.
     pub length: f32,
     /// Cut length (rounded up), metres.
     pub cut: f32,
+    /// The length of the cable, metres, when it is marked as known ([`crate::model::Cable::length_known`]): it stays.
+    pub known: Option<f32>,
     pub diameter: f32,
     pub shielded: bool,
     /// Ends that lie in an enclosure.
@@ -67,7 +71,10 @@ impl FieldCable {
 
     pub fn status_text(&self) -> String {
         match &self.status {
-            Status::Routed => tr("routed").to_string(),
+            Status::Routed => match self.known {
+                Some(length) => tr_fmt!("routed, known length of {} m stays", (length * 100.0).round() / 100.0),
+                None => tr("routed").to_string(),
+            },
             Status::NotPlaced(tag) => tr_fmt!("{} is not placed in the plant layout", tag),
             Status::NoPath => tr("no path through the route network").to_string(),
         }
@@ -135,6 +142,14 @@ pub fn place_of(prj: &Project, tag: &str) -> Option<(usize, bool)> {
     Some((i, prj.layout.enclosures.iter().any(|e| same_location(&e.name, &location))))
 }
 
+/// Extra length of the field cables at their end at a device ([`extra_length`]).
+pub const EXTRA_LENGTH: &str = "device.field_cable_extra_length";
+
+/// The extra length a device gives the field cables at their end at it, metres; 0 without one.
+pub fn extra_length(prj: &Project, tag: &str) -> f32 {
+    prj.device_own(tag, EXTRA_LENGTH).and_then(|v| v.trim().parse::<f32>().ok()).filter(|m| m.is_finite()).unwrap_or(0.0)
+}
+
 /// Number of connected parts of the network (nodes without segments count alone); a closed
 /// segment connects nothing.
 fn islands(f: &Field) -> usize {
@@ -173,8 +188,10 @@ pub(crate) fn joined(prj: &Project, jobs: &[routes::Job], split: &routes::Split,
             nodes: Vec::new(),
             segments: Vec::new(),
             network: 0.0,
+            extra: job.ends.each_ref().map(|tag| extra_length(prj, tag).max(0.0)),
             length: 0.0,
             cut: 0.0,
+            known: prj.cable(&job.cable).filter(|c| c.length_known(prj)).map(|c| c.length),
             diameter: job.diameter,
             shielded: job.shielded,
             in_enclosure: job.places.map(|p| p.is_some_and(|x| x.1)),
@@ -185,7 +202,7 @@ pub(crate) fn joined(prj: &Project, jobs: &[routes::Job], split: &routes::Split,
                 fc.network = segments.iter().filter_map(|&s| f.segment(s)).map(|s| f.segment_length(s)).sum();
                 let drops = f.places[pa].drop + f.places[pb].drop;
                 let cabinets = fc.in_enclosure.iter().filter(|e| **e).count() as f32 * rules.cabinet;
-                fc.length = fc.network + drops + cabinets + 2.0 * rules.reserve;
+                fc.length = fc.network + drops + cabinets + 2.0 * rules.reserve + fc.extra.iter().sum::<f32>();
                 fc.cut = if rules.cut > 0.0 { (fc.length / rules.cut - 1e-4).ceil() * rules.cut } else { fc.length };
                 (fc.nodes, fc.segments, fc.status) = (nodes, segments, Status::Routed);
             }
@@ -230,9 +247,20 @@ fn problems(prj: &Project, plan: &Plan) -> Vec<Issue> {
     }
     for c in &plan.cables {
         match &c.status {
-            Status::Routed => {}
+            Status::Routed => match c.known {
+                Some(length) if length <= 0.0 => v.push(crate::issue!(Severity::Warning, None, "Cable {}: its length is marked as known, but none is entered", c.cable)),
+                Some(length) if length < c.length - 1e-3 => v.push(crate::issue!(Severity::Warning, None, "Cable {}: the known length of {} m is shorter than the {} m of its planned route", c.cable, format!("{length:.1}"), format!("{:.1}", c.length))),
+                _ => {}
+            },
             Status::NotPlaced(tag) => v.push(crate::issue!(Severity::Warning, None, "Field cable {}: {} is not placed in the plant layout", c.cable, tag)),
             Status::NoPath => v.push(crate::issue!(Severity::Error, None, "Field cable {} cannot be routed from {} to {}", c.cable, c.ends[0], c.ends[1])),
+        }
+    }
+    let ends: BTreeSet<&String> = plan.cables.iter().flat_map(|c| &c.ends).collect();
+    for tag in ends {
+        let extra = extra_length(prj, tag);
+        if extra < 0.0 {
+            v.push(crate::issue!(Severity::Warning, None, "{}: the extra length of field cables of {} m is negative and not added", tag, format!("{extra:.2}")));
         }
     }
     for u in &plan.segments {
@@ -261,11 +289,11 @@ fn problems(prj: &Project, plan: &Plan) -> Vec<Issue> {
     v
 }
 
-/// Takes the cut lengths of the routed field cables over as cable lengths. Returns the
-/// number of cables changed.
+/// Takes the cut lengths of the routed field cables over as cable lengths, but for cables
+/// whose length is known. Returns the number of cables changed.
 pub fn apply_lengths(prj: &mut Project, plan: &Plan) -> usize {
     let mut n = 0;
-    for fc in plan.cables.iter().filter(|c| c.routed()) {
+    for fc in plan.cables.iter().filter(|c| c.routed() && c.known.is_none()) {
         if let Some(c) = prj.cables.iter_mut().find(|c| c.tag == fc.cable) {
             if (c.length - fc.cut).abs() > 1e-3 {
                 c.length = fc.cut;
@@ -276,14 +304,63 @@ pub fn apply_lengths(prj: &mut Project, plan: &Plan) -> usize {
     n
 }
 
-/// Carriers by part number and length, for the bill of materials.
+/// The segments of the plant layout with the same carrier part.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Carrier {
+    pub part: String,
+    /// The lengths of its segments, mm.
+    pub lengths: Vec<f32>,
+    pub segments: Vec<String>,
+    /// The length the part is sold in, its data `Stock length`, mm.
+    pub stock: Option<f32>,
+    /// The part is counted by the piece, not by its length.
+    by_piece: bool,
+}
+
+impl Carrier {
+    /// The pieces of its stock length to order; `None` where the part states none.
+    pub fn pieces(&self) -> Option<usize> {
+        self.stock.map(|stock| crate::panel::bars_needed(&self.lengths, stock))
+    }
+
+    /// Its quantity in the bill of materials: the pieces of a part counted by the piece, else metres.
+    pub fn quantity(&self) -> f32 {
+        match self.pieces().filter(|_| self.by_piece) {
+            Some(n) => n as f32,
+            None => self.lengths.iter().sum::<f32>() / 1000.0,
+        }
+    }
+}
+
+/// The cable carriers of the plant layout with a part, by part number.
+pub fn carriers(prj: &Project) -> Vec<Carrier> {
+    let f = &prj.field;
+    let mut out: BTreeMap<&str, Carrier> = BTreeMap::new();
+    for s in f.segments.iter().filter(|s| !s.part.is_empty()) {
+        let c = out.entry(&s.part).or_insert_with(|| {
+            let part = crate::panel::part_by_number(prj, &s.part);
+            Carrier {
+                part: s.part.clone(),
+                lengths: Vec::new(),
+                segments: Vec::new(),
+                stock: part.as_deref().and_then(|p| crate::panel::data_number(p, "Stock length")).filter(|mm| *mm > 0.0),
+                by_piece: part.as_deref().is_some_and(|p| crate::parts::tidy::quantity_unit(&p.quantity_unit) == "Piece"),
+            }
+        });
+        c.lengths.push(f.segment_length(s) * 1000.0);
+        c.segments.push(f.segment_name(s.id));
+    }
+    out.into_values().collect()
+}
+
+/// Carriers, bonding conductors and cable accessories by part number, for the bill of materials.
 pub fn material(prj: &Project) -> Vec<(String, f32, Vec<String>)> {
     let f = &prj.field;
     let mut m: BTreeMap<String, (f32, Vec<String>)> = BTreeMap::new();
-    for s in f.segments.iter().filter(|s| !s.part.is_empty()) {
-        let e = m.entry(s.part.clone()).or_default();
-        e.0 += f.segment_length(s);
-        e.1.push(f.segment_name(s.id));
+    for c in carriers(prj) {
+        let e = m.entry(c.part.clone()).or_default();
+        e.0 += c.quantity();
+        e.1.extend(c.segments);
     }
     for b in f.bonds.iter().filter(|b| !b.part.is_empty()) {
         let e = m.entry(b.part.clone()).or_default();

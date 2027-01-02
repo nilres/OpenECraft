@@ -29,6 +29,7 @@ add_plugin_symbols	gap	symbols of a plugin	crates/openecraft-panes/src/app/plugi
 add_project_property	command	set_project_info
 add_reference_point	command	set_reference_point
 add_report_filter	command	set_report_form set_report_scheme
+add_report_heading	command	set_report_form set_report_scheme
 add_request	gap	change requests	crates/openecraft-panes/src/app/requests_ui.rs
 add_scheme_property	gap	edit_property_schemes changes settings; not certain that it adds a property	crates/openecraft-panes/src/app/properties_ui.rs
 add_sort_key	command	set_report_form set_report_scheme
@@ -57,6 +58,7 @@ copy_title_block	command	set_title_block
 copy_user_symbol	gap	symbol editor	crates/openecraft-panes/src/app/symbol_editor.rs
 create_revision	gap	revision workflow: without approvers revision::create releases at once, so a command may only make a draft	crates/openecraft-panes/src/app/revisions_ui.rs
 cut	gap	delete_items on a page, delete_panel_items in the panel layout; not certain for every kind of item, as delete	openecraft/src/app/commands_ui.rs
+cut_section	command	move_circuit_section
 decide_revision	person	approving or rejecting a revision; its preparation is a gap (submit_revision)	crates/openecraft-panes/src/app/revisions_ui.rs
 default_title_block	command	set_default_title_block
 delete	gap	delete_items: not certain for every kind of item (dimensions, definition points, regions)	openecraft/src/app/commands_ui.rs
@@ -81,7 +83,7 @@ edit_connection_classes	command	set_connection_class remove_connection_class
 edit_inspection	command	inspection_report
 edit_languages	command	set_project_languages
 edit_marking_scheme	command	set_marking_scheme
-edit_potentials	command	set_potential delete_potential
+edit_potentials	command	set_potential delete_potential set_wire_defaults
 edit_report_blocks	gap	set_report_block needs a report; the editor adds an empty block to fill in	crates/openecraft-panes/src/app/report_blocks_ui.rs
 edit_request	gap	change requests	crates/openecraft-panes/src/app/requests_ui.rs
 export_integration	command	integration_export
@@ -123,7 +125,7 @@ new_user_symbol	gap	symbol editor	crates/openecraft-panes/src/app/symbol_editor.
 number_cable_cores	gap	numbers the cores of the cable of a definition line	crates/openecraft-panes/src/app/drawing_ui/steps.rs
 number_section	command	set_section
 page_type_title_block	command	set_default_title_block
-paste	gap	copy_items copies within a page, not the clipboard onto another page	openecraft/src/app/commands_ui.rs
+paste	command	copy_items
 paste_pages	command	duplicate_pages
 pick_cable_of_definition	gap	apply_cable_definition assigns the cable a definition has, it does not choose one	crates/openecraft-panes/src/app/drawing_ui/steps.rs
 place_cover_logo	command	set_cover_logo
@@ -159,6 +161,7 @@ remove_pv_array	command	set_pv_array
 remove_pv_string	command	set_pv_string
 remove_reference_point	command	set_reference_point
 remove_report_filter	command	set_report_form set_report_scheme
+remove_report_heading	command	set_report_form set_report_scheme
 remove_roof	command	set_roof
 remove_roof_window	command	set_roof_window
 remove_scheme_property	gap	edit_property_schemes removes pin labels and contact images only	crates/openecraft-panes/src/app/properties_ui.rs
@@ -235,17 +238,21 @@ withdraw_revision	gap	revision workflow	crates/openecraft-panes/src/app/revision
 write_cable_lengths	command	write_circuit_cables
 
 # Edits left open without a name
+crates/openecraft-canvas/src/editor.rs::define_across	command	place_definition_points
+crates/openecraft-canvas/src/editor.rs::define_at	command	place_definition_point
 crates/openecraft-canvas/src/editor.rs::drag_step	gap	not certain for turning shapes, bending wires and the width of text fields
 crates/openecraft-canvas/src/editor.rs::finish_poly	command	add_shape add_region
 crates/openecraft-canvas/src/editor.rs::keyboard	gap	as cut, delete, paste, rotate and mirror
 crates/openecraft-canvas/src/editor.rs::mouse	gap	the tools have commands (add_wire, place_symbol, add_text, add_shape, add_dimension) but comments and markups have none
+crates/openecraft-canvas/src/editor.rs::place_queued	command	place_connection
 crates/openecraft-canvas/src/editor.rs::place_row	command	place_symbol
 crates/openecraft-canvas/src/editor.rs::plan_page	gap	moves what an installation plan shows; not certain that set_panel_item covers every kind
 crates/openecraft-canvas/src/editor.rs::rotate_while_dragging	gap	as rotate
 crates/openecraft-canvas/src/editor.rs::select_mouse	command	move_items move_wire_end autoconnect
 crates/openecraft-canvas/src/editor.rs::settle	command	move_items
-crates/openecraft-canvas/src/editor/mounting.rs::delete_of_views	command	set_mounting_view set_mounting_dimension
+crates/openecraft-canvas/src/editor/mounting.rs::delete_of_views	command	set_mounting_view set_mounting_dimension set_model_view set_model_dimension
 crates/openecraft-canvas/src/editor/mounting.rs::drag_legend	command	set_page
+crates/openecraft-canvas/src/editor/mounting.rs::model_views_mut	command	set_model_view set_model_dimension
 crates/openecraft-canvas/src/editor/mounting.rs::views_mut	command	set_mounting_view set_mounting_dimension
 crates/openecraft-canvas/src/editor/text_frame.rs::write_text_frame	gap	update_text for free texts; not certain for the texts of symbols and wires
 crates/openecraft-canvas/src/editor/text_mode.rs::format_bar	command	format_text reset_text copy_text_settings
@@ -279,6 +286,8 @@ crates/openecraft-canvas/src/panel_ui/hand_ui.rs::hand_menu	command	set_route_sl
 crates/openecraft-canvas/src/panel_ui/hand_ui.rs::joint_menu	gap	follow_route; not certain for joining and settling routes
 crates/openecraft-canvas/src/panel_ui/hand_ui.rs::stack_menu	command	stack_route
 crates/openecraft-canvas/src/panel_ui/hand_ui.rs::strip_menu	command	strip_cable
+crates/openecraft-canvas/src/panel_ui/harness_edit3d.rs::put	command	set_harness_segment set_harness_fixing set_harness_protection
+crates/openecraft-canvas/src/panel_ui/harness_edit3d.rs::segment_menu	command	split_harness_segment join_harness_segments set_harness_segment set_harness_fixing set_harness_protection add_route_rule edit_route_rule
 crates/openecraft-canvas/src/panel_ui/pairs_ui.rs::drag_in_3d	command	set_panel_item mount_panel_item
 crates/openecraft-canvas/src/panel_ui/pairs_ui.rs::place_in_3d	command	place_panel_device mount_panel_item
 crates/openecraft-canvas/src/panel_ui/plan.rs::place	gap	texts of rooms

@@ -227,7 +227,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `project.new_object_color` (geschrieben `#rrggbb`) färben das Ausgewählte, das
   Hervorgehobene und die Vorschau dessen, was platziert wird, im Seiteneditor, im
   Schaltschrankaufbau und in der 3D-Ansicht anstelle der Farben des Designs;
-  `project.hide_axis_triad` blendet das Achsenkreuz der 3D-Ansicht aus. Es sind
+  `project.hide_axis_triad` blendet das Achsenkreuz der 3D-Ansicht aus, und mit
+  `project.junctions_as_dots` beginnen die Werkzeuge der Verbindungssymbole mit dem Punkt. Es sind
   Einstellungen dieses Computers wie `project.recent_projects`: `set_setting_level
   --level user --key handle_size --value 12` hält einen Wert, und *Einstellungen › 2D-
   und 3D-Umgebung* des Editors schreibt dieselbe Datei.
@@ -977,7 +978,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   eine fehlende Bestellnummer oder Typnummer, ein Herstellerpräfix, das nicht der bekannte
   Code ist, und eine Artikelnummer, die nicht dieses Präfix, ein Punkt und die
   Bestellnummer ist, Warnungen, damit eigene Artikel unvollständig bleiben können.
-  `--check` zeigt die Befunde einer Prüfung allein. Eine fehlende Lizenz, Bestellnummer
+  `--check` zeigt die Befunde einer Prüfung allein, `--without` lässt die genannten
+  Prüfungen aus, durch Kommas getrennt. `--library true` sagt, dass der Ordner oder die
+  Datei eine ganze Artikelbibliothek ist: Dann sind auch Zubehör, Bestandteile, Nachfolger
+  und Basisartikel von Varianten, die genannt sind, aber fehlen (`reference`), ERP- und
+  PDM-Nummern mehrerer Artikel (`system_number`) und abgekündigte Artikel ohne Nachfolger,
+  der noch hergestellt wird (`lifecycle`), Warnungen. Eine fehlende Lizenz, Bestellnummer
   oder Typnummer ist nur mit `--shared true` ein Fehler, für Artikel, die für die
   gemeinsamen Artikel von OpenECraft bestimmt sind.
 - `new_project --path` ersetzt keine vorhandene Datei, sofern nicht `overwrite`

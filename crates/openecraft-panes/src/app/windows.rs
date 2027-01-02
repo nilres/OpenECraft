@@ -12,7 +12,8 @@ use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::grid::Grid;
 use openecraft_core::ops;
 use openecraft_core::model::report_blocks::ReportPart;
-use openecraft_core::structure::{self, PageAspectKind};
+use openecraft_core::strips;
+use openecraft_core::structure::PageAspectKind;
 use openecraft_api::params::text;
 
 /// Least width of the name and value fields of a project property.
@@ -513,7 +514,7 @@ fn fits(session: &Session) -> Result<(), String> {
 /// line, with its required accessories and the `accessories` (also lists) chosen with it; a device no longer in the
 /// project is refused.
 pub fn assign_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, tag: &str, number: &str, accessories: &[String]) -> Result<(), String> {
-    if !session.prj.all_tags().iter().any(|t| t == tag) {
+    if !session.prj.all_tags().iter().any(|t| t == tag) && !session.prj.unplaced_tags().any(|t| t == tag) {
         return Err(tr_fmt!("No device {}", tag));
     }
     edit_copy(session, "assign_part", |prj| {
@@ -526,6 +527,21 @@ pub fn assign_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, 
             if !prj.devices[tag].parts.iter().any(|r| r.number == *a && !had.contains(&r.id)) {
                 parts::add_accessory(prj, db, tag, a, 1)?;
             }
+        }
+        Ok(())
+    })
+}
+
+/// Gives the area of `strip` that begins at main terminal `id` the part `number` chosen in the part selection, as the step
+/// `set_area_part` of the command line; the part comes into the project from the parts database. With `designations` the
+/// terminals of the area take the connection point designations of the function templates.
+pub fn set_area_part(session: &mut Session, db: &PartsDb, strip: &str, id: u64, number: &str, designations: bool) -> Result<(), String> {
+    edit_copy(session, "set_area_part", |prj| {
+        let number = &openecraft_core::variant_rules::by_rule(prj, Some(db), strip, number)?;
+        parts::ensure_in_project(prj, db, number);
+        openecraft_core::panel::refitting(prj, strip, |prj| strips::areas::set_part(prj, strip, id, number))?;
+        if designations {
+            strips::area_parts::take_points(prj, strip, id)?;
         }
         Ok(())
     })
@@ -760,7 +776,8 @@ pub fn open_page(session: &mut Session, page: PageAt, before: &PageFields, after
 /// id.
 #[derive(Clone, Debug)]
 pub enum PageStep {
-    Kind(PageKind),
+    /// The page kind and the key of its page type.
+    Type(PageKind, String),
     /// The title block of the page (empty: the project default).
     TitleBlock(String),
     /// The plot frame of the page (empty: the project default).
@@ -792,8 +809,16 @@ pub fn page_step(session: &mut Session, page: PageAt, step: PageStep) -> Result<
         })
     };
     match step {
-        // A page that becomes no drawing drops its grid size.
-        PageStep::Kind(kind) => set(session, "set_page_type", &|pg| pg.set_kind(kind)),
+        PageStep::Type(kind, key) => edit_copy(session, "set_page_type", |prj| {
+            let pi = page.find(prj)?;
+            // A page that becomes no drawing drops its grid size.
+            prj.pages[pi].set_kind(kind);
+            let pg = &prj.pages[pi];
+            // The built-in type takes the page with what it holds; only its evaluation ends.
+            let key = if key == openecraft_core::model::page_types::key_of(kind) { String::new() } else { prj.type_key_for(kind, &key, &pg.name, &pg.symbols)? };
+            prj.pages[pi].type_key = key;
+            Ok(())
+        }),
         PageStep::TitleBlock(name) => set(session, "set_page_title_block", &|pg| pg.title_block.clone_from(&name)),
         PageStep::Frame(name) => set(session, "set_page_frame", &|pg| pg.frame.clone_from(&name)),
         PageStep::Scale(scale) => set(session, "set_page_scale", &|pg| pg.scale = scale),
@@ -1098,7 +1123,6 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
         let page_aspects = session.prj.structures.page_aspects();
         let structures = session.prj.structures.clone();
         let reports = report_list(session, "");
-        let levels: Vec<(u64, String)> = session.prj.layout.buildings.iter().flat_map(|b| b.levels.iter().map(move |l| (l.id, format!("{} {}", b.name, l.name)))).collect();
         let sections = (!session.prj.sections.is_empty()).then(|| (sections_ui::section_choices(&session.prj), openecraft_core::sections::of_page(&session.prj, pi)));
         let prj = &session.prj;
         let page = PageAt::of(prj, pi);
@@ -1109,7 +1133,7 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
         let before = PageFields::of(real);
         let mut pg = before.page(real);
         let pg = &mut pg;
-        let page_title = structure::page_full_name(pg);
+        let page_title = prj.page_full_name(pg);
         egui::ScrollArea::vertical().id_salt("page_properties").auto_shrink([false, false]).show(ui, |ui| {
             openecraft_ui::ui_kit::identity_header(ui, Icon::PageProperties, &page_title, &pg.kind.label(), None, |_| {});
             if let Some(why) = read_only {
@@ -1126,35 +1150,8 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
                     ui.add(egui::TextEdit::singleline(&mut pg.description).desired_width(ui.available_width().max(140.0)));
                     ui.end_row();
                     ui.label(tr("Page type"));
-                    let mut kind = pg.kind;
-                    egui::ComboBox::from_id_salt("pgkind").selected_text(kind.label()).show_ui(ui, |ui| {
-                        ui.selectable_value(&mut kind, PageKind::Schematic, PageKind::Schematic.label());
-                        ui.selectable_value(&mut kind, PageKind::Overview, PageKind::Overview.label());
-                        ui.selectable_value(&mut kind, PageKind::Graphic, PageKind::Graphic.label());
-                        ui.selectable_value(&mut kind, PageKind::Document, PageKind::Document.label());
-                        ui.selectable_value(&mut kind, PageKind::Cover, PageKind::Cover.label());
-                        for (k, title) in &reports {
-                            ui.selectable_value(&mut kind, PageKind::Report(*k), tr_fmt!("Report: {}", title));
-                        }
-                        for e in &prj.layout.enclosures {
-                            ui.selectable_value(&mut kind, PageKind::Mounting(e.id), tr_fmt!("Mounting layout {}", e.name));
-                        }
-                        for e in &prj.layout.enclosures {
-                            ui.selectable_value(&mut kind, PageKind::Drilling(e.id), tr_fmt!("Drilling pattern {}", e.name));
-                        }
-                        for e in &prj.layout.enclosures {
-                            ui.selectable_value(&mut kind, PageKind::Model(e.id), tr_fmt!("Model view {}", e.name));
-                        }
-                        // One entry; the level is chosen below with the other options of the plan.
-                        if let Some(&(first, _)) = levels.first() {
-                            let plan = matches!(kind, PageKind::InstallationPlan(_));
-                            if ui.selectable_label(plan, PageKind::InstallationPlan(first).label()).clicked() && !plan {
-                                kind = PageKind::InstallationPlan(first);
-                            }
-                        }
-                    });
-                    if kind != pg.kind {
-                        steps.push(PageStep::Kind(kind));
+                    if let Some((kind, key)) = super::page_types_ui::page_type_combo(ui, prj, real, &reports) {
+                        steps.push(PageStep::Type(kind, key));
                     }
                     ui.end_row();
                 }).inner);
@@ -1211,6 +1208,8 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
                 }).inner);
                 if matches!(pg.kind, PageKind::Mounting(_)) {
                     ui.add_enabled_ui(read_only.is_none(), |ui| mounting_views_ui::page_settings(ui, prj, pg, mounting_defaults));
+                } else if matches!(pg.kind, PageKind::Model(_)) {
+                    ui.add_enabled_ui(read_only.is_none(), |ui| model_views_ui::page_settings(ui, prj, pg, mounting_defaults));
                 }
                 if matches!(pg.kind, PageKind::Overview | PageKind::Graphic) || prj.own_cover_layout(pg) {
                     openecraft_ui::ui_kit::hairline(ui);

@@ -37,6 +37,12 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   agents. A distribution panel comes with its mounting rails (part data `Device rows`,
   else one per row of its `Module spaces`, `Row spacing` apart; any other panel with
   `Device rows: n`): devices are placed onto them and move with the panel.
+- **A device without a schematic:** a part dragged from the parts management onto a face of a
+  cabinet becomes a new device there, unless it is an accessory of the cabinet or of a device in
+  it. It has the function definition of the product group of its part (a frequency converter, a
+  circuit breaker with the poles of its part), the next free tag of its letters and the structure
+  of the devices in the cabinet, and it brings the accessories its part requires. A part whose
+  product group is no device, such as a marker, is not taken. Command: `place_part_device`.
 - A panel of the field grid is drawn as it is built: a frame of two side profiles,
   which carries the rails of a distribution panel, on brackets screwed onto the
   carriers of the cabinet behind it, and its plastic cover in front with a slot for each
@@ -60,6 +66,27 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   "devices to place" list with their real dimensions from the parts data (contactor +
   auxiliary block add up in depth, terminal strips are as long as their terminals and
   spares) and snapped onto rails; rotate, delete.
+- Several devices in one go: Ctrl+click or Shift+click chooses them in the list, *Place …
+  devices in a row* takes all it shows (the filter narrows it). One click puts the first one
+  down and each other one beside the one before it: in the direction and with the *Gap* set
+  above the view (`R` turns the direction), past what stands in the way. A row goes along the
+  rail the first one lies on and ends with it; beside a rail it ends with the face, and across
+  its rail it has only one device. Those that find no room stay to be placed with the next
+  click. In a room devices are placed one by one. Command: `place_devices_in_row`.
+- *Placement options* above the view say how a device, a row, an accessory, a rail, a cable duct or a
+  busbar system is placed in a cabinet, and the preview shows what the click does. *Handle*: the
+  point that hangs on the pointer, of a row that of its first device. *Offset*: how far from the
+  point clicked it goes. *Centred*: in the middle of the free space, between its neighbours, else on
+  its rail or face: a device along its rail, a row as a whole, a rail or duct along its length. What
+  does not fit in between goes as without the option. *Count* (accessories, rails, ducts, busbars)
+  repeats it in a direction with a gap, as often as there is room. *Length* (rails, ducts, busbars)
+  takes that of the free space, that of the whole face or mounting plate, or that of the nearest rail
+  or duct that runs the same way: both ends of one beside it, the length of one in line with it.
+  *Drilling pattern* (devices and accessories whose part has further ones) fits it with one of them,
+  in a row every device whose part has it. *Clearances* (devices and accessories) gives it free space
+  on each side by hand. The options stay set until *Reset*. The
+  commands `place_cabinet_device`, `place_part_device`, `place_devices_in_row`, `place_accessory` and `place_profile` take
+  the same options.
 - **Handle and mounting point.** An item dragged alone or placed is held by one of its
   points, the *handle* (red): the edges and the middle of the rail clip of a device, the
   corners, edge middles and middle of its back, or the drill holes and handles of its part. `A` takes the next
@@ -241,12 +268,20 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
 - Model view pages (*New model view page*): the enclosure, or with *Whole line-up* the
   enclosures bayed with it, drawn in 3D as flat-shaded polygons, so the PDF, SVG and DXF
   show the built panel. A page holds several views side by side at one scale (that of
-  the page or the largest that fits): front, rear, left or right side, top, bottom or
-  isometric, each with the doors closed or left out (*Doors closed*), the overall width
-  and height dimensioned (*Overall dimensions*) and, if wanted, placed at a point of the
-  page (*Placed*). The first view can be cut open, exploded and carry hand dimensions.
-  Commands: `add_page --kind model_view`, `set_page --view --lineup --scale`,
-  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
+  the page or the largest that fits), or arranged freely by dragging a ghost frame with
+  the move handle or nudging with the arrow keys (with Shift one view alone, with Alt
+  without snapping, Esc cancels): front, door inside (*Door (inside)*, also available on
+  mounting layout pages), rear, left or right side, top, bottom or isometric, each with
+  its own enclosure, scale, doors (*Doors closed* with exterior door tags and framed
+  legend plates), line-up (*Whole line-up* with cabinet outlines), section plane,
+  exploded view, crop (*Crop view*) or detail callout (*Add detail view*), overall and
+  custom 2D dimensions (*Add dimension*), titles and descriptions, and projected 3D
+  device tags (transparent or filled background) with a draggable numbered legend.
+  The context ribbon tab *Model view* and the Properties pane provide all view, dimension
+  and page defaults; *Settings › Model view* sets what new pages get. Texts, graphics,
+  pictures and drawing dimensions can be drawn over the views.
+  Commands: `add_page --kind model_view`, `set_page --view --lineup --scale --enclosure_info --show_scale --tag_legend_at`,
+  `set_model_view`, `set_model_dimension`, `set_model_defaults`.
   *Front, top and bottom* makes these three views: the front on the left, the top above the
   bottom beside it.
 - Jump between a device in the schematic and its place in the panel layout.
@@ -315,6 +350,14 @@ data (`Clearance: 25 mm`); where a device has a 3D model, the **models** are che
 penetration, not just their boxes. Placed copper bars are checked against the items
 and each other as well, a joined end not against what it is joined to.
 
+The size of a device or accessory comes from its part and can be changed by hand in its
+properties; *Size of the part* takes that of the part again. *Clearances* there (above, below,
+left, right) go before those of the part, for the checks and for what is placed in a row or
+repeated: two of them are as far apart as the gap says, or as the larger one of their clearances
+where that is more. *Clearances of the part* takes them away. Command: `set_panel_item` with
+`part_size`, `clearance_above`, `clearance_below`, `clearance_left`, `clearance_right` and
+`part_clearances`.
+
 ## Enclosure door
 
 Command and signal devices (pushbuttons, lamps …) are placed on the door (front view
@@ -336,7 +379,8 @@ in the door, not in front of it on the plate.
 
 A device whose part has further drilling patterns (an EPLAN part's patterns for rear
 connection or turned by 90°) is fitted with one of them under *Drilling pattern* in its
-properties (`pattern` of `set_panel_item`; the item lists the `patterns` of its part):
+properties or when it is placed (`pattern` of `set_panel_item` and of the commands that
+place items; the item lists the `patterns` of its part). Placed again it keeps the pattern:
 its holes and cutouts replace the part's own in the face, with the part's hole size
 where the pattern has none; a device in the door keeps its door cutout when the pattern
 has no cutouts. A pattern its part does not have (anymore) is drilled with the part's
@@ -397,6 +441,23 @@ onto the plate get holes from their part data (`Mounting holes: M5: 9,12; 69,72`
 default holes; **NC export** per enclosure and face as DXF or DWG (outline, one layer
 per hole diameter, cutouts, turned or rounded ones as their outline) or CSV (with the
 turn and corner radius of each cutout).
+
+A part without mounting holes, or without a cutout for the door, is drilled by assumption:
+two holes in opposite corners, a cutout of its outline (Ø 22.5 mm for command and signal
+devices). The check *Drilling data* names these items, and `machining_plan` and
+`cnc_program` list them (`assumed`). *Machining* in the properties of an item, switched
+off (`set_panel_item machining=false`), leaves its holes and cutouts out of the drilling
+pattern and the programs, for what is made by hand or is there already (`left_out` lists
+the item). Its screws stay in the bill of materials, the mounting layout still shows its
+holes and cutouts, and the checks still count their distances.
+
+The surface presets the switch: *Made by machine* under *Machining strategy* of the *Machining*
+pane (`machining_strategy by_hand=side_panel,bottom`) has the mounting plate, door, side panel,
+rear wall, roof, bottom, partition, swing frame and barrier, all made by machine at first. The
+item's own switch wins over it, and *As its surface* (`machining_preset=true`) takes the item's
+setting off. The holes of mounting rails and cable ducts are spaced evenly between both ends.
+Counted from one side of the project instead (`horizontal_from=left` or `right`,
+`vertical_from=top` or `bottom`), they keep the full spacing from that end.
 
 A mounting rail is always screwed or riveted (*Fastening* in its properties: tapped
 hole, through hole with nut, rivet nut, blind rivet or weld stud;
@@ -474,6 +535,10 @@ then on the layer of the threads (`thread_circle`). `file_name` takes `{project}
 `csv`), which writes every sheet with a hole or a cutout into one ZIP file. Rounded corners of
 cutouts and the ends of slots are arcs in the DXF and DWG.
 
+`nc_zip` and the programs (`cnc_programs`) also take a selection: `faces=door,left` for some
+sheets and `items=-K1,-K2` (tags or ids) for the holes and cutouts of some items only, from one
+enclosure or the whole project. The copper bars are no part of a selection.
+
 A hole without a drill or punch of its size is milled or nibbled, or left to the hand. The
 strategy can take the next smaller or the next bigger tool instead
 (`machining_strategy next_tool=bigger next_limit=0.3`), but not for the tap drill of a thread and
@@ -536,7 +601,9 @@ not made as drawn, with the reason. The machine of a face is chosen in the table
 has the settings of `machining_strategy`, and *Machines and tools* the machines with their tools,
 exceptions, program format and names; a changed machine is stored with *Apply*, as one undo step. The
 icon of a row saves its program, *Save programs…* all of them in one ZIP file (the export
-`cnc_programs`), and *Hand off as a job* records them as a job of the production.
+`cnc_programs`), *Save ticked faces…* those of the rows that are ticked, *Save selected items…*
+programs with only the items selected in the panel layout, and *Hand off as a job* records all of them
+as a job of the production.
 
 ## Virtual wiring and duct fill levels
 

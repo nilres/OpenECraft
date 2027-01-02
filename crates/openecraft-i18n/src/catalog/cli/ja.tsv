@@ -17,7 +17,7 @@ Also return the facets: values of groups, manufacturers, catalogs, lifecycle and
 Also save the project in this local file	プロジェクトをこのローカルファイルにも保存
 Also take over values changed on both sides since the last export	前回のエクスポート以降に両側で変更された値も反映
 Also verify each project (slower)	各プロジェクトも検証する (低速)
-Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	table_get でエクスポートし (スプレッドシートで変更した) CSV または Excel ファイル (.xlsx) を適用します: 変更されたセルが設定されます
+Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set, and a row without a key, or a copied row with a new designation, makes a new device, cable, page or part	table_get でエクスポートし（表計算ソフトで変更した）CSV または Excel ファイル（.xlsx）を適用します。変更されたセルが設定され、キーのない行、または新しい名称を持つコピー行は、新しい機器、ケーブル、ページ、部品を作成します
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	構造テンプレートを適用します: ページのアスペクト、テンプレートの識別子、ページアスペクトのコード (文書種別)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	部品サーバーに登録したユーザーを承認し、サインインできるようにします (管理者のみ)
 Archive file (.oecz)	アーカイブファイル (.oecz)
@@ -127,6 +127,7 @@ Keep the pictures in the drawing with a box in place of each instead of writing 
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	サーバーの種類: OpenECraft (部品サーバー) または Eplan (EPLAN Data Portal: 検索と読み取りのみ。トークンは EPLAN アカウントの個人用アクセストークン)
 LDT or IES file	LDT または IES ファイル
 Language of the export (a project language)	エクスポートの言語 (プロジェクト言語のいずれか)
+Leaves out the structure aspects the pages of this project do not use	このプロジェクトのページが使用しない構造の側面を省略します
 Library file	ライブラリファイル
 Lifecycle: Active, PhaseOut or Discontinued	ライフサイクル: Active、PhaseOut または Discontinued
 Lists the built-in structure templates	組み込みの構造テンプレートを一覧表示します

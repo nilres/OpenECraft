@@ -33,6 +33,31 @@ fn material_ownership_and_exclusion_are_editable_without_changing_mounts() {
     assert_eq!(e["owner_device"],"");assert_eq!(e["bom_excluded"],false);
 }
 
+/// As the panel layout does it: the size comes from the part, the centre line stays and the devices sit on the new rail.
+#[test]
+fn another_part_of_a_rail_brings_its_cross_section() {
+    let mut s = demo();
+    let e = &s.project().unwrap().layout.enclosures[0];
+    let name = e.name.clone();
+    let rail = e.items.iter().find(|i| i.part == panel::RAIL_PART).unwrap().clone();
+    let on_rail = e.items.iter().find(|i| i.seated_on(&rail)).unwrap().id;
+    let part = "GEN.RAIL-TS35X15-1M";
+    let mut direct = s.project().unwrap().clone();
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": rail.id, "part": part })).unwrap();
+    assert_eq!(it["part"], part);
+    let found = openecraft_core::parts::find_part(&direct, None, part).unwrap().into_owned();
+    direct.parts.push(found);
+    assert!(panel::change_profile(&mut direct, 0, rail.id, part));
+    let (now, direct) = (&s.project().unwrap().layout.enclosures[0], &direct.layout.enclosures[0]);
+    let (a, b) = (now.item(rail.id).unwrap(), direct.item(rail.id).unwrap());
+    assert_eq!((a.x, a.y, a.w, a.h, a.d), (b.x, b.y, b.w, b.h, b.d));
+    assert_eq!((a.center(), a.d), (rail.center(), 15.0));
+    assert_eq!(now.item(on_rail).unwrap().z, direct.item(on_rail).unwrap().z);
+    // A size given in the same call counts.
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": rail.id, "part": panel::RAIL_PART, "depth": 9.0 })).unwrap();
+    assert_eq!(it["d"], 9.0);
+}
+
 #[test]
 fn physical_article_changes_update_primary_assignments_and_keep_literal_spares() {
     let mut s=demo();let prj=s.project_mut().unwrap();
@@ -517,7 +542,10 @@ fn the_panel_commands_make_typed_steps_that_undo() {
         c.step("arrange_panel_items", args);
     }
     c.step("place_panel_device", json!({ "enclosure": "+CAB2", "tag": "-X1", "part": part, "single_part": true, "width": 8, "height": 50, "depth": 30 }));
+    c.step("place_devices_in_row", json!({ "enclosure": "+CAB2", "tags": ["-K1"], "x": 200, "y": 300, "direction": "bottom" }));
     c.step("place_cabinet_device", json!({ "enclosure": "+CAB2", "tag": "-K1", "x": 50, "y": 50 }));
+    c.prj.parts.push(openecraft_core::parts::Part { number: "X.VFD".into(), group: "Drives".into(), width: 90.0, height: 180.0, depth: 120.0, ..Default::default() });
+    c.step("place_part_device", json!({ "enclosure": "+CAB2", "part": "X.VFD", "x": 400, "y": 50 }));
     let e = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap();
     let (rail, device) = (e.items.iter().find(|i| i.kind == panel::ItemKind::Rail).unwrap().id, e.items.iter().find(|i| i.kind == panel::ItemKind::Device).unwrap().id);
     c.step("copy_panel_items", json!({ "enclosure": "+CAB1", "ids": [rail, device], "x": 10, "y": 20, "face": "door" }));
@@ -895,6 +923,64 @@ fn rails_and_ducts_are_placed_and_deleted() {
 }
 
 #[test]
+fn devices_are_placed_in_a_row_on_a_rail() {
+    let mut s = demo();
+    run(&mut s, "add_enclosure", json!({ "name": "+NEW1", "width": 600, "height": 800, "depth": 250 })).unwrap();
+    let rail = run(&mut s, "place_profile", json!({ "enclosure": "+NEW1", "part": panel::RAIL_PART, "x": 50, "y": 200, "length": 400 })).unwrap();
+    // The devices of the demo move over in a row.
+    let tags: Vec<String> = s.project().unwrap().layout.enclosures[0].items.iter().filter(|i| i.kind == ItemKind::Device && i.face == Face::Plate && i.terminal.is_empty()).map(|i| i.tag.clone()).take(3).collect();
+    assert_eq!(tags.len(), 3);
+    let out = run(&mut s, "place_devices_in_row", json!({ "enclosure": "+NEW1", "tags": tags, "x": 60, "y": 180, "gap": 5 })).unwrap();
+    let items = out["items"].as_array().unwrap();
+    assert_eq!((items.len(), &out["left"]), (3, &json!([])));
+    for pair in items.windows(2) {
+        let (a, b) = (&pair[0], &pair[1]);
+        assert!((b["x"].as_f64().unwrap() - a["x"].as_f64().unwrap() - a["w"].as_f64().unwrap() - 5.0).abs() < 0.01, "{a} {b}");
+        assert_eq!(b["mounted_on"], rail["id"]);
+    }
+    for (wrong, value) in [("tags", json!(["-NONE9"])), ("tags", json!([""])), ("direction", json!("inwards")), ("gap", json!(-1))] {
+        let mut args = json!({ "enclosure": "+NEW1", "tags": tags });
+        args[wrong] = value;
+        assert!(run(&mut s, "place_devices_in_row", args).is_err(), "{wrong}");
+    }
+}
+
+#[test]
+fn what_is_placed_takes_the_placement_options() {
+    let mut s = demo();
+    run(&mut s, "add_enclosure", json!({ "name": "+NEW1", "width": 600, "height": 800, "depth": 250 })).unwrap();
+    let near = |v: &Value, want: f64| assert!((v.as_f64().unwrap() - want).abs() < 0.01, "{v} {want}");
+    let rail = run(&mut s, "place_profile", json!({ "enclosure": "+NEW1", "part": panel::RAIL_PART, "x": 50, "y": 200, "length": 400, "count": 2, "direction": "bottom", "gap": 100 })).unwrap();
+    let (second, high) = (rail["further"][0].clone(), rail["h"].as_f64().unwrap());
+    near(&second["y"], 300.0 + high);
+    assert_eq!((&second["x"], &second["w"]), (&rail["x"], &rail["w"]));
+    // Both ends of the one beside it.
+    let third = run(&mut s, "place_profile", json!({ "enclosure": "+NEW1", "part": panel::RAIL_PART, "x": 90, "y": 600, "length": 60, "adopt_length": "neighbour" })).unwrap();
+    assert_eq!((&third["x"], &third["w"]), (&rail["x"], &rail["w"]));
+    let tag = s.project().unwrap().layout.enclosures[0].items.iter().find(|i| i.kind == ItemKind::Device && i.face == Face::Plate && i.terminal.is_empty()).unwrap().tag.clone();
+    let at = |more: Value| {
+        let mut args = json!({ "enclosure": "+NEW1", "tag": tag, "x": 100, "y": 200 + high as i64 / 2, "handle": "middle" });
+        args.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        args
+    };
+    let plain = run(&mut s, "place_cabinet_device", at(json!({}))).unwrap();
+    assert_eq!(plain["mounted_on"], rail["id"]);
+    // Placed again it is not in its own way.
+    let device = run(&mut s, "place_cabinet_device", at(json!({ "offset_x": 2.5 }))).unwrap();
+    near(&device["x"], plain["x"].as_f64().unwrap() + 2.5);
+    let device = run(&mut s, "place_cabinet_device", at(json!({ "centred": true }))).unwrap();
+    near(&device["x"], 250.0 - device["w"].as_f64().unwrap() / 2.0);
+    for wrong in [json!({ "handle": "nowhere" }), json!({ "offset_x": 1e6 })] {
+        assert!(run(&mut s, "place_cabinet_device", at(wrong.clone())).is_err(), "{wrong}");
+    }
+    let gland = |count: i64| json!({ "enclosure": "+NEW1", "part": "GEN.GLAND-M25", "face": "bottom", "x": 100, "y": 100, "count": count, "gap": 10 });
+    let first = run(&mut s, "place_accessory", gland(3)).unwrap();
+    assert_eq!(first["further"].as_array().unwrap().len(), 2);
+    near(&first["further"][1]["x"], first["x"].as_f64().unwrap() + 2.0 * (first["w"].as_f64().unwrap() + 10.0));
+    assert!(run(&mut s, "place_accessory", gland(0)).is_err());
+}
+
+#[test]
 fn a_renamed_enclosure_takes_what_names_it_along() {
     use openecraft_core::model::manufacturing::{CopperBar, Job};
     let mut s = demo();
@@ -1088,4 +1174,104 @@ fn a_cabinet_takes_over_from_the_most_similar_one() {
         assert!(run(&mut s, "take_over_enclosure", json!({ "enclosure": "+C1", "template": template })).is_err(), "{template}");
     }
     assert_eq!(*s.project().unwrap(), before);
+}
+
+#[test]
+fn what_is_placed_is_fitted_with_the_drilling_pattern_given() {
+    use openecraft_core::model::DeviceData;
+    use openecraft_core::parts::{DrillingPattern, Part, PartRef};
+    let mut prj = Project::default();
+    let plain = Part { number: "X.PLAIN".into(), width: 90.0, height: 150.0, depth: 70.0, ..Default::default() };
+    let mut part = Part { number: "X.CB".into(), ..plain.clone() };
+    part.mounting_data.patterns = vec![DrillingPattern { name: "REAR".into(), holes: vec![[15.0, 10.0]], ..Default::default() }];
+    for (tag, number) in [("-Q1", "X.CB"), ("-Q2", "X.PLAIN"), ("-Q3", "X.CB")] {
+        prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number: number.into(), count: 1, ..Default::default() }], ..Default::default() });
+    }
+    prj.parts = vec![plain, part];
+    prj.layout.enclosures.push(Enclosure { id: 900, name: "+C1".into(), width: 800.0, height: 1000.0, depth: 300.0, ..Default::default() });
+    let mut s = with_project(prj);
+    let at = |more: Value| {
+        let mut args = json!({ "enclosure": "+C1", "x": 100, "y": 100 });
+        args.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        args
+    };
+    // Held by the hole of the pattern.
+    let it = run(&mut s, "place_cabinet_device", at(json!({ "tag": "-Q1", "pattern": "REAR", "handle": "hole1" }))).unwrap();
+    assert_eq!((&it["pattern"], &it["x"], &it["y"]), (&json!("REAR"), &json!(85.0), &json!(90.0)));
+    let before = s.project().unwrap().to_json();
+    for (command, args) in [
+        ("place_cabinet_device", at(json!({ "tag": "-Q2", "pattern": "REAR" }))),
+        ("place_devices_in_row", at(json!({ "tags": ["-Q2"], "pattern": "REAR" }))),
+        ("place_accessory", at(json!({ "part": "X.PLAIN", "face": "plate", "pattern": "REAR" }))),
+        ("place_panel_device", at(json!({ "tag": "-Q2", "part": "X.PLAIN", "width": 90, "height": 150, "pattern": "REAR" }))),
+    ] {
+        assert!(run(&mut s, command, args).unwrap_err().contains("no drilling pattern REAR"), "{command}");
+    }
+    assert_eq!(s.project().unwrap().to_json(), before);
+    // It moves with the pattern it has, until the part's own is asked for.
+    let it = run(&mut s, "place_cabinet_device", at(json!({ "tag": "-Q1", "x": 300 }))).unwrap();
+    assert_eq!(it["pattern"], "REAR");
+    let it = run(&mut s, "place_cabinet_device", at(json!({ "tag": "-Q1", "pattern": "" }))).unwrap();
+    assert_eq!(it["pattern"], "");
+    // In a row those whose part has it.
+    let row = run(&mut s, "place_devices_in_row", at(json!({ "tags": ["-Q1", "-Q2", "-Q3"], "pattern": "REAR" }))).unwrap();
+    let patterns: Vec<&Value> = row["items"].as_array().unwrap().iter().map(|i| &i["pattern"]).collect();
+    assert_eq!(patterns, [&json!("REAR"), &json!(""), &json!("REAR")]);
+    let twice = run(&mut s, "place_accessory", at(json!({ "part": "X.CB", "face": "plate", "y": 500, "count": 2, "pattern": "REAR" }))).unwrap();
+    assert_eq!((&twice["pattern"], &twice["further"][0]["pattern"]), (&json!("REAR"), &json!("REAR")));
+}
+
+#[test]
+fn a_part_without_a_symbol_becomes_a_device_of_its_product_group() {
+    use openecraft_core::parts::Part;
+    let part = |number: &str, group: &str| Part { number: number.into(), group: group.into(), width: 90.0, height: 180.0, depth: 120.0, ..Default::default() };
+    let mut prj = Project { parts: vec![part("X.VFD", "Drives"), part("X.SIGN", "Marking")], ..Default::default() };
+    prj.layout.enclosures.push(Enclosure { id: 900, name: "+C1".into(), width: 800.0, height: 1000.0, depth: 300.0, ..Default::default() });
+    let mut s = with_project(prj);
+    let before = s.project().unwrap().to_json();
+    // One step, taken back as a whole.
+    let mut work = s.project().unwrap().clone();
+    let mut h = openecraft_core::history::History::new(&work);
+    let args = json!({ "enclosure": "+C1", "part": "X.VFD", "x": 100, "y": 200 });
+    let command = s.plugins.command("place_part_device").unwrap();
+    let (it, _) = s.plugins.run_txn(command, &mut h, &mut work, openecraft_core::engine::Origin::Cli, false, args.as_object().unwrap()).unwrap();
+    assert_eq!((&it["tag"], &it["function_definition"], &it["x"], &it["w"]), (&json!("+C1-T1"), &json!("fn.vfd"), &json!(100.0), &json!(90.0)));
+    assert!(work.devices.contains_key("+C1-T1"));
+    assert_eq!(h.undo_steps(), 1);
+    h.undo(&mut work);
+    assert_eq!(&work, s.project().unwrap());
+    for args in [json!({ "enclosure": "+C1", "part": "X.SIGN" }), json!({ "enclosure": "+C1", "part": "X.NONE" }), json!({ "enclosure": "+C1", "part": "X.VFD", "face": "plate", "pattern": "REAR" })] {
+        assert!(run(&mut s, "place_part_device", args.clone()).is_err(), "{args}");
+    }
+    assert_eq!(s.project().unwrap().to_json(), before);
+    run(&mut s, "place_part_device", json!({ "enclosure": "+C1", "part": "X.VFD", "tag": "-T7" })).unwrap();
+    assert!(run(&mut s, "place_part_device", json!({ "enclosure": "+C1", "part": "X.VFD", "tag": "-T7" })).unwrap_err().contains("-T7"));
+}
+
+#[test]
+fn an_item_has_its_size_and_clearances_from_its_part_or_by_hand() {
+    use openecraft_core::parts::Part;
+    let drive = Part { number: "X.VFD".into(), group: "Drives".into(), width: 90.0, height: 180.0, depth: 120.0, tech_data: "Clearance: 100 mm".into(), ..Default::default() };
+    let mut prj = Project { parts: vec![drive], ..Default::default() };
+    prj.layout.enclosures.push(Enclosure { id: 900, name: "+C1".into(), width: 800.0, height: 1000.0, depth: 300.0, ..Default::default() });
+    let mut s = with_project(prj);
+    let it = run(&mut s, "place_part_device", json!({ "enclosure": "+C1", "part": "X.VFD", "x": 100, "y": 200, "clearance_left": 10 })).unwrap();
+    assert_eq!(it["clearances"], json!({ "left": 10.0 }));
+    let mut set = |args: Value| {
+        let mut all = json!({ "enclosure": "+C1", "id": it["id"] });
+        all.as_object_mut().unwrap().extend(args.as_object().unwrap().clone());
+        run(&mut s, "set_panel_item", all)
+    };
+    let now = set(json!({ "width": 120, "depth": 50, "clearance_above": 40 })).unwrap();
+    assert_eq!((&now["w"], &now["d"], &now["clearances"]), (&json!(120.0), &json!(50.0), &json!({ "above": 40.0, "left": 10.0 })));
+    let now = set(json!({ "part_size": true })).unwrap();
+    assert_eq!((&now["w"], &now["h"], &now["d"]), (&json!(90.0), &json!(180.0), &json!(120.0)));
+    assert!(now["clearances"].is_object());
+    assert_eq!(set(json!({ "part_clearances": true })).unwrap().get("clearances"), None);
+    assert!(set(json!({ "clearance_below": -5 })).is_err());
+    // One anchored to the right edge stays where it is, also at the next change.
+    let wide = set(json!({ "anchor_x": "end:20", "width": 120 })).unwrap();
+    let back = set(json!({ "part_size": true })).unwrap();
+    assert_eq!((&back["x"], &back["w"]), (&wide["x"], &json!(90.0)));
+    assert_eq!(set(json!({ "depth": 60 })).unwrap()["x"], wide["x"]);
 }

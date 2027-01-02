@@ -80,10 +80,14 @@ impl SymbolFields {
     /// Writes what differs from `before` to the symbol, the label and the text to its function.
     fn put(self, before: &SymbolFields, prj: &mut Project, pi: usize, si: usize) -> Result<(), String> {
         if self.label != before.label || self.function_text != before.function_text {
+            let renamed = self.label != before.label;
             let f = function_mut(prj, pi, si)?;
             let (id, label) = (f.id, std::mem::replace(&mut f.label, self.label));
             f.function_text = self.function_text;
             openecraft_core::model::plugs::relabelled(prj, id, &label);
+            if renamed {
+                openecraft_core::references::join_order(prj, &[id].into());
+            }
         }
         let s = &mut prj.pages[pi].symbols[si];
         s.pins = self.pins;
@@ -207,6 +211,10 @@ pub enum Open {
     MountingViews { page: PageRef, views: Vec<openecraft_core::model::FaceView> },
     /// What a mounting layout page writes and its views take from it, with the views that changed with it.
     MountingPage { page: PageRef, shows: Box<crate::app::mounting_views_ui::PageShows>, views: Option<Vec<openecraft_core::model::FaceView>> },
+    /// The views placed by hand of a 3D model view page.
+    ModelViews { page: PageRef, views: Vec<openecraft_core::model::ViewPlace> },
+    /// What a 3D model view page writes and its views take from it, with the views that changed with it.
+    ModelPage { page: PageRef, shows: Box<crate::app::mounting_views_ui::PageShows>, views: Option<Vec<openecraft_core::model::ViewPlace>> },
     /// The function text of several symbols.
     FunctionText { page: PageRef, symbols: Vec<u64>, text: String },
     Wire { page: PageRef, wire: u64, before: Box<WireFields>, after: Box<WireFields> },
@@ -266,6 +274,8 @@ pub enum Step {
     ApplyDesignations { tag: String },
     /// Runs the command `rename_symbol_device` of the devices plugin.
     RenameDevice { symbol: u64, tag: String },
+    /// Runs the command `adopt_device_tag`.
+    AdoptTag { symbol: u64 },
     /// Runs the command `assign_function_definition` of the properties plugin.
     FunctionDefinition { symbol: u64, key: String },
     /// Runs the command `name` of a plugin with `args`, as the PLC tab does with those of the plugin `plc`.
@@ -348,6 +358,19 @@ impl Open {
                 pg.mounting_defaults = shows.defaults;
                 if let Some(views) = views {
                     pg.mounting_views = views;
+                }
+            }
+            Open::ModelViews { page, views } => {
+                let pi = page_at(prj, page)?;
+                prj.pages[pi].model.placed = views;
+            }
+            Open::ModelPage { page, shows, views } => {
+                let pi = page_at(prj, page)?;
+                let pg = &mut prj.pages[pi];
+                (pg.hide_enclosure_info, pg.hide_scale, pg.tag_legend_at) = (shows.hide_enclosure_info, shows.hide_scale, shows.legend_at);
+                pg.model.defaults = shows.defaults;
+                if let Some(views) = views {
+                    pg.model.placed = views;
                 }
             }
             Open::FunctionText { page, symbols, text } => {
@@ -560,6 +583,7 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
             Ok((!notes.is_empty()).then(|| notes.join("\n")))
         }
         Step::RenameDevice { symbol, tag } => run_named(session, plugins, "rename_symbol_device", serde_json::json!({ "id": symbol, "new_tag": tag })).map(|_| None),
+        Step::AdoptTag { symbol } => run_named(session, plugins, "adopt_device_tag", serde_json::json!({ "id": symbol })).map(|_| None),
         Step::FunctionDefinition { symbol, key } => run_named(session, plugins, "assign_function_definition", serde_json::json!({ "id": symbol, "function": key })).map(|_| None),
         Step::Command { name, args } => run_named(session, plugins, name, args).map(|_| None),
         Step::Suggestion { text, chosen } => edit_copy(session, "take_translation_suggestion", |prj| {

@@ -12,6 +12,10 @@ pub struct Structures {
     /// Aspects the pages use; empty = function and location.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub aspects: Vec<Aspect>,
+    /// Keys of the aspects and page aspects (`location`, `document`) that only describe a page: they
+    /// stay on it and its devices inherit them, but its full name leaves them out (roadmap F03.1).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub describing: Vec<String>,
     /// The identifiers of the project, defined (with a description) or only in use or
     /// above one in use, each with its hidden id. [`crate::structure`] keeps them in
     /// step with the pages and devices (`Project::sync_structure_ids`).
@@ -54,12 +58,41 @@ pub struct StructureSegment {
     /// in the file as the text of this level only.
     pub identifier: String,
     pub description: String,
+    /// Free text beside the description, translated as it is.
+    pub supplement: String,
+    /// The whole identifier this level had before it was renamed for the first time; empty:
+    /// never renamed. A level that only follows one above it keeps its own.
+    pub original: String,
     /// In the structure management with a description; else only in use or above a
     /// level in use.
     pub defined: bool,
     /// Place among the identifiers of its level, a key of `sort_key`; empty: after the
     /// ones with a key, by text. Given at the first move in the level.
     pub sort_key: String,
+}
+
+impl StructureSegment {
+    /// A row that is not defined and holds nothing but its identifier.
+    pub fn new(id: u64, aspect: Aspect, identifier: impl Into<String>) -> StructureSegment {
+        StructureSegment { id, aspect, identifier: identifier.into(), description: String::new(), supplement: String::new(), original: String::new(), defined: false, sort_key: String::new() }
+    }
+
+    /// The row as one that is only in use: what its definition says is gone.
+    pub fn undefined(self) -> StructureSegment {
+        StructureSegment { defined: false, description: String::new(), supplement: String::new(), ..self }
+    }
+
+    /// What the level was called first, empty when it has that designation (again).
+    pub fn former(&self) -> &str {
+        if self.original == self.identifier { "" } else { &self.original }
+    }
+
+    /// Takes the definition of `other` over.
+    pub fn define_as(&mut self, other: StructureSegment) {
+        self.defined = true;
+        self.description = other.description;
+        self.supplement = other.supplement;
+    }
 }
 
 /// [`Structures`] as the file holds it. `segments` has a row per level; `entries`,
@@ -72,6 +105,8 @@ pub struct Stored {
     aspects: Vec<Aspect>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     more_aspects: Vec<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    describing: Vec<String>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     segments: Vec<Row>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -122,6 +157,10 @@ struct Row {
     join: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     description: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    supplement: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    original: String,
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     defined: bool,
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -168,6 +207,8 @@ struct OldEntry {
     id: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     description: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    supplement: String,
     /// The manual place (template files and external plugins); none before 2.15.
     #[serde(skip_serializing_if = "String::is_empty")]
     sort_key: String,
@@ -182,6 +223,8 @@ struct KeyedEntry {
     id: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     description: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    supplement: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     sort_key: String,
 }
@@ -330,7 +373,18 @@ fn write_rows(mut segments: Vec<StructureSegment>) -> Vec<Row> {
         .map(|s| {
             let above = split_level(s.aspect, &s.identifier).and_then(|(up, join, text)| Some((*ids.get(&(s.aspect, up.to_string()))?, join, text.to_string())));
             let (parent, join, text) = above.unwrap_or_else(|| (0, '.', s.identifier.clone()));
-            Row { id: s.id, aspect: AspectRef::Id(s.aspect.reserved_id()), parent, text, join: if join == '.' { String::new() } else { join.to_string() }, description: s.description, defined: s.defined, sort_key: s.sort_key }
+            Row {
+                id: s.id,
+                aspect: AspectRef::Id(s.aspect.reserved_id()),
+                parent,
+                text,
+                join: if join == '.' { String::new() } else { join.to_string() },
+                description: s.description,
+                supplement: s.supplement,
+                original: s.original,
+                defined: s.defined,
+                sort_key: s.sort_key,
+            }
         })
         .collect()
 }
@@ -374,7 +428,9 @@ fn read_rows(rows: Vec<Row>) -> Vec<StructureSegment> {
     rows.into_iter()
         .zip(aspects)
         .zip(text)
-        .filter_map(|((r, aspect), identifier)| Some(StructureSegment { id: r.id, aspect: aspect?, identifier: identifier?, description: r.description, defined: r.defined, sort_key: r.sort_key }))
+        .filter_map(|((r, aspect), identifier)| {
+            Some(StructureSegment { id: r.id, aspect: aspect?, identifier: identifier?, description: r.description, supplement: r.supplement, original: r.original, defined: r.defined, sort_key: r.sort_key })
+        })
         .collect()
 }
 
@@ -386,24 +442,24 @@ impl From<Stored> for Structures {
         aspects.dedup();
         let mut segments = read_rows(s.segments);
         if !s.entries.is_empty() || !s.more_entries.is_empty() {
-            let old = s.entries.into_iter().filter_map(|e| Some((e.aspect?, e.id, e.description, e.sort_key)));
-            let keyed = s.more_entries.into_iter().filter_map(|e| Some((more_aspect(&e.aspect)?, e.id, e.description, e.sort_key)));
-            for (aspect, identifier, description, sort_key) in old.chain(keyed) {
-                match segments.iter_mut().find(|x| x.aspect == aspect && x.identifier == identifier) {
+            let entry = |aspect, id: String, description, supplement, sort_key| StructureSegment { description, supplement, defined: true, sort_key, ..StructureSegment::new(0, aspect, id) };
+            let old = s.entries.into_iter().filter_map(|e| Some(entry(e.aspect?, e.id, e.description, e.supplement, e.sort_key)));
+            let keyed = s.more_entries.into_iter().filter_map(|e| Some(entry(more_aspect(&e.aspect)?, e.id, e.description, e.supplement, e.sort_key)));
+            for mut e in old.chain(keyed) {
+                match segments.iter_mut().find(|x| x.aspect == e.aspect && x.identifier == e.identifier) {
                     Some(x) => {
-                        x.defined = true;
-                        x.description = description;
-                        if !sort_key.is_empty() {
-                            x.sort_key = sort_key;
+                        if !e.sort_key.is_empty() {
+                            x.sort_key = std::mem::take(&mut e.sort_key);
                         }
+                        x.define_as(e);
                     }
-                    None => segments.push(StructureSegment { id: 0, aspect, identifier, description, defined: true, sort_key }),
+                    None => segments.push(e),
                 }
             }
             // Back in the order of the aspects, as the structure management keeps them.
             segments.sort_by_key(|e| e.aspect);
         }
-        let mut read = Structures { aspects, segments, work_areas: s.work_areas, letters: s.letters, page_aspects: s.page_aspects, page_tree: s.page_tree, page_numbers: s.page_numbers, page_separator: s.page_separator, notation: Default::default() };
+        let mut read = Structures { aspects, describing: s.describing, segments, work_areas: s.work_areas, letters: s.letters, page_aspects: s.page_aspects, page_tree: s.page_tree, page_numbers: s.page_numbers, page_separator: s.page_separator, notation: Default::default() };
         for r in s.notation {
             if let Some(a) = r.aspect.aspect() {
                 read.notation.set(a, Some(&r.prefix), Some(&r.separator));
@@ -430,6 +486,7 @@ impl From<Structures> for Stored {
     fn from(s: Structures) -> Stored {
         Stored {
             aspects: s.aspects,
+            describing: s.describing,
             segments: write_rows(s.segments),
             work_areas: s.work_areas,
             letters: s.letters,
@@ -454,11 +511,12 @@ impl Structures {
         let (more_entries, entries): (Vec<&StructureSegment>, Vec<&StructureSegment>) = defined.partition(|s| more_key(s.aspect).is_some());
         Stored {
             aspects,
+            describing: self.describing.clone(),
             more_aspects: more.into_iter().filter_map(more_key).map(String::from).collect(),
-            entries: entries.into_iter().map(|e| OldEntry { aspect: Some(e.aspect), id: e.identifier.clone(), description: e.description.clone(), sort_key: e.sort_key.clone() }).collect(),
+            entries: entries.into_iter().map(|e| OldEntry { aspect: Some(e.aspect), id: e.identifier.clone(), description: e.description.clone(), supplement: e.supplement.clone(), sort_key: e.sort_key.clone() }).collect(),
             more_entries: more_entries
                 .into_iter()
-                .map(|e| KeyedEntry { aspect: more_key(e.aspect).unwrap_or_default().to_string(), id: e.identifier.clone(), description: e.description.clone(), sort_key: e.sort_key.clone() })
+                .map(|e| KeyedEntry { aspect: more_key(e.aspect).unwrap_or_default().to_string(), id: e.identifier.clone(), description: e.description.clone(), supplement: e.supplement.clone(), sort_key: e.sort_key.clone() })
                 .collect(),
             work_areas: self.work_areas.clone(),
             letters: self.letters.clone(),
@@ -494,6 +552,9 @@ pub struct Code {
     pub id: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub description: String,
+    /// Free text beside the description, translated as it is.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub supplement: String,
 }
 
 /// What a new page number counts in.

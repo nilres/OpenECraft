@@ -222,6 +222,7 @@ pub fn items(prj: &Project, conns: &[Connection], scope: Scope) -> Vec<Item> {
         Scope::Part => {
             let mut used: BTreeSet<&str> = prj.devices.values().flat_map(|d| d.parts.iter().map(|p| p.number.as_str())).collect();
             used.extend(prj.cables.iter().map(|c| c.part.as_str()).filter(|p| !p.is_empty()));
+            used.extend(prj.pages.iter().flat_map(|p| &p.symbols).map(|s| s.area_part.as_str()).filter(|p| !p.is_empty()));
             for p in used.into_iter().filter_map(|n| crate::sizing::part(prj, n)) {
                 let mut it = Item { label: p.number.clone(), ..Default::default() };
                 for (k, v) in [
@@ -398,7 +399,7 @@ fn electronic(prj: &Project, nl: &Netlist) -> BTreeSet<usize> {
         let only = net.pins.iter().all(|p| {
             let s = symbol(p);
             let Some(def) = prj.symbol(&s.sym) else { return false };
-            if s.func(&def).is_feedthrough() || !s.func(&def).has_tag() || crate::sizing::is_protective(prj, s) {
+            if s.passes_on(&def) || !s.func(&def).has_tag() || crate::sizing::is_protective(prj, s) {
                 return true;
             }
             let signal = matches!(kind(p), Some(K::Sensor | K::SensorNc | K::Transmitter | K::No | K::Nc | K::PushbuttonNo | K::PushbuttonNc | K::SwitchNo | K::SwitchNc));

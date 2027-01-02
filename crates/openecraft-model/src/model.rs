@@ -35,6 +35,7 @@ pub mod shared_list;
 pub mod lookup;
 pub mod page_types;
 pub mod records;
+pub mod monitored;
 pub mod numbering_schemes;
 pub mod scripts;
 pub mod bill_numbers;
@@ -42,6 +43,7 @@ pub mod graphics;
 pub mod potentials;
 pub mod cable_ends;
 pub mod cable_selection;
+pub mod wiring_rules;
 pub mod checks;
 pub mod mounting;
 pub mod preplanning;
@@ -77,6 +79,7 @@ pub mod protection;
 pub mod compare;
 pub mod comparison;
 pub mod workflow_bundle;
+pub mod member_numbering;
 pub mod connection;
 pub mod line;
 pub mod properties;
@@ -109,6 +112,8 @@ pub mod props;
 pub mod arrangement;
 pub mod standards;
 pub mod ref_drawing;
+pub mod reference_format;
+pub use reference_format::ReferenceFormat;
 pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
 pub mod extra;
@@ -177,12 +182,16 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// The newest file format this version reads and writes. 2026.12.28 holds what came after 0.1.8, which writes
 /// 2026.12.27 (the format 2026.12.24 of its development builds named after the release): line types of symbol graphics
 /// by name ([`crate::symbols::Dash`]), which 0.1.8 cannot read, and the outlines of device boxes
-/// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports, which it
-/// would drop on a save, as it would the earth resistance of the supply ([`electrical::Supply::earth_resistance`]).
+/// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports and the wiring
+/// order of a net ([`ConnDef::order`]) with the rules for it ([`wiring_rules`])
+/// and the one a release keeps ([`revision::Revision::wiring`]), which it would drop on a save, as it would the names of drawn shields ([`CableDef::shield_name`]) and the earth resistance of the supply ([`electrical::Supply::earth_resistance`]).
 /// A safety subsystem can be without a category and state an identical second channel ([`safety::Subsystem`]), both
 /// left out where they say nothing: 0.1.8 would read a missing category as category 3. The installation conditions
 /// can name the sizing tables and what those of the NFPA ask for ([`electrical::Conditions::nfpa`]), left out when not
-/// set, which 0.1.8 would drop on a save. 2026.12.22 names the device or cable of a
+/// set, which 0.1.8 would drop on a save, as it would the colour of cable cores ([`WireSettings::core_colors`]),
+/// the wire type, the part and the length of a definition
+/// point ([`ConnDef`]) and the frequency, the counter potentials, the wire type and the part of a potential, a connection class and the project default
+/// ([`potentials::WireDefaults`]). 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
 /// and cable definitions, the layout, harnesses, side tables). The builds before would read the ids
 /// as no tag, so they refuse the file; every project is written in it. They would also drop the
@@ -203,6 +212,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// shows ([`TextItem::languages`], roadmap F22.3), both left out when not set.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
 /// A free text can number the rungs of a ladder ([`TextItem::rungs`], #2766), left out when it does not.
+/// A symbol can say that its tag was adopted from a neighbour ([`SymbolInst::adopted`], roadmap F04.4), left out when it was
+/// not, which 0.1.8 would drop on a save: the tag counts as typed then.
 /// The enclosures can have dimensions on their faces ([`panel::Enclosure::face_dimensions`]) and the layout units it is shown
 /// in ([`panel::Layout::units`]), left out where there are none and for mm, which 0.1.8 would drop on a save.
 /// The layout can have saved views of its 3D view ([`panel::Layout::views`], F16.6), left out where there are none, which
@@ -212,6 +223,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// roadmap F26.2), left out at their default, which 0.1.8 would drop on a save.
 /// The numbering schemes can hold the order of the tree ([`numbering_schemes::ItemScheme::order`], roadmap 3.7), left out
 /// when nothing was moved, which 0.1.8 would drop on a save.
+/// A terminal strip can be left out of reports ([`StripData::left_out`], roadmap F08.1), left out where it is in all of
+/// them, which 0.1.8 would drop on a save.
 /// A project option can be a choice of a group ([`options::ModelOption::group`], roadmap F12.6) and have sections
 /// ([`options::ModelOption::sections`]), left out when it is of none and has none, which 0.1.8 would drop on a save.
 /// A macro can have a version and a source ([`macros::MacroData`]), and a macro box holds them with the description of its
@@ -222,6 +235,12 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// roadmap 2.53), left out where there are none, which 0.1.8 would drop on a save.
 /// The project can have update schemes of macros ([`macro_box::MacroUpdateScheme`], roadmap F12.5), left out where there are
 /// none, which 0.1.8 would drop on a save.
+/// Functions can be kept unplaced ([`Project::unplaced_functions`], roadmap F04.12), left out where there are none, which 0.1.8
+/// would drop on a save.
+/// The project can have a list of monitored parts ([`Project::monitored_parts`], roadmap F04.13), left out where there is
+/// none, which 0.1.8 would drop on a save.
+/// A terminal can be drawn in pieces ([`SymbolInst::piece`], roadmap F08.9), whose wires the builds before would take
+/// for open.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
 /// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
 ///
@@ -382,10 +401,16 @@ pub struct Project {
     /// The workflow bundles of the project (roadmap 2.53) and the comparison and import scheme it uses.
     #[serde(skip_serializing_if = "workflow_bundle::SchemeBundles::is_default")]
     pub scheme_bundles: workflow_bundle::SchemeBundles,
+    /// The numbering rules of terminals and plug pins kept by a name (roadmap F08.13).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub member_numberings: Vec<member_numbering::MemberNumbering>,
     /// The files collected from the links of the project (roadmap 3.23), each name once: a link `document:<name>`
     /// means the one of that name (`openecraft_core::collected_files`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub collected_files: Vec<document::Document>,
+    /// The parts the project is meant to use, with their number (roadmap F04.13).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub monitored_parts: Vec<monitored::MonitoredPart>,
     /// The macros with parameters the project uses (roadmap 2.49, library kind `component_class`), as the library they
     /// were inserted from had them: a placed one can be updated without that library. Also every macro a configuration
     /// can contain ([`config::ConfigInstance`]), with parameters or not.
@@ -519,7 +544,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, scheme_bundles, collected_files, component_classes, macro_update_schemes, bill_numbers, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, scheme_bundles, member_numberings, collected_files, monitored_parts, component_classes, macro_update_schemes, bill_numbers, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -564,7 +589,9 @@ impl Project {
             numbering_schemes: numbering_schemes.clone(),
             comparison_schemes: comparison_schemes.clone(),
             scheme_bundles: scheme_bundles.clone(),
+            member_numberings: member_numberings.clone(),
             collected_files: collected_files.clone(),
+            monitored_parts: monitored_parts.clone(),
             component_classes: component_classes.clone(),
             macro_update_schemes: macro_update_schemes.clone(),
             bill_numbers: bill_numbers.clone(),
@@ -653,7 +680,9 @@ impl Default for Project {
             numbering_schemes: Vec::new(),
             comparison_schemes: Vec::new(),
             scheme_bundles: Default::default(),
+            member_numberings: Vec::new(),
             collected_files: Vec::new(),
+            monitored_parts: Vec::new(),
             component_classes: Vec::new(),
             macro_update_schemes: Vec::new(),
             bill_numbers: Default::default(),
@@ -813,7 +842,7 @@ impl PageKind {
 
     /// Pages that take texts, graphics and pictures by hand, if no symbols and wires.
     pub fn takes_graphics(self) -> bool {
-        self.is_drawing() || matches!(self, PageKind::Mounting(_))
+        self.is_drawing() || matches!(self, PageKind::Mounting(_) | PageKind::Model(_))
     }
 }
 
@@ -826,6 +855,8 @@ pub enum ReportKind {
     TerminalLineup,
     TerminalStripOverview,
     TerminalConnections,
+    /// The terminal diagram with a row for each pair of an external and an internal connection point.
+    TerminalPoints,
     PlugDiagram,
     PinConnections,
     ConnectionList,
@@ -893,21 +924,42 @@ pub enum ReportKind {
     AssemblyRatings,
     /// The KNX devices with their individual addresses, lines and bus current.
     KnxDevices,
+    /// Every part where it is used, not summed (the bill of materials sums them).
+    DevicePartsList,
+    PlugOverview,
+    PartCompanies,
+    SymbolOverview,
+    /// Title blocks, report forms and report definitions with the pages that use them.
+    FormsOverview,
+    FrameOverview,
+    OptionsOverview,
     ConnectionTracking,
+    /// The assemblies the project uses with their components.
+    AssemblyOverview,
+    /// The PLC cards with their place, the points used and the addresses they take.
+    PlcCardOverview,
+    /// The data of the project itself, for a title page.
+    TitlePage,
+    /// The macros placed on the pages with their variant and the values of their placeholders.
+    PlacedMacros,
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 59] = [
+    pub const ALL: [ReportKind; 71] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
         ReportKind::BillOfMaterials,
+        ReportKind::DevicePartsList,
+        ReportKind::PartCompanies,
         ReportKind::TerminalDiagram,
         ReportKind::TerminalLineup,
         ReportKind::TerminalStripOverview,
         ReportKind::TerminalConnections,
+        ReportKind::TerminalPoints,
         ReportKind::PlugDiagram,
         ReportKind::PinConnections,
+        ReportKind::PlugOverview,
         ReportKind::ConnectionList,
         ReportKind::DeviceConnections,
         ReportKind::PlcAssignment,
@@ -956,7 +1008,15 @@ impl ReportKind {
         ReportKind::BoardOverview,
         ReportKind::AssemblyRatings,
         ReportKind::KnxDevices,
+        ReportKind::SymbolOverview,
+        ReportKind::FormsOverview,
+        ReportKind::FrameOverview,
+        ReportKind::OptionsOverview,
         ReportKind::ConnectionTracking,
+        ReportKind::AssemblyOverview,
+        ReportKind::PlcCardOverview,
+        ReportKind::TitlePage,
+        ReportKind::PlacedMacros,
     ];
 
     /// English catalog key of the title.
@@ -969,6 +1029,7 @@ impl ReportKind {
             ReportKind::TerminalLineup => tr_const!("Terminal line-up"),
             ReportKind::TerminalStripOverview => tr_const!("Terminal strip overview"),
             ReportKind::TerminalConnections => tr_const!("Terminal connection diagram"),
+            ReportKind::TerminalPoints => tr_const!("Terminal diagram by connection point"),
             ReportKind::PlugDiagram => tr_const!("Plug diagram"),
             ReportKind::PinConnections => tr_const!("Pin connection diagram"),
             ReportKind::DeviceConnections => tr_const!("Device connection diagram"),
@@ -1020,7 +1081,18 @@ impl ReportKind {
             ReportKind::CopperBars => tr_const!("Copper bars"),
             ReportKind::AssemblyRatings => tr_const!("Assembly ratings (IEC 61439)"),
             ReportKind::KnxDevices => tr_const!("KNX devices (individual addresses, bus current)"),
+            ReportKind::DevicePartsList => tr_const!("Parts list (per device)"),
+            ReportKind::PlugOverview => tr_const!("Plug overview"),
+            ReportKind::PartCompanies => tr_const!("Manufacturers and suppliers"),
+            ReportKind::SymbolOverview => tr_const!("Symbol overview"),
+            ReportKind::FormsOverview => tr_const!("Forms documentation"),
+            ReportKind::FrameOverview => tr_const!("Plot frame documentation"),
+            ReportKind::OptionsOverview => tr_const!("Project options overview"),
             ReportKind::ConnectionTracking => tr_const!("Connection tracking"),
+            ReportKind::AssemblyOverview => tr_const!("Assembly overview"),
+            ReportKind::PlcCardOverview => tr_const!("PLC card overview"),
+            ReportKind::TitlePage => tr_const!("Title page"),
+            ReportKind::PlacedMacros => tr_const!("Placed macros"),
         }
     }
 
@@ -1039,6 +1111,7 @@ impl ReportKind {
             ReportKind::TerminalLineup => "terminal_lineup",
             ReportKind::TerminalStripOverview => "terminal_strip_overview",
             ReportKind::TerminalConnections => "terminal_connections",
+            ReportKind::TerminalPoints => "terminal_points",
             ReportKind::PlugDiagram => "plug_diagram",
             ReportKind::PinConnections => "pin_connections",
             ReportKind::ConnectionList => "connection_list",
@@ -1090,7 +1163,18 @@ impl ReportKind {
             ReportKind::CopperBars => "copper_bars",
             ReportKind::AssemblyRatings => "assembly_ratings",
             ReportKind::KnxDevices => "knx_devices",
+            ReportKind::DevicePartsList => "device_parts_list",
+            ReportKind::PlugOverview => "plug_overview",
+            ReportKind::PartCompanies => "part_companies",
+            ReportKind::SymbolOverview => "symbol_overview",
+            ReportKind::FormsOverview => "forms_overview",
+            ReportKind::FrameOverview => "frame_overview",
+            ReportKind::OptionsOverview => "options_overview",
             ReportKind::ConnectionTracking => "connection_tracking",
+            ReportKind::AssemblyOverview => "assembly_overview",
+            ReportKind::PlcCardOverview => "plc_card_overview",
+            ReportKind::TitlePage => "title_page",
+            ReportKind::PlacedMacros => "placed_macros",
         }
     }
 
@@ -1386,6 +1470,8 @@ impl Axis3 {
 #[serde(rename_all = "snake_case")]
 pub enum ViewDir {
     Front,
+    /// The inside of the front door (mirrored, seen from inside the enclosure).
+    DoorInside,
     Right,
     Top,
     #[default]
@@ -1396,12 +1482,13 @@ pub enum ViewDir {
 }
 
 impl ViewDir {
-    pub const ALL: [ViewDir; 7] = [ViewDir::Front, ViewDir::Back, ViewDir::Left, ViewDir::Right, ViewDir::Top, ViewDir::Bottom, ViewDir::Iso];
+    pub const ALL: [ViewDir; 8] = [ViewDir::Front, ViewDir::DoorInside, ViewDir::Back, ViewDir::Left, ViewDir::Right, ViewDir::Top, ViewDir::Bottom, ViewDir::Iso];
 
     /// Name shown (English, translate with `tr`).
     pub fn title(self) -> &'static str {
         match self {
             ViewDir::Front => tr_const!("Front"),
+            ViewDir::DoorInside => tr_const!("Door (inside)"),
             ViewDir::Back => tr_const!("Rear"),
             ViewDir::Left => tr_const!("Left side"),
             ViewDir::Right => tr_const!("Right side"),
@@ -1414,6 +1501,7 @@ impl ViewDir {
     pub fn key(self) -> &'static str {
         match self {
             ViewDir::Front => "front",
+            ViewDir::DoorInside => "door_inside",
             ViewDir::Back => "back",
             ViewDir::Left => "left",
             ViewDir::Right => "right",
@@ -1423,7 +1511,7 @@ impl ViewDir {
         }
     }
 
-    /// The direction of a key (`front`, `back`, `left`, `right`, `top`, `bottom`, `iso`), any case.
+    /// The direction of a key (`front`, `door_inside`, `back`, `left`, `right`, `top`, `bottom`, `iso`), any case.
     pub fn of_key(key: &str) -> Option<ViewDir> {
         ViewDir::ALL.into_iter().find(|d| d.key().eq_ignore_ascii_case(key.trim()))
     }
@@ -1663,6 +1751,9 @@ pub struct MountingDefaults {
     pub tag_min: Option<f32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tag_orientation: Option<TagOrientation>,
+    /// Filled background behind device tags; none: filled on mounting layout, transparent on 3D model view.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag_background: Option<bool>,
     /// The room between the views of a group, as [`FaceView::gaps`].
     #[serde(skip_serializing_if = "is_default")]
     pub gaps: [Option<Gap>; 2],
@@ -1705,6 +1796,7 @@ impl MountingDefaults {
         v.tag_height = Some(v.tag_height.or(self.tag_height).unwrap_or(0.0));
         v.tag_min = Some(v.tag_min.or(self.tag_min).unwrap_or(MountingDefaults::TAG_MIN));
         v.tag_orientation = Some(v.tag_orientation.or(self.tag_orientation).unwrap_or_default());
+        v.tag_background = Some(v.tag_background.or(self.tag_background).unwrap_or(true));
         v
     }
 
@@ -1726,6 +1818,7 @@ impl MountingDefaults {
         take(&mut self.tag_height, &mut view.tag_height);
         take(&mut self.tag_min, &mut view.tag_min);
         take(&mut self.tag_orientation, &mut view.tag_orientation);
+        take(&mut self.tag_background, &mut view.tag_background);
         for (page, own) in [(&mut self.overall_width, &mut view.overall_width), (&mut self.overall_height, &mut view.overall_height)] {
             take(&mut page.side, &mut own.side);
             take(&mut page.offset, &mut own.offset);
@@ -1744,6 +1837,64 @@ impl MountingDefaults {
         let own = DimLook { text: String::new(), ..look.clone() };
         self.look = own.or(&self.look);
         *look = DimLook { text: std::mem::take(&mut look.text), ..DimLook::default() };
+    }
+
+    /// A [`ViewPlace`] with everything it leaves to the page and the application filled in.
+    pub fn applied_model(&self, view: &ViewPlace) -> ViewPlace {
+        let mut v = view.clone();
+        let place = |of: &mut OverallDim, page: &OverallDim| {
+            of.side = Some(of.side.or(page.side).unwrap_or_default());
+            of.offset = Some(of.offset.or(page.offset).unwrap_or(OverallDim::OFFSET));
+            of.look = of.look.or(&self.look);
+        };
+        place(&mut v.overall_width, &self.overall_width);
+        place(&mut v.overall_height, &self.overall_height);
+        for dim in &mut v.dims {
+            dim.look = dim.look.or(&self.look);
+        }
+        v.gaps = [0, 1].map(|axis| Some(v.gaps[axis].or(self.gaps[axis]).unwrap_or_default()));
+        v.title = v.title.or_else(|| self.title.clone());
+        v.title_height = Some(v.title_height.or(self.title_height).unwrap_or(0.0));
+        v.title_color = v.title_color.or(self.title_color);
+        v.below_height = Some(v.below_height.or(self.below_height).unwrap_or(MountingDefaults::BELOW_HEIGHT));
+        v.tag_height = Some(v.tag_height.or(self.tag_height).unwrap_or(0.0));
+        v.tag_min = Some(v.tag_min.or(self.tag_min).unwrap_or(MountingDefaults::TAG_MIN));
+        v.tag_orientation = Some(v.tag_orientation.or(self.tag_orientation).unwrap_or_default());
+        v.tag_background = Some(v.tag_background.or(self.tag_background).unwrap_or(false));
+        v.plate_height = Some(v.plate_height.or(self.plate_height).unwrap_or(MountingDefaults::PLATE_HEIGHT));
+        v
+    }
+
+    /// Takes what `view` sets itself for the model view page; the view then leaves it to the page.
+    pub fn take_model_view(&mut self, view: &mut ViewPlace) {
+        fn take<T>(page: &mut Option<T>, own: &mut Option<T>) {
+            if own.is_some() {
+                *page = own.take();
+            }
+        }
+        take(&mut self.title, &mut view.title);
+        for (page, own) in self.gaps.iter_mut().zip(&mut view.gaps) {
+            take(page, own);
+        }
+        take(&mut self.title_height, &mut view.title_height);
+        take(&mut self.below_height, &mut view.below_height);
+        take(&mut self.title_color, &mut view.title_color);
+        take(&mut self.tag_height, &mut view.tag_height);
+        take(&mut self.tag_min, &mut view.tag_min);
+        take(&mut self.tag_orientation, &mut view.tag_orientation);
+        take(&mut self.tag_background, &mut view.tag_background);
+        take(&mut self.plate_height, &mut view.plate_height);
+        for (page, own) in [(&mut self.overall_width, &mut view.overall_width), (&mut self.overall_height, &mut view.overall_height)] {
+            take(&mut page.side, &mut own.side);
+            take(&mut page.offset, &mut own.offset);
+        }
+    }
+
+    /// Whether the model view sets something itself that [`MountingDefaults::take_model_view`] would take.
+    pub fn takes_from_model(&self, view: &ViewPlace) -> bool {
+        let mut left = view.clone();
+        self.clone().take_model_view(&mut left);
+        left != *view
     }
 }
 
@@ -1866,6 +2017,9 @@ pub struct FaceView {
     /// The door and its devices are drawn dashed over the mounting plate.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub door_outline: bool,
+    /// When showing `Face::Door`, draw its inside surface (mirrored, with cable ducts solid).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub door_inside: bool,
     /// Small devices show their own tag, made to fit, instead of a number of the legend.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub own_tags: bool,
@@ -1878,11 +2032,14 @@ pub struct FaceView {
     pub tag_min: Option<f32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tag_orientation: Option<TagOrientation>,
+    /// Filled background behind device tags; none: filled on mounting layout, transparent on 3D model view.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag_background: Option<bool>,
 }
 
 impl Default for FaceView {
     fn default() -> Self {
-        FaceView { enclosure: None, face: panel::Face::default(), at: [0.0; 2], scale: 10.0, independent: false, region: None, overall: false, overall_width: OverallDim::default(), overall_height: OverallDim::default(), dims: Vec::new(), gaps: [None; 2], title: None, title_below: String::new(), title_height: None, below_height: None, title_color: None, detail: String::new(), hide_devices: false, hide_profiles: false, hide_tags: false, hide_plates: false, plate_height: None, door_outline: false, own_tags: false, tag_height: None, tag_min: None, tag_orientation: None }
+        FaceView { enclosure: None, face: panel::Face::default(), at: [0.0; 2], scale: 10.0, independent: false, region: None, overall: false, overall_width: OverallDim::default(), overall_height: OverallDim::default(), dims: Vec::new(), gaps: [None; 2], title: None, title_below: String::new(), title_height: None, below_height: None, title_color: None, detail: String::new(), hide_devices: false, hide_profiles: false, hide_tags: false, hide_plates: false, plate_height: None, door_outline: false, door_inside: false, own_tags: false, tag_height: None, tag_min: None, tag_orientation: None, tag_background: None }
     }
 }
 
@@ -1891,6 +2048,9 @@ impl FaceView {
     pub fn show(&mut self, enclosure: Option<u64>, face: panel::Face) {
         if (enclosure, face) != (self.enclosure, self.face) {
             (self.enclosure, self.face, self.region) = (enclosure, face, None);
+            if face != panel::Face::Door {
+                self.door_inside = false;
+            }
             self.dims.clear();
             self.detail.clear();
         }
@@ -1913,9 +2073,12 @@ impl FaceView {
             ($($field:ident$(.$inner:ident)?),*) => { $(take_changed(&mut self.$field$(.$inner)?, before.map(|b| &b.$field$(.$inner)?), &of.$field$(.$inner)?);)* };
         }
         take!(title, title_height, below_height, title_color, hide_devices, hide_profiles, hide_tags, hide_plates, own_tags, plate_height);
-        take!(tag_height, tag_min, tag_orientation, overall, overall_width.side, overall_width.offset, overall_height.side, overall_height.offset);
+        take!(tag_height, tag_min, tag_orientation, tag_background, overall, overall_width.side, overall_width.offset, overall_height.side, overall_height.offset);
         if of.face == panel::Face::Plate && self.face == panel::Face::Plate {
             take!(door_outline);
+        }
+        if of.face == panel::Face::Door && self.face == panel::Face::Door {
+            take!(door_inside);
         }
         if before.is_some_and(|b| b.title_below != of.title_below) {
             self.title_below.clone_from(&of.title_below);
@@ -2003,11 +2166,15 @@ impl FaceView {
     }
 }
 
-/// One view of a model view page: the direction it looks from, the doors, the overall
-/// dimensions and where it stands on the page.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+/// One view of a model view page: the direction it looks from, optional enclosure, scale,
+/// section, explosion, crop/detail region, dimensions, titles, tags and where it stands on
+/// the page.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ViewPlace {
+    /// The enclosure shown; none: that of the page.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enclosure: Option<u64>,
     pub dir: ViewDir,
     /// The doors shown closed; otherwise they are left out and the inside shows.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -2016,10 +2183,209 @@ pub struct ViewPlace {
     /// isometric view.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub overall: bool,
+    /// The overall width and height settings, where `overall` is set.
+    #[serde(skip_serializing_if = "is_default")]
+    pub overall_width: OverallDim,
+    #[serde(skip_serializing_if = "is_default")]
+    pub overall_height: OverallDim,
     /// The middle of the view on the page in mm from the top left corner of the drawing
     /// area; `None`: beside the other views.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub at: Option<[f32; 2]>,
+    /// Real length per millimetre on the page (10: 1 : 10); `None`: the page scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<f32>,
+    /// Stands for itself. The other views of an enclosure are a group: they are dragged
+    /// together and share one scale.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub independent: bool,
+    /// The room between the views of the group side by side and one above the other; none:
+    /// as the page has it.
+    #[serde(skip_serializing_if = "is_default")]
+    pub gaps: [Option<Gap>; 2],
+    /// The whole line-up the enclosure is bayed in.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub lineup: bool,
+    /// Per-view section plane (optional).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub section: Option<SectionPlane>,
+    /// Per-view exploded view factor (0: not exploded).
+    #[serde(skip_serializing_if = "is_zero_f32")]
+    pub explode: f32,
+    #[serde(skip_serializing_if = "is_default")]
+    pub explode_axis: Axis3,
+    /// Cropped region in projected view mm from the solid's top-left: x, y, width, height.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub region: Option<[f32; 4]>,
+    /// The letter of a detail: the region it shows is framed with it in other views of the
+    /// same enclosure and direction.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub detail: String,
+    /// Dimensions between two points in projected view coordinates (real mm from the solid's
+    /// top-left corner).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub dims: Vec<FaceDim>,
+    /// The title above the view, with `{default}`, `{view}`, `{enclosure}`, `{scale}`;
+    /// none: as the page has it, empty: no title.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    /// The description below the view.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub title_below: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title_height: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub below_height: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title_color: Option<[u8; 3]>,
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub hide_devices: bool,
+    /// Without rails, ducts and busbars.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub hide_profiles: bool,
+    /// Without device tags on the 3D view.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub hide_tags: bool,
+    /// Without legend plates under devices with `device.legend`.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub hide_plates: bool,
+    /// Small devices show their own tag, made to fit, instead of a number of the legend.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub own_tags: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub plate_height: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag_height: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag_min: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag_orientation: Option<TagOrientation>,
+    /// Filled background behind device tags; none: filled on mounting layout, transparent on 3D model view.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag_background: Option<bool>,
+}
+
+impl ViewPlace {
+    pub fn scale_value(&self) -> f32 {
+        self.scale.unwrap_or(10.0).max(0.1)
+    }
+
+    pub fn at_value(&self) -> [f32; 2] {
+        self.at.unwrap_or([150.0, 100.0])
+    }
+
+    /// Shows `enclosure` and `dir`; a crop and dimensions of another view go with it.
+    pub fn show(&mut self, enclosure: Option<u64>, dir: ViewDir) {
+        if self.enclosure != enclosure || self.dir != dir {
+            (self.region, self.detail) = (None, String::new());
+            self.dims.clear();
+        }
+        (self.enclosure, self.dir) = (enclosure, dir);
+    }
+
+    /// The look of a dimension; none for one the view does not have.
+    pub fn dim_look_mut(&mut self, dim: DimRef) -> Option<&mut DimLook> {
+        match dim {
+            DimRef::Width => Some(&mut self.overall_width.look),
+            DimRef::Height => Some(&mut self.overall_height.look),
+            DimRef::Own(n) => self.dims.get_mut(n).map(|d| &mut d.look),
+        }
+    }
+
+    /// Takes the settings of `of` that differ from `before`: its title, what it shows, its tags,
+    /// doors/lineup/section/explosion and the places of its overall dimensions; without `before`
+    /// all of them except the text below. The direction, place, scale and group stay.
+    pub fn take_settings(&mut self, of: &ViewPlace, before: Option<&ViewPlace>) {
+        macro_rules! take {
+            ($($field:ident$(.$inner:ident)?),*) => { $(take_changed(&mut self.$field$(.$inner)?, before.map(|b| &b.$field$(.$inner)?), &of.$field$(.$inner)?);)* };
+        }
+        take!(title, title_height, below_height, title_color, hide_devices, hide_profiles, hide_tags, hide_plates, own_tags, plate_height);
+        take!(tag_height, tag_min, tag_orientation, tag_background, overall, overall_width.side, overall_width.offset, overall_height.side, overall_height.offset);
+        take!(doors, lineup, section, explode, explode_axis);
+        if before.is_some_and(|b| b.title_below != of.title_below) {
+            self.title_below.clone_from(&of.title_below);
+        }
+    }
+
+    /// Gives dimension `dim` the settings of dimension `from` of `of` that differ from `before`; without one its look.
+    pub fn take_dim_settings(&mut self, dim: DimRef, of: &mut ViewPlace, from: DimRef, before: Option<&mut ViewPlace>) {
+        let mut before = before;
+        if let (Some(before), DimRef::Own(b), DimRef::Own(n), DimRef::Own(i)) = (before.as_deref(), from, from, dim) {
+            if let (Some(was), Some(is), Some(own)) = (before.dims.get(b), of.dims.get(n), self.dims.get_mut(i)) {
+                if was.offset != is.offset {
+                    own.offset = is.offset.abs().copysign(own.offset);
+                }
+            }
+        }
+        if let (Some(before), true) = (before.as_deref(), dim == from) {
+            for (own, was, is) in [(&mut self.overall_width, &before.overall_width, &of.overall_width), (&mut self.overall_height, &before.overall_height, &of.overall_height)] {
+                take_changed(&mut own.side, Some(&was.side), &is.side);
+                take_changed(&mut own.offset, Some(&was.offset), &is.offset);
+            }
+        }
+        let was = before.as_mut().and_then(|b| b.dim_look_mut(from)).cloned();
+        if let (Some(own), Some(look)) = (self.dim_look_mut(dim), of.dim_look_mut(from)) {
+            own.take_settings(look, was.as_ref());
+        }
+    }
+
+    /// Deletes a dimension of the view (an overall one is switched off).
+    pub fn remove_dim(&mut self, which: DimRef) {
+        match which {
+            DimRef::Width => self.overall_width.side = Some(DimSide::None),
+            DimRef::Height => self.overall_height.side = Some(DimSide::None),
+            DimRef::Own(n) if n < self.dims.len() => {
+                self.dims.remove(n);
+            }
+            DimRef::Own(_) => {}
+        }
+    }
+
+    /// Puts view `i` alone at `at`; the gaps of its group no longer hold.
+    pub fn move_alone(page: &MountingDefaults, views: &mut [ViewPlace], i: usize, at: [f32; 2]) {
+        let gaps = page.applied_model(&views[i]).gaps;
+        for n in ViewPlace::group(views, i) {
+            for (own, gap) in views[n].gaps.iter_mut().zip(gaps) {
+                if gap != Some(Gap::Placed) {
+                    *own = Some(Gap::Placed);
+                }
+            }
+        }
+        views[i].at = Some(at);
+    }
+
+    /// The views of the group of view `i`, itself among them.
+    pub fn group(views: &[ViewPlace], i: usize) -> Vec<usize> {
+        let of = &views[i];
+        (0..views.len()).filter(|n| *n == i || !of.independent && !views[*n].independent && views[*n].enclosure == of.enclosure).collect()
+    }
+
+    /// Moves view `i` with its group.
+    pub fn move_by(views: &mut [ViewPlace], i: usize, by: [f32; 2]) {
+        for n in ViewPlace::group(views, i) {
+            let at = views[n].at_value();
+            views[n].at = Some([at[0] + by[0], at[1] + by[1]]);
+        }
+    }
+
+    /// Gives the group of view `i` the scale `scale`; its views keep their arrangement around view `i`.
+    pub fn scale_to(views: &mut [ViewPlace], i: usize, scale: f32) {
+        let scale = scale.max(0.1);
+        let (middle, by) = (views[i].at_value(), views[i].scale_value() / scale);
+        for n in ViewPlace::group(views, i) {
+            let at = views[n].at_value();
+            views[n].at = Some([middle[0] + (at[0] - middle[0]) * by, middle[1] + (at[1] - middle[1]) * by]);
+            views[n].scale = Some(scale);
+        }
+    }
+
+    /// Shows another enclosure in the group of view `i`.
+    pub fn show_enclosure(views: &mut [ViewPlace], i: usize, enclosure: Option<u64>) {
+        for n in ViewPlace::group(views, i) {
+            let dir = views[n].dir;
+            views[n].show(enclosure, dir);
+        }
+    }
 }
 
 /// The plane a model view is cut at: what lies beyond `at` (mm, along `axis`) is left
@@ -2079,6 +2445,13 @@ pub struct ModelView {
     /// The whole line-up the enclosure is bayed in, not the enclosure alone.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub lineup: bool,
+    /// Model views placed by hand with independent scales, crops, details, dimensions and
+    /// titles; empty: automatic layout from `dir`/`views`.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub placed: Vec<ViewPlace>,
+    /// Page-level defaults for placed model views and their dimensions.
+    #[serde(skip_serializing_if = "is_default")]
+    pub defaults: MountingDefaults,
 }
 
 fn is_zero_f32(v: &f32) -> bool {
@@ -2105,16 +2478,26 @@ impl ModelView {
 
     /// The views of the page, the first one first.
     pub fn places(&self) -> Vec<ViewPlace> {
-        std::iter::once(self.first()).chain(self.views.iter().copied()).collect()
+        std::iter::once(self.first()).chain(self.views.iter().cloned()).collect()
     }
 
     pub fn first(&self) -> ViewPlace {
-        ViewPlace { dir: self.dir, doors: self.doors, overall: self.overall, at: self.at }
+        ViewPlace {
+            dir: self.dir,
+            doors: self.doors,
+            overall: self.overall,
+            at: self.at,
+            section: self.section,
+            explode: self.explode,
+            explode_axis: self.explode_axis,
+            ..ViewPlace::default()
+        }
     }
 
     /// The first view from the front, with the top and the bottom among the further ones, none of the three placed by
     /// hand: the page then draws the front on the left and the top above the bottom beside it.
     pub fn front_top_bottom(&mut self) {
+        self.placed.clear();
         (self.dir, self.at) = (ViewDir::Front, None);
         for dir in [ViewDir::Top, ViewDir::Bottom] {
             match self.views.iter_mut().find(|v| v.dir == dir) {
@@ -2128,6 +2511,9 @@ impl ModelView {
     pub fn set_place(&mut self, i: usize, v: ViewPlace) {
         if i == 0 {
             (self.dir, self.doors, self.overall, self.at) = (v.dir, v.doors, v.overall, v.at);
+            self.section = v.section;
+            self.explode = v.explode;
+            self.explode_axis = v.explode_axis;
         } else if let Some(x) = self.views.get_mut(i - 1) {
             *x = v;
         }
@@ -2534,7 +2920,8 @@ pub struct SymbolInst {
     pub level: Option<u8>,
     /// Terminals and plug pins: place among the terminals of the strip or the pins of the plug,
     /// a key of [`crate::sort_key`]; empty: by designation among the keyed ones
-    /// ([`terminal_order`], roadmap 2.21).
+    /// ([`terminal_order`], roadmap 2.21). Interruption points: place among those of the name, as
+    /// set by hand; empty: after the keyed ones, in schematic order (roadmap F06.11).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub sort_key: String,
     /// Terminals on an upper level: the hidden ID of the terminal whose block they stand on (0:
@@ -2542,6 +2929,17 @@ pub struct SymbolInst {
     /// leaves the blocks as they are ([`terminal_blocks`], roadmap 2.21).
     #[serde(skip_serializing_if = "stored_default")]
     pub block: u64,
+    /// Terminals: drawn open, so that its sides are not connected. What
+    /// shows nets sees it open; the calculations reckon with it closed (roadmap F08.8, `netlist::as_drawn`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub opened: bool,
+    /// Terminals: a main terminal, which begins an area of its strip that reaches to the next one (roadmap F08.5,
+    /// `strips::areas`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub area_start: bool,
+    /// Main terminals: number of the part of their area; empty: the parts of the strip.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub area_part: String,
     /// The function template of its device's parts it was paired with: its place in the
     /// templates of the parts, from 1; 0 is none ([`crate::parts::pair_templates`], roadmap 2.22).
     #[serde(skip_serializing_if = "is_zero")]
@@ -2576,10 +2974,18 @@ pub struct SymbolInst {
     /// 2.19, [`crate::placements`]); 0: the symbol is a function itself.
     #[serde(skip_serializing_if = "is_zero")]
     pub function: u64,
+    /// A further placement of a terminal that shows some of its connection points at another place, wired there
+    /// (roadmap F08.9, [`SymbolInst::is_piece`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub piece: bool,
     /// A symbol of a main function that is not the main function of its device (roadmap 2.19,
     /// `set_main_function`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub auxiliary: bool,
+    /// The tag was adopted from the neighbour in the search direction (roadmap F04.4) and is
+    /// derived again when the symbol is moved; a tag set by hand ([`SymbolInst::set_tag`]) is its own.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub adopted: bool,
     /// Function, terminal and PLC connection point property values.
     #[serde(skip_serializing_if = "properties::SymbolValues::is_empty")]
     pub values: properties::SymbolValues,
@@ -2656,6 +3062,7 @@ impl SymbolInst {
     /// every commit runs) looks the tag up: a tag that exists joins that device.
     pub fn set_tag(&mut self, tag: impl Into<String>) {
         self.tag = tag.into();
+        self.adopted = false;
         self.device = Default::default();
         self.cable_ref = Default::default();
     }
@@ -2859,6 +3266,10 @@ impl Default for SymbolInst {
             level: None,
             sort_key: String::new(),
             block: 0,
+            opened: false,
+            piece: false,
+            area_start: false,
+            area_part: String::new(),
             template: 0,
             shield: 0,
             props: Vec::new(),
@@ -2870,6 +3281,7 @@ impl Default for SymbolInst {
             function_def: String::new(),
             function: 0,
             auxiliary: false,
+            adopted: false,
             values: Default::default(),
             plc_bindings: BTreeMap::new(),
             size: None,
@@ -3228,6 +3640,22 @@ impl Wire {
         self.drawn_points().windows(2).map(|s| crate::geom::dist_to_segment(q, s[0], s[1])).fold(f32::INFINITY, f32::min)
     }
 
+    /// Where the line `a`–`b` crosses the drawn wire first: the parameter on the line and the one on
+    /// the wire, both 0 to 1.
+    pub fn crossed_by(&self, a: P, b: P) -> Option<(f32, f32)> {
+        use crate::geom::segment_crossing;
+        if self.bend.is_none() {
+            return Some((segment_crossing(a, b, self.a, self.b)?, segment_crossing(self.a, self.b, a, b)?));
+        }
+        let points = self.drawn_points();
+        let segments = (points.len() - 1) as f32;
+        points.windows(2).enumerate().filter_map(|(i, s)| {
+            let on_line = segment_crossing(a, b, s[0], s[1])?;
+            let on_piece = segment_crossing(s[0], s[1], a, b)?;
+            Some((on_line, (i as f32 + on_piece) / segments))
+        }).min_by(|left, right| left.0.total_cmp(&right.0))
+    }
+
     /// The share of its drawn length from its end `a` at the place nearest to `q`, 0 to 1.
     pub fn share_at(&self, q: P) -> f32 {
         if self.bend.is_none() {
@@ -3316,6 +3744,10 @@ pub struct Cable {
     /// Core designations separated by blanks, e.g. "BN BK GY GNYE" or "1 2 3 GNYE".
     #[serde(skip_serializing_if = "stored_default")]
     pub cores: String,
+    /// The twisted pair (or triple, or quad) of each core in the order of [`Self::cores`], separated by blanks, `-` for
+    /// a core of none, e.g. "1 1 2 2" ([`Self::pair_of`]).
+    #[serde(skip_serializing_if = "stored_default")]
+    pub core_pairs: String,
     #[serde(skip_serializing_if = "stored_default")]
     pub cross_section: String,
     /// Length in metres.
@@ -3364,9 +3796,17 @@ pub struct Cable {
 }
 
 impl Cable {
+    /// Property of a cable whose length is known (measured, given or bought ready-made): no planning writes over it.
+    pub const FIXED_LENGTH: &str = "cable.fixed_length";
+
     /// The own text of a property of the cable ([`crate::properties::own`]).
     pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
         crate::properties::own(prj, self.id, &self.values, key)
+    }
+
+    /// Whether its length is marked as known ([`Cable::FIXED_LENGTH`]).
+    pub fn length_known(&self, prj: &Project) -> bool {
+        self.own(prj, Cable::FIXED_LENGTH).is_some_and(|v| v == "true")
     }
 
     pub fn core_list(&self) -> Vec<String> {
@@ -3500,6 +3940,44 @@ pub struct StripData {
     /// The lower side of the terminals is the external one in the reports instead of the upper side.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub external_below: bool,
+    /// The strip is one device: its main terminals ([`SymbolInst::area_start`]) begin no areas, and the parts are those of
+    /// the strip alone.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub no_main_terminals: bool,
+    /// The reports the strip is left out of.
+    #[serde(skip_serializing_if = "std::collections::BTreeSet::is_empty")]
+    pub left_out: std::collections::BTreeSet<StripReport>,
+}
+
+/// A report on terminal strips one can be left out of ([`StripData::left_out`], roadmap F08.1).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StripReport {
+    TerminalDiagram,
+    TerminalConnections,
+    TerminalStripOverview,
+    TerminalLineup,
+}
+
+impl StripReport {
+    pub const ALL: [StripReport; 4] = [StripReport::TerminalDiagram, StripReport::TerminalConnections, StripReport::TerminalStripOverview, StripReport::TerminalLineup];
+
+    /// The built-in report it is; its name is the one of the switch in files and commands.
+    pub fn report(self) -> ReportKind {
+        match self {
+            StripReport::TerminalDiagram => ReportKind::TerminalDiagram,
+            StripReport::TerminalConnections => ReportKind::TerminalConnections,
+            StripReport::TerminalStripOverview => ReportKind::TerminalStripOverview,
+            StripReport::TerminalLineup => ReportKind::TerminalLineup,
+        }
+    }
+}
+
+impl Project {
+    /// Whether the report `report` shows the terminal strip `strip`.
+    pub fn strip_listed(&self, strip: &str, report: StripReport) -> bool {
+        !self.strips.get(strip).is_some_and(|d| d.left_out.contains(&report))
+    }
 }
 
 /// Rank of designation `label` in the manual order `order` of a strip or a plug: a listed
@@ -3678,6 +4156,9 @@ pub struct PlcCard {
     /// Points of the card kept without a placed symbol (F10.2), by designation.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub points: Vec<plc_hw::CardPoint>,
+    /// The free symbolic addresses of the card (F10.6, E-10-040).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub free_addresses: Vec<plc_hw::FreeAddress>,
 }
 
 impl PlcCard {
@@ -3829,6 +4310,13 @@ pub struct CrossRefs {
     /// representation type (the first main function, device box), not all.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub first_only: bool,
+    /// Further settings of how a reference is written (roadmap F07.4).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub format: ReferenceFormat,
+    /// The pairs of representation types (their keys, from and to) between which functions show no
+    /// cross references (roadmap F07.1); empty: all that count for cross references do.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub unreferred: Vec<(String, String)>,
 }
 
 impl Default for CrossRefs {
@@ -3850,6 +4338,8 @@ impl Default for CrossRefs {
             contact_image_place: ContactImagePlace::Symbol,
             contact_image_form: ContactImageForm::Mirror,
             first_only: false,
+            format: ReferenceFormat::default(),
+            unreferred: Vec::new(),
         }
     }
 }
@@ -4001,6 +4491,9 @@ pub struct WireSettings {
     /// sources) decides: the drawing overrides it (`netlist::ends`).
     #[serde(skip_serializing_if = "is_zero")]
     pub source_by: SourceBy,
+    /// The colour the cores of cables are drawn in while wires are drawn in their colour ([`Project::wire_colors`]).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub core_colors: CoreColors,
     /// The preselection list of the automatic cable selection.
     #[serde(skip_serializing_if = "cable_selection::CableSelection::is_default")]
     pub cables: cable_selection::CableSelection,
@@ -4008,6 +4501,12 @@ pub struct WireSettings {
     /// without one the source of its first connection.
     #[serde(skip_serializing_if = "cable_ends::EndRules::is_empty")]
     pub cable_ends: cable_ends::EndRules,
+    /// The part whose cores the wires crossed by a definition line drawn by hand get (empty: numbered cores).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub standard_cable: String,
+    /// How nets without drawn targets are wired when the software works out their order: the first rule for a net counts.
+    #[serde(skip_serializing_if = "wiring_rules::WiringRules::is_empty")]
+    pub wiring_rules: wiring_rules::WiringRules,
 }
 
 /// How the source of a connection is chosen.
@@ -4019,6 +4518,16 @@ pub enum SourceBy {
     Placement,
     /// The end whose device tag (with its structure identifiers) comes first.
     TagOrder,
+}
+
+/// The colour the lines of cable cores are drawn in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum CoreColors {
+    /// That of the core.
+    #[default]
+    Cable,
+    /// That of the connection, as at a wire of no cable: by its potential.
+    Potential,
 }
 
 /// The end of a connection a connection point presets.
@@ -4054,6 +4563,7 @@ macro_rules! keyed {
 keyed!(JumpStyle { None => "none", Arc => "arc", Bridge => "bridge", Gap => "gap" });
 keyed!(JumpWire { Vertical => "vertical", Horizontal => "horizontal" });
 keyed!(TeeStyle { Dot => "dot", LargeDot => "large_dot", None => "none" });
+keyed!(CoreColors { Cable => "cable", Potential => "potential" });
 keyed!(SourceBy { Placement => "placement", TagOrder => "tag_order" });
 keyed!(ConnectionEnd { Source => "source", Target => "target" });
 
@@ -4667,6 +5177,19 @@ pub struct ConnDef {
     /// The target end of that connection.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub to: Option<connection::PinKey>,
+    /// How the net it sits on is wired: its connection points in the order they are joined, instead of the order of the
+    /// drawing (roadmap F06.13). Those left out follow in the usual order; empty: this point says nothing.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub order: Vec<connection::PinKey>,
+    /// With `order`: every other connection point is joined to the first one, not one to the next.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub star: bool,
+    /// With `order`: the software worked it out ([`wiring_rules`]) and may do so again; one set by hand it leaves alone.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub worked_out: bool,
+    /// It gives the number of its connection only and holds no other value ([`ConnDef::keep_number_only`]).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub number_only: bool,
     /// The number is set by hand: automatic numbering keeps it.
     #[serde(skip_serializing_if = "is_zero")]
     pub fixed: bool,
@@ -4684,6 +5207,18 @@ pub struct ConnDef {
     /// Connection class the wires of the connection take.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub class: String,
+    /// Wire type (conductor construction) the wires of the connection take, e.g. `H07V-K`.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub wire_type: String,
+    /// Part number of the wire.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub part: String,
+    /// Length of the connection set by hand in metres (0: not set).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub length: f32,
+    /// Layer whose colour, line type and line weight the connection is drawn with.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub layer: String,
     /// Cable and core of the wire it sits on.
     #[serde(skip_serializing_if = "String::is_empty", serialize_with = "device_ref::pair::first", deserialize_with = "device_ref::pair::read_first")]
     pub cable: String,
@@ -4780,6 +5315,8 @@ pub enum JunctionKind {
     /// Four wires: a star from the side the connection comes from to the three others,
     /// the opposite side first, then the left / upper, then the right / lower.
     Bridge,
+    /// No wires: a break point, which automatic connections do not run across.
+    Break,
 }
 
 /// Connection symbol: a directed T-junction (target tracing) or a corner.
@@ -4798,6 +5335,9 @@ pub enum JunctionKind {
 /// line (`dir`) to the right / lower arm and the other end to the left / upper one,
 /// `variant` 2 the other way round. A bridge has four arms as well: `dir` is the side
 /// the connection comes from, wired to the three others.
+///
+/// A break point has no arms and connects nothing: it keeps two connection points that
+/// face each other apart.
 ///
 /// Automatic connections draw wires to connection points facing the free arms of
 /// every kind.
@@ -4833,6 +5373,7 @@ impl Junction {
             JunctionKind::Corner => (TeeDir::Down, 2),
             JunctionKind::Crossing => (TeeDir::Up, 2),
             JunctionKind::Bridge => (TeeDir::Up, 1),
+            JunctionKind::Break => (TeeDir::default(), 0),
         };
         Junction { id: 0, pos, kind, dir, variant, dot: false }
     }
@@ -4846,6 +5387,11 @@ impl Junction {
 
     pub fn is_corner(&self) -> bool {
         self.kind == JunctionKind::Corner
+    }
+
+    /// A break point: it joins no wires at its point.
+    pub fn is_break(&self) -> bool {
+        self.kind == JunctionKind::Break
     }
 
     /// Connects the wires that pass through its point (crossings and bridges).
@@ -4871,6 +5417,7 @@ impl Junction {
                 vec![vertical, if self.variant == 1 { TeeDir::Left } else { TeeDir::Right }]
             }
             JunctionKind::Crossing | JunctionKind::Bridge => TeeDir::ALL.to_vec(),
+            JunctionKind::Break => Vec::new(),
         }
     }
 
@@ -4903,6 +5450,7 @@ impl Junction {
                 let [a, b] = self.dir.arms();
                 vec![(self.dir, self.dir.opposite()), (self.dir, a), (self.dir, b)]
             }
+            JunctionKind::Break => Vec::new(),
         }
     }
 
@@ -4937,6 +5485,7 @@ impl Junction {
                 self.variant = if to_first == Some(self.dir) { 2 } else { 1 };
                 return;
             }
+            JunctionKind::Break => return,
             JunctionKind::Tee => {}
         }
         let first = map(self.dir.arms()[0]);
@@ -4984,6 +5533,9 @@ pub struct CableDef {
     /// Draw a shield (ellipse around the crossing).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shield: bool,
+    /// The shield of the cable the drawn one stands for, by its name ([`line::Shield::name`]); empty: none in particular.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub shield_name: String,
     /// How far the shield is from the middle of the line.
     #[serde(skip_serializing_if = "stored_default")]
     pub shield_offset: P,
@@ -5008,6 +5560,17 @@ impl ConnDef {
     pub fn set_cable(&mut self, tag: impl Into<String>) {
         self.cable = tag.into();
         self.cable_ref = Default::default();
+    }
+
+    /// Makes it a point for the number only: every other value of its connection goes (a wiring order stays: it is of the net).
+    pub fn keep_number_only(&mut self) {
+        let c = std::mem::take(self);
+        *self = ConnDef {
+            id: c.id, pos: c.pos, line: c.line, t: c.t, targets: c.targets, from: c.from, to: c.to,
+            order: c.order, star: c.star, worked_out: c.worked_out,
+            number: c.number, fixed: c.fixed, hidden: c.hidden, number_only: true,
+            ..Default::default()
+        };
     }
 
     /// Binds the point to the wire of `wires` under its place: its own line while it lies
@@ -5646,6 +6209,8 @@ impl Project {
     /// designation alone for one on the block of a terminal with another designation
     /// (`1`, `1+`, `1-`), which it names alone.
     pub fn terminal_key(&self, s: &SymbolInst) -> String {
+        // A piece has the key of its terminal.
+        let s = if s.is_piece() { self.function_of(s) } else { s };
         let base = if s.block != 0 && s.own_level().is_some() { terminal_blocks::base(self, s) } else { None };
         terminal_blocks::key(s, base.map(|b| b.label.as_str()))
     }

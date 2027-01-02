@@ -10,7 +10,7 @@ use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::model::{Page, PageKind, Project};
 use openecraft_core::routing3d::Routing;
-use openecraft_core::structure;
+use openecraft_core::{page_tree, structure};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::HashMap;
 
@@ -28,7 +28,7 @@ pub struct SwitchedOffUi {
 pub struct PageRow {
     pub id: u64,
     pub kind: PageKind,
-    /// Its name as the list groups the pages: alone by structure, else in full.
+    /// Its name as the list groups the pages: below the structure what its groups leave open, else in full.
     pub name: String,
     pub description: String,
 }
@@ -50,13 +50,14 @@ impl PageRows {
         *self = PageRows { key: Some((generation, by_structure)), ..Default::default() };
         // The groups of the list: a page stands among those of its own group.
         let group = |pg: &Page| (pg.kind.enclosure(), if by_structure { structure::page_structure(pg) } else { pg.section.to_string() });
+        let levels = page_tree::levels(&prj.structures);
         for (at, pg) in prj.switched_off_places() {
             let mine = group(pg);
             let same = |i: &usize| group(&prj.pages[*i]) == mine;
             let row = PageRow {
                 id: pg.id,
                 kind: pg.kind,
-                name: if by_structure { pg.name.clone() } else { structure::page_full_name(pg) },
+                name: if by_structure { page_tree::name_in(prj, &levels, pg) } else { prj.page_full_name(pg) },
                 description: pg.description.clone(),
             };
             let (list, page) = match ((0..at).rev().find(same), (at..prj.pages.len()).find(same)) {

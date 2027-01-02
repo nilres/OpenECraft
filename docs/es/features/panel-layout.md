@@ -42,6 +42,13 @@ los muestran.
   uno por fila (datos de artículo `Device rows`, si no uno por fila de sus
   `Module spaces`, separados `Row spacing`; cualquier otro campo con `Device rows: n`): los dispositivos se colocan en ellos y
   se mueven con el campo.
+- **Un dispositivo sin esquema:** un artículo arrastrado desde la gestión de artículos a una cara
+  de un armario se convierte allí en un dispositivo nuevo, salvo que sea accesorio del armario o
+  de un dispositivo que contiene. Tiene la definición de función del grupo de productos de su
+  artículo (un variador de frecuencia, un interruptor automático con los polos de su artículo), la
+  siguiente designación libre de sus letras y la estructura de los dispositivos del armario, y
+  trae los accesorios que exige su artículo. Un artículo cuyo grupo de productos no es un
+  dispositivo, como una etiqueta, no se acepta. Comando: `place_part_device`.
 - Un campo de la cuadrícula se dibuja tal como está construido: un bastidor de dos
   perfiles laterales, que lleva los carriles de un campo de distribución, sobre escuadras
   atornilladas a los soportes del armario que hay detrás, y delante su cubierta de
@@ -67,6 +74,27 @@ los muestran.
   colocar" con sus dimensiones reales tomadas de los datos de artículos (contactor +
   bloque auxiliar se suman en profundidad, los regleteros son tan largos como sus bornes
   y reservas) y se ajustan a los carriles; girar, eliminar.
+- Varios aparatos de una vez: Ctrl+clic o Mayús+clic los elige en la lista, *Colocar …
+  aparatos en fila* toma todos los que muestra (el filtro la reduce). Un clic coloca el
+  primero y cada uno de los demás junto al anterior: en la dirección y con la *Separación*
+  ajustadas sobre la vista (`R` gira la dirección), saltando lo que estorba. Una fila sigue
+  el carril donde está el primero y termina con él; junto a un carril termina con la cara, y
+  atravesada a su carril solo tiene un aparato. Los que no caben quedan para el siguiente
+  clic. En una sala los aparatos se colocan uno a uno. Comando: `place_devices_in_row`.
+- Las *Opciones de colocación* sobre la vista indican cómo se coloca en un armario un aparato, una
+  fila, un accesorio, un carril, un canal o un sistema de barras, y la vista previa muestra lo que hace
+  el clic. *Punto de agarre*: el punto que cuelga del puntero, en una fila el de su primer aparato.
+  *Desplazamiento*: a qué distancia del punto pulsado va. *Centrado*: en el centro del espacio libre,
+  entre sus vecinos; si no, en su carril o cara: un aparato a lo largo de su carril, una fila entera, un
+  carril o canal a lo largo de su longitud. Lo que no cabe en medio va como sin la opción. *Cantidad*
+  (accesorios, carriles, canales, barras) lo repite en una dirección con una separación, tantas veces
+  como quepa. *Longitud* (carriles, canales, barras) toma la del espacio libre, la de toda la cara o
+  placa de montaje, o la del carril o canal más cercano de la misma dirección: los dos extremos del que
+  está al lado, la longitud del que está en línea. *Patrón de taladrado* (aparatos y accesorios cuyo
+  artículo tiene otros) lo monta con uno de ellos, en una fila cada aparato cuyo artículo lo tiene. *Distancias* (aparatos y
+  accesorios) le da a mano espacio libre en cada lado. Las opciones se mantienen hasta
+  *Restablecer*. Los comandos `place_cabinet_device`, `place_part_device`,
+  `place_devices_in_row`, `place_accessory` y `place_profile` tienen las mismas opciones.
 - **Punto de agarre y punto de montaje.** Un elemento arrastrado solo o colocado se sujeta por
   uno de sus puntos, el *punto de agarre* (rojo): los bordes y el centro del clip de carril de
   un dispositivo, las esquinas, los centros de los bordes y el centro de su parte trasera, o
@@ -273,12 +301,22 @@ los muestran.
   *Fila completa* las envolventes acopladas a ella, dibujada en 3D como polígonos de
   sombreado plano, para que el PDF, el SVG y el DXF muestren el armario construido. Una
   página lleva varias vistas una junto a otra a una misma escala (la de la página o la
-  mayor que cabe): frente, atrás, lado izquierdo o derecho, superior, inferior o isométrica, cada
-  una con las puertas cerradas u omitidas (*Puertas cerradas*), el ancho y el alto
-  totales acotados (*Dimensiones totales*) y, si se quiere, colocada en un punto de la
-  página (*Colocado*). La primera vista puede seccionarse, explosionarse y llevar cotas
-  manuales. Comandos: `add_page --kind model_view`, `set_page --view --lineup --scale`,
-  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
+  mayor que cabe), o dispuestas libremente arrastrando un marco preliminar desde el asa
+  de movimiento o con las teclas de flecha (con Mayús una sola vista, con Alt sin ajuste,
+  Esc cancela): frente, interior de puerta (*Puerta (interior)*, también en planos de
+  montaje), atrás, lado izquierdo o derecho, superior, inferior o isométrica, cada una
+  con su propia envolvente, escala, puertas (*Puertas cerradas* con etiquetas exteriores
+  y placas de leyenda enmarcadas), fila (*Fila completa* con contornos de armarios),
+  plano de corte, vista explosionada, recorte (*Recortar vista*) o vista de detalle
+  (*Añadir vista de detalle*), dimensiones totales y cotas 2D propias (*Añadir cota*),
+  títulos y descripciones, y etiquetas 3D proyectadas de dispositivos (fondo transparente
+  o relleno) con leyenda arrastrable.
+  La pestaña contextual *Vista de modelo* y el panel Propiedades ofrecen todos los ajustes
+  de vista, cota y página; *Ajustes › Vista de modelo* fija lo que reciben las páginas
+  nuevas. Textos, gráficos, imágenes y cotas de dibujo se pueden dibujar sobre las vistas.
+  Comandos: `add_page --kind model_view`,
+  `set_page --view --lineup --scale --enclosure_info --show_scale --tag_legend_at`,
+  `set_model_view`, `set_model_dimension`, `set_model_defaults`.
   *Frente, arriba y abajo* crea estas tres vistas: el frente a la izquierda y, al lado, la
   superior sobre la inferior.
 - Salto entre un dispositivo en el esquema y su posición en el diseño del armario.
@@ -352,6 +390,14 @@ un dispositivo tiene un modelo 3D, se comprueba la penetración de los **modelos
 solo de sus cajas. Las pletinas de cobre colocadas también se comprueban frente a los
 elementos y entre sí, un extremo unido no frente a aquello a lo que está unido.
 
+El tamaño de un aparato o accesorio viene de su artículo y se puede cambiar a mano en sus
+propiedades; *Tamaño del artículo* vuelve a tomar el del artículo. Las *Distancias* de allí
+(arriba, abajo, izquierda, derecha) valen antes que las del artículo, para las comprobaciones y
+para lo que se coloca en fila o repetido: dos de ellos quedan separados lo que dice la separación,
+o la mayor de sus distancias si es más. *Distancias del artículo* las quita. Comando:
+`set_panel_item` con `part_size`, `clearance_above`, `clearance_below`, `clearance_left`,
+`clearance_right` y `part_clearances`.
+
 ## Puerta del armario
 
 Los dispositivos de mando y señalización (pulsadores, lámparas …) se colocan en la puerta
@@ -375,8 +421,9 @@ puerta, no delante de él en la placa.
 
 Un dispositivo cuyo artículo tiene otros patrones de taladrado (los de un artículo de
 EPLAN para conexión trasera o girado 90°) se monta con uno de ellos en *Patrón de
-taladrado* en sus propiedades (`pattern` de `set_panel_item`; el elemento lista los
-`patterns` de su artículo): sus taladros y recortes sustituyen a los del artículo en la
+taladrado* en sus propiedades o al colocarlo (`pattern` de `set_panel_item` y de los
+comandos que colocan elementos; el elemento lista los `patterns` de su artículo). Colocado
+de nuevo conserva el patrón: sus taladros y recortes sustituyen a los del artículo en la
 cara, con el tamaño de taladro del artículo donde el patrón no tiene; un dispositivo en
 la puerta conserva su recorte de puerta cuando el patrón no tiene recortes. Un patrón que
 su artículo no tiene (o ya no tiene) se taladra con el propio del artículo, y las
@@ -445,6 +492,25 @@ de artículo (`Mounting holes: M5: 9,12; 69,72`) o dos taladros predeterminados;
 **exportación NC** por envolvente y cara como DXF o DWG (contorno, una capa por diámetro
 de taladro, recortes, los girados o redondeados como su contorno) o CSV (con el giro y el
 radio de esquina de cada recorte).
+
+Un artículo sin taladros de fijación, o sin recorte para la puerta, se taladra por
+suposición: dos taladros en esquinas opuestas, un recorte según su contorno (Ø 22,5 mm en
+aparatos de mando y señalización). La comprobación *Datos de taladrado* nombra estos
+elementos, y `machining_plan` y `cnc_program` los enumeran (`assumed`). *Mecanizado* en
+las propiedades de un elemento, desactivado (`set_panel_item machining=false`), omite sus
+taladros y recortes del patrón de taladrado y de los programas, para lo que se hace a mano
+o ya existe (`left_out` enumera el elemento). Sus tornillos siguen en la lista de
+materiales, la distribución de montaje sigue mostrando sus taladros y recortes, y las
+comprobaciones siguen contando sus distancias.
+
+La superficie da el valor inicial: *Hecho a máquina* en *Estrategia de mecanizado* del panel
+*Mecanizado* (`machining_strategy by_hand=side_panel,bottom`) tiene la placa de montaje, la
+puerta, el panel lateral, la pared trasera, el techo, el fondo, la pared de separación, el bastidor
+pivotante y la barrera, al principio todos hechos a máquina. El ajuste propio del elemento
+tiene prioridad, y *Como su superficie* (`machining_preset=true`) lo quita. Los taladros de
+carriles y canaletas se reparten por igual entre ambos extremos. Contados desde un lado del
+proyecto (`horizontal_from=left` o `right`, `vertical_from=top` o `bottom`), mantienen la
+distancia completa desde ese extremo.
 
 Un carril de montaje siempre se atornilla o se remacha (*Fijación* en sus propiedades:
 agujero roscado, agujero pasante con tuerca, tuerca remachable, remache ciego o
@@ -529,6 +595,11 @@ editor también nombra así los archivos que guarda. Las exportaciones son `nc_d
 con un taladro o un recorte en un archivo ZIP. Las esquinas redondeadas de los recortes y los
 extremos de los agujeros rasgados son arcos en DXF y DWG.
 
+`nc_zip` y los programas (`cnc_programs`) también aceptan una selección: `faces=door,left` para
+algunas chapas e `items=-K1,-K2` (identificadores o ID) solo para los taladros y recortes de
+algunos elementos, de un armario o de todo el proyecto. Las barras de cobre no forman parte de
+ninguna selección.
+
 Un taladro sin broca o punzón de su tamaño se fresa o se mordisquea, o se deja al trabajo
 manual. La estrategia puede tomar en su lugar la herramienta menor o mayor siguiente
 (`machining_strategy next_tool=bigger next_limit=0.3`), pero no para el taladro previo de una
@@ -593,7 +664,9 @@ la tabla lo que no se hace como está dibujado, con el motivo. La máquina de un
 tabla. *Estrategia de mecanizado* tiene los ajustes de `machining_strategy`, y *Máquinas y herramientas*
 las máquinas con sus herramientas, excepciones, formato de programa y nombres; una máquina cambiada se
 guarda con *Aplicar*, en un solo paso de deshacer. El icono de una fila guarda su programa, *Guardar
-programas…* todos en un archivo ZIP (la exportación `cnc_programs`), y *Entregar como orden* los
+programas…* todos en un archivo ZIP (la exportación `cnc_programs`), *Guardar las caras marcadas…* los
+de las filas marcadas, *Guardar los elementos seleccionados…* programas solo con los elementos
+seleccionados en la disposición del armario, y *Entregar como orden* los
 registra como orden de fabricación.
 
 ## Cableado virtual y grados de llenado de las canaletas

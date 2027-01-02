@@ -64,6 +64,12 @@ fn store_order(prj: &mut Project, order: &[Pin], moved: &[bool]) {
     }
 }
 
+/// Gives the pins of `list` that have no key one, so that they keep this order whatever their
+/// designations become.
+pub fn keep_order(prj: &mut Project, list: &[Pin]) {
+    store_order(prj, list, &vec![false; list.len()]);
+}
+
 /// Pin designations in plug order (each once).
 pub fn designations(prj: &Project, plug: &str) -> Vec<String> {
     labels(&pins(prj, plug))
@@ -641,6 +647,11 @@ fn part_pins(prj: &Project, plug: &str, side: PinKind) -> Vec<(String, PinKind)>
         }
     }
     found
+}
+
+/// The designations the function definitions of the housings of `plug` give its pins, in their order.
+pub fn part_designations(prj: &Project, plug: &str) -> Vec<String> {
+    part_pins(prj, plug, PinKind::Pair).into_iter().map(|(label, _)| label).collect()
 }
 
 /// Adds the pins the housings name ([`part_pins`]) that the definition of `plug` lacks. Gives how

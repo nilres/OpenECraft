@@ -250,7 +250,7 @@ fn a_pane_shows_why_a_format_of_its_view_failed() {
             texts.push(out.shapes.iter().filter_map(|s| if let egui::Shape::Text(t) = &s.shape { Some(t.galley.text().to_string()) } else { None }).collect::<Vec<_>>().join("\n"));
             out.drop_without_applying_deltas();
         };
-        draw(&mut |ui| drop(devices.ui(ui, &s, &s.index, "", None, None, false, &[])));
+        draw(&mut |ui| drop(devices.ui(ui, &s, &s.index, "", None, None, false, &[], true)));
         draw(&mut |ui| drop(connections.ui(ui, &s, true)));
         draw(&mut |ui| drop(cables.ui(ui, &s, &cables_pane::CablesCan { add: true, rename: true, cores: true, target: "", sections: &[] })));
         draw(&mut |ui| drop(plc.ui(ui, &s, &[])));
@@ -265,4 +265,30 @@ fn a_pane_shows_why_a_format_of_its_view_failed() {
         assert!(text.contains(&format!("no_name_{name}")), "{name}: {text}");
     }
     assert!(s.view(&p, "own_devices_by_structure", &ViewParams::default()).unwrap().1.rows.is_empty());
+}
+
+#[test]
+fn the_pages_switch_between_the_tree_and_the_list_and_back_to_the_view_shown_before() {
+    let (mut s, p) = (session(), plugins());
+    let mut views = PaneViews::default();
+    views.choose(&ReportRoot::Page, "pages_by_structure");
+    views.switch_page_list(&p, &s.prj);
+    assert_eq!(shown(&s, &views, ReportRoot::Page), "page_list");
+    views.switch_page_list(&p, &s.prj);
+    assert_eq!(shown(&s, &views, ReportRoot::Page), "pages_by_structure");
+
+    // Other columns make a list of the project, which the next switch finds again, in a new window too.
+    let list = p.view_of(&s.prj, "page_list").unwrap();
+    let rev = s.history.rev;
+    let name = set_columns(&mut s, &p, &list, list.columns[..2].to_vec()).unwrap();
+    assert_eq!(s.history.rev, rev + 1, "one undo step");
+    assert!(is_page_list(&p.view_of(&s.prj, &name).unwrap()));
+    let mut fresh = PaneViews::default();
+    fresh.switch_page_list(&p, &s.prj);
+    assert_eq!(shown(&s, &fresh, ReportRoot::Page), name);
+    fresh.switch_page_list(&p, &s.prj);
+    assert_eq!(shown(&s, &fresh, ReportRoot::Page), "pages");
+    s.undo();
+    views.choose(&ReportRoot::Page, &name);
+    assert_eq!(shown(&s, &views, ReportRoot::Page), "pages", "the list is gone");
 }

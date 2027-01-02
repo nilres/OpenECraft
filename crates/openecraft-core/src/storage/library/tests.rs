@@ -109,6 +109,7 @@ fn with_every_kind() -> Project {
     prj.scripts.push(stored_script());
     prj.numbering_schemes.push(numbering_scheme());
     prj.comparison_schemes.push(comparison_scheme());
+    prj.member_numberings.push(member_numbering());
     prj.component_classes.push(socket_macro().into());
     prj.scheme_bundles.bundles.push(bundle());
     prj.macro_update_schemes.push(crate::model::macro_box::MacroUpdateScheme { name: "Drives of the line".into(), macros: vec!["Drive*".into()], ..Default::default() });
@@ -212,6 +213,12 @@ fn stored_script() -> crate::model::scripts::Script {
 fn numbering_scheme() -> crate::model::numbering_schemes::ItemScheme {
     use crate::model::numbering_schemes::{ItemScheme, Segment};
     ItemScheme { kind: "symbol".into(), segments: vec![Segment { key: "plant".into(), name: "Plant".into(), step: 10 }, Segment { key: "symbol".into(), ..Segment::default() }], ..Default::default() }
+}
+
+/// The kind of folder layout 34 (roadmap F08.13).
+fn member_numbering() -> crate::model::member_numbering::MemberNumbering {
+    use crate::model::member_numbering::{Letters, MemberNumbering, Numbering};
+    MemberNumbering { name: "Motor terminals".into(), rule: Numbering { start: 10, letters: Letters::Keep, ..Default::default() } }
 }
 
 /// The kind of folder layout 30 (roadmap 2.25).
@@ -1064,6 +1071,7 @@ fn the_files_of_layout_19_hold_the_import_schemes_and_export_profiles_in_the_int
     without.library_ids.remove("script");
     without.library_ids.remove("numbering_scheme");
     without.library_ids.remove("comparison_scheme");
+    without.library_ids.remove("member_numbering");
     without.library_ids.remove("component_class");
     without.library_ids.remove("workflow_bundle");
     without.library_ids.remove("macro_update_scheme");
@@ -1190,6 +1198,7 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
     without.library_ids.remove("script");
     without.library_ids.remove("numbering_scheme");
     without.library_ids.remove("comparison_scheme");
+    without.library_ids.remove("member_numbering");
     without.library_ids.remove("component_class");
     without.library_ids.remove("workflow_bundle");
     without.library_ids.remove("macro_update_scheme");
@@ -1848,12 +1857,26 @@ fn a_comparison_scheme_is_a_file_of_its_own_that_leaves_the_index() {
     assert_eq!((&read.comparison_schemes, &read.library_ids["comparison_scheme"]), (&prj.comparison_schemes, &prj.library_ids["comparison_scheme"]));
 }
 
+#[test]
+fn a_numbering_scheme_of_terminals_is_a_file_of_its_own_that_leaves_the_index() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    let envelope: Envelope = serde_json::from_slice(&files[&item_path("member_numbering", "Motor terminals")]).unwrap();
+    assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), ("member_numbering", "Motor terminals"));
+    assert!(!String::from_utf8_lossy(&files[INDEX]).contains("Motor terminals"));
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!((&read.member_numberings, &read.library_ids["member_numbering"]), (&prj.member_numberings, &prj.library_ids["member_numbering"]));
+}
+
 /// A project without a scheme names its kind nowhere in its files.
 #[test]
 fn a_project_without_a_numbering_comparison_or_update_scheme_writes_none() {
     let mut files = storage::split(&crate::sample::demo_project()).unwrap();
     extract(&mut files).unwrap();
-    for kind in ["numbering_scheme", "comparison_scheme", "macro_update_scheme"] {
+    for kind in ["numbering_scheme", "comparison_scheme", "macro_update_scheme", "member_numbering"] {
         assert!(files.iter().all(|(path, content)| !path.contains(kind) && !String::from_utf8_lossy(content).contains(&format!("{kind}s"))), "{kind}");
     }
 }

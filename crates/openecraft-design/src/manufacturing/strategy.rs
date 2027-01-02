@@ -13,7 +13,7 @@ use crate::production::{sheet_holes, sheet_openings, CutoutShape, Opening};
 use super::contour;
 use super::template::{self, Template};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
-pub use crate::model::manufacturing::{Method, NextTool, OpKind, Operation, Strategy};
+pub use crate::model::manufacturing::{HolesFrom, Method, NextTool, OpKind, Operation, Strategy, Surface};
 
 /// Machining of one sheet (a face or a leaf of the door) on one machine.
 #[derive(Clone, Debug, PartialEq)]
@@ -43,6 +43,10 @@ pub struct Plan {
     pub problems: Vec<String>,
     /// The holes made with a tool of another size, by an exception or the rule of the next tool.
     pub other_size: Vec<String>,
+    /// The items without drilling data: what is made for them is assumed.
+    pub assumed: Vec<String>,
+    /// The items that are not machined, by their own switch or as their surface.
+    pub left_out: Vec<String>,
 }
 
 /// What has to be known before a program that cuts the holding tabs runs.
@@ -79,7 +83,7 @@ impl Plan {
         }
         can_rework(m)?;
         let (program, problem) = super::program_names::rework(prj, &self.program);
-        let mut plan = Plan { ops, sheet: format!("{}_rework", self.sheet), program, problems: problem.into_iter().collect(), other_size: Vec::new(), ..self.clone() };
+        let mut plan = Plan { ops, sheet: format!("{}_rework", self.sheet), program, problems: problem.into_iter().collect(), other_size: Vec::new(), assumed: Vec::new(), left_out: Vec::new(), ..self.clone() };
         estimate(&mut plan, m);
         Ok(Some(plan))
     }
@@ -394,7 +398,9 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
     if t > m.max_thickness + 1e-4 {
         b.problems.push(tr_fmt!("{}: the {} is {} mm thick, {} takes at most {} mm", e.name, title, super::num(t), m.name, super::num(m.max_thickness)));
     }
-    let holes = sheet_holes(e, &prj.parts, sheet);
+    let unsure = crate::production::unsure(e, prj, sheet);
+    let named = |ids: &[u64]| ids.iter().map(|id| crate::panel::item_name(e, *id)).collect::<Vec<_>>();
+    let holes = sheet_holes(e, prj, sheet);
     let mut taps = Vec::new();
     for h in &holes {
         let n = name(h.item);
@@ -426,7 +432,7 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
     if untapped > 0 {
         b.problems.push(tr_fmt!("{}: {} threads on the {} are cut by hand", e.name, untapped, title));
     }
-    for o in sheet_openings(e, &prj.parts, sheet) {
+    for o in sheet_openings(e, prj, sheet) {
         let n = name(o.item);
         if crate::production::over_edge(&o, fw) {
             // Over the joint between two leaves of the door: the machine would leave the sheet.
@@ -454,7 +460,7 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
     let (program, renamed) = super::program_names::name(prj, enc, Some(sheet), m);
     b.problems.extend(renamed);
     let Builder { ops, problems, other_size, .. } = b;
-    let mut out = Plan { enclosure: e.name.clone(), stem: super::program_stem(prj, enc), face, leaf: sheet.leaf, sheet: sheet.key(e), program, machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems, other_size };
+    let mut out = Plan { enclosure: e.name.clone(), stem: super::program_stem(prj, enc), face, leaf: sheet.leaf, sheet: sheet.key(e), program, machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems, other_size, assumed: named(&unsure.assumed), left_out: named(&unsure.left_out) };
     estimate(&mut out, m);
     out
 }

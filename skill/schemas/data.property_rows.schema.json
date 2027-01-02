@@ -8634,6 +8634,139 @@
           "description": "Function text",
           "title": "cable.function_text"
         },
+        "0.565": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "group": {
+                  "const": "length"
+                },
+                "quantity": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "group",
+                "quantity"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Extra length of field cables: length in m, shown in m",
+          "title": "device.field_cable_extra_length"
+        },
+        "0.566": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Name of the user-defined data type",
+          "title": "plc.udt_name"
+        },
+        "0.567": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "User-defined data type",
+          "title": "plc.udt_type"
+        },
+        "0.568": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "enum": [
+                    "Across",
+                    "Boxes only"
+                  ]
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Search direction of tag adoption",
+          "title": "function.tag_search_direction"
+        },
+        "0.570": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Report scheme",
+          "title": "device.report_scheme"
+        },
+        "0.571": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Report scheme",
+          "title": "cable.report_scheme"
+        },
         "0.76": {
           "anyOf": [
             {

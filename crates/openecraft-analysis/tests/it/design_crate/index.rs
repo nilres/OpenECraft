@@ -327,3 +327,101 @@ fn the_place_of_a_device_goes_by_the_types_of_its_pages() {
     prj.pages[1].symbols.push(coil);
     assert_eq!(device_place(&prj, "-K6").map(|(page, _)| page), Some(2));
 }
+
+/// Roadmap F07.4: each switch of the reference format changes every reference at once.
+#[test]
+fn the_format_of_cross_references_is_a_project_setting() {
+    let mut prj = Project::new_default();
+    (prj.pages[0].name, prj.pages[0].function, prj.pages[0].location) = ("3".into(), "A1".into(), "CAB1".into());
+    openecraft_core::ops::add_page(&mut prj, PageKind::Schematic, 1);
+    (prj.pages[1].name, prj.pages[1].function, prj.pages[1].location) = ("7".into(), "A1".into(), "CAB2".into());
+    prj.xref.row = true;
+    let middle = openecraft_core::frame::page_frame(&prj, 0).area().center();
+    let to = |prj: &Project, page: usize, from: usize| openecraft_core::index::Loc { page, sym_id: 1, pos: middle }.reference_from(prj, from);
+    let plain = to(&prj, 0, 0);
+    let place = plain.strip_prefix("/3.").expect("page, then column and row").to_string();
+    let (column, row) = place.split_once('.').unwrap();
+    assert_eq!(to(&prj, 1, 0), format!("=A1+CAB2/7.{place}"));
+    let with = |set: &dyn Fn(&mut openecraft_core::model::CrossRefs)| {
+        let mut p = prj.clone();
+        set(&mut p.xref);
+        p
+    };
+    assert_eq!(to(&with(&|x| x.format.parentheses = true), 0, 0), format!("({plain})"));
+    assert_eq!(to(&with(&|x| x.format.row_first = true), 0, 0), format!("/3.{row}.{column}"));
+    let omit = with(&|x| x.format.omit_same_page = true);
+    assert_eq!((to(&omit, 0, 0), to(&omit, 1, 0)), (format!(".{place}"), format!("=A1+CAB2/7.{place}")));
+    let differing = with(&|x| x.format.differing_aspects = true);
+    assert_eq!(to(&differing, 1, 0), format!("+CAB2/7.{place}"));
+    // Without an aspect the page of the reference has, the rest would name another page.
+    let mut less = differing.clone();
+    less.pages[1].function.clear();
+    assert_eq!(to(&less, 1, 0), format!("+CAB2/7.{place}"));
+    less.pages[1].location = "CAB1".into();
+    assert_eq!(to(&less, 1, 0), format!("+CAB1/7.{place}"));
+    // A structure always shown is shown in full.
+    less.xref.structure = XrefStructure::Always;
+    assert_eq!(to(&less, 1, 0), format!("+CAB1/7.{place}"));
+    assert_eq!(to(&less, 0, 0), format!("=A1+CAB1{plain}"));
+    let mut prefixed = with(&|x| drop(x.format.prefixes.insert("overview".into(), "OV".into())));
+    assert_eq!(to(&prefixed, 0, 0), plain);
+    prefixed.pages[1].kind = PageKind::Overview;
+    assert_eq!(to(&prefixed, 1, 1), format!("OV7.{place}"));
+    // Lists keep the form that names the place without a page to stand on.
+    assert!(openecraft_core::index::Loc { page: 0, sym_id: 1, pos: middle }.reference(&with(&|x| x.format.omit_same_page = true)).starts_with("=A1+CAB1/3."));
+}
+
+/// F06.11: a chain in an order by hand that comes back to a page runs over each page once.
+#[test]
+fn a_chain_by_hand_takes_its_pages_in_the_order_of_their_first_point() {
+    let mut prj = Project::new_default();
+    openecraft_core::ops::add_page(&mut prj, PageKind::Schematic, 1);
+    prj.xref.interruptions = InterruptionMode::Chain;
+    let mut add = |page: usize, x: f32| {
+        let id = prj.new_id();
+        prj.pages[page].symbols.push(SymbolInst { id, sym: "intr".into(), pos: p(x, 60.0), label: "L1".into(), ..Default::default() });
+        id
+    };
+    let (a, b, c) = (add(0, 40.0), add(1, 40.0), add(0, 120.0));
+    let targets = |prj: &Project, id: u64| Index::build(prj).interruption_targets(prj, "L1", id).iter().map(|l| l.sym_id).collect::<Vec<_>>();
+    openecraft_core::references::set_order(&mut prj, &[b, a, c]).unwrap();
+    let idx = Index::build(&prj);
+    assert_eq!(openecraft_core::index::chain_pages(&idx.interruption_points(&prj, "L1")), [1, 0]);
+    assert_eq!((targets(&prj, b), targets(&prj, a), targets(&prj, c)), (vec![a, c], vec![b], vec![b]));
+    openecraft_core::references::set_order(&mut prj, &[a, b, c]).unwrap();
+    let idx = Index::build(&prj);
+    assert_eq!(openecraft_core::index::chain_pages(&idx.interruption_points(&prj, "L1")), [0, 1]);
+    assert_eq!((targets(&prj, a), targets(&prj, b)), (vec![b], vec![a, c]));
+}
+
+/// F06.11: an order by hand changes who pairs with whom; new points come after it.
+#[test]
+fn interruption_points_pair_in_the_order_set_by_hand() {
+    use openecraft_core::references::{clear_order, set_order};
+    let mut prj = Project::default();
+    prj.xref.interruptions = InterruptionMode::Pairs;
+    let add = |prj: &mut Project, x: f32, label: &str| {
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "intr".into(), pos: p(x, 60.0), label: label.into(), ..Default::default() });
+        id
+    };
+    let v: Vec<u64> = [40.0, 80.0, 120.0, 160.0].map(|x| add(&mut prj, x, "L1")).into();
+    let other = add(&mut prj, 200.0, "L2");
+    let partner = |prj: &Project, id: u64| Index::build(prj).interruption_targets(prj, "L1", id).iter().map(|l| l.sym_id).collect::<Vec<_>>();
+    assert_eq!(partner(&prj, v[0]), [v[1]]);
+    set_order(&mut prj, &[v[0], v[2], v[1], v[3]]).unwrap();
+    assert_eq!((partner(&prj, v[0]), partner(&prj, v[1])), (vec![v[2]], vec![v[3]]));
+    let new = add(&mut prj, 10.0, "L1");
+    assert!(partner(&prj, new).is_empty(), "a new point comes last, the pairs stay");
+    assert_eq!(partner(&prj, v[0]), [v[2]]);
+    assert!(set_order(&mut prj, &[v[0], other]).is_err(), "of another name");
+    assert!(set_order(&mut prj, &[v[0], v[0]]).is_err());
+    assert!(set_order(&mut prj, &[999_999]).is_err());
+    clear_order(&mut prj, "L1");
+    assert_eq!(partner(&prj, new), [v[0]], "schematic order again");
+    // A star starts from the first point of the order.
+    prj.xref.interruptions = InterruptionMode::Star;
+    set_order(&mut prj, &[v[3]]).unwrap();
+    assert_eq!(partner(&prj, v[0]), [v[3]]);
+    assert_eq!(partner(&prj, v[3]), [new, v[0], v[1], v[2]]);
+}

@@ -36,6 +36,21 @@ fn network_places_and_plan() {
     assert_eq!(s.project().unwrap().cable("-W1").unwrap().length as f64, p["cables"][0]["cut_m"].as_f64().unwrap());
 }
 
+/// F09.13: planning again keeps the length of a cable marked with `fixed_length`.
+#[test]
+fn a_known_length_survives_the_plan() {
+    let mut s = plant();
+    let marked = run(&mut s, "set_cable", json!({ "cable": "-W1", "length": 40, "fixed_length": true })).unwrap();
+    assert_eq!((marked["length_m"].as_f64(), marked["fixed_length"].as_bool()), (Some(40.0), Some(true)));
+    let p = run(&mut s, "field_plan", json!({ "apply": true })).unwrap();
+    assert_eq!((p["applied"].as_u64(), p["cables"][0]["known_m"].as_f64()), (Some(0), Some(40.0)));
+    assert_eq!(s.project().unwrap().cable("-W1").unwrap().length, 40.0);
+    // Another change leaves the mark alone; switched off, the plan writes the length again.
+    assert_eq!(run(&mut s, "set_cable", json!({ "cable": "-W1", "description": "x" })).unwrap()["fixed_length"], true);
+    assert_eq!(run(&mut s, "set_cable", json!({ "cable": "-W1", "fixed_length": false })).unwrap()["fixed_length"], false);
+    assert_eq!(run(&mut s, "field_plan", json!({ "apply": true })).unwrap()["applied"], 1);
+}
+
 #[test]
 fn route_definition_rules_and_removal() {
     let mut s = plant();
@@ -138,4 +153,15 @@ fn the_field_commands_make_typed_steps_that_undo() {
     step(&p, &prj, "field_remove", json!({ "what": "accessory", "id": id }), true, &[]);
     step(&p, &prj, "field_remove", json!({ "what": "outline", "id": "+M1" }), true, &[]);
     step(&p, &prj, "field_plan", json!({ "apply": true }), true, &[]);
+}
+
+#[test]
+fn the_extra_length_of_a_device_is_part_of_the_plan() {
+    let mut s = plant();
+    let plan = |s: &mut Session| run(s, "field_plan", json!({})).unwrap()["cables"][0].clone();
+    let before = plan(&mut s);
+    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.field_cable_extra_length": "1.5 m" } })).unwrap();
+    let after = plan(&mut s);
+    assert_eq!(after["extra_m"].as_array().unwrap().iter().filter_map(|v| v.as_f64()).sum::<f64>(), 1.5);
+    assert!((after["length_m"].as_f64().unwrap() - before["length_m"].as_f64().unwrap() - 1.5).abs() < 0.11);
 }

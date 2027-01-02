@@ -17,7 +17,7 @@ Also return the facets: values of groups, manufacturers, catalogs, lifecycle and
 Also save the project in this local file	이 로컬 파일에도 프로젝트 저장
 Also take over values changed on both sides since the last export	마지막 내보내기 이후 양쪽에서 변경된 값도 적용
 Also verify each project (slower)	각 프로젝트도 검증(더 느림)
-Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set	table_get으로 내보낸(그리고 스프레드시트에서 변경한) CSV 또는 Excel 파일(.xlsx)을 적용합니다: 변경된 셀이 설정됩니다
+Applies a CSV or Excel file (.xlsx) exported with table_get (and changed in a spreadsheet): the changed cells are set, and a row without a key, or a copied row with a new designation, makes a new device, cable, page or part	table_get으로 내보내고 (스프레드시트에서 변경한) CSV 또는 Excel 파일(.xlsx)을 적용합니다: 변경된 셀이 설정되고, 키가 없는 행이나 새 명칭을 가진 복사된 행은 새 장치, 케이블, 페이지 또는 부품을 만듭니다
 Applies a structure template: the aspects of the pages, its identifiers and the codes of its page aspects (document kinds)	구조 템플릿을 적용합니다: 페이지의 측면, 템플릿의 식별자 및 페이지 측면의 코드(문서 종류)
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	부품 서버에 가입한 사용자를 승인하여 로그인할 수 있게 합니다(관리자만)
 Archive file (.oecz)	아카이브 파일(.oecz)
@@ -127,6 +127,7 @@ Keep the pictures in the drawing with a box in place of each instead of writing 
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	서버 종류: OpenECraft(부품 서버) 또는 Eplan(EPLAN Data Portal: 검색 및 읽기 전용, 토큰은 EPLAN 계정의 개인 액세스 토큰)
 LDT or IES file	LDT 또는 IES 파일
 Language of the export (a project language)	내보내기 언어(프로젝트 언어)
+Leaves out the structure aspects the pages of this project do not use	이 프로젝트의 페이지가 사용하지 않는 구조 측면을 생략합니다
 Library file	라이브러리 파일
 Lifecycle: Active, PhaseOut or Discontinued	수명 주기: Active, PhaseOut 또는 Discontinued
 Lists the built-in structure templates	기본 제공 구조 템플릿을 나열합니다

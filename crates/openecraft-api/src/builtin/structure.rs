@@ -10,7 +10,7 @@ use openecraft_core::geom::{p, P};
 use openecraft_core::engine::TypedOp;
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Level};
-use openecraft_core::structure::{self, notation, Aspect, BoxCorner, BoxLine, Dt, PageNumbers, StructureBox, WorkArea};
+use openecraft_core::structure::{self, notation, Aspect, BoxCorner, BoxLine, Dt, PageNumbers, SortBy, StructureBox, WorkArea};
 use openecraft_core::structure_edit::{self, Edit};
 use openecraft_core::{letter_codes, structure_boxes};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -81,6 +81,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             ASPECT,
             param("id", Kind::Str, tr_const!("Identifier, e.g. A1 or CAB1")),
             optional("description", Kind::Str, tr_const!("Description")),
+            optional("supplement", Kind::Str, tr_const!("Supplementary field: a second text beside the description")),
             optional("before", Kind::Str, tr_const!("Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end")),
             optional("scheme", Kind::Str, tr_const!("Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)")),
         ],
@@ -145,6 +146,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: move_structure,
     },
     CtxSpec {
+        name: "sort_structure",
+        help: tr_const!("Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered"),
+        params: &[ASPECT, optional("by", Kind::Str, tr_const!("identifier (default) or description (those without one last)"))],
+        run: sort_structure,
+    },
+    CtxSpec {
         name: "tidy_structure",
         help: tr_const!("Defines all identifiers in use and / or removes the definitions nobody uses"),
         params: &[
@@ -155,8 +162,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "set_structure_aspects",
-        help: tr_const!("Sets the aspects the pages use"),
-        params: &[param("aspects", Kind::Str, tr_const!("Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)"))],
+        help: tr_const!("Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name"),
+        params: &[param("aspects", Kind::Str, tr_const!("Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)")),
+            optional("describing", Kind::Str, tr_const!("Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)")),
+        ],
         run: set_aspects,
     },
     CtxSpec {
@@ -179,7 +188,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "set_page_tree",
         help: tr_const!("Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in"),
         params: &[
-            optional("levels", Kind::Str, tr_const!("Aspects separated by commas, e.g. function,location,document; empty: one level per page designation")),
+            optional("levels", Kind::Str, tr_const!("Aspects and page_type separated by commas, e.g. page_type,function,location,document; empty: one level per page designation")),
             optional("numbers", Kind::Str, tr_const!("per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)")),
         ],
         run: set_page_tree,
@@ -265,13 +274,17 @@ const ASPECT: super::Param = param("aspect", Kind::Str, tr_const!("assignment (=
 
 fn aspect(a: &Args) -> Result<Aspect, String> {
     let s = a.req("aspect");
-    Aspect::from_key(s).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown aspect: {}", s)))
+    Aspect::from_key(s).ok_or_else(|| unknown_aspect(s))
+}
+
+fn unknown_aspect(s: &str) -> String {
+    crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown aspect: {}", s))
 }
 
 /// An aspect or a page aspect.
 fn level(a: &Args) -> Result<Level, String> {
     let s = a.req("aspect");
-    Level::from_key(s).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown aspect: {}", s)))
+    Level::from_key(s).filter(|l| *l != Level::Type).ok_or_else(|| unknown_aspect(s))
 }
 
 fn page_tree_json(prj: &Project) -> Value {
@@ -286,29 +299,53 @@ fn work_area_json(w: &WorkArea) -> Value {
     json!({ "name": w.name, "filter": w.filter.structure() })
 }
 
+/// The description and the supplementary field in the target languages of the project, as far as they are translated.
+fn translations(prj: &Project, description: &str, supplement: &str) -> Value {
+    let langs = &prj.languages;
+    let in_language = |lang: &String| {
+        let texts = [("description", description), ("supplement", supplement)].into_iter().filter(|(field, _)| !langs.skip_texts.contains_key(&format!("identifier.{field}"))).map(|(field, t)| (field, t, langs.translate(t, lang)));
+        let made: serde_json::Map<String, Value> = texts.filter(|(_, t, made)| made != *t).map(|(field, _, made)| (field.to_string(), made.into())).collect();
+        (!made.is_empty()).then(|| (lang.clone(), Value::Object(made)))
+    };
+    Value::Object(langs.targets.iter().filter_map(in_language).collect())
+}
+
 fn list_structure(prj: &Project, _: &Args) -> Result<Value, String> {
     let rows: Vec<Value> = structure::overview(prj)
         .into_iter()
         .map(|u| {
-            json!({
+            let mut row = json!({
                 "aspect": u.aspect.key(),
                 "id": u.id,
                 "identifier": u.aspect.format(&u.id),
                 "level": structure::levels(u.aspect, &u.id).len(),
                 "description": u.description,
+                "supplement": u.supplement,
+                "original": if u.original.is_empty() { String::new() } else { u.aspect.format(&u.original) },
                 "defined": u.defined,
                 "pages": u.pages,
                 "devices": u.devices,
-            })
+            });
+            if !prj.languages.targets.is_empty() {
+                row["translations"] = translations(prj, &u.description, &u.supplement);
+            }
+            row
         })
         .collect();
     let codes: Vec<Value> = structure::code_overview(prj)
         .into_iter()
-        .map(|u| json!({ "aspect": u.kind.key, "id": u.id, "identifier": u.kind.format(&u.id), "description": u.description, "defined": u.defined, "pages": u.pages }))
+        .map(|u| {
+            let mut row = json!({ "aspect": u.kind.key, "id": u.id, "identifier": u.kind.format(&u.id), "description": u.description, "supplement": u.supplement, "defined": u.defined, "pages": u.pages });
+            if !prj.languages.targets.is_empty() {
+                row["translations"] = translations(prj, &u.description, &u.supplement);
+            }
+            row
+        })
         .collect();
     let schemes: serde_json::Map<String, Value> = prj.structures.page_aspects.iter().filter(|p| !p.scheme.is_empty()).map(|p| (p.key.clone(), p.scheme.clone().into())).collect();
     let mut v = json!({
         "aspects": prj.structures.aspect_keys(),
+        "describing": prj.structures.describing,
         "identifiers": rows,
         "work_areas": prj.structures.work_areas.iter().map(work_area_json).collect::<Vec<_>>(),
         "page_tree": page_tree_json(prj),
@@ -379,6 +416,9 @@ fn define_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             let description = a.str("description").map(String::from).unwrap_or_else(|| prj.structures.code_description(kind.key, &id).to_string());
             let known = prj.structures.code(kind.key, &id).is_some();
             prj.structures.define_code(kind.key, &id, &description, before.as_deref());
+            if let Some((text, c)) = a.str("supplement").zip(prj.structures.code_mut(kind.key, &id)) {
+                c.supplement = text.to_string();
+            }
             if known && before.is_some() {
                 prj.structures.move_code(kind.key, &id, before.as_deref());
             }
@@ -394,6 +434,9 @@ fn define_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let description = a.str("description").map(String::from).or_else(|| prj.structures.entry(aspect, &id).map(|e| e.description.clone())).unwrap_or_default();
         prj.structures.define(aspect, &id, &description);
+        if let Some(text) = a.str("supplement") {
+            prj.structures.set_supplement(aspect, &id, text);
+        }
         Ok(json!({ "identifier": aspect.format(&id), "description": description }))
     })
 }
@@ -438,6 +481,27 @@ fn move_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn sort_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let key = a.str("by").unwrap_or(SortBy::KEYS[0]);
+    let by = SortBy::parse(key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", key)))?;
+    let level = level(a)?;
+    ctx.edit(|prj| {
+        let sorted: Vec<String> = match level {
+            Level::Page(kind) => {
+                prj.structures.sort_codes(kind.key, by);
+                prj.structures.page_aspect(kind.key).map_or(&[][..], |p| &p.entries).iter().map(|c| kind.format(&c.id)).collect()
+            }
+            Level::Aspect(aspect) => {
+                prj.sync_structure_ids();
+                prj.structures.sort_aspect(aspect, by);
+                prj.structures.segments.iter().filter(|s| s.aspect == aspect).map(|s| aspect.format(&s.identifier)).collect()
+            }
+            Level::Type => return Err(unknown_aspect(level.key())),
+        };
+        Ok(json!({ "sorted": sorted }))
+    })
+}
+
 fn rename_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     match level(a)? {
         Level::Page(kind) => ctx.edit(|prj| {
@@ -470,6 +534,7 @@ fn rename_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             };
             Ok(json!({ "renamed": n, "identifier": aspect.format(&new) }))
         }
+        Level::Type => Err(unknown_aspect(Level::Type.key())),
     }
 }
 
@@ -562,18 +627,30 @@ fn set_aspects(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let mut aspects = Vec::new();
         let mut kinds = Vec::new();
         for key in crate::builtin::common::words(a.req("aspects")) {
-            match Level::from_key(key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown aspect: {}", key)))? {
+            match Level::from_key(key).filter(|l| *l != Level::Type).ok_or_else(|| unknown_aspect(key))? {
                 Level::Aspect(aspect) if !aspects.contains(&aspect) => aspects.push(aspect),
                 Level::Page(kind) if !kinds.contains(&kind) => kinds.push(kind),
                 _ => {}
             }
         }
+        let alike = prj.pages_named_alike();
         prj.structures.aspects = aspects;
         prj.structures.page_aspects.retain(|p| kinds.iter().any(|k| k.key == p.key) || structure::page_aspect(&p.key).is_none_or(|k| k.key != p.key));
         for kind in kinds {
             prj.structures.page_aspect_mut(kind.key);
         }
-        Ok(json!({ "aspects": prj.structures.aspect_keys() }))
+        if let Some(keys) = a.str("describing") {
+            let keys = crate::builtin::common::words(keys);
+            let used = prj.structures.aspect_keys();
+            if let Some(unknown) = keys.iter().find(|k| !used.contains(k)) {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The pages do not use the aspect {}", unknown)));
+            }
+            prj.structures.describing = used.iter().filter(|u| keys.contains(u)).map(|u| u.to_string()).collect();
+        }
+        let used = prj.structures.aspect_keys();
+        prj.structures.describing.retain(|k| used.iter().any(|u| u == k));
+        prj.refuse_named_alike(&alike)?;
+        Ok(json!({ "aspects": prj.structures.aspect_keys(), "describing": prj.structures.describing }))
     })
 }
 

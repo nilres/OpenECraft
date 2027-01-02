@@ -31,10 +31,12 @@ pub enum LeftTab {
     Plc,
     /// Terminal strips and plugs with their terminals and pins.
     Strips,
+    /// The wire harnesses with their connectors, wires, protections, fixings and parts.
+    Harnesses,
 }
 
 impl LeftTab {
-    pub const ALL: [LeftTab; 10] = [
+    pub const ALL: [LeftTab; 11] = [
         LeftTab::Pages,
         LeftTab::Devices,
         LeftTab::Connections,
@@ -45,6 +47,7 @@ impl LeftTab {
         LeftTab::Unplaced,
         LeftTab::Plc,
         LeftTab::Strips,
+        LeftTab::Harnesses,
     ];
 
     /// Name in saved workspaces.
@@ -60,6 +63,7 @@ impl LeftTab {
             LeftTab::Unplaced => "unplaced",
             LeftTab::Plc => "plc",
             LeftTab::Strips => "strips",
+            LeftTab::Harnesses => "harnesses",
         }
     }
 
@@ -76,6 +80,9 @@ pub enum ToolPane {
     Start,
     Help,
     Reports,
+    MonitoredParts,
+    /// Small pictures of the pages selected in the page list (roadmap F02.1).
+    PagePreview,
     Tables,
     /// The bill of materials to look at and to edit.
     BillOfMaterials,
@@ -166,6 +173,8 @@ impl ToolPane {
         ToolPane::Start,
         ToolPane::Help,
         ToolPane::Reports,
+        ToolPane::MonitoredParts,
+        ToolPane::PagePreview,
         ToolPane::Tables,
         ToolPane::BillOfMaterials,
         ToolPane::Find,
@@ -264,7 +273,9 @@ impl ToolPane {
     pub fn window_size(self) -> [f32; 2] {
         use ToolPane as T;
         match self {
-            T::Reports | T::Tables | T::BillOfMaterials | T::PlcHardware | T::Harnesses | T::FieldWiring | T::Buildings | T::Machining | T::Compare | T::ImportPreview | T::ReplayConflicts | T::Preplanning | T::SingleLine | T::Process | T::Electrical | T::Inspection | T::Integration | T::Projects | T::SymbolEditor | T::BulkReplace | T::Forms | T::LibraryItems | T::Standards | T::Schemes | T::Parts | T::DataPortal => [960.0, 640.0],
+            // The table of the entries with its last column.
+            T::MonitoredParts => [880.0, 560.0],
+            T::Reports | T::Tables | T::BillOfMaterials | T::PlcHardware | T::Harnesses | T::FieldWiring | T::Buildings | T::Machining | T::Compare | T::ImportPreview | T::ReplayConflicts | T::Preplanning | T::SingleLine | T::Process | T::Electrical | T::Inspection | T::Integration | T::Projects | T::SymbolEditor | T::BulkReplace | T::Forms | T::LibraryItems | T::Standards | T::Schemes | T::Parts | T::DataPortal | T::PagePreview => [960.0, 640.0],
             T::Help | T::Potentials | T::ConnectionClasses | T::Plugs | T::ProjectServer | T::Vault | T::Plugins | T::Assistant | T::Simulation | T::PlcProgram | T::Lighting => [480.0, 560.0],
             T::PageProperties => [480.0, 640.0],
             _ => [720.0, 500.0],
@@ -692,7 +703,7 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
     let tools = |t: &[ToolPane]| t.iter().map(|t| Pane::Tool(*t)).collect::<Vec<_>>();
     vec![
         (tr_const!("Navigators"), LeftTab::ALL.map(Pane::Navigator).to_vec()),
-        (tr_const!("Page, Insert center and properties"), vec![Pane::Page, Pane::Library, Pane::Properties, Pane::Tool(T::PageProperties), Pane::Tool(T::Find)]),
+        (tr_const!("Page, Insert center and properties"), vec![Pane::Page, Pane::Library, Pane::Properties, Pane::Tool(T::PageProperties), Pane::Tool(T::PagePreview), Pane::Tool(T::Find)]),
         (tr_const!("Panel layout"), vec![Pane::LayoutSpaces, Pane::LayoutView, Pane::LayoutProperties, Pane::Tool(T::Buildings), Pane::Tool(T::Machining)]),
         (tr_const!("Wiring and mounting"), vec![Pane::WiringChecklist, Pane::WiringWorkbench]),
         (tr_const!("Lighting"), vec![Pane::LightingView, Pane::Tool(T::Lighting), Pane::Tool(T::LightingResults), Pane::Tool(T::LightingYear)]),
@@ -700,7 +711,7 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
         (tr_const!("Connections"), tools(&[T::Cables, T::Potentials, T::ConnectionClasses, T::Harnesses, T::FieldWiring])),
         (
             tr_const!("Project data"),
-            tools(&[T::Reports, T::BillOfMaterials, T::ReportBlocks, T::ReportDesigner, T::Tables, T::ImportPreview, T::Languages, T::Configurator, T::ProjectTemplate, T::Projects]),
+            tools(&[T::Reports, T::MonitoredParts, T::BillOfMaterials, T::ReportBlocks, T::ReportDesigner, T::Tables, T::ImportPreview, T::Languages, T::Configurator, T::ProjectTemplate, T::Projects]),
         ),
         (tr_const!("Revisions"), tools(&[T::Revisions, T::History, T::Compare, T::ChangeRequests, T::Branches, T::Git])),
         (tr_const!("Tools"), tools(&[T::SessionLog, T::ReplayConflicts, T::Assistant, T::Electrical, T::Simulation, T::Timing, T::PlcProgram, T::Inspection, T::Process, T::Integration, T::ProjectServer, T::Vault])),

@@ -135,7 +135,7 @@ fn is_zero_mm(v: &f32) -> bool {
 
 impl LayoutView {
     /// The view settings a view keeps, named as the commands of the editor that switch them.
-    pub const SETTINGS: [&'static str; 17] = [
+    pub const SETTINGS: [&'static str; 18] = [
         "layout_wires",
         "layout_duct_fill",
         "layout_network",
@@ -152,6 +152,7 @@ impl LayoutView {
         "layout_hide_ceiling",
         "layout_hide_pv_modules",
         "layout_see_through_pv",
+        "layout_hide_harnesses",
         "layout_open_ducts",
     ];
     /// The largest pitch in degrees: the 3D view never looks straight down or up.
@@ -1223,6 +1224,14 @@ pub struct PanelItem {
     /// turned); empty: the part's own holes and cutouts.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub pattern: String,
+    /// Left out of the drilling pattern and the programs of the machines: its holes and
+    /// cutouts are made by hand or are there already. `Some(false)`: the machine makes them,
+    /// whatever the surface says; none: as the surface ([`super::manufacturing::Strategy::by_hand`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub not_machined: Option<bool>,
+    /// Free space round it given by hand, before that of its part.
+    #[serde(skip_serializing_if = "OwnClearances::is_empty")]
+    pub clearances: OwnClearances,
     /// Parametric position relative to the edges of its face.
     #[serde(skip_serializing_if = "Anchor::is_free")]
     pub anchor: Anchor,
@@ -2138,6 +2147,31 @@ impl PanelRules {
     /// The rule for two classes: the first that names both.
     pub fn rule(&self, a: &str, b: &str) -> Option<&ClassRule> {
         self.classes.iter().find(|r| r.matches(a, b))
+    }
+}
+
+/// The free space round an item on its face given by hand, mm; a side without a value has that of the part.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct OwnClearances {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub above: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub below: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right: Option<f32>,
+}
+
+impl OwnClearances {
+    pub fn is_empty(&self) -> bool {
+        *self == OwnClearances::default()
+    }
+
+    /// These, and those of `other` on the sides without one.
+    pub fn or(self, other: OwnClearances) -> OwnClearances {
+        OwnClearances { above: self.above.or(other.above), below: self.below.or(other.below), left: self.left.or(other.left), right: self.right.or(other.right) }
     }
 }
 

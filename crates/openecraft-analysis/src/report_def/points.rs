@@ -5,7 +5,7 @@ use super::{measured, text_value, DerivedRows, Target};
 use crate::reports::{pin_place, sorted_cables};
 use openecraft_core::cable_ends::{connections_of, Shown};
 use openecraft_core::format_lang::Value;
-use openecraft_core::model::{natural_cmp, Project};
+use openecraft_core::model::{natural_cmp, Project, StripReport};
 use openecraft_core::netlist::{pin_designation, Connection, Netlist, PinRef};
 use openecraft_core::properties::DerivedKind;
 use openecraft_core::symbols::{Func, PinKind};
@@ -87,20 +87,27 @@ fn addresses<'a>(prj: &Project, nl: &'a Netlist) -> impl Fn(u64) -> Value + 'a {
 }
 
 /// The terminals of the strips with the connections on their external and internal side; `page` is that of the target.
-/// A terminal with nothing connected has one row without a side and a target.
+/// A terminal with nothing connected has one row without a side and a target. `listed`: the terminal connection diagram
+/// shows the strip.
 pub(super) fn terminals(prj: &Project, conns: &[Connection], nl: &Netlist) -> DerivedRows {
     let address = addresses(prj, nl);
     let mut points = Points::new(DerivedKind::Terminal, prj, conns);
-    for strip in openecraft_core::strips::strip_tags(prj) {
-        let below = prj.strips.get(&strip).is_some_and(|d| d.external_below);
-        for term in openecraft_core::strips::terminals(prj, &strip) {
+    let tags = openecraft_core::strips::strip_tags(prj);
+    // The pages are gone through once, not for every strip and terminal.
+    let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
+    for strip in &tags {
+        let below = prj.strips.get(strip).is_some_and(|d| d.external_below);
+        let listed = prj.strip_listed(strip, StripReport::TerminalConnections);
+        let of_strip = openecraft_core::strips::strip_terminal_type(prj, strip);
+        for term in openecraft_core::strips::terminals(prj, strip) {
             let def = prj.symbol(&prj.pages[term.page].symbols[term.sym].sym);
             let side = |bottom: bool, side: Side| {
                 let pins = def.as_ref().map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
                 pins.into_iter().map(move |pin| (PinRef { page: term.page, sym: term.sym, pin }, Some(side)))
             };
             let sides: Vec<_> = side(below, (tr("External"), "external")).chain(side(!below, (tr("Internal"), "internal"))).collect();
-            points.push(&[text_value(&strip), text_value(&term.key)], &sides, &[address(term.id)]);
+            let kind = tr(openecraft_core::strips::terminal_type_in(prj, &prj.pages[term.page].symbols[term.sym], || of_strip));
+            points.push(&[text_value(strip), text_value(&term.key)], &sides, &[address(term.id), Value::Bool(listed), text_value(kind)]);
         }
     }
     points.rows()
@@ -195,6 +202,7 @@ pub(super) fn cores(prj: &Project, conns: &[Connection]) -> DerivedRows {
                     text_value(potential),
                     text_value(if cross_section.is_empty() { &cable.cross_section } else { cross_section }),
                     Value::Bool(reserve),
+                    text_value(cable.pair_of(&core)),
                 ];
                 rows.push((cells, leads));
             };

@@ -4,7 +4,6 @@ use crate::geom::P;
 use crate::model::page_types::DeviceScope;
 use crate::model::{natural_cmp, InterruptionMode, Page, Project, SymbolInst};
 use crate::properties::{by_place, device_role, DeviceRole};
-use crate::structure;
 use crate::symbols::{Func, PinKind};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::Weak;
@@ -20,7 +19,7 @@ impl Loc {
     /// Complete cross reference, e.g. `/3.4` or `=A1+CAB1&EFS/3.4`.
     pub fn reference(&self, prj: &Project) -> String {
         let page = &prj.pages[self.page];
-        format!("{}{}", structure::page_designation(page), crate::frame::reference(prj, self.page, self.pos))
+        format!("{}{}", prj.page_designation(page), crate::frame::reference(prj, self.page, self.pos))
     }
 
     /// Cross reference as shown on page `from` ([`crate::properties::position_from`]).
@@ -204,6 +203,12 @@ pub struct Index {
     pub interruptions: Shared<BTreeMap<String, Vec<Loc>>>,
     /// The sources of stars among them ([`crate::references::star_source`]), by name.
     pub star_sources: Shared<BTreeMap<String, Vec<Loc>>>,
+    /// The points given a place among those of their name ([`crate::references::set_order`]) with its key; a name not
+    /// in here is in schematic order.
+    pub by_hand: Shared<BTreeMap<String, Vec<(Loc, String)>>>,
+    /// The definition lines of each cable by its tag, in the order of the pages: `sym_id` is the
+    /// line, `pos` its left end (see [`crate::references::cable_lines`]).
+    pub cable_lines: Shared<BTreeMap<String, Vec<Loc>>>,
     /// Where the conductors of the interruption points of a page land, filled when a
     /// cross reference text asks for it: page -> symbol id -> (symbol index, pin)
     /// (see [`crate::references::landing`]).
@@ -214,18 +219,26 @@ pub struct Index {
     tag_pages: TagPages,
 }
 
+/// The cable definition lines of `page` with the tags of their cables, `Loc::page` 0.
+pub(crate) fn cable_lines(page: &Page) -> impl Iterator<Item = (&str, Loc)> {
+    page.cable_defs.iter().filter(|d| !d.cable.is_empty()).map(|d| {
+        let pos = if (d.b.x, d.b.y) < (d.a.x, d.a.y) { d.b } else { d.a };
+        (d.cable.as_str(), Loc { page: 0, sym_id: d.id, pos })
+    })
+}
+
 impl Index {
     pub fn build(prj: &Project) -> Index {
         crate::references::install();
-        Self::collect(prj, |_| true)
+        Self::collect(prj, |_| true, true)
     }
 
     /// The index with the functions of one device alone, for a single question about it.
     pub fn of_device(prj: &Project, tag: &str) -> Index {
-        Self::collect(prj, |s| s.tag == tag)
+        Self::collect(prj, |s| s.tag == tag, false)
     }
 
-    fn collect(prj: &Project, wanted: impl Fn(&SymbolInst) -> bool) -> Index {
+    fn collect(prj: &Project, wanted: impl Fn(&SymbolInst) -> bool, lines: bool) -> Index {
         let mut idx = Index::default();
         for (pi, page) in prj.pages.iter().enumerate() {
             // Of a schematic or overview page that is not analysed only the single-line
@@ -233,6 +246,11 @@ impl Index {
             let scope = prj.device_scope(page);
             if scope == DeviceScope::Nothing {
                 continue;
+            }
+            if scope == DeviceScope::Functions {
+                for (tag, loc) in cable_lines(page).filter(|_| lines) {
+                    idx.cable_lines.entry(tag.to_string()).or_default().push(Loc { page: pi, ..loc });
+                }
             }
             for s in page.symbols.iter().filter(|s| wanted(s)) {
                 let Some(def) = prj.symbol(&s.sym) else { continue };
@@ -242,6 +260,9 @@ impl Index {
                         idx.interruptions.entry(s.interruption_key()).or_default().push(loc);
                         if crate::references::star_source(s) {
                             idx.star_sources.entry(s.interruption_key()).or_default().push(loc);
+                        }
+                        if !s.sort_key.is_empty() {
+                            idx.by_hand.entry(s.interruption_key()).or_default().push((loc, s.sort_key.clone()));
                         }
                     }
                 } else if let Some(role) = device_role(scope, &def, s) {
@@ -261,21 +282,25 @@ impl Index {
         self.tag_pages.of(prj, tag)
     }
 
-    /// The counterparts an interruption point refers to (see [`InterruptionMode`]), in
-    /// schematic order. A name with a source of a star is a star: the source refers to all points that are none, the
-    /// others to the source, or to each of several.
-    pub fn interruption_targets(&self, prj: &Project, name: &str, me: u64) -> Vec<Loc> {
-        let Some(locs) = self.interruptions.get(name) else { return Vec::new() };
-        let mut all: Vec<Loc> = locs.clone();
+    /// The interruption points of a name (its [`SymbolInst::interruption_key`]) in their order: those given a place by
+    /// hand ([`crate::references::set_order`]) first, then the others in schematic order.
+    pub fn interruption_points(&self, prj: &Project, name: &str) -> Vec<Loc> {
+        let mut all = self.interruptions.get(name).cloned().unwrap_or_default();
+        all.sort_by_key(|l| l.page);
+        sort_pages(prj, &mut all, |_| true);
+        if let Some(keyed) = self.by_hand.get(name) {
+            let keys: HashMap<u64, &str> = keyed.iter().map(|(l, key)| (l.sym_id, key.as_str())).collect();
+            all.sort_by_key(|l| keys.get(&l.sym_id).map_or((true, ""), |key| (false, *key)));
+        }
+        all
+    }
+
+    /// The points of a name without an order by hand: in the order of their pages, and in schematic order on the pages
+    /// the counterparts of the point `me` are taken from.
+    fn near_points(&self, prj: &Project, name: &str, me: u64) -> Vec<Loc> {
+        let mut all = self.interruptions.get(name).cloned().unwrap_or_default();
         all.sort_by_key(|l| l.page);
         let Some(mine) = all.iter().find(|l| l.sym_id == me).map(|l| l.page) else { return Vec::new() };
-        if let Some(sources) = self.star_sources.get(name) {
-            let source = |l: &Loc| sources.iter().any(|s| s.sym_id == l.sym_id);
-            let of_source = sources.iter().any(|s| s.sym_id == me);
-            all.retain(|l| source(l) != of_source);
-            sort_pages(prj, &mut all, |_| true);
-            return all;
-        }
         let first = all[0].page;
         let (before, after) = (all.iter().rev().find(|l| l.page < mine).map(|l| l.page), all.iter().find(|l| l.page > mine).map(|l| l.page));
         // The order within a page reads its frame: a potential runs over every page, so only the pages the
@@ -286,6 +311,24 @@ impl Index {
             InterruptionMode::Pairs | InterruptionMode::Chain => page == mine || Some(page) == before || Some(page) == after,
         };
         sort_pages(prj, &mut all, taken);
+        all
+    }
+
+    /// The counterparts an interruption point refers to (see [`InterruptionMode`]), in their order
+    /// ([`Self::interruption_points`]). A name with a source of a star is a star: the source refers to all points that
+    /// are none, the others to the source, or to each of several.
+    pub fn interruption_targets(&self, prj: &Project, name: &str, me: u64) -> Vec<Loc> {
+        if let Some(sources) = self.star_sources.get(name) {
+            let source = |l: &Loc| sources.iter().any(|s| s.sym_id == l.sym_id);
+            let of_source = sources.iter().any(|s| s.sym_id == me);
+            let mut all = self.interruption_points(prj, name);
+            if !all.iter().any(|l| l.sym_id == me) {
+                return Vec::new();
+            }
+            all.retain(|l| source(l) != of_source);
+            return all;
+        }
+        let all = if self.by_hand.contains_key(name) { self.interruption_points(prj, name) } else { self.near_points(prj, name, me) };
         let Some(at) = all.iter().position(|l| l.sym_id == me) else { return Vec::new() };
         match prj.xref.interruptions {
             InterruptionMode::All => all.into_iter().filter(|l| l.sym_id != me).collect(),
@@ -315,15 +358,21 @@ fn sort_pages(prj: &Project, all: &mut [Loc], taken: impl Fn(usize) -> bool) {
     }
 }
 
-/// From page to page ([`InterruptionMode::Chain`]): the points of one name `all`, in schematic order, that the
+/// The pages a chain through the points `all` of one name runs over, each once, in the order of its first point: an order
+/// by hand may come back to a page.
+pub fn chain_pages(all: &[Loc]) -> Vec<usize> {
+    let mut seen = std::collections::HashSet::new();
+    all.iter().map(|l| l.page).filter(|page| seen.insert(*page)).collect()
+}
+
+/// From page to page ([`InterruptionMode::Chain`]): the points of one name `all`, in their order, that the
 /// point `at` refers to, and whether they run the other way. The points of the first page go on and those of the
 /// last page come from before, whatever their arrows, unless that page has points of both directions; the others go
 /// as [`outgoing`] says, and one that goes on from the last page has no counterpart yet. A point goes on to the
 /// next page of the name (comes from the previous one) and refers to the points there that come in (go out), or to
 /// all points there when none does (`false`). On one page the points refer to each other.
 pub fn chain_targets(prj: &Project, all: &[Loc], at: usize) -> (Vec<Loc>, bool) {
-    let mut pages: Vec<usize> = all.iter().map(|l| l.page).collect();
-    pages.dedup();
+    let pages = chain_pages(all);
     let (first, last) = (pages[0], pages[pages.len() - 1]);
     if first == last {
         return (all.iter().filter(|l| l.sym_id != all[at].sym_id).copied().collect(), true);

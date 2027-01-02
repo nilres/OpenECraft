@@ -42,6 +42,13 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   commande et les agents d'IA. Un champ de répartition apporte ses rails de montage, un
   par rangée (données d'article `Device rows`, sinon un par rangée de ses
   `Module spaces`, espacées de `Row spacing` ; tout autre champ avec `Device rows: n`) : les appareils y sont placés et suivent le champ.
+- **Un appareil sans schéma :** un article glissé de la gestion des articles sur une face d'une
+  armoire y devient un nouvel appareil, sauf s'il est un accessoire de l'armoire ou d'un appareil
+  qu'elle contient. Il a la définition de fonction du groupe de produits de son article (un
+  variateur de fréquence, un disjoncteur avec les pôles de son article), le prochain repère libre
+  de ses lettres et la structure des appareils de l'armoire, et il apporte les accessoires que son
+  article exige. Un article dont le groupe de produits n'est pas un appareil, comme une étiquette,
+  n'est pas accepté. Commande : `place_part_device`.
 - Un champ de la grille est dessiné tel qu'il est construit : un cadre de deux profilés
   latéraux, qui porte les rails d'un champ de distribution, sur des équerres vissées sur
   les supports de l'armoire derrière lui, et devant lui son capot plastique avec une
@@ -68,6 +75,29 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   placer » avec leurs dimensions réelles issues des données d'articles (contacteur +
   bloc auxiliaire s'additionnent en profondeur, les borniers sont aussi longs que
   leurs bornes et leurs réserves) et accrochés sur les rails ; rotation, suppression.
+- Plusieurs appareils en une fois : Ctrl+clic ou Maj+clic les choisit dans la liste, *Placer
+  … appareils en rangée* prend tous ceux qu'elle montre (le filtre la réduit). Un clic pose
+  le premier et chaque autre à côté du précédent : dans la direction et avec l'*Écart*
+  réglés au-dessus de la vue (`R` tourne la direction), au-delà de ce qui gêne. Une rangée
+  suit le rail où se trouve le premier et finit avec lui ; à côté d'un rail elle finit avec
+  la face, et en travers de son rail elle n'a qu'un appareil. Ceux qui ne trouvent pas de
+  place restent à placer au clic suivant. Dans une salle, les appareils se placent un par un.
+  Commande : `place_devices_in_row`.
+- Les *Options de placement* au-dessus de la vue disent comment un appareil, une rangée, un accessoire,
+  un rail, une goulotte ou un jeu de barres est placé dans une armoire, et l'aperçu montre ce que fait
+  le clic. *Point d'accroche* : le point qui pend au pointeur, pour une rangée celui de son premier
+  appareil. *Décalage* : à quelle distance du point cliqué il va. *Centré* : au milieu de l'espace
+  libre, entre ses voisins, sinon sur son rail ou sa face : un appareil le long de son rail, une rangée
+  entière, un rail ou une goulotte le long de sa longueur. Ce qui ne tient pas entre eux va comme sans
+  l'option. *Nombre* (accessoires, rails, goulottes, barres) le répète dans une direction avec un écart,
+  autant de fois qu'il y a de place. *Longueur* (rails, goulottes, barres) prend celle de l'espace libre,
+  celle de toute la face ou de la plaque de montage, ou celle du rail ou de la goulotte la plus proche
+  de même direction : les deux extrémités de celui d'à côté, la longueur de celui en ligne. *Plan de
+  perçage* (appareils et accessoires dont l'article en a d'autres) le monte avec l'un d'eux, dans une
+  rangée chaque appareil dont l'article l'a. *Distances* (appareils et accessoires) lui donne à la main
+  un espace libre de chaque côté. Les options restent réglées jusqu'à *Réinitialiser*. Les
+  commandes `place_cabinet_device`, `place_part_device`, `place_devices_in_row`, `place_accessory` et `place_profile`
+  prennent les mêmes options.
 - **Point d'accroche et point de montage.** Un élément glissé seul ou placé est tenu par l'un
   de ses points, le *point d'accroche* (rouge) : les bords et le milieu du clip de rail d'un
   appareil, les coins, les milieux des bords et le milieu de son dos, ou les perçages et les points d'accroche de son
@@ -276,12 +306,22 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   *Juxtaposition entière* les armoires juxtaposées avec elle, dessinée en 3D en polygones
   à ombrage plat, pour que le PDF, le SVG et le DXF montrent l'armoire construite. Une
   page porte plusieurs vues côte à côte à une même échelle (celle de la page ou la plus
-  grande qui tient) : avant, arrière, côté gauche ou droit, dessus, dessous ou isométrique,
-  chacune avec les portes fermées ou omises (*Portes fermées*), la largeur et la hauteur
-  hors tout cotées (*Cotes hors tout*) et, si on le souhaite, placée en un point de la
-  page (*Placé*). La première vue peut être coupée, éclatée et porter des cotes
-  manuelles. Commandes : `add_page --kind model_view`, `set_page --view --lineup --scale`,
-  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
+  grande qui tient), ou disposées librement par glisser-déposer d'un cadre aperçu avec
+  la poignée de déplacement ou aux touches fléchées (avec Maj une seule vue, avec Alt
+  sans magnétisme, Échap annule) : avant, intérieur de porte (*Porte (intérieur)*, aussi
+  sur les plans d'implantation), arrière, côté gauche ou droit, dessus, dessous ou
+  isométrique, chacune avec sa propre armoire, échelle, portes (*Portes fermées* avec
+  repères et plaques de légende encadrées en façade), juxtaposition (*Juxtaposition
+  entière* avec contours d'armoires), plan de coupe, vue éclatée, recadrage (*Recadrer
+  la vue*) ou vue de détail (*Ajouter une vue de détail*), cotes hors tout et cotes 2D
+  personnalisées (*Ajouter une cote*), titres et descriptions ainsi que repères
+  d'appareils 3D projetés (fond transparent ou rempli) avec légende déplaçable.
+  L'onglet contextuel *Vue modèle* et le volet Propriétés offrent tous les réglages de vue,
+  de cote et de page ; *Paramètres › Vue modèle* fixe ce que reçoivent les nouvelles pages.
+  Textes, graphismes, images et cotes de dessin peuvent être tracés par-dessus les vues.
+  Commandes : `add_page --kind model_view`,
+  `set_page --view --lineup --scale --enclosure_info --show_scale --tag_legend_at`,
+  `set_model_view`, `set_model_dimension`, `set_model_defaults`.
   *Avant, dessus et dessous* crée ces trois vues : l'avant à gauche, à côté le dessus
   au-dessus du dessous.
 - Saut entre un appareil du schéma et son emplacement dans l'implantation d'armoire.
@@ -357,6 +397,14 @@ on vérifie la pénétration, et pas seulement leurs boîtes englobantes. Les ba
 cuivre placées sont aussi contrôlées par rapport aux éléments et entre elles, une
 extrémité raccordée pas par rapport à ce à quoi elle est raccordée.
 
+La taille d'un appareil ou d'un accessoire vient de son article et se modifie à la main dans ses
+propriétés ; *Taille de l'article* reprend celle de l'article. Les *Distances* qui s'y trouvent
+(au-dessus, au-dessous, à gauche, à droite) passent avant celles de l'article, pour les contrôles
+et pour ce qui est placé en rangée ou répété : deux d'entre eux sont écartés de l'écart donné, ou
+de la plus grande de leurs distances si elle est supérieure. *Distances de l'article* les retire.
+Commande : `set_panel_item` avec `part_size`, `clearance_above`, `clearance_below`,
+`clearance_left`, `clearance_right` et `part_clearances`.
+
 ## Porte de l'armoire
 
 Les appareils de commande et de signalisation (boutons-poussoirs, voyants …) sont
@@ -380,8 +428,9 @@ monté dans la porte, pas devant lui sur la plaque.
 
 Un appareil dont l'article a d'autres plans de perçage (ceux d'un article EPLAN pour le
 raccordement arrière ou tourné de 90°) est monté avec l'un d'eux sous *Plan de perçage*
-dans ses propriétés (`pattern` de `set_panel_item` ; l'élément liste les `patterns` de
-son article) : ses perçages et découpes remplacent ceux de l'article dans la face, avec
+dans ses propriétés ou lors du placement (`pattern` de `set_panel_item` et des commandes
+qui placent des éléments ; l'élément liste les `patterns` de son article). Placé à nouveau,
+il garde ce plan : ses perçages et découpes remplacent ceux de l'article dans la face, avec
 la taille de perçage de l'article là où le plan n'en a pas ; un appareil dans la porte
 garde sa découpe de porte lorsque le plan n'a pas de découpes. Un plan que son article
 n'a pas (ou plus) est percé avec celui de l'article, et les contrôles de fabrication le
@@ -451,6 +500,25 @@ d'article (`Mounting holes: M5: 9,12; 69,72`) ou deux trous par défaut ; **expo
 par armoire et par face en DXF ou DWG (contour, un calque par diamètre de trou,
 découpes, celles qui sont tournées ou arrondies par leur contour) ou CSV (avec la
 rotation et le rayon d'angle de chaque découpe).
+
+Un article sans trous de fixation, ou sans découpe pour la porte, est percé par
+supposition : deux trous dans des coins opposés, une découpe selon son contour (Ø 22,5 mm
+pour les appareils de commande et de signalisation). Le contrôle *Données de perçage*
+nomme ces éléments, et `machining_plan` et `cnc_program` les listent (`assumed`).
+*Usinage* dans les propriétés d'un élément, désactivé (`set_panel_item machining=false`),
+omet ses trous et découpes du plan de perçage et des programmes, pour ce qui est fait à la
+main ou déjà présent (`left_out` liste l'élément). Ses vis restent dans la nomenclature,
+le plan d'implantation montre toujours ses trous et découpes, et les contrôles comptent
+toujours leurs distances.
+
+La surface donne la valeur de départ : *Fait par la machine* sous *Stratégie d'usinage* du
+volet *Usinage* (`machining_strategy by_hand=side_panel,bottom`) a la plaque de montage, la
+porte, la paroi latérale, la paroi arrière, le toit, le fond, la séparation, le cadre pivotant
+et la barrière, d'abord tous faits par la machine. Le réglage propre à l'élément l'emporte, et
+*Comme sa surface* (`machining_preset=true`) le retire. Les perçages des rails et des goulottes
+sont répartis régulièrement entre les deux extrémités. Comptés depuis un côté du projet
+(`horizontal_from=left` ou `right`, `vertical_from=top` ou `bottom`), ils gardent l'écart
+complet depuis cette extrémité.
 
 Un rail de montage est toujours vissé ou riveté (*Fixation* dans ses propriétés : trou
 taraudé, trou de passage avec écrou, écrou à sertir, rivet aveugle ou goujon soudé ;
@@ -533,6 +601,11 @@ le calque des filetages (`thread_circle`). `file_name` accepte `{project}`, `{en
 `csv`), qui écrit chaque tôle avec un perçage ou une découpe dans un fichier ZIP. Les angles
 arrondis des découpes et les extrémités des trous oblongs sont des arcs en DXF et DWG.
 
+`nc_zip` et les programmes (`cnc_programs`) prennent aussi une sélection : `faces=door,left`
+pour quelques tôles et `items=-K1,-K2` (repères ou identifiants) pour les seuls perçages et
+découpes de quelques éléments, d'une armoire ou de tout le projet. Les barres de cuivre ne font
+partie d'aucune sélection.
+
 Un perçage sans foret ou poinçon de sa taille est fraisé ou grignoté, ou laissé au travail
 manuel. La stratégie peut prendre à la place l'outil plus petit ou plus grand suivant
 (`machining_strategy next_tool=bigger next_limit=0.3`), mais pas pour l'avant-trou d'un filetage
@@ -597,7 +670,9 @@ le tableau ce qui n'est pas fait comme dessiné, avec la raison. La machine d'un
 tableau. *Stratégie d'usinage* a les réglages de `machining_strategy`, *Machines et outils* les machines
 avec leurs outils, leurs exceptions, leur format de programme et leurs noms ; une machine modifiée est
 enregistrée avec *Appliquer*, en une seule étape d'annulation. L'icône d'une ligne enregistre son
-programme, *Enregistrer les programmes…* tous dans un fichier ZIP (l'export `cnc_programs`), et
+programme, *Enregistrer les programmes…* tous dans un fichier ZIP (l'export `cnc_programs`),
+*Enregistrer les faces cochées…* ceux des lignes cochées, *Enregistrer les éléments sélectionnés…* des
+programmes avec seulement les éléments sélectionnés dans l'implantation, et
 *Transmettre comme ordre* les enregistre comme ordre de fabrication.
 
 ## Câblage virtuel et taux de remplissage des goulottes

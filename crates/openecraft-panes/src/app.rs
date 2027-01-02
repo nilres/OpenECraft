@@ -47,22 +47,30 @@ pub mod cross_select_ui;
 pub mod dialog;
 pub mod dock_ui;
 pub mod edge_tabs_ui;
+pub mod monitored_ui;
 pub mod monitors_ui;
+pub mod model_views_ui;
 pub mod mounting_views_ui;
 pub mod page_views_ui;
 pub mod pane_windows_ui;
 pub mod project_windows_ui;
 pub mod files;
 pub mod find_ui;
+pub mod function_texts_ui;
 pub mod go_to_ui;
 pub mod help_pane;
 pub mod layout_panes;
 pub mod insert_center_ui;
+pub mod adapt_ui;
+pub mod copy_between_ui;
 pub mod navigator;
 pub mod plc_pane;
+pub mod member_numbers_ui;
 pub mod strips_pane;
 pub mod pane_views;
+pub mod terminal_optimize_ui;
 pub mod unplaced_pane;
+pub mod device_merge_ui;
 pub mod devices_pane;
 pub mod numbering_ui;
 pub mod properties_panel;
@@ -89,6 +97,7 @@ pub mod buildings_ui;
 pub mod floor_plan_ui;
 pub mod installation_ui;
 pub mod harness_ui;
+pub mod harnesses_pane;
 pub mod integration_ui;
 pub mod languages_ui;
 pub mod lighting_ui;
@@ -106,7 +115,11 @@ pub mod records_ui;
 pub mod plug_sides_ui;
 pub mod plugs_ui;
 pub mod tables_ui;
+pub mod page_filter_ui;
+pub mod page_list_ui;
+pub mod page_preview_ui;
 pub mod pages_ui;
+pub mod page_types_ui;
 pub mod page_dnd;
 pub mod page_move_ui;
 pub mod sections_ui;
@@ -116,6 +129,7 @@ pub mod potentials_ui;
 pub mod connection_classes_ui;
 pub mod projects_ui;
 pub mod properties_ui;
+pub mod property_editors_ui;
 pub mod structure_bulk_ui;
 pub mod structure_ui;
 pub mod preplanning_ui;
@@ -216,6 +230,8 @@ pub struct ShellState {
     pub frame_stats: bool,
     /// How cross references of new projects name the target page.
     pub xref_page: openecraft_core::model::XrefPage,
+    /// The name of the working section the page list was limited to last, for the next start; empty: all pages.
+    pub page_filter: String,
     /// Extend the schematic placement crosshair to the edges of the canvas.
     pub full_crosshair: bool,
     /// Multiple copy places the copies with the mouse, not at a distance in mm.
@@ -253,6 +269,8 @@ pub struct ShellState {
     pub updates: crate::updater::Policy,
     /// What new mounting layout pages get as their defaults (Settings › Mounting layout).
     pub mounting_defaults: openecraft_core::model::MountingDefaults,
+    /// What new 3D model view pages get as their defaults (Settings › Model view).
+    pub model_defaults: openecraft_core::model::MountingDefaults,
     /// The release the user skipped: a check at start passes it over.
     pub skipped_version: String,
     /// The title bar shows the button of the Discord server.
@@ -313,6 +331,7 @@ impl Default for ShellState {
             view_3d: crate::panel_ui::Prefs3d::default(),
             frame_stats: false,
             xref_page: openecraft_core::model::XrefPage::Full,
+            page_filter: String::new(),
             full_crosshair: false,
             copy_with_mouse: false,
             dynamic_input: true,
@@ -329,6 +348,7 @@ impl Default for ShellState {
             update_check: true,
             updates: crate::updater::Policy::default(),
             mounting_defaults: Default::default(),
+            model_defaults: Default::default(),
             skipped_version: String::new(),
             discord_button: true,
             system_title_bar: false,
@@ -422,6 +442,8 @@ pub enum Deferred {
     Focus(String, bool),
     /// An item of the panel layout shown there: enclosure, item id, in the 3D view.
     FocusItem(usize, u64, bool),
+    /// An enclosure shown in the panel layout.
+    FocusEnclosure(usize),
     /// A page shown (and an item on it selected) by a reference: where a frozen page sends it.
     Goto(usize, u64),
     /// A page shown in the page pane worked in, frozen or not; `true`: opened, not turned

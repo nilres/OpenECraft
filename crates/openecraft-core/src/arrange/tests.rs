@@ -98,6 +98,32 @@ fn multiple_copies_of_a_contact_bring_no_parts() {
     assert_eq!(PartRef::materials(&prj.devices["-K1"].parts), PartRef::materials(&parts));
 }
 
+/// Two horizontal wires of 20 to 100 mm, the third only of 20 to 40 mm, with a point on each.
+fn page_with_points() -> (Project, BTreeSet<u64>) {
+    let mut prj = Project::default();
+    for (i, (y, to, x)) in [(40.0, 100.0, 60.0), (50.0, 100.0, 72.0), (60.0, 40.0, 30.0)].into_iter().enumerate() {
+        let line = i as u64 + 1;
+        prj.pages[0].wires.push(Wire { id: line, a: p(20.0, y), b: p(to, y), ..Default::default() });
+        let mut c = ConnDef { id: line + 10, pos: p(x, y), ..Default::default() };
+        c.bind(&prj.pages[0].wires);
+        prj.pages[0].conn_defs.push(c);
+    }
+    (prj, [11, 12, 13].into())
+}
+
+#[test]
+fn definition_points_are_aligned_along_their_wires() {
+    let (mut prj, sel) = page_with_points();
+    let at = |prj: &Project| prj.pages[0].conn_defs.iter().map(|c| c.pos).collect::<Vec<_>>();
+    assert_eq!(align(&mut prj, 0, &sel, Align::Right), 1, "the short wire does not reach");
+    assert_eq!(at(&prj), [p(72.0, 40.0), p(72.0, 50.0), p(30.0, 60.0)]);
+    assert!((prj.pages[0].conn_defs[0].t - 0.65).abs() < 1e-4);
+    assert_eq!(align(&mut prj, 0, &sel, Align::Left), 2);
+    assert_eq!(at(&prj), [p(30.0, 40.0), p(30.0, 50.0), p(30.0, 60.0)]);
+    assert_eq!(align(&mut prj, 0, &sel, Align::Top), 0, "a point does not leave its wire");
+    assert_eq!(at(&prj), [p(30.0, 40.0), p(30.0, 50.0), p(30.0, 60.0)]);
+}
+
 #[test]
 fn typed_points() {
     assert_eq!(parse_point("40 80", None), Some(p(40.0, 80.0)));
@@ -121,4 +147,82 @@ fn typed_points() {
     assert_eq!(parse_point("nan 1", None), None);
     assert_eq!(parse_point("@1 infinity", Some(p(0.0, 0.0))), None);
     assert_eq!(parse_point("@1e38 0", Some(p(f32::MAX, 0.0))), None, "an overflow too");
+}
+
+#[test]
+fn a_copy_that_keeps_the_tags_joins_the_device() {
+    let mut prj = crate::sample::demo_project();
+    let (page, coil) = prj.pages.iter().enumerate().find_map(|(i, pg)| Some((i, pg.symbols.iter().find(|s| s.tag == "-K1" && !s.auxiliary && crate::placements::draws_main(&prj, s))?.id))).unwrap();
+    let (tags, parts) = (prj.all_tags().len(), prj.devices["-K1"].clone());
+    let functions = |prj: &Project| prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == "-K1").count();
+    let before = functions(&prj);
+    let to = prj.pages.len() - 1;
+    let mut kept = prj.clone();
+    let ids = copy_to(&mut kept, page, &BTreeSet::from([coil]), to, 2, p(5.0, 0.0), ops::PasteTags::Keep);
+    assert_eq!((functions(&kept), kept.all_tags().len()), (before + 2, tags), "no new device");
+    let copies: Vec<_> = kept.pages[to].symbols.iter().filter(|s| ids.contains(&s.id)).collect();
+    assert!(copies.len() == 2 && copies.iter().all(|s| s.auxiliary), "the device keeps its main function");
+    assert_eq!(kept.devices["-K1"].parts, parts.parts);
+    // Without it the copies are devices of their own, as before.
+    copy_to(&mut prj, page, &BTreeSet::from([coil]), to, 2, p(5.0, 0.0), ops::PasteTags::New);
+    assert_eq!((functions(&prj), prj.all_tags().len()), (before, tags + 2));
+}
+
+#[test]
+fn kept_tags_go_to_a_device_of_their_own_where_the_project_has_none() {
+    let prj = crate::sample::demo_project();
+    let (page, coil) = prj.pages.iter().enumerate().find_map(|(i, pg)| Some((i, pg.symbols.iter().find(|s| s.tag == "-K1" && !s.auxiliary && crate::placements::draws_main(&prj, s))?.id))).unwrap();
+    let clip = ops::copy_with_data(&prj, page, &BTreeSet::from([coil]));
+    let mut other = Project::default();
+    let ids = ops::paste_as(&mut other, 0, &clip, p(100.0, 100.0), ops::PasteTags::Keep).items;
+    let s = other.pages[0].symbols.iter().find(|s| ids.contains(&s.id)).unwrap();
+    assert!(s.tag.ends_with("-K1") && !s.auxiliary);
+}
+
+#[test]
+fn kept_tags_leave_functions_without_a_tag_as_they_are() {
+    let mut prj = crate::sample::demo_project();
+    let (page, coil) = prj.pages.iter().enumerate().find_map(|(i, pg)| Some((i, pg.symbols.iter().find(|s| s.tag == "-K1" && !s.auxiliary && crate::placements::draws_main(&prj, s))?.id))).unwrap();
+    let mut clip = ops::copy_with_data(&prj, page, &BTreeSet::from([coil]));
+    clip.symbols.iter_mut().for_each(|s| s.set_tag(String::new()));
+    for x in [100.0, 150.0] {
+        let ids = ops::paste_as(&mut prj, page, &clip, p(x, 100.0), ops::PasteTags::Keep).items;
+        assert!(prj.pages[page].symbols.iter().filter(|s| ids.contains(&s.id)).all(|s| s.tag.is_empty() && !s.auxiliary), "no device to join");
+    }
+}
+
+#[test]
+fn a_device_pasted_to_number_later_gets_its_tag_from_a_run_that_leaves_the_others() {
+    use crate::numbering::{open_tags, plan_devices, renumber_devices, DeviceNumbering};
+    let mut prj = crate::sample::demo_project();
+    let page = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.tag == "-K1")).unwrap();
+    let sel: BTreeSet<u64> = prj.pages[page].symbols.iter().filter(|s| s.tag == "-K1").map(|s| s.id).collect();
+    let (tags, counters) = (prj.all_tags(), prj.numbering.clone());
+    // A run numbers what is drawn on schematic pages.
+    let to = prj.pages.iter().rposition(|pg| pg.kind == crate::model::PageKind::Schematic).unwrap();
+    let first = copy_to(&mut prj, page, &sel, to, 2, p(5.0, 0.0), ops::PasteTags::Later);
+    let of = |prj: &Project, ids: &BTreeSet<u64>| prj.pages[to].symbols.iter().filter(|s| ids.contains(&s.id)).map(|s| crate::structure::Dt::parse(&s.tag).name).collect::<BTreeSet<String>>();
+    assert_eq!(of(&prj, &first), BTreeSet::from(["-K1?".to_string(), "-K2?".to_string()]), "the functions of a copy are one device");
+    assert_eq!(prj.numbering.counters, counters.counters, "no number is used up");
+    // Copied once more they do not join the devices still to be numbered.
+    let clip = ops::copy_with_data(&prj, to, &first);
+    let again = ops::paste_as(&mut prj, to, &clip, p(200.0, 200.0), ops::PasteTags::Later).items;
+    assert_eq!(of(&prj, &again), BTreeSet::from(["-K3?".to_string(), "-K4?".to_string()]));
+    assert_eq!(open_tags(&prj).len(), 4);
+
+    let how = DeviceNumbering { only_open: true, ..Default::default() };
+    let plan = plan_devices(&prj, &how);
+    assert_eq!(plan.len(), 4);
+    assert!(plan.iter().all(|(old, new)| crate::structure::is_open_tag(old) && !crate::structure::is_open_tag(new) && !tags.contains(new)), "{plan:?}");
+    renumber_devices(&mut prj, &how);
+    let now = prj.all_tags();
+    assert!(tags.iter().all(|t| now.contains(t)) && now.len() == tags.len() + 4);
+    assert!(open_tags(&prj).is_empty() && plan_devices(&prj, &how).is_empty());
+}
+
+#[test]
+fn a_question_mark_for_a_row_the_file_lacks_is_no_tag_to_number() {
+    use crate::structure::is_open_tag;
+    assert!(is_open_tag("-K1?") && is_open_tag("=A1+L1-W?"));
+    assert!(!is_open_tag("-K1") && !is_open_tag("?17-K1") && !is_open_tag("?17"));
 }

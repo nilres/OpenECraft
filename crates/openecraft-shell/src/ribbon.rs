@@ -33,6 +33,8 @@ pub enum TabId {
     Lighting,
     /// Context tab of a mounting layout page.
     MountingPage,
+    /// Context tab of a 3D model view page.
+    ModelPage,
 }
 
 /// An entry of a group.
@@ -93,15 +95,15 @@ pub static TABS: &[Tab] = &[
         key_tip: 'H',
         context: false,
         groups: &[
-            g("clipboard", tr_const!("Clipboard"), &[L(C::Paste), S(C::Cut), S(C::Copy), S(C::MultipleCopy), S(C::CopyToProject)]),
+            g("clipboard", tr_const!("Clipboard"), &[L(C::Paste), S(C::PasteKeepTags), S(C::PasteNumberLater), S(C::Cut), S(C::CutSection), S(C::Copy), S(C::MultipleCopy), S(C::CopyToProject)]),
             g(
                 "page",
                 tr_const!("Page"),
-                &[L(C::NewSchematicPage), S(C::NewPage), S(C::NewSubPage), S(C::NewSection), S(C::PageProperties), S(C::RenumberPages), S(C::SortPages), S(C::DuplicatePage), S(C::CopyPages), S(C::PastePages), S(C::DeletePage), S(C::MovePageUp), S(C::MovePageDown)],
+                &[L(C::NewSchematicPage), S(C::NewPage), S(C::NewSubPage), S(C::NewSection), S(C::PageProperties), S(C::RenumberPages), S(C::SortPages), S(C::DuplicatePage), S(C::CopyPages), S(C::PastePages), S(C::PastePagesAdapted), S(C::CopyPagesBetween), S(C::DeletePage), S(C::MovePageUp), S(C::MovePageDown)],
             ),
             g("edit", tr_const!("Edit"), &[L(C::SelectTool), S(C::Undo), S(C::Redo), S(C::UndoRest), S(C::Delete), S(C::DeleteCompletely), S(C::Rotate), S(C::Mirror), S(C::BringToFront), S(C::BringForward), S(C::SendBackward), S(C::SendToBack), S(C::Align), S(C::Distribute), S(C::MoveBy)]),
-            g("find", tr_const!("Find"), &[L(C::Find), S(C::GoTo), S(C::CommandSearch), S(C::CommandLine), S(C::SelectAll), S(C::SelectSameType)]),
-            g("navigators", tr_const!("Navigators"), &[S(C::PagesPane), S(C::DevicesPane), S(C::MessagesPane)]),
+            g("find", tr_const!("Find"), &[L(C::Find), S(C::GoTo), S(C::CommandSearch), S(C::CommandLine), S(C::SelectAll), S(C::SelectSameType), S(C::SelectSameTypeInFrame)]),
+            g("navigators", tr_const!("Navigators"), &[S(C::PagesPane), S(C::DevicesPane), S(C::MessagesPane), S(C::PagePreview)]),
         ],
     },
     Tab {
@@ -115,7 +117,7 @@ pub static TABS: &[Tab] = &[
             g(
                 "connections",
                 tr_const!("Connections"),
-                &[L(C::WireTool), S(C::JunctionTool), S(C::CornerTool), S(C::CrossingTool), S(C::BridgeTool), S(C::ConnDefTool), S(C::CableDefTool), S(C::InterruptionPoint), S(C::PotentialPoint)],
+                &[L(C::WireTool), S(C::JunctionTool), S(C::CornerTool), S(C::CrossingTool), S(C::BridgeTool), S(C::BreakPointTool), S(C::DiagonalTool), S(C::ConnDefTool), S(C::CableDefTool), S(C::InterruptionPoint), S(C::PotentialPoint)],
             ),
             g("structure", tr_const!("Structure"), &[L(C::StructureBoxTool), S(C::RegionTool)]),
             g("macros", tr_const!("Macros"), &[L(C::InsertMacro), S(C::SaveSelectionAsMacro), S(C::SavePageAsMacro), S(C::GenerateMacros)]),
@@ -189,11 +191,12 @@ pub static TABS: &[Tab] = &[
         context: false,
         groups: &[
             g("navigators", tr_const!("Navigators"), &[S(C::DevicesPane), S(C::StripsPane), S(C::PlcPane)]),
-            g("numbering", tr_const!("Numbering"), &[L(C::DeviceNumbering), S(C::DeviceTags), S(C::RenameDevice)]),
+            g("devices", tr_const!("Devices"), &[L(C::NewDevice)]),
+            g("numbering", tr_const!("Numbering"), &[L(C::DeviceNumbering), S(C::DeviceTags), S(C::RenameDevice), S(C::ExchangeDeviceTags), S(C::FunctionTexts)]),
             g("terminals", tr_const!("Terminals"), &[L(C::TerminalStrips), S(C::NewTerminalStrip)]),
             g("plugs", tr_const!("Plugs"), &[L(C::Plugs)]),
             g("plc", tr_const!("PLC"), &[L(C::PlcOverview), S(C::PlcHardware)]),
-            g("parts", tr_const!("Parts"), &[L(C::PartSelection)]),
+            g("parts", tr_const!("Parts"), &[L(C::PartSelection), S(C::MonitoredParts)]),
             g("layout", tr_const!("Panel layout"), &[S(C::ShowInLayout), S(C::ShowIn3d)]),
             g("structure", tr_const!("Structure"), &[L(C::Structure)]),
             g("preplanning", tr_const!("Pre-planning"), &[L(C::Preplanning), S(C::SingleLine)]),
@@ -210,8 +213,8 @@ pub static TABS: &[Tab] = &[
             g("numbering", tr_const!("Numbering"), &[L(C::WireNumbering), S(C::NumberCables)]),
             g("ends", tr_const!("Source and target"), &[L(C::ExchangeConnectionEnds)]),
             g("cables", tr_const!("Cables"), &[L(C::CableEditor), L(C::GenerateCables), S(C::SelectCableParts), S(C::RenameCable), S(C::AlignCoreLabels)]),
-            g("potentials", tr_const!("Potentials"), &[L(C::Potentials), L(C::ConnectionClasses)]),
-            g("harnesses", tr_const!("Harnesses"), &[L(C::Harnesses)]),
+            g("potentials", tr_const!("Potentials"), &[L(C::Potentials), L(C::ConnectionClasses), S(C::TrackNet), S(C::TrackSignal), S(C::TrackPotential)]),
+            g("harnesses", tr_const!("Harnesses"), &[L(C::Harnesses), S(C::HarnessesPane)]),
             g("field", tr_const!("Field wiring"), &[L(C::FieldWiring)]),
             g("marking", tr_const!("Marking"), &[L(C::Marking)]),
             g("xref", tr_const!("Cross references"), &[L(C::CrossReferences)]),
@@ -261,7 +264,7 @@ pub static TABS: &[Tab] = &[
         key_tip: 'M',
         context: false,
         groups: &[
-            g("symbols", tr_const!("Symbols"), &[L(C::SymbolEditor), S(C::EditSymbol), S(C::ReplaceSymbol), S(C::BulkReplaceSymbols), S(C::PlaceInAnotherRepresentation), S(C::CopySymbolToProject), S(C::ImportSymbols)]),
+            g("symbols", tr_const!("Symbols"), &[L(C::SymbolEditor), S(C::EditSymbol), S(C::ReplaceSymbol), S(C::BulkReplaceSymbols), S(C::PlaceInAnotherRepresentation), S(C::UnplaceFunction), S(C::CopySymbolToProject), S(C::ImportSymbols)]),
             g("forms", tr_const!("Forms"), &[L(C::Forms), S(C::ImportPageTemplates)]),
             g("library", tr_const!("Library"), &[L(C::LibraryItems), S(C::Standards), S(C::Schemes), S(C::SyncLibrary), S(C::CheckLibraryFiles)]),
             g("macros", tr_const!("Macros"), &[L(C::Macros), S(C::ImportMacros)]),
@@ -307,10 +310,10 @@ pub static TABS: &[Tab] = &[
                 tr_const!("View"),
                 &[L(C::Layout3d), S(C::LayoutFloorPlan), S(C::LayoutFront), S(C::LayoutDoor), S(C::LayoutDoorInside), S(C::LayoutWalls), S(C::LayoutPlanes), S(C::LayoutFit), S(C::LayoutViews), S(C::ShowInSchematic)],
             ),
-            g("show", tr_const!("Show"), &[S(C::LayoutWires), S(C::LayoutDuctFill), S(C::LayoutNetwork), S(C::LayoutHeat), S(C::LayoutLineup), S(C::LayoutDoorOpen), S(C::LayoutFramesOpen), S(C::LayoutSite), S(C::LayoutBuilding), S(C::LayoutHideFrontWalls), S(C::LayoutHideCeiling), S(C::LayoutHidePvModules), S(C::LayoutSeeThroughPv), S(C::LayoutOpenDucts), S(C::LayoutSection), S(C::LayoutCoversOff), S(C::LayoutZones), S(C::LayoutPaperPlan), S(C::LayoutOpenWalls)])
+            g("show", tr_const!("Show"), &[S(C::LayoutWires), S(C::LayoutDuctFill), S(C::LayoutNetwork), S(C::LayoutHeat), S(C::LayoutLineup), S(C::LayoutDoorOpen), S(C::LayoutFramesOpen), S(C::LayoutSite), S(C::LayoutBuilding), S(C::LayoutHideFrontWalls), S(C::LayoutHideCeiling), S(C::LayoutHidePvModules), S(C::LayoutSeeThroughPv), S(C::LayoutHideHarnesses), S(C::LayoutOpenDucts), S(C::LayoutSection), S(C::LayoutCoversOff), S(C::LayoutZones), S(C::LayoutPaperPlan), S(C::LayoutOpenWalls)])
                 .icon(openecraft_ui::icons::Icon::Eye),
             g("site", tr_const!("Site"), &[S(C::LayoutPlotBoundary), S(C::LayoutReferencePoint), S(C::LayoutMeasure), S(C::LayoutMoveBuildings), S(C::LayoutEarthing)]),
-            g("production", tr_const!("Production"), &[L(C::LayoutNcData), L(C::Machining), S(C::LayoutReports), S(C::LayoutMountingPage), S(C::LayoutDrillingPage), S(C::LayoutModelViewPage), S(C::ModelViewSection), S(C::ModelViewExplode)]),
+            g("production", tr_const!("Production"), &[L(C::LayoutNcData), L(C::Machining), S(C::LayoutReports), S(C::LayoutMountingPage), S(C::LayoutDrillingPage), S(C::LayoutModelViewPage)]),
         ],
     },
     Tab {
@@ -363,6 +366,17 @@ pub static TABS: &[Tab] = &[
         key_tip: 'B',
         context: true,
         groups: &[g("views", tr_const!("Views"), &[L(C::MountingViewAdd), L(C::MountingDetail), S(C::MountingCrop), L(C::MountingViewDimension), L(C::MountingViewsAutomatic), L(C::MountingTags), L(C::MountingTagLegend), L(C::MountingTagHeight), S(C::MountingIndependent)])],
+    },
+    Tab {
+        id: TabId::ModelPage,
+        key: "model_page",
+        title: tr_const!("Model view"),
+        key_tip: 'O',
+        context: true,
+        groups: &[
+            g("views", tr_const!("Views"), &[L(C::ModelViewAdd), S(C::ModelViewFrontTopBottom), L(C::ModelViewDetail), S(C::ModelViewCrop), L(C::ModelViewDimension), L(C::ModelViewAutomatic), L(C::ModelViewTags), L(C::ModelViewTagLegend), L(C::ModelViewTagHeight), S(C::ModelViewIndependent)]),
+            g("model", tr_const!("3D"), &[L(C::ModelViewDoors), L(C::ModelViewSection), L(C::ModelViewExplode)]),
+        ],
     },
 ];
 

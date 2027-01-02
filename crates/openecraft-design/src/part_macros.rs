@@ -9,14 +9,9 @@ use crate::panel;
 use crate::parts::{self, Part, PartRef, PartsDb};
 use openecraft_i18n::{tr, tr_fmt};
 
-/// Every drawing of a macro: its variants and its further representation types.
-fn clips(m: &mut Macro) -> impl Iterator<Item = &mut Clip> {
-    std::iter::once(&mut m.clip).chain(m.variants.iter_mut().map(|v| &mut v.clip)).chain(m.representations.iter_mut().map(|r| &mut r.clip))
-}
-
 /// Names a variant in the macro it has from its base, whose devices and items have the base.
 fn name_variant(m: &mut Macro, part: &Part) {
-    for clip in clips(m) {
+    for clip in m.clips_mut() {
         if clip.devices.values().any(|d| d.parts.iter().any(|r| r.number == part.number)) {
             continue;
         }
@@ -43,7 +38,7 @@ pub fn of_part(part: &Part) -> Option<Macro> {
     if !part.variant_of.is_empty() {
         name_variant(&mut m, part);
     }
-    for clip in clips(&mut m) {
+    for clip in m.clips_mut() {
         let Some(first) = clip.symbols.iter().map(|s| &s.tag).find(|t| !t.is_empty()) else { continue };
         if !clip.devices.values().any(|d| d.parts.iter().any(|r| r.number == part.number)) {
             clip.devices.entry(first.clone()).or_default().parts.insert(0, PartRef { number: part.number.clone(), count: 1, ..Default::default() });
@@ -57,7 +52,7 @@ pub fn of_part(part: &Part) -> Option<Macro> {
 /// The macro drawn when part `number` is placed on a page, with what comes when the part is assigned.
 pub fn schematic(prj: &Project, db: &PartsDb, number: &str) -> Option<Macro> {
     let mut m = of_part(&*parts::find_part(prj, Some(db), number)?).filter(|m| !m.clip.is_empty())?;
-    clips(&mut m).filter(|c| !c.is_empty()).for_each(|c| with_required(prj, db, number, c));
+    m.clips_mut().filter(|c| !c.is_empty()).for_each(|c| with_required(prj, db, number, c));
     Some(m)
 }
 
@@ -102,7 +97,7 @@ pub fn set(part: &mut Part, m: Option<Macro>) -> Result<(), String> {
         m.name.clone_from(&part.number);
     }
     // The part comes with the macro anyway, and the macros of others would grow with every copy.
-    for clip in clips(&mut m) {
+    for clip in m.clips_mut() {
         clip.parts.retain(|p| p.number != part.number);
         clip.parts.iter_mut().for_each(|p| p.native_macro = None);
     }
@@ -125,6 +120,44 @@ pub fn place_panel_items(prj: &mut Project, enc: usize, id: u64) -> Vec<u64> {
         }
     }
     ids
+}
+
+/// Puts the devices `items` ([`panel::row::row`]) into the enclosure `enc`: one placed before moves there, another one
+/// brings the further items of its 3D macro. Gives the ids of the devices and those of the further items.
+pub fn place_devices(prj: &mut Project, enc: usize, items: Vec<panel::PanelItem>) -> (Vec<u64>, Vec<u64>) {
+    let (mut ids, mut around) = (Vec::new(), Vec::new());
+    for mut it in items {
+        let old = prj.layout.find_device(&it.tag).map(|(e, i)| (e, i.clone()));
+        let id = prj.new_id();
+        it.id = id;
+        ids.push(id);
+        prj.layout.enclosures[enc].items.push(it);
+        match old {
+            Some((oe, was)) => panel::row::take_place(prj, enc, id, oe, was),
+            None => around.extend(place_panel_items(prj, enc, id)),
+        }
+    }
+    (ids, around)
+}
+
+/// Puts the accessories, rails, cable ducts or busbars `items` ([`panel::placing::placed`]) into the enclosure `enc`, an
+/// accessory with the further items of its 3D macro. Gives the ids of the items and those of the further ones.
+pub fn place_items(prj: &mut Project, enc: usize, items: Vec<panel::PanelItem>) -> (Vec<u64>, Vec<u64>) {
+    let (mut ids, mut around) = (Vec::new(), Vec::new());
+    for mut it in items {
+        it.id = prj.new_id();
+        let accessory = it.kind == panel::ItemKind::Accessory;
+        if accessory {
+            // A frame that joins two enclosures goes into the nearest opening made for it.
+            panel::fit::into_opening(prj, enc, &mut it);
+        }
+        let id = panel::fit::add_panel(prj, enc, it);
+        ids.push(id);
+        if accessory {
+            around.extend(place_panel_items(prj, enc, id));
+        }
+    }
+    (ids, around)
 }
 
 #[cfg(test)]

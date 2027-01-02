@@ -235,7 +235,7 @@ fn every_click_and_choice_of_the_page_properties_is_one_named_step() {
     let page = PageAt::of(&session.prj, 1);
     let tb = openecraft_core::forms::names(&session.prj).into_iter().find(|n| *n != session.prj.pages[1].title_block).unwrap();
     let frame = openecraft_core::frame::names(&session.prj).into_iter().find(|n| *n != session.prj.pages[1].frame).unwrap();
-    one_step(&mut session, "set_page_type", |s| page_step(s, page, PageStep::Kind(PageKind::Overview)));
+    one_step(&mut session, "set_page_type", |s| page_step(s, page, PageStep::Type(PageKind::Overview, "overview".into())));
     assert_eq!(session.prj.pages[1].kind, PageKind::Overview);
     one_step(&mut session, "set_page_title_block", |s| page_step(s, page, PageStep::TitleBlock(tb.clone())));
     assert_eq!(session.prj.pages[1].title_block, tb);
@@ -283,7 +283,7 @@ fn a_stale_page_is_refused_and_changes_nothing() {
     let other = PageAt::of(&session.prj, 2).id;
     for stale in [PageAt { index: 1, id: other }, PageAt { index: 1, id: 999_999 }, PageAt { index: 999, id: page.id }] {
         let steps = [
-            PageStep::Kind(PageKind::Graphic),
+            PageStep::Type(PageKind::Graphic, "graphic".into()),
             PageStep::TitleBlock(String::new()),
             PageStep::Frame(String::new()),
             PageStep::Scale(2.0),
@@ -493,7 +493,7 @@ fn the_grid_size_of_the_page_is_one_step_and_goes_with_a_type_that_is_no_drawing
     let page = PageAt::of(&session.prj, i);
     one_step(&mut session, "set_page_grid", |s| page_step(s, page, PageStep::Grid(8.0)));
     assert_eq!(session.prj.pages[i].own_grid(), Some(8.0));
-    one_step(&mut session, "set_page_type", |s| page_step(s, page, PageStep::Kind(PageKind::Cover)));
+    one_step(&mut session, "set_page_type", |s| page_step(s, page, PageStep::Type(PageKind::Cover, "cover".into())));
     assert_eq!((session.prj.pages[i].kind, session.prj.pages[i].grid), (PageKind::Cover, 0.0));
     session.undo();
     assert_eq!(session.prj.pages[i].own_grid(), Some(8.0));
@@ -529,6 +529,26 @@ fn the_accessories_chosen_with_a_part_come_in_its_step() {
     one_step(&mut session, "assign_part", |s| assign_part(s, &db, &tag, "T.M", &numbers(&["LIST.1", "T.A", "T.C"])));
     let added: Vec<&str> = session.prj.devices[&tag].parts[had..].iter().map(|r| r.number.as_str()).collect();
     assert_eq!(added, ["T.M", "T.A", "T.B", "T.C"]);
+}
+
+/// Roadmap F08.5: the part chosen for an area comes from the parts database with the points of its templates.
+#[test]
+fn a_part_chosen_for_an_area_is_the_step_set_area_part() {
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part, PartsDb};
+    use openecraft_core::strips;
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "OWN.TB".into(), functions: vec![FunctionTemplate::new(FnKind::Terminal, "7 8")], ..Default::default() });
+    let id = strips::terminals(&session.prj, "-X1")[1].id;
+    one_step(&mut session, "set_area_part", |s| set_area_part(s, &db, "-X1", id, "OWN.TB", true));
+    let area = strips::areas::areas(&session.prj, "-X1").into_iter().find(|a| a.main == Some(id)).unwrap();
+    assert_eq!((area.part.as_str(), {
+        let t = &area.terminals[0];
+        session.prj.pages[t.page].symbols[t.sym].pins.join(" ")
+    }), ("OWN.TB", "7 8".to_string()));
+    assert!(session.prj.parts.iter().any(|p| p.number == "OWN.TB"));
+    // The terminal is gone by the time of the choice: nothing changes.
+    refused(&mut session, |s| set_area_part(s, &db, "-X1", 999_999, "OWN.TB", true));
 }
 
 #[test]
@@ -749,4 +769,19 @@ fn parts_that_working_sections_keep_say_why() {
         }
         assert_eq!(texts.iter().any(|t| t.contains("kept by a branch")), kept.is_some(), "{texts:?}");
     }
+}
+
+#[test]
+fn a_page_gets_a_type_of_the_project_and_the_built_in_one_back() {
+    use openecraft_core::model::page_types::PageType;
+    let mut prj = rich_project(false);
+    prj.page_types.push(PageType { key: "draft".into(), name: "Draft".into(), base: "schematic".into(), ..Default::default() });
+    let i = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap();
+    let mut session = Session::new(prj, None);
+    let page = PageAt::of(&session.prj, i);
+    one_step(&mut session, "set_page_type", |s| page_step(s, page, PageStep::Type(PageKind::Schematic, "draft".into())));
+    assert_eq!(session.prj.page_type_key(&session.prj.pages[i]), "draft");
+    refused(&mut session, |s| page_step(s, page, PageStep::Type(PageKind::Overview, "draft".into())));
+    one_step(&mut session, "set_page_type", |s| page_step(s, page, PageStep::Type(PageKind::Schematic, "schematic".into())));
+    assert_eq!(session.prj.pages[i].type_key, "");
 }
