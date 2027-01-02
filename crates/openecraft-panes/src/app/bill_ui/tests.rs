@@ -434,7 +434,7 @@ fn a_length_is_told_and_no_field() {
 
 #[test]
 fn a_part_is_replaced_at_each_kind_of_place_as_one_undo_step() {
-    use crate::test_steps::one_step_of_any_name;
+    use crate::test_steps::project;
     let mut kit = Kit::new();
     kit.settle();
     let db = PartsDb::default();
@@ -443,7 +443,15 @@ fn a_part_is_replaced_at_each_kind_of_place_as_one_undo_step() {
     let body = places(&mut kit, panel::ENCLOSURE_PART)[0].at;
     let Kit { session, plugins, .. } = &mut kit;
     for (at, part) in [(rail, "GEN.RAIL-TS35X15-1M"), (cable, "GEN.CBL-5G2.5"), (body, "ZZ-1")] {
-        one_step_of_any_name(session, |s| replace_at(s, plugins, &db, at, part).unwrap());
+        let (before, steps) = (project(session), session.history.undo_steps());
+        replace_at(session, plugins, &db, at, part).unwrap();
+        let after = project(session);
+        // The commands of a batch are one undo step, but a revision each.
+        assert_eq!(session.history.undo_steps(), steps + 1, "one undo step");
+        session.undo();
+        assert_eq!(project(session), before, "undo");
+        session.redo();
+        assert_eq!(project(session), after, "redo");
         assert!(session.prj.parts.iter().any(|p| p.number == part), "{part} came into the project in the same step");
     }
     let At::Item(_, id) = rail else { panic!("an item") };
