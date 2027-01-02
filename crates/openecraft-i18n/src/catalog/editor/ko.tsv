@@ -1184,8 +1184,8 @@ Fit page	페이지 맞춤
 Fits {}	{}에 호환
 Fitted	장착됨
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	가로세로 비율을 유지하며 사각형에 맞춤(PNG, JPEG)
-Fixings	고정구
 Fixing {} added	고정 {} 추가됨
+Fixings	고정구
 Float	분리
 Floor	바닥
 Floor plan with {} walls	벽 {}개의 평면도
@@ -2444,8 +2444,8 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	속성 그룹
 Property placement	속성 배치
 Property removed with {} values	값 {}개와 함께 속성을 제거했습니다
-Protections	보호
 Protection {} added	보호 {} 추가됨
+Protections	보호
 Publish	게시
 Punch of the size, else contour	크기에 맞는 펀치, 없으면 윤곽
 Punching code	펀칭 코드

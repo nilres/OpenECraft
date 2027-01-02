@@ -1216,8 +1216,8 @@ Fit page	По размеру листа
 Fits {}	Подходит к {}
 Fitted	Установлена
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Вписывается в прямоугольник с сохранением пропорций (PNG, JPEG)
-Fixings	Крепления
 Fixing {} added	Крепление {} добавлено
+Fixings	Крепления
 Float	Открепить
 Floor	Днище
 Floor above ground	Пол над землёй
@@ -2517,8 +2517,8 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Группы свойств
 Property placement	Размещение свойств
 Property removed with {} values	Свойство удалено, значений: {}
-Protections	Защита
 Protection {} added	Защита {} добавлена
+Protections	Защита
 Publish	Опубликовать
 Punch of the size, else contour	Пуансон нужного размера, иначе контур
 Punching code	Код пробивки

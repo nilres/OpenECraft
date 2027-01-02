@@ -1186,8 +1186,8 @@ Fit page	ページに合わせる
 Fits {}	{} に適合
 Fitted	取付済み
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	縦横比を保って四角形に収めます（PNG、JPEG）
-Fixings	固定具
 Fixing {} added	固定具{}を追加しました
+Fixings	固定具
 Float	フロート
 Floor	底板
 Floor plan with {} walls	壁 {} 面の平面図
@@ -2447,8 +2447,8 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	プロパティグループ
 Property placement	プロパティの配置
 Property removed with {} values	プロパティを削除しました (値 {} 件)
-Protections	保護
 Protection {} added	保護{}を追加しました
+Protections	保護
 Publish	公開
 Punch of the size, else contour	サイズに合うパンチ、なければ輪郭
 Punching code	パンチングコード

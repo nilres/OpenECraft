@@ -1216,8 +1216,8 @@ Fit page	Умістити сторінку
 Fits {}	Підходить до {}
 Fitted	Встановлена
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Вписується в прямокутник зі збереженням пропорцій (PNG, JPEG)
-Fixings	Кріплення
 Fixing {} added	Кріплення {} додано
+Fixings	Кріплення
 Float	Відкріпити
 Floor	Днище
 Floor above ground	Підлога над землею
@@ -2517,8 +2517,8 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Групи властивостей
 Property placement	Розміщення властивостей
 Property removed with {} values	Властивість вилучено разом зі значеннями: {}
-Protections	Захист
 Protection {} added	Захист {} додано
+Protections	Захист
 Publish	Опублікувати
 Punch of the size, else contour	Пуансон відповідного розміру, інакше контур
 Punching code	Код пробивання
