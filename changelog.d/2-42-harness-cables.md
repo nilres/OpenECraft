@@ -1,0 +1,1 @@
+- **Cables in a harness (roadmap 2.42, #1613):** a cable in a harness laid out in an enclosure runs in the bundle as a whole. It counts once in the diameter of its segments, with its own outer diameter, and its cores have one length. The harness interface lists the cables with their shields, and KBL has the shields and the colour and cross-section of each core.
