@@ -216,11 +216,13 @@ Descending	降序
 Description	描述
 Description (for a whole page: default the page description)	描述（整页：默认为页描述）
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	生成页面的描述；{report}, {group}, {from}, {to}, {page}, {pages} 和花括号中的列名会被替换；空：报表标题加组
+Description of the macro	宏的描述
 Designation	标识
 Device	设备
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	组件所属的设备（光伏发电机）；其部件在物料清单中计算组件数量
 Device box	设备框
 Device by device	逐个设备
+Device boxes	设备框
 Device connection point	设备连接点
 Device description	设备描述
 Device tag	设备标识符
@@ -343,6 +345,7 @@ General	常规
 Generate	生成
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	组串所连接的光伏汇流箱（设备），从那里有一根直流主电缆通往每台逆变器；空：无
 Geometry	几何
+Give a tag to be numbered later (-K1?)	分配稍后编号的标识符 (-K1?)
 Gives up a subproject: its pages are unlocked again	放弃子项目：其页重新解锁
 Gland plate	法兰板
 Glare rating	眩光评级
@@ -416,6 +419,7 @@ Join the Discord server	加入 Discord 服务器
 Jumper	跳线
 Keep the letters behind the number (-K3a)	保留编号后的字母（-K3a）
 Keep the number before the identifying letters (-1CR2)	保留标识字母前的编号（-1CR2）
+Keep the tags	保留标识符
 Key	键
 Key of the setting, e.g. project.warn_moved or warn_moved	设置的键，例如 project.warn_moved 或 warn_moved
 Kind	类型
@@ -436,6 +440,7 @@ Layer	图层
 Layers	图层
 Leave out checkpoints, release projects and wiring marks	省略检查点、发布的项目和接线标记
 Leave out the first counter	省略第一个计数器
+Leave the device without a tag	设备不带标识符
 Left	左
 Left side	左侧
 Legal and privacy	法定信息与隐私
@@ -548,6 +553,7 @@ New identifier	新标识符
 New installation	新安装
 New name	新名称
 New part number	新部件编号
+New tags	新标识符
 Next	下一页
 Next inspection	下次检验
 Next page	下一页
@@ -643,6 +649,7 @@ Number	编号
 Number of cables	电缆数
 Number of devices	设备数
 Number of down conductors (0: as many as the class needs for the walls)	引下线数量（0：按类别对墙体所需的数量）
+Number the device	为设备编号
 Number the sections 1, 2, 3 … on every level first	先在每一级将分节编号为 1, 2, 3 …
 Numbering schemes of the revision index	修订索引的编号方案
 Numbering schemes of wires and devices	导线和设备的编号方案
@@ -1022,6 +1029,7 @@ T-junction	T型节点
 Table of contents	目录
 Tables	表格
 Tag	标识符
+Tags to be numbered later (-K1?)	稍后编号的标识符 (-K1?)
 Target	目标
 Task area	任务区
 Technical data	技术数据
@@ -1175,6 +1183,8 @@ Warning	警告
 Warnings	警告
 Weather file (EPW)	气象文件 (EPW)
 Weight	重量
+When a symbol is placed	放置符号时
+When devices the project has already are pasted	粘贴项目中已有的设备时
 White	白色
 Whole project	整个项目
 Why the message is accepted	接受该消息的原因

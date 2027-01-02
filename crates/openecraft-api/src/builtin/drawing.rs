@@ -2184,9 +2184,12 @@ fn create_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String
 
 fn delete_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = a.int("id").unwrap_or_default() as u64;
-    let gone = prj.take_unplaced(id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No unplaced function with id {}", id)))?;
-    prj.property_rows.remove_where(|o| o == id);
-    Ok(json!({ "deleted": id, "tag": gone.tag }))
+    let Some(tag) = prj.unplaced_functions().find(|s| s.id == id).map(|s| s.tag.clone()) else {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No unplaced function with id {}", id)));
+    };
+    // A strip placed whole in the panel layout takes the length without the terminal.
+    panel::refitting(prj, &tag, |prj| placement_ops::delete_unplaced(prj, id))?;
+    Ok(json!({ "deleted": id, "tag": tag }))
 }
 
 fn link_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -4249,7 +4252,7 @@ fn copy_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     let d = p(a.num("dx").unwrap_or_default(), a.num("dy").unwrap_or_default());
     let to = a.str("to_page").map(str::trim).filter(|t| !t.is_empty()).map(|t| editable(prj, t)).transpose()?.unwrap_or(i);
-    let tags = a.str("tags").and_then(ops::PasteTags::from_key).unwrap_or(prj.device_tags.paste);
+    let tags = a.str("tags").and_then(ops::PasteTags::from_key).map_or_else(|| prj.device_tags.paste_rule(), Into::into);
     let before = prj.clone();
     let ids = arrange::copy_to(prj, i, &sel, to, count as usize, d, tags);
     if !inside_page(prj, to) {

@@ -217,6 +217,7 @@ Bedroom	Sypialnia
 Belongs to	Należy do
 Bending order: {}	Kolejność gięcia: {}
 Bends	Zagięcia
+Between 1 and {} terminals can be generated at once	Naraz można wygenerować od 1 do {} zacisków
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Między sekcją a numerem strony: nic albo jeden znak, który nie jest literą, cyfrą, spacją ani /
 Bimetal switch NC	Łącznik bimetalowy, rozwierny
 Bimetal switch NO	Łącznik bimetalowy, zwierny
@@ -933,6 +934,8 @@ Generic digital module 8 inputs / 8 outputs	Uniwersalny moduł cyfrowy 8 wejść
 Generic digital output module 16 channels	Uniwersalny moduł wyjść cyfrowych 16 kanałów
 Generic digital output module 8 channels	Uniwersalny moduł wyjść cyfrowych 8 kanałów
 Generic function	Funkcja ogólna
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Podaj co najmniej jedno oznaczenie, np. 1 lub 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Podaj zakres albo liczbę zacisków
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Olśnienie nie jest oceniane: oprawa ma powierzchnię świecącą powyżej 1,5 m², większą niż ta, dla której wskaźnik jest przewidziany
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Olśnienie nie jest oceniane: oprawa ma powierzchnię świecącą poniżej 0,005 m², mniejszą niż ta, dla której wskaźnik jest przewidziany
 Glare is not rated: a luminaire lights the room by way of the ceiling	Olśnienie nie jest oceniane: oprawa oświetla pomieszczenie przez sufit
@@ -2506,6 +2509,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	Konfiguracja nie jest obiektem JSON
 The connection point at {} has no name.	Punkt połączenia w {} nie ma nazwy.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Przenośnik po pierwszym wydaniu: wydana i zablokowana rewizja, zmiany oznaczone od tego czasu, komentarze z przeglądu z oznaczeniami na czerwono, wniosek o zmianę, rewizja B w procesie zatwierdzania i stan bazowy do porównania.
+The coordinates of the drawing are too large for a macro	Współrzędne rysunku są zbyt duże dla makra
 The coordinates of the reference point must be numbers	Współrzędne punktu odniesienia muszą być liczbami
 The coordinates of the reference point {} are not valid	Współrzędne punktu odniesienia {} są nieprawidłowe
 The corner radius is at most half the short side: {} mm	Promień narożnika to najwyżej połowa krótszego boku: {} mm
@@ -2600,6 +2604,7 @@ The node {} does not lie between two segments	Węzeł {} nie leży między dwoma
 The node {} has connectors: its segments end there	Węzeł {} ma złącza: jego odcinki tam się kończą
 The number of devices must be between 1 and {}	Liczba urządzeń musi wynosić od 1 do {}
 The number of the simulation step is too large: {}	Liczba w kroku symulacji jest za duża: {}
+The number of {} is too large to count up	Numer w {} jest za duży, aby go zwiększać
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schematu numeracji wybranego dla indeksu rewizji nie ma już w żadnej normie projektu i nie obowiązuje: wybierz inny lub przywróć jego plik
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schemat numeracji rodzaju {} pochodzi z normy {}, niżej na liście niż {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schemat numeracji rodzaju {} pochodzi z normy {}: aby zmienić schemat projektu, usuń go z normy lub usuń normę z listy
@@ -3156,6 +3161,7 @@ yellow	żółty
 {} % on half of the working plane	{} % na połowie płaszczyzny roboczej
 {} % on half of the working plane: {} lx at {} lx outside	{} % na połowie płaszczyzny roboczej: {} lx przy {} lx na zewnątrz
 {} (multi-line)	{} (wielokreskowy)
+{} (not placed)	{} (nieumieszczony)
 {} (rear)	{} (tył)
 {} (routed)	{} (poprowadzony)
 {} (set on another wire of this connection)	{} (ustawione na innym przewodzie tego połączenia)
@@ -3207,6 +3213,7 @@ yellow	żółty
 {} has no input or output {}	{} nie ma wejścia ani wyjścia {}
 {} has no input {}	{} nie ma wejścia {}
 {} has no number at its end to count on	{} nie ma na końcu numeru do dalszego liczenia
+{} has no number to count up	{} nie ma numeru do zwiększania
 {} has no part {}	{} nie ma artykułu {}
 {} has no symbol for a function text	{} nie ma symbolu dla tekstu funkcji
 {} has nothing to manufacture	{} nie ma nic do wyprodukowania
@@ -3500,6 +3507,7 @@ yellow	żółty
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: zacisk {} stoi na bloku zacisku, którego nie ma na listwie
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: zacisk {} stoi na bloku zacisku {}, ale w innym obszarze
 {}: terminal {} uses {} levels, its part {} has {}	{}: zacisk {} wykorzystuje {} pięter, jego artykuł {} ma {}
+{}: terminal {} would be there twice	{}: zacisk {} byłby podwójny
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: zaciski {} znajdują się {} mm nad podłogą, wymagane co najmniej {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: model 3D {} ma {} mm, obudowa {} mm: nie jest używany, widok 3D pokazuje proste ściany
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: system szyn zbiorczych z {} szynami łączy {} przewody ({}): zwarcie
@@ -3529,6 +3537,7 @@ yellow	żółty
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: historii projektu nie można odczytać w całości, a projekt mógł usunąć element. Zostanie przejęty tylko po wybraniu
 {}: the labels of the two symbols differ	{}: etykiety obu symboli są różne
 {}: the layer has no name	{}: warstwa nie ma nazwy
+{}: the level comes from the place in the pattern, not from the designation	{}: poziom wynika z miejsca we wzorcu, a nie z oznaczenia
 {}: the lightning protection has no earth electrode	{}: ochrona odgromowa nie ma uziomu
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ochrona odgromowa nie ma ścian, wzdłuż których biegnie: budynek nie ma pomieszczeń ani dachów
 {}: the module {} of PV array {} has no electrical data	{}: moduł {} instalacji PV {} nie ma danych elektrycznych

@@ -187,7 +187,7 @@ const SUB: &[Field] = &[
     field("separator", tr_const!("Separator text"), tr_const!("Between the designation and the subcounter; empty: a full stop"), Edit::Text),
 ];
 /// A group of the wire numbering (`designation_schemes::NumberGroup`).
-const GROUPS: &[Field] = &[
+const NUMBER_GROUPS: &[Field] = &[
     NAME,
     field(
         "by",
@@ -241,7 +241,16 @@ const WIRES: &[Field] = &[
     ONLY_TRADES,
     ONLY_FUNCTIONS,
     ONLY_CONDUCTORS,
-    field("groups", tr_const!("Groups"), tr_const!("The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes"), Edit::List(GROUPS)),
+    field("groups", tr_const!("Groups"), tr_const!("The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes"), Edit::List(NUMBER_GROUPS)),
+];
+/// The groups of devices (`allocation::DeviceGroup`).
+const GROUPS: &[Choice] = &[
+    ("general", tr_const!("General devices")),
+    ("fluid", tr_const!("Fluid devices")),
+    ("boxes", tr_const!("Device boxes")),
+    ("terminals", tr_const!("Terminal strips")),
+    ("plugs", tr_const!("Plugs")),
+    ("plc", tr_const!("PLC cards")),
 ];
 const DEVICES: &[Field] = &[
     field("by_format", tr_const!("Tag new devices by format"), tr_const!("Off: identifying letters and a counter per structure (-K1, -K2)."), Edit::Flag),
@@ -250,6 +259,20 @@ const DEVICES: &[Field] = &[
     field("start", tr_const!("Start at"), "", Edit::Count(1)),
     field("step", tr_const!("Step"), "", Edit::Count(1)),
     field("reuse", tr_const!("Numbers of deleted devices"), "", Edit::Choice(&[("never", tr_const!("A number once given is not given again")), ("fill_gaps", tr_const!("Fill the gaps of deleted devices"))])),
+    field(
+        "insertion",
+        tr_const!("When a symbol is placed"),
+        "",
+        Edit::Choice(&[("number", tr_const!("Number the device")), ("later", tr_const!("Give a tag to be numbered later (-K1?)")), ("empty", tr_const!("Leave the device without a tag"))]),
+    ),
+    field(
+        "paste",
+        tr_const!("When devices the project has already are pasted"),
+        "",
+        Edit::Choice(&[("new", tr_const!("New tags")), ("keep", tr_const!("Keep the tags")), ("later", tr_const!("Tags to be numbered later (-K1?)"))]),
+    ),
+    field("paste_prefix", tr_const!("Count the number in front of the letters (-2K5 becomes -3K5)"), tr_const!("For copies with new tags. Tags without such a number are numbered as before."), Edit::Flag),
+    field("not_numbered", tr_const!("No numbers for"), "", Edit::Choices(GROUPS)),
     field("keep_prefix", tr_const!("Keep the number before the identifying letters (-1CR2)"), tr_const!("Copies keep it too. A format that writes a number before the letters itself replaces it."), Edit::Flag),
     field("keep_letters", tr_const!("Keep the letters behind the number (-K3a)"), tr_const!("If the format ends with a counter of digits. -K1a and -K1b stay together."), Edit::Flag),
     field("signs", tr_const!("Sign before the name, per identifying letter"), tr_const!("letter = sign, one per line, e.g. W = for none; pages show it in place of -"), Edit::Map),

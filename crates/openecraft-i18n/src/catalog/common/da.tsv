@@ -221,11 +221,13 @@ Descending	Faldende
 Description	Beskrivelse
 Description (for a whole page: default the page description)	Beskrivelse (for en hel side: standard er sidebeskrivelsen)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Beskrivelse af de genererede sider; {report}, {group}, {from}, {to}, {page}, {pages} og kolonnenavne i krøllede parenteser erstattes; tom: rapportens titel med gruppen
+Description of the macro	Makroens beskrivelse
 Designation	Betegnelse
 Device	Enhed
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhed (solcellegenerator), som modulerne hører til; dens dele tæller dem så i styklisten
 Device box	Enhedsboks
 Device by device	Enhed for enhed
+Device boxes	Enhedsbokse
 Device connection point	Enhedstilslutningspunkt
 Device description	Enhedsbeskrivelse
 Device tag	Enhedsmærkning
@@ -349,6 +351,7 @@ General	Generelt
 Generate	Generer
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatortilslutningsboks (apparat), som strengene går til, derfra et DC-hovedkabel til hver inverter; tom: ingen
 Geometry	Geometri
+Give a tag to be numbered later (-K1?)	Giv en betegnelse, der nummereres senere (-K1?)
 Gives up a subproject: its pages are unlocked again	Opgiver et delprojekt: dets sider låses op igen
 Gland plate	Flangeplade
 Glare rating	Blændingsvurdering
@@ -423,6 +426,7 @@ Join the Discord server	Bliv medlem af Discord-serveren
 Jumper	Bro
 Keep the letters behind the number (-K3a)	Behold bogstaverne efter nummeret (-K3a)
 Keep the number before the identifying letters (-1CR2)	Behold nummeret før kendingsbogstaverne (-1CR2)
+Keep the tags	Behold betegnelserne
 Key	Nøgle
 Key of the setting, e.g. project.warn_moved or warn_moved	Indstillingens nøgle, f.eks. project.warn_moved eller warn_moved
 Kind	Type
@@ -443,6 +447,7 @@ Layer	Lag
 Layers	Lag
 Leave out checkpoints, release projects and wiring marks	Udelad kontrolpunkter, frigivelsesprojekter og ledningsmarkeringer
 Leave out the first counter	Udelad den første tæller
+Leave the device without a tag	Lad enheden være uden betegnelse
 Left	Venstre
 Left side	Venstre side
 Legal and privacy	Juridisk information og privatliv
@@ -556,6 +561,7 @@ New identifier	Ny betegnelse
 New installation	Ny installation
 New name	Nyt navn
 New part number	Nyt artikelnummer
+New tags	Nye betegnelser
 Next	Næste
 Next inspection	Næste inspektion
 Next page	Næste side
@@ -651,6 +657,7 @@ Number	Nummer
 Number of cables	Antal kabler
 Number of devices	Antal enheder
 Number of down conductors (0: as many as the class needs for the walls)	Antal nedledere (0: så mange som klassen kræver for væggene)
+Number the device	Nummerér enheden
 Number the sections 1, 2, 3 … on every level first	Nummerér først afsnittene 1, 2, 3 … på hvert niveau
 Numbering schemes of the revision index	Nummereringsskemaer for revisionsindekset
 Numbering schemes of wires and devices	Nummereringsskemaer for ledninger og enheder
@@ -1033,6 +1040,7 @@ T-junction	T-stykke
 Table of contents	Indholdsfortegnelse
 Tables	Tabeller
 Tag	Betegnelse
+Tags to be numbered later (-K1?)	Betegnelser, der nummereres senere (-K1?)
 Target	Mål
 Task area	Synsopgaveområde
 Technical data	Tekniske data
@@ -1190,6 +1198,8 @@ Warning	Advarsel
 Warnings	Advarsler
 Weather file (EPW)	Vejrfil (EPW)
 Weight	Vægt
+When a symbol is placed	Når et symbol placeres
+When devices the project has already are pasted	Når enheder, som projektet allerede har, indsættes
 White	Hvid
 Whole project	Hele projektet
 Why the message is accepted	Hvorfor meddelelsen er accepteret

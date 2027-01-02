@@ -216,11 +216,13 @@ Descending	내림차순
 Description	설명
 Description (for a whole page: default the page description)	설명(페이지 전체: 기본값은 페이지 설명)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	생성된 페이지의 설명. {report}, {group}, {from}, {to}, {page}, {pages} 및 중괄호 안의 열 이름은 값으로 바뀝니다. 비어 있으면 보고서 제목과 그룹
+Description of the macro	매크로 설명
 Designation	명칭
 Device	장치
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	모듈이 속한 장치(태양광 발전기); 그 부품이 자재 명세서에서 모듈을 셉니다
 Device box	장치 박스
 Device by device	장치 순서
+Device boxes	장치 박스
 Device connection point	장치 연결 지점
 Device description	장치 설명
 Device tag	장치 태그
@@ -343,6 +345,7 @@ General	일반
 Generate	생성
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	스트링이 연결되는 접속함 (장치), 거기서 각 인버터로 직류 간선이 갑니다; 비어 있음: 없음
 Geometry	형상
+Give a tag to be numbered later (-K1?)	나중에 번호를 매길 태그 부여 (-K1?)
 Gives up a subproject: its pages are unlocked again	하위 프로젝트를 포기합니다. 해당 페이지의 잠금이 다시 해제됩니다
 Gland plate	글랜드 플레이트
 Glare rating	눈부심 등급
@@ -416,6 +419,7 @@ Join the Discord server	Discord 서버 참여
 Jumper	점퍼
 Keep the letters behind the number (-K3a)	번호 뒤의 문자 유지(-K3a)
 Keep the number before the identifying letters (-1CR2)	식별 문자 앞의 번호 유지(-1CR2)
+Keep the tags	태그 유지
 Key	키
 Key of the setting, e.g. project.warn_moved or warn_moved	설정의 키(예: project.warn_moved 또는 warn_moved)
 Kind	종류
@@ -436,6 +440,7 @@ Layer	레이어
 Layers	레이어
 Leave out checkpoints, release projects and wiring marks	체크포인트, 릴리스 프로젝트 및 배선 표시 제외
 Leave out the first counter	첫 번째 카운터 생략
+Leave the device without a tag	장치를 태그 없이 두기
 Left	왼쪽
 Left side	왼쪽 측면
 Legal and privacy	법적 고지 및 개인정보 보호
@@ -548,6 +553,7 @@ New identifier	새 식별자
 New installation	신규 설치
 New name	새 이름
 New part number	새 부품 번호
+New tags	새 태그
 Next	다음
 Next inspection	다음 점검
 Next page	다음 페이지
@@ -643,6 +649,7 @@ Number	번호
 Number of cables	케이블 수
 Number of devices	장치 수
 Number of down conductors (0: as many as the class needs for the walls)	인하 도선 수 (0: 등급이 벽에 요구하는 만큼)
+Number the device	장치에 번호 매기기
 Number the sections 1, 2, 3 … on every level first	먼저 각 수준의 구역에 1, 2, 3 … 번호 매기기
 Numbering schemes of the revision index	개정 번호의 번호 매기기 구성표
 Numbering schemes of wires and devices	전선과 기기의 번호 체계
@@ -1022,6 +1029,7 @@ T-junction	T분기점
 Table of contents	목차
 Tables	테이블
 Tag	태그
+Tags to be numbered later (-K1?)	나중에 번호를 매길 태그 (-K1?)
 Target	대상
 Task area	작업 영역
 Technical data	기술 데이터
@@ -1175,6 +1183,8 @@ Warning	경고
 Warnings	경고
 Weather file (EPW)	기상 파일 (EPW)
 Weight	무게
+When a symbol is placed	심볼을 배치할 때
+When devices the project has already are pasted	프로젝트에 이미 있는 장치를 붙여넣을 때
 White	흰색
 Whole project	전체 프로젝트
 Why the message is accepted	메시지를 승인한 이유

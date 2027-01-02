@@ -221,11 +221,13 @@ Descending	Decrescente
 Description	Descrição
 Description (for a whole page: default the page description)	Descrição (para uma página inteira: padrão é a descrição da página)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Descrição das páginas geradas; {report}, {group}, {from}, {to}, {page}, {pages} e os nomes de colunas entre chaves são substituídos; vazio: o título do relatório com o grupo
+Description of the macro	Descrição da macro
 Designation	Designação
 Device	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispositivo (gerador fotovoltaico) ao qual os módulos pertencem; suas peças então os contam na lista de materiais
 Device box	Caixa de dispositivo
 Device by device	Dispositivo por dispositivo
+Device boxes	Caixas de dispositivo
 Device connection point	Ponto de conexão do dispositivo
 Device description	Descrição de dispositivo
 Device tag	Identificador de dispositivo
@@ -349,6 +351,7 @@ General	Geral
 Generate	Gerar
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Caixa de junção do gerador (dispositivo) para onde vão as strings, daí um cabo principal CC para cada inversor; vazio: nenhuma
 Geometry	Geometria
+Give a tag to be numbered later (-K1?)	Atribuir um identificador a numerar depois (-K1?)
 Gives up a subproject: its pages are unlocked again	Descarta um subprojeto: suas páginas são desbloqueadas novamente
 Gland plate	Placa de entrada de cabos
 Glare rating	Índice de ofuscamento
@@ -423,6 +426,7 @@ Join the Discord server	Entrar no servidor Discord
 Jumper	Ponte
 Keep the letters behind the number (-K3a)	Manter as letras depois do número (-K3a)
 Keep the number before the identifying letters (-1CR2)	Manter o número antes das letras de identificação (-1CR2)
+Keep the tags	Manter os identificadores
 Key	Chave
 Key of the setting, e.g. project.warn_moved or warn_moved	Chave da configuração, p. ex. project.warn_moved ou warn_moved
 Kind	Tipo
@@ -443,6 +447,7 @@ Layer	Camada
 Layers	Camadas
 Leave out checkpoints, release projects and wiring marks	Omitir pontos de verificação, projetos de liberações e marcas de fiação
 Leave out the first counter	Omitir o primeiro contador
+Leave the device without a tag	Deixar o dispositivo sem identificador
 Left	Esquerda
 Left side	Lado esquerdo
 Legal and privacy	Aviso legal e privacidade
@@ -556,6 +561,7 @@ New identifier	Novo identificador
 New installation	Instalação nova
 New name	Novo nome
 New part number	Novo número de peça
+New tags	Novos identificadores
 Next	Próximo
 Next inspection	Próxima inspeção
 Next page	Próxima página
@@ -651,6 +657,7 @@ Number	Número
 Number of cables	Número de cabos
 Number of devices	Número de dispositivos
 Number of down conductors (0: as many as the class needs for the walls)	Número de descidas (0: tantas quanto a classe exige para as paredes)
+Number the device	Numerar o dispositivo
 Number the sections 1, 2, 3 … on every level first	Numerar primeiro as seções 1, 2, 3 … em cada nível
 Numbering schemes of the revision index	Esquemas de numeração do índice de revisão
 Numbering schemes of wires and devices	Esquemas de numeração de fios e dispositivos
@@ -1033,6 +1040,7 @@ T-junction	Peça em T
 Table of contents	Sumário
 Tables	Tabelas
 Tag	Identificador
+Tags to be numbered later (-K1?)	Identificadores a numerar depois (-K1?)
 Target	Destino
 Task area	Área de tarefa
 Technical data	Dados técnicos
@@ -1191,6 +1199,8 @@ Warning	Aviso
 Warnings	Avisos
 Weather file (EPW)	Arquivo de clima (EPW)
 Weight	Peso
+When a symbol is placed	Ao posicionar um símbolo
+When devices the project has already are pasted	Ao colar dispositivos que o projeto já tem
 White	Branco
 Whole project	Projeto inteiro
 Why the message is accepted	Por que a mensagem foi aceita

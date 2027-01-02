@@ -1,6 +1,6 @@
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::allocation::{Insertion, PasteTags, Reuse};
+use openecraft_core::allocation::{DeviceGroup, Insertion, PasteTags, Reuse};
 use openecraft_core::numbering::{self, DEVICE_FORMATS};
 use egui::RichText;
 use std::collections::BTreeSet;
@@ -171,6 +171,19 @@ impl App {
                 ui.radio_value(&mut t.draft.paste, tags, openecraft_panes::app::numbering_ui::paste_tags_name(tags));
             }
             ui.label(RichText::new(tr("The other paste commands go before this setting.")).weak());
+            openecraft_ui::ui_kit::hairline(ui);
+            ui.checkbox(&mut t.draft.paste_prefix, tr("Count the number in front of the letters (-2K5 becomes -3K5)"));
+            ui.label(RichText::new(tr("For copies with new tags. Tags without such a number are numbered as before.")).weak());
+        });
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            ui.label(tr("Groups of devices numbered automatically"));
+            for group in DeviceGroup::ALL {
+                let mut on = !t.draft.not_numbered.contains(&group);
+                if ui.checkbox(&mut on, group.name()).changed() {
+                    if on { t.draft.not_numbered.remove(&group) } else { t.draft.not_numbered.insert(group) };
+                }
+            }
+            ui.label(RichText::new(tr("Devices of the other groups keep their tag when pasted and get one to be numbered later (-K1?) when placed.")).weak());
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
             ui.checkbox(&mut t.draft.by_format, tr("Tag new devices by format"));

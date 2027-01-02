@@ -342,9 +342,8 @@ Deletes symbols, wires, texts and shapes	Odstraní symboly, vodiče, texty a gra
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Odstraní bloky výkazů na úrovni struktury a pod ní se stránkami, které vygenerovaly; pevné stránky z jiného projektu zůstanou
 Depth in mm	Hloubka v mm
 Description of each device	Popis každého přístroje
-Description of the macro	Popis makra
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Označení první svorky, oddělená čárkami, nejprve spodní patro (1, 1a, 1b, 1PE): jejich první číslo se zvyšuje s každou další svorkou; označení s PE je ochranná svorka. Rozsah na konci říká místo count, kolik jich je (1,1a,1b,1PE,2-4PE nebo 1-6)
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Označení s písmeny: skip (zůstanou; výchozí), keep (nahradí se jen jejich první číslo; po sobě jdoucí se stejným číslem si ponechají jedno společné) nebo replace (číslo nastoupí na jejich místo)
-Device boxes	Boxy zařízení
 Device description id (empty: from the parts)	ID popisu zařízení (prázdné: z artiklů)
 Device description id of the head (list_device_descriptions)	ID popisu zařízení hlavního modulu (list_device_descriptions)
 Device group {} already exists	Skupina přístrojů {} již existuje
@@ -449,6 +448,7 @@ End brackets and end plates from the tech data of the terminal parts	Koncové dr
 End holes from the bar end as a multiple of the width	Koncové otvory od konce přípojnice jako násobek šířky
 End: device tag and connection point, e.g. -S1:14	Konec: označení přístroje a přípojný bod, např. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Úniková cesta: její id, jak ho zobrazuje calculate_emergency_lighting
+Every designation is a terminal of its own instead of a level of one terminal	Každé označení je samostatná svorka místo patra jedné svorky
 Every macro box of the project	Všechny rámečky maker projektu
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Prohodí zdroj a cíl spojení v jednom kroku; zakončení a ostatní údaje každého konce zůstanou u jeho připojovacího bodu
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Vymění symbol umístění za jiný se stejným počtem přípojných bodů; data a vodiče zůstanou. update_symbol přijme i symbol s jiným počtem
@@ -538,6 +538,7 @@ Gap in mm between the devices on the rail or the items packed, or before the duc
 General always comes last: {}	General je vždy poslední: {}
 Generates a report as table	Vytvoří výkaz jako tabulku
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Vygeneruje jednopólové schéma silových přístrojů schématu zapojení, které ho ještě nemají, na nové přehledové stránce za stránkou
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Vytvoří svorky podle vzoru číslování bez umístění, na nové svorkovnici, pokud žádná s tímto označením není; každá se umístí později pomocí place_unplaced_function nebo z navigátoru Svorkovnice / konektory a zůstává stejnou svorkou
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Vygeneruje program CNC plochy pro její stroj (ISO G-kód, Heidenhain, kód pro děrování nebo CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Vygeneruje vícepólové schéma zapojení (silové symboly, vodiče, cívky stykačů) pro jednopólové symboly stránky na nové stránce za ní
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Znovu vygeneruje stránky bloků výkazů na úrovni struktury a pod ní; ostatní bloky a pevné stránky zůstanou beze změny
@@ -570,8 +571,8 @@ Give x and z together	Zadejte x a z společně
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Zadejte x a z s číslem jednoho bodu: bodu, který se přesouvá, nebo bodu, za který se přidá nový
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dá budově ochranu před bleskem nebo ji změní: třídu, počet svodů a díl vodičů; jímací vedení na hřebenech a nárožích (mřížová soustava na plochých střechách), svody se zkušebními svorkami k zemničům; nebo ji odstraní
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	Dá rozváděči montážní roviny, plochu montážní desky a nastavení prvků (upevnění, vrtací obrazec, třída kolize, uzavřené a upřednostněné žlaby), které má jiný rozváděč a které mu chybí; žádný prvek se nepřidá a co zbývá udělat ručně, je uvedeno v open
-Gives a numbering scheme of wires and devices as the text of a file, which import_designation_scheme and the pane Schemes read into another project	Vrátí schéma číslování vodičů a přístrojů jako text souboru, který import_designation_scheme a panel Schemes načtou do jiného projektu
 Gives a device or accessory the width, height and depth of its part again	Vrátí přístroji nebo příslušenství šířku, výšku a hloubku jeho dílu
+Gives a numbering scheme of wires and devices as the text of a file, which import_designation_scheme and the pane Schemes read into another project	Vrátí schéma číslování vodičů a přístrojů jako text souboru, který import_designation_scheme a panel Schemes načtou do jiného projektu
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Přidělí stránce typ založený na vestavěném typu jejího druhu; grafický typ je pro stránku s funkcemi odmítnut
 Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	Přidělí šabloně stránky projektu typ stránky založený na vestavěném typu jejího druhu, pro stránky z ní vytvořené; grafický typ je pro šablonu s funkcemi odmítnut
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Přiřadí artiklu projektu rozložení svítivosti jeho výrobce z textu souboru EULUMDAT (.ldt) nebo IES (.ies), nebo ho odebere; výpočet osvětlení ho použije pro každé svítidlo s tímto artiklem
@@ -625,6 +626,7 @@ How far it hangs below the ceiling in mm (0: on the ceiling)	Jak hluboko visí p
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Jak daleko je spuštěno od horní hrany okna, 0 (nahoře) až 1 (zcela dole)
 How far right of the middle of the line the shield is drawn, in mm	Jak daleko vpravo od středu čáry se kreslí stínění, v mm
 How many are placed (1 by default); those that find no room are left out	Kolik se jich umístí (výchozí 1); ty, pro které není místo, se vynechají
+How many terminals with these designations (1 without it)	Kolik svorek s těmito označeními (bez zadání 1)
 Hyperlink (URL)	Hypertextový odkaz (URL)
 ID of the routing path	ID trasy vedení
 IP address or bus address	Adresa IP nebo adresa na sběrnici
@@ -1160,6 +1162,7 @@ Only lines without a translation into this language	Jen řádky bez překladu do
 Only list the new tags, change nothing	Pouze vypsat nová označení, nic neměnit
 Only list what would be sent (default true); false sends it	Jen vypsat, co by se odeslalo (výchozí true); false to odešle
 Only list what would change	Jen vypsat, co by se změnilo
+Only lists the designations, nothing is changed	Pouze vypíše označení, nic se nezmění
 Only lists what would change, nothing is changed	Pouze vypíše, co by se změnilo, nic se nezmění
 Only macros that state another version than the box	Pouze makra, která uvádějí jinou verzi než rámeček
 Only macros with another version	Pouze makra s jinou verzí

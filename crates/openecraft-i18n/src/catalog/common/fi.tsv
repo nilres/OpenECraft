@@ -257,11 +257,13 @@ Descending	Laskeva
 Description	Kuvaus
 Description (for a whole page: default the page description)	Kuvaus (koko sivulle: oletuksena sivun kuvaus)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Luotujen sivujen kuvaus; {report}, {group}, {from}, {to}, {page}, {pages} ja aaltosulkeissa olevat sarakkeiden nimet korvataan; tyhjä: raportin otsikko ja ryhmä
+Description of the macro	Makron kuvaus
 Designation	Nimitys
 Device	Laite
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Laite (aurinkosähkögeneraattori), johon moduulit kuuluvat; sen osat laskevat ne silloin osaluetteloon
 Device box	Laitelaatikko
 Device by device	Laite laitteelta
+Device boxes	Laitelaatikot
 Device connection point	Laitteen liitäntäpiste
 Device description	Laitekuvaus
 Device name only	Vain laitenimi
@@ -407,6 +409,7 @@ Generate	Luo
 Generating the report	Luodaan raporttia
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generaattorin liitäntäkotelo (laite), johon ketjut tulevat, sieltä DC-pääkaapeli kullekin vaihtosuuntaajalle; tyhjä: ei mitään
 Geometry	Geometria
+Give a tag to be numbered later (-K1?)	Anna myöhemmin numeroitava tunnus (-K1?)
 Gives back a working section that a branch holds, without merging it: the project may change it again, the branch stays	Palauttaa haaran hallussaan pitämän työosion yhdistämättä sitä: projekti voi muuttaa sitä jälleen, haara säilyy
 Gives up a subproject: its pages are unlocked again	Hylkää aliprojektin: sen sivujen lukitus poistetaan
 Gland plate	Läpivientilevy
@@ -499,6 +502,7 @@ Jumper	Silta
 Junction	Liitospiste
 Keep the letters behind the number (-K3a)	Säilytä numeron perässä olevat kirjaimet (-K3a)
 Keep the number before the identifying letters (-1CR2)	Säilytä tunnuskirjainten edessä oleva numero (-1CR2)
+Keep the tags	Säilytä tunnukset
 Key	Avain
 Key of the setting, e.g. project.warn_moved or warn_moved	Asetuksen avain, esim. project.warn_moved tai warn_moved
 Kind	Laji
@@ -520,6 +524,7 @@ Layers	Tasot
 Leave out checkpoints, release projects and wiring marks	Jätä pois tarkistuspisteet, vapautusten projektit ja johdotusmerkinnät
 Leave out the first counter	Jätä ensimmäinen laskuri pois
 Leave out the history of the project folder (who changed what and when)	Jätä pois projektikansion historia (kuka muutti mitä ja milloin)
+Leave the device without a tag	Jätä laite ilman tunnusta
 Left	Vasen
 Left side	Vasen puoli
 Legal and privacy	Oikeudelliset tiedot ja tietosuoja
@@ -651,6 +656,7 @@ New identifier	Uusi tunnus
 New installation	Uusi asennus
 New name	Uusi nimi
 New part number	Uusi osanumero
+New tags	Uudet tunnukset
 Next	Seuraava
 Next inspection	Seuraava tarkastus
 Next page	Seuraava sivu
@@ -770,6 +776,7 @@ Number of cables	Kaapelien määrä
 Number of devices	Laitteiden määrä
 Number of down conductors (0: as many as the class needs for the walls)	Alastulojohtimien määrä (0: niin monta kuin luokka seinille vaatii)
 Number of slots (0: no limit)	Paikkojen määrä (0: ei rajoitusta)
+Number the device	Numeroi laite
 Number the sections 1, 2, 3 … on every level first	Numeroi ensin osiot 1, 2, 3 … jokaisella tasolla
 Numbering schemes of the revision index	Revisioindeksin numerointikaaviot
 Numbering schemes of wires and devices	Johtojen ja laitteiden numerointikaavat
@@ -1192,6 +1199,7 @@ Table of contents	Sisällysluettelo
 Tables	Taulukot
 Tag	Tunnus
 Tag new devices by format	Nimeä uudet laitteet muodon mukaan
+Tags to be numbered later (-K1?)	Myöhemmin numeroitavat tunnukset (-K1?)
 Tangent	Tangentti
 Target	Kohde
 Task area	Tehtäväalue
@@ -1391,6 +1399,8 @@ Warning	Varoitus
 Warnings	Varoitukset
 Weather file (EPW)	Säätiedosto (EPW)
 Weight	Paino
+When a symbol is placed	Kun symboli sijoitetaan
+When devices the project has already are pasted	Kun liitetään laitteita, jotka ovat jo projektissa
 When the variant is the one to take: an expression of the format language read at the device (e.g. device.location = \"A1\"); empty: only when it is chosen itself	Milloin muunnelma valitaan: muotoilukielen lauseke laitteen kohdalta luettuna (esim. device.location = \"A1\"); tyhjä: vain kun se valitaan itse
 White	Valkoinen
 Whole project	Koko projekti

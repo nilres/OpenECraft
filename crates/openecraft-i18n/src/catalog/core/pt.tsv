@@ -215,6 +215,7 @@ Beacon, rotating	Sinalizador rotativo
 Bedroom	Quarto
 Belongs to	Pertence a
 Bends	Curvas
+Between 1 and {} terminals can be generated at once	É possível gerar entre 1 e {} bornes de uma vez
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Entre seção e número da página: nada ou um caractere que não seja letra, dígito, espaço nem /
 Bimetal switch NC	Chave bimetálica NF
 Bimetal switch NO	Chave bimetálica NA
@@ -925,6 +926,8 @@ Generic digital module 8 inputs / 8 outputs	Módulo digital genérico 8 entradas
 Generic digital output module 16 channels	Módulo de saída digital genérico 16 canais
 Generic digital output module 8 channels	Módulo de saída digital genérico 8 canais
 Generic function	Função genérica
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Informe pelo menos uma designação, p. ex. 1 ou 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Informe um intervalo ou o número de bornes, não ambos
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	O ofuscamento não é avaliado: uma luminária tem uma área luminosa acima de 1,5 m², maior do que aquela para a qual a avaliação foi feita
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	O ofuscamento não é avaliado: uma luminária tem uma área luminosa abaixo de 0,005 m², menor do que aquela para a qual a avaliação foi feita
 Glare is not rated: a luminaire lights the room by way of the ceiling	O ofuscamento não é avaliado: uma luminária ilumina a sala por meio do teto
@@ -2491,6 +2494,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	A configuração não é um objeto JSON
 The connection point at {} has no name.	O ponto de conexão em {} não tem nome.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	O transportador após a primeira liberação: uma revisão liberada e bloqueada, alterações marcadas desde então, comentários de análise com marcações em vermelho, uma solicitação de alteração, a revisão B no fluxo de aprovação e uma linha de base para comparar.
+The coordinates of the drawing are too large for a macro	As coordenadas do desenho são grandes demais para uma macro
 The coordinates of the reference point must be numbers	As coordenadas do ponto de referência devem ser números
 The coordinates of the reference point {} are not valid	As coordenadas do ponto de referência {} não são válidas
 The corner radius is at most half the short side: {} mm	O raio do canto é no máximo metade do lado curto: {} mm
@@ -2585,6 +2589,7 @@ The node {} does not lie between two segments	O nó {} não fica entre dois segm
 The node {} has connectors: its segments end there	O nó {} tem conectores: seus segmentos terminam ali
 The number of devices must be between 1 and {}	O número de dispositivos deve estar entre 1 e {}
 The number of the simulation step is too large: {}	O número do passo da simulação é grande demais: {}
+The number of {} is too large to count up	O número de {} é grande demais para ser incrementado
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de numeração escolhido para o índice de revisão já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	O esquema de numeração do tipo {} vem da norma {}, mais abaixo na lista que {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de numeração do tipo {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
@@ -3139,6 +3144,7 @@ yellow	amarelo
 {} % on half of the working plane	{} % em metade do plano de trabalho
 {} % on half of the working plane: {} lx at {} lx outside	{} % em metade do plano de trabalho: {} lx a {} lx externos
 {} (multi-line)	{} (multifilar)
+{} (not placed)	{} (não posicionado)
 {} (rear)	{} (atrás)
 {} (routed)	{} (roteado)
 {} (set on another wire of this connection)	{} (definido em outro fio desta conexão)
@@ -3190,6 +3196,7 @@ yellow	amarelo
 {} has no input or output {}	{} não tem nenhuma entrada ou saída {}
 {} has no input {}	{} não tem nenhuma entrada {}
 {} has no number at its end to count on	{} não termina com um número para continuar a contagem
+{} has no number to count up	{} não tem um número para incrementar
 {} has no part {}	{} não tem a peça {}
 {} has no symbol for a function text	{} não tem símbolo para um texto de função
 {} has nothing to manufacture	{} não tem nada a fabricar
@@ -3478,6 +3485,7 @@ yellow	amarelo
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: o borne {} está no bloco de um borne que não está na régua
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: o borne {} está no bloco do borne {}, mas em outra área
 {}: terminal {} uses {} levels, its part {} has {}	{}: o borne {} usa {} níveis, sua peça {} tem {}
+{}: terminal {} would be there twice	{}: o borne {} existiria duas vezes
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: os bornes {} estão a {} mm acima do piso, são necessários pelo menos {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: o modelo 3D de {} mede {} mm, o gabinete {} mm: não é usado, a vista 3D mostra paredes simples
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: o sistema de barramentos com {} barras une {} condutores ({}): curto-circuito
@@ -3507,6 +3515,7 @@ yellow	amarelo
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: o histórico do projeto não pode ser lido por completo, e o projeto pode ter removido o item. Só é tomado quando o escolhe
 {}: the labels of the two symbols differ	{}: os rótulos dos dois símbolos são diferentes
 {}: the layer has no name	{}: a camada não tem nome
+{}: the level comes from the place in the pattern, not from the designation	{}: o nível resulta da posição no padrão, não da designação
 {}: the lightning protection has no earth electrode	{}: a proteção contra descargas atmosféricas não tem eletrodo de aterramento
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a proteção contra descargas atmosféricas não tem paredes para acompanhar: o edifício não tem ambientes nem telhados
 {}: the module {} of PV array {} has no electrical data	{}: o módulo {} do sistema fotovoltaico {} não tem dados elétricos

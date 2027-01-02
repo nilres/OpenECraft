@@ -221,11 +221,13 @@ Descending	Descrescător
 Description	Descriere
 Description (for a whole page: default the page description)	Descriere (pentru o pagină întreagă: implicit descrierea paginii)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Descrierea paginilor generate; {report}, {group}, {from}, {to}, {page}, {pages} și numele coloanelor între acolade sunt înlocuite; gol: titlul raportului cu grupul
+Description of the macro	Descrierea macro-ului
 Designation	Denumire
 Device	Dispozitiv
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispozitivul (generator fotovoltaic) căruia îi aparțin modulele; piesele lui le numără atunci în lista de materiale
 Device box	Casetă de dispozitiv
 Device by device	Dispozitiv cu dispozitiv
+Device boxes	Casete de dispozitiv
 Device connection point	Punct de conexiune al dispozitivului
 Device description	Descriere de dispozitiv
 Device tag	Identificator de dispozitiv
@@ -349,6 +351,7 @@ General	General
 Generate	Generare
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Cutie de joncțiune a generatorului (aparat) la care merg șirurile, de acolo un cablu principal CC la fiecare invertor; gol: niciuna
 Geometry	Geometrie
+Give a tag to be numbered later (-K1?)	Atribuie un identificator de numerotat ulterior (-K1?)
 Gives up a subproject: its pages are unlocked again	Renunță la un subproiect: paginile sale sunt deblocate din nou
 Gland plate	Placă pentru presetupe
 Glare rating	Indice de orbire
@@ -423,6 +426,7 @@ Join the Discord server	Alătură-te serverului Discord
 Jumper	Punte
 Keep the letters behind the number (-K3a)	Păstrează literele de după număr (-K3a)
 Keep the number before the identifying letters (-1CR2)	Păstrează numărul dinaintea literelor de identificare (-1CR2)
+Keep the tags	Păstrează identificatorii
 Key	Cheie
 Key of the setting, e.g. project.warn_moved or warn_moved	Cheia setării, de ex. project.warn_moved sau warn_moved
 Kind	Tip
@@ -443,6 +447,7 @@ Layer	Strat
 Layers	Straturi
 Leave out checkpoints, release projects and wiring marks	Omiterea punctelor de control, a proiectelor aprobărilor și a marcajelor de cablare
 Leave out the first counter	Omite primul contor
+Leave the device without a tag	Lasă dispozitivul fără identificator
 Left	Stânga
 Left side	Partea stângă
 Legal and privacy	Informații legale și confidențialitate
@@ -556,6 +561,7 @@ New identifier	Identificator nou
 New installation	Instalație nouă
 New name	Nume nou
 New part number	Număr de articol nou
+New tags	Identificatori noi
 Next	Următorul
 Next inspection	Următoarea inspecție
 Next page	Pagina următoare
@@ -651,6 +657,7 @@ Number	Număr
 Number of cables	Număr de cabluri
 Number of devices	Număr de dispozitive
 Number of down conductors (0: as many as the class needs for the walls)	Numărul conductoarelor de coborâre (0: câte cere clasa pentru pereți)
+Number the device	Numerotează dispozitivul
 Number the sections 1, 2, 3 … on every level first	Numerotează mai întâi secțiunile 1, 2, 3 … pe fiecare nivel
 Numbering schemes of the revision index	Scheme de numerotare a indicelui de revizie
 Numbering schemes of wires and devices	Scheme de numerotare ale conductoarelor și dispozitivelor
@@ -1033,6 +1040,7 @@ T-junction	Piesă T
 Table of contents	Cuprins
 Tables	Tabele
 Tag	Identificator
+Tags to be numbered later (-K1?)	Identificatori de numerotat ulterior (-K1?)
 Target	Destinație
 Task area	Zonă de lucru
 Technical data	Date tehnice
@@ -1191,6 +1199,8 @@ Warning	Avertisment
 Warnings	Avertismente
 Weather file (EPW)	Fișier meteo (EPW)
 Weight	Greutate
+When a symbol is placed	La plasarea unui simbol
+When devices the project has already are pasted	La lipirea dispozitivelor pe care proiectul le are deja
 White	Alb
 Whole project	Întregul proiect
 Why the message is accepted	De ce este acceptat mesajul
