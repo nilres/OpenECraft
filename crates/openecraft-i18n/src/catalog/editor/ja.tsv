@@ -2093,6 +2093,7 @@ Only rows that pass all filters are shown	すべてのフィルターを満た�
 Only tags with a question mark (pasted to number later)	「?」の付いたタグのみ (後で番号を付けるために貼り付けたもの)
 Only the devices of a structure	構造のデバイスのみ
 Only the selected devices ({})	選択したデバイスのみ ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	すべてのハーネスとエンクロージャーのうち、前回の一覧以降に新しいか変更された電線のみ。保存すると出力済みとして記録されます
 Only when filled	入力時のみ
 Only while the messages are of an earlier state and the project as it is now is analysed	メッセージが以前の状態のもので、プロジェクトの現在の状態が分析済みの場合のみ
 Only within the structure	この構造内のみ
@@ -2748,11 +2749,13 @@ Save locally	ローカルに保存
 Save locally to {}	ローカルの {} に保存
 Save locally; {} on the project server stays unchanged	ローカルに保存。プロジェクトサーバー上の {} は変更されません
 Save machine…	機械を保存…
+Save new wires…	新しい電線を保存…
 Save or cancel the changes to edit another property.	別のプロパティを編集するには、変更を保存するかキャンセルしてください。
 Save page as macro…	ページをマクロとして保存…
 Save page as template	ページをテンプレートとして保存
 Save page as template…	ページをテンプレートとして保存…
 Save programs…	プログラムを保存…
+Save removal list…	取り外し一覧を保存…
 Save selection as macro…	選択範囲をマクロとして保存…
 Save shared projects to the project server automatically	共有プロジェクトをプロジェクトサーバーに自動保存する
 Save the box content as the macro in the library	ボックスの内容をマクロとしてライブラリに保存
@@ -3161,6 +3164,7 @@ Take the room out of the building; it stays where it stands	部屋を建物か�
 Take the selection into the macro box; an update of the box replaces it	選択をマクロボックスに入れます。ボックスを更新すると置き換えられます
 Take the selection out of the macro box; its items stay on the page	選択をマクロボックスから外します。アイテムはページに残ります
 Taken into the drawing: drawn faded	図面に反映済み: 薄く表示
+Taken out	取り外し済み
 Taken over: {} mounting plates and planes, {} items changed	適用した取付板と取付面: {}、変更した要素: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	設定スキームのレイヤーを取り込みます (例: 別のプロジェクトからエクスポートしたもの)
 Takes the comments as function texts (matched by address)	コメントを機能テキストとして取り込みます (アドレスで照合)
@@ -3481,6 +3485,7 @@ The wire tool routes around symbols and other wires	電線ツールはシンボ�
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	極の後の電線（1 から 2、3 から 4、N から N'）は、その前の電位を色と断面積とともに引き継ぎます：遮断器の後の電線は L1 のままです
 The wires get the free cores of the cable in order (left to right)	電線にはケーブルの空き心線が順番に (左から右へ) 割り当てられます
 The wires of the connection take these values again	接続の電線がこれらの値を再び引き継ぎます
+The workshop has taken these wires out: they leave the removal list	作業場がこれらの電線を取り外しました: 取り外し一覧から消えます
 The workspace file holds no workspace	ワークスペースのファイルにワークスペースがありません
 The workspace of the command line could not be opened: {}	コマンドラインのワークスペースを開けませんでした: {}
 The year of the room is calculated sky patch by sky patch	部屋の年は天空パッチごとに計算されます
@@ -3749,6 +3754,7 @@ Wire {} – {}  {} mm	電線 {} – {}  {} mm
 Wires and potentials	電線と電位
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	流体動力シンボルと P&ID シンボルのポート間の電線はホース / 配管です: 独自のネットを持ち、電線番号付けで番号が付けられ、ホースリストに記載されます。
 Wires crossing without connection	接続なしで交差する配線
+Wires for wire machines	電線加工機用の電線
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	ここから4方向すべてに接続線が出ている必要があります。それまでは接続は回路図の順序でつながれます。
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	クラスの電線は、電線または接続定義ポイントで設定されていない限り、その色、断面積、電線タイプを引き継ぎます。クラスが電線を接続することはありません。
 Wires of the connection	接続の電線
@@ -4021,6 +4027,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	エラー {} 件、警告 {} 件
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	プロジェクトデータ: エラー {} 件、警告 {} 件、注記 {} 件。エンジニアリングチェック: エラー {} 件、警告 {} 件
 {} example catalog parts refreshed	{} 個のサンプルカタログ部品を更新しました
+{} exported wires were deleted or changed	出力済みの電線 {} 本が削除または変更されました
 {} favorites added	お気に入りを {} 件追加しました
 {} field wiring problems (see Check)	フィールド配線の問題が {} 件あります (チェックを参照)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	ここで最後に保存してから、プロジェクトの {} 個のファイルが変更され (マージ?)、プロジェクト データのチェックで {} 件のエラーが見つかりました。プロジェクトを検証して確認し、修復してください
@@ -4083,6 +4090,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} を移動しました
 {} names were taken there and were given new ones.	{} 個の名前がコピー先で使われていたため、新しい名前になりました。
 {} new texts in the dictionary	辞書に {} 件の新しいテキスト
+{} new, {} changed, {} exported and unchanged	新規 {}、変更 {}、出力済みで変更なし {}
 {} notes	{} 件の注記
 {} objects	オブジェクト {} 個
 {} objects copied to {}	{} 個のオブジェクトを {} にコピーしました
@@ -4171,6 +4179,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	{} 個の電線部分を結合しました
 {} wires changed	{} 本の電線を変更しました
 {} wires numbered	{} 本の電線に番号を付けました
+{} wires recorded as exported	{} 本の電線を出力済みとして記録しました
 {} wires, {} cables and {} tubes routed	電線 {} 本、ケーブル {} 本、チューブ {} 本を配線しました
 {} wires, {} – {} mm	電線 {} 本、{} – {} mm
 {} {} is led through its control points: {} mm	{} {} は経由点を通ります: {} mm

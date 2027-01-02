@@ -451,9 +451,12 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	Ret fejlene
 Fixes the errors of the project check one after the other	Retter projektkontrollens fejl én efter én
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Flag adskilt med kommaer: analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	Udfoldning af en kobberskinne (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	Udfoldninger af alle kobberskinner (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Flade tage og jordmonteret: retning, modulerne vender mod, i grader, mod uret set ovenfra (0: mod +z)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	For et symbol: nøglen til det medfølgende symbol, det tegnes i stedet for, f.eks. coil; begge skal have de samme tilslutningspunkter
 Forgets the manual order of the pins of a plug: they follow their designations	Glemmer den manuelle rækkefølge af benene i et stik: de følger deres betegnelser
+Forgets the whole record instead: every wire is new again	Glemmer i stedet hele registreringen: hver ledning er ny igen
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klemme- og kabeldiagrammer som tegninger), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Format for enhedens navn, et udtryk i formatsproget: letter, n (tæller, alene eller som pad(n, width)), page, column og row forbundet med &; standard er projektets betegnelsesformat (device_tags), ellers letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Format for enhedens navn, et udtryk i formatsproget: letter, n (tæller, alene eller som pad(n, width)), page, column og row forbundet med &; f.eks. giver letter & pad_digits(page, 2) & \".\" & column & row -Q09.2B
@@ -909,6 +912,7 @@ Name of the segment	Segmentets navn
 Name of the title block (with page_type: empty removes the choice)	Tegningshovedets navn (med page_type: tom fjerner valget)
 Name of the view definition	Visningsdefinitionens navn
 Name of the work area	Arbejdsområdets navn
+Name or id of the copper bar (default: the only one of the project)	Navn eller ID på kobberskinnen (standard: den eneste i projektet)
 Name or id; the tag for places	Navn eller id; betegnelsen for placeringer
 Name placed by hand: X offset from the insertion point in mm	Navn placeret manuelt: X-forskydning fra indsætningspunktet i mm
 Name placed by hand: Y offset from the insertion point in mm	Navn placeret manuelt: Y-forskydning fra indsætningspunktet i mm
@@ -946,7 +950,6 @@ No connection class {}	Ingen forbindelsesklasse {}
 No connection point {} on this page	Intet tilslutningspunkt {} på denne side
 No connection symbol with id {}	Intet forbindelsessymbol med id {}
 No control point {}	Intet støttepunkt {}
-No copper bar {}	Ingen kobberskinne {}
 No device description {}	Ingen enhedsbeskrivelse {}
 No device group {}	Ingen enhedsgruppe {}
 No dimension {}	Ingen målsætning {}
@@ -1248,6 +1251,7 @@ Rated current of the supply in A (0: not limited)	Forsyningens mærkestrøm i A 
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Mærkeeffekt for den transformer, der forsyner nettet, i kVA (0: ingen, kortslutningsstrømmene er angivet)
 Rear left corner of the line-up in mm, to the right	Sammenbygningens bageste venstre hjørne i mm, mod højre
 Rear left corner of the line-up in mm, towards the front	Sammenbygningens bageste venstre hjørne i mm, fremad
+Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Registrerer ledningerne på en bearbejdningsliste som givet til ledningsmaskinen, så den næste liste med scope=new kun indeholder det nye eller ændrede
 Redoes the last undone change	Gentager den sidst fortrudte ændring
 Reference drawing: its id, or its name if no other has it	Referencetegning: dens id, eller dens navn, hvis ingen anden har det
 Reflectance of its surfaces, 0 to 1	Reflektans for dets flader, 0 til 1
@@ -1447,6 +1451,7 @@ Shows the rules of the field cable planning and changes those given	Viser regler
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Viser indstillingerne for projektkontrollen: kontroller, der er slået fra, ændrede meddelelsesniveauer og accepterede meddelelser
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Viser projektets standarder i deres rækkefølge, listerne for enkelte typer, de fastgjorte elementer og hvor mange elementer hver standard indeholder
 Shows which standard a key of a library item resolves from and which standards have it	Viser, fra hvilken standard et bibliotekselements nøgle findes, og hvilke standarder der har den
+Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Viser, hvilke ledninger ledningsmaskinerne fik: hvor mange der er nye eller ændret siden, og de eksporterede ledninger, der er slettet eller ændret
 Side of the plug the cable leaves: socket or pin (default: socket)	Stikkets side, hvor kablet går ud: socket eller pin (standard: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Side af racket, som delen monteres fra: front (standard) eller rear (på de bageste profiler)
 Side the connection comes from: left, right, up or down (default up)	Siden forbindelsen kommer fra: left, right, up eller down (standard up)
@@ -1541,6 +1546,7 @@ Takes items of the page into a macro box, out of another one they are in unless 
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Overtager en kapsling, der er konfigureret i kapslingsproducentens konfigurator (JSON): system, størrelse, komponenter, tilbehør og udskæringer
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Overtager tilbagemelding fra produktionen (CSV eller JSON): ordre, program, operation, element, status, afvigelser, tid, meddelelse
 Takes pages or page items out of their project option (hidden content is shown again)	Tager sider eller sideelementer ud af deres projektoption (skjult indhold vises igen)
+Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Tager de slettede og ændrede ledninger af listen til fjernelse, når værkstedet har taget dem ud
 Takes the pin back: a sync offers newer copies of the item again	Fjerner fastgørelsen: en synkronisering tilbyder igen nyere kopier af elementet
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Overtager tekststørrelserne i et projekt lavet, før de var versalhøjder (ISO 3098): scale beholder den udskrevne højde, scale_round afrunder den til 0,1 mm, keep lader tallene stå (teksterne udskrives ca. 11 % større)
 Target language code	Målsprogskode

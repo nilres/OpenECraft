@@ -34,6 +34,7 @@ A daylight factor lies between 0 and 100 %; 0 takes that of the use	주광률은
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	기기 또는 부속품이 판에 나사로 고정되어 있지만 부품에 장착 구멍이 없거나, 기기가 도어에 있지만 부품에 컷아웃이 없습니다. 이때 드릴 패턴과 기계 프로그램은 마주 보는 모서리의 구멍 두 개 또는 외형에 따른 컷아웃(조작 및 신호 기기는 Ø 22.5 mm)을 가정하며, 이는 맞지 않을 수 있습니다. 해결: 제조사 도면에서 부품의 장착 구멍 또는 컷아웃을 입력하거나, 항목의 가공을 끄고 수동으로 만드십시오.
 A device tag must not be empty	장치 태그는 비워 둘 수 없습니다
 A fabric lets 0 to 1 of the light through, and its openings are at most that	직물은 빛의 0~1을 통과시키며, 개구부는 그 이하입니다
+A harness goes with the source harness, an enclosure with the source panel	하네스는 harness, 외함은 panel과 함께 지정합니다
 A harness or a cable accessory shows a tag other than the name of its device	하네스 또는 케이블 부속품이 장치 이름과 다른 태그를 표시합니다
 A let line is a variable, not an element	let 줄은 요소가 아니라 변수입니다
 A letter code has the letters A to Z only: {}	문자 코드에는 A부터 Z까지의 문자만 쓸 수 있습니다: {}
@@ -649,6 +650,7 @@ Enclosure body	외함 본체
 Enclosure climate	외함 온도 관리
 Enclosure light	외함 조명
 Enclosure not found - choose another one in the page properties	외함을 찾을 수 없음 - 페이지 속성에서 다른 외함을 선택하세요
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	단일 전선을 나열할 외함, 예: +CAB1 (기본값: 모두)
 Enclosures and panel items bound to the device of their tag	외함과 패널 항목을 태그의 장치에 연결했습니다
 Encoder	엔코더
 End bracket	엔드 브래킷
@@ -685,9 +687,11 @@ Escape route {}: {} m of it lie outside the rooms of its level or in furniture a
 Estimated	추정
 Every page and all data of the project	프로젝트의 모든 페이지와 모든 데이터
 Every page but the report pages; the report blocks stay to generate them again	보고서 페이지를 제외한 모든 페이지. 보고서 블록은 다시 생성할 수 있도록 유지됩니다
+Every wire of the list was exported already and has not changed since	목록의 모든 전선은 이미 내보내기되었으며 그 후 변경되지 않았습니다
 Excel workbook	Excel 통합 문서
 Exhaust {} open to the atmosphere (no silencer)	배기 {}이(가) 대기에 개방됨(소음기 없음)
 Explosion protection marking	방폭 표시
+Exported wires that were deleted or changed (CSV)	삭제되거나 변경된 내보낸 전선(CSV)
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	품목 마스터 데이터와 함께 부품 목록을 내보내고, ERP 번호, 가격, 재고 및 리드 타임을 가져옵니다
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	PCB 설계를 위해 장치와 점대점 연결을 내보내고, 구성 요소의 부품 할당과 설명을 가져옵니다
 Exports the engineering BOM (locations, devices, parts); imports item IDs, revisions and lifecycle states	엔지니어링 BOM(위치, 장치, 부품)을 내보내고, 품목 ID, 개정 및 수명 주기 상태를 가져옵니다
@@ -1333,6 +1337,7 @@ No revision style with the ID {}	ID가 {}인 개정 스타일이 없습니다
 No revision style {}	리비전 스타일 {} 없음
 No room has luminaires or asks for light	조명기구가 있거나 빛이 요구되는 방이 없습니다
 No segment template named {}	이름이 {}인 세그먼트 템플릿이 없습니다
+No single wire is routed in the panel layout: place the devices and check the open wires	패널 레이아웃에 배선된 단일 전선이 없습니다: 기기를 배치하고 열린 전선을 확인하세요
 No subproject {}	하위 프로젝트 {}이(가) 없습니다
 No such page or level	해당 페이지 또는 층이 없습니다
 No such reference drawing on the page	페이지에 해당 참조 도면이 없습니다
@@ -2008,6 +2013,7 @@ Setting range	설정 범위
 Setting range of the motor protection switch	모터 보호 스위치의 설정 범위
 Setting {} takes a single value, not a list or an object: its value is left out	설정 {}은(는) 목록이나 개체가 아닌 단일 값을 받습니다: 값은 생략됩니다
 Setting {} takes a whole number from {} to {}: {} is read as {}	설정 {}은(는) {}에서 {} 사이의 정수를 받습니다: {}은(는) {}(으)로 읽힙니다
+Several copper bars are named {}: use the id	이름이 {}인 동바가 여러 개 있습니다: ID를 사용하세요
 Several pages would have the same full name: {}. Rename or renumber them first	여러 페이지의 전체 이름이 같아집니다: {}. 먼저 페이지의 이름이나 번호를 바꾸세요
 Sheath colour	시스 색상
 Sheath material	시스 재질
@@ -2385,9 +2391,12 @@ The project does not have the macro {}: its macro library is needed to change th
 The project does not open: {}	프로젝트를 열 수 없습니다: {}
 The project folder holds a backup of {}: {}	프로젝트 폴더에 {}의 백업이 있습니다: {}
 The project folder is too large for the daily backup (more than {} MB)	프로젝트 폴더가 너무 커서 일일 백업을 만들 수 없습니다({} MB 초과)
+The project has no ID yet, by which its wires are recognised: save it first	프로젝트에 전선을 인식할 ID가 아직 없습니다: 먼저 저장하세요
+The project has no copper bars	프로젝트에 동바가 없습니다
 The project has no device of this tag	프로젝트에 이 기호의 장치가 없습니다
 The project has no panel layout	프로젝트에 패널 레이아웃이 없습니다
 The project has no report blocks	프로젝트에 보고서 블록이 없습니다
+The project has several copper bars: name one	프로젝트에 동바가 여러 개 있습니다: 하나를 지정하세요
 The project has several enclosures: name one	프로젝트에 외함이 여러 개 있습니다: 하나를 지정하세요
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	이 프로젝트는 파일 형식 {}이며 더 새로운 버전의 OpenECraft로 작성되었습니다. 이 버전({})은 파일 형식 {}까지 열 수 있습니다. 열려면 OpenECraft를 업데이트하세요.
 The project is in the older file format {}: upgrade it first	프로젝트가 이전 파일 형식 {}입니다: 먼저 업그레이드하세요
@@ -2591,7 +2600,9 @@ Unknown order of the bookmarks: {}	알 수 없는 책갈피 배열: {}
 Unknown placeholder {} in the file name	파일 이름에 알 수 없는 자리 표시자 {}이(가) 있습니다
 Unknown placeholder {} in the text of the bookmarks	책갈피 텍스트에 알 수 없는 자리 표시자 {}이(가) 있습니다
 Unknown revision	알 수 없는 개정
+Unknown scope {}, use all or new	알 수 없는 scope: {}, all 또는 new를 사용하세요
 Unknown settings level: {}	알 수 없는 설정 수준: {}
+Unknown source {}, use panel, harness or all	알 수 없는 source: {}, panel, harness 또는 all을 사용하세요
 Unknown symbol '{}'	알 수 없는 심볼 '{}'
 Unknown tool {}	알 수 없는 공구 {}
 Unknown type {}	알 수 없는 유형 {}
@@ -2669,6 +2680,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	�
 Where {} wires that end on a reference continue: no reference of the other sheet points back	참조에서 끝나는 전선 {}개가 이어지는 곳: 다른 시트에 되돌아오는 참조가 없습니다
 Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	파일의 어떤 속성이 프로젝트의 어떤 속성을 채우는지: Set.Name=속성 키, 세미콜론으로 구분 (기본값: 프로젝트에 정의된 같은 이름의 속성)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	다른 시트에서 어느 참조가 전선을 계속하는지: 참조 {}쌍을 순서대로 연결했습니다
+Which wires: all (default) or new, those no machine got yet or got otherwise (mark_wires_exported)	대상 전선: all(모두, 기본값) 또는 new(아직 어떤 기계에도 전달하지 않았거나 다르게 전달한 전선, mark_wires_exported)
 Who approved the last revision (review); {rev.2.approved_by}: the one before	마지막 개정 승인자(검토). {rev.2.approved_by}: 그 이전
 Whole drawing	전체 도면
 Width (mm)	너비(mm)
@@ -2688,6 +2700,7 @@ Wire refers to unknown connection class {}	연결이 알 수 없는 연결 클�
 Wire {} – {} changed after it was wired	전선 {} – {}이(가) 배선 후 변경되었습니다
 Wire {} – {} changed after one end of it was connected	전선 {} – {}이(가) 한쪽 끝을 연결한 후 변경되었습니다
 Wires at connection points	연결 지점의 전선
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	목록의 전선: harness, panel(패널 레이아웃의 단일 전선) 또는 all (기본값: harness, 하네스가 없는 프로젝트에서는 panel)
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	전선, 케이블 심볼, 연결 정의, 케이블 정의, 버스 연결, 필드 케이블을 태그의 케이블에 연결했습니다
 Wires, cables and tubes	전선, 케이블 및 튜브
 Wiring machine	전선 가공기
@@ -2881,6 +2894,7 @@ yellow	노랑
 {} has an unknown placeholder. Known are: {}	{}에 알 수 없는 자리 표시자가 있습니다. 사용 가능: {}
 {} has neither a light distribution nor a luminous flux	{}에 배광도 광속도 없습니다
 {} has no MTTFd, B10d, PL or PFHd	{}에 MTTFd, B10d, PL 또는 PFHd가 없습니다
+{} has no copper bars	{}에는 동바가 없습니다
 {} has no door or window {}	{0}에 문 또는 창 {1}이(가) 없습니다
 {} has no input or output {}	{}에 입력 또는 출력 {}이(가) 없습니다
 {} has no input {}	{}에 입력 {}이(가) 없습니다

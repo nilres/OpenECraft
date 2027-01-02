@@ -226,3 +226,33 @@ fn without_its_plugin_the_pane_changes_nothing_and_says_why() {
     let texts = shown_now(&ctx, &mut |ui| machining_pane(&mut session, &plugins, &mut st, 0, ui));
     assert!(texts.iter().any(|t| t == "The plugin Panel manufacturing is switched off"), "{texts:?}");
 }
+
+/// Refreshes until the project is analysed and its wires are routed, as the window does.
+fn analysed(session: &mut Session, plugins: &Plugins) {
+    session.wait_opened(plugins);
+    while !session.analysis_current() || session.analysis.routes_pending {
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        session.refresh_analysis(plugins);
+    }
+}
+
+#[test]
+fn only_a_saved_wire_list_counts_as_exported() {
+    let mut prj = demo_project();
+    prj.info.id = "0190a8b4-7c1e-7d2a-9f00-123456789abc".into();
+    let (plugins, ctx, mut st) = (plugins(), context(), MachiningUi::default());
+    let mut session = Session::new(prj, None);
+    analysed(&mut session, &plugins);
+    // The click hands the list over; nothing is recorded before it is saved.
+    let out = no_step(&mut session, |s| click(&ctx, "Save new wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert!(out.errors.is_empty(), "{:?}", out.errors);
+    let (name, extension, content) = out.wires.expect("a list");
+    assert_eq!((name.as_str(), extension.as_str()), ("harness_processing.csv", "csv"));
+    let wires = String::from_utf8(content).unwrap().lines().count() - 1;
+    let note = one_step(&mut session, "mark_wires_exported", |s| record_wires(s, &plugins).unwrap());
+    assert_eq!(note, format!("{wires} wires recorded as exported"));
+    analysed(&mut session, &plugins);
+    let out = no_step(&mut session, |s| click(&ctx, "Save new wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!(out.wires, None, "nothing is new");
+    assert_eq!(st.wires.as_ref().unwrap().1, Ok(WireCounts { exported: wires, ..Default::default() }));
+}

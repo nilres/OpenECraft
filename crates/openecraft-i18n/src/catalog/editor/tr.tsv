@@ -2227,6 +2227,7 @@ Only tags with a question mark (pasted to number later)	Yalnızca soru işaretli
 Only the devices of a structure	Yalnızca bir yapının cihazları
 Only the largest body	Yalnızca en büyük gövde
 Only the selected devices ({})	Yalnızca seçili cihazlar ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Tüm kablo demetleri ve panolardan yalnızca son listeden beri yeni veya değişmiş teller; kaydedildiğinde dışa aktarılmış olarak kaydedilir
 Only when filled	Yalnızca doluysa
 Only while the messages are of an earlier state and the project as it is now is analysed	Yalnızca mesajlar önceki bir duruma aitken ve projenin şimdiki hali analiz edilmişken
 Only within the structure	Yalnızca yapı içinde
@@ -2916,11 +2917,13 @@ Save locally	Yerel olarak kaydet
 Save locally to {}	Yerel olarak {} dosyasına kaydet
 Save locally; {} on the project server stays unchanged	Yerel olarak kaydet; proje sunucusundaki {} değişmez
 Save machine…	Makineyi kaydet…
+Save new wires…	Yeni telleri kaydet…
 Save or cancel the changes to edit another property.	Başka bir özelliği düzenlemek için değişiklikleri kaydedin veya iptal edin.
 Save page as macro…	Sayfayı makro olarak kaydet…
 Save page as template	Sayfayı şablon olarak kaydet
 Save page as template…	Sayfayı şablon olarak kaydet…
 Save programs…	Programları kaydet…
+Save removal list…	Çıkarma listesini kaydet…
 Save selection as macro…	Seçimi makro olarak kaydet…
 Save shared projects to the project server automatically	Paylaşılan projeleri proje sunucusuna otomatik olarak kaydet
 Save the box content as the macro in the library	Kutu içeriğini kütüphanede makro olarak kaydet
@@ -3356,6 +3359,7 @@ Take the room out of the building; it stays where it stands	Odayı binadan çık
 Take the selection into the macro box; an update of the box replaces it	Seçimi makro kutusuna al; kutunun güncellenmesi onu değiştirir
 Take the selection out of the macro box; its items stay on the page	Seçimi makro kutusundan çıkar; öğeleri sayfada kalır
 Taken into the drawing: drawn faded	Çizime aktarıldı: soluk çizilir
+Taken out	Çıkarıldı
 Taken over: {} mounting plates and planes, {} items changed	Devralınan montaj plakaları ve düzlemleri: {}, değişen öğeler: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	Bir ayar şemasının katmanlarını alır, ör. başka bir projeden dışa aktarılmış
 Takes the comments as function texts (matched by address)	Açıklamaları fonksiyon metni olarak alır (adrese göre eşleştirilir)
@@ -3715,6 +3719,7 @@ The wire tool routes around symbols and other wires	Tel aracı sembollerin ve di
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Kutuplarından sonraki teller (1 ile 2, 3 ile 4, N ile N') önlerindeki potansiyeli rengi ve kesitiyle alır: devre kesiciden sonraki tel yine L1 olur
 The wires get the free cores of the cable in order (left to right)	Teller kablonun boş damarlarını sırayla (soldan sağa) alır
 The wires of the connection take these values again	Bağlantının telleri bu değerleri yeniden alır
+The workshop has taken these wires out: they leave the removal list	Atölye bu telleri çıkardı: çıkarma listesinden ayrılırlar
 The workspace file holds no workspace	Çalışma alanı dosyasında çalışma alanı yok
 The workspace of the command line could not be opened: {}	Komut satırının çalışma alanı açılamadı: {}
 The year of the room is calculated sky patch by sky patch	Odanın yılı gökyüzü parçası parçası hesaplanır
@@ -3993,6 +3998,7 @@ Wire {} – {}  {} mm	Tel {} – {}  {} mm
 Wires and potentials	Teller ve potansiyeller
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Akışkan gücü ve P&ID sembollerinin bağlantı noktaları arasındaki teller hortum / borudur: kendi ağlarıdır, tel numaralandırmasıyla numaralandırılır ve hortum listesinde listelenir.
 Wires crossing without connection	Bağlantısız kesişen teller
+Wires for wire machines	Tel makineleri için teller
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Buradan dört yöne de tel çıkmalı. O zamana kadar bağlantı şema sırasında zincirlenir.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Bir sınıfın telleri, telde veya bağlantı tanım noktasında ayarlanmamışsa sınıfın rengini, kesitini ve tel tipini alır; sınıf onları asla bağlamaz.
 Wires of the connection	Bağlantının telleri
@@ -4283,6 +4289,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	{} hata, {} uyarı
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	Proje verilerinde {} hata, {} uyarı, {} not; mühendislik kontrolü: {} hata, {} uyarı
 {} example catalog parts refreshed	{} örnek katalog parçası yenilendi
+{} exported wires were deleted or changed	{} dışa aktarılmış tel silindi veya değiştirildi
 {} favorites added	{} favori eklendi
 {} field wiring problems (see Check)	{} saha kablolaması sorunu (bkz. Kontrol)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	Projenin {} dosyası burada son kaydedildiğinden beri değişti (bir birleştirme mi?) ve proje verisi denetimi {} hata buldu: görmek ve onarmak için projeyi doğrulayın
@@ -4349,6 +4356,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} taşındı
 {} names were taken there and were given new ones.	{} ad orada zaten kullanılıyordu ve yeni adlar aldı.
 {} new texts in the dictionary	Sözlükte {} yeni metin
+{} new, {} changed, {} exported and unchanged	{} yeni, {} değişmiş, {} dışa aktarılmış ve değişmemiş
 {} notes	{} not
 {} objects	{} nesne
 {} objects copied to {}	{} nesne {} projesine kopyalandı
@@ -4441,6 +4449,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	{} tel parçası birleştirildi
 {} wires changed	{} tel değiştirildi
 {} wires numbered	{} tel numaralandırıldı
+{} wires recorded as exported	{} tel dışa aktarılmış olarak kaydedildi
 {} wires, {} cables and {} tubes routed	{} tel, {} kablo ve {} tüp yönlendirildi
 {} wires, {} – {} mm	{} tel, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} ara noktalarından geçiyor: {} mm

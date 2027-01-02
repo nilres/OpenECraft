@@ -450,9 +450,12 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	Hibák javítása
 Fixes the errors of the project check one after the other	Egymás után kijavítja a projektellenőrzés hibáit
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Vesszővel elválasztott jelzők: analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	Egy rézsín kiterítése (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	Minden rézsín kiterítése (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Lapostetők és szabadföldi mezők: az irány, amerre a modulok néznek, fokban, felülről nézve az óramutató járásával ellentétesen (0: +z felé)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Szimbólumnál: annak a programmal szállított szimbólumnak a kulcsa, amely helyett rajzolódik, pl. coil; mindkettőnek azonos csatlakozási pontok kellenek
 Forgets the manual order of the pins of a plug: they follow their designations	Elfelejti a csatlakozódugó lábainak kézi sorrendjét: a megnevezésük szerint következnek
+Forgets the whole record instead: every wire is new again	Ehelyett a teljes nyilvántartást elfelejti: minden vezeték újra új
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Űrlap: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (sorkapocs- és kábeltervek rajzként), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Az eszköznév formátuma, a formátumnyelv kifejezése: letter, n (számláló, önmagában vagy pad(n, width) alakban), page, column és row & jellel összefűzve; alapértelmezés a projekt jelölésformátuma (device_tags), különben letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Az eszköznév formátuma, a formátumnyelv kifejezése: letter, n (számláló, önmagában vagy pad(n, width) alakban), page, column és row & jellel összefűzve; pl. letter & pad_digits(page, 2) & \".\" & column & row eredménye -Q09.2B
@@ -908,6 +911,7 @@ Name of the segment	A szegmens neve
 Name of the title block (with page_type: empty removes the choice)	A szövegmező neve (page_type esetén: üres törli a választást)
 Name of the view definition	A nézetdefiníció neve
 Name of the work area	A munkaterület neve
+Name or id of the copper bar (default: the only one of the project)	A rézsín neve vagy azonosítója (alapértelmezett: a projekt egyetlen rézsínje)
 Name or id; the tag for places	Név vagy azonosító; elhelyezéseknél az azonosító
 Name placed by hand: X offset from the insertion point in mm	Kézzel elhelyezett név: X eltolás a beszúrási ponttól mm-ben
 Name placed by hand: Y offset from the insertion point in mm	Kézzel elhelyezett név: Y eltolás a beszúrási ponttól mm-ben
@@ -945,7 +949,6 @@ No connection class {}	Nincs {} összeköttetési osztály
 No connection point {} on this page	Nincs {} csatlakozási pont ezen az oldalon
 No connection symbol with id {}	Nincs {} azonosítójú kapcsolati szimbólum
 No control point {}	Nincs támpont: {}
-No copper bar {}	Nincs ilyen rézsín: {}
 No device description {}	Nincs {} eszközleírás
 No device group {}	Nincs {} készülékcsoport
 No dimension {}	Nincs {} méretezés
@@ -1247,6 +1250,7 @@ Rated current of the supply in A (0: not limited)	A betáplálás névleges ára
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	A betáplálást tápláló transzformátor névleges teljesítménye kVA-ban (0: nincs, a zárlati áramok meg vannak adva)
 Rear left corner of the line-up in mm, to the right	A szekrénysor hátsó bal sarka mm-ben, jobbra
 Rear left corner of the line-up in mm, towards the front	A szekrénysor hátsó bal sarka mm-ben, előre
+Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	A feldolgozási lista vezetékeit a vezetékfeldolgozó gépnek átadottként rögzíti, hogy a következő scope=new lista csak az újat és a módosultat tartalmazza
 Redoes the last undone change	Újra végrehajtja az utoljára visszavont módosítást
 Reference drawing: its id, or its name if no other has it	Referenciarajz: az azonosítója, vagy a neve, ha másnak nincs ilyen
 Reflectance of its surfaces, 0 to 1	Felületeinek reflexiós tényezője, 0–1
@@ -1446,6 +1450,7 @@ Shows the rules of the field cable planning and changes those given	Megjeleníti
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Megjeleníti a projektellenőrzés beállításait: kikapcsolt ellenőrzések, módosított üzenetszintek és elfogadott üzenetek
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Megjeleníti a projekt szabványait sorrendjükben, az egyes fajták listáit, a rögzített elemeket és hogy az egyes szabványok hány elemet tartalmaznak
 Shows which standard a key of a library item resolves from and which standards have it	Megmutatja, melyik szabványból oldódik fel egy könyvtárelem kulcsa, és mely szabványokban van meg
+Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Megmutatja, mely vezetékeket kapták meg a vezetékfeldolgozó gépek: hány új vagy módosult azóta, és mely exportált vezetékeket töröltek vagy módosítottak
 Side of the plug the cable leaves: socket or pin (default: socket)	A csatlakozó oldala, ahol a kábel kilép: socket vagy pin (alapértelmezés: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	A rack oldala, ahonnan az alkatrészt szerelik: front (alapértelmezett) vagy rear (a hátsó profilokra)
 Side the connection comes from: left, right, up or down (default up)	Az oldal, ahonnan a kapcsolat érkezik: left, right, up vagy down (alapértelmezés up)
@@ -1540,6 +1545,7 @@ Takes items of the page into a macro box, out of another one they are in unless 
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Átvesz egy szekrénygyártó konfigurátorában konfigurált szekrényt (JSON): rendszer, méret, komponensek, tartozékok és kivágások
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Átveszi a gyártás visszajelzéseit (CSV vagy JSON): megbízás, program, művelet, elem, állapot, eltérések, idő, üzenet
 Takes pages or page items out of their project option (hidden content is shown again)	Oldalakat vagy oldalelemeket vesz ki a projektopciójukból (a rejtett tartalom újra megjelenik)
+Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Leveszi a törölt és módosult vezetékeket az eltávolítási listáról, miután a műhely kiszerelte őket
 Takes the pin back: a sync offers newer copies of the item again	Feloldja a rögzítést: a szinkronizálás ismét felajánlja az elem újabb másolatait
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Átveszi egy olyan projekt szövegméreteit, amely azelőtt készült, hogy ezek a nagybetűk magasságai lettek volna (ISO 3098): a scale megtartja a nyomtatott magasságot, a scale_round 0,1 mm-re kerekíti, a keep meghagyja a számokat (a szövegek kb. 11 %-kal nagyobban nyomtatódnak)
 Target language code	Célnyelv kódja

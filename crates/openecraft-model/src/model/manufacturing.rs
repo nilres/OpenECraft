@@ -34,6 +34,48 @@ pub struct Manufacturing {
     /// Feedback of the production, oldest first.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub feedback: Vec<Feedback>,
+    /// The ID of the project `wire_exports` is the record of: a copy of it, which has another ID, starts without one.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub wire_exports_of: String,
+    /// The wires given to the wire machines, as they were then.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub wire_exports: Vec<WireExport>,
+}
+
+/// A wire as it was given to a wire machine: a snapshot, not changed when its devices are renamed, so that the
+/// workshop finds the wire it made.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WireExport {
+    /// Stable ID of the wire in the exchange files.
+    pub id: String,
+    /// Of a cable core the ID its connection has as a single wire; empty: `id`.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub connection: String,
+    pub date: String,
+    pub number: String,
+    pub color: String,
+    /// mm², as in the list.
+    pub cross_section: String,
+    /// mm, as in the list.
+    pub cut_length: String,
+    /// The harness it was in; empty: a single wire of the panel layout.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub was_in: String,
+    /// The cable it was a core of, and the core; empty: a single wire.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub was_cable: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub was_core: String,
+    /// What its ends were connected to.
+    pub was_from: String,
+    pub was_to: String,
+    /// Stripping length, terminal and seal of both ends.
+    pub from_end: [String; 3],
+    pub to_end: [String; 3],
+    /// Another state of the wire was given to a machine since: this one is scrap.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub replaced: bool,
 }
 
 /// A manufacturing job handed off to production.
@@ -538,6 +580,8 @@ impl Default for Manufacturing {
             nc_dxf: NcDxf::default(),
             jobs: Vec::new(),
             feedback: Vec::new(),
+            wire_exports_of: String::new(),
+            wire_exports: Vec::new(),
         }
     }
 }

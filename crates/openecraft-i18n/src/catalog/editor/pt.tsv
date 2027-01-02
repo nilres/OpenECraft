@@ -2155,6 +2155,7 @@ Only tags with a question mark (pasted to number later)	Somente identificadores 
 Only the devices of a structure	Somente os dispositivos de uma estrutura
 Only the largest body	Somente o maior corpo
 Only the selected devices ({})	Somente os dispositivos selecionados ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Somente os fios novos ou alterados desde a última lista, de todos os chicotes e gabinetes; depois de salvos, são registrados como exportados
 Only when filled	Somente se preenchido
 Only while the messages are of an earlier state and the project as it is now is analysed	Somente enquanto as mensagens forem de um estado anterior e o projeto como está agora estiver analisado
 Only within the structure	Apenas dentro da estrutura
@@ -2830,11 +2831,13 @@ Save locally	Salvar localmente
 Save locally to {}	Salvar localmente em {}
 Save locally; {} on the project server stays unchanged	Salvar localmente; {} no servidor de projetos não muda
 Save machine…	Salvar máquina…
+Save new wires…	Salvar fios novos…
 Save or cancel the changes to edit another property.	Salve ou cancele as alterações para editar outra propriedade.
 Save page as macro…	Salvar página como macro…
 Save page as template	Salvar página como modelo
 Save page as template…	Salvar página como modelo…
 Save programs…	Salvar programas…
+Save removal list…	Salvar lista de remoção…
 Save selection as macro…	Salvar seleção como macro…
 Save shared projects to the project server automatically	Salvar automaticamente os projetos compartilhados no servidor de projetos
 Save the box content as the macro in the library	Salvar o conteúdo da caixa como a macro na biblioteca
@@ -3257,6 +3260,7 @@ Take the room out of the building; it stays where it stands	Retirar a sala do ed
 Take the selection into the macro box; an update of the box replaces it	Incluir a seleção na caixa de macro; uma atualização da caixa a substitui
 Take the selection out of the macro box; its items stay on the page	Retirar a seleção da caixa de macro; seus itens ficam na página
 Taken into the drawing: drawn faded	Aplicado no desenho: exibido esmaecido
+Taken out	Retirados
 Taken over: {} mounting plates and planes, {} items changed	Adotados: {} placas e planos de montagem, {} itens alterados
 Takes over the layers of a settings scheme, e.g. exported from another project	Adota as camadas de um esquema de configurações, por exemplo, exportado de outro projeto
 Takes the comments as function texts (matched by address)	Aplica os comentários como textos de função (associados pelo endereço)
@@ -3590,6 +3594,7 @@ The wire tool routes around symbols and other wires	A ferramenta de fio roteia e
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Os fios após os seus polos (1 a 2, 3 a 4, N a N') recebem o potencial anterior, com a sua cor e seção transversal: o fio após um disjuntor continua sendo L1
 The wires get the free cores of the cable in order (left to right)	Os fios recebem as veias livres do cabo em ordem (da esquerda para a direita)
 The wires of the connection take these values again	Os fios da conexão recebem esses valores novamente
+The workshop has taken these wires out: they leave the removal list	A oficina retirou estes fios: eles saem da lista de remoção
 The workspace file holds no workspace	O arquivo de espaços de trabalho não contém nenhum espaço de trabalho
 The workspace of the command line could not be opened: {}	Não foi possível abrir o espaço de trabalho da linha de comando: {}
 The year of the room is calculated sky patch by sky patch	O ano da sala é calculado porção de céu por porção de céu
@@ -3861,6 +3866,7 @@ Wire {} – {}  {} mm	Fio {} – {}  {} mm
 Wires and potentials	Fios e potenciais
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Os fios entre as portas de símbolos de tecnologia de fluidos e de P&ID são mangueiras / tubulações: redes próprias, numeradas com a numeração de fios, listadas na lista de mangueiras.
 Wires crossing without connection	Fios que se cruzam sem conexão
+Wires for wire machines	Fios para máquinas de fios
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Aqui devem sair fios nas quatro direções. Até então a conexão é encadeada na ordem do esquema.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Os fios de uma classe recebem sua cor, seção transversal e tipo de condutor, a menos que estejam definidos no fio ou em seu ponto de definição de conexão; a classe nunca os conecta.
 Wires of the connection	Fios da conexão
@@ -4144,6 +4150,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	{} erros, {} avisos
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} erros, {} avisos, {} observações nos dados do projeto; verificação de engenharia: {} erros, {} avisos
 {} example catalog parts refreshed	{} peças do catálogo de exemplo atualizadas
+{} exported wires were deleted or changed	{} fios exportados foram excluídos ou alterados
 {} favorites added	{} favoritos adicionados
 {} field wiring problems (see Check)	{} problemas de fiação de campo (consulte Verificação)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} arquivos do projeto mudaram desde que ele foi salvo aqui pela última vez (uma mesclagem?) e a verificação dos dados do projeto encontrou {} erros: verifique o projeto para vê-los e repará-los
@@ -4210,6 +4217,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} movido
 {} names were taken there and were given new ones.	{} nomes já estavam em uso lá e receberam novos.
 {} new texts in the dictionary	{} novos textos no dicionário
+{} new, {} changed, {} exported and unchanged	{} novos, {} alterados, {} exportados e sem alteração
 {} notes	{} notas
 {} objects	{} objetos
 {} objects copied to {}	{} objetos copiados para {}
@@ -4301,6 +4309,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	{} trechos de fio unidos
 {} wires changed	{} fios alterados
 {} wires numbered	{} fios numerados
+{} wires recorded as exported	{} fios registrados como exportados
 {} wires, {} cables and {} tubes routed	{} fios, {} cabos e {} tubos roteados
 {} wires, {} – {} mm	{} fios, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} passa pelos seus pontos de passagem: {} mm

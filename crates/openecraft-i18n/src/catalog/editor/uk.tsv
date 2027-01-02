@@ -2154,6 +2154,7 @@ Only tags with a question mark (pasted to number later)	Лише позначе�
 Only the devices of a structure	Лише пристрої однієї структури
 Only the largest body	Лише найбільше тіло
 Only the selected devices ({})	Лише вибрані пристрої ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Лише проводи, нові або змінені після останнього списку, з усіх джгутів і корпусів; після збереження вони позначаються як експортовані
 Only when filled	Лише якщо заповнено
 Only while the messages are of an earlier state and the project as it is now is analysed	Лише поки повідомлення стосуються попереднього стану, а проєкт у нинішньому вигляді проаналізовано
 Only within the structure	Лише в межах структури
@@ -2829,11 +2830,13 @@ Save locally	Зберегти локально
 Save locally to {}	Зберегти локально в {}
 Save locally; {} on the project server stays unchanged	Зберегти локально; {} на сервері проєктів не зміниться
 Save machine…	Зберегти верстат…
+Save new wires…	Зберегти нові проводи…
 Save or cancel the changes to edit another property.	Збережіть або скасуйте зміни, щоб змінити іншу властивість.
 Save page as macro…	Зберегти сторінку як макрос…
 Save page as template	Зберегти сторінку як шаблон
 Save page as template…	Зберегти сторінку як шаблон…
 Save programs…	Зберегти програми…
+Save removal list…	Зберегти список на видалення…
 Save selection as macro…	Зберегти виділене як макрос…
 Save shared projects to the project server automatically	Автоматично зберігати спільні проєкти на сервері проєктів
 Save the box content as the macro in the library	Зберегти вміст рамки як макрос у бібліотеці
@@ -3256,6 +3259,7 @@ Take the room out of the building; it stays where it stands	Вивести пр�
 Take the selection into the macro box; an update of the box replaces it	Включити виділення до рамки макросу; оновлення рамки замінить його
 Take the selection out of the macro box; its items stay on the page	Вилучити виділення з рамки макросу; його елементи залишаються на сторінці
 Taken into the drawing: drawn faded	Перенесено в креслення: відображається блідо
+Taken out	Вийнято
 Taken over: {} mounting plates and planes, {} items changed	Перейнято монтажних панелей і площин: {}, змінено елементів: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	Переймає шари зі схеми параметрів, напр. експортованої з іншого проєкту
 Takes the comments as function texts (matched by address)	Бере коментарі як тексти функцій (зіставлення за адресою)
@@ -3589,6 +3593,7 @@ The wire tool routes around symbols and other wires	Інструмент «Пр�
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Проводи після його полюсів (1 до 2, 3 до 4, N до N') отримують потенціал перед ними, з його кольором і перерізом: провід після автоматичного вимикача залишається L1
 The wires get the free cores of the cable in order (left to right)	Проводи по черзі (зліва направо) отримують вільні жили кабелю
 The wires of the connection take these values again	Проводи з’єднання знову беруть ці значення
+The workshop has taken these wires out: they leave the removal list	Майстерня вийняла ці проводи: вони зникають зі списку на видалення
 The workspace file holds no workspace	Файл робочих просторів не містить жодного робочого простору
 The workspace of the command line could not be opened: {}	Не вдалося відкрити робочий простір із командного рядка: {}
 The year of the room is calculated sky patch by sky patch	Рік приміщення розраховується ділянка за ділянкою неба
@@ -3860,6 +3865,7 @@ Wire {} – {}  {} mm	Провід {} – {}  {} мм
 Wires and potentials	Проводи та потенціали
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Проводи між портами символів гідро-/пневмотехніки та P&ID є шлангами / трубопроводами: власні мережі, пронумеровані нумерацією проводів, наведені в переліку шлангів.
 Wires crossing without connection	Проводи, що перетинаються без з'єднання
+Wires for wire machines	Проводи для верстатів обробки проводів
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Звідси мають виходити проводи в усіх чотирьох напрямках. До того з'єднання вибудовується в порядку схеми.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Проводи класу беруть його колір, переріз і тип проводу, якщо їх не задано на проводі чи його точці визначення з’єднання; клас ніколи їх не з’єднує.
 Wires of the connection	Проводи з'єднання
@@ -4143,6 +4149,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	Помилок: {}, попереджень: {}
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	Помилок: {}, попереджень: {}, приміток: {} у даних проєкту; інженерна перевірка: помилок: {}, попереджень: {}
 {} example catalog parts refreshed	Оновлено виробів прикладу каталогу: {}
+{} exported wires were deleted or changed	Видалені або змінені експортовані проводи: {}
 {} favorites added	Додано до вибраного: {}
 {} field wiring problems (see Check)	Проблем польового монтажу: {} (див. Перевірка)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} файлів проєкту змінилися з часу його останнього збереження тут (злиття?), і перевірка даних проєкту знайшла {} помилок: перевірте проєкт, щоб побачити та виправити їх
@@ -4209,6 +4216,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} переміщено
 {} names were taken there and were given new ones.	Назви ({}) там уже були зайняті й отримали нові.
 {} new texts in the dictionary	Нових текстів у словнику: {}
+{} new, {} changed, {} exported and unchanged	Нові: {}, змінені: {}, експортовані без змін: {}
 {} notes	Приміток: {}
 {} objects	Об’єктів: {}
 {} objects copied to {}	Об’єкти ({}) скопійовано до {}
@@ -4300,6 +4308,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	Об’єднано відрізків проводів: {}
 {} wires changed	Змінено проводів: {}
 {} wires numbered	Пронумеровано проводів: {}
+{} wires recorded as exported	Проводи, позначені як експортовані: {}
 {} wires, {} cables and {} tubes routed	Прокладено проводів: {}, кабелів: {} і шлангів: {}
 {} wires, {} – {} mm	Проводів: {}, {} – {} мм
 {} {} is led through its control points: {} mm	{} {} проходить через свої опорні точки: {} мм
