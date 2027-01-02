@@ -3937,6 +3937,8 @@ fn commands_place_and_move_on_the_grid_of_the_page() {
     assert_eq!(at(&symbol), (101.0, 99.0));
     assert_eq!(at(&run(&mut s, "update_symbol", json!({"page": "1", "id": symbol["id"], "x": 105.1, "y": 98.0})).unwrap()), (105.0, 98.0));
     assert_eq!(at(&run(&mut s, "move_placement", json!({"id": symbol["id"], "x": 107.3, "y": 97.0})).unwrap()), (107.0, 97.0));
+    let kept = run(&mut s, "create_unplaced_function", json!({"tag": "-K9", "symbol": "coil"})).unwrap();
+    assert_eq!(at(&run(&mut s, "place_unplaced_function", json!({"id": kept["id"], "page": "1", "x": 201.2, "y": 99.4})).unwrap()), (201.0, 99.0));
     let moved = run(&mut s, "move_items", json!({"page": "1", "ids": [symbol["id"]], "dx": 2.2, "dy": -1})).unwrap();
     assert_eq!((&moved["dx"], &moved["dy"]), (&json!(2.0), &json!(-1.0)));
     let wire = run(&mut s, "add_wire", json!({"page": "1", "points": [[201.1, 50.9], [221.4, 50.9]]})).unwrap()["ids"][0].as_u64();
