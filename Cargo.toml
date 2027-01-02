@@ -26,7 +26,7 @@ http-body-util = "0.1"
 image = { version = "0.25", default-features = false }
 log = "0.4"
 miniz_oxide = "0.9"
-parasolid-core = "0.3.7"
+parasolid-core = "0.4.2"
 png = "0.18"
 rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
 resvg = { version = "0.50", default-features = false, features = ["text", "raster-images"] }
