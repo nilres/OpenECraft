@@ -15,13 +15,15 @@ fn places(list: &[Terminal]) -> Vec<Place> {
 }
 
 impl ReadOnly {
+    /// What is on no page yet belongs to no section.
     fn shut(&self, prj: &Project, place: Place) -> Option<&str> {
-        self.page(prj.pages[place.0].id)
+        self.page(prj.pages.get(place.0)?.id)
     }
 
     /// Why the texts of the symbol at `place` ([`Terminal::page`] and [`Terminal::sym`]) may not change.
     pub fn texts_at(&self, prj: &Project, (page, sym): Place) -> Option<&str> {
-        self.texts(prj.pages[page].id, &prj.pages[page].symbols[sym])
+        let page = prj.pages.get(page)?;
+        self.texts(page.id, &page.symbols[sym])
     }
 
     /// Why the designation of the terminal `t` may not change.
@@ -51,7 +53,7 @@ impl ReadOnly {
         if shut.iter().all(Option::is_none) {
             return shut;
         }
-        let keys: Vec<&str> = list.iter().map(|&(page, sym)| prj.pages[page].symbols[sym].sort_key.as_str()).collect();
+        let keys: Vec<&str> = list.iter().map(|&(page, sym)| strips::symbol_at(prj, page, sym).sort_key.as_str()).collect();
         // Keys that are not in order are all given anew.
         let in_order = |unit: Option<usize>| {
             let kept: Vec<&str> = keys.iter().zip(units).filter(|(k, u)| !k.is_empty() && Some(**u) != unit).map(|(k, _)| *k).collect();
@@ -80,7 +82,7 @@ impl ReadOnly {
 
     /// Why the terminals or pins `list` may not go back to the order of their designations: their keys go.
     pub fn sorts(&self, prj: &Project, list: &[Place]) -> Option<&str> {
-        list.iter().filter(|&&(page, sym)| !prj.pages[page].symbols[sym].sort_key.is_empty()).find_map(|at| self.shut(prj, *at))
+        list.iter().filter(|&&(page, sym)| !strips::symbol_at(prj, page, sym).sort_key.is_empty()).find_map(|at| self.shut(prj, *at))
     }
 
     /// [`ReadOnly::sorts`] for the terminals `list` of `strip`, whose settings are made with it.

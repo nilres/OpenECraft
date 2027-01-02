@@ -159,6 +159,9 @@ impl Cables {
 
     /// The cable of a symbol: at its external side, else at the other.
     fn of(&self, prj: &Project, page: usize, sym: usize) -> Option<(usize, usize)> {
+        if page == strips::OFF_PAGE {
+            return None;
+        }
         let s = &prj.pages[page].symbols[sym];
         let def = prj.symbol(&s.sym);
         let below = strips::external_below(prj, s);
@@ -176,7 +179,7 @@ pub(crate) fn sequence(prj: &Project, conns: &[Connection], places: &[(usize, us
         Sequence::Order => {}
         Sequence::Level => order.sort_by_key(|&i| places[i].2),
         Sequence::Page => order.sort_by(|&a, &b| {
-            let at = |i: usize| (places[i].0, prj.pages[places[i].0].symbols[places[i].1].pos);
+            let at = |i: usize| (places[i].0, prj.pages.get(places[i].0).map(|p| p.symbols[places[i].1].pos).unwrap_or_default());
             let ((pa, a), (pb, b)) = (at(a), at(b));
             pa.cmp(&pb).then(a.x.total_cmp(&b.x)).then(a.y.total_cmp(&b.y))
         }),
@@ -209,12 +212,12 @@ fn conductor(prj: &Project, nl: &Netlist, s: &SymbolInst, rule: &Numbering) -> C
 
 /// The terminals of `strip` that get another designation by `rule`, in strip order. `only`: the
 /// ids of the terminals to be numbered, all when it is empty. `nl`: potentials; `conns`: the
-/// connections with their cables. The designations of the terminals on no page yet are left out.
+/// connections with their cables. The terminals on no page yet are numbered with the others.
 pub fn plan_terminals(prj: &Project, nl: &Netlist, conns: &[Connection], strip: &str, only: &[u64], rule: &Numbering) -> Result<Vec<Change>, String> {
     if let Some(problem) = rule.problem() {
         return Err(problem);
     }
-    let list = strips::terminals(prj, strip);
+    let list = strips::all_terminals(prj, strip);
     if let Some(id) = only.iter().find(|id| !list.iter().any(|t| t.id == **id)) {
         return Err(tr_fmt!("No terminal {} on strip {}", id, strip));
     }
@@ -226,20 +229,19 @@ pub fn plan_terminals(prj: &Project, nl: &Netlist, conns: &[Connection], strip: 
             label: t.label.clone(),
             level: t.level,
             block,
-            conductor: conductor(prj, nl, &prj.pages[t.page].symbols[t.sym], rule),
+            conductor: conductor(prj, nl, strips::symbol_at(prj, t.page, t.sym), rule),
             chosen: only.is_empty() || only.contains(&t.id),
         })
         .collect();
     let places: Vec<(usize, usize, u8)> = list.iter().map(|t| (t.page, t.sym, t.level)).collect();
-    let taken: Vec<String> = strips::unplaced_terminals(prj, strip).into_iter().map(|t| t.label).collect();
-    let new = if rule.by_part { by_name(&items, strips::areas::designations(prj, strip), &taken, rule)? } else { assign(&items, &sequence(prj, conns, &places, rule.sequence), &taken, rule) };
+    let new = if rule.by_part { by_name(&items, strips::areas::designations(prj, strip), &[], rule)? } else { assign(&items, &sequence(prj, conns, &places, rule.sequence), &[], rule) };
     Ok(list.into_iter().zip(new).filter_map(|(t, new)| new.map(|new| Change { symbols: vec![(t.page, t.sym, t.id)], old: t.label, new })).collect())
 }
 
 fn relabel(prj: &mut Project, changes: &[Change]) {
     for c in changes {
         for &(page, sym, _) in &c.symbols {
-            prj.pages[page].symbols[sym].label = c.new.clone();
+            strips::symbol_at_mut(prj, page, sym).label = c.new.clone();
         }
     }
 }
@@ -254,11 +256,11 @@ pub fn number_terminals(prj: &mut Project, nl: &Netlist, conns: &[Connection], s
 
 /// Gives the terminals of `strip` their new designations, in the order of these with `sort`, else in the order they had.
 pub(crate) fn put_terminals(prj: &mut Project, strip: &str, changes: &[Change], sort: bool) {
-    let before = strips::terminals(prj, strip);
+    let before = strips::all_terminals(prj, strip);
     relabel(prj, changes);
     if sort {
         strips::set_order(prj, strip, &[]);
-    } else if strips::terminals(prj, strip).iter().map(|t| t.id).ne(before.iter().map(|t| t.id)) {
+    } else if strips::all_terminals(prj, strip).iter().map(|t| t.id).ne(before.iter().map(|t| t.id)) {
         strips::keep_order(prj, &before);
     }
 }

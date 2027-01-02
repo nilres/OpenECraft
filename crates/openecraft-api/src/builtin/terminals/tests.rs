@@ -685,9 +685,50 @@ fn terminals_not_placed_yet_count_in_areas_parts_and_numbering() {
     assert_eq!((&strip["areas"][1]["terminals"], &strip["areas"][1]["without_template"]), (&json!(["3", "4", "PE"]), &json!(["4", "PE"])));
     assert_eq!(part(&strip, "4"), "");
     run(&mut s, "list_area_parts", json!({ "strip": "-X1", "id": ids[2], "all": true })).unwrap();
-    // 4 is taken by the one not placed.
     let strip = run(&mut s, "number_terminals", json!({ "strip": "-X1", "start": 3 })).unwrap();
-    assert_eq!(labels(&strip), ["3", "5", "6", "PE", "4"]);
+    assert_eq!(labels(&strip), ["3", "4", "5", "6", "PE"]);
+}
+
+/// Terminals on no page yet are numbered, moved, sorted and joined with the others.
+#[test]
+fn terminals_not_placed_yet_are_worked_on_with_the_others() {
+    let mut s = new_session();
+    let strip = run(&mut s, "generate_terminals", json!({ "strip": "-X5", "designations": "1", "count": 4 })).unwrap();
+    let ids: Vec<u64> = ["1", "2", "3", "4"].iter().map(|n| unplaced_id(&strip, n)).collect();
+    for (n, x) in [(1, 100), (3, 140)] {
+        run(&mut s, "place_unplaced_function", json!({ "id": ids[n], "page": "1", "x": x, "y": 100 })).unwrap();
+    }
+    let blocks = |s: &mut Session| run(s, "get_strip", json!({ "strip": "-X5" })).unwrap()["blocks"].clone();
+    // The rows stand in the order of the rail.
+    assert_eq!(labels(&run(&mut s, "get_strip", json!({ "strip": "-X5" })).unwrap()), ["1", "2", "3", "4"]);
+    // One alone never takes a number that one on no page has.
+    run(&mut s, "number_terminals", json!({ "strip": "-X5", "ids": [ids[1]] })).unwrap();
+    assert_eq!(blocks(&mut s), json!([["1"], ["2"], ["3"], ["4"]]));
+    run(&mut s, "number_terminals", json!({ "strip": "-X5", "start": 10 })).unwrap();
+    assert_eq!(blocks(&mut s), json!([["10"], ["11"], ["12"], ["13"]]));
+    run(&mut s, "move_terminals", json!({ "strip": "-X5", "ids": [ids[2]], "steps": -2 })).unwrap();
+    assert_eq!(blocks(&mut s), json!([["12"], ["10"], ["11"], ["13"]]));
+    // To the end is behind those on no page too.
+    run(&mut s, "move_terminal", json!({ "strip": "-X5", "terminal": "11" })).unwrap();
+    assert_eq!(blocks(&mut s), json!([["12"], ["10"], ["13"], ["11"]]));
+    run(&mut s, "sort_strip", json!({ "strip": "-X5", "by": "numeric" })).unwrap();
+    assert_eq!(blocks(&mut s), json!([["10"], ["11"], ["12"], ["13"]]));
+    // Page by page what is on no page comes last; by cable nothing is known of it.
+    run(&mut s, "sort_strip", json!({ "strip": "-X5", "by": "page" })).unwrap();
+    assert_eq!(blocks(&mut s), json!([["11"], ["13"], ["10"], ["12"]]));
+    run(&mut s, "sort_strip", json!({ "strip": "-X5", "by": "cable" })).unwrap();
+    assert_eq!(blocks(&mut s), json!([["11"], ["13"], ["10"], ["12"]]));
+    run(&mut s, "sort_strip", json!({ "strip": "-X5", "by": "designation" })).unwrap();
+    run(&mut s, "join_terminals", json!({ "strip": "-X5", "ids": [ids[0], ids[1]] })).unwrap();
+    assert_eq!(blocks(&mut s), json!([["10", "11"], ["12"], ["13"]]));
+    run(&mut s, "split_terminals", json!({ "strip": "-X5", "ids": [ids[1]] })).unwrap();
+    assert_eq!(blocks(&mut s), json!([["10"], ["11"], ["12"], ["13"]]));
+    // Swapped sides stay with the terminal when it is placed.
+    let swapped = |strip: &Value| strip["terminals"][0]["sides_swapped"].clone();
+    let strip = run(&mut s, "swap_terminal_sides", json!({ "strip": "-X5", "ids": [ids[0]] })).unwrap();
+    assert_eq!(swapped(&strip), true);
+    run(&mut s, "place_unplaced_function", json!({ "id": ids[0], "page": "1", "x": 180, "y": 100 })).unwrap();
+    assert_eq!(swapped(&run(&mut s, "get_strip", json!({ "strip": "-X5" })).unwrap()), true);
 }
 
 #[test]
@@ -701,6 +742,13 @@ fn generating_and_placing_terminals_are_typed_steps_that_undo() {
     p.run(p.command("generate_terminals").unwrap(), &mut prj, args.as_object().unwrap()).unwrap();
     let id = strips::unplaced_terminals(&prj, "-X1")[0].id;
     let page = prj.pages.iter().find(|p| p.is_editable()).unwrap().name.clone();
+    for (command, args) in [
+        ("number_terminals", json!({ "strip": "-X1", "ids": [id], "start": 50 })),
+        ("move_terminals", json!({ "strip": "-X1", "ids": [id], "steps": -1 })),
+        ("sort_strip", json!({ "strip": "-X1", "by": "numeric" })),
+    ] {
+        step(&p, &prj, command, args, true, &[]);
+    }
     step(&p, &prj, "place_unplaced_function", json!({ "id": id, "page": page, "x": 40, "y": 40 }), true, &[]);
     step(&p, &prj, "delete_unplaced_function", json!({ "id": id }), true, &[]);
 }

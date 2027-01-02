@@ -499,7 +499,7 @@ fn plug_toolbar(ui: &mut egui::Ui, prj: &Project, st: &mut PlugsUi, shown: &Show
             out.mate = counterpart_box(ui, prj, &shown.tags, &shown.plug, sections);
             ui.separator();
             out.sort = member_numbers_ui::sort_menu(ui, &SortBy::PLUG, true, |by| if by == SortBy::Designation { no_sort } else { no_order(orders) });
-            out.ends = member_numbers_ui::ends_buttons(ui, &st.numbering, &shown.ids, shown.marked_kept(&st.numbering, no_move));
+            out.ends = member_numbers_ui::ends_buttons(ui, &st.numbering, shown.ids.first().copied(), shown.marked_kept(&st.numbering, no_move));
             ui.toggle_value(&mut st.numbering.open, tr("Number by rule…")).on_hover_text(tr("Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow"));
             out.diagram = icons::text_button(ui, Icon::Report, tr("Plug diagram")).clicked();
         });

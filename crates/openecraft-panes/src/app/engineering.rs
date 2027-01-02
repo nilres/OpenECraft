@@ -996,7 +996,7 @@ impl StripKept {
         if sections.is_empty() || strip.is_empty() {
             return StripKept::default();
         }
-        let list = strips::terminals(prj, strip);
+        let list = strips::all_terminals(prj, strip);
         let mut moves = vec![None; list.len()];
         for l in sections {
             for (to, why) in moves.iter_mut().zip(l.moves_terminals(prj, strip, &list)) {
@@ -1129,7 +1129,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 if optimize.on_hover_text(tr("Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip")).on_disabled_hover_text(why(&no_optimize)).clicked() {
                     st.optimize = Some(super::terminal_optimize_ui::OptimizeUi::new(&session.prj, &strip, st.numbering.ids()));
                 }
-                if let Some(to) = super::member_numbers_ui::ends_buttons(ui, &st.numbering, &ids, marked.or((!commands).then_some(off.as_str()))) {
+                if let Some(to) = super::member_numbers_ui::ends_buttons(ui, &st.numbering, strips::all_terminals(&session.prj, &strip).first().map(|t| t.id), marked.or((!commands).then_some(off.as_str()))) {
                     out.steps.push(Step::MoveMarked { strip: strip.clone(), ids: st.numbering.ids(), to });
                 }
                 if !st.numbering.marked.is_empty() {
@@ -1440,7 +1440,8 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 sort.compare(cell(a), cell(b))
             });
         }
-        let placed = rows.iter().filter(|r| r.terminal.is_some()).count();
+        // Those on no page yet stand among the others; the spare ones come last.
+        let movable = rows.len() - data.spares as usize;
         let wrap = table.wrap();
         table.hold_order(ui, &mut order);
         table.show_wrapped(ui, order.len(), |ui, widths, base_height| {
@@ -1489,7 +1490,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     if ui.add_enabled_ui(!sorted && commands && i > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.refused(&off).clicked() {
                         moved = Some(true);
                     }
-                    if ui.add_enabled_ui(!sorted && commands && i + 1 < placed, |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.refused(&off).clicked() {
+                    if ui.add_enabled_ui(!sorted && commands && i + 1 < movable, |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.refused(&off).clicked() {
                         moved = Some(false);
                     }
                 });

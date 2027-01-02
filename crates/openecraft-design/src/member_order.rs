@@ -144,7 +144,7 @@ fn move_members(prj: &mut Project, members: &Members, ids: &[u64], target: Move,
 
 /// Moves the terminals `ids` of `strip`, each with its whole block. Nothing is renumbered.
 pub fn move_terminals(prj: &mut Project, strip: &str, ids: &[u64], target: Move) -> Result<(), String> {
-    let members = Members::terminals(prj, &strips::terminals(prj, strip));
+    let members = Members::terminals(prj, &strips::all_terminals(prj, strip));
     move_members(prj, &members, ids, target, |id| tr_fmt!("No terminal {} on strip {}", id, strip))
 }
 
@@ -206,7 +206,7 @@ fn sorted(prj: &Project, conns: &[Connection], members: &Members, labels: &[&str
 fn store(prj: &mut Project, members: &Members, order: &[usize]) {
     let (places, _) = members.placed(order, &vec![true; members.units.len()]);
     for ((page, sym), key) in places.iter().zip(openecraft_model::sort_key::spread(places.len())) {
-        prj.pages[*page].symbols[*sym].sort_key = key;
+        strips::symbol_at_mut(prj, *page, *sym).sort_key = key;
     }
 }
 
@@ -216,7 +216,7 @@ pub fn sort_strip(prj: &mut Project, conns: &[Connection], strip: &str, by: Sort
     if by == SortBy::Designation {
         return strips::set_order(prj, strip, &[]);
     }
-    let list = strips::terminals(prj, strip);
+    let list = strips::all_terminals(prj, strip);
     let members = Members::terminals(prj, &list);
     let numbers = strips::jumper_numbers(prj, strip);
     let jumpers: Vec<u32> = list.iter().map(|t| numbers.get(&t.key).copied().unwrap_or_default()).collect();

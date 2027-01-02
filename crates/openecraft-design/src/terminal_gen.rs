@@ -143,7 +143,7 @@ fn keep_together(prj: &mut Project, strip: &str, before: &[Terminal], made: &[u6
     }
     let order: Vec<Terminal> = before.iter().chain(made.iter().filter_map(|id| list.iter().find(|t| t.id == *id))).cloned().collect();
     let moved: Vec<bool> = order.iter().map(|t| made.contains(&t.id)).collect();
-    strips::store_order_of_all(prj, &order, &moved);
+    strips::store_order(prj, &order.iter().map(|t| (t.page, t.sym)).collect::<Vec<_>>(), &moved);
 }
 
 #[cfg(test)]

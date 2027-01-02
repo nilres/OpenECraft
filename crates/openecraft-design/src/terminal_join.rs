@@ -27,22 +27,21 @@ fn marked_blocks(prj: &Project, strip: &str, list: &[Terminal], ids: &[u64]) -> 
 /// those of each of `groups` side by side at the place of the first of them. Refused, and nothing
 /// changes, when two terminals would be one: the same designation on the same level.
 fn set_blocks(prj: &mut Project, strip: &str, blocks: &[Vec<Terminal>], groups: &[Vec<Terminal>]) -> Result<(), String> {
-    let before = strips::terminals(prj, strip);
+    let before = strips::all_terminals(prj, strip);
     let mut old = Vec::new();
     for block in blocks {
         for (n, t) in block.iter().enumerate() {
-            let s = &mut prj.pages[t.page].symbols[t.sym];
+            let s = strips::symbol_at_mut(prj, t.page, t.sym);
             old.push((t.page, t.sym, s.level, s.block));
             (s.level, s.block) = if n == 0 { (None, 0) } else { (Some(n as u8 + 1), block[0].id) };
         }
     }
-    let after = strips::terminals(prj, strip);
+    let after = strips::all_terminals(prj, strip);
     let touched = |id: u64| blocks.iter().flatten().any(|b| b.id == id);
-    let all = strips::all_terminals(prj, strip);
-    let twice = after.iter().find(|t| touched(t.id) && all.iter().any(|o| o.id != t.id && o.key == t.key)).map(|t| t.key.clone());
+    let twice = after.iter().find(|t| touched(t.id) && after.iter().any(|o| o.id != t.id && o.key == t.key)).map(|t| t.key.clone());
     if let Some(key) = twice {
         for (page, sym, level, block) in old {
-            let s = &mut prj.pages[page].symbols[sym];
+            let s = strips::symbol_at_mut(prj, page, sym);
             (s.level, s.block) = (level, block);
         }
         return Err(tr_fmt!("{}: two terminals would be {}; number them first, so that every designation is there once", strip, key));
@@ -70,7 +69,7 @@ fn set_blocks(prj: &mut Project, strip: &str, blocks: &[Vec<Terminal>], groups: 
 /// Marked blocks are joined with all their levels. `falling`: the first terminal of a group is on
 /// the top level, else at the bottom. Returns the number of blocks made.
 pub fn join(prj: &mut Project, strip: &str, ids: &[u64], levels: Option<u8>, falling: bool) -> Result<usize, String> {
-    let list = strips::terminals(prj, strip);
+    let list = strips::all_terminals(prj, strip);
     let all: Vec<Terminal> = marked_blocks(prj, strip, &list, ids)?.concat();
     let size = levels.map_or(all.len(), usize::from);
     if all.len() < 2 || size < 2 {
@@ -96,7 +95,7 @@ pub fn join(prj: &mut Project, strip: &str, ids: &[u64], levels: Option<u8>, fal
 /// Splits the multi-level terminals of `strip` that hold a marked terminal of `ids` into single
 /// ones, side by side from the bottom level on. Returns the number of blocks split.
 pub fn split(prj: &mut Project, strip: &str, ids: &[u64]) -> Result<usize, String> {
-    let list = strips::terminals(prj, strip);
+    let list = strips::all_terminals(prj, strip);
     let blocks: Vec<Vec<Terminal>> = marked_blocks(prj, strip, &list, ids)?.into_iter().filter(|b| b.len() > 1).collect();
     let singles: Vec<Vec<Terminal>> = blocks.iter().flatten().map(|t| vec![t.clone()]).collect();
     if singles.is_empty() {
