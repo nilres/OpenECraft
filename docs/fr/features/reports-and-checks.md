@@ -47,6 +47,18 @@ formulaires de rapport les filtrent selon n'importe quelle colonne, p. ex. un as
 (`report --kind structure_overview`, `cable_totals`, `ducts_rails_totals` sur la ligne
 de commande).
 
+**Nomenclature et vues d'ensemble des connecteurs, fabricants, symboles, formulaires, cadres
+et options** : la *Nomenclature (par appareil)* (`device_parts_list`) a une ligne pour chaque
+article auprès de l'appareil qui l'utilise, les composants d'un ensemble en dessous : les
+lignes que la nomenclature additionne. La *Vue d'ensemble des connecteurs*
+(`plug_overview`) liste les connecteurs avec leurs broches, celles raccordées et inutilisées,
+la contrepartie et les articles. *Fabricants et fournisseurs* (`part_companies`) nomme les
+sociétés des articles utilisés avec leurs numéros d'article ; les articles sans société
+viennent en dernier avec un nom vide. La *Vue d'ensemble des symboles*
+(`symbol_overview`), la *Documentation des formulaires* (`forms_overview`), la
+*Documentation des cadres* (`frame_overview`) et la *Vue d'ensemble des options du projet*
+(`options_overview`) listent ce avec quoi le projet est dessiné et les pages concernées.
+
 **Suivi des connexions** : *Suivi des connexions* (`connection_tracking`) liste les connexions dans l'ordre où on les suit
 d'appareil en appareil, à travers les bornes, les connecteurs accouplés, les pôles et les contacts (ouverts ou fermés) :
 chemin, étape, les deux points de raccordement, potentiel, numéro de fil, câble, conducteur et page. Chaque connexion est
@@ -147,6 +159,26 @@ bornier ses propres pages, à activer et désactiver dans les propriétés de n'
 laquelle de ses pages (`set_report_page per_group= follow=`). Un tel bloc est mis à jour
 après chaque modification, les autres blocs de rapports avec *Suit le projet* aussi. Ses
 pages restent là où on les a déplacées (p. ex. la page d'un tableau dans la section de son étage) ; les nouvelles pages suivent la page qui les précède.
+
+**Noms, descriptions et structure des pages d'un bloc** : *Numéroter les pages à chaque
+génération* continue le compte depuis la dernière page avant le bloc : *Décalage* est la
+distance à celle-ci et *Multiple suivant de* arrondit vers le haut (la page 12 avec 5 et 10
+donne 20), pour la première page ou, avec *Décalage pour chaque groupe*, pour chaque bornier,
+connecteur ou câble ; les autres pages d'un groupe prennent les numéros suivants ou
+deviennent des sous-pages (`20.1`). Sans cela, les pages gardent leur nom. La *Description
+de la page* prend les paramètres `{report}`, `{group}`, `{from}` et `{to}` (le groupe de la
+première et de la dernière ligne de la page), `{page}`, `{pages}` et les colonnes du rapport
+par leur en-tête, comme dans la première ligne : `{report} {from} – {to}`. *Pages dans la
+structure de leur groupe* place le plan de bornes de `=A1+CAB1-X1` en `=A1+CAB1` ; un repère
+sans structure reste à celle du bloc. La commande est `set_report_block` avec
+`description`, `own_structure` et `numbering`.
+
+**Blocs valables pour certains projets** : la *Condition* d'un bloc de rapport est un format du
+projet (`project.name = "Line 1"`, toute propriété du projet). Un bloc dont la condition
+n'est pas vraie n'a pas de pages ; un projet modèle peut ainsi contenir deux pages de garde
+ou nomenclatures, et chaque projet génère celle de son client ou de sa norme. Une condition
+qui échoue arrête la génération avec sa raison et laisse les pages telles quelles.
+`generate_report_blocks kind=terminal_diagram` génère à nouveau tous les blocs d'un rapport.
 
 **Blocs de rapports par niveau de structure** : la fonction (`=`) et l'emplacement (`+`)
 qu'un bloc de rapports donne à ses pages le placent dans la structure. `list_report_tree`

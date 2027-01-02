@@ -2,6 +2,7 @@
 . (default), empty for none or another character such as -	. (по умолчанию), пусто для отсутствия или другой символ, например -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: от левого / верхнего плеча прямо к другому плечу, затем к ножке · 2: то же от правого / нижнего плеча · 3: от ножки к левому / верхнему плечу, затем к другому · 4: от ножки сначала к правому / нижнему плечу (по умолчанию 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: верхний / левый конец линии идёт поперёк к правому / нижнему плечу · 2: к левому / верхнему плечу (по умолчанию 2)
+A break point has nothing to change	У точки разделения нечего изменять
 A cable definition needs a start and an end point	Определению кабеля нужны начальная и конечная точки
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Типовые жалюзи: screen, roller_blind, blackout, venetian_25 или louvres_80
 A connection needs two different connection points	Соединению нужны две разные точки подключения
@@ -253,6 +254,7 @@ Counting step (default 1)	Шаг счёта (по умолчанию 1)
 Covers fitted; false takes them off	Крышки установлены; false снимает их
 Creates a bus cable for the connection (without cable tag)	Создаёт шинный кабель для соединения (без обозначения кабеля)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Создаёт кабель шинного типа (тип, жилы, сечение) для каждого шинного соединения без кабеля
+Creates devices without a symbol, to be placed later: one or several counted on from a tag, each with a description and a main part (its required accessories come with it); nothing is created when a tag exists already	Создаёт устройства без символа для последующего размещения: одно или несколько по счёту от обозначения, каждое с описанием и главным изделием (вместе с его обязательными принадлежностями); если обозначение уже существует, ничего не создаётся
 Creates or changes a PCT loop of the pre-planning	Создаёт или изменяет контур КИПиА предварительного проектирования
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Создаёт или изменяет станцию ПЛК (контроллер, распределённый ввод-вывод, привод, HMI). Изменение схемы адресации преобразует адреса её точек
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Создаёт или изменяет шинную систему (PROFINET, EtherCAT, …)
@@ -326,6 +328,7 @@ Deletes a work area	Удаляет рабочую область
 Deletes symbols, wires, texts and shapes	Удаляет символы, провода, тексты и графические элементы
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Удаляет блоки отчётов на уровне структуры и ниже вместе с созданными ими страницами; фиксированные страницы из другого проекта остаются
 Depth in mm	Глубина в мм
+Description of each device	Описание каждого устройства
 Description of the macro	Описание макроса
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Обозначения с буквами: skip (остаются; по умолчанию), keep (заменяется только их первый номер; идущие подряд с одним номером сохраняют общий номер) или replace (номер встаёт на их место)
 Device boxes	Блоки устройств
@@ -434,6 +437,7 @@ Escape route: its id as calculate_emergency_lighting shows it	Эвакуацио
 Every macro box of the project	Все рамки макросов проекта
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Меняет местами источник и цель соединения за один шаг; оконцевания и другие данные каждого конца остаются у его точки подключения
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Заменяет символ размещения другим с тем же числом точек подключения; данные и провода сохраняются. update_symbol принимает и символ с другим числом
+Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections	Обменивает обозначения двух устройств за один шаг: каждое сохраняет свои функции, изделия, данные, места и соединения
 Explain a page	Объяснить лист
 Explains the circuits and devices of a page	Объясняет цепи и устройства листа
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Экспортирует проект в формат из list_exports; для двоичных форматов (dwg, jt) требуется выходной файл
@@ -524,6 +528,7 @@ Give either before or steps	Укажите либо before, либо steps
 Give either view or definition	Укажите либо view, либо definition
 Give items to add or to release	Укажите элементы, которые нужно добавить или освободить
 Give only one of {}	Укажите только одно из {}
+Give tag or structure, not both: a tag names its structure itself	Укажите tag или structure, но не оба: обозначение само содержит свою структуру
 Give the corners of the outline or a drawing, not both	Укажите углы контура или чертёж, но не оба
 Give the latitude and the longitude together	Задайте широту и долготу вместе
 Give the latitude and the longitude: the reference point of the plot has none	Задайте широту и долготу: у опорной точки участка их нет
@@ -646,6 +651,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Точки разрыва ссылаются на: all (по умолчанию), star, pairs или chain
 Invalid answer of the plugin: {}	Недопустимый ответ плагина: {}
 Invalid form: {}	Недопустимая форма: {}
+Invalid page numbering: {}	Недопустимая нумерация страниц: {}
 Invalid region type: {}	Недопустимый тип области: {}
 Invalid report definition: {}	Недопустимое определение отчёта: {}
 Invalid title block elements: {}	Недопустимые элементы основной надписи: {}
@@ -717,6 +723,7 @@ Layer of the outline of the sheet (placeholder {face})	Слой контура �
 Layer of the threads (placeholders {face}, {diameter}, {thread})	Слой резьбы (заполнители {face}, {diameter}, {thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Слой приварных шпилек (заполнители {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Слой, перед которым его поставить; без него: в конец
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	Слой, цветом, типом и толщиной линии которого рисуются соединения (пусто = нет)
 Layers not to print, separated by commas (* for all)	Слои, которые не печатать, через запятую (* для всех)
 Layers to hide, separated by commas (* for all)	Слои, которые скрыть, через запятую (* для всех)
 Layers to print, separated by commas (* for all)	Слои для печати, через запятую (* для всех)
@@ -1062,6 +1069,7 @@ Nothing to remove: {} {}	Нечего удалять: {} {}
 Number of columns	Число столбцов
 Number of copies (default 1)	Число копий (по умолчанию 1)
 Number of cores of the cable (default: 3, three-phase 5)	Число жил кабеля (по умолчанию: 3, трёхфазный 5)
+Number of devices (default 1)	Число устройств (по умолчанию 1)
 Number of equal bars	Число одинаковых шин
 Number of indexed values (0 = a single value)	Число индексированных значений (0 = одно значение)
 Number of objects of the group to skip (default 0)	Число пропускаемых объектов группы (по умолчанию 0)
@@ -1111,6 +1119,7 @@ Only schematic, overview and graphics pages keep a grid size	Шаг сетки �
 Only shows the package, no job is recorded	Только показывает пакет, задание не создаётся
 Only shows what would change	Только показывает, что изменится
 Only the area around the items, in the middle	Только область вокруг элементов, по центру
+Only the blocks of this report, e.g. terminal_diagram	Только блоки этого отчёта, например terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Только устройства этой структуры и того, что ниже неё, напр. =A1, +L1 или =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Только устройства, вставленные для последующей нумерации (-K1?); все остальные сохраняют свои обозначения
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Дополнительное поле есть только у идентификаторов аспекта, но не у кодов аспекта листа
@@ -1220,6 +1229,7 @@ Place of the second end on the face in mm, without other	Место второг
 Placed by hand: X offset of its first contact from the insertion point in mm	Размещено вручную: смещение X первого контакта от точки вставки в мм
 Placed by hand: Y offset of its first contact from the insertion point in mm	Размещено вручную: смещение Y первого контакта от точки вставки в мм
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Значения заполнителей KEY=значение; KEY2=значение (можно использовать {OPTION})
+Places a break point: automatic connections do not run across it, and a connection drawn through it is removed up to the next connection point or branch on both sides	Размещает точку разделения: автоматические соединения через неё не проходят, а проведённое через неё соединение удаляется с обеих сторон до следующей точки подключения или ответвления
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Ставит мост, где сходятся четыре провода: соединение приходит с одной стороны и идёт к трём другим, сначала к противоположной, затем к левой / верхней, затем к правой / нижней
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Размещает точку определения соединения на проводе по его ID и доле его длины от начала; соединение получает её номер, цвет, сечение и класс соединения
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Размещает точку определения соединения на проводе; соединение получает её номер, цвет, сечение и класс соединения
@@ -1590,6 +1600,7 @@ Stores a view definition in the project: a navigator or list of objects, listed 
 Stores the calibrated factors	Сохраняет откалиброванные коэффициенты
 Strip along the walls that is no part of the working plane, in mm (default 500)	Полоса вдоль стен, не входящая в рабочую плоскость, в mm (по умолчанию 500)
 Structure identifiers, aspects, work areas and letter codes	Идентификаторы структуры, аспекты, рабочие области и буквенные коды
+Structure of a tag given automatically, e.g. =A1+CAB1	Структура автоматически присваиваемого обозначения, напр. =A1+CAB1
 Structure of the target page: different (default), always or never	Структура целевого листа: different (по умолчанию), always или never
 Subprojects, model options and the project data check	Подпроекты, опции модели и проверка данных проекта
 Suggest parts	Предложить изделия
@@ -1610,6 +1621,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Си�
 T-connections: dot, large_dot or none	T-соединения: dot, large_dot или none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Т-образный узел: направление ножки; мост: сторона, с которой приходит соединение (left, right, up или down)
 Tag new devices by the format (default off: letter & n)	Обозначать новые устройства по формату (по умолчанию выключено: letter & n)
+Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Обозначение первого устройства; его последний номер считается дальше (по умолчанию: следующее свободное обозначение с буквами изделия)
+Tag of the other device	Обозначение другого устройства
 Tag of the terminal strip, e.g. -X1	Обозначение клеммной колодки, например -X1
 Tags of the devices that move it back	Обозначения устройств, которые двигают его назад
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Обозначения устройств, которые двигают его вперёд, пока они включены или работают, через пробел; двигатель, вращающийся в обратном направлении, двигает его назад
@@ -1960,6 +1973,7 @@ With line 0: the connection point the connection starts from, <symbol id>:<pin i
 With pages for every group: one page without rows while no group has any (default false)	С листами для каждой группы: один лист без строк, пока ни в одной группе их нет (по умолчанию false)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	При structure different только отличающиеся аспекты целевого листа: +CAB2/3.4 (по умолчанию false)
 With the daylight factor of every point of the grid	С коэффициентом естественной освещённости каждой точки сетки
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Слова в ключе или имени, все; также с AND, OR и NOT между ними и текстами в кавычках
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Слова для поиска в названиях, именах и ключевых словах (стандартах, например VDE 0100-600) отчётов
 Working area in x, mm	Рабочая зона по x, мм
 Working area in y, mm	Рабочая зона по y, мм
