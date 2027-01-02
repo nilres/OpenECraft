@@ -1696,8 +1696,8 @@ Page order	Paginavolgorde
 Page property of the property database (by key)	Pagina-eigenschap van de eigenschappendatabase (via de sleutel)
 Page structure (=A1+CAB1)	Paginastructuur (=A1+CAB1)
 Page types	Paginatypen
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} kan het paginatype {} niet aannemen: het is niet gebaseerd op het type van haar soort ({})
 Page {} already exists	Pagina {} bestaat al
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} kan het paginatype {} niet aannemen: het is niet gebaseerd op het type van haar soort ({})
 Page {} has no single-line symbols	Pagina {} heeft geen eenlijnige symbolen
 Page {} holds functions, which a graphic page type does not take: {}	Pagina {} bevat functies, die een grafisch paginatype niet aanneemt: {}
 Page {} is locked	Pagina {} is vergrendeld

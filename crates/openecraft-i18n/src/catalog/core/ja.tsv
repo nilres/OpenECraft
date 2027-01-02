@@ -1620,8 +1620,8 @@ Page order	ページ順序
 Page property of the property database (by key)	プロパティデータベースのページプロパティ (キーで指定)
 Page structure (=A1+CAB1)	ページ構造 (=A1+CAB1)
 Page types	ページタイプ
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	ページ {0} はページタイプ {1} を取れません：その種類のタイプ ({2}) に基づいていません
 Page {} already exists	ページ {} は既に存在します
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	ページ {0} はページタイプ {1} を取れません：その種類のタイプ ({2}) に基づいていません
 Page {} has no single-line symbols	ページ {} には単線シンボルがありません
 Page {} holds functions, which a graphic page type does not take: {}	ページ {} には、グラフィックページタイプが受け付けない機能があります：{}
 Page {} is locked	ページ {} はロックされています

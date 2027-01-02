@@ -1694,8 +1694,8 @@ Page order	Siderækkefølge
 Page property of the property database (by key)	Sideegenskab i egenskabsdatabasen (via nøgle)
 Page structure (=A1+CAB1)	Sidestruktur (=A1+CAB1)
 Page types	Sidetyper
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Side {} kan ikke tage sidetypen {}: den bygger ikke på typen for sidens art ({})
 Page {} already exists	Siden {} findes allerede
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Side {} kan ikke tage sidetypen {}: den bygger ikke på typen for sidens art ({})
 Page {} has no single-line symbols	Side {} har ingen enstregede symboler
 Page {} holds functions, which a graphic page type does not take: {}	Side {} indeholder funktioner, som en grafisk sidetype ikke tager: {}
 Page {} is locked	Side {} er låst

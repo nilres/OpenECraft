@@ -1689,8 +1689,8 @@ Page order	Порядок листов
 Page property of the property database (by key)	Свойство листа из базы данных свойств (по ключу)
 Page structure (=A1+CAB1)	Структура листа (=A1+CAB1)
 Page types	Типы листов
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Лист {} не может принять тип листа {}: он не основан на типе его вида ({})
 Page {} already exists	Страница {} уже существует
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Лист {} не может принять тип листа {}: он не основан на типе его вида ({})
 Page {} has no single-line symbols	На листе {} нет однолинейных символов
 Page {} holds functions, which a graphic page type does not take: {}	Лист {} содержит функции, которые графический тип листа не принимает: {}
 Page {} is locked	Лист {} заблокирован

@@ -1696,8 +1696,8 @@ Page order	Sayfa sırası
 Page property of the property database (by key)	Özellik veritabanının sayfa özelliği (anahtara göre)
 Page structure (=A1+CAB1)	Sayfa yapısı (=A1+CAB1)
 Page types	Sayfa tipleri
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	{} sayfası {} sayfa tipini alamaz: türünün tipine dayanmıyor ({})
 Page {} already exists	{} sayfası zaten var
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	{} sayfası {} sayfa tipini alamaz: türünün tipine dayanmıyor ({})
 Page {} has no single-line symbols	{} sayfasında tek hatlı sembol yok
 Page {} holds functions, which a graphic page type does not take: {}	{} sayfası, grafik sayfa tipinin kabul etmediği fonksiyonlar içeriyor: {}
 Page {} is locked	Sayfa {} kilitli

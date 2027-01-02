@@ -1598,8 +1598,8 @@ Page order	页顺序
 Page property of the property database (by key)	属性数据库中的页属性（按键）
 Page structure (=A1+CAB1)	页结构 (=A1+CAB1)
 Page types	页类型
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	页 {0} 不能使用页类型 {1}：它不基于其类型的类型 ({2})
 Page {} already exists	页面 {} 已存在
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	页 {0} 不能使用页类型 {1}：它不基于其类型的类型 ({2})
 Page {} has no single-line symbols	页 {} 没有单线符号
 Page {} holds functions, which a graphic page type does not take: {}	页 {} 含有图形页类型不接受的功能：{}
 Page {} is locked	页 {} 已锁定

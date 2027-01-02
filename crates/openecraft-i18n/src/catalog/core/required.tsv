@@ -2446,8 +2446,8 @@ Page property of the property database (by key)	Seiteneigenschaft der Eigenschaf
 Page structure (=A1+CAB1)	Seitenstruktur (=A1+CAB1)	Structure de la page (=A1+CAB1)	Estructura de la página (=A1+CAB1)
 Page that could not be read	Seite, die nicht gelesen werden konnte	Page qui n'a pas pu être lue	Página que no se pudo leer
 Page types	Seitentypen	Types de page	Tipos de página
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Seite {} kann den Seitentyp {} nicht annehmen: Er basiert nicht auf dem Typ ihrer Art ({})	La page {} ne peut pas prendre le type de page {} : il n'est pas basé sur le type de son genre ({})	La página {} no puede tomar el tipo de página {}: no se basa en el tipo de su clase ({})
 Page {} already exists	Seite {} existiert bereits	La page {} existe déjà	La página {} ya existe
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Seite {} kann den Seitentyp {} nicht annehmen: Er basiert nicht auf dem Typ ihrer Art ({})	La page {} ne peut pas prendre le type de page {} : il n'est pas basé sur le type de son genre ({})	La página {} no puede tomar el tipo de página {}: no se basa en el tipo de su clase ({})
 Page {} does not name its rule: generate the pages first, or make it your own in its properties	Seite {} nennt ihre Regel nicht: zuerst die Seiten erzeugen oder sie in ihren Eigenschaften zur eigenen Seite machen	La page {} ne nomme pas sa règle : générez d'abord les pages, ou faites-en votre page dans ses propriétés	La página {} no nombra su regla: genere primero las páginas o hágala suya en sus propiedades
 Page {} has fixed content	Die Seite {} hat einen festen Inhalt	La page {} a un contenu fixe	La página {} tiene un contenido fijo
 Page {} has no generated symbol or text {}	Seite {} hat kein erzeugtes Symbol und keinen erzeugten Text {}	La page {} n'a pas de symbole ni de texte généré {}	La página {} no tiene ningún símbolo o texto generado {}
