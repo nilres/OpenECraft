@@ -804,8 +804,8 @@ Dark grey	Gri închis
 Dark grid	Grilă închisă
 Dash-dot	Linie-punct
 Dashed	Întrerupt
-Data of the cable, its potentials or the part is missing, so this was not compared	Lipsesc date ale cablului, ale potențialelor sale sau ale articolului, deci nu s-a făcut comparația
 Data entered by hand was replaced in {} macro boxes	Datele introduse manual au fost înlocuite în {} casete macro
+Data of the cable, its potentials or the part is missing, so this was not compared	Lipsesc date ale cablului, ale potențialelor sale sau ale articolului, deci nu s-a făcut comparația
 Data of the project: {}	Datele proiectului: {}
 Day	Zi
 Daylight	Lumină naturală
@@ -4083,8 +4083,8 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (pagină fixă dintr-un alt proiect)
 {} (in development)	{} (în dezvoltare)
 {} (locked by {})	{} (blocat de {})
-{} (new)	{} (nou)
 {} (missing)	{} (lipsește)
+{} (new)	{} (nou)
 {} (no such device)	{} (aparat inexistent)
 {} (not placed in the layout)	{} (neplasat în amplasare)
 {} (own list)	{} (listă proprie)

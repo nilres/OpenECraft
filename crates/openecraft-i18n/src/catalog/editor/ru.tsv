@@ -803,8 +803,8 @@ Dark grey	Тёмно-серый
 Dark grid	Тёмная сетка
 Dash-dot	Штрихпунктирная
 Dashed	Штриховая
-Data of the cable, its potentials or the part is missing, so this was not compared	Нет данных кабеля, его потенциалов или изделия, поэтому сравнение не выполнено
 Data entered by hand was replaced in {} macro boxes	Введённые вручную данные заменены в рамках макросов: {}
+Data of the cable, its potentials or the part is missing, so this was not compared	Нет данных кабеля, его потенциалов или изделия, поэтому сравнение не выполнено
 Data of the project: {}	Данные проекта: {}
 Day	День
 Daylight	Дневной свет
@@ -4083,8 +4083,8 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (фиксированная страница из другого проекта)
 {} (in development)	{} (в разработке)
 {} (locked by {})	{} (заблокировано пользователем {})
-{} (new)	{} (новое)
 {} (missing)	{} (отсутствует)
+{} (new)	{} (новое)
 {} (no such device)	{} (нет такого устройства)
 {} (not placed in the layout)	{} (не размещено в компоновке)
 {} (own list)	{} (собственный список)

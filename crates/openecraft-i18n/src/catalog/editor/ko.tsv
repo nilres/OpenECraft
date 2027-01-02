@@ -783,8 +783,8 @@ Dark grey	어두운 회색
 Dark grid	어두운 그리드
 Dash-dot	일점쇄선
 Dashed	파선
-Data of the cable, its potentials or the part is missing, so this was not compared	케이블, 전위 또는 부품의 데이터가 없어 비교하지 않았습니다
 Data entered by hand was replaced in {} macro boxes	직접 입력한 데이터가 매크로 박스 {}개에서 교체되었습니다
+Data of the cable, its potentials or the part is missing, so this was not compared	케이블, 전위 또는 부품의 데이터가 없어 비교하지 않았습니다
 Data of the project: {}	프로젝트 데이터: {}
 Day	일
 Daylight	주광
@@ -3960,8 +3960,8 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (다른 프로젝트의 고정 페이지)
 {} (in development)	{} (개발 중)
 {} (locked by {})	{}(잠금: {})
-{} (new)	{} (새 항목)
 {} (missing)	{} (없음)
+{} (new)	{} (새 항목)
 {} (no such device)	{} (장치가 없음)
 {} (not placed in the layout)	{} (레이아웃에 배치되지 않음)
 {} (own list)	{} (자체 목록)

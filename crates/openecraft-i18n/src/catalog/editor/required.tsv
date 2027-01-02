@@ -1261,8 +1261,8 @@ Dark grid	Dunkles Raster	Grille foncée	Cuadrícula oscura
 Dash-dot	Strichpunkt	Trait mixte	Trazo y punto
 Dash-dot-dot	Strich-Punkt-Punkt	Trait double point	Trazo y dos puntos
 Dashed	Gestrichelt	Pointillé	Discontinuo
-Data of the cable, its potentials or the part is missing, so this was not compared	Daten des Kabels, seiner Potenziale oder des Artikels fehlen, deshalb wurde dies nicht verglichen	Des données du câble, de ses potentiels ou de l'article manquent, donc ceci n'a pas été comparé	Faltan datos del cable, de sus potenciales o del artículo, por lo que esto no se comparó
 Data entered by hand was replaced in {} macro boxes	Von Hand eingegebene Daten wurden in {} Makrokästen ersetzt	Des données saisies à la main ont été remplacées dans {} boîtes de macro	Se sustituyeron datos introducidos a mano en {} cajas de macro
+Data of the cable, its potentials or the part is missing, so this was not compared	Daten des Kabels, seiner Potenziale oder des Artikels fehlen, deshalb wurde dies nicht verglichen	Des données du câble, de ses potentiels ou de l'article manquent, donc ceci n'a pas été comparé	Faltan datos del cable, de sus potenciales o del artículo, por lo que esto no se comparó
 Data of the project: {}	Daten des Projekts: {}	Données du projet : {}	Datos del proyecto: {}
 Date format	Datumsformat	Format de date	Formato de fecha
 Day	Tag	Jour	Día
@@ -6155,8 +6155,8 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} (frozen page)	{} (eingefrorene Seite)	{} (page figée)	{} (página congelada)
 {} (in development)	{} (in Entwicklung)	{} (en développement)	{} (en desarrollo)
 {} (locked by {})	{} (gesperrt von {})	{} (verrouillé par {})	{} (bloqueado por {})
-{} (new)	{} (neu)	{} (nouveau)	{} (nuevo)
 {} (missing)	{} (fehlt)	{} (manquant)	{} (falta)
+{} (new)	{} (neu)	{} (nouveau)	{} (nuevo)
 {} (no page)	{} (keine Seite)	{} (aucune page)	{} (ninguna página)
 {} (no such device)	{} (Gerät existiert nicht)	{} (appareil inexistant)	{} (el equipo no existe)
 {} (not placed in the layout)	{} (nicht im Aufbau platziert)	{} (non placé dans l'implantation)	{} (no colocado en el montaje)

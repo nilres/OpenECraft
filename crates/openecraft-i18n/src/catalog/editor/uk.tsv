@@ -803,8 +803,8 @@ Dark grey	Темно-сірий
 Dark grid	Темна сітка
 Dash-dot	Штрихпунктирна
 Dashed	Штрихова
-Data of the cable, its potentials or the part is missing, so this was not compared	Бракує даних кабелю, його потенціалів або виробу, тому порівняння не виконано
 Data entered by hand was replaced in {} macro boxes	Введені вручну дані замінено в рамках макросів: {}
+Data of the cable, its potentials or the part is missing, so this was not compared	Бракує даних кабелю, його потенціалів або виробу, тому порівняння не виконано
 Data of the project: {}	Дані проєкту: {}
 Day	День
 Daylight	Денне світло
@@ -4083,8 +4083,8 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (фіксована сторінка з іншого проєкту)
 {} (in development)	{} (у розробці)
 {} (locked by {})	{} (заблоковано користувачем {})
-{} (new)	{} (новий)
 {} (missing)	{} (відсутня)
+{} (new)	{} (новий)
 {} (no such device)	{} (немає такого пристрою)
 {} (not placed in the layout)	{} (не розміщено в компонуванні)
 {} (own list)	{} (власний список)

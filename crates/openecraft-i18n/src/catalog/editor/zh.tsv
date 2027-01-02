@@ -782,8 +782,8 @@ Dark grey	深灰
 Dark grid	深色栅格
 Dash-dot	点划线
 Dashed	虚线
-Data of the cable, its potentials or the part is missing, so this was not compared	缺少电缆、其电位或部件的数据，因此未进行比较
 Data entered by hand was replaced in {} macro boxes	已替换 {} 个宏边框中手动输入的数据
+Data of the cable, its potentials or the part is missing, so this was not compared	缺少电缆、其电位或部件的数据，因此未进行比较
 Data of the project: {}	项目数据：{}
 Day	日
 Daylight	日光
@@ -3957,8 +3957,8 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{}（来自其他项目的固定页面）
 {} (in development)	{}（开发中）
 {} (locked by {})	{}（已被 {} 锁定）
-{} (new)	{}（新）
 {} (missing)	{}（缺失）
+{} (new)	{}（新）
 {} (no such device)	{}（设备不存在）
 {} (not placed in the layout)	{}（未放置在布局中）
 {} (own list)	{}（自己的列表）

@@ -805,8 +805,8 @@ Dark grey	Donkergrijs
 Dark grid	Donker raster
 Dash-dot	Streep-punt
 Dashed	Gestreept
-Data of the cable, its potentials or the part is missing, so this was not compared	Gegevens van de kabel, de potentialen of het artikel ontbreken, dus dit is niet vergeleken
 Data entered by hand was replaced in {} macro boxes	Met de hand ingevoerde gegevens zijn vervangen in {} macrokaders
+Data of the cable, its potentials or the part is missing, so this was not compared	Gegevens van de kabel, de potentialen of het artikel ontbreken, dus dit is niet vergeleken
 Data of the project: {}	Gegevens van het project: {}
 Day	Dag
 Daylight	Daglicht
@@ -4088,8 +4088,8 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (vaste pagina uit een ander project)
 {} (in development)	{} (in ontwikkeling)
 {} (locked by {})	{} (vergrendeld door {})
-{} (new)	{} (nieuw)
 {} (missing)	{} (ontbreekt)
+{} (new)	{} (nieuw)
 {} (no such device)	{} (apparaat bestaat niet)
 {} (not placed in the layout)	{} (niet in de opbouw geplaatst)
 {} (own list)	{} (eigen lijst)

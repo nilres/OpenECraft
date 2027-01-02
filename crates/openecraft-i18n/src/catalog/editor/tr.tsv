@@ -826,8 +826,8 @@ Dark grey	Koyu gri
 Dark grid	Koyu ızgara
 Dash-dot	Çizgi-nokta
 Dashed	Kesik çizgili
-Data of the cable, its potentials or the part is missing, so this was not compared	Kablonun, potansiyellerinin veya parçanın verileri eksik olduğundan bu karşılaştırılmadı
 Data entered by hand was replaced in {} macro boxes	Elle girilen veriler {} makro kutusunda değiştirildi
+Data of the cable, its potentials or the part is missing, so this was not compared	Kablonun, potansiyellerinin veya parçanın verileri eksik olduğundan bu karşılaştırılmadı
 Data of the project: {}	Projenin verileri: {}
 Day	Gün
 Daylight	Gün ışığı
@@ -4222,8 +4222,8 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (başka bir projeden sabit sayfa)
 {} (in development)	{} (geliştiriliyor)
 {} (locked by {})	{} ({} tarafından kilitlendi)
-{} (new)	{} (yeni)
 {} (missing)	{} (eksik)
+{} (new)	{} (yeni)
 {} (no such device)	{} (böyle bir cihaz yok)
 {} (not placed in the layout)	{} (yerleşime konmamış)
 {} (own list)	{} (kendi listesi)

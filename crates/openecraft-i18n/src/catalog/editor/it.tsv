@@ -805,8 +805,8 @@ Dark grey	Grigio scuro
 Dark grid	Griglia scura
 Dash-dot	Tratto-punto
 Dashed	Tratteggiato
-Data of the cable, its potentials or the part is missing, so this was not compared	Mancano dati del cavo, dei suoi potenziali o dell'articolo, quindi questo non è stato confrontato
 Data entered by hand was replaced in {} macro boxes	Dati inseriti a mano sostituiti in {} riquadri macro
+Data of the cable, its potentials or the part is missing, so this was not compared	Mancano dati del cavo, dei suoi potenziali o dell'articolo, quindi questo non è stato confrontato
 Data of the project: {}	Dati del progetto: {}
 Day	Giorno
 Daylight	Luce diurna
@@ -4088,8 +4088,8 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (pagina fissa di un altro progetto)
 {} (in development)	{} (in sviluppo)
 {} (locked by {})	{} (bloccato da {})
-{} (new)	{} (nuovo)
 {} (missing)	{} (mancante)
+{} (new)	{} (nuovo)
 {} (no such device)	{} (apparecchio inesistente)
 {} (not placed in the layout)	{} (non posizionato nel layout)
 {} (own list)	{} (elenco proprio)

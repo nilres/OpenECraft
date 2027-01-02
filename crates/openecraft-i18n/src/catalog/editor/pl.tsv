@@ -805,8 +805,8 @@ Dark grey	Ciemnoszary
 Dark grid	Ciemna siatka
 Dash-dot	Kreska-kropka
 Dashed	Kreskowana
-Data of the cable, its potentials or the part is missing, so this was not compared	Brakuje danych kabla, jego potencjałów lub artykułu, więc tego nie porównano
 Data entered by hand was replaced in {} macro boxes	Dane wprowadzone ręcznie zastąpiono w ramkach makr: {}
+Data of the cable, its potentials or the part is missing, so this was not compared	Brakuje danych kabla, jego potencjałów lub artykułu, więc tego nie porównano
 Data of the project: {}	Dane projektu: {}
 Day	Dzień
 Daylight	Światło dzienne
@@ -4090,8 +4090,8 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (stała strona z innego projektu)
 {} (in development)	{} (w przygotowaniu)
 {} (locked by {})	{} (zablokowane przez {})
-{} (new)	{} (nowy)
 {} (missing)	{} (brak)
+{} (new)	{} (nowy)
 {} (no page)	{} (brak strony)
 {} (no such device)	{} (brak takiego urządzenia)
 {} (not placed in the layout)	{} (nie umieszczono w zabudowie)

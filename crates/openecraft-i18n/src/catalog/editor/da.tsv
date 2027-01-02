@@ -805,8 +805,8 @@ Dark grey	Mørkegrå
 Dark grid	Mørkt gitter
 Dash-dot	Streg-punkt
 Dashed	Stiplet
-Data of the cable, its potentials or the part is missing, so this was not compared	Data om kablet, dets potentialer eller artiklen mangler, så dette blev ikke sammenlignet
 Data entered by hand was replaced in {} macro boxes	Data indtastet i hånden blev erstattet i {} makrobokse
+Data of the cable, its potentials or the part is missing, so this was not compared	Data om kablet, dets potentialer eller artiklen mangler, så dette blev ikke sammenlignet
 Data of the project: {}	Projektets data: {}
 Day	Dag
 Daylight	Dagslys
@@ -4088,8 +4088,8 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (fast side fra et andet projekt)
 {} (in development)	{} (under udvikling)
 {} (locked by {})	{} (låst af {})
-{} (new)	{} (ny)
 {} (missing)	{} (mangler)
+{} (new)	{} (ny)
 {} (no such device)	{} (intet sådant apparat)
 {} (not placed in the layout)	{} (ikke placeret i layoutet)
 {} (own list)	{} (egen liste)

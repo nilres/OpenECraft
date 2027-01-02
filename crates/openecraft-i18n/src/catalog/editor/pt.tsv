@@ -804,8 +804,8 @@ Dark grey	Cinza-escuro
 Dark grid	Grade escura
 Dash-dot	Traço-ponto
 Dashed	Tracejado
-Data of the cable, its potentials or the part is missing, so this was not compared	Faltam dados do cabo, de seus potenciais ou da peça, por isso isto não foi comparado
 Data entered by hand was replaced in {} macro boxes	Dados inseridos à mão foram substituídos em {} caixas de macro
+Data of the cable, its potentials or the part is missing, so this was not compared	Faltam dados do cabo, de seus potenciais ou da peça, por isso isto não foi comparado
 Data of the project: {}	Dados do projeto: {}
 Day	Dia
 Daylight	Luz do dia
@@ -4084,8 +4084,8 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (página fixa de outro projeto)
 {} (in development)	{} (em desenvolvimento)
 {} (locked by {})	{} (bloqueado por {})
-{} (new)	{} (novo)
 {} (missing)	{} (ausente)
+{} (new)	{} (novo)
 {} (no such device)	{} (dispositivo inexistente)
 {} (not placed in the layout)	{} (não colocado no layout)
 {} (own list)	{} (lista própria)

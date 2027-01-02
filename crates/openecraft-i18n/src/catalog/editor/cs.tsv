@@ -804,8 +804,8 @@ Dark grey	Tmavě šedá
 Dark grid	Tmavý rastr
 Dash-dot	Čerchovaná
 Dashed	Čárkovaná
-Data of the cable, its potentials or the part is missing, so this was not compared	Chybí údaje kabelu, jeho potenciálů nebo artiklu, proto to nebylo porovnáno
 Data entered by hand was replaced in {} macro boxes	Ručně zadaná data byla nahrazena v {} rámečcích maker
+Data of the cable, its potentials or the part is missing, so this was not compared	Chybí údaje kabelu, jeho potenciálů nebo artiklu, proto to nebylo porovnáno
 Data of the project: {}	Data projektu: {}
 Day	Den
 Daylight	Denní světlo
@@ -4084,8 +4084,8 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (pevná stránka z jiného projektu)
 {} (in development)	{} (ve vývoji)
 {} (locked by {})	{} (uzamkl {})
-{} (new)	{} (nový)
 {} (missing)	{} (chybí)
+{} (new)	{} (nový)
 {} (no such device)	{} (zařízení neexistuje)
 {} (not placed in the layout)	{} (není umístěno v rozvržení)
 {} (own list)	{} (vlastní seznam)

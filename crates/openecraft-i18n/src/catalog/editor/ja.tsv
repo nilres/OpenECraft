@@ -784,8 +784,8 @@ DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF �
 Dark grey	ダークグレー
 Dark grid	暗いグリッド
 Dashed	破線
-Data of the cable, its potentials or the part is missing, so this was not compared	ケーブル、その電位、または部品のデータがないため、比較していません
 Data entered by hand was replaced in {} macro boxes	手入力したデータが {} 個のマクロボックスで置き換えられました
+Data of the cable, its potentials or the part is missing, so this was not compared	ケーブル、その電位、または部品のデータがないため、比較していません
 Data of the project: {}	プロジェクトのデータ: {}
 Day	日
 Daylight	昼光
@@ -3964,8 +3964,8 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{}（他のプロジェクトからの固定ページ）
 {} (in development)	{}（開発中）
 {} (locked by {})	{} ({} がロック中)
-{} (new)	{}（新規）
 {} (missing)	{}（なし）
+{} (new)	{}（新規）
 {} (no such device)	{} (デバイスが存在しません)
 {} (not placed in the layout)	{} (レイアウトに配置されていません)
 {} (own list)	{}（独自のリスト）

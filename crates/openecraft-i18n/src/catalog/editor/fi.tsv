@@ -1211,8 +1211,8 @@ Dark grid	Tumma ruudukko
 Dash-dot	Pistekatkoviiva
 Dash-dot-dot	Viiva-piste-piste
 Dashed	Katkoviiva
-Data of the cable, its potentials or the part is missing, so this was not compared	Kaapelin, sen potentiaalien tai tuotteen tietoja puuttuu, joten tätä ei verrattu
 Data entered by hand was replaced in {} macro boxes	Käsin syötetyt tiedot korvattiin {} makrolaatikossa
+Data of the cable, its potentials or the part is missing, so this was not compared	Kaapelin, sen potentiaalien tai tuotteen tietoja puuttuu, joten tätä ei verrattu
 Data of the project: {}	Projektin tiedot: {}
 Date format	Päivämäärämuoto
 Day	Päivä
@@ -5899,8 +5899,8 @@ x {}, z {}	x {}, z {}
 {} (frozen page)	{} (jäädytetty sivu)
 {} (in development)	{} (kehitteillä)
 {} (locked by {})	{} (lukinnut {})
-{} (new)	{} (uusi)
 {} (missing)	{} (puuttuu)
+{} (new)	{} (uusi)
 {} (no page)	{} (ei sivua)
 {} (no such device)	{} (laitetta ei ole)
 {} (not placed in the layout)	{} (ei sijoitettu asennukseen)

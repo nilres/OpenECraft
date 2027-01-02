@@ -805,8 +805,8 @@ Dark grey	Mörkgrå
 Dark grid	Mörkt rutnät
 Dash-dot	Streckprickad
 Dashed	Streckad
-Data of the cable, its potentials or the part is missing, so this was not compared	Uppgifter om kabeln, dess potentialer eller artikeln saknas, så detta har inte jämförts
 Data entered by hand was replaced in {} macro boxes	Data som angetts för hand ersattes i {} makrorutor
+Data of the cable, its potentials or the part is missing, so this was not compared	Uppgifter om kabeln, dess potentialer eller artikeln saknas, så detta har inte jämförts
 Data of the project: {}	Projektets data: {}
 Day	Dag
 Daylight	Dagsljus
@@ -4088,8 +4088,8 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (fast sida från ett annat projekt)
 {} (in development)	{} (under utveckling)
 {} (locked by {})	{} (låst av {})
-{} (new)	{} (ny)
 {} (missing)	{} (saknas)
+{} (new)	{} (ny)
 {} (no such device)	{} (ingen sådan apparat)
 {} (not placed in the layout)	{} (inte placerad i layouten)
 {} (own list)	{} (egen lista)

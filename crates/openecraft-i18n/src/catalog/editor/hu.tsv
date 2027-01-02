@@ -805,8 +805,8 @@ Dark grey	Sötétszürke
 Dark grid	Sötét rács
 Dash-dot	Pontvonalas
 Dashed	Szaggatott
-Data of the cable, its potentials or the part is missing, so this was not compared	A kábel, a potenciáljai vagy a cikk adatai hiányoznak, ezért ez nem lett összehasonlítva
 Data entered by hand was replaced in {} macro boxes	Kézzel megadott adatok lecserélve {} makródobozban
+Data of the cable, its potentials or the part is missing, so this was not compared	A kábel, a potenciáljai vagy a cikk adatai hiányoznak, ezért ez nem lett összehasonlítva
 Data of the project: {}	A projekt adatai: {}
 Day	Nap
 Daylight	Nappali fény
@@ -4088,8 +4088,8 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (rögzített oldal egy másik projektből)
 {} (in development)	{} (fejlesztés alatt)
 {} (locked by {})	{} (zárolta: {})
-{} (new)	{} (új)
 {} (missing)	{} (hiányzik)
+{} (new)	{} (új)
 {} (no such device)	{} (nincs ilyen eszköz)
 {} (not placed in the layout)	{} (nincs elhelyezve az elrendezésben)
 {} (own list)	{} (saját lista)
