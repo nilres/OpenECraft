@@ -108,6 +108,8 @@ pub mod props;
 pub mod arrangement;
 pub mod standards;
 pub mod ref_drawing;
+pub mod reference_format;
+pub use reference_format::ReferenceFormat;
 pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
 pub mod extra;
@@ -221,6 +223,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// roadmap 2.53), left out where there are none, which 0.1.8 would drop on a save.
 /// The project can have update schemes of macros ([`macro_box::MacroUpdateScheme`], roadmap F12.5), left out where there are
 /// none, which 0.1.8 would drop on a save.
+/// Functions can be kept unplaced ([`Project::unplaced_functions`], roadmap F04.12), left out where there are none, which 0.1.8
+/// would drop on a save.
 /// The project can have a list of monitored parts ([`Project::monitored_parts`], roadmap F04.13), left out where there is
 /// none, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
@@ -3822,6 +3826,13 @@ pub struct CrossRefs {
     /// representation type (the first main function, device box), not all.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub first_only: bool,
+    /// Further settings of how a reference is written (roadmap F07.4).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub format: ReferenceFormat,
+    /// The pairs of representation types (their keys, from and to) between which functions show no
+    /// cross references (roadmap F07.1); empty: all that count for cross references do.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub unreferred: Vec<(String, String)>,
 }
 
 impl Default for CrossRefs {
@@ -3843,6 +3854,8 @@ impl Default for CrossRefs {
             contact_image_place: ContactImagePlace::Symbol,
             contact_image_form: ContactImageForm::Mirror,
             first_only: false,
+            format: ReferenceFormat::default(),
+            unreferred: Vec::new(),
         }
     }
 }

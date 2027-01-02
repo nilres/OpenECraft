@@ -18,6 +18,17 @@ impl App {
             let extension = name.rsplit('.').next().unwrap_or("nc").to_string();
             self.export_bytes(ctx, name, (tr("CNC programs"), &extension), content.as_bytes());
         }
+        if let Some((name, extension, content)) = out.wires.filter(|_| self.may_export(ctx)) {
+            match self.io.save_bytes_as(&name, (tr("Wire list"), &extension), &content) {
+                // Only a list that was saved counts as exported.
+                Ok(Some(_)) => match record_wires(&mut self.session, &self.plugins) {
+                    Ok(n) => self.notify_ok(ctx, n),
+                    Err(e) => self.notify_error(ctx, e),
+                },
+                Ok(None) => {}
+                Err(e) => self.notify_error(ctx, tr_fmt!("Export failed: {}", e)),
+            }
+        }
         if let Some((exporter, name, args)) = out.export {
             match self.plugins.exporter(exporter).cloned() {
                 Some(e) => self.start_export(ctx, &e, None, name, args.as_object().cloned().unwrap_or_default(), None),

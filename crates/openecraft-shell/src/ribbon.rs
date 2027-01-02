@@ -93,7 +93,7 @@ pub static TABS: &[Tab] = &[
         key_tip: 'H',
         context: false,
         groups: &[
-            g("clipboard", tr_const!("Clipboard"), &[L(C::Paste), S(C::Cut), S(C::Copy), S(C::MultipleCopy), S(C::CopyToProject)]),
+            g("clipboard", tr_const!("Clipboard"), &[L(C::Paste), S(C::Cut), S(C::CutSection), S(C::Copy), S(C::MultipleCopy), S(C::CopyToProject)]),
             g(
                 "page",
                 tr_const!("Page"),
@@ -211,7 +211,7 @@ pub static TABS: &[Tab] = &[
             g("ends", tr_const!("Source and target"), &[L(C::ExchangeConnectionEnds)]),
             g("cables", tr_const!("Cables"), &[L(C::CableEditor), S(C::RenameCable), S(C::AlignCoreLabels)]),
             g("potentials", tr_const!("Potentials"), &[L(C::Potentials), L(C::ConnectionClasses)]),
-            g("harnesses", tr_const!("Harnesses"), &[L(C::Harnesses)]),
+            g("harnesses", tr_const!("Harnesses"), &[L(C::Harnesses), S(C::HarnessesPane)]),
             g("field", tr_const!("Field wiring"), &[L(C::FieldWiring)]),
             g("marking", tr_const!("Marking"), &[L(C::Marking)]),
             g("xref", tr_const!("Cross references"), &[L(C::CrossReferences)]),
@@ -261,7 +261,7 @@ pub static TABS: &[Tab] = &[
         key_tip: 'M',
         context: false,
         groups: &[
-            g("symbols", tr_const!("Symbols"), &[L(C::SymbolEditor), S(C::EditSymbol), S(C::ReplaceSymbol), S(C::BulkReplaceSymbols), S(C::PlaceInAnotherRepresentation), S(C::CopySymbolToProject), S(C::ImportSymbols)]),
+            g("symbols", tr_const!("Symbols"), &[L(C::SymbolEditor), S(C::EditSymbol), S(C::ReplaceSymbol), S(C::BulkReplaceSymbols), S(C::PlaceInAnotherRepresentation), S(C::UnplaceFunction), S(C::CopySymbolToProject), S(C::ImportSymbols)]),
             g("forms", tr_const!("Forms"), &[L(C::Forms), S(C::ImportPageTemplates)]),
             g("library", tr_const!("Library"), &[L(C::LibraryItems), S(C::Standards), S(C::Schemes), S(C::SyncLibrary), S(C::CheckLibraryFiles)]),
             g("macros", tr_const!("Macros"), &[L(C::Macros), S(C::ImportMacros)]),
