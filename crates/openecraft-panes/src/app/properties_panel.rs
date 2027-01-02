@@ -17,6 +17,7 @@ use openecraft_ui::row_menu::{self, Offered};
 use super::remote_ui::PageLimits;
 use steps::{BoxEdit, Edits, Open, PageRef, Step, SymbolFields, WireFields};
 
+pub mod shared;
 pub mod steps;
 pub mod terminal_part;
 
@@ -34,11 +35,15 @@ pub struct PropertiesState<'a> {
     pub session: &'a mut Session,
     pub plugins: &'a Plugins,
     pub parts_db: &'a PartsDb,
+    /// Has the macros of the boxes the project does not keep.
+    pub macro_lib: &'a openecraft_core::macros::MacroLibrary,
     pub editor: &'a mut Editor,
     /// The tab of a symbol's properties shown.
     pub tab: &'a mut PropTab,
     /// The property grids of the device and the function.
     pub grids: &'a mut properties_ui::PropertiesUi,
+    /// The window of the project in front, for what `grids` keeps of it: all project windows share them.
+    pub project: u32,
     /// Ctrl+Tab for the tabs of the pane: whether it goes back. Taken once ([`PropertiesOut::tab_stepped`]).
     pub tab_step: Option<bool>,
     /// The locks of the other users and what working sections keep of the project in front.
@@ -241,6 +246,7 @@ pub fn pin_column_widths(texts: &[f32], padding: f32, cap: f32) -> Vec<f32> {
 pub fn properties_pane(mut st: PropertiesState<'_>, idx: &Index, ui: &mut egui::Ui) -> PropertiesOut {
     let mut edits = Edits::default();
     st.properties_draw(ui, idx, &mut edits);
+    st.take_left_entry(ui, &mut edits);
     let changed_macro = edits.steps.iter().find_map(|s| if let Step::MacroValues { macro_box, .. } = s { Some(*macro_box) } else { None });
     let done = steps::apply(st.session, st.plugins, st.parts_db, edits);
     if let Some(id) = changed_macro.filter(|_| !st.editor.selection.is_empty()) {
@@ -389,9 +395,9 @@ impl PropertiesState<'_> {
                 ui.disable();
             }
         }
-        if let Some((b, m)) = super::macro_values_ui::placed_macro(&self.session.prj, pi, &self.editor.selection) {
-            if let Some(values) = super::macro_values_ui::values_card(ui, &self.session.prj, b, m) {
-                out.steps.push(Step::MacroValues { macro_box: b.id, values });
+        if let Some((b, m)) = super::macro_values_ui::placed_macro(&self.session.prj, self.macro_lib, pi, &self.editor.selection) {
+            if let Some(values) = super::macro_values_ui::values_card(ui, &self.session.prj, self.session.prj.generation(), b, m) {
+                out.steps.push(Step::MacroValues { macro_box: b.id, values, library: super::macro_values_ui::to_hand(&self.session.prj, b, m) });
             }
             ui.add_space(6.0);
         }
@@ -479,6 +485,8 @@ impl PropertiesState<'_> {
                     self.interruption_texts(ui, pi, &interruptions);
                 });
             }
+            // Last: the lists are long, and the buttons above stay in sight.
+            self.shared_cards(ui, pi, &shown, out);
             return;
         }
         let id = sel[0];

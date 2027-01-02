@@ -167,7 +167,10 @@ fn the_cutting_list_names_the_profile_of_a_busbar_system_or_says_it_is_unknown()
 #[test]
 fn the_manufacturing_commands_make_typed_steps_that_undo() {
     use crate::builtin::step_testing::Chain;
-    let mut c = Chain::new(demo_project());
+    let mut prj = demo_project();
+    // The wires of a project without an ID are not recognised again.
+    prj.info.id = "0190a8b4-7c1e-7d2a-9f00-123456789abc".into();
+    let mut c = Chain::new(prj);
     c.step("set_cnc_machine", json!({ "id": "my_mill", "dialect": "heidenhain", "tools": "D4.2 T1; D3.3 T2; M5 T3; M4 T4; F8 T5" }));
     let file = machine_file::write(&machines::get(&c.prj, "my_mill").unwrap()).unwrap();
     c.step("import_cnc_machine", json!({ "text": file, "id": "my_second_mill" }));
@@ -183,6 +186,8 @@ fn the_manufacturing_commands_make_typed_steps_that_undo() {
     c.step("manufacturing_handoff", json!({ "enclosure": "+CAB1", "date": "2026-10-24" }));
     c.step("production_feedback", json!({ "text": "job;program;status;time\nCAB1-1;CAB1_plate.nc;done;600\nCAB1-1;CAB1_door.nc;failed;\n" }));
     c.step("calibrate_machines", json!({ "apply": true }));
+    c.step("mark_wires_exported", json!({ "source": "all", "date": "2026-12-27" }));
+    c.step("forget_exported_wires", json!({ "all": true }));
     // The commands that read make no step.
     let reads = [
         ("cnc_machines", json!({})),
@@ -191,6 +196,7 @@ fn the_manufacturing_commands_make_typed_steps_that_undo() {
         ("copper_bars", json!({})),
         ("copper_bar_program", json!({})),
         ("export_enclosure_configuration", json!({ "enclosure": "+CAB1" })),
+        ("wire_export_status", json!({})),
         ("production_status", json!({})),
     ];
     c.reads(CTX_COMMANDS, &reads);
@@ -407,6 +413,28 @@ fn the_nc_data_is_exported_with_the_layers_of_the_settings() {
     assert_eq!(text(&prj, "nc_dxf", json!({})), before);
 }
 
+/// One bar or all of them as DXF, of the command line and every other front end.
+#[test]
+fn copper_bars_are_exported_flat() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let export = |prj: &Project, name: &str, args: Value| (p.exporter(name).unwrap().run)(prj, &an, &Args(args.as_object().unwrap())).map(|x| x.into_bytes());
+    assert_eq!(export(&prj, "copper_bar_dxf", json!({})).unwrap_err(), "The project has no copper bars");
+    run(&p, &mut prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L1 -Q1", "segments": "100, 200", "bends": "90", "end_holes": 9 })).unwrap();
+    let one = export(&prj, "copper_bar_dxf", json!({})).unwrap();
+    let text = String::from_utf8(one.clone()).unwrap();
+    assert!(text.contains("\nHOLE_D9.0\n") && text.contains("\nBEND\n"));
+    run(&p, &mut prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L2", "segments": "300" })).unwrap();
+    assert!(export(&prj, "copper_bar_dxf", json!({})).unwrap_err().contains("several"));
+    assert_eq!(export(&prj, "copper_bar_dxf", json!({ "bar": "L1 -Q1" })).unwrap(), one);
+    assert!(export(&prj, "copper_bar_dxf", json!({ "bar": "L9" })).is_err());
+    let files = openecraft_core::zip::read_zip(&export(&prj, "copper_bar_dxf_zip", json!({ "enclosure": "+CAB1" })).unwrap()).unwrap();
+    assert_eq!(files.iter().map(|f| f.0.as_str()).collect::<Vec<_>>(), ["L1__Q1_CAB1.dxf", "L2_CAB1.dxf"]);
+    assert_eq!(files[0].1, one);
+    assert!(export(&prj, "copper_bar_dxf_zip", json!({ "enclosure": "+CAB9" })).is_err());
+}
+
 #[test]
 fn the_next_tool_and_the_exceptions_are_set_by_commands() {
     let p = Plugins::new(Vec::<String>::new());
@@ -553,4 +581,107 @@ fn holding_tabs_are_set_by_the_strategy_and_counted_in_the_plan() {
     assert_eq!(prj, kept);
     run(&p, &mut prj, "machining_strategy", json!({ "tab_width": 0 })).unwrap();
     assert_eq!(tabs(&mut prj), 0);
+}
+
+#[test]
+fn all_programs_are_exported_as_they_are_handed_off() {
+    let p = Plugins::new(Vec::<String>::new());
+    let prj = demo_project();
+    let zip = |prj: &Project, args: Value| (p.exporter("cnc_programs").unwrap().run)(prj, &Analysis::build(prj), &Args(args.as_object().unwrap())).map(|out| out.into_bytes());
+    let made: Vec<(String, Vec<u8>)> = handoff::programs(&prj, 0).unwrap().into_iter().map(|p| (p.name, p.content.into_bytes())).collect();
+    for args in [json!({}), json!({ "enclosure": "+CAB1" })] {
+        assert_eq!(openecraft_core::zip::read_zip(&zip(&prj, args).unwrap()).unwrap(), made);
+    }
+    assert!(zip(&prj, json!({ "enclosure": "+NONE" })).is_err());
+    assert!(zip(&Project::default(), json!({})).is_err(), "no empty file");
+}
+
+/// Without its changes a built-in machine is still there, also for the faces it makes.
+#[test]
+fn a_changed_built_in_machine_in_use_goes_back() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let id = prj.layout.manufacturing.sheet_machine.clone();
+    let before = machines::get(&prj, &id).unwrap();
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": id, "feed": 900 })).unwrap();
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": id, "remove": true })).unwrap();
+    assert_eq!(machines::get(&prj, &id).unwrap(), before);
+    // One only the project has stays while a face is made on it.
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": "own_mill", "tools": "F6 T1" })).unwrap();
+    run(&p, &mut prj, "machining_strategy", json!({ "face": "door", "machine": "own_mill" })).unwrap();
+    assert!(run(&p, &mut prj, "set_cnc_machine", json!({ "id": "own_mill", "remove": true })).unwrap_err().contains("in use"));
+}
+
+#[test]
+fn the_holding_tabs_are_cut_by_a_second_program() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let plate = || json!({ "enclosure": "+CAB1", "face": "plate" });
+    run(&p, &mut prj, "place_cutout", json!({ "enclosure": "+CAB1", "x": 400, "y": 700, "width": 150, "height": 120 })).unwrap();
+    let second = |prj: &mut Project| run(&p, prj, "cnc_program", json!({ "enclosure": "+CAB1", "face": "plate", "rework": true }));
+    assert!(second(&mut prj).unwrap_err().contains("no holding tabs"));
+    run(&p, &mut prj, "machining_strategy", json!({ "tab_width": 2 })).unwrap();
+    let made = second(&mut prj).unwrap();
+    assert_eq!((&made["file"], &made["face"], &made["operations"], &made["rework"]), (&json!("CAB1_plate_rework.nc"), &json!("plate"), &json!(1), &json!(true)));
+    assert!(made["warning"].as_str().unwrap().contains("comes loose") && made["content"].as_str().unwrap().contains("M0 (REWORK"), "{made}");
+    assert!(run(&p, &mut prj, "cnc_program", plate()).unwrap().get("warning").is_none());
+
+    // The hand-off has it only when the strategy asks for it, and the other programs stay as they are.
+    let list = |prj: &Project| handoff::programs(prj, 0).unwrap();
+    let before = list(&prj);
+    let kept = prj.clone();
+    for bad in ["", "a/b", "{sheet}"] {
+        assert!(run(&p, &mut prj, "machining_strategy", json!({ "rework": true, "rework_suffix": bad })).is_err(), "{bad}");
+    }
+    assert_eq!(prj, kept);
+    let s = run(&p, &mut prj, "machining_strategy", json!({ "rework": true, "rework_suffix": "_TABS" })).unwrap();
+    assert_eq!((&s["rework"], &s["rework_suffix"]), (&json!(true), &json!("_TABS")));
+    let after = list(&prj);
+    assert_eq!(after.iter().filter(|x| !x.rework).cloned().collect::<Vec<_>>(), before);
+    assert_eq!(after.iter().filter(|x| x.rework).map(|x| x.name.as_str()).collect::<Vec<_>>(), ["CAB1_plate_TABS.nc"]);
+    assert_eq!(after[1].content, second(&mut prj).unwrap()["content"].as_str().unwrap());
+
+    // The report has a row of its own for it, the package its warning, and a job finds a change of both programs.
+    let rows = (p.report("cnc_operations").unwrap().run)(&prj, &Analysis::build(&prj)).unwrap().rows;
+    assert_eq!(rows.len(), after.len());
+    assert!(rows[1][1].contains("holding tabs") && rows[1][3] == "1" && rows[1][4] == "1", "{:?}", rows[1]);
+    let package = run(&p, &mut prj, "manufacturing_handoff", json!({ "enclosure": "+CAB1", "date": "2026-12-31" })).unwrap();
+    assert!(package["programs"][1]["warning"].is_string() && package["programs"][0].get("warning").is_none());
+    assert!(handoff::changed(&prj).is_empty());
+    run(&p, &mut prj, "machining_strategy", json!({ "tab_width": 3 })).unwrap();
+    let changed: Vec<String> = handoff::changed(&prj).into_iter().map(|(_, file)| file).collect();
+    assert_eq!(changed, ["CAB1_plate.nc", "CAB1_plate_TABS.nc"]);
+
+    // A template that does not stop the machine gets none: it is refused, and the plan and the hand-off name it.
+    let template = openecraft_core::manufacturing::template::EXAMPLE.replace("M0 (REWORK", "(REWORK");
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": "drill_mill_iso", "dialect": "template", "template": template })).unwrap();
+    assert!(second(&mut prj).unwrap_err().contains("[rework]"));
+    let list = list(&prj);
+    assert!(list.iter().all(|x| !x.rework) && list[0].problems.iter().any(|t| t.contains("[rework]")), "{:?}", list[0].problems);
+}
+
+#[test]
+fn a_second_wire_list_holds_only_what_is_new() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let export = |prj: &Project, name: &str, args: Value| {
+        let args = args.as_object().cloned().unwrap_or_default();
+        (p.exporter(name).unwrap().run)(prj, &openecraft_analysis::checked_analysis(prj), &Args(&args)).map(|x| x.text().unwrap())
+    };
+    assert!(run(&p, &mut prj, "mark_wires_exported", json!({ "source": "all" })).unwrap_err().contains("no ID"));
+    prj.info.id = "0190a8b4-7c1e-7d2a-9f00-123456789abc".into();
+    let all = export(&prj, "harness_processing", json!({ "source": "all" })).unwrap();
+    assert_eq!(export(&prj, "harness_processing", json!({ "source": "all", "scope": "new" })).unwrap(), all, "nothing was exported yet");
+    // The harness first, then the rest.
+    let harness = run(&p, &mut prj, "mark_wires_exported", json!({ "source": "harness", "date": "2026-12-27" })).unwrap()["marked"].as_u64().unwrap();
+    let rest = export(&prj, "harness_processing", json!({ "source": "all", "scope": "new" })).unwrap();
+    assert_eq!(rest.lines().count() + harness as usize, all.lines().count());
+    run(&p, &mut prj, "mark_wires_exported", json!({ "source": "all", "date": "2026-12-28" })).unwrap();
+    for name in ["harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal"] {
+        assert!(export(&prj, name, json!({ "source": "all", "scope": "new" })).unwrap_err().contains("exported already"), "{name}");
+    }
+    assert!(export(&prj, "harness_processing", json!({ "scope": "some" })).is_err());
+    let status = run(&p, &mut prj, "wire_export_status", json!({})).unwrap();
+    assert_eq!((&status["new"], &status["changed"], &status["removals"]), (&json!(0), &json!(0), &json!([])));
+    assert_eq!(export(&prj, "wire_removals", json!({})).unwrap().lines().count(), 1);
 }

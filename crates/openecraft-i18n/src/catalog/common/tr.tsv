@@ -16,6 +16,7 @@ A luminaire is calculated from its luminous flux alone: give its part a light di
 A motion named {} already exists	{} adlı bir hareket zaten var
 A routing path needs {} points at least	Bir yönlendirme yolu en az {} nokta gerektirir
 A scenario named {} already exists	{} adlı bir senaryo zaten var
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Tutma köprüsü bırakan her program için ikinci bir program: parçalar kırılıp çıkarıldıktan sonra yalnızca bu köprüleri keser
 A section cannot be moved into itself	Bir bölüm kendi içine taşınamaz
 Above	Üstte
 Above {} V: no SELV or PELV	{} V üzerinde: SELV veya PELV değil
@@ -160,6 +161,7 @@ Core	Damar
 Cores	Damarlar
 Corner	Köşe
 Corner radius	Köşe yarıçapı
+Correction of the time estimate	Süre tahmini düzeltmesi
 Cost of running closer than the segregation distance	Ayırma mesafesinden daha yakın geçmenin maliyeti
 Count	Adet
 Counterpart	Karşı parça
@@ -173,6 +175,7 @@ Currency	Para birimi
 Current	Akım
 Current (A)	Akım (A)
 Custom	Özel
+Cut threads on the machine	Dişleri makinede aç
 Cutout	Kesim
 Cutouts	Kesimler
 DCavg (%)	DCavg (%)
@@ -289,6 +292,7 @@ Floor plan	Kat planı
 Fluid device	Akışkan cihazı
 Fluid device groups	Akışkan cihaz grupları
 Fluid netlist	Akışkan ağ listesi
+Fluid power	Akışkan gücü
 Format	Format
 Forms and frames	Formlar ve çerçeveler
 Frame	Çerçeve
@@ -316,6 +320,7 @@ Glare rating	Kamaşma değerlendirmesi
 Graphics	Grafik
 Grid	Izgara
 Group	Grup
+Group by	Gruplama ölçütü
 Group the pages by structure	Sayfaları yapıya göre grupla
 Groups	Gruplar
 Harness	Kablo demeti
@@ -323,6 +328,7 @@ Harness data	Kablo demeti verileri
 Harness tag, e.g. -WH1	Kablo demeti etiketi, ör. -WH1
 Harness {} has no wires	Kablo demeti {} içinde tel yok
 Harnesses	Kablo demetleri
+Harnesses in the bill of materials	Malzeme listesindeki kablo demetleri
 Heating	Isıtma
 Height	Yükseklik
 Height above floor	Zeminden yükseklik
@@ -331,6 +337,7 @@ Highest short-circuit current	En yüksek kısa devre akımı
 History	Geçmiş
 Hose no.	Hortum no.
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Ne kadar soluk çizildiği, kağıda doğru yüzde olarak (0: kendi renkleriyle)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Programların uzantısız adı, şu yer tutucularla: {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} ve {number}; {number:4} dört basamaklıdır; boş: {enclosure}_{sheet}
 IT system	IT sistemi
 Identifier	Tanımlayıcı
 Identifying letter	Tanıtıcı harf
@@ -379,8 +386,12 @@ Key	Anahtar
 Key of the setting, e.g. project.warn_moved or warn_moved	Ayarın anahtarı, ör. project.warn_moved veya warn_moved
 Kind	Tür
 Label	Yazı
+Labeling scheme	Etiketleme şeması
 Language	Dil
 Languages	Diller
+Larger round holes are milled, mm	Daha büyük yuvarlak delikler frezelenir, mm
+Largest difference between hole and tool, mm	Delik ile takım arasındaki en büyük fark, mm
+Largest difference of the next tool from the hole, mm	Sonraki takım ile delik arasındaki en büyük fark, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	İzin verilen en büyük kamaşma değerlendirmesi (UGR), 10 ila 40; 0: kullanımınki
 Largest illuminance	En büyük aydınlık şiddeti
 Last change	Son değişiklik
@@ -396,6 +407,9 @@ Legal notice	Künye
 Legal notice of the operator, disclaimer and privacy notice	İşletmecinin künyesi, sorumluluk reddi ve gizlilik bildirimi
 Length	Uzunluk
 Length counted for what runs along it, in mm (0: as drawn)	Üzerinden geçen her şey için sayılan uzunluk, mm (0: çizildiği gibi)
+Length from which an edge of a cutout gets one holding tab, mm	Bir kesim kenarının bir tutma köprüsü aldığı en küçük uzunluk, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Bir kesim kenarının üç tutma köprüsü aldığı en küçük uzunluk, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Bir kesim kenarının iki tutma köprüsü aldığı en küçük uzunluk, mm
 Letter-code class	Harf kodu sınıfı
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A ile Z arasındaki harfler, kabul edilen diğer kodlar | işaretinden sonra (QA|FC); boş: sembollerin harfleri
 Level	Seviye
@@ -430,6 +444,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Işık akısı
 MTTFd (years)	MTTFd (yıl)
 Machine	Makine
+Machine of the copper bars	Bakır baraların makinesi
+Machine of the sheet metal faces	Sac yüzeylerin makinesi
 Macro	Makro
 Macro name	Makro adı
 Macro of the library (default: its only macro)	Kütüphanenin makrosu (varsayılan: tek makrosu)
@@ -456,6 +472,7 @@ Messages	Mesajlar
 Metal carriers meeting at a node are connected	Bir düğümde birleşen metal taşıyıcılar birbirine bağlıdır
 Metre	Metre
 Millimetre	Milimetre
+Milling feed, mm/min	Frezeleme ilerlemesi, mm/dk
 Minimum digits of the counter (leading zeros)	Sayacın en az basamak sayısı (baştaki sıfırlar)
 Missing parameter: {}	Eksik parametre: {}
 Missing value for --{}	--{} için değer eksik
@@ -488,6 +505,7 @@ Never	Hiçbir zaman
 New	Yeni
 New accessory list	Yeni aksesuar listesi
 New group	Yeni grup
+New identifier	Yeni tanımlayıcı
 New installation	Yeni tesisat
 New name	Yeni ad
 New part number	Yeni parça numarası
@@ -501,8 +519,10 @@ No circuit {}	{} devresi yok
 No circuits found	Devre bulunamadı
 No connection point {}	{} bağlantı noktası yok
 No connection {}	{} bağlantısı yok
+No copper bar {}	{} bakır barası yok
 No core {} on cable {}	{1} kablosunda {0} damarı yok
 No device {}	{} cihazı yok
+No enclosure in the panel layout yet.	Pano yerleşiminde henüz pano yok.
 No enclosure named {}	{} adlı pano yok
 No enclosure {}	{} panosu yok
 No escape route {}	Kaçış yolu {} yok
@@ -551,6 +571,7 @@ No terminal strip {}	{} klemens şeridi yok
 No terminal {} on strip {}	{1} şeridinde {0} klemensi yok
 No title block named {}	{} adında antet yok
 No title block of the project named {}	Projede {} adında antet yok
+No update scheme {}	{} adlı güncelleme şeması yok
 No user defined property {}	{} kullanıcı tanımlı özelliği yok
 No wire with id {}	{} kimlikli tel yok
 No workspace named {}	{} adında bir çalışma alanı yok
@@ -586,7 +607,9 @@ Off	Kapalı
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	OpenECraft'ın eski sürümleri, iş arkadaşlarınızınkiler de dahil, dönüştürülen projeyi açamaz.
 On	Açık
 Only rows containing this text	Yalnızca bu metni içeren satırlar
+Only the boxes this update scheme takes	Yalnızca bu güncelleme şemasının aldığı kutular
 Only web and e-mail addresses (http, https, mailto) are links	Yalnızca web ve e-posta adresleri (http, https, mailto) bağlantı olabilir
+Only {} connected	Yalnızca {} bağlı
 Open	Açık
 Open link	Bağlantıyı aç
 Open the dialogs again that were open at exit in the reopened project	Yeniden açılan projede çıkışta açık olan iletişim kutularını yeniden aç
@@ -594,6 +617,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft garantisiz sunulur. Hesapları ve kontrolleri planlamayı destekler; sonuçları geçerli standartlara ve yönetmeliklere göre yetkin bir kişinin doğrulaması gerekir.
 Opening	Açıklık
 Operating pressure	Çalışma basıncı
+Operations	İşlemler
 Option {}: {} is not one of its choices	Seçenek {}: {} geçerli bir seçim değil
 Order number	Sipariş numarası
 Orientation	Yön
@@ -605,6 +629,7 @@ Outline	Dış hat
 Output	Çıkış
 Output file; without it the content is returned	Çıktı dosyası; verilmezse içerik döndürülür
 Output voltage (V)	Çıkış gerilimi (V)
+Overlap of nibbling hits (0 … 0.9)	Nibbling vuruşlarının bindirmesi (0 … 0.9)
 Overview	Genel bakış
 Own item of the visual inspection	Gözle muayenenin kendi maddesi
 PCT loop	PCT döngüsü
@@ -679,6 +704,7 @@ Plugs	Fişler
 Polarity	Polarite
 Poles	Kutuplar
 Ports	Portlar
+Pos	Poz
 Position	Konum
 Position switch, proximity sensor	Konum şalteri, yaklaşım sensörü
 Position switches	Konum şalterleri
@@ -717,6 +743,7 @@ Project management	Proje yönetimi
 Project manager	Proje yöneticisi
 Project name	Proje adı
 Project properties	Proje özellikleri
+Project the macro was made in	Makronun oluşturulduğu proje
 Properties	Özellikler
 Property	Özellik
 Prospective fault current at the origin (kA)	Besleme noktasında beklenen arıza akımı (kA)
@@ -735,6 +762,7 @@ RCD trip time at 5 × IΔn (ms)	5 × IΔn'de kaçak akım rölesi açma süresi 
 Rack	Modül rafı
 Rail	Ray
 Range	Aralık
+Rapid traverse, mm/min	Hızlı hareket, mm/dk
 Rated current	Anma akımı
 Rated diversity factor	Anma eş zamanlılık faktörü
 Rated power	Anma gücü
@@ -792,6 +820,7 @@ Restore	Geri yükle
 Result	Sonuç
 Reviewer	İncelemeci
 Revision	Revizyon
+Revision style	Revizyon stili
 Revision {}	Revizyon {}
 Rework	Yeniden işleme
 Right	Sağ
@@ -828,12 +857,12 @@ Search	Ara
 Search parts	Parça ara
 Searching…	Aranıyor…
 Section	Bölüm
+Section of the option	Seçeneğin bölümü
 Segment	Segment
 Segment {} already exists	{} segmenti zaten var
 Select	Seç
 Select a part in the tree or create a new one.	Ağaçta bir parça seçin veya yeni bir parça oluşturun.
 Selection list	Seçim listesi
-Sensor	Sensör
 Sensors, switches, pushbuttons	Sensörler, şalterler, butonlar
 Separator text	Ayırıcı metin
 Server	Sunucu
@@ -841,8 +870,10 @@ Service space	Servis alanı
 Settings	Ayarlar
 Shape	Şekil
 Sheets	Paftalar
+Shield	Ekran
 Short-circuit current	Kısa devre akımı
 Short-circuit voltage	Kısa devre gerilimi
+Shortest path between the hits of a tool	Bir takımın vuruşları arasındaki en kısa yol
 Show history	Geçmişi göster
 Show the logos of the catalogs	Katalogların logolarını göster
 Show the page that was open last in the reopened project	Yeniden açılan projede en son açık olan sayfayı göster
@@ -876,6 +907,7 @@ Smallest illuminance	En küçük aydınlık şiddeti
 Solenoid not linked	Solenoid ilişkilendirilmemiş
 Sort by	Sıralama ölçütü
 Source	Kaynak
+Source of the macro, e.g. a drawing number	Makronun kaynağı, örn. bir çizim numarası
 Spare	Yedek
 Stairs	Merdivenler
 Stand-offs	Mesafe parçaları
@@ -971,10 +1003,13 @@ The width and height of what the view shows dimensioned	Görünüşte gösterile
 There is a connection symbol at this point already	Bu noktada zaten bir bağlantı sembolü var
 There is no room for the items side by side	Öğeler için yan yana yer yok
 Thermal	Termik
+Thickest sheet or bar, mm	En kalın sac veya bara, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Bu sayfa çerez kullanmaz, izleme yapmaz ve başka sunuculardan hiçbir şey yüklemez.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Bir akışkan parçasının bağlantı ağızlarının dişleri veya dış çapları, örn. G1/4 veya 8 mm: tüm bağlantı noktaları için bir tane ya da sıralarına göre her biri için bir tane, noktalı virgülle ayrılmış
 Thyristor, triac, transistor	Tristör, triyak, transistör
 Time	Zaman
+Time per drilling, punching or bending operation, s	Delme, zımbalama veya bükme işlemi başına süre, sn
+Time per tool change, s	Takım değişimi başına süre, sn
 Title block	Antet
 Title blocks	Antetler
 To	Hedef
@@ -1027,6 +1062,7 @@ Unknown symbol: {}	Bilinmeyen sembol: {}
 Unknown view: {}	Bilinmeyen görünüm: {}
 Unplaced	Yerleştirilmemiş
 Update	Güncelle
+Update schemes of macros	Makro güncelleme şemaları
 Upload	Karşıya yükle
 Uploading {}…	{} karşıya yükleniyor…
 Use	Kullanım
@@ -1039,6 +1075,7 @@ Value	Değer
 Variant	Varyant
 Variant of the macro (default: its first)	Makronun varyantı (varsayılan: ilki)
 Version	Sürüm
+Version of the macro, e.g. 1.2	Makronun sürümü, örn. 1.2
 View	Görünüm
 Viewer	Görüntüleyici
 Visual inspection	Gözle muayene
@@ -1056,16 +1093,19 @@ White	Beyaz
 Why the message is accepted	Mesajın neden kabul edildiği
 Width	Genişlik
 Width and height must be greater than 0	Genişlik ve yükseklik 0'dan büyük olmalıdır
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Frezelenen bir kesimin parçasını sacda tutan köprülerin genişliği, mm; 0: yok
 Window	Pencere
 Wire	Tel
 Wire colour code {} is used {} times (wires, potentials, wire default)	{} tel renk kodu {} kez kullanılıyor (teller, potansiyeller, varsayılan)
 Wire colours	Tel renkleri
+Wire list	Tel listesi
 Wire number	Tel numarası
 Wire numbering	Tel numaralandırma
 Wired	Kablolandı
 Wires	Teller
 Wiring	Kablolama
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Orada karanlıkta tehlikeli olan bir iş yapılır: alan acil durum işletiminde aydınlık şiddetinin onda birini, en az 15 lx'i korur
+Workflow bundles	Şema paketleri
 Working plane	Çalışma düzlemi
 X position in mm (not for a whole page)	mm cinsinden X konumu (sayfanın tamamı için değil)
 Y position in mm, downwards (not for a whole page)	mm cinsinden Y konumu, aşağı doğru (sayfanın tamamı için değil)
@@ -1124,6 +1164,7 @@ yes	evet
 {} parts	{} parça
 {} projects	{} proje
 {} users	{} kullanıcı
+{} wires have no length yet: they are not in the list of new wires	{} telin henüz uzunluğu yok: yeni teller listesinde değiller
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, {} yönündeki telle birlikte
 {}: {}	{}: {}

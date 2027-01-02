@@ -15,6 +15,7 @@
 (set, type to replace)	（已设置，输入以替换）
 (standard columns)	（标准列）
 (top level)	（顶层）
+(unchanged)	（不变）
 (whole project)	（整个项目）
 (your grid size)	（您的栅格大小）
 * (all)	*（全部）
@@ -66,6 +67,7 @@ A DXF or DWG of another trade under the drawing: linked to its file, kept as an 
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	WASM 插件运行时无法访问文件和网络。它从包含其 plugin.json 和模块的 ZIP 文件加载，并为以后的会话保留。
 A box that shades the light and reflects it	一个遮挡并反射光线的长方体
 A bug report takes along what the import knows about the file; the file itself is not sent.	错误报告会附上导入时获知的文件信息；文件本身不会发送。
+A built-in machine is as it was again	内置机器恢复原样
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	为每根离开机柜且找不到可容纳它的空闲密封接头的电缆添加一个电缆密封接头
 A cable of the bus type for every connection without cable	为每个没有电缆的连接创建一根总线类型的电缆
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	离开机柜且找不到空闲密封接头的电缆会获得一个与其尺寸相符的密封接头：房间内的设备装在顶部，现场设备或挂墙机柜装在底部
@@ -84,6 +86,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	一个文件夹，每个页面、设备和部件各有一个小文件，而不是单个项目文件，用于 git 等版本控制
 A format that gives true for the objects listed; empty: all of them	对所列对象求值为真的格式；留空：全部对象
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	门后可绕铰链转出的框架：在 3D 视图中单击机柜（或当前显示的面）将其装入，然后拖动夹点移动
+A function drawn in {} shows its cross references to {}	以{}绘制的功能显示其到{}的交叉引用
 A further view of the model beside the others, at the same scale	在其他视图旁边以相同比例添加模型的另一个视图
 A grid size the page keeps as its own; (your grid size): the page uses yours	页面作为自身保留的栅格大小；（您的栅格大小）：页面使用您的栅格大小
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	每页上的大号文字，例如准备修订时的“草稿”；文字可含占位符，空 = 无水印。
@@ -91,10 +94,12 @@ A level on top of the highest one	在最高楼层之上添加一层
 A local file opens locally, a server project is opened on the project server again	本地文件在本地打开，服务器项目在项目服务器上重新打开
 A local file or a project on the project server	本地文件或项目服务器上的项目
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	运动是电路所驱动的对象：只要其阀接通，气缸就伸出；只要电机运转，工件就移动。位置开关在行程的某一段上动作。
+A mounting plane is made on the machine of the sheet metal faces	安装面在钣金面的机器上加工
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	支座上的安装平面：在 3D 视图中单击机柜的安装板或侧壁（或当前显示的面），将其放在该面前方，然后拖动夹点移动
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	项目服务器知道的名称（已登录的用户，或为其输入的用户名）用于批注、标记、批准和新修订，也是与批准人比对的名称。没有时写入上面的名称；再没有时写入这台计算机的帐户名称或项目的创建者。
 A new enclosure of the same part, bayed at this frame	同一部件的新机柜，并接在此框架处
 A new enclosure standing in this room	放在此房间中的新机柜
+A new page starts whenever the value of the column differs from that of the row above; sort the rows by it	当列的值与上一行不同时，开始新的页面；请按该列对行排序
 A new project	新项目
 A new release is downloaded in the background and installed when you close OpenECraft.	新版本会在后台下载，并在关闭 OpenECraft 时安装。
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	新版本会在后台下载并替换此安装；从下次启动起生效。
@@ -118,6 +123,7 @@ A scenario operates devices, lets time pass and says what is expected; the proje
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	当前页之后的原理图页 3.1、3.2 …，重新编号时保持为子页
 A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	为每个具有宏且尚未在原理图中的已规划设备生成一个原理图页（所选规划段，否则全部）
 A search also finds the entries of hidden sections.	搜索也会找到隐藏分区中的条目。
+A second program that cuts the holding tabs	切除连接点的第二个程序
 A set of each object, such as connection_points or device_parts; empty: a row per object	每个对象的集合，如 connection_points 或 device_parts；留空：每个对象一行
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	分隔机柜的板：在 3D 视图中单击侧壁、顶板或底板（或当前显示的面），将其平行放置，然后拖动夹点移动
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	拆分项目（.oecp）是一个文件夹，每个页面、设备、部件和嵌入文件各有一个小文件，用于 git 等版本控制：文件 › 另存为拆分项目。
@@ -143,14 +149,18 @@ Accepted messages ({})	已接受的消息 ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	不再找到的已接受消息会消失；其他消息保持不变
 Across flats	对边宽度
 Active	激活
+Active: a filter that is not active stays in the form and keeps every row	激活: 未激活的筛选保留在表单中，并显示所有行
 Actuators on the door	柜门上的操作元件
 Add I/O point texts	添加 I/O 点文本
 Add a command	添加命令
+Add a fixing here	在此添加固定件
 Add a level	添加层级
+Add a protection	添加保护
 Add a spare terminal	添加备用端子
 Add a standard	添加标准
 Add a target language to translate the project texts.	添加目标语言以翻译项目文本。
 Add an AI service	添加 AI 服务
+Add as a new machine	添加为新机器
 Add control point	添加控制点
 Add filter	添加筛选
 Add folder…	添加文件夹…
@@ -165,6 +175,7 @@ Add point	添加点
 Add profile for this connector	为此接口添加配置文件
 Add property	添加属性
 Add rule	添加规则
+Add selection	添加所选
 Add sort key	添加排序键
 Add task area	添加任务区
 Add the facing cutout in {}	在 {} 中添加相对的开孔
@@ -188,9 +199,11 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	在本地部件数据库中添加新部件并更新现有部件
 Adds parts that only exist in the project to the database	将仅存在于项目中的部件添加到数据库
 Adds the identifiers used on pages and in device tags	添加页和设备标识符中使用的标识符
+Adds the mounting planes, the area of the mounting plate and the settings of items that this enclosure lacks; no item is added, and what it states itself stays	添加此机柜缺少的安装平面、安装板区域和元素设置；不添加任何元素，机柜自己的设置保持不变
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	将宏的计划设备添加到区段；区段已有的标识符将被省略
 Adds the project files and archives of a folder and its subfolders	添加文件夹及其子文件夹中的项目文件和归档
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	添加在本机或其他计算机上导出的文件中的工作区；已使用的名称会加上编号
+Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	将页面上相同类型的所有内容添加到选择：相同的符号、导线、文本、形状 …
 Adds up the prices per currency in the total row below the last row of the report	在报表最后一行下方的合计行中按币种汇总价格
 Adds user defined properties, function definitions and schemes of a property library file	添加属性库文件中的用户定义属性、功能定义和方案
 Affected pages ({})	受影响的页（{}）
@@ -210,6 +223,7 @@ Align	对齐
 Aligned	对齐
 Alignment	对齐
 All	全部
+All aspects	所有方面
 All connections take the values of their connection definition points	所有连接采用其连接定义点的值
 All devices are numbered already.	所有设备均已编号。
 All devices between these heights (11.2.1); 0 … 0 switches the check off	所有设备位于这些高度之间 (11.2.1)；0 … 0 关闭该检查
@@ -218,12 +232,14 @@ All devices with mounting data are placed.	所有具有安装数据的设备均�
 All enclosures	所有机柜
 All groups	所有组
 All levels of {}	{} 的所有楼层
+All macro boxes	所有宏边框
 All objects	所有对象
 All other points of the name	同名的所有其他点
 All own title blocks as library file	将所有自有标题栏导出为库文件
 All pages	所有页
 All pages in the simulated state (PDF)	仿真状态下的所有页 (PDF)
 All report pages	所有报表页
+All states	所有状态
 All the way down	一直降到底
 All user symbols as library file	所有用户符号作为库文件
 All wires of this potential are highlighted.	此电位的所有导线均已突出显示。
@@ -233,13 +249,16 @@ Allow until the editor closes	允许直到编辑器关闭
 Along:	附带：
 Also copy revisions, checkpoints and review records	同时复制修订、检查点和审阅记录
 Also for other devices with auxiliary contacts	也用于其他带辅助触点的设备
+Also for: {}	也用于: {}
 Also taken back, as they were made after it: {}	以下步骤在其后进行，也已撤回：{}
 Also the groups that do not fit the function definition	包括不符合功能定义的组
+Also written: {}	其他写法: {}
 Alt+click follows this value in the timing diagram	Alt+单击可在时序图中跟踪此值
 Altitude	海拔
 Always	始终
 Always allow	始终允许
 Always allowed:	始终允许：
+Always the contour	始终轮廓加工
 An AI agent asks to change the project: see the AI assistant.	AI 智能体请求更改项目：请查看 AI 助手。
 An AI agent connected over MCP wants to change the project: {}	通过 MCP 连接的 AI 智能体请求更改项目：{}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	归档 (.oecz) 是一个 ZIP 文件，包含项目、清单以及作为独立文件的嵌入文档和图像。
@@ -249,7 +268,9 @@ An interruption point can have its own in its property Cross reference text	中�
 An item is taken from the first standard that has it, down to General. Drag a standard to reorder the list.	项取自第一个包含它的标准，直到 General。拖动标准可重新排序列表。
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	将旧图纸作为图形放到新的原理图页上（线、圆弧、文本、块）
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	一款秉承 EPLAN Electric P8 理念的开放式电气 CAE 编辑器。
+Another enclosure or room has the same name: rename one of them to save the programs or hand them off	另一个机柜或房间有相同的名称：请重命名其中一个，以便保存或移交程序
 Another gesture for the same function	同一功能的另一个动作
+Another identifier has this text: both become one	另一个标识符已有此文本：两者将合为一个
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	具有此名称的现有宏的另一个变体（例如 B），可在插入时选择
 Answer the open question first, then drop the project again	请先回答未决的问题，然后再次拖放项目
 Any project file: its settings, forms, structure, potentials and pages start the new project	任何项目文件：其设置、表格、结构、电位和页将作为新项目的起点
@@ -275,6 +296,7 @@ Archive project…	归档项目…
 Arrange	排列
 Array	阵列
 As a click on the page: a switch changes over, a push button is pressed for a moment	如同在页上单击：开关切换，按钮被短时按下
+As all sheet metal faces	与所有钣金面相同
 As defined by the check	按检查的定义
 As files beside the drawing	作为图纸旁的文件
 As in the project	与项目相同
@@ -300,6 +322,7 @@ Assign to cable	分配给电缆
 Assign to existing device	分配给现有设备
 Assign to harness	分配给线束
 Assign wires: select them in the schematic › Assign to cable.	分配导线：在原理图中选择导线 › 分配给电缆。
+Assigned objects and pages go into this section of the option; empty: those in a section stay there	分配的对象和页将放入选项的此分节；留空：已在分节中的保持不变
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	电网上的异步电机会增大最大短路电流 (IEC 60909-0)
 At a moment	某一时刻
 At least, mm (0: any)	最小值，mm（0：任意）
@@ -336,6 +359,7 @@ Bayed	并柜
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	与相邻机柜并柜：无侧板，改用并柜连接件
 Bayed to the right of	并柜于其右侧
 Becomes section {}	成为分节 {}
+Begin again	重新开始
 Below the ceiling	天花板下方
 Below the symbol	符号下方
 Bend radius	弯曲半径
@@ -385,12 +409,16 @@ Bus system	总线系统
 Bus systems	总线系统
 Bus topology	总线拓扑
 Busbar systems in the duct and rail totals	在线槽和导轨汇总中包含母线系统
+By macro	按宏
+By page	按页
 By placement: the end placed first	按放置：先放置的一端
 By tag order: the end whose device tag comes first	按标识顺序：设备标识在前的一端
 Byte order mark	字节顺序标记
 CAD programs show a box in place of a picture, OpenECraft reads the picture back	CAD 程序在图片位置显示方框，OpenECraft 可重新读取图片
 CAD programs show the pictures and can move them	CAD 程序显示图片并可移动图片
 CCF	CCF
+CNC machine (JSON)	CNC 机器（JSON）
+CNC programs	CNC 程序
 CSV or Excel	CSV 或 Excel
 CSV or JSON from another system; known numbers are updated	来自其他系统的 CSV 或 JSON；已知编号将被更新
 Cabinets in the room	房间内的机柜
@@ -421,6 +449,7 @@ Change project properties of the selected projects	更改所选项目的项目�
 Change request	变更请求
 Change requests	变更请求
 Change requests (CSV, JSON)	变更请求（CSV、JSON）
+Change the identifiers	更改标识符
 Changed against the frozen routes:	相对于冻结布线的更改：
 Changed by another user before you got the lock	在你获得锁定之前已被其他用户更改
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	在此期间已被其他用户更改：{}。你的版本保留在项目服务器窗格中。
@@ -608,6 +637,7 @@ Compare	比较
 Compare and checkpoints	比较和检查点
 Compare with	比较对象
 Compare with a revision, a checkpoint or another project file and take differences over	与修订、检查点或其他项目文件进行比较，并采用差异
+Compares the size of the cabinets and the number, size, place and parts of their items	比较机柜的尺寸以及其元素的数量、尺寸、位置和部件
 Comparison scheme {}	比较方案 {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	完整标识符：{}\n此处缺少的结构部分取自页 (=功能 +位置) 或符号所在的结构框。
 Completed planning data ({})	已完成的规划数据 ({})
@@ -637,6 +667,7 @@ Consecutive addresses from the start byte, in schematic order	从起始字节开
 Contact image of coils and overload relays	线圈和热过载继电器的触点映像
 Contact image placed by hand	手动放置的触点映像
 Contacts with connection points	带连接点的触点
+Contains: {}	包含: {}
 Content of an inactive option is not evaluated, reported or exported. On its page it is drawn faint or hidden (View › Switched-off options).	未激活选项的内容不会被评估、生成报表或导出。在其页上以淡色绘制或隐藏（视图 › 未激活的选项）。
 Context	上下文
 Control point {} added to {}: routing again…	已添加控制点 {}（{}）：正在重新布线…
@@ -662,6 +693,7 @@ Copies to {}	复制到 {}
 Copper busbar system: click start and end point	铜母线系统：单击起点和终点
 Copy	复制
 Copy / cut / paste (devices get new tags)	复制 / 剪切 / 粘贴（设备获得新标识符）
+Copy as a new machine	复制为新机器
 Copy as new	复制为新项
 Copy built-in…	复制内置项…
 Copy of	复制自
@@ -678,8 +710,11 @@ Cores 1, 2, 3 … for the wires crossed, plus GNYE	穿过的导线使用芯线 1
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	拐角：两条直角相交的连接线；开启自动连接时，正对其分支的连接点会接到它上
 Correct the element in its field, or switch to the Text tab to drop it.	请在字段中更正该元素，或切换到“文本”选项卡以放弃它。
 Correct the tags in red to number the devices.	请更正红色的标识符，然后才能对设备编号。
+Counted	计入数量
 Counted as 0 kg, no part: {}	按 0 kg 计，无部件：{}
 Counted as 0 kg, no weight: {}	按 0 kg 计，无重量：{}
+Counted from the terminal strip	根据端子排计数
+Counted once for each terminal or pin	每个端子或针脚计一次
 Counter-clockwise, about the middle of the cutout	绕开孔中心逆时针
 Counter-clockwise, e.g. 90 for texts running upwards	逆时针，例如 90 表示向上书写的文字
 Cover sheet, overview, graphics, report, mounting layout or a page template	封面、概览、图形、报表、安装布局或页模板
@@ -738,6 +773,7 @@ Dark grey	深灰
 Dark grid	深色栅格
 Dash-dot	点划线
 Dashed	虚线
+Data entered by hand was replaced in {} macro boxes	已替换 {} 个宏边框中手动输入的数据
 Data of the project: {}	项目数据：{}
 Day	日
 Daylight	日光
@@ -752,9 +788,11 @@ Default label	默认标签
 Default medium	默认介质
 Default of the definition	定义的默认值
 Default rules	默认规则
+Default strategy	默认策略
 Default values	默认值
 Define	定义
 Define all used	定义所有已使用的
+Define the rows	定义这些行
 Defined potentials	已定义的电位
 Del	Del
 Delete PV array	删除光伏阵列
@@ -767,6 +805,7 @@ Delete enclosure	删除机柜
 Delete enclosure {} with everything placed in it?	删除机柜 {} 及其中放置的所有内容？
 Delete group	删除组
 Delete harness (its wires are removed from it)	删除线束（其导线将从中移除）
+Delete its content too	同时删除其内容
 Delete loop	删除回路
 Delete macro	删除宏
 Delete node	删除节点
@@ -784,6 +823,7 @@ Delete template	删除模板
 Delete the group	删除组
 Delete the layer; its items move to the default layer	删除图层；其元素将移到默认图层
 Delete the property and all its values	删除该属性及其所有值
+Delete the segment	删除分段
 Delete the symbol {}?	删除符号 {}?
 Delete this view	删除此视图
 Delete this workspace	删除此工作区
@@ -794,6 +834,7 @@ Deleted by {} on {}	由 {} 删除：{}
 Deleted completely: {} items of the layout, {} functions on the pages	已完全删除：布局中的 {} 个元素，页面上的 {} 个功能
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	已完全删除：布局中的 {} 个元素，页面上的 {} 个功能；{} 个功能保留在无法编辑的页面上
 Deleted on {}	删除时间：{}
+Deletes the pages and objects of the option from the project	从项目中删除该选项的页和对象
 Deletes the report blocks at and below this level with the pages they generated	删除此层级及其下层的报表块及其生成的页面
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	从整个项目中删除所选设备：它们在所有页面上的功能、在柜体布局和3D视图中的位置以及设备数据；所选端子单独删除
 Deletes this copy of your changes for good	永久删除你的更改的此副本
@@ -834,6 +875,8 @@ Devices go back to the devices to place	设备回到待放置的设备中
 Devices in the box: {}	框内设备：{}
 Devices of a channel	通道的设备
 Devices placed on the page get its structure; their tags are shown without it.	放置在页上的设备将获得该页的结构；其标识符显示时不含该结构。
+Devices placed: {}	已放置设备：{}
+Devices placed: {}, no room here for {}	已放置设备：{}，此处放不下 {} 个
 Devices to place	待放置的设备
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	主功能位于框内的设备采用此处设置的标识符；空的结构部分继承自页或外围的框。
 Devices, connections and terminals: filter, fill, find and replace, CSV	设备、连接和端子：筛选、填充、查找和替换、CSV
@@ -858,6 +901,7 @@ Discard draft	放弃草稿
 Discard the corrected tags	放弃更正的标识符
 Disconnection of distribution circuits	配电电路的切断
 Disconnection of final circuits	终端电路的切断
+Dissolve	解散
 Distance	距离
 Distance between rungs (mm)	梯级间距 (mm)
 Distance from devices, rails and busbars	与设备、导轨和母线的距离
@@ -994,6 +1038,7 @@ Edge the swing frame is hinged at, seen from the front: its wires cross to the c
 Edit in table	在表格中编辑
 Edit in table…	在表格中编辑…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	编辑模式：在总平面图中将建筑物拖到其位置并旋转；单击房间不再打开它
+Edit several identifiers	编辑多个标识符
 Edit template	编辑模板
 Editable copy of this plot frame	此图框的可编辑副本
 Editable copy of this title block	此标题栏的可编辑副本
@@ -1036,15 +1081,19 @@ Every change of the assistant is an undo step of its own	助手的每次更改�
 Every command of the editor and of the plugins by name	按名称查找编辑器和插件的所有命令
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	每个连接的所有导线使用同一个编号；端子的两侧是独立的连接。
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	修复所更改的每个文件都会先复制到项目文件夹旁边。所有其他文件保持不变。
+Every hole and cutout is made as drawn.	所有孔和开孔均按图纸加工。
 Every item of the scope that meets the conditions must meet the requirement.	范围内满足条件的每个元素都必须满足要求。
 Every library item that can be judged is used.	所有可判断的库项目都在使用。
+Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	项目的每个部件及其数量和设备，按制造商、产品组或结构显示：更改数量、替换部件
 Every project without a value of its own takes this one	每个没有自己值的项目都采用此值
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	每次启动时不打开项目：最近的项目、演示和示例项目以及教程
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	每个工具都是一个窗格：将其选项卡拖到页面旁、导航器中或作为窗口拖出。
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	两个连接点之间的每根导线都有自己的编号，例如用于预切导线：从 A 经 B 到 C 的环接连接有两个编号。
 Everything	全部
+Everything solid	全部不透明
 Example projects	示例项目
 Example: {}	示例：{}
+Exceptions	例外
 Exchange log	交换日志
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	与全局部件数据库 (openecraft-parts-server) 交换部件，或读取 EPLAN Data Portal
 Exchange source and target	交换来源和目标
@@ -1070,6 +1119,10 @@ Export library…	导出库…
 Export macros (JSON)…	导出宏 (JSON)…
 Export marking (CSV)…	导出标记 (CSV)…
 Export marking (Excel)…	导出标记 (Excel)…
+Export profile	导出配置
+Export profile {} deleted	已删除导出配置 {}
+Export profile {} saved	已保存导出配置 {}
+Export profile {} saved, without the password	已保存导出配置 {}，不含密码
 Export settings…	导出设置…
 Export symbol table (CSV)…	导出符号表 (CSV)…
 Export the messages as CSV	将消息导出为 CSV
@@ -1088,6 +1141,7 @@ Fastening hardware in the bill of materials	物料清单中的紧固件
 Fault	故障
 Favorite	收藏
 Favorites (JSON)	收藏 (JSON)
+Feeds and times	进给和时间
 Field (name, description, company, creator, date, revision) or project property	字段（name、description、company、creator、date、revision）或项目属性
 Field length	字段长度
 Field of luminaires	灯具阵列
@@ -1109,8 +1163,10 @@ Find	查找
 Find a command	查找命令
 Find a command ({})	查找命令 ({})
 Find a command…	查找命令…
+Find and replace	查找和替换
 Find and replace in the whole project	在整个项目中查找和替换
 Find results	查找结果
+Find similar enclosures	查找相近的机柜
 Find unused library items	查找未使用的库项目
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	按项编号或 Part Number 属性查找项目部件对应的 Vault 项，并显示物料 ID、修订和生命周期状态的更改以供审阅
 Find…	查找…
@@ -1129,6 +1185,7 @@ Fit page	适合页面
 Fits {}	适配 {}
 Fitted	已安装
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	按原比例缩放到矩形中（PNG、JPEG）
+Fixing {} added	已添加固定件{}
 Float	浮动
 Floor	柜底
 Floor plan with {} walls	有 {} 面墙的平面图
@@ -1254,6 +1311,8 @@ Groups shown	显示的组
 Guides (not imported)	参考线（不导入）
 HEATER=yes	HEATER=yes
 Half down	降一半
+Hand off as a job	作为作业移交
+Handed off as job {}	已作为作业 {} 移交
 Handle	固定点
 Handle: {} · {}: next handle	固定点：{} · {}：下一个固定点
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	用于 TIA Portal 和其他 PLC 工具的硬件组态和 PLC 变量
@@ -1280,6 +1339,7 @@ Heights above floor (IEC 60204-1)	离地高度 (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	在单击、移动或滚动时按住。在 macOS 上 Ctrl 为 Cmd。
 Help	帮助
 Hide PV modules	隐藏光伏组件
+Hide harnesses	隐藏线束
 Hide pane to edge	将窗格隐藏到边缘
 Hide the Discord button (shown again in Settings › Appearance)	隐藏 Discord 按钮 (可在 设置 › 外观 中重新显示)
 Hide the details, the buttons and the note	隐藏详细信息、按钮和备注
@@ -1291,11 +1351,14 @@ Highest voltage (open circuit at the lowest temperature), mean and lowest voltag
 Highest: the lowest voltage	最高：最低电压
 Highlight device	突出显示设备
 Hinge	铰链
+Hold the view	保持视图
 Holder distance	支架间距
 Holders on the roof	屋顶上的支架
 Holders on the walls	墙上的支架
+Holding tabs	连接点
 Holds the time of the simulation; devices can still be operated	挂起仿真时间；仍可操作设备
 Hole to sheet edge	孔到板边距离
+Holes without a tool of their size	没有相应尺寸刀具的孔
 Home	开始
 Hook distance	挂钩间距
 Horizontal	水平
@@ -1326,6 +1389,7 @@ I/O points	I/O 点
 ID (states of one project)	ID（同一项目的状态）
 IP / bus address	IP / 总线地址
 ISO 639-1 language code	ISO 639-1 语言代码
+ISO G-code	ISO G 代码
 Identifiers	标识符
 Identifiers in use that are not defined are reported by the check.	检查会报告已使用但未定义的标识符。
 Identifiers of the structure management	结构标识符管理的标识符
@@ -1377,6 +1441,7 @@ In emergency operation	应急运行时
 In every section counting starts again after the section number (2.3.1).	在每个分节中，编号在分节号之后重新开始 (2.3.1)。
 In half of the hours	在一半的小时内
 In one file with placeholders	在一个带占位符的文件中
+In parentheses	加括号
 In review	审阅中
 In strip order; PE and other non-numeric terminals keep their designation	按端子排顺序；PE 和其他非数字端子保留其标识
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	在浏览器中，只有允许网页请求的服务才可用（Anthropic 允许；Ollama 需设置 OLLAMA_ORIGINS）。
@@ -1441,25 +1506,34 @@ Items, devices, placements, connections, wires and documents in one JSON file fo
 Its label, function text and properties are those of the function; editing them here changes the function.	其标签、功能文本和属性均为该功能的；在此编辑会更改该功能。
 Its middle band is half as wide; a wider route is an open area or several routes	其中间带宽度为一半；更宽的路线是开放区域或多条路线
 Its middle in the floor plan of the room	其在房间平面图中的中心
+Its name ends with	其名称结尾为
 Its pages and subsections go to the section above	其页和子分节移到上级分节
 Its pages replace the pages taken out	其页替换已移出的页
 Its wires take their values from the potential or the project default again	其导线重新从电位或项目默认值中获取其值
 Join collinear wires	合并共线导线
+Join identifiers that get the same text	合并得到相同文本的标识符
+Join the segments here	在此连接分段
+Joins the identifier that exists	与已有的标识符合并
 Joins wire pieces in a line where nothing else connects (current page)	合并一条直线上没有其他连接的导线段（当前页）
 Jumper {}	跳线 {}
 Jumps over the other:	跳过另一条：
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	接线盒、固定设备接线盒和烟雾报警器
 K, Q, MM …	K、Q、MM …
 Keep	保留
+Keep a wire out of it	使导线避开此处
 Keep connections	保持连接
+Keep its content	保留其内容
 Keep on this page	保留在此页
 Keep sub-pages (3.a, 3.1) with the page before	子页 (3.a, 3.1) 保持在前一页之下
 Keep the degree of protection	保持防护等级
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	将密钥保存在系统的安全存储中；否则在编辑器关闭前有效
 Keep the luminaires on the ceiling	将灯具保留在天花板上
+Keep the numbers given	保留已分配的编号
 Keep the values	保留数值
 Keep this route when recalculating, as long as it is still possible	重新计算时保留此布线（只要仍然可行）
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	保持页不变：交叉引用和导航器中的跳转在第二页中打开其目标
+Keeps the rows that do not match the filter	显示与筛选不匹配的行
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	以此名称保存设置，替换同名配置的设置；从不保存密码
 Kept changes	保留的更改
 Kept in the settings file of the user and used by every project.	保存在用户的设置文件中，所有项目都使用。
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	保存在用户的设置文件中。项目可以设置自己的撤销步数；名称和最近项目是这台计算机的设置。
@@ -1479,7 +1553,6 @@ Keywords: {}	关键字: {}
 LM Studio (on this computer)	LM Studio（在此计算机上）
 Label (grey)	标签（灰色）
 Label field	标签字段
-Labeling scheme	标记方案
 Ladder rungs	梯形图梯级
 Landscape	横向
 Large dot	大圆点
@@ -1503,7 +1576,9 @@ Layout checks	布局检查
 Layout properties	布局属性
 Layout space	布局空间
 Layout spaces	布局空间
+Lead a wire through it	将导线引过此处
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	使布线经过此处的一个点：拖动它以重新布线导线、电缆或管子，保持其弯曲半径并避开一切
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	在3D视图中不显示已设计的线束：其分段、保护和固定件
 Leave out the ceilings of the rooms and the roofs in the 3D view	在三维视图中省略房间顶棚和屋顶
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	在 3D 视图中省略所有线槽的盖板：可以看到其中的导线
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	在 3D 视图中隐藏光伏阵列的组件：可看到导轨、屋顶挂钩、支架底座、接地和电缆
@@ -1561,6 +1636,7 @@ Listening on {}	运行于 {}
 Live	带电
 Load WASM plugin…	加载 WASM 插件…
 Load losses	负载损耗
+Load machine…	加载机器…
 Load models	加载模型
 Load preset	加载预设
 Load reserve	负载余量
@@ -1572,6 +1648,7 @@ Local file	本地文件
 Local file: {}	本地文件：{}
 Local recovery copy of server project: {}	服务器项目的本地恢复副本：{}
 Local recovery copy with these changes written: {}	包含这些更改的本地恢复副本已写入：{}
+Lock	锁定
 Lock all	全部锁定
 Lock all pages	锁定所有页
 Lock current page	锁定当前页
@@ -1596,12 +1673,18 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	灯�
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	灯具：{} ({} × {})，平均 {} lx，均匀度 {}
 Luminance of the background	背景亮度
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	此灯具在应急运行时使用自带应急装置给出的光通量，不论其部件如何规定；0：按其部件的规定
+Machine {} is in the project now	机器 {} 现在已在项目中
+Machined faces	加工面
+Machines and tools	机器和刀具
+Machining	加工
+Machining strategy	加工策略
 Macro boxes	宏边框
 Macro boxes ({})	宏边框 ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	宏仅保存到项目中：它已固定到 General，而宏库中有另一个同名的宏
 Macro saved to the library	宏已保存到库
 Macro {} inserted as page {}	已将宏 {} 插入为页 {}
 Macro {} saved	已保存宏 {}
+Macro, page or state	宏、页面或状态
 Macros ({})	宏 ({})
 Macros inserted from now on are recorded as macro boxes.	此后插入的宏将被记录为宏边框。
 Macros not read ({})	未读取的宏 ({})
@@ -1662,6 +1745,7 @@ Middle of the bottom edge	下边中点
 Middle of the left edge	左边中点
 Middle of the right edge	右边中点
 Middle of the top edge	上边中点
+Mill, nibble or by hand	铣削、步冲或手动
 Millimetres of the drawing per millimetre of the page	图纸的毫米数，对应页的每毫米
 Min. bend radius	最小弯曲半径
 Minimize	最小化
@@ -1740,14 +1824,17 @@ NC data of this face (DXF)	此面的 NC 数据 (DXF)
 Nailboard (SVG)…	钉板图 (SVG)…
 Name and cross reference	名称和交叉引用
 Name on the server	服务器上的名称
+Name or group	名称或组
 Name the inspector in the report data first.	请先在报告数据中填写检验员。
 Name, parameters, formulas and page conditions of the project as a template	项目作为模板的名称、参数、公式和页条件
 Name; Data Type; Logical Address; Comment – for PLC programming tools	名称; 数据类型; 逻辑地址; 注释 – 用于 PLC 编程工具
 Named copy of this form, for report blocks	此表单的命名副本，用于报表块
 Names as its author	自称的作者
+Names of the programs	程序名称
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	名称：letter（标识字母）、n（计数器）、page、column 和 row（设备放置的位置），用 & 连接；pad_digits(page, 2) 将第 9 页写为 09。没有 n 时，同一位置的第二个设备得到 .2。
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	名称：letter（标识字母）、n（计数器）、page、column 和 row（主功能所在位置），用 & 连接
 Navigators	导航器
+Negated	取反
 Neutral exchange file…	中性交换文件…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	始终不计：紧固件、导轨支架、母线支架、软管和管
 New block	新建块
@@ -1765,6 +1852,7 @@ New enclosure in this room…	在此房间新建机柜…
 New enclosure like this one	与此相同的新机柜
 New enclosure…	新建机柜…
 New errors: open the session log	新错误：打开会话日志
+New exception	新例外
 New graphics page	新建图形页
 New harness	新建线束
 New items go onto this layer	新元素放到此图层上
@@ -1799,6 +1887,7 @@ New scenario	新建场景
 New schematic page	新建原理图页
 New scheme	新建方案
 New section	新建分节
+New segment to	新建分段至
 New stair	新建楼梯
 New standard, e.g. acme	新标准，例如 acme
 New sub-page	新建子页
@@ -1809,12 +1898,14 @@ New terminal strip	新建端子排
 New terminal strip…	新建端子排…
 New title block	新标题栏
 New token	新令牌
+New tool	新刀具
 New zone	新建安装区
 New, empty placement scheme	新的空放置方案
 Newer in the project	项目中较新
 Newer in the target	目标中较新
 Newer version: {}	较新版本：{}
 New…	新建…
+Next bigger tool	下一个较大的刀具
 Next free contact numbers on this device	此设备上的下一个空闲触点编号
 Next handle of the layout item being moved or placed	正在移动或放置的布局元件的下一个固定点
 Next item	下一个元件
@@ -1822,6 +1913,7 @@ Next open pane	下一个打开的窗格
 Next page tab	下一个页选项卡
 Next pane	下一个窗格
 Next row	下一行
+Next smaller tool	下一个较小的刀具
 Next tab	下一个选项卡
 Next wire	下一条导线
 No PLC cards in the project.	项目中没有 PLC 卡件。
@@ -1856,11 +1948,15 @@ No importer reads {}	没有可读取 {} 的导入器
 No inverter	无逆变器
 No jump: plain crossing, connections have dots	无跳线：普通交叉，连接处有圆点
 No local recovery copy of these changes has been written yet	尚未写入这些更改的本地恢复副本
+No longer in the project: take it out if it was wired	已不在项目中：如果已接线，请将其拆除
 No longer reported	不再报告
 No luminaire for the ceiling with a light distribution or a luminous flux is known	不知道有配光或光通量的天花板灯具
+No macro box fits the filter.	没有符合筛选条件的宏边框。
 No macros yet. Select items in a schematic and save them as a macro.	尚无宏。在原理图中选择元素并将其另存为宏。
 No modules: plug in PLC cards of the schematic.	没有模块：请插入原理图中的 PLC 卡件。
 No numbers for	不编号
+No option fits the filter.	没有符合筛选条件的选项。
+No other cabinet in the project	项目中没有其他机柜
 No panel items: place the devices in the panel layout.	没有布局元件：请在安装板布局中放置设备。
 No part matches.	没有匹配的部件。
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	尚无标记为落地安装的部件。请在部件管理中标记：部件编辑器 › 安装数据 › 落地安装。
@@ -1892,6 +1988,7 @@ No terminal strips: place terminals in a schematic first.	无端子排：请先�
 No user symbols yet. Create one or copy a built-in symbol.	尚无用户符号。创建一个符号或复制内置符号。
 No voltage: no source reaches this wire	无电压：没有电源到达此导线
 Node	节点
+Node {} and segment {} added	已添加节点{}和分段{}
 None – draw it with the redline / greenline tools of the toolbar.	无 – 使用工具栏中的红线 / 绿线工具绘制。
 None – editing a page or the project data locks it.	无 – 编辑页或项目数据时会将其锁定。
 None: it stays dark	无：保持不亮
@@ -1922,19 +2019,24 @@ Not set	未设置
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	未采用：仅左键用于选择、绘制和移动；请按住组合键或使用其他按键。
 Not the shared project: changes are saved locally until it is opened on the project server again	不是共享项目：在项目服务器上重新打开之前，更改将保存在本地
 Not this time	这次不安装
+Not to be wired for now; say why in the note	目前不接线；请在注释中说明原因
 Not working	未工作
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	无法向项目文件夹写入任何内容：更改仅保存在本程序的内存中。请保持程序打开，并释放驱动器上的空间、允许写入该文件夹或恢复与它的连接：程序会自动重试。或者用“另存为”将项目保存到其他位置；如果为此无法读取某个图纸，请保持程序打开，直到该文件夹恢复可用。
 Nothing exchanged yet.	尚未进行任何交换。
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	尚无任何变化。操作一个设备，或在页上的导线或符号上按 Alt+单击，以跟踪其电压或电流。
 Nothing has the code {}	没有与代码 {} 对应的内容
+Nothing in the project fits: {}	项目中没有匹配项：{}
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	项目中没有任何内容引用这些项目，但它们由人工使用或替换了内置项目。
 Nothing is measured here	此处没有测量内容
 Nothing is ticked or followed until the history of the project can be read whole again: {}	在能够再次完整读取项目的历史之前，不会自动选择或获取任何条目：{}
 Nothing left in this list.	此列表中没有剩余项。
+Nothing to change	没有需要更改的内容
+Nothing to machine: no item of the enclosure needs a hole or a cutout.	没有要加工的内容：机柜中没有元件需要孔或开孔。
 Nothing to send: the target has every library item of the project as it is.	没有可发送的内容：目标中已有项目的所有库条目，且内容相同。
 Nothing to show	无可显示内容
 Nothing to show.	没有可显示的内容。
 Nothing to show: the other sections are hidden.	没有可显示的内容：其他分区已隐藏。
+Nothing was taken over	没有接受任何内容
 Number contacts automatically (13/14, 21/22 …)	自动为触点编号（13/14、21/22 …）
 Number cores	为芯线编号
 Number devices	为设备编号
@@ -1942,11 +2044,13 @@ Number of points	点数
 Number of recently used entries	最近使用条目的数量
 Number of rungs	梯级数
 Number prefix	编号前缀
+Number the parts	为部件编号
 Number wires	为导线编号
 Numbering	编号
 Numbers removed from {} wires	已移除 {} 条导线的编号
 Numeric	数值
 Observer	观察者
+Of an identifier only the text of its own level is searched	标识符中只搜索其自身层级的文本
 Of the outer diameter, as laid fixed	外径的倍数，固定敷设
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	外径的倍数；管道用一倍半直径的弯头弯曲
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	关：全年气象下，遮阳帘在阳光照到工作面的小时内按设定，其余时间升起。开：全年保持设定
@@ -1963,6 +2067,7 @@ On half of the working plane	工作面一半
 On startup	启动时
 On the centre line, straight from the luminaires that shine in emergency operation	在中心线上，直接来自应急运行时发光的灯具
 On the roof, joined to the air-termination conductors; move it to its place	在屋顶上，连接到接闪导体；将其移到所需位置
+On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	开：A1 变为 A3 时，A1.1 变为 A3.1。关：A1.1 保持不变
 One counter for different identifying letters (-K1, -KT2, -KA3)	不同标识字母共用一个计数器 (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	每行一个格式：在所有格式中都相同的对象共用一行
 One leaf	单扇
@@ -1970,6 +2075,7 @@ One length for the rails, ducts and busbars selected	所选导轨、线槽和母
 One level down	下移一级
 One level up	上移一级
 One row per label	每个标签一行
+One, two and three per edge from	每条边一个、两个和三个的起始长度
 Only a join has separators	只有 join 有分隔符
 Only a project folder (.oecproj) has a project ID	只有项目文件夹（.oecproj）才有项目 ID
 Only devices on the current page	仅限当前页上的设备
@@ -1977,11 +2083,15 @@ Only frames no page uses can be deleted	只能删除没有页使用的图框
 Only in the project	仅在项目中
 Only messages of the current page	仅限当前页的消息
 Only on pages of these types (none ticked: on all)	仅在这些类型的页上（未勾选 = 所有页）
+Only one option of a group is active	一个组中只能激活一个选项
 Only parts whose function template provides the device's main function	仅限功能模板提供设备主功能的部件
+Only plain holes: a thread keeps its tap drill, a cutout its size	仅限普通孔：螺纹保留其底孔，开孔保留其尺寸
 Only rows that pass all filters are shown	仅显示通过所有筛选的行
 Only tags with a question mark (pasted to number later)	仅限带问号的标识符（粘贴后稍后编号）
 Only the devices of a structure	仅限某一结构的设备
+Only the differing aspects of another page	仅显示其他页的不同方面
 Only the selected devices ({})	仅限所选设备 ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	仅包含自上次列表以来新增或更改的导线，来自所有线束和机柜；保存后记录为已导出
 Only when filled	仅在填写时
 Only while the messages are of an earlier state and the project as it is now is analysed	仅当消息属于先前状态且项目的当前状态已分析时
 Only within the structure	仅限此结构内
@@ -2090,6 +2200,8 @@ Own drawn form	自绘表格
 Own groups	自定义组
 Own picture	自有图像
 Own place	自定位置
+Own template	自定义模板
+P&I diagram	P&I图
 PCT loops (pre-planning)	PCT 回路（预规划）
 PDF with comments	带批注的 PDF
 PDF {}	PDF {}
@@ -2130,6 +2242,7 @@ Pages of the panel layout and of buildings stay in their project	安装板布局
 Pages of the selected block	所选块的页
 Pages sorted by designation	已按标识排序的页
 Pages, panel layout and plans	页面、安装板布局和平面图
+Pair cross-reference	成对交叉引用
 Pair objects by	对象配对方式
 Paired objects: {}	已配对的对象：{}
 Pairs in schematic order (1-2, 3-4 …)	按原理图顺序成对（1-2、3-4 …）
@@ -2164,8 +2277,10 @@ Parts of the product group PLC give descriptions as well (technical data: Inputs
 Parts of {}	{} 的部件
 Parts store	部件库
 Parts with functions: the device gets the part, its first function is placed.	带功能的部件：设备获得该部件，并放置其第一个功能。
+Parts without a device ({})	没有设备的部件 ({})
 Parts: {}	部件：{}
 Paste	粘贴
+Paste rows	粘贴行
 Patches of sunlight	阳光斑
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	安装板上方电缆、管子或导线的路径：单击各拐点，双击或按 Enter 完成
 Path function text	路径功能文本
@@ -2210,6 +2325,7 @@ Place the georeferenced point everything is measured from	放置用于测量一�
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	在总平面图中放置设施的地理参考点；其坐标在建筑窗格中输入，所有点都从它测量
 Place the imported symbol	放置导入的符号
 Place with the mouse	用鼠标放置
+Place {} devices in a row	成排放置 {} 个设备
 Placed by hand	手动放置
 Placed by hand; choosing a side places them anew.	已手动放置；选择一侧会重新放置它们。
 Placed here: {}	放置在此处：{}
@@ -2224,8 +2340,10 @@ Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {ro
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	占位符: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	放置方案
 Places	位置数
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	一次放置列表中的所有设备，每个位于前一个旁边。在列表中 Ctrl+单击或 Shift+单击可选择其中一些。
 Placing symbols	放置符号
 Placing {}	正在放置 {}
+Placing {} devices in a row	正在成排放置 {} 个设备
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	在单线图中规划设备，生成原理图并保持两者同步
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	已细化为具有其值的设备的规划设备，以及不含其他内容的容器和区段。设备会保留；规划的功率和电压也会删除。
 Plant layout	工厂布局
@@ -2258,6 +2376,8 @@ Port B	端口 B
 Portrait	纵向
 Position X {} mm, Y {} mm	位置 X {} mm，Y {} mm
 Position in the parts list	在部件清单中的位置
+Position number	位置编号
+Position numbers	位置编号
 Position of the cursor	光标位置
 Position of the cursor from the base point	光标相对基点的位置
 Position of the cursor from the base point, in steps of the grid ({} mm)	光标相对基点的位置，以栅格步数计 ({} mm)
@@ -2276,6 +2396,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	部件未涵�
 Power: {} W	功率：{} W
 Pre-planning (CSV, Excel)	预规划 (CSV, Excel)
 Prefix	前缀
+Prefix by the kind of the target page	按目标页类型的前缀
 Press a key…	请按键…
 Pressure: {} bar	压力：{} bar
 Preview	预览
@@ -2295,6 +2416,7 @@ Production	生产
 Production wire list and bill of materials	生产导线列表和物料清单
 Profile name	配置文件名称
 Profiles	配置文件
+Program format	程序格式
 Project (stays unless chosen)	项目（未选择则保留）
 Project access	项目访问权限
 Project and user settings in one dialog	在一个对话框中进行项目和用户设置
@@ -2320,6 +2442,8 @@ Project: {}	项目：{}
 Projects from a first circuit to a whole plant, each showing more of the features	从第一个电路到整个工厂的项目，每个都展示更多功能
 Projects on the project server {}	项目服务器 {} 上的项目
 Projects on the server	服务器上的项目
+Properties of {} devices	{} 个设备的属性
+Properties of {} functions	{} 个功能的属性
 Properties…	属性…
 Property database	属性数据库
 Property definitions	属性定义
@@ -2327,7 +2451,10 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	属性组
 Property placement	属性放置
 Property removed with {} values	已删除属性及其 {} 个值
+Protection {} added	已添加保护{}
 Publish	发布
+Punch of the size, else contour	使用相应尺寸的冲头，否则轮廓加工
+Punching code	冲压代码
 Put into the schematic	加入原理图
 Put into the vault	放入 Vault
 Put the pane back into the main window	将窗格放回主窗口
@@ -2339,6 +2466,7 @@ Puts an observer into the room picked in the lighting view: someone at a place w
 Puts every device of the simulation back to rest and its time to zero	将仿真的所有设备恢复到初始状态，并将仿真时间重置为零
 Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	将其他专业的 DXF / DWG 图纸放在页下方，与其文件关联，按其原点以页的比例放置；其元素无法编辑
 Puts the page back into the main window	将页面放回主窗口
+Puts the pages and objects of the option back into the project	将该选项的页和对象放回项目
 Puts the project into the folder it was opened from	将项目放入打开时所在的文件夹
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	在房间天花板上放置此灯具达到所要求照度的最小规则阵列
 Quick fix: one undo step	快速修复：一个撤销步骤
@@ -2373,6 +2501,7 @@ Recommended height of manual actuators (10.1.2)	手动操作元件的建议高�
 Record	录制
 Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu.	录制：在出现的区域中做出动作，可按住组合键（Esc 取消）。添加会保留已有的动作。在选择工具中右键单击会打开上下文菜单。
 Recorded values (CSV)	记录的值 (CSV)
+Records the programs as they are now as a job of the production; the check names programs that change afterwards	将当前的程序记录为生产作业；检查会指出之后发生变化的程序
 Redline: to be changed · Greenline: changed as built	红线：待更改 · 绿线：已按竣工状态更改
 Reference drawing {} placed: {} drawing elements	已放置参考图纸 {}：{} 个图纸元素
 Reference drawing {} placed: {} drawing elements (not shown: {})	已放置参考图纸 {}：{} 个图纸元素（未显示：{}）
@@ -2409,6 +2538,7 @@ Remove from harness	从线束中移除
 Remove from the group	从组中移除
 Remove from the harness	从线束中移除
 Remove from the list	从列表中移除
+Remove from the project	从项目中移除
 Remove from the station	从站中移除
 Remove numbers	移除编号
 Remove part	移除部件
@@ -2417,10 +2547,14 @@ Remove property	删除属性
 Remove segment	删除规划段
 Remove station	移除站
 Remove the definition (pages and devices keep the identifier)	移除定义（页和设备保留该标识符）
+Remove the exception	移除例外
 Remove the folder from the database	从数据库中删除该文件夹
 Remove the language (its translations stay in the dictionary)	移除该语言（其翻译保留在词典中）
 Remove the macro box (its items stay)	删除宏边框（其元素保留）
 Remove the mounting plane with everything mounted on it	删除该安装平面及其上安装的所有内容
+Remove the numbers	删除编号
+Remove the switched-off option {}? It has {} objects, {} of them pages.	移除未激活的选项 {}？它有 {} 个对象，其中 {} 个是页。
+Remove the tool	移除刀具
 Remove the value	删除值
 Remove the {} messages no longer reported	删除 {} 条不再报告的消息
 Remove unused	移除未使用的
@@ -2434,6 +2568,7 @@ Removes the definitions no page or device uses	移除没有页或设备使用的
 Removes the list of this kind: its items are looked up in the project's list again	删除此类型的列表：其项重新在项目的列表中查找
 Removes the mounting plane with everything mounted on it	删除该安装平面及其上安装的所有内容
 Removes the option; its content stays in the project	删除该选项；其内容保留在项目中
+Removes the section; its objects stay in the option	移除分节；其对象保留在选项中
 Rename	重命名
 Rename device	重命名设备
 Rename devices	重命名设备
@@ -2442,7 +2577,7 @@ Rename in the whole project	在整个项目中重命名
 Rename property	重命名属性
 Renames the code on all pages	在所有页上重命名该代码
 Renames the devices (all their functions, also on other pages)	重命名设备（其所有功能，包括其他页上的功能）
-Renames the identifier and the levels below it on all pages and in all device tags	在所有页和所有设备标识符中重命名该标识符及其下级层级
+Renames the identifier on all pages and in all device tags	在所有页和所有设备标识符中重命名该标识符
 Rename…	重命名…
 Renumber 1 … n	重新编号 1 … n
 Renumber contact	重新为触点编号
@@ -2457,6 +2592,7 @@ Replace	替换
 Replace all	全部替换
 Replace part…	替换部件…
 Replace text	替换文本
+Replace the machine	替换机器
 Replace with	替换为
 Replace {}	替换 {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	已被项目服务器上的版本替换：{}。你的版本保留在项目服务器窗格中。
@@ -2516,7 +2652,6 @@ Review	审阅
 Review ({})	审阅（{}）
 Revision marks	修订标记
 Revision overview	修订概览
-Revision style	修订样式
 Revision {} approved by {}	修订 {} 已由 {} 批准
 Revision {} created	已创建修订 {}
 Revision {} rejected by {}	修订 {} 已被 {} 拒绝
@@ -2555,6 +2690,7 @@ Rotate (selection or symbol being placed)	旋转（所选内容或正在放置�
 Rotate what is being moved	旋转正在移动的对象
 Rotate what is being moved counter-clockwise	逆时针旋转正在移动的对象
 Round cutouts facing each other in both side walls	两侧板上相对的圆形开孔
+Round holes and cutouts of this diameter are made with this drill or round punch, whatever its size	此直径的圆孔和圆形开孔使用此钻头或圆形冲头加工，无论其尺寸如何
 Route definition of {}	{} 的路径定义
 Route network	布线网络
 Route the connections of moved items anew	重新布线已移动项目的连接
@@ -2564,12 +2700,15 @@ Routing around symbols	绕开符号布线
 Routing path	布线路径
 Routing path {} – double-click or Enter to finish	布线路径 {} – 双击或按 Enter 完成
 Routing paths	布线路径
+Routing rule set for the wire {}	已为导线{}设置布线规则
 Routing the cables and wires again… the routes shown are from before the last change	正在重新布置电缆和导线…显示的路径是上次更改之前的
 Row	行
+Row before the column	行在列之前
 Row distance	行距
 Row drawing	行图形
 Row labels	行标签
 Rows	排
+Rows copied from a spreadsheet: the identifier in the first column, its description in the second	从电子表格复制的行：第一列为标识符，第二列为其说明
 Rows of tables behind each other	前后排列的支架排
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	设施中已有对象前方立柱上的倾斜支架排，朝向前方；请将其移到所需位置
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	已发布页上的行无法更改。文本中的换行写作 \\n。
@@ -2613,13 +2752,18 @@ Save file…	保存文件…
 Save locally	保存到本地
 Save locally to {}	保存到本地 {}
 Save locally; {} on the project server stays unchanged	保存到本地；项目服务器上的 {} 保持不变
+Save machine…	保存机器…
+Save new wires…	保存新导线…
 Save or cancel the changes to edit another property.	请保存或取消更改以编辑其他属性。
 Save page as macro…	将页另存为宏…
 Save page as template	将页另存为模板
 Save page as template…	将页另存为模板…
+Save programs…	保存程序…
+Save removal list…	保存移除列表…
 Save selection as macro…	将所选内容另存为宏…
 Save shared projects to the project server automatically	自动将共享项目保存到项目服务器
 Save the box content as the macro in the library	将边框内容另存为库中的宏
+Save this program	保存此程序
 Save to project server	保存到项目服务器
 Save to project server: {}	保存到项目服务器：{}
 Save to project server: {} – the connection is lost, saving tries again	保存到项目服务器：{} – 连接已断开，保存将重试
@@ -2679,12 +2823,16 @@ Section properties…	分节属性…
 Section {} is now section {}	分节 {} 现在是分节 {}
 Section, exploded view and dimensions below belong to view 1.	下方的截面、分解视图和尺寸属于视图 1。
 Sections and favorites	分区和收藏
+Sections and placeholders	段和占位符
 Sector	扇形
 See-through PV modules	透明光伏组件
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	从插合面看；颜色为引脚上导线和电缆芯线的颜色。
 Segment {}	规划段 {}
+Segment {} added	已添加分段{}
+Segment {} deleted	已删除分段{}
 Segment {} shares its id with another segment and cannot be changed here	规划段 {} 与另一规划段的 ID 相同，无法在此更改
 Segments	布线段
+Segments joined to {}	分段已连接为{}
 Segregation	隔离
 Segregation factor	隔离系数
 Select / move (Esc)	选择 / 移动 (Esc)
@@ -2708,6 +2856,7 @@ Select device	选择设备
 Select none	全部不选
 Select objects on the page first	请先在页上选择对象
 Select on this page	在此页上选择
+Select same type	选择相同类型
 Select the devices to number on the page.	请在页上选择要编号的设备。
 Select wire	选择导线
 Select wires on this page	选择此页上的导线
@@ -2716,6 +2865,8 @@ Selection: {}	选择：{}
 Selective up to (kA)	选择性至 (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	经制造商测试的设备对选择性和后备保护，按部件编号。它们将替代根据时间-电流曲线所作的估算。
 Selects the item with this device tag or part number	选择具有此设备标识或部件编号的元件
+Selects the items	选择这些元素
+Selects the objects of the section on the open page	选择打开的页上该分节的对象
 Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	选择具有此线号、连接点或设备，或具有导线加工机列表中此 ID 的导线
 Semicircle	半圆
 Semicolon	分号
@@ -2741,6 +2892,7 @@ Sets the column of all filtered rows to the replacement	将所有已筛选行的
 Settings scheme	设置方案
 Settings scheme (JSON)	设置方案 (JSON)
 Settings taken over: {}	已采用设置：{}
+Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	先是设置，然后是程序每个步骤的行段。大括号中的名称会被替换；用大写时文本也会变为大写。
 Settings…	设置…
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	指针下有多个窗口：请单击要放入对象的窗口，然后再次拖动对象。
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	指针下有多个窗口：请单击要放入该页的窗口，然后再次拖动该页。
@@ -2748,7 +2900,6 @@ Shade every second row	隔行加底色
 Share of the capacity kept free for later additions	为日后扩展保留的容量比例
 Share of the working plane that has it	具备该值的工作面占比
 Shared project {} – revision {}, user {}	共享项目 {} – 修订 {}，用户 {}
-Shield	屏蔽
 Shield pigtail	屏蔽辫线
 Shielded	带屏蔽
 Shielded analogue cables	屏蔽的模拟量电缆
@@ -2790,7 +2941,9 @@ Show the pane beside its tabs	在其选项卡旁边显示该窗格
 Show the pane in a window of its own, to move to another monitor and maximize	在单独的窗口中显示该窗格，可移到另一台显示器并最大化
 Show the ribbon	显示功能区
 Show the welcome page	显示开始页
+Show the wire with its buttons	显示导线及其按钮
 Show this wire	显示此导线
+Show what needs it	显示使用它的对象
 Show who may use the project	显示可以使用该项目的人员
 Shown	显示
 Shown as \"Name: value\"	显示形式为 \"名称：值\"
@@ -2838,6 +2991,7 @@ Signed in to {} as {}	已作为 {1} 登录到 {0}
 Signed out of Vault	已从 Vault 注销
 Signed with a key that nobody here confirmed: {}	使用此处无人确认的密钥签名：{}
 Signed with a trusted key: {}	已用受信任的密钥签名：{}
+Similar enclosures	相近的机柜
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	仿真项目的电路：操作页上的按钮和开关，观察导线、指示灯和继电器
 Simulation control	仿真控制
 Simulation speed	仿真速度
@@ -2876,6 +3030,7 @@ Source and target	来源和目标
 Source and target of connections	连接的来源和目标
 Source language	源语言
 Source or target	来源或目标
+Source project	来源项目
 Space	空格键
 Space behind the door that devices must keep free (door-mounted devices, handles)	柜门后方设备必须保持空出的空间（柜门安装设备、把手）
 Space kept free of routes, or for one class only: click two corners	不允许布线或仅供一个类别使用的空间：单击两个角点
@@ -2888,6 +3043,7 @@ Spline	样条曲线
 Split down	向下拆分
 Split project	拆分项目
 Split right	向右拆分
+Split the segment here	在此拆分分段
 Stamp	水印
 Standard form of the report	报表的标准表单
 Standard size	标准尺寸
@@ -2960,12 +3116,15 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	将旋转框架从打开的机柜中转出或转回：安装在框架上的内容随之转动，其导线到铰链为止
 Switch off the check \"{}\"	关闭检查 \"{}\"
 Switch the option on	激活选项
+Switched off	未激活
 Switched off for this installation ({})	已为此安装关闭（{}）
 Switched off on this computer ({})	已在此计算机上关闭（{}）
+Switched on	已激活
 Switched-off option	未激活的选项
 Switched-off options	未激活的选项
 Switches	开关
 Switches the options with a condition by the configurator options	根据配置器选项切换带条件的选项
+Switches the other options of its group off	停用其组中的其他选项
 Switches to this workspace with its panes at their default places	切换到此工作区，并将其窗格恢复到默认位置
 Switches, push buttons and room thermostats	开关、按钮和室内温控器
 Symbol editor	符号编辑器
@@ -2992,18 +3151,24 @@ Take out a subproject	移出子项目
 Take out of the building	移出建筑物
 Take out of the list (its items stay)	从列表中移除（其项保留）
 Take out {} pages…	移出 {} 页…
+Take over	接受
 Take over again	重新接受
 Take over cut lengths	采用下料长度
 Take over selected ({})	采用所选项（{}）
 Take over {} changes	采用 {} 处更改
 Take page out of its option	将页从其选项中移出
 Take pre-planning from the selected segment	从所选区段获取预规划
+Take selection out	移出所选
 Take selection out of its option	将所选内容从其选项中移出
 Take single-line from the open page	从打开的页面获取单线
 Take the acceptance back	撤销接受
 Take the panel layout from the open mounting layout	从打开的安装布局获取柜体布局
 Take the room out of the building; it stays where it stands	将房间移出建筑物，位置不变
+Take the selection into the macro box; an update of the box replaces it	将所选元素加入宏边框；更新边框会替换它们
+Take the selection out of the macro box; its items stay on the page	将所选元素移出宏边框；元素保留在页面上
 Taken into the drawing: drawn faded	已采用到图纸中：淡化显示
+Taken out	已取出
+Taken over: {} mounting plates and planes, {} items changed	已接受：{} 个安装板和安装平面，已更改 {} 个元素
 Takes over the layers of a settings scheme, e.g. exported from another project	采用设置方案中的图层，例如从其他项目导出的方案
 Takes the comments as function texts (matched by address)	将注释作为功能文本采用（按地址匹配）
 Takes the connection point designations of all functions of this device from the function templates of its parts	从部件的功能模板中采用此设备所有功能的连接点标识
@@ -3100,8 +3265,10 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	该机柜的左侧紧靠所选机柜的右侧；导线通过电缆过孔在它们之间穿过
 The enclosures bayed with this one beside it, as they stand in the line-up	与此机柜并柜的机柜在其旁边，按并柜排列
 The endpoint cannot start: {}	端点无法启动：{}
+The export profile {} belongs to another export: choose another name	导出配置 {} 属于另一种导出：请选择其他名称
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	板所平行的机柜面：其位置和距离在该面上并从该面量起
 The file could not be imported as parts.	无法将该文件作为部件导入。
+The file has settings this version does not know, they are left out: {}	文件中有此版本不认识的设置，将被略去：{}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	该文件不属于读取部件所支持的任何格式：CSV、JSON、BMEcat、EPLAN XML、EDZ 或机柜配置器的 ZIP 包。
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	第一个主功能和设备框，而不是全部列表；主功能的辅助触点总是列出
 The form comes from the standard {}: make a new scheme of it to change it	表单来自标准 {}：要更改它，请用它新建方案
@@ -3146,6 +3313,8 @@ The lock was refused	锁定被拒绝
 The logo is fitted into this area keeping its aspect ratio	标志按原比例缩放到此区域中
 The logo of the project properties, e.g. the customer's	项目属性中的标志，例如客户的标志
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	部件服务器上制造商目录的标志，显示在部件详细信息旁边
+The machine of every sheet of an enclosure with its operations and time, what is left out and why, the tools of the machines and the CNC programs to save	机柜每块板的机器及其操作和时间、略去的内容及原因、机器的刀具以及要保存的 CNC 程序
+The machine with its tools, exceptions and program format as a file for other projects	将机器及其刀具、例外和程序格式保存为文件，供其他项目使用
 The macro library has no macro of a whole page (Macros › Save page as macro…).	宏库没有整页的宏（宏 › 将页另存为宏…）。
 The macro wrote over values changed by hand: {}	宏覆盖了手动更改的值：{}
 The macro {} does not hold a whole page	宏 {} 不包含整页
@@ -3198,6 +3367,7 @@ The plugin Buildings is switched off	插件建筑已关闭
 The plugin Devices is switched off	插件“设备”已关闭
 The plugin Field wiring is switched off	现场接线插件已关闭
 The plugin Harnesses is switched off	线束插件已关闭
+The plugin Panel manufacturing is switched off	插件机柜制造已关闭
 The plugin Properties is switched off	插件“属性”已关闭
 The plugin of integration is switched off	集成插件已关闭
 The plugin of process engineering is switched off	过程工程插件已关闭
@@ -3224,6 +3394,8 @@ The project data is locked by {}: the properties cannot be changed now.	项目�
 The project data of {} is locked by {}: nothing can be copied into it.	{} 的项目数据已被 {} 锁定：无法向其中复制任何内容。
 The project database needs the desktop version: the browser cannot search folders.	项目数据库需要桌面版：浏览器无法搜索文件夹。
 The project folder has a new project ID	项目文件夹已有新的项目 ID
+The project has another machine {}. Replace it with the one of the file, or add that one beside it?	项目中有另一台机器 {}。用文件中的机器替换它，还是将文件中的机器添加在旁边？
+The project has no data of this part	项目中没有该部件的数据
 The project has no reference drawings	项目没有参考图纸
 The project has no rooms	项目没有房间
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	项目在后台进行分析和检查；在完成之前，显示的结果属于较早的状态。添加或删除页面、设备或导线后，需要分析的视图在分析完成之前保持为空。
@@ -3232,6 +3404,7 @@ The project keeps its revision of this item: unpin it to take the source's	项�
 The project server does not answer: changes are not saved on it until the connection is back	项目服务器无响应：在连接恢复之前，更改不会保存到服务器上
 The project server has confirmed no save of this session yet	项目服务器尚未确认本次会话的任何保存
 The project server {} could not open {}.	项目服务器 {} 无法打开 {}。
+The project uses the schemes of {}	项目使用 {} 的方案
 The project would be saved as {}. There is a project already, which would be replaced.	项目将保存为 {}。那里已有一个项目，它将被替换。
 The project's list; a change here gives the kind a list of its own.	项目的列表；在此更改会为该类型建立自己的列表。
 The project's own page templates as a file	项目自己的页模板，作为文件
@@ -3248,15 +3421,19 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	以表格和报表页显示报告
 The report block has changed	报表块已更改
 The report definition comes from the standard {}: give it another name to store it as the project's own	报表定义来自标准 {}：请为其指定其他名称，以便存为项目自己的定义
+The rest hidden	隐藏其余部分
+The rest see-through	其余部分透明
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	带“文件”选项卡的功能区取代了菜单；Ctrl+Shift+P 可查找任意命令。
 The room has no window to the sky	房间没有通向天空的窗
 The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire	在照明视图中选取的房间或灯具：房间的用途、要求照度、工作面和反射率；灯具的位置、悬吊、旋转和光线
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	楼层的房间及其灯具，以及作为分布图的计算照度；天花板上的灯具在此移动
 The rooms of the level side by side; click the level again for all of the plant	楼层的房间并排显示；再次单击楼层可显示整个设施
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	达到和未达到所要求照度和均匀度的房间；点击会显示该房间
+The same position number: {}	相同的位置编号: {}
 The second fault is checked at the line-to-earth voltage	二次故障按相对地电压进行检查
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	所选设备在所有页面上突出显示：线圈及其所有触点，以及设备的其他功能
 The selected devices side by side on the selected rail, from its left end	将所选设备从所选导轨的左端开始并排放置
+The selected objects have no such property in common.	所选对象没有此类共同属性。
 The selected title block as DWG drawing	将所选标题栏导出为 DWG 图纸
 The selected title block as DXF drawing	将所选标题栏导出为 DXF 图纸
 The selection, or the whole page when nothing is selected	所选内容，未选择任何内容时为整个页面
@@ -3265,6 +3442,7 @@ The service answered with an error: {}	服务返回错误：{}
 The service cannot be reached: {}	无法访问服务：{}
 The service is busy or the limit of the account is reached ({}): {}	服务负载过高或已达到帐户限制（{}）：{}
 The service refused the key ({}): {}	服务拒绝了密钥（{}）：{}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	此窗口的设置，以名称保存在项目中；文件 › 导出和命令行使用这些设置执行导出
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	窗玻璃上污垢留下的日光占比：定期清洁的窗为 0.9，洁净玻璃为 1
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	织物中开孔的占比：光线和阳光从那里直接通过
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	仅靠日光即达到要求照度的使用小时占比，为工作面上的平均值
@@ -3303,11 +3481,14 @@ The unified glare rating (UGR) of the luminaires the observer sees, as new	观�
 The update failed	更新失败
 The values are texts in the source language: the dictionary translates them and the missing words list them	这些值是源语言的文本：词典翻译它们，缺失词列表显示它们
 The vertical wire	垂直导线
+The view keeps its angle, zoom and place while you go from one to the next	从一个转到下一个时，视图保持其角度、缩放和位置
 The web version is updated on its server.	网页版在其服务器上更新。
+The wire is as it was before it was locked	导线恢复为锁定前的状态
 The wire tool routes around symbols and other wires	导线工具绕开符号和其他导线布线
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	其极之后的导线（1 到 2、3 到 4、N 到 N'）采用之前的电位及其颜色和截面积：断路器之后的导线仍为 L1
 The wires get the free cores of the cable in order (left to right)	导线按顺序（从左到右）获得电缆的空闲芯线
 The wires of the connection take these values again	连接的导线重新采用这些值
+The workshop has taken these wires out: they leave the removal list	车间已取出这些导线：它们从移除列表中消失
 The workspace file holds no workspace	工作区文件中没有工作区
 The workspace of the command line could not be opened: {}	无法打开命令行的工作区：{}
 The year of the room is calculated sky patch by sky patch	房间的一年按天空分块逐块计算
@@ -3326,6 +3507,7 @@ Thin lines	细线
 Thinner air needs more air flow	空气越稀薄，所需风量越大
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	此图纸不是导出的标题栏。请先将标题栏导出为 DXF 或 DWG，在 CAD 程序中放入您自己的标题栏，然后导入该文件。
 This editor has the project open: close it, then try again	此编辑器已打开该项目:请先关闭,然后重试
+This end is connected; with the other end the wire is wired	此端已连接；另一端也连接后，导线即已接线
 This format is saved when the property is saved in the property database.	在属性数据库中保存该属性时，此格式才会保存。
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	此显卡驱动会将没有系统标题栏的窗口绘制在偏离鼠标指针的位置：OpenECraft 会保留系统标题栏
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	此安装由其软件包管理器或手动更新：OpenECraft 只会提示新版本。
@@ -3358,6 +3540,7 @@ Title blocks and report schemes (JSON, DXF, DWG, SVG)	标题栏和报表方案 (
 Title blocks, plot frames and page templates	标题栏、图框和页模板
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	零件服务器上所有项目共享的标题栏、报表方案和图框（零件 › 零件服务器）
 Title or standard, e.g. VDE 0100-600	标题或标准，例如 VDE 0100-600
+To be set by hand:	需要手动设置：
 To do	待完成
 To the element selected first	以最先选择的元素为准
 Toggle corner direction while drawing wires	绘制导线时切换拐角方向
@@ -3413,12 +3596,14 @@ Units of the dimensions and of the sizes shown in the 2D views and on mounting l
 Units of the layout	布局的单位
 Unknown connection	未知连接
 Unknown harness	未知线束
+Unlock	解锁
 Unlock all	全部解锁
 Unpin from the top of the list	从列表顶部取消固定
 Unplaced ({})	未放置 ({})
 Update all	全部更新
 Update part links from Vault items	从 Vault 项更新部件链接
 Update report blocks	更新报表块
+Update scheme	更新方案
 Update {} changed macros	更新 {} 个已更改的宏
 Updates	更新
 Updates are looked for at every start of this installation ({})	此安装每次启动时都会检查更新（{}）
@@ -3431,11 +3616,13 @@ Upload database ({})	上传数据库（{}）
 Upload selected part	上传所选部件
 Upload the current project as a new shared project:	将当前项目作为新的共享项目上传：
 Upload to {}	上传到 {}
+Upper case	大写
 Upstream part	上级部件
 Use as my default	用作我的默认值
 Use as project default	用作项目默认值
 Use for all pages	用于所有页
 Use key	使用密钥
+Use schemes	使用方案
 Use the project's list	使用项目的列表
 Use the title bar of the system	使用系统标题栏
 Used by {} pages	由 {} 个页使用
@@ -3467,6 +3654,7 @@ Verify the project against it	根据它验证项目
 Verify while reading	读取时校验
 Version history	版本历史
 Version {}	版本 {}
+Version, source and description of the macro	宏的版本、来源和描述
 Vertical	垂直
 Vertical (mm, downwards)	垂直（mm，向下）
 Vertical centres	垂直中心
@@ -3529,6 +3717,7 @@ Where the roof was clicked in the 3D view	在 3D 视图中单击屋顶的位置
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	设备结构的来源：与符号周围结构相同的结构部分为继承，符号移入或移出结构框时随之改变；其他结构部分属于设备本身，保持不变。
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	导线的起点和终点：部件数据中的连接点、由功能模板生成的连接点，或在没有匹配的连接点时使用设备中心
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	列是在每页重新开始，还是在项目或同一结构的页面上连续编号
+Which representation types refer to each other	哪些表示类型相互引用
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	工具等待点时：以 mm 输入相对基点的 x y、相对上一点的 @dx dy 或 @长度<角度，或页面上的 !x y；效果同单击
 Who created the project on the project server and when; not the drawing author below	谁在何时在项目服务器上创建了该项目；不是下方的图纸作者
 Who deleted an object is shown once the changes are saved	保存更改后会显示是谁删除了对象
@@ -3568,6 +3757,7 @@ Wire {} – {}  {} mm	导线 {} – {}  {} mm
 Wires and potentials	导线和电位
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	流体技术符号和 P&ID 符号的接口之间的导线是软管 / 管道：它们有自己的网络，使用导线编号进行编号，并列在软管列表中。
 Wires crossing without connection	无连接交叉的导线
+Wires for wire machines	用于导线加工机的导线
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	此处必须有连接线通往四个方向。在此之前连接按原理图顺序串接。
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	除非在导线或其连接定义点上已设置，否则类别的导线采用其颜色、截面积和导线类型；类别从不连接它们。
 Wires of the connection	连接的导线
@@ -3582,6 +3772,7 @@ With everything below it	包括其下的所有内容
 With everything below it: =A1 takes the devices of =A1.P2 too	包括其下的所有内容：=A1 也包括 =A1.P2 的设备
 With its middle where the roof was clicked in the 3D view	中心位于在 3D 视图中单击屋顶的位置
 With the current pages; the approvals so far become void	使用当前页；之前的审批将失效
+With the levels below	包括下面的层级
 With values only	仅显示有值的
 Withdraw	撤回
 Without a reference point the plant is measured from its origin, north towards the rear.	没有参考点时，设施从其原点测量，北向后方。
@@ -3590,11 +3781,13 @@ Without bus system	无总线系统
 Without it, a report with no rows has no page. A block without groups always has one.	不选时，没有行的报表没有页。不分组的块始终有一页。
 Without picture	无图片时
 Without power loss data: {}	无功率损耗数据：{}
+Without the page on the same page	同一页上不显示页
 Work area	工作区
 Work area {}	工作区 {}
 Work areas	工作区
 Workbench	工作台
 Working	工作中
+Working area	工作区域
 Working plane with it in half of the hours	工作面，其在一半的小时内具备
 Workspaces	工作区
 Workspaces (JSON)	工作区 (JSON)
@@ -3751,6 +3944,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{}（来自其他项目的固定页面）
 {} (in development)	{}（开发中）
 {} (locked by {})	{}（已被 {} 锁定）
+{} (missing)	{}（缺失）
 {} (no such device)	{}（设备不存在）
 {} (not placed in the layout)	{}（未放置在布局中）
 {} (own list)	{}（自己的列表）
@@ -3805,6 +3999,7 @@ x {}, z {}	x {}, z {}
 {} comments are on pages the project does not have	{} 条批注位于项目中不存在的页上
 {} comments were imported before	{} 条批注之前已导入
 {} comments, {} replies and {} markups imported	已导入 {} 条批注、{} 条回复和 {} 个标记
+{} connected at one end · {} locked	{} 条仅一端已连接 · {} 条已锁定
 {} connections	{} 个连接
 {} connections assigned to {}	已将 {} 个连接分配给 {}
 {} connections drawn automatically	已自动绘制 {} 个连接
@@ -3828,6 +4023,7 @@ x {}, z {}	x {}, z {}
 {} devices placed, {} wires routed ({} m)	已放置 {} 个设备，已布线 {} 条导线（{} m）
 {} devices renamed	已重命名 {} 个设备
 {} differences to {}	与 {1} 有 {0} 处差异
+{} do not fit	{} 个不适用
 {} doors	{} 扇门
 {} down conductors with test joints, {} m of conductors	{} 根带测试接头的引下线，{} m 导体
 {} entries in {}	{1} 中有 {0} 个条目
@@ -3835,6 +4031,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	{} 个错误，{} 个警告
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	项目数据中有 {} 个错误、{} 个警告、{} 个提示；工程检查：{} 个错误、{} 个警告
 {} example catalog parts refreshed	已刷新 {} 个示例目录部件
+{} exported wires were deleted or changed	{} 根已导出的导线被删除或更改
 {} favorites added	已添加 {} 个收藏
 {} field wiring problems (see Check)	{} 个现场接线问题（请参阅检查）
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	自上次在此保存以来，项目有 {} 个文件已更改（合并？），项目数据检查发现 {} 个错误：请校验项目以查看并修复它们
@@ -3853,11 +4050,13 @@ x {}, z {}	x {}, z {}
 {} has no page to copy the objects onto.	{} 中没有可供复制对象的页。
 {} has tripped at {} A	{} 已在 {} A 时脱扣
 {} has unsaved changes. Discard them?	{} 有未保存的更改。是否放弃？
+{} identifiers changed, on {} pages and devices	已更改 {} 个标识符：{} 个页和设备
 {} imported into the parts database and added as enclosure {}	{0} 已导入部件数据库并添加为机柜 {1}
 {} imported into the parts database and placed as {}	{} 已导入部件数据库并放置为 {}
 {} in emergency operation	应急运行时的 {}
 {} in {}	{1} 中的 {0}
 {} installation plan pages added	已添加 {} 个安装平面图页
+{} is in the project already as the file has it	{} 已在项目中，与文件中的内容相同
 {} is in the schematic: cable {} from {}	{} 已在原理图中：电缆 {} 来自 {}
 {} is neither in the parts database nor on the parts server	{} 不在部件数据库中，也不在部件服务器上
 {} is no plugin that can be loaded.	{} 不是可以加载的插件。
@@ -3895,7 +4094,9 @@ x {}, z {}	x {}, z {}
 {} moved	已移动 {}
 {} names were taken there and were given new ones.	{} 个名称在目标中已被占用，已改用新名称。
 {} new texts in the dictionary	词典中有 {} 个新文本
+{} new, {} changed, {} exported and unchanged	新增 {}，更改 {}，已导出且未更改 {}
 {} notes	{} 个提示
+{} objects	{} 个对象
 {} objects copied to {}	已将 {} 个对象复制到 {}
 {} objects copied to {}, with 1 definition it lacked	已将 {} 个对象复制到 {}，并添加了 1 个缺少的定义
 {} objects copied to {}, with {} definitions it lacked	已将 {} 个对象复制到 {}，并添加了 {} 个缺少的定义
@@ -3982,6 +4183,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	已合并 {} 段导线
 {} wires changed	已更改 {} 条导线
 {} wires numbered	已为 {} 根导线编号
+{} wires recorded as exported	{} 根导线已记录为已导出
 {} wires, {} cables and {} tubes routed	已布线 {} 条导线、{} 根电缆和 {} 根管子
 {} wires, {} – {} mm	{} 条导线，{} – {} mm
 {} {} is led through its control points: {} mm	{} {} 经过其控制点：{} mm
@@ -4001,21 +4203,27 @@ x {}, z {}	x {}, z {}
 {}, freestanding	{}，地面安装
 {}, {} (copy of {}, revision {})	{}，{}（{} 的副本，修订 {}）
 {}: a year made up of typical days	{}：由典型日合成的一年
+{}: changes not applied yet	{}：更改尚未应用
 {}: click to show its floor plan	{}：单击以显示其平面图
 {}: copied to {}	{}：已复制到 {}
 {}: crimp together with the wire to {}	{}：与通往 {} 的导线一起压接
 {}: drag to move it, R turns it, a double-click opens it	{}：拖动以移动，R 旋转，双击打开
 {}: drag to move it, a double-click shows the floor	{}：拖动以移动，双击显示地面
 {}: drag to move, R: turn by 90°	{}：拖动以移动，R：旋转 90°
+{}: holding tabs	{}：连接点
+{}: made with a tool of another size: {}	{}：使用其他尺寸的刀具加工：{}
+{}: no program: {}	{}：没有程序：{}
 {}: nothing to change	{}：无需更改
 {}: pin {}	{}：引脚 {}
 {}: strip {} mm, {}	{}：剥线 {} mm，{}
 {}: the daylight of every hour of the year	{}：全年每小时的日光
 {}: the year of {}	{}：{} 的一年
+{}: {} %, {} of {} items alike	{}：{} %，相近元素 {} / {}
 {}: {} addresses changed	{}：已更改 {} 个地址
 {}: {} changes in the open project (not saved yet)	{}：已打开的项目中有 {} 处更改（尚未保存）
 {}: {} changes saved	{}：已保存 {} 处更改
 {}: {} east, {} north, {}° from north	{}：向东 {}，向北 {}，与北向夹角 {}°
+{}: {} holding tabs are left in the cutouts, to be removed by hand	{}：开孔中留有 {} 个连接点，需手动去除
 {}: {} holes, {} cutouts	{}：{} 个孔，{} 个开孔
 {}: {} is on	{}：{} 已开启
 {}: {} of {}, Enter for the next one	{}：第 {} 个，共 {} 个，按 Enter 转到下一个

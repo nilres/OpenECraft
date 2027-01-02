@@ -16,6 +16,7 @@ A luminaire is calculated from its luminous flux alone: give its part a light di
 A motion named {} already exists	Já existe um movimento chamado {}
 A routing path needs {} points at least	Um caminho de roteamento requer pelo menos {} pontos
 A scenario named {} already exists	Já existe um cenário chamado {}
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Um segundo programa para cada um que deixa pontes de fixação: corta apenas essas pontes, depois de retiradas as peças
 A section cannot be moved into itself	Uma seção não pode ser movida para dentro de si mesma
 Above	Acima
 Above {} V: no SELV or PELV	Acima de {} V: nem SELV nem PELV
@@ -160,6 +161,7 @@ Core	Veia
 Cores	Veias
 Corner	Canto
 Corner radius	Raio do canto
+Correction of the time estimate	Correção da estimativa de tempo
 Cost of running closer than the segregation distance	Custo de passar mais perto que a distância de segregação
 Count	Quantidade
 Counterpart	Contraparte
@@ -173,6 +175,7 @@ Currency	Moeda
 Current	Corrente
 Current (A)	Corrente (A)
 Custom	Personalizado
+Cut threads on the machine	Fazer roscas na máquina
 Cutout	Recorte
 Cutouts	Recortes
 DCavg (%)	DCavg (%)
@@ -288,6 +291,7 @@ Floor plan	Planta baixa
 Fluid device	Dispositivo de fluido
 Fluid device groups	Grupos de dispositivos de fluido
 Fluid netlist	Lista de redes de fluido
+Fluid power	Tecnologia de fluidos
 Format	Formato
 Forms and frames	Formulários e molduras
 Frame	Moldura
@@ -315,6 +319,7 @@ Glare rating	Índice de ofuscamento
 Graphics	Gráficos
 Grid	Grade
 Group	Grupo
+Group by	Agrupar por
 Group the pages by structure	Agrupar as páginas por estrutura
 Groups	Grupos
 Harness	Chicote
@@ -322,6 +327,7 @@ Harness data	Dados do chicote
 Harness tag, e.g. -WH1	Identificador do chicote, por exemplo, -WH1
 Harness {} has no wires	O chicote {} não tem fios
 Harnesses	Chicotes
+Harnesses in the bill of materials	Chicotes na lista de materiais
 Heating	Aquecimento
 Height	Altura
 Height above floor	Altura acima do piso
@@ -330,6 +336,7 @@ Highest short-circuit current	Maior corrente de curto-circuito
 History	Histórico
 Hose no.	Nº da mangueira
 How faint it is drawn, per cent towards the paper (0: in its own colours)	O quanto o desenho é esmaecido, em porcentagem em direção ao papel (0: nas suas próprias cores)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Como os programas são nomeados, sem extensão, com os marcadores {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} e {number}; {number:4} tem quatro dígitos; vazio: {enclosure}_{sheet}
 IT system	Esquema IT
 Identifier	Identificador
 Identifying letter	Letra de identificação
@@ -378,8 +385,12 @@ Key	Chave
 Key of the setting, e.g. project.warn_moved or warn_moved	Chave da configuração, p. ex. project.warn_moved ou warn_moved
 Kind	Tipo
 Label	Rótulo
+Labeling scheme	Esquema de etiquetagem
 Language	Idioma
 Languages	Idiomas
+Larger round holes are milled, mm	Furos redondos maiores são fresados, mm
+Largest difference between hole and tool, mm	Maior diferença entre furo e ferramenta, mm
+Largest difference of the next tool from the hole, mm	Maior diferença entre a próxima ferramenta e o furo, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Maior índice de ofuscamento (UGR) permitido, 10 a 40; 0: o do uso
 Largest illuminance	Maior iluminância
 Last change	Última alteração
@@ -395,6 +406,9 @@ Legal notice	Aviso legal
 Legal notice of the operator, disclaimer and privacy notice	Aviso legal do operador, isenção de responsabilidade e aviso de privacidade
 Length	Comprimento
 Length counted for what runs along it, in mm (0: as drawn)	Comprimento em mm contado para tudo o que passa por ele (0: como desenhado)
+Length from which an edge of a cutout gets one holding tab, mm	Comprimento a partir do qual uma borda de um recorte recebe uma ponte de fixação, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Comprimento a partir do qual uma borda de um recorte recebe três pontes de fixação, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Comprimento a partir do qual uma borda de um recorte recebe duas pontes de fixação, mm
 Letter-code class	Classe do código de letras
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Letras de A a Z, outros códigos aceitos após | (QA|FC); vazio: as letras dos símbolos
 Level	Nível
@@ -429,6 +443,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Fluxo luminoso
 MTTFd (years)	MTTFd (anos)
 Machine	Máquina
+Machine of the copper bars	Máquina das barras de cobre
+Machine of the sheet metal faces	Máquina das faces de chapa
 Macro	Macro
 Macro name	Nome da macro
 Macro of the library (default: its only macro)	Macro da biblioteca (padrão: sua única macro)
@@ -455,6 +471,7 @@ Messages	Mensagens
 Metal carriers meeting at a node are connected	Os suportes metálicos que se encontram em um nó estão conectados
 Metre	Metro
 Millimetre	Milímetro
+Milling feed, mm/min	Avanço de fresamento, mm/min
 Minimum digits of the counter (leading zeros)	Mínimo de dígitos do contador (zeros à esquerda)
 Missing parameter: {}	Parâmetro ausente: {}
 Missing value for --{}	Valor ausente para --{}
@@ -487,6 +504,7 @@ Never	Nunca
 New	Novo
 New accessory list	Nova lista de acessórios
 New group	Novo grupo
+New identifier	Novo identificador
 New installation	Instalação nova
 New name	Novo nome
 New part number	Novo número de peça
@@ -500,8 +518,10 @@ No circuit {}	Nenhum circuito {}
 No circuits found	Nenhum circuito encontrado
 No connection point {}	Nenhum ponto de conexão {}
 No connection {}	Nenhuma conexão {}
+No copper bar {}	Nenhuma barra de cobre {}
 No core {} on cable {}	Nenhuma veia {} no cabo {}
 No device {}	Nenhum dispositivo {}
+No enclosure in the panel layout yet.	Ainda não há gabinete no layout do painel.
 No enclosure named {}	Nenhum gabinete chamado {}
 No enclosure {}	Nenhum gabinete {}
 No escape route {}	Nenhuma rota de fuga {}
@@ -550,6 +570,7 @@ No terminal strip {}	Nenhuma régua de bornes {}
 No terminal {} on strip {}	Nenhum borne {} na régua {}
 No title block named {}	Nenhum selo chamado {}
 No title block of the project named {}	Nenhum selo do projeto chamado {}
+No update scheme {}	Nenhum esquema de atualização {}
 No user defined property {}	Nenhuma propriedade definida pelo usuário {}
 No wire with id {}	Nenhum fio com o ID {}
 No workspace named {}	Nenhum espaço de trabalho chamado {}
@@ -585,7 +606,9 @@ Off	Desativado
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Versões anteriores do OpenECraft, inclusive as dos colegas, não conseguem abrir o projeto convertido.
 On	Ativado
 Only rows containing this text	Apenas linhas que contêm este texto
+Only the boxes this update scheme takes	Apenas as caixas que este esquema de atualização abrange
 Only web and e-mail addresses (http, https, mailto) are links	Somente endereços web e de e-mail (http, https, mailto) são links
+Only {} connected	Somente {} conectado
 Open	Aberto
 Open link	Abrir link
 Open the dialogs again that were open at exit in the reopened project	Reabrir no projeto reaberto as caixas de diálogo abertas ao sair
@@ -593,6 +616,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	O OpenECraft é fornecido sem garantia. Seus cálculos e verificações apoiam o projeto; uma pessoa qualificada precisa conferir os resultados com as normas e os regulamentos aplicáveis.
 Opening	Abertura
 Operating pressure	Pressão de operação
+Operations	Operações
 Option {}: {} is not one of its choices	Opção {}: {} não é uma de suas opções
 Order number	Número de pedido
 Orientation	Orientação
@@ -604,6 +628,7 @@ Outline	Contorno
 Output	Saída
 Output file; without it the content is returned	Arquivo de saída; sem ele, o conteúdo é retornado
 Output voltage (V)	Tensão de saída (V)
+Overlap of nibbling hits (0 … 0.9)	Sobreposição dos golpes de roedura (0 … 0.9)
 Overview	Visão geral
 Own item of the visual inspection	Item próprio da inspeção visual
 PCT loop	Malha de instrumentação
@@ -678,6 +703,7 @@ Plugs	Plugues
 Polarity	Polaridade
 Poles	Polos
 Ports	Portas
+Pos	Pos.
 Position	Posição
 Position switch, proximity sensor	Chave de posição, sensor de proximidade
 Position switches	Chaves de posição
@@ -716,6 +742,7 @@ Project management	Gerenciamento de projetos
 Project manager	Gerente de projeto
 Project name	Nome do projeto
 Project properties	Propriedades do projeto
+Project the macro was made in	Projeto em que a macro foi criada
 Properties	Propriedades
 Property	Propriedade
 Prospective fault current at the origin (kA)	Corrente de falta presumida na origem (kA)
@@ -734,6 +761,7 @@ RCD trip time at 5 × IΔn (ms)	Tempo de disparo do DR a 5 × IΔn (ms)
 Rack	Rack
 Rail	Trilho
 Range	Faixa
+Rapid traverse, mm/min	Avanço rápido, mm/min
 Rated current	Corrente nominal
 Rated diversity factor	Fator de diversidade nominal
 Rated power	Potência nominal
@@ -791,6 +819,7 @@ Restore	Restaurar
 Result	Resultado
 Reviewer	Revisor
 Revision	Revisão
+Revision style	Estilo de revisão
 Revision {}	Revisão {}
 Rework	Retrabalho
 Right	Direita
@@ -827,12 +856,12 @@ Search	Pesquisar
 Search parts	Pesquisar peças
 Searching…	Pesquisando…
 Section	Seção
+Section of the option	Seção da opção
 Segment	Trecho
 Segment {} already exists	O segmento {} já existe
 Select	Selecionar
 Select a part in the tree or create a new one.	Selecione uma peça na árvore ou crie uma nova.
 Selection list	Lista de seleção
-Sensor	Sensor
 Sensors, switches, pushbuttons	Sensores, chaves, botões
 Separator text	Texto separador
 Server	Servidor
@@ -840,8 +869,10 @@ Service space	Espaço de serviço
 Settings	Configurações
 Shape	Forma
 Sheets	Folhas
+Shield	Blindagem
 Short-circuit current	Corrente de curto-circuito
 Short-circuit voltage	Tensão de curto-circuito
+Shortest path between the hits of a tool	Caminho mais curto entre os golpes de uma ferramenta
 Show history	Mostrar histórico
 Show the logos of the catalogs	Mostrar os logotipos dos catálogos
 Show the page that was open last in the reopened project	Mostrar a página aberta por último no projeto reaberto
@@ -874,6 +905,7 @@ Smallest illuminance	Menor iluminância
 Solenoid not linked	Solenoide não vinculado
 Sort by	Classificar por
 Source	Origem
+Source of the macro, e.g. a drawing number	Origem da macro, p. ex. um número de desenho
 Spare	Reserva
 Stairs	Escadas
 Stand-offs	Espaçadores
@@ -967,10 +999,13 @@ The template has no parameter {}	O modelo não tem o parâmetro {}
 There is a connection symbol at this point already	Já existe um símbolo de conexão neste ponto
 There is no room for the items side by side	Não há espaço para os itens lado a lado
 Thermal	Térmica
+Thickest sheet or bar, mm	Chapa ou barra mais espessa, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Esta página não define cookies, não usa rastreamento e não carrega nada de outros servidores.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Roscas ou diâmetros externos das conexões de um item de fluidos, por exemplo G1/4 ou 8 mm: um para todos os pontos de conexão, ou um para cada um na sua ordem, separados por ponto e vírgula
 Thyristor, triac, transistor	Tiristor, triac, transistor
 Time	Tempo
+Time per drilling, punching or bending operation, s	Tempo por operação de furação, puncionamento ou dobra, s
+Time per tool change, s	Tempo por troca de ferramenta, s
 Title block	Selo
 Title blocks	Selos
 To	Para
@@ -1023,6 +1058,7 @@ Unknown symbol: {}	Símbolo desconhecido: {}
 Unknown view: {}	Vista desconhecida: {}
 Unplaced	Não posicionados
 Update	Atualizar
+Update schemes of macros	Esquemas de atualização de macros
 Upload	Enviar
 Uploading {}…	Enviando {}…
 Use	Uso
@@ -1035,6 +1071,7 @@ Value	Valor
 Variant	Variante
 Variant of the macro (default: its first)	Variante da macro (padrão: a primeira)
 Version	Versão
+Version of the macro, e.g. 1.2	Versão da macro, p. ex. 1.2
 View	Exibir
 Viewer	Visualizador
 Visual inspection	Inspeção visual
@@ -1052,16 +1089,19 @@ White	Branco
 Why the message is accepted	Por que a mensagem foi aceita
 Width	Largura
 Width and height must be greater than 0	Largura e altura devem ser maiores que 0
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Largura das pontes de fixação que seguram a peça de um recorte fresado na chapa, mm; 0: nenhuma
 Window	Janela
 Wire	Fio
 Wire colour code {} is used {} times (wires, potentials, wire default)	O código de cor de fio {} é usado {} vezes (fios, potenciais, padrão)
 Wire colours	Cores dos fios
+Wire list	Lista de fios
 Wire number	Número do fio
 Wire numbering	Numeração de fios
 Wired	Fiado
 Wires	Fios
 Wiring	Fiação
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Ali se faz um trabalho que é perigoso no escuro: a área mantém um décimo de sua iluminância, pelo menos 15 lx, em operação de emergência
+Workflow bundles	Conjuntos de esquemas
 Working plane	Plano de trabalho
 X position in mm (not for a whole page)	Posição X em mm (não para uma página inteira)
 Y position in mm, downwards (not for a whole page)	Posição Y em mm, para baixo (não para uma página inteira)
@@ -1120,6 +1160,7 @@ yes	sim
 {} parts	{} peças
 {} projects	{} projetos
 {} users	{} usuários
+{} wires have no length yet: they are not in the list of new wires	{} fios ainda não têm comprimento: não estão na lista de fios novos
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, junto com o fio para {}
 {}: {}	{}: {}
