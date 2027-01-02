@@ -320,6 +320,7 @@ Glare rating	Kamaşma değerlendirmesi
 Graphics	Grafik
 Grid	Izgara
 Group	Grup
+Group by	Gruplama ölçütü
 Group the pages by structure	Sayfaları yapıya göre grupla
 Groups	Gruplar
 Harness	Kablo demeti
@@ -504,6 +505,7 @@ Never	Hiçbir zaman
 New	Yeni
 New accessory list	Yeni aksesuar listesi
 New group	Yeni grup
+New identifier	Yeni tanımlayıcı
 New installation	Yeni tesisat
 New name	Yeni ad
 New part number	Yeni parça numarası
@@ -568,6 +570,7 @@ No terminal strip {}	{} klemens şeridi yok
 No terminal {} on strip {}	{1} şeridinde {0} klemensi yok
 No title block named {}	{} adında antet yok
 No title block of the project named {}	Projede {} adında antet yok
+No update scheme {}	{} adlı güncelleme şeması yok
 No user defined property {}	{} kullanıcı tanımlı özelliği yok
 No wire with id {}	{} kimlikli tel yok
 No workspace named {}	{} adında bir çalışma alanı yok
@@ -603,6 +606,7 @@ Off	Kapalı
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	OpenECraft'ın eski sürümleri, iş arkadaşlarınızınkiler de dahil, dönüştürülen projeyi açamaz.
 On	Açık
 Only rows containing this text	Yalnızca bu metni içeren satırlar
+Only the boxes this update scheme takes	Yalnızca bu güncelleme şemasının aldığı kutular
 Only web and e-mail addresses (http, https, mailto) are links	Yalnızca web ve e-posta adresleri (http, https, mailto) bağlantı olabilir
 Only {} connected	Yalnızca {} bağlı
 Open	Açık
@@ -699,6 +703,7 @@ Plugs	Fişler
 Polarity	Polarite
 Poles	Kutuplar
 Ports	Portlar
+Pos	Poz
 Position	Konum
 Position switch, proximity sensor	Konum şalteri, yaklaşım sensörü
 Position switches	Konum şalterleri
@@ -1057,6 +1062,7 @@ Unknown symbol: {}	Bilinmeyen sembol: {}
 Unknown view: {}	Bilinmeyen görünüm: {}
 Unplaced	Yerleştirilmemiş
 Update	Güncelle
+Update schemes of macros	Makro güncelleme şemaları
 Upload	Karşıya yükle
 Uploading {}…	{} karşıya yükleniyor…
 Use	Kullanım
