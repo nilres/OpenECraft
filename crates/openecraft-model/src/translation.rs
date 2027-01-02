@@ -392,6 +392,7 @@ fn visit(prj: &mut Project, f: &mut dyn FnMut(&mut String, Place)) {
     prj.plc_cards.update(|tag, c| f(&mut c.description, place("plc_card", None, tag, "description")));
     prj.harnesses.iter_mut().for_each(|h| f(&mut h.description, place("harness", None, h.id, "description")));
     prj.potentials.iter_mut().for_each(|p| f(&mut p.description, place("potential", None, &p.name, "description")));
+    prj.wire_defaults.colors.iter_mut().for_each(|c| f(&mut c.name, place("color_code", None, &c.code, "name")));
     prj.pct_loops.iter_mut().for_each(|l| f(&mut l.description, place("pct_loop", None, &l.name, "description")));
     prj.revisions.iter_mut().for_each(|r| f(&mut r.description, place("revision", None, &r.name, "description")));
     for s in prj.structures.segments.iter_mut().filter(|s| s.defined) {

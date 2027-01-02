@@ -1,0 +1,23 @@
+[package]
+name = "openecraft-wscad"
+version.workspace = true
+edition = "2021"
+description = "WSCAD project import for openecraft-core: the files of a project package read into pages, devices, cables and the panel layout"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+aes = "0.9"
+base64 = { workspace = true }
+cbc = { version = "0.2", features = ["alloc"] }
+flate2 = "1"
+image = { workspace = true, features = ["gif", "png"] }
+openecraft-base = { path = "../openecraft-base" }
+openecraft-core = { path = "../openecraft-core" }
+openecraft-dwg = { path = "../openecraft-dwg" }
+openecraft-dxf = { path = "../openecraft-dxf" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-import = { path = "../openecraft-import" }
+openecraft-model = { path = "../openecraft-model" }
+openecraft-parts = { path = "../openecraft-parts" }
+serde = { workspace = true }
+serde_json = { workspace = true }
