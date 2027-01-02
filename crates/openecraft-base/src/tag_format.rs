@@ -129,11 +129,7 @@ fn brackets_close(text: &str) -> bool {
             '(' => open.push(')'),
             '[' => open.push(']'),
             '{' => open.push('}'),
-            ')' | ']' | '}' => {
-                if open.pop() != Some(c) {
-                    return false;
-                }
-            }
+            ')' | ']' | '}' if open.pop() != Some(c) => return false,
             _ => {}
         }
     }
