@@ -320,6 +320,7 @@ As all sheet metal faces	Mint minden lemezfelület
 As defined by the check	Ahogy az ellenőrzés meghatározza
 As files beside the drawing	Fájlokként a rajz mellett
 As in the project	Ahogy a projektben
+As its surface	Mint a felülete
 As set all year	Egész évben a beállítás szerint
 As set for the device	Az eszköz beállítása szerint
 As set for the project	A projekt beállítása szerint
@@ -543,6 +544,7 @@ Choose a part…	Alkatrész választása…
 Choose a revision, a checkpoint or a project file to compare the project with.	Válasszon egy revíziót, ellenőrzőpontot vagy projektfájlt, amellyel a projektet össze kívánja hasonlítani.
 Choose a room first: floor-standing parts go on its floor.	Először válasszon helyiséget: a padlón álló alkatrészek a padlójára kerülnek.
 Choose a symbol in the Insert center: it gets the tag {}	Válasszon szimbólumot a Beszúrási központban: ezt az azonosítót kapja: {}
+Choose an open project or a project file to copy pages from.	Válasszon egy megnyitott projektet vagy projektfájlt, amelyből oldalakat másol.
 Choose another project	Másik projekt választása
 Choose file…	Fájl kiválasztása…
 Choose image…	Kép kiválasztása…
@@ -592,6 +594,7 @@ Click the corner points; double click, Enter, right click or a click on its firs
 Click the corners of a machine or building, double-click to finish	Kattintson egy gép vagy épület sarkaira, a befejezéshez kattintson duplán
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Kattintson a telekhatár sarkaira · az elsőre kattintás, dupla kattintás vagy Enter: lezárás · Backspace: vissza · Esc: befejezés
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Kattintson a belső falak végeire; minden kattintás a következőt kezdi, a fal közelében lévő végek a falhoz illeszkednek. Esc, Enter vagy dupla kattintás befejezi a láncot, újabb Esc az eszközt.
+Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Kattintson arra a pontra, amelynél a makró a kurzorhoz kapcsolódik · Esc vagy jobb kattintás: mégse
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kattintson a pontokra, amelyeken a görbe áthalad · dupla kattintás, {} vagy jobb kattintás lezárja a spline-t · Esc a befejezéshez
 Click to add a node of the route network	Kattintson a nyomvonalhálózat egy csomópontjának hozzáadásához
 Click to add to the selected text.	Kattintson a kijelölt szöveghez való hozzáadáshoz.
@@ -742,6 +745,8 @@ Copy as a new machine	Másolás új gépként
 Copy as new	Másolás újként
 Copy built-in…	Beépített másolása…
 Copy of	Ennek másolata
+Copy pages between projects	Oldalak másolása projektek között
+Copy pages between projects…	Oldalak másolása projektek között…
 Copy project	Projekt másolása
 Copy project…	Projekt másolása…
 Copy selected…	Kijelöltek másolása…
@@ -1452,6 +1457,8 @@ Holding tabs	Tartóhidak
 Holds the time of the simulation; devices can still be operated	Megállítja a szimuláció idejét; a készülékek továbbra is működtethetők
 Hole to sheet edge	Furat a lemezszéltől
 Holes and cutouts by machine	Furatok és kivágások géppel
+Holes of horizontal rails and ducts counted from	Vízszintes sínek és csatornák furatai számolva innen
+Holes of vertical rails and ducts counted from	Függőleges sínek és csatornák furatai számolva innen
 Holes without a tool of their size	Furatok a méretüknek megfelelő szerszám nélkül
 Home	Kezdőlap
 Hook distance	Kampótávolság
@@ -1571,6 +1578,7 @@ Insert with	Beszúrás ezzel
 Insert {} pages	{} oldal beszúrása
 Inserted as	Beszúrva mint
 Inserted {}	Beillesztve: {}
+Insertion handle	Beszúrási fogópont
 Inserts a point in the middle of the segment	Pontot szúr be a szakasz közepére
 Inside temperature	Belső hőmérséklet
 Inside without cooling	Belül hűtés nélkül
@@ -1750,9 +1758,11 @@ Linked to this request	Ehhez a kérelemhez kapcsolva
 Links between buildings	Épületek közötti kapcsolatok
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Összekapcsolja a mágnesszelepeket az azonos számú tekerccsel (-QM3 › -MB3), és átmásolja a funkciószövegeket
 List for	Lista ehhez:
+List only these pages	Csak ezek az oldalak a listában
 List projects	Projektek listázása
 Listening on {}	Figyel: {}
 Lists and turns only the pages of a working section; the page open is always listed	Csak egy munkaszakasz oldalait listázza és lapozza; a megnyitott oldal mindig szerepel a listában
+Lists only the pages of a working section	Csak egy munkaszakasz oldalait listázza
 Live	Feszültség alatt
 Load WASM plugin…	WASM-bővítmény betöltése…
 Load losses	Rövidzárási veszteségek
@@ -1804,6 +1814,7 @@ Macro boxes ({})	Makródobozok ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	A makró csak a projektbe lett mentve: a General szabványhoz van rögzítve, és a makrókönyvtárban másik ilyen nevű makró van
 Macro saved to the library	Makró mentve a könyvtárba
 Macro {} inserted as page {}	A(z) {} makró beszúrva {}. oldalként
+Macro {} inserted as {} pages, the first is {}	A(z) {} makró {} oldalként beszúrva, az első: {}
 Macro {} saved	A(z) {} makró mentve
 Macro, page or state	Makró, oldal vagy állapot
 Macros ({})	Makrók ({})
@@ -1811,6 +1822,8 @@ Macros inserted from now on are recorded as macro boxes.	A mostantól beszúrt m
 Macros not read ({})	Be nem olvasott makrók ({})
 Macros placed on the pages (not printed)	Az oldalakon elhelyezett makrók (nem nyomtatódnak)
 Macro…	Makró…
+Made by hand, as the machining strategy says: {}	Kézzel készül, ahogy a megmunkálási stratégia mondja: {}
+Made by machine	Géppel készül
 Main earthing busbar	Fő földelősín
 Main part of the device	Az eszköz fő alkatrésze
 Main working window	Fő munkaablak
@@ -2219,6 +2232,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	A 
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Ki: a furatai és kivágásai kimaradnak a furatképből és a gépek programjaiból, kézzel készülnek vagy már megvannak
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Ki: egy időjárási évben az árnyékolók azokban az órákban, amelyekben a nap a munkasíkra süt, a beállítás szerint vannak, a többiben felhúzva. Be: egész évben a beállítás szerint maradnak
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Ki: az órák abban az időzónában járnak, amelyben a telek hosszúsága fekszik. Be: azt írják be, mennyivel járnak az UTC előtt, a nyári időszámítást beleértve
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Ki: ezeknek a felületeknek a furatai és kivágásai kimaradnak a fúrási képből és a programokból, ha egy elem mást nem mond
 Offer it again	Újbóli felajánlás
 Offset for every group	Eltolás minden csoportnál
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Eltolás egyik sortól a következőig: lefelé listáknál, oldalra az egymás melletti soroknál
@@ -2402,6 +2416,7 @@ Page name / number	Oldalnév / -szám
 Page numbers	Oldalszámok
 Page numbers count	Oldalszámozás
 Page of the target	A cél oldala
+Page preview	Oldalak előnézete
 Page properties…	Oldaltulajdonságok…
 Page template {} saved	A(z) {} oldalsablon mentve
 Page templates (JSON) from another project	Oldalsablonok (JSON) egy másik projektből
@@ -2593,6 +2608,7 @@ Prefix by the kind of the target page	Előtag a céloldal fajtája szerint
 Press a key…	Nyomjon le egy billentyűt…
 Pressure: {} bar	Nyomás: {} bar
 Preview	Előnézet
+Preview these pages	Ezen oldalak előnézete
 Previous item	Előző elem
 Previous open pane	Előző nyitott panel
 Previous page tab	Előző oldallap
@@ -2610,6 +2626,7 @@ Production wire list and bill of materials	Gyártási vezetéklista és anyagjeg
 Profile name	Profilnév
 Profiles	Profilok
 Program format	Programformátum
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Programok csak a szekrényelrendezésben kijelölt elemek furataival és kivágásaival, egy ZIP-fájlban
 Project (stays unless chosen)	Projekt (marad, ha nincs kiválasztva)
 Project access	Projekthozzáférés
 Project and user settings in one dialog	Projekt- és felhasználói beállítások egy párbeszédablakban
@@ -2973,11 +2990,13 @@ Save page as template	Oldal mentése sablonként
 Save page as template…	Oldal mentése sablonként…
 Save programs…	Programok mentése…
 Save removal list…	Eltávolítási lista mentése…
+Save selected items…	Kijelölt elemek mentése…
 Save selected wires…	Kijelölt vezetékek mentése…
 Save selection as macro…	Kijelölés mentése makróként…
 Save shared projects to the project server automatically	Megosztott projektek automatikus mentése a projektszerverre
 Save the box content as the macro in the library	A doboz tartalmának mentése makróként a könyvtárba
 Save this program	E program mentése
+Save ticked faces…	Bejelölt felületek mentése…
 Save to project server	Mentés a projektszerverre
 Save to project server: {}	Mentés a projektkiszolgálóra: {}
 Save to project server: {} – the connection is lost, saving tries again	Mentés a projektkiszolgálóra: {} – a kapcsolat megszakadt, a mentés újrapróbálkozik
@@ -3077,12 +3096,14 @@ Select device	Készülék kiválasztása
 Select none	Kijelölés megszüntetése
 Select objects on the page first	Először jelöljön ki objektumokat az oldalon
 Select on this page	Kijelölés ezen az oldalon
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Jelöljön ki oldalakat az Oldalak panelen Ctrl+kattintással vagy Shift+kattintással, vagy válassza az Ezen oldalak előnézete parancsot egy oldal vagy csoport menüjében
 Select part…	Alkatrész kiválasztása…
 Select same type	Azonos típus kijelölése
 Select same type in frame	Azonos típus kijelölése a keretben
 Select the devices to number on the page.	Jelölje ki az oldalon a számozandó készülékeket.
 Select wire	Vezeték kiválasztása
 Select wires on this page	Vezetékek kijelölése ezen az oldalon
+Selected pages: {}	Kijelölt oldalak: {}
 Selection ({})	Kijelölés ({})
 Selection: {}	Kijelölés: {}
 Selective up to (kA)	Szelektív eddig (kA)
@@ -3107,6 +3128,7 @@ Servers	Kiszolgálók
 Service space in front	Szervizterület elöl
 Session log	Munkamenetnapló
 Set base point	Bázispont beállítása
+Set by a click	Megadás kattintással
 Set by hand	Kézi beállítás
 Set length	Megadott hossz
 Set the cable lengths to the planned cut lengths	A kábelhosszak beállítása a tervezett vágási hosszakra
@@ -3118,6 +3140,7 @@ Settings scheme (JSON)	Beállításséma (JSON)
 Settings taken over: {}	Beállítások átvéve: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Beállítások, majd a program minden lépéséhez egy sorokból álló szakasz. A kapcsos zárójelben lévő neveket a program helyettesíti; nagybetűvel írva a szöveg is nagybetűs lesz.
 Settings…	Beállítások…
+Several pages marked in the page list become one macro	Az oldallistában megjelölt több oldalból egy makró lesz
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Több ablak is van a mutató alatt: kattintson arra, amelybe az objektumokat el szeretné helyezni, és húzza át őket újra.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Több ablak is van a mutató alatt: kattintson arra, amelybe az oldalt el szeretné helyezni, és húzza át újra az oldalt.
 Shade every second row	Minden második sor árnyékolása
@@ -3138,6 +3161,7 @@ Shortest profile	Legrövidebb profil
 Show	Megjelenítés
 Show a row of buttons for the view settings at the top of the 3D view	Gombsor megjelenítése a nézetbeállításokhoz a 3D nézet tetején
 Show all enclosures side by side at their places in the room	Az összes szekrény megjelenítése egymás mellett, a helyiségben elfoglalt helyükön
+Show all pages	Minden oldal megjelenítése
 Show all sections	Összes szakasz megjelenítése
 Show as list	Megjelenítés listaként
 Show as tiles	Megjelenítés csempékként
@@ -3196,6 +3220,7 @@ Shows the observer in the lighting view	Megjeleníti a megfigyelőt a világít�
 Shows the page and the 3D view side by side in this workspace	Ebben a munkaterületben egymás mellett mutatja az oldalt és a 3D nézetet
 Shows the page as a second page in a window of its own, to move to another monitor	Az oldalt második oldalként mutatja saját ablakban, amely másik monitorra helyezhető
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Az oldalt saját ablakban mutatja a menüszalaggal, másik monitorra helyezhető; a szerkesztések összhangban maradnak a főablakkal
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Egy másik megnyitott projekt vagy egy projektfájl oldalait mutatja e projekt oldalai mellett; a kiválasztott oldalak az Ön által megadott struktúrával, nevekkel és készülékjelölésekkel másolódnak
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Az utoljára kattintott panelt (tulajdonságok, navigátor, eszköz, …) saját ablakban mutatja, amely másik monitorra helyezhető; a lapfül kihúzása az ablakból ugyanezt teszi
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	A projektszerveren mentett tulajdonságokat mutatja; itt módosíthatja őket, ha van rá joga, és senki sem zárolta a projektadatokat
 Shows the room in the lighting view	Megjeleníti a helyiséget a világítási nézetben
@@ -3237,6 +3262,7 @@ Slat distance	Lamellatávolság
 Slat width	Lamellaszélesség
 Slot depth	Horonymélység
 Slots	Slotok
+Small pictures of the pages selected in the Pages pane; a double click opens one	Az Oldalak panelen kijelölt oldalak kis képei; dupla kattintás megnyitja az oldalt
 Small points	Kis pontok
 Smallest	Legkisebb
 Smallest cross-section of control circuits	Vezérlőáramkörök legkisebb keresztmetszete
@@ -3415,6 +3441,7 @@ Taken over: {} mounting plates and planes, {} items changed	Átvett szerelőlapo
 Takes over the layers of a settings scheme, e.g. exported from another project	Átveszi egy beállításséma rétegeit, pl. egy másik projektből exportáltét
 Takes the comments as function texts (matched by address)	A megjegyzéseket funkciószövegként veszi át (cím alapján párosítva)
 Takes the connection point designations of all functions of this device from the function templates of its parts	A készülék összes funkciójának csatlakozásmegnevezéseit az alkatrészei funkciósablonjaiból veszi át
+Takes the item's own setting off: made as the machining strategy says of its surface	Törli az elem saját beállítását: úgy készül, ahogy a megmunkálási stratégia a felületéről mondja
 Takes the point out of the route	Kiveszi a pontot az útvonalból
 Takes the rights of the role away, whatever other grants give	Visszavonja a szerepkör jogosultságait, függetlenül attól, hogy más hozzárendelések mit adnak
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	A legkisebb súlyú utat választja: hossza rácslépésekben, töréspontonként 1,2 és keresztezett vezetékenként 1,5. Ki: a vezetékek megnyúlnak, és megtartják a sarkaikat.
@@ -3483,6 +3510,7 @@ The connection runs from {} to {} now	A kapcsolat most innen: {}, ide: {}
 The connection was removed at the break point	A töréspontnál az összeköttetés törölve lett
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Az összeköttetések a réteg vonaltípusával és vonalvastagságával rajzolódnak, és a színével ott, ahol nem mutatnak érszínt; a réteg elrejtése nem rejti el őket
 The coordinates start from the page origin again	A koordináták ismét a lap origójától indulnak
+The copies are inserted after page {}	A másolatok a(z) {} oldal után kerülnek be
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	A másolat a projektszerveren mentett állapotból készül. Azok a módosítások, amelyeket más felhasználók még nem mentettek, nem részei. A munkamenetek, zárolások és hozzáférési jogok nem másolódnak; az eredeti változatlan marad.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Az utolsó munkamenet másolata olyan módosításokat tartalmazhat, amelyek a javított mappából hiányoznak: nyitva marad, a javított projekt pedig saját ablakban nyílik meg.
 The crossed wires get free cores of the cable in order	A keresztezett vezetékek sorban megkapják a kábel szabad ereit
@@ -3636,6 +3664,7 @@ The plugin of wiring is switched off	A huzalozás bővítménye ki van kapcsolva
 The plugin {} is switched off	A(z) {} bővítmény ki van kapcsolva
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	A korábbi munkamenetekből megőrzött bővítmények nem olvashatók. Változatlanul maradnak; a most fájlból betöltött bővítmények csak erre a munkamenetre szólnak.
 The plugins of the last session are still being read. Try again in a moment.	Az utolsó munkamenet bővítményeinek olvasása még tart. Próbálja újra egy pillanat múlva.
+The point of the page the macro hangs on the cursor by when it is inserted	Az oldal azon pontja, amelynél a makró beszúráskor a kurzorhoz kapcsolódik
 The point the handle is on; choosing one moves the item there	A pont, amelyen a fogópont van; a választás oda mozgatja az elemet
 The point the item is held by when it is moved or mounted	A pont, amelynél az elemet mozgatáskor vagy szereléskor fogják
 The point's coordinates in the coordinate reference system	A pont koordinátái a koordináta-rendszerben
@@ -4219,6 +4248,7 @@ vertical	függőleges
 with bus cables	buszkábelekkel
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y a bázisponttól · @dx dy vagy @hossz<szög az utolsó ponttól · !x y a lapon (mindig mm, rácsegységben is; fok az óramutatóval ellentétesen) · Enter az üres mezőben befejezi az alakzatot
+x {} mm, y {} mm	x {} mm, y {} mm
 x {}, z {}	x {}, z {}
 {rung} in the text is the number of the rung.	A szövegben {rung} a létrafok száma.
 {}   {} m east, {} m north of the reference point	{}   {} m-re keletre, {} m-re északra a referenciaponttól
@@ -4558,6 +4588,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ Kép
 ➕ Insert (click into the page)	➕ Beszúrás (kattintson az oldalra)
 ➕ Insert as new page	➕ Beszúrás új oldalként
+➕ Insert as new pages	➕ Beszúrás új oldalakként
 ➕ Label	➕ Felirat
 ➕ Line	➕ Vonal
 ➕ Place property	➕ Tulajdonság elhelyezése

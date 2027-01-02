@@ -10,6 +10,7 @@ use crate::model::{natural_cmp, Project};
 use crate::panel::{doors, DoorLeaf, Enclosure, Face, Fastening, ItemKind, PanelItem, PanelRotation, Sheet};
 use crate::parts::vec3::{add, cross, dot, norm, scale, sub, Tri, V3};
 use crate::parts::{variant::resolve, Cutout, Part, PlacedCutout};
+use crate::model::manufacturing::HolesFrom;
 pub use crate::model::panel::{CutoutForm, CutoutShape, FerruleCode, Termination, WireTermination};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use std::borrow::Cow;
@@ -72,16 +73,40 @@ pub fn line_positions(len: f32, end: f32, pitch: f32) -> Vec<f32> {
     (0..=n).map(|i| end + span * i as f32 / n as f32).collect()
 }
 
+/// Positions along a length (from its start) counted from one end: `end` from it, then every `pitch`, and a last one
+/// `end` from the other end, unless one is that near to it already.
+fn counted_positions(len: f32, end: f32, pitch: f32, from: HolesFrom) -> Vec<f32> {
+    if from == HolesFrom::Even || len <= 2.0 * end + 1.0 {
+        return line_positions(len, end, pitch);
+    }
+    let last = len - end;
+    let n = ((last - end) / pitch).floor() as usize;
+    let mut v: Vec<f32> = (0..=n).map(|i| end + pitch * i as f32).collect();
+    if last - v[n] > end {
+        v.push(last);
+    }
+    if from == HolesFrom::End {
+        v = v.into_iter().rev().map(|t| len - t).collect();
+    }
+    v
+}
+
+/// The positions of the holes along a mounting rail or a cable duct, counted from the side the project says.
+fn hole_positions(it: &PanelItem, prj: &Project, end: f32, pitch: f32) -> Vec<f32> {
+    let s = &prj.layout.manufacturing.strategy;
+    counted_positions(it.length(), end, pitch, if it.horizontal() { s.holes_from_x } else { s.holes_from_y })
+}
+
 /// The fixing points of a mounting rail along it (mm from its start): [`RAIL_HOLES`],
 /// on a perforated rail each in the slot nearest to it, so that the screw or rivet goes
 /// through the slot.
-pub fn rail_fixings(it: &PanelItem, parts: &[Part]) -> Vec<f32> {
+pub fn rail_fixings(it: &PanelItem, prj: &Project) -> Vec<f32> {
     use crate::parts::mechanics::{rail_slots, RailProfile};
-    let part = part_of(it, parts);
+    let part = part_of(it, &prj.parts);
     let profile = part.as_deref().map_or(RailProfile::TopHat { perforated: true }, RailProfile::of);
     let len = it.length();
     let (end, pitch, _) = RAIL_HOLES;
-    let at = line_positions(len, end, pitch);
+    let at = hole_positions(it, prj, end, pitch);
     let slots = if profile == (RailProfile::TopHat { perforated: true }) { rail_slots(len) } else { Vec::new() };
     if slots.is_empty() {
         return at;
@@ -131,12 +156,12 @@ fn hole(item: u64, pos: P, thread: &str) -> Hole {
 
 /// Holes of one item by its fastening (devices on rails, glued or clipped items need
 /// none; weld studs are fixing points without a hole).
-pub fn item_holes(it: &PanelItem, parts: &[Part]) -> Vec<Hole> {
-    let fastening = Fastening::resolve(it, part_of(it, parts).as_deref());
+pub fn item_holes(it: &PanelItem, prj: &Project) -> Vec<Hole> {
+    let fastening = Fastening::resolve(it, part_of(it, &prj.parts).as_deref());
     if !fastening.has_points() {
         return Vec::new();
     }
-    pattern_holes(it, parts)
+    pattern_holes(it, prj)
         .into_iter()
         .map(|h| if h.thread_size.is_empty() { Hole { fastening, ..h } } else { hole_with(h.item, h.pos, &h.thread_size, fastening) })
         .collect()
@@ -174,10 +199,10 @@ pub fn turned_with(it: &PanelItem, part: &Part, q: P) -> P {
 
 /// Fixing points of an item as tapped holes (the pattern, independent of the
 /// fastening).
-fn pattern_holes(it: &PanelItem, parts: &[Part]) -> Vec<Hole> {
+fn pattern_holes(it: &PanelItem, prj: &Project) -> Vec<Hole> {
     let along = |(end, pitch, thread): (f32, f32, &str)| {
         let (a, _) = it.center_line();
-        line_positions(it.length(), end, pitch)
+        hole_positions(it, prj, end, pitch)
             .into_iter()
             .map(|t| hole(it.id, if it.horizontal() { p(a.x + t, a.y) } else { p(a.x, a.y + t) }, thread))
             .collect::<Vec<_>>()
@@ -185,7 +210,7 @@ fn pattern_holes(it: &PanelItem, parts: &[Part]) -> Vec<Hole> {
     match it.kind {
         ItemKind::Rail => {
             let (a, _) = it.center_line();
-            rail_fixings(it, parts).into_iter().map(|t| hole(it.id, if it.horizontal() { p(a.x + t, a.y) } else { p(a.x, a.y + t) }, RAIL_HOLES.2)).collect()
+            rail_fixings(it, prj).into_iter().map(|t| hole(it.id, if it.horizontal() { p(a.x + t, a.y) } else { p(a.x, a.y + t) }, RAIL_HOLES.2)).collect()
         }
         ItemKind::Duct => along(DUCT_HOLES),
         ItemKind::Busbar => {
@@ -202,7 +227,7 @@ fn pattern_holes(it: &PanelItem, parts: &[Part]) -> Vec<Hole> {
             v
         }
         ItemKind::Device | ItemKind::Accessory | ItemKind::MountingPlate => {
-            match part_hole_places(it, parts) {
+            match part_hole_places(it, &prj.parts) {
                 Some((thread, places)) => places.into_iter().map(|q| hole(it.id, q, &thread)).collect(),
                 None if it.kind!=ItemKind::MountingPlate && it.w > 2.0 * DEVICE_HOLE_INSET && it.h > 2.0 * DEVICE_HOLE_INSET => {
                     let i = DEVICE_HOLE_INSET;
@@ -216,8 +241,8 @@ fn pattern_holes(it: &PanelItem, parts: &[Part]) -> Vec<Hole> {
 }
 
 /// Drilling pattern of a mounting plate.
-pub fn holes(e: &Enclosure, parts: &[Part]) -> Vec<Hole> {
-    holes_on(e, parts, Face::Plate)
+pub fn holes(e: &Enclosure, prj: &Project) -> Vec<Hole> {
+    holes_on(e, prj, Face::Plate)
 }
 
 /// The side of a mounting plane drilled into the sheet of `face` from behind: the
@@ -257,27 +282,34 @@ pub const STANDOFF_THREAD: &str = "M6";
 
 /// Drilling pattern (and weld studs) of a face; of side 0 of a mounting plane the holes
 /// of both of its sides (its sheet is drilled once), those of its other side mirrored.
-/// Items that are not machined are left out ([`fixing_points`] has them).
-pub fn holes_on(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Hole> {
-    points_on(e, parts, face, machined)
+/// What is not machined is left out ([`machined`], [`fixing_points`] has it): the holes of
+/// the stand-offs, which are no items, where the surface is made by hand or only some items are made.
+pub fn holes_on(e: &Enclosure, prj: &Project, face: Face) -> Vec<Hole> {
+    let mf = &prj.layout.manufacturing;
+    points_on(e, prj, face, &|it| machined(prj, e, it, face), mf.only.is_none() && !mf.strategy.is_by_hand(e, face))
 }
 
 /// The fixing points of all items of a face as [`holes_on`], also of those whose holes the
 /// machine does not make: they are screwed on all the same.
-pub fn fixing_points(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Hole> {
-    points_on(e, parts, face, |_| true)
+pub fn fixing_points(e: &Enclosure, prj: &Project, face: Face) -> Vec<Hole> {
+    points_on(e, prj, face, &|_| true, true)
 }
 
-fn machined(it: &PanelItem) -> bool {
-    !it.not_machined
+/// The machine makes the holes and cutouts of an item in the sheet of `face`, which is the door
+/// for the front cutout of a device on the mounting plate.
+pub fn machined(prj: &Project, e: &Enclosure, it: &PanelItem, face: Face) -> bool {
+    let mf = &prj.layout.manufacturing;
+    mf.only.as_ref().is_none_or(|ids| ids.contains(&it.id)) && mf.strategy.machines(e, it, face)
 }
 
-fn points_on(e: &Enclosure, parts: &[Part], face: Face, of: fn(&PanelItem) -> bool) -> Vec<Hole> {
-    let mut v: Vec<Hole> = e.items.iter().filter(|it| it.face == face && of(it)).flat_map(|it| item_holes(it, parts)).collect();
+fn points_on(e: &Enclosure, prj: &Project, face: Face, of: &dyn Fn(&PanelItem) -> bool, standoffs: bool) -> Vec<Hole> {
+    let mut v: Vec<Hole> = e.items.iter().filter(|it| it.face == face && of(it)).flat_map(|it| item_holes(it, prj)).collect();
     if let Some((back, w)) = back_of(e, face) {
-        v.extend(e.items.iter().filter(|it| it.face == back && of(it)).flat_map(|it| item_holes(it, parts)).map(|h| Hole { pos: p(w - h.pos.x, h.pos.y), ..h }));
+        v.extend(e.items.iter().filter(|it| it.face == back && of(it)).flat_map(|it| item_holes(it, prj)).map(|h| Hole { pos: p(w - h.pos.x, h.pos.y), ..h }));
     }
-    v.extend(standoff_holes(e, face));
+    if standoffs {
+        v.extend(standoff_holes(e, face));
+    }
     v.sort_by(|a, b| a.pos.y.total_cmp(&b.pos.y).then(a.pos.x.total_cmp(&b.pos.x)));
     v
 }
@@ -624,17 +656,17 @@ fn front_cutouts(part: &Part) -> Vec<PlacedCutout> {
 /// glands), and in the door those of the devices on the mounting plate behind it whose
 /// parts have a front cutout. Items that are not machined are left out ([`all_openings`]
 /// has them).
-pub fn openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
-    openings_of(e, parts, face, machined)
+pub fn openings(e: &Enclosure, prj: &Project, face: Face) -> Vec<Opening> {
+    openings_of(e, &prj.parts, face, &|it| machined(prj, e, it, face))
 }
 
 /// The openings of all items of a face as [`openings`], also of those whose cutouts the
 /// machine does not make.
 pub fn all_openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
-    openings_of(e, parts, face, |_| true)
+    openings_of(e, parts, face, &|_| true)
 }
 
-fn openings_of(e: &Enclosure, parts: &[Part], face: Face, of: fn(&PanelItem) -> bool) -> Vec<Opening> {
+fn openings_of(e: &Enclosure, parts: &[Part], face: Face, of: &dyn Fn(&PanelItem) -> bool) -> Vec<Opening> {
     let mut v = Vec::new();
     // The sheet of a mounting plane: also what is cut into it from its other side.
     if let Some((back, w)) = back_of(e, face) {
@@ -698,9 +730,9 @@ pub fn sheet_from_key(e: &Enclosure, key: &str) -> Option<Sheet> {
 
 /// The holes of a sheet ([`holes_on`]) in its own coordinates: a hole is on the leaf it
 /// is drilled in, measured from the leaf's left edge.
-pub fn sheet_holes(e: &Enclosure, parts: &[Part], s: impl Into<Sheet>) -> Vec<Hole> {
+pub fn sheet_holes(e: &Enclosure, prj: &Project, s: impl Into<Sheet>) -> Vec<Hole> {
     let s = s.into();
-    holes_within(e, s, holes_on(e, parts, s.face))
+    holes_within(e, s, holes_on(e, prj, s.face))
 }
 
 /// Those of the holes of a face that are on sheet `s`, in its coordinates.
@@ -717,9 +749,9 @@ fn holes_within(e: &Enclosure, s: Sheet, all: Vec<Hole>) -> Vec<Hole> {
 /// opening reaching over the joint between two leaves: a straight rectangle is cut on
 /// each leaf as far as it reaches onto it; a round or turned one, a slot, a hexagon and an octagon stay on the leaf under
 /// its middle, reaching over its edge ([`over_edge`]).
-pub fn sheet_openings(e: &Enclosure, parts: &[Part], s: impl Into<Sheet>) -> Vec<Opening> {
+pub fn sheet_openings(e: &Enclosure, prj: &Project, s: impl Into<Sheet>) -> Vec<Opening> {
     let s = s.into();
-    openings_within(e, s, openings(e, parts, s.face))
+    openings_within(e, s, openings(e, prj, s.face))
 }
 
 /// Those of the openings of a face that are on sheet `s`, in its coordinates.
@@ -754,19 +786,20 @@ pub struct Unsure {
     /// Without drilling data: their holes are assumed in two corners, their cutout in the
     /// door by their kind or outline.
     pub assumed: Vec<u64>,
-    /// Not machined, by their own switch.
+    /// Not machined, by their own switch or as their surface.
     pub left_out: Vec<u64>,
 }
 
 /// The items with a hole or cutout in a sheet that is assumed or left out.
-pub fn unsure(e: &Enclosure, parts: &[Part], s: impl Into<Sheet>) -> Unsure {
+pub fn unsure(e: &Enclosure, prj: &Project, s: impl Into<Sheet>) -> Unsure {
     let s = s.into();
-    let holes: HashSet<u64> = holes_within(e, s, fixing_points(e, parts, s.face)).iter().map(|h| h.item).collect();
+    let parts = &prj.parts;
+    let holes: HashSet<u64> = holes_within(e, s, fixing_points(e, prj, s.face)).iter().map(|h| h.item).collect();
     let cuts: HashSet<u64> = openings_within(e, s, all_openings(e, parts, s.face)).iter().map(|o| o.item).collect();
     let mut out = Unsure::default();
     for it in &e.items {
         let (drilled, cut) = (holes.contains(&it.id), cuts.contains(&it.id));
-        if it.not_machined && (drilled || cut) {
+        if (drilled || cut) && !machined(prj, e, it, s.face) {
             out.left_out.push(it.id);
         } else if (drilled && holes_assumed(it, parts)) || (cut && cutout_assumed(it, parts)) {
             out.assumed.push(it.id);
@@ -889,12 +922,12 @@ fn kind_label(i: usize) -> String {
 
 /// The drilling patterns of the faces of an enclosure that have holes or cutouts (the
 /// mounting plate first): the holes of [`holes_on`] and the openings of [`openings`].
-pub fn drilling(e: &Enclosure, parts: &[Part]) -> Vec<FaceDrilling> {
+pub fn drilling(e: &Enclosure, prj: &Project) -> Vec<FaceDrilling> {
     let mut out = Vec::new();
     for sheet in sheets(e) {
         let (fw, fh) = sheet.size(e);
-        let holes = sheet_holes(e, parts, sheet);
-        let opens = sheet_openings(e, parts, sheet);
+        let holes = sheet_holes(e, prj, sheet);
+        let opens = sheet_openings(e, prj, sheet);
         if holes.is_empty() && opens.is_empty() {
             continue;
         }
@@ -948,12 +981,12 @@ pub fn nc_csv(prj: &Project, enc: usize, sheet: impl Into<Sheet>) -> String {
     let title = sheet.title(e);
     let name = |id: u64| e.item(id).map(|i| if i.kind == ItemKind::Device { i.tag.clone() } else { i.kind.title().to_string() }).or_else(|| crate::panel::plane(e, id).map(|pl| pl.name.clone())).unwrap_or_default();
     let mut out = String::from("Enclosure;Face;Item;Operation;X;Y;Diameter;Thread;Width;Height;Angle;Radius\n");
-    for h in sheet_holes(e, &prj.parts, sheet) {
+    for h in sheet_holes(e, prj, sheet) {
         let op = if h.only_drilled() { "Drill" } else { h.fastening.operation() };
         let thread = if h.fastening == Fastening::Tapped { &h.thread } else { &h.thread_size };
         let _ = writeln!(out, "{};{title};{};{op};{};{};{};{};;;;", e.name, name(h.item), csv_num(h.pos.x), csv_num(fh - h.pos.y), csv_num(h.diameter), thread);
     }
-    for o in sheet_openings(e, &prj.parts, sheet) {
+    for o in sheet_openings(e, prj, sheet) {
         let (op, dia) = match o.shape {
             _ if o.round => ("Cutout round", csv_num(o.w)),
             CutoutShape::Hexagon => ("Cutout hexagonal", String::new()),
