@@ -610,6 +610,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "page_numbers" => check_page_numbers(prj),
         "bill_numbers" => check_bill_numbers(prj, &an.index, an, &an.ends),
         "monitored_parts" => crate::monitored::problems(prj, &an.index, an, &an.ends),
+        "open_tags" => check_open_tags(prj),
         "interruption_directions" => check_interruption_directions(prj, &an.index),
         "symbol_inputs" => openecraft_core::symbol_inputs::problems(prj),
         "route_rules" => openecraft_core::routing3d::manual::rule_problems(prj, an),
@@ -655,7 +656,7 @@ fn odd_demo() -> Project {
     odd.bill_numbers.numbers.insert(odd.parts[0].number.clone(), 1);
     // A part the project does not use.
     odd.monitored_parts.push(openecraft_core::model::monitored::MonitoredPart { part: "NOT.USED".into(), allowed: 1, ..Default::default() });
-
+    odd.cables.push(openecraft_core::model::Cable { id: 999_003, tag: "-W99?".into(), ..Default::default() });
     odd.wire_settings.wiring_rules.0.push(openecraft_core::model::wiring_rules::WiringRule { first: "-ZZ*".into(), ..Default::default() });
     let applies_to = openecraft_core::routing3d::RuleTarget::Route("-K99:1|-K99:2".into());
     odd.layout.route_rules.push(openecraft_core::routing3d::RouteRule { id: 999_001, applies_to, ..Default::default() });
@@ -955,7 +956,7 @@ fn the_samples_load_the_same_with_the_shields_of_their_cables_on_the_rows() {
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
     let names: Vec<&str> = declared.iter().map(|c| c.name.as_str()).collect();
-    for name in ["cable_sizing", "short_circuit", "terminal_clamps", "installation", "assembly_ratings", "busbar_ratings", "emc", "rule_sets", "clamp_wires", "twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "required_accessories", "main_functions", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "bill_numbers", "monitored_parts", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores", "core_count_mismatch", "symbol_inputs", "mounting_pages", "duct_fill", "climate", "connection_symbols", "cable_definitions", "safety", "wiring_marks", "ferrule_sizes", "preplanning", "field_wiring", "buildings", "grid_operator", "routing_3d", "harnesses", "moved_lines"] {
+    for name in ["open_tags", "cable_sizing", "short_circuit", "terminal_clamps", "installation", "assembly_ratings", "busbar_ratings", "emc", "rule_sets", "clamp_wires", "twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "required_accessories", "main_functions", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "bill_numbers", "monitored_parts", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores", "core_count_mismatch", "symbol_inputs", "mounting_pages", "duct_fill", "climate", "connection_symbols", "cable_definitions", "safety", "wiring_marks", "ferrule_sizes", "preplanning", "field_wiring", "buildings", "grid_operator", "routing_3d", "harnesses", "moved_lines"] {
         assert!(names.contains(&name), "{name} declares its areas");
     }
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
@@ -1605,6 +1606,24 @@ fn cable_cores_report_stale_rows_keys_and_shields_and_a_connection_carried_twice
     let found: Vec<String> = check_cable_cores(&prj, &open, &connections).iter().map(|i| i.message()).collect();
     assert_eq!(found.len(), 4, "{found:?}");
     assert!(found.iter().any(|m| m.contains("is carried by 2 cores")) && found.iter().any(|m| m.contains("is not drawn")), "{found:?}");
+}
+
+#[test]
+fn a_pair_of_one_core_is_reported() {
+    let mut prj = demo_project();
+    prj.normalize();
+    let open = Netlist::build(&prj, false);
+    let connections = openecraft_core::netlist::connections(&prj, &Netlist::build(&prj, true), &open);
+    let before = check_cable_cores(&prj, &open, &connections).len();
+    let mut found = |pairs: &str| {
+        prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap().core_pairs = pairs.into();
+        check_cable_cores(&prj, &open, &connections).iter().map(|i| i.message()).skip_while(|m| !m.contains("pair")).collect::<Vec<_>>()
+    };
+    assert!(found("1 1").is_empty());
+    let alone = found("1 1 2");
+    assert_eq!(alone.len(), 1, "{alone:?}");
+    assert!(alone[0].starts_with("-W1: pair 2 has only the core "), "{alone:?}");
+    assert_eq!(before, check_cable_cores(&demo_project(), &open, &connections).len());
 }
 
 /// Plan 2.29, PR 4: a core of a hose line carries a hose, one of a cable an electrical connection; a core on

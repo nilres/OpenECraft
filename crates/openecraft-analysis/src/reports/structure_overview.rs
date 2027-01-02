@@ -33,9 +33,11 @@ pub(super) fn structure_overview(prj: &Project) -> Table {
                 .map(|u| (u.id.clone(), structure::description(prj, a, &u.id), u.pages, u.devices.to_string()))
                 .collect(),
             Level::Page(kind) => codes.iter().filter(|c| c.kind == kind).map(|c| (c.id.clone(), c.description.clone(), c.pages, String::new())).collect(),
+            // No identifier of the structure.
+            Level::Type => Vec::new(),
         };
         for (id, description, pages, devices) in rows {
-            let page = prj.pages.iter().position(|pg| level.of(pg) == id);
+            let page = prj.pages.iter().position(|pg| level.of(prj, pg) == id);
             t.push(vec![level.title().into(), level.format(&id), description, pages.to_string(), devices], page.map(|p| (p, 0)));
         }
     }

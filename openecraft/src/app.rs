@@ -29,6 +29,7 @@ mod arrange_ui;
 mod assistant_ui;
 mod backstage;
 mod cable_numbering_ui;
+mod cable_selection_ui;
 mod cablegen_ui;
 mod cables_ui;
 mod cable_rename;
@@ -51,6 +52,7 @@ mod pane_windows_ui;
 mod project_windows_ui;
 mod files;
 mod find_ui;
+mod function_texts_ui;
 mod help_pane;
 mod insert_center_ui;
 mod layout_panes;
@@ -207,11 +209,17 @@ pub struct App {
     report_filter: String,
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
+    /// What does not go together when the dialog merges two devices, and the values chosen.
+    device_merge: openecraft_panes::app::device_merge_ui::MergeConflicts,
     /// The dialog for new devices without a symbol.
     new_device: Option<openecraft_panes::app::drawing_ui::NewDevice>,
+    /// The dialog with the function texts of a device.
+    function_texts: Option<function_texts_ui::Draft>,
     rename_cable: Option<cable_rename::Draft>,
     /// The Generate cables dialog.
     cable_gen: cablegen_ui::CableGen,
+    /// The Select cable parts dialog.
+    cable_selection: cable_selection_ui::CablePartSelection,
     /// The Number cables dialog.
     cable_numbering: cable_numbering_ui::CableNumbering,
     /// The picker of Replace symbol, while it is open.
@@ -256,7 +264,7 @@ pub struct App {
     parts_db: PartsDb,
     parts_ui: PartsUi,
     workspace: Workspace,
-    panel_ui: PanelUi,
+    panel_ui: Box<PanelUi>,
     /// The copy of the project the panel layout views and the parts management draw on.
     view_copy: openecraft_panes::app::ViewCopy,
     wiring_ui: WiringUi,
@@ -417,7 +425,7 @@ pub struct App {
     /// Language the texts kept between frames were made in.
     shown_lang: openecraft_i18n::Lang,
     /// Project server: shared projects and locks.
-    remote: crate::remote::Remote,
+    remote: Box<crate::remote::Remote>,
     /// The open project is a local copy of this server project (restored from the last
     /// session or closed on the server), not the shared project itself.
     recovery: Option<crate::startup::ServerProject>,
@@ -463,7 +471,7 @@ pub struct App {
     assistant: crate::assistant::Assistant,
     plugins_ui: plugins_ui::PluginsUi,
     /// The autosaved project and parts database (IndexedDB in the browser).
-    autosave: crate::autosave::Autosave,
+    autosave: Box<crate::autosave::Autosave>,
     /// The project folders kept on the browser's private file system (none on the desktop).
     browser: Option<crate::browser_projects::BrowserProjects>,
     /// The project is a folder of the browser's file system another tab edits: shown, not saved.
@@ -801,10 +809,13 @@ impl App {
             unplaced_pane: Default::default(),
             report_filter: String::new(),
             rename_device: None,
+            device_merge: Default::default(),
             new_device: None,
+            function_texts: None,
             rename_cable: None,
             cable_gen: Default::default(),
             cable_numbering: Default::default(),
+            cable_selection: Default::default(),
             replace_symbol: None,
             bulk_replace: Default::default(),
             format: None,
@@ -830,7 +841,7 @@ impl App {
             parts_db,
             parts_ui,
             workspace,
-            panel_ui: PanelUi::default(),
+            panel_ui: Box::default(),
             view_copy: Default::default(),
             wiring_ui: WiringUi::default(),
             simulation: Default::default(),
@@ -927,7 +938,7 @@ impl App {
             session_log: Default::default(),
             title: String::new(),
             shown_lang: openecraft_i18n::lang(),
-            remote,
+            remote: Box::new(remote),
             recovery,
             reconnect: None,
             link: None,
@@ -957,7 +968,7 @@ impl App {
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
             plugins_ui: plugins_ui::PluginsUi::with_folders(plugin_folders).with_trusted(script_triggers).with_store(stored::app_store(), &cc.egui_ctx, disabled_plugins).with_asks(asks),
-            autosave,
+            autosave: Box::new(autosave),
             browser,
             browser_read_only: false,
             text_heights: BTreeSet::new(),
@@ -1759,6 +1770,9 @@ impl App {
     fn leave_project_state(&mut self) {
         self.drop_waiting();
         self.rename_cable = None;
+        self.device_merge = Default::default();
+        self.function_texts = None;
+        self.eng.optimize.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
@@ -1803,6 +1817,9 @@ impl App {
         openecraft_ui::row_menu::close_all();
         self.drop_waiting();
         self.rename_cable = None;
+        self.device_merge = Default::default();
+        self.function_texts = None;
+        self.eng.optimize.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.bulk_replace = Default::default();
@@ -2166,13 +2183,24 @@ impl App {
     // ------------------------------------------------------------------ pages
 
     fn add_page(&mut self, kind: PageKind) {
+        self.add_page_of(kind, "");
+    }
+
+    /// Adds a page of kind `kind` and the page type `key` (empty: the built-in one) after the page shown.
+    fn add_page_of(&mut self, kind: PageKind, key: &str) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
         let mut page = at;
-        let defaults = self.shell.mounting_defaults.clone();
+        let mounting_defaults = self.shell.mounting_defaults.clone();
+        let model_defaults = self.shell.model_defaults.clone();
         match edit_copy(&mut self.session, "add_page", |prj| {
             page = ops::add_page(prj, kind, at);
             if matches!(kind, PageKind::Mounting(_)) {
-                prj.pages[page].mounting_defaults = defaults;
+                prj.pages[page].mounting_defaults = mounting_defaults;
+            } else if matches!(kind, PageKind::Model(_)) {
+                prj.pages[page].model.defaults = model_defaults;
+            }
+            if !key.is_empty() {
+                prj.pages[page].type_key = prj.type_key_for(kind, key, &prj.pages[page].name, &prj.pages[page].symbols)?;
             }
             Ok(())
         }) {
