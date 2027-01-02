@@ -159,8 +159,7 @@ pub fn page_of(prj: &Project, id: u64) -> Option<&Page> {
 
 /// The function text of the function of `s` as the pages show it.
 pub fn function_text(prj: &Project, s: &SymbolInst) -> String {
-    let f = prj.function_of(s);
-    shown(prj, FUNCTION_TEXT, page_of(prj, f.id), &f.function_text)
+    shown(prj, FUNCTION_TEXT, page_of(prj, prj.function_of(s).id), &prj.function_of(s).function_text)
 }
 
 #[cfg(test)]
