@@ -540,6 +540,19 @@ quitte le volet de la page. Bouger ou appuyer la souris sur la page rend la page
 pointeur ; F9 affiche ou masque le curseur. Les touches restent à un champ de texte qui a
 le clavier ; elles se changent dans *Fichier › Paramètres › Touches et gestes*.
 
+Quand plusieurs symboles sont sélectionnés, le volet *Propriétés* liste sous les autres cartes
+les propriétés que leurs appareils et leurs fonctions ont en commun, chaque liste avec un
+filtre et *Uniquement avec valeurs*. Une valeur partagée est montrée, *(plusieurs)* figure là
+où elles diffèrent, et une valeur héritée apparaît en pâle. Une saisie vaut pour tous en une
+seule étape d'annulation, ou pour aucun si l'un la refuse ; le bouton *Supprimer la valeur* à
+côté du champ supprime les valeurs de tous. Un champ vide ne change rien là où les valeurs
+diffèrent, et Échap abandonne ce qui a été tapé. Ce qui nomme un seul objet (désignation,
+numéro et étage de borne, adresse et voie API, conducteur) n'est pas listé. *Accueil ›
+Rechercher › Sélectionner le même type*, aussi dans le menu contextuel de la sélection, ajoute
+tout ce qui est du même type sur la page : mêmes symboles, fils, textes, formes du même genre ;
+les éléments d'un calque masqué ou verrouillé sont laissés de côté. Commande : `set_properties`
+avec `objects`.
+
 ## Textes
 
 Textes libres avec rotation (0 … 359°, par exemple lisibles vers le haut le long d'un
