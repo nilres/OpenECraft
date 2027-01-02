@@ -23,7 +23,7 @@ pub struct Need {
     /// Cores to leave free.
     pub spares: usize,
     pub cross_section: Option<f32>,
-    /// The highest voltage of its potentials, in volts.
+    /// The highest voltage of its potentials, in volts, whatever their polarity.
     pub voltage: Option<f32>,
     /// Some of its potentials have no voltage defined: `voltage` may be too low.
     pub voltage_open: bool,
@@ -142,7 +142,7 @@ pub fn need(prj: &Project, carried: &Carried, c: &Cable, spares: u32, spares_fro
     let mut need = Need { cores: of(Kind::Conductor), protective: of(Kind::Protective), shields: of(Kind::Shield), cross_section: cross_section_mm2(&c.cross_section), ..Default::default() };
     need.spares = if need.used() >= spares_from as usize { spares as usize } else { 0 };
     for k in on.iter().filter(|k| !protective(prj, k)) {
-        let given = [&k.potential, &k.net].into_iter().find_map(|n| prj.potential(n)).and_then(|p| crate::sizing::parse_voltage(&p.voltage));
+        let given = [&k.potential, &k.net].into_iter().find_map(|n| prj.potential(n)).and_then(|p| crate::units::voltage_size(&p.voltage));
         match given {
             Some(v) => need.voltage = Some(need.voltage.map_or(v, |u: f32| u.max(v))),
             None => need.voltage_open = true,

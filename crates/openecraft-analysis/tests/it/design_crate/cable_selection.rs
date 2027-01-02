@@ -134,6 +134,23 @@ fn the_need_takes_the_highest_voltage_and_the_spares_from_their_limit() {
     assert!(known.voltage.is_some_and(|v| v >= 230.0) && !known.voltage_open);
 }
 
+/// The insulation does not care for the polarity: -48 V needs a cable for 48 V.
+#[test]
+fn a_negative_potential_needs_a_cable_for_its_size() {
+    let mut prj = motor();
+    let conns = drawn(&prj);
+    let c = prj.cables[0].clone();
+    for name in conns.iter().filter(|k| k.cable == c.tag).map(|k| k.net.clone()).collect::<std::collections::BTreeSet<_>>() {
+        prj.potentials.push(PotentialDef { name, kind: PotentialKind::Other, voltage: "-48 V DC".into(), ..Default::default() });
+    }
+    for (n, volts) in [("LOW", "24 V"), ("FIT", "60 V")] {
+        part(&mut prj, n, "1 2 3 4 GNYE", "2.5 mm²", volts);
+    }
+    let need = need(&prj, &Carried::of(&prj, &conns), &c, 0, 0);
+    assert_eq!((need.voltage, need.voltage_open), (Some(48.0), false));
+    assert_eq!(number(&prj, &need, &list(&[("LOW", 0.0), ("FIT", 0.0)])).as_deref(), Some("FIT"));
+}
+
 /// A phase on the green-yellow core has its colour, but needs a core for a phase.
 #[test]
 fn a_phase_on_the_protective_core_counts_as_a_phase() {

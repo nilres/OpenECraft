@@ -1,0 +1,1 @@
+- **Choosing cable parts:** a potential of `-48 V` counts with its size, so that no cable for a lower voltage is taken.
