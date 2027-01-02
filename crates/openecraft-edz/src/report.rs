@@ -30,6 +30,14 @@ pub enum Kind {
     EdzZip,
     /// The ZIP package of an enclosure configurator.
     Package,
+    /// An Asset Administration Shell.
+    Shell,
+    /// A DXF package of the EPLAN Data Portal.
+    PortalDrawings,
+    /// Packages of WSCAD Universe (`.wspak`).
+    Wscad,
+    /// Views and models of a part.
+    CadPackage,
     /// Another ZIP archive ([`crate::zipped`]).
     Zip,
     EplanXml,
@@ -46,7 +54,15 @@ impl Kind {
             return if bytes.starts_with(b"PK") { Kind::EdzZip } else { Kind::Edz };
         }
         if crate::package::is_zip(bytes) {
-            return if crate::zipped::is_package(bytes) { Kind::Package } else { Kind::Zip };
+            use crate::zipped::Format;
+            return match Format::of_archive(bytes) {
+                Some(Format::Configurator) => Kind::Package,
+                Some(Format::Shell) => Kind::Shell,
+                Some(Format::PortalDrawings) => Kind::PortalDrawings,
+                Some(Format::Wscad) => Kind::Wscad,
+                Some(Format::Cad) => Kind::CadPackage,
+                None => Kind::Zip,
+            };
         }
         let utf16 = bytes.starts_with(&[0xFF, 0xFE]) || bytes.starts_with(&[0xFE, 0xFF]);
         if bytes.is_empty() || (!utf16 && std::str::from_utf8(bytes).is_err()) {
@@ -71,6 +87,10 @@ impl Kind {
             Kind::Edz => tr("EDZ archive (7-Zip)").into(),
             Kind::EdzZip => tr("EDZ archive (ZIP)").into(),
             Kind::Package => tr("ZIP package of an enclosure configurator").into(),
+            Kind::Shell => tr("Asset Administration Shell (AASX)").into(),
+            Kind::PortalDrawings => tr("DXF package of the EPLAN Data Portal").into(),
+            Kind::Wscad => tr("Package of WSCAD Universe (.wspak)").into(),
+            Kind::CadPackage => tr("ZIP package with views or models of a part").into(),
             Kind::Zip => tr("ZIP archive").into(),
             Kind::EplanXml => tr("EPLAN parts XML").into(),
             Kind::Bmecat => "BMEcat".into(),
@@ -491,7 +511,7 @@ fn file_details(name: &str, bytes: &[u8], kind: Kind) -> String {
                 let _ = writeln!(out, "- Archive: {error}");
             }
         },
-        Kind::Package | Kind::Zip => match openecraft_core::zip::read_zip(bytes) {
+        Kind::Package | Kind::Shell | Kind::PortalDrawings | Kind::Zip | Kind::Wscad | Kind::CadPackage => match openecraft_core::zip::read_zip(bytes) {
             Ok(files) => archive_details(&mut out, &files),
             Err(error) => {
                 let _ = writeln!(out, "- Archive: {error}");

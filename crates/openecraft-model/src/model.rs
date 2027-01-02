@@ -77,6 +77,7 @@ pub mod protection;
 pub mod compare;
 pub mod comparison;
 pub mod workflow_bundle;
+pub mod member_numbering;
 pub mod connection;
 pub mod line;
 pub mod properties;
@@ -181,7 +182,7 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// by name ([`crate::symbols::Dash`]), which 0.1.8 cannot read, and the outlines of device boxes
 /// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports and the wiring
 /// order of a net ([`ConnDef::order`]) with the rules for it ([`wiring_rules`])
-/// and the one a release keeps ([`revision::Revision::wiring`]), which it would drop on a save, as it would the earth resistance of the supply ([`electrical::Supply::earth_resistance`]).
+/// and the one a release keeps ([`revision::Revision::wiring`]), which it would drop on a save, as it would the names of drawn shields ([`CableDef::shield_name`]) and the earth resistance of the supply ([`electrical::Supply::earth_resistance`]).
 /// A safety subsystem can be without a category and state an identical second channel ([`safety::Subsystem`]), both
 /// left out where they say nothing: 0.1.8 would read a missing category as category 3. The installation conditions
 /// can name the sizing tables and what those of the NFPA ask for ([`electrical::Conditions::nfpa`]), left out when not
@@ -235,6 +236,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// would drop on a save.
 /// The project can have a list of monitored parts ([`Project::monitored_parts`], roadmap F04.13), left out where there is
 /// none, which 0.1.8 would drop on a save.
+/// A terminal can be drawn in pieces ([`SymbolInst::piece`], roadmap F08.9), whose wires the builds before would take
+/// for open.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
 /// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
 ///
@@ -395,6 +398,9 @@ pub struct Project {
     /// The workflow bundles of the project (roadmap 2.53) and the comparison and import scheme it uses.
     #[serde(skip_serializing_if = "workflow_bundle::SchemeBundles::is_default")]
     pub scheme_bundles: workflow_bundle::SchemeBundles,
+    /// The numbering rules of terminals and plug pins kept by a name (roadmap F08.13).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub member_numberings: Vec<member_numbering::MemberNumbering>,
     /// The files collected from the links of the project (roadmap 3.23), each name once: a link `document:<name>`
     /// means the one of that name (`openecraft_core::collected_files`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -535,7 +541,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, scheme_bundles, collected_files, monitored_parts, component_classes, macro_update_schemes, bill_numbers, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, scheme_bundles, member_numberings, collected_files, monitored_parts, component_classes, macro_update_schemes, bill_numbers, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -580,6 +586,7 @@ impl Project {
             numbering_schemes: numbering_schemes.clone(),
             comparison_schemes: comparison_schemes.clone(),
             scheme_bundles: scheme_bundles.clone(),
+            member_numberings: member_numberings.clone(),
             collected_files: collected_files.clone(),
             monitored_parts: monitored_parts.clone(),
             component_classes: component_classes.clone(),
@@ -670,6 +677,7 @@ impl Default for Project {
             numbering_schemes: Vec::new(),
             comparison_schemes: Vec::new(),
             scheme_bundles: Default::default(),
+            member_numberings: Vec::new(),
             collected_files: Vec::new(),
             monitored_parts: Vec::new(),
             component_classes: Vec::new(),
@@ -2560,6 +2568,17 @@ pub struct SymbolInst {
     /// leaves the blocks as they are ([`terminal_blocks`], roadmap 2.21).
     #[serde(skip_serializing_if = "stored_default")]
     pub block: u64,
+    /// Terminals: drawn open, so that its sides are not connected. What
+    /// shows nets sees it open; the calculations reckon with it closed (roadmap F08.8, `netlist::as_drawn`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub opened: bool,
+    /// Terminals: a main terminal, which begins an area of its strip that reaches to the next one (roadmap F08.5,
+    /// `strips::areas`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub area_start: bool,
+    /// Main terminals: number of the part of their area; empty: the parts of the strip.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub area_part: String,
     /// The function template of its device's parts it was paired with: its place in the
     /// templates of the parts, from 1; 0 is none ([`crate::parts::pair_templates`], roadmap 2.22).
     #[serde(skip_serializing_if = "is_zero")]
@@ -2594,6 +2613,10 @@ pub struct SymbolInst {
     /// 2.19, [`crate::placements`]); 0: the symbol is a function itself.
     #[serde(skip_serializing_if = "is_zero")]
     pub function: u64,
+    /// A further placement of a terminal that shows some of its connection points at another place, wired there
+    /// (roadmap F08.9, [`SymbolInst::is_piece`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub piece: bool,
     /// A symbol of a main function that is not the main function of its device (roadmap 2.19,
     /// `set_main_function`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -2882,6 +2905,10 @@ impl Default for SymbolInst {
             level: None,
             sort_key: String::new(),
             block: 0,
+            opened: false,
+            piece: false,
+            area_start: false,
+            area_part: String::new(),
             template: 0,
             shield: 0,
             props: Vec::new(),
@@ -3527,6 +3554,10 @@ pub struct StripData {
     /// The lower side of the terminals is the external one in the reports instead of the upper side.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub external_below: bool,
+    /// The strip is one device: its main terminals ([`SymbolInst::area_start`]) begin no areas, and the parts are those of
+    /// the strip alone.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub no_main_terminals: bool,
     /// The reports the strip is left out of.
     #[serde(skip_serializing_if = "std::collections::BTreeSet::is_empty")]
     pub left_out: std::collections::BTreeSet<StripReport>,
@@ -5072,6 +5103,9 @@ pub struct CableDef {
     /// Draw a shield (ellipse around the crossing).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub shield: bool,
+    /// The shield of the cable the drawn one stands for, by its name ([`line::Shield::name`]); empty: none in particular.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub shield_name: String,
     /// How far the shield is from the middle of the line.
     #[serde(skip_serializing_if = "stored_default")]
     pub shield_offset: P,
@@ -5742,6 +5776,8 @@ impl Project {
     /// designation alone for one on the block of a terminal with another designation
     /// (`1`, `1+`, `1-`), which it names alone.
     pub fn terminal_key(&self, s: &SymbolInst) -> String {
+        // A piece has the key of its terminal.
+        let s = if s.is_piece() { self.function_of(s) } else { s };
         let base = if s.block != 0 && s.own_level().is_some() { terminal_blocks::base(self, s) } else { None };
         terminal_blocks::key(s, base.map(|b| b.label.as_str()))
     }

@@ -530,6 +530,7 @@ impl App {
                 if let Some(n) = v["wires_cut"].as_u64().filter(|n| *n > 0) {
                     self.notify(ctx, tr_fmt!("The new symbol cuts {} wires", n));
                 }
+                self.place_next_piece(ctx, &req);
             }
             Err(e) => self.notify_error(ctx, e),
         }
@@ -545,6 +546,19 @@ impl App {
                 self.editor.selection = [id].into();
             }
         }
+    }
+
+    /// Keeps the tool after a piece of a terminal while its part has connection points that nothing shows yet, so that each
+    /// further click draws the next piece; Esc ends it.
+    fn place_next_piece(&mut self, ctx: &egui::Context, req: &crate::editor::PlaceFunction) {
+        let prj = &self.session.prj;
+        let piece = prj.pages[req.page].symbols.iter().rev().find(|s| self.editor.selection.contains(&s.id)).filter(|s| s.is_piece());
+        let Some(terminal) = piece.map(|s| s.function) else { return };
+        let left = openecraft_core::strips::distributed::open_points(prj, terminal);
+        let Some(key) = prj.symbol(&req.symbol).map(|d| d.key).filter(|_| !left.is_empty()) else { return };
+        self.set_tool(Tool::Place(key));
+        self.editor.place_function = Some(terminal);
+        self.notify(ctx, tr_fmt!("Click to draw the next piece · connection points not drawn yet: {} · Esc to finish", left.join(", ")));
     }
 
     /// The other user of a shared project who holds a page `req` would change beside the one clicked: a function drawn
@@ -2196,7 +2210,7 @@ impl App {
     pub(super) fn follow_wire(&mut self, ctx: &egui::Context, wire: Option<u64>, extent: openecraft_core::potentials::Extent) {
         self.editor.tracking = wire.map(|w| crate::editor::Tracking::new(&self.session.prj, &self.session.analysis, w, extent));
         if let Some(t) = &self.editor.tracking {
-            let pages: Vec<&str> = t.pages().into_iter().filter_map(|p| self.session.prj.pages.get(p)).map(|pg| pg.name.as_str()).collect();
+            let pages: Vec<String> = t.pages().into_iter().filter_map(|p| self.session.prj.pages.get(p)).map(|pg| self.session.prj.page_full_name(pg)).collect();
             let text = tr_fmt!("Tracked over {} wires on pages {}", t.wires.len(), pages.join(", "));
             self.notify(ctx, text);
         }

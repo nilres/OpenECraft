@@ -697,6 +697,33 @@ mod released_pages {
     }
 
     #[test]
+    fn terminals_and_plug_pins_of_released_pages_are_numbered_only_in_the_next_revision() {
+        let p = Plugins::new(Vec::<String>::new());
+        let mut plugs = openecraft_core::sample::example("connector_handling").unwrap();
+        plugs.normalize();
+        for (mut prj, name, a) in [
+            (demo_project(), "number_terminals", json!({ "strip": "-X1", "start": 50 })),
+            (plugs, "number_plug_pins", json!({ "plug": "-X2", "start": 50, "letters": "replace" })),
+        ] {
+            revision::create(&mut prj, "A", "2026-10-01", "T. Tester", "First release", true);
+            let before = prj.clone();
+            let mut h = History::new(&prj);
+            let run = |prj: &mut Project, h: &mut History, start: bool| {
+                let mut a = args(a.clone());
+                a.insert("start_revision".into(), json!(start));
+                p.run_txn(p.command(name).unwrap(), h, prj, EngineOrigin::Mcp, true, &a).map(|_| ())
+            };
+            let e = run(&mut prj, &mut h, false).expect_err(name);
+            assert!(e.contains("start_revision") && crate::kind_of(&e) == crate::ErrorKind::Locked, "{name}: {e}");
+            assert!(prj == before && h.undo_steps() == 0, "{name}");
+            run(&mut prj, &mut h, true).unwrap_or_else(|e| panic!("{name}: {e}"));
+            assert!(prj != before && prj.pages.iter().any(|pg| !pg.locked), "{name}");
+            h.undo(&mut prj);
+            assert!(prj == before, "{name}");
+        }
+    }
+
+    #[test]
     fn a_page_locked_without_a_revision_gets_its_snapshot_first() {
         let (p, mut prj, tag, on) = released();
         prj.revisions.clear();
