@@ -76,6 +76,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Зона зорової задачі має ширину та глибину щонайменше 100 mm
 A task area lies between the floor and the ceiling at {} mm	Зона зорової задачі лежить між підлогою та стелею на висоті {} mm
 A template writes programs of sheets, not of copper bars	Шаблон записує програми для листів, а не для мідних шин
+A terminal has at most {} levels	Найбільша кількість ярусів клеми: {}
 A text of {} is closer than {} mm to a text of {}	Текст {} розташований ближче {} мм до тексту {}
 A text of {} is {} mm high, less than the least height of {} mm	Висота тексту {} дорівнює {} мм, менше найменшої висоти {} мм
 A text of {} is {} mm high, less than {} mm	Висота тексту {} дорівнює {} мм, менше {} мм
@@ -1242,6 +1243,8 @@ Manual switch NO	Ручний вимикач, замикальний
 Manual switch NO, latching	Ручний вимикач, замикальний, з фіксацією
 Manufacturer's table	Таблиця виробника
 Manufacturing line (stations as levels)	Виробнича лінія (станції як рівні)
+Mark at least two terminals to join	Позначте щонайменше дві клеми для об'єднання
+Mark at least {} terminals for {} levels	Позначте клем щонайменше {} для ярусів: {}
 Marker {}	Маркер {}
 Marking (CSV)	Маркування (CSV)
 Marking (Excel)	Маркування (Excel)
@@ -1437,6 +1440,7 @@ No wire {} in the list	У списку немає проводу {}
 No wires at the pins of {}	Немає проводів на контактах {}
 Nominal discharge current	Номінальний розрядний струм
 Non-return valve	Зворотний клапан
+None of the marked terminals has several levels	Жодна з позначених клем не має кількох ярусів
 Not a DWG file	Не є файлом DWG
 Not a DXF file	Не файл DXF
 Not a DXF file (binary DXF is not supported)	Не файл DXF (двійковий DXF не підтримується)
@@ -2367,6 +2371,7 @@ Terminal strip overview	Огляд клемних колодок
 Terminal strip {}	Клемна колодка {}
 Terminal strips and PLC addresses	Клемні колодки та адреси ПЛК
 Terminal {}	Клема {}
+Terminal {} is drawn with {} connection points, its template has {}	Клему {} намальовано з кількістю точок підключення {}, а в її шаблоні функцій їх {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Клема {} клемника {} має виріб {} своєї області: змініть виріб області біля її головної клеми
 Terminal, square (CH)	Клема, квадратна (CH)
 Termination (from)	Оконцювання (від)
@@ -2518,6 +2523,8 @@ The page {} belongs in {}	Сторінка {} має бути в {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Сторінки, накреслені вручну, з їхніми пристроями; без сторінок звітів, схем свердління та видів моделі
 The pages were changed after the submission; submit the revision again	Сторінки змінено після подання; подайте ревізію повторно
 The pairs the current passes through name connection point {}, which the definition does not have	Пари, через які проходить струм, називають точку підключення {}, якої немає у визначенні
+The part is a PE terminal, the terminal is not	Виріб є клемою PE, а клема ні
+The part is {} terminals, the area has {}	Кількість клем у виробі: {}, в області: {}
 The part numbers {} differ only in case	Номери виробів {} відрізняються лише регістром
 The part {} belongs in {}	Виріб {} має бути в {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Вироби дають позначення {} більше одного разу, або його вже має клема, яка не нумерується; позначте рядки, які треба нумерувати
@@ -2601,6 +2608,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	У шаблоні немає жодного розділу
 The template is longer than {} characters	Шаблон довший за {} символів
 The template of {} has no section [{}]	У шаблоні верстата {} немає розділу [{}]
+The terminal is a PE terminal, the part is not	Клема є клемою PE, а виріб ні
 The text to find must not be empty	Шуканий текст не має бути порожнім
 The time of day is 0 to 24 hours	Час доби становить від 0 до 24 годин
 The time zone is -12 to 14 hours from UTC	Часовий пояс становить від -12 до 14 годин відносно UTC
@@ -3382,6 +3390,7 @@ yellow	жовтий
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} має товщину {} мм, {} обробляє щонайбільше {} мм
 {}: there is no letter-code class {}	{}: класу літерного коду {} немає
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: це єдине розміщення головної функції; передайте роль за допомогою set_main_function або видаліть пристрій за допомогою delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: дві клеми отримали б позначення {}; спочатку пронумеруйте їх, щоб кожне позначення траплялося лише один раз
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: спад напруги перевірено за {} A, найбільшого струму за номінальними струмами {} і попереднього захисного апарата
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: спад напруги від вводу живлення до {} не перевірено: {} %, якщо навантаження споживають найбільший струм, понад {} %
 {}: voltage drop {} V ({} %) above {} %	{}: спад напруги {} V ({} %) понад {} %

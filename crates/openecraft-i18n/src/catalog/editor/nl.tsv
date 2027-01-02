@@ -339,6 +339,7 @@ Assign selection	Selectie toewijzen
 Assign to cable	Aan kabel toewijzen
 Assign to existing device	Aan bestaand apparaat toewijzen
 Assign to harness	Aan kabelboom toewijzen
+Assign to the area	Aan het gebied toewijzen
 Assign wires: select them in the schematic › Assign to cable.	Draden toewijzen: selecteer ze in het schema › Aan kabel toewijzen.
 Assigned objects and pages go into this section of the option; empty: those in a section stay there	Toegewezen objecten en pagina's komen in deze sectie van de optie; leeg: die al in een sectie staan, blijven daar
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynchrone motoren aan het net verhogen de hoogste kortsluitstroom (IEC 60909-0)
@@ -531,6 +532,7 @@ Choose	Kiezen
 Choose a cabinet first: mounting planes divide its inside.	Kies eerst een kast: montagevlakken verdelen het inwendige ervan.
 Choose a fill first: a shape without a fill needs its outline	Kies eerst een vulling: een vorm zonder vulling heeft zijn omtrek nodig
 Choose a model of the service	Kies een model van de dienst
+Choose a part…	Artikel kiezen…
 Choose a revision, a checkpoint or a project file to compare the project with.	Kies een revisie, een controlepunt of een projectbestand om het project mee te vergelijken.
 Choose a room first: floor-standing parts go on its floor.	Kies eerst een ruimte: vloerstaande artikelen komen op de vloer.
 Choose another project	Ander project kiezen
@@ -1228,6 +1230,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	Eerste van de lijst
 First row	Eerste rij
 First rung	Eerste rung
+First terminal on the top level	Eerste klem op de bovenste etage
 First value	Eerste waarde
 Fit all plastic covers	Alle kunststof afdekkingen aanbrengen
 Fit in	Ertussen passen
@@ -1580,6 +1583,8 @@ Its pages replace the pages taken out	De pagina's ervan vervangen de afgesplitst
 Its wires take their values from the potential or the project default again	De draden ervan nemen hun waarden weer over van de potentiaal of de projectstandaard
 Join collinear wires	Draden op één lijn samenvoegen
 Join identifiers that get the same text	Aanduidingen die dezelfde tekst krijgen samenvoegen
+Join the marked rows in groups of {}	Gemarkeerde rijen in groepen van {} samenvoegen
+Join the marked rows into one terminal	Gemarkeerde rijen samenvoegen tot één klem
 Join the segments here	Segmenten hier samenvoegen
 Joins	Verbindt
 Joins the identifier that exists	Wordt samengevoegd met de bestaande aanduiding
@@ -2197,6 +2202,7 @@ Only parts whose function template provides the device's main function	Alleen ar
 Only plain holes: a thread keeps its tap drill, a cutout its size	Alleen gladde gaten: een schroefdraad houdt zijn kerngat, een uitsparing haar maat
 Only rows that pass all filters are shown	Alleen rijen die aan alle filters voldoen, worden weergegeven
 Only tags with a question mark (pasted to number later)	Alleen aanduidingen met een vraagteken (geplakt om later te nummeren)
+Only terminal parts whose function templates fit the terminals of the area	Alleen klemartikelen waarvan de functiesjablonen bij de klemmen van het gebied passen
 Only the devices of a structure	Alleen de apparaten van een structuur
 Only the differing aspects of another page	Alleen de afwijkende aspecten van een andere pagina
 Only the largest body	Alleen het grootste lichaam
@@ -2990,6 +2996,7 @@ Select a file to import it	Selecteer een bestand om het te importeren
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Selecteer een functiedefinitie. Projectdefinities (vet) kunnen worden gewijzigd en worden in eigenschappenbibliotheken opgeslagen.
 Select a macro.	Selecteer een macro.
 Select a part. Double click adds it to the device.	Selecteer een artikel. Dubbelklikken voegt het toe aan het apparaat.
+Select a part. Double click assigns it to the area.	Selecteer een artikel. Dubbelklikken wijst het aan het gebied toe.
 Select a part. Double click puts it in place of {}.	Selecteer een artikel. Dubbelklikken zet het in de plaats van {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Selecteer een plaatsingsschema. Een schema plaatst eigenschappen naast symbolen; symbolen die het gebruiken, worden bijgewerkt wanneer het wijzigt.
 Select a project in the list	Selecteer een project in de lijst
@@ -3200,6 +3207,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Toerental: {} %
 Spline	Spline
 Split down	Onder splitsen
+Split into single terminals	Splitsen in enkele klemmen
 Split project	Gesplitst project
 Split right	Rechts splitsen
 Split the segment here	Segment hier splitsen
@@ -3328,6 +3336,7 @@ Take over	Overnemen
 Take over again	Opnieuw overnemen
 Take over cut lengths	Snijlengten overnemen
 Take over selected ({})	Geselecteerde overnemen ({})
+Take over the connection point designations	Aansluitbenamingen overnemen
 Take over {} changes	{} wijzigingen overnemen
 Take page out of its option	Pagina uit de optie halen
 Take pre-planning from the selected segment	Voorplanning overnemen van het geselecteerde segment
@@ -3663,6 +3672,8 @@ The tables the plugins show of the open project, up to date after every change	D
 The target languages changed meanwhile	De doeltalen zijn intussen gewijzigd
 The target's state is never overwritten: synchronize the item first	De toestand van het doel wordt nooit overschreven: synchroniseer het item eerst
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	De klemartikelen noemen geen eindsteunen of afdekplaten (technische gegevens End bracket, End plate).
+The terminal parts that fit the terminals of the area	De klemartikelen die bij de klemmen van het gebied passen
+The terminals of the area get the connection point designations of the function templates they fill	De klemmen van het gebied krijgen de aansluitbenamingen van de functiesjablonen die ze bezetten
 The text has an error: correct it on the Text tab to edit its elements.	De tekst bevat een fout: corrigeer die op het tabblad Tekst om de elementen te bewerken.
 The time on the clocks of the place: drag it through the day	De tijd op de klokken van de plaats: sleep hem door de dag
 The timing diagram follows this value now	Het tijddiagram volgt nu deze waarde

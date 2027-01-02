@@ -338,6 +338,7 @@ Assign selection	Назначить выделенное
 Assign to cable	Назначить кабелю
 Assign to existing device	Назначить существующему устройству
 Assign to harness	Назначить жгуту
+Assign to the area	Назначить области
 Assign wires: select them in the schematic › Assign to cable.	Назначение проводов: выберите их на схеме › Назначить кабелю.
 Assigned objects and pages go into this section of the option; empty: those in a section stay there	Назначенные объекты и листы попадают в этот раздел опции; пусто: те, что уже в разделе, остаются в нём
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Асинхронные двигатели в сети увеличивают максимальный ток короткого замыкания (IEC 60909-0)
@@ -530,6 +531,7 @@ Choose	Выбрать
 Choose a cabinet first: mounting planes divide its inside.	Сначала выберите шкаф: монтажные плоскости делят его внутреннее пространство.
 Choose a fill first: a shape without a fill needs its outline	Сначала выберите заливку: фигуре без заливки нужен контур
 Choose a model of the service	Выберите модель службы
+Choose a part…	Выбрать изделие…
 Choose a revision, a checkpoint or a project file to compare the project with.	Выберите ревизию, контрольную точку или файл проекта для сравнения с проектом.
 Choose a room first: floor-standing parts go on its floor.	Сначала выберите помещение: напольные изделия ставятся на его пол.
 Choose another project	Выбрать другой проект
@@ -1226,6 +1228,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	Первый из списка
 First row	Первая строка
 First rung	Первая ступень
+First terminal on the top level	Первая клемма на верхнем ярусе
 First value	Первое значение
 Fit all plastic covers	Установить все пластиковые крышки
 Fit in	Вписать между
@@ -1578,6 +1581,8 @@ Its pages replace the pages taken out	Его листы заменяют вын�
 Its wires take their values from the potential or the project default again	Его провода снова получают значения от потенциала или значения проекта по умолчанию
 Join collinear wires	Объединить коллинеарные провода
 Join identifiers that get the same text	Объединить идентификаторы с одинаковым новым текстом
+Join the marked rows in groups of {}	Объединить отмеченные строки в группы по {}
+Join the marked rows into one terminal	Объединить отмеченные строки в одну клемму
 Join the segments here	Соединить сегменты здесь
 Joins	Соединяет
 Joins the identifier that exists	Объединяется с существующим идентификатором
@@ -2195,6 +2200,7 @@ Only parts whose function template provides the device's main function	Толь�
 Only plain holes: a thread keeps its tap drill, a cutout its size	Только гладкие отверстия: резьба сохраняет своё отверстие под метчик, вырез – свой размер
 Only rows that pass all filters are shown	Показываются только строки, удовлетворяющие всем фильтрам
 Only tags with a question mark (pasted to number later)	Только обозначения с вопросительным знаком (вставлены для последующей нумерации)
+Only terminal parts whose function templates fit the terminals of the area	Только изделия-клеммы, шаблоны функций которых подходят к клеммам области
 Only the devices of a structure	Только устройства одной структуры
 Only the differing aspects of another page	Только отличающиеся аспекты другого листа
 Only the largest body	Только самое большое тело
@@ -2988,6 +2994,7 @@ Select a file to import it	Выберите файл, чтобы импорти�
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Выберите определение функции. Определения проекта (полужирные) можно изменять, они сохраняются в библиотеках свойств.
 Select a macro.	Выберите макрос.
 Select a part. Double click adds it to the device.	Выберите изделие. Двойной щелчок добавляет его к устройству.
+Select a part. Double click assigns it to the area.	Выберите изделие. Двойной щелчок назначает его области.
 Select a part. Double click puts it in place of {}.	Выберите изделие. Двойной щелчок ставит его вместо {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Выберите схему размещения. Схема размещает свойства рядом с символами; использующие её символы обновляются при её изменении.
 Select a project in the list	Выберите проект в списке
@@ -3198,6 +3205,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Частота вращения: {} %
 Spline	Сплайн
 Split down	Разделить вниз
+Split into single terminals	Разделить на одиночные клеммы
 Split project	Разделённый проект
 Split right	Разделить вправо
 Split the segment here	Разделить сегмент здесь
@@ -3323,6 +3331,7 @@ Take over	Перенять
 Take over again	Перенять снова
 Take over cut lengths	Принять длины отрезков
 Take over selected ({})	Перенести выбранные ({})
+Take over the connection point designations	Перенять обозначения точек подключения
 Take over {} changes	Принять изменения ({})
 Take page out of its option	Исключить лист из опции
 Take pre-planning from the selected segment	Взять предварительное планирование из выбранного сегмента
@@ -3658,6 +3667,8 @@ The tables the plugins show of the open project, up to date after every change	�
 The target languages changed meanwhile	Целевые языки тем временем изменились
 The target's state is never overwritten: synchronize the item first	Состояние целевой папки никогда не перезаписывается: сначала синхронизируйте элемент
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	В изделиях клемм не указаны концевые держатели или концевые крышки (технические данные End bracket, End plate).
+The terminal parts that fit the terminals of the area	Изделия-клеммы, подходящие к клеммам области
+The terminals of the area get the connection point designations of the function templates they fill	Клеммы области получают обозначения точек подключения из шаблонов функций, которые они занимают
 The text has an error: correct it on the Text tab to edit its elements.	В тексте ошибка: исправьте её на вкладке «Текст», чтобы изменить его элементы.
 The time on the clocks of the place: drag it through the day	Время по часам места: перетащите его по дню
 The timing diagram follows this value now	Временная диаграмма теперь отслеживает это значение

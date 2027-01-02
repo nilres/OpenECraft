@@ -190,6 +190,7 @@ Also renumber wires with a fixed number	Numeroi uudelleen myös johdot, joilla o
 Also send every item the master library does not have	Lähetä myös jokainen kohde, jota pääkirjastossa ei ole
 Also the bundled profiles	Myös mukana toimitetut profiilit
 Also the items of layers that are not printed	Myös tulostumattomien tasojen kohteet
+Also the terminal parts that do not fit, with the reason	Myös sopimattomat riviliitinosat ja syy
 Also update the placements of the 3D macros the sync changes (the answer lists them as panel_macros)	Päivitä myös synkronoinnin muuttamien 3D-makrojen sijoitukset (vastaus luettelee ne kentässä panel_macros)
 Also update the placements of the macro of this name (the answer gives their number as placements)	Päivitä myös tämän nimisen makron sijoitukset (vastaus ilmoittaa niiden määrän kentässä placements)
 Also what inactive project options switch off; these hits name their option	Myös se, minkä ei-aktiiviset projektivaihtoehdot kytkevät pois; nämä osumat nimeävät vaihtoehtonsa
@@ -922,6 +923,7 @@ Give the name and the text of the file, or remove	Anna tiedoston nimi ja teksti 
 Give the object class (kind) to search	Anna haettava kohdeluokka (kind)
 Give the segments or the scheme of a plugin, not both	Anna segmentit tai laajennuksen kaavio, ei molempia
 Give the settings to change	Anna muutettavat asetukset
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	Anna alueen riviliittimille liitäntäpisteiden merkinnät niiden täyttämistä toimintomalleista; replaced luettelee aiemmat (oletus false)
 Give the text of a weather file (epw), synthetic or remove	Anna säätiedoston (epw) teksti, synteettinen tai poista
 Give the window (id) or the room	Anna ikkuna (tunnus) tai tila
 Give two points	Anna kaksi pistettä
@@ -1077,6 +1079,7 @@ Ids of interruption points	Katkospisteiden tunnisteet
 Ids of page items	Sivun kohteiden tunnukset
 Ids of pages, symbols and texts, or entries of conflicts as generate_configuration lists them ({"id": page, "child": key}; an empty child: the description; without child the page as a whole)	Sivujen, symbolien ja tekstien tunnisteet tai conflicts-merkinnät, kuten generate_configuration ne listaa ({"id": sivu, "child": avain}; tyhjä child: kuvaus; ilman child-kenttää koko sivu)
 Ids of symbols and connection symbols (default: all symbols of the page)	Symbolien ja liitossymbolien tunnukset (oletus: sivun kaikki symbolit)
+Ids of terminals of the blocks to split (see get_strip)	Jaettavien lohkojen riviliittimien tunnukset (katso get_strip)
 Ids of the cable ducts and routing paths to run through, or segments of a harness (-WH1:S1), in order, and of the door crossings to take, comma separated	Läpikuljettavien johtokourujen ja reitityspolkujen tai johtosarjan segmenttien (-WH1:S1) tunnisteet järjestyksessä sekä käytettävien oviläpivientien tunnisteet pilkulla erotettuina
 Ids of the cable ducts, routing paths and door crossings to avoid, or segments of a harness (-WH1:S1), comma separated	Vältettävien johtokourujen, reitityspolkujen ja oviläpivientien tai johtosarjan segmenttien (-WH1:S1) tunnisteet pilkulla erotettuina
 Ids of the connection definition points	Yhteyden määrityspisteiden tunnukset
@@ -1087,6 +1090,7 @@ Ids of the symbols of the pins to number (see get_plug); without them all	Numero
 Ids of the symbols that take its settings	Niiden symbolien tunnukset (ID), jotka ottavat sen asetukset
 Ids of the terminal symbols (see get_strip), in place of or beside their designations	Riviliitinsymbolien tunnukset (katso get_strip) niiden merkintöjen sijaan tai ohella
 Ids of the terminals (see get_strip)	Liittimien tunnukset (ks. get_strip)
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Yhdistettävien riviliittimien tunnukset (katso get_strip); lohko liittyy mukaan kaikkine kerroksineen
 Ids of the terminals to move (see get_strip)	Siirrettävien riviliittimien tunnukset (katso get_strip)
 Ids of the terminals to number (see get_strip); without them all	Numeroitavien riviliittimien id:t (katso get_strip); ilman niitä kaikki
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Työtason valaistusvoimakkuus, jonka kentän on saavutettava, lx:nä; ilman: tilan vaatima
@@ -1187,6 +1191,7 @@ Its height above the ground level of the plant in mm	Sen korkeus laitoksen maanp
 Its name	Sen nimi
 Its northing in the coordinate reference system in m	Sen pohjoiskoordinaatti koordinaattijärjestelmässä metreinä
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Yhdistä uuden tunnuksen laitteeseen, jos se on olemassa: toiminnot, osat ja tiedot siirtyvät siihen (oletus: pois)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	Yhdistää riviliitinriman liittimiä kerrosriviliittimiksi riman järjestyksessä: kaikki yhdeksi tai annetun kerrosmäärän ryhmiin (kymmenen liitintä neljän ryhmissä antaa kaksi lohkoa ja kaksi yksittäistä); nimitykset ja sillat säilyvät
 Jumper number	Siltanumero
 Jumper number as get_strip shows it: the terminal joins that jumper, another number begins one; 0 takes it off its jumper	Siltanumero komennon get_strip mukaisesti: riviliitin liittyy kyseiseen siltaan, toinen numero aloittaa uuden; 0 irrottaa sen sillastaan
 Junction paths need distinct valid connection point indexes	Haaroituspolut tarvitsevat erilliset kelvolliset liitäntäpisteindeksit
@@ -1317,6 +1322,7 @@ Level of an installation plan page: its name or number (1 = the lowest)	Asennuss
 Level of detail, 0 for the roughest	Yksityiskohtaisuustaso, 0 on karkein
 Levels at which a value may be set, separated by commas: project, function, object (default: all; library: none)	Tasot, joilla arvo voidaan asettaa, pilkuin erotettuina: project, function, object (oletus: kaikki; library: ei mikään)
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Lohkon kerrokset: designation (yhteisen nimityksen jakavat kerrokset säilyttävät yhteisen; oletus), block (yksi numero lohkolle, joten 7, 8a, 9b asetuksella letters=keep ovat 1, 1a, 1b) tai each (numero jokaiselle kerrokselle)
+Levels of each block; without it all terminals form one	Kerrokset kussakin lohkossa; ilman tätä kaikki riviliittimet muodostavat yhden
 Library id or customer rule set name to no longer verify against	Kirjaston tunniste tai asiakkaan sääntökokoelman nimi, jota vasten ei enää validoida
 Library id or customer rule set name to verify against	Kirjaston tunniste tai asiakkaan sääntökokoelman nimi, jota vasten validoidaan
 Library the symbol is listed under (default: User)	Kirjasto, jossa symboli luetellaan (oletus: User)
@@ -1458,6 +1464,7 @@ Lists the symbols offered for placing, with their connection points relative to 
 Lists the symbols offered to exchange every one of the given symbols of a page for with update_symbol, with their connection points: none that is retired or has more points than one of them; same_category tells those of the same function category	Luettelee symbolit, joihin sivun kukin annettu symboli voidaan vaihtaa komennolla update_symbol, liitäntäpisteineen: ei käytöstä poistettuja eikä sellaisia, joilla on enemmän pisteitä kuin jollakin niistä; same_category kertoo samaan toimintoluokkaan kuuluvat
 Lists the symbols placed in the project with the number of their placements, those on released and generated pages and on pages that working sections keep apart: what replace_symbol_for_all can replace	Luettelee projektiin sijoitetut symbolit ja niiden sijoitusten määrän eritellen julkaistut ja luodut sivut sekä työosioiden pitämät sivut: kohteet, jotka replace_symbol_for_all voi korvata
 Lists the ten cabinets of the project most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure	Luettelee projektin kymmenen kaappia, jotka muistuttavat eniten annettua, sekä prosenttiluvun, joka lasketaan kaapin koosta ja sen kohteiden määrästä, koosta, paikasta ja osasta: malleja komennolle take_over_enclosure
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Luettelee projektin ja sisäänrakennetun luettelon riviliitinosat, jotka sopivat alueelle riviliittimestä seuraavaan pääriviliittimeen: toimintomalli jokaiselle riviliittimelle, jossa on riittävästi liitäntäpisteitä, PE PE-riviliittimelle; open on se, mikä jää vapaaksi. Käytetään komennon set_area_part kanssa
 Lists the terminal strips with their number of terminals and length on the rail	Luettelee riviliitinrimat sekä niiden riviliittimien määrän ja pituuden kiskolla
 Lists the terminations chosen for wire ends and the kinds there are	Luettelee johdinten päille valitut päätteet ja käytettävissä olevat tyypit
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Luettelee sivun symbolien, johtojen ja kaapelimääritysviivojen tekstit sellaisina kuin tekstitila ne näyttää, myös tyhjät: kentän nimi, sen teksti, alue millimetreinä ja sen asetukset
@@ -2779,6 +2786,7 @@ Source of a connection: placement (the end placed first) or tag_order (the end w
 Spacing of the row in mm, in steps of 4 mm; without it the width of the symbol in steps of 8 mm	Rivin väli mm:nä 4 mm:n askelin; ilman sitä symbolin leveys 8 mm:n askelin
 Spare terminals at the end of the strip	Varariviliittimet riman lopussa
 Splits a segment of a polyline, polygon or spline at its middle with a new point	Jakaa murtoviivan, monikulmion tai splinin osuuden keskikohdasta uudella pisteellä
+Splits multi-level terminals of a strip into single terminals side by side	Jakaa riviliitinriman kerrosriviliittimet vierekkäisiksi yksittäisiksi riviliittimiksi
 Springback in percent of the angle	Takaisinjousto prosentteina kulmasta
 Stair: its name	Portaat: nimi
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Pilkuin erotetut standardit, ensimmäinen osuma voittaa, esim. acme, nfpa; tyhjä: vain General; nimet kirjoitetaan pienillä kirjaimilla ja sisältävät vain kirjaimia, numeroita, _ - .
@@ -3007,6 +3015,7 @@ The files: objects with the link as list_referenced_files gives it, the file nam
 The first device number must be 1 to 255, not {}	Ensimmäisen laitenumeron on oltava 1–255, ei {}
 The first page number must not be negative	Ensimmäinen sivunumero ei saa olla negatiivinen
 The first rung is 0 or 1	Ensimmäinen askelma on 0 tai 1
+The first terminal of a block is on its top level instead of the bottom	Lohkon ensimmäinen riviliitin on ylimmässä kerroksessa eikä alimmassa
 The first view of a model view page cannot be removed	Mallinäkymäsivun ensimmäistä näkymää ei voi poistaa
 The folder of the master library; empty: none	Pääkirjaston kansio; tyhjä: ei mikään
 The folder {} was not made by an installation and is not replaced	Kansiota {} ei ole luotu asennuksessa eikä sitä korvata

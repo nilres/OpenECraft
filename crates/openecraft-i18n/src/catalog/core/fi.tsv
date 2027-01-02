@@ -186,6 +186,7 @@ A symbol was moved and one of its lines could not follow, so a connection point 
 A task area is at least 100 mm wide and deep	Tehtäväalue on vähintään 100 mm leveä ja syvä
 A task area lies between the floor and the ceiling at {} mm	Tehtäväalue on lattian ja katon välissä korkeudella {} mm
 A template writes programs of sheets, not of copper bars	Malli kirjoittaa ohjelmia levyille, ei kuparikiskoille
+A terminal has at most {} levels	Riviliittimellä on enintään {} kerrosta
 A terminal on a jumper has a connection point without a wire. The jumper connects the terminal, so the open point is often intended. Fix: connect the point if a wire is missing; otherwise nothing has to be done.	Sillassa olevalla riviliittimellä on liitäntäpiste ilman johtoa. Silta yhdistää riviliittimen, joten avoin piste on usein tarkoituksellinen. Korjaus: kytke piste, jos johto puuttuu; muuten mitään ei tarvitse tehdä.
 A text is hard to read in print: it overlaps another text, a symbol or a wire, runs into the title block or out of the drawing area, or is smaller than the least height set. Fix: move or turn the text, shorten it, or make it larger.	Tekstiä on vaikea lukea tulosteessa: se menee toisen tekstin, symbolin tai johdon päälle, ulottuu nimiöön tai piirustusalueen ulkopuolelle tai on asetettua vähimmäiskorkeutta pienempi. Korjaus: siirrä tai käännä tekstiä, lyhennä sitä tai suurenna sitä.
 A text of {} is closer than {} mm to a text of {}	Kohteen {} teksti on lähempänä kuin {} mm kohteen {} tekstiä
@@ -1741,6 +1742,8 @@ Manual switch NO, latching	Käsikytkin, sulkeutuva, lukittuva
 Manufacturer's table	Valmistajan taulukko
 Manufacturing line (stations as levels)	Tuotantolinja (asemat tasoina)
 Margin around the page in mm, with paper (default: 10)	Sivun reunus millimetreinä paper-valinnan kanssa (oletus: 10)
+Mark at least two terminals to join	Merkitse vähintään kaksi yhdistettävää riviliitintä
+Mark at least {} terminals for {} levels	Merkitse vähintään {} riviliitintä {} kerrosta varten
 Marker {}	Merkintä {}
 Marking (CSV)	Merkinnät (CSV)
 Marking (Excel)	Merkinnät (Excel)
@@ -2014,6 +2017,7 @@ No working section named {}	Työosiota nimeltä {} ei ole
 No {} replacement table {}	Korvaustaulukkoa {1} ei ole tasolla {0}
 Nominal discharge current	Nimellispurkausvirta
 Non-return valve	Takaiskuventtiili
+None of the marked terminals has several levels	Millään merkityistä riviliittimistä ei ole useita kerroksia
 None of the pages to export is in the working section	Mikään vietävistä sivuista ei kuulu työosioon
 None of the schematic pages of the export could be read	Yhtään viennin piirikaaviosivua ei voitu lukea
 Not a DWG file	Ei DWG-tiedosto
@@ -3276,6 +3280,7 @@ Terminal strips, plugs and PLC cards	Riviliitinrimat, pistokkeet ja PLC-kortit
 Terminal with four connection points	4-liitäntäinen riviliitin
 Terminal with four connection points, square (CH)	4-liitäntäinen riviliitin, neliö (CH)
 Terminal {}	Riviliitin {}
+Terminal {} is drawn with {} connection points, its template has {}	Riviliitin {} on piirretty {} liitäntäpisteellä, sen toimintomallissa niitä on {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Riviliittimellä {} riviliitinrimassa {} on alueensa osa {}: vaihda alueen osa sen pääriviliittimessä
 Terminal, square (CH)	Riviliitin, neliö (CH)
 Termination (from)	Pääte (mistä)
@@ -3664,6 +3669,8 @@ The paper needs a format with a fixed size	Paperi vaatii kiinteäkokoisen muodon
 The parameter {} chooses a macro and has to list its values	Parametri {} valitsee makron ja sen on lueteltava arvonsa
 The parameter {} has no value	Parametrilla {} ei ole arvoa
 The parent of a planning object must be a segment or a container	Suunnitteluobjektin pääobjektin on oltava segmentti tai säilö
+The part is a PE terminal, the terminal is not	Osa on PE-riviliitin, riviliitin ei ole
+The part is {} terminals, the area has {}	Osa on {} riviliitintä, alueella niitä on {}
 The part numbers {} differ only in case	Osanumerot {} eroavat vain kirjainkoolta
 The part of a device names an accessory it cannot do without, and the device does not have it, so it is missing in the bill of materials. Fix: add the accessory to the device, or correct the accessories of the part.	Laitteen osa ilmoittaa välttämättömän lisävarusteen, jota laitteella ei ole, joten se puuttuu osaluettelosta. Korjaus: lisää lisävaruste laitteeseen tai korjaa osan lisävarusteet.
 The part {} belongs in {}	Osa {} kuuluu tiedostoon {}
@@ -3853,6 +3860,7 @@ The tags of the devices the signal of a function leads to, through terminals, pl
 The template has no section	Mallissa ei ole yhtään osiota
 The template is longer than {} characters	Malli on pidempi kuin {} merkkiä
 The template of {} has no section [{}]	Koneen {} mallissa ei ole osiota [{}]
+The terminal is a PE terminal, the part is not	Riviliitin on PE-riviliitin, osa ei ole
 The text is gone	Tekstiä ei enää ole
 The text is on the list of the texts that are not translated	Teksti on kääntämättä jätettävien tekstien luettelossa
 The text is smaller than the height set for the project, so it cannot be read on a printed sheet. Fix: make the text larger, or change the least height in the project settings.	Teksti on pienempi kuin projektille asetettu korkeus, joten sitä ei voi lukea tulostetulta arkilta. Korjaus: suurenna tekstiä tai muuta vähimmäiskorkeutta projektin asetuksissa.
@@ -5254,6 +5262,7 @@ yellow	keltainen
 {}: the {} outgoing circuits take {} A with the diversity factor {}, above the rated current of the assembly {} A	{}: {} lähtevää piiriä ottaa {} A samanaikaisuuskertoimella {}, mikä ylittää kojeiston mitoitusvirran {} A
 {}: there is no letter-code class {}	{}: kirjaintunnuksen luokkaa {} ei ole
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: tämä on päätoiminnon ainoa sijoitus; siirrä rooli komennolla set_main_function tai poista laite komennolla delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: kahden riviliittimen nimitys olisi {}; numeroi ne ensin, jotta jokainen nimitys esiintyy vain kerran
 {}: unknown, said by {}	{}: tuntematon, ilmoittaja {}
 {}: value {} of an input of its symbol: {}	{}: sen symbolin syötteen arvo {}: {}
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: jännitehäviö tarkistettu virralla {} A, joka on suurin virta kohteiden {} ja edeltävän suojalaitteen nimellisvirtojen mukaan

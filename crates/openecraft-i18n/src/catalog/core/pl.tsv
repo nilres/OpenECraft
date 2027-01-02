@@ -76,6 +76,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Obszar zadania wzrokowego ma co najmniej 100 mm szerokości i głębokości
 A task area lies between the floor and the ceiling at {} mm	Obszar zadania wzrokowego leży między podłogą a sufitem na wysokości {} mm
 A template writes programs of sheets, not of copper bars	Szablon zapisuje programy dla blach, a nie dla szyn miedzianych
+A terminal has at most {} levels	Zacisk ma najwyżej {} pięter
 A text of {} is closer than {} mm to a text of {}	Tekst elementu {} jest bliżej niż {} mm od tekstu elementu {}
 A text of {} is {} mm high, less than the least height of {} mm	Tekst elementu {} ma wysokość {} mm, mniej niż najmniejsza wysokość {} mm
 A text of {} is {} mm high, less than {} mm	Tekst elementu {} ma wysokość {} mm, mniej niż {} mm
@@ -1254,6 +1255,8 @@ Manual switch NO	Łącznik ręczny, zwierny
 Manual switch NO, latching	Łącznik ręczny, zwierny, z zatrzaskiem
 Manufacturer's table	Tabela producenta
 Manufacturing line (stations as levels)	Linia produkcyjna (stacje jako poziomy)
+Mark at least two terminals to join	Zaznacz co najmniej dwa zaciski do połączenia
+Mark at least {} terminals for {} levels	Zaznacz co najmniej {} zacisków dla {} pięter
 Marker {}	Oznacznik {}
 Marking (CSV)	Oznaczenia (CSV)
 Marking (Excel)	Oznaczenia (Excel)
@@ -1451,6 +1454,7 @@ No wire {} in the list	Brak przewodu {} na liście
 No wires at the pins of {}	Brak przewodów na pinach {}
 Nominal discharge current	Znamionowy prąd wyładowczy
 Non-return valve	Zawór zwrotny
+None of the marked terminals has several levels	Żaden z zaznaczonych zacisków nie ma kilku pięter
 Not a DWG file	To nie jest plik DWG
 Not a DXF file	To nie jest plik DXF
 Not a DXF file (binary DXF is not supported)	To nie jest plik DXF (binarny DXF nie jest obsługiwany)
@@ -2388,6 +2392,7 @@ Terminal strip overview	Przegląd listew zaciskowych
 Terminal strip {}	Listwa zaciskowa {}
 Terminal strips and PLC addresses	Listwy zaciskowe i adresy PLC
 Terminal {}	Zacisk {}
+Terminal {} is drawn with {} connection points, its template has {}	Zacisk {} narysowano z {} punktami połączeń, jego szablon funkcji ma ich {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Zacisk {} listwy {} ma artykuł {} swojego obszaru: zmień artykuł obszaru przy jego zacisku głównym
 Terminal, square (CH)	Zacisk, kwadratowy (CH)
 Termination (from)	Zakończenie (od)
@@ -2541,6 +2546,8 @@ The page {} belongs in {}	Strona {} należy do {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Strony rysowane ręcznie wraz z ich urządzeniami; bez stron raportów, wzorów wierceń i widoków modelu
 The pages were changed after the submission; submit the revision again	Strony zostały zmienione po przesłaniu; prześlij rewizję ponownie
 The pairs the current passes through name connection point {}, which the definition does not have	Pary, przez które przepływa prąd, wskazują punkt połączenia {}, którego definicja nie ma
+The part is a PE terminal, the terminal is not	Artykuł to zacisk PE, a zacisk nie
+The part is {} terminals, the area has {}	Artykuł to {} zacisków, a obszar ma ich {}
 The part numbers {} differ only in case	Numery artykułów {} różnią się tylko wielkością liter
 The part {} belongs in {}	Artykuł {} należy do {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artykuły podają oznaczenie {} więcej niż raz albo ma je już zacisk, który nie jest numerowany; zaznacz wiersze do ponumerowania
@@ -2624,6 +2631,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Szablon nie ma żadnej sekcji
 The template is longer than {} characters	Szablon jest dłuższy niż {} znaków
 The template of {} has no section [{}]	Szablon maszyny {} nie ma sekcji [{}]
+The terminal is a PE terminal, the part is not	Zacisk to zacisk PE, a artykuł nie
 The text to find must not be empty	Szukany tekst nie może być pusty
 The time of day is 0 to 24 hours	Godzina doby to 0 do 24 godzin
 The time zone is -12 to 14 hours from UTC	Strefa czasowa to -12 do 14 godzin względem UTC
@@ -3417,6 +3425,7 @@ yellow	żółty
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} ma grubość {} mm, {} przyjmuje maks. {} mm
 {}: there is no letter-code class {}	{}: nie ma klasy kodu literowego {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: to jedyne umieszczenie funkcji głównej; przenieś rolę za pomocą set_main_function lub usuń urządzenie za pomocą delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: dwa zaciski miałyby oznaczenie {}; najpierw je ponumeruj, aby każde oznaczenie występowało tylko raz
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spadek napięcia sprawdzono dla {} A, największego prądu według prądów znamionowych {} i poprzedzającego zabezpieczenia
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spadek napięcia od zasilania do {} niezweryfikowany: {} %, gdy odbiorniki pobierają największy prąd, powyżej {} %
 {}: voltage drop {} V ({} %) above {} %	{}: spadek napięcia {} V ({} %) powyżej {} %

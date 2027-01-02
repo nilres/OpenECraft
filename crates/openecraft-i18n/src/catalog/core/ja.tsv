@@ -68,6 +68,7 @@ A section number must not be empty or contain a dot	セクション番号は空�
 A task area is at least 100 mm wide and deep	作業領域は幅と奥行きが100 mm以上です
 A task area lies between the floor and the ceiling at {} mm	作業領域は床と天井の間、{} mm の高さにあります
 A template writes programs of sheets, not of copper bars	テンプレートは板のプログラムを書き出します。銅バーには使えません
+A terminal has at most {} levels	1 つの端子の段は最大 {} です
 A text of {} is closer than {} mm to a text of {}	{} のテキストが {} mm より近くにあります: {} のテキスト
 A text of {} is {} mm high, less than the least height of {} mm	{} のテキストの高さは {} mm で、下限の高さ {} mm 未満です
 A text of {} is {} mm high, less than {} mm	{} のテキストの高さは {} mm で、{} mm 未満です
@@ -1190,6 +1191,8 @@ Manual switch NO	手動スイッチ a接点
 Manual switch NO, latching	手動スイッチ a接点 (保持形)
 Manufacturer's table	メーカーの表
 Manufacturing line (stations as levels)	製造ライン (ステーションを階層として)
+Mark at least two terminals to join	結合する端子を 2 つ以上マークしてください
+Mark at least {} terminals for {} levels	端子を {} 個以上マークしてください ({} 段の場合)
 Marker {}	マーカー {}
 Marking (CSV)	マーキング (CSV)
 Marking (Excel)	マーキング (Excel)
@@ -1381,6 +1384,7 @@ No wire {} in the list	リストに電線 {} がありません
 No wires at the pins of {}	{} のピンに電線がありません
 Nominal discharge current	公称放電電流
 Non-return valve	逆止弁
+None of the marked terminals has several levels	マークした端子に多段のものはありません
 Not a DWG file	DWG ファイルではありません
 Not a DXF file	DXF ファイルではありません
 Not a DXF file (binary DXF is not supported)	DXF ファイルではありません (バイナリ DXF はサポートされていません)
@@ -2293,6 +2297,7 @@ Terminal strip overview	端子台概要
 Terminal strip {}	端子台 {}
 Terminal strips and PLC addresses	端子台と PLC アドレス
 Terminal {}	端子 {}
+Terminal {} is drawn with {} connection points, its template has {}	端子 {} は接続ポイント {} 個で描かれていますが、機能テンプレートでは {} 個です
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	端子台 {1} の端子 {0} はその領域の部品 {2} を使用します: 領域の部品は主端子で変更してください
 Terminal, square (CH)	角形端子 (CH)
 Termination (from)	端末処理（始点）
@@ -2424,6 +2429,8 @@ The page {} belongs in {}	ページ {} は {} に属します
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	手で描いたページとそのデバイス。レポートページ、穴あけパターン、モデルビューなし
 The pages were changed after the submission; submit the revision again	提出後にページが変更されました。リビジョンを再提出してください
 The pairs the current passes through name connection point {}, which the definition does not have	電流が通過するペアの接続ポイント {} は定義にありません
+The part is a PE terminal, the terminal is not	部品は PE 端子ですが、端子はそうではありません
+The part is {} terminals, the area has {}	部品は端子 {} 個分ですが、領域には {} 個あります
 The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
 The part {} belongs in {}	部品 {} は {} に属します
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	部品が名称 {} を複数回指定しているか、番号を付けない端子がすでに使用しています。番号を付ける行をマークしてください
@@ -2502,6 +2509,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	テンプレートにセクションがありません
 The template is longer than {} characters	テンプレートが {} 文字を超えています
 The template of {} has no section [{}]	{} のテンプレートにセクション [{}] がありません
+The terminal is a PE terminal, the part is not	端子は PE 端子ですが、部品はそうではありません
 The text to find must not be empty	検索するテキストを空にすることはできません
 The time of day is 0 to 24 hours	時刻は0～24時間です
 The time zone is -12 to 14 hours from UTC	タイムゾーンは UTC から -12～14 時間です
@@ -3261,6 +3269,7 @@ yellow	黄
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} の厚さは {} mm ですが、{} は最大 {} mm までです
 {}: there is no letter-code class {}	{}: 英字コードのクラス {} はありません
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: 主機能の配置はこれだけです。set_main_function で主機能を別の機能に移すか、delete_device でデバイスを削除してください
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: 2 つの端子が {} になります。名称がそれぞれ 1 つだけになるように、先に番号を付けてください
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}：電圧降下を {} A で確認しました。これは {} と上流の保護機器の定格電流による最大電流です
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}: 電源から {1} までの電圧降下は確認されていません: 最大電流では {2} % で、{3} % を超えています
 {}: voltage drop {} V ({} %) above {} %	{}: 電圧降下 {} V ({} %) が {} % を超えています

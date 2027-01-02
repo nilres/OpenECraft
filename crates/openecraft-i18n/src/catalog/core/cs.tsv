@@ -76,6 +76,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Oblast zrakového úkolu je široká a hluboká alespoň 100 mm
 A task area lies between the floor and the ceiling at {} mm	Oblast zrakového úkolu leží mezi podlahou a stropem ve výšce {} mm
 A template writes programs of sheets, not of copper bars	Šablona zapisuje programy pro plechy, ne pro měděné přípojnice
+A terminal has at most {} levels	Svorka má nejvýše {} pater
 A text of {} is closer than {} mm to a text of {}	Text prvku {} je blíže než {} mm k textu prvku {}
 A text of {} is {} mm high, less than the least height of {} mm	Text prvku {} je vysoký {} mm, méně než nejmenší výška {} mm
 A text of {} is {} mm high, less than {} mm	Text prvku {} je vysoký {} mm, méně než {} mm
@@ -1244,6 +1245,8 @@ Manual switch NO	Ruční spínač, spínací
 Manual switch NO, latching	Ruční spínač, spínací, s aretací
 Manufacturer's table	Tabulka výrobce
 Manufacturing line (stations as levels)	Výrobní linka (stanice jako úrovně)
+Mark at least two terminals to join	Označte alespoň dvě svorky ke spojení
+Mark at least {} terminals for {} levels	Označte alespoň {} svorek pro {} pater
 Marker {}	Popis {}
 Marking (CSV)	Popisování (CSV)
 Marking (Excel)	Popisování (Excel)
@@ -1439,6 +1442,7 @@ No wire {} in the list	V seznamu není vodič {}
 No wires at the pins of {}	Žádné vodiče na pinech {}
 Nominal discharge current	Jmenovitý výbojový proud
 Non-return valve	Zpětný ventil
+None of the marked terminals has several levels	Žádná z označených svorek nemá více pater
 Not a DWG file	Není soubor DWG
 Not a DXF file	Nejde o soubor DXF
 Not a DXF file (binary DXF is not supported)	Nejde o soubor DXF (binární DXF není podporováno)
@@ -2370,6 +2374,7 @@ Terminal strip overview	Přehled svorkovnic
 Terminal strip {}	Svorkovnice {}
 Terminal strips and PLC addresses	Svorkovnice a adresy PLC
 Terminal {}	Svorka {}
+Terminal {} is drawn with {} connection points, its template has {}	Svorka {} je nakreslena s {} přípojnými body, její šablona funkce jich má {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Svorka {} svorkovnice {} má artikl {} své oblasti: změňte artikl oblasti u její hlavní svorky
 Terminal, square (CH)	Svorka, čtvercová (CH)
 Termination (from)	Zakončení (od)
@@ -2521,6 +2526,8 @@ The page {} belongs in {}	Stránka {} patří do {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Stránky kreslené ručně s jejich přístroji; žádné stránky výkazů, vrtací obrazce ani pohledy modelu
 The pages were changed after the submission; submit the revision again	Stránky byly po předložení změněny; předložte revizi znovu
 The pairs the current passes through name connection point {}, which the definition does not have	Páry, kterými prochází proud, uvádějí přípojný bod {}, který definice nemá
+The part is a PE terminal, the terminal is not	Artikl je svorka PE, svorka ne
+The part is {} terminals, the area has {}	Artikl je na {} svorek, oblast jich má {}
 The part numbers {} differ only in case	Čísla artiklů {} se liší jen velikostí písmen
 The part {} belongs in {}	Artikl {} patří do {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artikly dávají označení {} vícekrát, nebo ho už má svorka, která se nečísluje; označte řádky, které se mají číslovat
@@ -2604,6 +2611,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Šablona nemá žádnou sekci
 The template is longer than {} characters	Šablona je delší než {} znaků
 The template of {} has no section [{}]	Šablona stroje {} nemá sekci [{}]
+The terminal is a PE terminal, the part is not	Svorka je svorka PE, artikl ne
 The text to find must not be empty	Hledaný text nesmí být prázdný
 The time of day is 0 to 24 hours	Denní doba je 0 až 24 hodin
 The time zone is -12 to 14 hours from UTC	Časové pásmo je -12 až 14 hodin od UTC
@@ -3387,6 +3395,7 @@ yellow	žlutá
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} má tloušťku {} mm, {} zpracuje nejvýše {} mm
 {}: there is no letter-code class {}	{}: třída písmenného kódu {} neexistuje
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: toto je jediné umístění hlavní funkce; přesuňte roli pomocí set_main_function nebo odstraňte přístroj pomocí delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: dvě svorky by byly {}; nejprve je očíslujte, aby se každé označení vyskytovalo jen jednou
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: úbytek napětí ověřen s {} A, největším proudem podle jmenovitých proudů {} a předřazeného jisticího přístroje
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: úbytek napětí od napájení k {} neověřen: {} %, když spotřebiče odebírají největší proud, nad {} %
 {}: voltage drop {} V ({} %) above {} %	{}: úbytek napětí {} V ({} %) nad {} %

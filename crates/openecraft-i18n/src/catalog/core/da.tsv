@@ -76,6 +76,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Et synsopgaveområde er mindst 100 mm bredt og dybt
 A task area lies between the floor and the ceiling at {} mm	Et synsopgaveområde ligger mellem gulvet og loftet i {} mm højde
 A template writes programs of sheets, not of copper bars	En skabelon skriver programmer til plader, ikke til kobberskinner
+A terminal has at most {} levels	En klemme har højst {} etager
 A text of {} is closer than {} mm to a text of {}	En tekst fra {} er tættere end {} mm på en tekst fra {}
 A text of {} is {} mm high, less than the least height of {} mm	En tekst fra {} er {} mm høj, mindre end den laveste højde på {} mm
 A text of {} is {} mm high, less than {} mm	En tekst fra {} er {} mm høj, mindre end {} mm
@@ -1246,6 +1247,8 @@ Manual switch NO	Manuel afbryder, slutte
 Manual switch NO, latching	Manuel afbryder, slutte, låsende
 Manufacturer's table	Producenttabel
 Manufacturing line (stations as levels)	Produktionslinje (stationer som niveauer)
+Mark at least two terminals to join	Markér mindst to klemmer, der skal samles
+Mark at least {} terminals for {} levels	Markér mindst {} klemmer til {} etager
 Marker {}	Mærkat {}
 Marking (CSV)	Mærkater (CSV)
 Marking (Excel)	Mærkater (Excel)
@@ -1442,6 +1445,7 @@ No wire {} in the list	Ingen ledning {} på listen
 No wires at the pins of {}	Ingen ledere ved benene på {}
 Nominal discharge current	Nominel afledningsstrøm
 Non-return valve	Kontraventil
+None of the marked terminals has several levels	Ingen af de markerede klemmer har flere etager
 Not a DWG file	Ikke en DWG-fil
 Not a DXF file	Ikke en DXF-fil
 Not a DXF file (binary DXF is not supported)	Ikke en DXF-fil (binær DXF understøttes ikke)
@@ -2374,6 +2378,7 @@ Terminal strip overview	Klemrækkeoversigt
 Terminal strip {}	Klemrække {}
 Terminal strips and PLC addresses	Klemrækker og PLC-adresser
 Terminal {}	Klemme {}
+Terminal {} is drawn with {} connection points, its template has {}	Klemme {} er tegnet med {} tilslutningspunkter, dens funktionsskabelon har {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klemme {} på klemrækken {} har artiklen {} fra sit område: skift områdets artikel ved dets hovedklemme
 Terminal, square (CH)	Klemme, kvadratisk (CH)
 Termination (from)	Afslutning (fra)
@@ -2525,6 +2530,8 @@ The page {} belongs in {}	Siden {} hører til i {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De håndtegnede sider med deres enheder; ingen rapportsider, boremønstre eller modelvisninger
 The pages were changed after the submission; submit the revision again	Siderne blev ændret efter indsendelsen; send revisionen igen
 The pairs the current passes through name connection point {}, which the definition does not have	Parrene, som strømmen løber igennem, nævner tilslutningspunktet {}, som definitionen ikke har
+The part is a PE terminal, the terminal is not	Artiklen er en PE-klemme, det er klemmen ikke
+The part is {} terminals, the area has {}	Artiklen er {} klemmer, området har {}
 The part numbers {} differ only in case	Artikelnumrene {} adskiller sig kun ved store og små bogstaver
 The part {} belongs in {}	Artiklen {} hører til i {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artiklerne giver betegnelsen {} mere end én gang, eller en, der ikke nummereres, har den allerede; markér de rækker, der skal nummereres
@@ -2608,6 +2615,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Skabelonen har ingen sektion
 The template is longer than {} characters	Skabelonen er længere end {} tegn
 The template of {} has no section [{}]	Skabelonen for {} har ingen sektion [{}]
+The terminal is a PE terminal, the part is not	Klemmen er en PE-klemme, det er artiklen ikke
 The text to find must not be empty	Søgeteksten må ikke være tom
 The time of day is 0 to 24 hours	Klokkeslættet er 0 til 24 timer
 The time zone is -12 to 14 hours from UTC	Tidszonen er -12 til 14 timer fra UTC
@@ -3392,6 +3400,7 @@ yellow	gul
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} er {} mm tyk, {} kan højst tage {} mm
 {}: there is no letter-code class {}	{}: der findes ingen bogstavkodeklasse {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dette er den eneste placering af hovedfunktionen; flyt rollen med set_main_function, eller slet enheden med delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: to klemmer ville være {}; nummerér dem først, så hver betegnelse kun findes én gang
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spændingsfald kontrolleret med {} A, den højeste strøm efter mærkestrømmene for {} og beskyttelsesudstyret foran
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spændingsfald fra forsyningen til {} ikke eftervist: {} %, hvis belastningerne trækker deres højeste strøm, over {} %
 {}: voltage drop {} V ({} %) above {} %	{}: Spændingsfald {} V ({} %) over {} %

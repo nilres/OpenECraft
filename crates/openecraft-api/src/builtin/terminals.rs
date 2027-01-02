@@ -12,8 +12,9 @@ use openecraft_core::model::member_numbering;
 use openecraft_core::member_order::{self, Move, SortBy};
 use openecraft_core::model::{JumperKind, Project, StripReport};
 use openecraft_core::panel;
-use openecraft_core::strips::{self, ElementKind};
+use openecraft_core::strips::{self, area_parts, ElementKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_core::terminal_join;
 use serde_json::{json, Value};
 
 pub struct Terminals;
@@ -226,6 +227,23 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: sort_strip,
     },
     CtxSpec {
+        name: "join_terminals",
+        help: tr_const!("Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay"),
+        params: &[
+            STRIP,
+            param("ids", Kind::Ids, tr_const!("Ids of the terminals to join (see get_strip); a block joins with all its levels")),
+            optional("levels", Kind::Int, tr_const!("Levels of each block; without it all terminals form one")).range(2, 9),
+            optional("falling", Kind::Bool, tr_const!("The first terminal of a block is on its top level instead of the bottom")),
+        ],
+        run: join_terminals,
+    },
+    CtxSpec {
+        name: "split_terminals",
+        help: tr_const!("Splits multi-level terminals of a strip into single terminals side by side"),
+        params: &[STRIP, param("ids", Kind::Ids, tr_const!("Ids of terminals of the blocks to split (see get_strip)"))],
+        run: split_terminals,
+    },
+    CtxSpec {
         name: "renumber_strip",
         help: tr_const!("Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay"),
         params: &[STRIP],
@@ -240,8 +258,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_area_part",
         help: tr_const!("Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one"),
-        params: &[STRIP, param("id", Kind::Int, tr_const!("Id of the main terminal (see get_strip)")).range(1, i64::MAX), param("part", Kind::Str, tr_const!("Part number of a terminal part; empty: the area has the parts of the strip"))],
+        params: &[
+            STRIP,
+            param("id", Kind::Int, tr_const!("Id of the main terminal (see get_strip)")).range(1, i64::MAX),
+            param("part", Kind::Str, tr_const!("Part number of a terminal part; empty: the area has the parts of the strip")),
+            optional("designations", Kind::Bool, tr_const!("Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)")),
+        ],
         run: set_area_part,
+    },
+    CtxSpec {
+        name: "list_area_parts",
+        help: tr_const!("Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part"),
+        params: &[STRIP, param("id", Kind::Int, tr_const!("Id of the main terminal (see get_strip)")).range(1, i64::MAX), optional("all", Kind::Bool, tr_const!("Also the terminal parts that do not fit, with the reason"))],
+        run: |c, a| list_area_parts(c.project(), a),
     },
     CtxSpec {
         name: "number_terminals",
@@ -568,6 +597,29 @@ fn sort_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn join_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let levels = int_in(a, "levels", 2, 9)?.map(|n| n as u8);
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        let n = panel::refitting(prj, &strip, |prj| terminal_join::join(prj, &strip, &a.ids("ids"), levels, a.flag("falling")))?;
+        let mut out = get_strip(prj, a)?;
+        out["joined"] = json!(n);
+        Ok(out)
+    })
+}
+
+fn split_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        let n = panel::refitting(prj, &strip, |prj| terminal_join::split(prj, &strip, &a.ids("ids")))?;
+        let mut out = get_strip(prj, a)?;
+        out["split"] = json!(n);
+        Ok(out)
+    })
+}
+
 fn renumber_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let strip = strip_tag(prj, a);
@@ -595,8 +647,33 @@ fn set_area_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         existing(prj, &strip)?;
         let id = a.int("id").unwrap_or_default() as u64;
         panel::refitting(prj, &strip, |prj| strips::areas::set_part(prj, &strip, id, a.req("part")))?;
-        get_strip(prj, a)
+        let had = if a.flag("designations") { area_parts::take_points(prj, &strip, id)? } else { Vec::new() };
+        let mut out = get_strip(prj, a)?;
+        if a.flag("designations") {
+            out["replaced"] = had.iter().map(|(id, was)| json!({ "id": id, "was": was })).collect();
+        }
+        Ok(out)
     })
+}
+
+fn list_area_parts(prj: &Project, a: &Args) -> Result<Value, String> {
+    let strip = strip_tag(prj, a);
+    existing(prj, &strip)?;
+    let area = area_parts::area_from(prj, &strip, a.int("id").unwrap_or_default() as u64)?;
+    let wanted = area_parts::wanted(prj, &area);
+    let (mut fitting, mut others) = (Vec::new(), Vec::new());
+    for p in openecraft_core::parts::group_choices(&prj.parts, None, "Terminals").into_iter().filter(|p| strips::is_terminal_part(p)) {
+        match wanted.fits(p) {
+            Ok(open) => fitting.push(json!({ "part": p.number, "description": p.description, "open": open })),
+            Err(why) => others.push(json!({ "part": p.number, "description": p.description, "reason": why })),
+        }
+    }
+    let keys: Vec<&str> = area.terminals.iter().map(|t| t.key.as_str()).collect();
+    let mut out = json!({ "strip": strip, "terminals": keys, "part": area.part, "parts": fitting });
+    if a.flag("all") {
+        out["not_fitting"] = json!(others);
+    }
+    Ok(out)
 }
 
 fn number_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
