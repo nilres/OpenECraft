@@ -213,15 +213,15 @@ pub fn schemes_pane(session: &mut Session, plugins: &Plugins, st: &mut SchemesUi
             if d.of.is_some() && ui.add_enabled(changed, egui::Button::new(tr("Revert"))).clicked() {
                 d.scheme = d.chosen.clone();
             }
-            if let (Some(command), Some(name)) = (kind.uses, &d.of) {
-                if ui.add_enabled(!changed, egui::Button::new(tr("Use schemes"))).on_hover_text(tr("The project uses the schemes it names")).clicked() {
-                    used = Some((command, name.clone()));
+            if let (Some(u), Some(name)) = (kind.uses, &d.of) {
+                if ui.add_enabled(!changed, egui::Button::new(tr(u.button))).on_hover_text(tr(u.help)).clicked() {
+                    used = Some((u.command, name.clone()));
                 }
             }
         });
     });
     if let Some((command, name)) = used {
-        st.run(session, plugins, (command, json!({ "name": name })), tr_fmt!("The project uses the schemes of {}", name));
+        st.run(session, plugins, (command, json!({ "name": name })), tr_fmt!("Scheme {} applied", name));
     }
     if apply {
         st.apply(session, plugins);
@@ -270,6 +270,18 @@ fn fields_ui(ui: &mut egui::Ui, prj: &Project, fields: &[Field], v: &mut Value) 
             Edit::Group(inner) => {
                 help(ui.label(RichText::new(tr(f.title)).strong()));
                 ui.indent(f.key, |ui| fields_ui(ui, prj, inner, v));
+            }
+            Edit::Choices(all) => {
+                ui.horizontal_wrapped(|ui| {
+                    help(ui.label(tr(f.title)));
+                    for (value, title) in all {
+                        let mut on = v.as_array().is_some_and(|l| l.iter().any(|x| x == value));
+                        if ui.checkbox(&mut on, tr(title)).changed() {
+                            let has = |x: &str| if x == *value { on } else { v.as_array().is_some_and(|l| l.iter().any(|y| y == x)) };
+                            *v = all.iter().map(|(x, _)| *x).filter(|x| has(x)).collect();
+                        }
+                    }
+                });
             }
             Edit::List(inner) => {
                 help(ui.label(RichText::new(tr(f.title)).strong()));

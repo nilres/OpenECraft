@@ -1148,6 +1148,34 @@ fn devices_pasted_to_number_later_have_a_question_mark_until_the_run() {
     assert_eq!((app.session.history.rev, open(&app)), (rev + 2, 0));
 }
 
+/// F25.8: Paste follows the setting of the project, the other paste commands do what they say.
+#[test]
+fn paste_follows_the_setting_of_the_project_and_the_other_paste_commands_do_not() {
+    use openecraft_core::ops::PasteTags;
+    let (ctx, mut app) = crate::app::tests::opened_demo();
+    let (page, id) = app.session.prj.pages.iter().enumerate().find_map(|(i, p)| Some((i, p.symbols.iter().find(|s| s.tag == "-Q1")?.id))).unwrap();
+    app.active_doc = Pane::Page;
+    app.session.page = page;
+    app.editor.selection = std::collections::BTreeSet::from([id]);
+    app.exec(&ctx, Cmd::Copy);
+    let mut pasted = |paste, cmd| {
+        app.session.prj.test_edit().device_tags.paste = paste;
+        let rev = app.session.history.rev;
+        app.exec(&ctx, cmd);
+        assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+        let id = *app.editor.selection.first().unwrap();
+        let tag = app.session.prj.pages[page].symbols.iter().find(|s| s.id == id).unwrap().tag.clone();
+        app.exec(&ctx, Cmd::Undo);
+        if tag == "-Q1" { "kept" } else if tag.ends_with('?') { "later" } else { "new" }
+    };
+    for (paste, name) in [(PasteTags::New, "new"), (PasteTags::Keep, "kept"), (PasteTags::Later, "later")] {
+        assert_eq!(pasted(paste, Cmd::Paste), name);
+        assert_eq!(pasted(paste, Cmd::PasteNewTags), "new");
+        assert_eq!(pasted(paste, Cmd::PasteKeepTags), "kept");
+        assert_eq!(pasted(paste, Cmd::PasteNumberLater), "later");
+    }
+}
+
 #[test]
 fn a_mounting_layout_page_offers_the_commands_of_texts_and_graphics() {
     let mut prj = openecraft_core::sample::demo_project();

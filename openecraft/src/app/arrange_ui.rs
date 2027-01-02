@@ -212,7 +212,7 @@ impl App {
             let st = &mut self.arrange_ui;
             let mouse = &mut self.shell.copy_with_mouse;
             window.open(&mut open).resizable(false).show(ctx, |ui| {
-                ui.label(tr("Copies the selection several times; devices get new tags, terminals new numbers."));
+                ui.label(tr("Copies the selection several times; devices get the tags Device tags… sets for pasting, terminals new numbers."));
                 ui.radio_value(mouse, true, tr("Place with the mouse"));
                 ui.radio_value(mouse, false, tr("Distance in mm"));
                 egui::Grid::new("multicopy").num_columns(2).show(ui, |ui| {
