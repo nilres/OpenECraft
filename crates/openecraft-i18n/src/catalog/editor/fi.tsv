@@ -2448,6 +2448,7 @@ Links between buildings	Rakennusten väliset yhteydet
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Linkittää magneettiventtiilit samanumeroiseen kelaan (-QM3 › -MB3) ja kopioi toimintotekstit
 List a warning per line instead of reconnecting moved devices	Listaa varoitus jokaisesta viivasta siirrettyjen laitteiden uudelleenkytkemisen sijaan
 List for	Luettelo:
+List only these pages	Luettele vain nämä sivut
 List projects	Luettele projektit
 Listening on {}	Kuuntelee osoitteessa {}
 Lists and turns only the pages of a working section; the page open is always listed	Luettelee ja selaa vain työosion sivut; avoin sivu on aina luettelossa
@@ -3286,6 +3287,7 @@ Page numbers count	Sivunumerointi
 Page of the report block {}	Raporttilohkon {} sivu
 Page of the target	Kohteen sivu
 Page pictures	Sivukuvat
+Page preview	Sivujen esikatselu
 Page properties…	Sivun ominaisuudet…
 Page template {} saved	Sivumalli {} tallennettu
 Page templates (JSON) from another project	Sivumallit (JSON) toisesta projektista
@@ -3538,6 +3540,7 @@ Pressure: {} bar	Paine: {} bar
 Preview	Esikatselu
 Preview at {}	Esikatselu kohdassa {}
 Preview only. Applying replaces the manual positions of these core labels.	Vain esikatselu. Käyttöönotto korvaa näiden johdinmerkintöjen manuaaliset sijainnit.
+Preview these pages	Esikatsele näitä sivuja
 Preview translation	Esikatsele käännöstä
 Preview: {}	Esikatselu: {}
 Previous hash	Edellinen tiiviste
@@ -4205,6 +4208,7 @@ Select none	Poista valinnat
 Select objects on the page first	Valitse ensin kohteita sivulta
 Select on this page	Valitse tällä sivulla
 Select one object on the page	Valitse yksi objekti sivulta
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Valitse sivuja Sivut-paneelissa Ctrl+napsautuksella tai Vaihto+napsautuksella tai valitse sivun tai ryhmän valikosta Esikatsele näitä sivuja
 Select same type	Valitse sama tyyppi
 Select the devices to number on the page.	Valitse sivulta numeroitavat laitteet.
 Select the next one to follow	Valitse seuraava seurattava
@@ -4213,6 +4217,7 @@ Select wire	Valitse johdin
 Select wires on this page	Valitse johdot tällä sivulla
 Selected object	Valittu objekti
 Selected objects: {}	Valitut objektit: {}
+Selected pages: {}	Valitut sivut: {}
 Selected terminals ({})	Valitut riviliittimet ({})
 Selection ({})	Valinta ({})
 Selection: {}	Valinta: {}
@@ -4294,6 +4299,7 @@ Show a branch first	Näytä ensin haara
 Show a row of buttons for the view settings at the top of the 3D view	Näytä näkymäasetusten painikerivi 3D-näkymän yläreunassa
 Show all duct covers	Näytä kaikki johtokourujen kannet
 Show all enclosures side by side at their places in the room	Näytä kaikki kotelot vierekkäin paikoillaan huoneessa
+Show all pages	Näytä kaikki sivut
 Show all sections	Näytä kaikki osiot
 Show and equip this face	Näytä ja kalusta tämä pinta
 Show as list	Näytä luettelona
@@ -4449,6 +4455,7 @@ Slat distance	Lamellien väli
 Slat width	Lamellien leveys
 Slot depth	Uran syvyys
 Slots	Korttipaikat
+Small pictures of the pages selected in the Pages pane; a double click opens one	Pienet kuvat Sivut-paneelissa valituista sivuista; kaksoisnapsautus avaa sivun
 Small points	Pienet pisteet
 Smallest	Pienin
 Smallest and largest value as min..max, either side may be left out; a quantity in SI units (W, V, m, …)	Pienin ja suurin arvo muodossa min..max, kumpi tahansa puoli voidaan jättää pois; suure SI-yksiköissä (W, V, m, …)

@@ -22,6 +22,10 @@ pub enum PageAction {
     CopyTo(usize, u32),
     /// Asks how the page, with those marked beside it, goes to another structure.
     Structure(usize, page_move_ui::Target),
+    /// Lists only these pages.
+    ListOnly(Vec<usize>),
+    /// Shows these pages as small pictures.
+    Preview(Vec<usize>),
     /// Ctrl+click (`false`) or Shift+click (`true`) on a page: marks it with others.
     Mark(usize, bool),
 }
@@ -104,6 +108,21 @@ impl PageMarks {
         self.marked.contains(&i)
     }
 
+    /// Marks page `i` alone in the state `stamp`.
+    pub fn mark_only(&mut self, i: usize, stamp: u64) {
+        *self = PageMarks { marked: [i].into(), stamp };
+    }
+
+    /// The pages marked.
+    pub fn marked(&self) -> impl Iterator<Item = usize> + '_ {
+        self.marked.iter().copied()
+    }
+
+    /// The pages the menu of page `i` is about: those marked when it is one of them, else it alone.
+    fn with(&self, i: usize) -> Vec<usize> {
+        if self.is_marked(i) { self.marked().collect() } else { vec![i] }
+    }
+
     /// The pages chosen in the state `stamp` of `count` pages: those marked, else the page
     /// `current`.
     pub fn chosen(&self, current: usize, count: usize, stamp: u64) -> Vec<usize> {
@@ -166,6 +185,16 @@ impl PageView {
     /// The first page of a group, here or below.
     fn first(&self, g: &openecraft_view::TreeNode) -> Option<usize> {
         g.rows.iter().map(|&r| self.pages[r]).chain(g.children.iter().filter_map(|c| self.first(c))).min()
+    }
+
+    /// The pages of a group, here and below.
+    fn under(&self, g: &openecraft_view::TreeNode) -> Vec<usize> {
+        g.rows.iter().map(|&r| self.pages[r]).chain(g.children.iter().flat_map(|c| self.under(c))).collect()
+    }
+
+    /// The entries of the menu of a group that show its pages apart.
+    pub(super) fn group_menu(&self, ui: &mut egui::Ui, g: &openecraft_view::TreeNode) -> PageAction {
+        apart_menu(ui, || self.under(g))
     }
 
     /// Whether the page `page` is in a group, here or below.
@@ -324,18 +353,22 @@ impl PageTree<'_> {
                         let enclosure: u64 = panel.id().parse().unwrap_or_default();
                         let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(&panel.title).default_open(true).open(here(panel).then_some(true)), ("panel_pages", first, enclosure), |ui| self.page_node(ui, view, panel, probe));
                         probe.over(header.header_response.rect);
+                        header.header_response.context_menu(|ui| action = std::mem::replace(&mut action, PageAction::None).or(view.group_menu(ui, panel)));
                         action = action.or(header.body_returned.unwrap_or(PageAction::None));
                     }
                     action
                 });
                 probe.over(group.header_response.rect);
-                group.body_returned.unwrap_or(PageAction::None)
+                let mut action = group.body_returned.unwrap_or(PageAction::None);
+                group.header_response.context_menu(|ui| action = std::mem::replace(&mut action, PageAction::None).or(view.group_menu(ui, g)));
+                action
             }
             _ => {
                 let mut action = PageAction::None;
                 let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(&g.title).default_open(true), ("ptree", g.id()), |ui| {
                     action = self.page_node(ui, view, g, probe);
                 });
+                header.header_response.context_menu(|ui| action = std::mem::replace(&mut action, PageAction::None).or(view.group_menu(ui, g)));
                 if let Some(like) = view.first(g) {
                     probe.group(prj, header.header_response.rect, like, g.id());
                 }
@@ -390,7 +423,7 @@ impl PageTree<'_> {
             let m = ui.input(|input| input.modifiers);
             action = if m.shift || m.command { PageAction::Mark(i, m.shift) } else { PageAction::Goto(i) };
         }
-        r.context_menu(|ui| action = std::mem::replace(&mut action, PageAction::None).or(page_menu(ui, self.prj, self.env, i)));
+        r.context_menu(|ui| action = std::mem::replace(&mut action, PageAction::None).or(page_menu(ui, self.prj, self.env, self.marks, i)));
         if r.double_clicked() {
             action = PageAction::Properties(i);
         }
@@ -398,8 +431,22 @@ impl PageTree<'_> {
     }
 }
 
-/// The menu of the page `i` in the page list; what was chosen.
-pub(super) fn page_menu(ui: &mut egui::Ui, prj: &Project, env: &PagesEnv<'_>, i: usize) -> PageAction {
+/// The entries of a menu that show `pages` apart: as the only rows of the list, or as small pictures.
+fn apart_menu(ui: &mut egui::Ui, pages: impl Fn() -> Vec<usize>) -> PageAction {
+    let mut action = PageAction::None;
+    if ui.button(tr("List only these pages")).clicked() {
+        action = PageAction::ListOnly(pages());
+        ui.close();
+    }
+    if ui.button(tr("Preview these pages")).clicked() {
+        action = PageAction::Preview(pages());
+        ui.close();
+    }
+    action
+}
+
+/// The menu of the page `i` in the page list, with `marks`; what was chosen.
+pub(super) fn page_menu(ui: &mut egui::Ui, prj: &Project, env: &PagesEnv<'_>, marks: &PageMarks, i: usize) -> PageAction {
     let pg = &prj.pages[i];
     let mut action = PageAction::None;
     if ui.button(tr("Page properties…")).clicked() {
@@ -414,6 +461,7 @@ pub(super) fn page_menu(ui: &mut egui::Ui, prj: &Project, env: &PagesEnv<'_>, i:
         action = PageAction::Table;
         ui.close();
     }
+    action = action.or(apart_menu(ui, || marks.with(i)));
     ui.separator();
     use crate::commands::{def, Cmd};
     let copies = openecraft_core::transfer::copies(pg.kind);

@@ -84,6 +84,26 @@ fn a_click_asks_for_the_page_and_ctrl_marks_it_in_the_pane() {
     assert_eq!((session.page, session.history.rev), (0, rev), "the window turns the page");
 }
 
+/// The menu of a page is about the pages marked with it, that of a group about its pages.
+#[test]
+fn the_menus_show_the_selected_pages_apart() {
+    let pages = (1..=4).map(|n| Page { section: u64::from(n > 2) * 90, ..Page::new(n, &n.to_string(), &format!("Sheet {n}"), PageKind::Schematic) }).collect::<Vec<_>>().into();
+    let mut prj = Project { pages, ..Default::default() };
+    prj.sections.push(openecraft_core::model::Section { id: 90, number: "7".into(), description: "Drives".into(), ..Default::default() });
+    let (ctx, plugins, mut session) = (egui::Context::default(), Plugins::new(Vec::<String>::new()), Session::new(prj, None));
+    let (mut marks, mut off) = (PageMarks::default(), switched_off_ui::PageRows::default());
+    marks.follow(1);
+    marks.click(3, 1, 1, &[0, 1, 2, 3], true, false);
+    let mut choose = |row: &str, entry: &str| {
+        let mut draw = |ui: &mut egui::Ui| pages_pane(&mut session, &plugins, view("pages"), &mut marks, &mut off, &env(), ui).action;
+        testkit::click_nth(&ctx, row, 0, egui::PointerButton::Secondary, egui::Modifiers::NONE, &mut draw);
+        testkit::click(&ctx, entry, egui::Modifiers::NONE, &mut draw)
+    };
+    assert!(matches!(choose("Sheet 2", "List only these pages"), PageAction::ListOnly(p) if p == [1, 3]));
+    assert!(matches!(choose("Sheet 1", "Preview these pages"), PageAction::Preview(p) if p == [0]));
+    assert!(matches!(choose("Drives", "List only these pages"), PageAction::ListOnly(p) if p == [2, 3]));
+}
+
 /// A `leaf` may go through all pages: the Pages pane reads it for the rows on screen only.
 #[test]
 fn the_titles_of_a_view_of_pages_are_read_for_the_rows_on_screen() {

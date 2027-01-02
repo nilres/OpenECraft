@@ -1650,6 +1650,7 @@ Linked file	リンクされたファイル
 Linked to this request	この依頼にリンク
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	電磁弁を同じ番号のコイル (-QM3 › -MB3) とリンクし、機能テキストをコピーします
 List for	リスト：
+List only these pages	これらのページのみを一覧表示
 List projects	プロジェクトを一覧表示
 Listening on {}	{} で待機中
 Lists and turns only the pages of a working section; the page open is always listed	作業セクションのページのみを一覧表示し、移動します。開いているページは常に表示されます
@@ -2251,6 +2252,7 @@ Page in new window	新しいウィンドウでページ
 Page list, devices, parts, panel layout and settings	ページリスト、デバイス、部品、盤レイアウト、設定
 Page name / number	ページ名 / 番号
 Page numbers count	ページ番号の付け方
+Page preview	ページプレビュー
 Page properties…	ページプロパティ…
 Page template {} saved	ページテンプレート {} を保存しました
 Page templates (JSON) from another project	別のプロジェクトのページテンプレート (JSON)
@@ -2430,6 +2432,7 @@ Prefix by the kind of the target page	対象ページの種類別の接頭辞
 Press a key…	キーを押してください…
 Pressure: {} bar	圧力: {} bar
 Preview	プレビュー
+Preview these pages	これらのページをプレビュー
 Previous item	前のアイテム
 Previous open pane	前の開いているペイン
 Previous page tab	前のページタブ
@@ -2892,10 +2895,12 @@ Select device	デバイスを選択
 Select none	選択を解除
 Select objects on the page first	先にページ上のオブジェクトを選択してください
 Select on this page	このページで選択
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	ページペインで Ctrl+クリックまたは Shift+クリックでページを選択するか、ページまたはグループのメニューで「これらのページをプレビュー」を選択してください
 Select same type	同じ種類を選択
 Select the devices to number on the page.	番号を付けるデバイスをページで選択してください。
 Select wire	電線を選択
 Select wires on this page	このページの電線を選択
+Selected pages: {}	選択したページ: {}
 Selection ({})	選択 ({})
 Selection: {}	選択: {}
 Selective up to (kA)	選択遮断の上限 (kA)
@@ -2949,6 +2954,7 @@ Shortest profile	最短プロファイル
 Show	表示
 Show a row of buttons for the view settings at the top of the 3D view	3D ビューの上部に表示設定のボタン列を表示
 Show all enclosures side by side at their places in the room	すべてのエンクロージャーを室内の位置に並べて表示
+Show all pages	すべてのページを表示
 Show all sections	すべてのセクションを表示
 Show as list	一覧で表示
 Show as tiles	タイルで表示
@@ -3046,6 +3052,7 @@ Slat distance	スラット間隔
 Slat width	スラット幅
 Slot depth	溝の深さ
 Slots	スロット
+Small pictures of the pages selected in the Pages pane; a double click opens one	ページペインで選択したページの小さな画像。ダブルクリックで開きます
 Small points	小さい点
 Smallest	最小
 Smallest cross-section of control circuits	制御回路の最小断面積
