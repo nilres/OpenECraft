@@ -39,6 +39,7 @@ pub(super) const NUMBER_PE: Param = optional_values("pe", tr_const!("Terminals o
 pub(super) const NUMBER_OPEN: Param = optional("open_only", Kind::Bool, tr_const!("Number only designations with a ?, the place of a number not given yet"));
 pub(super) const NUMBER_GAPS: Param = optional("fill_gaps", Kind::Bool, tr_const!("Take free numbers from the start on (default); false: go on after the highest number of what is not numbered"));
 pub(super) const NUMBER_SORT: Param = optional("sort", Kind::Bool, tr_const!("Sort by the new designations; without it everything keeps its place"));
+pub(super) const NUMBER_LIST: Param = optional("designations", Kind::Str, tr_const!("The designations themselves instead of numbers, separated by commas, e.g. U1,V1,W1,PE: the first goes to the first one numbered, those after the last stay; start, step, prefix, suffix, letters and fill_gaps say nothing then. Empty: numbers"));
 
 /// The rule the parameters of a numbering give; what is not given is as in a numbering 1 … n.
 pub(super) fn numbering(a: &Args) -> Result<Numbering, String> {
@@ -57,6 +58,7 @@ pub(super) fn numbering(a: &Args) -> Result<Numbering, String> {
         open_only: a.flag("open_only"),
         fill_gaps: a.value("fill_gaps").and_then(Value::as_bool).unwrap_or(default.fill_gaps),
         sort: a.flag("sort"),
+        designations: Numbering::read_designations(a.str("designations").unwrap_or_default()),
     })
 }
 
@@ -170,6 +172,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             NUMBER_OPEN,
             NUMBER_GAPS,
             NUMBER_SORT,
+            NUMBER_LIST,
         ],
         run: number_terminals,
     },

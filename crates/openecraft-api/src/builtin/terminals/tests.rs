@@ -630,3 +630,23 @@ fn terminals_are_numbered_by_their_cables() {
         assert_eq!(t["terminal"], (n + 1).to_string());
     }
 }
+
+/// Roadmap F08.13: a list gives its designations instead of numbers; an empty one numbers, and one that cannot be given is refused.
+#[test]
+fn terminals_are_numbered_from_a_list() {
+    let mut s = demo_session();
+    let out = run(&mut s, "number_terminals", json!({ "strip": "-X1", "designations": "U1,V1,W1" })).unwrap();
+    assert_eq!(labels(&out), ["U1", "V1", "W1", "PE"]);
+    let before = s.project().unwrap().clone();
+    let ids: Vec<u64> = strips::terminals(&before, "-X1").iter().map(|t| t.id).collect();
+    for (args, why) in [
+        (json!({ "strip": "-X1", "designations": "L1,L2,L1" }), "a designation twice"),
+        (json!({ "strip": "-X1", "designations": "L1,a?" }), "a sign no designation has"),
+        (json!({ "strip": "-X1", "ids": [ids[0]], "designations": "PE" }), "that of one that is not numbered"),
+    ] {
+        assert!(run(&mut s, "number_terminals", args).is_err(), "{why}");
+    }
+    assert_eq!(*s.project().unwrap(), before);
+    let out = run(&mut s, "number_terminals", json!({ "strip": "-X1", "designations": "", "letters": "replace" })).unwrap();
+    assert_eq!(labels(&out), ["1", "2", "3", "4"]);
+}

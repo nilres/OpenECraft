@@ -121,6 +121,8 @@ Klemmstellen auf jeder Seite: an jeder ein Leiter, der Klemmenplan nennt beide L
 einer Seite.
 
 **Befunde einer Leiste**: Das Leistenfenster führt auf, was die Projektprüfung über die Klemmen der Leiste gefunden hat, darunter Brücken und Etagen, die nicht passen; ein Klick führt zur Klemme. Solange die Befunde von einem früheren Stand sind, sagt das Fenster es, und *Diese Leiste prüfen* bringt die dieser Leiste auf den neuesten Stand. In der Befehlszeile und über MCP: `check` mit `device` und dem Kennzeichen der Leiste.
+**Eine Liste von Bezeichnungen** (*Bezeichnungen aus einer Liste*, eine je Zeile, zum Beispiel aus der Spalte einer Tabelle eingefügt; `designations` der Befehle) gibt die Bezeichnungen selbst statt Nummern, etwa `U1`, `V1`, `W1`, `PE`: Die erste geht an die erste nummerierte Klemme oder den ersten Pin, in der gewählten Reihenfolge, was immer dort stand; was nach der letzten kommt, bleibt. Eine Liste mit einer Bezeichnung zweimal, oder mit der einer Klemme oder eines Pins, die nicht nummeriert werden, wird abgelehnt.
+
 
 **Typ einer Klemme** (Eigenschaft *Klemmentyp*: Durchgang, Trennklemme, Sicherung, Schaltklemme, Diode, PE, N …): Das Leistenfenster hat ihn in
 der Spalte *Typ*, `get_strip` als `type`. Ist keiner eingegeben, kommt er vom Symbol (PE-, N-, Trenn- und Sicherungsklemmen), sonst aus den technischen Daten

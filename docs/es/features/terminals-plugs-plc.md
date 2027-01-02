@@ -119,6 +119,8 @@ cada lado: un conductor en cada uno, el plano de bornas nombra los dos conductor
 lado.
 
 **Hallazgos de una regleta**: la ventana de regletas lista lo que la comprobación del proyecto encontró sobre los bornes de la regleta, entre ello puentes y niveles que no encajan; un clic lleva al borne. Mientras los hallazgos son de un estado anterior, la ventana lo dice, y *Comprobar esta regleta* actualiza los de esta regleta. En la línea de comandos y MCP: `check` con `device` y la identificación de la regleta.
+**Una lista de designaciones** (*Designaciones de una lista*, una por línea, por ejemplo pegada de la columna de una hoja de cálculo; `designations` de los comandos) da las designaciones mismas en lugar de números, como `U1`, `V1`, `W1`, `PE`: la primera va a la primera borna o pin que se numera, en el orden elegido, sea lo que fuere lo que hubiera; las que siguen a la última quedan como están. Una lista con una designación dos veces, o con la de una borna o un pin que no se numera, se rechaza.
+
 
 **Tipo de un borne** (propiedad *Tipo de borne*: paso, seccionamiento, fusible, conmutación, diodo, PE, N …): la ventana de regletas lo tiene en la
 columna *Tipo* y `get_strip` como `type`. Si no se ha introducido ninguno, viene del símbolo (bornes PE, N, de seccionamiento y con fusible), si no de los datos técnicos

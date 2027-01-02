@@ -19,6 +19,8 @@ const SHOWN: usize = 40;
 pub struct NumberingUi {
     pub open: bool,
     pub rule: Numbering,
+    /// The list of designations as it is typed; none: numbers are given.
+    list: Option<String>,
     /// Ids of the symbols of the marked rows; none: all are numbered.
     pub marked: BTreeSet<u64>,
     /// The row marked last, from which a click with Shift marks.
@@ -62,7 +64,8 @@ impl NumberingUi {
 pub fn args(of: &str, tag: &str, ids: &[u64], rule: &Numbering) -> Value {
     let mut args = json!({
         "start": rule.start, "step": rule.step, "prefix": rule.prefix, "suffix": rule.suffix, "sequence": rule.sequence.key(), "letters": rule.letters.key(),
-        "n": rule.n.key(), "pe": rule.pe.key(), "open_only": rule.open_only, "fill_gaps": rule.fill_gaps, "sort": rule.sort
+        "n": rule.n.key(), "pe": rule.pe.key(), "open_only": rule.open_only, "fill_gaps": rule.fill_gaps, "sort": rule.sort,
+        "designations": rule.designations.join(",")
     });
     args[of] = json!(tag);
     if of == "strip" {
@@ -92,14 +95,30 @@ fn choice<T: Copy + PartialEq>(ui: &mut egui::Ui, id: &str, value: &mut T, all: 
     });
 }
 
+/// The box that gives the designations of a list instead of numbers, and the list.
+fn list_row(ui: &mut egui::Ui, st: &mut NumberingUi) {
+    let mut on = st.list.is_some();
+    if ui.checkbox(&mut on, tr("Designations from a list")).on_hover_text(tr("The first one goes to the first row that is numbered; rows after the last one stay as they are")).changed() {
+        st.list = on.then(String::new);
+        st.rule.designations.clear();
+    }
+    if let Some(text) = &mut st.list {
+        if ui.add(egui::TextEdit::multiline(text).desired_rows(4).desired_width(160.0).hint_text(tr("One designation per line"))).changed() {
+            st.rule.designations = Numbering::read_designations(text);
+        }
+    }
+}
+
 /// The card with the rule and the changes `plan` finds for it; whether it is to be done.
 /// `terminals`: of a strip, which has levels; `off`: why the command is unavailable.
 pub fn numbering_card(ui: &mut egui::Ui, st: &mut NumberingUi, terminals: bool, off: Option<&str>, plan: impl FnOnce(&[u64], &Numbering) -> Result<Vec<Change>, String>) -> bool {
     let mut run = false;
     openecraft_ui::ui_kit::card(ui, |ui| {
         openecraft_ui::ui_kit::card_header(ui, if terminals { tr("Number terminals") } else { tr("Number pins") });
+        list_row(ui, st);
+        let numbers = st.list.is_none();
         let rule = &mut st.rule;
-        ui.horizontal_wrapped(|ui| {
+        ui.add_enabled_ui(numbers, |ui| ui.horizontal_wrapped(|ui| {
             ui.label(tr("Start value"));
             ui.add(egui::DragValue::new(&mut rule.start).range(0..=MAX_NUMBER).clamp_existing_to_range(true));
             ui.label(tr("Step"));
@@ -108,13 +127,13 @@ pub fn numbering_card(ui: &mut egui::Ui, st: &mut NumberingUi, terminals: bool, 
             ui.add(egui::TextEdit::singleline(&mut rule.prefix).desired_width(50.0));
             ui.label(tr("Suffix"));
             ui.add(egui::TextEdit::singleline(&mut rule.suffix).desired_width(50.0));
-        });
+        }));
         egui::Grid::new("numbering_rule").num_columns(4).spacing([10.0, 4.0]).show(ui, |ui| {
             ui.label(tr("Sequence"));
             let all: Vec<Sequence> = Sequence::ALL.into_iter().filter(|s| terminals || *s != Sequence::Level).collect();
             choice(ui, "numbering_sequence", &mut rule.sequence, &all, Sequence::title);
             ui.label(tr("Designations with letters"));
-            choice(ui, "numbering_letters", &mut rule.letters, &Letters::ALL, Letters::title);
+            ui.add_enabled_ui(numbers, |ui| choice(ui, "numbering_letters", &mut rule.letters, &Letters::ALL, Letters::title));
             ui.end_row();
             ui.label(tr("Neutral conductor (N)"));
             choice(ui, "numbering_n", &mut rule.n, &Conductor::ALL, Conductor::title);
@@ -129,7 +148,7 @@ pub fn numbering_card(ui: &mut egui::Ui, st: &mut NumberingUi, terminals: bool, 
         });
         ui.horizontal_wrapped(|ui| {
             ui.checkbox(&mut rule.open_only, tr("Only designations with ?")).on_hover_text(tr("A ? is the place of a number not given yet"));
-            ui.checkbox(&mut rule.fill_gaps, tr("Fill gaps")).on_hover_text(tr("Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered"));
+            ui.add_enabled(numbers, egui::Checkbox::new(&mut rule.fill_gaps, tr("Fill gaps"))).on_hover_text(tr("Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered"));
             ui.checkbox(&mut rule.sort, tr("Sort by the new designations")).on_hover_text(tr("Otherwise everything keeps its place"));
         });
         let ids = st.ids();

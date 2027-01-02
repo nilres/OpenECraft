@@ -18,7 +18,7 @@ fn blocks(labels: &[&str], levels: usize) -> Vec<Item> {
 /// The designations after a numbering in the order of the items.
 fn after(items: &[Item], rule: &Numbering) -> Vec<String> {
     let order: Vec<usize> = (0..items.len()).collect();
-    assign(items, &order, &[], rule).into_iter().zip(items).map(|(new, it)| new.unwrap_or_else(|| it.label.clone())).collect()
+    assign(items, &order, &[], rule).unwrap().into_iter().zip(items).map(|(new, it)| new.unwrap_or_else(|| it.label.clone())).collect()
 }
 
 fn keep() -> Numbering {
@@ -79,7 +79,7 @@ fn what_stays_keeps_its_number_to_itself() {
     list.iter_mut().enumerate().for_each(|(i, it)| it.chosen = i > 2);
     assert_eq!(after(&list, &Numbering::default()), ["1", "2", "?", "3", "4"]);
     // The designations of others too, whatever is numbered.
-    let new = assign(&items(&["9"]), &[0], &["1".into(), "2".into()], &Numbering::default());
+    let new = assign(&items(&["9"]), &[0], &["1".into(), "2".into()], &Numbering::default()).unwrap();
     assert_eq!(new, [Some("3".to_string())]);
 }
 
@@ -106,7 +106,7 @@ fn the_conductors_are_counted_or_left_out() {
 #[test]
 fn the_sequence_decides_who_is_first() {
     let list = blocks(&["1", "2", "3", "4"], 2);
-    let new = assign(&list, &[0, 2, 1, 3], &[], &Numbering::default());
+    let new = assign(&list, &[0, 2, 1, 3], &[], &Numbering::default()).unwrap();
     assert_eq!(new, [None, Some("3".into()), Some("2".into()), None]);
 }
 
@@ -140,5 +140,42 @@ fn copied_n_and_pe_symbols_carry_their_conductor() {
         let s = SymbolInst { id: 1, sym: copy.key.clone(), ..Default::default() };
         prj.symbols.push(copy);
         assert_eq!(conductor(&prj, &Netlist::build(&prj, true), &s, &rule), wanted, "{of}");
+    }
+}
+
+/// A list gives its designations in the sequence of the numbering, whatever stood there before.
+#[test]
+fn a_list_gives_its_designations_one_after_the_other() {
+    let list = |texts: &str| Numbering { designations: Numbering::read_designations(texts), start: 7, prefix: "T".into(), ..Default::default() };
+    let rule = list("U1\r\nV1\tW1; PE");
+    assert_eq!(rule.designations, ["U1", "V1", "W1", "PE"]);
+    assert_eq!(after(&items(&["1", "A2", "3", "4"]), &rule), ["U1", "V1", "W1", "PE"]);
+    // Numbered again nothing changes; what is beyond the list stays.
+    assert_eq!(after(&items(&["U1", "V1", "W1", "PE", "9"]), &rule), ["U1", "V1", "W1", "PE", "9"]);
+    // A list longer than what is numbered, and one that swaps designations.
+    assert_eq!(after(&items(&["2", "1"]), &list("1,2,3")), ["1", "2"]);
+    // The levels of a block share one, or have one each.
+    let block = blocks(&["7", "8a", "9b", "10"], 3);
+    assert_eq!(after(&block, &Numbering { levels: Levels::Block, ..list("A,B") }), ["A", "A", "A", "B"]);
+    assert_eq!(after(&block, &Numbering { levels: Levels::Each, ..list("A,B") }), ["A", "B", "9b", "10"]);
+    // A conductor that is counted uses one up.
+    let mut counted = items(&["1", "PE", "2"]);
+    counted[1].conductor = Conductor::Count;
+    assert_eq!(after(&counted, &list("A,B,C")), ["A", "PE", "C"]);
+}
+
+/// No designation is given twice: not one of the list, nor one that stays.
+#[test]
+fn a_list_with_a_designation_in_use_is_refused() {
+    let rule = |texts: &str| Numbering { designations: Numbering::read_designations(texts), ..Default::default() };
+    let mut some = items(&["1", "2", "3"]);
+    some[2].chosen = false;
+    let order = [0, 1, 2];
+    assert!(assign(&some, &order, &[], &rule("4,3")).is_err());
+    assert!(assign(&items(&["1", "2", "3"]), &order, &[], &rule("3")).is_err());
+    assert!(assign(&some, &order, &["9".into()], &rule("9")).is_err());
+    assert!(assign(&some, &order, &[], &rule("2,1,3")).is_ok(), "3 is not given to any");
+    for bad in ["1,1", "1,2?", "1@2"] {
+        assert!(rule(bad).problem().is_some(), "{bad}");
     }
 }

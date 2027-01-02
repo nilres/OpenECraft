@@ -109,3 +109,25 @@ fn what_a_working_section_keeps_is_not_numbered() {
     assert!(!changes.is_empty() && open_changes(&session.prj, changes.clone(), &[]).is_ok());
     assert!(open_changes(&session.prj, changes, &sections).unwrap_err().contains("Kept"));
 }
+
+/// Roadmap F08.13: the list of the card gives its designations; switched off, numbers are given again.
+#[test]
+fn the_card_numbers_by_a_list() {
+    let ctx = egui::Context::default();
+    let plugins = Plugins::new(Vec::<String>::new());
+    let rule = Numbering { designations: Numbering::read_designations("U1,V1,W1"), ..Default::default() };
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    session.refresh(&plugins, false);
+    let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
+    st.numbering.open = true;
+    let click = |session: &mut Session, st: &mut EngineeringUi, text: &'static str| crate::app::testkit::click(&ctx, text, Default::default(), &mut |ui| strips_pane(session, &plugins, st, true, &[], ui)).steps;
+    assert!(click(&mut session, &mut st, tr("Designations from a list")).is_empty());
+    assert_eq!(st.numbering.list.as_deref(), Some(""));
+    st.numbering.rule = rule;
+    let steps = click(&mut session, &mut st, tr("Assign numbers"));
+    let [step] = steps.as_slice() else { panic!("{steps:?}") };
+    engineering_step(&mut session, &plugins, &Default::default(), &mut Default::default(), step.clone()).unwrap();
+    assert_eq!(strips::terminals(&session.prj, "-X1").iter().map(|t| t.label.as_str()).collect::<Vec<_>>(), ["U1", "V1", "W1", "PE"]);
+    click(&mut session, &mut st, tr("Designations from a list"));
+    assert!(st.numbering.list.is_none() && st.numbering.rule.designations.is_empty());
+}

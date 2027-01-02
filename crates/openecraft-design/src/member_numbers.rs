@@ -167,6 +167,9 @@ pub struct Numbering {
     pub fill_gaps: bool,
     /// The strip or plug is sorted by its new designations; else everything keeps its place.
     pub sort: bool,
+    /// The designations themselves: the first goes to the first that is numbered, and what comes after the last stays.
+    /// Start, step, prefix, suffix, letters and gaps say nothing then. Empty: numbers.
+    pub designations: Vec<String>,
 }
 
 impl Default for Numbering {
@@ -184,6 +187,7 @@ impl Default for Numbering {
             open_only: false,
             fill_gaps: true,
             sort: false,
+            designations: Vec::new(),
         }
     }
 }
@@ -198,7 +202,19 @@ impl Numbering {
             return Some(tr_fmt!("The start is 0 to {}, the step 1 to {}", MAX_NUMBER, MAX_NUMBER));
         }
         // `@` begins the level of a terminal key, `?` marks a designation without a number.
+        if let Some(d) = self.designations.iter().find(|d| d.trim().is_empty() || d.contains(['@', '?', ','])) {
+            return Some(tr_fmt!("\"{}\" cannot be a designation of the list: it is empty or has a @, ? or comma", d));
+        }
+        let mut seen = HashSet::new();
+        if let Some(d) = self.designations.iter().find(|d| !seen.insert(d.as_str())) {
+            return Some(tr_fmt!("The designation {} is in the list twice", d));
+        }
         [&self.prefix, &self.suffix].iter().any(|t| t.contains(['@', '?', ','])).then(|| tr("The prefix and the suffix cannot contain @, ? or a comma").to_string())
+    }
+
+    /// The designations of a list as text: a line each, or separated by tabs, commas or semicolons.
+    pub fn read_designations(text: &str) -> Vec<String> {
+        text.split(['\n', '\r', '\t', ',', ';']).map(str::trim).filter(|d| !d.is_empty()).map(String::from).collect()
     }
 
     fn designation(&self, number: u64, before: &str, after: &str) -> String {
@@ -238,20 +254,23 @@ fn parts(label: &str) -> (&str, &str, &str) {
 }
 
 /// The new designations of `items` in the sequence `order` (`None`: it stays). What stays keeps
-/// its designation to itself, and so do the designations `taken`: their numbers are left out.
-fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -> Vec<Option<String>> {
+/// its designation to itself, and so do the designations `taken`: their numbers are left out, and a list of
+/// designations that has one of them is refused.
+fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -> Result<Vec<Option<String>>, String> {
+    let listed = !rule.designations.is_empty();
+    let by_letters = if listed { Letters::Replace } else { rule.letters };
     // The designation without the prefix and suffix an earlier numbering gave it.
     let bare = |i: usize| {
         let label = items[i].label.as_str();
         label.strip_prefix(rule.prefix.as_str()).and_then(|l| l.strip_suffix(rule.suffix.as_str())).filter(|l| !l.is_empty()).unwrap_or(label)
     };
     let split: Vec<(&str, &str, &str)> = (0..items.len()).map(|i| parts(bare(i))).collect();
-    let letters = |i: usize| if rule.letters == Letters::Replace { ("", "") } else { (split[i].0, split[i].2) };
+    let letters = |i: usize| if by_letters == Letters::Replace { ("", "") } else { (split[i].0, split[i].2) };
     let numbered: Vec<bool> = (0..items.len())
         .map(|i| {
             let it = &items[i];
             let open = !rule.open_only || it.label.contains('?');
-            it.chosen && open && it.conductor == Conductor::Number && (rule.letters != Letters::Skip || letters(i) == ("", ""))
+            it.chosen && open && it.conductor == Conductor::Number && (by_letters != Letters::Skip || letters(i) == ("", ""))
         })
         .collect();
     // Two terminals have one designation only as levels of a block whose bottom one has it too.
@@ -274,7 +293,7 @@ fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -
                 Levels::Designation => g.iter().any(|&m| items[m].block == items[i].block && items[m].label == items[i].label),
                 Levels::Each => false,
             };
-            let run = last && rule.levels != Levels::Each && rule.letters == Letters::Keep && !split[i].1.is_empty() && !split[i].1.contains('?') && g.last().is_some_and(|&m| split[m].1 == split[i].1);
+            let run = last && rule.levels != Levels::Each && by_letters == Letters::Keep && !split[i].1.is_empty() && !split[i].1.contains('?') && g.last().is_some_and(|&m| split[m].1 == split[i].1);
             (together || run) && g.iter().all(|&m| letters(m) != letters(i) || may_share(i, m))
         };
         let count = groups.len();
@@ -285,6 +304,20 @@ fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -
     }
     let mut used: HashSet<String> = taken.iter().cloned().collect();
     used.extend((0..items.len()).filter(|&i| !numbered[i]).map(|i| items[i].label.clone()));
+    let mut out = vec![None; items.len()];
+    if listed {
+        // What the list has nothing for stays as it is.
+        used.extend(groups.iter().skip(rule.designations.len()).flatten().map(|&i| items[i].label.clone()));
+        for (group, new) in groups.iter().zip(&rule.designations).filter(|(g, _)| !g.is_empty()) {
+            if used.contains(new) {
+                return Err(tr_fmt!("The designation {} of the list is that of one that is not numbered", new));
+            }
+            for &i in group {
+                out[i] = Some(new.clone()).filter(|n| *n != items[i].label);
+            }
+        }
+        return Ok(out);
+    }
     let (step, mut number) = (u64::from(rule.step.max(1)), u64::from(rule.start));
     if !rule.fill_gaps {
         let highest = (0..items.len()).filter(|&i| !numbered[i]).filter_map(|i| split[i].1.parse::<u64>().ok()).filter(|n| *n <= u64::from(u32::MAX)).max();
@@ -292,7 +325,6 @@ fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -
             number += ((h - number) / step + 1) * step;
         }
     }
-    let mut out = vec![None; items.len()];
     for group in &groups {
         let name = |number: u64, i: usize| rule.designation(number, letters(i).0, letters(i).1);
         while group.iter().any(|&i| used.contains(&name(number, i))) {
@@ -305,7 +337,7 @@ fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -
         }
         number += step;
     }
-    out
+    Ok(out)
 }
 
 /// The connection points where a cable lands, each with the place of the tag among the cables and
@@ -406,7 +438,7 @@ pub fn plan_terminals(prj: &Project, nl: &Netlist, conns: &[Connection], strip: 
         })
         .collect();
     let places: Vec<(usize, usize, u8)> = list.iter().map(|t| (t.page, t.sym, t.level)).collect();
-    let new = assign(&items, &sequence(prj, conns, &places, rule.sequence), &[], rule);
+    let new = assign(&items, &sequence(prj, conns, &places, rule.sequence), &[], rule)?;
     Ok(list.into_iter().zip(new).filter_map(|(t, new)| new.map(|new| Change { symbols: vec![(t.page, t.sym, t.id)], old: t.label, new })).collect())
 }
 
@@ -467,7 +499,7 @@ pub fn plan_pins(prj: &Project, nl: &Netlist, conns: &[Connection], plug: &str, 
     let theirs = plugs::mating_plug(prj, plug).into_iter().flat_map(|other| plugs::designations(prj, &other).into_iter().chain(open(&other)).collect::<Vec<_>>());
     let taken: Vec<String> = theirs.chain(open(plug)).filter(|l| !pins.iter().any(|(label, _)| label == l)).collect();
     let places: Vec<(usize, usize, u8)> = pins.iter().map(|(_, all)| (all[0].page, all[0].sym, 1)).collect();
-    let new = assign(&items, &sequence(prj, conns, &places, rule.sequence), &taken, rule);
+    let new = assign(&items, &sequence(prj, conns, &places, rule.sequence), &taken, rule)?;
     Ok(pins.into_iter().zip(new).filter_map(|((old, all), new)| new.map(|new| Change { symbols: all.iter().map(|p| (p.page, p.sym, p.id)).collect(), old, new })).collect())
 }
 

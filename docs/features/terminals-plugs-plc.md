@@ -110,6 +110,8 @@ symbol *Terminal with four connection points* has two clamps on each side: one w
 each, the terminal diagram names both wires of a side.
 
 **Findings of a strip**: the terminal strip window lists what the project check found about the terminals of the strip, jumpers and levels that do not fit among them; a click leads to the terminal. While the findings are of an earlier state the window says so, and *Check this strip* brings those of this strip up to date. On the command line and MCP: `check` with `device` and the tag of the strip.
+**A list of designations** (*Designations from a list*, one per line, for example pasted from a column of a spreadsheet; `designations` of the commands) gives the designations themselves instead of numbers, such as `U1`, `V1`, `W1`, `PE`: the first goes to the first one numbered, in the sequence chosen, whatever stood there before; those after the last stay as they are. A list with a designation twice, or with that of a terminal or pin that is not numbered, is refused.
+
 
 **Type of a terminal** (property *Terminal type*: feed-through, disconnect, fuse, switching, diode, PE, N …): the strip window has it in
 the column *Type* and `get_strip` has it as `type`. Where none is entered it comes from the symbol (PE, N, disconnect and fuse terminals), else from the tech data
