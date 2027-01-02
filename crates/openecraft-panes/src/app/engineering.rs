@@ -6,6 +6,7 @@ use openecraft_ui::table::{Column as TableColumn, Table as UiTable, wrapped_cell
 use openecraft_i18n::{tr, tr_fmt};
 use crate::editor::{EguiDraw, Palette};
 use crate::session::Session;
+use super::member_numbers_ui::CardOut;
 use super::remote_ui::kept;
 use super::replace_symbol::Outside;
 use openecraft_api::Plugins;
@@ -1104,8 +1105,10 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 let changes = openecraft_core::member_numbers::plan_terminals(&session.prj, &session.analysis.netlist, &session.analysis.connections, &strip, ids, rule)?;
                 super::member_numbers_ui::open_changes(&session.prj, changes, sections)
             };
-            if super::member_numbers_ui::numbering_card(ui, &mut st.numbering, true, (!commands).then_some(off.as_str()), plan) {
-                out.steps.push(Step::Number { strip: strip.clone(), args: super::member_numbers_ui::args("strip", &strip, &st.numbering.ids(), &st.numbering.rule) });
+            match super::member_numbers_ui::numbering_card(ui, &session.prj, &mut st.numbering, true, (!commands).then_some(off.as_str()), plan) {
+                Some(CardOut::Assign) => out.steps.push(Step::Number { strip: strip.clone(), args: super::member_numbers_ui::args("strip", &strip, &st.numbering.ids(), &st.numbering.rule) }),
+                Some(CardOut::Scheme(args)) => out.steps.push(Step::NumberingScheme(args)),
+                None => {}
             }
         }
         openecraft_ui::ui_kit::card(ui, |ui| {

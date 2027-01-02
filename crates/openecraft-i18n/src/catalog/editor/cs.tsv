@@ -2061,6 +2061,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Žádné vedené vodiče: umístěte přístroje v rozvržení rozváděče.
 No saved views yet.	Zatím žádné uložené pohledy.
 No saved workspaces yet.	Zatím žádné uložené pracovní prostory.
+No scheme	Žádné schéma
 No segments yet: add one, or import a CSV / Excel file.	Zatím žádné segmenty: přidejte segment nebo importujte soubor CSV / Excel.
 No segments yet: draw them in the plant layout.	Zatím žádné úseky: nakreslete je v dispozici zařízení.
 No shortcut	Bez klávesové zkratky
@@ -2671,6 +2672,7 @@ Remove numbers	Odebrat čísla
 Remove part	Odebrat artikl
 Remove profile	Odebrat profil
 Remove property	Odebrat vlastnost
+Remove scheme	Odebrat schéma
 Remove segment	Odebrat segment
 Remove station	Odebrat stanici
 Remove the definition (pages and devices keep the identifier)	Odebrat definici (stránky a přístroje si identifikátor ponechají)
@@ -3607,6 +3609,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	Místnosti podlaží vedle sebe; dalším kliknutím na podlaží celé zařízení
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Místnosti s požadovanou a dosaženou osvětleností a rovnoměrností; kliknutí zobrazí místnost
 The same position number: {}	Stejné číslo pozice: {}
+The scheme has this rule already	Schéma už toto pravidlo má
 The second fault is checked at the line-to-earth voltage	Druhá porucha se kontroluje při napětí fáze proti zemi
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Vybraný přístroj se zvýrazní na všech stránkách: cívka se všemi svými kontakty, ostatní funkce přístroje
 The selected devices side by side on the selected rail, from its left end	Vybrané přístroje vedle sebe na vybrané liště, od jejího levého konce

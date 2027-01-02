@@ -2004,6 +2004,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	没有已布线的导线：请在安装板布局中放置设备。
 No saved views yet.	尚无保存的视图。
 No saved workspaces yet.	尚无保存的工作区。
+No scheme	无方案
 No segments yet: add one, or import a CSV / Excel file.	尚无规划段：请添加一个，或导入 CSV / Excel 文件。
 No segments yet: draw them in the plant layout.	尚无布线段：请在工厂布局中绘制。
 No shortcut	无快捷方式
@@ -2589,6 +2590,7 @@ Remove numbers	移除编号
 Remove part	移除部件
 Remove profile	删除配置文件
 Remove property	删除属性
+Remove scheme	删除方案
 Remove segment	删除规划段
 Remove station	移除站
 Remove the definition (pages and devices keep the identifier)	移除定义（页和设备保留该标识符）
@@ -3493,6 +3495,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	楼层的房间并排显示；再次单击楼层可显示整个设施
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	达到和未达到所要求照度和均匀度的房间；点击会显示该房间
 The same position number: {}	相同的位置编号: {}
+The scheme has this rule already	该方案已有此规则
 The second fault is checked at the line-to-earth voltage	二次故障按相对地电压进行检查
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	所选设备在所有页面上突出显示：线圈及其所有触点，以及设备的其他功能
 The selected devices side by side on the selected rail, from its left end	将所选设备从所选导轨的左端开始并排放置

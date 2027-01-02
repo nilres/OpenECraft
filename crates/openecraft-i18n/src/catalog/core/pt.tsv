@@ -1501,6 +1501,7 @@ Number of sheets	Número de folhas
 Number of switch positions	Número de posições de comutação
 Number of symbols	Número de símbolos
 Number of undo steps	Número de passos de desfazer
+Numbering schemes of terminals and pins	Esquemas de numeração de bornes e pinos
 Numbering schemes of the library items	Esquemas de numeração dos itens de biblioteca
 Numbers (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Não OK ou Não aplicável
@@ -2504,6 +2505,7 @@ The number of the simulation step is too large: {}	O número do passo da simula�
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de numeração escolhido para o índice de revisão já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	O esquema de numeração do tipo {} vem da norma {}, mais abaixo na lista que {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de numeração do tipo {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de numeração {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The operation journal cannot be written ({}): {}	Não é possível gravar o diário de operações ({}): {}
 The operation journal stopped: its lines are not written	O diário de operações parou: as suas linhas não são gravadas
 The option needs a name	A opção precisa de um nome

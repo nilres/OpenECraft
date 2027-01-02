@@ -2130,6 +2130,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Yönlendirilmiş tel yok: cihazları pano yerleşimine yerleştirin.
 No saved views yet.	Henüz kaydedilmiş görünüm yok.
 No saved workspaces yet.	Henüz kaydedilmiş çalışma alanı yok.
+No scheme	Şema yok
 No segments yet: add one, or import a CSV / Excel file.	Henüz segment yok: bir segment ekleyin veya bir CSV / Excel dosyası içe aktarın.
 No segments yet: draw them in the plant layout.	Henüz segment yok: bunları tesis yerleşiminde çizin.
 No shortcut	Kısayol yok
@@ -2753,6 +2754,7 @@ Remove numbers	Numaraları kaldır
 Remove part	Parçayı kaldır
 Remove profile	Profili kaldır
 Remove property	Özelliği kaldır
+Remove scheme	Şemayı kaldır
 Remove segment	Segmenti kaldır
 Remove station	İstasyonu kaldır
 Remove the definition (pages and devices keep the identifier)	Tanımı kaldır (sayfalar ve cihazlar tanımlayıcıyı korur)
@@ -3725,6 +3727,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	Katın odaları yan yana; tüm tesis için kata yeniden tıklayın
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	İstenen ve ulaşılan aydınlık şiddeti ve düzgünlükle odalar; bir tıklama odayı gösterir
 The same position number: {}	Aynı pozisyon numarası: {}
+The scheme has this rule already	Şemada bu kural zaten var
 The second fault is checked at the line-to-earth voltage	İkinci arıza faz-toprak geriliminde kontrol edilir
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Seçili cihaz tüm sayfalarda vurgulanır: tüm kontaklarıyla bir bobin, cihazın diğer işlevleri
 The selected devices side by side on the selected rail, from its left end	Seçili cihazlar seçili ray üzerinde, sol ucundan başlayarak yan yana

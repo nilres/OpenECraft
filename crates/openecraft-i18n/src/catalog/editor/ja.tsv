@@ -2008,6 +2008,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	配線ルートが設定された電線がありません: 盤レイアウトにデバイスを配置してください。
 No saved views yet.	保存されたビューはまだありません。
 No saved workspaces yet.	保存されたワークスペースはまだありません。
+No scheme	体系なし
 No segments yet: add one, or import a CSV / Excel file.	セグメントはまだありません。追加するか、CSV / Excel ファイルをインポートしてください。
 No segments yet: draw them in the plant layout.	区間はまだありません。プラントレイアウトで描画してください。
 No shortcut	ショートカットなし
@@ -2594,6 +2595,7 @@ Remove numbers	番号を削除
 Remove part	部品を削除
 Remove profile	プロファイルを削除
 Remove property	プロパティを削除
+Remove scheme	体系を削除
 Remove segment	セグメントを削除
 Remove station	ステーションを削除
 Remove the definition (pages and devices keep the identifier)	定義を削除 (ページとデバイスは識別子を保持します)
@@ -3499,6 +3501,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	階の部屋を並べて表示。もう一度階をクリックすると設備全体
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	求められた照度と均斉度、および達成した値を持つ部屋。クリックすると部屋が表示されます
 The same position number: {}	同じ位置番号: {}
+The scheme has this rule already	この体系にはすでにこのルールがあります
 The second fault is checked at the line-to-earth voltage	二重地絡は対地電圧でチェックされます
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	選択したデバイスをすべてのページで強調表示します: コイルとそのすべての接点、デバイスのその他の機能
 The selected devices side by side on the selected rail, from its left end	選択したデバイスを、選択したレール上に左端から並べて配置します

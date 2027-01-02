@@ -985,6 +985,7 @@ The line crosses no wire	Linia nu intersectează niciun conductor
 The long side of the modules along the rows	Latura lungă a modulelor de-a lungul rândurilor
 The macro needs a name	Macro-ul are nevoie de un nume
 The month is 1 to 12 and the day one of that month	Luna este de la 1 la 12, iar ziua este o zi din acea lună
+The numbering scheme needs a name	Schema de numerotare are nevoie de un nume
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Lățimea și înălțimea de gabarit cotate (adâncimea într-o vedere de sus; nu într-o vedere izometrică)
 The part number must not be empty	Numărul de articol nu poate fi gol
 The plugin Project management is switched off	Pluginul Gestionarea proiectelor este dezactivat
@@ -994,6 +995,7 @@ The price refers to this many units	Prețul se referă la acest număr de unită
 The project changed: the simulation starts at rest again	Proiectul s-a modificat: simularea pornește din nou din repaus
 The project has no circuits fed from the mains	Proiectul nu are circuite alimentate din rețea
 The project has no collected file {}	Proiectul nu are niciun fișier colectat {}
+The project has no numbering scheme {}	Proiectul nu are nicio schemă de numerotare {}
 The project is in no commit yet	Proiectul nu este încă în niciun commit
 The project is not a project folder or split project	Proiectul nu este nici un dosar de proiect, nici un proiect divizat
 The project name is empty	Numele proiectului este gol

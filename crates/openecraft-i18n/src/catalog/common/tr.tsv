@@ -988,6 +988,7 @@ The line crosses no wire	Çizgi hiçbir teli kesmiyor
 The long side of the modules along the rows	Modüllerin uzun kenarı sıralar boyunca
 The macro needs a name	Makronun bir ada ihtiyacı var
 The month is 1 to 12 and the day one of that month	Ay 1 ila 12'dir ve gün o ayın bir günüdür
+The numbering scheme needs a name	Numaralandırma şemasının bir adı olmalı
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Toplam genişlik ve yükseklik ölçülendirilir (üstten görünüşte derinlik; izometrik görünüşte değil)
 The part number must not be empty	Parça numarası boş olamaz
 The plugin Project management is switched off	Proje yönetimi eklentisi kapalı
@@ -997,6 +998,7 @@ The price refers to this many units	Fiyat bu sayıda birim için geçerlidir
 The project changed: the simulation starts at rest again	Proje değişti: simülasyon yeniden durağan durumda başlıyor
 The project has no circuits fed from the mains	Projede şebekeden beslenen devre yok
 The project has no collected file {}	Projede toplanan {} dosyası yok
+The project has no numbering scheme {}	Projede {} numaralandırma şeması yok
 The project is in no commit yet	Proje henüz hiçbir commit içinde değil
 The project is not a project folder or split project	Proje bir proje klasörü veya bölünmüş proje değil
 The project name is empty	Proje adı boş
