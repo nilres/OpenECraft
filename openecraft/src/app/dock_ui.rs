@@ -491,6 +491,22 @@ impl App {
                     self.goto(page, id);
                 }
             }
+            T::MonitoredParts => {
+                let out = openecraft_panes::app::monitored_ui::monitored_pane(&mut self.session, &self.plugins, &mut self.monitored_ui, ui);
+                let ctx = ui.ctx().clone();
+                if let Some(e) = out.error {
+                    self.notify_error(&ctx, e);
+                }
+                if let Some(part) = out.place {
+                    self.pick_up_part(&ctx, part);
+                }
+                if let Some(replace) = out.import {
+                    self.io.open(&ctx, Purpose::MonitoredParts(replace));
+                }
+                if let Some((name, filter, bytes)) = out.export {
+                    self.export_bytes(&ctx, name, filter, &bytes);
+                }
+            }
             T::Plugs => {
                 let sections = self.sections();
                 let out = super::plugs_ui::plugs_pane(&mut self.session, &self.plugins, &mut self.shell.pane_views, &mut self.plugs_ui, &sections, ui);
@@ -498,7 +514,7 @@ impl App {
                     self.report_kind = ReportKind::PlugDiagram.into();
                     self.show_reports = true;
                 }
-                self.places_action(openecraft_panes::app::plc_pane::PlacesOut { jump: out.jump, place: out.place });
+                self.places_action(&ui.ctx().clone(), openecraft_panes::app::plc_pane::PlacesOut { jump: out.jump, place: out.place, delete: None });
                 if let Some(e) = out.error {
                     self.notify_error(ui.ctx(), e);
                 }
@@ -1123,6 +1139,9 @@ impl App {
         if let Some(req) = out.place_function {
             self.place_function(&ctx, req);
         }
+        if let Some(req) = out.place_stored {
+            self.place_stored(&ctx, req);
+        }
         if let Some(c) = out.place_copies {
             self.multiple_copy(&ctx, c.items, c.count, (c.by.x, c.by.y));
         }
@@ -1290,7 +1309,7 @@ impl App {
                 ui.menu_button(tr("Go to"), |ui| self.cmd_menu(ui, Cmd::GoTo));
             }
             // The definition of the placed symbol, in the symbol editor; another symbol for it.
-            let symbol: Vec<Cmd> = [Cmd::EditSymbol, Cmd::CopySymbolToProject, Cmd::ReplaceSymbol, Cmd::PlaceInAnotherRepresentation].into_iter().filter(|c| self.cmd_enabled(*c)).collect();
+            let symbol: Vec<Cmd> = [Cmd::EditSymbol, Cmd::CopySymbolToProject, Cmd::ReplaceSymbol, Cmd::PlaceInAnotherRepresentation, Cmd::UnplaceFunction].into_iter().filter(|c| self.cmd_enabled(*c)).collect();
             for c in &symbol {
                 self.cmd_button(ui, *c);
             }
