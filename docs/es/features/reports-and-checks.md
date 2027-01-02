@@ -31,6 +31,9 @@ su descripción y el número de páginas y dispositivos que lo llevan, los nivel
 de páginas primero: la leyenda al principio de la documentación. *Totales de cables por
 tipo* suma las longitudes de cable por artículo (los cables sin artículo por tipo,
 núcleos y sección) con una fila de total; los cables sin longitud añaden `+ ?`.
+Indica el cable más largo y, para un artículo con `Stock length: 70 m` en sus datos, las bobinas
+que hay que pedir: ningún cable se compone de dos trozos, así que tres cables de 40 m necesitan
+tres bobinas de 70 m.
 *Totales de canaletas y carriles (barras)* suma las longitudes de corte de las canaletas
 y los carriles de montaje de todas las envolventes por artículo y da las barras que hay
 que pedir: de la longitud en los datos del artículo `Stock length: 2000 mm`, si no de la
@@ -58,7 +61,12 @@ desde su borde inferior, la forma doblada con la longitud exterior de cada tramo
 (hacia arriba o abajo, de canto hacia el borde superior o inferior), su radio y su
 posición en el orden en que se hacen; un formulario de informe sin *graphic* muestra la
 lista en su lugar. La página figura en las exportaciones PDF y DXF como toda página de
-informe.
+informe. Para el taller que corta y dobla las pletinas, la exportación `copper_bar_dxf` escribe
+el desarrollo de una pletina a escala 1:1 (`bar`: su nombre o su ID) y `copper_bar_dxf_zip` los
+de todas o los de un armario (`enclosure`). El contorno, los taladros y los agujeros rasgados
+están en las capas que `nc_dxf_settings` da al contorno, a los taladros y a los recortes de las
+chapas (`{face}` es `BAR`), las líneas de pliegue en la capa `BEND` con su número, su ángulo y
+su radio interior.
 
 El cable vendido por metros necesita una longitud positiva para su cantidad de material.
 Una longitud que falta se muestra como `?`; si otros cables de ese artículo tienen
@@ -286,12 +294,12 @@ definición – los dispositivos (seguirán otros tipos de objetos) que un filtr
 por la estructura (`structure`), con un dispositivo también bajo sus otras designaciones, por el tipo (`type`) o por
 el valor de un formato como `{"format": "device.location"}`. Sin niveles, la vista es una lista. `leaf` da el título
 de un objeto, `sorts` el orden y `columns` otros textos, todos como formatos; cada una de las `inputs` es un texto
-que conserva los objetos que lo contienen. Hay trece vistas integradas, `devices_by_structure`, `devices_by_type`,
+que conserva los objetos que lo contienen. Hay catorce vistas integradas, `devices_by_structure`, `devices_by_type`,
 `pages`, `pages_by_structure`, `connections` (las unidades de numeración de las conexiones, raíz `wire_unit`, a partir del análisis), `cables`,
 `messages` (los mensajes de la comprobación, raíz `issue`), `comments` (los comentarios de la revisión, raíz
 `comment`), `plc` (los canales de las tarjetas PLC, colocados y libres, raíz `plc_point`), `terminal_strips` (bornes
-y bornes de reserva, raíz `strip_terminal`), `plugs` (pines y pines sin usar, raíz `plug_contact`), `plug_sides` (los lados de los pines, raíz `plug_side`) y `unplaced` (lo que aún no tiene símbolo,
-raíz `unplaced`), y
+y bornes de reserva, raíz `strip_terminal`), `plugs` (pines y pines sin usar, raíz `plug_contact`), `plug_sides` (los lados de los pines, raíz `plug_side`), `unplaced` (lo que aún no tiene símbolo,
+raíz `unplaced`) y `harness_items` (los mazos con su contenido, raíz `harness_item`), y
 los plugins pueden aportar más. `define_view` guarda una vista en el proyecto (la del mismo nombre se sustituye, el
 nombre de una vista integrada se rechaza) y `delete_view` elimina una; la carpeta del proyecto guarda cada una en su
 propio archivo. `list_views` lista todas las vistas y `run_view` muestra un grupo de una vista, también de una

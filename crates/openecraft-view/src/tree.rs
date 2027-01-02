@@ -3,6 +3,7 @@
 //! by the inputs and a work area and groups them level by level, running none. The titles and
 //! cells of rows are made one by one for those shown ([`row_title`], [`cells`]).
 
+use crate::harnesses::{harness_items, HarnessItem};
 use crate::messages::{comment_rows, issue_rows, CommentRow, IssueRow};
 use crate::places::{CardPlace, pair_sides, plc_points, plug_contacts, plug_sides, strip_terminals, unplaced_rows, Keys, PlcPoint, PlugContact, PlugSide, StripTerminal, UnplacedRow};
 use crate::project::{device_title, sort_groups, structure_tree, Node};
@@ -55,12 +56,14 @@ pub enum Item {
     PlugSide(PlugSide),
     /// Root `unplaced`.
     Unplaced(UnplacedRow),
+    /// Root `harness_item`.
+    Harness(HarnessItem),
 }
 
 impl Item {
     /// The value of one of its names ([`WIRE_NAMES`], [`crate::ISSUE_NAMES`], [`crate::COMMENT_NAMES`],
     /// [`crate::CHANNEL_NAMES`], [`crate::TERMINAL_NAMES`], [`crate::CONTACT_NAMES`],
-    /// [`crate::UNPLACED_NAMES`]).
+    /// [`crate::UNPLACED_NAMES`], [`crate::HARNESS_NAMES`]).
     fn value(&self, text: &str) -> Option<Value> {
         match self {
             Item::Unit(u) => u.value(text),
@@ -71,6 +74,7 @@ impl Item {
             Item::PlugContact(c) => c.value(text),
             Item::PlugSide(s) => s.value(text),
             Item::Unplaced(u) => u.value(text),
+            Item::Harness(h) => h.value(text),
         }
     }
 
@@ -84,6 +88,7 @@ impl Item {
             Item::PlugContact(c) => c.title(),
             Item::PlugSide(s) => s.title(),
             Item::Unplaced(u) => u.item.title.clone(),
+            Item::Harness(h) => h.title(),
         }
     }
 }
@@ -149,6 +154,14 @@ impl Row {
     pub fn unplaced(&self) -> Option<&UnplacedRow> {
         match self.item.as_deref() {
             Some(Item::Unplaced(u)) => Some(u),
+            _ => None,
+        }
+    }
+
+    /// What a row of the root `harness_item` stands for.
+    pub fn harness_item(&self) -> Option<&HarnessItem> {
+        match self.item.as_deref() {
+            Some(Item::Harness(h)) => Some(h),
             _ => None,
         }
     }
@@ -283,7 +296,7 @@ impl TreeNode {
 pub fn check(def: &ViewDef) -> Result<(), String> {
     let listed = matches!(
         def.root,
-        ReportRoot::Device | ReportRoot::Page | ReportRoot::Cable | ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::Comment | ReportRoot::PlcPoint | ReportRoot::StripTerminal | ReportRoot::PlugContact | ReportRoot::PlugSide | ReportRoot::Unplaced
+        ReportRoot::Device | ReportRoot::Page | ReportRoot::Cable | ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::Comment | ReportRoot::PlcPoint | ReportRoot::StripTerminal | ReportRoot::PlugContact | ReportRoot::PlugSide | ReportRoot::Unplaced | ReportRoot::HarnessItem
     );
     if !listed {
         return Err(tr("A view cannot list this kind of object yet").into());
@@ -384,10 +397,10 @@ pub fn rows(prj: &Project, idx: &Index, def: &ViewDef) -> Result<ViewRows, Strin
 }
 
 /// Whether the rows of the view come from an analysis of the project: the numbering units, the
-/// channels of the PLC cards and the pins of the plugs (what they are connected to) and the messages
-/// of its check ([`Analysis::issues`]).
+/// channels of the PLC cards and the pins of the plugs (what they are connected to), the harnesses and the
+/// messages of its check ([`Analysis::issues`]).
 pub fn needs_analysis(def: &ViewDef) -> bool {
-    matches!(def.root, ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::PlcPoint | ReportRoot::PlugContact | ReportRoot::PlugSide)
+    matches!(def.root, ReportRoot::WireUnit | ReportRoot::Issue | ReportRoot::PlcPoint | ReportRoot::PlugContact | ReportRoot::PlugSide | ReportRoot::HarnessItem)
 }
 
 /// [`rows`] with the analysis `an` of `prj`, which a view of numbering units, PLC
@@ -424,6 +437,10 @@ pub fn rows_with(prj: &Project, idx: &Index, an: Option<&Analysis>, checks: &Has
             side_objects(plug_sides(prj, an, |_| true), &mut keys).map(|(object, s)| (object, item(Item::PlugSide(s)))).collect()
         }
         ReportRoot::Unplaced => unplaced_rows(prj, db).into_iter().map(|u| (u.object(&mut keys), item(Item::Unplaced(u)))).collect(),
+        ReportRoot::HarnessItem => {
+            let an = an.ok_or_else(|| tr("A view of harnesses needs the analysis of the project").to_string())?;
+            harness_items(prj, idx, an).into_iter().map(|h| (h.object(&mut keys), item(Item::Harness(h)))).collect()
+        }
         ReportRoot::Cable => prj.cables.iter().map(|c| (Object::Cable(c.tag.clone()), None)).collect(),
         ReportRoot::Page => prj.pages.iter().map(|p| (Object::Page(p.id), None)).collect(),
         _ => idx.sorted_tags().into_iter().map(|t| (Object::Device(t.clone()), None)).collect(),
@@ -822,7 +839,7 @@ pub type CableWires = std::collections::BTreeMap<String, Vec<(usize, u64, String
 /// first auxiliary or other one, its first overview symbol or device box; the first wire of a
 /// numbering unit; the first core of a cable (of the wires of each cable, `cables`:
 /// [`openecraft_core::render::cable_wires`]); the target of a message; the symbol of a
-/// channel, a terminal or a pin.
+/// channel, a terminal or a pin; the first place of an item of a harness.
 pub fn target(idx: &Index, cables: &CableWires, row: &Row) -> Option<(usize, u64)> {
     match row.item.as_deref() {
         Some(Item::Unit(unit)) => return unit.wires.first().copied(),
@@ -832,6 +849,7 @@ pub fn target(idx: &Index, cables: &CableWires, row: &Row) -> Option<(usize, u64
         Some(Item::StripTerminal(t)) => return t.place,
         Some(Item::PlugContact(c)) => return c.place,
         Some(Item::PlugSide(s)) => return s.place(),
+        Some(Item::Harness(h)) => return h.places.first().copied(),
         None => {}
     }
     let tag = match &row.object {

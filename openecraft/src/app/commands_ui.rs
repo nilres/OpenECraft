@@ -88,6 +88,8 @@ impl App {
             Cmd::Rotate => has_sel || matches!(self.editor.tool, Tool::Place(_) | Tool::Junction(_)),
             // In the lighting view Delete takes the furniture or the task area picked.
             Cmd::Delete if self.active_doc == Pane::LightingView => self.lighting.can_delete(),
+            // The section is one of the page, not of the panel layout.
+            Cmd::CutSection => has_sel && self.active_doc != Pane::LayoutView,
             Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::BringForward | Cmd::SendBackward | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
             Cmd::Paste => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
@@ -113,6 +115,7 @@ impl App {
             Cmd::EditSymbol => self.selected_symbol().is_some(),
             Cmd::ReplaceSymbol => !self.view_only() && self.plugins.command("update_symbol").is_some() && !self.replace_targets().is_empty(),
             Cmd::PlaceInAnotherRepresentation => !self.view_only() && !self.simulation.sim.running() && self.plugins.command("place_function").is_some() && self.another_representation().is_some(),
+            Cmd::UnplaceFunction => !self.view_only() && self.page_unlocked() && self.plugins.command("unplace_function").is_some() && self.one_function().is_some(),
             Cmd::CopySymbolToProject => !self.view_only() && self.plugins.command("copy_symbol_to_project").is_some() && self.selected_builtin_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some_and(|id| !self.cable_outside(id)) && self.page_unlocked() && !self.view_only() && self.can_rename_cable(),
@@ -181,7 +184,7 @@ impl App {
             Cmd::LayoutOpenWalls => self.panel_ui.view == crate::panel_ui::View::ThreeD && self.panel_ui.in_room,
             Cmd::LayoutCoversOff => openecraft_core::panel::fit::covers(&self.session.prj, None) != (0, 0),
             Cmd::LayoutDoorOpen | Cmd::LayoutFramesOpen => self.panel_ui.view == crate::panel_ui::View::ThreeD && !self.panel_ui.in_room,
-            Cmd::LayoutLineup | Cmd::LayoutSite | Cmd::LayoutHideFrontWalls | Cmd::LayoutHideCeiling | Cmd::LayoutHidePvModules | Cmd::LayoutSeeThroughPv | Cmd::LayoutOpenDucts | Cmd::LayoutSection => self.panel_ui.view == crate::panel_ui::View::ThreeD,
+            Cmd::LayoutLineup | Cmd::LayoutSite | Cmd::LayoutHideFrontWalls | Cmd::LayoutHideCeiling | Cmd::LayoutHidePvModules | Cmd::LayoutSeeThroughPv | Cmd::LayoutHideHarnesses | Cmd::LayoutOpenDucts | Cmd::LayoutSection => self.panel_ui.view == crate::panel_ui::View::ThreeD,
             Cmd::SimulationPause | Cmd::SimulationReset | Cmd::SimulationExport => self.simulation.sim.running(),
             Cmd::SimulationStep => self.simulation.sim.running() && self.simulation.sim.paused,
             // A point is typed while a tool waits for one (or for the base point), on a page
@@ -525,6 +528,18 @@ impl App {
         }
     }
 
+    /// Places an unplaced function with its data as the canvas asks, through the command `place_unplaced_function`.
+    pub(super) fn place_stored(&mut self, ctx: &egui::Context, req: crate::editor::PlaceFunction) {
+        let Some(page) = self.session.prj.pages.get(req.page).map(openecraft_core::structure::page_full_name) else { return };
+        let args = json!({ "id": req.function, "page": page, "x": req.at.x, "y": req.at.y, "rotation": u32::from(req.rot) * 90, "mirror": req.mirror, "exact": true });
+        if let Some(id) = self.named_step(ctx, "place_unplaced_function", args).and_then(|v| v["id"].as_u64()) {
+            // The next one of a sequence is at the pointer already.
+            if self.editor.tool == Tool::Select {
+                self.editor.selection = [id].into();
+            }
+        }
+    }
+
     /// The other user of a shared project who holds a page `req` would change beside the one clicked: a function drawn
     /// only in single-line passes to its multi-line symbol, which changes its other symbols too.
     fn function_held_by(&self, req: &crate::editor::PlaceFunction) -> Option<String> {
@@ -552,6 +567,14 @@ impl App {
         let own = prj.symbol(&s.sym)?;
         let other = openecraft_core::singleline::single_of(&s.sym).or_else(|| openecraft_core::singleline::multi_of(&s.sym));
         Some((s.id, other.and_then(|k| prj.symbol(k)).map_or(own.key, |d| d.key)))
+    }
+
+    /// The one selected symbol, if it is the function of a device.
+    fn one_function(&self) -> Option<u64> {
+        let mut ids = self.editor.selection.iter();
+        let (Some(id), None) = (ids.next(), ids.next()) else { return None };
+        let page = self.session.prj.pages.get(self.session.page)?;
+        page.symbols.iter().find(|s| s.id == *id && !s.tag.is_empty() && !s.is_placement()).map(|s| s.id)
     }
 
     /// The user symbol of the project the selection is placed with, if any: its
@@ -810,6 +833,19 @@ impl App {
                 self.editor.copied(clip, text, self.session.prj.pages[page].id);
                 if cmd == Cmd::Cut {
                     self.delete_items(page, &items, "cut");
+                }
+            }
+            Cmd::CutSection => {
+                let items = self.editor.items(&self.session.prj, page);
+                match step(&mut self.session, "cut_section", |prj| Ok(openecraft_core::section_cut::cut(prj, page, &items, ""))) {
+                    Ok((clip, names)) => {
+                        let text = clip.to_text();
+                        ctx.copy_text(text.clone());
+                        self.editor.copied(clip, text, self.session.prj.pages[page].id);
+                        self.editor.selection.clear();
+                        self.notify(ctx, tr_fmt!("Section cut with {} interruption points; paste it on another page", names.len()));
+                    }
+                    Err(e) => self.notify_error(ctx, e),
                 }
             }
             Cmd::Paste => {
@@ -1114,6 +1150,13 @@ impl App {
                 if let Some((id, key)) = self.another_representation() {
                     self.set_tool(Tool::Place(key));
                     self.editor.place_function = Some(id);
+                }
+            }
+            Cmd::UnplaceFunction => {
+                if let Some(id) = self.one_function() {
+                    if self.named_step(ctx, "unplace_function", json!({ "id": id })).is_some() {
+                        self.editor.selection.clear();
+                    }
                 }
             }
             Cmd::CopySymbolToProject => self.copy_symbol_to_project(ctx),
