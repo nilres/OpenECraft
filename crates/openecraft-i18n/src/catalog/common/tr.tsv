@@ -41,6 +41,7 @@ Approve	Onayla
 Approvers	Onaylayıcılar
 Archive	Arşiv
 Area	Alan
+As drawn	Çizildiği gibi
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Her web sitesinde olduğu gibi, bu sayfayı sunan sunucu yanıt verebilmek için cihazınızın IP adresini alır.
 Aspect	Yön
 At rest	Durağan durumda
@@ -58,6 +59,7 @@ Bold	Kalın
 Bottom	Taban
 Bottom with removable gland plate	Sökülebilir rakor plakalı taban
 Brake	Fren
+Break point	Kesme noktası
 Breaking capacity	Kesme kapasitesi
 Breaking capacity of {} below the fault current at the origin	{} kesme kapasitesi besleme noktasındaki arıza akımının altında
 Bridge	Köprü
@@ -109,6 +111,7 @@ Circuit breaker	Minyatür devre kesici
 Circuits	Devreler
 Class	Sınıf
 Classes	Sınıflar
+Classification	Sınıflandırma
 Clear filters	Filtreleri temizle
 Clearance bottom	Alt mesafe
 Clearance top	Üst mesafe
@@ -140,6 +143,7 @@ Connected to	Şuna bağlı
 Connecting…	Bağlanıyor…
 Connection class	Bağlantı sınıfı
 Connection class {} already exists	{} bağlantı sınıfı zaten var
+Connection definition point	Bağlantı tanım noktası
 Connection point	Bağlantı noktası
 Connection point {}	Bağlantı noktası {}
 Connection points	Bağlantı noktaları
@@ -296,6 +300,7 @@ Fluid device groups	Akışkan cihaz grupları
 Fluid netlist	Akışkan ağ listesi
 Fluid power	Akışkan gücü
 Format	Format
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Bloğun geçerli olup olmadığını söyleyen proje formatı, örn. project.name = \"Line 1\"; geçerli olmayan bloğun sayfası yoktur; boş: geçerlidir
 Forms and frames	Formlar ve çerçeveler
 Frame	Çerçeve
 Frequency	Frekans
@@ -354,6 +359,7 @@ Inch	İnç
 Incomplete	Eksik
 Info	Bilgi
 Input	Giriş
+Input bytes	Giriş baytları
 Insert after this page (default: at the end)	Bu sayfadan sonra ekle (varsayılan: sona)
 Inspection and test report	Muayene ve test raporu
 Inspector	Muayene eden
@@ -493,6 +499,7 @@ Mounting layout	Montaj planı
 Mounting layout {}	Montaj planı {}
 Mounting plate	Montaj plakası
 Mounting rail	Montaj rayı
+Multi-line	Çok hatlı
 NC contact	NK kontak
 NO contact	NA kontak
 Name	Ad
@@ -589,6 +596,7 @@ Not a title block file: {}	Antet dosyası değil: {}
 Not a valid part: {}	Geçerli bir parça değil: {}
 Not a valid rule set file: {}	Geçerli bir kural seti dosyası değil: {}
 Not applicable	Uygulanamaz
+Not imported	İçe aktarılmadı
 Not in the schematic	Şemada değil
 Not passed	Geçmedi
 Not placed	Yerleştirilmedi
@@ -600,9 +608,11 @@ Note	Not
 Notes	Notlar
 Number	Numara
 Number of cables	Kablo sayısı
+Number of devices	Cihaz sayısı
 Number of down conductors (0: as many as the class needs for the walls)	İniş iletkeni sayısı (0: sınıfın duvarlar için gerektirdiği kadar)
 Number the sections 1, 2, 3 … on every level first	Önce bölümleri her düzeyde 1, 2, 3 … olarak numaralandır
 Numbering schemes of the revision index	Revizyon dizininin numaralama şemaları
+Numbers the slots of the cards of a rack in the order of its table	Bir rafın kartlarının yuvalarını tablosunun sırasına göre numaralandırır
 OK	Tamam
 Object	Nesne
 Off	Kapalı
@@ -629,6 +639,7 @@ Other aspect	Diğer yön
 Outer diameter	Dış çap
 Outline	Dış hat
 Output	Çıkış
+Output bytes	Çıkış baytları
 Output file; without it the content is returned	Çıktı dosyası; verilmezse içerik döndürülür
 Output voltage (V)	Çıkış gerilimi (V)
 Overlap of nibbling hits (0 … 0.9)	Nibbling vuruşlarının bindirmesi (0 … 0.9)
@@ -675,12 +686,13 @@ Part data is maintained in the parts management	Parça verileri parça yönetimi
 Part number	Parça numarası
 Part number already exists	Parça numarası zaten var
 Part number of the luminaire	Armatürün parça numarası
+Part numbers	Parça numaraları
 Part numbers that differ only in case	Yalnızca büyük/küçük harfte farklı parça numaraları
 Part picture	Parça resmi
 Part {}	Parça {}
 Partition	Ayırma plakası
 Parts	Parçalar
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Parçalar (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Parçalar (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Geçti
 Password	Parola
 Phase sequence	Faz sırası
@@ -902,12 +914,14 @@ Signed in with Cloudflare Access	Cloudflare Access ile oturum açıldı
 Signed out	Oturum kapatıldı
 Signing in…	Oturum açılıyor…
 Simulation	Simülasyon
+Single-line	Tek hatlı
 Single-line / multi-line	Tek hatlı / çok hatlı
 Single-line diagram	Tek hat şeması
 Site	Arsa
 Site plan	Vaziyet planı
 Size	Boyut
 Slot	Yuva
+Slot number	Slot numarası
 Smallest illuminance	En küçük aydınlık şiddeti
 Solenoid not linked	Solenoid ilişkilendirilmemiş
 Sort by	Sıralama ölçütü
@@ -976,14 +990,17 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	Kopyalar, yapılarındaki veya bölümlerindeki en yüksek numaradan sonraki numarayı alır
 The door and its devices dashed over the mounting plate	Montaj plakasının üstünde kapak ve cihazları kesik çizgiyle
 The doors shown closed (otherwise they are left out and the inside shows)	Kapılar kapalı gösterilir (aksi halde çıkarılır ve iç kısım görünür)
+The drawing has more than {} objects	Çizimde {} nesneden fazlası var
 The first {} of {} rows	İlk {} satır (toplam {})
 The freestanding PV array {} stands outside the plot boundary	Arazi tipi PV dizisi {} arsa sınırının dışında duruyor
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Kamaşma varsayılan oturma yerlerinde değerlendirilir: ızgara üzerinde, oturarak, odanın her iki ekseni boyunca bakarak
 The glare rating UGR {} is above its limit of {}	Kamaşma değerlendirmesi UGR {}, {} sınırının üzerinde
 The identifier must not be empty	Tanımlayıcı boş olamaz
+The line crosses no wire	Çizgi hiçbir teli kesmiyor
 The long side of the modules along the rows	Modüllerin uzun kenarı sıralar boyunca
 The macro needs a name	Makronun bir ada ihtiyacı var
 The month is 1 to 12 and the day one of that month	Ay 1 ila 12'dir ve gün o ayın bir günüdür
+The numbering scheme needs a name	Numaralandırma şemasının bir adı olmalı
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Toplam genişlik ve yükseklik ölçülendirilir (üstten görünüşte derinlik; izometrik görünüşte değil)
 The pages of a group take the function and location of its device tag instead of those of the block	Bir grubun sayfaları bloğunkiler yerine kendi cihaz etiketinin fonksiyonunu ve konumunu alır
 The part number must not be empty	Parça numarası boş olamaz
@@ -994,6 +1011,7 @@ The price refers to this many units	Fiyat bu sayıda birim için geçerlidir
 The project changed: the simulation starts at rest again	Proje değişti: simülasyon yeniden durağan durumda başlıyor
 The project has no circuits fed from the mains	Projede şebekeden beslenen devre yok
 The project has no collected file {}	Projede toplanan {} dosyası yok
+The project has no numbering scheme {}	Projede {} numaralandırma şeması yok
 The project is in no commit yet	Proje henüz hiçbir commit içinde değil
 The project is not a project folder or split project	Proje bir proje klasörü veya bölünmüş proje değil
 The project name is empty	Proje adı boş
@@ -1015,6 +1033,7 @@ Thickest sheet or bar, mm	En kalın sac veya bara, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Bu sayfa çerez kullanmaz, izleme yapmaz ve başka sunuculardan hiçbir şey yüklemez.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Bir akışkan parçasının bağlantı ağızlarının dişleri veya dış çapları, örn. G1/4 veya 8 mm: tüm bağlantı noktaları için bir tane ya da sıralarına göre her biri için bir tane, noktalı virgülle ayrılmış
 Thyristor, triac, transistor	Tristör, triyak, transistör
+Tightening torque	Sıkma torku
 Time	Zaman
 Time per drilling, punching or bending operation, s	Delme, zımbalama veya bükme işlemi başına süre, sn
 Time per tool change, s	Takım değişimi başına süre, sn
@@ -1025,6 +1044,7 @@ To check	Kontrol edilecek
 Tools	Takımlar
 Top	Üst
 Total	Genel toplam
+Total quantity	Toplam miktar
 Total weight	Toplam ağırlık
 Transformer	Transformatör
 Tutorial	Eğitim
@@ -1081,6 +1101,8 @@ User name	Kullanıcı adı
 Users	Kullanıcılar
 VAT ID	KDV numarası
 Value	Değer
+Value set	Değer kümesi
+Values	Değerler
 Variant	Varyant
 Variant of the macro (default: its first)	Makronun varyantı (varsayılan: ilki)
 Version	Sürüm

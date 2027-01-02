@@ -10,13 +10,18 @@
 //! front ends call for every ZIP archive that is no EDZ file. What an import made
 //! of a file, for the dialog after it and for a bug report, is told by [`report`].
 
+mod aasx;
 mod archive;
+mod drawing;
 pub mod folder;
 pub mod layout;
 pub mod master_data;
 pub mod package;
 pub mod picture;
+mod portal;
 pub mod report;
+mod views;
+mod wscad;
 pub mod zipped;
 
 pub use archive::{import, is_edz, is_macro, read, text as decode_text, unpack_to, Edz, EdzFile, IN_MEMORY, MACRO_EXTENSIONS};
