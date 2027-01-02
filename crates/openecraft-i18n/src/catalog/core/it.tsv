@@ -384,12 +384,14 @@ Conduit	Tubo protettivo
 Connected	Collegato
 Connection definition point on page {} is not on a wire	Il punto di definizione collegamento a pagina {} non si trova su un conduttore
 Connection list	Lista collegamenti
+Connection path	Percorso di collegamento
 Connection point descriptions	Descrizioni dei punti di connessione
 Connection point {} is in more than one pair the current passes through	Il punto di connessione {} compare in più di una coppia attraversata dalla corrente
 Connection point {} is not on the {} mm grid.	Il punto di connessione {} non è sulla griglia da {} mm.
 Connection point {} lies on another one.	Il punto di connessione {} si trova su un altro.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Il simbolo di collegamento a pagina {} cabla il suo collegamento ad anello: i simboli del collegamento gli danno più fili di quanti ne servano ai suoi dispositivi
 Connection symbols	Simboli di collegamento
+Connection tracking	Tracciamento dei collegamenti
 Connection type	Tipo di connessione
 Connection {}	Collegamento {}
 Connection {} has contradicting connection definition points	Il collegamento {} ha punti di definizione collegamento in contraddizione
@@ -1389,6 +1391,7 @@ No option {}	Nessuna opzione {}
 No page or page item with id {}	Nessuna pagina o elemento di pagina con ID {}
 No pin {} on plug {}	Nessun pin {} sul connettore {}
 No plugs	Nessun connettore
+No property of the file has the name of a property of the project: define one of that name, or assign them with map	Nessuna proprietà del file ha il nome di una proprietà del progetto: definirne una con quel nome o assegnarle con map
 No reference drawing {} on the page	Nessun disegno di riferimento {} nella pagina
 No report block at or below {}	Nessun blocco di report in o sotto {}
 No revision style with the ID {}	Nessuno stile di revisione con ID {}
@@ -1793,6 +1796,7 @@ Project property of the property database (by key)	Proprietà di progetto del da
 Project revision	Revisione progetto
 Project symbols	Simboli del progetto
 Proof test interval	Intervallo di prova
+Properties of an IFC file (.ifc)	Proprietà di un file IFC (.ifc)
 Prospective short-circuit current	Corrente di cortocircuito presunta
 Protection against electric shock: the measures and their components	Protezione contro i contatti elettrici: le misure e i loro componenti
 Protection class	Classe di protezione
@@ -2066,6 +2070,7 @@ Semiconductor contactor 3-pole	Contattore statico tripolare
 Sending stopped and the master library was changed: {} cannot be written ({})	L'invio si è interrotto e la libreria master è stata modificata: impossibile scrivere {} ({})
 Sensing distance	Distanza di commutazione
 Sensing principle	Principio di rilevamento
+Sensor	Sensore
 Sensor and measurement	Sensori e misura
 Sensor, measuring transducer	Sensore, trasduttore di misura
 Sensors	Sensori
@@ -2192,6 +2197,7 @@ Station {} is not connected to bus {}	La stazione {} non è collegata al bus {}
 Station {}: bus system {} does not exist	Stazione {}: il sistema bus {} non esiste
 Steam	Vapore
 Steel, hot-dip galvanised	Acciaio zincato a caldo
+Step no.	N. passo
 Stock	Giacenza
 Stock length (mm)	Lunghezza di magazzino (mm)
 Stop category	Categoria di arresto
@@ -2479,6 +2485,7 @@ The project does not open: {}	Il progetto non si apre: {}
 The project file {} is missing	Il file di progetto {} è mancante
 The project folder holds a backup of {}: {}	La cartella del progetto contiene un backup del {}: {}
 The project folder is too large for the daily backup (more than {} MB)	La cartella del progetto è troppo grande per il backup giornaliero (più di {} MB)
+The project has no device of this tag	Il progetto non ha alcun dispositivo con questa sigla
 The project has no panel layout	Il progetto non ha un layout del quadro
 The project has no report blocks	Il progetto non ha blocchi di report
 The project has several enclosures: name one	Il progetto ha più armadi: indicarne uno
@@ -2489,6 +2496,7 @@ The project name must not end in a dot or a space	Il nome del progetto non deve 
 The project name must not start with a dot	Il nome del progetto non deve iniziare con un punto
 The project was written by a newer version (file layout {})	Il progetto è stato scritto da una versione più recente (struttura dei file {})
 The property needs a name	La proprietà richiede un nome
+The property of the file that holds the device tag, as Set.Name (default: that of an export of OpenECraft, else the tag or the name of the element)	La proprietà del file che contiene la sigla del dispositivo, come Set.Nome (predefinita: quella di un'esportazione di OpenECraft, altrimenti la sigla o il nome dell'elemento)
 The protective measure is SELV, PELV, electrical separation or none, not {}	La misura di protezione è SELV, PELV, separazione elettrica o nessuna, non {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	La stazione di pompaggio montata in due armadi a pavimento affiancati: sistema di sbarre, guide e canaline, apparecchi sulla porta e maniglie, ventilatore con filtro, lampada, barra di terra, pressacavi, un passaggio cavi, calcolo della climatizzazione, riempimento delle canaline e instradamento 3D.
 The record of the key {} has the ID {}	Il record della chiave {} ha l'ID {}
@@ -2756,6 +2764,7 @@ Wetted material	Materiale a contatto con il fluido
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Ciò che la sporcizia lascia passare della luce diurna sul vetro è superiore a 0 e al massimo 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Ciò che i fogli delle piante disegnano accanto ai loro locali, come legende e note
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Dove continuano {} conduttori che terminano su un rimando: nessun rimando dell'altro foglio punta indietro
+Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Quale proprietà del file riempie quale proprietà del progetto: Set.Nome=chiave della proprietà, separate da punto e virgola (predefinito: le proprietà con lo stesso nome definite nel progetto)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Quale rimando continua un conduttore sull'altro foglio: {} coppie di rimandi sono state unite nel loro ordine
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Chi ha approvato l'ultima revisione (revisione); {rev.2.approved_by}: quella precedente
 Whole drawing	Disegno intero
@@ -2910,6 +2919,7 @@ suction	aspirazione
 supply	alimentazione
 terminals {} – {}	morsetti {} – {}
 the definition of the library symbol has other connection points	la definizione del simbolo di libreria ha altri punti di connessione
+the file does not state its unit, or one that is not read	il file non indica la sua unità, oppure ne indica una che non viene letta
 the library symbol is not in the file	il simbolo di libreria non è nel file
 the line has a control character	la riga contiene un carattere di controllo
 the macro names no library symbol for it	la macro non indica alcun simbolo di libreria per questo oggetto
@@ -2953,6 +2963,7 @@ yellow	giallo
 {} does not take these values	{} non accetta questi valori
 {} does not take {} and {}	{} non accetta {} e {}
 {} duplicate ids renumbered	{} ID duplicati rinumerati
+{} elements have such properties and neither an ID nor a tag of a device	{} elementi hanno tali proprietà, ma né l'ID né la sigla di un dispositivo
 {} exists already: nothing was written over	{} esiste già: non è stato sovrascritto nulla
 {} expected at the end of the program	{} è atteso alla fine del programma
 {} expected instead of {}	{} è atteso al posto di {}
@@ -2966,6 +2977,7 @@ yellow	giallo
 {} from the right	{} visto da destra
 {} frozen routes changed their length	{} percorsi congelati hanno cambiato lunghezza
 {} further placements repaired	{} ulteriori posizionamenti riparati
+{} further values could not be taken	{} altri valori non sono stati acquisiti
 {} has an unknown placeholder. Known are: {}	{} ha un segnaposto sconosciuto. Quelli noti sono: {}
 {} has neither a light distribution nor a luminous flux	{} non ha né distribuzione luminosa né flusso luminoso
 {} has no MTTFd, B10d, PL or PFHd	{} non ha né MTTFd, né B10d, né PL, né PFHd
@@ -3004,6 +3016,7 @@ yellow	giallo
 {} is joined with {}: the supply is grounded	{} è collegato a {}: l'alimentazione è messa a terra
 {} is neither the protective device nor a device of the circuit of {}	{} non è né il dispositivo di protezione né un apparecchio del circuito di {}
 {} is no ID: an ID is a whole number of a client and a counter	{} non è un ID: un ID è un numero intero formato da un client e un contatore
+{} is no assignment of the form Set.Name=property	{} non è un'assegnazione della forma Set.Nome=proprietà
 {} is no cabinet: only cabinets have mounting planes	{} non è un armadio: solo gli armadi hanno piani di montaggio
 {} is no input of the symbol	{} non è un ingresso del simbolo
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} non c'è più, un altro programma l'ha rinominato, spostato o rimosso: non è stato scritto nulla
@@ -3054,6 +3067,7 @@ yellow	giallo
 {} placed properties converted to property keys	{} proprietà posizionate convertite in chiavi di proprietà
 {} planned devices are not in the schematic yet	{} dispositivi pianificati non sono ancora nello schema
 {} poles	{} poli
+{} properties are lists, tables or other kinds that are not read	{} proprietà sono elenchi, tabelle o altri tipi che non vengono letti
 {} regions were left out: a region cannot belong to a model option	{} regioni sono state tralasciate: una regione non può appartenere a un'opzione di modello
 {} report references converted to report names	{} riferimenti ai report convertiti in nomi di report
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} righe di revisione di elementi della libreria non sono state scritte nella cronologia della cartella del progetto e sono state scartate

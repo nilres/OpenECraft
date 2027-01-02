@@ -70,6 +70,18 @@ impl Kit {
         id
     }
 
+    /// Wire between two connection points by their places in the lists of the symbols, returns its id.
+    pub fn wire_at(&mut self, a: (u64, usize), b: (u64, usize)) -> u64 {
+        let at = |(id, pin): (u64, usize)| {
+            let s = self.prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap();
+            self.prj.symbol(&s.sym).unwrap().pin_world(pin, s.pos, s.rot, s.mirror)
+        };
+        let (pa, pb) = (at(a), at(b));
+        let id = self.prj.new_id();
+        self.prj.pages[0].wires.push(Wire { id, a: pa, b: pb, ..Default::default() });
+        id
+    }
+
     /// Wire as a core of a cable.
     pub fn core(&mut self, a: (u64, &str), b: (u64, &str), cable: &str, core: &str) -> u64 {
         let id = self.wire(a, b);
