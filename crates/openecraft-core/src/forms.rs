@@ -981,6 +981,7 @@ pub fn named_columns(form: &ReportForm) -> Vec<&str> {
     out.extend(form.sort.iter().map(|k| k.column.as_str()));
     out.extend(std::iter::once(form.group.as_str()).filter(|g| !g.is_empty()));
     out.extend(form.totals.iter().map(String::as_str));
+    out.extend(form.headings.iter().map(String::as_str));
     out.extend(form.widths.keys().map(String::as_str));
     out.extend(form.align.keys().map(String::as_str));
     out.extend(form.new_page.iter().map(String::as_str));

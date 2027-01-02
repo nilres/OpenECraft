@@ -172,6 +172,7 @@ Add filter	Adăugare filtru
 Add folder…	Adăugare folder…
 Add furniture	Adăugare mobilier
 Add group	Adăugare grup
+Add heading	Adaugă titlu
 Add missing parts of the example catalog	Adăugare articole lipsă din catalogul exemplu
 Add observer	Adăugare observator
 Add pane	Adăugare panou
@@ -478,6 +479,7 @@ Cancel / select tool / clear selection	Anulare / selectare instrument / golire s
 Cannot be recovered	Nu poate fi recuperat
 Cards without station: {}	Carduri fără stație: {}
 Carries this function text over to all other functions of the device	Preia acest text de funcție la toate celelalte funcții ale dispozitivului
+Carry the sums over to the next page	Reportează sumele pe pagina următoare
 Cell temperatures of the strings	Temperaturile celulelor șirurilor
 Centre	Centru
 Centre on horizontal axis	Centrează pe axa orizontală
@@ -569,6 +571,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Golire
 Clear the search	Șterge căutarea
 Clearance	Distanță
+Clearances of the part	Distanțele articolului
 Click	Clic
 Click a text or a cross reference: follow its link	Clic pe un text sau o referință încrucișată: urmarea legăturii lui
 Click an element in the drawing to edit it.	Faceți clic pe un element din desen pentru a-l edita.
@@ -941,6 +944,7 @@ Device selection	Selecție dispozitiv
 Device tags ({} of {} change)	Identificatorii aparatelor (se modifică {} din {})
 Device tags, separated by commas	Identificatori de dispozitiv, separați prin virgule
 Device {} exists: {} joins it with its functions, parts and places.	Dispozitivul {} există: {} se unește cu el cu funcțiile, articolele și locurile sale.
+Device {} with part {} placed in {}	Dispozitivul {} cu articolul {} a fost plasat în {}
 Device, terminal, wire and cable markers for marking software	Marcaje de dispozitiv, bornă, conductor și cablu pentru software de marcare
 Devices ({})	Dispozitive ({})
 Devices are not copied: a device is placed once.	Dispozitivele nu se copiază: un dispozitiv se plasează o singură dată.
@@ -1092,6 +1096,7 @@ Drop between two buildings to move it there	Plasați între două clădiri pentr
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Plasați între două rânduri pentru a muta carcasa acolo; una alăturată se mută în rândul ei sau împreună cu el
 Drop between two rows to move the room there, onto a level to put it on that level	Plasați între două rânduri pentru a muta încăperea acolo, pe un nivel pentru a o pune pe acel nivel
 Drop {} here	Plasați {} aici
+Drop {} here as a new device	Plasați {} aici ca dispozitiv nou
 Drop {} onto one of the highlighted places	Plasați {} pe unul dintre locurile evidențiate
 Drop {} onto {} to add it to the device	Plasați {} pe {} pentru a-l adăuga la echipament
 Duct fill	Umplere canal
@@ -1175,6 +1180,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Fiecare gaură și fiecare decupaj se face așa cum este desenat.
 Every item of the scope that meets the conditions must meet the requirement.	Fiecare element din domeniu care îndeplinește condițiile trebuie să îndeplinească cerința.
 Every library item that can be judged is used.	Toate elementele de bibliotecă ce pot fi evaluate sunt folosite.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Fiecare valoare nouă a coloanei stă într-un titlu deasupra rândurilor sale, prima coloană la exterior; rândurile sunt sortate după ele
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Fiecare articol al proiectului cu cantitatea și dispozitivele sale, după producător, grupă de produse sau structură: modificarea cantităților, înlocuirea articolelor
 Every project without a value of its own takes this one	Fiecare proiect fără valoare proprie o preia pe aceasta
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Fiecare pornire începe fără proiect: proiecte recente, proiectele demonstrative și exemplele și tutorialul
@@ -1320,6 +1326,7 @@ Frame of all pages that do not choose one	Chenarul tuturor paginilor care nu î�
 Free air	Pozare liberă
 Free air factor	Factor de pozare liberă
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Spațiu liber în fața fiecărui dispozitiv de pe placă până la ușă; articolele îl adaugă pe al lor (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Spațiul liber din jurul elementului, respectat de verificări și de ce se plasează alături: cel al articolului sau dat manual
 Freestanding	La sol
 Freestanding PV array {}	Câmp PV la sol {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Câmp PV la sol {} plasat; clic pentru următorul · Esc: oprire
@@ -1424,7 +1431,7 @@ Half down	Pe jumătate coborâtă
 Hand off as a job	Predă ca o comandă de lucru
 Handed off as job {}	Predat ca o comandă de lucru {}
 Handle	Punct de prindere
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Punctul de prindere, decalajul, centrarea, repetarea și lungimea elementului plasat. Previzualizarea arată ce face clicul.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Punctul de prindere, decalajul, distanțele, centrarea, repetarea și lungimea elementului plasat. Previzualizarea arată ce face clicul.
 Handle: {} · {}: next handle	Punct de prindere: {} · {}: punctul următor
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurație hardware și variabile PLC pentru TIA Portal și alte instrumente PLC
 Harness navigator	Navigator de cablaje
@@ -1433,6 +1440,7 @@ Harness {} has blanks around its tag: remove them	Cablajul {} are spații în ju
 Head (CPU / coupler)	Cap (CPU / cuplor)
 Header	Antet
 Header row	Rând de antet
+Headings	Titluri
 Heat map	Hartă termică
 Heated to {} % of what trips it	Încălzit la {} % din pragul de declanșare
 Heating elements, heating circuit manifolds and control boxes	Elemente de încălzire, distribuitoare de încălzire și cutii de reglare
@@ -3303,6 +3311,7 @@ Simulation: click a push button or a switch to operate it, with Shift a push but
 Single step	Un singur pas
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Simboluri monofilare pentru dispozitivele de putere din schemă care nu au încă unul, pe o pagină de ansamblu nouă
 Site plan, building {}	Plan de situație, clădirea {}
+Size of the part	Dimensiunea articolului
 Size {} × {} mm	Dimensiune {} × {} mm
 Sizes at the scale of the page, {}	Dimensiuni la scara paginii, {}
 Skip	Omite
@@ -3413,6 +3422,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Subproiect sal
 Subproject {} inserted: {} pages replaced by {}	Subproiectul {} a fost inserat: {} pagini înlocuite cu {}
 Subprojects	Subproiecte
 Subsystem {}	Subsistemul {}
+Subtotals	Subtotaluri
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	De exemplu =A1+CAB1 sau =A*, cu nivelurile inferioare. Articolele, traducerile, aranjamentele de proprietăți și codurile de pagină nu au loc în structură și atunci rămân.
 Suffix	Sufix
 Suggested texts	Texte sugerate
@@ -3816,6 +3826,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Stările dispozitivelor și valorile din punctele de măsurare de-a lungul timpului simulării
 The status bar counts the coordinates in steps of the grid instead of mm	Bara de stare numără coordonatele în pași de grilă în loc de mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Pasul tastelor săgeată care mută selecția sau cursorul de tastatură: dimensiunea grilei sau un pas propriu
+The sums of the total row below the rows of every heading	Sumele rândului de total sub rândurile fiecărui titlu
+The sums so far below the last row of a page that continues and above the first row of the next one	Sumele de până atunci sub ultimul rând al unei pagini care continuă și deasupra primului rând al următoarei
 The sun does not rise or set on this day	Soarele nu răsare și nu apune în această zi
 The sun is below the horizon	Soarele se află sub orizont
 The sun is seen from a seat	Soarele se vede de la un loc
@@ -4117,6 +4129,7 @@ Width × depth	Lățime × adâncime
 Width × height	Lățime × înălțime
 Width × height (mm)	Lățime × înălțime (mm)
 Width × height × depth	Lățime × înălțime × adâncime
+Width, height and depth of its part again	Din nou lățimea, înălțimea și adâncimea articolului
 Window {}	Fereastra {}
 Windows	Ferestre
 Windows of the room	Ferestrele încăperii
