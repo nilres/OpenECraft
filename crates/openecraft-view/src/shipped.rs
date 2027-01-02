@@ -93,6 +93,15 @@ pub fn shipped() -> Vec<ViewDef> {
             levels: ["unplaced.kind", "unplaced.device"].map(|f| ViewLevel { by: LevelKey::Format(f.into()) }).to_vec(),
             ..Default::default()
         },
+        ViewDef {
+            name: "harness_items".into(),
+            title: tr_const!("Harnesses").into(),
+            root: ReportRoot::HarnessItem,
+            levels: ["harness.tag", "harness.kind"].map(|f| ViewLevel { by: LevelKey::Format(f.into()) }).to_vec(),
+            columns: vec![column(tr_const!("Name"), "harness.name"), column(tr_const!("Wire number"), "harness.number"), column(tr_const!("Colour"), "harness.color"), column(tr_const!("Cross-section"), "harness.cross_section"), column(tr_const!("Part number"), "harness.part"), column(tr_const!("Location"), "harness.location"), column(tr_const!("Description"), "harness.text")],
+            inputs: vec![ViewInput { name: "text".into(), label: tr_const!("Filter").into(), of: ["harness.tag", "harness.name", "harness.number", "harness.text", "harness.part", "harness.location"].map(String::from).to_vec() }],
+            ..Default::default()
+        },
     ]
 }
 

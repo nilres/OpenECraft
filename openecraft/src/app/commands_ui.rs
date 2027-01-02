@@ -88,6 +88,8 @@ impl App {
             Cmd::Rotate => has_sel || matches!(self.editor.tool, Tool::Place(_) | Tool::Junction(_)),
             // In the lighting view Delete takes the furniture or the task area picked.
             Cmd::Delete if self.active_doc == Pane::LightingView => self.lighting.can_delete(),
+            // The section is one of the page, not of the panel layout.
+            Cmd::CutSection => has_sel && self.active_doc != Pane::LayoutView,
             Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::BringForward | Cmd::SendBackward | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
             Cmd::Paste => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
@@ -832,6 +834,19 @@ impl App {
                 self.editor.copied(clip, text, self.session.prj.pages[page].id);
                 if cmd == Cmd::Cut {
                     self.delete_items(page, &items, "cut");
+                }
+            }
+            Cmd::CutSection => {
+                let items = self.editor.items(&self.session.prj, page);
+                match step(&mut self.session, "cut_section", |prj| Ok(openecraft_core::section_cut::cut(prj, page, &items, ""))) {
+                    Ok((clip, names)) => {
+                        let text = clip.to_text();
+                        ctx.copy_text(text.clone());
+                        self.editor.copied(clip, text, self.session.prj.pages[page].id);
+                        self.editor.selection.clear();
+                        self.notify(ctx, tr_fmt!("Section cut with {} interruption points; paste it on another page", names.len()));
+                    }
+                    Err(e) => self.notify_error(ctx, e),
                 }
             }
             Cmd::Paste => {
