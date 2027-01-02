@@ -2845,8 +2845,8 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Usuwa płaszczyznę montażową ze wszystkim, co jest na niej zamontowane
 Removes the option; its content stays in the project	Usuwa opcję; jej zawartość pozostaje w projekcie
 Removes the section; its objects stay in the option	Usuwa sekcję; jej obiekty pozostają w opcji
-Removes this drawing and those of the levels below it	Usuwa ten rysunek i rysunki niższych poziomów
 Removes the user properties nothing in the project uses, in one undo step: {}	Usuwa w jednym kroku cofania właściwości użytkownika, których nic w projekcie nie używa: {}
+Removes this drawing and those of the levels below it	Usuwa ten rysunek i rysunki niższych poziomów
 Rename	Zmień nazwę
 Rename device	Zmień nazwę urządzenia
 Rename devices	Zmień nazwy urządzeń

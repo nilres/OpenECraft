@@ -2843,8 +2843,8 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Odebere montážní rovinu se vším, co je na ní namontováno
 Removes the option; its content stays in the project	Odebere volbu; její obsah zůstane v projektu
 Removes the section; its objects stay in the option	Odebere oddíl; jeho objekty zůstanou ve volbě
-Removes this drawing and those of the levels below it	Odebere tuto kresbu a kresby nižších úrovní
 Removes the user properties nothing in the project uses, in one undo step: {}	Odstraní v jednom kroku vrácení uživatelské vlastnosti, které nic v projektu nepoužívá: {}
+Removes this drawing and those of the levels below it	Odebere tuto kresbu a kresby nižších úrovní
 Rename	Přejmenovat
 Rename device	Přejmenovat přístroj
 Rename devices	Přejmenovat přístroje

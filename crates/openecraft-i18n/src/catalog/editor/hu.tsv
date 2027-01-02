@@ -2847,8 +2847,8 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Eltávolítja a szerelősíkot mindennel, ami rá van szerelve
 Removes the option; its content stays in the project	Eltávolítja az opciót; a tartalma a projektben marad
 Removes the section; its objects stay in the option	Eltávolítja a szakaszt; az objektumai az opcióban maradnak
-Removes this drawing and those of the levels below it	Eltávolítja ezt a rajzot és az alatta lévő szintekét
 Removes the user properties nothing in the project uses, in one undo step: {}	Egyetlen visszavonási lépésben eltávolítja a projektben semmi által nem használt felhasználói tulajdonságokat: {}
+Removes this drawing and those of the levels below it	Eltávolítja ezt a rajzot és az alatta lévő szintekét
 Rename	Átnevezés
 Rename device	Készülék átnevezése
 Rename devices	Készülékek átnevezése

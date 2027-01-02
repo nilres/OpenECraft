@@ -2844,8 +2844,8 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Fjerner monteringsplanet med alt, hvad der er monteret på det
 Removes the option; its content stays in the project	Fjerner optionen; dens indhold forbliver i projektet
 Removes the section; its objects stay in the option	Fjerner afsnittet; dets objekter bliver i optionen
-Removes this drawing and those of the levels below it	Fjerner denne tegning og tegningerne for niveauerne under
 Removes the user properties nothing in the project uses, in one undo step: {}	Fjerner i ét fortryd-trin de brugeregenskaber, som intet i projektet bruger: {}
+Removes this drawing and those of the levels below it	Fjerner denne tegning og tegningerne for niveauerne under
 Rename	Omdøb
 Rename device	Omdøb enhed
 Rename devices	Omdøb enheder

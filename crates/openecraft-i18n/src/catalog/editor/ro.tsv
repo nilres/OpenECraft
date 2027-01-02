@@ -2843,8 +2843,8 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Elimină planul de montaj cu tot ce este montat pe el
 Removes the option; its content stays in the project	Elimină opțiunea; conținutul său rămâne în proiect
 Removes the section; its objects stay in the option	Elimină secțiunea; obiectele ei rămân în opțiune
-Removes this drawing and those of the levels below it	Elimină acest desen și pe cele ale nivelurilor inferioare
 Removes the user properties nothing in the project uses, in one undo step: {}	Elimină într-un singur pas de anulare proprietățile de utilizator pe care nimic din proiect nu le folosește: {}
+Removes this drawing and those of the levels below it	Elimină acest desen și pe cele ale nivelurilor inferioare
 Rename	Redenumire
 Rename device	Redenumire dispozitiv
 Rename devices	Redenumire dispozitive

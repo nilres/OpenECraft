@@ -2762,8 +2762,8 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	장착면을 그 위에 장착된 모든 것과 함께 제거합니다
 Removes the option; its content stays in the project	옵션을 제거합니다. 해당 내용은 프로젝트에 남습니다
 Removes the section; its objects stay in the option	구역을 제거합니다. 해당 개체는 옵션에 남습니다
-Removes this drawing and those of the levels below it	이 그림과 하위 수준의 그림을 제거합니다
 Removes the user properties nothing in the project uses, in one undo step: {}	프로젝트에서 아무것도 사용하지 않는 사용자 속성을 한 번의 실행 취소 단계로 제거합니다: {}
+Removes this drawing and those of the levels below it	이 그림과 하위 수준의 그림을 제거합니다
 Rename	이름 바꾸기
 Rename device	장치 이름 바꾸기
 Rename devices	장치 이름 바꾸기

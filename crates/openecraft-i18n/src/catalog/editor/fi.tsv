@@ -3985,8 +3985,8 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Poistaa asennustason ja kaiken siihen asennetun
 Removes the option; its content stays in the project	Poistaa vaihtoehdon; sen sisältö jää projektiin
 Removes the section; its objects stay in the option	Poistaa osion; sen objektit jäävät vaihtoehtoon
-Removes this drawing and those of the levels below it	Poistaa tämän piirroksen ja alempien tasojen piirrokset
 Removes the user properties nothing in the project uses, in one undo step: {}	Poistaa yhdessä kumottavassa vaiheessa käyttäjän ominaisuudet, joita mikään projektissa ei käytä: {}
+Removes this drawing and those of the levels below it	Poistaa tämän piirroksen ja alempien tasojen piirrokset
 Removes what the project no longer uses and the accepted check messages no finding matches any more	Poistaa projektin käyttämättömät kohteet sekä hyväksytyt tarkistusviestit, joita vastaavaa havaintoa ei enää ole
 Removing the saved sign-in…	Poistetaan tallennettua kirjautumista…
 Removing the work tree	Poistetaan työhakemistoa

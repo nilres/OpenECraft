@@ -2936,8 +2936,8 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Montaj düzlemini üzerine monte edilen her şeyle birlikte kaldırır
 Removes the option; its content stays in the project	Seçeneği kaldırır; içeriği projede kalır
 Removes the section; its objects stay in the option	Bölümü kaldırır; nesneleri seçenekte kalır
-Removes this drawing and those of the levels below it	Bu çizimi ve altındaki düzeylerin çizimlerini kaldırır
 Removes the user properties nothing in the project uses, in one undo step: {}	Projede hiçbir şeyin kullanmadığı kullanıcı özelliklerini tek geri alma adımında kaldırır: {}
+Removes this drawing and those of the levels below it	Bu çizimi ve altındaki düzeylerin çizimlerini kaldırır
 Rename	Yeniden adlandır
 Rename device	Cihazı yeniden adlandır
 Rename devices	Cihazları yeniden adlandır

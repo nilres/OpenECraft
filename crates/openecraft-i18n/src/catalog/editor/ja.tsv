@@ -2765,8 +2765,8 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	取付面を、取り付けられているものすべてと一緒に削除します
 Removes the option; its content stays in the project	オプションを削除します。その内容はプロジェクトに残ります
 Removes the section; its objects stay in the option	セクションを削除します。そのオブジェクトはオプションに残ります
-Removes this drawing and those of the levels below it	この図と下位レベルの図を削除します
 Removes the user properties nothing in the project uses, in one undo step: {}	プロジェクト内で使用されていないユーザープロパティを1回の元に戻す操作で削除します: {}
+Removes this drawing and those of the levels below it	この図と下位レベルの図を削除します
 Rename	名前の変更
 Rename device	デバイス名を変更
 Rename devices	デバイス名を変更

@@ -2844,8 +2844,8 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Tar bort monteringsplanet med allt som är monterat på det
 Removes the option; its content stays in the project	Tar bort alternativet; dess innehåll stannar i projektet
 Removes the section; its objects stay in the option	Tar bort avsnittet; dess objekt stannar i alternativet
-Removes this drawing and those of the levels below it	Tar bort denna ritning och ritningarna för nivåerna under
 Removes the user properties nothing in the project uses, in one undo step: {}	Tar i ett ångra-steg bort de användaregenskaper som inget i projektet använder: {}
+Removes this drawing and those of the levels below it	Tar bort denna ritning och ritningarna för nivåerna under
 Rename	Byt namn
 Rename device	Byt namn på apparat
 Rename devices	Döp om apparater

@@ -2842,8 +2842,8 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Удаляет монтажную плоскость со всем, что на ней смонтировано
 Removes the option; its content stays in the project	Удаляет опцию; её содержимое остаётся в проекте
 Removes the section; its objects stay in the option	Удаляет раздел; его объекты остаются в опции
-Removes this drawing and those of the levels below it	Удаляет этот чертёж и чертежи уровней ниже
 Removes the user properties nothing in the project uses, in one undo step: {}	Удаляет одним шагом отмены пользовательские свойства, которые ничто в проекте не использует: {}
+Removes this drawing and those of the levels below it	Удаляет этот чертёж и чертежи уровней ниже
 Rename	Переименовать
 Rename device	Переименовать устройство
 Rename devices	Переименовать устройства

@@ -2843,8 +2843,8 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Remove o plano de montagem com tudo o que está montado nele
 Removes the option; its content stays in the project	Remove a opção; seu conteúdo permanece no projeto
 Removes the section; its objects stay in the option	Remove a seção; seus objetos permanecem na opção
-Removes this drawing and those of the levels below it	Remove este desenho e os dos níveis inferiores
 Removes the user properties nothing in the project uses, in one undo step: {}	Remove em um único passo de desfazer as propriedades do usuário que nada no projeto usa: {}
+Removes this drawing and those of the levels below it	Remove este desenho e os dos níveis inferiores
 Rename	Renomear
 Rename device	Renomear dispositivo
 Rename devices	Renomear dispositivos

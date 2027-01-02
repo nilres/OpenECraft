@@ -2844,8 +2844,8 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Verwijdert het montagevlak met alles wat erop gemonteerd is
 Removes the option; its content stays in the project	Verwijdert de optie; de inhoud ervan blijft in het project
 Removes the section; its objects stay in the option	Verwijdert de sectie; de objecten ervan blijven in de optie
-Removes this drawing and those of the levels below it	Verwijdert deze tekening en die van de niveaus eronder
 Removes the user properties nothing in the project uses, in one undo step: {}	Verwijdert in één stap voor ongedaan maken de gebruikerseigenschappen die niets in het project gebruikt: {}
+Removes this drawing and those of the levels below it	Verwijdert deze tekening en die van de niveaus eronder
 Rename	Naam wijzigen
 Rename device	Apparaat hernoemen
 Rename devices	Apparaten hernoemen

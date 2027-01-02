@@ -2760,8 +2760,8 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	删除该安装平面及其上安装的所有内容
 Removes the option; its content stays in the project	删除该选项；其内容保留在项目中
 Removes the section; its objects stay in the option	移除分节；其对象保留在选项中
-Removes this drawing and those of the levels below it	移除此图形及其下级的图形
 Removes the user properties nothing in the project uses, in one undo step: {}	在一个撤消步骤中删除项目中未被使用的用户属性：{}
+Removes this drawing and those of the levels below it	移除此图形及其下级的图形
 Rename	重命名
 Rename device	重命名设备
 Rename devices	重命名设备
