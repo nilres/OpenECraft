@@ -352,6 +352,7 @@ Automatic (from the potential definition)	Automatisch (uit de potentiaaldefiniti
 Automatic ({})	Automatisch ({})
 Automatic accessories	Automatische toebehoren
 Automatic configuration	Automatische configuratie
+Automatic page names	Automatische paginanamen
 Automatic placement	Automatische plaatsing
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automatisch: zoals de tekening bepaalt; Nooit: geen kruisverwijzingen; Altijd: ook die welke de functie ernaast van hetzelfde apparaat toont
 Automatic: {}	Automatisch: {}
@@ -892,6 +893,7 @@ Device numbering	Apparaatnummering
 Device numbering…	Apparaatnummering…
 Device properties	Apparaateigenschappen
 Device selection	Apparaatselectie
+Device tags ({} of {} change)	Componentcoderingen ({} van {} wijzigen)
 Device tags, separated by commas	Apparaataanduidingen, gescheiden door komma's
 Device {} exists: {} joins it with its functions, parts and places.	Apparaat {} bestaat: {} wordt ermee samengevoegd met functies, artikelen en plaatsen.
 Device, terminal, wire and cable markers for marking software	Apparaat-, klem-, draad- en kabelmarkeringen voor markeringssoftware
@@ -1066,6 +1068,7 @@ Eaves	Dakgoot
 Edge length of the routing grid: smaller is finer and slower	Randlengte van het routeringsraster: kleiner is fijner en langzamer
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Rand waaraan de deur scharniert, van voren gezien: de 3D-weergave opent de deur daar en de deurdraden lopen eroverheen
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Rand waaraan het zwenkframe scharniert, van voren gezien: daar gaan de draden over naar de kast
+Edit harness	Kabelboom bewerken
 Edit in table	Bewerken in tabel
 Edit in table…	Bewerken in tabel…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Bewerkmodus: sleep de gebouwen naar hun plaats in de situatietekening en draai ze; een klik op een ruimte opent die niet meer
@@ -1194,6 +1197,7 @@ Fill:	Vulling:
 Filled	Gevuld
 Filled arrow	Gevulde pijl
 Filter by kind, key or standard	Filteren op soort, sleutel of norm
+Filter fails	Filter mislukt
 Filter…	Filter…
 Find	Zoeken
 Find a command	Een opdracht zoeken
@@ -1223,6 +1227,7 @@ Fits {}	Past op {}
 Fitted	Aangebracht
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	In de rechthoek ingepast met behoud van de beeldverhouding (PNG, JPEG)
 Fixing {} added	Bevestiging {} toegevoegd
+Fixings	Bevestigingen
 Float	Losmaken
 Floor	Bodem
 Floor above ground	Vloer boven maaiveld
@@ -1355,6 +1360,7 @@ Handed off as job {}	Overgedragen als opdracht {}
 Handle	Grijppunt
 Handle: {} · {}: next handle	Grijppunt: {} · {}: volgend grijppunt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwareconfiguratie en PLC-variabelen voor TIA Portal en andere PLC-tools
+Harness navigator	Kabelboomnavigator
 Harness {} cannot be told from another one by its tag: rename it	Kabelboom {} is aan zijn tag niet van een andere te onderscheiden: hernoem hem
 Harness {} has blanks around its tag: remove them	Kabelboom {} heeft spaties rond zijn tag: verwijder ze
 Head (CPU / coupler)	Kop (CPU / koppelaar)
@@ -1397,6 +1403,7 @@ Holders on the walls	Houders aan de muren
 Holding tabs	Bevestigingsbruggen
 Holds the time of the simulation; devices can still be operated	Zet de tijd van de simulatie stil; apparaten kunnen nog steeds worden bediend
 Hole to sheet edge	Boring tot plaatrand
+Holes and cutouts by machine	Gaten en uitsparingen door de machine
 Holes without a tool of their size	Gaten zonder gereedschap van hun maat
 Home	Start
 Hook distance	Haakafstand
@@ -1503,6 +1510,7 @@ Input bytes	Ingangsbytes
 Input of the PLC	Ingang van de PLC
 Inputs	Ingangen
 Insert	Invoegen
+Insert 1 page	1 pagina invoegen
 Insert a group of items (anchored items go to their place, the others where you click)	Een groep elementen invoegen (verankerde elementen op hun plaats, de andere waar je klikt)
 Insert as report page	Als rapportpagina invoegen
 Insert center	Invoegcentrum
@@ -1512,6 +1520,8 @@ Insert mounting layout page	Montageplanpagina invoegen
 Insert page	Pagina invoegen
 Insert placeholder…	Tijdelijke aanduiding invoegen…
 Insert with	Invoegen met
+Insert {} pages	{} pagina's invoegen
+Inserted as	Ingevoegd als
 Inserted {}	Ingevoegd {}
 Inserts a point in the middle of the segment	Voegt een punt in het midden van het segment in
 Inside temperature	Binnentemperatuur
@@ -1685,6 +1695,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lijst voor
 List projects	Projecten weergeven
 Listening on {}	Luistert op {}
+Lists and turns only the pages of a working section; the page open is always listed	Toont en doorbladert alleen de pagina's van een werksectie; de geopende pagina staat altijd in de lijst
 Live	Onder spanning
 Load WASM plugin…	WASM-plugin laden…
 Load losses	Kortsluitverliezen
@@ -1730,6 +1741,7 @@ Machined faces	Bewerkte vlakken
 Machines and tools	Machines en gereedschappen
 Machining	Bewerking
 Machining strategy	Bewerkingsstrategie
+Machining switched off: {}	Bewerking uitgeschakeld: {}
 Macro boxes	Macrokaders
 Macro boxes ({})	Macrokaders ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Macro alleen in het project opgeslagen: hij is vastgezet op General en de macrobibliotheek heeft een andere met deze naam
@@ -2119,6 +2131,7 @@ Observer	Waarnemer
 Of an identifier only the text of its own level is searched	Van een aanduiding wordt alleen de tekst van het eigen niveau doorzocht
 Of the outer diameter, as laid fixed	Van de buitendiameter, vast gelegd
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Van de buitendiameter; buizen worden gebogen met bochten van anderhalve diameter
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Uit: de gaten en uitsparingen ontbreken in het boorpatroon en de programma's van de machines, met de hand gemaakt of al aanwezig
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Uit: over een weerjaar is de zonwering zoals ingesteld in de uren waarin de zon op het werkvlak schijnt, en omhoog in de andere. Aan: ze blijft het hele jaar zoals ingesteld
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Uit: de klokken lopen in de tijdzone waarin de lengtegraad van het perceel ligt. Aan: hoeveel ze voorlopen op UTC wordt ingetypt, zomertijd meegerekend
 Offer it again	Opnieuw aanbieden
@@ -2145,6 +2158,7 @@ One row per label	Eén rij per label
 One, two and three per edge from	Een, twee en drie per rand vanaf
 Only a join has separators	Alleen een join heeft scheidingstekens
 Only a project folder (.oecproj) has a project ID	Alleen een projectmap (.oecproj) heeft een project-ID
+Only describe the page	Beschrijven alleen de pagina
 Only devices on the current page	Alleen apparaten op de huidige pagina
 Only frames no page uses can be deleted	Alleen kaders die door geen enkele pagina worden gebruikt, kunnen worden verwijderd
 Only in the project	Alleen in het project
@@ -2303,6 +2317,7 @@ Page tree	Paginaboom
 Page {} (deleted)	Pagina {} (verwijderd)
 Page {} ({})	Pagina {} ({})
 Page {} belongs to option {}, which is switched off.	Pagina {} hoort bij optie {}, die is uitgeschakeld.
+Page {} cannot be replaced: working sections keep something on it	Pagina {} kan niet worden vervangen: werksecties behouden er iets op
 Page {} cannot be told apart by its name, rename it first	Pagina {} is niet aan haar naam te herkennen, hernoem haar eerst
 Page {} is locked by {}: nothing can be copied onto it.	Pagina {} is vergrendeld door {}: er kan niets op worden gekopieerd.
 Page {} is now page {}	Pagina {} is nu pagina {}
@@ -2353,6 +2368,8 @@ Parts with functions: the device gets the part, its first function is placed.	Ar
 Parts without a device ({})	Artikelen zonder apparaat ({})
 Parts: {}	Artikelen: {}
 Paste	Plakken
+Paste pages adapted	Pagina's aangepast plakken
+Paste pages adapted…	Pagina's aangepast plakken…
 Paste rows	Rijen plakken
 Patches of sunlight	Zonvlekken
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Pad voor kabels, slangen of draden boven de plaat: klik op de hoeken, dubbelklik of druk op Enter om te voltooien
@@ -2532,6 +2549,7 @@ Property groups	Eigenschapsgroepen
 Property placement	Plaatsing van eigenschappen
 Property removed with {} values	Eigenschap met {} waarden verwijderd
 Protection {} added	Bescherming {} toegevoegd
+Protections	Beschermingen
 Publish	Publiceren
 Punch of the size, else contour	Stempel van de maat, anders contour
 Punching code	Ponscode
@@ -2677,6 +2695,7 @@ Repairing the project folder	Projectmap wordt gerepareerd
 Repeat	Herhalen
 Replace	Vervangen
 Replace all	Alles vervangen
+Replace pages of the same name	Pagina's met dezelfde naam vervangen
 Replace part…	Artikel vervangen…
 Replace text	Tekst vervangen
 Replace the machine	Machine vervangen
@@ -2691,6 +2710,7 @@ Replaces the GEN.* parts in the database with the current example catalog (inclu
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	Vervangt de bedrijfsbibliotheek door de eigen titelblokken, rapportschema's en plotkaders van het project (bewerkers van de onderdelenserver)
 Replaces the content of the macro boxes whose macro changed in the library	Vervangt de inhoud van de macrokaders waarvan de macro in de bibliotheek is gewijzigd
 Replaces the current version with yours as a change you can undo; the next save stores it	Vervangt de huidige versie door de jouwe als een wijziging die je ongedaan kunt maken; de volgende keer opslaan bewaart hem
+Replaces the page	Vervangt de pagina
 Replaces the pages of this block	Vervangt de pagina's van dit blok
 Replaces the symbol of many placements throughout the project in one undo step: choose a placed symbol, check its placements and choose the symbol to draw them with.	Vervangt het symbool van veel plaatsingen in het hele project in één ongedaanmaakstap: kies een geplaatst symbool, vink de plaatsingen aan en kies het symbool waarmee ze worden getekend.
 Reply	Beantwoorden
@@ -3079,6 +3099,7 @@ Shows the rooms in emergency operation: the light on their floors straight from 
 Shows the rooms over the year of weather of the plot: at each point of their working planes the hours of the year in which the sun shines on it, the blinds raised	Toont de ruimtes over het weerjaar van het perceel: in elk punt van hun werkvlakken de uren van het jaar waarin de zon erop schijnt, met opgetrokken zonwering
 Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance	Toont de ruimtes over het weerjaar van het perceel: in elk punt van hun werkvlakken het aandeel in procenten van de gebruiksuren waarin het daglicht alleen de vereiste verlichtingssterkte haalt
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	Toont de ruimtes met hun armaturen en het daglicht samen: de verlichtingssterkte op hun werkvlakken bij de verlichtingssterkte buiten van het perceel onder een bewolkte hemel
+Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page	Toont de structuur, namen, beschrijvingen en componentcoderingen van de gekopieerde pagina's om ze te wijzigen, voordat ze na de huidige pagina worden ingevoegd
 Shows the task area in the lighting view	Toont het taakgebied in de verlichtingsweergave
 Shows the window in use full screen; F11 again ends it	Toont het gebruikte venster op het volledige scherm; F11 opnieuw beëindigt het
 Side of the connection point designation that the automatic placement tries first; it turns with the symbol, and other texts or wires there still push the designation aside	Zijde van de aansluitbenaming die de automatische plaatsing eerst probeert; ze draait mee met het symbool, en andere teksten of verbindingen daar schuiven de benaming nog steeds opzij
@@ -3193,8 +3214,10 @@ Structure box: draw a rectangle around an area whose devices take other function
 Structure identifiers (IEC 81346), templates and work areas	Structuuraanduidingen (IEC 81346), sjablonen en werkgebieden
 Structure in the box	Structuur in het kader
 Structure management	Structuurbeheer
+Structure of the source	Structuur van de bron
 Structure of the target page	Structuur van de doelpagina
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Gestructureerde tekst (IEC 61131-3): de ingangen en uitgangen van de PLC op naam of adres; timers, tellers en flanken worden tussen VAR en END_VAR gedeclareerd.
+Structures, names, descriptions and tags as in the source again	Structuren, namen, beschrijvingen en coderingen weer zoals in de bron
 Style	Stijl
 Sub-segment	Subsegment
 Submit again	Opnieuw indienen
@@ -3363,6 +3386,7 @@ The definition was changed meanwhile: Save replaces that version	De definitie is
 The description and the values of the existing device stay; only missing ones are filled in.	De omschrijving en waarden van het bestaande apparaat blijven; alleen ontbrekende worden aangevuld.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Het apparaat of de aftakdoos van de groep waar de kabel van het volgende apparaat vandaan komt: daar vertakt de groep
 The devices do not fit onto the rail	De apparaten passen niet op de rail
+The devices of a page move along with its structure. An empty name takes the free name shown.	De componenten van een pagina gaan mee met de structuur. Een lege naam krijgt de getoonde vrije naam.
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	De apparaten van de simulatie met hun toestand, spanning en stroom, en de scenario's van het project
 The dictionary is empty: collect the texts from the project.	Het woordenboek is leeg: verzamel de teksten uit het project.
 The differences changed meanwhile	De verschillen zijn intussen gewijzigd
@@ -3619,6 +3643,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Hun plaatsen, mat
 Theme	Thema
 There are several planned devices {} in the segment: change the tag of one of them	Er zijn meerdere geplande apparaten {} in het segment: wijzig de aanduiding van een ervan
 There are several segments {}: rename one of them	Er zijn meerdere segmenten {}: hernoem er een
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Deze aspecten blijven bij de pagina en de apparaten erop nemen ze over, maar de volledige naam van de pagina, kruisverwijzingen en paginanummers laten ze weg
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Deze opties zijn meegekomen zonder hun configuratorvoorwaarde, die het doel niet heeft of waaraan het niet voldoet: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Deze artikelen van het project noemen het symbool. Zonder dit symbool komt het ingebouwde symbool van de soort in de plaats:
 These settings are edited in their panes:	Deze instellingen worden in hun panelen bewerkt:
@@ -3964,6 +3989,7 @@ connection point (generated)	aansluitpunt (gegenereerd)
 current	actueel
 description	beschrijving
 device centre	midden van het apparaat
+different	verschillend
 different: taking over replaces it	verschillend: overnemen vervangt het
 e.g. 1.5 mm²	bijv. 1,5 mm²
 e.g. 400 V AC	bijv. 400 V AC
@@ -4166,7 +4192,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} afleidingen met meetverbindingen, {} m geleiders
 {} entries in {}	{} items in {}
 {} errors	{} fouten
-{} errors, {} warnings	{} fouten, {} waarschuwingen
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} fouten, {} waarschuwingen, {} opmerkingen in de projectgegevens; engineeringcontrole: {} fouten, {} waarschuwingen
 {} example catalog parts refreshed	{} artikelen van de voorbeeldcatalogus vernieuwd
 {} exported wires were deleted or changed	{} geëxporteerde draden zijn verwijderd of gewijzigd
@@ -4357,6 +4382,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: slepen om te verplaatsen, R: 90° draaien
 {}: holding tabs	{}: bevestigingsbruggen
 {}: made with a tool of another size: {}	{}: gemaakt met een gereedschap van een andere maat: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: geen boorgegevens, gaten of uitsparingen zijn aangenomen: {}
 {}: no program: {}	{}: geen programma: {}
 {}: nothing to change	{}: niets te wijzigen
 {}: pin {}	{}: pin {}

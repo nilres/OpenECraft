@@ -31,6 +31,7 @@ A column of a view has only a header, a format and a width	视图的列只有标
 A corner of the region is no finite number	区域的一个角点不是有限数
 A corner of the region lies more than {} mm from the origin	区域的一个角点距原点超过 {} mm
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	采光系数介于 0 和 100 % 之间；0 采用用途的值
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	设备或附件用螺钉固定在板上，但其部件没有给出安装孔，或者设备在门上而其部件没有给出开孔。此时钻孔图和机器程序假定对角的两个孔，或按其外形的开孔（控制和信号设备为 Ø 22.5 mm），这可能不合适。解决方法：按制造商图纸输入部件的安装孔或开孔，或者关闭该项目的加工并手工制作。
 A device tag must not be empty	设备标识不能为空
 A fabric lets 0 to 1 of the light through, and its openings are at most that	织物透过 0 到 1 的光，其开孔至多为该值
 A harness goes with the source harness, an enclosure with the source panel	线束与来源 harness 一起使用，机柜与来源 panel 一起使用
@@ -525,6 +526,7 @@ Device tag {} must not contain blanks or the separators ; | , :	设备标识 {} 
 Device tag {} must not contain the reserved character {}	设备标识 {} 不得包含保留字符 {}
 Device tag {} must start with -, =, + or #	设备标识 {} 必须以 -、=、+ 或 # 开头
 Device {} does not exist	设备 {} 不存在
+Device {} is not on the pages to copy	设备 {} 不在要复制的页上
 Devices and connection points	设备和连接点
 Devices by structure	按结构列出设备
 Devices by type	按类型列出设备
@@ -588,6 +590,7 @@ Drawing number	图号
 Drill	钻头
 Drilling	钻孔
 Drilling and milling centre	钻铣加工中心
+Drilling data	钻孔数据
 Drive type	传动方式
 Driven by	驱动设备
 Driven machine	被驱动机器
@@ -1528,7 +1531,6 @@ Pack upwards	向上靠紧
 Page / column (3.4.1)	页 / 列 (3.4.1)
 Page designation	页标识
 Page designation (=A1+CAB1&EFS)	页标识 (=A1+CAB1&EFS)
-Page name	页名
 Page number	页码
 Page numbers used more than once	重复使用的页码
 Page order	页顺序
@@ -2566,6 +2568,7 @@ Two connection symbols on page {} lie on the same point	第 {} 页上有两个�
 Two devices of this run would get the tag {}	此次编号中有两个设备会得到标识符 {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	两个相邻的编号无法区分：请为其中一个指定宽度，如 {number:3}
 Two pages would get the same name	两页将得到相同的名称
+Two pages would have the same full name: {}. Rename or renumber them first	两个页会有相同的全名：{}。请先重命名或重新编号
 Two points of an escape route lie on each other	疏散路线的两个点重合
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	两个程序会得到相同的名称：需要 {enclosure} 或 {enclosure_number}，以及 {sheet} 或 {number}
 Two-way switch (installation)	双控开关（建筑安装）
@@ -2594,6 +2597,7 @@ Unknown letter-code class: {}	未知的字母代码类别：{}
 Unknown mounting point: {}	未知的安装点：{}
 Unknown object: {}	未知对象：{}
 Unknown order of the bookmarks: {}	未知的书签排列：{}
+Unknown page aspect: {}	未知的页方面：{}
 Unknown placeholder {} in the file name	文件名中有未知的占位符 {}
 Unknown placeholder {} in the text of the bookmarks	书签文本中有未知的占位符 {}
 Unknown revision	未知修订
@@ -2858,6 +2862,7 @@ yellow	黄色
 {} (the files as they were: {})	{}(原来的文件:{})
 {} (unused)	{}（未使用）
 {} ({}) is not connected to the equipotential bonding	{} ({}) 未连接到等电位联结
+{} and {}	{} 和 {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} 和 {} 都是端子排、插头或 PLC 卡，不能合并
 {} and {} are not selective	{} 和 {} 不具有选择性
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} 和 {} 在检验和测试报告中都有结果；请先删除其中一个的结果
@@ -3091,6 +3096,7 @@ yellow	黄色
 {}: mounting planes {} and {} run into each other	{}：安装平面 {} 与 {} 相互穿过
 {}: mounting problem {}: {}	{}：安装问题 {}：{}
 {}: no consumption data for {}	{}：没有 {} 的消耗数据
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}：无钻孔数据，{} 上的孔或开孔为假定值：{}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}：跳线 {} 没有跳线部件（端子部件的技术数据 Jumper）
 {}: no light	{}：无光
 {}: no part assigned	{}：未分配部件

@@ -284,7 +284,8 @@ pins of the plug parts; `plug.tag`, `plug.pin`, `plug.connected`, `plug.placed`)
 Strips / plugs pane, `plug_sides` (root `plug_side`: a row for each side of a pin; `plug.tag`, `plug.pin`, `plug.side`, `plug.housing`, `plug.contacts`, `plug.connected`,
 `plug.potential`, `plug.core`, `plug.function_text`, `plug.location`, `plug.counterpart`, `plug.placed`) is the list of that pane and gives the plug window its columns (a formula such as a `filter` can read these names too: `plug.side = "female" and plug.placed`), and `unplaced` (root `unplaced`: free channels, functions of the parts and defined potentials
 without a symbol; `unplaced.kind`, `unplaced.device`, `unplaced.title`, `unplaced.label`, `unplaced.symbol`) that of
-the Unplaced pane and the insert center; each of their rows is the object `place:<kind>:<tag>:<designation>`, the same before and after
+the Unplaced pane and the insert center; `harness_items` (root `harness_item`: each harness with its connectors, wires, protections, fixings and parts; `harness.tag`, `harness.kind`, `harness.name`, `harness.text`, `harness.part`, `harness.location`, `harness.number`, `harness.color`,
+`harness.cross_section`, `harness.length`, `harness.count`) is that of the Harness navigator, its rows the objects `place:harness_<kind>:<tag>:<designation>`; each of the rows of these views of places is the object `place:<kind>:<tag>:<designation>`, the same before and after
 it is placed. A project keeps views of its own (`forms.view_defs`), which `define_view`
 stores and `delete_view` deletes; renaming a property rewrites their formats that read it. `Plugins::views_of(&prj)` lists the views of the plugins,
 then those of the project (`Plugins::view_of` finds one by name); a name already listed is

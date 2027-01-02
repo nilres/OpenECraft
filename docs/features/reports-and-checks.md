@@ -262,12 +262,12 @@ not match. The check box in front of a filter switches it off without removing i
 (other kinds of objects follow) that a filter keeps, grouped level by level: by `structure`, with a device also
 below its further designations, by `type`, or by the value of a format such as `{"format": "device.location"}`.
 Without levels the view is a list. `leaf` gives the title of an object, `sorts` the order and `columns` further
-texts, all as formats; each of the `inputs` is a text that keeps the objects containing it. Thirteen views are
+texts, all as formats; each of the `inputs` is a text that keeps the objects containing it. Fourteen views are
 built in, `devices_by_structure`, `devices_by_type`, `pages`, `pages_by_structure`, `connections` (the numbering units of the connections, root
 `wire_unit`, made from the analysis), `cables`, `messages` (the messages of the check, root `issue`), `comments`
 (the comments of the review, root `comment`), `plc` (the channels of the PLC cards, placed and free, root
 `plc_point`), `terminal_strips` (terminals and spare terminals, root `strip_terminal`), `plugs` (pins and unused
-pins, root `plug_contact`), `plug_sides` (the sides of the pins, root `plug_side`) and `unplaced` (what no symbol stands for yet, root `unplaced`), and plugins can bring more. `define_view` stores a view in
+pins, root `plug_contact`), `plug_sides` (the sides of the pins, root `plug_side`), `unplaced` (what no symbol stands for yet, root `unplaced`) and `harness_items` (the harnesses with what they hold, root `harness_item`), and plugins can bring more. `define_view` stores a view in
 the project (one of the same name is replaced, the name of a built-in view is refused) and `delete_view` deletes
 one; the project folder keeps each in a file of its own. `list_views` lists all views, and `run_view` shows one
 group of a view, also of one given as JSON without storing it: the groups below it with their number of objects and
@@ -288,6 +288,10 @@ language (`page.location = "+CAB1"`; empty: all of them), and changes the values
 used. `list_working_sections` lists them with the number of their objects, their pages and the sections they overlap.
 In the editor *Project data › Reports › Working sections* shows them with the number of their objects and their overlaps, and makes, changes and
 deletes one, each as one undo step: *Preview* lists the objects the filter selects, or says why it fails.
+The choice beside the tools of the *Pages* pane limits its list to a section, and *Previous page* and *Next page* turn only
+to the pages of it; the page open stays listed. Every project window has a choice of its own. A filter of pages can ask for the functions placed on them:
+`any(page_functions, definition = "Motor 3-phase")` (the names in the language of
+the user interface). `list_pages --working_section` lists the pages of a section.
 The page exports (PDF, HTML, SVG, pictures, DXF, DWG, Visio) take one as `working_section`, on the command line, over MCP, in an export
 profile and in the window of *File › Export*: they write the pages of the section, or those its devices or cables are
 drawn on. A section chosen in that window empties the page of a DXF or DWG drawing; a page entered after it is written only if

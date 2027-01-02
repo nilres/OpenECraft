@@ -262,6 +262,12 @@ je Kennzeichnung zählen, sodass `&EFS/1` und `&EMA/1` beide existieren, und *Se
 Kennzeichnung sortieren* ordnet die Seiten danach. Befehle: `define_structure` (Aspekt `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+**Aspekte, die eine Seite nur beschreiben.** *Beschreiben die Seite nur* in der Strukturverwaltung kennzeichnet
+Aspekte, die an der Seite bleiben und die ihre Betriebsmittel erben, die ihr voller Name aber weglässt: Mit
+gekennzeichnetem Ort ist Seite 3 von `=F1+MC` in Querverweisen, Auswertungen und Seitennummern `=F1/3`. Solange
+zwei Seiten danach einen vollen Namen hätten, wird die Änderung abgelehnt und nennt sie, höchstens zehn. Befehl:
+`set_structure_aspects --describing`.
+
 ## Mitlaufende Querverweise
 
 Kontakte zeigen, wo ihre Spule ist (`/3.4`), Spulen zeigen einen
@@ -907,7 +913,8 @@ und Bezeichnungen zu platzieren. Befehl:
 Registerkarte *Nicht platziert* unter *Mit ihren Daten aufbewahrt* auf: Kennzeichen, Funktionstext,
 Anschlusspunkte, Eigenschaften und Id bleiben, und ein Klick oder Ziehen platziert dieselbe Funktion
 wieder. Klemmen, Steckerstifte und SPS-Punkte bleiben bei ihrer Leiste, ihrem Stecker oder ihrer
-Karte. Die Eigenschaften einer aufbewahrten Funktion werden bearbeitet, sobald sie platziert ist. Das Löschen eines Symbols löscht weiterhin seine Funktion. Befehle: `unplace_function`,
+Karte. Sind mehrere Symbole gewählt, verlassen alle ihre Funktionen die Seite in einem Schritt; was nicht aufbewahrt werden
+kann, bleibt gewählt dort; der Mauszeiger auf der Meldung zeigt, warum. Die Eigenschaften einer aufbewahrten Funktion werden bearbeitet, sobald sie platziert ist. Das Löschen eines Symbols löscht weiterhin seine Funktion. Befehle: `unplace_function`,
 `place_unplaced_function`, `create_unplaced_function`, `delete_unplaced_function`.
 
 Wo ein Betriebsmittel erscheint, listet der Befehl `list_placements`: seine Symbole auf den

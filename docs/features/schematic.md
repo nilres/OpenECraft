@@ -229,6 +229,12 @@ of contents (a column per level); page numbers can count per designation, so tha
 it. Commands: `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+**Aspects that only describe a page.** *Only describe the page* in the structure management marks aspects that
+stay on the page and that its devices inherit, but that its full name leaves out: with the location
+marked, page 3 of `=F1+MC` is `=F1/3` in cross references, reports and page numbers. While two pages would
+then have one full name, the change is refused and names them, ten at most. Command:
+`set_structure_aspects --describing`.
+
 ## Live cross references
 
 Contacts show where their coil is (`/3.4`), coils show a
@@ -805,7 +811,8 @@ into the page) to place it with tag, address and designations. Command:
 *Take off the page* (context menu of a symbol) keeps a function of a device in the *Unplaced* tab,
 under *Kept with their data*: tag, function text, connection points, properties and ID stay, and a
 click or a drag places the same function again. Terminals, plug pins and PLC points stay with their
-strip, plug or card. The properties of a kept function are edited once it is placed. Deleting a symbol still deletes its function. Commands: `unplace_function`,
+strip, plug or card. With several symbols selected all their functions leave the page in one step; what cannot be kept
+stays there, still selected; pointing at the message shows why. The properties of a kept function are edited once it is placed. Deleting a symbol still deletes its function. Commands: `unplace_function`,
 `place_unplaced_function`, `create_unplaced_function`, `delete_unplaced_function`.
 
 Where a device appears, the command `list_placements` lists: its symbols on the pages and

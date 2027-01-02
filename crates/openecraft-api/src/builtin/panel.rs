@@ -412,6 +412,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("anchor_y", Kind::Str, ANCHOR),
             optional("fastening", Kind::Str, tr_const!("auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)")),
             optional("pattern", Kind::Str, tr_const!("Drilling pattern of the part the item is fitted with (patterns of the item); empty for the part's own")),
+            optional("machining", Kind::Bool, tr_const!("The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)")),
             optional("mounted_on",Kind::Int,tr_const!("Mounting parent item id; 0 detaches without moving the item")),
             optional("rail_mount_override",Kind::Bool,tr_const!("Keep the instance mounting datum instead of refreshing it from its part")),
             optional("rail_vertical",Kind::Bool,tr_const!("Mounting rail runs vertically")),
@@ -852,6 +853,7 @@ pub(super) fn item_json(prj: &Project, it: &PanelItem) -> Value {
         "handle":it.pair.handle,"receiver":it.pair.receiver,
         "uncovered":it.uncovered,
         "closed":it.closed,"preferred":it.preferred,
+        "machining":!it.not_machined,
     });
     if it.kind == ItemKind::Cutout && it.opening.is_cutout() {
         v["shape"] = if it.round { "round" } else { it.cutout.shape.key() }.into();
@@ -1642,6 +1644,9 @@ fn changed_item(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String>
     }
     it.closed = closed.unwrap_or(it.closed);
     it.preferred = preferred.unwrap_or(it.preferred);
+    if let Some(machining) = bool_arg(a, "machining") {
+        it.not_machined = !machining;
+    }
     if let Some(parent)=a.int("mounted_on") {
         if parent<0 || !panel::can_mount(e,id,parent as u64) {return Err(tr("Invalid mounting parent").into());}
         it.mounted_on=parent as u64;

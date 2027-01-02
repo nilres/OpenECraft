@@ -653,6 +653,9 @@ pub enum ReportRoot {
     /// parts, potentials (keyed by [`crate::properties::Object::Place`]), what the Unplaced pane
     /// lists. Views only.
     Unplaced,
+    /// The harnesses with their connectors, wires, protections, fixings and parts, what the Harness navigator
+    /// lists. Views only.
+    HarnessItem,
     /// The name of a kind of a newer version, saved as it was read: refusing it would keep the whole
     /// project from being opened for one definition. New kinds therefore are plain names.
     #[serde(untagged)]
@@ -705,6 +708,7 @@ impl ReportRoot {
             ReportRoot::PlugContact => tr("Plug pins"),
             ReportRoot::PlugSide => tr("Plug sides"),
             ReportRoot::Unplaced => tr("Unplaced"),
+            ReportRoot::HarnessItem => tr("Harnesses"),
             ReportRoot::Unknown(name) => name,
         }
     }
@@ -742,6 +746,7 @@ impl ReportRoot {
             | ReportRoot::PlugContact
             | ReportRoot::PlugSide
             | ReportRoot::Unplaced
+            | ReportRoot::HarnessItem
             | ReportRoot::Unknown(_) => return None,
         })
     }

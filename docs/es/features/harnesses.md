@@ -14,6 +14,11 @@ conexiones que faltan. El informe *Datos de mazos* enumera sus hilos con la long
 los extremos; la ventana de mazos muestra los conectores con su asignación de pines y el
 diámetro del haz.
 
+El *Navegador de mazos* (*Conexiones › Navegador de mazos*) enumera los mazos con sus conectores, hilos,
+protecciones, fijaciones y artículos. Un clic en una fila la selecciona en su página y en la disposición del armario;
+el hilo o el conector seleccionado en la página queda marcado en la lista. *Editar mazo* en el menú contextual de un
+mazo abre su ventana. Las filas son las de la vista `harness_items`, que puede copiarse al proyecto y modificarse.
+
 ## Geometría 3D del mazo
 
 Nodos y segmentos con curvas de eje derivadas de los recorridos 3D del diseño del armario

@@ -294,12 +294,12 @@ definición – los dispositivos (seguirán otros tipos de objetos) que un filtr
 por la estructura (`structure`), con un dispositivo también bajo sus otras designaciones, por el tipo (`type`) o por
 el valor de un formato como `{"format": "device.location"}`. Sin niveles, la vista es una lista. `leaf` da el título
 de un objeto, `sorts` el orden y `columns` otros textos, todos como formatos; cada una de las `inputs` es un texto
-que conserva los objetos que lo contienen. Hay trece vistas integradas, `devices_by_structure`, `devices_by_type`,
+que conserva los objetos que lo contienen. Hay catorce vistas integradas, `devices_by_structure`, `devices_by_type`,
 `pages`, `pages_by_structure`, `connections` (las unidades de numeración de las conexiones, raíz `wire_unit`, a partir del análisis), `cables`,
 `messages` (los mensajes de la comprobación, raíz `issue`), `comments` (los comentarios de la revisión, raíz
 `comment`), `plc` (los canales de las tarjetas PLC, colocados y libres, raíz `plc_point`), `terminal_strips` (bornes
-y bornes de reserva, raíz `strip_terminal`), `plugs` (pines y pines sin usar, raíz `plug_contact`), `plug_sides` (los lados de los pines, raíz `plug_side`) y `unplaced` (lo que aún no tiene símbolo,
-raíz `unplaced`), y
+y bornes de reserva, raíz `strip_terminal`), `plugs` (pines y pines sin usar, raíz `plug_contact`), `plug_sides` (los lados de los pines, raíz `plug_side`), `unplaced` (lo que aún no tiene símbolo,
+raíz `unplaced`) y `harness_items` (los mazos con su contenido, raíz `harness_item`), y
 los plugins pueden aportar más. `define_view` guarda una vista en el proyecto (la del mismo nombre se sustituye, el
 nombre de una vista integrada se rechaza) y `delete_view` elimina una; la carpeta del proyecto guarda cada una en su
 propio archivo. `list_views` lista todas las vistas y `run_view` muestra un grupo de una vista, también de una
@@ -320,7 +320,11 @@ lenguaje de formatos (`filter`, `page.location = "+CAB1"`; vacío: todos), y cam
 `delete_working_section` elimina una. No guarda ninguna lista de objetos: el filtro se evalúa en cada uso.
 `list_working_sections` las lista con el número de sus objetos, sus páginas y las secciones con las que se solapan. En el
 editor, *Datos de proyecto › Informes › Secciones de trabajo* las muestra con el número de sus objetos y sus solapamientos, y crea,
-cambia o elimina una, cada vez en un solo paso de deshacer: *Vista previa* lista los objetos que selecciona el filtro, o dice por qué falla. Las
+cambia o elimina una, cada vez en un solo paso de deshacer: *Vista previa* lista los objetos que selecciona el filtro, o dice por qué falla. La elección junto a las herramientas del panel *Páginas* limita su lista
+a una sección, y *Página anterior* y *Página siguiente* solo pasan a sus páginas; la página abierta sigue en la lista. Cada ventana de proyecto tiene su propia elección. Un
+filtro de páginas puede preguntar por las funciones colocadas en ellas: `any(page_functions, definition = "Motor trifásico")` (los nombres en el
+idioma de la interfaz).
+`list_pages --working_section` lista las páginas de una sección. Las
 exportaciones de páginas (PDF, HTML, SVG, imágenes, DXF, DWG, Visio) aceptan una como `working_section`, en la línea de comandos, por
 MCP, en un perfil de exportación y en la ventana de *Archivo › Exportar*: escriben las páginas de la sección, o
 aquellas en las que están dibujados sus dispositivos o cables. Una sección elegida en esa ventana vacía la
