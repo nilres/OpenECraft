@@ -503,3 +503,35 @@ fn the_linked_documents_lie_beside_the_pdf_and_its_links_lead_to_them() {
     assert_eq!(nothing.left_out, ["The project has no linked files collected in it"]);
     assert_eq!(openecraft_core::zip::read_zip(&nothing.into_bytes()).unwrap().len(), 1);
 }
+
+#[test]
+fn the_processing_list_takes_named_wires_a_separator_and_a_character_set() {
+    let prj = openecraft_core::sample::demo_project();
+    let mut an = Analysis::build(&prj);
+    let all = builtin();
+    let e = all.iter().find(|e| e.name == "harness_processing").unwrap();
+    let run = |prj: &openecraft_core::model::Project, an: &Analysis, args: serde_json::Value| (e.run)(prj, an, &Args(args.as_object().unwrap())).map(|x| x.content.into_bytes());
+    let list = run(&prj, &an, serde_json::json!({ "source": "all" })).unwrap();
+    assert_eq!(run(&prj, &an, serde_json::json!({ "source": "all", "separator": "semicolon", "encoding": "utf-8" })).unwrap(), list);
+    let text = String::from_utf8(list.clone()).unwrap();
+    let fields: Vec<&str> = text.lines().last().unwrap().split(';').collect();
+    let ends = format!("{}|{}", fields[9], fields[13]);
+    // A wire is found wherever it is, also without the source.
+    let one = String::from_utf8(run(&prj, &an, serde_json::json!({ "wires": ends, "separator": "tab" })).unwrap()).unwrap();
+    assert!(one.lines().skip(1).all(|l| l.contains(&format!("\t{}\t", fields[9]))) && one.lines().count() > 1, "{one}");
+    for name in ["wire_komax", "wire_schleuniger", "wire_rittal"] {
+        let e = all.iter().find(|e| e.name == name).unwrap();
+        let args = serde_json::json!({ "wires": "-X9|-X8" });
+        assert_eq!((e.run)(&prj, &an, &Args(args.as_object().unwrap())).err().as_deref(), Some("No wire -X9|-X8 in the list"), "{name}");
+    }
+    assert_eq!(run(&prj, &an, serde_json::json!({ "source": "all", "encoding": "utf-8-bom" })).unwrap(), [b"\xEF\xBB\xBF".to_vec(), list.clone()].concat());
+    assert!(run(&prj, &an, serde_json::json!({ "separator": "dot" })).unwrap_err().starts_with("Unknown separator dot"));
+    assert!(run(&prj, &an, serde_json::json!({ "encoding": "ascii" })).unwrap_err().starts_with("Unknown character set ascii"));
+    // Wire numbers Windows-1252 has, and one it lacks.
+    let encoded = |an: &Analysis| run(&prj, an, serde_json::json!({ "source": "panel", "encoding": "windows-1252" }));
+    an.wiring.iter_mut().for_each(|w| w.number = "\u{dc}1".into());
+    let bytes = encoded(&an).unwrap();
+    assert!(bytes.windows(4).any(|b| b == b";\xdc1;") && std::str::from_utf8(&bytes).is_err());
+    an.wiring.iter_mut().for_each(|w| w.number = "\u{3a9}1".into());
+    assert!(encoded(&an).unwrap_err().starts_with("Windows-1252 has no character \u{3a9} (\u{3a9}1)"));
+}

@@ -392,6 +392,16 @@ Report zeigt die Nummern als Position. Ein Artikel ohne Nummer hat dort keine Po
 Prüfung `bill_numbers` nennt ihn, ebenso eine an mehrere Artikel vergebene Nummer. Befehle:
 `number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
 
+*CSV exportieren…* und *Excel exportieren…* in diesem Bereich schreiben die Mengen als Tabelle zum
+Bearbeiten: eine Zeile je Artikel jedes Betriebsmittels mit einer ID, die ihn wiederfindet.
+*CSV / Excel importieren…* liest die bearbeitete Tabelle und zeigt zuerst, was sie ändern würde;
+Zeilen, die nicht übernommen werden können, werden mit dem Grund gelistet. Was übernommen wird, ist
+ein Rückgängig-Schritt. Zurückgelesen werden die Spalten `quantity` und `position`, und die
+Positionsnummer gilt für den Artikel in allen seinen Zeilen. Spalten dürfen verschoben oder ergänzt
+werden; eine fehlende Zeile und eine leere Position ändern nichts. Zeilen mit `no` unter `editable`
+zählt das Programm, etwa Kabel, Gehäuse und Verdrahtung. Exporte: `bill_quantities_csv`,
+`bill_quantities_xlsx`; Befehl: `import_bill_quantities`.
+
 *Artikel ohne Betriebsmittel* in diesem Bereich zeigt statt der Stückliste die Artikel des
 Projekts, die kein Betriebsmittel, kein Kabel, kein Kabelbaum, kein geplantes Betriebsmittel und
 nichts im Schaltschrankaufbau verwendet. An seiner Nummer auf eine Schaltplanseite gezogen wird
