@@ -77,7 +77,7 @@ carril de montaje ya están unidos; una línea entre dos de ellos figura por eso
 de conexiones como ese puente y no se cablea, corta ni marca, y una cadena de dispositivos
 no recibe un segundo cable hacia ellos; un conductor de cable sigue siendo un conductor. Un cable entre dos bornas de una misma regleta (un puente de cable, o una línea sin puente) se cablea: figura con su longitud en la lista de control del cableado, como unión dentro de la regleta que no se tiende por los canales. Comandos:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `jumpers_from_drawing`, `set_strip`,
-`move_terminal`, `set_terminals_open`, `swap_terminal_sides`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
+`move_terminal`, `set_terminals_open`, `swap_terminal_sides`, `terminal_sides_by_location`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
 
 **Puentes a partir del dibujo** (ventana de regletas, *Líneas dibujadas entre bornes*): una línea dibujada entre dos bornes de una regleta que están uno junto a otro en un mismo nivel y tienen el mismo artículo pasa a ser un puente de montura, un puente enchufable o una pletina con *Convertir las líneas en puentes* (`jumpers_from_drawing`). La ventana nombra cada línea que sigue siendo un hilo y por qué: otros bornes o una tapa final entre los dos, niveles diferentes, artículos diferentes o un borne que no admite este tipo de puente. Las líneas se quedan en el dibujo y se listan entonces como ese puente.
 
@@ -170,6 +170,10 @@ marcadas; `swap_terminal_sides`): el lado externo y el interno de estos bornes e
 que dice su regleta, p. ej. en un borne cuyo cable de campo llega por el otro lado. El plano de
 bornes, el esquema de conexión de bornes y el orden por cables externos lo siguen, y la ventana
 señala un borne así. Una segunda vez lo deshace; el dibujo no cambia.
+*Lado externo según la ubicación* (`terminal_sides_by_location`) lo hace una vez para toda la regleta: pasa a ser externo el lado cuyos
+aparatos conectados directamente están en otra ubicación que la regleta. La ubicación es la de la identificación, si no la de la
+página. Los bornes en los que las ubicaciones no deciden (ninguna indicada, u otra en ningún lado o en ambos) se quedan como están;
+el comando los lista como `undecided`.
 
 Las **designaciones de los puntos de conexión** de una borna (p. ej. `a` / `b`, `a` … `d` en
 la borna con cuatro puntos de conexión) se introducen en *Propiedades › Puntos de conexión*

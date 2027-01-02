@@ -1860,6 +1860,7 @@ Expression	Ausdruck	Expression	Expresión
 Extend guides to canvas edges	Führungslinien bis zu den Zeichenflächenrändern verlängern	Prolonger les guides jusqu'aux bords de la zone de dessin	Extender las guías hasta los bordes del lienzo
 Extent of the floor plan; change it by its walls	Ausdehnung des Grundrisses; über seine Wände ändern	Étendue du plan ; à modifier par ses murs	Extensión del plano; se cambia mediante sus paredes
 External side at the bottom	Externe Seite unten	Côté externe en bas	Lado externo abajo
+External side by location	Externe Seite nach Einbauort	Côté externe selon l'emplacement	Lado externo según la ubicación
 Extras	Extras	Extras	Extras
 FOR APPROVAL	ZUR FREIGABE	POUR APPROBATION	PARA APROBACIÓN
 Face name	Flächenname	Nom de la face	Nombre de la cara
@@ -5667,6 +5668,7 @@ The share of the light the glass lets through (light transmittance)	Der Anteil d
 The share of the light the slats reflect	Der Anteil des Lichts, den die Lamellen reflektieren	La part de la lumière que les lames réfléchissent	La parte de la luz que reflejan las lamas
 The share of the opening its frame and bars take	Der Anteil der Öffnung, den sein Rahmen und seine Sprossen einnehmen	La part de l'ouverture que prennent son cadre et ses croisillons	La parte del hueco que ocupan su marco y sus travesaños
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Der Anteil der Nutzebene, auf dem das Tageslicht allein in mindestens der Hälfte der Nutzungsstunden reicht	La part du plan utile où la lumière du jour seule suffit pendant au moins la moitié des heures d'utilisation	La parte del plano de trabajo donde la luz diurna sola basta en al menos la mitad de las horas de uso
+The side of each terminal becomes the external one whose directly connected devices are at another location than the strip; where the locations do not decide it stays	Extern wird bei jeder Klemme die Seite, deren direkt angeschlossene Betriebsmittel an einem anderen Einbauort als die Leiste sind; wo die Einbauorte nichts entscheiden, bleibt sie	Pour chaque borne, le côté dont les appareils raccordés directement se trouvent à un autre emplacement que le bornier devient le côté externe ; là où les emplacements ne décident pas, il reste	En cada borne pasa a ser externo el lado cuyos aparatos conectados directamente están en otra ubicación que la regleta; donde las ubicaciones no deciden, se queda como está
 The side of {} is open	Die Seite von {} ist offen	Le côté de {} est ouvert	El lado de {} está abierto
 The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Die Seiten einer offenen Klemme sind in der Zeichnung und den Listen getrennte Netze; Schutz, Kabeldimensionierung, Lasten und Kurzschluss werden mit geschlossener Klemme gerechnet	Les côtés d'une borne ouverte sont des réseaux séparés dans le dessin et les listes ; protection, dimensionnement des câbles, charges et court-circuit sont calculés avec la borne fermée	Los lados de un borne abierto son redes separadas en el dibujo y las listas; protección, dimensionado de cables, cargas y cortocircuito se calculan con el borne cerrado
 The simulation is to start this program to reach a PLC outside it:	Die Simulation soll dieses Programm starten, um eine SPS außerhalb von ihr zu erreichen:	La simulation doit lancer ce programme pour atteindre un automate hors d'elle :	La simulación va a iniciar este programa para llegar a un PLC fuera de ella:
@@ -6846,6 +6848,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {}: over all cores	{}: über alle Adern	{} : sur tous les conducteurs	{}: sobre todos los conductores
 {}: over the cores {}	{}: über die Adern {}	{} : sur les conducteurs {}	{}: sobre los conductores {}
 {}: pin {}	{}: Pin {}	{} : broche {}	{}: pin {}
+{}: sides swapped at {} terminals; the locations do not decide at {}	{}: Seiten an {} Klemmen getauscht; an {} entscheiden die Einbauorte nichts	{} : côtés inversés sur {} bornes ; les emplacements ne décident pas sur {}	{}: lados intercambiados en {} bornes; las ubicaciones no deciden en {}
 {}: strip {} mm, {}	{}: abisolieren {} mm, {}	{} : dénuder {} mm, {}	{}: pelar {} mm, {}
 {}: the cable has no core for its kind of conductor	{}: das Kabel hat keine Ader für diese Art Leiter	{} : le câble n'a pas de conducteur de ce type	{}: el cable no tiene un conductor para ese tipo
 {}: the cores that fit are in use	{}: die passenden Adern sind belegt	{} : les conducteurs qui conviennent sont utilisés	{}: los conductores que sirven están en uso

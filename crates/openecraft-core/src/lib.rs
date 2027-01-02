@@ -69,6 +69,7 @@ pub use openecraft_design::{
     structure_edit,
     symbol_inputs,
     terminal_join,
+    terminal_sides,
     tracking,
     wirenum,
 };

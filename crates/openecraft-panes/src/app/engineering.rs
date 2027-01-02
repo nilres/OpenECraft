@@ -1208,6 +1208,15 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 {
                     out.steps.push(Step::ExternalBelow { strip: strip.clone(), on: below });
                 }
+                let kept_sides = shut.list.iter().find_map(|t| kept(sections, |l| l.terminal_state(&session.prj, t)));
+                let by_location = ui.add_enabled(commands && kept_sides.is_none(), egui::Button::new(tr("External side by location")));
+                if by_location
+                    .on_hover_text(tr("The side of each terminal becomes the external one whose directly connected devices are at another location than the strip; where the locations do not decide it stays"))
+                    .on_disabled_hover_text(kept_sides.unwrap_or(&off))
+                    .clicked()
+                {
+                    out.steps.push(Step::SidesByLocation(strip.clone()));
+                }
                 strip_reports(ui, &strip, &data, (settings, &why(&shut.data)), &mut out.steps);
             });
         });
