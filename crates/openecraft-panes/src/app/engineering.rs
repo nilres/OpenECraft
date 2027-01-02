@@ -936,6 +936,30 @@ pub struct StripsOut {
     pub jump: Option<(usize, u64)>,
 }
 
+/// The menu of the reports that show `strip`. `can`: whether the commands are there, else why not.
+fn strip_reports(ui: &mut egui::Ui, strip: &str, data: &StripData, can: (bool, &str), steps: &mut Vec<Step>) {
+    let menu = ui.add_enabled_ui(can.0, |ui| {
+        let shown = StripReport::ALL.len() - data.left_out.len();
+        ui.menu_button(tr_fmt!("Reports: {} of {}", shown, StripReport::ALL.len()), |ui| {
+            for report in StripReport::ALL {
+                let mut on = !data.left_out.contains(&report);
+                if ui.checkbox(&mut on, report.report().title()).changed() {
+                    let mut reports = data.left_out.clone();
+                    if on {
+                        reports.remove(&report);
+                    } else {
+                        reports.insert(report);
+                    }
+                    steps.push(Step::LeftOut { strip: strip.to_string(), reports });
+                }
+            }
+        })
+        .response
+        .on_hover_text(tr("The reports that show this strip"));
+    });
+    menu.response.on_disabled_hover_text(can.1);
+}
+
 /// Why the strip shown may not be changed, by what each control writes; nothing without working sections.
 #[derive(Default)]
 struct StripKept {
@@ -1069,6 +1093,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 {
                     out.steps.push(Step::ExternalBelow { strip: strip.clone(), on: below });
                 }
+                strip_reports(ui, &strip, &data, (settings, &why(&shut.data)), &mut out.steps);
             });
         });
         if st.numbering.open {

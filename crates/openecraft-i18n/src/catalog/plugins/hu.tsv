@@ -94,6 +94,7 @@ An outline needs {} points at least	A körvonalhoz legalább {} pont szükséges
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Horgony a tengely mentén: free, start:<mm>, center:<mm>, end:<mm> vagy stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Szög fokban, az óramutatóval ellentétesen
 Another machine id (snake_case) than the one of the file, to have both	A fájlétól eltérő gépazonosító (snake_case), hogy mindkettő meglegyen
+Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Egy tulajdonságszerkesztőt kérdez egy objektumról: a kínált értékeket, a párbeszédablaka mezőit vagy a megadott mezők értékét. Semmit sem módosít: az értéket a set_properties írja be
 Aspects separated by commas, e.g. function,location	Aspektusok vesszővel elválasztva, pl. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspektusok vesszővel elválasztva, pl. function,location,document (document: az oldaljelölés & dokumentumfajtája; elhagyása eltávolítja a kódjait)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspektusok vesszővel elválasztva, pl. function,location,document; üres: oldaljelölésenként egy szint
@@ -343,6 +344,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	A tagok készülékazonosítói helysorrendben, vesszővel vagy szóközzel elválasztva
 Device {} already exists; with merge, {} joins it	A(z) {} készülék már létezik; a merge kapcsolóval {} összevonható vele
 Device {} is not numbered: it is on a released page or not among the devices to number	A(z) {} készülék nem kap számot: kiadott oldalon van, vagy nem tartozik a számozandó készülékek közé
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	A projektben már meglévő készülékek: new (alapértelmezett; a másolatok saját azonosítójú készülékek) vagy keep (a másolt funkciók az azonos azonosítójú készülékhez kerülnek)
 Devices with parts that are phased out or discontinued, and their change to the successors	Kifutó vagy megszűnt alkatrészeket használó készülékek és átállításuk az utódokra
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Készülékek, vezetékek, potenciálok, kábelek, sorkapocslécek, PLC, szekrény, fluid, villamos számítások, struktúra és fordítások
 Diameter in mm	Átmérő mm-ben
@@ -747,6 +749,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	Felsorolja a készülékeket kereszthivatkozásokkal és hozzárendelt alkatrészekkel
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Listázza a készülékeket a betűkód-osztályukkal (a készülékhez a device.letter_class tulajdonságban beállítva, a szimbólumából vagy az alkatrésze termékcsoportjából), és hogy a betűik illeszkednek-e a projekt sémájához
 Lists the dimensions on the faces of an enclosure with what they measure	Felsorolja egy szekrény felületeinek méretezéseit a mért értékekkel
+Lists the editors for the values of properties: the keys of their properties, and whether they have a dialog or offer values	Felsorolja a tulajdonságértékek szerkesztőit: tulajdonságaik kulcsait, és hogy van-e párbeszédablakuk, vagy értékeket kínálnak
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Felsorolja a szekrényeket a rendszerükkel, alkotóelemeikkel (szerelvény), felületenkénti elemeikkel és szerelvényeikkel
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Felsorolja az exportokat (beépítetteket és a bővítményekét): név az export számára, cím, fájlkiterjesztés és paraméterek
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Felsorolja a fluid-készülékcsoportokat (szelepszigetek, levegő-előkészítő egységek, elosztóblokkok) a készülékeikkel helysorrendben
@@ -861,6 +864,7 @@ Mounting height above the floor in mm (default: that of the part)	Szerelési mag
 Mounting plane: its name or its number in the cabinet (1 is the first)	Szerelősík: a neve vagy a száma a szekrényben (1 az első)
 Mounting plate size as width and height; empty object restores the centred plate	A szerelőlap mérete szélességként és magasságként; üres objektum visszaállítja a középre helyezett lapot
 Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	Szerelési pont: line (bárhol, alapértelmezett), start (bal vagy felső vég), center vagy end egy sínen; top_left – bottom_right a felületen vagy egy elem előlapján; hole1, hole2 … egy elemen
+Mounting sites the project uses	A projektben használt beépítési helyek
 Mounting size must contain a positive width and height	A szerelési méretnek pozitív szélességet és magasságot kell tartalmaznia
 Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	Elemet szerel fel pontpárral: a fogópontja egy sín, a felület vagy egy másik elem szerelési pontjára kerül (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Egy feliratozási séma oszlopát egy másik oszlop elé helyezi; az exportált feliratozás ezt a sorrendet követi
@@ -905,6 +909,7 @@ Name of the block	A blokk neve
 Name of the check	Az ellenőrzés neve
 Name of the checkpoint	Az ellenőrzőpont neve
 Name of the customer rule set to remove	Az eltávolítandó ügyfél-szabálykészlet neve
+Name of the editor, see list_property_editors	A szerkesztő neve, lásd list_property_editors
 Name of the file with its extension (.ldt or .ies)	A fájl neve a kiterjesztésével (.ldt vagy .ies)
 Name of the files without extension (placeholders {project}, {enclosure}, {face})	A fájlok neve kiterjesztés nélkül (helyőrzők: {project}, {enclosure}, {face})
 Name of the frame	A keret neve
@@ -988,6 +993,7 @@ No plot frame named {}	Nincs {} nevű rajzkeret
 No plugin offers a numbering scheme {} for the kind {}	Egyetlen bővítmény sem kínál {} számozási sémát a(z) {} fajtához
 No potential definition {}	Nincs {} potenciáldefiníció
 No project function definition {}	Nincs ilyen projektfunkció-definíció: {}
+No property editor {}	Nincs ilyen tulajdonságszerkesztő: {}
 No reference drawing {}	Nincs {} referenciarajz
 No region with id {}	Nincs tartomány ezzel az azonosítóval: {}
 No report definition named {}	Nincs {} nevű kimutatásdefiníció
@@ -1129,6 +1135,7 @@ Page name (default: all pages)	Lapnév (alapértelmezés: minden lap)
 Page name (default: next number)	Oldalnév (alapértelmezés: következő szám)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	A cél oldala: full (alapértelmezett) vagy local (szakaszon belüli szám, ha mindkét oldal ugyanabban a szakaszban van)
 Page template (list_page_templates) instead of kind	Oldalsablon (list_page_templates) a kind helyett
+Page the copies go to (default: the same page)	Az oldal, amelyre a másolatok kerülnek (alapértelmezett: ugyanaz az oldal)
 Page to move it to (default: its page)	Az oldal, ahová át kell helyezni (alapértelmezés: a saját oldala)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	A(z) {} oldal nem veheti fel a(z) {} oldaltípust: nem a fajtája típusán alapul ({})
 Page {} holds functions, which a graphic page type does not take: {}	A(z) {} oldal funkciókat tartalmaz, amelyeket grafikus oldaltípus nem fogad: {}
@@ -1639,6 +1646,7 @@ The devices on the pages get the new structure too (default true)	Az oldalakon l
 The drawing as DXF text	A rajz DXF-szövegként
 The end: from or to	A vég: from vagy to
 The feedback (CSV with header or JSON)	A visszajelzés (CSV fejléccel vagy JSON)
+The fields of its dialog with their values	A párbeszédablakának mezői az értékeikkel
 The file the new revision was read from, to link instead (default: the linked file stays)	A fájl, amelyből az új változatot beolvasták, hogy ezt kapcsolja helyette (alapértelmezés: a kapcsolt fájl marad)
 The first page number must not be negative	Az első oldalszám nem lehet negatív
 The format xlsx needs a path	Az xlsx formátumhoz elérési út szükséges
@@ -1690,6 +1698,7 @@ The project has no library item {} of the kind {}	A projektben nincs {} könyvt�
 The project has no numbering scheme of the kind {}	A projektnek nincs számozási sémája a(z) {} fajtához
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Az egyesítési alap projektje egy projektfájl JSON-jaként (nincs: semmi sem volt közös)
 The project of the other side, as the JSON of a project file	A másik oldal projektje egy projektfájl JSON-jaként
+The property editor {} is not for {} of {}	A(z) {} tulajdonságszerkesztő nem használható ehhez: {} ({})
 The reference drawing {} has no layer {}	A(z) {} referenciarajznak nincs {} rétege
 The reference point of the plot has no latitude and longitude: give both	A telek vonatkoztatási pontjának nincs szélessége és hosszúsága: adja meg mindkettőt
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Egy pontot vagy szimbólumot tartalmazó tartományok, a legbelső elöl, és az ott érvényes struktúra
@@ -1952,7 +1961,7 @@ main (default), supplementary or functional	main (alapértelmezett), supplementa
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (tizedes hüvelyk) vagy fraction (hüvelyk törtekkel 1/16-ig)
 mounted, problem or open	mounted, problem vagy open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond vagy accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (alapértelmezett), manufacturer, product_group, a készülékek structure vagy location értéke
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (alapértelmezett), manufacturer, product_group, a készülékek structure vagy location értéke, vagy az alkatrész vagy a készülék egy tulajdonságának kulcsa (part.supplier); több szint vesszővel elválasztva, a legkülső elöl (location,manufacturer)
 numbers or letters	numbers vagy letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (tetőkampókon), tilted (döntve) vagy east_west (kelet-nyugat, lapostetők); szabadföldi: ground (oszlopokon)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (alapértelmezett: szakaszonként egyszer egy szám) vagy per_designation (&EFS/1 és &EMA/1)

@@ -94,6 +94,7 @@ An outline needs {} points at least	Un contur necesită cel puțin {} puncte
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ancorare de-a lungul axei: free, start:<mm>, center:<mm>, end:<mm> sau stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Unghi în grade, în sens antiorar
 Another machine id (snake_case) than the one of the file, to have both	Alt id de mașină (snake_case) decât cel din fișier, pentru a le avea pe amândouă
+Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Întreabă un editor de proprietăți despre un obiect: valorile pe care le oferă, câmpurile dialogului său sau valoarea câmpurilor date. Nu modifică nimic: set_properties scrie valoarea
 Aspects separated by commas, e.g. function,location	Aspecte separate prin virgule, de ex. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspecte separate prin virgule, de ex. function,location,document (document: tipul de document & din denumirea paginii; omiterea lui îi elimină codurile)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspecte separate prin virgule, de ex. function,location,document; gol: un nivel pentru fiecare denumire de pagină
@@ -343,6 +344,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Identificatorii de dispozitiv ai membrilor în ordinea locurilor, separați prin virgule sau spații
 Device {} already exists; with merge, {} joins it	Dispozitivul {} există deja; cu merge, {} se unește cu el
 Device {} is not numbered: it is on a released page or not among the devices to number	Dispozitivul {} nu este numerotat: se află pe o pagină aprobată sau nu este printre dispozitivele de numerotat
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Dispozitivele pe care proiectul le are deja: new (implicit; copiile sunt dispozitive cu identificatori proprii) sau keep (funcțiile copiate se alătură dispozitivului cu același identificator)
 Devices with parts that are phased out or discontinued, and their change to the successors	Dispozitive cu articole în curs de retragere sau scoase din fabricație și trecerea lor la succesori
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Dispozitive, conductoare, potențiale, cabluri, șiruri de borne, PLC, tablou, tehnică fluidică, calcule electrice, structură și traduceri
 Diameter in mm	Diametru în mm
@@ -747,6 +749,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	Listează dispozitivele cu referințe încrucișate și articolele atribuite
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Listează dispozitivele cu clasa lor de cod de litere (setată pentru dispozitiv în device.letter_class, din simbolul său sau din grupa de produse a articolului său) și dacă literele lor se potrivesc cu schema proiectului
 Lists the dimensions on the faces of an enclosure with what they measure	Listează cotele de pe fețele unui dulap cu ceea ce măsoară
+Lists the editors for the values of properties: the keys of their properties, and whether they have a dialog or offer values	Listează editoarele pentru valorile proprietăților: cheile proprietăților lor și dacă au un dialog sau oferă valori
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Listează carcasele cu sistemul, componentele (ansamblu), elementele pe fiecare față și ansamblurile
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Listează exporturile (integrate și ale pluginurilor): numele pentru export, titlul, extensia de fișier și parametrii
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Listează grupurile de dispozitive de fluid (insule de ventile, unități de preparare a aerului, blocuri distribuitoare) cu dispozitivele lor în ordinea locurilor
@@ -861,6 +864,7 @@ Mounting height above the floor in mm (default: that of the part)	Înălțimea d
 Mounting plane: its name or its number in the cabinet (1 is the first)	Plan de montaj: numele său sau numărul său în dulap (1 este primul)
 Mounting plate size as width and height; empty object restores the centred plate	Dimensiunea plăcii de montaj ca lățime și înălțime; un obiect gol restabilește placa centrată
 Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	Punctul de montaj: line (oriunde, implicit), start (capătul stâng sau de sus), center sau end al unei șine; de la top_left la bottom_right al feței sau al părții din față a unui element; hole1, hole2 … ale unui element
+Mounting sites the project uses	Locuri de montare folosite în proiect
 Mounting size must contain a positive width and height	Dimensiunea de montaj trebuie să conțină o lățime și o înălțime pozitive
 Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	Montează un element printr-o pereche de puncte: punctul său de prindere ajunge pe un punct de montaj al unei șine, al feței sau al altui element (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Mută o coloană a unei scheme de marcare înaintea altei coloane; marcarea exportată urmează această ordine
@@ -905,6 +909,7 @@ Name of the block	Numele blocului
 Name of the check	Numele verificării
 Name of the checkpoint	Numele punctului de control
 Name of the customer rule set to remove	Numele setului de reguli al clientului de eliminat
+Name of the editor, see list_property_editors	Numele editorului, vezi list_property_editors
 Name of the file with its extension (.ldt or .ies)	Numele fișierului cu extensia sa (.ldt sau .ies)
 Name of the files without extension (placeholders {project}, {enclosure}, {face})	Numele fișierelor fără extensie (substituenți {project}, {enclosure}, {face})
 Name of the frame	Numele chenarului
@@ -988,6 +993,7 @@ No plot frame named {}	Niciun chenar cu numele {}
 No plugin offers a numbering scheme {} for the kind {}	Niciun plugin nu oferă o schemă de numerotare {} pentru tipul {}
 No potential definition {}	Nicio definiție de potențial {}
 No project function definition {}	Nu există definiția de funcție a proiectului {}
+No property editor {}	Niciun editor de proprietăți {}
 No reference drawing {}	Niciun desen de referință {}
 No region with id {}	Nicio regiune cu id-ul {}
 No report definition named {}	Nicio definiție de raport cu numele {}
@@ -1129,6 +1135,7 @@ Page name (default: all pages)	Numele paginii (implicit: toate paginile)
 Page name (default: next number)	Nume pagină (implicit: următorul număr)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Pagina țintei: full (implicit) sau local (număr în secțiune dacă ambele pagini sunt în aceeași secțiune)
 Page template (list_page_templates) instead of kind	Șablon de pagină (list_page_templates) în locul lui kind
+Page the copies go to (default: the same page)	Pagina pe care ajung copiile (implicit: aceeași pagină)
 Page to move it to (default: its page)	Pagina pe care se mută (implicit: pagina sa)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} nu poate primi tipul de pagină {}: nu se bazează pe tipul felului ei ({})
 Page {} holds functions, which a graphic page type does not take: {}	Pagina {} conține funcții, pe care un tip de pagină grafic nu le acceptă: {}
@@ -1639,6 +1646,7 @@ The devices on the pages get the new structure too (default true)	Și aparatele 
 The drawing as DXF text	Desenul ca text DXF
 The end: from or to	Capătul: from sau to
 The feedback (CSV with header or JSON)	Confirmarea (CSV cu antet sau JSON)
+The fields of its dialog with their values	Câmpurile dialogului său cu valorile lor
 The file the new revision was read from, to link instead (default: the linked file stays)	Fișierul din care s-a citit revizia nouă, de legat în loc (implicit: fișierul legat rămâne)
 The first page number must not be negative	Primul număr de pagină nu trebuie să fie negativ
 The format xlsx needs a path	Formatul xlsx necesită o cale
@@ -1690,6 +1698,7 @@ The project has no library item {} of the kind {}	Proiectul nu are niciun elemen
 The project has no numbering scheme of the kind {}	Proiectul nu are nicio schemă de numerotare a tipului {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Proiectul bazei de îmbinare, ca JSON al unui fișier de proiect (niciunul: nimic nu a fost comun)
 The project of the other side, as the JSON of a project file	Proiectul celeilalte părți, ca JSON al unui fișier de proiect
+The property editor {} is not for {} of {}	Editorul de proprietăți {} nu este pentru {} de la {}
 The reference drawing {} has no layer {}	Desenul de referință {} nu are stratul {}
 The reference point of the plot has no latitude and longitude: give both	Punctul de referință al terenului nu are latitudine și longitudine: indicați-le pe amândouă
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Regiunile care conțin un punct sau un simbol, cea mai interioară prima, și structura în vigoare acolo
@@ -1952,7 +1961,7 @@ main (default), supplementary or functional	main (implicit), supplementary sau f
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (inci zecimali) sau fraction (inci cu fracții până la 1/16)
 mounted, problem or open	mounted, problem sau open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond sau accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (implicit), manufacturer, product_group, structure sau location ale dispozitivelor
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (implicit), manufacturer, product_group, structure sau location ale dispozitivelor, sau cheia unei proprietăți a articolului sau a dispozitivului (part.supplier); mai multe niveluri separate prin virgule, cel exterior primul (location,manufacturer)
 numbers or letters	numbers sau letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (pe cârlige de acoperiș), tilted (înclinat) sau east_west (est-vest, acoperișuri plate); la sol: ground (pe stâlpi)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (implicit: un număr o dată pe secțiune) sau per_designation (&EFS/1 și &EMA/1)

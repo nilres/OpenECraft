@@ -91,6 +91,7 @@ An outline needs {} points at least	轮廓至少需要 {} 个点
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	沿轴的锚定：free、start:<mm>、center:<mm>、end:<mm> 或 stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	角度（度），逆时针
 Another machine id (snake_case) than the one of the file, to have both	与文件中不同的机器 ID (snake_case)，以便两者都保留
+Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	向属性编辑器查询一个对象：它提供的值、其对话框的字段，或所给字段的值。不做任何更改：由 set_properties 写入值
 Aspects separated by commas, e.g. function,location	方面，以逗号分隔，例如 function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	方面，以逗号分隔，例如 function,location,document（document：页标识中的文档类型 &；省略它会删除其代码）
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	方面，以逗号分隔，例如 function,location,document；留空：每个页标识一个层级
@@ -339,6 +340,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	成员的设备标识符，按位置顺序，以逗号或空格分隔
 Device {} already exists; with merge, {} joins it	设备 {} 已存在；使用 merge 可将 {} 并入其中
 Device {} is not numbered: it is on a released page or not among the devices to number	设备 {} 不会被编号：它位于已发布的页上，或不在要编号的设备之中
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	项目中已有的设备：new（默认；副本是具有自己标识符的设备）或 keep（复制的功能归入具有相同标识符的设备）
 Devices with parts that are phased out or discontinued, and their change to the successors	使用即将停产或已停产部件的设备，以及其切换为后续部件的情况
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	设备、导线、电位、电缆、端子排、PLC、机柜、流体、电气计算、结构和翻译
 Diameter in mm	直径 (mm)
@@ -736,6 +738,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	列出带有交叉引用和已分配部件的设备
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	列出设备及其字母代码类别（在 device.letter_class 中为设备设置、来自其符号或来自其部件的产品组），以及其字母是否符合项目的方案
 Lists the dimensions on the faces of an enclosure with what they measure	列出机柜各面上的尺寸标注及其测量值
+Lists the editors for the values of properties: the keys of their properties, and whether they have a dialog or offer values	列出属性值的编辑器：其属性的键，以及是有对话框还是提供值
 Lists the enclosures with their system, components (assembly), items per face and assemblies	列出机柜及其系统、构件（组件）、每个面的元素和组件
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	列出导出（内置和插件的）：用于 export 的名称、标题、文件扩展名和参数
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	列出流体设备组（阀岛、气源处理单元、汇流板）及其按位置顺序排列的设备
@@ -850,6 +853,7 @@ Mounting height above the floor in mm (default: that of the part)	距地面的�
 Mounting plane: its name or its number in the cabinet (1 is the first)	安装平面：其名称或在机柜中的编号（1 为第一个）
 Mounting plate size as width and height; empty object restores the centred plate	安装板尺寸（宽度和高度）；空对象恢复居中的安装板
 Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	安装点：导轨的 line（任意位置，默认）、start（左端或上端）、center 或 end；面或元件正面的 top_left 至 bottom_right；元件的 hole1, hole2 …
+Mounting sites the project uses	项目中使用的安装场所
 Mounting size must contain a positive width and height	安装尺寸必须包含正的宽度和高度
 Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	用一对点安装元件：其固定点位于导轨、面或另一元件的安装点上 (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	将标记方案的一列移到另一列之前；导出的标记按此顺序排列
@@ -892,6 +896,7 @@ Name of the bar, e.g. L1 -Q1	铜排名称，例如 L1 -Q1
 Name of the block	块名称
 Name of the check	检查的名称
 Name of the customer rule set to remove	要移除的客户规则集的名称
+Name of the editor, see list_property_editors	编辑器的名称，参见 list_property_editors
 Name of the file with its extension (.ldt or .ies)	文件名，含扩展名（.ldt 或 .ies）
 Name of the files without extension (placeholders {project}, {enclosure}, {face})	不含扩展名的文件名（占位符 {project}、{enclosure}、{face}）
 Name of the frame	图框名称
@@ -973,6 +978,7 @@ No panel item with id {}	不存在 ID 为 {} 的布局元件
 No plot frame named {}	没有名为 {} 的图框
 No potential definition {}	没有电位定义 {}
 No project function definition {}	项目功能定义 {} 不存在
+No property editor {}	没有属性编辑器 {}
 No reference drawing {}	没有参考图纸 {}
 No region with id {}	没有 id 为 {} 的区域
 No report definition named {}	没有名为 {} 的报表定义
@@ -1113,6 +1119,7 @@ Page (svg: required, dxf, dwg: default all pages)	页（svg：必需；dxf、dwg
 Page name (default: all pages)	页面名称（默认：所有页面）
 Page name (default: next number)	页名（默认：下一个编号）
 Page template (list_page_templates) instead of kind	页模板 (list_page_templates)，代替 kind
+Page the copies go to (default: the same page)	副本放置到的页（默认：同一页）
 Page to move it to (default: its page)	要移到的页（默认：符号所在的页）
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	页 {0} 不能使用页类型 {1}：它不基于其类型的类型 ({2})
 Page {} holds functions, which a graphic page type does not take: {}	页 {} 含有图形页类型不接受的功能：{}
@@ -1618,6 +1625,7 @@ The devices on the pages get the new structure too (default true)	页面上的�
 The drawing as DXF text	DXF 文本形式的图纸
 The end: from or to	端点：from 或 to
 The feedback (CSV with header or JSON)	反馈（带标题行的 CSV 或 JSON）
+The fields of its dialog with their values	其对话框的字段及其值
 The file the new revision was read from, to link instead (default: the linked file stays)	读取新版本所用的文件，改为关联该文件（默认：保持关联文件不变）
 The first page number must not be negative	起始页码不能为负数
 The format xlsx needs a path	xlsx 格式需要路径
@@ -1665,6 +1673,7 @@ The project has no check scheme {}, and it cannot be read as a file: {}	项目�
 The project has no letter codes: choose a scheme or set the codes of the classes	项目没有字母代码：请选择方案或设定各类别的代码
 The project has no library item {} of the kind {}	项目没有库项 {}（类型 {}）
 The project has no numbering scheme of the kind {}	项目没有类型 {} 的编号方案
+The property editor {} is not for {} of {}	属性编辑器 {} 不适用于 {}（{}）
 The reference drawing {} has no layer {}	参考图纸 {} 没有图层 {}
 The reference point of the plot has no latitude and longitude: give both	场地的参考点没有纬度和经度：请同时给出两者
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	包含某点或某符号的区域（最内层在前）以及那里有效的结构
@@ -1927,7 +1936,7 @@ main (default), supplementary or functional	main（默认）, supplementary 或 
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm、in（小数英寸）或 fraction（带分数的英寸，精确到 1/16）
 mounted, problem or open	mounted, problem 或 open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond 或 accessory
-none (default), manufacturer, product_group, structure or location of the devices	none（默认）、manufacturer、product_group、设备的 structure 或 location
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none（默认）、manufacturer、product_group、设备的 structure 或 location，或部件或设备属性的键 (part.supplier)；多个层级用逗号分隔，最外层在前 (location,manufacturer)
 numbers or letters	numbers 或 letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel（在屋面挂钩上）、tilted（倾斜）或 east_west（东西向，平屋顶）；地面安装：ground（在立柱上）
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section（默认：每个分节编号一次）或 per_designation (&EFS/1 和 &EMA/1)

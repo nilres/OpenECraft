@@ -37,7 +37,9 @@ dessiné, par exemple `LBU` bleu clair pour le neutre et `DBU` bleu foncé pour 
 de commande DC ; ils sont acceptés partout où une couleur de fil l'est (fils, potentiels,
 valeur par défaut, deux couleurs telles que `WH/LBU`) et les listes de fils, les
 repères de fils et le marquage les affichent tels qu'ils sont écrits. Un code utilisé
-par des fils ou des potentiels ne peut pas être supprimé.
+par des fils ou des potentiels ne peut pas être supprimé. Les formats de rapport lisent le nom de la couleur sous
+`connection.color_name` (`list_connections` le donne aussi) : ceux de l'IEC 60757 sont traduits par le programme, ceux du projet par son
+dictionnaire.
 
 ## Classes de liaison
 
@@ -230,7 +232,7 @@ liaison donnent des valeurs différentes, comme après la jonction de deux fils,
 plus près de la source de la liaison compte ; la vérification *Points de définition
 contradictoires* (`conflicting_definition_points`) signale la liaison une fois. Les
 propriétés du fil montrent d'où viennent le numéro et les
-valeurs des points. Un point placé sur aucune ligne par la
+valeurs des points. La *Description* d'un point est une remarque sur sa liaison, que les formats de rapport peuvent montrer. Un point placé sur aucune ligne par la
 commande `place_definition_point` planifie une liaison entre deux points de raccordement
 avant qu'elle soit dessinée ; la commande `list_connections` la liste avec les valeurs du point. Une fois la liaison dessinée, la
 vérification signale le point planifié, qu'elle ne lit plus. La

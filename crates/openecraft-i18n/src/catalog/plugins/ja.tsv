@@ -91,6 +91,7 @@ An outline needs {} points at least	輪郭には {} 点以上が必要です
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	軸方向のアンカー: free、start:<mm>、center:<mm>、end:<mm>、または stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	角度（度）、反時計回り
 Another machine id (snake_case) than the one of the file, to have both	両方を残すための、ファイルとは別の機械 ID (snake_case)
+Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	オブジェクトについてプロパティエディターに問い合わせます：提示する値、ダイアログのフィールド、または指定したフィールドの値。何も変更しません：値は set_properties で書き込みます
 Aspects separated by commas, e.g. function,location	アスペクト (カンマ区切り、例: function,location)
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	カンマ区切りのアスペクト、例: function,location,document (document: ページ識別子の文書種別 &。省略するとそのコードが削除されます)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	カンマ区切りのアスペクト、例: function,location,document。空欄: ページ識別子ごとに 1 レベル
@@ -339,6 +340,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	メンバーのデバイスタグ (位置順、カンマまたはスペース区切り)
 Device {} already exists; with merge, {} joins it	デバイス {} は既に存在します。merge を使うと {} を結合できます
 Device {} is not numbered: it is on a released page or not among the devices to number	デバイス {} には番号が付きません: リリース済みのページにあるか、番号を付けるデバイスに含まれていません
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	プロジェクトに既にあるデバイス: new (既定。コピーは独自のタグを持つデバイスになる) または keep (コピーした機能は同じタグのデバイスに加わる)
 Devices with parts that are phased out or discontinued, and their change to the successors	生産終了予定または生産終了の部品を使用しているデバイスと、その後継品への切り替え
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	デバイス、電線、電位、ケーブル、端子台、PLC、盤、流体、電気計算、構造、翻訳
 Diameter in mm	直径 (mm)
@@ -736,6 +738,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	相互参照と割り当てられた部品を含むデバイスを一覧表示します
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	デバイスとその英字コードのクラス（device.letter_class でデバイスに設定、シンボルから、または部品の製品グループから）を一覧表示し、英字がプロジェクトの方式に合うかを示します
 Lists the dimensions on the faces of an enclosure with what they measure	キャビネットの面にある寸法とその測定値を一覧表示します
+Lists the editors for the values of properties: the keys of their properties, and whether they have a dialog or offer values	プロパティ値のエディターを一覧表示します：対象プロパティのキーと、ダイアログがあるか値を提示するか
 Lists the enclosures with their system, components (assembly), items per face and assemblies	エンクロージャーを、システム、構成部品 (アセンブリ)、面ごとのアイテム、アセンブリと共に一覧表示します
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	エクスポート (組み込みおよびプラグイン) を一覧表示します: export 用の名前、タイトル、ファイル拡張子、パラメーター
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	流体デバイスグループ (バルブターミナル、エアサービスユニット、マニホールド) を、位置順のデバイスと共に一覧表示します
@@ -850,6 +853,7 @@ Mounting height above the floor in mm (default: that of the part)	床からの�
 Mounting plane: its name or its number in the cabinet (1 is the first)	取付面: その名前またはエンクロージャー内の番号 (1 が最初)
 Mounting plate size as width and height; empty object restores the centred plate	取付板のサイズ（幅と高さ）。空のオブジェクトで中央の取付板に戻します
 Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	取付点: レールの line (任意の位置、既定)、start (左端または上端)、center または end。面または部品の前面の top_left から bottom_right。部品の hole1, hole2 …
+Mounting sites the project uses	プロジェクトで使用中の取付位置
 Mounting size must contain a positive width and height	取付サイズには正の幅と高さが必要です
 Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	点の組で部品を取り付けます: 部品の基準点がレール、面、または別の部品の取付点に重なります (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	ラベリングスキームの列を別の列の前に移動します。エクスポートされるマーキングはこの順序になります
@@ -892,6 +896,7 @@ Name of the bar, e.g. L1 -Q1	バーの名前 (例: L1 -Q1)
 Name of the block	ブロックの名前
 Name of the check	チェックの名前
 Name of the customer rule set to remove	削除する顧客ルールセットの名前
+Name of the editor, see list_property_editors	エディターの名前（list_property_editors を参照）
 Name of the file with its extension (.ldt or .ies)	拡張子付きのファイル名(.ldt または .ies)
 Name of the files without extension (placeholders {project}, {enclosure}, {face})	拡張子なしのファイル名 (プレースホルダー {project}、{enclosure}、{face})
 Name of the frame	図枠の名前
@@ -973,6 +978,7 @@ No panel item with id {}	ID {} の盤アイテムがありません
 No plot frame named {}	{} という名前の図枠はありません
 No potential definition {}	電位定義 {} はありません
 No project function definition {}	プロジェクト機能定義 {} がありません
+No property editor {}	プロパティエディター {} はありません
 No reference drawing {}	参照図面 {} はありません
 No region with id {}	id {} の領域はありません
 No report definition named {}	{} という名前のレポート定義はありません
@@ -1113,6 +1119,7 @@ Page (svg: required, dxf, dwg: default all pages)	ページ (svg: 必須、dxf�
 Page name (default: all pages)	ページ名（既定：すべてのページ）
 Page name (default: next number)	ページ名 (既定: 次の番号)
 Page template (list_page_templates) instead of kind	kind の代わりのページテンプレート (list_page_templates)
+Page the copies go to (default: the same page)	コピー先のページ (既定: 同じページ)
 Page to move it to (default: its page)	移動先のページ (既定: シンボルのあるページ)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	ページ {0} はページタイプ {1} を取れません：その種類のタイプ ({2}) に基づいていません
 Page {} holds functions, which a graphic page type does not take: {}	ページ {} には、グラフィックページタイプが受け付けない機能があります：{}
@@ -1618,6 +1625,7 @@ The devices on the pages get the new structure too (default true)	ページ上�
 The drawing as DXF text	DXF テキストとしての図面
 The end: from or to	端: from または to
 The feedback (CSV with header or JSON)	フィードバック (ヘッダー付き CSV または JSON)
+The fields of its dialog with their values	ダイアログのフィールドとその値
 The file the new revision was read from, to link instead (default: the linked file stays)	新しい版の読み込み元のファイル、代わりにリンクする場合（既定：リンクされたファイルのまま）
 The first page number must not be negative	最初のページ番号に負の値は指定できません
 The format xlsx needs a path	形式 xlsx にはパスが必要です
@@ -1665,6 +1673,7 @@ The project has no check scheme {}, and it cannot be read as a file: {}	プロ�
 The project has no letter codes: choose a scheme or set the codes of the classes	プロジェクトに英字コードがありません。スキームを選ぶか、クラスのコードを設定してください
 The project has no library item {} of the kind {}	プロジェクトにライブラリ項目 {}（種類 {}）はありません
 The project has no numbering scheme of the kind {}	プロジェクトに種類 {} の番号体系はありません
+The property editor {} is not for {} of {}	プロパティエディター {} は {}（{}）には使用できません
 The reference drawing {} has no layer {}	参照図面 {} にレイヤー {} はありません
 The reference point of the plot has no latitude and longitude: give both	敷地の基準点に緯度と経度がありません: 両方を指定してください
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	点またはシンボルを含む領域 (内側から順) と、そこで有効な構造
@@ -1927,7 +1936,7 @@ main (default), supplementary or functional	main (既定)、supplementary また
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm、in（小数インチ）または fraction（1/16 までの分数インチ）
 mounted, problem or open	mounted、problem または open
 node, segment, place, outline, bond or accessory	node、segment、place、outline、bond または accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (既定)、manufacturer、product_group、デバイスの structure または location
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (既定)、manufacturer、product_group、デバイスの structure または location、または部品かデバイスのプロパティのキー (part.supplier)。複数のレベルは外側から順にコンマで区切ります (location,manufacturer)
 numbers or letters	numbers または letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (屋根フック上)、tilted (傾斜) または east_west (東西、陸屋根)。野立て：ground (杭の上)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (既定: セクションごとに 1 回番号を付ける) または per_designation (&EFS/1 と &EMA/1)
