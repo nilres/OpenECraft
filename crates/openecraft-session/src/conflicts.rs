@@ -9,7 +9,6 @@ use openecraft_core::engine::replay::{self, path_text, Conflict, LeftOut, Report
 use openecraft_core::engine::Op;
 use openecraft_core::model::Project;
 use openecraft_core::store::redo::released_text;
-use openecraft_core::structure::page_full_name;
 use openecraft_i18n::{tr, tr_fmt};
 use serde_json::Value as Json;
 use std::collections::{BTreeSet, HashSet};
@@ -207,7 +206,7 @@ fn is_place(c: &Conflict) -> bool {
 fn place_text(p: &Project, v: Json) -> String {
     let Ok(at) = serde_json::from_value::<Place>(v.clone()) else { return text(v) };
     match p.pages.iter().find(|pg| pg.id == at.parent) {
-        Some(pg) => tr_fmt!("Page {}, position {}", page_full_name(pg), at.index + 1),
+        Some(pg) => tr_fmt!("Page {}, position {}", p.page_full_name(pg), at.index + 1),
         None => tr_fmt!("Position {}", at.index + 1),
     }
 }
@@ -251,9 +250,9 @@ fn step_subject(p: &Project, step: &LeftOut) -> String {
 fn subject(p: &Project, target: &str) -> String {
     if let Ok(id) = target.parse::<u64>() {
         return match find(p, id) {
-            Some((_, Object::Page(pg))) => tr_fmt!("Page {}", page_full_name(&pg)),
+            Some((_, Object::Page(pg))) => tr_fmt!("Page {}", p.page_full_name(&pg)),
             Some((at, o)) => {
-                let page = p.pages.iter().find(|pg| pg.id == at.parent).map(page_full_name).unwrap_or_default();
+                let page = p.pages.iter().find(|pg| pg.id == at.parent).map(|pg| p.page_full_name(pg)).unwrap_or_default();
                 match &o {
                     Object::Symbol(s) if !s.tag.is_empty() => tr_fmt!("{} {} on page {}", kind_title(o.kind()), s.tag, page),
                     _ => tr_fmt!("{} on page {}", kind_title(o.kind()), page),

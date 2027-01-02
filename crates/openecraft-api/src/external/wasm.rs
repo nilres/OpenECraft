@@ -65,6 +65,7 @@ impl Budget {
     fn of(&self, method: &Value) -> Limits {
         let fuel = match method.as_str() {
             Some("event" | "events") => self.event,
+            Some(m) if super::EDITOR_METHODS.contains(&m) => self.event,
             Some("before_removal") => self.removal,
             _ => u64::MAX,
         };
@@ -189,7 +190,7 @@ impl Guest {
             }
         }
         let d: Description = decode(answer.clone())?;
-        let project = d.commands.iter().any(|c| c.needs_project) || d.report_source || !(d.operations.is_empty() && d.before_removal.is_empty() && d.checks.is_empty() && d.reports.is_empty() && d.report_steps.is_empty() && d.exporters.is_empty() && d.panes.is_empty() && d.prompts.is_empty());
+        let project = d.commands.iter().any(|c| c.needs_project) || d.report_source || !(d.operations.is_empty() && d.before_removal.is_empty() && d.property_editors.is_empty() && d.checks.is_empty() && d.reports.is_empty() && d.report_steps.is_empty() && d.exporters.is_empty() && d.panes.is_empty() && d.prompts.is_empty());
         if project {
             self.may(Capability::ReadProject)?;
         }

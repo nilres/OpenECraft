@@ -177,8 +177,6 @@ const POLES: &[(&str, &str)] = &[
     ("5/L3", "6/T3"),
 ];
 
-/// The [`POLES`] of a symbol: as [`FunctionDef::through`] writes them, and the other side of
-/// each connection point.
 /// Whether a function of the kind is a consumer between the potentials at its connection points: not a device that
 /// makes another voltage of them (power supplies, transformers, drives).
 pub fn consumes(kind: FnKind) -> bool {
@@ -186,6 +184,8 @@ pub fn consumes(kind: FnKind) -> bool {
     matches!(kind, K::Motor3 | K::Motor1 | K::MotorDc | K::Heater | K::SocketOutlet | K::Coil | K::Valve | K::Brake | K::Signal)
 }
 
+/// The [`POLES`] of a symbol: as [`FunctionDef::through`] writes them, and the other side of
+/// each connection point.
 type SymbolPoles = (String, Vec<Option<usize>>);
 
 /// The poles of a symbol of the library.
