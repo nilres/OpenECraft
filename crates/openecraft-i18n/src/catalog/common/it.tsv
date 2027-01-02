@@ -167,6 +167,7 @@ Controller	Controllore
 Cooling	Raffreddamento
 Copper	Rame
 Copper bars	Barre di rame
+Copy	Copia
 Core	Anima
 Cores	Anime
 Corner	Angolo
@@ -697,11 +698,13 @@ Part numbers	Codici articolo
 Part numbers that differ only in case	Codici articolo che differiscono solo per maiuscole e minuscole
 Part picture	Immagine dell'articolo
 Part {}	Articolo {}
+Part {} exists already	L'articolo {} esiste già
 Partition	Parete divisoria
 Parts	Articoli
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Articoli (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Superato
 Password	Password
+Paste	Incolla
 Phase sequence	Senso ciclico delle fasi
 Phases	Fasi
 Phone	Telefono
@@ -714,6 +717,7 @@ Place	Posto
 Placed	Posizionato
 Placement	Posizionamento
 Placement scheme	Schema di posizionamento
+Placement schemes	Schemi di posizionamento
 Plate on stand-offs	Piastra su distanziali
 Plate standoff	Distanziale per piastra
 Plinth	Zoccolo
@@ -961,6 +965,7 @@ Supplier	Fornitore
 Supply	Approvvigionamento
 Supply system	Sistema di alimentazione
 Swing frame	Telaio girevole
+Switched off	Disattivate
 Symbol	Simbolo
 Symbol key	Chiave del simbolo
 Symbol: {}	Simbolo: {}

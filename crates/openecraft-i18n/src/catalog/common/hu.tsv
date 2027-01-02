@@ -168,6 +168,7 @@ Controller	Vezérlő
 Cooling	Hűtés
 Copper	Réz
 Copper bars	Rézsínek
+Copy	Másolás
 Core	Ér
 Cores	Erek
 Corner	Sarok
@@ -700,11 +701,13 @@ Part numbers	Cikkszámok
 Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
 Part picture	Alkatrész képe
 Part {}	Alkatrész {}
+Part {} exists already	A(z) {} alkatrész már létezik
 Partition	Válaszfal
 Parts	Alkatrészek
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Alkatrészek (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Megfelelt
 Password	Jelszó
+Paste	Beillesztés
 Phase sequence	Fázissorrend
 Phases	Fázisok
 Phone	Telefon
@@ -717,6 +720,7 @@ Place	Hely
 Placed	Elhelyezve
 Placement	Elhelyezés
 Placement scheme	Elhelyezési séma
+Placement schemes	Elhelyezési sémák
 Plate on stand-offs	Lap távtartókon
 Plate standoff	Laptávtartó
 Plinth	Lábazat
@@ -965,6 +969,7 @@ Supplier	Szállító
 Supply	Ellátás
 Supply system	Tápláló hálózat
 Swing frame	Lengőkeret
+Switched off	Kikapcsolva
 Symbol	Szimbólum
 Symbol key	Szimbólumkulcs
 Symbol: {}	Szimbólum: {}

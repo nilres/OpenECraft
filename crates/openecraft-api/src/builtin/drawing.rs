@@ -2126,7 +2126,7 @@ fn unplace_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "id": id, "tag": tag }))
 }
 
-fn place_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+pub(super) fn place_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = a.int("id").unwrap_or_default() as u64;
     let i = editable(prj, a.req("page"))?;
     let (x, y) = (num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default());

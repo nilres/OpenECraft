@@ -36,7 +36,7 @@ A column of a view has only a header, a format and a width	Стовпець по
 A corner of the region is no finite number	Кут області не є скінченним числом
 A corner of the region lies more than {} mm from the origin	Кут області лежить далі ніж {} мм від початку координат
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коефіцієнт денного світла лежить між 0 і 100 %; 0 бере значення призначення
-A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Пристрій або кабель має позначення зі знаком питання: його вставлено для пізнішої нумерації. Рішення: виконайте нумерацію пристроїв або нумерацію кабелів для позначень зі знаком питання чи задайте позначення вручну.
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Пристрій або кабель має позначення зі знаком питання, або пристрій не має позначення: його розміщено або вставлено для пізнішої нумерації, і жоден звіт не містить пристроїв без позначення. Рішення: виконайте для них нумерацію пристроїв або нумерацію кабелів чи задайте позначення вручну.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Пристрій або приладдя прикручено до листа, але у виробі не вказано кріпильні отвори, або пристрій стоїть у дверях, а у виробі не вказано виріз. Тоді схема свердління та програми верстатів припускають два отвори в протилежних кутах або виріз за контуром (Ø 22.5 мм для пристроїв керування та сигналізації), що може не підійти. Виправлення: введіть кріпильні отвори або виріз виробу за кресленням виробника або вимкніть для елемента параметр Обробка і зробіть їх вручну.
 A device tag must not be empty	Позначення пристрою не може бути порожнім
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Тканина пропускає від 0 до 1 світла, а її отвори становлять не більше цього
@@ -53,6 +53,7 @@ A luminaire turns in steps of 90°	Світильник повертається
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Триває злиття, rebase або cherry-pick: спершу перервіть його (git merge --abort, git rebase --abort або git cherry-pick --abort), потім виконайте resolve_client_clash
 A name expected at the end of the program	У кінці програми очікується ім’я
 A name expected instead of {}	Замість {} очікується ім’я
+A new row needs a value in the column {}	Новому рядку потрібне значення у стовпці {}
 A number for every level	Номер для кожного ярусу
 A page named {} already exists	Сторінка з назвою {} вже існує
 A page needs a name	Сторінці потрібна назва
@@ -1688,6 +1689,7 @@ Page property of the property database (by key)	Властивість стор�
 Page structure (=A1+CAB1)	Структура сторінки (=A1+CAB1)
 Page types	Типи сторінок
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Сторінка {} не може прийняти тип сторінки {}: він не ґрунтується на типі її виду ({})
+Page {} already exists	Сторінка {} вже існує
 Page {} has no single-line symbols	Сторінка {} не має однолінійних символів
 Page {} holds functions, which a graphic page type does not take: {}	Сторінка {} містить функції, яких графічний тип сторінки не приймає: {}
 Page {} is locked	Сторінку {} заблоковано
@@ -1726,6 +1728,8 @@ Part differs	Виріб відрізняється
 Part note	Примітка до виробу
 Part {} has no position number in the bill of materials	Виріб {} не має номера позиції у специфікації
 Part {} is {} in the PLM system (used by {})	Виріб {} у системі PLM має стан {} (використовується в {})
+Part {} names no connection points of a single terminal	Виріб {} не називає точок підключення окремої клеми
+Part {} names the designation of its terminal; all terminals that get it would be one	Виріб {} називає позначення своєї клеми; усі клеми, які його отримають, стали б однією
 Partial	Часткова
 Partition {}	Перегородка {}
 Partly cloudy sky	Частково хмарне небо
@@ -2868,6 +2872,7 @@ User symbols	Символи користувача
 Utilisation (%)	Завантаження (%)
 Utilization category	Категорія застосування
 Vacuum	Вакуум
+Values set for the whole project	Значення, задані для всього проєкту
 Valve function	Функція клапана
 Valve terminal	Клапанний острів
 Valve, solenoid valve	Клапан, електромагнітний клапан
@@ -3047,6 +3052,12 @@ is none of	не є жодним із
 is not	не дорівнює
 is not empty	не порожнє
 is one of	є одним із
+it has the part of its area	вона має виріб своєї області
+it is a level of a multi-level terminal	це ярус багатоярусної клеми
+it is open	вона відкрита
+it is placed by itself in the panel layout	її розміщено в компонуванні шафи окремо
+its page is not evaluated	її сторінка не обробляється
+its part names no connection points; give a part or their number	її виріб не називає точок підключення; вкажіть виріб або їх кількість
 leakage	витік
 low	низький
 measuring	вимірювання
@@ -3066,6 +3077,7 @@ on page {}	на сторінці {}
 on the door	на дверях
 on the left	ліворуч
 on the right	праворуч
+one drawing has {} connected connection points, the part has {}	в одному зображенні підключено точок: {}, виріб має {}
 orange	помаранчевий
 over the door hinge, direct	через петлю дверей, напряму
 over the door hinge, via cable ducts	через петлю дверей, кабельними каналами
@@ -3123,6 +3135,7 @@ yellow	жовтий
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} і {} — клемники, роз'єми або карти ПЛК, їх не можна об'єднати
 {} and {} are not selective	{} і {} не селективні
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} і {} мають результати в протоколі огляду та випробувань; спочатку видаліть результати одного з них
+{} and {} have no different values of {}	{} і {} не мають різних значень: {}
 {} and {} join more than one connection	{} і {} з'єднують більше ніж одне з'єднання
 {} cannot be changed	{} не можна змінити
 {} cannot be removed	{} не можна вилучити
@@ -3134,6 +3147,7 @@ yellow	жовтий
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Зміни журналу операцій, що суперечать змінам, внесеним тим часом у файли: {}; файли зберігають свої значення
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Зміни журналу операцій, яких ще не було у файлах, застосовано повторно до файлів, які тим часом змінила інша програма: {}
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Зміни цілих полів у журналі операцій не можна застосувати повторно, журнал не містить їхніх значень: {}
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	підключено точок: {}, виріб має {}; вона розділяється, лише якщо позначення присвоюються заново
 {} differences taken over	Перенесено відмінностей: {}
 {} does not take these values	{} не приймає такі значення
 {} does not take {} and {}	{} не приймає {} і {}
@@ -3157,11 +3171,13 @@ yellow	жовтий
 {} has neither a light distribution nor a luminous flux	{} не має ні світлорозподілу, ні світлового потоку
 {} has no MTTFd, B10d, PL or PFHd	{} не має MTTFd, B10d, PL або PFHd
 {} has no copper bars	{} не має мідних шин
+{} has no device tag	{} не має позначення пристрою
 {} has no door or window {}	{} не має дверей чи вікна {}
 {} has no input or output {}	{} не має входу або виходу {}
 {} has no input {}	{} не має входу {}
 {} has no number at its end to count on	{} не має в кінці номера для продовження лічби
 {} has no part {}	У {} немає виробу {}
+{} has no symbol for a function text	{} не має символу для тексту функції
 {} has nothing to manufacture	{} не має що виготовляти
 {} has three phases: it needs a three-phase protective device	{} має три фази: йому потрібен трифазний захисний пристрій
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} містить конфлікт злиття git: дві робочі копії взяли той самий номер клієнта. Перервіть злиття (git merge --abort), виконайте resolve_client_clash у копії однієї з двох гілок, зробіть коміт і виконайте злиття знову (злиття, а не rebase: git pull --no-rebase); налаштуйте драйвер злиття; вибір однієї версії залишить двічі використані ID
@@ -3194,6 +3210,7 @@ yellow	жовтий
 {} is no ID: an ID is a whole number of a client and a counter	{} не є ID: ID — ціле число з клієнта та лічильника
 {} is no assignment of the form Set.Name=property	{} не є призначенням вигляду Набір.Назва=властивість
 {} is no cabinet: only cabinets have mounting planes	{} не є шафою: монтажні площини мають лише шафи
+{} is no function of {}	{} не є функцією пристрою {}
 {} is no input of the symbol	{} не є входом символу
 {} is no luminaire for the ceiling	{} не є стельовим світильником
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} не є назвою входу: малі латинські літери, цифри та _, не слово мови форматів
@@ -3305,6 +3322,7 @@ yellow	жовтий
 {}: a cable has 1 to {} cores	{}: у кабелі від 1 до {} жил
 {}: a layer name has at most {} characters	{}: назва шару містить не більше {} знаків
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: назва шару містить лише літери від A до Z, цифри та знаки _ - $ .
+{}: a new row cannot make a page of the type {}	{}: новий рядок не може створити сторінку типу {}
 {}: a shield is drawn, but the cable is set to have none	{}: екран намальовано, але для кабелю задано відсутність екрана
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: номер клеми з ярусом задається через set_terminal, таблицю клем або властивості редактора
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: провід {} мм² товщий, ніж приймає точка підключення (не більше {} мм²)
@@ -3387,6 +3405,8 @@ yellow	жовтий
 {}: no service space of {} mm in front of {} (the door is too close)	{}: немає простору для обслуговування {} мм перед {} (дверцята надто близько)
 {}: none for this cross-section	{}: немає для цього перерізу
 {}: not in the single-line diagram	{}: немає в однолінійній схемі
+{}: not optimized, nothing is changed: a potential would be parted	{}: не оптимізовано, нічого не змінено: потенціал було б розділено
+{}: not optimized, nothing is changed: two potentials would be connected	{}: не оптимізовано, нічого не змінено: два потенціали було б з'єднано
 {}: not placed in the panel layout	{}: не розміщено в компонуванні шафи
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: не перевірено, у даних виробу збірної шини {} за ним немає номінального струму або розміру шин
 {}: only a single-line or overview symbol can be a further placement	{}: додатковим розміщенням може бути лише однолінійний або оглядовий символ

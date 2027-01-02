@@ -167,6 +167,7 @@ Controller	Controller
 Cooling	Koeling
 Copper	Koper
 Copper bars	Koperrails
+Copy	Kopiëren
 Core	Ader
 Cores	Aders
 Corner	Hoek
@@ -697,11 +698,13 @@ Part numbers	Artikelnummers
 Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
 Part picture	Artikelafbeelding
 Part {}	Artikel {}
+Part {} exists already	Artikel {} bestaat al
 Partition	Scheidingswand
 Parts	Artikelen
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikelen (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Goedgekeurd
 Password	Wachtwoord
+Paste	Plakken
 Phase sequence	Fasevolgorde
 Phases	Fasen
 Phone	Telefoon
@@ -714,6 +717,7 @@ Place	Plaats
 Placed	Geplaatst
 Placement	Plaatsing
 Placement scheme	Plaatsingsschema
+Placement schemes	Plaatsingsschema's
 Plate on stand-offs	Plaat op afstandsbouten
 Plate standoff	Afstandsbout voor plaat
 Plinth	Sokkel
@@ -961,6 +965,7 @@ Supplier	Leverancier
 Supply	Voorziening
 Supply system	Voedingsnet
 Swing frame	Zwenkframe
+Switched off	Uitgeschakeld
 Symbol	Symbool
 Symbol key	Symboolsleutel
 Symbol: {}	Symbool: {}

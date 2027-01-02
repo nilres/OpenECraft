@@ -167,6 +167,7 @@ Controller	Controlador
 Cooling	Refrigeração
 Copper	Cobre
 Copper bars	Barras de cobre
+Copy	Copiar
 Core	Veia
 Cores	Veias
 Corner	Canto
@@ -697,11 +698,13 @@ Part numbers	Números de peça
 Part numbers that differ only in case	Números de peça que diferem apenas em maiúsculas e minúsculas
 Part picture	Imagem da peça
 Part {}	Peça {}
+Part {} exists already	A peça {} já existe
 Partition	Divisória
 Parts	Peças
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Peças (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Aprovado
 Password	Senha
+Paste	Colar
 Phase sequence	Sequência de fases
 Phases	Fases
 Phone	Telefone
@@ -714,6 +717,7 @@ Place	Posição
 Placed	Posicionado
 Placement	Posicionamento
 Placement scheme	Esquema de posicionamento
+Placement schemes	Esquemas de posicionamento
 Plate on stand-offs	Placa sobre espaçadores
 Plate standoff	Espaçador de placa
 Plinth	Base
@@ -961,6 +965,7 @@ Supplier	Fornecedor
 Supply	Abastecimento
 Supply system	Rede de alimentação
 Swing frame	Quadro basculante
+Switched off	Desativadas
 Symbol	Símbolo
 Symbol key	Chave do símbolo
 Symbol: {}	Símbolo: {}

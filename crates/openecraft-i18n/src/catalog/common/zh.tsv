@@ -162,6 +162,7 @@ Controller	控制器
 Cooling	冷却
 Copper	铜
 Copper bars	铜排
+Copy	复制
 Core	芯线
 Cores	芯线
 Corner	角
@@ -689,11 +690,13 @@ Part numbers	部件编号
 Part numbers that differ only in case	仅大小写不同的部件编号
 Part picture	部件图片
 Part {}	部件 {}
+Part {} exists already	部件 {} 已存在
 Partition	隔板
 Parts	部件
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	部件 (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	通过
 Password	密码
+Paste	粘贴
 Phase sequence	相序
 Phases	相
 Phone	电话
@@ -706,6 +709,7 @@ Place	位置
 Placed	已放置
 Placement	放置
 Placement scheme	放置方案
+Placement schemes	放置方案
 Plate on stand-offs	支座上的板
 Plate standoff	板支座
 Plinth	底座
@@ -950,6 +954,7 @@ Supplier	供应商
 Supply	供给
 Supply system	供电系统
 Swing frame	旋转框架
+Switched off	未激活
 Symbol	符号
 Symbol key	符号键
 Symbol: {}	符号：{}
