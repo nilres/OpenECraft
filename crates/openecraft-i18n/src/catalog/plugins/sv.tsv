@@ -61,6 +61,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Lägger till en installationsplansida för varje våning med rum som ännu inte har någon; sidorna ritas från rummen, och det som dras på dem flyttas i monteringsutrymmet
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Lägger till eller ändrar ett märkningsschema i projektet, tar bort det eller väljer det schema som används för märkningsexporten
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Lägger till eller ändrar en maskin i projektet (en inbyggd maskin med samma ID ersätts) eller tar bort den
+Adds or changes a numbering scheme of terminals and pins, a library item: the rule number_terminals and number_plug_pins take with scheme. What is not given stays as in the scheme, in a new one as in a numbering 1 to n; nothing is renumbered. With remove it removes the scheme	Lägger till eller ändrar ett numreringsschema för plintar och stift, ett biblioteksobjekt: regeln som number_terminals och number_plug_pins använder med scheme. Det som inte anges förblir som i schemat, i ett nytt som vid en numrering 1 till n; ingenting numreras om. Med remove tas schemat bort
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Lägger till eller ändrar en sidtyp i projektet baserad på en inbyggd; en typ med nyckeln för en inbyggd tar dess plats
 Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Lägger till eller ändrar ett uppdateringsschema för makron, ett biblioteksobjekt: de makron och de sidor vars makrorutor en uppdatering tar; det som inte anges blir kvar. I namnen står * för valfria tecken och ? för ett
 Adds the devices of a template to a segment	Lägger till apparaterna från en mall i ett segment
@@ -325,6 +326,7 @@ Deletes symbols, wires, texts and shapes	Tar bort symboler, ledningar, texter oc
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Tar bort rapportblocken på och under en strukturnivå med sidorna de genererade; fasta sidor från ett annat projekt finns kvar
 Depth in mm	Djup i mm
 Description of the macro	Makrots beskrivning
+Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Beteckningar med bokstäver: skip (de behålls; standard), keep (bara deras första nummer ersätts; de som följer på varandra med samma nummer får ett gemensamt) eller replace (numret tar deras plats)
 Device boxes	Apparatboxar
 Device description id (empty: from the parts)	ID för enhetsbeskrivning (tomt: från artiklarna)
 Device description id of the head (list_device_descriptions)	ID för huvudenhetens enhetsbeskrivning (list_device_descriptions)
@@ -358,6 +360,7 @@ Dimension id	Måttsättningens id
 Direction of the stem: left, right, up or down (default: from the wires there)	Stammens riktning: left, right, up eller down (standard: efter ledarna där)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Blickriktning i grader, medurs i planen: 0 tittar längs x
 Distance between power and signal or fluid in mm	Avstånd mellan kraft och signal eller fluid i mm
+Distance between two numbers (default 1)	Avstånd mellan två nummer (standard 1)
 Distance between two rungs in mm (1 to 500, default 20)	Avstånd mellan två stegpinnar i mm (1 till 500, standard 20)
 Distance from devices, rails and busbars in mm	Avstånd från apparater, skenor och samlingsskenor i mm
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Avstånd från rad till rad på ett platt tak eller markmonterat i mm (0: skuggfritt på vintern)
@@ -605,6 +608,8 @@ Ids of symbols and connection symbols (default: all symbols of the page)	Id för
 Ids of the connection definition points	ID:n för förbindelsedefinitionspunkterna
 Ids of the kept content (default: all of it)	Id:n för det bevarade innehållet (standard: allt)
 Ids of the pages to move, instead of or beside their names	ID för sidorna som ska flyttas, i stället för eller utöver namnen
+Ids of the symbols of the pins to number (see get_plug); without them all	Id för symbolerna för de stift som ska numreras (se get_plug); utan dem alla
+Ids of the terminals to number (see get_strip); without them all	Id för de plintar som ska numreras (se get_strip); utan dem alla
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Belysningsstyrka på arbetsplanet som fältet ska nå, i lx; utan: vad rummet kräver
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Belysningsstyrka utomhus som hälften av årets dagsljustimmar når, i lx; 0: okänd
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Belysningsstyrka under öppen, mulen himmel i lx, över 0 (standard 10000)
@@ -715,6 +720,7 @@ Length in mm (action length)	Längd i mm (åtgärd length)
 Length inside an enclosure per end in metres	Längd inne i en kapsling per ände i meter
 Length of a shield pigtail in mm	Längd på en skärm-pigtail i mm
 Letter-code class (list_letter_codes), e.g. relay	Bokstavskodsklass (list_letter_codes), t.ex. relay
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Våningar i ett block: designation (våningar med gemensam beteckning behåller en gemensam; standard), block (ett nummer för blocket, så 7, 8a, 9b med letters=keep blir 1, 1a, 1b) eller each (ett nummer för varje våning)
 Library id or customer rule set name to no longer verify against	Biblioteks-ID eller namn på kundregelverk att inte längre kontrollera mot
 Library id or customer rule set name to verify against	Biblioteks-ID eller namn på kundregelverk att kontrollera mot
 Library the symbols are listed under (default: KiCad)	Bibliotek som symbolerna listas under (standard: KiCad)
@@ -763,6 +769,7 @@ Lists the lines of the project texts without a translation, for each target lang
 Lists the macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Listar de makron som placerats på sidorna (makrorutor) med makro, variant, platshållarvärden och antal objekt
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Listar skåpens monteringsplan med deras ytor, plåtar och distanser
 Lists the mounting points of an enclosure (faces, rails, mounting plates), the handles of the rail clips of its devices and the pairs items are mounted by, with places on the face; with id every handle and mounting point of that item	Listar monteringspunkterna i ett skåp (ytor, skenor, monteringsplåtar), greppunkterna på apparaternas skenfästen och paren som elementen är monterade med, med deras plats på ytan; med id alla grepp- och monteringspunkter på det elementet
+Lists the numbering schemes of terminals and pins of the project and its standards: the rule of each and the standard it comes from (general: the project's own)	Listar numreringsscheman för plintar och stift i projektet och dess standarder: regeln för varje schema och standarden det kommer från (general: projektets eget)
 Lists the numbering schemes of the library items: kind, segments, the levels of the tree and the standard of the open project the scheme comes from (general: the project's own, null: shipped)	Listar numreringsschemana för biblioteksobjekten: typ, segment, trädets nivåer och den standard i det öppna projektet som schemat kommer från (general: projektets eget, null: medföljande)
 Lists the page templates (built-in and the project's own)	Listar sidmallarna (inbyggda och projektets egna)
 Lists the page types: the built-in ones and those of the project, with their flags	Listar sidtyperna: de inbyggda och projektets, med deras flaggor
@@ -1039,9 +1046,13 @@ Number of the control point along the route, from 1 (all if missing)	Stödpunkte
 Number of the point after which a new point at x, z is added	Numret på punkten som en ny punkt vid x, z läggs till efter
 Number of the point that goes to x, z (1: the start)	Numret på punkten som flyttas till x, z (1: starten)
 Number of the point that is taken out	Numret på punkten som tas bort
+Number only designations with a ?, the place of a number not given yet	Numrera bara beteckningar med ett ?, platsen för ett ännu inte tilldelat nummer
+Numbering scheme of the library whose rule applies (list_member_numberings); the other parameters given change it	Numreringsschema i biblioteket vars regel gäller (list_member_numberings); övriga angivna parametrar ändrar den
 Numbering schemes of the library items and the shipped items in number order	Numreringsscheman för biblioteksobjekten och de medföljande objekten i nummerordning
 Numbers the pages with a start value and step; released pages keep their name	Numrerar sidorna med ett startvärde och ett steg; frisläppta sidor behåller sitt namn
+Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations	Numrerar stiften i ett kontaktdon enligt regel, så som number_terminals gör för en plintrad; stiften i en kopplad motpart som går ihop med dem får samma beteckningar
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Numrerar plintarna i en plintrad 1 … n i plintradsordning; icke-numeriska beteckningar som PE behålls
+Numbers the terminals of a strip by rule: start, step, prefix and suffix, the sequence, and what becomes of letters, the levels of a block and N and PE terminals; jumpers, blocks and the order stay	Numrerar plintarna i en plintrad enligt regel: startvärde, steg, prefix och suffix, ordningsföljden och vad som händer med bokstäver, våningarna i ett block samt N- och PE-plintar; byglar, block och radens ordning ändras inte
 Numbers the wires by the numbering scheme of the project	Numrerar ledningarna enligt projektets numreringsschema
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=värde, OPTION!=värde, OPTION=a|b sammanfogade med & (tomt: alltid)
 Object {} has no text field {}	Objektet {} har inget textfält {}
@@ -1405,6 +1416,8 @@ Selectivity and back-up protection of device pairs from the manufacturers' table
 Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	Skickar biblioteksobjekt i projektet med deras revisioner till ett huvudbibliotek (en annan projektmapp eller biblioteksmapp), vilket ångra inte tar tillbaka: listar vad som skulle skickas om inte dry_run är false. De objekt som är nyare i projektet skickas, ett nytt bara när det nämns eller med new. Ett objekt som är nyare i huvudbiblioteket, ändrat på båda sidor eller borttaget på en sida skrivs aldrig och listas med sitt fall och båda datumen (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synkronisera först (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Flyttar symboler, texter, bilder och former bakom de andra av samma slag
 Separator: semicolon, comma or tab	Avgränsare: semicolon, comma eller tab
+Sequence of the numbers: order (that of the plug; default), page (page by page, left to right) or cable (by the cables and their cores)	Numrens ordningsföljd: order (kontaktdonets; standard), page (sida för sida, från vänster till höger) eller cable (efter kablarna och deras ledare)
+Sequence of the numbers: order (that of the strip; default), page (page by page, left to right), level (the lowest level of all blocks first) or cable (by the external cables and their cores)	Numrens ordningsföljd: order (plintradens; standard), page (sida för sida, från vänster till höger), level (först den lägsta våningen i alla block) eller cable (efter de externa kablarna och deras ledare)
 Sequences of commands kept in the project, each a command of its own	Sekvenser av kommandon som sparas i projektet, var och en ett eget kommando
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Anger en inställning för projektet; projektnivån går före användare, arbetsstation och företag (utom inställningar för den här datorn som project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Anger hur korsreferenser visas (endast de angivna inställningarna) och visar inställningarna
@@ -1516,6 +1529,7 @@ Smallest inner radius as a multiple of the thickness	Minsta innerradie som en mu
 Smallest room kept, m² (default 1; kept with the floor plan)	Minsta rum som behålls, m² (standard 1; sparas med planritningen)
 Smallest web at cutouts	Minsta material vid urtag
 Smallest web between holes	Minsta material mellan hål
+Sort by the new designations; without it everything keeps its place	Sortera efter de nya beteckningarna; utan detta behåller allt sin plats
 Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Sorterar beteckningarna för en aspekt, nivå för nivå, eller koderna för en sidaspekt; därefter kan de flyttas för hand igen, och inget numreras om
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorterar sidorna efter deras beteckning inom avsnitten: efter sidträdets nivåer (utan dem efter alla aspekter), efter koderna för en sidaspekt i den ordning de definierades, sedan efter sidnummer
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Källa för en förbindelse: placement (änden som placerades först) eller tag_order (änden vars apparatbeteckning kommer först)
@@ -1566,6 +1580,7 @@ Tag new devices by the format (default off: letter & n)	Beteckna nya enheter enl
 Tag of the terminal strip, e.g. -X1	Plintradens beteckning, t.ex. -X1
 Tags of the devices that move it back	Beteckningar för apparaterna som flyttar den tillbaka
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Beteckningar för apparaterna som flyttar den framåt så länge de är på eller i drift, åtskilda med blanksteg; en motor som roterar bakåt flyttar den tillbaka
+Take free numbers from the start on (default); false: go on after the highest number of what is not numbered	Använd lediga nummer från startvärdet och uppåt (standard); false: fortsätt efter det högsta numret bland det som inte numreras
 Take the blind away	Ta bort solskyddet
 Take the cut lengths over as cable lengths	Överför kaplängderna som kabellängder
 Take the light distribution away	Ta bort ljusfördelningen
@@ -1592,6 +1607,10 @@ Terminal designation to put it before; without it: at the end	Beteckning på pli
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Plintbeteckning, eller nyckeln för en plint på en våning satt på symbolen (3@2)
 Terminal designations in strip order, separated by commas	Plintbeteckningar i plintradsordning, åtskilda med kommatecken
 Terminal order, levels, jumpers, spare terminals and accessories	Plintordning, våningar, byglar, reservplintar och tillbehör
+Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Plintar eller stift för en neutralledare: number (standard), count (de behålls och ett nummer hoppas över för var och en) eller skip (de behålls och tar inget nummer)
+Terminals or pins of a protective conductor: number (default), count or skip, as for n	Plintar eller stift för en skyddsledare: number (standard), count eller skip, som för n
+Text after the number	Text efter numret
+Text before the number	Text före numret
 Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	Textfält så som list_text_fields benämner det: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable eller cable_definition
 Text height in mm (0: fitted to the page)	Texthöjd i mm (0: anpassad till sidan)
 Text height in mm (default 3.5)	Texthöjd i mm (standard 3.5)

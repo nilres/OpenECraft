@@ -62,6 +62,7 @@
 3D view in new window	Widok 3D w nowym oknie
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = jeszcze nie na schemacie
+A ? is the place of a number not given yet	Znak ? to miejsce numeru jeszcze nienadanego
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Rysunek DXF lub DWG jako grafika na otwartej stronie, w wybranej skali
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Plik DXF lub DWG innej branży pod rysunkiem: powiązany ze swoim plikiem, zapisany jako osadzona kopia, umieszczony według swojego początku
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Wtyczka WASM działa bez dostępu do plików i sieci. Jest wczytywana z pliku ZIP z jej plikiem plugin.json i modułem i zostaje zachowana na następne sesje.
@@ -245,6 +246,7 @@ All own title blocks as library file	Wszystkie własne tabliczki rysunkowe jako 
 All pages	Wszystkie strony
 All pages in the simulated state (PDF)	Wszystkie strony w stanie symulowanym (PDF)
 All report pages	Wszystkie strony raportów
+All rows are numbered; mark rows to number only these.	Numerowane są wszystkie wiersze; zaznacz wiersze, aby ponumerować tylko je.
 All states	Wszystkie stany
 All the way down	Całkowicie opuszczona
 All user symbols as library file	Wszystkie symbole użytkownika jako plik biblioteki
@@ -328,6 +330,7 @@ Assembly {}	Zespół {}
 Assembly: {}	Zespół: {}
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Przypisz połączenia: zaznacz na schemacie przewody między dwoma urządzeniami › Przypisz do wiązki.
 Assign crossed wires	Przypisz przecięte przewody
+Assign numbers	Nadaj numery
 Assign page	Przypisz stronę
 Assign selection	Przypisz zaznaczenie
 Assign to cable	Przypisz do kabla
@@ -881,6 +884,7 @@ Descriptions	Opisy
 Deselect	Usuń zaznaczenie
 Designation side	Strona oznaczenia
 Designations separated by blanks; empty: those of the symbol	Oznaczenia rozdzielone spacjami; puste: oznaczenia symbolu
+Designations with letters	Oznaczenia z literami
 Destination: each end shows the connection point at the other end	Cel: każdy koniec pokazuje punkt połączenia na drugim końcu
 Device box with corners	Skrzynka urządzenia z narożnikami
 Device description (GSDML, ESI)	Opis urządzenia (GSDML, ESI)
@@ -1195,6 +1199,7 @@ File {}	Plik {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Pliki innych systemów (CSV, JSON, KiCad, FreeCAD)
 Fill	Wypełnij
 Fill and stroke	Wypełnienie i kontur
+Fill gaps	Wypełnij luki
 Fill:	Wypełnienie:
 Filled	Wypełniony
 Filled arrow	Strzałka wypełniona
@@ -1676,6 +1681,7 @@ Level on top	Kondygnacja na górze
 Level {} added to building {}; new rooms go onto it	Dodano kondygnację {} do budynku {}; nowe pomieszczenia trafią na nią
 Level {} of building {}	Kondygnacja {} budynku {}
 Levels	Kondygnacje
+Levels of a block	Piętra bloku
 Library	Biblioteka
 Library files changed by another program were applied ({}): {}	Zastosowano pliki biblioteki zmienione przez inny program ({}): {}
 Light grey	Jasnoszary
@@ -1779,6 +1785,8 @@ Mark as not mountable; describe the problem in the note	Oznacz jako niemożliwe 
 Mark as not wirable; describe the problem in the note	Oznacz jako niemożliwy do podłączenia; opisz problem w notatce
 Mark as open	Oznacz jako otwarty
 Mark as wired	Oznacz jako podłączony
+Mark the row; with Shift all rows from the one marked last	Zaznacz wiersz; z Shift wszystkie wiersze od ostatnio zaznaczonego
+Marked rows: {}	Zaznaczone wiersze: {}
 Marker material	Materiał oznaczników
 Marking…	Oznaczanie…
 Marks of items that no longer exist	Znaczniki elementów, które już nie istnieją
@@ -1906,6 +1914,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Nawigatory
 Negated	Zanegowany
 Nested in {}	Zagnieżdżone w {}
+Neutral conductor (N)	Przewód neutralny (N)
 Neutral exchange file…	Neutralny plik wymiany…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nigdy nie liczone: elementy mocujące, dystanse szyn, uchwyty szyn zbiorczych, węże i rury
 New barrier	Nowa osłona
@@ -2005,6 +2014,7 @@ No cables yet. Draw a cable definition across wires or add a cable.	Brak kabli. 
 No change requests yet.	Brak wniosków o zmianę.
 No changes since revision {}.	Brak zmian od rewizji {}.
 No data of other systems imported yet.	Nie zaimportowano jeszcze danych innych systemów.
+No designation changes.	Żadne oznaczenie się nie zmienia.
 No device has its main function in the box.	Żadne urządzenie nie ma funkcji głównej w ramce.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Żadne urządzenie nie ma jeszcze danych montażowych: przypisz urządzeniom artykuły z wymiarami (Właściwości › Artykuły).
 No differences to {}.	Brak różnic w stosunku do {}.
@@ -2053,6 +2063,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Brak poprowadzonych przewodów: umieść urządzenia w zabudowie szafy.
 No saved views yet.	Brak zapisanych widoków.
 No saved workspaces yet.	Brak zapisanych obszarów roboczych.
+No scheme	Brak schematu
 No segments yet: add one, or import a CSV / Excel file.	Brak segmentów: dodaj segment lub zaimportuj plik CSV / Excel.
 No segments yet: draw them in the plant layout.	Brak odcinków: narysuj je na planie instalacji.
 No shortcut	Brak skrótu
@@ -2120,13 +2131,16 @@ Nothing to show	Brak danych do wyświetlenia
 Nothing to show.	Brak danych do wyświetlenia.
 Nothing to show: the other sections are hidden.	Nie ma nic do pokazania: pozostałe sekcje są ukryte.
 Nothing was taken over	Nic nie przejęto
+Number by rule…	Numeruj według reguły…
 Number contacts automatically (13/14, 21/22 …)	Numeruj styki automatycznie (13/14, 21/22 …)
 Number cores	Numeruj żyły
 Number devices	Numeruj urządzenia
 Number of points	Liczba punktów
 Number of recently used entries	Liczba ostatnio używanych wpisów
 Number of rungs	Liczba szczebli
+Number pins	Numeruj piny
 Number prefix	Prefiks numeru
+Number terminals	Numeruj zaciski
 Number the parts	Ponumeruj artykuły
 Number wires	Numeruj przewody
 Number within the section if the target is in the same section	Numer w sekcji, jeśli cel jest w tej samej sekcji
@@ -2165,6 +2179,7 @@ One, two and three per edge from	Jeden, dwa i trzy na krawędź od
 Only a join has separators	Tylko join ma separatory
 Only a project folder (.oecproj) has a project ID	Tylko folder projektu (.oecproj) ma identyfikator projektu
 Only describe the page	Tylko opisują stronę
+Only designations with ?	Tylko oznaczenia z ?
 Only devices on the current page	Tylko urządzenia na bieżącej stronie
 Only frames no page uses can be deleted	Można usuwać tylko ramki, których nie używa żadna strona
 Only in the project	Tylko w projekcie
@@ -2267,6 +2282,7 @@ Origin z	Początek z
 Original designation	Oznaczenie pierwotne
 Other service (OpenAI compatible)	Inna usługa (zgodna z OpenAI)
 Other values ({})	Inne wartości ({})
+Otherwise everything keeps its place	W przeciwnym razie wszystko zachowuje swoje miejsce
 Otherwise from the plant layout, or next to the other line-ups	W przeciwnym razie z planu instalacji lub obok innych szeregów szaf
 Out since {} (pages locked)	Wydzielony od {} (strony zablokowane)
 Outer diameter (e.g. 8 mm) or DN	Średnica zewnętrzna (np. 8 mm) lub DN
@@ -2559,6 +2575,7 @@ Property placement	Umieszczanie właściwości
 Property removed with {} values	Usunięto właściwość z {} wartościami
 Protection {} added	Dodano osłonę {}
 Protections	Osłony
+Protective conductor (PE)	Przewód ochronny (PE)
 Publish	Opublikuj
 Punch of the size, else contour	Stempel o danym rozmiarze, w przeciwnym razie kontur
 Punching code	Kod wykrawania
@@ -2658,6 +2675,7 @@ Remove numbers	Usuń numery
 Remove part	Usuń artykuł
 Remove profile	Usuń profil
 Remove property	Usuń właściwość
+Remove scheme	Usuń schemat
 Remove segment	Usuń segment
 Remove station	Usuń stację
 Remove the definition (pages and devices keep the identifier)	Usuń definicję (strony i urządzenia zachowują identyfikator)
@@ -3004,6 +3022,7 @@ Send backward	Przesuń do tyłu
 Send back…	Odeślij…
 Send to back	Przesuń na spód
 Separator	Separator
+Sequence	Kolejność
 Server URL	Adres URL serwera
 Server address and sign-in	Adres serwera i logowanie
 Server project properties	Właściwości projektu z serwera
@@ -3157,6 +3176,7 @@ Someone at a place who looks one way: the glare of the luminaires is rated there
 Sort	Sortowanie
 Sort by designation	Sortuj według oznaczenia
 Sort by number	Sortuj według numeru
+Sort by the new designations	Sortuj według nowych oznaczeń
 Sort order	Kolejność sortowania
 Sort pages by designation	Sortuj strony według oznaczenia
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sortuje raz identyfikatory każdego poziomu; potem można je znów przesuwać ręcznie
@@ -3196,6 +3216,8 @@ Start byte	Bajt początkowy
 Start of a move: Keep connections the other way round	Początek przesuwania: Zachowaj połączenia odwrotnie
 Start of the arc	Początek łuku
 Start point	Punkt początkowy
+Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow	Wartość początkowa, krok, prefiks, kolejność oraz co dzieje się z literami, N i PE; piny sprzężonego odpowiednika podążają za nimi
+Start, step, prefix, sequence and what becomes of letters, levels, N and PE	Wartość początkowa, krok, prefiks, kolejność oraz co dzieje się z literami, piętrami, N i PE
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Uruchamia symulację projektu w stanie spoczynku, a użyte ponownie kończy ją; dopóki działa, nie można edytować stron
 Stations	Stacje
 Stations and racks	Stacje i kasety
@@ -3241,6 +3263,7 @@ Subproject {} inserted: {} pages replaced by {}	Wstawiono podprojekt {}: {} stro
 Subprojects	Podprojekty
 Subsystem {}	Podsystem {}
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Na przykład =A1+CAB1 lub =A*, wraz z niższymi poziomami. Części, tłumaczenia, układy właściwości i kody stron nie mają miejsca w strukturze i wtedy pozostają.
+Suffix	Sufiks
 Suggested texts	Proponowane teksty
 Sum of the prices	Suma cen
 Sums the column in a row below the last row of the report	Sumuje kolumnę w wierszu pod ostatnim wierszem raportu
@@ -3289,6 +3312,7 @@ Table import failed: {}	Import tabeli nie powiódł się: {}
 Tablet mode	Tryb tabletu
 Tag field	Pole oznaczenia
 Tag placed by hand	Oznaczenie umieszczone ręcznie
+Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Bierz wolne numery od wartości początkowej; w przeciwnym razie kontynuuj po najwyższym numerze tego, co nie jest numerowane
 Take multi-line from the open page	Pobierz wielokreskowy z otwartej strony
 Take off all plastic covers	Zdejmij wszystkie osłony z tworzywa
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	Zdjąć osłony z tworzywa ze wszystkich pól rastrów pól każdej obudowy: widać ramy, szyny i okablowanie za nimi; ponownie, aby założyć wszystkie
@@ -3592,6 +3616,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	Pomieszczenia kondygnacji obok siebie; kliknij kondygnację ponownie, aby zobaczyć całą instalację
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Pomieszczenia z wymaganym i osiągniętym natężeniem oświetlenia i równomiernością; kliknięcie pokazuje pomieszczenie
 The same position number: {}	Ten sam numer pozycji: {}
+The scheme has this rule already	Schemat ma już tę regułę
 The second fault is checked at the line-to-earth voltage	Podwójne zwarcie jest sprawdzane przy napięciu przewód–ziemia
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Wybrane urządzenie jest wyróżnione na wszystkich stronach: cewka ze wszystkimi stykami, pozostałe funkcje urządzenia
 The selected devices side by side on the selected rail, from its left end	Zaznaczone urządzenia obok siebie na zaznaczonej szynie, od jej lewego końca
@@ -3998,6 +4023,7 @@ all, or e.g. K, Q	wszystkie lub np. K, Q
 along z	wzdłuż z
 always	zawsze
 always last	zawsze ostatnia
+and {} more	i jeszcze {}
 any	dowolnie
 both ends	oba końce
 built-in	wbudowany

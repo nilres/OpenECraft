@@ -19,7 +19,8 @@ impl ReadOnly {
         self.page(prj.pages[place.0].id)
     }
 
-    fn texts_at(&self, prj: &Project, (page, sym): Place) -> Option<&str> {
+    /// Why the texts of the symbol at `place` ([`Terminal::page`] and [`Terminal::sym`]) may not change.
+    pub fn texts_at(&self, prj: &Project, (page, sym): Place) -> Option<&str> {
         self.texts(prj.pages[page].id, &prj.pages[page].symbols[sym])
     }
 

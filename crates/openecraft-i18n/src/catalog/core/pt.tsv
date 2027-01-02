@@ -50,6 +50,7 @@ A luminaire turns in steps of 90°	Uma luminária gira em passos de 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Uma mesclagem, rebase ou cherry-pick está em andamento: cancele primeiro (git merge --abort, git rebase --abort ou git cherry-pick --abort) e depois execute resolve_client_clash
 A name expected at the end of the program	Um nome é esperado no fim do programa
 A name expected instead of {}	Um nome é esperado em vez de {}
+A number for every level	Um número para cada nível
 A page named {} already exists	Já existe uma página chamada {}
 A page needs a name	Uma página precisa de um nome
 A page of the PDF file has no size or is too large	Uma página do arquivo PDF não tem tamanho ou é grande demais
@@ -251,6 +252,7 @@ Buzzer	Cigarra
 Buzzer BZ (JIS)	Cigarra BZ (JIS)
 By cross-section (thickest first)	Por seção transversal (mais grossa primeiro)
 By device	Por dispositivo
+By external cables	Por cabos externos
 By position (top left first)	Por posição (superior esquerdo primeiro)
 By wire number	Por número do fio
 CH (Switzerland)	CH (Suíça)
@@ -1003,6 +1005,7 @@ In engineering	Em projeto
 In production	Em produção
 In the ceiling, along the walls	No teto, ao longo das paredes
 In the floor, along the walls	No piso, ao longo das paredes
+In the order shown	Na ordem exibida
 Inches, decimal	Polegadas, decimais
 Inches, fractions	Polegadas, frações
 Incoming supply	Alimentação de entrada
@@ -1092,6 +1095,7 @@ Junction box with terminals	Caixa de derivação com bornes
 Junction box with terminals three-phase	Caixa de derivação com bornes trifásica
 Keep a backup of a project file when it is saved	Manter um backup do arquivo de projeto ao salvá-lo
 Keep free	Manter livre
+Keep the letters, renew the number	Manter as letras, renovar o número
 Kelvin	Kelvin
 Key switch NC	Chave com fechadura NF
 Key switch NC, latching	Chave com fechadura NF, com retenção
@@ -1132,6 +1136,9 @@ Lead time (days)	Prazo de entrega (dias)
 Leakage current	Corrente de fuga
 Leakage line	Linha de dreno
 Least height of the texts on the pages	Menor altura dos textos nas páginas
+Leave out	Omitir
+Leave these designations	Deixar estas designações
+Leave, but count	Deixar, mas contar
 Left door leaf	Folha esquerda da porta
 Left door leaf (front view)	Folha esquerda da porta (vista frontal)
 Left out, as they are links to a folder, to nothing or to a file that is not the project's: {}	Deixados de fora, por serem links para uma pasta, para nada ou para um arquivo que não é do projeto: {}
@@ -1145,6 +1152,7 @@ Letter codes of the project	Códigos de letras do projeto
 Letter landscape	Letter paisagem
 Letters (A, B, C)	Letras (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Letras anteriores à IEC 81346: -K1 relé e contator, -H1 sinaleiro, -V1 diodo, -Y1 válvula solenoide
+Level by level	Nível por nível
 Level sensor	Sensor de nível
 Level switch	Chave de nível
 Library items of the master library could not be put back: their former contents are in {}	Não foi possível repor itens da biblioteca mestre: os conteúdos anteriores estão em {}
@@ -1475,6 +1483,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	Nada foi enviado: não é possível gravar {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Nada foi enviado: {} está enviando itens para esta biblioteca mestre neste momento ({}). Tente novamente em instantes
 Nothing would be left in the macro box of {}: remove the box instead	Nada restaria na caixa de macro de {}: remova a caixa em vez disso
+Number like the others	Numerar como os demais
 Number of NC contacts	Número de contatos NF
 Number of NO contacts	Número de contatos NA
 Number of auxiliary functions	Número de funções auxiliares
@@ -1493,6 +1502,7 @@ Number of sheets	Número de folhas
 Number of switch positions	Número de posições de comutação
 Number of symbols	Número de símbolos
 Number of undo steps	Número de passos de desfazer
+Numbering schemes of terminals and pins	Esquemas de numeração de bornes e pinos
 Numbering schemes of the library items	Esquemas de numeração dos itens de biblioteca
 Numbers (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Não OK ou Não aplicável
@@ -1506,7 +1516,9 @@ Ohm	Ohm
 Ohmmeter	Ohmímetro
 Oil resistant	Resistente a óleo
 On another computer, not looked at	Em outro computador, não verificado
+One number per block	Um número por bloco
 One number per connection (shared by its wires)	Um número por conexão (comum aos seus fios)
+One number per designation	Um número por designação
 One number per wire (between two connection points)	Um número por fio (entre dois pontos de conexão)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Uma página de esquema com os potenciais +24V / 0V, botões, uma chave seletora, sinaleiros e um fusível; peças e lista de materiais.
 One schematic page, the potentials of IEC 60204-1	Uma página de esquema elétrico, os potenciais da IEC 60204-1
@@ -1628,6 +1640,7 @@ Pack to the left	Juntar à esquerda
 Pack to the right	Juntar à direita
 Pack upwards	Juntar para cima
 Page / column (3.4.1)	Página / coluna (3.4.1)
+Page by page	Página por página
 Page designation	Designação da página
 Page designation (=A1+CAB1&EFS)	Designação da página (=A1+CAB1&EFS)
 Page list	Lista de páginas
@@ -1934,6 +1947,7 @@ Released pages cannot be deleted	Páginas liberadas não podem ser excluídas
 Remote I/O	E/S remota
 Remote I/O {} has no controller	A E/S remota {} não tem controlador
 Reopen the last project at start	Reabrir o último projeto ao iniciar
+Replace by the number	Substituir pelo número
 Replace needs the text to find	Substituir precisa do texto a localizar
 Replacement part number	Número da peça substituta
 Replacement table {} comes from standard {}, further down the list than {}	A tabela de substituição {} vem da norma {}, mais abaixo na lista que {}
@@ -2493,6 +2507,7 @@ The number of the simulation step is too large: {}	O número do passo da simula�
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de numeração escolhido para o índice de revisão já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	O esquema de numeração do tipo {} vem da norma {}, mais abaixo na lista que {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de numeração do tipo {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de numeração {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The operation journal cannot be written ({}): {}	Não é possível gravar o diário de operações ({}): {}
 The operation journal stopped: its lines are not written	O diário de operações parou: as suas linhas não são gravadas
 The option needs a name	A opção precisa de um nome
@@ -2519,6 +2534,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A moldura de plotagem {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A tabela de estilos de plotagem vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The position numbers would go beyond {}: choose a smaller start or step	Os números de posição passariam de {}: escolha um início ou um passo menor
+The prefix and the suffix cannot contain @, ? or a comma	O prefixo e o sufixo não podem conter @, ? nem vírgula
 The program name is longer than {} characters	O nome do programa tem mais de {} caracteres
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	O nome de programa {} não é um número como o do primeiro programa: defina dígitos como final (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	O nome de programa {} está ocupado, reservado ou é longo demais: o programa chama-se {}
@@ -2579,6 +2595,7 @@ The separator of join stays its first argument	O separador de join continua send
 The sides of the outline cross or touch each other	Os lados do contorno se cruzam ou se tocam
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	A simulação parou em {} s no passo {}: o circuito e o programa do CLP têm coisas demais para calcular. Espere menos tempo ou dê ao CLP um ciclo mais longo
 The slanted walls of {} rooms: they got corners at right angles	As paredes oblíquas de {} salas: receberam cantos em ângulo reto
+The start is 0 to {}, the step 1 to {}	O valor inicial vai de 0 a {}, o passo de 1 a {}
 The subproject needs a name	O subprojeto precisa de um nome
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	O símbolo conecta a blindagem de um cabo, mas nenhum cabo foi escolhido ou a blindagem foi removida. Solução: escolha o cabo e a blindagem nas propriedades do símbolo, ou exclua o símbolo.
 The symbol has no connection points.	O símbolo não tem pontos de conexão.
@@ -3109,6 +3126,7 @@ yellow	amarelo
 {} is not a connection point, e.g. -K1:13	{} não é um ponto de conexão, p. ex. -K1:13
 {} is not a name	{} não é um nome
 {} is not a property of {}	{} não é uma propriedade de {}
+{} is not a terminal part	{} não é uma peça de borne
 {} is not a time	{} não é um tempo
 {} is not a variable for whole numbers	{} não é uma variável para números inteiros
 {} is not an approver of this project	{} não é um aprovador deste projeto
