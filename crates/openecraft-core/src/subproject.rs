@@ -49,10 +49,12 @@ fn keep_used(sub: &mut Project, prj: &Project) {
     sub.strips.retain(|t, _| tags.contains(t));
     sub.plugs.retain(|t, _| tags.contains(t));
     sub.plc_cards.retain(|t, _| tags.contains(t));
-    // The parts the devices use, a variant with its bases (roadmap 2.22).
+    // The parts the devices and the areas of the terminal strips use, a variant with its bases (roadmap 2.22).
     let mut kept = Vec::new();
-    for r in sub.devices.values().flat_map(|d| &d.parts) {
-        openecraft_parts::variant::push_with_bases(&mut kept, &r.number, &|n| prj.parts.iter().find(|p| p.number == n).cloned());
+    let of_devices = sub.devices.values().flat_map(|d| &d.parts).map(|r| r.number.as_str());
+    let of_areas = sub.pages.iter().flat_map(|p| &p.symbols).map(|s| s.area_part.as_str()).filter(|n| !n.is_empty());
+    for number in of_devices.chain(of_areas) {
+        openecraft_parts::variant::push_with_bases(&mut kept, number, &|n| prj.parts.iter().find(|p| p.number == n).cloned());
     }
     let used: BTreeSet<String> = kept.into_iter().map(|p| p.number).collect();
     sub.parts.retain(|p| used.contains(&p.number));

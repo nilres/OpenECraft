@@ -631,6 +631,30 @@ fn terminals_are_numbered_by_their_cables() {
     }
 }
 
+/// Roadmap F08.5: main terminals and the parts of their areas through the commands, down to the bill of materials.
+#[test]
+fn an_area_has_a_part_of_its_own() {
+    use crate::builtin::step_testing::step;
+    let mut s = demo_session();
+    let bill = |s: &mut Session| {
+        let parts = strips::device_parts(s.project().unwrap(), "-X1", true, &|_| false);
+        parts.iter().filter(|(number, _)| number == "GEN.TB-DISC-4").map(|(_, count)| *count as usize).sum::<usize>()
+    };
+    let none = bill(&mut s);
+    let ids: Vec<u64> = strips::terminals(s.project().unwrap(), "-X1").iter().map(|t| t.id).collect();
+    run(&mut s, "set_main_terminals", json!({ "strip": "-X1", "ids": [ids[1], ids[2]] })).unwrap();
+    let out = run(&mut s, "set_area_part", json!({ "strip": "-X1", "id": ids[1], "part": "GEN.TB-DISC-4" })).unwrap();
+    assert_eq!((&out["main_terminals"], &out["areas"][1]["part"], &out["areas"][1]["terminals"], &out["areas"][1]["open"]), (&json!(true), &json!("GEN.TB-DISC-4"), &json!(["2"]), &json!(0)));
+    assert!(bill(&mut s) > none);
+    assert!(run(&mut s, "set_area_part", json!({ "strip": "-X1", "id": 999_999, "part": "" })).is_err());
+    let off = run(&mut s, "set_strip", json!({ "strip": "-X1", "main_terminals": false })).unwrap();
+    assert_eq!((off["areas"].as_array().unwrap().len(), &off["main_terminals"]), (1, &json!(false)));
+    assert_eq!(bill(&mut s), none);
+    let (p, prj) = (crate::Plugins::new(Vec::<String>::new()), openecraft_core::sample::demo_project());
+    let prj = step(&p, &prj, "set_area_part", json!({ "strip": "-X1", "id": ids[0], "part": "GEN.TB-2.5" }), true, &[]);
+    step(&p, &prj, "set_main_terminals", json!({ "strip": "-X1", "ids": [ids[0]], "main": false }), true, &[]);
+}
+
 /// Roadmap F08.13: a rule kept by its name in the library numbers strips and plugs; what is given beside it goes before it.
 #[test]
 fn a_numbering_scheme_of_the_library_gives_the_rule() {
@@ -712,30 +736,6 @@ fn moving_and_sorting_terminals_are_typed_steps_that_undo() {
     step(&p, &prj, "sort_strip", json!({ "strip": "-X1", "by": "cable" }), true, &[]);
 }
 
-/// Roadmap F08.5: main terminals and the parts of their areas through the commands, down to the bill of materials.
-#[test]
-fn an_area_has_a_part_of_its_own() {
-    use crate::builtin::step_testing::step;
-    let mut s = demo_session();
-    let bill = |s: &mut Session| {
-        let parts = strips::device_parts(s.project().unwrap(), "-X1", true, &|_| false);
-        parts.iter().filter(|(number, _)| number == "GEN.TB-DISC-4").map(|(_, count)| *count as usize).sum::<usize>()
-    };
-    let none = bill(&mut s);
-    let ids: Vec<u64> = strips::terminals(s.project().unwrap(), "-X1").iter().map(|t| t.id).collect();
-    run(&mut s, "set_main_terminals", json!({ "strip": "-X1", "ids": [ids[1], ids[2]] })).unwrap();
-    let out = run(&mut s, "set_area_part", json!({ "strip": "-X1", "id": ids[1], "part": "GEN.TB-DISC-4" })).unwrap();
-    assert_eq!((&out["main_terminals"], &out["areas"][1]["part"], &out["areas"][1]["terminals"], &out["areas"][1]["open"]), (&json!(true), &json!("GEN.TB-DISC-4"), &json!(["2"]), &json!(0)));
-    assert!(bill(&mut s) > none);
-    assert!(run(&mut s, "set_area_part", json!({ "strip": "-X1", "id": 999_999, "part": "" })).is_err());
-    let off = run(&mut s, "set_strip", json!({ "strip": "-X1", "main_terminals": false })).unwrap();
-    assert_eq!((off["areas"].as_array().unwrap().len(), &off["main_terminals"]), (1, &json!(false)));
-    assert_eq!(bill(&mut s), none);
-    let (p, prj) = (crate::Plugins::new(Vec::<String>::new()), openecraft_core::sample::demo_project());
-    let prj = step(&p, &prj, "set_area_part", json!({ "strip": "-X1", "id": ids[0], "part": "GEN.TB-2.5" }), true, &[]);
-    step(&p, &prj, "set_main_terminals", json!({ "strip": "-X1", "ids": [ids[0]], "main": false }), true, &[]);
-}
-
 /// The designations of the function templates as a typed step, by a scheme too.
 #[test]
 fn terminals_are_named_by_the_templates_of_their_part() {
@@ -751,4 +751,37 @@ fn terminals_are_named_by_the_templates_of_their_part() {
     let prj = step(&p, &prj, "set_member_numbering", json!({ "name": "Motor", "by_part": true }), true, &[]);
     let prj = step(&p, &prj, "number_terminals", json!({ "strip": "-X1", "scheme": "Motor" }), true, &[]);
     assert_eq!(strips::terminals(&prj, "-X1").into_iter().map(|t| t.label).collect::<Vec<_>>(), ["U1", "V1", "3", "PE"]);
+}
+
+/// Roadmap F08.1: a strip left out of a report stays out of that one, and only there.
+#[test]
+fn a_strip_is_left_out_of_the_reports_named() {
+    use openecraft_core::model::StripReport;
+    let mut s = demo_session();
+    run(&mut s, "add_strip", json!({ "strip": "-X90" })).unwrap();
+    run(&mut s, "add_spare_terminal", json!({ "strip": "-X90" })).unwrap();
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let shows = |s: &Session, report: StripReport, strip: &str| {
+        let prj = s.project().unwrap();
+        let an = openecraft_analysis::builtin_analysis(prj);
+        let table = (p.report(report.report().name()).unwrap().run)(prj, &an).unwrap();
+        table.rows.iter().any(|r| r[0] == strip)
+    };
+    // A strip of spares has no connections to show: the wired one is the example there.
+    for left_out in StripReport::ALL {
+        let strip = run(&mut s, "set_strip", json!({ "strip": "-X1", "left_out_of": left_out.report().name() })).unwrap();
+        assert_eq!(strip["left_out_of"], json!([left_out.report().name()]));
+        for report in StripReport::ALL {
+            assert_eq!(shows(&s, report, "-X1"), report != left_out, "{report:?} without {left_out:?}");
+        }
+        assert!(shows(&s, StripReport::TerminalDiagram, "-X90"), "the other strip stays");
+    }
+    // It is still a strip with its parts, and saved with the project.
+    assert!(run(&mut s, "list_strips", json!({})).unwrap().as_array().unwrap().iter().any(|x| x["strip"] == "-X1"));
+    let (saved, _) = openecraft_core::storage::join(&openecraft_core::storage::split(s.project().unwrap()).unwrap()).unwrap();
+    assert_eq!(saved.strips["-X1"].left_out, std::collections::BTreeSet::from([StripReport::TerminalLineup]));
+    assert!(run(&mut s, "set_strip", json!({ "strip": "-X1", "left_out_of": "device_list" })).is_err());
+    let strip = run(&mut s, "set_strip", json!({ "strip": "-X1", "left_out_of": "" })).unwrap();
+    assert_eq!(strip["left_out_of"], json!([]));
+    assert!(StripReport::ALL.into_iter().all(|r| shows(&s, r, "-X1")));
 }

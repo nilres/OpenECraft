@@ -921,10 +921,34 @@ fn check_parts_of_a_folder_and_a_catalog_file() {
     assert_eq!(run(&mut s, "check_parts", json!({ "path": catalog.to_string_lossy() })).unwrap()["errors"], json!(0));
 }
 
+/// Roadmap F15.6: a whole library is checked for what its parts name and share, and a check can be left out.
+#[test]
+fn check_parts_of_a_whole_library() {
+    use openecraft_core::store::parts_folder;
+    let mut s = new_session();
+    let dir = temp_dir("check-parts-library");
+    let numbered = |n: &str| Part { description: "Contactor".into(), manufacturer: "ACME".into(), order_number: n.into(), type_number: n.into(), erp_number: "100".into(), ..part(&format!("ACME.{n}"), "Contactors") };
+    let parts = [Part { accessories: vec!["ACME.K9".into()], ..numbered("K1") }, numbered("K2")];
+    parts_folder::write(&openecraft_core::fsys::Native, &dir, &parts).unwrap();
+    let catalog = dir.join("catalog.json");
+    std::fs::write(&catalog, json!({ "catalog": { "id": "acme" }, "parts": parts }).to_string()).unwrap();
+    let checks = |found: Value| -> Vec<String> { found["findings"].as_array().unwrap().iter().map(|f| format!("{} {}", f["number"].as_str().unwrap(), f["check"].as_str().unwrap())).collect() };
+    for path in [dir.to_string_lossy(), catalog.to_string_lossy()] {
+        // A selection of parts may name others.
+        assert!(checks(run(&mut s, "check_parts", json!({ "path": path })).unwrap()).is_empty());
+        let found = run(&mut s, "check_parts", json!({ "path": path, "library": true })).unwrap();
+        assert_eq!(checks(found), ["ACME.K1 reference", "ACME.K1 system_number", "ACME.K2 system_number"]);
+        let found = run(&mut s, "check_parts", json!({ "path": path, "library": true, "without": "system_number, lifecycle" })).unwrap();
+        assert_eq!(checks(found), ["ACME.K1 reference"]);
+        assert_eq!(checks(run(&mut s, "check_parts", json!({ "path": path, "check": "reference" })).unwrap()), ["ACME.K1 reference"]);
+        assert!(run(&mut s, "check_parts", json!({ "path": path, "without": "references" })).unwrap_err().contains("references"));
+    }
+}
+
 /// The findings of the gate are English in `openecraft-parts` and translated where they are shown.
 #[test]
 fn the_texts_of_the_quality_gate_are_translated() {
-    for &text in openecraft_parts::quality::TEXTS {
+    for &text in openecraft_parts::quality::TEXTS.iter().chain(openecraft_parts::quality::library::TEXTS) {
         assert_ne!(openecraft_i18n::translate(text, openecraft_i18n::Lang::De), text, "catalog/cli/required.tsv lacks {text:?}");
     }
 }
