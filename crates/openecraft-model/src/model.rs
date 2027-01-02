@@ -41,6 +41,7 @@ pub mod scripts;
 pub mod bill_numbers;
 pub mod graphics;
 pub mod potentials;
+pub mod cable_ends;
 pub mod cable_selection;
 pub mod wiring_rules;
 pub mod checks;
@@ -189,7 +190,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// A safety subsystem can be without a category and state an identical second channel ([`safety::Subsystem`]), both
 /// left out where they say nothing: 0.1.8 would read a missing category as category 3. The installation conditions
 /// can name the sizing tables and what those of the NFPA ask for ([`electrical::Conditions::nfpa`]), left out when not
-/// set, which 0.1.8 would drop on a save, as it would the colour of cable cores ([`WireSettings::core_colors`]),
+/// set, which 0.1.8 would drop on a save, as it would the unit of cable lengths ([`WireSettings::cable_length_unit`]),
+/// the colour of cable cores ([`WireSettings::core_colors`]),
 /// the wire type, the part and the length of a definition
 /// point ([`ConnDef`]) and the frequency, the counter potentials, the wire type and the part of a potential, a connection class and the project default
 /// ([`potentials::WireDefaults`]). 2026.12.22 names the device or cable of a
@@ -3808,12 +3810,17 @@ pub struct Cable {
     /// Its part is chosen by hand only: the automatic selection leaves it alone.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub manual_part: bool,
+    /// Source and target are the other way round than the rules say ([`WireSettings::cable_ends`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub exchange_ends: bool,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
 }
 
 impl Cable {
+    /// Property of the rated voltage where it is not that of the part.
+    pub const RATED_VOLTAGE: &str = "cable.voltage_rating";
     /// Property of a cable whose length is known (measured, given or bought ready-made): no planning writes over it.
     pub const FIXED_LENGTH: &str = "cable.fixed_length";
 
@@ -4513,12 +4520,19 @@ pub struct WireSettings {
     /// sources) decides: the drawing overrides it (`netlist::ends`).
     #[serde(skip_serializing_if = "is_zero")]
     pub source_by: SourceBy,
+    /// The unit the lengths of cables are entered and reported in; they are stored in metres.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub cable_length_unit: CableLengthUnit,
     /// The colour the cores of cables are drawn in while wires are drawn in their colour ([`Project::wire_colors`]).
     #[serde(skip_serializing_if = "is_zero")]
     pub core_colors: CoreColors,
     /// The preselection list of the automatic cable selection.
     #[serde(skip_serializing_if = "cable_selection::CableSelection::is_default")]
     pub cables: cable_selection::CableSelection,
+    /// Which end of a cable is its source: the first rule that tells its ends apart decides,
+    /// without one the source of its first connection.
+    #[serde(skip_serializing_if = "cable_ends::EndRules::is_empty")]
+    pub cable_ends: cable_ends::EndRules,
     /// The part whose cores the wires crossed by a definition line drawn by hand get (empty: numbered cores).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub standard_cable: String,
@@ -4536,6 +4550,42 @@ pub enum SourceBy {
     Placement,
     /// The end whose device tag (with its structure identifiers) comes first.
     TagOrder,
+}
+
+/// The unit the lengths of cables are shown in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum CableLengthUnit {
+    #[default]
+    Metre,
+    Foot,
+}
+
+impl CableLengthUnit {
+    const METRES_PER_FOOT: f64 = 0.3048;
+
+    /// A length in metres in this unit; feet to a thousandth, so that a length entered in feet is shown as it was typed.
+    pub fn from_metres(self, metres: f32) -> f32 {
+        match self {
+            CableLengthUnit::Metre => metres,
+            CableLengthUnit::Foot => ((f64::from(metres) / Self::METRES_PER_FOOT * 1000.0).round() / 1000.0) as f32,
+        }
+    }
+
+    pub fn to_metres(self, length: f32) -> f32 {
+        match self {
+            CableLengthUnit::Metre => length,
+            CableLengthUnit::Foot => (f64::from(length) * Self::METRES_PER_FOOT) as f32,
+        }
+    }
+
+    /// The length of a cable as its reports show it: metres as entered, feet to a tenth; empty without one.
+    pub fn text(self, metres: f32) -> String {
+        match self {
+            _ if metres.is_nan() || metres <= 0.0 => String::new(),
+            CableLengthUnit::Metre => metres.to_string(),
+            CableLengthUnit::Foot => ((self.from_metres(metres) * 10.0).round() / 10.0).to_string(),
+        }
+    }
 }
 
 /// The colour the lines of cable cores are drawn in.
@@ -4583,6 +4633,7 @@ keyed!(JumpWire { Vertical => "vertical", Horizontal => "horizontal" });
 keyed!(TeeStyle { Dot => "dot", LargeDot => "large_dot", None => "none" });
 keyed!(CoreColors { Cable => "cable", Potential => "potential" });
 keyed!(SourceBy { Placement => "placement", TagOrder => "tag_order" });
+keyed!(CableLengthUnit { Metre => "m", Foot => "ft" });
 keyed!(ConnectionEnd { Source => "source", Target => "target" });
 
 /// Settings of the automatic wire numbering.

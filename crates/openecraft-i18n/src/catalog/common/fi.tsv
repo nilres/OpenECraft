@@ -176,7 +176,6 @@ Commercial data	Kaupalliset tiedot
 Compacting the database…	Tiivistetään tietokantaa…
 Company	Yritys
 Comparison schemes	Vertailukaaviot
-Component	Yksittäisosa
 Components (assembly)	Komponentit (kokoonpano)
 Condition	Ehto
 Conductor	Johdin
@@ -551,6 +550,7 @@ Lifecycle	Elinkaari
 Light	Vaalea
 Light distribution	Valonjako
 Lighting	Valaistus
+Limit	Raja-arvo
 Limit (%)	Raja (%)
 Limit of the glare rating	Häikäisyluvun raja
 Limits	Raja-arvot
@@ -762,6 +762,7 @@ Not a title block file: {}	Ei nimiötiedosto: {}
 Not a valid design specification: {}	Virheellinen suunnittelumäärittely: {}
 Not a valid part: {}	Ei kelvollinen osa: {}
 Not a valid rule set file: {}	Ei kelvollinen sääntökokoelmatiedosto: {}
+Not a voltage in V: {}	Ei ole jännite voltteina (V): {}
 Not applicable	Ei sovellu
 Not imported	Ei tuotu
 Not in the file	Ei tiedostossa
@@ -1210,6 +1211,7 @@ Tangent	Tangentti
 Target	Kohde
 Task area	Tehtäväalue
 Technical data	Tekniset tiedot
+Temperature	Lämpötila
 Temperature-rise verification (IEC 61439-1)	Lämpenemän todentaminen (IEC 61439-1)
 Terminal	Riviliitin
 Terminal diagram	Riviliitinkaavio

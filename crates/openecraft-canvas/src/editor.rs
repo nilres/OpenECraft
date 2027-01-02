@@ -1017,6 +1017,9 @@ pub struct Editor {
     pub clip: Option<Clip>,
     /// The text of that clip as put on the clipboard.
     pub clip_text: String,
+    /// The application asks for the tags of pasted devices when the project says so ([`CanvasOutput::ask_paste`]);
+    /// without it a paste follows the project's choice.
+    pub can_ask_paste: bool,
     /// The page (id) the clip was copied or cut from.
     pub clip_page: Option<u64>,
     /// Symbols of the page that belong to the devices selected in the page worked in (on
@@ -1263,6 +1266,7 @@ impl Default for Editor {
             keys_active: true,
             clip: None,
             clip_text: String::new(),
+            can_ask_paste: false,
             clip_page: None,
             linked: BTreeSet::new(),
             tracking: None,
@@ -1309,6 +1313,8 @@ pub struct CanvasOutput {
     pub open_properties: bool,
     /// Message for the status line.
     pub message: Option<String>,
+    /// The clip (now that of Home › Paste) is to be pasted once the user said which tags its devices get.
+    pub ask_paste: bool,
     /// A comment or markup to add (review tools).
     pub review: Option<ReviewInput>,
     /// Click with the select tool (world position), for picking comments and markup.
@@ -1623,11 +1629,15 @@ impl Editor {
     /// of another program becomes the clip of Home › Paste. Devices get their tags by the setting of the project.
     pub fn paste(&mut self, prj: &mut Project, page_i: usize, clip: &Clip, text: &str) -> BTreeSet<u64> {
         let at = self.paste_at(prj, page_i, clip, text);
+        self.take_clip(clip, text);
+        ops::paste_as(prj, page_i, clip, at, prj.device_tags.paste_rule()).items
+    }
+
+    /// A clip of another program becomes the clip of Home › Paste.
+    fn take_clip(&mut self, clip: &Clip, text: &str) {
         if !self.is_copied(text) {
             (self.clip, self.clip_text, self.clip_page) = (Some(clip.clone()), text.to_string(), None);
         }
-        let tags = prj.device_tags.paste_rule();
-        ops::paste_as(prj, page_i, clip, at, tags).items
     }
 
     /// True while a multi-click operation (wire, rectangle) is in progress.
@@ -3385,7 +3395,10 @@ impl Editor {
                 }
                 egui::Event::Paste(text) => {
                     if let Some(clip) = Clip::from_text(&text) {
-                        if !clip.is_empty() {
+                        if self.can_ask_paste && ops::asks_for_tags(prj, &clip) {
+                            self.take_clip(&clip, &text);
+                            out.ask_paste = true;
+                        } else if !clip.is_empty() {
                             self.selection = self.paste(prj.write(), page_i, &clip, &text);
                             self.set_tool(Tool::Select);
                             out.message = Some(if self.selection.len() == 1 { tr("1 object pasted").to_string() } else { tr_fmt!("{} objects pasted", self.selection.len()) });

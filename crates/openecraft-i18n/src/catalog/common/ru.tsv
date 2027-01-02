@@ -144,7 +144,6 @@ Commercial data	Коммерческие данные
 Compacting the database…	Сжатие базы данных…
 Company	Организация
 Comparison schemes	Схемы сравнения
-Component	Деталь
 Components (assembly)	Компоненты (сборка)
 Condition	Условие
 Conductor	Проводник
@@ -472,6 +471,7 @@ Lifecycle	Жизненный цикл
 Light	Светлая
 Light distribution	Светораспределение
 Lighting	Освещение
+Limit	Предел
 Limit (%)	Предел (%)
 Limit of the glare rating	Предел оценки блескости
 Limits	Пределы
@@ -1050,6 +1050,7 @@ Tags to be numbered later (-K1?)	Обозначения для последую�
 Target	Цель
 Task area	Рабочая зона
 Technical data	Технические данные
+Temperature	Температура
 Temperature-rise verification (IEC 61439-1)	Проверка превышения температуры (IEC 61439-1)
 Terminal	Клемма
 Terminal diagram	Схема клемм

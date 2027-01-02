@@ -2075,7 +2075,7 @@ pub fn site_plan_section(ui: &mut egui::Ui, prj: &Project, st: &mut BuildingsUi,
     let (resp, size) = st.floor.site_plan(ui, prj, st.sel, st.level, installing);
     if st.level != 0 {
         if installing {
-            st.inst.overlay(ui, prj, &resp, size, st.sel, st.level, steps);
+            st.inst.overlay(ui, prj, an, &resp, size, st.sel, st.level, steps);
         } else {
             st.inst.paint(ui, prj, an, size, st.sel, st.level);
         }

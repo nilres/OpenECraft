@@ -1244,6 +1244,12 @@ fn a_copy_counts_the_number_before_the_letters_by_the_setting() {
     let on = step(&p, &prj, "device_tags", json!({ "paste_prefix": true }), true, &[]);
     let back: openecraft_core::allocation::DeviceTags = serde_json::from_str(&serde_json::to_string(&on.device_tags).unwrap()).unwrap();
     assert!(back.paste_prefix, "read back");
+    // The question of the editor: stored, and no matter to a command.
+    assert!(!serde_json::to_string(&prj.device_tags).unwrap().contains("paste_ask"), "the default is not stored");
+    let asked = step(&p, &prj, "device_tags", json!({ "paste_ask": true }), true, &[]);
+    let back: openecraft_core::allocation::DeviceTags = serde_json::from_str(&serde_json::to_string(&asked.device_tags).unwrap()).unwrap();
+    assert!(back.paste_ask, "read back");
+    assert_eq!(last(&step(&p, &asked, "copy_items", copy.clone(), true, &[page])), "-K2");
     assert_eq!(last(&step(&p, &on, "copy_items", copy, true, &[page])), "-3K5");
 }
 

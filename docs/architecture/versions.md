@@ -134,7 +134,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The mark of a symbol whose tag was adopted from its neighbour (`SymbolInst::adopted`, F04.4); without it the tag counts as typed.
 - Where a function looks for the tag it adopts (built-in property 568, `function.tag_search_direction`, F04.4); 0.1.8 keeps the value and does not read it.
 - A retired symbol (`UserSymbol::retired`, F05.4).
-- The tags a newly placed symbol and a pasted device get (`DeviceTags::insertion`, `paste`) and the groups of devices that get no number (`not_numbered`), whether copies count the number before the letters (`paste_prefix`, F25.8), left out at their default.
+- The tags a newly placed symbol and a pasted device get (`DeviceTags::insertion`, `paste`), whether the editor asks at a paste (`paste_ask`) and the groups of devices that get no number (`not_numbered`), whether copies count the number before the letters (`paste_prefix`, F25.8), left out at their default.
 - What tags keep when they are numbered again and the signs pages show before them (`DeviceTags::keep_prefix`, `keep_letters`, `signs`, F25.7), left out at their defaults. 0.1.8 reads a format with `alpha(n)` or a filler as none and numbers by letters and counter.
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 - Whether a conductor runs through a current transformer in one piece (built-in property 569, `function.conductor_passes`, F06.10); 0.1.8 draws two connections.
@@ -198,6 +198,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The name of a drawn shield (`CableDef::shield_name`, F09.2).
 - The shield a cable shield symbol connects (`SymbolInst::shield`, [#2749](https://github.com/nilres/OpenECraft/issues/2749)).
 - The function text of a cable and its cores with cross-section (built-in properties 551 and 552, `cable.function_text`, `cable.size`, [#2762](https://github.com/nilres/OpenECraft/issues/2762)).
+- The unit the lengths of cables are shown in (`WireSettings::cable_length_unit`, F09.10).
 - The colour cable cores are drawn in (`WireSettings::core_colors`, F09.1).
 - Which cores of a cable are twisted with each other (built-in property 573, `cable.core_pairs`, `Cable::core_pairs`, F06.6).
 - The standard cable whose cores a definition line drawn by hand gives (`WireSettings::standard_cable`, F09.10).
@@ -206,6 +207,8 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - Which cable definition lines it made (`CableDef::generated`, F09.7).
 - The preselection list of cable parts with its spare cores (`WireSettings::cables`, F09.9).
 - The cables whose part is chosen by hand only (`Cable::manual_part`, F09.9).
+- The rules for the source and target of cables (`WireSettings::cable_ends`, F09.6).
+- The cables with their ends exchanged (`Cable::exchange_ends`, F09.6).
 - The extra length a device gives the field cables that end at it (built-in property 565, `device.field_cable_extra_length`, F09.13).
 
 **PLC**
